@@ -101,7 +101,7 @@ object RecordingStorage {
         isContent(locator) -> {
             // A USB recording whose document already exists (e.g. re-opened): write into it.
             val uri = Uri.parse(locator)
-            val out = context.contentResolver.openOutputStream(uri, "w")
+            val out = context.contentResolver.openOutputStream(uri, "wt")
                 ?: throw IOException(context.getString(R.string.rec_error_usb_unavailable))
             Sink(out, resolvedLocator = locator) { runCatching { out.flush(); out.close() } }
         }
@@ -110,6 +110,37 @@ object RecordingStorage {
             file.parentFile?.mkdirs()
             val out = FileOutputStream(file)
             Sink(out) { runCatching { out.close() } }
+        }
+    }
+
+    /** A sink that carries on at the end of a part-written file, and how many bytes that file holds. */
+    class Resumed(val sink: Sink, val existingBytes: Long)
+
+    /**
+     * Open [locator] to carry on a transfer that was cut short (the app was closed or updated
+     * mid-download) rather than start it over. Null when there is nothing to carry on from, or the
+     * storage can't say how much it holds — the caller then starts afresh with [openSink].
+     */
+    fun openSinkToResume(context: Context, settings: AppSettings, locator: String): Resumed? = when {
+        SmbClient.isSmb(locator) -> {
+            val handle = SmbClient.openForWrite(smbConfig(settings), locator, append = true)
+            Resumed(Sink(handle.output) { handle.close() }, handle.existingBytes)
+        }
+        isUsbPlaceholder(locator) -> null
+        isContent(locator) -> {
+            val uri = Uri.parse(locator)
+            val size = DocumentFile.fromSingleUri(context, uri)?.length() ?: 0L
+            val out = if (size > 0) context.contentResolver.openOutputStream(uri, "wa") else null
+            out?.let { Resumed(Sink(it, resolvedLocator = locator) { runCatching { out.flush(); out.close() } }, size) }
+        }
+        else -> {
+            val file = File(locator)
+            if (!file.isFile || file.length() <= 0L) {
+                null
+            } else {
+                val out = FileOutputStream(file, true)
+                Resumed(Sink(out) { runCatching { out.close() } }, file.length())
+            }
         }
     }
 

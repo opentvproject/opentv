@@ -28,7 +28,7 @@ import androidx.compose.material.icons.filled.Backspace
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -141,7 +141,7 @@ fun SearchScreen(
             // Open ready to type; a search that arrived with its query already has what it needs.
             val fieldFocus = remember { FocusRequester() }
             LaunchedEffect(Unit) { if (initialQuery.isBlank()) runCatching { fieldFocus.requestFocus() } }
-            OutlinedTextField(
+            RemoteTextField(
                 value = query,
                 onValueChange = { query = it.take(DeepLinks.MAX_QUERY) },
                 singleLine = true,
@@ -183,6 +183,7 @@ fun SearchScreen(
                 onSpace = { if (query.length < 40) query += " " },
                 onBackspace = { query = query.dropLast(1) },
                 onClear = { query = "" },
+            value = query,
             )
 
             Spacer(Modifier.width(28.dp))

@@ -517,6 +517,8 @@ fun PlayerScreen(
             bannerVisible -> bannerVisible = false
             controlsVisible -> controlsVisible = false
             suggestion != null -> suggestion = null
+            // The stats panel is a sticky switch; Back is the obvious way to be rid of it.
+            statsOverlay -> settings.setStatsOverlayEnabled(false)
             else -> {
                 controller.stop()
                 onBack()

@@ -231,7 +231,7 @@ private fun SearchPane(
     onToggleFavourite: (ChannelsViewModel.Row) -> Unit,
 ) {
     Row(Modifier.fillMaxSize()) {
-        OnScreenKeyboard(onKey = onKey, onSpace = onSpace, onBackspace = onBackspace, onClear = onClear)
+        OnScreenKeyboard(onKey = onKey, onSpace = onSpace, onBackspace = onBackspace, onClear = onClear, value = query)
         Spacer(Modifier.width(24.dp))
         Column(Modifier.weight(1f).fillMaxSize()) {
             when {

@@ -484,6 +484,10 @@
     <string name="kbd_clear">Clear</string>
     <string name="kbd_paste">Paste</string>
     <string name="kbd_clipboard_empty">Nothing to paste</string>
+    <string name="kbd_system_hint">Press OK to type</string>
+    <string name="settings_section_typing">Typing</string>
+    <string name="settings_system_keyboard">Use the TV\'s own keyboard</string>
+    <string name="settings_system_keyboard_desc">Search and name boxes open your device\'s keyboard instead of OpenTV\'s. Pick this for other alphabets, lower case or voice typing.</string>
 
     <!-- ============================ Movies & shows (VOD) ============================ -->
     <string name="vod_loading_movies">Loading movies</string>

@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- **Downloads survive a dropped connection and an app restart.** Providers cut long transfers
+  part-way all the time; a download now carries on from the byte it reached instead of failing
+  and binning what was saved. The same goes for the app being closed or updated mid-download:
+  it picks the file up where it stopped, on this device, a USB drive or a NAS. If the provider's
+  login was edited after a download was queued, it is fetched with the login as it is now.
+- **Use the TV's own keyboard, if you'd rather.** Settings → Display & playback → Typing swaps
+  OpenTV's on-screen keyboard for your device's in search and name boxes — the way to other
+  alphabets, lower case and voice typing. (#33)
+- **Search ignores accents and case in every alphabet.** "pokemon" finds "Pokémon", "orumcek"
+  finds "Örümcek", and Turkish dotted and dotless i all match each other. (#33)
+- **Text boxes behave with a remote.** Moving through a form no longer opens the keyboard on
+  every box: the box you are on is clearly highlighted, OK opens the keyboard, and Back or
+  Up/Down closes it and moves on.
+- **Back closes the stream stats panel** instead of leaving it stuck over every channel.
+
 ## 0.13.0
 
 - **Portrait mode on phones.** Hold the phone upright and OpenTV now lays itself out for it: a

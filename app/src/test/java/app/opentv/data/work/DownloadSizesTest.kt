@@ -6,7 +6,9 @@
 package app.opentv.data.work
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DownloadSizesTest {
@@ -34,5 +36,26 @@ class DownloadSizesTest {
         assertEquals("Interstellar", DownloadSizes.nameFragment("4K - Interstellar (2014)"))
         assertEquals("Blade", DownloadSizes.nameFragment("Blade 2049"))
         assertNull(DownloadSizes.nameFragment("Up"))
+    }
+
+    @Test fun `a resume must carry on from the byte we reached`() {
+        assertTrue(DownloadSizes.resumesAt(206, "bytes 500-999/1000", 500L))
+        assertFalse(DownloadSizes.resumesAt(200, null, 500L))
+        assertFalse(DownloadSizes.resumesAt(206, "bytes 0-999/1000", 500L))
+        assertFalse(DownloadSizes.resumesAt(206, null, 500L))
+    }
+
+    @Test fun `a queued address picks up the edited login`() {
+        assertEquals(
+            "http://new.example:8080/movie/bob/pw2/123.mkv",
+            DownloadSizes.withCurrentLogin("http://old.example/movie/alice/pw1/123.mkv", "http://new.example:8080/", "bob", "pw2"),
+        )
+        assertEquals(
+            "http://h/series/bob/pw2/9.mp4",
+            DownloadSizes.withCurrentLogin("http://h/series/alice/pw1/9.mp4", "http://h", "bob", "pw2"),
+        )
+        val other = "http://h/files/film.mkv?token=abc"
+        assertEquals(other, DownloadSizes.withCurrentLogin(other, "http://h", "bob", "pw2"))
+        assertEquals("http://h/movie/a/b/1.mkv", DownloadSizes.withCurrentLogin("http://h/movie/a/b/1.mkv", "http://h", null, null))
     }
 }

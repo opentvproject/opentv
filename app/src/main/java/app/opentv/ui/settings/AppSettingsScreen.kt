@@ -26,7 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -63,6 +63,7 @@ fun AppSettingsScreen(onBack: () -> Unit) {
     val previewVideo by settings.guidePreviewVideo.collectAsState()
     val previewSound by settings.guidePreviewSound.collectAsState()
     val captions by settings.subtitlesEnabled.collectAsState()
+    val systemKeyboard by settings.systemKeyboard.collectAsState()
     val resumeLast by settings.resumeLastChannel.collectAsState()
     val language by settings.languageTag.collectAsState()
     val liveEnabled by settings.liveEnabled.collectAsState()
@@ -107,6 +108,17 @@ fun AppSettingsScreen(onBack: () -> Unit) {
                 stringResource(R.string.settings_theme_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        SettingsSection(stringResource(R.string.settings_section_typing)) {
+            ToggleRow(
+                title = stringResource(R.string.settings_system_keyboard),
+                subtitle = stringResource(R.string.settings_system_keyboard_desc),
+                checked = systemKeyboard,
+                onToggle = settings::setSystemKeyboard,
             )
         }
 
@@ -236,7 +248,7 @@ private fun TmdbKeySection(settings: AppSettings) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
+        RemoteTextField(
             value = field,
             onValueChange = { field = it.trim() },
             singleLine = true,

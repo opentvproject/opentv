@@ -7,6 +7,7 @@ package app.opentv.data.repo
 
 import android.util.Log
 import app.opentv.core.AppSettings
+import app.opentv.core.SearchFold
 import app.opentv.data.db.CategoryDao
 import app.opentv.data.db.ChannelDao
 import app.opentv.data.db.EpisodeDao
@@ -32,6 +33,7 @@ import app.opentv.data.remote.XtreamApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -173,14 +175,28 @@ class CatalogRepository(
     fun observeEpisodes(sourceId: Long, seriesId: String): Flow<List<Episode>> =
         episodeDao.observeForSeries(sourceId, seriesId)
 
-    fun searchChannels(query: String): Flow<List<Channel>> = channelDao.search(query)
+    // Searches ignore case and accents (see SearchFold): the database over-matches, and the rows
+    // are checked properly here before the usual cap is applied.
+    fun searchChannels(query: String): Flow<List<Channel>> = searchChannels(query, includeHidden = false)
 
     fun searchChannelsIncludingHidden(query: String): Flow<List<Channel>> =
-        channelDao.searchIncludingHidden(query)
+        searchChannels(query, includeHidden = true)
 
-    fun searchMovies(query: String): Flow<List<Movie>> = movieDao.search(query)
+    private fun searchChannels(query: String, includeHidden: Boolean): Flow<List<Channel>> =
+        channelDao.searchLoose(SearchFold.likePattern(query), query.trim(), includeHidden, SEARCH_LOOSE_LIMIT)
+            .map { rows ->
+                rows.asSequence()
+                    .filter { SearchFold.matches(it.displayName, query) || SearchFold.matches(it.name, query) }
+                    .take(SEARCH_LIMIT).toList()
+            }
 
-    fun searchSeries(query: String): Flow<List<Series>> = seriesDao.search(query)
+    fun searchMovies(query: String): Flow<List<Movie>> =
+        movieDao.searchLoose(SearchFold.likePattern(query), query.trim(), SEARCH_LOOSE_LIMIT)
+            .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
+
+    fun searchSeries(query: String): Flow<List<Series>> =
+        seriesDao.searchLoose(SearchFold.likePattern(query), query.trim(), SEARCH_LOOSE_LIMIT)
+            .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
 
     suspend fun channel(id: Long): Channel? = channelDao.byId(id)
 
@@ -933,6 +949,12 @@ class CatalogRepository(
 
     companion object {
         private const val TAG = "CatalogRepository"
+
+        /** Most search results shown per kind. */
+        private const val SEARCH_LIMIT = 200
+
+        /** Rows fetched for the accent-blind check to pick [SEARCH_LIMIT] from. */
+        private const val SEARCH_LOOSE_LIMIT = 2_000
         val SEPARATOR_CHARS = setOf('#', '*', '=', '~', '-', '_', '•', '█', '▓', '|')
 
         /**

@@ -24,7 +24,9 @@ import androidx.work.workDataOf
 import app.opentv.R
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.DownloadStatus
+import app.opentv.data.model.SourceKind
 import app.opentv.recording.RecordingStorage
+import kotlinx.coroutines.delay
 import okhttp3.Request
 
 /**
@@ -54,42 +56,127 @@ class DownloadWorker(
         var total = 0L
         var sink: RecordingStorage.Sink? = null
         try {
-            sink = RecordingStorage.openSink(applicationContext, graph.settings, download.filePath)
+            // This row was mid-transfer when the app was closed or updated: carry on from what is
+            // already on the drive instead of fetching those gigabytes a second time.
+            val resumed = if (download.status == DownloadStatus.DOWNLOADING && download.downloadedBytes > 0) {
+                runCatching {
+                    RecordingStorage.openSinkToResume(applicationContext, graph.settings, download.filePath)
+                }.onFailure { Log.w(TAG, "Download $id can't reopen its part-saved file, starting over", it) }
+                    .getOrNull()
+            } else {
+                null
+            }
+            // Bytes carried over from an earlier run that the provider has yet to agree to continue.
+            var unconfirmed = resumed?.existingBytes ?: 0L
+            total = unconfirmed
+            if (resumed != null) Log.i(TAG, "Download $id carrying on from $total bytes already saved")
+            sink = resumed?.sink
+                ?: RecordingStorage.openSink(applicationContext, graph.settings, download.filePath)
             // A USB (SAF) sink only learns its real content:// URI once the document is created —
             // persist it so the finished download plays back and deletes correctly.
-            sink.resolvedLocator?.let { actual ->
+            sink?.resolvedLocator?.let { actual ->
                 if (actual != download.filePath) repo.setFilePath(id, actual)
             }
 
-            val request = Request.Builder()
-                .url(download.streamUrl)
-                .header("User-Agent", download.userAgent)
-                .build()
-            graph.streamingHttpClient.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
-                val body = response.body ?: throw java.io.IOException("Empty response")
-                val contentLength = body.contentLength()
-                if (contentLength > 0) repo.setProgress(id, 0, contentLength)
-                val input = body.byteStream()
-                val buffer = ByteArray(BUFFER_BYTES)
-                var lastReport = 0L
-                while (true) {
-                    val read = input.read(buffer)
-                    if (read < 0) break
-                    sink.output.write(buffer, 0, read)
-                    total += read
-                    if (total - lastReport >= REPORT_BYTES) {
-                        lastReport = total
-                        // Deleted from the Library mid-transfer: stop, rather than fill the drive
-                        // with a file nothing points at any more.
-                        if (repo.byId(id) == null) throw java.io.IOException("Download removed")
-                        repo.setProgress(id, total, maxOf(contentLength, total))
-                        val pct = if (contentLength > 0) ((total * 100L) / contentLength).toInt() else 0
-                        runCatching { setForeground(foregroundInfo(download.title, pct)) }
+            // The address was saved when the download was queued; if the provider's login has been
+            // edited since, fetch with the login as it is now rather than the one that was replaced.
+            val source = graph.sourceRepository.byId(download.sourceId)
+            val streamUrl = if (source?.kind == SourceKind.XTREAM) {
+                DownloadSizes.withCurrentLogin(download.streamUrl, source.url, source.username, source.password)
+            } else {
+                download.streamUrl
+            }
+
+            val buffer = ByteArray(BUFFER_BYTES)
+            var contentLength = if (total > 0) download.totalBytes.takeIf { it > 0 } ?: -1L else -1L
+            var lastReport = total
+            var failures = 0
+            var totalAtLastFailure = -1L
+            // Providers drop long transfers part-way all the time ("unexpected end of stream"). Rather
+            // than bin gigabytes already on the drive, carry on from the byte we reached.
+            while (true) {
+                try {
+                    val request = Request.Builder()
+                        .url(streamUrl)
+                        .header("User-Agent", download.userAgent)
+                        .apply { if (total > 0) header("Range", "bytes=$total-") }
+                        .build()
+                    var startOver = false
+                    var alreadyComplete = false
+                    graph.streamingHttpClient.newCall(request).execute().use { response ->
+                        val range = response.header("Content-Range")
+                        if (total > 0 && !DownloadSizes.resumesAt(response.code, range, total)) {
+                            when {
+                                // Nothing left to ask for: the file was whole when the app went away.
+                                response.code == 416 && DownloadSizes.contentRangeTotal(range) == total ->
+                                    alreadyComplete = true
+                                // The provider won't continue a file from an earlier run. Nothing
+                                // new has been fetched this run, so starting over loses nothing.
+                                unconfirmed > 0 && response.code != 401 && response.code != 403 -> startOver = true
+                                else -> throw Unrecoverable("The provider dropped the connection and can't resume a download.")
+                            }
+                            return@use
+                        }
+                        if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
+                        val body = response.body ?: throw java.io.IOException("Empty response")
+                        unconfirmed = 0L
+                        if (total > 0 && contentLength <= 0) {
+                            contentLength = DownloadSizes.contentRangeTotal(range) ?: -1L
+                        }
+                        if (total == 0L) {
+                            contentLength = body.contentLength()
+                            if (contentLength > 0) repo.setProgress(id, 0, contentLength)
+                        }
+                        val input = body.byteStream()
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read < 0) break
+                            try {
+                                sink!!.output.write(buffer, 0, read)
+                            } catch (e: java.io.IOException) {
+                                // The drive or NAS went away — asking the provider again won't help.
+                                throw Unrecoverable(e.message ?: "Couldn't write to storage", e)
+                            }
+                            total += read
+                            if (total - lastReport >= REPORT_BYTES) {
+                                lastReport = total
+                                // Deleted from the Library mid-transfer: stop, rather than fill the drive
+                                // with a file nothing points at any more.
+                                if (repo.byId(id) == null) throw Unrecoverable("Download removed")
+                                repo.setProgress(id, total, maxOf(contentLength, total))
+                                val pct = if (contentLength > 0) ((total * 100L) / contentLength).toInt() else 0
+                                runCatching { setForeground(foregroundInfo(download.title, pct)) }
+                            }
+                        }
                     }
+                    if (startOver) {
+                        Log.w(TAG, "Download $id can't be carried on from $total bytes, starting over")
+                        runCatching { sink?.close() }
+                        sink = RecordingStorage.openSink(applicationContext, graph.settings, download.filePath)
+                        total = 0L
+                        unconfirmed = 0L
+                        lastReport = 0L
+                        contentLength = -1L
+                        continue
+                    }
+                    if (alreadyComplete) Log.i(TAG, "Download $id was already complete at $total bytes")
+                    break
+                } catch (e: java.io.IOException) {
+                    // Nothing saved yet: fail as before, there is nothing to protect.
+                    if (total <= 0L) throw e
+                    failures = if (total > totalAtLastFailure) 1 else failures + 1
+                    totalAtLastFailure = total
+                    if (failures > MAX_RESUMES || repo.byId(id) == null) throw e
+                    Log.w(TAG, "Download $id interrupted at $total bytes, resuming (try $failures)", e)
+                    delay(RESUME_DELAY_MILLIS * failures)
                 }
             }
-            sink.output.flush()
+            sink?.output?.flush()
+        } catch (t: kotlinx.coroutines.CancellationException) {
+            // Stopped by the system (network lost, app updated), not failed: keep what is saved so
+            // the next run carries on from it.
+            runCatching { sink?.close() }
+            throw t
         } catch (t: Throwable) {
             runCatching { sink?.close() }
             // Bin the partial file so a failed download doesn't leave junk on the drive.
@@ -152,12 +239,19 @@ class DownloadWorker(
         }
     }
 
+    /** A failure that asking the provider again can't fix — a plain exception so the resume loop lets it through. */
+    private class Unrecoverable(message: String, cause: Throwable? = null) : Exception(message, cause)
+
     companion object {
         private const val TAG = "DownloadWorker"
         const val KEY_ID = "downloadId"
         private const val CHANNEL_ID = "downloads"
         private const val NOTIF_ID = 4310
         private const val BUFFER_BYTES = 64 * 1024
+
+        /** Resumes allowed in a row without a single new byte arriving before giving up. */
+        private const val MAX_RESUMES = 5
+        private const val RESUME_DELAY_MILLIS = 3_000L
         private const val QUEUE_NAME = "opentv-downloads"
         private const val REPORT_BYTES = 2L * 1024 * 1024
 

@@ -48,6 +48,14 @@ class AppSettings private constructor(context: Context) {
     private val _subtitlesEnabled = MutableStateFlow(prefs.getBoolean(KEY_SUBTITLES, true))
     val subtitlesEnabled: StateFlow<Boolean> = _subtitlesEnabled.asStateFlow()
 
+    /**
+     * Type with the TV's own keyboard instead of the app's d-pad one. Off by default: plenty of
+     * TV keyboards are worse with a remote, but they are the only way to other alphabets,
+     * lower case and voice typing.
+     */
+    private val _systemKeyboard = MutableStateFlow(prefs.getBoolean(KEY_SYSTEM_KEYBOARD, false))
+    val systemKeyboard: StateFlow<Boolean> = _systemKeyboard.asStateFlow()
+
     /** The live stream-health readout over the picture. Off until asked for. */
     private val _statsOverlayEnabled = MutableStateFlow(prefs.getBoolean(KEY_STATS_OVERLAY, false))
     val statsOverlayEnabled: StateFlow<Boolean> = _statsOverlayEnabled.asStateFlow()
@@ -98,6 +106,11 @@ class AppSettings private constructor(context: Context) {
     fun setOptimiseNightly(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_OPTIMISE_NIGHTLY, enabled).apply()
         _optimiseNightly.value = enabled
+    }
+
+    fun setSystemKeyboard(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SYSTEM_KEYBOARD, enabled).apply()
+        _systemKeyboard.value = enabled
     }
 
     fun setStatsOverlayEnabled(enabled: Boolean) {
@@ -487,6 +500,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_CHANNEL_LAYOUT = "channel_layout"
         private const val KEY_SUBTITLES = "subtitles_enabled"
         private const val KEY_STATS_OVERLAY = "stats_overlay_enabled"
+        private const val KEY_SYSTEM_KEYBOARD = "system_keyboard"
         private const val KEY_AUTO_SWITCH = "auto_switch_on_buffering"
         private const val KEY_USE_OPTIMISED = "use_optimised_copies"
         private const val KEY_OPTIMISE_SCOPE = "optimise_scope"

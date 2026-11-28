@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,10 +41,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.opentv.R
+import app.opentv.core.AppSettings
+import app.opentv.ui.RemoteTextField
 
 /**
  * A d-pad-navigable on-screen keyboard, shared by every screen that needs text entry on a TV.
  * Android TV's system text field punts to "type on your phone"; this keeps entry on the remote.
+ *
+ * Pass [value] (the text typed so far) and the keyboard steps aside for a plain text box when
+ * the viewer has asked for the TV's own keyboard in settings — the way to other alphabets, lower
+ * case and voice typing that these four rows cannot offer.
  */
 @Composable
 internal fun OnScreenKeyboard(
@@ -51,10 +58,29 @@ internal fun OnScreenKeyboard(
     onSpace: () -> Unit,
     onBackspace: () -> Unit,
     onClear: () -> Unit,
+    value: String? = null,
 ) {
+    val context = LocalContext.current
+    val useSystemKeyboard by remember { AppSettings.get(context) }.systemKeyboard.collectAsState()
+    if (useSystemKeyboard && value != null) {
+        val box = remember { FocusRequester() }
+        RemoteTextField(
+            value = value,
+            // Callers only know key presses, so a new value is a clear followed by one long key.
+            onValueChange = { typed ->
+                onClear()
+                if (typed.isNotEmpty()) onKey(typed)
+            },
+            singleLine = true,
+            placeholder = { Text(stringResource(R.string.kbd_system_hint)) },
+            modifier = Modifier.width(SYSTEM_BOX_WIDTH.dp).focusRequester(box),
+        )
+        LaunchedEffect(Unit) { runCatching { box.requestFocus() } }
+        return
+    }
+
     val keyRows = listOf("1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM")
     val firstKey = remember { FocusRequester() }
-    val context = LocalContext.current
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         keyRows.forEachIndexed { rowIndex, line ->
@@ -88,6 +114,9 @@ internal fun OnScreenKeyboard(
 
     LaunchedEffect(Unit) { runCatching { firstKey.requestFocus() } }
 }
+
+/** As wide as the ten-key rows it replaces, so the results beside it don't jump. */
+private const val SYSTEM_BOX_WIDTH = 552
 
 @Composable
 private fun KeyCap(

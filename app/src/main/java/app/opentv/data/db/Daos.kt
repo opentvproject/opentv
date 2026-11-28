@@ -150,6 +150,24 @@ interface ChannelDao {
     )
     fun search(query: String, limit: Int = 200): Flow<List<Channel>>
 
+    /**
+     * The loose half of an accent-blind search (see [app.opentv.core.SearchFold]): [pattern] has a
+     * one-character wildcard wherever a letter could be written another way, so this over-matches
+     * and the caller weeds the rows. Rows containing [typed] as written come first, so a short
+     * query's real hits aren't crowded out of the limit by the wildcards' strays.
+     */
+    @Query(
+        """
+        SELECT * FROM channels
+        WHERE (:includeHidden = 1 OR hidden = 0)
+          AND (displayName LIKE '%' || :pattern || '%' OR name LIKE '%' || :pattern || '%')
+        ORDER BY (displayName LIKE '%' || :typed || '%' OR name LIKE '%' || :typed || '%') DESC,
+                 hidden, favourite DESC, sortIndex, displayName
+        LIMIT :limit
+        """
+    )
+    fun searchLoose(pattern: String, typed: String, includeHidden: Boolean, limit: Int): Flow<List<Channel>>
+
     /** Like [search] but keeps hidden channels in — the channel manager needs them to unhide. */
     @Query(
         """
@@ -437,6 +455,16 @@ interface MovieDao {
     @Query("SELECT * FROM movies WHERE name LIKE '%' || :query || '%' ORDER BY name LIMIT :limit")
     fun search(query: String, limit: Int = 200): Flow<List<Movie>>
 
+    /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
+    @Query(
+        """
+        SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%'
+        ORDER BY (name LIKE '%' || :typed || '%') DESC, name
+        LIMIT :limit
+        """
+    )
+    fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Movie>>
+
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query("SELECT * FROM movies ORDER BY addedMillis DESC LIMIT :limit")
     fun observeRecentlyAdded(limit: Int): Flow<List<Movie>>
@@ -533,6 +561,16 @@ interface SeriesDao {
 
     @Query("SELECT * FROM series WHERE name LIKE '%' || :query || '%' ORDER BY name LIMIT :limit")
     fun search(query: String, limit: Int = 200): Flow<List<Series>>
+
+    /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
+    @Query(
+        """
+        SELECT * FROM series WHERE name LIKE '%' || :pattern || '%'
+        ORDER BY (name LIKE '%' || :typed || '%') DESC, name
+        LIMIT :limit
+        """
+    )
+    fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Series>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query("SELECT * FROM series ORDER BY addedMillis DESC LIMIT :limit")
