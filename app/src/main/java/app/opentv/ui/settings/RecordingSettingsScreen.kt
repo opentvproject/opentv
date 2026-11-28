@@ -71,6 +71,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
+import app.opentv.core.canRequestIgnoreBatteryOptimizations
 import app.opentv.core.isIgnoringBatteryOptimizations
 import app.opentv.core.requestIgnoreBatteryOptimizations
 import app.opentv.recording.RecordingStorage
@@ -485,6 +486,21 @@ private fun BackgroundStatus() {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+    } else if (!context.canRequestIgnoreBatteryOptimizations()) {
+        // No screen to grant it on this device (Google TV): don't offer a button that does nothing.
+        Column {
+            Text(
+                stringResource(R.string.recset_background_no_switch),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Medium,
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                stringResource(R.string.recset_background_no_switch_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     } else {
         Column {

@@ -16,6 +16,9 @@
   every box: the box you are on is clearly highlighted, OK opens the keyboard, and Back or
   Up/Down closes it and moves on.
 - **Back closes the stream stats panel** instead of leaving it stuck over every channel.
+- **No more dead "Fix" button for background recording.** Google TV devices such as Chromecast
+  have no battery optimisation screen to open, so the button did nothing. OpenTV now spots
+  that and says so, and stops asking when you start a recording.
 
 ## 0.13.0
 

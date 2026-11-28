@@ -45,6 +45,23 @@ fun Context.isIgnoringBatteryOptimizations(): Boolean {
  * the per-app request screen, so we fall back to the general battery-optimisation settings list
  * where the user can still find OpenTV and allow it.
  */
+/**
+ * Whether this device actually has a screen where the user can grant the exemption. Google TV
+ * (Chromecast, and others built on the stock TV settings app) answers both battery-optimisation
+ * intents with an empty stub that opens and closes at once, so asking there does nothing at all —
+ * better to say so than to show a button that appears broken.
+ */
+fun Context.canRequestIgnoreBatteryOptimizations(): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return false
+    return listOf(
+        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")),
+        Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
+    ).any { intent ->
+        val target = runCatching { intent.resolveActivity(packageManager) }.getOrNull()
+        target != null && !target.className.endsWith("StubActivity")
+    }
+}
+
 @SuppressLint("BatteryLife")
 fun Context.requestIgnoreBatteryOptimizations() {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return

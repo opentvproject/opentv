@@ -351,6 +351,8 @@
     <string name="recset_background_not_allowed">Not allowed</string>
     <string name="recset_background_fix">Fix</string>
     <string name="recset_background_desc">Android may stop recordings when the device sleeps or you leave OpenTV, unless OpenTV is allowed to ignore battery optimisation. Allowing it keeps recordings running even in standby, like a set-top box.</string>
+    <string name="recset_background_no_switch">Nothing to set on this device</string>
+    <string name="recset_background_no_switch_desc">This device has no battery optimisation switch for apps. OpenTV keeps a recording going on its own when you leave the app; if the device fully powers down in standby, recordings stop until it wakes.</string>
     <string name="recset_background_on_title">Background recording is on</string>
     <string name="recset_background_on_desc">Recordings will keep running when you leave OpenTV or the TV goes to sleep.</string>
     <string name="recset_background_toast">Background recording enabled — recordings will keep going in the background.</string>
