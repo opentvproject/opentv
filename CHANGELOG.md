@@ -23,6 +23,10 @@
 - **No more dead "Fix" button for background recording.** Google TV devices such as Chromecast
   have no battery optimisation screen to open, so the button did nothing. OpenTV now spots
   that and says so, and stops asking when you start a recording.
+- **Audio can be turned off.** The in-player **Audio** picker (live and VOD) now has an **Off**
+  entry alongside the stream's audio tracks, for watching with the sound from somewhere else or a
+  stream whose audio track is broken. Tuning to another channel brings audio back. (thanks
+  @jagjordi)
 
 ## 0.13.0
 
