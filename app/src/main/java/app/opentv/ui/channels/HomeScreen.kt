@@ -146,7 +146,9 @@ fun HomeScreen(
     val rows by viewModel.rows.collectAsState()
     val selectedCategory by viewModel.selectedCategory.collectAsState()
     val favouritesOnly by viewModel.favouritesOnly.collectAsState()
-    val sources by viewModel.sources.collectAsState()
+    val allSources by viewModel.sources.collectAsState()
+    // A provider switched off in Settings → Providers has no channels here, so it gets no chip.
+    val sources = remember(allSources) { allSources.filter { it.enabled } }
     val selectedSource by viewModel.selectedSource.collectAsState()
     val windowStart by viewModel.windowStartMillis.collectAsState()
     // How many days ahead the guide is scrolled (0 = live now). Drives the ‹ Today › nav.
@@ -641,6 +643,13 @@ fun HomeScreen(
                     // Nothing is syncing and the catalogue is confirmed empty. With a provider
                     // configured, the last load failed or returned nothing — surface a clear error
                     // with Retry and a way back to setup instead of spinning forever.
+                    // Every provider has been switched off in Settings → Providers: say so, rather than
+                    // reporting a failed load.
+                    hasSources && allSources.isNotEmpty() && sources.isEmpty() -> ChannelsErrorState(
+                        onRetry = onRefresh,
+                        onEditProvider = onAddSource,
+                        allSwitchedOff = true,
+                    )
                     hasSources -> ChannelsErrorState(onRetry = onRefresh, onEditProvider = onAddSource)
                     else -> EmptyState(onAddSource)
                 }
@@ -1470,26 +1479,26 @@ private fun NoFavouritesState() {
  * "Loading your channels" spinner with something the user can act on.
  */
 @Composable
-private fun ChannelsErrorState(onRetry: () -> Unit, onEditProvider: () -> Unit) {
+private fun ChannelsErrorState(onRetry: () -> Unit, onEditProvider: () -> Unit, allSwitchedOff: Boolean = false) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.widthIn(max = 460.dp),
         ) {
             Text(
-                stringResource(R.string.guide_load_failed_title),
+                stringResource(if (allSwitchedOff) R.string.guide_providers_off_title else R.string.guide_load_failed_title),
                 style = MaterialTheme.typography.headlineSmall,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                stringResource(R.string.guide_load_failed_desc),
+                stringResource(if (allSwitchedOff) R.string.guide_providers_off_desc else R.string.guide_load_failed_desc),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(20.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                androidx.compose.material3.Button(onClick = onRetry) {
+                if (!allSwitchedOff) androidx.compose.material3.Button(onClick = onRetry) {
                     Text(stringResource(R.string.common_try_again))
                 }
                 androidx.compose.material3.OutlinedButton(onClick = onEditProvider) {

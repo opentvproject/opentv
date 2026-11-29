@@ -142,6 +142,8 @@
     <string name="guide_no_channels_title">No channels yet</string>
     <string name="guide_add_provider_desc">Add a provider to get started.</string>
     <string name="guide_add_provider_button">Add a provider</string>
+    <string name="guide_providers_off_title">Your providers are switched off</string>
+    <string name="guide_providers_off_desc">Turn one back on in Settings → Providers to see its channels again.</string>
     <string name="guide_load_failed_title">Couldn\'t load your channels</string>
     <string name="guide_load_failed_desc">Check your provider details and your connection, then try again.</string>
     <string name="guide_edit_provider">Provider setup</string>

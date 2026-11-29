@@ -27,11 +27,38 @@
   entry alongside the stream's audio tracks, for watching with the sound from somewhere else or a
   stream whose audio track is broken. Tuning to another channel brings audio back. (thanks
   @jagjordi)
-- **Organise whole categories.** Hide and reorder Live TV, Movies and Shows categories from Display settings. Movies and Shows now use a left-side category rail with provider filtering.
-- **My Views.** Continue watching and watched Movies/Shows are grouped by active profile. Titles over 95% complete count as watched; individual entries or the full history can be cleared.
-- **More playback control.** Movie and episode playback accepts external SRT, VTT, SSA/ASS and TTML subtitles, supports scrubbing and remote timeline seeking, and offers the next episode during the final minute with automatic continuation unless dismissed.
-- **Personalise Display.** Choose a language from a dropdown, scale the UI, and select Forest Green, Warm Amber or Soft Rose accent themes with light and dark variants.
-- **Lower memory pressure.** The guide preview player is created only when enabled; large guide/VOD state caches expire after leaving their screens; Movies and Shows home feeds scan sequentially and category grids load only when selected.
+- **Back from full-screen TV lands on the channel you were watching**, and the guide's preview
+  carries on with the same stream instead of reloading it: the guide and the player now share
+  one player. Hold OK on a channel for its menu (watch, favourite, external player, record); a
+  short OK watches. Settings → Display & playback chooses whether the preview keeps the current
+  channel or follows the highlight. (thanks @Datacus1, #6, #8)
+- **Favourite from the player.** A star on the control bar adds or removes the channel you're
+  watching, every quality of it at once. (thanks @nedarta, #40)
+- **Original or merged channel lists, external player, CH+/CH− keys.** Choose whether a playlist
+  keeps every channel and name as written or folds quality variants together (merged stays the
+  default); play channels in VLC or MX Player by default; CH+/CH− change channel and can be
+  swapped; channel up/down wraps round; hold OK on a category in the rail to hide it.
+  (thanks @neutr0nslayer, #15)
+- **Organise categories, My Views, more control over films.** Hide and reorder Live TV, Movies and
+  Shows categories (Settings → Categories); Movies and Shows get a category rail; My Views keeps
+  continue-watching and watched titles per profile; films and episodes take external SRT, VTT,
+  SSA/ASS and TTML subtitles and offer the next episode; colour themes, interface size and an
+  in-app language choice. (thanks @mithunskumar, #42)
+- **Catch-up for M3U playlists.** Playlists that describe their archive (catchup, catchup-source,
+  Flussonic, Xtream-style) now offer "Watch from start" on finished programmes, timed on the
+  provider's own clock. Also: a playback buffer size, a software-decoder option for boxes whose
+  hardware decoder misbehaves, a TV / phone interface mode, how many days of guide to keep, and a
+  Turn off button in the film player. (thanks @T3lo5, #20, #21)
+- **Load an M3U playlist from a file** on the device, for playlists you build yourself or a
+  tablet too old to fetch one over HTTPS. (thanks @Keldarne, #18, #28)
+- **Provider passwords stay on the device.** Android cloud backup no longer copies the app's
+  data, which held provider and NAS logins. (thanks @Amaru221, #39)
+- **Focused buttons are easy to see** on every settings screen, even on a projector.
+  (thanks @sekmo, #24, #38)
+- **A cancelled recording no longer stays stuck as "recording".** (thanks @Datacus1, #7)
+- **Live HLS keeps a safer distance from the live edge** and learns, per channel, to sit further
+  back after a stall. (thanks @Datacus1, #5)
+- **Newer video player (Media3 1.11).** (thanks @Datacus1, #4)
 
 ## 0.13.0
 
