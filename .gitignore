@@ -1,5 +1,9 @@
 # Gradle / Kotlin
 .gradle/
+gradle/gradle-daemon-jvm.properties
+local.properties
+.idea/
+.DS_Store
 build/
 .kotlin/
 local.properties

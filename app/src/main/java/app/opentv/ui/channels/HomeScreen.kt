@@ -262,6 +262,13 @@ fun HomeScreen(
         }
     }
 
+    // If the currently selected category gets hidden in settings, return to All Channels.
+    LaunchedEffect(categories, selectedCategory) {
+        if (selectedCategory != null && categories.isNotEmpty() && categories.none { it.key == selectedCategory }) {
+            viewModel.selectCategory(null)
+        }
+    }
+
     // Returning from full-screen playback selects and focuses the row that contains the channel
     // just watched. If a category/provider filter hides it, return once to All channels so the
     // promised target is actually available. Later EPG refreshes preserve normal browsing focus.
