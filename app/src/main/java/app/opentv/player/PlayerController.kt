@@ -44,9 +44,9 @@ import okhttp3.OkHttpClient
  * nothing plays until the app is killed. That is the "changing channels too quickly causes
  * streams to fail" class of bug, and it is entirely self-inflicted.
  *
- * OpenTV keeps exactly one player for the lifetime of the screen and only ever swaps its
- * media item. Requests are debounced, and an in-flight switch is cancelled the moment a newer
- * one arrives, so holding channel-up costs one actual tune — the one the user stopped on.
+ * OpenTV keeps exactly one player for the lifetime of its owning playback session and only ever
+ * swaps its media item. Requests are debounced, and an in-flight switch is cancelled the moment a
+ * newer one arrives, so holding channel-up costs one actual tune — the one the user stopped on.
  */
 @OptIn(UnstableApi::class)
 class PlayerController(
@@ -309,10 +309,14 @@ class PlayerController(
      * @param debounce when true (the default for channel surfing) the switch waits briefly so
      * that rapid presses collapse into a single tune. Pass false for a deliberate selection.
      */
-    fun play(request: Request, debounce: Boolean = true) = play(request, debounce, restart = false)
+    fun play(
+        request: Request,
+        debounce: Boolean = true,
+        debounceMillis: Long? = null,
+    ) = play(request, debounce, debounceMillis, restart = false)
 
     /** @param restart true only for the silent recovery after an error: same viewing, new connection. */
-    private fun play(request: Request, debounce: Boolean, restart: Boolean) {
+    private fun play(request: Request, debounce: Boolean, debounceMillis: Long?, restart: Boolean) {
         // Cancelling here is what makes fast channel-changing safe: the previous switch never
         // reaches the player, so we never stack prepares.
         switchJob?.cancel()
@@ -323,7 +327,7 @@ class PlayerController(
         app.opentv.diagnostics.PlaybackBusy.set(this, true)
 
         switchJob = scope.launch {
-            if (debounce) delay(switchDebounceMillis)
+            if (debounce) delay(debounceMillis ?: switchDebounceMillis)
             consecutiveFailures = 0
             diagnostics?.onPlayRequested(request, restart)
             currentReachedReady = false
@@ -366,6 +370,14 @@ class PlayerController(
 
     fun retry() {
         current?.let { play(it, debounce = false) }
+    }
+
+    /** Whether [request] is already the media item prepared by this player. */
+    fun canReuse(request: Request): Boolean {
+        val preparedUri = player.currentMediaItem?.localConfiguration?.uri?.toString()
+        return current?.url == request.url &&
+            preparedUri == request.url &&
+            (_state.value is State.Buffering || _state.value is State.Playing)
     }
 
     /**
