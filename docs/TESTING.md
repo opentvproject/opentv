@@ -41,6 +41,17 @@ Run the automated unit tests before device checks:
 | Display | Change language, size and color palette; test both Light and Dark | Language reloads correctly; size applies across screens; each palette remains readable in both modes and preferences survive restart |
 | Memory | Toggle live preview off, visit Movies/Shows, then navigate away and back | No preview stream runs while disabled; category grids remain responsive; feeds repopulate when returning |
 
+## The automated suite
+
+```bash
+./gradlew test          # unit tests: parsers, matching, repositories, the Room migrations
+```
+
+Everything runs on the JVM — no device, no emulator. The Room migrations are tested against
+the exported schemas, so a migration that does not produce exactly what Room expects fails
+here rather than on a user's phone. **If you add a migration:** bump the version, add it to
+the chain in `DatabaseMigrationTest`, and re-export the schema (the build does it).
+
 ## Reading the log
 
 Interesting lines and what they mean:

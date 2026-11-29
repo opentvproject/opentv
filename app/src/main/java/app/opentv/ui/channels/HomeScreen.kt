@@ -859,11 +859,14 @@ fun HomeScreen(
                     isPast && channel.tvArchive -> RecordActionRow(stringResource(R.string.guide_watch_from_start), primary = true) {
                         recordScope.launch {
                             val source = graph.sourceRepository.byId(channel.sourceId)
-                            if (source == null) {
+                            // Xtream builds the timeshift path from the login; an M3U playlist that
+                            // describes its own catch-up supplies a template (see M3uCatchup).
+                            val url = source?.let {
+                                app.opentv.ui.catchupUrl(it, channel, programme, System.currentTimeMillis(), graph.xtreamApi)
+                            }
+                            if (source == null || url == null) {
                                 Toast.makeText(context, context.getString(R.string.guide_catchup_link_failed), Toast.LENGTH_SHORT).show()
                             } else {
-                                val mins = (programme.durationMillis / 60000).toInt().coerceAtLeast(1)
-                                val url = graph.xtreamApi.catchupUrl(source, channel.streamId, programme.startUtcMillis, mins)
                                 onPlayCatchup(
                                     "catchup:${channel.id}:${programme.startUtcMillis}",
                                     url,
