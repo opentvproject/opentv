@@ -671,6 +671,8 @@ fun HomeScreen(
                         selectedKey = null,
                         onSelectRow = { row -> goFullscreen(row.primary) },
                         onLongPressRow = { row -> channelMenu = row },
+                        onOpenRowOptions = { row -> channelMenu = row },
+                        onRowOptionsRelease = {},
                         onFocusRow = { highlightedRow = it },
                         onToggleFavourite = { viewModel.toggleFavourite(it) },
                         modifier = Modifier.weight(1f).padding(horizontal = 8.dp),

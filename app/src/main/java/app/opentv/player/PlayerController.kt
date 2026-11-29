@@ -292,7 +292,7 @@ class PlayerController(
                     if (consecutiveFailures < MAX_AUTO_RESTARTS && request != null) {
                         scope.launch {
                             delay(AUTO_RESTART_DELAY_MILLIS)
-                            if (current == request) play(request, debounce = false, restart = true)
+                            if (current == request) this@PlayerController.play(request, false, null, true)
                         }
                     }
                 }
