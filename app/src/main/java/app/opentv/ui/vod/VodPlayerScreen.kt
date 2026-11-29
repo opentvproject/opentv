@@ -646,6 +646,7 @@ fun VodPlayerScreen(
                     VodChip(
                         icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
                         label = if (paused) stringResource(R.string.common_play) else stringResource(R.string.player_pause),
+                        focusRequester = barFocus,
                     ) {
                         paused = !paused
                         controller.player.playWhenReady = !paused
