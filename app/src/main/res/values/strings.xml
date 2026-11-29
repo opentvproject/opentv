@@ -84,6 +84,7 @@
     <string name="common_try_again">Try again</string>
 
     <!-- ============================ Navigation rail ============================ -->
+    <string name="nav_my_view">My Views</string>
     <string name="nav_live_tv">Live TV</string>
     <string name="nav_movies">Movies</string>
     <string name="nav_shows">Shows</string>
@@ -91,12 +92,25 @@
     <string name="nav_search">Search</string>
     <string name="nav_settings">Settings</string>
 
+    <!-- ============================ My View / playback history ============================ -->
+    <string name="my_view_continue_watching">Continue Watching</string>
+    <string name="my_view_favourites">Favourites</string>
+    <string name="my_view_watched">Watched</string>
+    <string name="my_view_movies">Movies</string>
+    <string name="my_view_shows">Shows</string>
+    <string name="my_view_empty">Your playback history will appear here.</string>
+    <string name="my_view_clear_item">Remove %1$s from My Views</string>
+    <string name="my_view_clear_all_title">Clear My Views?</string>
+    <string name="my_view_clear_all_message">This removes all Movies and Shows from your playback history for this profile.</string>
+    <string name="my_view_clear_all_confirm">Clear all</string>
+
     <!-- ============================ Live TV guide / home ============================ -->
     <string name="guide_search_channels">🔍  Search channels</string>
     <string name="guide_favourites">★ Favourites</string>
     <string name="guide_all_channels">All channels</string>
     <string name="guide_watch_from_start">▶  Watch from start (catch-up)</string>
     <string name="guide_catchup_link_failed">Couldn\'t build the catch-up link</string>
+    <string name="guide_catchup_outside_window">The provider\'s archive only goes back %1$d days</string>
     <string name="guide_cancel_reminder">🔔  Cancel reminder</string>
     <string name="guide_reminder_removed">Reminder removed</string>
     <string name="guide_remind_me">🔔  Remind me</string>
@@ -109,8 +123,15 @@
     <string name="guide_open_external">Open in external player</string>
     <string name="guide_play_channel_with">Play channel with</string>
     <string name="guide_no_external_player">No external player installed</string>
+    <string name="guide_watch_in_app">Watch in OpenTV</string>
+    <string name="guide_add_favourite">Add to favourites</string>
+    <string name="guide_remove_favourite">Remove from favourites</string>
+    <string name="guide_favourite_added">Added “%1$s” to favourites</string>
+    <string name="guide_favourite_removed">Removed “%1$s” from favourites</string>
     <string name="guide_record_now_playing">●  Record what\'s on now</string>
     <string name="guide_later_header">Later — record or remind</string>
+    <string name="guide_catchup_earlier">Earlier — watch from start</string>
+    <string name="catchup_yesterday">Yesterday %1$s</string>
     <string name="guide_no_info">No guide information</string>
     <string name="guide_next_prefix">Next  %1$s  %2$s</string>
     <string name="guide_loading_channels">Loading your channels</string>
@@ -121,6 +142,8 @@
     <string name="guide_no_channels_title">No channels yet</string>
     <string name="guide_add_provider_desc">Add a provider to get started.</string>
     <string name="guide_add_provider_button">Add a provider</string>
+    <string name="guide_providers_off_title">Your providers are switched off</string>
+    <string name="guide_providers_off_desc">Turn one back on in Settings → Providers to see its channels again.</string>
     <string name="guide_load_failed_title">Couldn\'t load your channels</string>
     <string name="guide_load_failed_desc">Check your provider details and your connection, then try again.</string>
     <string name="guide_edit_provider">Provider setup</string>
@@ -131,6 +154,7 @@
     <string name="guide_cd_add_source">Add source</string>
     <string name="guide_prev_day">Previous day</string>
     <string name="guide_next_day">Next day</string>
+    <string name="guide_yesterday">Yesterday</string>
     <string name="guide_today">Today</string>
     <string name="guide_tomorrow">Tomorrow</string>
     <string name="guide_highlight_hint">Highlight a channel to see what\'s on</string>
@@ -178,12 +202,18 @@
     <string name="player_rewind">Rewind</string>
     <string name="player_pause">Pause</string>
     <string name="player_forward">Forward</string>
+    <string name="player_live">LIVE</string>
+    <string name="player_guide">Guide</string>
+    <string name="player_catchup_title">Earlier</string>
+    <string name="player_catchup_empty">Nothing from the archive for this channel — the provider may not keep one, or the guide may not go back that far.</string>
+    <string name="player_no_rewind">This stream can\'t be rewound — the archive may be in the channel menu</string>
     <string name="player_subtitles">Subtitles</string>
     <string name="player_audio">Audio</string>
     <string name="player_quality">Quality</string>
     <string name="player_aspect">Aspect</string>
     <string name="player_record">Record</string>
     <string name="player_pop_out">Pop out</string>
+    <string name="player_turn_off">Turn off</string>
     <string name="player_last">Last</string>
     <string name="player_info">Info</string>
     <string name="player_info_hint">Press Info for full programme details</string>
@@ -194,6 +224,18 @@
     <string name="player_aspect_ratio_title">Aspect ratio</string>
     <string name="player_none_available">None available</string>
     <string name="player_subtitles_off">Off</string>
+    <string name="player_audio_off">Off</string>
+    <string name="player_add_external_subtitle">Load external subtitle</string>
+    <string name="player_subtitle_browse_file">Choose subtitle file</string>
+    <string name="player_external_subtitle_unsupported">Choose an SRT, VTT, SSA, ASS, or TTML subtitle file.</string>
+    <string name="player_subtitle_file_picker_unavailable">No file manager is available. Paste a subtitle URL instead.</string>
+    <string name="player_external_subtitle_formats">Supported formats: SRT, VTT, SSA, ASS, TTML</string>
+    <string name="player_external_subtitle_url_label">Subtitle URL (http:// or https://)</string>
+    <string name="player_external_subtitle_url_invalid">Enter a valid http:// or https:// URL.</string>
+    <string name="player_external_subtitle_load_url">Load URL</string>
+    <string name="player_next_episode_in">Playing automatically in %1$s</string>
+    <string name="player_play_next">Play next</string>
+    <string name="player_dismiss_next">Dismiss</string>
 
     <!-- ============================ Settings hub ============================ -->
     <string name="settings_providers_title">Providers</string>
@@ -211,6 +253,17 @@
     <string name="settings_guide_title">TV guide</string>
     <string name="settings_guide_subtitle">Guide sources and free XMLTV feeds</string>
     <string name="settings_channels_subtitle">Hide or favourite individual channels</string>
+    <string name="settings_categories_title">Categories</string>
+    <string name="settings_categories_subtitle">Hide or reorder TV channels, shows and VOD categories</string>
+    <string name="settings_manage_categories_button">Manage categories (reorder or hide)</string>
+    <string name="categories_count_summary">%1$d categories (%2$d hidden)</string>
+    <string name="categories_show_all">Show all</string>
+    <string name="categories_hide_all">Hide all</string>
+    <string name="categories_reset_order">Reset order</string>
+    <string name="categories_move_up">Move up</string>
+    <string name="categories_move_down">Move down</string>
+    <string name="categories_hidden_badge">Hidden</string>
+    <string name="categories_empty">No categories found for this section. Add or refresh a provider first.</string>
     <string name="settings_webmanager_title">Manage on phone or laptop</string>
     <string name="settings_webmanager_subtitle">Organise channels in a browser, with a keyboard and mouse</string>
     <string name="settings_display_title">Display &amp; playback</string>
@@ -225,11 +278,25 @@
     <string name="settings_about_subtitle">Version, updates, licence and links</string>
 
     <!-- ============================ Display & playback settings ============================ -->
+    <string name="settings_section_mode">Interface mode</string>
+    <string name="settings_mode_tv">TV — remote control</string>
+    <string name="settings_mode_phone">Phone / tablet — touch</string>
+    <string name="settings_mode_note">TV mode is built for a remote: categories open as a plain list, the player can blank the picture while the channel keeps playing, and everything is reachable with the arrow keys. You can change this at any time.</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme_system">Follow system</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_note">TV boxes stay dark on \"Follow system\". Pick Dark or Light to force it.</string>
+    <string name="settings_color_theme_title">Color theme</string>
+    <string name="settings_color_theme_blue">Classic blue</string>
+    <string name="settings_color_theme_forest">Forest green</string>
+    <string name="settings_color_theme_amber">Warm amber</string>
+    <string name="settings_color_theme_rose">Soft rose</string>
+    <string name="settings_ui_size_title">Interface size</string>
+    <string name="settings_ui_size_small">Small</string>
+    <string name="settings_ui_size_recommended">Recommended</string>
+    <string name="settings_ui_size_large">Large</string>
+    <string name="settings_ui_size_note">Scales text and interface elements throughout the app.</string>
     <string name="settings_section_content">Content</string>
     <string name="settings_content_note">Turn off what you don\'t use to sync faster. Turn back on anytime.</string>
     <string name="settings_content_live_subtitle">Channels and the TV guide.</string>
@@ -243,18 +310,44 @@
     <string name="settings_language_spanish">Español</string>
     <string name="settings_language_note">Sets the app\'s language. The screen reloads when you change it.</string>
     <string name="settings_section_guide">Guide</string>
+    <string name="settings_playlist_mode_title">Channel display mode</string>
+    <string name="settings_playlist_mode_original">Original playlist (keep channels, names &amp; categories as is)</string>
+    <string name="settings_playlist_mode_merged">Merged &amp; cleaned (merge quality variants, clean names)</string>
+    <string name="settings_playlist_mode_subtitle">Choose whether to keep all channels and categories exactly as ordered in your playlist, or merge quality variants (HD/SD/FHD) into single channels with cleaned names.</string>
     <string name="settings_channel_layout_title">Channel layout</string>
     <string name="settings_channel_layout_grid">Guide grid (with timeline)</string>
     <string name="settings_channel_layout_list">Simple list</string>
+    <string name="settings_preview_channel_title" translatable="false">Guide preview channel</string>
+    <string name="settings_preview_channel_current" translatable="false">Keep playing the current channel</string>
+    <string name="settings_preview_channel_highlighted" translatable="false">Follow the highlighted channel</string>
+    <string name="settings_preview_channel_note" translatable="false">Choose whether browsing leaves the channel you were watching in the preview pane or retunes the preview as you move through the guide.</string>
     <string name="settings_live_preview_title">Live preview in the guide</string>
-    <string name="settings_live_preview_subtitle">Play the selected channel in the preview pane. Turn this off if the guide stutters on an older box.</string>
+    <string name="settings_live_preview_subtitle">Play live TV in the preview pane. Turn this off if the guide stutters on an older box.</string>
     <string name="settings_preview_sound_title">Preview sound</string>
     <string name="settings_preview_sound_subtitle">Play the preview channel\'s audio too, not just the picture.</string>
+    <string name="settings_guide_history_title">Guide history</string>
+    <string name="settings_guide_history_one">One day</string>
+    <string name="settings_guide_history_three">Three days</string>
+    <string name="settings_guide_history_seven">Seven days</string>
+    <string name="settings_guide_history_note">How much guide to keep, so the programmes that already aired are still there to watch from the archive. A provider only serves what its own archive holds, and more history means a bigger database and a longer download.</string>
     <string name="settings_section_playback">Playback</string>
     <string name="settings_subtitles_title">Show subtitles when available</string>
     <string name="settings_subtitles_subtitle">The default for new channels. While watching, the Subtitles button on the player lets you pick a specific track or turn them off.</string>
     <string name="settings_resume_title">Resume last channel on startup</string>
+    <string name="settings_external_player_title">Play channels in an external player</string>
+    <string name="settings_external_player_subtitle">Selecting a live channel opens it in your default video app (VLC, MX Player…) instead of the built-in player. Long-press a channel for “Watch in OpenTV”.</string>
     <string name="settings_resume_subtitle">Open the app straight into the channel you were last watching, instead of the guide. Press Back to reach the guide.</string>
+    <string name="settings_invert_channel_keys_title">Invert channel change buttons</string>
+    <string name="settings_invert_channel_keys_subtitle">Swap CH+ and CH- button directions on the TV remote.</string>
+    <string name="settings_buffer_title">Playback buffer</string>
+    <string name="settings_buffer_default">Default — balanced</string>
+    <string name="settings_buffer_small">Small — starts fast, uses less memory</string>
+    <string name="settings_buffer_medium">Medium</string>
+    <string name="settings_buffer_large">Large — steadier on a bad line</string>
+    <string name="settings_buffer_extra_large">Extra large — the steadiest, the most memory</string>
+    <string name="settings_buffer_note">How much video the player keeps in memory. A bigger buffer rides out a bad connection; a smaller one starts sooner. It applies the next time you open a channel.</string>
+    <string name="settings_decoder_title">Prefer the software decoder</string>
+    <string name="settings_decoder_subtitle">For boxes whose hardware decoder stutters or shows green picture. Slower, but correct where the hardware one is not. It applies the next time you open a channel.</string>
     <string name="settings_sleep_timer">Sleep timer</string>
     <string name="settings_sleep_off_desc">Off — playback keeps going until you stop it.</string>
     <string name="settings_sleep_on_desc">On — playback will stop in about %1$d min.</string>
@@ -296,6 +389,13 @@
     <string name="providers_empty">No providers yet. Add the IPTV service you already pay for to get started.</string>
     <string name="providers_remove_confirm">Remove?</string>
     <string name="providers_yes_remove">Yes, remove</string>
+    <string name="provider_show">Show from this provider</string>
+    <string name="provider_on">Provider on</string>
+    <string name="provider_off">Provider off</string>
+    <string name="provider_off_line">%1$s · %2$s · switched off, hidden everywhere</string>
+    <string name="provider_show_channels">Channels</string>
+    <string name="provider_show_movies">Movies</string>
+    <string name="provider_show_series">Series</string>
     <string name="provider_stream_format">Stream format</string>
     <string name="provider_stream_format_hls">HLS (.m3u8)</string>
     <string name="provider_stream_format_ts">MPEG-TS (.ts)</string>
@@ -339,7 +439,7 @@
     <string name="recset_autoswitch">Auto-switch when recording starts</string>
     <string name="recset_autoswitch_desc">On a single-connection provider, move the screen onto a recording as it starts (with a 30-second warning) so your live stream isn\'t cut off</string>
     <string name="recset_livepause">Pause &amp; rewind live TV</string>
-    <string name="recset_livepause_desc">Hold a couple of minutes of live TV in memory so you can pause and rewind it (experimental — uses more memory)</string>
+    <string name="recset_livepause_desc">Hold a couple of minutes of live TV in memory so the transport bar can rewind it. Only works on streams the player can seek in (experimental — uses more memory)</string>
     <string name="recset_pw_show">Show password</string>
     <string name="recset_pw_hide">Hide password</string>
     <string name="recset_storage_title">Storage</string>
@@ -351,6 +451,8 @@
     <string name="recset_background_not_allowed">Not allowed</string>
     <string name="recset_background_fix">Fix</string>
     <string name="recset_background_desc">Android may stop recordings when the device sleeps or you leave OpenTV, unless OpenTV is allowed to ignore battery optimisation. Allowing it keeps recordings running even in standby, like a set-top box.</string>
+    <string name="recset_background_no_switch">Nothing to set on this device</string>
+    <string name="recset_background_no_switch_desc">This device has no battery optimisation switch for apps. OpenTV keeps a recording going on its own when you leave the app; if the device fully powers down in standby, recordings stop until it wakes.</string>
     <string name="recset_background_on_title">Background recording is on</string>
     <string name="recset_background_on_desc">Recordings will keep running when you leave OpenTV or the TV goes to sleep.</string>
     <string name="recset_background_toast">Background recording enabled — recordings will keep going in the background.</string>
@@ -363,7 +465,10 @@
     <string name="epg_name_optional">Name (optional)</string>
     <string name="epg_xmltv_url">XMLTV URL (.xml or .xml.gz)</string>
     <string name="epg_add_guide">Add guide</string>
-
+    <string name="epg_suggestion_title">A free guide is available for your region</string>
+    <string name="epg_suggestion_body">Your channels look like they are from one region, and a free guide covers it: %1$s. Turning it on downloads it from a third-party server, so it only happens if you say so.</string>
+    <string name="epg_suggestion_accept">Turn it on</string>
+    <string name="epg_suggestion_dismiss">Not now</string>
     <!-- ============================ Sync watch history ============================ -->
     <string name="sync_desc">Copy your continue-watching between two OpenTV devices over your own wifi — nothing leaves the house, and no account is involved.</string>
     <string name="sync_share_from_here">Share from here</string>
@@ -407,17 +512,22 @@
     <string name="about_sponsor_github">GitHub Sponsors</string>
     <string name="about_donate_paypal">Donate via PayPal</string>
     <string name="about_scan_to_donate">Scan to donate</string>
+    <string name="about_donation_goes_to_upstream">These donations go to the upstream maintainer of OpenTV, who wrote the original — this fork keeps the credit where it is due.</string>
     <string name="about_licence_links_title">Licence &amp; links</string>
     <string name="about_licence_label">Licence</string>
     <string name="about_source_code">Source code</string>
     <string name="about_report_bug">Report a bug / request a feature</string>
     <string name="about_install_page">Install page</string>
+    <string name="about_upstream_project">Upstream project</string>
+    <string name="about_free_software_notice">This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n\nYou should have received a copy of the GNU General Public License along with this program. If not, see https://www.gnu.org/licenses/.</string>
 
     <!-- ============================ Onboarding / add source ============================ -->
     <string name="onboarding_default_provider_name">My provider</string>
     <string name="onboarding_default_playlist_name">My playlist</string>
     <string name="onboarding_add_provider_title">Add your provider</string>
     <string name="onboarding_add_provider_desc">OpenTV is a player. It doesn\'t supply channels — you connect the service you already pay for.</string>
+    <string name="onboarding_mode_title">How will you use OpenTV?</string>
+    <string name="onboarding_mode_note">A television is driven by a remote, a phone by a finger. Pick the one that fits, and you can change it later in Settings.</string>
     <string name="onboarding_xtream_login">Xtream Codes login</string>
     <string name="onboarding_m3u_url">M3U playlist URL</string>
     <string name="onboarding_stalker_portal">Stalker portal</string>
@@ -425,7 +535,7 @@
     <string name="onboarding_playlist_url">Playlist URL</string>
     <string name="onboarding_portal_url">Portal URL</string>
     <string name="onboarding_server_help">For example http://example.com:8080 — paste the whole line from your provider if it\'s easier, extra bits get trimmed.</string>
-    <string name="onboarding_playlist_help">The full http link to your .m3u or .m3u8 file.</string>
+    <string name="onboarding_playlist_help">The http link to your .m3u or .m3u8 file, or a file:// path to one stored on this device.</string>
     <string name="onboarding_portal_help">The portal address from your provider, e.g. http://host:port/c/ — extra bits get trimmed.</string>
     <string name="onboarding_mac_address">MAC address</string>
     <string name="onboarding_mac_help">The MAC your provider tied to your line, e.g. 00:1A:79:xx:xx:xx.</string>
@@ -434,6 +544,8 @@
     <string name="onboarding_guide_url_optional">Guide (XMLTV) URL — optional</string>
     <string name="onboarding_guide_blank_help">Leave blank to use your provider\'s guide automatically.</string>
     <string name="onboarding_user_agent_help">Some providers block unfamiliar apps with a 403. If every channel fails, try a common player\'s User-Agent here.</string>
+    <string name="onboarding_timezone_optional">Timezone — optional</string>
+    <string name="onboarding_timezone_help">The provider\'s own timezone, e.g. Europe/Paris. Catch-up links ask for the recording on that clock, not on this device\'s. Leave blank to use your device\'s time.</string>
     <string name="onboarding_working">Working…</string>
     <string name="onboarding_save_load">Save and load</string>
     <string name="onboarding_use_phone">Use my phone instead</string>
@@ -472,6 +584,10 @@
     <string name="channels_hidden">Hidden</string>
     <string name="channels_showing">Showing</string>
     <string name="channels_show">Show</string>
+    <string name="channels_category_in_guide">Show this category in Live TV</string>
+    <string name="channels_category_off_hint">Switched off — this category and its channels aren\'t loaded in Live TV, search or favourites.</string>
+    <string name="channels_category_off_suffix">%1$s (off)</string>
+    <string name="guide_category_hidden_toast">“%1$s” hidden. Turn it back on in Channel manager.</string>
 
     <!-- ============================ Search ============================ -->
     <string name="search_type_name">Type a name</string>
@@ -484,6 +600,10 @@
     <string name="kbd_clear">Clear</string>
     <string name="kbd_paste">Paste</string>
     <string name="kbd_clipboard_empty">Nothing to paste</string>
+    <string name="kbd_system_hint">Press OK to type</string>
+    <string name="settings_section_typing">Typing</string>
+    <string name="settings_system_keyboard">Use the TV\'s own keyboard</string>
+    <string name="settings_system_keyboard_desc">Search and name boxes open your device\'s keyboard instead of OpenTV\'s. Pick this for other alphabets, lower case or voice typing.</string>
 
     <!-- ============================ Movies & shows (VOD) ============================ -->
     <string name="vod_loading_movies">Loading movies</string>

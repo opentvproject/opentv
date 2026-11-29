@@ -17,6 +17,7 @@ import app.opentv.data.repo.RecordingRepository
 import app.opentv.data.repo.ReminderRepository
 import app.opentv.data.repo.SourceRepository
 import app.opentv.recording.RecordingEngine
+import app.opentv.player.LivePlaybackSession
 import java.util.concurrent.TimeUnit
 import okhttp3.OkHttpClient
 
@@ -75,6 +76,11 @@ object ServiceLocator {
                 .build()
         }
 
+        /** One live player shared by the guide preview and the full-screen live destination. */
+        val livePlaybackSession: LivePlaybackSession by lazy {
+            LivePlaybackSession(appContext, streamingHttpClient, settings, onSessionFinished = { diagnostics.record(it) })
+        }
+
         val xtreamApi: XtreamApi by lazy { XtreamApi(httpClient) }
 
         /** Stalker / Ministra portal client (MAC handshake + create_link). */
@@ -112,6 +118,7 @@ object ServiceLocator {
                 sourceDao = database.sources(),
                 api = xtreamApi,
                 http = httpClient,
+                settings = settings,
             )
         }
 

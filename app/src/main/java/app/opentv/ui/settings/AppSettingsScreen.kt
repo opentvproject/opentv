@@ -6,6 +6,8 @@
 package app.opentv.ui.settings
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,19 +16,25 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Card
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -37,14 +45,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import android.content.Context
 import android.widget.Toast
 import app.opentv.R
 import app.opentv.core.AppSettings
+import app.opentv.core.BufferPreset
+import app.opentv.core.DecoderPreference
 import app.opentv.core.SleepTimer
 import app.opentv.core.findActivity
 import app.opentv.data.work.SyncWorker
@@ -55,19 +68,38 @@ import app.opentv.data.work.SyncWorker
  * [AppSettings] and takes effect immediately.
  */
 @Composable
-fun AppSettingsScreen(onBack: () -> Unit) {
+fun AppSettingsScreen(
+    onBack: () -> Unit,
+    onOpenCategories: () -> Unit = {},
+) {
     val context = LocalContext.current
     val settings = remember { AppSettings.get(context) }
     val themeMode by settings.themeMode.collectAsState()
+    val playlistMode by settings.playlistMode.collectAsState()
+    val colorTheme by settings.colorTheme.collectAsState()
+    val appMode by settings.appMode.collectAsState()
     val channelLayout by settings.channelLayout.collectAsState()
+    val previewMode by settings.guidePreviewMode.collectAsState()
     val previewVideo by settings.guidePreviewVideo.collectAsState()
     val previewSound by settings.guidePreviewSound.collectAsState()
     val captions by settings.subtitlesEnabled.collectAsState()
+    val systemKeyboard by settings.systemKeyboard.collectAsState()
+    val decoder by settings.decoderPreference.collectAsState()
+    val guideHistory by settings.guideHistory.collectAsState()
     val resumeLast by settings.resumeLastChannel.collectAsState()
+    val externalDefault by settings.externalPlayerDefault.collectAsState()
+    val invertChannelKeys by settings.invertChannelKeys.collectAsState()
     val language by settings.languageTag.collectAsState()
+    val uiScale by settings.uiScale.collectAsState()
     val liveEnabled by settings.liveEnabled.collectAsState()
     val moviesEnabled by settings.moviesEnabled.collectAsState()
     val seriesEnabled by settings.seriesEnabled.collectAsState()
+    var languageExpanded by remember { mutableStateOf(false) }
+    val languageLabel = if (language.isBlank()) {
+        stringResource(R.string.settings_language_system)
+    } else {
+        OpenTvLanguages.firstOrNull { it.first == language }?.second ?: language
+    }
 
     // A refresh next to each content toggle kicks a full catalogue re-sync (which now honours the
     // toggles, so a type just switched on is fetched). Runs as background work so it isn't cut short
@@ -92,6 +124,27 @@ fun AppSettingsScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(20.dp))
 
+        // The mode comes first: it decides how everything else is drawn, so it is the one
+        // setting worth finding before the rest.
+        SettingsSection(stringResource(R.string.settings_section_mode)) {
+            ThemeOption(
+                stringResource(R.string.settings_mode_tv),
+                appMode == AppSettings.AppMode.TV,
+            ) { settings.setAppMode(AppSettings.AppMode.TV) }
+            ThemeOption(
+                stringResource(R.string.settings_mode_phone),
+                appMode == AppSettings.AppMode.PHONE,
+            ) { settings.setAppMode(AppSettings.AppMode.PHONE) }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.settings_mode_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        Spacer(Modifier.height(16.dp))
+
         SettingsSection(stringResource(R.string.settings_appearance)) {
             ThemeOption(stringResource(R.string.settings_theme_system), themeMode == AppSettings.ThemeMode.SYSTEM) {
                 settings.setThemeMode(AppSettings.ThemeMode.SYSTEM)
@@ -107,6 +160,51 @@ fun AppSettingsScreen(onBack: () -> Unit) {
                 stringResource(R.string.settings_theme_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(stringResource(R.string.settings_color_theme_title), style = MaterialTheme.typography.titleMedium)
+            ColorThemeOption(
+                stringResource(R.string.settings_color_theme_blue), Color(0xFF7C93FF),
+                colorTheme == AppSettings.ColorTheme.BLUE,
+            ) { settings.setColorTheme(AppSettings.ColorTheme.BLUE) }
+            ColorThemeOption(
+                stringResource(R.string.settings_color_theme_forest), Color(0xFF5F9870),
+                colorTheme == AppSettings.ColorTheme.FOREST,
+            ) { settings.setColorTheme(AppSettings.ColorTheme.FOREST) }
+            ColorThemeOption(
+                stringResource(R.string.settings_color_theme_amber), Color(0xFFC39134),
+                colorTheme == AppSettings.ColorTheme.AMBER,
+            ) { settings.setColorTheme(AppSettings.ColorTheme.AMBER) }
+            ColorThemeOption(
+                stringResource(R.string.settings_color_theme_rose), Color(0xFFB96873),
+                colorTheme == AppSettings.ColorTheme.ROSE,
+            ) { settings.setColorTheme(AppSettings.ColorTheme.ROSE) }
+            Spacer(Modifier.height(12.dp))
+            Text(stringResource(R.string.settings_ui_size_title), style = MaterialTheme.typography.titleMedium)
+            ThemeOption(stringResource(R.string.settings_ui_size_small), uiScale == AppSettings.UiScale.SMALL) {
+                settings.setUiScale(AppSettings.UiScale.SMALL)
+            }
+            ThemeOption(stringResource(R.string.settings_ui_size_recommended), uiScale == AppSettings.UiScale.RECOMMENDED) {
+                settings.setUiScale(AppSettings.UiScale.RECOMMENDED)
+            }
+            ThemeOption(stringResource(R.string.settings_ui_size_large), uiScale == AppSettings.UiScale.LARGE) {
+                settings.setUiScale(AppSettings.UiScale.LARGE)
+            }
+            Text(
+                stringResource(R.string.settings_ui_size_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        SettingsSection(stringResource(R.string.settings_section_typing)) {
+            ToggleRow(
+                title = stringResource(R.string.settings_system_keyboard),
+                subtitle = stringResource(R.string.settings_system_keyboard_desc),
+                checked = systemKeyboard,
+                onToggle = settings::setSystemKeyboard,
             )
         }
 
@@ -140,17 +238,51 @@ fun AppSettingsScreen(onBack: () -> Unit) {
                 onToggle = settings::setSeriesEnabled,
                 onRefresh = onRefreshContent,
             )
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(
+                onClick = onOpenCategories,
+                modifier = Modifier.fillMaxWidth().widthIn(max = 720.dp),
+            ) {
+                Icon(Icons.Filled.Folder, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.settings_manage_categories_button))
+            }
         }
 
         Spacer(Modifier.height(16.dp))
 
         SettingsSection(stringResource(R.string.settings_section_language)) {
-            ThemeOption(stringResource(R.string.settings_language_system), language.isBlank()) {
-                changeLanguage(context, settings, "")
-            }
-            // Each language is listed in its own name (endonym), the convention users expect.
-            OpenTvLanguages.forEach { (tag, name) ->
-                ThemeOption(name, language == tag) { changeLanguage(context, settings, tag) }
+            Box(Modifier.fillMaxWidth().widthIn(max = 720.dp)) {
+                OutlinedButton(
+                    onClick = { languageExpanded = true },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(languageLabel, Modifier.weight(1f))
+                    Icon(Icons.Filled.ArrowDropDown, contentDescription = null)
+                }
+                DropdownMenu(
+                    expanded = languageExpanded,
+                    onDismissRequest = { languageExpanded = false },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.settings_language_system)) },
+                        onClick = {
+                            languageExpanded = false
+                            changeLanguage(context, settings, "")
+                        },
+                    )
+                    // Keep each language in its own endonym, as users expect.
+                    OpenTvLanguages.forEach { (tag, name) ->
+                        DropdownMenuItem(
+                            text = { Text(name) },
+                            onClick = {
+                                languageExpanded = false
+                                changeLanguage(context, settings, tag)
+                            },
+                        )
+                    }
+                }
             }
             Spacer(Modifier.height(4.dp))
             Text(
@@ -164,6 +296,25 @@ fun AppSettingsScreen(onBack: () -> Unit) {
 
         SettingsSection(stringResource(R.string.settings_section_guide)) {
             Text(
+                stringResource(R.string.settings_playlist_mode_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            ThemeOption(
+                stringResource(R.string.settings_playlist_mode_original),
+                playlistMode == AppSettings.PlaylistMode.ORIGINAL,
+            ) { settings.setPlaylistMode(AppSettings.PlaylistMode.ORIGINAL) }
+            ThemeOption(
+                stringResource(R.string.settings_playlist_mode_merged),
+                playlistMode == AppSettings.PlaylistMode.MERGED,
+            ) { settings.setPlaylistMode(AppSettings.PlaylistMode.MERGED) }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.settings_playlist_mode_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(
                 stringResource(R.string.settings_channel_layout_title),
                 style = MaterialTheme.typography.titleMedium,
             )
@@ -176,6 +327,24 @@ fun AppSettingsScreen(onBack: () -> Unit) {
                 channelLayout == AppSettings.ChannelLayout.LIST,
             ) { settings.setChannelLayout(AppSettings.ChannelLayout.LIST) }
             Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.settings_preview_channel_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            ThemeOption(
+                stringResource(R.string.settings_preview_channel_current),
+                previewMode == AppSettings.GuidePreviewMode.CURRENT_CHANNEL,
+            ) { settings.setGuidePreviewMode(AppSettings.GuidePreviewMode.CURRENT_CHANNEL) }
+            ThemeOption(
+                stringResource(R.string.settings_preview_channel_highlighted),
+                previewMode == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL,
+            ) { settings.setGuidePreviewMode(AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL) }
+            Text(
+                stringResource(R.string.settings_preview_channel_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(8.dp))
             ToggleRow(
                 title = stringResource(R.string.settings_live_preview_title),
                 subtitle = stringResource(R.string.settings_live_preview_subtitle),
@@ -187,6 +356,28 @@ fun AppSettingsScreen(onBack: () -> Unit) {
                 subtitle = stringResource(R.string.settings_preview_sound_subtitle),
                 checked = previewSound,
                 onToggle = settings::setGuidePreviewSound,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.settings_guide_history_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            AppSettings.GuideHistory.entries.forEach { option ->
+                ThemeOption(
+                    stringResource(
+                        when (option) {
+                            AppSettings.GuideHistory.ONE_DAY -> R.string.settings_guide_history_one
+                            AppSettings.GuideHistory.THREE_DAYS -> R.string.settings_guide_history_three
+                            AppSettings.GuideHistory.SEVEN_DAYS -> R.string.settings_guide_history_seven
+                        },
+                    ),
+                    guideHistory == option,
+                ) { settings.setGuideHistory(option) }
+            }
+            Text(
+                stringResource(R.string.settings_guide_history_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
 
@@ -205,6 +396,31 @@ fun AppSettingsScreen(onBack: () -> Unit) {
                 checked = resumeLast,
                 onToggle = settings::setResumeLastChannel,
             )
+            ToggleRow(
+                title = stringResource(R.string.settings_external_player_title),
+                subtitle = stringResource(R.string.settings_external_player_subtitle),
+                checked = externalDefault,
+                onToggle = settings::setExternalPlayerDefault,
+            )
+            ToggleRow(
+                title = stringResource(R.string.settings_invert_channel_keys_title),
+                subtitle = stringResource(R.string.settings_invert_channel_keys_subtitle),
+                checked = invertChannelKeys,
+                onToggle = settings::setInvertChannelKeys,
+            )
+            Spacer(Modifier.height(8.dp))
+            BufferPresetSection(settings)
+            Spacer(Modifier.height(8.dp))
+            ToggleRow(
+                title = stringResource(R.string.settings_decoder_title),
+                subtitle = stringResource(R.string.settings_decoder_subtitle),
+                checked = decoder == DecoderPreference.SOFTWARE_FIRST,
+                onToggle = { enabled ->
+                    settings.setDecoderPreference(
+                        if (enabled) DecoderPreference.SOFTWARE_FIRST else DecoderPreference.AUTO,
+                    )
+                },
+            )
         }
 
         Spacer(Modifier.height(16.dp))
@@ -215,6 +431,52 @@ fun AppSettingsScreen(onBack: () -> Unit) {
 
         SleepTimerSection()
     }
+}
+
+/**
+ * How much video the player keeps buffered.
+ *
+ * A radio list rather than a slider: the useful answers are a handful of shapes, not a
+ * number, and a number would invite a setting nobody can reason about ("47 seconds" is
+ * not a decision anybody makes).
+ */
+@Composable
+private fun BufferPresetSection(settings: AppSettings) {
+    val preset by settings.bufferPreset.collectAsState()
+
+    Text(
+        stringResource(R.string.settings_buffer_title),
+        style = MaterialTheme.typography.titleMedium,
+    )
+    BufferPreset.entries.forEach { option ->
+        val label = when (option) {
+            BufferPreset.DEFAULT -> R.string.settings_buffer_default
+            BufferPreset.SMALL -> R.string.settings_buffer_small
+            BufferPreset.MEDIUM -> R.string.settings_buffer_medium
+            BufferPreset.LARGE -> R.string.settings_buffer_large
+            BufferPreset.EXTRA_LARGE -> R.string.settings_buffer_extra_large
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .selectable(
+                    selected = preset == option,
+                    role = Role.RadioButton,
+                    onClick = { settings.setBufferPreset(option) },
+                )
+                .padding(vertical = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            RadioButton(selected = preset == option, onClick = null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+    Text(
+        stringResource(R.string.settings_buffer_note),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /**
@@ -236,7 +498,7 @@ private fun TmdbKeySection(settings: AppSettings) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
+        RemoteTextField(
             value = field,
             onValueChange = { field = it.trim() },
             singleLine = true,
@@ -387,6 +649,28 @@ private fun ThemeOption(label: String, selected: Boolean, onSelect: () -> Unit) 
     ) {
         RadioButton(selected = selected, onClick = onSelect)
         Spacer(Modifier.width(8.dp))
+        Text(label, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+@Composable
+private fun ColorThemeOption(label: String, swatch: Color, selected: Boolean, onSelect: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .selectable(selected = selected, onClick = onSelect)
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = onSelect)
+        Spacer(Modifier.width(8.dp))
+        Box(
+            Modifier
+                .size(20.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(swatch),
+        )
+        Spacer(Modifier.width(10.dp))
         Text(label, style = MaterialTheme.typography.titleMedium)
     }
 }

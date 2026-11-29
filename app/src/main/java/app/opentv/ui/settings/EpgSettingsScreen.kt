@@ -21,7 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -92,6 +92,33 @@ fun EpgSettingsScreen(
         )
         Spacer(Modifier.height(16.dp))
 
+        ui.suggestion?.let { feedName ->
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    Text(
+                        stringResource(R.string.epg_suggestion_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        stringResource(R.string.epg_suggestion_body, feedName),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { viewModel.acceptSuggestion() }) {
+                            Text(stringResource(R.string.epg_suggestion_accept))
+                        }
+                        TextButton(onClick = { viewModel.dismissSuggestion() }) {
+                            Text(stringResource(R.string.epg_suggestion_dismiss))
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(ui.feeds, key = { it.id }) { feed ->
                 FeedRow(
@@ -108,7 +135,7 @@ fun EpgSettingsScreen(
                 } else {
                     Card {
                         Column(Modifier.padding(16.dp)) {
-                            OutlinedTextField(
+                            RemoteTextField(
                                 value = newName,
                                 onValueChange = { newName = it },
                                 label = { Text(stringResource(R.string.epg_name_optional)) },
@@ -116,7 +143,7 @@ fun EpgSettingsScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             Spacer(Modifier.height(8.dp))
-                            OutlinedTextField(
+                            RemoteTextField(
                                 value = newUrl,
                                 onValueChange = { newUrl = it },
                                 label = { Text(stringResource(R.string.epg_xmltv_url)) },

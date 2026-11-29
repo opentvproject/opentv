@@ -7,6 +7,7 @@ package app.opentv.data.repo
 
 import android.util.Log
 import app.opentv.core.AppSettings
+import app.opentv.core.SearchFold
 import app.opentv.data.db.CategoryDao
 import app.opentv.data.db.ChannelDao
 import app.opentv.data.db.EpisodeDao
@@ -32,6 +33,7 @@ import app.opentv.data.remote.XtreamApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -160,31 +162,56 @@ class CatalogRepository(
 
     fun observeFavouriteChannels(): Flow<List<Channel>> = channelDao.observeFavourites()
 
+    fun observeFavouriteMovies(): Flow<List<Movie>> = movieDao.observeFavourites()
+
+    fun observeFavouriteSeries(): Flow<List<Series>> = seriesDao.observeFavourites()
+
     /** Reactive number of visible channels on disk — the UI uses this to tell "guide still
      * building" (channels exist) apart from "nothing loaded" (a failed or empty sync). */
     fun observeChannelCount(): Flow<Int> = channelDao.observeVisibleCount()
 
     fun observeCategories(kind: StreamKind): Flow<List<Category>> = categoryDao.observe(kind)
 
-    fun observeMovies(categoryId: String? = null): Flow<List<Movie>> = movieDao.observe(categoryId)
+    fun observeMovies(categoryId: String? = null, sourceId: Long? = null): Flow<List<Movie>> =
+        movieDao.observe(categoryId, sourceId)
 
-    fun observeSeries(categoryId: String? = null): Flow<List<Series>> = seriesDao.observe(categoryId)
+    fun observeSeries(categoryId: String? = null, sourceId: Long? = null): Flow<List<Series>> =
+        seriesDao.observe(categoryId, sourceId)
 
     fun observeEpisodes(sourceId: Long, seriesId: String): Flow<List<Episode>> =
         episodeDao.observeForSeries(sourceId, seriesId)
 
-    fun searchChannels(query: String): Flow<List<Channel>> = channelDao.search(query)
+    // Searches ignore case and accents (see SearchFold): the database over-matches, and the rows
+    // are checked properly here before the usual cap is applied.
+    fun searchChannels(query: String): Flow<List<Channel>> = searchChannels(query, includeHidden = false)
 
     fun searchChannelsIncludingHidden(query: String): Flow<List<Channel>> =
-        channelDao.searchIncludingHidden(query)
+        searchChannels(query, includeHidden = true)
 
-    fun searchMovies(query: String): Flow<List<Movie>> = movieDao.search(query)
+    private fun searchChannels(query: String, includeHidden: Boolean): Flow<List<Channel>> =
+        channelDao.searchLoose(SearchFold.likePattern(query), query.trim(), includeHidden, SEARCH_LOOSE_LIMIT)
+            .map { rows ->
+                rows.asSequence()
+                    .filter { SearchFold.matches(it.displayName, query) || SearchFold.matches(it.name, query) }
+                    .take(SEARCH_LIMIT).toList()
+            }
 
-    fun searchSeries(query: String): Flow<List<Series>> = seriesDao.search(query)
+    fun searchMovies(query: String): Flow<List<Movie>> =
+        movieDao.searchLoose(SearchFold.likePattern(query), query.trim(), SEARCH_LOOSE_LIMIT)
+            .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
+
+    fun searchSeries(query: String): Flow<List<Series>> =
+        seriesDao.searchLoose(SearchFold.likePattern(query), query.trim(), SEARCH_LOOSE_LIMIT)
+            .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
 
     suspend fun channel(id: Long): Channel? = channelDao.byId(id)
 
     suspend fun movie(id: Long): Movie? = movieDao.byId(id)
+
+    suspend fun moviesByIds(ids: List<Long>): Map<Long, Movie> {
+        if (ids.isEmpty()) return emptyMap()
+        return ids.distinct().chunked(500).flatMap { movieDao.byIds(it) }.associateBy { it.id }
+    }
 
     /**
      * The IMDb id for a film, for Stremio add-on stream lookups. Resolved through the user's TMDB
@@ -196,6 +223,31 @@ class CatalogRepository(
     }
 
     suspend fun episode(id: Long): Episode? = episodeDao.byId(id)
+
+    suspend fun episodesByIds(ids: List<Long>): Map<Long, Episode> {
+        if (ids.isEmpty()) return emptyMap()
+        return ids.distinct().chunked(500).flatMap { episodeDao.byIds(it) }.associateBy { it.id }
+    }
+
+    suspend fun nextEpisode(episodeId: Long): Episode? {
+        val current = episodeDao.byId(episodeId) ?: return null
+        return episodeDao.nextForSeries(
+            current.sourceId,
+            current.seriesId,
+            current.season,
+            current.episodeNumber,
+        )
+    }
+
+    suspend fun seriesForEpisode(sourceId: Long, seriesId: String): Series? =
+        seriesDao.byProviderId(sourceId, seriesId)
+
+    suspend fun seriesForProviderIds(seriesIds: List<String>): Map<Pair<Long, String>, Series> {
+        if (seriesIds.isEmpty()) return emptyMap()
+        return seriesIds.distinct().chunked(500)
+            .flatMap { seriesDao.byProviderIds(it) }
+            .associateBy { it.sourceId to it.seriesId }
+    }
 
     suspend fun movieByStreamUrl(url: String): Movie? = movieDao.byStreamUrl(url)
 
@@ -618,7 +670,7 @@ class CatalogRepository(
         // Live is gated here (not in syncLive) so onboarding's direct syncLive still loads channels.
         // Already-synced rows are left untouched: turning a type back on and refreshing restores it.
         val live =
-            if (settings.liveEnabled.value) syncLive(source, nowUtcMillis)
+            if (settings.liveEnabled.value && source.syncLive) syncLive(source, nowUtcMillis)
             else SyncResult.Success(0, 0, 0)
         if (live is SyncResult.Success && source.kind == SourceKind.XTREAM) {
             runCatching { syncXtreamVod(source, nowUtcMillis) }
@@ -653,7 +705,19 @@ class CatalogRepository(
     private suspend fun syncXtreamLive(source: Source, nowUtcMillis: Long): SyncResult {
         // Authenticate first so a wrong password produces a clear message rather than
         // four separate confusing failures further down.
-        api.authenticate(source)
+        val account = api.authenticate(source)
+
+        // The panel's own timezone is the only place the provider's clock is written down,
+        // and a catch-up URL has to name the start time on that clock. Keep it: without it
+        // the app guesses from the device's zone, which is wrong for half the world.
+        //
+        // Only filled in when the source has none — a zone the user typed by hand wins,
+        // because they typed it for a reason.
+        if (source.timezone.isNullOrBlank()) {
+            account.timezone
+                ?.takeIf { it.isNotBlank() }
+                ?.let { sourceDao.setTimezone(source.id, it) }
+        }
 
         val liveCategories = api.liveCategories(source)
         val channels = api.liveStreams(source)
@@ -709,8 +773,8 @@ class CatalogRepository(
         // VOD is optional: plenty of accounts have live TV only, and a 404 on get_vod_streams
         // must not cost the user their channel list. Movies and series are gated independently so
         // a user who only turned off, say, Series still gets their movie library refreshed.
-        val moviesOn = settings.moviesEnabled.value
-        val seriesOn = settings.seriesEnabled.value
+        val moviesOn = settings.moviesEnabled.value && source.syncMovies
+        val seriesOn = settings.seriesEnabled.value && source.syncSeries
         if (!moviesOn && !seriesOn) return
 
         val movieCategories =
@@ -734,18 +798,35 @@ class CatalogRepository(
     }
 
     private suspend fun syncM3u(source: Source, nowUtcMillis: Long): SyncResult {
-        val request = Request.Builder()
-            .url(source.url)
-            .header("User-Agent", source.userAgent)
-            .build()
-
-        val parsed = http.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) {
-                return SyncResult.Failed("Playlist download failed (HTTP ${response.code}).", null)
+        // A local playlist never goes near OkHttp: its URL has no host to connect to, and
+        // Request.Builder().url() rejects anything that is not http(s) outright.
+        val parsed = if (SourceRepository.isLocal(source.url)) {
+            val file = SourceRepository.localFile(source.url)
+                ?: return SyncResult.Failed("That is not a file path this app can open.", null)
+            when {
+                !file.exists() -> return SyncResult.Failed("No playlist file at ${file.path}.", null)
+                !file.isFile -> return SyncResult.Failed("${file.path} is a folder.", null)
+                !file.canRead() -> return SyncResult.Failed(
+                    "${file.path} cannot be read. A file under Android/data/app.opentv/files " +
+                        "needs no permission; elsewhere on shared storage it does.",
+                    null,
+                )
             }
-            val stream = response.body?.byteStream()
-                ?: return SyncResult.Failed("The playlist was empty.", null)
-            M3uParser.parse(stream, source.id)
+            file.inputStream().use { M3uParser.parse(it, source.id) }
+        } else {
+            val request = Request.Builder()
+                .url(source.url)
+                .header("User-Agent", source.userAgent)
+                .build()
+
+            http.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) {
+                    return SyncResult.Failed("Playlist download failed (HTTP ${response.code}).", null)
+                }
+                val stream = response.body?.byteStream()
+                    ?: return SyncResult.Failed("The playlist was empty.", null)
+                M3uParser.parse(stream, source.id)
+            }
         }
 
         if (parsed.channels.isEmpty()) {
@@ -883,6 +964,7 @@ class CatalogRepository(
      * and a channel that is really single-quality gets no switch at all.
      */
     suspend fun variants(channel: Channel): List<Channel> {
+        if (settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL) return listOf(channel)
         if (channel.groupKey.isEmpty()) return listOf(channel)
         val all = channelDao.variantsInGroup(channel.groupKey)
         return distinctByQuality(all).ifEmpty { listOf(channel) }
@@ -910,6 +992,15 @@ class CatalogRepository(
      * rebuilt from credentials. The `channels` table is live-only (movies and series have their own
      * tables), so every row here is a live channel whose URL derives from [XtreamApi.liveStreamUrl].
      */
+    /** Switches a provider off or on. Off keeps everything on disk; it just drops out of every list. */
+    suspend fun setSourceEnabled(sourceId: Long, enabled: Boolean) = withContext(Dispatchers.IO) {
+        sourceDao.setEnabled(sourceId, enabled)
+    }
+
+    /** Which of a provider's catalogues to load and show (see [Source.syncLive]). */
+    suspend fun setSourceContent(sourceId: Long, live: Boolean, movies: Boolean, series: Boolean) =
+        withContext(Dispatchers.IO) { sourceDao.setContent(sourceId, live, movies, series) }
+
     suspend fun setLiveFormat(sourceId: Long, format: LiveStreamFormat) = withContext(Dispatchers.IO) {
         val source = sourceDao.byId(sourceId) ?: return@withContext
         if (source.kind != SourceKind.XTREAM || source.liveFormat == format) return@withContext
@@ -933,6 +1024,12 @@ class CatalogRepository(
 
     companion object {
         private const val TAG = "CatalogRepository"
+
+        /** Most search results shown per kind. */
+        private const val SEARCH_LIMIT = 200
+
+        /** Rows fetched for the accent-blind check to pick [SEARCH_LIMIT] from. */
+        private const val SEARCH_LOOSE_LIMIT = 2_000
         val SEPARATOR_CHARS = setOf('#', '*', '=', '~', '-', '_', '•', '█', '▓', '|')
 
         /**

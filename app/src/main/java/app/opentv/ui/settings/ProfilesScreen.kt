@@ -153,6 +153,7 @@ private fun NameEntry(
             onSpace = { if (name.length < 24) name += " " },
             onBackspace = { name = name.dropLast(1) },
             onClear = { name = "" },
+            value = name,
         )
     }
 }

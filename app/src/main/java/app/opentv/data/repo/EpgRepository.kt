@@ -6,6 +6,7 @@
 package app.opentv.data.repo
 
 import android.util.Log
+import app.opentv.core.AppSettings
 import app.opentv.data.db.ChannelDao
 import app.opentv.data.db.EpgChannelAliasDao
 import app.opentv.data.db.EpgFeedDao
@@ -25,6 +26,8 @@ import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -63,7 +66,18 @@ class EpgRepository(
     private val sourceDao: SourceDao,
     private val api: XtreamApi,
     private val http: OkHttpClient,
+    private val settings: AppSettings,
 ) {
+
+    /**
+     * How much guide to keep, in milliseconds.
+     *
+     * The user's choice, because the cost of more is real: a bigger database on the box and
+     * a longer download on every sync. It is a ceiling — a provider only serves what its
+     * own archive holds.
+     */
+    private val retentionMillis: Long
+        get() = settings.guideHistory.value.days * DAY_MILLIS
 
     data class SyncSummary(
         val feedsSucceeded: Int,
@@ -79,6 +93,28 @@ class EpgRepository(
 
     fun observeWindow(fromUtcMillis: Long, toUtcMillis: Long): Flow<List<Programme>> =
         programmeDao.observeWindow(fromUtcMillis, toUtcMillis)
+
+    /**
+     * The guide window for just these guide channel ids. Chunked under SQLite's 999 bound-variable
+     * cap (older Android) and recombined; a huge id set (an "All channels" view of a big provider)
+     * falls back to the plain time-only [observeWindow], which is cheaper than dozens of queries.
+     */
+    fun observeWindowFor(
+        channelIds: Collection<String>,
+        fromUtcMillis: Long,
+        toUtcMillis: Long,
+    ): Flow<List<Programme>> {
+        if (channelIds.isEmpty()) return flowOf(emptyList())
+        if (channelIds.size > MAX_IDS_FOR_SCOPED_WINDOW) return observeWindow(fromUtcMillis, toUtcMillis)
+        val chunks = channelIds.toList().chunked(ID_CHUNK)
+        return if (chunks.size == 1) {
+            programmeDao.observeWindowFor(chunks[0], fromUtcMillis, toUtcMillis)
+        } else {
+            combine(chunks.map { programmeDao.observeWindowFor(it, fromUtcMillis, toUtcMillis) }) { parts ->
+                parts.flatMap { it }
+            }
+        }
+    }
 
     fun observeNow(nowUtcMillis: Long): Flow<List<Programme>> =
         programmeDao.observeNow(nowUtcMillis)
@@ -107,6 +143,28 @@ class EpgRepository(
         return null to null
     }
 
+    /**
+     * The programmes a channel has already finished, most recent first — what catch-up plays.
+     *
+     * The guide grid starts at the current half-hour, so the past never reaches the screen
+     * even though the rows are still in the table. The candidate ids are walked in the same
+     * order the guide uses (override → provider → matched) and the first one that has
+     * anything wins, so a channel whose override id never lights up still finds its
+     * programmes.
+     */
+    suspend fun finished(
+        epgChannelIds: List<String>,
+        nowUtcMillis: Long,
+        limit: Int = 12,
+    ): List<Programme> {
+        val since = nowUtcMillis - retentionMillis
+        for (id in epgChannelIds) {
+            val past = programmeDao.finished(id, nowUtcMillis, since, limit)
+            if (past.isNotEmpty()) return past
+        }
+        return emptyList()
+    }
+
     // ---- Feed management -------------------------------------------------------------------
 
     suspend fun addCustomFeed(name: String, url: String) {
@@ -130,6 +188,12 @@ class EpgRepository(
     /**
      * Makes sure the standing feed rows exist: one per provider source, plus the curated
      * built-in list. Insert-if-absent, so user toggles survive every call.
+     *
+     * A built-in whose file has been renamed upstream is *repointed* rather than duplicated:
+     * the host that serves these guides renames files now and then (the US and Canadian
+     * ones moved from 1 to 2), and a row pointing at a file that no longer exists is a dead
+     * feed the user cannot fix from the settings screen. Repointing keeps the user's
+     * on/off choice and the programmes already downloaded.
      */
     suspend fun ensureFeeds() {
         for (source in sourceDao.enabled()) {
@@ -144,6 +208,12 @@ class EpgRepository(
             }
         }
         for ((name, url) in BUILT_IN_FEEDS) {
+            val existing = feedDao.builtInByName(name)
+            if (existing != null) {
+                if (existing.url != url) feedDao.setUrl(existing.id, url)
+                continue
+            }
+            // The user added this URL themselves: do not create a second copy of it.
             if (feedDao.byUrl(url) == null) {
                 // Off by default: shipping a switched-on 20 MB download for a country the
                 // user may not live in would be rude. The EPG settings screen makes
@@ -180,6 +250,13 @@ class EpgRepository(
                             "${result.programmes} programmes, ${result.channels} channels",
                         )
                     }
+                    is FeedResult.Empty -> {
+                        // Every window came back empty: the panel holds a guide for a
+                        // window it was never asked for, or holds none at all.
+                        failed++
+                        feedDao.markSynced(feed.id, feed.lastSyncMillis, result.reason)
+                        Log.w(TAG, "Feed '${feed.name}' is empty: ${result.reason}")
+                    }
                     is FeedResult.Failed -> {
                         failed++
                         // The stamp is NOT advanced on failure, so the next sync retries
@@ -191,7 +268,7 @@ class EpgRepository(
             }
 
             if (succeeded > 0) {
-                programmeDao.deleteEndedBefore(nowUtcMillis - RETENTION_PAST_MILLIS)
+                programmeDao.deleteEndedBefore(nowUtcMillis - retentionMillis)
             }
 
             val (matched, total) = runMatcher()
@@ -201,15 +278,66 @@ class EpgRepository(
     private sealed interface FeedResult {
         data class Success(val programmes: Int, val channels: Int) : FeedResult
         data class Failed(val reason: String) : FeedResult
+
+        /**
+         * The feed downloaded, but held no programmes.
+         *
+         * A panel serves the guide it generated ahead of time, for one window: asked for
+         * another, it answers with an empty body and no error to notice. That is not a
+         * failure — it is a window the panel does not have, and another one may.
+         */
+        data class Empty(val reason: String) : FeedResult
     }
 
     private suspend fun syncFeed(feed: EpgFeed, nowUtcMillis: Long): FeedResult {
+        val windows = guideWindows(feed)
+        var empty: FeedResult.Empty? = null
+        for (window in windows) {
+            when (val result = syncFeedWindow(feed, nowUtcMillis, window)) {
+                is FeedResult.Success -> return result
+                is FeedResult.Empty -> {
+                    // An empty answer costs nothing to ask for — it is a zero-byte file —
+                    // so the next window is worth a try.
+                    empty = result
+                }
+                is FeedResult.Failed -> return result
+            }
+        }
+        return empty ?: FeedResult.Failed("Download failed.")
+    }
+
+    /**
+     * The windows to ask a panel for, in the order to try them.
+     *
+     * The first is the one the user asked for: how much guide the app is going to keep.
+     * The rest are the windows panels are commonly generated with, because a panel cannot
+     * be asked which one it has — it only ever answers for the one it made.
+     */
+    private fun guideWindows(feed: EpgFeed): List<GuideWindow> {
+        if (feed.providerSourceId == null) return listOf(GuideWindow(null, null))
+        val asked = settings.guideHistory.value.days
+        return listOf(
+            GuideWindow(asked, 2),
+            GuideWindow(3, 1),
+            GuideWindow(1, 1),
+            GuideWindow(7, 2),
+        ).distinct()
+    }
+
+    /** How many days back and forward to ask a panel for. */
+    private data class GuideWindow(val prevDays: Int?, val nextDays: Int?)
+
+    private suspend fun syncFeedWindow(
+        feed: EpgFeed,
+        nowUtcMillis: Long,
+        window: GuideWindow,
+    ): FeedResult {
         val batch = ArrayList<Programme>(BATCH_SIZE)
         val aliases = ArrayList<EpgChannelAlias>(256)
         var written = 0
 
         try {
-            openFeedStream(feed).use { stream ->
+            openFeedStream(feed, window).use { stream ->
                 val stats = XmltvParser.parse(
                     input = stream,
                     feedId = feed.id,
@@ -224,7 +352,7 @@ class EpgRepository(
                     onProgramme = { programme ->
                         // Skip anything that finished before the retention cut-off; no point
                         // writing rows we are about to prune.
-                        if (programme.endUtcMillis >= nowUtcMillis - RETENTION_PAST_MILLIS) {
+                        if (programme.endUtcMillis >= nowUtcMillis - retentionMillis) {
                             batch += programme
                             if (batch.size >= BATCH_SIZE) {
                                 programmeDao.upsertAll(batch)
@@ -243,7 +371,7 @@ class EpgRepository(
                 }
 
                 if (written == 0 && stats.programmeCount == 0) {
-                    return FeedResult.Failed("Downloaded, but contained no programmes.")
+                    return FeedResult.Empty("Downloaded, but contained no programmes.")
                 }
                 return FeedResult.Success(written, stats.channelCount)
             }
@@ -264,12 +392,18 @@ class EpgRepository(
      * the first two bytes for the gzip magic number handles both, regardless of what the
      * URL or the headers claim.
      */
-    private suspend fun openFeedStream(feed: EpgFeed): InputStream {
+    private suspend fun openFeedStream(feed: EpgFeed, window: GuideWindow): InputStream {
         val raw: InputStream = when {
             feed.providerSourceId != null -> {
                 val source: Source = sourceDao.byId(feed.providerSourceId)
                     ?: throw IllegalStateException("Provider for this guide no longer exists.")
-                api.openEpgStream(source)
+                // The panel is asked for exactly as much guide as the app is going to keep:
+                // asking for more would only be thrown away by the next prune.
+                api.openEpgStream(
+                    source,
+                    prevDays = window.prevDays,
+                    nextDays = window.nextDays,
+                )
             }
             feed.url != null -> {
                 val response = http.newCall(Request.Builder().url(feed.url).build()).execute()
@@ -340,6 +474,18 @@ class EpgRepository(
      * and no custom feed exists. Switch it off and it stays off — a choice the user has
      * made is never overridden.
      */
+    /**
+     * Notices that a region's channels are clearly present and offers the matching free guide —
+     * it does **not** switch it on.
+     *
+     * Enabling a feed downloads from a third-party host (`epgshare01.online`,
+     * `raw.githubusercontent.com`), which is a network call the user never made. Guessing right
+     * does not make it consent, so this records a suggestion in [AppSettings] and the TV guide
+     * screen shows it with Accept / Not now. Accepting is the only path from here to a download.
+     *
+     * Guard rails unchanged: only when every built-in is untouched (never enabled, never synced)
+     * and no custom feed exists. A choice the user made is never overridden.
+     */
     private suspend fun maybeAutoEnableRegionalFeed() {
         val all = feedDao.all()
         val builtIns = all.filter { it.builtIn }
@@ -357,19 +503,27 @@ class EpgRepository(
         if (top.value < MIN_CHANNELS_FOR_AUTO_REGION) return
 
         val feedName = REGION_TO_FEED[top.key] ?: return
-        val feed = builtIns.firstOrNull { it.name == feedName } ?: return
-        feedDao.setEnabled(feed.id, true)
-        Log.i(TAG, "Auto-enabled '${feed.name}' — ${top.value} channels tagged ${top.key}")
+        if (builtIns.none { it.name == feedName }) return
+        settings.setEpgSuggestion(feedName)
+        Log.i(TAG, "Suggested '${feedName}' — ${top.value} channels tagged ${top.key}")
     }
 
     companion object {
         private const val TAG = "EpgRepository"
 
+        /** Ids per scoped programme query — safely under SQLite's 999 bound-variable cap. */
+        private const val ID_CHUNK = 900
+
+        /** Beyond this many guide ids, one time-only window query beats many scoped ones. */
+        private const val MAX_IDS_FOR_SCOPED_WINDOW = 9_000
+
         /** Writes per transaction. Large enough to be fast, small enough not to hold WAL open. */
         const val BATCH_SIZE = 500
 
-        /** Keep finished programmes for a day so "what was on" still works. */
-        val RETENTION_PAST_MILLIS: Long = TimeUnit.DAYS.toMillis(1)
+        private const val DAY_MILLIS = 86_400_000L
+
+        /** How far ahead the guide window reaches — a day and a bit of the next. */
+        private const val GUIDE_LOOKAHEAD_DAYS = 2
 
         /** Feeds publish rolling windows; refreshing more often than this is rude. */
         val REFRESH_INTERVAL_MILLIS: Long = TimeUnit.HOURS.toMillis(6)
@@ -381,6 +535,12 @@ class EpgRepository(
          *
          * The UK Freeview entry is GPL-3.0 (same licence as OpenTV), regenerated every
          * 12 h, ~270 channels with logos — verified working before it earned this slot.
+         *
+         * The epgshare01 files are numbered per country, and the host renumbers them when
+         * it regroups a feed: the US and Canadian ones moved from 1 to 2. A stale number
+         * is a 404, and the settings screen can only say so — so the numbers here are
+         * checked against the server's own index, which also lists the current date and
+         * size of every file.
          */
         /** A region needs at least this many prefixed channels before we act on it. */
         const val MIN_CHANNELS_FOR_AUTO_REGION = 5
@@ -402,9 +562,9 @@ class EpgRepository(
             "UK — epgshare01 (Sky lineup)" to
                 "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz",
             "USA — epgshare01" to
-                "https://epgshare01.online/epgshare01/epg_ripper_US1.xml.gz",
+                "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
             "Canada — epgshare01" to
-                "https://epgshare01.online/epgshare01/epg_ripper_CA1.xml.gz",
+                "https://epgshare01.online/epgshare01/epg_ripper_CA2.xml.gz",
             "Australia — epgshare01" to
                 "https://epgshare01.online/epgshare01/epg_ripper_AU1.xml.gz",
         )

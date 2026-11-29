@@ -6,6 +6,7 @@
 package app.opentv.core
 
 import android.content.Context
+import app.opentv.data.model.StreamKind
 import app.opentv.data.model.StremioAddon
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,6 +35,55 @@ class AppSettings private constructor(context: Context) {
     private val _themeMode = MutableStateFlow(readThemeMode())
     val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
 
+    /** Accent palette, independent of the light/dark appearance mode. */
+    enum class ColorTheme { BLUE, FOREST, AMBER, ROSE }
+
+    private val _colorTheme = MutableStateFlow(readColorTheme())
+    val colorTheme: StateFlow<ColorTheme> = _colorTheme.asStateFlow()
+
+    fun setColorTheme(theme: ColorTheme) {
+        prefs.edit().putString(KEY_COLOR_THEME, theme.name).apply()
+        _colorTheme.value = theme
+    }
+
+    /** Overall UI scale. Recommended preserves the app's current sizing. */
+    enum class UiScale(val factor: Float) {
+        SMALL(0.85f),
+        RECOMMENDED(1f),
+        LARGE(1.15f),
+    }
+
+    private val _uiScale = MutableStateFlow(readUiScale())
+    val uiScale: StateFlow<UiScale> = _uiScale.asStateFlow()
+
+    fun setUiScale(scale: UiScale) {
+        prefs.edit().putString(KEY_UI_SCALE, scale.name).apply()
+        _uiScale.value = scale
+    }
+
+    /**
+     * Which surface the app is being used on: the television, or the phone/tablet.
+     *
+     * The device usually can tell — a leanback feature, a television UI mode — but not
+     * always: a Google TV stick that reports a phone profile, a phone driving a big screen
+     * over HDMI, a tablet in a dock. Guessing wrong is expensive, because the two surfaces
+     * want different things: a television is driven by a d-pad, wants a category folder to
+     * open as a plain list and wants a way to blank the picture with the programme still
+     * playing; a phone is driven by a finger and wants neither.
+     *
+     * So the app asks, once, and remembers the answer. Until it is answered, the device's
+     * own opinion stands.
+     */
+    enum class AppMode { TV, PHONE }
+
+    private val _appMode = MutableStateFlow(readAppMode(context))
+    val appMode: StateFlow<AppMode> = _appMode.asStateFlow()
+
+    fun setAppMode(mode: AppMode) {
+        prefs.edit().putString(KEY_APP_MODE, mode.name).apply()
+        _appMode.value = mode
+    }
+
     /**
      * How the live-TV channel list is laid out: the scrolling EPG time-[ChannelLayout.GRID], or a
      * compact one-channel-per-row [ChannelLayout.LIST] (logo, name, now/next) for people who find
@@ -44,9 +94,33 @@ class AppSettings private constructor(context: Context) {
     private val _channelLayout = MutableStateFlow(readChannelLayout())
     val channelLayout: StateFlow<ChannelLayout> = _channelLayout.asStateFlow()
 
+    /** Which channel the guide's video pane plays while focus moves through the guide. */
+    enum class GuidePreviewMode { CURRENT_CHANNEL, HIGHLIGHTED_CHANNEL }
+
+    private val _guidePreviewMode = MutableStateFlow(readGuidePreviewMode())
+    val guidePreviewMode: StateFlow<GuidePreviewMode> = _guidePreviewMode.asStateFlow()
+
+    /**
+     * How channels from playlists are displayed: [PlaylistMode.ORIGINAL] keeps all channels,
+     * original verbatim names, and categories separate as in the playlist; [PlaylistMode.MERGED]
+     * folds quality variants (HD/SD/FHD) into a single row and cleans names.
+     */
+    enum class PlaylistMode { ORIGINAL, MERGED }
+
+    private val _playlistMode = MutableStateFlow(readPlaylistMode())
+    val playlistMode: StateFlow<PlaylistMode> = _playlistMode.asStateFlow()
+
     /** Whether embedded subtitles/closed captions are shown when a stream carries them. */
     private val _subtitlesEnabled = MutableStateFlow(prefs.getBoolean(KEY_SUBTITLES, true))
     val subtitlesEnabled: StateFlow<Boolean> = _subtitlesEnabled.asStateFlow()
+
+    /**
+     * Type with the TV's own keyboard instead of the app's d-pad one. Off by default: plenty of
+     * TV keyboards are worse with a remote, but they are the only way to other alphabets,
+     * lower case and voice typing.
+     */
+    private val _systemKeyboard = MutableStateFlow(prefs.getBoolean(KEY_SYSTEM_KEYBOARD, false))
+    val systemKeyboard: StateFlow<Boolean> = _systemKeyboard.asStateFlow()
 
     /** The live stream-health readout over the picture. Off until asked for. */
     private val _statsOverlayEnabled = MutableStateFlow(prefs.getBoolean(KEY_STATS_OVERLAY, false))
@@ -100,6 +174,11 @@ class AppSettings private constructor(context: Context) {
         _optimiseNightly.value = enabled
     }
 
+    fun setSystemKeyboard(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SYSTEM_KEYBOARD, enabled).apply()
+        _systemKeyboard.value = enabled
+    }
+
     fun setStatsOverlayEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_STATS_OVERLAY, enabled).apply()
         _statsOverlayEnabled.value = enabled
@@ -108,6 +187,35 @@ class AppSettings private constructor(context: Context) {
     fun setAutoSwitchOnBuffering(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_AUTO_SWITCH, enabled).apply()
         _autoSwitchOnBuffering.value = enabled
+    }
+
+    /**
+     * How much video the player keeps buffered.
+     *
+     * The setting exists because the right answer is different on every box: one is short of
+     * memory and would rather start quickly, another is on a bad line and would rather wait.
+     * It applies to ordinary playback — the guide preview, the DVR window and a recording
+     * still being written keep their own tuning, which is measured for what they do.
+     */
+    private val _bufferPreset = MutableStateFlow(savedBufferPreset(context))
+    val bufferPreset: StateFlow<BufferPreset> = _bufferPreset.asStateFlow()
+
+    fun setBufferPreset(preset: BufferPreset) {
+        prefs.edit().putString(KEY_BUFFER_PRESET, preset.name).apply()
+        _bufferPreset.value = preset
+    }
+
+    /**
+     * Which decoder the player reaches for. AUTO leaves it to the platform, which is right
+     * almost always; SOFTWARE_FIRST is the escape hatch for a box whose hardware decoder
+     * mangles a particular codec.
+     */
+    private val _decoderPreference = MutableStateFlow(savedDecoderPreference(context))
+    val decoderPreference: StateFlow<DecoderPreference> = _decoderPreference.asStateFlow()
+
+    fun setDecoderPreference(preference: DecoderPreference) {
+        prefs.edit().putString(KEY_DECODER, preference.name).apply()
+        _decoderPreference.value = preference
     }
 
     /** Whether the selected channel plays live inside the guide's preview pane. */
@@ -170,6 +278,158 @@ class AppSettings private constructor(context: Context) {
         _hiddenUnlocked.value = unlocked
     }
 
+    // ---- Decluttered (switched-off) categories -----------------------------------------------
+
+    /**
+     * Live categories the user switched off entirely, as [categoryKey]s (`sourceId|categoryId` —
+     * a category id is only unique within its source). Unlike the PIN-locked adult list above
+     * there's no unlock: these are categories the user simply never watches, so their channels are
+     * never loaded into the guide, search or favourites. Only the channel managers (TV and web)
+     * still list them, so they can be switched back on.
+     */
+    private val _offCategories =
+        MutableStateFlow(prefs.getStringSet(KEY_OFF_CATS, emptySet())!!.toSet())
+    val offCategories: StateFlow<Set<String>> = _offCategories.asStateFlow()
+
+    /** Switch raw categories ([categoryKey]s) off (hidden = true) or back on. Thread-safe. */
+    @Synchronized
+    fun setCategoriesOff(keys: Collection<String>, off: Boolean) {
+        val next = if (off) _offCategories.value + keys else _offCategories.value - keys.toSet()
+        if (next == _offCategories.value) return
+        prefs.edit().putStringSet(KEY_OFF_CATS, next).apply()
+        _offCategories.value = next
+    }
+
+    // ---- User category visibility and ordering (TV channels, shows, VOD) ---------------------
+
+    /** User-hidden Live TV category group keys (independent of parental lock). */
+    private val _userHiddenLiveCategories =
+        MutableStateFlow(prefs.getStringSet(KEY_USER_HIDDEN_LIVE_CATS, emptySet())!!.toSet())
+    val userHiddenLiveCategories: StateFlow<Set<String>> = _userHiddenLiveCategories.asStateFlow()
+
+    /** Live TV custom category order (ordered list of group keys). */
+    private val _liveCategoryOrder =
+        MutableStateFlow(readStringList(KEY_LIVE_CAT_ORDER))
+    val liveCategoryOrder: StateFlow<List<String>> = _liveCategoryOrder.asStateFlow()
+
+    /** User-hidden Movie (VOD) category IDs/names. */
+    private val _userHiddenMovieCategories =
+        MutableStateFlow(prefs.getStringSet(KEY_USER_HIDDEN_MOVIE_CATS, emptySet())!!.toSet())
+    val userHiddenMovieCategories: StateFlow<Set<String>> = _userHiddenMovieCategories.asStateFlow()
+
+    /** Movie (VOD) custom category order (ordered list of category IDs/names). */
+    private val _movieCategoryOrder =
+        MutableStateFlow(readStringList(KEY_MOVIE_CAT_ORDER))
+    val movieCategoryOrder: StateFlow<List<String>> = _movieCategoryOrder.asStateFlow()
+
+    /** User-hidden Series (Shows) category IDs/names. */
+    private val _userHiddenSeriesCategories =
+        MutableStateFlow(prefs.getStringSet(KEY_USER_HIDDEN_SERIES_CATS, emptySet())!!.toSet())
+    val userHiddenSeriesCategories: StateFlow<Set<String>> = _userHiddenSeriesCategories.asStateFlow()
+
+    /** Series (Shows) custom category order (ordered list of category IDs/names). */
+    private val _seriesCategoryOrder =
+        MutableStateFlow(readStringList(KEY_SERIES_CAT_ORDER))
+    val seriesCategoryOrder: StateFlow<List<String>> = _seriesCategoryOrder.asStateFlow()
+
+    fun setUserHiddenLiveCategories(keys: Set<String>) {
+        prefs.edit().putStringSet(KEY_USER_HIDDEN_LIVE_CATS, keys).apply()
+        _userHiddenLiveCategories.value = keys.toSet()
+    }
+
+    fun setLiveCategoryOrder(keys: List<String>) {
+        persistStringList(KEY_LIVE_CAT_ORDER, keys)
+        _liveCategoryOrder.value = keys
+    }
+
+    fun setUserHiddenMovieCategories(keys: Set<String>) {
+        prefs.edit().putStringSet(KEY_USER_HIDDEN_MOVIE_CATS, keys).apply()
+        _userHiddenMovieCategories.value = keys.toSet()
+    }
+
+    fun setMovieCategoryOrder(keys: List<String>) {
+        persistStringList(KEY_MOVIE_CAT_ORDER, keys)
+        _movieCategoryOrder.value = keys
+    }
+
+    fun setUserHiddenSeriesCategories(keys: Set<String>) {
+        prefs.edit().putStringSet(KEY_USER_HIDDEN_SERIES_CATS, keys).apply()
+        _userHiddenSeriesCategories.value = keys.toSet()
+    }
+
+    fun setSeriesCategoryOrder(keys: List<String>) {
+        persistStringList(KEY_SERIES_CAT_ORDER, keys)
+        _seriesCategoryOrder.value = keys
+    }
+
+    fun isCategoryHidden(kind: StreamKind, key: String): Boolean = when (kind) {
+        StreamKind.LIVE -> key in _userHiddenLiveCategories.value
+        StreamKind.MOVIE -> key in _userHiddenMovieCategories.value
+        StreamKind.SERIES -> key in _userHiddenSeriesCategories.value
+    }
+
+    fun toggleCategoryHidden(kind: StreamKind, key: String) {
+        when (kind) {
+            StreamKind.LIVE -> {
+                val current = _userHiddenLiveCategories.value.toMutableSet()
+                if (key in current) current.remove(key) else current.add(key)
+                setUserHiddenLiveCategories(current)
+            }
+            StreamKind.MOVIE -> {
+                val current = _userHiddenMovieCategories.value.toMutableSet()
+                if (key in current) current.remove(key) else current.add(key)
+                setUserHiddenMovieCategories(current)
+            }
+            StreamKind.SERIES -> {
+                val current = _userHiddenSeriesCategories.value.toMutableSet()
+                if (key in current) current.remove(key) else current.add(key)
+                setUserHiddenSeriesCategories(current)
+            }
+        }
+    }
+
+    fun resetCategoryOrder(kind: StreamKind) {
+        when (kind) {
+            StreamKind.LIVE -> setLiveCategoryOrder(emptyList())
+            StreamKind.MOVIE -> setMovieCategoryOrder(emptyList())
+            StreamKind.SERIES -> setSeriesCategoryOrder(emptyList())
+        }
+    }
+
+    fun showAllCategories(kind: StreamKind) {
+        when (kind) {
+            StreamKind.LIVE -> setUserHiddenLiveCategories(emptySet())
+            StreamKind.MOVIE -> setUserHiddenMovieCategories(emptySet())
+            StreamKind.SERIES -> setUserHiddenSeriesCategories(emptySet())
+        }
+    }
+
+    fun showCategories(kind: StreamKind, keys: Set<String>) {
+        if (keys.isEmpty()) return
+        when (kind) {
+            StreamKind.LIVE -> setUserHiddenLiveCategories(_userHiddenLiveCategories.value - keys)
+            StreamKind.MOVIE -> setUserHiddenMovieCategories(_userHiddenMovieCategories.value - keys)
+            StreamKind.SERIES -> setUserHiddenSeriesCategories(_userHiddenSeriesCategories.value - keys)
+        }
+    }
+
+    fun hideAllCategories(kind: StreamKind, allKeys: Set<String>) {
+        when (kind) {
+            StreamKind.LIVE -> setUserHiddenLiveCategories(allKeys)
+            StreamKind.MOVIE -> setUserHiddenMovieCategories(allKeys)
+            StreamKind.SERIES -> setUserHiddenSeriesCategories(allKeys)
+        }
+    }
+
+    fun hideCategories(kind: StreamKind, keys: Set<String>) {
+        if (keys.isEmpty()) return
+        when (kind) {
+            StreamKind.LIVE -> setUserHiddenLiveCategories(_userHiddenLiveCategories.value + keys)
+            StreamKind.MOVIE -> setUserHiddenMovieCategories(_userHiddenMovieCategories.value + keys)
+            StreamKind.SERIES -> setUserHiddenSeriesCategories(_userHiddenSeriesCategories.value + keys)
+        }
+    }
+
     private fun hashPin(pin: String): String {
         val digest = java.security.MessageDigest.getInstance("SHA-256")
         val bytes = digest.digest("opentv-pin::$pin".toByteArray())
@@ -184,6 +444,16 @@ class AppSettings private constructor(context: Context) {
     fun setChannelLayout(layout: ChannelLayout) {
         prefs.edit().putString(KEY_CHANNEL_LAYOUT, layout.name).apply()
         _channelLayout.value = layout
+    }
+
+    fun setGuidePreviewMode(mode: GuidePreviewMode) {
+        prefs.edit().putString(KEY_PREVIEW_MODE, mode.name).apply()
+        _guidePreviewMode.value = mode
+    }
+
+    fun setPlaylistMode(mode: PlaylistMode) {
+        prefs.edit().putString(KEY_PLAYLIST_MODE, mode.name).apply()
+        _playlistMode.value = mode
     }
 
     fun setSubtitlesEnabled(enabled: Boolean) {
@@ -209,6 +479,37 @@ class AppSettings private constructor(context: Context) {
         prefs.edit().putBoolean(KEY_RESUME_LAST, enabled).apply()
         _resumeLastChannel.value = enabled
     }
+
+    /** Whether picking a live channel hands it to an external player instead of OpenTV's own. */
+    private val _externalPlayerDefault = MutableStateFlow(prefs.getBoolean(KEY_EXTERNAL_PLAYER, false))
+    val externalPlayerDefault: StateFlow<Boolean> = _externalPlayerDefault.asStateFlow()
+
+    fun setExternalPlayerDefault(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_EXTERNAL_PLAYER, enabled).apply()
+        _externalPlayerDefault.value = enabled
+    }
+
+    /** Whether remote channel up/down keys are reversed (CH+ down, CH- up). */
+    private val _invertChannelKeys = MutableStateFlow(prefs.getBoolean(KEY_INVERT_CHANNELS, false))
+    val invertChannelKeys: StateFlow<Boolean> = _invertChannelKeys.asStateFlow()
+
+    fun setInvertChannelKeys(inverted: Boolean) {
+        prefs.edit().putBoolean(KEY_INVERT_CHANNELS, inverted).apply()
+        _invertChannelKeys.value = inverted
+    }
+
+    /**
+     * A one-shot bookmark: "open on the channel I was on next time".
+     *
+     * Set by the player's **Turn off** button, whose whole meaning is "I am leaving, and this
+     * is where I was" — the gesture of a television set being switched off and found again
+     * later on the same channel. It is deliberately not the standing "resume last channel"
+     * preference: that one is a decision about how the app always opens, and this is a
+     * decision about this one evening. It is consumed by the next launch.
+     */
+    var resumeOnNextLaunch: Boolean
+        get() = prefs.getBoolean(KEY_RESUME_NEXT, false)
+        set(value) { prefs.edit().putBoolean(KEY_RESUME_NEXT, value).apply() }
 
     // ---- Recording behaviour -----------------------------------------------------------------
 
@@ -242,8 +543,13 @@ class AppSettings private constructor(context: Context) {
     }
 
     /**
-     * Pause & rewind live TV via a rolling on-disk buffer of the current channel. Experimental and
-     * heavier on weak boxes, so it's opt-in (off by default); when off, playback is unchanged.
+     * Pause & rewind live TV: the player keeps the last couple of minutes of the current
+     * channel in memory, so a paused picture can be scrubbed back. Experimental, and it costs
+     * memory on a weak box, so it is opt-in (off by default); when off, playback is unchanged.
+     *
+     * This is the *client-side* window — a couple of minutes, and only for streams the
+     * player can seek in. The provider's own archive, days of past programmes, is the
+     * catch-up feature, and it works whatever this is set to.
      */
     private val _livePauseEnabled = MutableStateFlow(prefs.getBoolean(KEY_LIVE_PAUSE, false))
     val livePauseEnabled: StateFlow<Boolean> = _livePauseEnabled.asStateFlow()
@@ -323,13 +629,65 @@ class AppSettings private constructor(context: Context) {
         _playerResizeMode.value = mode
     }
 
+    /**
+     * How much guide to keep.
+     *
+     * A ceiling, not a promise: a provider only serves what its own archive holds, and the
+     * panel is asked for the same number of days. Keeping more means a bigger database and
+     * a longer guide download, so the choice belongs to whoever pays for the box's memory.
+     */
+    enum class GuideHistory(val days: Int) {
+        ONE_DAY(1),
+        THREE_DAYS(3),
+        SEVEN_DAYS(7);
+
+        companion object {
+            fun fromStoredValue(value: String?): GuideHistory =
+                entries.firstOrNull { it.name == value } ?: ONE_DAY
+        }
+    }
+
+    private val _guideHistory = MutableStateFlow(savedGuideHistory(context))
+    val guideHistory: StateFlow<GuideHistory> = _guideHistory.asStateFlow()
+
+    fun setGuideHistory(history: GuideHistory) {
+        prefs.edit().putString(KEY_GUIDE_HISTORY, history.name).apply()
+        _guideHistory.value = history
+    }
+
     private fun readThemeMode(): ThemeMode =
         runCatching { ThemeMode.valueOf(prefs.getString(KEY_THEME, null) ?: "") }
             .getOrDefault(ThemeMode.SYSTEM)
 
+    private fun readColorTheme(): ColorTheme =
+        runCatching { ColorTheme.valueOf(prefs.getString(KEY_COLOR_THEME, null) ?: "") }
+            .getOrDefault(ColorTheme.BLUE)
+
+    private fun readUiScale(): UiScale =
+        runCatching { UiScale.valueOf(prefs.getString(KEY_UI_SCALE, null) ?: "") }
+            .getOrDefault(UiScale.RECOMMENDED)
+
+    /**
+     * The saved mode, or the device's own opinion while the user has not chosen one.
+     *
+     * A stored value that is not a mode we know (an older build, a hand-edited prefs file)
+     * falls back to detection rather than throwing the app into an unknown state.
+     */
+    private fun readAppMode(context: Context): AppMode =
+        runCatching { AppMode.valueOf(prefs.getString(KEY_APP_MODE, null) ?: "") }
+            .getOrElse { if (context.isTelevisionDevice()) AppMode.TV else AppMode.PHONE }
+
     private fun readChannelLayout(): ChannelLayout =
         runCatching { ChannelLayout.valueOf(prefs.getString(KEY_CHANNEL_LAYOUT, null) ?: "") }
             .getOrDefault(ChannelLayout.GRID)
+
+    private fun readGuidePreviewMode(): GuidePreviewMode =
+        runCatching { GuidePreviewMode.valueOf(prefs.getString(KEY_PREVIEW_MODE, null) ?: "") }
+            .getOrDefault(GuidePreviewMode.CURRENT_CHANNEL)
+
+    private fun readPlaylistMode(): PlaylistMode =
+        runCatching { PlaylistMode.valueOf(prefs.getString(KEY_PLAYLIST_MODE, null) ?: "") }
+            .getOrDefault(PlaylistMode.MERGED)
 
     // ---- Recording ---------------------------------------------------------------------------
 
@@ -482,22 +840,76 @@ class AppSettings private constructor(context: Context) {
             prefs.getString(KEY_STREMIO_ADDONS, null)?.let { addonJson.decodeFromString<List<StremioAddon>>(it) }
         }.getOrNull() ?: emptyList()
 
+    // ---- Guide suggestion --------------------------------------------------------------------
+
+    /**
+     * Name of a built-in guide feed the app thinks would help this device, or null.
+     *
+     * The region is inferred from channel names, which is usually right — but acting on it means
+     * downloading from a third-party EPG host the user never asked for. Guessing correctly is not
+     * consent, so detection only sets this value; Settings → TV guide offers it with Accept /
+     * Not now, and accepting is the only thing that ever enables the feed.
+     */
+    private val _epgSuggestion = MutableStateFlow(
+        prefs.getString(KEY_EPG_SUGGESTION, null)?.takeIf { it.isNotBlank() },
+    )
+    val epgSuggestion: StateFlow<String?> = _epgSuggestion.asStateFlow()
+
+    fun setEpgSuggestion(name: String?) {
+        val value = name?.takeIf { it.isNotBlank() }
+        prefs.edit().apply {
+            if (value == null) remove(KEY_EPG_SUGGESTION) else putString(KEY_EPG_SUGGESTION, value)
+        }.apply()
+        _epgSuggestion.value = value
+    }
+
+    private fun readStringList(key: String): List<String> =
+        runCatching {
+            prefs.getString(key, null)?.let { addonJson.decodeFromString<List<String>>(it) }
+        }.getOrNull() ?: emptyList()
+
+    private fun persistStringList(key: String, list: List<String>) {
+        prefs.edit().putString(key, addonJson.encodeToString(list)).apply()
+    }
+
     companion object {
         private const val KEY_THEME = "theme_mode"
+        private const val KEY_COLOR_THEME = "color_theme"
+        private const val KEY_UI_SCALE = "ui_scale"
+        private const val KEY_APP_MODE = "app_mode"
         private const val KEY_CHANNEL_LAYOUT = "channel_layout"
+        private const val KEY_PLAYLIST_MODE = "playlist_mode"
         private const val KEY_SUBTITLES = "subtitles_enabled"
         private const val KEY_STATS_OVERLAY = "stats_overlay_enabled"
+        private const val KEY_SYSTEM_KEYBOARD = "system_keyboard"
         private const val KEY_AUTO_SWITCH = "auto_switch_on_buffering"
         private const val KEY_USE_OPTIMISED = "use_optimised_copies"
         private const val KEY_OPTIMISE_SCOPE = "optimise_scope"
         private const val KEY_OPTIMISE_CATS = "optimise_categories"
         private const val KEY_OPTIMISE_NIGHTLY = "optimise_nightly"
+        private const val KEY_BUFFER_PRESET = "buffer_preset"
+        private const val KEY_DECODER = "decoder_preference"
+        private const val KEY_GUIDE_HISTORY = "guide_history"
         private const val KEY_PREVIEW_VIDEO = "guide_preview_video"
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
+        private const val KEY_PREVIEW_MODE = "guide_preview_mode"
         private const val KEY_PIN_HASH = "parental_pin_hash"
         private const val KEY_HIDDEN_CATS = "hidden_categories"
+        private const val KEY_OFF_CATS = "off_categories"
+
+        /** The [offCategories] key for one provider category. */
+        fun categoryKey(sourceId: Long, categoryId: String?): String = "$sourceId|$categoryId"
+        private const val KEY_USER_HIDDEN_LIVE_CATS = "user_hidden_live_cats"
+        private const val KEY_LIVE_CAT_ORDER = "live_cat_order"
+        private const val KEY_USER_HIDDEN_MOVIE_CATS = "user_hidden_movie_cats"
+        private const val KEY_MOVIE_CAT_ORDER = "movie_cat_order"
+        private const val KEY_USER_HIDDEN_SERIES_CATS = "user_hidden_series_cats"
+        private const val KEY_SERIES_CAT_ORDER = "series_cat_order"
         private const val KEY_ACTIVE_PROFILE = "active_profile_id"
         private const val KEY_RESUME_LAST = "resume_last_channel"
+        private const val KEY_EXTERNAL_PLAYER = "external_player_default"
+        private const val KEY_INVERT_CHANNELS = "invert_channel_keys"
+        private const val KEY_RESUME_NEXT = "resume_on_next_launch"
         private const val KEY_CONTENT_LIVE = "content_live"
         private const val KEY_CONTENT_MOVIES = "content_movies"
         private const val KEY_CONTENT_SERIES = "content_series"
@@ -525,6 +937,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_VOD_SYNCED_AT = "vod_synced_at"
         private const val KEY_TMDB_KEY = "tmdb_api_key"
         private const val KEY_STREMIO_ADDONS = "stremio_addons"
+        private const val KEY_EPG_SUGGESTION = "epg_suggestion"
         private const val KEY_PAD_START = "rec_pad_start_min"
         private const val KEY_PAD_END = "rec_pad_end_min"
         private const val KEY_REC_AUTOSWITCH = "rec_auto_switch"
@@ -536,5 +949,42 @@ class AppSettings private constructor(context: Context) {
             instance ?: synchronized(this) {
                 instance ?: AppSettings(context).also { instance = it }
             }
+
+        /**
+         * The stored buffer preset, read straight from the preferences.
+         *
+         * The singleton reads the same file when it is created, but a value written by
+         * another process — or by the settings screen a moment ago — is only visible here.
+         * The player asks at the moment a playback session opens, which is the moment the
+         * answer has to be right.
+         */
+        fun savedBufferPreset(context: Context): BufferPreset =
+            runCatching {
+                BufferPreset.fromStoredValue(
+                    context.applicationContext
+                        .getSharedPreferences("opentv_settings", Context.MODE_PRIVATE)
+                        .getString(KEY_BUFFER_PRESET, null),
+                )
+            }.getOrDefault(BufferPreset.DEFAULT)
+
+        /** The stored guide history, read straight from the preferences. */
+        fun savedGuideHistory(context: Context): GuideHistory =
+            runCatching {
+                GuideHistory.fromStoredValue(
+                    context.applicationContext
+                        .getSharedPreferences("opentv_settings", Context.MODE_PRIVATE)
+                        .getString(KEY_GUIDE_HISTORY, null),
+                )
+            }.getOrDefault(GuideHistory.ONE_DAY)
+
+        /** The stored decoder preference, read straight from the preferences. */
+        fun savedDecoderPreference(context: Context): DecoderPreference =
+            runCatching {
+                DecoderPreference.fromStoredValue(
+                    context.applicationContext
+                        .getSharedPreferences("opentv_settings", Context.MODE_PRIVATE)
+                        .getString(KEY_DECODER, null),
+                )
+            }.getOrDefault(DecoderPreference.AUTO)
     }
 }

@@ -6,6 +6,7 @@
 package app.opentv.player
 
 import android.content.Context
+import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -18,11 +19,16 @@ import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.DefaultLivePlaybackSpeedControl
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+import app.opentv.core.AppSettings
+import app.opentv.core.BufferPreset
+import app.opentv.core.DecoderPreference
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -43,9 +49,9 @@ import okhttp3.OkHttpClient
  * nothing plays until the app is killed. That is the "changing channels too quickly causes
  * streams to fail" class of bug, and it is entirely self-inflicted.
  *
- * OpenTV keeps exactly one player for the lifetime of the screen and only ever swaps its
- * media item. Requests are debounced, and an in-flight switch is cancelled the moment a newer
- * one arrives, so holding channel-up costs one actual tune — the one the user stopped on.
+ * OpenTV keeps exactly one player for the lifetime of its owning playback session and only ever
+ * swaps its media item. Requests are debounced, and an in-flight switch is cancelled the moment a
+ * newer one arrives, so holding channel-up costs one actual tune — the one the user stopped on.
  */
 @OptIn(UnstableApi::class)
 class PlayerController(
@@ -90,6 +96,12 @@ class PlayerController(
      * about how streams are played. Only the main live player sets it.
      */
     private val diagnostics: app.opentv.diagnostics.StreamHealthRecorder? = null,
+    /**
+     * How much video to keep buffered. Read once per playback session, so changing the
+     * setting never tears down a player that is running; it applies the next time a
+     * playback session opens.
+     */
+    bufferPreset: BufferPreset = AppSettings.get(context).bufferPreset.value,
 ) {
 
     /** Channel-surf debounce for this controller — longer for the preview so browsing is calm. */
@@ -99,6 +111,7 @@ class PlayerController(
         data object Idle : State
         data class Buffering(val title: String) : State
         data class Playing(val title: String) : State
+        data object Ended : State
         /** Playback stopped and retries are exhausted. [message] is written for humans. */
         data class Error(val title: String, val message: String, val canRetry: Boolean) : State
     }
@@ -114,6 +127,9 @@ class PlayerController(
         val channelId: Long = 0,
         val sourceId: Long = 0,
         val groupKey: String = "",
+        val externalSubtitleUri: Uri? = null,
+        val externalSubtitleMimeType: String? = null,
+        val externalSubtitleLabel: String? = null,
     )
 
     private val _state = MutableStateFlow<State>(State.Idle)
@@ -126,6 +142,21 @@ class PlayerController(
     private var switchJob: Job? = null
     private var current: Request? = null
     private var consecutiveFailures = 0
+    private var currentLiveTargetMillis = AdaptiveLivePolicy.DEFAULT_TARGET_MILLIS
+    private var currentReachedReady = false
+
+    private val liveTargetPreferences = context.getSharedPreferences(
+        LIVE_TARGET_PREFERENCES,
+        Context.MODE_PRIVATE,
+    )
+
+    /**
+     * Media3 already moves its target after a rebuffer. Five seconds reacts quickly enough for
+     * IPTV segment-publication gaps; the stock 500 ms step can require many visible stalls.
+     */
+    private val livePlaybackSpeedControl = DefaultLivePlaybackSpeedControl.Builder()
+        .setTargetLiveOffsetIncrementOnRebufferMs(AdaptiveLivePolicy.REBUFFER_STEP_MILLIS)
+        .build()
 
     /**
      * Held so the User-Agent can be swapped per source before each tune.
@@ -190,6 +221,38 @@ class PlayerController(
             .build()
     }
 
+    /**
+     * Which decoder the player reaches for. Read once per playback session, so changing it
+     * never tears down a player that is running.
+     */
+    private val decoderPreference: DecoderPreference = AppSettings.get(context).decoderPreference.value
+
+    /**
+     * The buffer this player uses.
+     *
+     * The guide preview, the DVR window and a recording still being written keep their own
+     * tuning: each of those is measured for what it does, and a user-chosen buffer would
+     * make the preview hoard memory or the DVR lose the headroom it rides on.
+     */
+    private val playbackBuffer =
+        if (preview || dvr || liveRecording) BufferPreset.DEFAULT else bufferPreset
+
+    /**
+     * The renderers factory, and with it the decoder choice.
+     *
+     * Only built when the user asked for the software decoder: the default factory is
+     * ExoPlayer's, and a custom one has to be told to keep the decoder fallback on so a
+     * codec that refuses to start is not the end of the road.
+     */
+    private val renderersFactory: DefaultRenderersFactory? =
+        if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
+            DefaultRenderersFactory(context)
+                .setMediaCodecSelector(SoftwareFirstCodecSelector())
+                .setEnableDecoderFallback(true)
+        } else {
+            null
+        }
+
     val player: ExoPlayer = ExoPlayer.Builder(context)
         .setSeekBackIncrementMs(SEEK_INCREMENT_MILLIS)
         .setSeekForwardIncrementMs(SEEK_INCREMENT_MILLIS)
@@ -198,25 +261,27 @@ class PlayerController(
                 .setLoadErrorHandlingPolicy(loadErrorPolicy),
         )
         .setTrackSelector(trackSelector)
+        .setLivePlaybackSpeedControl(livePlaybackSpeedControl)
+        .apply { renderersFactory?.let { setRenderersFactory(it) } }
         .setLoadControl(
             DefaultLoadControl.Builder()
                 .setBufferDurationsMs(
-                    if (preview) PREVIEW_MIN_BUFFER_MILLIS else MIN_BUFFER_MILLIS,
+                    if (preview) PREVIEW_MIN_BUFFER_MILLIS else playbackBuffer.minBufferMillis,
                     when {
                         preview -> PREVIEW_MAX_BUFFER_MILLIS
                         dvr -> DVR_MAX_BUFFER_MILLIS
                         liveRecording -> LIVE_REC_MAX_BUFFER_MILLIS
-                        else -> MAX_BUFFER_MILLIS
+                        else -> playbackBuffer.maxBufferMillis
                     },
                     when {
                         preview -> PREVIEW_BUFFER_FOR_PLAYBACK_MILLIS
                         liveRecording -> LIVE_REC_BUFFER_FOR_PLAYBACK_MILLIS
-                        else -> BUFFER_FOR_PLAYBACK_MILLIS
+                        else -> playbackBuffer.playbackBufferMillis
                     },
                     when {
                         preview -> PREVIEW_BUFFER_AFTER_REBUFFER_MILLIS
                         liveRecording -> LIVE_REC_BUFFER_AFTER_REBUFFER_MILLIS
-                        else -> BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MILLIS
+                        else -> playbackBuffer.rebufferMillis
                     },
                 )
                 // Retain the last few minutes so pause/rewind of live TV has something to seek into.
@@ -232,14 +297,32 @@ class PlayerController(
 
                 override fun onPlaybackStateChanged(playbackState: Int) {
                     val title = current?.title.orEmpty()
+                    if (
+                        playbackState == Player.STATE_BUFFERING &&
+                        currentReachedReady &&
+                        !preview &&
+                        !dvr &&
+                        current?.let(::usesAdaptiveHlsPolicy) == true
+                    ) {
+                        val learnedTarget = AdaptiveLivePolicy.targetAfterRebuffer(currentLiveTargetMillis)
+                        if (learnedTarget != currentLiveTargetMillis) {
+                            currentLiveTargetMillis = learnedTarget
+                            current?.channelId?.takeIf { it != 0L }?.let { channelId ->
+                                liveTargetPreferences.edit()
+                                    .putLong(liveTargetKey(channelId), learnedTarget)
+                                    .apply()
+                            }
+                        }
+                    }
                     _state.value = when (playbackState) {
                         Player.STATE_BUFFERING -> State.Buffering(title)
                         Player.STATE_READY -> {
                             consecutiveFailures = 0
+                            currentReachedReady = true
                             State.Playing(title)
                         }
                         Player.STATE_IDLE -> _state.value
-                        Player.STATE_ENDED -> State.Idle
+                        Player.STATE_ENDED -> State.Ended
                         else -> _state.value
                     }
                 }
@@ -257,7 +340,7 @@ class PlayerController(
                     if (consecutiveFailures < MAX_AUTO_RESTARTS && request != null) {
                         scope.launch {
                             delay(AUTO_RESTART_DELAY_MILLIS)
-                            if (current == request) play(request, debounce = false, restart = true)
+                            if (current == request) this@PlayerController.play(request, false, null, true)
                         }
                     }
                 }
@@ -274,33 +357,58 @@ class PlayerController(
      * @param debounce when true (the default for channel surfing) the switch waits briefly so
      * that rapid presses collapse into a single tune. Pass false for a deliberate selection.
      */
-    fun play(request: Request, debounce: Boolean = true) = play(request, debounce, restart = false)
+    fun play(
+        request: Request,
+        debounce: Boolean = true,
+        debounceMillis: Long? = null,
+    ) = play(request, debounce, debounceMillis, restart = false)
 
     /** @param restart true only for the silent recovery after an error: same viewing, new connection. */
-    private fun play(request: Request, debounce: Boolean, restart: Boolean) {
+    private fun play(request: Request, debounce: Boolean, debounceMillis: Long?, restart: Boolean) {
         // Cancelling here is what makes fast channel-changing safe: the previous switch never
         // reaches the player, so we never stack prepares.
         switchJob?.cancel()
+        // Audio "Off" is a per-stream choice: a channel that came up silent with no hint why
+        // would look broken, so tuning to a different stream brings audio back.
+        if (current?.url != request.url && isAudioDisabled) enableAudio()
         current = request
         app.opentv.diagnostics.PlaybackBusy.set(this, true)
 
         switchJob = scope.launch {
-            if (debounce) delay(switchDebounceMillis)
+            if (debounce) delay(debounceMillis ?: switchDebounceMillis)
             consecutiveFailures = 0
             diagnostics?.onPlayRequested(request, restart)
+            currentReachedReady = false
             httpFactory.setDefaultRequestProperties(mapOf("User-Agent" to request.userAgent))
             _state.value = State.Buffering(request.title)
+
+            val adaptiveHls = usesAdaptiveHlsPolicy(request)
+            val savedLiveTarget = request.channelId.takeIf { adaptiveHls && it != 0L }?.let { channelId ->
+                val key = liveTargetKey(channelId)
+                if (liveTargetPreferences.contains(key)) liveTargetPreferences.getLong(key, 0L) else null
+            }
+            currentLiveTargetMillis = AdaptiveLivePolicy.targetFor(savedLiveTarget)
 
             val mediaItem = MediaItem.Builder()
                 .setUri(request.url)
                 .apply {
-                    // Only meaningful for live streams; setting it on VOD skews seeking.
-                    if (request.isLive) {
+                    if (adaptiveHls) {
                         setLiveConfiguration(
                             MediaItem.LiveConfiguration.Builder()
-                                .setTargetOffsetMs(LIVE_TARGET_OFFSET_MILLIS)
+                                .setTargetOffsetMs(currentLiveTargetMillis)
                                 .build(),
                         )
+                    }
+                    val subtitleUri = request.externalSubtitleUri
+                    val subtitleMimeType = request.externalSubtitleMimeType
+                    if (subtitleUri != null && subtitleMimeType != null) {
+                        val subtitle = MediaItem.SubtitleConfiguration.Builder(subtitleUri)
+                            .setMimeType(subtitleMimeType)
+                            .setLanguage("und")
+                            .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+                            .apply { request.externalSubtitleLabel?.let(::setLabel) }
+                            .build()
+                        setSubtitleConfigurations(listOf(subtitle))
                     }
                 }
                 .build()
@@ -321,6 +429,32 @@ class PlayerController(
 
     fun retry() {
         current?.let { play(it, debounce = false) }
+    }
+
+    /** Whether [request] is already the media item prepared by this player. */
+    fun canReuse(request: Request): Boolean {
+        val preparedUri = player.currentMediaItem?.localConfiguration?.uri?.toString()
+        return current?.url == request.url &&
+            preparedUri == request.url &&
+            (_state.value is State.Buffering || _state.value is State.Playing)
+    }
+
+    /** Adds an external subtitle and resumes the current VOD item from its current position. */
+    fun setExternalSubtitle(uri: Uri, mimeType: String, label: String?) {
+        val request = current ?: return
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+            .build()
+        play(
+            request.copy(
+                startPositionMillis = player.currentPosition.coerceAtLeast(0L),
+                externalSubtitleUri = uri,
+                externalSubtitleMimeType = mimeType,
+                externalSubtitleLabel = label,
+            ),
+            debounce = false,
+        )
     }
 
     /**
@@ -363,6 +497,28 @@ class PlayerController(
             .build()
     }
 
+    /**
+     * Turn audio off entirely (the "Off" entry in the audio picker). Unlike a mute this drops the
+     * audio renderer, so nothing is decoded; it is undone by picking a track or by [enableAudio].
+     */
+    fun disableAudio() {
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .clearOverridesOfType(C.TRACK_TYPE_AUDIO)
+            .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)
+            .build()
+    }
+
+    /** Let the selector pick an audio track again. */
+    fun enableAudio() {
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .clearOverridesOfType(C.TRACK_TYPE_AUDIO)
+            .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, false)
+            .build()
+    }
+
+    val isAudioDisabled: Boolean
+        get() = player.trackSelectionParameters.disabledTrackTypes.contains(C.TRACK_TYPE_AUDIO)
+
     fun seekBackward() {
         if (player.isCurrentMediaItemSeekable) player.seekBack()
     }
@@ -372,6 +528,28 @@ class PlayerController(
     }
 
     val isSeekable: Boolean get() = player.isCurrentMediaItemSeekable
+
+    /**
+     * How far back live TV can be rewound: the retained back buffer, zero when the shallow
+     * DVR is off.
+     *
+     * This is the *client-side* window — ExoPlayer holds the last couple of minutes of
+     * live TV in memory so a paused picture can be scrubbed. It is not the provider's
+     * archive: that is a different thing entirely, reached through the catch-up URL.
+     */
+    val backBufferMillis: Long get() = if (dvr) DVR_BACK_BUFFER_MILLIS.toLong() else 0L
+
+    /**
+     * Back to the live edge.
+     *
+     * The edge is where the stream is being produced, not where playback is: a live player
+     * deliberately rides a few seconds behind it so it can absorb a hiccup. ExoPlayer's
+     * default position is exactly that point, and for a live window it is the live edge
+     * minus the target offset — which is where the picture belongs.
+     */
+    fun seekToLive() {
+        player.seekToDefaultPosition()
+    }
 
     private fun firstSupportedIndex(group: Tracks.Group): Int {
         for (i in 0 until group.length) if (group.isTrackSupported(i)) return i
@@ -410,6 +588,7 @@ class PlayerController(
         const val MAX_LOAD_RETRIES = 5
         const val MAX_AUTO_RESTARTS = 3
         const val AUTO_RESTART_DELAY_MILLIS = 1_500L
+        const val LIVE_TARGET_PREFERENCES = "adaptive_live_targets_v1"
 
         /**
          * Larger than ExoPlayer's defaults. IPTV sources are much twitchier than a CDN, and a
@@ -446,6 +625,10 @@ class PlayerController(
         const val PREVIEW_BUFFER_AFTER_REBUFFER_MILLIS = 1_500
         const val PREVIEW_SWITCH_DEBOUNCE_MILLIS = 700L
 
-        const val LIVE_TARGET_OFFSET_MILLIS = 10_000L
     }
+
+    private fun liveTargetKey(channelId: Long): String = "channel_$channelId"
+
+    private fun usesAdaptiveHlsPolicy(request: Request): Boolean =
+        AdaptiveLivePolicy.appliesTo(request.isLive, request.url)
 }

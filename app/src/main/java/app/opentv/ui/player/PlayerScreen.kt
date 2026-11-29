@@ -3,6 +3,8 @@
  * Copyright (C) 2026 The OpenTV Contributors
  * Licensed under the GNU General Public License v3.0 or later.
  */
+@file:kotlin.OptIn(ExperimentalTextApi::class)
+
 package app.opentv.ui.player
 
 import android.view.ViewGroup
@@ -20,6 +22,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -56,7 +59,9 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Subtitles
+import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -88,10 +93,15 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.C
@@ -100,6 +110,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import app.opentv.R
+import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.core.SleepTimer
 import app.opentv.core.findActivity
@@ -111,15 +122,19 @@ import app.opentv.diagnostics.StreamHealthRecorder
 import app.opentv.diagnostics.StreamSuggestion
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
+import app.opentv.player.LivePlaybackSession
 import app.opentv.ui.RecordingBackgroundDialog
 import app.opentv.ui.RecordingBackgroundPrompt
 import coil.compose.AsyncImage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 /**
@@ -149,19 +164,9 @@ fun PlayerScreen(
     val settings = remember { graph.settings }
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
     val subtitlesDefault by settings.subtitlesEnabled.collectAsState()
-    // Watches what this player does and keeps the record the diagnostics are built from.
-    val recorder = remember {
-        StreamHealthRecorder(context.applicationContext, scope, onSessionFinished = graph.diagnostics::record)
-    }
-    val controller = remember {
-        PlayerController(
-            context, scope, graph.streamingHttpClient,
-            subtitlesEnabled = settings.subtitlesEnabled.value,
-            // Opt-in shallow DVR so the transport's pause/rewind actually holds on a live stream.
-            dvr = settings.livePauseEnabled.value,
-            diagnostics = recorder,
-        )
-    }
+    val liveSession = remember { graph.livePlaybackSession }
+    val controller = liveSession.controller
+    val recorder = liveSession.recorder
     val liveStats by recorder.live.collectAsState()
     val statsOverlay by settings.statsOverlayEnabled.collectAsState()
     val autoSwitch by settings.autoSwitchOnBuffering.collectAsState()
@@ -175,13 +180,16 @@ fun PlayerScreen(
     // actually stops the system screensaver from firing mid-programme. keepScreenOn stays on too,
     // as a belt-and-braces backstop.
     DisposableEffect(Unit) {
+        liveSession.attach(LivePlaybackSession.Surface.PLAYER)
+        // The guide may have muted the shared player for a silent preview; full screen has sound.
+        controller.player.volume = 1f
         val window = context.findActivity()?.window
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         view.keepScreenOn = true
         onDispose {
             window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             view.keepScreenOn = false
-            controller.release()
+            liveSession.detach(LivePlaybackSession.Surface.PLAYER)
             scope.cancel()
         }
     }
@@ -252,9 +260,11 @@ fun PlayerScreen(
     val rootFocus = remember { FocusRequester() }
     val listFocus = remember { FocusRequester() }
 
-    // The channel list you were browsing, for channel up/down and the in-player list. Snapshotted
-    // on entry so it doesn't shift under you mid-session.
-    val queue = remember { PlaybackQueue.items }
+    val invertChannelKeys by settings.invertChannelKeys.collectAsState()
+
+    // The channel list you were browsing, for channel up/down and the in-player list.
+    // Reactive so it updates if loaded asynchronously or restored on boot.
+    var queue by remember { mutableStateOf(PlaybackQueue.items) }
 
     fun reveal() {
         controlsVisible = true
@@ -296,10 +306,10 @@ fun PlayerScreen(
             val source = graph.sourceRepository.byId(channel.sourceId)
             // Xtream/M3U carry a ready URL; a Stalker channel's URL is minted here from its cmd.
             val url = graph.catalogRepository.resolvePlaybackUrl(channel, source)
-            controller.play(
+            liveSession.play(
                 PlayerController.Request(
                     url = url,
-                    title = channel.shownName,
+                    title = channel.shownName(settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL),
                     userAgent = source?.userAgent ?: "OpenTV/0.1 (Android)",
                     isLive = true,
                     channelId = channel.id,
@@ -311,12 +321,15 @@ fun PlayerScreen(
         }
     }
 
+    var tuneJob by remember { mutableStateOf<Job?>(null) }
+
     fun playChannelId(id: Long, debounce: Boolean = false) {
         // Remember where we came from so "Last channel" can bounce straight back. Quality switches
         // go through tuneTo directly, so they never count as a channel change here.
         (queueId ?: currentId)?.let { if (it != id) previousId = it }
         queueId = id
-        scope.launch {
+        tuneJob?.cancel()
+        tuneJob = scope.launch {
             val channel = graph.catalogRepository.channel(id) ?: return@launch
             // The copy that has been measured to play best, when optimising has anything to say.
             val pick = graph.diagnostics.preferredCopy(channel)
@@ -326,11 +339,70 @@ fun PlayerScreen(
         }
     }
 
+    /** Finds the 0-based index of the currently active channel in [queue], resolving variants and names. */
+    fun findCurrentIndex(): Int {
+        if (queue.isEmpty()) return -1
+        val targetId = queueId ?: currentId ?: channelId
+        // 1. Direct ID match
+        val direct = queue.indexOfFirst { it.id == targetId }
+        if (direct >= 0) return direct
+
+        // 2. Match against any quality variant of the current channel
+        val variantIds = variants.map { it.id }.toSet()
+        val variantMatch = queue.indexOfFirst { it.id in variantIds }
+        if (variantMatch >= 0) return variantMatch
+
+        // 3. Fallback: match by channel number or name
+        val currentChannel = variants.firstOrNull { it.id == targetId }
+        if (currentChannel != null) {
+            val byNumber = currentChannel.number?.let { num ->
+                queue.indexOfFirst { it.number == num }
+            } ?: -1
+            if (byNumber >= 0) return byNumber
+
+            val byName = queue.indexOfFirst {
+                it.name.equals(currentChannel.name, ignoreCase = true) ||
+                it.name.equals(currentChannel.displayName, ignoreCase = true)
+            }
+            if (byName >= 0) return byName
+        }
+        return -1
+    }
+
     fun zapBy(delta: Int) {
         if (queue.isEmpty()) return
-        val anchor = queueId ?: currentId
-        val cur = queue.indexOfFirst { it.id == anchor }.let { if (it < 0) 0 else it }
-        val next = (cur + delta).coerceIn(0, queue.size - 1)
+        val cur = findCurrentIndex()
+        if (cur < 0) {
+            // Channel not in current queue (e.g. queue was for another category or empty).
+            // Fetch playlist channels from DB rather than arbitrarily jumping to 0.
+            scope.launch {
+                val targetId = queueId ?: currentId ?: channelId ?: return@launch
+                val channel = graph.catalogRepository.channel(targetId) ?: return@launch
+                val rawNames = (settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL)
+                val channels = withContext(Dispatchers.IO) {
+                    graph.catalogRepository.observeChannels(channel.sourceId).firstOrNull()
+                        ?: graph.catalogRepository.observeChannels(null).firstOrNull()
+                        ?: emptyList()
+                }
+                if (channels.isNotEmpty()) {
+                    val newItems = channels.map {
+                        PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number)
+                    }
+                    queue = newItems
+                    PlaybackQueue.items = newItems
+                    val newCur = newItems.indexOfFirst { it.id == channel.id }
+                    if (newCur >= 0) {
+                        val next = (newCur + delta).mod(newItems.size)
+                        showBanner(newItems[next].id)
+                        playChannelId(newItems[next].id, debounce = true)
+                    }
+                }
+            }
+            return
+        }
+
+        // Wraps round, like a TV: up from the first channel lands on the last.
+        val next = (cur + delta).mod(queue.size)
         if (next == cur) return
         // Banner first and synchronously — it paints on this frame, from the in-memory queue.
         showBanner(queue[next].id)
@@ -359,6 +431,23 @@ fun PlayerScreen(
         tuneTo(back)
     }
 
+    fun zapChannel(up: Boolean) {
+        // Standard TV remote convention: Channel Up (CH+ / Page Up) advances to next channel (+1),
+        // Channel Down (CH- / Page Down) goes to previous channel (-1). Invertible in settings.
+        val delta = if (up) {
+            if (invertChannelKeys) -1 else 1
+        } else {
+            if (invertChannelKeys) 1 else -1
+        }
+        zapBy(delta)
+    }
+
+    fun zapDirection(up: Boolean) {
+        // D-Pad navigation: Up is visual up in list (-1), Down is visual down (+1).
+        val delta = if (up) -1 else 1
+        zapBy(delta)
+    }
+
     fun toggleRecord() {
         val active = activeRecordings.firstOrNull { it.channelId == currentId }
         if (active != null) {
@@ -374,6 +463,18 @@ fun PlayerScreen(
         interaction++
     }
 
+    fun toggleFavourite() {
+        val target = !(variants.firstOrNull { it.id == currentId }?.favourite ?: false)
+        scope.launch {
+            // Same rule as the guide's star: favourite the whole logical channel, so the choice
+            // survives switching quality variants from the player's Quality panel.
+            val ids = variants.map { it.id }.ifEmpty { listOfNotNull(currentId) }
+            ids.forEach { graph.catalogRepository.setChannelFavourite(it, target) }
+            variants = variants.map { it.copy(favourite = target) }
+        }
+        interaction++
+    }
+
     LaunchedEffect(channelId) {
         val id = channelId ?: return@LaunchedEffect
         val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
@@ -383,6 +484,23 @@ fun PlayerScreen(
         queueId = id
         showBanner(id)
         tuneTo(pick)
+
+        // Ensure queue is populated (e.g. when booted straight to last channel or opened from search)
+        if (queue.isEmpty() || findCurrentIndex() < 0) {
+            val rawNames = (settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL)
+            val channels = withContext(Dispatchers.IO) {
+                graph.catalogRepository.observeChannels(channel.sourceId).firstOrNull()
+                    ?: graph.catalogRepository.observeChannels(null).firstOrNull()
+                    ?: emptyList()
+            }
+            if (channels.isNotEmpty()) {
+                val newItems = channels.map {
+                    PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number)
+                }
+                queue = newItems
+                PlaybackQueue.items = newItems
+            }
+        }
     }
 
     // The buffering rescue. When the stream on screen keeps stalling, look for another copy of the
@@ -424,6 +542,11 @@ fun PlayerScreen(
     LaunchedEffect(queueId, currentId) { suggestion = null }
     // Going back only makes sense while still on the channel the switch happened on.
     LaunchedEffect(queueId) { switchedFrom = null }
+    // The guide suppresses captions in its small preview. Re-apply the full-screen preference even
+    // when the same prepared media item is handed over and its tracks therefore do not change.
+    LaunchedEffect(subtitlesDefault) {
+        if (subtitlesDefault) controller.setSubtitlesEnabled(true) else controller.disableText()
+    }
 
     // Sleep timer: when the armed deadline passes, stop and leave the player. Re-arming from
     // settings restarts this effect with the new deadline.
@@ -433,7 +556,7 @@ fun PlayerScreen(
         val wait = d - System.currentTimeMillis()
         if (wait > 0) delay(wait)
         SleepTimer.clear()
-        controller.stop()
+        liveSession.stop()
         onBack()
     }
 
@@ -507,9 +630,9 @@ fun PlayerScreen(
 
     // Back steps back out one layer at a time — channel list, then picker, then the control bar —
     // and only leaves the player once nothing is on screen. From immersive it's a single press out,
-    // so it never traps you, but it also no longer throws you all the way to the guide just because
-    // you wanted to dismiss the bar.
-    BackHandler {
+    // so it never traps you. Leaving hands the stream to the guide, which carries on showing it
+    // rather than reloading it.
+    fun handleBack() {
         when {
             channelListVisible -> channelListVisible = false
             panel != Panel.NONE -> panel = Panel.NONE
@@ -517,12 +640,16 @@ fun PlayerScreen(
             bannerVisible -> bannerVisible = false
             controlsVisible -> controlsVisible = false
             suggestion != null -> suggestion = null
+            // The stats panel is a sticky switch; Back is the obvious way to be rid of it.
+            statsOverlay -> settings.setStatsOverlayEnabled(false)
             else -> {
-                controller.stop()
+                liveSession.prepareHandoff(LivePlaybackSession.Surface.GUIDE)
                 onBack()
             }
         }
     }
+    // A phone's back gesture; the remote's Back key is taken in the key handler below.
+    BackHandler { handleBack() }
 
     // Number entry: once digits stop coming, jump to that channel number in the browsing list.
     LaunchedEffect(numberEntry) {
@@ -538,6 +665,9 @@ fun PlayerScreen(
     }
 
     // Focus the channel list when it opens; hand focus back to the video catcher when it closes.
+    LaunchedEffect(Unit) {
+        runCatching { rootFocus.requestFocus() }
+    }
     LaunchedEffect(channelListVisible) {
         if (channelListVisible) {
             delay(40)
@@ -552,11 +682,15 @@ fun PlayerScreen(
             .fillMaxSize()
             .background(Color.Black)
             .onPreviewKeyEvent { event ->
+                // Consume both halves of the TV remote's Back key here. Navigating on key-up keeps
+                // that same event from reaching MainScreen's exit handler during the transition.
+                if (event.key == Key.Back || event.key == Key.Escape) {
+                    if (event.type == KeyEventType.KeyUp) handleBack()
+                    return@onPreviewKeyEvent true
+                }
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 val digit = keyToDigit(event.key)
                 when {
-                    // Never swallow Back/Escape — they must reach the back handler.
-                    event.key == Key.Back || event.key == Key.Escape -> false
                     // Typing a channel number jumps to it, TiviMate-style.
                     digit != null -> {
                         numberEntry = (numberEntry + digit).take(4)
@@ -574,16 +708,17 @@ fun PlayerScreen(
                         }
                         true
                     }
+                    // Dedicated remote channel keys (CH+, CH-, PageUp, PageDown) always change channels.
+                    event.key == Key.ChannelUp || event.key == Key.PageUp -> { zapChannel(up = true); true }
+                    event.key == Key.ChannelDown || event.key == Key.PageDown -> { zapChannel(up = false); true }
                     // A picker or the channel list owns the whole d-pad while it's up.
                     channelListVisible || panel != Panel.NONE -> {
                         interaction++
                         false
                     }
-                    // Channel up/down works whether or not the bar is showing — this remote has no
-                    // CH+/CH- keys, so up/down IS the channel changer. Each zap flashes the compact
-                    // channel banner, then it auto-hides.
-                    event.key == Key.DirectionUp || event.key == Key.ChannelUp -> { zapBy(-1); true }
-                    event.key == Key.DirectionDown || event.key == Key.ChannelDown -> { zapBy(1); true }
+                    // D-pad channel up/down works whether or not the bar is showing.
+                    event.key == Key.DirectionUp -> { zapDirection(up = true); true }
+                    event.key == Key.DirectionDown -> { zapDirection(up = false); true }
                     // With the bar up, left/right drive its buttons; let them through.
                     controlsVisible -> {
                         interaction++
@@ -758,79 +893,109 @@ fun PlayerScreen(
                     Spacer(Modifier.height(12.dp))
                 }
 
-                // Scrolls sideways when the buttons outnumber the screen (phones, large fonts);
-                // focus moving along the row brings each one into view.
-                Row(
-                    Modifier.horizontalScroll(rememberScrollState()),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+                // One row, never wrapped. Every chip is measured at its natural size, then the whole
+                // row is scaled down by a single factor to fit the available width (see barScale).
+                // No per-label font switching: all icons, text and gaps shrink together, and the
+                // factor is computed from the longest label each chip can show so toggling a state
+                // (e.g. Favourite -> Remove favourite) never resizes the bar.
+                val labelStyle = MaterialTheme.typography.labelLarge
+                val chips = buildList {
                     if (controller.isSeekable) {
-                        BarChip(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false) {
+                        add(ChipSpec(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false) {
                             controller.seekBackward(); interaction++
-                        }
-                        Spacer(Modifier.width(10.dp))
+                        })
                     }
-                    BarChip(
-                        icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
-                        label = if (paused) stringResource(R.string.common_play) else stringResource(R.string.player_pause),
-                        selected = false,
-                        focusRequester = barFocus,
-                    ) {
-                        paused = !paused
-                        controller.player.playWhenReady = !paused
-                        interaction++
-                    }
+                    add(
+                        ChipSpec(
+                            icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                            label = if (paused) stringResource(R.string.common_play) else stringResource(R.string.player_pause),
+                            selected = false,
+                            focus = true,
+                        ) {
+                            paused = !paused
+                            controller.player.playWhenReady = !paused
+                            interaction++
+                        },
+                    )
                     if (controller.isSeekable) {
-                        Spacer(Modifier.width(10.dp))
-                        BarChip(Icons.Filled.FastForward, stringResource(R.string.player_forward), false) {
+                        add(ChipSpec(Icons.Filled.FastForward, stringResource(R.string.player_forward), false) {
                             controller.seekForward(); interaction++
-                        }
+                        })
                     }
 
-                    Spacer(Modifier.width(20.dp))
-                    BarChip(Icons.Filled.Info, stringResource(R.string.player_info), false) {
+                    add(ChipSpec(Icons.Filled.Info, stringResource(R.string.player_info), false) {
                         showBanner(currentId, expand = true)
-                    }
-                    Spacer(Modifier.width(10.dp))
-                    BarChip(Icons.Filled.Subtitles, stringResource(R.string.player_subtitles), panel == Panel.SUBTITLES) {
+                    })
+                    val favourite = variants.firstOrNull { it.id == currentId }?.favourite ?: false
+                    add(
+                        ChipSpec(
+                            icon = if (favourite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                            label = stringResource(
+                                if (favourite) R.string.common_remove_favourite else R.string.common_favourite,
+                            ),
+                            // Measure against the longer of the two labels so the bar doesn't resize.
+                            measureLabel = stringResource(R.string.common_remove_favourite),
+                            selected = favourite,
+                            tint = if (favourite) Color(0xFFFFC107) else null,
+                        ) { toggleFavourite() },
+                    )
+
+                    add(ChipSpec(Icons.Filled.Subtitles, stringResource(R.string.player_subtitles), panel == Panel.SUBTITLES) {
                         panel = if (panel == Panel.SUBTITLES) Panel.NONE else Panel.SUBTITLES; interaction++
-                    }
-                    Spacer(Modifier.width(10.dp))
-                    BarChip(Icons.Filled.Audiotrack, stringResource(R.string.player_audio), panel == Panel.AUDIO) {
+                    })
+                    add(ChipSpec(Icons.Filled.Audiotrack, stringResource(R.string.player_audio), panel == Panel.AUDIO) {
                         panel = if (panel == Panel.AUDIO) Panel.NONE else Panel.AUDIO; interaction++
-                    }
+                    })
                     if (variants.size > 1) {
-                        Spacer(Modifier.width(10.dp))
-                        BarChip(Icons.Filled.HighQuality, stringResource(R.string.player_quality), panel == Panel.QUALITY) {
+                        add(ChipSpec(Icons.Filled.HighQuality, stringResource(R.string.player_quality), panel == Panel.QUALITY) {
                             panel = if (panel == Panel.QUALITY) Panel.NONE else Panel.QUALITY; interaction++
-                        }
+                        })
                     }
-                    Spacer(Modifier.width(10.dp))
-                    BarChip(Icons.Filled.AspectRatio, stringResource(R.string.player_aspect), panel == Panel.ASPECT) {
+                    add(ChipSpec(Icons.Filled.AspectRatio, stringResource(R.string.player_aspect), panel == Panel.ASPECT) {
                         panel = if (panel == Panel.ASPECT) Panel.NONE else Panel.ASPECT; interaction++
-                    }
-                    Spacer(Modifier.width(10.dp))
-                    BarChip(
-                        icon = Icons.Filled.Speed,
-                        label = stringResource(R.string.player_stats),
-                        selected = statsOverlay,
-                        iconTint = liveStats?.let { gradeColor(it.grade) },
-                    ) {
-                        settings.setStatsOverlayEnabled(!statsOverlay); interaction++
-                    }
-                    Spacer(Modifier.width(10.dp))
+                    })
+                    add(
+                        ChipSpec(
+                            icon = Icons.Filled.Speed,
+                            label = stringResource(R.string.player_stats),
+                            selected = statsOverlay,
+                            tint = liveStats?.let { gradeColor(it.grade) },
+                        ) { settings.setStatsOverlayEnabled(!statsOverlay); interaction++ },
+                    )
                     val recordingThis = activeRecordings.any { it.channelId == currentId }
-                    BarChip(
-                        icon = Icons.Filled.FiberManualRecord,
-                        label = if (recordingThis) stringResource(R.string.common_stop) else stringResource(R.string.player_record),
-                        selected = recordingThis,
-                        iconTint = Color(0xFFE53935),
-                    ) { toggleRecord() }
+                    add(
+                        ChipSpec(
+                            icon = Icons.Filled.FiberManualRecord,
+                            label = if (recordingThis) stringResource(R.string.common_stop) else stringResource(R.string.player_record),
+                            measureLabel = stringResource(R.string.player_record),
+                            selected = recordingThis,
+                            tint = Color(0xFFE53935),
+                        ) { toggleRecord() },
+                    )
                     if (pipSupported) {
-                        Spacer(Modifier.width(10.dp))
-                        BarChip(Icons.Filled.PictureInPictureAlt, stringResource(R.string.player_pop_out), false) {
+                        add(ChipSpec(Icons.Filled.PictureInPictureAlt, stringResource(R.string.player_pop_out), false) {
                             (context.findActivity() as? app.opentv.MainActivity)?.enterPipNow()
                             interaction++
+                        })
+                    }
+                }
+
+                BoxWithConstraints {
+                    val scale = barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(BAR_GAP_BETWEEN * scale),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        chips.forEach { spec ->
+                            BarChip(
+                                icon = spec.icon,
+                                label = spec.label,
+                                selected = spec.selected,
+                                focusRequester = if (spec.focus) barFocus else null,
+                                iconTint = spec.tint,
+                                scale = scale,
+                                onClick = spec.onClick,
+                            )
                         }
                     }
                 }
@@ -864,7 +1029,7 @@ fun PlayerScreen(
             exit = fadeOut(),
             modifier = Modifier.align(Alignment.CenterStart),
         ) {
-            val currentIndex = queue.indexOfFirst { it.id == (queueId ?: currentId) }.coerceAtLeast(0)
+            val currentIndex = findCurrentIndex().coerceAtLeast(0)
             val listState = rememberLazyListState()
             LaunchedEffect(Unit) { runCatching { listState.scrollToItem(currentIndex) } }
             Column(
@@ -986,13 +1151,14 @@ private fun OptionPanel(
     onDone: () -> Unit,
 ) {
     val offLabel = stringResource(R.string.player_subtitles_off)
+    val audioOffLabel = stringResource(R.string.player_audio_off)
     val standardLabel = stringResource(R.string.player_quality_standard)
     val fitLabel = stringResource(R.string.player_aspect_fit)
     val fillLabel = stringResource(R.string.player_aspect_fill)
     val stretchLabel = stringResource(R.string.player_aspect_stretch)
     val options: List<Option> = when (panel) {
         Panel.SUBTITLES -> buildSubtitleOptions(controller, settings, tracks, offLabel, onDone)
-        Panel.AUDIO -> buildAudioOptions(controller, tracks, onDone)
+        Panel.AUDIO -> buildAudioOptions(controller, tracks, audioOffLabel, onDone)
         Panel.QUALITY -> variants.map { v ->
             Option(v.qualityLabel.ifEmpty { standardLabel }, v.id == currentId) { onTune(v); onDone() }
         }
@@ -1082,10 +1248,16 @@ private fun buildSubtitleOptions(
 private fun buildAudioOptions(
     controller: PlayerController,
     tracks: Tracks,
+    offLabel: String,
     onDone: () -> Unit,
 ): List<Option> {
     val audioGroups = tracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO }
+    val anySelected = audioGroups.any { g -> (0 until g.length).any { g.isTrackSelected(it) } }
     val list = mutableListOf<Option>()
+    list += Option(offLabel, !anySelected) {
+        controller.disableAudio()
+        onDone()
+    }
     audioGroups.forEach { group ->
         for (i in 0 until group.length) {
             if (!group.isTrackSupported(i)) continue
@@ -1135,6 +1307,37 @@ private fun OptionRow(
     }
 }
 
+/** One control-bar button. [measureLabel] is the longest text this button may ever show. */
+private data class ChipSpec(
+    val icon: ImageVector,
+    val label: String,
+    val selected: Boolean,
+    val measureLabel: String = label,
+    val tint: Color? = null,
+    val focus: Boolean = false,
+    val onClick: () -> Unit,
+)
+
+/**
+ * Uniform scale for the whole control bar: text widths are measured at the base style, fixed
+ * overhead (icon, padding, icon/text gap, gap between buttons) is added, and the resulting natural
+ * width is compared with what's available. Every button then uses the same factor, so nothing is
+ * clipped and no single label gets a special font size. Measuring the longest possible label keeps
+ * the factor stable across state changes (favourite, record).
+ */
+@Composable
+private fun barScale(labels: List<String>, maxWidth: Dp, style: TextStyle): Float {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(labels, maxWidth, style, density) {
+        val textPx = labels.sumOf { measurer.measure(it, style).size.width }.toFloat()
+        val perChipPx = with(density) { (BAR_PAD_HORIZONTAL * 2f + BAR_ICON + BAR_ICON_GAP).toPx() }
+        val gapsPx = with(density) { (BAR_GAP_BETWEEN * (labels.size - 1).coerceAtLeast(0).toFloat()).toPx() }
+        val naturalPx = textPx + labels.size.toFloat() * perChipPx + gapsPx
+        if (naturalPx <= 0f) 1f else (with(density) { maxWidth.toPx() } / naturalPx).coerceIn(0.5f, 1f)
+    }
+}
+
 @Composable
 private fun BarChip(
     icon: ImageVector,
@@ -1142,6 +1345,7 @@ private fun BarChip(
     selected: Boolean,
     focusRequester: FocusRequester? = null,
     iconTint: Color? = null,
+    scale: Float = 1f,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -1151,6 +1355,7 @@ private fun BarChip(
         else -> Color.White.copy(alpha = 0.14f)
     }
     val content = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
+    val style = MaterialTheme.typography.labelLarge.copy(fontSize = MaterialTheme.typography.labelLarge.fontSize * scale)
 
     Row(
         modifier = Modifier
@@ -1159,18 +1364,24 @@ private fun BarChip(
             .clip(RoundedCornerShape(12.dp))
             .background(container)
             .then(
-                if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
+                if (focused) Modifier.border(2.dp * scale, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
                 else Modifier,
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = BAR_PAD_HORIZONTAL * scale, vertical = BAR_PAD_VERTICAL * scale),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = label, tint = if (focused) content else (iconTint ?: content))
-        Spacer(Modifier.width(6.dp))
-        Text(label, style = MaterialTheme.typography.labelLarge, color = content)
+        Icon(icon, contentDescription = label, modifier = Modifier.size(BAR_ICON * scale), tint = if (focused) content else (iconTint ?: content))
+        Spacer(Modifier.width(BAR_ICON_GAP * scale))
+        Text(label, style = style, color = content, maxLines = 1, softWrap = false)
     }
 }
+
+private val BAR_ICON = 18.dp
+private val BAR_PAD_HORIZONTAL = 14.dp
+private val BAR_PAD_VERTICAL = 10.dp
+private val BAR_ICON_GAP = 6.dp
+private val BAR_GAP_BETWEEN = 10.dp
 
 private const val CONTROLS_TIMEOUT_MILLIS = 5_000L
 

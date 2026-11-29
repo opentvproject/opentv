@@ -104,6 +104,7 @@ internal fun ChannelPicker(suggested: List<Channel>, onPick: (Channel) -> Unit, 
                 onSpace = { if (query.length < 40) query += " " },
                 onBackspace = { query = query.dropLast(1) },
                 onClear = { query = "" },
+            value = query,
             )
             Spacer(Modifier.width(28.dp))
             val typed = query.trim()

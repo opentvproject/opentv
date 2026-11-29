@@ -6,7 +6,6 @@
 package app.opentv
 
 import android.app.PictureInPictureParams
-import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -38,6 +37,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -48,7 +48,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.foundation.layout.WindowInsets
@@ -56,9 +58,11 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
+import app.opentv.core.isTelevisionDevice
 import app.opentv.data.parser.displayTitle
 import app.opentv.ui.MainScreen
 import app.opentv.ui.ProfilesViewModel
@@ -70,6 +74,7 @@ import app.opentv.ui.onboarding.AddSourceScreen
 import app.opentv.ui.player.PlayerScreen
 import app.opentv.ui.settings.AboutScreen
 import app.opentv.ui.settings.AppSettingsScreen
+import app.opentv.ui.settings.CategorySettingsScreen
 import app.opentv.ui.settings.DiagnosticsScreen
 import app.opentv.ui.settings.EpgSettingsScreen
 import app.opentv.ui.settings.ParentalControlsScreen
@@ -99,33 +104,46 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         handlePlayIntent(intent)
-        val isTelevision = isRunningOnTelevision(this)
 
         setContent {
             val settings = remember { ServiceLocator.get(this).settings }
             val themeMode by settings.themeMode.collectAsState()
+            val colorTheme by settings.colorTheme.collectAsState()
+            val uiScale by settings.uiScale.collectAsState()
+            val baseDensity = LocalDensity.current
+            // The mode the user chose — television or phone — decides the whole layout. It
+            // starts as the device's own opinion and can be changed in Settings, live.
+            val appMode by settings.appMode.collectAsState()
+            val isTelevision = appMode == AppSettings.AppMode.TV
             val darkTheme = when (themeMode) {
                 AppSettings.ThemeMode.DARK -> true
                 AppSettings.ThemeMode.LIGHT -> false
                 // A living-room screen defaults to dark; a phone/tablet follows the system.
                 AppSettings.ThemeMode.SYSTEM -> isTelevision || isSystemInDarkTheme()
             }
-            OpenTvTheme(darkTheme = darkTheme) {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background,
+            OpenTvTheme(darkTheme = darkTheme, colorTheme = colorTheme) {
+                CompositionLocalProvider(
+                    LocalDensity provides Density(
+                        density = baseDensity.density * uiScale.factor,
+                        fontScale = baseDensity.fontScale * uiScale.factor,
+                    ),
                 ) {
-                    // The wide layout draws edge to edge and pads its own rail. The narrow
-                    // (portrait phone) one keeps everything clear of the status bar, the gesture
-                    // bar and the keyboard in one place, here.
-                    Box(
-                        if (app.opentv.ui.isCompactWidth()) {
-                            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
-                        } else {
-                            Modifier.fillMaxSize()
-                        },
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background,
                     ) {
-                        OpenTvApp(isTelevision = isTelevision)
+                        // The wide layout draws edge to edge and pads its own rail. The narrow
+                        // (portrait phone) one keeps everything clear of the status bar, the gesture
+                        // bar and the keyboard in one place, here.
+                        Box(
+                            if (app.opentv.ui.isCompactWidth()) {
+                                Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
+                            } else {
+                                Modifier.fillMaxSize()
+                            },
+                        ) {
+                            OpenTvApp(isTelevision = isTelevision)
+                        }
                     }
                 }
             }
@@ -214,6 +232,7 @@ object Routes {
     const val PROVIDERS = "providers"
     const val ADDONS = "addons"
     const val CHANNELS = "channels"
+    const val CATEGORIES = "categories"
     const val WEB_MANAGER = "web-manager"
     const val PROFILES = "profiles"
     const val PARENTAL = "parental"
@@ -249,6 +268,7 @@ object Routes {
 @Composable
 private fun OpenTvApp(isTelevision: Boolean) {
     val navController = rememberNavController()
+    val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val sourcesViewModel: SourcesViewModel = viewModel()
     val vodViewModel: VodViewModel = viewModel()
     val profilesViewModel: ProfilesViewModel = viewModel()
@@ -274,12 +294,20 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
     // Boot to last channel: if enabled and we have one, jump straight into the player on launch.
     // Runs once; backing out returns to the guide and doesn't re-trigger.
+    //
+    // The player's "Turn off" button leaves a one-shot bookmark behind: the television was
+    // switched off on a channel, so switching it on again should find that channel — the way
+    // a set-top box does, rather than dropping the viewer on the guide.
     val bootContext = androidx.compose.ui.platform.LocalContext.current
     val bootSettings = remember { ServiceLocator.get(bootContext).settings }
     LaunchedEffect(start) {
-        if (start == Routes.HOME && bootSettings.resumeLastChannel.value && bootSettings.lastChannelId != 0L) {
+        if (start != Routes.HOME || bootSettings.lastChannelId == 0L) return@LaunchedEffect
+        val bookmarked = bootSettings.resumeOnNextLaunch
+        if (bootSettings.resumeLastChannel.value || bookmarked) {
             navController.navigate(Routes.player(bootSettings.lastChannelId))
         }
+        // The bookmark is for this one launch; the standing preference is the user's own.
+        if (bookmarked) bootSettings.resumeOnNextLaunch = false
     }
 
     // A tapped reminder notification asks for a specific channel. Consume it so it fires once and
@@ -361,17 +389,24 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 )
             }
 
-            composable(Routes.HOME) {
+            composable(
+                Routes.HOME,
+            ) {
                 MainScreen(
+                    isCurrentDestination = currentBackStackEntry?.destination?.route == Routes.HOME,
                     isTelevision = isTelevision,
                     hasSources = sourcesUi.sources.isNotEmpty(),
                     isSyncing = sourcesUi.syncing,
                     onPlayChannel = { channel -> navController.navigate(Routes.player(channel.id)) },
                     onOpenMovie = { movie ->
-                        navController.navigate(Routes.movieDetail(movie.id))
+                        navController.navigate(Routes.movieDetail(movie.id)) {
+                            launchSingleTop = true
+                        }
                     },
                     onOpenSeries = { series ->
-                        navController.navigate(Routes.seriesDetail(series.id))
+                        navController.navigate(Routes.seriesDetail(series.id)) {
+                            launchSingleTop = true
+                        }
                     },
                     onResume = { key, url, title ->
                         navController.navigate(
@@ -416,7 +451,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     },
                     onPlayCatchup = { key, url, title, ua ->
                         // Catch-up is a seekable archive stream — plays through the VOD player.
-                        navController.navigate(Routes.vodPlayer(key, url, title, ua))
+                        navController.navigate(Routes.vodPlayer(key, url, title, ua.orEmpty()))
                     },
                     activeProfileName = activeProfileName,
                 )
@@ -457,6 +492,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onOpenAddons = { navController.navigate(Routes.ADDONS) },
                     onOpenGuide = { navController.navigate(Routes.EPG_SETTINGS) },
                     onOpenChannels = { navController.navigate(Routes.CHANNELS) },
+                    onOpenCategories = { navController.navigate(Routes.CATEGORIES) },
                     onOpenWebManager = { navController.navigate(Routes.WEB_MANAGER) },
                     onOpenDisplay = { navController.navigate(Routes.APP_SETTINGS) },
                     onOpenParental = { navController.navigate(Routes.PARENTAL) },
@@ -478,6 +514,10 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
             composable(Routes.CHANNELS) {
                 ChannelManagerScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.CATEGORIES) {
+                CategorySettingsScreen(onBack = { navController.popBackStack() })
             }
 
             composable(Routes.WEB_MANAGER) {
@@ -520,7 +560,10 @@ private fun OpenTvApp(isTelevision: Boolean) {
             }
 
             composable(Routes.APP_SETTINGS) {
-                AppSettingsScreen(onBack = { navController.popBackStack() })
+                AppSettingsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenCategories = { navController.navigate(Routes.CATEGORIES) },
+                )
             }
 
             composable(Routes.PLAYER) { entry ->
@@ -544,6 +587,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onStorageSettings = { navController.navigate(Routes.REC_SETTINGS) },
                     onOpenSeries = { series -> navController.navigate(Routes.seriesDetail(series.id)) },
                     onOpenPerson = { name -> navController.navigate(Routes.person(name)) },
+                    onBack = { navController.popBackStack() },
                 )
             }
 
@@ -571,6 +615,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onStorageSettings = { navController.navigate(Routes.REC_SETTINGS) },
                     onOpenMovie = { movie -> navController.navigate(Routes.movieDetail(movie.id)) },
                     onOpenPerson = { name -> navController.navigate(Routes.person(name)) },
+                    onBack = { navController.popBackStack() },
                 )
             }
 
@@ -594,6 +639,14 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     streamUrl = arg("url"),
                     title = arg("title"),
                     userAgent = arg("ua").ifEmpty { "OpenTV/0.1 (Android)" },
+                    onPlayNext = { key, url, nextTitle ->
+                        navController.navigate(
+                            Routes.vodPlayer(key, url, nextTitle, arg("ua").ifEmpty { "OpenTV/0.1 (Android)" }),
+                        ) {
+                            popUpTo(Routes.VOD_PLAYER) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
                     onBack = { navController.popBackStack() },
                 )
             }
@@ -669,11 +722,9 @@ private fun RecordingSwitchBanner() {
  *
  * Checked at runtime rather than by shipping a separate leanback build: one APK for phone,
  * tablet, Android TV and Fire TV means one thing to release and one thing to test.
+ *
+ * This is the device's *opinion*; the user can override it in Settings (see
+ * [AppSettings.AppMode]) when the box lies about itself. The app's own layout follows the
+ * mode, not this.
  */
-fun isRunningOnTelevision(context: Context): Boolean {
-    val uiModeManager = context.getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager
-    if (uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION) return true
-    val packageManager = context.packageManager
-    return packageManager.hasSystemFeature("android.software.leanback") ||
-        packageManager.hasSystemFeature("android.hardware.type.television")
-}
+fun isRunningOnTelevision(context: Context): Boolean = context.isTelevisionDevice()

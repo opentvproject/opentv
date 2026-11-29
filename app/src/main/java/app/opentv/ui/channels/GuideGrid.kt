@@ -3,10 +3,13 @@
  * Copyright (C) 2026 The OpenTV Contributors
  * Licensed under the GNU General Public License v3.0 or later.
  */
+@file:OptIn(ExperimentalFoundationApi::class)
+
 package app.opentv.ui.channels
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
@@ -24,27 +27,30 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
@@ -74,6 +80,9 @@ import coil.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * The programme guide: channels down the left, a scrolling time-line to the right, with
@@ -94,10 +103,13 @@ fun GuideGrid(
     rows: List<ChannelsViewModel.Row>,
     windowStartMillis: Long,
     selectedKey: Any?,
+    focusRequestKey: Any? = null,
+    focusRequestId: Int = 0,
     onSelectRow: (ChannelsViewModel.Row) -> Unit,
+    onOpenRowOptions: (ChannelsViewModel.Row) -> Unit,
+    onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
     onProgramme: (ChannelsViewModel.Row, Programme) -> Unit = { _, _ -> },
-    onToggleFavourite: (ChannelsViewModel.Row) -> Unit = {},
     // Returns true if it handled the key (rail was hidden, so consume it); false to let normal
     // left-navigation carry focus into the already-visible rail.
     onExitLeftFromChannel: () -> Boolean = { false },
@@ -105,11 +117,21 @@ fun GuideGrid(
     modifier: Modifier = Modifier,
 ) {
     val scroll = rememberScrollState()
+    val listState = rememberLazyListState()
+    val returnFocus = remember { FocusRequester() }
+    var focusedRowKey by remember { mutableStateOf<Any?>(null) }
     val now = System.currentTimeMillis()
     val strength by rememberStrength()
     // Jumping to another day resets the horizontal scroll to that day's start; a within-day time
     // drift (dayOffset unchanged) leaves the user's scroll position untouched.
     androidx.compose.runtime.LaunchedEffect(dayOffset) { scroll.scrollTo(0) }
+    androidx.compose.runtime.LaunchedEffect(focusRequestId, focusRequestKey) {
+        val index = rows.indexOfFirst { it.key == focusRequestKey }
+        if (focusRequestId > 0 && index >= 0) {
+            listState.scrollToItem(index)
+            requestGuideRowFocus(returnFocus) { focusedRowKey == focusRequestKey }
+        }
+    }
 
     Column(modifier.fillMaxSize()) {
         // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
@@ -117,21 +139,29 @@ fun GuideGrid(
         TimeHeader(windowStartMillis, scroll)
 
         LazyColumn(
+            state = listState,
             contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {
-            items(rows, key = { it.key }) { row ->
+            itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
                 GuideRow(
                     row = row,
+                    isFirstRow = index == 0,
+                    isLastRow = index == rows.lastIndex,
                     windowStartMillis = windowStartMillis,
                     nowMillis = now,
                     scroll = scroll,
                     isSelected = row.key == selectedKey,
                     strength = strength(row.primary, row.variants),
+                    focusRequester = if (row.key == focusRequestKey) returnFocus else null,
                     onSelect = { onSelectRow(row) },
-                    onFocus = { onFocusRow(row) },
+                    onOpenOptions = { onOpenRowOptions(row) },
+                    onOptionsRelease = onRowOptionsRelease,
+                    onFocus = {
+                        focusedRowKey = row.key
+                        onFocusRow(row)
+                    },
                     onProgramme = { programme -> onProgramme(row, programme) },
-                    onToggleFavourite = { onToggleFavourite(row) },
                     onExitLeft = onExitLeftFromChannel,
                 )
             }
@@ -150,9 +180,12 @@ fun GuideGrid(
 fun ChannelList(
     rows: List<ChannelsViewModel.Row>,
     selectedKey: Any?,
+    focusRequestKey: Any? = null,
+    focusRequestId: Int = 0,
     onSelectRow: (ChannelsViewModel.Row) -> Unit,
+    onOpenRowOptions: (ChannelsViewModel.Row) -> Unit,
+    onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
-    onToggleFavourite: (ChannelsViewModel.Row) -> Unit = {},
     onExitLeftFromChannel: () -> Boolean = { false },
     modifier: Modifier = Modifier,
     /** Touch only: what a long press does (a remote has no long press — OK is [onSelectRow]). */
@@ -160,20 +193,38 @@ fun ChannelList(
 ) {
     val now = System.currentTimeMillis()
     val strength by rememberStrength()
+    val listState = rememberLazyListState()
+    val returnFocus = remember { FocusRequester() }
+    var focusedRowKey by remember { mutableStateOf<Any?>(null) }
+    androidx.compose.runtime.LaunchedEffect(focusRequestId, focusRequestKey) {
+        val index = rows.indexOfFirst { it.key == focusRequestKey }
+        if (focusRequestId > 0 && index >= 0) {
+            listState.scrollToItem(index)
+            requestGuideRowFocus(returnFocus) { focusedRowKey == focusRequestKey }
+        }
+    }
     LazyColumn(
         modifier = modifier.fillMaxSize(),
+        state = listState,
         contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        items(rows, key = { it.key }) { row ->
+        itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
             ChannelListRow(
                 row = row,
+                isFirstRow = index == 0,
+                isLastRow = index == rows.lastIndex,
                 nowMillis = now,
                 isSelected = row.key == selectedKey,
                 strength = strength(row.primary, row.variants),
+                focusRequester = if (row.key == focusRequestKey) returnFocus else null,
                 onSelect = { onSelectRow(row) },
-                onFocus = { onFocusRow(row) },
-                onToggleFavourite = { onToggleFavourite(row) },
+                onOpenOptions = { onOpenRowOptions(row) },
+                onOptionsRelease = onRowOptionsRelease,
+                onFocus = {
+                    focusedRowKey = row.key
+                    onFocusRow(row)
+                },
                 onExitLeft = onExitLeftFromChannel,
                 onLongPress = onLongPressRow?.let { { it(row) } },
             )
@@ -242,12 +293,16 @@ private fun StrengthMark(strength: StreamStrength?) {
 @Composable
 private fun ChannelListRow(
     row: ChannelsViewModel.Row,
+    isFirstRow: Boolean,
+    isLastRow: Boolean,
     nowMillis: Long,
     isSelected: Boolean,
     strength: StreamStrength?,
+    focusRequester: FocusRequester?,
     onSelect: () -> Unit,
+    onOpenOptions: () -> Unit,
+    onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
-    onToggleFavourite: () -> Unit,
     onExitLeft: () -> Boolean,
     onLongPress: (() -> Unit)? = null,
 ) {
@@ -255,24 +310,37 @@ private fun ChannelListRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .background(
                 if (isSelected) MaterialTheme.colorScheme.primaryContainer
                 else MaterialTheme.colorScheme.surface,
+                CELL_SHAPE,
             )
             .then(
-                if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp))
+                if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, CELL_SHAPE)
                 else Modifier,
             )
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             // LEFT from a row reopens the collapsed rail, exactly like the grid's channel column.
             .onPreviewKeyEvent { e ->
-                if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft) onExitLeft() else false
+                when {
+                    e.type != KeyEventType.KeyDown -> false
+                    isFirstRow && e.key == Key.DirectionUp -> true
+                    isLastRow && e.key == Key.DirectionDown -> true
+                    e.key == Key.DirectionLeft -> onExitLeft()
+                    else -> false
+                }
             }
             .onFocusChanged {
                 focused = it.isFocused
                 if (it.isFocused) onFocus()
             }
-            .combinedClickable(onClick = onSelect, onLongClick = onLongPress)
+            .guideChannelActivation(
+                enabled = focused,
+                onClick = onSelect,
+                onLongClick = { onLongPress?.invoke() ?: onOpenOptions() },
+                onLongClickRelease = onOptionsRelease,
+            )
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -294,7 +362,7 @@ private fun ChannelListRow(
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    row.primary.shownName,
+                    row.shownName,
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -349,16 +417,20 @@ private fun ChannelListRow(
                 )
             }
         }
-        IconButton(onClick = onToggleFavourite, modifier = Modifier.size(40.dp)) {
-            Icon(
-                imageVector = if (row.primary.favourite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                contentDescription = if (row.primary.favourite) stringResource(R.string.common_remove_favourite)
-                else stringResource(R.string.common_favourite),
-                tint = if (row.primary.favourite) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        // Favouriting lives in the long-press menu now; the row only shows a small marker.
+        if (row.primary.favourite) FavouriteMarker()
     }
+}
+
+/** A small, non-focusable star on favourite channels — status only, not a button. */
+@Composable
+private fun FavouriteMarker() {
+    Icon(
+        imageVector = Icons.Filled.Star,
+        contentDescription = stringResource(R.string.common_favourite),
+        tint = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 6.dp).size(16.dp),
+    )
 }
 
 @Composable
@@ -392,50 +464,75 @@ private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundat
 @Composable
 private fun GuideRow(
     row: ChannelsViewModel.Row,
+    isFirstRow: Boolean,
+    isLastRow: Boolean,
     windowStartMillis: Long,
     nowMillis: Long,
     scroll: androidx.compose.foundation.ScrollState,
     isSelected: Boolean,
     strength: StreamStrength? = null,
+    focusRequester: FocusRequester?,
     onSelect: () -> Unit,
+    onOpenOptions: () -> Unit,
+    onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
     onProgramme: (Programme) -> Unit,
-    onToggleFavourite: () -> Unit = {},
     onExitLeft: () -> Boolean = { false },
 ) {
     // Focus (the d-pad border) just moves the highlight. Selection (the filled cell) is the
     // channel the preview is playing — it only changes when you press OK.
     var focused by remember { mutableStateOf(false) }
 
-    Row(Modifier.fillMaxWidth().height(ROW_HEIGHT)) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(ROW_HEIGHT)
+            // Never let a held vertical direction fall out of the lazy guide at either edge.
+            // Without this boundary Compose's spatial search can choose MainScreen's global rail.
+            .onPreviewKeyEvent { event ->
+                val direction = event.key.guideVerticalDirection()
+                event.type == KeyEventType.KeyDown && direction != null &&
+                    GuideVerticalFocusBoundary.shouldConsume(
+                        blockUp = isFirstRow,
+                        blockDown = isLastRow,
+                        direction = direction,
+                    )
+            },
+    ) {
 
         // ---- Fixed channel cell (does not scroll) --------------------------------------
         Row(
             Modifier
                 .width(CHANNEL_COLUMN)
                 .fillMaxSize()
-                .clip(RoundedCornerShape(8.dp))
+                .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 .background(
                     if (isSelected) MaterialTheme.colorScheme.primaryContainer
                     else MaterialTheme.colorScheme.surface,
+                    CELL_SHAPE,
                 )
                 .then(
                     if (focused) Modifier.border(
-                        2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp),
+                        2.dp, MaterialTheme.colorScheme.primary, CELL_SHAPE,
                     ) else Modifier,
                 )
+                .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 // LEFT from this leftmost column asks the host to reopen the collapsed category
                 // rail; onExitLeft consumes the key only when it handled it (rail was hidden), so
                 // moving left onto programme blocks and into an already-visible rail still works.
-                .onPreviewKeyEvent { e ->
-                    if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft) onExitLeft()
-                    else false
-                }
+                // The remote's Menu / Info key opens the channel menu too, for remotes (Fire TV)
+                // where holding OK is awkward.
+                .onPreviewKeyEvent { e -> handleChannelKey(e, onExitLeft, onOpenOptions) }
                 .onFocusChanged {
                     focused = it.isFocused
                     if (it.isFocused) onFocus()
                 }
-                .clickable(onClick = onSelect)
+                .guideChannelActivation(
+                    enabled = focused,
+                    onClick = onSelect,
+                    onLongClick = onOpenOptions,
+                    onLongClickRelease = onOptionsRelease,
+                )
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -457,7 +554,7 @@ private fun GuideRow(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        row.primary.shownName,
+                        row.shownName,
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -474,21 +571,8 @@ private fun GuideRow(
                     )
                 }
             }
-            // Favourite toggle. Phone/tablet users had no visible way to favourite from the guide
-            // (only the Channel Manager) — this puts a tappable star on every row; it stays d-pad
-            // focusable so it works from a TV remote too.
-            IconButton(
-                onClick = onToggleFavourite,
-                modifier = Modifier.size(40.dp),
-            ) {
-                Icon(
-                    imageVector = if (row.primary.favourite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                    contentDescription = if (row.primary.favourite) stringResource(R.string.common_remove_favourite)
-                    else stringResource(R.string.common_favourite),
-                    tint = if (row.primary.favourite) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            // Favouriting lives in the long-press menu now; the cell only shows a small marker.
+            if (row.primary.favourite) FavouriteMarker()
         }
 
         Spacer(Modifier.width(3.dp))
@@ -504,8 +588,7 @@ private fun GuideRow(
                         .width(HALF_HOUR_WIDTH * HOURS_IN_WINDOW.toFloat() * 2)
                         .fillMaxSize()
                         .padding(end = 3.dp)
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.4f)),
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.4f), BLOCK_SHAPE),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     Text(
@@ -555,28 +638,30 @@ private fun GuideRow(
 @Composable
 private fun ProgrammeBlock(title: String, width: Dp, isNow: Boolean, progress: Float, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    // Performance on TV boxes: a guide screen holds hundreds of these, so no `clip()` (each one
+    // would get its own render layer) - the shape is drawn by background/border instead - and a
+    // single focus node via `clickable` (an extra `focusable()` doubled the focus tree).
     Box(
         Modifier
             .width(width)
             .fillMaxSize()
             .padding(end = 3.dp)
-            .clip(RoundedCornerShape(6.dp))
             .background(
                 when {
                     focused -> MaterialTheme.colorScheme.primary
                     isNow -> MaterialTheme.colorScheme.primaryContainer
                     else -> MaterialTheme.colorScheme.surfaceVariant
                 },
+                BLOCK_SHAPE,
             )
             .then(
                 if (focused || isNow) Modifier.border(
                     if (focused) 2.dp else 1.dp,
                     MaterialTheme.colorScheme.primary,
-                    RoundedCornerShape(6.dp),
+                    BLOCK_SHAPE,
                 ) else Modifier,
             )
             .onFocusChanged { focused = it.isFocused }
-            .focusable()
             .clickable(onClick = onClick),
     ) {
         Text(
@@ -596,11 +681,30 @@ private fun ProgrammeBlock(title: String, width: Dp, isNow: Boolean, progress: F
             Box(
                 Modifier
                     .align(Alignment.BottomStart)
+                    // Inset so the bar sits inside the rounded corners without needing a clip.
+                    .padding(horizontal = 4.dp)
                     .fillMaxWidth(progress.coerceIn(0f, 1f))
                     .height(3.dp)
                     .background(MaterialTheme.colorScheme.primary),
             )
         }
+    }
+}
+
+/**
+ * Shared key handling for a channel cell/row: LEFT may reopen the category rail (consumed only
+ * when [onExitLeft] handled it); the remote's Menu or Info key opens the channel menu.
+ */
+private fun handleChannelKey(
+    e: androidx.compose.ui.input.key.KeyEvent,
+    onExitLeft: () -> Boolean,
+    onMenu: () -> Unit,
+): Boolean {
+    if (e.type != KeyEventType.KeyDown) return false
+    return when (e.key) {
+        Key.DirectionLeft -> onExitLeft()
+        Key.Menu, Key.Info -> { onMenu(); true }
+        else -> false
     }
 }
 
@@ -612,12 +716,135 @@ private fun widthFor(fromMillis: Long, toMillis: Long): Dp {
 
 // A weak TV box will happily scroll this; the whole strip is ~12h * 60 * 4dp = ~2880dp wide.
 private const val MINUTE_DP = 4f
+/**
+ * Lazy rows are not guaranteed to have a focus target in the same frame as a scroll. Try
+ * again only while Compose rejects the request; once accepted, stop immediately so a fast user
+ * can move away with the d-pad without a later retry snapping focus back.
+ */
+private suspend fun requestGuideRowFocus(requester: FocusRequester, isTargetFocused: () -> Boolean) {
+    repeat(GUIDE_RETURN_FOCUS_ATTEMPTS) { attempt ->
+        if (isTargetFocused()) return
+        delay(if (attempt == 0) GUIDE_RETURN_INITIAL_DELAY_MILLIS else GUIDE_RETURN_RETRY_DELAY_MILLIS)
+        if (isTargetFocused()) return
+        runCatching { requester.requestFocus() }
+        delay(GUIDE_RETURN_SETTLE_DELAY_MILLIS)
+        if (isTargetFocused()) return
+    }
+}
+
+private fun Key.guideVerticalDirection(): GuideDirectionRepeatGate.Direction? = when (this) {
+    Key.DirectionUp -> GuideDirectionRepeatGate.Direction.UP
+    Key.DirectionDown -> GuideDirectionRepeatGate.Direction.DOWN
+    else -> null
+}
+
+/**
+ * TV remotes report Select as key events, and Compose's pointer long-click detector does not
+ * consistently interpret Android TV key repeats. Start a timer on key-down so the menu opens as
+ * soon as the threshold is reached, without waiting for release. Native long-press/repeat events
+ * can trigger it earlier; key-up retains an elapsed-time fallback. Pointer/touch users still get
+ * combinedClickable.
+ * When the row's favourite child owns focus this handler is disabled, preserving the star action.
+ */
+@Composable
+@OptIn(ExperimentalFoundationApi::class)
+private fun Modifier.guideChannelActivation(
+    enabled: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    onLongClickRelease: () -> Unit,
+): Modifier {
+    val scope = rememberCoroutineScope()
+    var activeDownTimeMillis by remember { mutableLongStateOf(0L) }
+    var longPressTriggered by remember { mutableStateOf(false) }
+    var longPressJob by remember { mutableStateOf<Job?>(null) }
+    return onPreviewKeyEvent { event ->
+        if (!enabled || !event.key.isGuideSelectKey()) return@onPreviewKeyEvent false
+        when (event.type) {
+            KeyEventType.KeyDown -> {
+                val nativeEvent = event.nativeKeyEvent
+                if (activeDownTimeMillis != nativeEvent.downTime) {
+                    longPressJob?.cancel()
+                    activeDownTimeMillis = nativeEvent.downTime
+                    longPressTriggered = false
+                    val pressDownTimeMillis = nativeEvent.downTime
+                    longPressJob = scope.launch {
+                        delay(GuideChannelActivationPolicy.LONG_PRESS_MILLIS)
+                        if (
+                            activeDownTimeMillis == pressDownTimeMillis &&
+                            !longPressTriggered
+                        ) {
+                            longPressTriggered = true
+                            longPressJob = null
+                            onLongClick()
+                        }
+                    }
+                }
+                if (
+                    !longPressTriggered &&
+                    (nativeEvent.isLongPress || nativeEvent.repeatCount > 0)
+                ) {
+                    longPressJob?.cancel()
+                    longPressJob = null
+                    longPressTriggered = true
+                    onLongClick()
+                }
+                true
+            }
+            KeyEventType.KeyUp -> {
+                longPressJob?.cancel()
+                longPressJob = null
+                val wasLongPress = longPressTriggered
+                val heldMillis = (
+                    event.nativeKeyEvent.eventTime - activeDownTimeMillis
+                ).coerceAtLeast(0L)
+                activeDownTimeMillis = 0L
+                longPressTriggered = false
+                if (wasLongPress) {
+                    onLongClickRelease()
+                    return@onPreviewKeyEvent true
+                }
+                val action = GuideChannelActivationPolicy.action(
+                    heldMillis = heldMillis,
+                    systemReportedLongPress = false,
+                )
+                when (action) {
+                    GuideChannelActivationPolicy.Action.WATCH -> onClick()
+                    GuideChannelActivationPolicy.Action.OPEN_OPTIONS -> {
+                        onLongClick()
+                        // This fallback opens on key-up, so no later release event is coming.
+                        onLongClickRelease()
+                    }
+                }
+                true
+            }
+            else -> true
+        }
+    }.combinedClickable(
+        onClick = onClick,
+        onLongClick = {
+            // Pointer/touch long-clicks have no Select key-up for the dialog guard to observe.
+            onLongClick()
+            onLongClickRelease()
+        },
+    )
+}
+
+private fun Key.isGuideSelectKey(): Boolean =
+    this == Key.DirectionCenter || this == Key.Enter || this == Key.NumPadEnter
+
+private const val GUIDE_RETURN_FOCUS_ATTEMPTS = 6
+private const val GUIDE_RETURN_INITIAL_DELAY_MILLIS = 100L
+private const val GUIDE_RETURN_RETRY_DELAY_MILLIS = 250L
+private const val GUIDE_RETURN_SETTLE_DELAY_MILLIS = 50L
 private const val HOURS_IN_WINDOW = 24
 private const val HALF_HOUR_MS = 30 * 60 * 1000L
 private val CHANNEL_COLUMN = 220.dp
 private val ROW_HEIGHT = 64.dp
 // Floor for a programme block so a nearly-finished or very short show still shows its name.
 private val MIN_BLOCK_WIDTH = 72.dp
+private val BLOCK_SHAPE = RoundedCornerShape(6.dp)
+private val CELL_SHAPE = RoundedCornerShape(8.dp)
 private val HALF_HOUR_WIDTH: Dp = (30 * MINUTE_DP).dp
 
 private val clockFormat = SimpleDateFormat("HH:mm", Locale.getDefault())

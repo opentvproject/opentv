@@ -17,6 +17,28 @@ object DownloadSizes {
     fun contentRangeTotal(header: String?): Long? =
         header?.substringAfterLast('/', "")?.trim()?.toLongOrNull()?.takeIf { it > 0 }
 
+    /**
+     * Whether a response to `Range: bytes=[offset]-` really carries on from [offset]: a 206 whose
+     * `Content-Range` starts there. A 200 is the whole file again and can't be appended.
+     */
+    fun resumesAt(code: Int, contentRange: String?, offset: Long): Boolean {
+        if (code != 206) return false
+        val start = contentRange?.substringAfter("bytes", "")?.trim()?.substringBefore('-')?.trim()?.toLongOrNull()
+        return start == offset
+    }
+
+    /**
+     * An Xtream film/episode address (`/movie/{user}/{pass}/{id}.ext`) rebuilt with the provider's
+     * server and login as they are now. Anything that isn't that shape is returned untouched.
+     */
+    fun withCurrentLogin(url: String, base: String, username: String?, password: String?): String {
+        if (username.isNullOrBlank() || password.isNullOrBlank()) return url
+        val match = XTREAM_VOD.find(url) ?: return url
+        return "${base.trimEnd('/')}/${match.groupValues[1]}/$username/$password/${match.groupValues[2]}"
+    }
+
+    private val XTREAM_VOD = Regex("^https?://[^/]+/(movie|series)/[^/]+/[^/]+/([^/?]+)$")
+
     /** "1.4 GB", "700 MB", "512 KB" — decimal units, the way storage is sold and shown in Settings. */
     fun format(bytes: Long): String = when {
         bytes >= 1_000_000_000L -> String.format(Locale.US, "%.1f GB", bytes / 1_000_000_000.0)

@@ -8,9 +8,11 @@ package app.opentv.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
+import app.opentv.data.model.shownName
 import app.opentv.data.model.EpgFeed
 import app.opentv.data.model.LiveStreamFormat
 import app.opentv.data.model.Episode
@@ -23,9 +25,11 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StremioStream
 import app.opentv.data.model.StreamKind
+import app.opentv.data.model.catchupCovers
 import app.opentv.data.parser.displayTitle
 import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.repo.CatalogRepository
+import app.opentv.data.work.SyncWorker
 import app.opentv.data.repo.GenreGroup
 import app.opentv.data.repo.MovieVariantGroup
 import app.opentv.data.repo.PersonTitle
@@ -49,6 +53,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.debounce
@@ -176,6 +181,28 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
      * channel URLs in place, so the switch takes effect without a re-sync; the observed source list
      * then re-emits with the new [Source.liveFormat]. A no-op for M3U sources and unchanged values.
      */
+    /**
+     * Switches a provider off or on without losing it. Turning it back on refreshes it, since its
+     * catalogue may have gone stale while it was off — what's on disk shows straight away meanwhile.
+     */
+    fun setEnabled(source: Source, enabled: Boolean) {
+        if (source.enabled == enabled) return
+        viewModelScope.launch {
+            graph.catalogRepository.setSourceEnabled(source.id, enabled)
+            if (enabled) SyncWorker.refreshNow(getApplication())
+        }
+    }
+
+    /** Per-provider channels / movies / series. Anything newly turned on is fetched straight away. */
+    fun setContent(source: Source, live: Boolean, movies: Boolean, series: Boolean) {
+        viewModelScope.launch {
+            graph.catalogRepository.setSourceContent(source.id, live, movies, series)
+            val added = (live && !source.syncLive) || (movies && !source.syncMovies) ||
+                (series && !source.syncSeries)
+            if (added && source.enabled) SyncWorker.refreshNow(getApplication())
+        }
+    }
+
     fun setLiveFormat(source: Source, format: LiveStreamFormat) {
         if (source.kind != SourceKind.XTREAM || source.liveFormat == format) return
         viewModelScope.launch { graph.catalogRepository.setLiveFormat(source.id, format) }
@@ -231,18 +258,46 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      * filter across every underlying id at once. This is the on-device version of what
      * Viewella did on a server it had to pay for.
      */
-    data class CategoryGroup(val key: String, val label: String, val ids: List<String>)
+    data class CategoryGroup(
+        val key: String,
+        val label: String,
+        val ids: List<String>,
+        /** [AppSettings.categoryKey] of every provider category folded in — what switching off uses. */
+        val categoryKeys: List<String> = emptyList(),
+    )
 
-    val categoryGroups: StateFlow<List<CategoryGroup>> =
+    /**
+     * The guide's category groups, minus every category the user switched off. Cold, so start-up
+     * can tell "categories not read yet" apart from "there are none" (see [pickFirstCategory]).
+     */
+    private val categoryGroupsFlow =
         combine(
             graph.catalogRepository.observeCategories(StreamKind.LIVE),
             selectedSource,
-        ) { raw, sourceId ->
+            settings.playlistMode,
+            settings.offCategories,
+            settings.liveCategoryOrder,
+        ) { raw, sourceId, mode, off, order ->
             // Scope the category rail to the chosen provider, so a second playlist's categories show
             // on their own (cardiodoc's "keep sources separate"); null folds across every provider.
-            val scoped = if (sourceId == null) raw else raw.filter { it.sourceId == sourceId }
-            foldCategories(scoped)
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+            val scoped = raw.filter {
+                (sourceId == null || it.sourceId == sourceId) &&
+                    AppSettings.categoryKey(it.sourceId, it.id) !in off
+            }
+            sortLiveCategories(groupCategories(scoped, mode), order)
+        }.flowOn(Dispatchers.Default)
+
+    val categoryGroups: StateFlow<List<CategoryGroup>> =
+        categoryGroupsFlow.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private fun groupCategories(raw: List<Category>, mode: AppSettings.PlaylistMode): List<CategoryGroup> =
+        if (mode == AppSettings.PlaylistMode.ORIGINAL) {
+            raw.map {
+                CategoryGroup(it.id, it.name, listOf(it.id), listOf(AppSettings.categoryKey(it.sourceId, it.id)))
+            }
+        } else {
+            foldCategories(raw)
+        }
 
     /**
      * Folds codec-split provider categories into one logical [CategoryGroup] each — 'UK| GENERAL
@@ -251,38 +306,109 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      * [managerCategoryGroups] so both group the rail identically.
      */
     private fun foldCategories(raw: List<Category>): List<CategoryGroup> {
-        val groups = LinkedHashMap<String, Pair<String, MutableList<String>>>()
+        class Acc(val label: String) {
+            val ids = mutableListOf<String>()
+            val keys = mutableListOf<String>()
+        }
+        val groups = LinkedHashMap<String, Acc>()
         for (category in raw) {
             val n = ChannelNameNormalizer.normalize(category.name)
             val key = n.groupKey.ifEmpty { category.id }
-            val entry = groups.getOrPut(key) { n.baseName to mutableListOf() }
-            entry.second += category.id
+            val entry = groups.getOrPut(key) { Acc(n.baseName) }
+            entry.ids += category.id
+            entry.keys += AppSettings.categoryKey(category.sourceId, category.id)
         }
-        return groups.map { (key, value) -> CategoryGroup(key, value.first, value.second) }
+        return groups.map { (key, acc) -> CategoryGroup(key, acc.label, acc.ids, acc.keys) }
+    }
+
+    /** Channels whose provider category the user switched off — they're never loaded into the guide. */
+    private fun List<Channel>.withoutOffCategories(off: Set<String>): List<Channel> =
+        if (off.isEmpty()) this else filter { AppSettings.categoryKey(it.sourceId, it.categoryId) !in off }
+
+    /** The switched-off categories, for the channel managers to show and toggle. */
+    val offCategories: StateFlow<Set<String>> = settings.offCategories
+
+    /** Switch a whole (logical) category off — its channels vanish from the guide — or back on. */
+    fun setCategoryOff(group: CategoryGroup, off: Boolean) {
+        if (off && !favouritesOnly.value && selectedCategory.value == group.key) {
+            // Don't leave the guide sitting on a category that just disappeared: move to the next one.
+            val visible = visibleCategoryGroups.value
+            val index = visible.indexOfFirst { it.key == group.key }
+            selectedCategory.value = (visible.getOrNull(index + 1) ?: visible.getOrNull(index - 1))?.key
+        }
+        settings.setCategoriesOff(group.categoryKeys, off)
     }
 
     /**
      * The category ids to hide from the guide *right now*: the ids behind every group the user
-     * marked adult — unless the session is unlocked, in which case nothing is hidden.
+     * marked adult or hidden in category settings — unless the session is unlocked, in which case
+     * adult-locked ones appear, but user-hidden categories remain hidden.
      */
     private val hiddenCategoryIds: StateFlow<Set<String>> =
-        combine(categoryGroups, settings.hiddenCategories, settings.hiddenUnlocked) { groups, hidden, unlocked ->
-            if (unlocked) emptySet()
-            else groups.filter { it.key in hidden }.flatMap { it.ids }.toSet()
+        combine(
+            categoryGroups,
+            settings.hiddenCategories,
+            settings.hiddenUnlocked,
+            settings.userHiddenLiveCategories,
+        ) { groups, adultHidden, unlocked, userHidden ->
+            val adultIds = if (unlocked) emptySet() else groups.filter { it.key in adultHidden }.flatMap { it.ids }.toSet()
+            val userIds = groups.filter { it.key in userHidden }.flatMap { it.ids }.toSet()
+            adultIds + userIds
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
-    /** The rail's view of categories: hidden ones drop out until the session is unlocked. */
+    /**
+     * The rail's view of categories: PIN-locked ones drop out until the session is unlocked, and
+     * ones the viewer hid in Display settings drop out for good.
+     */
+    private val visibleCategoryGroupsFlow =
+        combine(
+            categoryGroupsFlow,
+            settings.hiddenCategories,
+            settings.hiddenUnlocked,
+            settings.userHiddenLiveCategories,
+        ) { groups, adultHidden, unlocked, userHidden ->
+            groups.filter { g -> (unlocked || g.key !in adultHidden) && g.key !in userHidden }
+        }
+
     val visibleCategoryGroups: StateFlow<List<CategoryGroup>> =
-        combine(categoryGroups, settings.hiddenCategories, settings.hiddenUnlocked) { groups, hidden, unlocked ->
-            if (unlocked) groups else groups.filter { it.key !in hidden }
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        visibleCategoryGroupsFlow.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /**
+     * True while the guide is still deciding what to open on. Nothing is loaded meanwhile — the
+     * old behaviour of building "All channels" (every channel against the whole EPG window) at
+     * start-up was the slowest thing the app did, and nobody needs all 20k rows to start watching.
+     */
+    private val startupPending = MutableStateFlow(true)
+    private var pickJob: kotlinx.coroutines.Job? = null
+
+    /**
+     * Open the guide on the first visible category. Waits until categories are on disk (a fresh
+     * install's first sync writes them before any channels); a catalogue with channels but no
+     * categories at all (some M3U files) falls back to All.
+     */
+    private fun pickFirstCategory() {
+        startupPending.value = true
+        pickJob?.cancel()
+        pickJob = viewModelScope.launch {
+            val first = combine(visibleCategoryGroupsFlow, graph.catalogRepository.observeChannelCount()) { groups, count ->
+                groups to count
+            }.first { (groups, count) -> groups.isNotEmpty() || count > 0 }.first.firstOrNull()
+            if (startupPending.value) {
+                selectedCategory.value = first?.key
+                favouritesOnly.value = false
+                startupPending.value = false
+            }
+        }
+    }
+
+    init { pickFirstCategory() }
 
     /**
      * One row on screen = one *logical* channel.
      *
      * [primary] is the best-quality variant and what plays on click; [variants] is every
-     * quality of the same channel, for the in-player switch. `UK| BBC ONE SD/HD/FHD/RAW`
-     * is one row, not four — the guide has one BBC One, and so should we.
+     * quality of the same channel, for the in-player switch. In merged mode `UK| BBC ONE SD/HD/FHD/RAW`
+     * is one row, not four; in original playlist mode each channel is kept as its own row.
      */
     @androidx.compose.runtime.Immutable
     data class Row(
@@ -292,8 +418,11 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         val next: Programme?,
         /** Every programme for this channel inside the guide window, start-ordered. */
         val programmes: List<Programme>,
+        val rawName: Boolean = false,
     ) {
-        val key: Any get() = if (primary.groupKey.isEmpty()) primary.id else primary.groupKey
+        val key: Any get() = if (primary.groupKey.isEmpty() || variants.size <= 1) primary.id else primary.groupKey
+        val shownTitle: String get() = primary.shownName(rawName)
+        val shownName: String get() = shownTitle
     }
 
     /**
@@ -304,27 +433,41 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
     private val _guideDayOffset = MutableStateFlow(0)
     val guideDayOffset: StateFlow<Int> = _guideDayOffset.asStateFlow()
 
-    /** Page the guide a day forward/back (clamped to today…+[GUIDE_MAX_DAYS]), or jump back to now. */
+    /**
+     * Page the guide a day forward/back — clamped to yesterday…+[GUIDE_MAX_DAYS] — or jump
+     * back to now.
+     *
+     * Yesterday is reachable because that is where the past is: the guide window starts at
+     * the current half-hour, so a programme that has already aired is not on today's page.
+     */
     fun nudgeGuideDay(delta: Int) {
-        _guideDayOffset.value = (_guideDayOffset.value + delta).coerceIn(0, GUIDE_MAX_DAYS)
+        _guideDayOffset.value = (_guideDayOffset.value + delta).coerceIn(-1, GUIDE_MAX_DAYS)
     }
 
     fun guideToNow() { _guideDayOffset.value = 0 }
 
     val windowStartMillis: StateFlow<Long> =
         combine(nowTick.map { it - it % HALF_HOUR_MILLIS }, _guideDayOffset) { base, day ->
-            // Today tracks the current half-hour so live is always on screen; a future day starts
-            // at that day's local midnight, so the whole day's schedule is browsable and drifts
-            // with real time only on the "today" page.
-            if (day <= 0) base else startOfLocalDay(base) + day * DAY_MILLIS
+            // Today tracks the current half-hour so live is always on screen; any other day
+            // starts at that day's local midnight, so the whole day's schedule is browsable —
+            // which is how yesterday's programmes, and the catch-up they offer, are reached.
+            if (day == 0) base else startOfLocalDay(base, day)
         }.stateIn(
             viewModelScope, SharingStarted.WhileSubscribed(5_000),
             System.currentTimeMillis().let { it - it % HALF_HOUR_MILLIS },
         )
 
-    private fun startOfLocalDay(millis: Long): Long {
+    /**
+     * The local midnight of the day [dayOffset] days away from [millis].
+     *
+     * Calendar arithmetic rather than adding 24-hour chunks: a clock change in the night
+     * would otherwise move the start of the day by an hour — which on a guide that is
+     * drawn to the minute is a whole programme off.
+     */
+    private fun startOfLocalDay(millis: Long, dayOffset: Int): Long {
         val cal = java.util.Calendar.getInstance()
         cal.timeInMillis = millis
+        if (dayOffset != 0) cal.add(java.util.Calendar.DAY_OF_YEAR, dayOffset)
         cal.set(java.util.Calendar.HOUR_OF_DAY, 0)
         cal.set(java.util.Calendar.MINUTE, 0)
         cal.set(java.util.Calendar.SECOND, 0)
@@ -333,89 +476,102 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private data class RowsKey(
+        /** Still choosing the start-up category: load nothing yet. */
+        val pending: Boolean,
+        /** null = All; empty = a category that no longer exists (shows nothing, never "All"). */
         val categoryIds: List<String>?,
         val favs: Boolean,
         val query: String,
         val hiddenIds: Set<String>,
+        val offKeys: Set<String>,
+        val playlistMode: AppSettings.PlaylistMode,
+        val source: Long?,
     )
-
-    /**
-     * The whole guide window's programmes, grouped by their EPG channel id once — the single
-     * expensive step. Grouping the entire catalogue's programmes (hundreds of thousands of rows
-     * on a big provider) is what made every category tap slow, because it used to run inside the
-     * per-category flow and rebuild from scratch each time. Built here once, shared across every
-     * category switch, so a tap only has to regroup that category's channels — quick.
-     *
-     * Keyed on the half-hour bucket (not the raw minute tick) so it holds steady while you flick
-     * between categories and refreshes at most twice an hour; the underlying Room flow also
-     * re-emits on its own when an EPG sync lands new programmes.
-     */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    private val programmeIndex: StateFlow<Map<String, List<Programme>>> =
-        // windowStartMillis is a StateFlow, which already conflates equal values — an explicit
-        // distinctUntilChanged() on it is a no-op (and a build error under our warnings-as-errors).
-        windowStartMillis
-            .flatMapLatest { windowStart ->
-                graph.epgRepository
-                    .observeWindow(windowStart, windowStart + GUIDE_LOOKAHEAD_MILLIS)
-                    .map { programmes -> programmes.groupBy { it.epgChannelId } }
-            }
-            .flowOn(Dispatchers.Default)
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     /** Guards the start-up loading bar so it shows once, on the first build, not on every tap. */
     @Volatile
     private var guideBuilt = false
 
+    /**
+     * The guide's rows for whatever's selected.
+     *
+     * Speed comes from only ever reading what's on screen: the selected category's channels, then
+     * the guide window for *just those channels' guide ids* (see [EpgRepository.observeWindowFor]).
+     * The old pipeline read and grouped the whole catalogue's programme window — hundreds of
+     * thousands of rows on a big provider — before anything could show, and again whenever an EPG
+     * sync touched the table. A category is a few hundred channels, so a tap is now a small query.
+     */
     @OptIn(ExperimentalCoroutinesApi::class)
     val rows: StateFlow<List<Row>> =
-        combine(selectedCategory, favouritesOnly, query, categoryGroups, hiddenCategoryIds) {
-                category, favs, q, groups, hidden ->
-            val ids = category?.let { key -> groups.firstOrNull { it.key == key }?.ids }
-            RowsKey(ids, favs, q, hidden)
+        combine(
+            combine(selectedCategory, categoryGroups, startupPending) { category, groups, pending ->
+                pending to category?.let { key -> groups.firstOrNull { it.key == key }?.ids ?: emptyList() }
+            },
+            favouritesOnly,
+            query,
+            combine(hiddenCategoryIds, settings.offCategories) { hidden, off -> hidden to off },
+            combine(settings.playlistMode, selectedSource) { mode, source -> mode to source },
+        ) { (pending, ids), favs, q, (hidden, off), (mode, source) ->
+            RowsKey(pending, ids, favs, q, hidden, off, mode, source)
         }
-            .combine(selectedSource) { key, source -> key to source }
-            .flatMapLatest { (key, source) ->
+            // Category lists re-emit on every sync; only rebuild when the selection really changed.
+            .distinctUntilChanged()
+            .flatMapLatest { key ->
+                if (key.pending) return@flatMapLatest flowOf(emptyList())
                 val channelFlow = when {
                     key.query.isNotBlank() -> graph.catalogRepository.searchChannels(key.query)
                     key.favs -> graph.catalogRepository.observeFavouriteChannels()
+                    key.categoryIds?.isEmpty() == true -> flowOf(emptyList())
                     key.categoryIds != null -> graph.catalogRepository.observeChannelsIn(key.categoryIds)
-                    else -> graph.catalogRepository.observeChannels(source)
+                    else -> graph.catalogRepository.observeChannels(key.source)
                 }
-                // Combine the (per-category) channel list with the shared, already-grouped
-                // programme index. Switching category rebuilds only the channel→row grouping;
-                // the heavy programme grouping happened once and is reused, so a tap is quick.
-                // Deliberately NOT combined with the minute tick: building "All channels" (20k
-                // rows) can take longer than 60s, and a tick landing mid-build would cancel and
-                // restart it via flatMapLatest so it would never finish. "Now" is captured per
-                // build instead; the guide's live progress bars advance off the screen's clock.
-                combine(channelFlow, programmeIndex) { channels, byEpgChannel ->
-                    val now = System.currentTimeMillis()
-                    // Scope to the chosen provider. The "All" branch already fetched only this source
-                    // in SQL, so this is a no-op there; for favourites/search/category (which don't
-                    // take a sourceId) it's what actually keeps a second playlist separate.
-                    val scoped = if (source == null) channels else channels.filter { it.sourceId == source }
-                    // Adult/hidden channels drop out everywhere they could otherwise leak —
-                    // All, search and favourites — until the session is unlocked.
-                    val visible =
-                        if (key.hiddenIds.isEmpty()) scoped
-                        else scoped.filter { it.categoryId !in key.hiddenIds }
-                    // Show the size-aware loading bar for the FIRST guide build only (start-up).
-                    // After that the guide is built and flicking between categories is cheap, so
-                    // don't flash a loading line on every tap — that bar was only ever meant for
-                    // the one-time heavy load, and leaking it per-category read as a stuck "100%".
-                    val firstBuild = !guideBuilt
-                    if (firstBuild) StatusBus.set(sizeMessage(visible.size), 0f)
-                    buildRows(visible, byEpgChannel, now, reportProgress = firstBuild)
-                }
+                channelFlow
+                    .map { channels ->
+                        // Scope to the chosen provider. The "All" branch already fetched only this
+                        // source in SQL, so this is a no-op there; for favourites/search/category
+                        // (which don't take a sourceId) it's what keeps a second playlist separate.
+                        val scoped = if (key.source == null) channels else channels.filter { it.sourceId == key.source }
+                        // Adult/hidden and switched-off categories drop out everywhere they could
+                        // otherwise leak — All, search and favourites.
+                        val visible =
+                            if (key.hiddenIds.isEmpty()) scoped
+                            else scoped.filter { it.categoryId !in key.hiddenIds }
+                        visible.withoutOffCategories(key.offKeys)
+                    }
+                    // A favourite toggle elsewhere re-emits the channel table; skip identical lists.
+                    .distinctUntilChanged()
+                    .flatMapLatest { visible ->
+                        val guideIds = HashSet<String>()
+                        visible.forEach { guideIds.addAll(it.epgCandidates) }
+                        // Not combined with the minute tick: "now" is captured per build, and the
+                        // guide's live progress bars advance off the screen's own clock. The window
+                        // only moves on the half-hour, which re-reads this category's programmes.
+                        windowStartMillis.flatMapLatest { windowStart ->
+                            graph.epgRepository.observeWindowFor(
+                                guideIds, windowStart, windowStart + GUIDE_LOOKAHEAD_MILLIS,
+                            )
+                        }.map { programmes ->
+                            // Show the size-aware loading bar for the FIRST guide build only.
+                            val firstBuild = !guideBuilt
+                            if (firstBuild) StatusBus.set(sizeMessage(visible.size), 0f)
+                            buildRows(
+                                channels = visible,
+                                byEpgChannel = programmes.groupBy { it.epgChannelId },
+                                now = System.currentTimeMillis(),
+                                reportProgress = firstBuild,
+                                mergeChannels = (key.playlistMode == AppSettings.PlaylistMode.MERGED),
+                                rawNames = (key.playlistMode == AppSettings.PlaylistMode.ORIGINAL),
+                            )
+                        }
+                    }
             }
-            // Grouping thousands of channels against a 12-hour, all-feeds programme window is heavy
-            // enough to freeze the UI for a big provider — a category tap that took minutes. Run the
-            // whole pipeline off the main thread so the list just appears when it's ready.
+            // Building rows is list work; keep it off the main thread so the UI never stalls.
             .flowOn(Dispatchers.Default)
             // Once the first guide is on screen, clear the start-up bar — and never show it for a
             // plain category switch again.
-            .onEach { if (!guideBuilt) { guideBuilt = true; StatusBus.set(null) } }
+            .onEach { if (!guideBuilt && !startupPending.value) { guideBuilt = true; StatusBus.set(null) } }
+            // The last rows are kept while the guide is off screen (full-screen TV, a detail page),
+            // so coming back shows the guide at once and focus can land on the channel just watched.
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private fun buildRows(
@@ -423,14 +579,18 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         byEpgChannel: Map<String, List<Programme>>,
         now: Long,
         reportProgress: Boolean = false,
+        mergeChannels: Boolean = true,
+        rawNames: Boolean = false,
     ): List<Row> {
-        // The programme→channel grouping is done once upstream (see [programmeIndex]) and passed
-        // in ready-made, rather than regrouping the whole EPG on every category tap. Grouping is
-        // kept out of SQL because the programme query cannot take a channel-id list without
-        // hitting SQLite's bound-variable cap, and quality-variant folding is pure list work.
+        // The programmes arrive already read for just these channels and grouped by guide id (see
+        // [rows]); quality-variant folding is pure list work.
         val groups = LinkedHashMap<Any, MutableList<Channel>>()
         for (channel in channels) {
-            val key: Any = channel.groupKey.ifEmpty { channel.id }
+            val key: Any = if (mergeChannels) {
+                channel.groupKey.ifEmpty { channel.id }
+            } else {
+                channel.id
+            }
             groups.getOrPut(key) { mutableListOf() } += channel
         }
 
@@ -441,15 +601,19 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         // opens the right copy.
         val picks = graph.diagnostics.picks.value
         return groups.values.map { group ->
-            // Best quality first; among equals, the copy that tested strongest.
-            group.sortWith(
-                compareByDescending<Channel> { it.qualityRank }
-                    .thenByDescending { app.opentv.diagnostics.CopyPicker.sortWeight(picks[it.id]) },
-            )
-            // Only genuinely different qualities are switchable; identical-quality dupes
-            // (same stream in two categories) collapse to one, so no false "2 qualities".
-            val variants = distinctByQuality(group)
-            val primary = if (picks.isEmpty()) variants.first()
+            val variants = if (mergeChannels) {
+                // Best quality first; among equals, the copy that tested strongest.
+                group.sortWith(
+                    compareByDescending<Channel> { it.qualityRank }
+                        .thenByDescending { app.opentv.diagnostics.CopyPicker.sortWeight(picks[it.id]) },
+                )
+                // Only genuinely different qualities are switchable; identical-quality dupes
+                // (same stream in two categories) collapse to one, so no false "2 qualities".
+                distinctByQuality(group)
+            } else {
+                group
+            }
+            val primary = if (picks.isEmpty() || !mergeChannels) variants.first()
             else app.opentv.diagnostics.DiagnosticsRepository.preferredAmong(variants.first(), variants, picks)
 
             // Walk every variant's guide-id candidates (override → provider → matched)
@@ -476,6 +640,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                 now = list.firstOrNull { it.isLiveAt(now) },
                 next = list.firstOrNull { it.startUtcMillis > now },
                 programmes = list,
+                rawName = rawNames,
             )
         }
     }
@@ -489,8 +654,42 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         else -> "Loading $count channels — a big one, bear with me, I'm on it…"
     }
 
+    /**
+     * The programmes this channel has already finished, newest first — the catch-up list.
+     *
+     * The guide grid starts at the current half-hour, so the past never reaches the screen
+     * even though the rows are still in the table. They are exactly what the archive plays
+     * back, and they are the difference between a catch-up feature and a dead button.
+     *
+     * Only what the provider still keeps is offered: a link to a recording it has thrown
+     * away is a 404 waiting to happen.
+     */
+    suspend fun finishedProgrammes(row: Row, nowUtcMillis: Long, limit: Int = 12): List<Programme> =
+        finishedProgrammes(row.primary, row.variants, nowUtcMillis, limit)
+
+    /**
+     * The same list, for a channel the caller already has: the player knows the channel it
+     * is showing and does not have a [Row] to hand.
+     */
+    suspend fun finishedProgrammes(
+        channel: Channel,
+        variants: List<Channel>,
+        nowUtcMillis: Long,
+        limit: Int = 12,
+    ): List<Programme> {
+        if (!channel.tvArchive) return emptyList()
+        val past = graph.epgRepository.finished(
+            epgChannelIds = variants.flatMap { it.epgCandidates },
+            nowUtcMillis = nowUtcMillis,
+            limit = limit,
+        )
+        return past.filter { channel.catchupCovers(it.startUtcMillis, nowUtcMillis) }
+    }
+
     val favourites: StateFlow<List<Channel>> =
-        graph.catalogRepository.observeFavouriteChannels()
+        combine(graph.catalogRepository.observeFavouriteChannels(), settings.offCategories) { favs, off ->
+            favs.withoutOffCategories(off)
+        }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /**
@@ -507,20 +706,26 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun selectCategory(id: String?) {
+        startupPending.value = false
         favouritesOnly.value = false
         selectedCategory.value = id
     }
 
     fun selectFavourites() {
+        startupPending.value = false
         favouritesOnly.value = true
         selectedCategory.value = null
     }
 
-    /** Switch the live guide's provider filter; the category resets since categories differ per source. */
+    /**
+     * Switch the live guide's provider filter. Categories differ per source, so the guide reopens
+     * on the new source's first category — never on a full "All" load.
+     */
     fun selectSource(sourceId: Long?) {
         selectedSource.value = sourceId
         selectedCategory.value = null
         favouritesOnly.value = false
+        pickFirstCategory()
     }
 
     fun search(text: String) { query.value = text }
@@ -535,16 +740,25 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     val searchResults: StateFlow<List<Row>> =
-        searchInput
-            .map { it.trim() }
-            .debounce(200)
-            .distinctUntilChanged()
-            .flatMapLatest { q ->
+        combine(
+            searchInput.map { it.trim() }.debounce(200).distinctUntilChanged(),
+            settings.playlistMode,
+            settings.offCategories,
+        ) { q, mode, off -> Triple(q, mode, off) }
+            .flatMapLatest { (q, mode, off) ->
                 if (q.length < 2) flowOf(emptyList())
                 else graph.catalogRepository.searchChannels(q)
                     // No EPG here — group channels into rows with no now/next. Finding and
                     // playing the channel is the job; guide detail would cost the slow query.
-                    .map { channels -> buildRows(channels, emptyMap(), System.currentTimeMillis()) }
+                    .map { channels ->
+                        buildRows(
+                            channels.withoutOffCategories(off),
+                            emptyMap(),
+                            System.currentTimeMillis(),
+                            mergeChannels = (mode == AppSettings.PlaylistMode.MERGED),
+                            rawNames = (mode == AppSettings.PlaylistMode.ORIGINAL),
+                        )
+                    }
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
@@ -557,14 +771,22 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     val managerResults: StateFlow<List<Row>> =
-        managerInput
-            .map { it.trim() }
-            .debounce(200)
-            .distinctUntilChanged()
-            .flatMapLatest { q ->
+        combine(
+            managerInput.map { it.trim() }.debounce(200).distinctUntilChanged(),
+            settings.playlistMode,
+        ) { q, mode -> q to mode }
+            .flatMapLatest { (q, mode) ->
                 if (q.length < 2) flowOf(emptyList())
                 else graph.catalogRepository.searchChannelsIncludingHidden(q)
-                    .map { channels -> buildRows(channels, emptyMap(), System.currentTimeMillis()) }
+                    .map { channels ->
+                        buildRows(
+                            channels,
+                            emptyMap(),
+                            System.currentTimeMillis(),
+                            mergeChannels = (mode == AppSettings.PlaylistMode.MERGED),
+                            rawNames = (mode == AppSettings.PlaylistMode.ORIGINAL),
+                        )
+                    }
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
@@ -595,9 +817,11 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         combine(
             graph.catalogRepository.observeCategories(StreamKind.LIVE),
             managerSelectedSource,
-        ) { raw, sourceId ->
+            settings.playlistMode,
+            settings.liveCategoryOrder,
+        ) { raw, sourceId, mode, order ->
             val scoped = if (sourceId == null) raw else raw.filter { it.sourceId == sourceId }
-            foldCategories(scoped)
+            sortLiveCategories(groupCategories(scoped, mode), order)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /**
@@ -607,15 +831,23 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     val managerRows: StateFlow<List<Row>> =
-        combine(managerSelectedSource, managerSelectedCategory, managerCategoryGroups) { source, key, groups ->
+        combine(managerSelectedSource, managerSelectedCategory, managerCategoryGroups, settings.playlistMode) { source, key, groups, mode ->
             val ids = key?.let { k -> groups.firstOrNull { it.key == k }?.ids }
-            source to ids
+            Triple(source, ids, mode)
         }
             .distinctUntilChanged()
-            .flatMapLatest { (source, ids) ->
+            .flatMapLatest { (source, ids, mode) ->
                 if (ids.isNullOrEmpty()) flowOf(emptyList())
                 else graph.catalogRepository.observeChannelsInIncludingHidden(source, ids)
-                    .map { channels -> buildRows(channels, emptyMap(), System.currentTimeMillis()) }
+                    .map { channels ->
+                        buildRows(
+                            channels,
+                            emptyMap(),
+                            System.currentTimeMillis(),
+                            mergeChannels = (mode == AppSettings.PlaylistMode.MERGED),
+                            rawNames = (mode == AppSettings.PlaylistMode.ORIGINAL),
+                        )
+                    }
             }
             .flowOn(Dispatchers.Default)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -666,6 +898,8 @@ class EpgViewModel(app: Application) : AndroidViewModel(app) {
         val feeds: List<EpgFeed> = emptyList(),
         val syncing: Boolean = false,
         val statusLine: String? = null,
+        /** Built-in feed the app thinks fits this region, offered but never auto-enabled. */
+        val suggestion: String? = null,
     )
 
     private val _ui = MutableStateFlow(UiState())
@@ -678,6 +912,30 @@ class EpgViewModel(app: Application) : AndroidViewModel(app) {
                 _ui.value = _ui.value.copy(feeds = feeds)
             }
         }
+        viewModelScope.launch {
+            graph.settings.epgSuggestion.collect { name ->
+                _ui.value = _ui.value.copy(suggestion = name)
+            }
+        }
+    }
+
+    /**
+     * Accepts the offered guide. This is the only place a built-in feed gets enabled from the
+     * suggestion, and it is a tap the user made — the download that follows is their choice.
+     */
+    fun acceptSuggestion() {
+        val name = _ui.value.suggestion ?: return
+        viewModelScope.launch {
+            graph.settings.setEpgSuggestion(null)
+            _ui.value.feeds.firstOrNull { it.name == name }?.let { feed ->
+                graph.epgRepository.setFeedEnabled(feed.id, true)
+                refresh()
+            }
+        }
+    }
+
+    fun dismissSuggestion() {
+        viewModelScope.launch { graph.settings.setEpgSuggestion(null) }
     }
 
     fun setEnabled(feed: EpgFeed, enabled: Boolean) {
@@ -726,12 +984,148 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
         val progress: Float,
     )
 
+    data class HistoryItem(
+        val mediaKey: String,
+        val title: String,
+        val resumeTitle: String,
+        val subtitle: String?,
+        val posterUrl: String?,
+        val streamUrl: String,
+        val progress: Float,
+        val isWatched: Boolean,
+        val movie: Movie? = null,
+        val series: Series? = null,
+    )
+
     @OptIn(ExperimentalCoroutinesApi::class)
     val continueWatching: StateFlow<List<ResumeItem>> =
         settings.activeProfileId
             .flatMapLatest { pid -> graph.playbackPositions.observeRecent(pid) }
             .mapLatest { positions -> positions.filter { !it.isFinished }.mapNotNull { resolveResume(it) } }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** Continue Watching filtered to movies only — for the Movies tab. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val continueWatchingMovies: StateFlow<List<ResumeItem>> =
+        settings.activeProfileId
+            .flatMapLatest { pid -> graph.playbackPositions.observeRecent(pid) }
+            .mapLatest { positions ->
+                positions.filter { !it.isFinished && it.mediaKey.startsWith("movie:") }
+                    .mapNotNull { resolveResume(it) }
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** Continue Watching filtered to episodes only — for the Shows tab. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val continueWatchingEpisodes: StateFlow<List<ResumeItem>> =
+        settings.activeProfileId
+            .flatMapLatest { pid -> graph.playbackPositions.observeRecent(pid) }
+            .mapLatest { positions ->
+                positions.filter { !it.isFinished && it.mediaKey.startsWith("ep:") }
+                    .mapNotNull { resolveResume(it) }
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val favouriteMovies: StateFlow<List<Movie>> =
+        graph.catalogRepository.observeFavouriteMovies()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val favouriteSeries: StateFlow<List<Series>> =
+        graph.catalogRepository.observeFavouriteSeries()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val watchHistory: StateFlow<List<HistoryItem>> =
+        settings.activeProfileId
+            .flatMapLatest { profileId -> graph.playbackPositions.observeForProfile(profileId) }
+            .mapLatest { positions ->
+                val parsed = positions.mapNotNull { position ->
+                    val parts = position.mediaKey.split(":", limit = 2)
+                    if (parts.size != 2) return@mapNotNull null
+                    val id = parts[1].toLongOrNull() ?: return@mapNotNull null
+                    Triple(position, parts[0], id)
+                }
+                val movieIds = parsed.filter { it.second == "movie" }.map { it.third }
+                val episodeIds = parsed.filter { it.second == "ep" }.map { it.third }
+                val moviesById = graph.catalogRepository.moviesByIds(movieIds)
+                val episodesById = graph.catalogRepository.episodesByIds(episodeIds)
+                val seriesByProviderId = graph.catalogRepository.seriesForProviderIds(
+                    episodesById.values.map { it.seriesId },
+                )
+
+                val seenShows = mutableSetOf<Pair<Long, Boolean>>()
+                buildList {
+                    for ((position, kind, id) in parsed) {
+                        val progress = if (position.durationMillis > 0) {
+                            (position.positionMillis.toFloat() / position.durationMillis).coerceIn(0f, 1f)
+                        } else {
+                            0f
+                        }
+                        when (kind) {
+                            "movie" -> moviesById[id]?.let { movie ->
+                                add(
+                                    HistoryItem(
+                                        mediaKey = position.mediaKey,
+                                        title = movie.displayTitle,
+                                        resumeTitle = movie.displayTitle,
+                                        subtitle = movie.year?.toString(),
+                                        posterUrl = movie.posterUrl,
+                                        streamUrl = movie.streamUrl,
+                                        progress = progress,
+                                        isWatched = position.isFinished,
+                                        movie = movie,
+                                    ),
+                                )
+                            }
+                            "ep" -> {
+                                val episode = episodesById[id] ?: continue
+                                val show = seriesByProviderId[episode.sourceId to episode.seriesId]
+                                    ?: continue
+                                if (seenShows.add(show.id to position.isFinished)) {
+                                    val episodeLabel = "S${episode.season} E${episode.episodeNumber}"
+                                    add(
+                                        HistoryItem(
+                                            mediaKey = position.mediaKey,
+                                            title = show.displayTitle,
+                                            resumeTitle = episode.title.ifBlank { show.displayTitle },
+                                            subtitle = "$episodeLabel · ${episode.title.ifBlank { episodeLabel }}",
+                                            posterUrl = show.posterUrl ?: episode.stillUrl,
+                                            streamUrl = episode.streamUrl,
+                                            progress = progress,
+                                            isWatched = position.isFinished,
+                                            series = show,
+                                        ),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000, replayExpirationMillis = 0),
+                emptyList(),
+            )
+
+    fun clearHistoryItem(item: HistoryItem) {
+        val profileId = settings.activeProfileId.value
+        viewModelScope.launch {
+            when {
+                item.movie != null -> graph.playbackPositions.delete(profileId, item.mediaKey)
+                item.series != null -> graph.playbackPositions.deleteForSeries(
+                    profileId,
+                    item.series.sourceId,
+                    item.series.seriesId,
+                )
+            }
+        }
+    }
+
+    fun clearWatchHistory() {
+        val profileId = settings.activeProfileId.value
+        viewModelScope.launch { graph.playbackPositions.deleteForProfile(profileId) }
+    }
 
     private suspend fun resolveResume(pos: PlaybackPosition): ResumeItem? {
         val parts = pos.mediaKey.split(":", limit = 2)
@@ -767,32 +1161,56 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
         graph.sourceRepository.observeAll()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    // Category chips scoped to the chosen provider: pick a provider and you see only its categories,
-    // and since a category id belongs to one provider, the grid you then open is already that
-    // provider's titles. null folds categories across every provider ("All sources").
+    // Category chips scoped to the chosen provider and filtered/ordered by user settings.
     val movieCategories: StateFlow<List<Category>> =
         combine(
             graph.catalogRepository.observeCategories(StreamKind.MOVIE),
             selectedVodSource,
-        ) { raw, sourceId -> if (sourceId == null) raw else raw.filter { it.sourceId == sourceId } }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+            settings.userHiddenMovieCategories,
+            settings.movieCategoryOrder,
+        ) { raw, sourceId, hidden, order ->
+            val scoped = if (sourceId == null) raw else raw.filter { it.sourceId == sourceId }
+            val visible = scoped.filterNot { isVodCategoryHidden(it, hidden) }
+            sortVodCategories(visible, order)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val seriesCategories: StateFlow<List<Category>> =
         combine(
             graph.catalogRepository.observeCategories(StreamKind.SERIES),
             selectedVodSource,
-        ) { raw, sourceId -> if (sourceId == null) raw else raw.filter { it.sourceId == sourceId } }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+            settings.userHiddenSeriesCategories,
+            settings.seriesCategoryOrder,
+        ) { raw, sourceId, hidden, order ->
+            val scoped = if (sourceId == null) raw else raw.filter { it.sourceId == sourceId }
+            val visible = scoped.filterNot { isVodCategoryHidden(it, hidden) }
+            sortVodCategories(visible, order)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    val movies: StateFlow<List<Movie>> = movieCategory
-        .flatMapLatest { graph.catalogRepository.observeMovies(it) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val movies: StateFlow<List<Movie>> = combine(movieCategory, selectedVodSource) { category, sourceId ->
+        category to sourceId
+    }.flatMapLatest { (category, sourceId) ->
+        if (category == null) flowOf(emptyList())
+        else graph.catalogRepository.observeMovies(category, sourceId)
+    }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000, replayExpirationMillis = 0),
+            emptyList(),
+        )
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    val series: StateFlow<List<Series>> = seriesCategory
-        .flatMapLatest { graph.catalogRepository.observeSeries(it) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val series: StateFlow<List<Series>> = combine(seriesCategory, selectedVodSource) { category, sourceId ->
+        category to sourceId
+    }.flatMapLatest { (category, sourceId) ->
+        if (category == null) flowOf(emptyList())
+        else graph.catalogRepository.observeSeries(category, sourceId)
+    }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000, replayExpirationMillis = 0),
+            emptyList(),
+        )
 
     fun selectMovieCategory(id: String?) { movieCategory.value = id }
 
@@ -900,23 +1318,31 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
                     prev.movieCount == movieCount && prev.seriesCount == seriesCount
                 ) return@withLock
 
-                // One scan of each library (repo switches to IO), reused across every computed row.
-                val allMovies = runCatching { graph.catalogRepository.allMovies() }.getOrDefault(emptyList())
-                val allSeries = runCatching { graph.catalogRepository.allSeries() }.getOrDefault(emptyList())
-
-                _recommendedMovies.value = runCatching {
-                    graph.catalogRepository.recommendedMoviesFrom(allMovies, profileId)
-                }.getOrDefault(emptyList())
-                _movieGenreRows.value = runCatching {
-                    graph.catalogRepository.moviesByGenreFrom(allMovies)
-                }.getOrDefault(emptyList())
-                _seriesGenreRows.value = runCatching {
-                    graph.catalogRepository.seriesByGenreFrom(allSeries)
-                }.getOrDefault(emptyList())
+                // Keep the full catalogue scans sequential: a large Movies list should be eligible
+                // for collection before the full Shows list is loaded.
+                loadMovieHomeFeeds(profileId)
+                loadSeriesHomeFeeds()
 
                 loadedHomeFeeds = HomeFeedsKey(profileId, movieCount, seriesCount)
             }
         }
+    }
+
+    private suspend fun loadMovieHomeFeeds(profileId: Long) {
+        val movies = runCatching { graph.catalogRepository.allMovies() }.getOrDefault(emptyList())
+        _recommendedMovies.value = runCatching {
+            graph.catalogRepository.recommendedMoviesFrom(movies, profileId)
+        }.getOrDefault(emptyList())
+        _movieGenreRows.value = runCatching {
+            graph.catalogRepository.moviesByGenreFrom(movies)
+        }.getOrDefault(emptyList())
+    }
+
+    private suspend fun loadSeriesHomeFeeds() {
+        val shows = runCatching { graph.catalogRepository.allSeries() }.getOrDefault(emptyList())
+        _seriesGenreRows.value = runCatching {
+            graph.catalogRepository.seriesByGenreFrom(shows)
+        }.getOrDefault(emptyList())
     }
 
     // Movies + series load on demand — the first time the user opens Movies or Shows — rather than
@@ -1381,5 +1807,156 @@ class WebManagerViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         server.stop()
+    }
+}
+
+/**
+ * Drives the category management settings screen.
+ * Supports viewing, reordering and hiding categories for TV channels, Shows and VOD (Movies).
+ */
+class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
+    private val graph = ServiceLocator.get(app)
+    val settings = graph.settings
+
+    val selectedKind = MutableStateFlow(StreamKind.LIVE)
+    val selectedSource = MutableStateFlow<Long?>(null)
+
+    val sources: StateFlow<List<Source>> =
+        graph.sourceRepository.observeAll()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    data class CategoryItem(
+        val key: String,
+        val label: String,
+        val isHidden: Boolean,
+    )
+
+    private data class Params(
+        val kind: StreamKind,
+        val sourceId: Long?,
+        val hiddenLive: Set<String>,
+        val orderLive: List<String>,
+        val hiddenMovie: Set<String>,
+        val orderMovie: List<String>,
+        val hiddenSeries: Set<String>,
+        val orderSeries: List<String>,
+    )
+
+    private data class CategoryPreferences(
+        val hidden: Set<String>,
+        val order: List<String>,
+    )
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val categories: StateFlow<List<CategoryItem>> =
+        combine(
+            combine(selectedKind, selectedSource) { kind, sourceId -> kind to sourceId },
+            combine(settings.userHiddenLiveCategories, settings.liveCategoryOrder, ::CategoryPreferences),
+            combine(settings.userHiddenMovieCategories, settings.movieCategoryOrder, ::CategoryPreferences),
+            combine(settings.userHiddenSeriesCategories, settings.seriesCategoryOrder, ::CategoryPreferences),
+        ) { selection, live, movies, series ->
+            Params(
+                kind = selection.first,
+                sourceId = selection.second,
+                hiddenLive = live.hidden,
+                orderLive = live.order,
+                hiddenMovie = movies.hidden,
+                orderMovie = movies.order,
+                hiddenSeries = series.hidden,
+                orderSeries = series.order,
+            )
+        }.flatMapLatest { p ->
+            graph.catalogRepository.observeCategories(p.kind).map { raw ->
+                val scoped = if (p.sourceId == null) raw else raw.filter { it.sourceId == p.sourceId }
+                when (p.kind) {
+                    StreamKind.LIVE -> {
+                        val sorted = sortLiveCategories(foldLiveCategories(scoped), p.orderLive)
+                        sorted.map { g ->
+                            CategoryItem(
+                                key = g.key,
+                                label = g.label,
+                                isHidden = g.key in p.hiddenLive,
+                            )
+                        }
+                    }
+                    StreamKind.MOVIE -> {
+                        val sorted = sortVodCategories(scoped, p.orderMovie)
+                        sorted.map { cat ->
+                            val key = "${cat.sourceId}:${cat.id}"
+                            CategoryItem(
+                                key = key,
+                                label = categoryLabel(cat, p.sourceId),
+                                isHidden = isVodCategoryHidden(cat, p.hiddenMovie),
+                            )
+                        }
+                    }
+                    StreamKind.SERIES -> {
+                        val sorted = sortVodCategories(scoped, p.orderSeries)
+                        sorted.map { cat ->
+                            val key = "${cat.sourceId}:${cat.id}"
+                            CategoryItem(
+                                key = key,
+                                label = categoryLabel(cat, p.sourceId),
+                                isHidden = isVodCategoryHidden(cat, p.hiddenSeries),
+                            )
+                        }
+                    }
+                }
+            }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private fun categoryLabel(category: Category, sourceId: Long?): String {
+        if (sourceId != null || sources.value.size < 2) return category.name
+        val sourceName = sources.value.firstOrNull { it.id == category.sourceId }?.name ?: return category.name
+        return "$sourceName · ${category.name}"
+    }
+
+    fun selectKind(kind: StreamKind) {
+        selectedKind.value = kind
+    }
+
+    fun selectSource(sourceId: Long?) {
+        selectedSource.value = sourceId
+    }
+
+    fun toggleHidden(key: String) {
+        settings.toggleCategoryHidden(selectedKind.value, key)
+    }
+
+    fun moveCategory(key: String, delta: Int) {
+        val currentKeys = categories.value.map { it.key }
+        val savedOrder = when (selectedKind.value) {
+            StreamKind.LIVE -> settings.liveCategoryOrder.value
+            StreamKind.MOVIE -> settings.movieCategoryOrder.value
+            StreamKind.SERIES -> settings.seriesCategoryOrder.value
+        }
+        val mergedOrder = reorderVisibleCategories(currentKeys, savedOrder, key, delta) ?: return
+        when (selectedKind.value) {
+            StreamKind.LIVE -> settings.setLiveCategoryOrder(mergedOrder)
+            StreamKind.MOVIE -> settings.setMovieCategoryOrder(mergedOrder)
+            StreamKind.SERIES -> settings.setSeriesCategoryOrder(mergedOrder)
+        }
+    }
+
+    fun resetOrder() {
+        settings.resetCategoryOrder(selectedKind.value)
+    }
+
+    fun showAll() {
+        if (selectedSource.value == null) {
+            settings.showAllCategories(selectedKind.value)
+        } else {
+            val visibleKeys = categories.value.map { it.key }.toSet()
+            settings.showCategories(selectedKind.value, visibleKeys)
+        }
+    }
+
+    fun hideAll() {
+        val visibleKeys = categories.value.map { it.key }.toSet()
+        if (selectedSource.value == null) {
+            settings.hideAllCategories(selectedKind.value, visibleKeys)
+        } else {
+            settings.hideCategories(selectedKind.value, visibleKeys)
+        }
     }
 }

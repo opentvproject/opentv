@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import app.opentv.R
+import app.opentv.core.canRequestIgnoreBatteryOptimizations
 import app.opentv.core.isIgnoringBatteryOptimizations
 
 /**
@@ -48,7 +49,8 @@ object RecordingBackgroundPrompt {
 
     /** True at most once per app session, and only while OpenTV still isn't Doze-exempt. */
     fun shouldShow(context: Context): Boolean =
-        !shownThisSession && !context.isIgnoringBatteryOptimizations()
+        !shownThisSession && !context.isIgnoringBatteryOptimizations() &&
+            context.canRequestIgnoreBatteryOptimizations()
 
     fun markShown() {
         shownThisSession = true

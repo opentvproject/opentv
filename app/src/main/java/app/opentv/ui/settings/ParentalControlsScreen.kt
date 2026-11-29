@@ -23,7 +23,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -224,7 +224,7 @@ private fun PinSection(
 
 @Composable
 private fun PinField(label: String, value: String, onChange: (String) -> Unit) {
-    OutlinedTextField(
+    RemoteTextField(
         value = value,
         onValueChange = onChange,
         label = { Text(label) },

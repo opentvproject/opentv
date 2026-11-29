@@ -1,5 +1,65 @@
 # Changelog
 
+## Unreleased
+
+- **Downloads survive a dropped connection and an app restart.** Providers cut long transfers
+  part-way all the time; a download now carries on from the byte it reached instead of failing
+  and binning what was saved. The same goes for the app being closed or updated mid-download:
+  it picks the file up where it stopped, on this device, a USB drive or a NAS. If the provider's
+  login was edited after a download was queued, it is fetched with the login as it is now.
+- **Use the TV's own keyboard, if you'd rather.** Settings → Display & playback → Typing swaps
+  OpenTV's on-screen keyboard for your device's in search and name boxes — the way to other
+  alphabets, lower case and voice typing. (#33)
+- **Search ignores accents and case in every alphabet.** "pokemon" finds "Pokémon", "orumcek"
+  finds "Örümcek", and Turkish dotted and dotless i all match each other. (#33)
+- **Text boxes behave with a remote.** Moving through a form no longer opens the keyboard on
+  every box: the box you are on is clearly highlighted, OK opens the keyboard, and Back or
+  Up/Down closes it and moves on.
+- **Back closes the stream stats panel** instead of leaving it stuck over every channel.
+- **Choose what each provider brings in, or switch one off.** Settings → Providers now has a
+  Provider on/off switch and Channels / Movies / Series buttons for each provider. Left-out
+  content disappears from every list and search straight away, keeping favourites and renames for
+  when it's turned back on, and isn't downloaded on refresh. (#53)
+- **No more dead "Fix" button for background recording.** Google TV devices such as Chromecast
+  have no battery optimisation screen to open, so the button did nothing. OpenTV now spots
+  that and says so, and stops asking when you start a recording.
+- **Audio can be turned off.** The in-player **Audio** picker (live and VOD) now has an **Off**
+  entry alongside the stream's audio tracks, for watching with the sound from somewhere else or a
+  stream whose audio track is broken. Tuning to another channel brings audio back. (thanks
+  @jagjordi)
+- **Back from full-screen TV lands on the channel you were watching**, and the guide's preview
+  carries on with the same stream instead of reloading it: the guide and the player now share
+  one player. Hold OK on a channel for its menu (watch, favourite, external player, record); a
+  short OK watches. Settings → Display & playback chooses whether the preview keeps the current
+  channel or follows the highlight. (thanks @Datacus1, #6, #8)
+- **Favourite from the player.** A star on the control bar adds or removes the channel you're
+  watching, every quality of it at once. (thanks @nedarta, #40)
+- **Original or merged channel lists, external player, CH+/CH− keys.** Choose whether a playlist
+  keeps every channel and name as written or folds quality variants together (merged stays the
+  default); play channels in VLC or MX Player by default; CH+/CH− change channel and can be
+  swapped; channel up/down wraps round; hold OK on a category in the rail to hide it.
+  (thanks @neutr0nslayer, #15)
+- **Organise categories, My Views, more control over films.** Hide and reorder Live TV, Movies and
+  Shows categories (Settings → Categories); Movies and Shows get a category rail; My Views keeps
+  continue-watching and watched titles per profile; films and episodes take external SRT, VTT,
+  SSA/ASS and TTML subtitles and offer the next episode; colour themes, interface size and an
+  in-app language choice. (thanks @mithunskumar, #42)
+- **Catch-up for M3U playlists.** Playlists that describe their archive (catchup, catchup-source,
+  Flussonic, Xtream-style) now offer "Watch from start" on finished programmes, timed on the
+  provider's own clock. Also: a playback buffer size, a software-decoder option for boxes whose
+  hardware decoder misbehaves, a TV / phone interface mode, how many days of guide to keep, and a
+  Turn off button in the film player. (thanks @T3lo5, #20, #21)
+- **Load an M3U playlist from a file** on the device, for playlists you build yourself or a
+  tablet too old to fetch one over HTTPS. (thanks @Keldarne, #18, #28)
+- **Provider passwords stay on the device.** Android cloud backup no longer copies the app's
+  data, which held provider and NAS logins. (thanks @Amaru221, #39)
+- **Focused buttons are easy to see** on every settings screen, even on a projector.
+  (thanks @sekmo, #24, #38)
+- **A cancelled recording no longer stays stuck as "recording".** (thanks @Datacus1, #7)
+- **Live HLS keeps a safer distance from the live edge** and learns, per channel, to sit further
+  back after a stall. (thanks @Datacus1, #5)
+- **Newer video player (Media3 1.11).** (thanks @Datacus1, #4)
+
 ## 0.13.0
 
 - **Portrait mode on phones.** Hold the phone upright and OpenTV now lays itself out for it: a

@@ -23,7 +23,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -126,7 +126,7 @@ fun StremioAddonsScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(16.dp))
 
-        OutlinedTextField(
+        RemoteTextField(
             value = input,
             onValueChange = {
                 input = it

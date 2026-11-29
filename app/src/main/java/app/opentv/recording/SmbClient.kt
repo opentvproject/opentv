@@ -43,6 +43,8 @@ class SmbWriteHandle(
     val output: OutputStream,
     /** The `smb://host/share/path` locator stored on the recording row. */
     val locator: String,
+    /** Bytes the file already held when it was opened to be carried on; 0 for a fresh file. */
+    val existingBytes: Long = 0,
 ) : Closeable {
     override fun close() {
         runCatching { output.flush() }
@@ -133,7 +135,13 @@ object SmbClient {
     }
 
     /** Open the file named by [locator] for writing. Caller writes to [SmbWriteHandle.output]. */
-    fun openForWrite(config: SmbConfig, locator: String): SmbWriteHandle {
+    fun openForWrite(config: SmbConfig, locator: String): SmbWriteHandle = openForWrite(config, locator, append = false)
+
+    /**
+     * Like [openForWrite], but with [append] the file is kept and written on from its end —
+     * [SmbWriteHandle.existingBytes] says how much was already there.
+     */
+    fun openForWrite(config: SmbConfig, locator: String, append: Boolean): SmbWriteHandle {
         val parsed = parse(locator)
         val cfg = config.copy(host = parsed.host, share = parsed.share)
         val q = connect(cfg)
@@ -142,15 +150,18 @@ object SmbClient {
             ensureFolder(q.share, folder)
             val file = q.share.openFile(
                 parsed.path.replace('/', '\\'),
-                EnumSet.of(AccessMask.GENERIC_WRITE),
+                // Reading the size back needs the attribute right as well as write.
+                if (append) EnumSet.of(AccessMask.GENERIC_WRITE, AccessMask.FILE_READ_ATTRIBUTES)
+                else EnumSet.of(AccessMask.GENERIC_WRITE),
                 null,
                 SMB2ShareAccess.ALL,
-                SMB2CreateDisposition.FILE_OVERWRITE_IF,
+                if (append) SMB2CreateDisposition.FILE_OPEN_IF else SMB2CreateDisposition.FILE_OVERWRITE_IF,
                 null,
             )
+            val existing = if (append) file.fileInformation.standardInformation.endOfFile else 0L
             return SmbWriteHandle(
                 q.client, q.connection, q.session, q.share, file,
-                file.outputStream, locator,
+                file.getOutputStream(append), locator, existing,
             )
         } catch (t: Throwable) {
             runCatching { q.share.close() }
