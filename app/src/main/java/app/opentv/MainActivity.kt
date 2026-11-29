@@ -128,17 +128,22 @@ class MainActivity : ComponentActivity() {
                         fontScale = baseDensity.fontScale * uiScale.factor,
                     ),
                 ) {
-                    // The wide layout draws edge to edge and pads its own rail. The narrow
-                    // (portrait phone) one keeps everything clear of the status bar, the gesture
-                    // bar and the keyboard in one place, here.
-                    Box(
-                        if (app.opentv.ui.isCompactWidth()) {
-                            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
-                        } else {
-                            Modifier.fillMaxSize()
-                        },
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background,
                     ) {
-                        OpenTvApp(isTelevision = isTelevision)
+                        // The wide layout draws edge to edge and pads its own rail. The narrow
+                        // (portrait phone) one keeps everything clear of the status bar, the gesture
+                        // bar and the keyboard in one place, here.
+                        Box(
+                            if (app.opentv.ui.isCompactWidth()) {
+                                Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
+                            } else {
+                                Modifier.fillMaxSize()
+                            },
+                        ) {
+                            OpenTvApp(isTelevision = isTelevision)
+                        }
                     }
                 }
             }
