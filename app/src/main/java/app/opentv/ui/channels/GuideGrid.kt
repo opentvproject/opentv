@@ -3,13 +3,15 @@
  * Copyright (C) 2026 The OpenTV Contributors
  * Licensed under the GNU General Public License v3.0 or later.
  */
+@file:OptIn(ExperimentalFoundationApi::class)
+
 package app.opentv.ui.channels
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -32,9 +34,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -110,7 +110,6 @@ fun GuideGrid(
     onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
     onProgramme: (ChannelsViewModel.Row, Programme) -> Unit = { _, _ -> },
-    onToggleFavourite: (ChannelsViewModel.Row) -> Unit = {},
     // Returns true if it handled the key (rail was hidden, so consume it); false to let normal
     // left-navigation carry focus into the already-visible rail.
     onExitLeftFromChannel: () -> Boolean = { false },
@@ -163,7 +162,6 @@ fun GuideGrid(
                         onFocusRow(row)
                     },
                     onProgramme = { programme -> onProgramme(row, programme) },
-                    onToggleFavourite = { onToggleFavourite(row) },
                     onExitLeft = onExitLeftFromChannel,
                 )
             }
@@ -188,7 +186,6 @@ fun ChannelList(
     onOpenRowOptions: (ChannelsViewModel.Row) -> Unit,
     onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
-    onToggleFavourite: (ChannelsViewModel.Row) -> Unit = {},
     onExitLeftFromChannel: () -> Boolean = { false },
     modifier: Modifier = Modifier,
     /** Touch only: what a long press does (a remote has no long press — OK is [onSelectRow]). */
@@ -228,7 +225,6 @@ fun ChannelList(
                     focusedRowKey = row.key
                     onFocusRow(row)
                 },
-                onToggleFavourite = { onToggleFavourite(row) },
                 onExitLeft = onExitLeftFromChannel,
                 onLongPress = onLongPressRow?.let { { it(row) } },
             )
@@ -307,7 +303,6 @@ private fun ChannelListRow(
     onOpenOptions: () -> Unit,
     onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
-    onToggleFavourite: () -> Unit,
     onExitLeft: () -> Boolean,
     onLongPress: (() -> Unit)? = null,
 ) {
@@ -315,13 +310,14 @@ private fun ChannelListRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .background(
                 if (isSelected) MaterialTheme.colorScheme.primaryContainer
                 else MaterialTheme.colorScheme.surface,
+                CELL_SHAPE,
             )
             .then(
-                if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp))
+                if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, CELL_SHAPE)
                 else Modifier,
             )
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
@@ -366,7 +362,7 @@ private fun ChannelListRow(
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    row.primary.shownName,
+                    row.shownName,
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -421,16 +417,20 @@ private fun ChannelListRow(
                 )
             }
         }
-        IconButton(onClick = onToggleFavourite, modifier = Modifier.size(40.dp)) {
-            Icon(
-                imageVector = if (row.primary.favourite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                contentDescription = if (row.primary.favourite) stringResource(R.string.common_remove_favourite)
-                else stringResource(R.string.common_favourite),
-                tint = if (row.primary.favourite) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        // Favouriting lives in the long-press menu now; the row only shows a small marker.
+        if (row.primary.favourite) FavouriteMarker()
     }
+}
+
+/** A small, non-focusable star on favourite channels — status only, not a button. */
+@Composable
+private fun FavouriteMarker() {
+    Icon(
+        imageVector = Icons.Filled.Star,
+        contentDescription = stringResource(R.string.common_favourite),
+        tint = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 6.dp).size(16.dp),
+    )
 }
 
 @Composable
@@ -477,7 +477,6 @@ private fun GuideRow(
     onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
     onProgramme: (Programme) -> Unit,
-    onToggleFavourite: () -> Unit = {},
     onExitLeft: () -> Boolean = { false },
 ) {
     // Focus (the d-pad border) just moves the highlight. Selection (the filled cell) is the
@@ -506,24 +505,24 @@ private fun GuideRow(
             Modifier
                 .width(CHANNEL_COLUMN)
                 .fillMaxSize()
-                .clip(RoundedCornerShape(8.dp))
+                .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 .background(
                     if (isSelected) MaterialTheme.colorScheme.primaryContainer
                     else MaterialTheme.colorScheme.surface,
+                    CELL_SHAPE,
                 )
                 .then(
                     if (focused) Modifier.border(
-                        2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp),
+                        2.dp, MaterialTheme.colorScheme.primary, CELL_SHAPE,
                     ) else Modifier,
                 )
                 .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 // LEFT from this leftmost column asks the host to reopen the collapsed category
                 // rail; onExitLeft consumes the key only when it handled it (rail was hidden), so
                 // moving left onto programme blocks and into an already-visible rail still works.
-                .onPreviewKeyEvent { e ->
-                    if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft) onExitLeft()
-                    else false
-                }
+                // The remote's Menu / Info key opens the channel menu too, for remotes (Fire TV)
+                // where holding OK is awkward.
+                .onPreviewKeyEvent { e -> handleChannelKey(e, onExitLeft, onOpenOptions) }
                 .onFocusChanged {
                     focused = it.isFocused
                     if (it.isFocused) onFocus()
@@ -555,7 +554,7 @@ private fun GuideRow(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        row.primary.shownName,
+                        row.shownName,
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -572,21 +571,8 @@ private fun GuideRow(
                     )
                 }
             }
-            // Favourite toggle. Phone/tablet users had no visible way to favourite from the guide
-            // (only the Channel Manager) — this puts a tappable star on every row; it stays d-pad
-            // focusable so it works from a TV remote too.
-            IconButton(
-                onClick = onToggleFavourite,
-                modifier = Modifier.size(40.dp),
-            ) {
-                Icon(
-                    imageVector = if (row.primary.favourite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                    contentDescription = if (row.primary.favourite) stringResource(R.string.common_remove_favourite)
-                    else stringResource(R.string.common_favourite),
-                    tint = if (row.primary.favourite) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            // Favouriting lives in the long-press menu now; the cell only shows a small marker.
+            if (row.primary.favourite) FavouriteMarker()
         }
 
         Spacer(Modifier.width(3.dp))
@@ -602,8 +588,7 @@ private fun GuideRow(
                         .width(HALF_HOUR_WIDTH * HOURS_IN_WINDOW.toFloat() * 2)
                         .fillMaxSize()
                         .padding(end = 3.dp)
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.4f)),
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.4f), BLOCK_SHAPE),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     Text(
@@ -653,28 +638,30 @@ private fun GuideRow(
 @Composable
 private fun ProgrammeBlock(title: String, width: Dp, isNow: Boolean, progress: Float, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    // Performance on TV boxes: a guide screen holds hundreds of these, so no `clip()` (each one
+    // would get its own render layer) - the shape is drawn by background/border instead - and a
+    // single focus node via `clickable` (an extra `focusable()` doubled the focus tree).
     Box(
         Modifier
             .width(width)
             .fillMaxSize()
             .padding(end = 3.dp)
-            .clip(RoundedCornerShape(6.dp))
             .background(
                 when {
                     focused -> MaterialTheme.colorScheme.primary
                     isNow -> MaterialTheme.colorScheme.primaryContainer
                     else -> MaterialTheme.colorScheme.surfaceVariant
                 },
+                BLOCK_SHAPE,
             )
             .then(
                 if (focused || isNow) Modifier.border(
                     if (focused) 2.dp else 1.dp,
                     MaterialTheme.colorScheme.primary,
-                    RoundedCornerShape(6.dp),
+                    BLOCK_SHAPE,
                 ) else Modifier,
             )
             .onFocusChanged { focused = it.isFocused }
-            .focusable()
             .clickable(onClick = onClick),
     ) {
         Text(
@@ -694,11 +681,30 @@ private fun ProgrammeBlock(title: String, width: Dp, isNow: Boolean, progress: F
             Box(
                 Modifier
                     .align(Alignment.BottomStart)
+                    // Inset so the bar sits inside the rounded corners without needing a clip.
+                    .padding(horizontal = 4.dp)
                     .fillMaxWidth(progress.coerceIn(0f, 1f))
                     .height(3.dp)
                     .background(MaterialTheme.colorScheme.primary),
             )
         }
+    }
+}
+
+/**
+ * Shared key handling for a channel cell/row: LEFT may reopen the category rail (consumed only
+ * when [onExitLeft] handled it); the remote's Menu or Info key opens the channel menu.
+ */
+private fun handleChannelKey(
+    e: androidx.compose.ui.input.key.KeyEvent,
+    onExitLeft: () -> Boolean,
+    onMenu: () -> Unit,
+): Boolean {
+    if (e.type != KeyEventType.KeyDown) return false
+    return when (e.key) {
+        Key.DirectionLeft -> onExitLeft()
+        Key.Menu, Key.Info -> { onMenu(); true }
+        else -> false
     }
 }
 
@@ -837,6 +843,8 @@ private val CHANNEL_COLUMN = 220.dp
 private val ROW_HEIGHT = 64.dp
 // Floor for a programme block so a nearly-finished or very short show still shows its name.
 private val MIN_BLOCK_WIDTH = 72.dp
+private val BLOCK_SHAPE = RoundedCornerShape(6.dp)
+private val CELL_SHAPE = RoundedCornerShape(8.dp)
 private val HALF_HOUR_WIDTH: Dp = (30 * MINUTE_DP).dp
 
 private val clockFormat = SimpleDateFormat("HH:mm", Locale.getDefault())

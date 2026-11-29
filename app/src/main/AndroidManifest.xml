@@ -79,6 +79,12 @@
         tools:targetApi="34">
 
         <!--
+          largeHeap: TV boxes often ship 1-2 GB of RAM with a small default app heap, and a big
+          provider's channel list plus the live preview player can run out of it. Asking for the
+          large heap avoids out-of-memory crashes there; phones with plenty of RAM are unaffected.
+        -->
+
+        <!--
           usesCleartextTraffic is on because the overwhelming majority of IPTV panels are
           plain HTTP. Refusing them would make the app useless for most of its users. The
           trade-off is documented in docs/PRIVACY.md.

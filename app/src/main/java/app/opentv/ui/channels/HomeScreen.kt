@@ -7,7 +7,9 @@ package app.opentv.ui.channels
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -89,6 +91,7 @@ import app.opentv.data.model.Channel
 import app.opentv.data.model.Programme
 import app.opentv.data.model.Reminder
 import app.opentv.data.model.shownName
+import app.opentv.player.ExternalPlayer
 import app.opentv.reminders.ReminderScheduler
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
@@ -318,15 +321,25 @@ fun HomeScreen(
     // cuts the recording and can get a single-connection account banned. So every jump to full-screen
     // live is funnelled through [requestLive]: with a recording active it asks first.
     var pendingLiveChannel by remember { mutableStateOf<Channel?>(null) }
-    fun startLive(channel: Channel) {
+    val externalDefault by settings.externalPlayerDefault.collectAsState()
+    // inApp = true forces OpenTV's own player even when the "external player" setting is on (the
+    // menu's "Watch in OpenTV"). Otherwise the setting decides.
+    fun startLive(channel: Channel, inApp: Boolean = false) {
+        if (externalDefault && !inApp) {
+            liveSession.stop()
+            recordScope.launch { ExternalPlayer.play(context, channel, chooser = false) }
+            return
+        }
         PlaybackQueue.items = rows.map {
-            PlaybackQueue.Item(it.primary.id, it.primary.shownName, it.primary.logoUrl, it.primary.number)
+            PlaybackQueue.Item(it.primary.id, it.shownName, it.primary.logoUrl, it.primary.number)
         }
         liveSession.prepareHandoff(LivePlaybackSession.Surface.PLAYER)
         onPlayChannel(channel)
     }
-    fun requestLive(channel: Channel) {
-        if (activeRecordings.isNotEmpty()) pendingLiveChannel = channel else startLive(channel)
+    var pendingInApp by remember { mutableStateOf(false) }
+    fun requestLive(channel: Channel, inApp: Boolean = false) {
+        pendingInApp = inApp
+        if (activeRecordings.isNotEmpty()) pendingLiveChannel = channel else startLive(channel, inApp)
     }
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -569,6 +582,18 @@ fun HomeScreen(
                         label = group.label,
                         selected = groupSelected,
                         onClick = { viewModel.selectCategory(group.key) },
+                        // Long-press (hold OK on a remote) switches the whole category off, to
+                        // declutter ones you never watch. Back on via Channel manager or the phone.
+                        onLongClick = {
+                            viewModel.setCategoryOff(group, true)
+                            // The focused entry is about to disappear; keep focus in the rail.
+                            pendingRailFocus = true
+                            Toast.makeText(
+                                context,
+                                context.getString(R.string.guide_category_hidden_toast, group.label),
+                                Toast.LENGTH_LONG,
+                            ).show()
+                        },
                         modifier = Modifier
                             .containRailVerticalFocus(blockDown = group.key == categories.lastOrNull()?.key)
                             .then(
@@ -680,7 +705,6 @@ fun HomeScreen(
                         onOpenRowOptions = { row -> channelMenu = row },
                         onRowOptionsRelease = {},
                         onFocusRow = { highlightedRow = it },
-                        onToggleFavourite = { viewModel.toggleFavourite(it) },
                         modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                     )
                 } else if (channelLayout == AppSettings.ChannelLayout.LIST) {
@@ -698,7 +722,6 @@ fun HomeScreen(
                             releaseChannelMenuSelectGuardAfterEventTail()
                         },
                         onFocusRow = onFocusChannel,
-                        onToggleFavourite = { viewModel.toggleFavourite(it) },
                         onExitLeftFromChannel = onExitLeftChannel,
                         modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                     )
@@ -722,7 +745,6 @@ fun HomeScreen(
                         },
                         onFocusRow = onFocusChannel,
                         onProgramme = { row, programme -> recordTarget = row to programme },
-                        onToggleFavourite = { viewModel.toggleFavourite(it) },
                         onExitLeftFromChannel = onExitLeftChannel,
                         modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                     )
@@ -930,7 +952,7 @@ fun HomeScreen(
                 RecordActionRow(stringResource(R.string.rec_live_warn_watch)) {
                     pendingLiveChannel = null
                     activeRecordings.forEach { graph.recordingEngine.stop(it.id) }
-                    startLive(liveChannel)
+                    startLive(liveChannel, pendingInApp)
                 }
                 RecordActionRow(stringResource(R.string.rec_live_warn_keep)) { pendingLiveChannel = null }
             }
@@ -1008,11 +1030,11 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     RecordActionRow(
-                        stringResource(R.string.guide_watch),
+                        stringResource(if (externalDefault) R.string.guide_watch_in_app else R.string.guide_watch),
                         blockActivation = guardChannelMenuSelectUntilRelease,
                     ) {
                         channelMenu = null
-                        requestLive(channel)
+                        requestLive(channel, inApp = true)
                     }
                     RecordActionRow(
                         stringResource(
@@ -1032,24 +1054,7 @@ fun HomeScreen(
                         blockActivation = guardChannelMenuSelectUntilRelease,
                     ) {
                         channelMenu = null
-                        recordScope.launch {
-                            val ua = graph.sourceRepository.byId(channel.sourceId)?.userAgent ?: "OpenTV/0.1 (Android)"
-                            val intent = Intent(Intent.ACTION_VIEW).apply {
-                                setDataAndType(android.net.Uri.parse(channel.streamUrl), "video/*")
-                                putExtra("title", channel.shownName)
-                                // MX Player / VLC read the User-Agent from this header extra.
-                                putExtra("headers", arrayOf("User-Agent", ua))
-                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            }
-                            runCatching {
-                                context.startActivity(
-                                    Intent.createChooser(intent, context.getString(R.string.guide_play_channel_with))
-                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                                )
-                            }.onFailure {
-                                Toast.makeText(context, context.getString(R.string.guide_no_external_player), Toast.LENGTH_SHORT).show()
-                            }
-                        }
+                        recordScope.launch { ExternalPlayer.play(context, channel, chooser = true) }
                     }
                     if (recordingThis != null) {
                         RecordActionRow(
@@ -1280,7 +1285,14 @@ private fun QualityChip(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun RailEntry(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+@OptIn(ExperimentalFoundationApi::class)
+private fun RailEntry(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null,
+) {
     Text(
         text = label,
         style = MaterialTheme.typography.titleMedium,
@@ -1296,7 +1308,7 @@ private fun RailEntry(label: String, selected: Boolean, onClick: () -> Unit, mod
                 if (selected) MaterialTheme.colorScheme.primaryContainer
                 else MaterialTheme.colorScheme.surface,
             )
-            .clickable(onClick = onClick)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
     )
 }
