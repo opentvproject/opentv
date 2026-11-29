@@ -331,6 +331,10 @@ fun HomeScreen(
 
     val lifecycleOwner = LocalLifecycleOwner.current
     var screenResumed by remember { mutableStateOf(true) }
+    // Bumped on every resume. A pause and resume can land in the same frame (another app's window
+    // flashing over the guide), which leaves screenResumed looking unchanged — but the pause has
+    // already stopped the shared player, so the preview must be started again.
+    var resumeCount by remember { mutableIntStateOf(0) }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
@@ -343,6 +347,7 @@ fun HomeScreen(
                     returnFilterResetAttempted = false
                     pendingGuideReturnSelection = true
                     screenResumed = true
+                    resumeCount++
                 }
                 Lifecycle.Event.ON_PAUSE -> {
                     screenResumed = false
@@ -389,6 +394,7 @@ fun HomeScreen(
         previewChannelId,
         previewEnabled,
         screenResumed,
+        resumeCount,
         recordingActive,
     ) {
         if (!screenResumed) return@LaunchedEffect
