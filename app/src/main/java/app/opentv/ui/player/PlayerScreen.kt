@@ -177,6 +177,8 @@ fun PlayerScreen(
     // as a belt-and-braces backstop.
     DisposableEffect(Unit) {
         liveSession.attach(LivePlaybackSession.Surface.PLAYER)
+        // The guide may have muted the shared player for a silent preview; full screen has sound.
+        controller.player.volume = 1f
         val window = context.findActivity()?.window
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         view.keepScreenOn = true
