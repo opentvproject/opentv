@@ -75,8 +75,16 @@ data class Source(
      * Ignored for M3U sources, whose channel URLs come straight from the playlist.
      */
     val liveFormat: LiveStreamFormat = LiveStreamFormat.HLS,
+    /** Switched off, a provider keeps its details and favourites but drops out of every list. */
     val enabled: Boolean = true,
     val lastCatalogSyncMillis: Long = 0,
+    /**
+     * Which of this provider's catalogues to load and show. A big provider's thousands of channels
+     * can swamp search when it's only wanted for films, so each type can be left out per provider.
+     */
+    @ColumnInfo(defaultValue = "1") val syncLive: Boolean = true,
+    @ColumnInfo(defaultValue = "1") val syncMovies: Boolean = true,
+    @ColumnInfo(defaultValue = "1") val syncSeries: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_USER_AGENT: String = "OpenTV/0.1 (Android)"

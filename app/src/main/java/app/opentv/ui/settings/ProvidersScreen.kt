@@ -96,6 +96,8 @@ fun ProvidersScreen(
                         pendingRemove = null
                     },
                     onSetLiveFormat = { viewModel.setLiveFormat(source, it) },
+                    onSetEnabled = { viewModel.setEnabled(source, it) },
+                    onSetContent = { live, movies, series -> viewModel.setContent(source, live, movies, series) },
                 )
             }
         }
@@ -111,6 +113,8 @@ private fun ProviderRow(
     onCancelRemove: () -> Unit,
     onConfirmRemove: () -> Unit,
     onSetLiveFormat: (LiveStreamFormat) -> Unit,
+    onSetEnabled: (Boolean) -> Unit,
+    onSetContent: (live: Boolean, movies: Boolean, series: Boolean) -> Unit,
 ) {
     Card {
         Column(
@@ -122,7 +126,8 @@ private fun ProviderRow(
                 Column(Modifier.weight(1f)) {
                     Text(source.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(
-                        "${source.kind.name} · ${hostOf(source.url)}",
+                        if (source.enabled) "${source.kind.name} · ${hostOf(source.url)}"
+                        else stringResource(R.string.provider_off_line, source.kind.name, hostOf(source.url)),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -140,6 +145,36 @@ private fun ProviderRow(
                 } else {
                     TextButton(onClick = onEdit) { Text(stringResource(R.string.common_edit)) }
                     TextButton(onClick = onAskRemove) { Text(stringResource(R.string.common_remove)) }
+                }
+            }
+
+            Spacer(Modifier.height(14.dp))
+            Text(
+                stringResource(R.string.provider_show),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FormatSegment(
+                    label = stringResource(if (source.enabled) R.string.provider_on else R.string.provider_off),
+                    selected = source.enabled,
+                    onClick = { onSetEnabled(!source.enabled) },
+                )
+                if (source.enabled) {
+                    // Only Xtream panels carry movies and series; elsewhere there's nothing to pick.
+                    val vod = source.kind == SourceKind.XTREAM
+                    ContentToggle(R.string.provider_show_channels, source.syncLive, vod) {
+                        onSetContent(it, source.syncMovies, source.syncSeries)
+                    }
+                    if (vod) {
+                        ContentToggle(R.string.provider_show_movies, source.syncMovies, true) {
+                            onSetContent(source.syncLive, it, source.syncSeries)
+                        }
+                        ContentToggle(R.string.provider_show_series, source.syncSeries, true) {
+                            onSetContent(source.syncLive, source.syncMovies, it)
+                        }
+                    }
                 }
             }
 
@@ -188,6 +223,20 @@ private fun StreamFormatSelector(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+}
+
+/**
+ * One content type's on/off button — filled with a tick when it's shown. [canToggle] is false for
+ * a provider's only content type (an M3U playlist's channels), which the provider switch covers.
+ */
+@Composable
+private fun ContentToggle(label: Int, on: Boolean, canToggle: Boolean, onChange: (Boolean) -> Unit) {
+    if (!canToggle) return
+    FormatSegment(
+        label = (if (on) "✓ " else "") + stringResource(label),
+        selected = on,
+        onClick = { onChange(!on) },
+    )
 }
 
 /** One option of the stream-format control: filled when chosen, outlined otherwise. */

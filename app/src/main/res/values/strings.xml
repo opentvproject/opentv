@@ -296,6 +296,13 @@
     <string name="providers_empty">No providers yet. Add the IPTV service you already pay for to get started.</string>
     <string name="providers_remove_confirm">Remove?</string>
     <string name="providers_yes_remove">Yes, remove</string>
+    <string name="provider_show">Show from this provider</string>
+    <string name="provider_on">Provider on</string>
+    <string name="provider_off">Provider off</string>
+    <string name="provider_off_line">%1$s · %2$s · switched off, hidden everywhere</string>
+    <string name="provider_show_channels">Channels</string>
+    <string name="provider_show_movies">Movies</string>
+    <string name="provider_show_series">Series</string>
     <string name="provider_stream_format">Stream format</string>
     <string name="provider_stream_format_hls">HLS (.m3u8)</string>
     <string name="provider_stream_format_ts">MPEG-TS (.ts)</string>

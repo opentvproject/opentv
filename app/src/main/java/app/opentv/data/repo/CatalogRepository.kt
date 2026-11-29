@@ -634,7 +634,7 @@ class CatalogRepository(
         // Live is gated here (not in syncLive) so onboarding's direct syncLive still loads channels.
         // Already-synced rows are left untouched: turning a type back on and refreshing restores it.
         val live =
-            if (settings.liveEnabled.value) syncLive(source, nowUtcMillis)
+            if (settings.liveEnabled.value && source.syncLive) syncLive(source, nowUtcMillis)
             else SyncResult.Success(0, 0, 0)
         if (live is SyncResult.Success && source.kind == SourceKind.XTREAM) {
             runCatching { syncXtreamVod(source, nowUtcMillis) }
@@ -725,8 +725,8 @@ class CatalogRepository(
         // VOD is optional: plenty of accounts have live TV only, and a 404 on get_vod_streams
         // must not cost the user their channel list. Movies and series are gated independently so
         // a user who only turned off, say, Series still gets their movie library refreshed.
-        val moviesOn = settings.moviesEnabled.value
-        val seriesOn = settings.seriesEnabled.value
+        val moviesOn = settings.moviesEnabled.value && source.syncMovies
+        val seriesOn = settings.seriesEnabled.value && source.syncSeries
         if (!moviesOn && !seriesOn) return
 
         val movieCategories =
@@ -926,6 +926,15 @@ class CatalogRepository(
      * rebuilt from credentials. The `channels` table is live-only (movies and series have their own
      * tables), so every row here is a live channel whose URL derives from [XtreamApi.liveStreamUrl].
      */
+    /** Switches a provider off or on. Off keeps everything on disk; it just drops out of every list. */
+    suspend fun setSourceEnabled(sourceId: Long, enabled: Boolean) = withContext(Dispatchers.IO) {
+        sourceDao.setEnabled(sourceId, enabled)
+    }
+
+    /** Which of a provider's catalogues to load and show (see [Source.syncLive]). */
+    suspend fun setSourceContent(sourceId: Long, live: Boolean, movies: Boolean, series: Boolean) =
+        withContext(Dispatchers.IO) { sourceDao.setContent(sourceId, live, movies, series) }
+
     suspend fun setLiveFormat(sourceId: Long, format: LiveStreamFormat) = withContext(Dispatchers.IO) {
         val source = sourceDao.byId(sourceId) ?: return@withContext
         if (source.kind != SourceKind.XTREAM || source.liveFormat == format) return@withContext

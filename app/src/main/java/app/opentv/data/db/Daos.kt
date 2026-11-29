@@ -35,6 +35,19 @@ import kotlinx.coroutines.flow.Flow
 /** Rows per upsert statement. Keeps a 40,000-channel playlist from building one huge query. */
 private const val UPSERT_CHUNK = 500
 
+/*
+ * Rows belonging to a provider the user has switched off, or whose channels / movies / series they
+ * have left out, stay on disk (favourites and renames intact) but are kept out of every list and
+ * search by these conditions. Room re-runs the queries when `sources` changes, so flipping a switch
+ * shows or hides the content at once.
+ */
+private const val LIVE_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncLive = 1)"
+private const val MOVIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncMovies = 1)"
+private const val SERIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncSeries = 1)"
+private const val CATEGORY_ON =
+    "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND " +
+        "CASE categories.kind WHEN 'LIVE' THEN syncLive WHEN 'MOVIE' THEN syncMovies ELSE syncSeries END = 1)"
+
 @Dao
 interface SourceDao {
     @Query("SELECT * FROM sources ORDER BY id")
@@ -57,6 +70,12 @@ interface SourceDao {
 
     @Query("UPDATE sources SET lastCatalogSyncMillis = :millis WHERE id = :id")
     suspend fun markCatalogSynced(id: Long, millis: Long)
+
+    @Query("UPDATE sources SET enabled = :enabled WHERE id = :id")
+    suspend fun setEnabled(id: Long, enabled: Boolean)
+
+    @Query("UPDATE sources SET syncLive = :live, syncMovies = :movies, syncSeries = :series WHERE id = :id")
+    suspend fun setContent(id: Long, live: Boolean, movies: Boolean, series: Boolean)
 }
 
 @Dao
@@ -64,7 +83,7 @@ interface ChannelDao {
     @Query(
         """
         SELECT * FROM channels
-        WHERE hidden = 0
+        WHERE hidden = 0 AND $LIVE_ON
           AND (:sourceId IS NULL OR sourceId = :sourceId)
           AND (:categoryId IS NULL OR categoryId = :categoryId)
         ORDER BY sortIndex, displayName
@@ -72,7 +91,7 @@ interface ChannelDao {
     )
     fun observe(sourceId: Long?, categoryId: String?): Flow<List<Channel>>
 
-    @Query("SELECT * FROM channels WHERE favourite = 1 AND hidden = 0 ORDER BY sortIndex, displayName")
+    @Query("SELECT * FROM channels WHERE favourite = 1 AND hidden = 0 AND $LIVE_ON ORDER BY sortIndex, displayName")
     fun observeFavourites(): Flow<List<Channel>>
 
     /**
@@ -84,7 +103,7 @@ interface ChannelDao {
     @Query(
         """
         SELECT * FROM channels
-        WHERE hidden = 0 AND categoryId IN (:categoryIds)
+        WHERE hidden = 0 AND categoryId IN (:categoryIds) AND $LIVE_ON
         ORDER BY sortIndex, displayName
         """
     )
@@ -102,7 +121,7 @@ interface ChannelDao {
         """
         SELECT * FROM channels
         WHERE (:sourceId IS NULL OR sourceId = :sourceId)
-          AND categoryId IN (:categoryIds)
+          AND categoryId IN (:categoryIds) AND $LIVE_ON
         ORDER BY sortIndex, displayName
         """
     )
@@ -118,7 +137,7 @@ interface ChannelDao {
         """
         SELECT * FROM channels
         WHERE (:sourceId IS NULL OR sourceId = :sourceId)
-          AND categoryId = :categoryId
+          AND categoryId = :categoryId AND $LIVE_ON
         ORDER BY sortIndex, displayName
         """
     )
@@ -133,7 +152,7 @@ interface ChannelDao {
         """
         SELECT sourceId, categoryId, COUNT(*) AS count
         FROM channels
-        WHERE categoryId IS NOT NULL
+        WHERE categoryId IS NOT NULL AND $LIVE_ON
         GROUP BY sourceId, categoryId
         """
     )
@@ -142,7 +161,7 @@ interface ChannelDao {
     @Query(
         """
         SELECT * FROM channels
-        WHERE hidden = 0
+        WHERE hidden = 0 AND $LIVE_ON
           AND (displayName LIKE '%' || :query || '%' OR name LIKE '%' || :query || '%')
         ORDER BY favourite DESC, sortIndex, displayName
         LIMIT :limit
@@ -159,7 +178,7 @@ interface ChannelDao {
     @Query(
         """
         SELECT * FROM channels
-        WHERE (:includeHidden = 1 OR hidden = 0)
+        WHERE (:includeHidden = 1 OR hidden = 0) AND $LIVE_ON
           AND (displayName LIKE '%' || :pattern || '%' OR name LIKE '%' || :pattern || '%')
         ORDER BY (displayName LIKE '%' || :typed || '%' OR name LIKE '%' || :typed || '%') DESC,
                  hidden, favourite DESC, sortIndex, displayName
@@ -172,7 +191,7 @@ interface ChannelDao {
     @Query(
         """
         SELECT * FROM channels
-        WHERE (displayName LIKE '%' || :query || '%' OR name LIKE '%' || :query || '%')
+        WHERE (displayName LIKE '%' || :query || '%' OR name LIKE '%' || :query || '%') AND $LIVE_ON
         ORDER BY hidden, favourite DESC, sortIndex, displayName
         LIMIT :limit
         """
@@ -186,7 +205,7 @@ interface ChannelDao {
     @Query(
         """
         SELECT * FROM channels
-        WHERE groupKey = :groupKey AND groupKey != '' AND hidden = 0
+        WHERE groupKey = :groupKey AND groupKey != '' AND hidden = 0 AND $LIVE_ON
         ORDER BY qualityRank DESC, displayName
         """
     )
@@ -200,7 +219,7 @@ interface ChannelDao {
      * screen tell "the guide is still building from channels on disk" apart from "nothing loaded",
      * so a failed or empty sync surfaces an error instead of spinning forever.
      */
-    @Query("SELECT COUNT(*) FROM channels WHERE hidden = 0")
+    @Query("SELECT COUNT(*) FROM channels WHERE hidden = 0 AND $LIVE_ON")
     fun observeVisibleCount(): Flow<Int>
 
     @Query("UPDATE channels SET favourite = :favourite WHERE id = :id")
@@ -309,12 +328,12 @@ interface ChannelDao {
 
 @Dao
 interface CategoryDao {
-    @Query("SELECT * FROM categories WHERE kind = :kind ORDER BY sortIndex, name")
+    @Query("SELECT * FROM categories WHERE kind = :kind AND $CATEGORY_ON ORDER BY sortIndex, name")
     fun observe(kind: StreamKind): Flow<List<Category>>
 
     /** One-shot list of every category of a kind, ordered like [observe] — the web manager reads
      * the live categories once per request rather than subscribing to a Flow. */
-    @Query("SELECT * FROM categories WHERE kind = :kind ORDER BY sortIndex, name")
+    @Query("SELECT * FROM categories WHERE kind = :kind AND $CATEGORY_ON ORDER BY sortIndex, name")
     suspend fun allByKind(kind: StreamKind): List<Category>
 
     /** Minimal id+name rows for the re-normalise pass. */
@@ -443,22 +462,22 @@ interface MovieDao {
     @Query(
         """
         SELECT * FROM movies
-        WHERE (:categoryId IS NULL OR categoryId = :categoryId)
+        WHERE (:categoryId IS NULL OR categoryId = :categoryId) AND $MOVIES_ON
         ORDER BY addedMillis DESC, name
         """
     )
     fun observe(categoryId: String?): Flow<List<Movie>>
 
-    @Query("SELECT * FROM movies WHERE favourite = 1 ORDER BY name")
+    @Query("SELECT * FROM movies WHERE favourite = 1 AND $MOVIES_ON ORDER BY name")
     fun observeFavourites(): Flow<List<Movie>>
 
-    @Query("SELECT * FROM movies WHERE name LIKE '%' || :query || '%' ORDER BY name LIMIT :limit")
+    @Query("SELECT * FROM movies WHERE name LIKE '%' || :query || '%' AND $MOVIES_ON ORDER BY name LIMIT :limit")
     fun search(query: String, limit: Int = 200): Flow<List<Movie>>
 
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%'
+        SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_ON
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name
         LIMIT :limit
         """
@@ -466,7 +485,7 @@ interface MovieDao {
     fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Movie>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
-    @Query("SELECT * FROM movies ORDER BY addedMillis DESC LIMIT :limit")
+    @Query("SELECT * FROM movies WHERE $MOVIES_ON ORDER BY addedMillis DESC LIMIT :limit")
     fun observeRecentlyAdded(limit: Int): Flow<List<Movie>>
 
     /**
@@ -506,7 +525,7 @@ interface MovieDao {
     @Query(
         """
         SELECT * FROM movies
-        WHERE `cast` IS NOT NULL AND `cast` != '' AND `cast` LIKE '%' || :name || '%'
+        WHERE $MOVIES_ON AND `cast` IS NOT NULL AND `cast` != '' AND `cast` LIKE '%' || :name || '%'
         ORDER BY rating DESC, addedMillis DESC
         LIMIT :limit
         """
@@ -517,7 +536,7 @@ interface MovieDao {
     @Query(
         """
         SELECT * FROM movies
-        WHERE director IS NOT NULL AND director != '' AND director LIKE '%' || :name || '%'
+        WHERE $MOVIES_ON AND director IS NOT NULL AND director != '' AND director LIKE '%' || :name || '%'
         ORDER BY rating DESC, addedMillis DESC
         LIMIT :limit
         """
@@ -553,19 +572,19 @@ interface SeriesDao {
     @Query(
         """
         SELECT * FROM series
-        WHERE (:categoryId IS NULL OR categoryId = :categoryId)
+        WHERE (:categoryId IS NULL OR categoryId = :categoryId) AND $SERIES_ON
         ORDER BY addedMillis DESC, name
         """
     )
     fun observe(categoryId: String?): Flow<List<Series>>
 
-    @Query("SELECT * FROM series WHERE name LIKE '%' || :query || '%' ORDER BY name LIMIT :limit")
+    @Query("SELECT * FROM series WHERE name LIKE '%' || :query || '%' AND $SERIES_ON ORDER BY name LIMIT :limit")
     fun search(query: String, limit: Int = 200): Flow<List<Series>>
 
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT * FROM series WHERE name LIKE '%' || :pattern || '%'
+        SELECT * FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_ON
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name
         LIMIT :limit
         """
@@ -573,7 +592,7 @@ interface SeriesDao {
     fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Series>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
-    @Query("SELECT * FROM series ORDER BY addedMillis DESC LIMIT :limit")
+    @Query("SELECT * FROM series WHERE $SERIES_ON ORDER BY addedMillis DESC LIMIT :limit")
     fun observeRecentlyAdded(limit: Int): Flow<List<Series>>
 
     /** Every series, newest first — working set for the Kotlin-side by-genre / more-like-this feeds. */
@@ -601,7 +620,7 @@ interface SeriesDao {
     @Query(
         """
         SELECT * FROM series
-        WHERE `cast` IS NOT NULL AND `cast` != '' AND `cast` LIKE '%' || :name || '%'
+        WHERE $SERIES_ON AND `cast` IS NOT NULL AND `cast` != '' AND `cast` LIKE '%' || :name || '%'
         ORDER BY rating DESC, addedMillis DESC
         LIMIT :limit
         """

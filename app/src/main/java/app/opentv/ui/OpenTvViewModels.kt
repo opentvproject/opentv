@@ -26,6 +26,7 @@ import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.displayTitle
 import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.repo.CatalogRepository
+import app.opentv.data.work.SyncWorker
 import app.opentv.data.repo.GenreGroup
 import app.opentv.data.repo.MovieVariantGroup
 import app.opentv.data.repo.PersonTitle
@@ -176,6 +177,28 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
      * channel URLs in place, so the switch takes effect without a re-sync; the observed source list
      * then re-emits with the new [Source.liveFormat]. A no-op for M3U sources and unchanged values.
      */
+    /**
+     * Switches a provider off or on without losing it. Turning it back on refreshes it, since its
+     * catalogue may have gone stale while it was off — what's on disk shows straight away meanwhile.
+     */
+    fun setEnabled(source: Source, enabled: Boolean) {
+        if (source.enabled == enabled) return
+        viewModelScope.launch {
+            graph.catalogRepository.setSourceEnabled(source.id, enabled)
+            if (enabled) SyncWorker.refreshNow(getApplication())
+        }
+    }
+
+    /** Per-provider channels / movies / series. Anything newly turned on is fetched straight away. */
+    fun setContent(source: Source, live: Boolean, movies: Boolean, series: Boolean) {
+        viewModelScope.launch {
+            graph.catalogRepository.setSourceContent(source.id, live, movies, series)
+            val added = (live && !source.syncLive) || (movies && !source.syncMovies) ||
+                (series && !source.syncSeries)
+            if (added && source.enabled) SyncWorker.refreshNow(getApplication())
+        }
+    }
+
     fun setLiveFormat(source: Source, format: LiveStreamFormat) {
         if (source.kind != SourceKind.XTREAM || source.liveFormat == format) return
         viewModelScope.launch { graph.catalogRepository.setLiveFormat(source.id, format) }

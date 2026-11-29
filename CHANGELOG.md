@@ -16,6 +16,10 @@
   every box: the box you are on is clearly highlighted, OK opens the keyboard, and Back or
   Up/Down closes it and moves on.
 - **Back closes the stream stats panel** instead of leaving it stuck over every channel.
+- **Choose what each provider brings in, or switch one off.** Settings → Providers now has a
+  Provider on/off switch and Channels / Movies / Series buttons for each provider. Left-out
+  content disappears from every list and search straight away, keeping favourites and renames for
+  when it's turned back on, and isn't downloaded on refresh. (#53)
 - **No more dead "Fix" button for background recording.** Google TV devices such as Chromecast
   have no battery optimisation screen to open, so the button did nothing. OpenTV now spots
   that and says so, and stops asking when you start a recording.
