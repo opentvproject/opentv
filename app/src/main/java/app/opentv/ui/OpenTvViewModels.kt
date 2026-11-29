@@ -570,11 +570,9 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             // Once the first guide is on screen, clear the start-up bar — and never show it for a
             // plain category switch again.
             .onEach { if (!guideBuilt && !startupPending.value) { guideBuilt = true; StatusBus.set(null) } }
-            .stateIn(
-                viewModelScope,
-                SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000, replayExpirationMillis = 0),
-                emptyList(),
-            )
+            // The last rows are kept while the guide is off screen (full-screen TV, a detail page),
+            // so coming back shows the guide at once and focus can land on the channel just watched.
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private fun buildRows(
         channels: List<Channel>,
