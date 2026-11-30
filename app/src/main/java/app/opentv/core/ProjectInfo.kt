@@ -24,7 +24,7 @@ package app.opentv.core
  */
 object ProjectInfo {
     /** The repository that holds the source of *this* build. */
-    const val REPO_SLUG = "T3lo5/opentv"
+    const val REPO_SLUG = "opentvproject/opentv"
 
     /** The project this one is forked from. It is credited, not shipped from. */
     const val UPSTREAM_REPO_SLUG = "opentvproject/opentv"

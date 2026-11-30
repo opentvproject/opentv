@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.0
 
 - **Downloads survive a dropped connection and an app restart.** Providers cut long transfers
   part-way all the time; a download now carries on from the byte it reached instead of failing

@@ -9,13 +9,10 @@ of the licence is in [LICENSE](LICENSE).
 
 ---
 
-## Attribution — this repository is a fork
+## Where the source is
 
-OpenTV was written from scratch by the upstream project at
-<https://github.com/opentvproject/opentv>. This repository is a fork of it, published at
-<https://github.com/T3lo5/opentv>.
-
-Every source file keeps its original copyright header:
+OpenTV is published at <https://github.com/opentvproject/opentv>. Every source file carries its
+copyright header:
 
 ```
 This file is part of OpenTV.
@@ -23,12 +20,8 @@ Copyright (C) 2026 The OpenTV Contributors
 Licensed under the GNU General Public License v3.0 or later.
 ```
 
-The upstream copyright is not the fork's to take. The fork's own contributions are made under
-the same licence, which is what makes it possible to pass the whole thing on unchanged.
-
-Upstream's own words on forking are in [CONTRIBUTING.md](CONTRIBUTING.md), and they are worth
-quoting: *"the licence guarantees you that option, permanently, and using it is not a
-betrayal."*
+Contributions are made under the same licence. On forking, [CONTRIBUTING.md](CONTRIBUTING.md) is
+plain: *"the licence guarantees you that option, permanently, and using it is not a betrayal."*
 
 ## What the GPL asks of this repository
 
@@ -45,9 +38,9 @@ Because this repository publishes APKs, the obligations are live rather than the
 
 ## Trademarks
 
-The GPL covers the code, not the name. "OpenTV" and the OpenTV logo remain the upstream
-project's; the licence grants the right to copy, modify and redistribute the work, not the right
-to imply the upstream endorses a fork.
+The GPL covers the code, not the name. The licence grants the right to copy, modify and
+redistribute the work, not the right to imply that this project endorses a fork; a fork that
+publishes builds should use its own name and icon.
 
 ## Third-party components
 

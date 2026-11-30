@@ -81,8 +81,7 @@ explaining why an obvious implementation was rejected.
 
 ## The licence
 
-OpenTV is **GPL-3.0-or-later** ([LICENSE](LICENSE)), and this repository is a fork of
-[upstream](https://github.com/opentvproject/opentv) — see [NOTICE](NOTICE). What that means for
+OpenTV is **GPL-3.0-or-later** ([LICENSE](LICENSE)) — see [NOTICE](NOTICE). What that means for
 a contribution:
 
 - **Your contribution is licensed GPL-3.0-or-later**, the same as everything around it. That is
@@ -96,11 +95,11 @@ a contribution:
 - **If you fork it, keep the notices.** The copyright headers stay, `LICENSE` stays, and if you
   publish builds, the source of *those* builds has to be reachable from them. The About screen's
   "Source code" link is not decoration: it is the GPL §6(b) offer of the corresponding source.
-- **Forking is not a betrayal.** The licence guarantees it, permanently. Upstream's own view is
-  in the last paragraph of this file.
+- **Forking is not a betrayal.** The licence guarantees it, permanently. The project's own view
+  is in the last paragraph of this file.
 
-One thing that is *not* a licence matter, and is easy to get wrong: the app name and logo are
-upstream's. The GPL lets you copy and change the code; it does not let you imply the upstream
+One thing that is *not* a licence matter, and is easy to get wrong: the app name and logo are the
+project's. The GPL lets you copy and change the code; it does not let you imply this project
 endorses your fork.
 
 ## Good first issues
