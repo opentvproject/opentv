@@ -10,6 +10,7 @@ import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -92,12 +93,17 @@ fun GuidePreview(
     onNextDay: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    // Too narrow for the video card beside the details (a tablet held upright, split screen): the
+    // card is left out and the details get the width, as on a phone. Tapping a channel still plays it.
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+    val narrow = maxWidth < 600.dp
     Row(
-        modifier
+        Modifier
             .fillMaxWidth()
             .height(212.dp)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
+        if (!narrow) {
         // ---- Logo / "watch" card ----------------------------------------------------------
         Box(
             Modifier
@@ -164,6 +170,7 @@ fun GuidePreview(
         }
 
         Spacer(Modifier.width(18.dp))
+        }
 
         // ---- Now / next detail ------------------------------------------------------------
         Column(Modifier.weight(1f).fillMaxHeight()) {
@@ -287,6 +294,7 @@ fun GuidePreview(
                 )
             }
         }
+    }
     }
 }
 

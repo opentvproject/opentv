@@ -231,7 +231,10 @@ fun MainScreen(
     // The rail sits beside the content and pushes it, rather than floating over it. The Live TV
     // screen has its own category rail down its left edge, and an overlaying menu would land on top
     // of it and leave a sliver poking out — so they live side by side and never collide.
-    Column(Modifier.fillMaxSize()) {
+    // Phones in landscape and tablets draw edge to edge: keep clear of the navigation bar and any
+    // camera cutout at the sides and bottom here, and of the status bar above the content below.
+    // A TV reports no insets, so nothing moves there.
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
       Row(Modifier.weight(1f).fillMaxWidth()) {
         NavRail(
             tabs = visibleTabs,
@@ -243,7 +246,7 @@ fun MainScreen(
             activeProfileName = activeProfileName,
         )
 
-        Box(Modifier.weight(1f).fillMaxHeight()) { tabContent() }
+        Box(Modifier.weight(1f).fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))) { tabContent() }
       }
       StatusBar()
     }
@@ -404,7 +407,7 @@ private fun NavRail(
             .onFocusChanged { expanded = it.hasFocus }
             // Keep the rail clear of the screen edges. The system-bar inset covers phones/tablets;
             // the larger bottom margin covers TV overscan, which the system reports nothing for.
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical))
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
             .padding(top = 16.dp, bottom = 32.dp)
             // The rail scrolls: with the Library tab added, a short screen, a large system font or
             // TV overscan can push the list past the bottom, and a plain Column just clips whatever
