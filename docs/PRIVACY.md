@@ -52,6 +52,7 @@ GitHub Sponsors), and it cannot install APKs. Everything else on this page appli
 | **`api.github.com`** | Only if you tap *Check for updates* in About | `GET /releases/latest`, User-Agent `OpenTV` |
 | **`api.themoviedb.org`, `image.tmdb.org`** | Only if you add your own TMDB API key | The title/year being looked up and **your** key |
 | **`epgshare01.online`, `raw.githubusercontent.com`** | Only if a built-in guide is enabled — which now requires you to accept a suggestion | The XMLTV request. No account, no identifier |
+| **`speed.cloudflare.com`** | Only when you run the internet test in *Playback diagnostics* | A download of throwaway test data, to measure your connection. No account, no identifier |
 | **Stremio add-on URLs you paste** | Only if you add an add-on | The title/IMDb id being resolved |
 | **Your NAS (SMB)** | Only if you configure recordings to a NAS | Your SMB credentials |
 | **Your own other devices (LAN/Tailscale)** | Only while the web manager or device sync is open | See *Device sync* below |
