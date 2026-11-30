@@ -181,7 +181,10 @@ fun AboutScreen(onBack: () -> Unit) {
             LinkLine(stringResource(R.string.about_source_code), ProjectInfo.SOURCE_URL.removePrefix("https://"))
             LinkLine(stringResource(R.string.about_report_bug), ProjectInfo.ISSUES_URL.removePrefix("https://"))
             LinkLine(stringResource(R.string.about_install_page), ProjectInfo.RELEASES_URL.removePrefix("https://"))
-            LinkLine(stringResource(R.string.about_upstream_project), ProjectInfo.UPSTREAM_URL.removePrefix("https://"))
+            // Only a fork has an upstream to credit.
+            if (ProjectInfo.UPSTREAM_REPO_SLUG != ProjectInfo.REPO_SLUG) {
+                LinkLine(stringResource(R.string.about_upstream_project), ProjectInfo.UPSTREAM_URL.removePrefix("https://"))
+            }
             Spacer(Modifier.height(12.dp))
             Text(
                 stringResource(R.string.about_free_software_notice),
