@@ -37,6 +37,12 @@ the problem rather than solving it; a proper keystore-backed store is the known 
 What it does mean: **on a rooted device, or with physical access to an unlocked one, those
 credentials are readable.** Treat the box accordingly.
 
+## The Google Play build
+
+The build published on Google Play is the same app with a few things removed: it never contacts
+`api.github.com` (Play delivers its updates), it has no donation links (so never opens PayPal or
+GitHub Sponsors), and it cannot install APKs. Everything else on this page applies to it unchanged.
+
 ## Every destination the app can contact
 
 | Destination | When | What leaves the device |
