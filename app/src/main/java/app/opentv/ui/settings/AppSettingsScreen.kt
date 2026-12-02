@@ -184,6 +184,9 @@ fun AppSettingsScreen(
             ThemeOption(stringResource(R.string.settings_ui_size_small), uiScale == AppSettings.UiScale.SMALL) {
                 settings.setUiScale(AppSettings.UiScale.SMALL)
             }
+            ThemeOption(stringResource(R.string.settings_ui_size_compact), uiScale == AppSettings.UiScale.COMPACT) {
+                settings.setUiScale(AppSettings.UiScale.COMPACT)
+            }
             ThemeOption(stringResource(R.string.settings_ui_size_recommended), uiScale == AppSettings.UiScale.RECOMMENDED) {
                 settings.setUiScale(AppSettings.UiScale.RECOMMENDED)
             }
