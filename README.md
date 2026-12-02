@@ -5,6 +5,7 @@
 No account. No subscription. No server of ours between you and your provider.
 
 [![Build](https://github.com/opentvproject/opentv/actions/workflows/build.yml/badge.svg)](https://github.com/opentvproject/opentv/actions/workflows/build.yml)
+[![Downloads](https://img.shields.io/github/downloads/opentvproject/opentv/total?label=downloads&color=success)](https://github.com/opentvproject/opentv/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-ea4aaa.svg)](https://github.com/sponsors/legionnaireneyland)
 
