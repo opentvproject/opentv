@@ -522,10 +522,30 @@
 
       var bits = [humanSize(apk.size), humanDate(release.published_at)].filter(Boolean);
       metaEl.textContent = bits.join(" · ");
+      showDownloadCount(bits);
     })
     .catch(function () {
       noBuildYet("Couldn't reach GitHub to check for a build. Try the Releases page directly.");
     });
+
+  // How many times the APK has been downloaded across every release, from GitHub's own asset
+  // counters. Nothing is collected from the app or this page; if GitHub doesn't answer, the
+  // line simply stays as it was.
+  function showDownloadCount(bits) {
+    var all = "https://api.github.com/repos/" + target.owner + "/" + target.repo + "/releases?per_page=100";
+    fetch(all, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (response) { return response.ok ? response.json() : []; })
+      .then(function (releases) {
+        var total = 0;
+        (releases || []).forEach(function (release) {
+          (release.assets || []).forEach(function (asset) {
+            if (/\.apk$/i.test(asset.name)) total += asset.download_count || 0;
+          });
+        });
+        if (total > 0) metaEl.textContent = bits.concat([total.toLocaleString() + " downloads"]).join(" · ");
+      })
+      .catch(function () {});
+  }
 
 })();
 </script>
