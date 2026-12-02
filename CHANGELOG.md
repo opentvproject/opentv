@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.14.1
+
+- **A Compact interface size.** Settings → Display & playback → Interface size now has
+  **Compact** (92%) between Small and Recommended, for TVs where Small is a step too far. (#27)
+- **Better on tablets, foldables and phones with gesture bars.** Content no longer slides under
+  the status or navigation bars, the category list stays reachable by touch, and the guide drops
+  its preview card when the screen is too narrow for it.
+- **Built for Android 16.** OpenTV now targets the latest Android version, as Google requires.
+- **Coming to Google Play.** OpenTV is in testing on the Play Store. The Play version has the same
+  features but updates through Play instead of the in-app updater, and has no donation links.
+  Installs from GitHub keep updating from GitHub as before. Moving between the two needs an
+  uninstall first, because Play signs apps with its own key.
+- The privacy policy now covers the Play build and lists the speed test server used by
+  stream diagnostics.
+
 ## 0.14.0
 
 - **Downloads survive a dropped connection and an app restart.** Providers cut long transfers
