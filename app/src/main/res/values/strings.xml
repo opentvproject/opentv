@@ -294,6 +294,7 @@
     <string name="settings_color_theme_rose">Soft rose</string>
     <string name="settings_ui_size_title">Interface size</string>
     <string name="settings_ui_size_small">Small</string>
+    <string name="settings_ui_size_compact">Compact</string>
     <string name="settings_ui_size_recommended">Recommended</string>
     <string name="settings_ui_size_large">Large</string>
     <string name="settings_ui_size_note">Scales text and interface elements throughout the app.</string>

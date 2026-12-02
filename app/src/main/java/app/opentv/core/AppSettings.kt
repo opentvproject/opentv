@@ -49,6 +49,7 @@ class AppSettings private constructor(context: Context) {
     /** Overall UI scale. Recommended preserves the app's current sizing. */
     enum class UiScale(val factor: Float) {
         SMALL(0.85f),
+        COMPACT(0.92f),
         RECOMMENDED(1f),
         LARGE(1.15f),
     }
