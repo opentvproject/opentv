@@ -45,7 +45,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleGithubRelease bundlePlayRelease
 
       # A stable asset name matters: the install page and the /apk short link both look for
       # a file ending in .apk, and a predictable name keeps direct links working.
@@ -53,7 +53,7 @@ jobs:
         id: artifact
         run: |
           TAG="${GITHUB_REF_NAME}"
-          SOURCE=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
+          SOURCE=$(find app/build/outputs/apk/github/release -name '*.apk' | head -1)
           if [ -z "$SOURCE" ]; then
             echo "::error::No APK was produced by assembleRelease"
             exit 1
@@ -79,6 +79,14 @@ jobs:
             echo ""
             echo "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See https://www.gnu.org/licenses/ for more details."
           } >> release-notes.md
+
+      # The Google Play bundle, kept as a workflow artifact for uploading to the Play Console.
+      # It is not attached to the GitHub release: it isn't installable on its own.
+      - name: Keep the Play bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: opentv-play-${{ github.ref_name }}.aab
+          path: app/build/outputs/bundle/playRelease/*.aab
 
       - name: Publish release
         uses: softprops/action-gh-release@v2

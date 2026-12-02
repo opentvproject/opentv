@@ -504,6 +504,7 @@
     <string name="about_checking">Checking…</string>
     <string name="about_check_updates">Check for updates</string>
     <string name="about_what_is_title">What it is</string>
+    <string name="about_tmdb_credit">Film and show artwork and details come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
     <string name="about_what_is_body">A free, open-source IPTV player for Android TV, Fire TV and phones. It\'s a player only — it doesn\'t supply channels; you connect the service you already pay for. Nothing you enter leaves your device except to talk to your own provider.</string>
     <string name="about_built_open_title">Built in the open</string>
     <string name="about_built_open_body">OpenTV is developed openly, with AI doing a large share of the coding under human direction — that\'s stated plainly, not hidden. Because it\'s open source, no single person going away can take it down: anyone can read every line, build it, and carry it on.</string>

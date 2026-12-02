@@ -216,8 +216,10 @@ fun HomeScreen(
     // guide (onFocusRow) so the grid gets the whole width. Pressing d-pad LEFT from the guide's
     // leftmost (channel) column slides it back and drops focus on the selected category.
     var railExpanded by remember { mutableStateOf(true) }
+    // Only a remote can bring a collapsed rail back (LEFT from the guide). On a touch screen there's
+    // nothing to tap, so there the rail always stays open.
     val railWidth by animateDpAsState(
-        targetValue = if (railExpanded) 240.dp else 0.dp,
+        targetValue = if (railExpanded || !isTelevision) 240.dp else 0.dp,
         label = "railWidth",
     )
     val railFocusRequester = remember { FocusRequester() }

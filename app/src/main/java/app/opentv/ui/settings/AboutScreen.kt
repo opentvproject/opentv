@@ -78,8 +78,9 @@ fun AboutScreen(onBack: () -> Unit) {
 
         Section(stringResource(R.string.about_version)) {
             Text("OpenTV ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // Updates for the Play build come through Google Play.
+            if (!BuildConfig.PLAY_STORE) Spacer(Modifier.height(12.dp))
+            if (!BuildConfig.PLAY_STORE) Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(
                     enabled = !checking,
                     onClick = {
@@ -115,6 +116,12 @@ fun AboutScreen(onBack: () -> Unit) {
 
         Section(stringResource(R.string.about_what_is_title)) {
             Text(
+                stringResource(R.string.about_tmdb_credit),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
                 stringResource(R.string.about_what_is_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -133,7 +140,9 @@ fun AboutScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(16.dp))
 
-        Section(stringResource(R.string.about_support_title)) {
+        // Play's payments policy doesn't allow donation links outside Google Play billing, so the
+        // Play build leaves this section out.
+        if (!BuildConfig.PLAY_STORE) Section(stringResource(R.string.about_support_title)) {
             Text(
                 stringResource(R.string.about_support_body),
                 style = MaterialTheme.typography.bodyMedium,
@@ -180,7 +189,10 @@ fun AboutScreen(onBack: () -> Unit) {
             )
             LinkLine(stringResource(R.string.about_source_code), ProjectInfo.SOURCE_URL.removePrefix("https://"))
             LinkLine(stringResource(R.string.about_report_bug), ProjectInfo.ISSUES_URL.removePrefix("https://"))
-            LinkLine(stringResource(R.string.about_install_page), ProjectInfo.RELEASES_URL.removePrefix("https://"))
+            // The Play build is installed and updated from Play; it doesn't send people to APKs.
+            if (!BuildConfig.PLAY_STORE) {
+                LinkLine(stringResource(R.string.about_install_page), ProjectInfo.RELEASES_URL.removePrefix("https://"))
+            }
             // Only a fork has an upstream to credit.
             if (ProjectInfo.UPSTREAM_REPO_SLUG != ProjectInfo.REPO_SLUG) {
                 LinkLine(stringResource(R.string.about_upstream_project), ProjectInfo.UPSTREAM_URL.removePrefix("https://"))

@@ -13,10 +13,29 @@ android {
     defaultConfig {
         applicationId = "app.opentv"
         minSdk = 23
-        targetSdk = 35
-        versionCode = 25
+        targetSdk = 36
+        versionCode = 26
         versionName = "0.14.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    /*
+     * Two builds of the same app. "github" is the one published on GitHub releases: it checks
+     * GitHub for updates and installs them itself. "play" is the Google Play build: Play does its
+     * own updating and forbids an app installing APKs, and several permissions are restricted to
+     * other kinds of app, so this build leaves those out (see src/play/AndroidManifest.xml).
+     */
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") {
+            dimension = "store"
+            isDefault = true
+            buildConfigField("boolean", "PLAY_STORE", "false")
+        }
+        create("play") {
+            dimension = "store"
+            buildConfigField("boolean", "PLAY_STORE", "true")
+        }
     }
 
     signingConfigs {

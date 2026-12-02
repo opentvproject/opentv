@@ -71,6 +71,11 @@ fun Context.isIgnoringBatteryOptimizations(): Boolean {
  */
 fun Context.canRequestIgnoreBatteryOptimizations(): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return false
+    // The Play build sends the user to the app's settings page, which every device has.
+    if (app.opentv.BuildConfig.PLAY_STORE) {
+        val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+        return runCatching { details.resolveActivity(packageManager) }.getOrNull() != null
+    }
     return listOf(
         Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")),
         Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
@@ -83,6 +88,17 @@ fun Context.canRequestIgnoreBatteryOptimizations(): Boolean {
 @SuppressLint("BatteryLife")
 fun Context.requestIgnoreBatteryOptimizations() {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+    if (app.opentv.BuildConfig.PLAY_STORE) {
+        // The Play build may not ask for the exemption directly; the app's own settings page is
+        // where the user can set battery use to Unrestricted.
+        runCatching {
+            startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            )
+        }
+        return
+    }
     val direct = Intent(
         Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
         Uri.parse("package:$packageName"),

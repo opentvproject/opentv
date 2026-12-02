@@ -91,6 +91,7 @@ import app.opentv.ui.vod.PersonScreen
 import app.opentv.ui.vod.SeriesDetailScreen
 import app.opentv.ui.vod.VodPlayerScreen
 import app.opentv.update.UpdateGate
+import app.opentv.BuildConfig
 
 class MainActivity : ComponentActivity() {
 
@@ -652,8 +653,9 @@ private fun OpenTvApp(isTelevision: Boolean) {
             }
         }
 
-        // Sits above the whole nav graph so a found update can prompt from any screen.
-        UpdateGate()
+        // Sits above the whole nav graph so a found update can prompt from any screen. The Play
+        // build is updated by Play itself, so it never looks for one.
+        if (!BuildConfig.PLAY_STORE) UpdateGate()
 
         // "About to switch to a recording" banner — shows 30s before an auto-switch fires.
         RecordingSwitchBanner()

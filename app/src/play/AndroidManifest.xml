@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Google Play build leaves out what Play doesn't allow this kind of app:
+   - installing APKs (updates come from Play itself);
+   - asking to be exempt from battery optimisation (Settings → Apps still lets a user allow it);
+   - USE_EXACT_ALARM, which is for alarm-clock and calendar apps (scheduling falls back to
+     SCHEDULE_EXACT_ALARM, which the user grants, or to an inexact alarm);
+   - full-screen intents, which are for calls and alarms (reminders arrive as ordinary notifications);
+   - donation links (hidden in code via BuildConfig.PLAY_STORE).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" tools:node="remove" />
+
+    <!--
+      Recording writes a live stream to storage: a data transfer, not playback. Play checks that a
+      foreground service's declared type matches what it does, and asks for a demo of each type,
+      so the unused media-session service (nothing starts it) is left out too.
+    -->
+    <application>
+        <service
+            android:name=".recording.RecordingService"
+            android:foregroundServiceType="dataSync"
+            tools:replace="android:foregroundServiceType" />
+        <service
+            android:name="androidx.media3.session.MediaSessionService"
+            tools:node="remove" />
+    </application>
+</manifest>

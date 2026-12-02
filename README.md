@@ -107,7 +107,7 @@ cd opentv
 ```
 
 You need JDK 17+ and the Android SDK (API 35). Android Studio will fetch it for you. The debug
-APK lands in `app/build/outputs/apk/debug/`.
+APK lands in `app/build/outputs/apk/github/debug/`. (`./gradlew assemblePlayDebug` builds the Google Play variant.)
 
 Run the tests:
 
