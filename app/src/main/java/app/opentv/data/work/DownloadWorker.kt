@@ -96,9 +96,10 @@ class DownloadWorker(
             // than bin gigabytes already on the drive, carry on from the byte we reached.
             while (true) {
                 try {
+                    val spec = app.opentv.player.StreamSpec.parse(streamUrl)
                     val request = Request.Builder()
-                        .url(streamUrl)
-                        .header("User-Agent", download.userAgent)
+                        .url(spec.url)
+                        .apply { spec.requestHeaders(download.userAgent).forEach { (k, v) -> header(k, v) } }
                         .apply { if (total > 0) header("Range", "bytes=$total-") }
                         .build()
                     var startOver = false

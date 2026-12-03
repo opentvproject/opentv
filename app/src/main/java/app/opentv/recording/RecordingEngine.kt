@@ -299,8 +299,11 @@ class RecordingEngine(
      * is a single continuous body that captures to a directly-playable file with no segment
      * stitching. Other URL shapes (plain M3U) are recorded verbatim.
      */
-    private fun recordUrlFor(streamUrl: String): String =
-        if (streamUrl.endsWith(".m3u8")) streamUrl.removeSuffix(".m3u8") + ".ts" else streamUrl
+    private fun recordUrlFor(streamUrl: String): String {
+        val spec = app.opentv.player.StreamSpec.parse(streamUrl)
+        if (!spec.url.endsWith(".m3u8")) return streamUrl
+        return spec.copy(url = spec.url.removeSuffix(".m3u8") + ".ts").encode()
+    }
 
     private companion object {
         /** A programme starting within this window counts as "on now" and records immediately. */

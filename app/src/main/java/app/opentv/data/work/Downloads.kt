@@ -100,7 +100,9 @@ object Downloads {
             val client = graph.streamingHttpClient.newBuilder()
                 .callTimeout(PROBE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .build()
-            fun request() = Request.Builder().url(streamUrl).header("User-Agent", ua)
+            val spec = app.opentv.player.StreamSpec.parse(streamUrl)
+            fun request() = Request.Builder().url(spec.url)
+                .apply { spec.requestHeaders(ua).forEach { (k, v) -> header(k, v) } }
             val viaHead = runCatching {
                 client.newCall(request().head().build()).execute().use { r ->
                     r.header("Content-Length")?.toLongOrNull()?.takeIf { r.isSuccessful && it > 0 }

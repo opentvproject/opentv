@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Protected channels play (JioTV-style playlists).** Playlists that give a channel ClearKey keys
+  or a licence server with `#KODIPROP` lines now play, as do the per-channel headers set with
+  `#EXTVLCOPT`, `#EXTHTTP` or `url|Header=value` (User-Agent, Referer, cookies). Widevine licence
+  servers are passed on too. Recording, downloads, stream tests and external players get the
+  same headers. (#13)
+- **A channel that won't start can't freeze the player.** If a stream hasn't started after 30
+  seconds, OpenTV stops trying and says so, with Try again. DRM failures get a plain message
+  instead of an error code.
+
 ## 0.14.1
 
 - **A Compact interface size.** Settings → Display & playback → Interface size now has

@@ -6,6 +6,7 @@
 package app.opentv.data.parser
 
 import app.opentv.data.model.Channel
+import app.opentv.player.StreamSpec
 import java.io.BufferedReader
 import java.io.InputStream
 
@@ -49,7 +50,11 @@ object M3uParser {
         var pendingCatchup: CatchupTags? = null
         // Playlist-wide catch-up defaults, from the #EXTM3U header (Kodi reads them there too).
         var catchupDefaults = CatchupDefaults()
-        // #EXTVLCOPT / #EXTHTTP lines that apply to the next URL.
+        // #EXTVLCOPT / #EXTHTTP / #KODIPROP lines that apply to the next URL: request headers and,
+        // for protected channels, the DRM licence. JioTV-style playlists need all three. (#13)
+        var pendingHeaders = LinkedHashMap<String, String>()
+        var pendingLicenseType: String? = null
+        var pendingLicenseKey: String? = null
         var index = 0
 
         reader.forEachLine { rawLine ->
@@ -70,6 +75,34 @@ object M3uParser {
                     pendingName = displayNameOf(line, pendingAttributes)
                     pendingNumber = pendingAttributes["tvg-chno"]?.toIntOrNull()
                     pendingCatchup = catchupTagsOf(pendingAttributes, catchupDefaults)
+                }
+
+                line.startsWith("#EXTVLCOPT:", ignoreCase = true) -> {
+                    val option = line.substringAfter(':')
+                    val name = option.substringBefore('=').trim().lowercase()
+                    val value = option.substringAfter('=', "").trim()
+                    when (name) {
+                        "http-user-agent" -> pendingHeaders["User-Agent"] = value
+                        "http-referrer", "http-referer" -> pendingHeaders["Referer"] = value
+                        "http-origin" -> pendingHeaders["Origin"] = value
+                        "http-cookie" -> pendingHeaders["Cookie"] = value
+                    }
+                }
+
+                line.startsWith("#EXTHTTP:", ignoreCase = true) -> {
+                    pendingHeaders.putAll(extHttpHeaders(line.substringAfter(':')))
+                }
+
+                line.startsWith("#KODIPROP:", ignoreCase = true) -> {
+                    val prop = line.substringAfter(':')
+                    val name = prop.substringBefore('=').trim().lowercase()
+                    val value = prop.substringAfter('=', "").trim()
+                    when (name) {
+                        "inputstream.adaptive.license_type" -> pendingLicenseType = value
+                        "inputstream.adaptive.license_key" -> pendingLicenseKey = value
+                        "inputstream.adaptive.stream_headers", "inputstream.adaptive.common_headers" ->
+                            pendingHeaders.putAll(StreamSpec.parseHeaderList(value))
+                    }
                 }
 
                 // Any other directive: ignore, but keep the pending EXTINF alive.
@@ -133,7 +166,7 @@ object M3uParser {
                                 catchupMode = tags?.mode?.tag?.takeIf { catchupSource != null },
                                 catchupCorrectionSecs = tags?.correctionSecs ?: 0,
                                 number = pendingNumber,
-                                streamUrl = line,
+                                streamUrl = withPlaybackExtras(line, pendingHeaders, pendingLicenseType, pendingLicenseKey),
                                 sortIndex = index++,
                             )
                         }
@@ -142,12 +175,48 @@ object M3uParser {
                     pendingAttributes = emptyMap()
                     pendingNumber = null
                     pendingCatchup = null
+                    pendingHeaders = LinkedHashMap()
+                    pendingLicenseType = null
+                    pendingLicenseKey = null
                 }
             }
         }
 
         return Result(channels, declaredEpgUrl, skipped)
     }
+
+    /**
+     * The URL with the headers and licence the playlist gave it, in Kodi's `url|Name=value` form
+     * (see [StreamSpec]). Headers already on the URL are kept; the playlist's own lines win.
+     */
+    private fun withPlaybackExtras(
+        line: String,
+        headers: Map<String, String>,
+        licenseType: String?,
+        licenseKey: String?,
+    ): String {
+        if (headers.isEmpty() && licenseType == null && licenseKey == null) return line
+        val existing = StreamSpec.parse(line)
+        return existing.copy(
+            headers = existing.headers + headers,
+            licenseType = licenseType ?: existing.licenseType,
+            licenseKey = licenseKey ?: existing.licenseKey,
+        ).encode()
+    }
+
+    /** `#EXTHTTP:{"cookie":"…","User-Agent":"…"}` — a small flat JSON object of headers. */
+    internal fun extHttpHeaders(json: String): Map<String, String> =
+        Regex("\"([^\"]+)\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"").findAll(json).associate { m ->
+            val name = m.groupValues[1].trim()
+            val canonical = when (name.lowercase()) {
+                "cookie" -> "Cookie"
+                "user-agent" -> "User-Agent"
+                "referer", "referrer" -> "Referer"
+                "origin" -> "Origin"
+                else -> name
+            }
+            canonical to m.groupValues[2].replace("\\\"", "\"")
+        }
 
     /**
      * The identity of a *stream*: which channel, at which quality, in which category.

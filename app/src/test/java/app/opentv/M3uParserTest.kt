@@ -196,19 +196,22 @@ class M3uParserTest {
     }
 
     @Test
-    fun `unknown directives between EXTINF and the url are ignored`() {
+    fun `directives between EXTINF and the url keep the channel and apply to it`() {
         val playlist = """
             #EXTM3U
             #EXTINF:-1 tvg-id="a",Channel A
             #EXTVLCOPT:http-user-agent=SomePlayer/1.0
             #EXTHTTP:{"User-Agent":"SomePlayer/1.0"}
+            #EXT-X-SOMETHING-UNKNOWN:1
             http://example.com/a.m3u8
         """.trimIndent()
 
         val channels = M3uParser.parse(playlist, sourceId = 1).channels
 
         assertThat(channels).hasSize(1)
-        assertThat(channels.single().streamUrl).isEqualTo("http://example.com/a.m3u8")
+        val spec = app.opentv.player.StreamSpec.parse(channels.single().streamUrl)
+        assertThat(spec.url).isEqualTo("http://example.com/a.m3u8")
+        assertThat(spec.userAgent).isEqualTo("SomePlayer/1.0")
     }
 
     @Test

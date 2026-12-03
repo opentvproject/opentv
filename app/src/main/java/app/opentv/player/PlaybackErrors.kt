@@ -53,6 +53,20 @@ object PlaybackErrors {
             PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED ->
                 "This device can't decode that video format. A different quality may work."
 
+            PlaybackException.ERROR_CODE_DRM_SCHEME_UNSUPPORTED ->
+                "This channel is protected with DRM this device doesn't support."
+
+            PlaybackException.ERROR_CODE_DRM_LICENSE_ACQUISITION_FAILED,
+            PlaybackException.ERROR_CODE_DRM_CONTENT_ERROR,
+            PlaybackException.ERROR_CODE_DRM_DISALLOWED_OPERATION,
+            PlaybackException.ERROR_CODE_DRM_SYSTEM_ERROR,
+            PlaybackException.ERROR_CODE_DRM_PROVISIONING_FAILED,
+            PlaybackException.ERROR_CODE_DRM_DEVICE_REVOKED,
+            PlaybackException.ERROR_CODE_DRM_LICENSE_EXPIRED,
+            PlaybackException.ERROR_CODE_DRM_UNSPECIFIED ->
+                "This channel is protected and its key didn't work. The keys in the playlist may " +
+                    "have expired — refresh the playlist."
+
             PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW ->
                 "Playback fell too far behind the live edge. Reloading."
 
