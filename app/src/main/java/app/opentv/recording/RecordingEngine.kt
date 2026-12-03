@@ -70,8 +70,51 @@ class RecordingEngine(
         return id
     }
 
-    /** Stop an in-progress recording. */
+    /**
+     * Stop an in-progress recording. If nothing is actually capturing it (the row is a leftover),
+     * the service closes the row instead, so "stop" always ends the "recording in progress" state.
+     */
     fun stop(recordingId: Long) = RecordingService.stop(appContext, recordingId)
+
+    /**
+     * Close every recording that still says "recording" but has no capture behind it, and return
+     * how many were closed.
+     *
+     * While any row is marked RECORDING the guide switches the channel preview off and asks before
+     * opening a live channel, to protect a single-connection account. A leftover row therefore
+     * makes the app act as if it were recording until the user deletes it. This runs on every app
+     * start (a capture never survives its process, so anything unclaimed then is a leftover) and
+     * whenever the user stops a recording the capture service knows nothing about.
+     *
+     * The file is never touched: a recording that saved something becomes a finished recording
+     * the user can play, and only one that saved nothing is marked failed.
+     */
+    suspend fun reconcileOrphans(nowMillis: Long = System.currentTimeMillis()): Int {
+        val orphans = RecordingReconciler.orphans(repo.active(), RecordingLiveState::isClaimed)
+        var closed = 0
+        for (rec in orphans) {
+            // Only a file on the box itself can be measured cheaply; NAS and USB report -1.
+            val bytesOnDisk = runCatching { RecordingStorage.sizeOf(rec.filePath) }.getOrDefault(-1L)
+            val lastWrite = if (bytesOnDisk > 0) {
+                runCatching { java.io.File(rec.filePath).lastModified() }.getOrDefault(0L)
+            } else {
+                0L
+            }
+            val resolution = RecordingReconciler.resolve(
+                recording = rec,
+                bytesOnDisk = bytesOnDisk,
+                lastWriteMillis = lastWrite,
+                nowMillis = nowMillis,
+                interruptedMessage = appContext.getString(app.opentv.R.string.rec_error_interrupted),
+            )
+            // Re-check right before writing: a capture may have claimed this row since it was read.
+            if (RecordingLiveState.isClaimed(rec.id)) continue
+            if (repo.closeOrphan(rec.id, resolution.status, resolution.endedAtMillis, resolution.bytes, resolution.error)) {
+                closed++
+            }
+        }
+        return closed
+    }
 
     /**
      * Record a specific programme: if it's already on, start capturing now (bounded to its end);

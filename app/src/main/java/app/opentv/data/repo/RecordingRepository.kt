@@ -52,8 +52,12 @@ class RecordingRepository(
 
     suspend fun delete(id: Long) = dao.delete(id)
 
-    /** Cold-start reconciliation: anything left "recording" was killed mid-capture. */
-    suspend fun failInterrupted() = dao.failInterrupted()
+    /**
+     * Close a row left "recording" with no capture behind it. Does nothing (returns false) if the
+     * row has moved on since it was read.
+     */
+    suspend fun closeOrphan(id: Long, status: RecordingStatus, atMillis: Long, bytes: Long, error: String?): Boolean =
+        dao.closeOrphan(id, status, atMillis, bytes, error) > 0
 
     // ---- Series-link rules -------------------------------------------------------------------
 

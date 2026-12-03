@@ -59,7 +59,10 @@ class RecordingService : Service() {
             }
             ACTION_STOP -> {
                 val id = intent.getLongExtra(EXTRA_ID, -1L)
-                stopCapture(id)
+                // Asked to stop something we are not capturing: the row is a leftover that still
+                // says "recording". Close it, or the guide would keep its preview off and keep
+                // asking to "stop recording" with nothing there to stop.
+                if (!stopCapture(id)) closeOrphans()
             }
             ACTION_STOP_ALL -> captures.keys.toList().forEach { stopCapture(it) }
         }
@@ -68,6 +71,7 @@ class RecordingService : Service() {
     }
 
     private fun startCapture(id: Long) {
+        RecordingLiveState.claim(id)
         acquireWakeLock()
         val job = scope.launch { runCapture(id) }
         captures[id] = Capture(null, job)
@@ -192,15 +196,31 @@ class RecordingService : Service() {
         }
     }
 
-    private fun stopCapture(id: Long) {
-        val capture = captures[id] ?: return
+    /** Cancels the capture for [id]. False when there is no such capture to cancel. */
+    private fun stopCapture(id: Long): Boolean {
+        val capture = captures[id] ?: return false
         runCatching { capture.call?.cancel() }
         capture.job.cancel()
+        return true
+    }
+
+    /**
+     * Close rows that say "recording" with no capture behind them. Runs on its own scope because
+     * this service is usually about to stop itself (there is nothing to capture), which cancels
+     * [scope] before a database write launched on it could finish.
+     */
+    private fun closeOrphans() {
+        val app = applicationContext
+        CoroutineScope(Dispatchers.IO).launch {
+            runCatching { ServiceLocator.get(app).recordingEngine.reconcileOrphans() }
+                .onFailure { Log.w(TAG, "Could not close leftover recordings", it) }
+        }
     }
 
     /** Called from the capture coroutine's finally to retire it and, if it was the last, stop. */
     private fun finish(id: Long) {
         captures.remove(id)
+        RecordingLiveState.release(id)
         if (captures.isEmpty()) {
             stopSelfSafely()
         } else {
@@ -315,10 +335,19 @@ class RecordingService : Service() {
                 action = ACTION_START
                 putExtra(EXTRA_ID, recordingId)
             }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                context.startForegroundService(intent)
-            } else {
-                context.startService(intent)
+            // Claim the recording before the service has even been created, so nothing mistakes
+            // it for a leftover in the gap between asking for the capture and it starting.
+            RecordingLiveState.claim(recordingId)
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    context.startForegroundService(intent)
+                } else {
+                    context.startService(intent)
+                }
+            } catch (t: Throwable) {
+                // The system refused to start the service — no capture will ever run for this id.
+                RecordingLiveState.release(recordingId)
+                throw t
             }
         }
 

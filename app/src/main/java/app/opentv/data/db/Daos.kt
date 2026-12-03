@@ -908,11 +908,15 @@ interface RecordingDao {
     suspend fun delete(id: Long)
 
     /**
-     * On a cold start, any row still marked RECORDING is a leftover from a process that was
-     * killed mid-capture — reconcile it to FAILED so the UI never shows a phantom "recording".
+     * Close a row that still says RECORDING although no capture is running for it (the process was
+     * killed mid-capture, or its final status write was lost). Guarded on the status so a row that
+     * was finished or restarted in the meantime is left alone. Returns the number of rows changed.
      */
-    @Query("UPDATE recordings SET status = 'FAILED', error = 'Interrupted' WHERE status = 'RECORDING'")
-    suspend fun failInterrupted()
+    @Query(
+        "UPDATE recordings SET status = :status, endedAtMillis = :endedAt, sizeBytes = :bytes, error = :error " +
+            "WHERE id = :id AND status = 'RECORDING'"
+    )
+    suspend fun closeOrphan(id: Long, status: RecordingStatus, endedAt: Long, bytes: Long, error: String?): Int
 }
 
 @Dao
