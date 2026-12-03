@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.2
 
 - **Protected channels play (JioTV-style playlists).** Playlists that give a channel ClearKey keys
   or a licence server with `#KODIPROP` lines now play, as do the per-channel headers set with
@@ -10,6 +10,8 @@
 - **A channel that won't start can't freeze the player.** If a stream hasn't started after 30
   seconds, OpenTV stops trying and says so, with Try again. DRM failures get a plain message
   instead of an error code.
+- **Favourite channels straight from search.** Each search result has a star; tap it (or
+  long-press the result) to add or remove the channel from Favourites. (#60)
 
 ## 0.14.1
 
