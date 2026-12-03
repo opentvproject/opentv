@@ -22,6 +22,12 @@ import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultLivePlaybackSpeedControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.drm.DefaultDrmSessionManager
+import androidx.media3.exoplayer.drm.DefaultDrmSessionManagerProvider
+import androidx.media3.exoplayer.drm.DrmSessionManager
+import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
+import androidx.media3.exoplayer.drm.FrameworkMediaDrm
+import androidx.media3.exoplayer.drm.LocalMediaDrmCallback
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
@@ -181,6 +187,26 @@ class PlayerController(
         }
 
     /**
+     * DRM for protected channels (#13). A licence server goes through Media3's own provider, over
+     * the same HTTP stack as the stream; ClearKey keys written into the playlist are answered
+     * locally, with no server at all. The keys ride on the item as its tag (see [play]).
+     */
+    private val drmProvider = object : DrmSessionManagerProvider {
+        private val remote = DefaultDrmSessionManagerProvider().apply { setDrmHttpDataSourceFactory(httpFactory) }
+
+        override fun get(mediaItem: MediaItem): DrmSessionManager {
+            val localKeys = mediaItem.localConfiguration?.tag as? ClearKeySet
+                ?: return remote.get(mediaItem)
+            return DefaultDrmSessionManager.Builder()
+                .setUuidAndExoMediaDrmProvider(C.CLEARKEY_UUID, FrameworkMediaDrm.DEFAULT_PROVIDER)
+                .build(LocalMediaDrmCallback(localKeys.json.toByteArray(Charsets.UTF_8)))
+        }
+    }
+
+    /** ClearKey keys from the playlist, carried on a media item to [drmProvider]. */
+    private class ClearKeySet(val json: String)
+
+    /**
      * Retry policy tuned for IPTV rather than for CDNs.
      *
      * A provider under load returns 403, 429 or 500 for a few seconds and then serves the
@@ -258,6 +284,7 @@ class PlayerController(
         .setSeekForwardIncrementMs(SEEK_INCREMENT_MILLIS)
         .setMediaSourceFactory(
             DefaultMediaSourceFactory(dataSourceFactory)
+                .setDrmSessionManagerProvider(drmProvider)
                 .setLoadErrorHandlingPolicy(loadErrorPolicy),
         )
         .setTrackSelector(trackSelector)
@@ -379,7 +406,9 @@ class PlayerController(
             consecutiveFailures = 0
             diagnostics?.onPlayRequested(request, restart)
             currentReachedReady = false
-            httpFactory.setDefaultRequestProperties(mapOf("User-Agent" to request.userAgent))
+            // A playlist can give a channel its own headers and licence, after a `|` on the URL.
+            val spec = StreamSpec.parse(request.url)
+            httpFactory.setDefaultRequestProperties(spec.requestHeaders(request.userAgent))
             _state.value = State.Buffering(request.title)
 
             val adaptiveHls = usesAdaptiveHlsPolicy(request)
@@ -390,8 +419,10 @@ class PlayerController(
             currentLiveTargetMillis = AdaptiveLivePolicy.targetFor(savedLiveTarget)
 
             val mediaItem = MediaItem.Builder()
-                .setUri(request.url)
+                .setUri(spec.url)
                 .apply {
+                    drmConfigurationFor(spec)?.let(::setDrmConfiguration)
+                    if (spec.isClearKey && !spec.licenseIsUrl) spec.clearKeyJson()?.let { setTag(ClearKeySet(it)) }
                     if (adaptiveHls) {
                         setLiveConfiguration(
                             MediaItem.LiveConfiguration.Builder()
@@ -424,6 +455,20 @@ class PlayerController(
                 playWhenReady = true
                 prepare()
             }
+
+            // A stream that never starts — a licence that never answers, a server that holds the
+            // connection open — would otherwise leave the spinner up for good. Give up cleanly so
+            // Back and the channel list keep working. (#13)
+            delay(STARTUP_TIMEOUT_MILLIS)
+            if (current == request && !currentReachedReady && _state.value is State.Buffering) {
+                player.stop()
+                _state.value = State.Error(
+                    title = request.title,
+                    message = "This channel didn't start. It may be offline, or protected in a way " +
+                        "this device can't play.",
+                    canRetry = true,
+                )
+            }
         }
     }
 
@@ -435,7 +480,7 @@ class PlayerController(
     fun canReuse(request: Request): Boolean {
         val preparedUri = player.currentMediaItem?.localConfiguration?.uri?.toString()
         return current?.url == request.url &&
-            preparedUri == request.url &&
+            preparedUri == StreamSpec.parse(request.url).url &&
             (_state.value is State.Buffering || _state.value is State.Playing)
     }
 
@@ -587,6 +632,7 @@ class PlayerController(
         const val MAX_BACKOFF_MILLIS = 8_000L
         const val MAX_LOAD_RETRIES = 5
         const val MAX_AUTO_RESTARTS = 3
+        const val STARTUP_TIMEOUT_MILLIS = 30_000L
         const val AUTO_RESTART_DELAY_MILLIS = 1_500L
         const val LIVE_TARGET_PREFERENCES = "adaptive_live_targets_v1"
 
@@ -630,5 +676,25 @@ class PlayerController(
     private fun liveTargetKey(channelId: Long): String = "channel_$channelId"
 
     private fun usesAdaptiveHlsPolicy(request: Request): Boolean =
-        AdaptiveLivePolicy.appliesTo(request.isLive, request.url)
+        AdaptiveLivePolicy.appliesTo(request.isLive, StreamSpec.parse(request.url).url)
+
+    /**
+     * What Media3 needs to know about a protected stream. ClearKey keys in the playlist still
+     * need a configuration, so the media source asks [drmProvider] for a session at all.
+     */
+    private fun drmConfigurationFor(spec: StreamSpec): MediaItem.DrmConfiguration? {
+        val uuid = when {
+            spec.isClearKey -> C.CLEARKEY_UUID
+            spec.isWidevine -> C.WIDEVINE_UUID
+            else -> return null
+        }
+        return MediaItem.DrmConfiguration.Builder(uuid)
+            .apply {
+                if (spec.licenseIsUrl) {
+                    setLicenseUri(spec.licenseKey)
+                    setLicenseRequestHeaders(spec.headers)
+                }
+            }
+            .build()
+    }
 }

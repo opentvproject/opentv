@@ -31,12 +31,13 @@ object ExternalPlayer {
     suspend fun play(context: Context, channel: Channel, chooser: Boolean) {
         val graph = ServiceLocator.get(context)
         val source = graph.sourceRepository.byId(channel.sourceId)
-        val url = graph.catalogRepository.resolvePlaybackUrl(channel, source)
+        val spec = StreamSpec.parse(graph.catalogRepository.resolvePlaybackUrl(channel, source))
         val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(Uri.parse(url), "video/*")
+            setDataAndType(Uri.parse(spec.url), "video/*")
             putExtra("title", channel.shownName)
-            // MX Player / VLC read the User-Agent from this header extra.
-            putExtra("headers", arrayOf("User-Agent", source?.userAgent ?: Source.DEFAULT_USER_AGENT))
+            // MX Player / VLC read headers from this extra as name, value, name, value…
+            val headers = spec.requestHeaders(source?.userAgent ?: Source.DEFAULT_USER_AGENT)
+            putExtra("headers", headers.flatMap { (k, v) -> listOf(k, v) }.toTypedArray())
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         val launch = if (chooser) {

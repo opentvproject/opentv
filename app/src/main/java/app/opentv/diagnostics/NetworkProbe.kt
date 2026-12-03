@@ -251,7 +251,13 @@ class NetworkProbe(private val context: Context, baseClient: OkHttpClient) {
 
     private fun call(timings: Timings, url: String, userAgent: String = DEFAULT_USER_AGENT): Response =
         client.newBuilder().eventListener(timings).build()
-            .newCall(Request.Builder().url(url).header("User-Agent", userAgent).build())
+            .newCall(
+                app.opentv.player.StreamSpec.parse(url).let { spec ->
+                    Request.Builder().url(spec.url)
+                        .apply { spec.requestHeaders(userAgent).forEach { (k, v) -> header(k, v) } }
+                        .build()
+                },
+            )
             .execute()
 
     /** Measures a download's rate, ignoring a warm-up period so TCP slow start does not drag it down. */

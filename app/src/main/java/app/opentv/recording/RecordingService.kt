@@ -113,9 +113,10 @@ class RecordingService : Service() {
             while (kotlin.coroutines.coroutineContext[Job]?.isActive == true) {
                 if (scheduledEnd > 0 && System.currentTimeMillis() >= scheduledEnd) break
 
+                val spec = app.opentv.player.StreamSpec.parse(recording.streamUrl)
                 val request = Request.Builder()
-                    .url(recording.streamUrl)
-                    .header("User-Agent", recording.userAgent)
+                    .url(spec.url)
+                    .apply { spec.requestHeaders(recording.userAgent).forEach { (k, v) -> header(k, v) } }
                     .build()
                 val call = graph.streamingHttpClient.newCall(request)
                 captures[id]?.call = call
