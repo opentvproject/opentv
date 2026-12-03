@@ -9,6 +9,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +27,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Backspace
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material3.IconButton
+import android.widget.Toast
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -110,11 +116,27 @@ fun SearchScreen(
                 if (channelResults.isNotEmpty()) {
                     item { SectionHeader(stringResource(R.string.common_channels)) }
                     items(channelResults, key = { "c${it.key}" }) { row ->
-                        SearchResultRow(row = row, onClick = {
-                            // The "external player" setting applies here too.
-                            if (externalDefault) scope.launch { ExternalPlayer.play(context, row.primary, chooser = false) }
-                            else onPlayChannel(row.primary)
-                        })
+                        val toggleFavourite = {
+                            val adding = !row.primary.favourite
+                            viewModel.toggleFavourite(row)
+                            Toast.makeText(
+                                context,
+                                context.getString(
+                                    if (adding) R.string.guide_favourite_added else R.string.guide_favourite_removed,
+                                    row.shownName,
+                                ),
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        }
+                        SearchResultRow(
+                            row = row,
+                            onClick = {
+                                // The "external player" setting applies here too.
+                                if (externalDefault) scope.launch { ExternalPlayer.play(context, row.primary, chooser = false) }
+                                else onPlayChannel(row.primary)
+                            },
+                            onToggleFavourite = toggleFavourite,
+                        )
                     }
                 }
                 if (movieResults.isNotEmpty()) {
@@ -254,12 +276,18 @@ private fun VodResultRow(name: String, posterUrl: String?, subtitle: String?, on
     }
 }
 
+/**
+ * A channel in the results. OK plays it; a long press, or Right to the star and OK, adds it to
+ * favourites or takes it off, without leaving the search. (#60)
+ */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SearchResultRow(row: ChannelsViewModel.Row, onClick: () -> Unit) {
+private fun SearchResultRow(row: ChannelsViewModel.Row, onClick: () -> Unit, onToggleFavourite: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
     Row(
         Modifier
-            .fillMaxWidth()
+            .weight(1f)
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(10.dp))
             .background(if (focused) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface)
@@ -267,7 +295,7 @@ private fun SearchResultRow(row: ChannelsViewModel.Row, onClick: () -> Unit) {
                 if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(10.dp))
                 else Modifier,
             )
-            .clickable(onClick = onClick)
+            .combinedClickable(onClick = onClick, onLongClick = onToggleFavourite)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -292,6 +320,16 @@ private fun SearchResultRow(row: ChannelsViewModel.Row, onClick: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+    Spacer(Modifier.width(6.dp))
+    IconButton(onClick = onToggleFavourite) {
+        Icon(
+            if (row.primary.favourite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+            contentDescription = stringResource(R.string.common_favourite),
+            tint = if (row.primary.favourite) MaterialTheme.colorScheme.primary
+            else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
     }
 }
 
