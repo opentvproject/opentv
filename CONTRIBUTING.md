@@ -48,15 +48,7 @@ cd opentv
 ./gradlew assembleDebug
 ```
 
-On Windows, run the Gradle wrapper from PowerShell:
-
-```powershell
-.\gradlew.bat test
-.\gradlew.bat assembleDebug
-```
-
-JDK 17+ and Android SDK Platform 36 are required. Make the SDK available through
-`ANDROID_HOME` or `local.properties`; Android Studio can install and configure both.
+JDK 17+ and Android SDK API 35. Android Studio handles both.
 
 Testing against a real provider is the hard part of working on this project. If you do not have
 one, the parsers, the database layer and the UI can all be worked on with unit tests and
@@ -68,8 +60,7 @@ synthetic data — and those are where most of the interesting bugs are.
   hard to revert.
 - Add a test if the change is testable. Parsers, URL handling, time arithmetic and database
   merge logic all are.
-- Run `./gradlew test` (macOS/Linux) or `.\gradlew.bat test` (Windows PowerShell) before
-  pushing.
+- Run `./gradlew test` before pushing.
 - Explain the *why* in the description. The code says what it does.
 - **New files carry the licence header.** Every source file starts with:
 
