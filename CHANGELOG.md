@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.3
+
+- **A recording that was cut short no longer gets stuck as "recording".** If OpenTV was closed
+  or the device restarted mid-recording, the leftover entry could keep channel previews switched
+  off and show "Recording in progress" for good. OpenTV now tidies these up on start: what was
+  saved is kept as a finished recording, and an empty one is marked as failed. Stopping a stuck
+  recording from the list works too. (#31)
+
 ## 0.14.2
 
 - **Protected channels play (JioTV-style playlists).** Playlists that give a channel ClearKey keys
