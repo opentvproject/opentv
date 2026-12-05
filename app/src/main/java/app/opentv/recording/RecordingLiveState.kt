@@ -19,6 +19,28 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object RecordingLiveState {
 
+    /**
+     * Every recording the capture service has been asked to run and has not yet retired — from
+     * the moment the start request is made until its final status is written. This is wider than
+     * [active] (which only covers the stretch where bytes are landing in a file) on purpose: it
+     * is how the rest of the app tells a real capture apart from a database row that merely still
+     * *says* "recording". A RECORDING row whose id is not in here has no capture behind it.
+     */
+    private val claimed = ConcurrentHashMap.newKeySet<Long>()
+
+    /** The capture service now owns [id]. Safe to call more than once. */
+    fun claim(id: Long) {
+        claimed.add(id)
+    }
+
+    /** The capture for [id] has been retired (finished, failed, stopped, or never got going). */
+    fun release(id: Long) {
+        claimed.remove(id)
+    }
+
+    /** True while the capture service owns [id]. */
+    fun isClaimed(id: Long): Boolean = id in claimed
+
     /** id -> the absolute file path the capture is currently writing to. */
     private val active = ConcurrentHashMap<Long, String>()
 

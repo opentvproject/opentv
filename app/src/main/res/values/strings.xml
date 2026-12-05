@@ -191,6 +191,7 @@
     <string name="rec_channel_name">Recording</string>
     <string name="rec_channel_desc">Shown while OpenTV is recording</string>
     <string name="rec_error_nothing">Nothing was recorded</string>
+    <string name="rec_error_interrupted">The recording was interrupted before anything was saved</string>
     <string name="rec_error_usb_no_folder">No USB folder chosen. Open Recording settings and pick a folder on your drive.</string>
     <string name="rec_error_usb_unavailable">USB drive not available. Re-plug the drive and choose the folder again in Recording settings.</string>
     <string name="rec_background_prompt_title">Keep recording when you leave?</string>
