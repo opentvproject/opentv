@@ -42,7 +42,11 @@ class DatabaseMigrationTest {
 
     private lateinit var helper: MigrationTestHelper
 
-    private val databaseName = "migration-test.db"
+    // Room's SupportSQLiteDriver compares paths using '/' as the separator, so use the
+    // same absolute path for the helper and driver on Windows as well as Unix.
+    private val databaseName: String
+        get() = InstrumentationRegistry.getInstrumentation().targetContext
+            .getDatabasePath("migration-test.db").absolutePath
 
     @Before
     fun setUp() {
