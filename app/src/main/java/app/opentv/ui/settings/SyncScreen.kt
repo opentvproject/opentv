@@ -11,6 +11,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,12 +44,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
 import app.opentv.sync.SyncServer
+import app.opentv.ui.ScreenHeader
 import app.opentv.ui.SyncViewModel
 
 /**
  * Local watch-history sync between two OpenTV devices on the same wifi. No servers of ours: one
  * device shares behind a code, the other receives. Only continue-watching positions travel.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SyncScreen(
     onBack: () -> Unit,
@@ -60,9 +64,7 @@ fun SyncScreen(
             .fillMaxSize()
             .padding(horizontal = 32.dp, vertical = 24.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.settings_sync_title), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.weight(1f))
+        ScreenHeader(stringResource(R.string.settings_sync_title)) {
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
         Spacer(Modifier.height(8.dp))
@@ -74,7 +76,10 @@ fun SyncScreen(
         )
 
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             ModeChip(stringResource(R.string.sync_share_from_here), mode == Mode.SHARE) { mode = Mode.SHARE }
             ModeChip(stringResource(R.string.sync_receive), mode == Mode.RECEIVE) { mode = Mode.RECEIVE }
             ModeChip(stringResource(R.string.sync_nas), mode == Mode.NAS) { mode = Mode.NAS }

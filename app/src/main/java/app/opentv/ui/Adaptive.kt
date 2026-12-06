@@ -10,6 +10,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import app.opentv.core.findActivity
 
 /** Below this width the TV layout (side rail, time grid, side-by-side panes) no longer fits. */
@@ -38,5 +42,22 @@ fun LandscapeOnPhones() {
         onDispose {
             if (isPhone) activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_FULL_USER
         }
+    }
+}
+
+/**
+ * Hides the status bar and the navigation bar for as long as a full-screen player is on screen,
+ * and puts them back when it leaves. A swipe from the edge brings them back for a moment, so the
+ * phone's own Back and Home stay within reach. A TV has no system bars, so nothing changes there.
+ */
+@Composable
+fun HideSystemBars() {
+    val window = LocalContext.current.findActivity()?.window ?: return
+    val view = LocalView.current
+    DisposableEffect(window, view) {
+        val bars = WindowCompat.getInsetsController(window, view)
+        bars.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        bars.hide(WindowInsetsCompat.Type.systemBars())
+        onDispose { bars.show(WindowInsetsCompat.Type.systemBars()) }
     }
 }

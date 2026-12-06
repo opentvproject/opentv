@@ -66,6 +66,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import app.opentv.core.AppSettings
@@ -74,6 +75,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Movie
@@ -101,6 +103,9 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
 
 private val RAIL_COLLAPSED = 76.dp
 private val RAIL_EXPANDED = 236.dp
+
+/** Below this height (a phone on its side) the rail packs its items closer together. */
+private const val SHORT_HEIGHT_DP = 480
 
 @Composable
 fun MainScreen(
@@ -397,6 +402,11 @@ private fun NavRail(
         label = "railWidth",
     )
     val railScroll = rememberScrollState()
+    // A phone on its side is only about 360dp tall. At the usual spacing the logo and the three
+    // items pinned to the bottom use nearly all of that and the tabs are left a sliver, so on a
+    // short screen everything is packed tighter to give the tabs room.
+    val short = LocalConfiguration.current.screenHeightDp < SHORT_HEIGHT_DP
+    val itemPadding = if (short) 8.dp else 12.dp
 
     Column(
         modifier
@@ -408,7 +418,7 @@ private fun NavRail(
             // Keep the rail clear of the screen edges. The system-bar inset covers phones/tablets;
             // the larger bottom margin covers TV overscan, which the system reports nothing for.
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
-            .padding(top = 16.dp, bottom = 32.dp)
+            .padding(top = if (short) 4.dp else 16.dp, bottom = if (short) 8.dp else 32.dp)
             // The rail scrolls: with the Library tab added, a short screen, a large system font or
             // TV overscan can push the list past the bottom, and a plain Column just clips whatever
             // overflows — which is exactly how the bottom-pinned Settings item went missing. Scrolling
@@ -419,13 +429,13 @@ private fun NavRail(
         // Brand: the logo mark alone when collapsed, the mark + "OpenTV" wordmark when open. The
         // name stays on purpose — it's what people search for.
         Row(
-            Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
+            Modifier.padding(horizontal = 18.dp, vertical = if (short) 2.dp else 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Image(
                 painter = painterResource(R.drawable.ic_opentv_logo),
                 contentDescription = "OpenTV",
-                modifier = Modifier.size(34.dp),
+                modifier = Modifier.size(if (short) 28.dp else 34.dp),
             )
             if (expanded) {
                 Spacer(Modifier.width(12.dp))
@@ -439,7 +449,7 @@ private fun NavRail(
                 )
             }
         }
-        Spacer(Modifier.height(8.dp))
+        if (!short) Spacer(Modifier.height(8.dp))
 
         // The tabs scroll when the screen is short; the actions at the bottom stay put. A
         // phone in landscape is 411dp tall and the rail wants more than that, so without this
@@ -450,17 +460,17 @@ private fun NavRail(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             tabs.forEach { t ->
-                RailItem(t.icon, stringResource(t.labelRes), expanded, current == t) { onSelect(t) }
+                RailItem(t.icon, stringResource(t.labelRes), expanded, current == t, itemPadding) { onSelect(t) }
             }
         }
 
         // A gap before the utility items. Not weight(1f) — weight can't be measured inside a
         // vertical scroll, and it was the mechanism that let Settings overflow off-screen.
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(if (short) 4.dp else 24.dp))
 
-        RailItem(Icons.Filled.Search, stringResource(R.string.nav_search), expanded, false, onOpenSearch)
-        RailItem(Icons.Filled.Person, activeProfileName, expanded, false, onOpenProfiles)
-        RailItem(Icons.Filled.Settings, stringResource(R.string.nav_settings), expanded, false, onOpenSettings)
+        RailItem(Icons.Filled.Search, stringResource(R.string.nav_search), expanded, false, itemPadding, onOpenSearch)
+        RailItem(Icons.Filled.Person, activeProfileName, expanded, false, itemPadding, onOpenProfiles)
+        RailItem(Icons.Filled.Settings, stringResource(R.string.nav_settings), expanded, false, itemPadding, onOpenSettings)
     }
 }
 
@@ -470,6 +480,7 @@ private fun RailItem(
     label: String,
     expanded: Boolean,
     selected: Boolean,
+    verticalPadding: Dp,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -494,7 +505,7 @@ private fun RailItem(
             // not be reached at all.
             .clickable(onClick = onClick)
             .focusable()
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = 14.dp, vertical = verticalPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = label, tint = tint)

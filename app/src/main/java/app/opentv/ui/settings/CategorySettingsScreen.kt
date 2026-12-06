@@ -12,6 +12,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -65,10 +67,12 @@ import app.opentv.R
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
 import app.opentv.ui.CategoriesViewModel
+import app.opentv.ui.ScreenHeader
 
 /**
  * Settings screen to hide or reorder entire categories of TV channels, shows and VOD.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CategorySettingsScreen(
     onBack: () -> Unit,
@@ -87,29 +91,11 @@ fun CategorySettingsScreen(
             .padding(horizontal = 32.dp, vertical = 24.dp),
     ) {
         // Top bar
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
+        ScreenHeader(
+            stringResource(R.string.settings_categories_title),
+            icon = Icons.Filled.Folder,
+            subtitle = stringResource(R.string.settings_categories_subtitle),
         ) {
-            Icon(
-                Icons.Filled.Folder,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(28.dp),
-            )
-            Spacer(Modifier.width(12.dp))
-            Column {
-                Text(
-                    stringResource(R.string.settings_categories_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                )
-                Text(
-                    stringResource(R.string.settings_categories_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Spacer(Modifier.weight(1f))
             OutlinedButton(onClick = onBack) {
                 Text(stringResource(R.string.common_done))
             }
@@ -117,10 +103,11 @@ fun CategorySettingsScreen(
 
         Spacer(Modifier.height(18.dp))
 
-        // Kind selection tabs: TV Channels, Shows, VOD
-        Row(
+        // Kind selection tabs: TV Channels, Shows, VOD. They wrap on a narrow phone, where three
+        // in a row don't fit and the last one would be squeezed to a letter per line.
+        FlowRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             CategoryKindTab(
                 title = stringResource(R.string.nav_live_tv),
@@ -179,37 +166,40 @@ fun CategorySettingsScreen(
 
         // Action & Summary bar
         val hiddenCount = categories.count { it.isHidden }
-        Row(
+        FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = 760.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 stringResource(R.string.categories_count_summary, categories.size, hiddenCount),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.align(Alignment.CenterVertically),
             )
-            Spacer(Modifier.weight(1f))
-            TextButton(
-                onClick = { viewModel.showAll() },
-                enabled = categories.isNotEmpty() && hiddenCount > 0,
-            ) {
-                Text(stringResource(R.string.categories_show_all))
-            }
-            TextButton(
-                onClick = { viewModel.hideAll() },
-                enabled = categories.isNotEmpty() && hiddenCount < categories.size,
-            ) {
-                Text(stringResource(R.string.categories_hide_all))
-            }
-            TextButton(
-                onClick = { viewModel.resetOrder() },
-                enabled = categories.isNotEmpty(),
-            ) {
-                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(stringResource(R.string.categories_reset_order))
+            FlowRow {
+                TextButton(
+                    onClick = { viewModel.showAll() },
+                    enabled = categories.isNotEmpty() && hiddenCount > 0,
+                ) {
+                    Text(stringResource(R.string.categories_show_all))
+                }
+                TextButton(
+                    onClick = { viewModel.hideAll() },
+                    enabled = categories.isNotEmpty() && hiddenCount < categories.size,
+                ) {
+                    Text(stringResource(R.string.categories_hide_all))
+                }
+                TextButton(
+                    onClick = { viewModel.resetOrder() },
+                    enabled = categories.isNotEmpty(),
+                ) {
+                    Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(R.string.categories_reset_order))
+                }
+        
             }
         }
 
@@ -293,6 +283,7 @@ private fun CategoryKindTab(
         Spacer(Modifier.width(8.dp))
         Text(
             title,
+            maxLines = 1,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             color = when {
