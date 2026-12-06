@@ -5,6 +5,7 @@
  */
 package app.opentv.ui.settings
 
+import app.opentv.ui.ScreenHeader
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -68,9 +69,7 @@ fun AboutScreen(onBack: () -> Unit) {
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 32.dp, vertical = 24.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.about_title), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.weight(1f))
+        ScreenHeader(stringResource(R.string.about_title)) {
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
 

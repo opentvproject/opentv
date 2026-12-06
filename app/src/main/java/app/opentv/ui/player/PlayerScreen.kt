@@ -157,6 +157,7 @@ fun PlayerScreen(
 ) {
     // Full-screen video on a phone is watched sideways; rotation is handed back on the way out.
     app.opentv.ui.LandscapeOnPhones()
+    app.opentv.ui.HideSystemBars()
 
     val context = LocalContext.current
     val view = LocalView.current

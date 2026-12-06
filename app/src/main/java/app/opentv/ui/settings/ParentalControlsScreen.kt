@@ -43,6 +43,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
 import app.opentv.core.ServiceLocator
 import app.opentv.ui.ChannelsViewModel
+import app.opentv.ui.ScreenHeader
 
 /**
  * Parental controls: a PIN, and a list of categories to keep out of the guide.
@@ -80,9 +81,7 @@ fun ParentalControlsScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 32.dp, vertical = 24.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.settings_parental_title), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.weight(1f))
+        ScreenHeader(stringResource(R.string.settings_parental_title)) {
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
 

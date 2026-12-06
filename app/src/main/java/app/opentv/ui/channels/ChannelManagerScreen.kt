@@ -17,10 +17,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -58,6 +60,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
 import app.opentv.data.model.shownName
 import app.opentv.ui.ChannelsViewModel
+import app.opentv.ui.RemoteTextField
+import app.opentv.ui.isCompactWidth
 import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 
@@ -124,6 +128,93 @@ fun ChannelManagerScreen(
             runCatching { railFocusRequester.requestFocus() }
             initialFocusDone = true
         }
+    }
+
+    // A phone held upright has no room for two panes side by side: a text field to search with,
+    // the sources and categories as rows of chips to swipe through, and the channels underneath
+    // at full width.
+    if (isCompactWidth()) {
+        Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.channels_manager_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f),
+                )
+                OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
+            }
+            Spacer(Modifier.height(12.dp))
+            RemoteTextField(
+                value = query,
+                onValueChange = { query = it.take(40) },
+                singleLine = true,
+                placeholder = { Text(stringResource(R.string.nav_search)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(8.dp))
+            if (query.isNotBlank()) {
+                SearchResults(
+                    query = query,
+                    results = searchResults,
+                    onToggleHidden = { row, hidden -> viewModel.setRowHidden(row, !hidden) },
+                    onToggleFavourite = { viewModel.toggleFavourite(it) },
+                )
+                return@Column
+            }
+            if (sources.size > 1) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    item {
+                        RailEntry(
+                            label = stringResource(R.string.channels_manager_all_sources),
+                            selected = selectedSource == null,
+                            onClick = { viewModel.selectManagerSource(null) },
+                            fill = false,
+                        )
+                    }
+                    items(sources, key = { "src-${it.id}" }) { source ->
+                        RailEntry(
+                            label = source.name,
+                            selected = selectedSource == source.id,
+                            onClick = { viewModel.selectManagerSource(source.id) },
+                            fill = false,
+                        )
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+            }
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(categoryGroups, key = { "cat-${it.key}" }) { group ->
+                    val groupSelected = selectedCategory == group.key
+                    RailEntry(
+                        label = if (isOff(group)) stringResource(R.string.channels_category_off_suffix, group.label) else group.label,
+                        selected = groupSelected,
+                        dimmed = isOff(group),
+                        onClick = { viewModel.selectManagerCategory(group.key) },
+                        modifier = if (groupSelected) Modifier.focusRequester(railFocusRequester) else Modifier,
+                        fill = false,
+                    )
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            val group = categoryGroups.firstOrNull { it.key == selectedCategory }
+            if (group != null) {
+                val off = isOff(group)
+                CategorySwitch(
+                    label = group.label,
+                    off = off,
+                    onToggle = { viewModel.setCategoryOff(group, !off) },
+                )
+            }
+            BrowsePane(
+                hasCategories = categoryGroups.isNotEmpty(),
+                categorySelected = selectedCategory != null,
+                rows = browseRows,
+                onExitLeft = onExitLeftToRail,
+                onToggleHidden = { row, hidden -> viewModel.setRowHidden(row, !hidden) },
+                onToggleFavourite = { viewModel.toggleFavourite(it) },
+            )
+        }
+        return
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -248,21 +339,32 @@ private fun SearchPane(
         OnScreenKeyboard(onKey = onKey, onSpace = onSpace, onBackspace = onBackspace, onClear = onClear, value = query)
         Spacer(Modifier.width(24.dp))
         Column(Modifier.weight(1f).fillMaxSize()) {
-            when {
-                query.isBlank() -> Hint(stringResource(R.string.channels_manager_search_hint))
-                query.trim().length < 2 -> Hint(stringResource(R.string.common_keep_typing))
-                results.isEmpty() -> Hint(stringResource(R.string.channels_manager_no_match, query))
-                else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(results, key = { it.key }) { row ->
-                        val hidden = row.variants.all { it.hidden }
-                        ManagerRow(
-                            row = row,
-                            hidden = hidden,
-                            onToggleHidden = { onToggleHidden(row, hidden) },
-                            onToggleFavourite = { onToggleFavourite(row) },
-                        )
-                    }
-                }
+            SearchResults(query, results, onToggleHidden, onToggleFavourite)
+        }
+    }
+}
+
+/** Matches for [query], or a line saying why there are none yet. */
+@Composable
+private fun SearchResults(
+    query: String,
+    results: List<ChannelsViewModel.Row>,
+    onToggleHidden: (ChannelsViewModel.Row, Boolean) -> Unit,
+    onToggleFavourite: (ChannelsViewModel.Row) -> Unit,
+) {
+    when {
+        query.isBlank() -> Hint(stringResource(R.string.channels_manager_search_hint))
+        query.trim().length < 2 -> Hint(stringResource(R.string.common_keep_typing))
+        results.isEmpty() -> Hint(stringResource(R.string.channels_manager_no_match, query))
+        else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            items(results, key = { it.key }) { row ->
+                val hidden = row.variants.all { it.hidden }
+                ManagerRow(
+                    row = row,
+                    hidden = hidden,
+                    onToggleHidden = { onToggleHidden(row, hidden) },
+                    onToggleFavourite = { onToggleFavourite(row) },
+                )
             }
         }
     }
@@ -312,6 +414,7 @@ private fun RailEntry(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     dimmed: Boolean = false,
+    fill: Boolean = true,
 ) {
     var focused by remember { mutableStateOf(false) }
     val bg = when {
@@ -332,10 +435,10 @@ private fun RailEntry(
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
-            .fillMaxWidth()
+            .then(if (fill) Modifier.fillMaxWidth() else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(8.dp))
-            .background(bg)
+            .background(if (!fill && !focused && !selected) MaterialTheme.colorScheme.surfaceVariant else bg)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
     )

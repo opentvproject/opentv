@@ -61,6 +61,7 @@ import app.opentv.core.DecoderPreference
 import app.opentv.core.SleepTimer
 import app.opentv.core.findActivity
 import app.opentv.data.work.SyncWorker
+import app.opentv.ui.ScreenHeader
 
 /**
  * Display & playback preferences: the app-behaviour settings, kept apart from the guide/data
@@ -116,9 +117,7 @@ fun AppSettingsScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 32.dp, vertical = 24.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.settings_display_title), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.weight(1f))
+        ScreenHeader(stringResource(R.string.settings_display_title)) {
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
 

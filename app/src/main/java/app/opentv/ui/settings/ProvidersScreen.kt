@@ -7,6 +7,8 @@ package app.opentv.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +41,7 @@ import app.opentv.R
 import app.opentv.data.model.LiveStreamFormat
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.ui.ScreenHeader
 import app.opentv.ui.SourcesViewModel
 
 /**
@@ -61,11 +64,8 @@ fun ProvidersScreen(
             .fillMaxSize()
             .padding(horizontal = 32.dp, vertical = 24.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.settings_providers_title), style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.weight(1f))
+        ScreenHeader(stringResource(R.string.settings_providers_title)) {
             OutlinedButton(onClick = onAddSource) { Text(stringResource(R.string.providers_add)) }
-            Spacer(Modifier.width(12.dp))
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
 
@@ -104,6 +104,7 @@ fun ProvidersScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ProviderRow(
     source: Source,
@@ -122,8 +123,10 @@ private fun ProviderRow(
                 .fillMaxWidth()
                 .padding(horizontal = 18.dp, vertical = 14.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
+            // Name on the left, its buttons on the right; on a narrow phone the buttons take a
+            // line of their own rather than crushing the name.
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Column(Modifier.align(Alignment.CenterVertically)) {
                     Text(source.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(
                         if (source.enabled) "${source.kind.name} · ${hostOf(source.url)}"
@@ -133,18 +136,20 @@ private fun ProviderRow(
                     )
                 }
 
-                if (confirming) {
-                    Text(
-                        stringResource(R.string.providers_remove_confirm),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    TextButton(onClick = onConfirmRemove) { Text(stringResource(R.string.providers_yes_remove)) }
-                    TextButton(onClick = onCancelRemove) { Text(stringResource(R.string.common_cancel)) }
-                } else {
-                    TextButton(onClick = onEdit) { Text(stringResource(R.string.common_edit)) }
-                    TextButton(onClick = onAskRemove) { Text(stringResource(R.string.common_remove)) }
+                FlowRow(Modifier.align(Alignment.CenterVertically)) {
+                    if (confirming) {
+                        Text(
+                            stringResource(R.string.providers_remove_confirm),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.align(Alignment.CenterVertically).padding(end = 8.dp),
+                        )
+                        TextButton(onClick = onConfirmRemove) { Text(stringResource(R.string.providers_yes_remove)) }
+                        TextButton(onClick = onCancelRemove) { Text(stringResource(R.string.common_cancel)) }
+                    } else {
+                        TextButton(onClick = onEdit) { Text(stringResource(R.string.common_edit)) }
+                        TextButton(onClick = onAskRemove) { Text(stringResource(R.string.common_remove)) }
+                    }
                 }
             }
 
@@ -155,7 +160,7 @@ private fun ProviderRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FormatSegment(
                     label = stringResource(if (source.enabled) R.string.provider_on else R.string.provider_off),
                     selected = source.enabled,
@@ -192,6 +197,7 @@ private fun ProviderRow(
  * The per-source HLS / MPEG-TS picker. A compact two-option segmented control (the selected
  * container is a filled button, the other outlined) with a one-line hint on when to reach for it.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StreamFormatSelector(
     selected: LiveStreamFormat,
@@ -204,7 +210,7 @@ private fun StreamFormatSelector(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(6.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FormatSegment(
                 label = stringResource(R.string.provider_stream_format_hls),
                 selected = selected == LiveStreamFormat.HLS,
