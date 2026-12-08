@@ -294,11 +294,13 @@
     <string name="settings_color_theme_amber">Warm amber</string>
     <string name="settings_color_theme_rose">Soft rose</string>
     <string name="settings_ui_size_title">Interface size</string>
-    <string name="settings_ui_size_small">Small</string>
-    <string name="settings_ui_size_compact">Compact</string>
-    <string name="settings_ui_size_recommended">Recommended</string>
-    <string name="settings_ui_size_large">Large</string>
     <string name="settings_ui_size_note">Scales text and interface elements throughout the app.</string>
+    <string name="settings_guide_size_title">Guide size</string>
+    <string name="settings_guide_size_note">Scales the guide and channel list only. Go smaller to fit more channels on a big screen.</string>
+    <string name="settings_size_smaller">Smaller</string>
+    <string name="settings_size_larger">Larger</string>
+    <string name="settings_size_reset">Reset</string>
+    <string name="settings_size_percent">%1$d%%</string>
     <string name="settings_section_content">Content</string>
     <string name="settings_content_note">Turn off what you don\'t use to sync faster. Turn back on anytime.</string>
     <string name="settings_content_live_subtitle">Channels and the TV guide.</string>

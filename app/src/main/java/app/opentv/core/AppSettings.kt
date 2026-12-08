@@ -46,20 +46,28 @@ class AppSettings private constructor(context: Context) {
         _colorTheme.value = theme
     }
 
-    /** Overall UI scale. Recommended preserves the app's current sizing. */
-    enum class UiScale(val factor: Float) {
-        SMALL(0.85f),
-        COMPACT(0.92f),
-        RECOMMENDED(1f),
-        LARGE(1.15f),
+    /** Overall interface size, as a percentage. 100 preserves the app's own sizing. */
+    private val _uiScalePercent = MutableStateFlow(readUiScalePercent())
+    val uiScalePercent: StateFlow<Int> = _uiScalePercent.asStateFlow()
+
+    fun setUiScalePercent(percent: Int) {
+        val value = SizePercent.clamp(percent)
+        prefs.edit().putInt(KEY_UI_SCALE_PERCENT, value).apply()
+        _uiScalePercent.value = value
     }
 
-    private val _uiScale = MutableStateFlow(readUiScale())
-    val uiScale: StateFlow<UiScale> = _uiScale.asStateFlow()
+    /**
+     * Size of the guide and channel list alone, on top of the interface size: a big
+     * television wants more rows on screen without the menus shrinking with them.
+     */
+    private val _guideScalePercent =
+        MutableStateFlow(SizePercent.clamp(prefs.getInt(KEY_GUIDE_SCALE_PERCENT, SizePercent.DEFAULT)))
+    val guideScalePercent: StateFlow<Int> = _guideScalePercent.asStateFlow()
 
-    fun setUiScale(scale: UiScale) {
-        prefs.edit().putString(KEY_UI_SCALE, scale.name).apply()
-        _uiScale.value = scale
+    fun setGuideScalePercent(percent: Int) {
+        val value = SizePercent.clamp(percent)
+        prefs.edit().putInt(KEY_GUIDE_SCALE_PERCENT, value).apply()
+        _guideScalePercent.value = value
     }
 
     /**
@@ -664,9 +672,13 @@ class AppSettings private constructor(context: Context) {
         runCatching { ColorTheme.valueOf(prefs.getString(KEY_COLOR_THEME, null) ?: "") }
             .getOrDefault(ColorTheme.BLUE)
 
-    private fun readUiScale(): UiScale =
-        runCatching { UiScale.valueOf(prefs.getString(KEY_UI_SCALE, null) ?: "") }
-            .getOrDefault(UiScale.RECOMMENDED)
+    /** The saved percentage, or what the old four-option setting stood for if that is all there is. */
+    private fun readUiScalePercent(): Int =
+        if (prefs.contains(KEY_UI_SCALE_PERCENT)) {
+            SizePercent.clamp(prefs.getInt(KEY_UI_SCALE_PERCENT, SizePercent.DEFAULT))
+        } else {
+            SizePercent.fromLegacyScale(prefs.getString(KEY_UI_SCALE, null)) ?: SizePercent.DEFAULT
+        }
 
     /**
      * The saved mode, or the device's own opinion while the user has not chosen one.
@@ -877,6 +889,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_THEME = "theme_mode"
         private const val KEY_COLOR_THEME = "color_theme"
         private const val KEY_UI_SCALE = "ui_scale"
+        private const val KEY_UI_SCALE_PERCENT = "ui_scale_percent"
+        private const val KEY_GUIDE_SCALE_PERCENT = "guide_scale_percent"
         private const val KEY_APP_MODE = "app_mode"
         private const val KEY_CHANNEL_LAYOUT = "channel_layout"
         private const val KEY_PLAYLIST_MODE = "playlist_mode"

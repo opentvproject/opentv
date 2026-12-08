@@ -221,10 +221,6 @@
     <string name="settings_color_theme_amber">Ámbar cálido</string>
     <string name="settings_color_theme_rose">Rosa suave</string>
     <string name="settings_ui_size_title">Tamaño de la interfaz</string>
-    <string name="settings_ui_size_small">Pequeño</string>
-    <string name="settings_ui_size_compact">Compacto</string>
-    <string name="settings_ui_size_recommended">Recomendado</string>
-    <string name="settings_ui_size_large">Grande</string>
     <string name="settings_ui_size_note">Escala el texto y los elementos de la interfaz en toda la aplicación.</string>
     <string name="settings_section_content">Contenido</string>
     <string name="settings_content_note">Desactiva lo que no uses para sincronizar más rápido. Vuelve a activarlo cuando quieras.</string>

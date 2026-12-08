@@ -38,6 +38,7 @@ import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -51,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import android.content.Context
 import android.widget.Toast
@@ -58,6 +60,7 @@ import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
 import app.opentv.core.DecoderPreference
+import app.opentv.core.SizePercent
 import app.opentv.core.SleepTimer
 import app.opentv.core.findActivity
 import app.opentv.data.work.SyncWorker
@@ -91,7 +94,8 @@ fun AppSettingsScreen(
     val externalDefault by settings.externalPlayerDefault.collectAsState()
     val invertChannelKeys by settings.invertChannelKeys.collectAsState()
     val language by settings.languageTag.collectAsState()
-    val uiScale by settings.uiScale.collectAsState()
+    val uiScalePercent by settings.uiScalePercent.collectAsState()
+    val guideScalePercent by settings.guideScalePercent.collectAsState()
     val liveEnabled by settings.liveEnabled.collectAsState()
     val moviesEnabled by settings.moviesEnabled.collectAsState()
     val seriesEnabled by settings.seriesEnabled.collectAsState()
@@ -180,20 +184,17 @@ fun AppSettingsScreen(
             ) { settings.setColorTheme(AppSettings.ColorTheme.ROSE) }
             Spacer(Modifier.height(12.dp))
             Text(stringResource(R.string.settings_ui_size_title), style = MaterialTheme.typography.titleMedium)
-            ThemeOption(stringResource(R.string.settings_ui_size_small), uiScale == AppSettings.UiScale.SMALL) {
-                settings.setUiScale(AppSettings.UiScale.SMALL)
-            }
-            ThemeOption(stringResource(R.string.settings_ui_size_compact), uiScale == AppSettings.UiScale.COMPACT) {
-                settings.setUiScale(AppSettings.UiScale.COMPACT)
-            }
-            ThemeOption(stringResource(R.string.settings_ui_size_recommended), uiScale == AppSettings.UiScale.RECOMMENDED) {
-                settings.setUiScale(AppSettings.UiScale.RECOMMENDED)
-            }
-            ThemeOption(stringResource(R.string.settings_ui_size_large), uiScale == AppSettings.UiScale.LARGE) {
-                settings.setUiScale(AppSettings.UiScale.LARGE)
-            }
+            SizeStepper(uiScalePercent, settings::setUiScalePercent)
             Text(
                 stringResource(R.string.settings_ui_size_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(stringResource(R.string.settings_guide_size_title), style = MaterialTheme.typography.titleMedium)
+            SizeStepper(guideScalePercent, settings::setGuideScalePercent)
+            Text(
+                stringResource(R.string.settings_guide_size_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -652,6 +653,39 @@ private fun ThemeOption(label: String, selected: Boolean, onSelect: () -> Unit) 
         RadioButton(selected = selected, onClick = onSelect)
         Spacer(Modifier.width(8.dp))
         Text(label, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+/**
+ * Smaller / larger buttons around the current percentage, rather than a slider: a slider is
+ * awkward on a remote, and two buttons work the same with a d-pad and a finger.
+ */
+@Composable
+private fun SizeStepper(percent: Int, onChange: (Int) -> Unit) {
+    Row(
+        Modifier.padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        OutlinedButton(
+            onClick = { onChange(SizePercent.stepped(percent, up = false)) },
+            enabled = percent > SizePercent.MIN,
+        ) { Text(stringResource(R.string.settings_size_smaller)) }
+        Text(
+            stringResource(R.string.settings_size_percent, percent),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.width(72.dp),
+        )
+        OutlinedButton(
+            onClick = { onChange(SizePercent.stepped(percent, up = true)) },
+            enabled = percent < SizePercent.MAX,
+        ) { Text(stringResource(R.string.settings_size_larger)) }
+        if (percent != SizePercent.DEFAULT) {
+            Spacer(Modifier.width(8.dp))
+            TextButton(onClick = { onChange(SizePercent.DEFAULT) }) {
+                Text(stringResource(R.string.settings_size_reset))
+            }
+        }
     }
 }
 
