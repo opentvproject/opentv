@@ -83,8 +83,12 @@ import android.view.WindowManager
 import android.widget.Toast
 import androidx.compose.ui.window.Dialog
 import app.opentv.R
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
+import app.opentv.core.SizePercent
 import app.opentv.core.findActivity
 import app.opentv.core.requestIgnoreBatteryOptimizations
 import app.opentv.data.model.Channel
@@ -713,59 +717,70 @@ fun HomeScreen(
                         false
                     }
                 }
-                if (compact) {
-                    // Touch: a tap watches, a long press opens the same menu OK does on a remote.
-                    ChannelList(
-                        rows = rows,
-                        selectedKey = null,
-                        onSelectRow = { row -> goFullscreen(row.primary) },
-                        onLongPressRow = { row -> channelMenu = row },
-                        onOpenRowOptions = { row -> channelMenu = row },
-                        onRowOptionsRelease = {},
-                        onFocusRow = { highlightedRow = it },
-                        modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
-                    )
-                } else if (channelLayout == AppSettings.ChannelLayout.LIST) {
-                    ChannelList(
-                        rows = rows,
-                        selectedKey = highlightedRow?.key,
-                        focusRequestKey = guideFocusTargetKey,
-                        focusRequestId = guideFocusRequestId,
-                        onSelectRow = { row -> requestLive(row.primary) },
-                        onOpenRowOptions = { row ->
-                            armChannelMenuSelectGuard()
-                            channelMenu = row
-                        },
-                        onRowOptionsRelease = {
-                            releaseChannelMenuSelectGuardAfterEventTail()
-                        },
-                        onFocusRow = onFocusChannel,
-                        onExitLeftFromChannel = onExitLeftChannel,
-                        modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
-                    )
-                } else {
-                    GuideGrid(
-                        rows = rows,
-                        windowStartMillis = windowStart,
-                        dayOffset = guideDayOffset,
-                        selectedKey = highlightedRow?.key,
-                        focusRequestKey = guideFocusTargetKey,
-                        focusRequestId = guideFocusRequestId,
-                        // A short OK watches immediately. Hold OK for Watch/external/record options.
-                        // Programme blocks keep their separate record/schedule action dialog.
-                        onSelectRow = { row -> requestLive(row.primary) },
-                        onOpenRowOptions = { row ->
-                            armChannelMenuSelectGuard()
-                            channelMenu = row
-                        },
-                        onRowOptionsRelease = {
-                            releaseChannelMenuSelectGuardAfterEventTail()
-                        },
-                        onFocusRow = onFocusChannel,
-                        onProgramme = { row, programme -> recordTarget = row to programme },
-                        onExitLeftFromChannel = onExitLeftChannel,
-                        modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
-                    )
+                // The guide has its own size on top of the interface size. Applied as density so
+                // rows, cells and text all move together.
+                val guideScale = SizePercent.factor(settings.guideScalePercent.collectAsState().value)
+                val outerDensity = LocalDensity.current
+                CompositionLocalProvider(
+                    LocalDensity provides Density(
+                        density = outerDensity.density * guideScale,
+                        fontScale = outerDensity.fontScale,
+                    ),
+                ) {
+                    if (compact) {
+                        // Touch: a tap watches, a long press opens the same menu OK does on a remote.
+                        ChannelList(
+                            rows = rows,
+                            selectedKey = null,
+                            onSelectRow = { row -> goFullscreen(row.primary) },
+                            onLongPressRow = { row -> channelMenu = row },
+                            onOpenRowOptions = { row -> channelMenu = row },
+                            onRowOptionsRelease = {},
+                            onFocusRow = { highlightedRow = it },
+                            modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                        )
+                    } else if (channelLayout == AppSettings.ChannelLayout.LIST) {
+                        ChannelList(
+                            rows = rows,
+                            selectedKey = highlightedRow?.key,
+                            focusRequestKey = guideFocusTargetKey,
+                            focusRequestId = guideFocusRequestId,
+                            onSelectRow = { row -> requestLive(row.primary) },
+                            onOpenRowOptions = { row ->
+                                armChannelMenuSelectGuard()
+                                channelMenu = row
+                            },
+                            onRowOptionsRelease = {
+                                releaseChannelMenuSelectGuardAfterEventTail()
+                            },
+                            onFocusRow = onFocusChannel,
+                            onExitLeftFromChannel = onExitLeftChannel,
+                            modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
+                        )
+                    } else {
+                        GuideGrid(
+                            rows = rows,
+                            windowStartMillis = windowStart,
+                            dayOffset = guideDayOffset,
+                            selectedKey = highlightedRow?.key,
+                            focusRequestKey = guideFocusTargetKey,
+                            focusRequestId = guideFocusRequestId,
+                            // A short OK watches immediately. Hold OK for Watch/external/record options.
+                            // Programme blocks keep their separate record/schedule action dialog.
+                            onSelectRow = { row -> requestLive(row.primary) },
+                            onOpenRowOptions = { row ->
+                                armChannelMenuSelectGuard()
+                                channelMenu = row
+                            },
+                            onRowOptionsRelease = {
+                                releaseChannelMenuSelectGuardAfterEventTail()
+                            },
+                            onFocusRow = onFocusChannel,
+                            onProgramme = { row, programme -> recordTarget = row to programme },
+                            onExitLeftFromChannel = onExitLeftChannel,
+                            modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
+                        )
+                    }
                 }
             }
         }

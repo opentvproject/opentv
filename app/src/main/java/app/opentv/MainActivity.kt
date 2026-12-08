@@ -110,7 +110,7 @@ class MainActivity : ComponentActivity() {
             val settings = remember { ServiceLocator.get(this).settings }
             val themeMode by settings.themeMode.collectAsState()
             val colorTheme by settings.colorTheme.collectAsState()
-            val uiScale by settings.uiScale.collectAsState()
+            val uiScale = app.opentv.core.SizePercent.factor(settings.uiScalePercent.collectAsState().value)
             val baseDensity = LocalDensity.current
             // The mode the user chose — television or phone — decides the whole layout. It
             // starts as the device's own opinion and can be changed in Settings, live.
@@ -125,8 +125,8 @@ class MainActivity : ComponentActivity() {
             OpenTvTheme(darkTheme = darkTheme, colorTheme = colorTheme) {
                 CompositionLocalProvider(
                     LocalDensity provides Density(
-                        density = baseDensity.density * uiScale.factor,
-                        fontScale = baseDensity.fontScale * uiScale.factor,
+                        density = baseDensity.density * uiScale,
+                        fontScale = baseDensity.fontScale * uiScale,
                     ),
                 ) {
                     Surface(
