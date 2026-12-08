@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.5
+
+- **Sound is back in full-screen playback.** On some devices a channel played with picture but
+  no sound. The guide's silent preview and the full-screen player shared one volume control, and
+  full screen could be left muted. Full screen now always has sound. (#71)
+- **Interface size in finer steps.** Instead of four fixed options, Settings → Display &
+  playback now has Smaller and Larger buttons that go from 70% to 130% in steps of 5. If you had
+  picked one of the old options, you keep the size you had.
+- **Guide size, on its own.** A new control next to it scales just the guide and channel list,
+  so a big television can show more channels without the menus shrinking. (#27)
+
 ## 0.14.4
 
 - **The player is properly full screen on phones.** The status bar and the navigation line now
