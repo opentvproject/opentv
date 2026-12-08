@@ -40,6 +40,7 @@ class LivePlaybackSession(
     private val attachedSurfaces = EnumSet.noneOf(Surface::class.java)
     private var pendingHandoff: Surface? = null
     private var handoffExpiryJob: Job? = null
+    private var previewSound = settings.guidePreviewSound.value
 
     /** Watches what the shared player does and keeps the record the diagnostics are built from. */
     val recorder = StreamHealthRecorder(context.applicationContext, scope, onSessionFinished)
@@ -54,8 +55,14 @@ class LivePlaybackSession(
         diagnostics = recorder,
     )
 
+    init {
+        // The preview-sound setting can change while the guide is on screen.
+        scope.launch { settings.guidePreviewSound.collect { previewSound = it; applyVolume() } }
+    }
+
     fun attach(surface: Surface) {
         attachedSurfaces += surface
+        applyVolume()
         if (pendingHandoff == surface) {
             pendingHandoff = null
             handoffExpiryJob?.cancel()
@@ -65,6 +72,7 @@ class LivePlaybackSession(
 
     fun detach(surface: Surface) {
         attachedSurfaces -= surface
+        applyVolume()
         if (attachedSurfaces.isNotEmpty()) return
 
         // If navigation is between the two live surfaces, the destination gets a brief chance to
@@ -102,6 +110,17 @@ class LivePlaybackSession(
             debounce = debounce,
             debounceMillis = if (debounce) GUIDE_SWITCH_DEBOUNCE_MILLIS else null,
         )
+
+    /**
+     * Full screen always has sound; the guide's preview has it only when the setting says so.
+     *
+     * Decided here, from which surfaces are attached, rather than by each screen writing the
+     * volume itself: the guide and the player overlap while one hands over to the other, and
+     * whichever wrote last used to win, which could leave full screen silent.
+     */
+    private fun applyVolume() {
+        controller.player.volume = if (Surface.PLAYER in attachedSurfaces || previewSound) 1f else 0f
+    }
 
     fun stop() {
         pendingHandoff = null
