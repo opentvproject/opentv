@@ -170,7 +170,6 @@ fun HomeScreen(
     var returnFilterResetAttempted by remember { mutableStateOf(false) }
     var guideFocusTargetKey by remember { mutableStateOf<Any?>(null) }
     var guideFocusRequestId by remember { mutableIntStateOf(0) }
-    val previewSound by settings.guidePreviewSound.collectAsState()
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
     // Recording from the guide: what's capturing now, and a scope to kick a capture off.
@@ -398,11 +397,6 @@ fun HomeScreen(
             window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
         onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
-    }
-
-    // Preview audio follows the setting. It defaults on so Back keeps the current channel audible.
-    LaunchedEffect(previewSound, screenResumed) {
-        if (screenResumed) previewController.player.volume = if (previewSound) 1f else 0f
     }
 
     // By default the preview returns to the channel that was playing full-screen and stays there
