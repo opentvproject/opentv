@@ -292,6 +292,13 @@ interface ChannelDao {
     @Query("DELETE FROM channels WHERE sourceId = :sourceId AND lastSeenMillis < :syncStamp")
     suspend fun deleteStale(sourceId: Long, syncStamp: Long)
 
+    /**
+     * Marks stored rows as seen in this sync without rewriting them, so [deleteStale] keeps them, and
+     * moves them to [categoryId] where the provider has put them since the last sync.
+     */
+    @Query("UPDATE channels SET lastSeenMillis = :syncStamp, categoryId = :categoryId WHERE sourceId = :sourceId AND streamId IN (:streamIds)")
+    suspend fun markSeen(sourceId: Long, streamIds: List<String>, categoryId: String?, syncStamp: Long)
+
     @Query("DELETE FROM channels WHERE sourceId = :sourceId")
     suspend fun deleteForSource(sourceId: Long)
 
@@ -299,10 +306,25 @@ interface ChannelDao {
      * Preserves user state (favourites, hidden, manual order, custom names, EPG overrides) across a
      * catalogue refresh. Upsert would otherwise overwrite them with the defaults from the
      * freshly parsed rows.
+     *
+     * [skipped] maps the stream id of each channel the provider still offers, that this sync left out
+     * because its category is switched off, to the category the provider now files it under. Their
+     * stored rows are kept as they are apart from that category, so a favourite or a rename is still
+     * there when the category is switched back on, and a channel the provider moved into a switched-off
+     * category stops showing under the one it left. Keeping by stream id rather
+     * by category means a switched-off category's channels that the provider has dropped, or the
+     * whole category when the provider drops it, are cleared like any other stale row.
      */
     @Transaction
-    suspend fun replaceCatalogue(sourceId: Long, incoming: List<Channel>, syncStamp: Long) {
-        if (incoming.isEmpty()) return
+    suspend fun replaceCatalogue(
+        sourceId: Long,
+        incoming: List<Channel>,
+        syncStamp: Long,
+        skipped: Map<String, String?> = emptyMap(),
+    ) {
+        // An empty list with nothing skipped is a failed or empty fetch: never wipe on that. With
+        // channels skipped, empty means every channel was switched off, so the cleanup must still run.
+        if (incoming.isEmpty() && skipped.isEmpty()) return
 
         val existing = userStateForSource(sourceId).associateBy { it.streamId }
         val merged = incoming.map { channel ->
@@ -328,6 +350,9 @@ interface ChannelDao {
         }
         // Chunked so a 40,000-channel playlist does not build one enormous statement.
         merged.chunked(UPSERT_CHUNK).forEach { upsertAll(it) }
+        skipped.entries.groupBy({ it.value }, { it.key }).forEach { (categoryId, streamIds) ->
+            streamIds.chunked(UPSERT_CHUNK).forEach { markSeen(sourceId, it, categoryId, syncStamp) }
+        }
         deleteStale(sourceId, syncStamp)
     }
 

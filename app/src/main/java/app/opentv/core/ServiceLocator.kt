@@ -106,6 +106,7 @@ object ServiceLocator {
                 stalkerApi = stalkerApi,
                 http = httpClient,
                 settings = settings,
+                onLiveResynced = { epgRepository.runMatcher() },
             )
         }
 
