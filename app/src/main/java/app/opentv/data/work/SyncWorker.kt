@@ -18,6 +18,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import app.opentv.core.ServiceLocator
 import app.opentv.data.repo.CatalogRepository
+import app.opentv.data.repo.migrateLiveHiddenCategories
 import java.util.concurrent.TimeUnit
 
 /**
@@ -51,6 +52,9 @@ class SyncWorker(
             }
 
         }
+
+        // Live TV hides from a received sync bundle wait here for categories to exist; apply them now.
+        migrateLiveHiddenCategories(graph.settings, graph.catalogRepository.liveCategories())
 
         // Guides sync as one pass across every enabled feed — provider guides, built-in
         // free sources and user URLs merge into a single guide, then the matcher runs.

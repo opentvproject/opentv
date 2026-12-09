@@ -321,6 +321,8 @@ class ManagerServer(
             return
         }
         settings.setCategoriesOff(listOf(AppSettings.categoryKey(patch.sourceId, patch.id)), patch.hidden)
+        // Switched back on: sync skipped its channels while it was off, so fetch them now.
+        if (!patch.hidden) scope.launch(Dispatchers.IO) { catalog.resyncSourcesOf(listOf(AppSettings.categoryKey(patch.sourceId, patch.id))) }
         writeOk(output)
     }
 

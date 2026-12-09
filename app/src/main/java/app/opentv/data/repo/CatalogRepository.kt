@@ -31,6 +31,9 @@ import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.TmdbClient
 import app.opentv.data.remote.XtreamApi
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -131,6 +134,8 @@ class CatalogRepository(
     private val stalkerApi: StalkerApi,
     private val http: OkHttpClient,
     private val settings: AppSettings,
+    /** Runs after a category re-fetch stores channels, to join them to the cached guide. */
+    private val onLiveResynced: suspend () -> Unit = {},
 ) {
 
     /** TMDB back-fill for VOD detail pages, gated on a user-supplied key. See [TmdbClient]. */
@@ -729,10 +734,13 @@ class CatalogRepository(
         }
 
         categoryDao.upsertAll(liveCategories)
+        applyPendingLiveHides()
         val categoryNames = liveCategories.associate { it.id to it.name }
-        channelDao.replaceCatalogue(source.id, normalized(channels, categoryNames), nowUtcMillis)
+        val (stored, skipped) = channels.splitOffCategories(source.id)
+        val rows = normalized(stored, categoryNames)
+        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return SyncResult.Success(channels.size, 0, 0)
+        return SyncResult.Success(stored.size, 0, 0)
     }
 
     /**
@@ -751,10 +759,13 @@ class CatalogRepository(
             )
         }
         categoryDao.upsertAll(liveCategories)
+        applyPendingLiveHides()
         val categoryNames = liveCategories.associate { it.id to it.name }
-        channelDao.replaceCatalogue(source.id, normalized(channels, categoryNames), nowUtcMillis)
+        val (stored, skipped) = channels.splitOffCategories(source.id)
+        val rows = normalized(stored, categoryNames)
+        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return SyncResult.Success(channels.size, 0, 0)
+        return SyncResult.Success(stored.size, 0, 0)
     }
 
     /**
@@ -851,9 +862,13 @@ class CatalogRepository(
                 )
             }
 
+        // Categories stay complete, so a switched-off one is still listed to switch back on.
         categoryDao.upsertAll(categories)
+        applyPendingLiveHides()
         val categoryNames = categories.associate { it.id to it.name }
-        channelDao.replaceCatalogue(source.id, normalized(parsed.channels, categoryNames), nowUtcMillis)
+        val (stored, skipped) = parsed.channels.splitOffCategories(source.id)
+        val rows = normalized(stored, categoryNames)
+        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
 
         // If the playlist declared its own guide URL and the user did not set one, adopt it.
         if (source.epgUrl.isNullOrBlank() && !parsed.declaredEpgUrl.isNullOrBlank()) {
@@ -861,7 +876,54 @@ class CatalogRepository(
         }
 
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return SyncResult.Success(parsed.channels.size, 0, 0)
+        return SyncResult.Success(stored.size, 0, 0)
+    }
+
+    /**
+     * Splits a downloaded channel list into the channels to store and the stream ids of those left out
+     * because their category is switched off on [sourceId]. The left-out ones skip the normalise-and-store
+     * step; their stream ids tell the cleanup which stored rows the provider still offers, so those keep
+     * their favourites and renames while anything the provider dropped is removed.
+     */
+    private fun List<Channel>.splitOffCategories(sourceId: Long): Pair<List<Channel>, Map<String, String?>> {
+        val off = settings.offCategories.value
+        if (off.isEmpty()) return this to emptyMap()
+        val (skipped, kept) = partition { AppSettings.categoryKey(sourceId, it.categoryId) in off }
+        return kept to skipped.associate { it.streamId to it.categoryId }
+    }
+
+    /**
+     * Applies Live TV hides that arrived as group keys (a sync bundle, the old hidden list) to the
+     * categories now stored. Runs once categories are saved and before channels are split, so a hide
+     * received before the first sync takes effect on that sync whichever path started it.
+     */
+    private suspend fun applyPendingLiveHides() {
+        migrateLiveHiddenCategories(settings, liveCategories())
+    }
+
+    /**
+     * Re-syncs the sources behind [keys], the categories just switched back on. Sync skipped them while
+     * they were off, so their channels aren't stored yet and would show nothing until the next refresh.
+     */
+    suspend fun resyncSourcesOf(keys: Collection<String>) {
+        val sourceIds = keys.mapNotNull { it.substringBefore('|').toLongOrNull() }.toSet()
+        // Run in the repository's own scope, not the caller's: the screen that switched the category on
+        // can be left before the download ends, and cancelling it would lose the batch and any ids other
+        // callers queued behind it.
+        resyncScope.launch { liveResyncs.submit(sourceIds) }.join()
+    }
+
+    private val resyncScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** Switching categories on one after another must not start a full live download per switch. */
+    private val liveResyncs = CoalescingRunner<Long> { sourceIds ->
+        val now = System.currentTimeMillis()
+        enabledSources()
+            .filter { it.id in sourceIds && settings.liveEnabled.value && it.syncLive }
+            .forEach { syncLive(it, now) }
+        // The new rows have no guide match yet. Match them against the guide already cached, so their
+        // programmes show without waiting for the next guide sync.
+        runCatching { onLiveResynced() }
     }
 
     /**

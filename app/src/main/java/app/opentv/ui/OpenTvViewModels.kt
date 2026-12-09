@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
+import app.opentv.data.repo.liveGroupKey
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
 import app.opentv.data.model.shownName
@@ -337,23 +338,59 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             selectedCategory.value = (visible.getOrNull(index + 1) ?: visible.getOrNull(index - 1))?.key
         }
         settings.setCategoriesOff(group.categoryKeys, off)
+        // Switched back on: its channels were skipped by sync while it was off, so fetch them now.
+        if (!off) viewModelScope.launch { graph.catalogRepository.resyncSourcesOf(group.categoryKeys) }
+    }
+
+    /** One raw provider category, as the bulk "Manage categories" dialog lists it. */
+    data class LiveCategoryOption(val key: String, val label: String, val count: Int)
+
+    /**
+     * Every live provider category that holds channels on an enabled source, scoped to the manager's
+     * provider filter like the rail. Suspends for the channel counts, so the dialog loads it once.
+     */
+    suspend fun liveCategoryOptions(): List<LiveCategoryOption> {
+        val catalog = graph.catalogRepository
+        val sourceIds = catalog.enabledSources().map { it.id }.toSet()
+        val source = managerSelectedSource.value
+        val counts = catalog.categoryChannelCounts().associate { (it.sourceId to it.categoryId) to it.count }
+        val off = settings.offCategories.value
+        return catalog.liveCategories()
+            .filter { it.sourceId in sourceIds && (source == null || it.sourceId == source) }
+            .mapNotNull { category ->
+                val key = AppSettings.categoryKey(category.sourceId, category.id)
+                val count = counts[category.sourceId to category.id] ?: 0
+                // A switched-off category can have no stored channel left, yet must stay listed so it can be
+                // switched back on. An empty category that is on has nothing to switch, so it stays out.
+                if (count == 0 && key !in off) return@mapNotNull null
+                LiveCategoryOption(key, category.name, count)
+            }
+    }
+
+    /** The bulk dialog's Save: [enabled] keys stay on and every other listed category switches off. */
+    fun setCategoriesEnabled(options: List<LiveCategoryOption>, enabled: Set<String>) {
+        val (on, off) = options.partition { it.key in enabled }
+        // Only categories going from off to on need their channels fetched. Read before saving, since
+        // saving changes the set. Saving with nothing switched on must not start a download.
+        val wasOff = settings.offCategories.value
+        val switchedOn = on.map { it.key }.filter { it in wasOff }
+        settings.setCategoriesOff(off.map { it.key }, true)
+        settings.setCategoriesOff(on.map { it.key }, false)
+        if (switchedOn.isNotEmpty()) viewModelScope.launch { graph.catalogRepository.resyncSourcesOf(switchedOn) }
     }
 
     /**
      * The category ids to hide from the guide *right now*: the ids behind every group the user
-     * marked adult or hidden in category settings — unless the session is unlocked, in which case
-     * adult-locked ones appear, but user-hidden categories remain hidden.
+     * marked adult in category settings — unless the session is unlocked, in which case adult-locked
+     * ones appear. Switched-off Live TV categories are filtered out by [withoutOffCategories] instead.
      */
     private val hiddenCategoryIds: StateFlow<Set<String>> =
         combine(
             categoryGroups,
             settings.hiddenCategories,
             settings.hiddenUnlocked,
-            settings.userHiddenLiveCategories,
-        ) { groups, adultHidden, unlocked, userHidden ->
-            val adultIds = if (unlocked) emptySet() else groups.filter { it.key in adultHidden }.flatMap { it.ids }.toSet()
-            val userIds = groups.filter { it.key in userHidden }.flatMap { it.ids }.toSet()
-            adultIds + userIds
+        ) { groups, adultHidden, unlocked ->
+            if (unlocked) emptySet() else groups.filter { it.key in adultHidden }.flatMap { it.ids }.toSet()
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
     /**
@@ -365,9 +402,8 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             categoryGroupsFlow,
             settings.hiddenCategories,
             settings.hiddenUnlocked,
-            settings.userHiddenLiveCategories,
-        ) { groups, adultHidden, unlocked, userHidden ->
-            groups.filter { g -> (unlocked || g.key !in adultHidden) && g.key !in userHidden }
+        ) { groups, adultHidden, unlocked ->
+            groups.filter { g -> (unlocked || g.key !in adultHidden) }
         }
 
     val visibleCategoryGroups: StateFlow<List<CategoryGroup>> =
@@ -1829,6 +1865,8 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
         val key: String,
         val label: String,
         val isHidden: Boolean,
+        /** Live TV only: every [AppSettings.categoryKey] folded into this group, which hiding switches off. */
+        val categoryKeys: List<String> = emptyList(),
     )
 
     private data class Params(
@@ -1851,7 +1889,7 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
     val categories: StateFlow<List<CategoryItem>> =
         combine(
             combine(selectedKind, selectedSource) { kind, sourceId -> kind to sourceId },
-            combine(settings.userHiddenLiveCategories, settings.liveCategoryOrder, ::CategoryPreferences),
+            combine(settings.offCategories, settings.liveCategoryOrder, ::CategoryPreferences),
             combine(settings.userHiddenMovieCategories, settings.movieCategoryOrder, ::CategoryPreferences),
             combine(settings.userHiddenSeriesCategories, settings.seriesCategoryOrder, ::CategoryPreferences),
         ) { selection, live, movies, series ->
@@ -1871,11 +1909,15 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
                 when (p.kind) {
                     StreamKind.LIVE -> {
                         val sorted = sortLiveCategories(foldLiveCategories(scoped), p.orderLive)
+                        val keysByGroup = scoped.groupBy { liveGroupKey(it) }
+                            .mapValues { (_, cats) -> cats.map { AppSettings.categoryKey(it.sourceId, it.id) } }
                         sorted.map { g ->
+                            val keys = keysByGroup[g.key].orEmpty()
                             CategoryItem(
                                 key = g.key,
                                 label = g.label,
-                                isHidden = g.key in p.hiddenLive,
+                                isHidden = keys.isNotEmpty() && keys.all { it in p.hiddenLive },
+                                categoryKeys = keys,
                             )
                         }
                     }
@@ -1920,7 +1962,24 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun toggleHidden(key: String) {
-        settings.toggleCategoryHidden(selectedKind.value, key)
+        if (selectedKind.value == StreamKind.LIVE) {
+            val item = categories.value.firstOrNull { it.key == key } ?: return
+            setLiveOff(item.categoryKeys, !item.isHidden)
+        } else {
+            settings.toggleCategoryHidden(selectedKind.value, key)
+        }
+    }
+
+    /**
+     * Live TV hides go to the switched-off set the rail, the channel managers and the sync all read,
+     * so a category hidden here is hidden everywhere, and showing one fetches its channels back.
+     */
+    private fun setLiveOff(keys: List<String>, off: Boolean) {
+        val wasOff = settings.offCategories.value
+        settings.setCategoriesOff(keys, off)
+        // Only those that were off need fetching; "Show all" also passes categories already on.
+        val switchedOn = keys.filter { it in wasOff }
+        if (!off && switchedOn.isNotEmpty()) viewModelScope.launch { graph.catalogRepository.resyncSourcesOf(switchedOn) }
     }
 
     fun moveCategory(key: String, delta: Int) {
@@ -1943,7 +2002,10 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun showAll() {
-        if (selectedSource.value == null) {
+        if (selectedKind.value == StreamKind.LIVE) {
+            val keys = if (selectedSource.value == null) settings.offCategories.value.toList() else visibleLiveKeys()
+            setLiveOff(keys, false)
+        } else if (selectedSource.value == null) {
             settings.showAllCategories(selectedKind.value)
         } else {
             val visibleKeys = categories.value.map { it.key }.toSet()
@@ -1952,6 +2014,10 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun hideAll() {
+        if (selectedKind.value == StreamKind.LIVE) {
+            setLiveOff(visibleLiveKeys(), true)
+            return
+        }
         val visibleKeys = categories.value.map { it.key }.toSet()
         if (selectedSource.value == null) {
             settings.hideAllCategories(selectedKind.value, visibleKeys)
@@ -1959,4 +2025,6 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
             settings.hideCategories(selectedKind.value, visibleKeys)
         }
     }
+
+    private fun visibleLiveKeys(): List<String> = categories.value.flatMap { it.categoryKeys }
 }

@@ -60,11 +60,12 @@ class CatalogueRefreshTest {
         catchupSource: String? = null,
         catchupMode: String? = null,
         catchupCorrectionSecs: Int = 0,
+        categoryId: String? = null,
     ) = Channel(
         sourceId = sourceId,
         streamId = streamId,
         name = name,
-        categoryId = null,
+        categoryId = categoryId,
         logoUrl = null,
         epgChannelId = null,
         number = null,
@@ -80,8 +81,11 @@ class CatalogueRefreshTest {
         catchupCorrectionSecs = catchupCorrectionSecs,
     )
 
-    private suspend fun refresh(incoming: List<Channel>, syncStamp: Long = 1_000L) =
-        db.channels().replaceCatalogue(sourceId, incoming, syncStamp)
+    private suspend fun refresh(
+        incoming: List<Channel>,
+        syncStamp: Long = 1_000L,
+        skipped: Map<String, String?> = emptyMap(),
+    ) = db.channels().replaceCatalogue(sourceId, incoming, syncStamp, skipped)
 
     private suspend fun byStreamId(streamId: String): Channel? =
         db.channels().userStateForSource(sourceId).firstOrNull { it.streamId == streamId }
@@ -170,6 +174,65 @@ class CatalogueRefreshTest {
 
         assertThat(byStreamId("a")).isNotNull()
         assertThat(byStreamId("b")).isNull()
+    }
+
+    @Test
+    fun `a switched-off category keeps its channels and the user's state, sync skipping it`() = runBlocking<Unit> {
+        // The sync leaves a switched-off category out of the incoming list. Its rows must stay, or
+        // switching the category back on would lose the favourites and renames on it.
+        db.channels().upsertAll(listOf(channel("off", categoryId = "news", favourite = true), channel("gone")))
+
+        refresh(listOf(channel("kept")), skipped = mapOf("off" to "news"))
+
+        assertThat(byStreamId("off")?.favourite).isTrue()
+        assertThat(byStreamId("gone")).isNull()
+        assertThat(byStreamId("kept")).isNotNull()
+    }
+
+    @Test
+    fun `with every category switched off the sync still clears stale rows and keeps the hidden ones`() = runBlocking<Unit> {
+        db.channels().upsertAll(
+            listOf(
+                channel("off", categoryId = "news", favourite = true),
+                channel("gone", categoryId = "removed"),
+                channel("loose"),
+            ),
+        )
+
+        refresh(emptyList(), skipped = mapOf("off" to "news"))
+
+        assertThat(byStreamId("off")?.favourite).isTrue()
+        assertThat(byStreamId("gone")).isNull()
+        assertThat(byStreamId("loose")).isNull()
+    }
+
+    @Test
+    fun `a channel the provider drops from a switched-off category is cleared, not kept for good`() = runBlocking<Unit> {
+        // Hidden categories aren't stored on sync, but the provider can still drop channels from
+        // them. Only what it still offers is kept; otherwise those rows would never go away.
+        db.channels().upsertAll(
+            listOf(
+                channel("still-offered", categoryId = "news", favourite = true),
+                channel("dropped", categoryId = "news", favourite = true),
+            ),
+        )
+
+        refresh(listOf(channel("visible")), skipped = mapOf("still-offered" to "news"))
+
+        assertThat(byStreamId("still-offered")?.favourite).isTrue()
+        assertThat(byStreamId("dropped")).isNull()
+    }
+
+    @Test
+    fun `a channel the provider moves into a switched-off category follows it`() = runBlocking<Unit> {
+        // It was under an enabled category; the provider now files it under a switched-off one. Left
+        // on the old category it would keep showing in the guide, search and favourites.
+        db.channels().upsertAll(listOf(channel("moved", categoryId = "sports", favourite = true)))
+
+        refresh(listOf(channel("kept")), skipped = mapOf("moved" to "news"))
+
+        assertThat(byStreamId("moved")?.categoryId).isEqualTo("news")
+        assertThat(byStreamId("moved")?.favourite).isTrue()
     }
 
     @Test
