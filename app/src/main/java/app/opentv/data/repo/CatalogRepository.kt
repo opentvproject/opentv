@@ -36,6 +36,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -165,7 +166,11 @@ class CatalogRepository(
     fun observeChannelsInIncludingHidden(sourceId: Long?, categoryIds: List<String>): Flow<List<Channel>> =
         channelDao.observeInCategoriesIncludingHidden(sourceId, categoryIds)
 
-    fun observeFavouriteChannels(): Flow<List<Channel>> = channelDao.observeFavourites()
+    /** Favourite channels, in the user's own order where they have set one. */
+    fun observeFavouriteChannels(): Flow<List<Channel>> =
+        channelDao.observeFavourites().combine(settings.favouriteOrder) { favourites, order ->
+            favourites.inFavouriteOrder(order)
+        }
 
     fun observeFavouriteMovies(): Flow<List<Movie>> = movieDao.observeFavourites()
 

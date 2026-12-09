@@ -91,6 +91,7 @@ fun AppSettingsScreen(
     val decoder by settings.decoderPreference.collectAsState()
     val guideHistory by settings.guideHistory.collectAsState()
     val resumeLast by settings.resumeLastChannel.collectAsState()
+    val startOnFavourites by settings.startOnFavourites.collectAsState()
     val externalDefault by settings.externalPlayerDefault.collectAsState()
     val invertChannelKeys by settings.invertChannelKeys.collectAsState()
     val language by settings.languageTag.collectAsState()
@@ -398,6 +399,12 @@ fun AppSettingsScreen(
                 subtitle = stringResource(R.string.settings_resume_subtitle),
                 checked = resumeLast,
                 onToggle = settings::setResumeLastChannel,
+            )
+            ToggleRow(
+                title = stringResource(R.string.settings_start_favourites_title),
+                subtitle = stringResource(R.string.settings_start_favourites_subtitle),
+                checked = startOnFavourites,
+                onToggle = settings::setStartOnFavourites,
             )
             ToggleRow(
                 title = stringResource(R.string.settings_external_player_title),
