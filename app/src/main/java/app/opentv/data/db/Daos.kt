@@ -292,6 +292,13 @@ interface ChannelDao {
     @Query("DELETE FROM channels WHERE sourceId = :sourceId AND lastSeenMillis < :syncStamp")
     suspend fun deleteStale(sourceId: Long, syncStamp: Long)
 
+    /** [deleteStale], but leaves rows in [keepCategoryIds] alone: switched-off categories are not synced. */
+    @Query(
+        "DELETE FROM channels WHERE sourceId = :sourceId AND lastSeenMillis < :syncStamp " +
+            "AND (categoryId IS NULL OR categoryId NOT IN (:keepCategoryIds))",
+    )
+    suspend fun deleteStaleExcept(sourceId: Long, syncStamp: Long, keepCategoryIds: List<String>)
+
     @Query("DELETE FROM channels WHERE sourceId = :sourceId")
     suspend fun deleteForSource(sourceId: Long)
 
@@ -301,8 +308,16 @@ interface ChannelDao {
      * freshly parsed rows.
      */
     @Transaction
-    suspend fun replaceCatalogue(sourceId: Long, incoming: List<Channel>, syncStamp: Long) {
-        if (incoming.isEmpty()) return
+    suspend fun replaceCatalogue(
+        sourceId: Long,
+        incoming: List<Channel>,
+        syncStamp: Long,
+        keepCategoryIds: List<String> = emptyList(),
+    ) {
+        // An empty list with nothing switched off is a failed or empty fetch: never wipe on that.
+        // With categories switched off, empty means every channel was filtered out (all hidden), so
+        // the stale cleanup must still run; the kept rows protect the hidden categories' state.
+        if (incoming.isEmpty() && keepCategoryIds.isEmpty()) return
 
         val existing = userStateForSource(sourceId).associateBy { it.streamId }
         val merged = incoming.map { channel ->
@@ -328,7 +343,8 @@ interface ChannelDao {
         }
         // Chunked so a 40,000-channel playlist does not build one enormous statement.
         merged.chunked(UPSERT_CHUNK).forEach { upsertAll(it) }
-        deleteStale(sourceId, syncStamp)
+        if (keepCategoryIds.isEmpty()) deleteStale(sourceId, syncStamp)
+        else deleteStaleExcept(sourceId, syncStamp, keepCategoryIds)
     }
 
     @Query("SELECT * FROM channels WHERE sourceId = :sourceId")

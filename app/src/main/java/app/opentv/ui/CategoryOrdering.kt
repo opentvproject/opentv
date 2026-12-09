@@ -7,13 +7,13 @@ package app.opentv.ui
 
 import app.opentv.data.model.Category
 import app.opentv.data.parser.ChannelNameNormalizer
+import app.opentv.data.repo.liveGroupKey
 
 internal fun foldLiveCategories(raw: List<Category>): List<ChannelsViewModel.CategoryGroup> {
     val groups = LinkedHashMap<String, Pair<String, MutableList<String>>>()
     for (category in raw) {
         val normalized = ChannelNameNormalizer.normalize(category.name)
-        val key = normalized.groupKey.ifEmpty { category.id }
-        val entry = groups.getOrPut(key) { normalized.baseName to mutableListOf() }
+        val entry = groups.getOrPut(liveGroupKey(category)) { normalized.baseName to mutableListOf() }
         entry.second += category.id
     }
     return groups.map { (key, value) ->

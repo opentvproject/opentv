@@ -62,6 +62,15 @@ class OpenTvApp : Application(), ImageLoaderFactory {
         SyncWorker.schedule(this)
         runCatching { app.opentv.data.work.OptimiseWorker.syncNightly(this) }
 
+        // Live TV categories hidden from Settings → Categories used to live in their own list. Move them
+        // into the one switched-off set the rail, the channel managers and the sync share. Runs once: the
+        // old list is cleared after the move, so later launches find nothing to do.
+        appScope.launch {
+            runCatching {
+                app.opentv.data.repo.migrateLiveHiddenCategories(graph.settings, graph.catalogRepository.liveCategories())
+            }
+        }
+
         // When the normaliser has moved on since the catalogue was last processed, re-clean
         // the stored channels and re-run the guide matcher — locally, no re-download. This
         // is why a name-cleanup fix shows up on the next launch rather than the next 6-hour

@@ -6,6 +6,8 @@
 package app.opentv.sync
 
 import app.opentv.core.ServiceLocator
+import app.opentv.data.repo.migrateLiveHiddenCategories
+import app.opentv.data.repo.offLiveGroupKeys
 import app.opentv.data.model.PlaybackPosition
 import app.opentv.data.model.Profile
 import app.opentv.data.model.Recording
@@ -100,7 +102,12 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
             favouriteMovies = graph.catalogRepository.favouriteMovieUrls().map(SyncKeys::key),
             favouriteSeries = graph.catalogRepository.favouriteSeriesIds(),
             hiddenCategories = graph.settings.hiddenCategories.value.toList(),
-            userHiddenLiveCategories = graph.settings.userHiddenLiveCategories.value.toList(),
+            // Live TV hides travel as group keys of the groups switched off, because a source id means nothing
+            // on another device. Import applies them to that device's own categories.
+            userHiddenLiveCategories = offLiveGroupKeys(
+                graph.settings.offCategories.value,
+                graph.catalogRepository.liveCategories(),
+            ),
             liveCategoryOrder = graph.settings.liveCategoryOrder.value,
             userHiddenMovieCategories = graph.settings.userHiddenMovieCategories.value.toList(),
             movieCategoryOrder = graph.settings.movieCategoryOrder.value,
@@ -166,6 +173,9 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
             graph.settings.setUserHiddenLiveCategories(
                 graph.settings.userHiddenLiveCategories.value + bundle.userHiddenLiveCategories,
             )
+            // Apply them to this device's categories now. If none are synced yet, the migration waits for
+            // the next catalogue sync or launch, and the rail does not show them until it has run.
+            migrateLiveHiddenCategories(graph.settings, graph.catalogRepository.liveCategories())
         }
         if (bundle.liveCategoryOrder.isNotEmpty()) {
             val merged = (bundle.liveCategoryOrder + graph.settings.liveCategoryOrder.value).distinct()

@@ -730,9 +730,11 @@ class CatalogRepository(
 
         categoryDao.upsertAll(liveCategories)
         val categoryNames = liveCategories.associate { it.id to it.name }
-        channelDao.replaceCatalogue(source.id, normalized(channels, categoryNames), nowUtcMillis)
+        val stored = channels.withoutOffCategories(source.id)
+        val rows = normalized(stored, categoryNames)
+        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, offCategoryIds(source.id))
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return SyncResult.Success(channels.size, 0, 0)
+        return SyncResult.Success(stored.size, 0, 0)
     }
 
     /**
@@ -752,9 +754,11 @@ class CatalogRepository(
         }
         categoryDao.upsertAll(liveCategories)
         val categoryNames = liveCategories.associate { it.id to it.name }
-        channelDao.replaceCatalogue(source.id, normalized(channels, categoryNames), nowUtcMillis)
+        val stored = channels.withoutOffCategories(source.id)
+        val rows = normalized(stored, categoryNames)
+        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, offCategoryIds(source.id))
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return SyncResult.Success(channels.size, 0, 0)
+        return SyncResult.Success(stored.size, 0, 0)
     }
 
     /**
@@ -851,9 +855,12 @@ class CatalogRepository(
                 )
             }
 
+        // Categories stay complete, so a switched-off one is still listed to switch back on.
         categoryDao.upsertAll(categories)
         val categoryNames = categories.associate { it.id to it.name }
-        channelDao.replaceCatalogue(source.id, normalized(parsed.channels, categoryNames), nowUtcMillis)
+        val stored = parsed.channels.withoutOffCategories(source.id)
+        val rows = normalized(stored, categoryNames)
+        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, offCategoryIds(source.id))
 
         // If the playlist declared its own guide URL and the user did not set one, adopt it.
         if (source.epgUrl.isNullOrBlank() && !parsed.declaredEpgUrl.isNullOrBlank()) {
@@ -861,7 +868,35 @@ class CatalogRepository(
         }
 
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return SyncResult.Success(parsed.channels.size, 0, 0)
+        return SyncResult.Success(stored.size, 0, 0)
+    }
+
+    /**
+     * The provider category ids [sourceId] has switched off. Their channels are dropped before the
+     * normalise-and-store step, and their existing rows are kept, so favourites and renames survive.
+     */
+    private fun offCategoryIds(sourceId: Long): List<String> {
+        val prefix = "$sourceId|"
+        return settings.offCategories.value.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }
+    }
+
+    /** Channels whose provider category is switched off on [sourceId], left out of a sync. */
+    private fun List<Channel>.withoutOffCategories(sourceId: Long): List<Channel> {
+        val off = settings.offCategories.value
+        return if (off.isEmpty()) this else filterNot { AppSettings.categoryKey(sourceId, it.categoryId) in off }
+    }
+
+    /**
+     * Re-syncs the sources behind [keys], the categories just switched back on. Sync skipped them while
+     * they were off, so their channels aren't stored yet and would show nothing until the next refresh.
+     */
+    suspend fun resyncSourcesOf(keys: Collection<String>) {
+        val sourceIds = keys.mapNotNull { it.substringBefore('|').toLongOrNull() }.toSet()
+        if (sourceIds.isEmpty()) return
+        val now = System.currentTimeMillis()
+        enabledSources()
+            .filter { it.id in sourceIds && settings.liveEnabled.value && it.syncLive }
+            .forEach { syncLive(it, now) }
     }
 
     /**

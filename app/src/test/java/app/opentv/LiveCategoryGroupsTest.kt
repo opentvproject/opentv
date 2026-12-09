@@ -1,0 +1,77 @@
+/*
+ * This file is part of OpenTV.
+ * Copyright (C) 2026 The OpenTV Contributors
+ * Licensed under the GNU General Public License v3.0 or later.
+ */
+package app.opentv
+
+import android.app.Application
+import androidx.test.core.app.ApplicationProvider
+import app.opentv.core.AppSettings
+import app.opentv.data.model.Category
+import app.opentv.data.model.StreamKind
+import app.opentv.data.repo.liveGroupKey
+import app.opentv.data.repo.migrateLiveHiddenCategories
+import app.opentv.data.repo.offLiveGroupKeys
+import com.google.common.truth.Truth.assertThat
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * Hidden Live TV groups, as the sync bundle carries them and the migration applies them.
+ *
+ * The same provider name on two sources is one group to the user, so hiding it must switch off
+ * both copies, and a bundle from another device must find its group by name, not by source id.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class, sdk = [33])
+class LiveCategoryGroupsTest {
+
+    private lateinit var settings: AppSettings
+
+    private val sports1 = Category(id = "10", sourceId = 1L, name = "US| SPORTS", kind = StreamKind.LIVE)
+    private val sports2 = Category(id = "77", sourceId = 2L, name = "US| SPORTS", kind = StreamKind.LIVE)
+    private val news1 = Category(id = "11", sourceId = 1L, name = "US| NEWS", kind = StreamKind.LIVE)
+
+    @Before
+    fun setUp() {
+        settings = AppSettings.get(ApplicationProvider.getApplicationContext())
+        settings.setCategoriesOff(settings.offCategories.value, false)
+        settings.setUserHiddenLiveCategories(emptySet())
+    }
+
+    @Test
+    fun `a group is off in the bundle only when every provider copy of it is off`() {
+        val sportsKey = liveGroupKey(sports1)
+
+        val oneCopyOff = setOf(AppSettings.categoryKey(1L, "10"))
+        assertThat(offLiveGroupKeys(oneCopyOff, listOf(sports1, sports2, news1))).doesNotContain(sportsKey)
+
+        val bothOff = setOf(AppSettings.categoryKey(1L, "10"), AppSettings.categoryKey(2L, "77"))
+        assertThat(offLiveGroupKeys(bothOff, listOf(sports1, sports2, news1))).containsExactly(sportsKey)
+    }
+
+    @Test
+    fun `a hidden group switches off every provider copy of it`() {
+        settings.setUserHiddenLiveCategories(setOf(liveGroupKey(sports1)))
+
+        migrateLiveHiddenCategories(settings, listOf(sports1, sports2, news1))
+
+        assertThat(settings.offCategories.value)
+            .containsExactly(AppSettings.categoryKey(1L, "10"), AppSettings.categoryKey(2L, "77"))
+        assertThat(settings.userHiddenLiveCategories.value).isEmpty()
+    }
+
+    @Test
+    fun `a hidden group waits while the catalogue has no categories`() {
+        settings.setUserHiddenLiveCategories(setOf(liveGroupKey(sports1)))
+
+        migrateLiveHiddenCategories(settings, emptyList())
+
+        assertThat(settings.userHiddenLiveCategories.value).containsExactly(liveGroupKey(sports1))
+        assertThat(settings.offCategories.value).isEmpty()
+    }
+}

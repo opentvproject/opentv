@@ -592,6 +592,14 @@
     <string name="channels_category_in_guide">Show this category in Live TV</string>
     <string name="channels_category_off_hint">Switched off — this category and its channels aren\'t loaded in Live TV, search or favourites.</string>
     <string name="channels_category_off_suffix">%1$s (off)</string>
+    <string name="channels_manage_categories">Manage categories</string>
+    <string name="channels_manage_categories_title">Manage categories</string>
+    <string name="channels_manage_categories_total">Total selected: %1$d / %2$d</string>
+    <string name="channels_manage_categories_search">Search categories…</string>
+    <string name="channels_manage_categories_select_all">Select all</string>
+    <string name="channels_manage_categories_deselect_all">Deselect all</string>
+    <string name="channels_manage_categories_loading">Loading categories…</string>
+    <string name="channels_manage_categories_empty">No categories with channels yet. Add a provider first.</string>
     <string name="guide_category_hidden_toast">“%1$s” hidden. Turn it back on in Channel manager.</string>
 
     <!-- ============================ Search ============================ -->

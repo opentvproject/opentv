@@ -60,11 +60,12 @@ class CatalogueRefreshTest {
         catchupSource: String? = null,
         catchupMode: String? = null,
         catchupCorrectionSecs: Int = 0,
+        categoryId: String? = null,
     ) = Channel(
         sourceId = sourceId,
         streamId = streamId,
         name = name,
-        categoryId = null,
+        categoryId = categoryId,
         logoUrl = null,
         epgChannelId = null,
         number = null,
@@ -80,8 +81,11 @@ class CatalogueRefreshTest {
         catchupCorrectionSecs = catchupCorrectionSecs,
     )
 
-    private suspend fun refresh(incoming: List<Channel>, syncStamp: Long = 1_000L) =
-        db.channels().replaceCatalogue(sourceId, incoming, syncStamp)
+    private suspend fun refresh(
+        incoming: List<Channel>,
+        syncStamp: Long = 1_000L,
+        keepCategoryIds: List<String> = emptyList(),
+    ) = db.channels().replaceCatalogue(sourceId, incoming, syncStamp, keepCategoryIds)
 
     private suspend fun byStreamId(streamId: String): Channel? =
         db.channels().userStateForSource(sourceId).firstOrNull { it.streamId == streamId }
@@ -170,6 +174,36 @@ class CatalogueRefreshTest {
 
         assertThat(byStreamId("a")).isNotNull()
         assertThat(byStreamId("b")).isNull()
+    }
+
+    @Test
+    fun `a switched-off category keeps its channels and the user's state, sync skipping it`() = runBlocking<Unit> {
+        // The sync leaves a switched-off category out of the incoming list. Its rows must stay, or
+        // switching the category back on would lose the favourites and renames on it.
+        db.channels().upsertAll(listOf(channel("off", categoryId = "news", favourite = true), channel("gone")))
+
+        refresh(listOf(channel("kept")), keepCategoryIds = listOf("news"))
+
+        assertThat(byStreamId("off")?.favourite).isTrue()
+        assertThat(byStreamId("gone")).isNull()
+        assertThat(byStreamId("kept")).isNotNull()
+    }
+
+    @Test
+    fun `with every category switched off the sync still clears stale rows and keeps the hidden ones`() = runBlocking<Unit> {
+        db.channels().upsertAll(
+            listOf(
+                channel("off", categoryId = "news", favourite = true),
+                channel("gone", categoryId = "removed"),
+                channel("loose"),
+            ),
+        )
+
+        refresh(emptyList(), keepCategoryIds = listOf("news"))
+
+        assertThat(byStreamId("off")?.favourite).isTrue()
+        assertThat(byStreamId("gone")).isNull()
+        assertThat(byStreamId("loose")).isNull()
     }
 
     @Test
