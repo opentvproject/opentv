@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -28,12 +30,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -53,9 +58,11 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
 import app.opentv.data.model.shownName
@@ -92,6 +99,8 @@ fun ChannelManagerScreen(
     // A logical category counts as switched off once every provider category folded into it is.
     fun isOff(group: ChannelsViewModel.CategoryGroup) =
         group.categoryKeys.isNotEmpty() && group.categoryKeys.all { it in offCategories }
+
+    var showManageCategories by remember { mutableStateOf(false) }
 
     // Search is one option among browse-by-category: the "Search" rail entry flips the right pane
     // to the original keyboard-driven search, which is kept intact rather than thrown away.
@@ -130,6 +139,20 @@ fun ChannelManagerScreen(
         }
     }
 
+    if (showManageCategories) {
+        var options by remember { mutableStateOf<List<ChannelsViewModel.LiveCategoryOption>?>(null) }
+        LaunchedEffect(Unit) { options = viewModel.liveCategoryOptions() }
+        ManageCategoriesDialog(
+            options = options,
+            offCategories = offCategories,
+            onSave = { enabled ->
+                options?.let { viewModel.setCategoriesEnabled(it, enabled) }
+                showManageCategories = false
+            },
+            onDismiss = { showManageCategories = false },
+        )
+    }
+
     // A phone held upright has no room for two panes side by side: a text field to search with,
     // the sources and categories as rows of chips to swipe through, and the channels underneath
     // at full width.
@@ -141,6 +164,10 @@ fun ChannelManagerScreen(
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f),
                 )
+                OutlinedButton(onClick = { showManageCategories = true }) {
+                    Text(stringResource(R.string.channels_manage_categories))
+                }
+                Spacer(Modifier.width(8.dp))
                 OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
             }
             Spacer(Modifier.height(12.dp))
@@ -226,6 +253,10 @@ fun ChannelManagerScreen(
         ) {
             Text(stringResource(R.string.channels_manager_title), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.weight(1f))
+            OutlinedButton(onClick = { showManageCategories = true }) {
+                Text(stringResource(R.string.channels_manage_categories))
+            }
+            Spacer(Modifier.width(8.dp))
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
 
@@ -449,6 +480,124 @@ private fun RailEntry(
  * channels aren't loaded into Live TV, search or favourites at all (unlike hiding single channels,
  * this is for whole categories you never watch). The same switch exists on the phone/web manager.
  */
+/**
+ * Bulk switch for live categories: every provider category in one checklist, with a search box, a
+ * running total and Select / Deselect all. Checked means on in Live TV. Nothing is written until
+ * Save, so a long provider list can be sorted in one pass instead of one row at a time.
+ */
+@Composable
+private fun ManageCategoriesDialog(
+    options: List<ChannelsViewModel.LiveCategoryOption>?,
+    offCategories: Set<String>,
+    onSave: (Set<String>) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var query by remember { mutableStateOf("") }
+    var selected by remember(options) {
+        mutableStateOf(options.orEmpty().filter { it.key !in offCategories }.map { it.key }.toSet())
+    }
+    val all = options.orEmpty()
+    val shown = all.filter { query.isBlank() || it.label.contains(query.trim(), ignoreCase = true) }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .widthIn(max = 560.dp)
+                .fillMaxHeight(0.9f)
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surface)
+                .padding(20.dp),
+        ) {
+            Text(
+                stringResource(R.string.channels_manage_categories_title),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.channels_manage_categories_total, selected.size, all.size),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(
+                    onClick = { selected = selected + shown.map { it.key } },
+                    enabled = shown.isNotEmpty(),
+                ) { Text(stringResource(R.string.channels_manage_categories_select_all)) }
+                TextButton(
+                    onClick = { selected = selected - shown.map { it.key }.toSet() },
+                    enabled = shown.isNotEmpty(),
+                ) { Text(stringResource(R.string.channels_manage_categories_deselect_all)) }
+            }
+            Spacer(Modifier.height(8.dp))
+            RemoteTextField(
+                value = query,
+                onValueChange = { query = it.take(40) },
+                singleLine = true,
+                placeholder = { Text(stringResource(R.string.channels_manage_categories_search)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(8.dp))
+            when {
+                options == null -> Hint(stringResource(R.string.channels_manage_categories_loading))
+                all.isEmpty() -> Hint(stringResource(R.string.channels_manage_categories_empty))
+                else -> LazyColumn(
+                    modifier = Modifier.fillMaxWidth().weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    items(shown, key = { it.key }) { option ->
+                        val checked = option.key in selected
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                // The row carries the toggle semantics so a screen reader announces the label and
+                                // the checked state together; the checkbox inside is passive.
+                                .toggleable(
+                                    value = checked,
+                                    role = Role.Checkbox,
+                                    onValueChange = { selected = if (checked) selected - option.key else selected + option.key },
+                                )
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = checked, onCheckedChange = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                option.label,
+                                style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                "(${option.count})",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
+                Spacer(Modifier.width(8.dp))
+                Button(onClick = { onSave(selected) }, enabled = options != null) {
+                    Text(stringResource(R.string.common_save))
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun CategorySwitch(label: String, off: Boolean, onToggle: () -> Unit) {
     Row(
