@@ -489,6 +489,28 @@ class AppSettings private constructor(context: Context) {
         _resumeLastChannel.value = enabled
     }
 
+    /** Whether Live TV opens on Favourites (when there are any) rather than the first category. */
+    private val _startOnFavourites = MutableStateFlow(prefs.getBoolean(KEY_START_ON_FAVOURITES, false))
+    val startOnFavourites: StateFlow<Boolean> = _startOnFavourites.asStateFlow()
+
+    fun setStartOnFavourites(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_START_ON_FAVOURITES, enabled).apply()
+        _startOnFavourites.value = enabled
+    }
+
+    /**
+     * The user's own order for favourite channels, as channel ids. Favourites not listed here
+     * (newly starred ones) follow in the provider's order.
+     */
+    private val _favouriteOrder =
+        MutableStateFlow(readStringList(KEY_FAVOURITE_ORDER).mapNotNull { it.toLongOrNull() })
+    val favouriteOrder: StateFlow<List<Long>> = _favouriteOrder.asStateFlow()
+
+    fun setFavouriteOrder(ids: List<Long>) {
+        persistStringList(KEY_FAVOURITE_ORDER, ids.map { it.toString() })
+        _favouriteOrder.value = ids
+    }
+
     /** Whether picking a live channel hands it to an external player instead of OpenTV's own. */
     private val _externalPlayerDefault = MutableStateFlow(prefs.getBoolean(KEY_EXTERNAL_PLAYER, false))
     val externalPlayerDefault: StateFlow<Boolean> = _externalPlayerDefault.asStateFlow()
@@ -922,6 +944,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_SERIES_CAT_ORDER = "series_cat_order"
         private const val KEY_ACTIVE_PROFILE = "active_profile_id"
         private const val KEY_RESUME_LAST = "resume_last_channel"
+        private const val KEY_START_ON_FAVOURITES = "start_on_favourites"
+        private const val KEY_FAVOURITE_ORDER = "favourite_channel_order"
         private const val KEY_EXTERNAL_PLAYER = "external_player_default"
         private const val KEY_INVERT_CHANNELS = "invert_channel_keys"
         private const val KEY_RESUME_NEXT = "resume_on_next_launch"

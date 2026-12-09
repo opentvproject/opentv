@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
+import app.opentv.data.repo.moveFavouriteIds
 import app.opentv.data.model.Channel
 import app.opentv.data.model.shownName
 import app.opentv.data.model.EpgFeed
@@ -386,10 +387,23 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      * install's first sync writes them before any channels); a catalogue with channels but no
      * categories at all (some M3U files) falls back to All.
      */
-    private fun pickFirstCategory() {
+    private fun pickFirstCategory(appStart: Boolean = false) {
         startupPending.value = true
         pickJob?.cancel()
         pickJob = viewModelScope.launch {
+            // "Open Live TV on Favourites": only when the app starts, and only with favourites to show.
+            if (appStart && settings.startOnFavourites.value) {
+                val favourites = graph.catalogRepository.observeFavouriteChannels().first()
+                    .withoutOffCategories(settings.offCategories.value)
+                if (favourites.isNotEmpty()) {
+                    if (startupPending.value) {
+                        selectedCategory.value = null
+                        favouritesOnly.value = true
+                        startupPending.value = false
+                    }
+                    return@launch
+                }
+            }
             val first = combine(visibleCategoryGroupsFlow, graph.catalogRepository.observeChannelCount()) { groups, count ->
                 groups to count
             }.first { (groups, count) -> groups.isNotEmpty() || count > 0 }.first.firstOrNull()
@@ -401,7 +415,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    init { pickFirstCategory() }
+    init { pickFirstCategory(appStart = true) }
 
     /**
      * One row on screen = one *logical* channel.
@@ -873,6 +887,29 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             // so the choice survives switching quality.
             val target = !row.primary.favourite
             row.variants.forEach { graph.catalogRepository.setChannelFavourite(it.id, target) }
+        }
+    }
+
+    /**
+     * Move a favourite one place up or down the Favourites list ([delta] of -1 or 1), or to the top
+     * when [toTop]. Works on what the guide is showing, so it moves past the row the user sees next
+     * to it even when a provider filter hides other favourites in between.
+     */
+    fun moveFavourite(row: Row, delta: Int, toTop: Boolean = false) {
+        val shown = rows.value
+        val index = shown.indexOfFirst { it.key == row.key }
+        val anchor = if (toTop) shown.firstOrNull() else shown.getOrNull(index + delta)
+        if (index < 0 || anchor == null || anchor.key == row.key) return
+        viewModelScope.launch {
+            val all = graph.catalogRepository.observeFavouriteChannels().first().map { it.id }
+            settings.setFavouriteOrder(
+                moveFavouriteIds(
+                    all = all,
+                    moving = shown[index].variants.map { it.id },
+                    anchor = anchor.variants.map { it.id },
+                    before = toTop || delta < 0,
+                ),
+            )
         }
     }
 

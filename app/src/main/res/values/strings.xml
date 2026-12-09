@@ -340,6 +340,8 @@
     <string name="settings_resume_title">Resume last channel on startup</string>
     <string name="settings_external_player_title">Play channels in an external player</string>
     <string name="settings_external_player_subtitle">Selecting a live channel opens it in your default video app (VLC, MX Player…) instead of the built-in player. Long-press a channel for “Watch in OpenTV”.</string>
+    <string name="settings_start_favourites_title">Open Live TV on Favourites</string>
+    <string name="settings_start_favourites_subtitle">Start on your Favourites list instead of the first category. When the app opens straight into a favourite channel, the channel list in the player shows your favourites too.</string>
     <string name="settings_resume_subtitle">Open the app straight into the channel you were last watching, instead of the guide. Press Back to reach the guide.</string>
     <string name="settings_invert_channel_keys_title">Invert channel change buttons</string>
     <string name="settings_invert_channel_keys_subtitle">Swap CH+ and CH- button directions on the TV remote.</string>
@@ -592,6 +594,10 @@
     <string name="channels_category_in_guide">Show this category in Live TV</string>
     <string name="channels_category_off_hint">Switched off — this category and its channels aren\'t loaded in Live TV, search or favourites.</string>
     <string name="channels_category_off_suffix">%1$s (off)</string>
+    <string name="guide_favourite_position">Favourite %1$d of %2$d</string>
+    <string name="guide_favourite_move_up">Move up</string>
+    <string name="guide_favourite_move_down">Move down</string>
+    <string name="guide_favourite_move_top">Move to top</string>
     <string name="guide_category_hidden_toast">“%1$s” hidden. Turn it back on in Channel manager.</string>
 
     <!-- ============================ Search ============================ -->

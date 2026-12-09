@@ -167,7 +167,8 @@ fun HomeScreen(
     var highlightedRow by remember { mutableStateOf<ChannelsViewModel.Row?>(null) }
     var currentChannelId by remember { mutableLongStateOf(settings.lastChannelId) }
     var pendingGuideReturnSelection by remember { mutableStateOf(true) }
-    var returnFilterResetAttempted by remember { mutableStateOf(false) }
+    // Starts spent: nothing has been watched yet, so the opening list is not to be reset.
+    var returnFilterResetAttempted by remember { mutableStateOf(true) }
     var guideFocusTargetKey by remember { mutableStateOf<Any?>(null) }
     var guideFocusRequestId by remember { mutableIntStateOf(0) }
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -370,8 +371,11 @@ fun HomeScreen(
                     previewController.disableText()
                     // PlayerScreen writes this before playback begins. Re-read it every time the
                     // guide returns so Back restores that channel in both the preview and focus.
+                    // Only a channel watched since the guide was last on screen may reset the
+                    // filter to reveal it. At launch, or back from Settings, the list the guide is
+                    // on (Favourites, a category) stays put.
+                    returnFilterResetAttempted = settings.lastChannelId == currentChannelId
                     currentChannelId = settings.lastChannelId
-                    returnFilterResetAttempted = false
                     pendingGuideReturnSelection = true
                     screenResumed = true
                     resumeCount++
@@ -1053,6 +1057,17 @@ fun HomeScreen(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                // In Favourites the menu can reorder the list. It stays open while moving, so the
+                // place is shown here: the list itself is behind the menu.
+                val favouritePosition = if (favouritesOnly) rows.indexOfFirst { it.key == menuRow.key } else -1
+                val canReorder = favouritePosition >= 0 && rows.size > 1
+                if (canReorder) {
+                    Text(
+                        stringResource(R.string.guide_favourite_position, favouritePosition + 1, rows.size),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 Spacer(Modifier.height(14.dp))
 
                 Column(
@@ -1078,6 +1093,20 @@ fun HomeScreen(
                     ) {
                         viewModel.toggleFavourite(menuRow)
                         channelMenu = null
+                    }
+                    if (canReorder) {
+                        RecordActionRow(
+                            stringResource(R.string.guide_favourite_move_up),
+                            blockActivation = guardChannelMenuSelectUntilRelease,
+                        ) { viewModel.moveFavourite(menuRow, -1) }
+                        RecordActionRow(
+                            stringResource(R.string.guide_favourite_move_down),
+                            blockActivation = guardChannelMenuSelectUntilRelease,
+                        ) { viewModel.moveFavourite(menuRow, 1) }
+                        RecordActionRow(
+                            stringResource(R.string.guide_favourite_move_top),
+                            blockActivation = guardChannelMenuSelectUntilRelease,
+                        ) { viewModel.moveFavourite(menuRow, 0, toTop = true) }
                     }
                     RecordActionRow(
                         stringResource(R.string.guide_open_external),

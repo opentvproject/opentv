@@ -368,6 +368,19 @@ fun PlayerScreen(
         return -1
     }
 
+    /**
+     * The Favourites list as the channel list, for a player that opened without one (straight into
+     * the last channel at launch). Null unless the user asked for Live TV to open on Favourites and
+     * [channel] is one of them: zapping needs the channel on screen to be in its own list.
+     */
+    suspend fun startupFavourites(channel: Channel): List<Channel>? {
+        if (!settings.startOnFavourites.value) return null
+        val off = settings.offCategories.value
+        val favourites = graph.catalogRepository.observeFavouriteChannels().firstOrNull().orEmpty()
+            .filter { AppSettings.categoryKey(it.sourceId, it.categoryId) !in off }
+        return favourites.takeIf { list -> list.any { it.id == channel.id } }
+    }
+
     fun zapBy(delta: Int) {
         if (queue.isEmpty()) return
         val cur = findCurrentIndex()
@@ -379,7 +392,8 @@ fun PlayerScreen(
                 val channel = graph.catalogRepository.channel(targetId) ?: return@launch
                 val rawNames = (settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL)
                 val channels = withContext(Dispatchers.IO) {
-                    graph.catalogRepository.observeChannels(channel.sourceId).firstOrNull()
+                    startupFavourites(channel)
+                        ?: graph.catalogRepository.observeChannels(channel.sourceId).firstOrNull()
                         ?: graph.catalogRepository.observeChannels(null).firstOrNull()
                         ?: emptyList()
                 }
@@ -488,7 +502,8 @@ fun PlayerScreen(
         if (queue.isEmpty() || findCurrentIndex() < 0) {
             val rawNames = (settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL)
             val channels = withContext(Dispatchers.IO) {
-                graph.catalogRepository.observeChannels(channel.sourceId).firstOrNull()
+                startupFavourites(channel)
+                    ?: graph.catalogRepository.observeChannels(channel.sourceId).firstOrNull()
                     ?: graph.catalogRepository.observeChannels(null).firstOrNull()
                     ?: emptyList()
             }
