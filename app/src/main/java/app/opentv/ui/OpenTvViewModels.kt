@@ -354,20 +354,29 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         val sourceIds = catalog.enabledSources().map { it.id }.toSet()
         val source = managerSelectedSource.value
         val counts = catalog.categoryChannelCounts().associate { (it.sourceId to it.categoryId) to it.count }
+        val off = settings.offCategories.value
         return catalog.liveCategories()
             .filter { it.sourceId in sourceIds && (source == null || it.sourceId == source) }
             .mapNotNull { category ->
-                val count = counts[category.sourceId to category.id] ?: return@mapNotNull null
-                LiveCategoryOption(AppSettings.categoryKey(category.sourceId, category.id), category.name, count)
+                val key = AppSettings.categoryKey(category.sourceId, category.id)
+                val count = counts[category.sourceId to category.id] ?: 0
+                // A switched-off category can have no stored channel left, yet must stay listed so it can be
+                // switched back on. An empty category that is on has nothing to switch, so it stays out.
+                if (count == 0 && key !in off) return@mapNotNull null
+                LiveCategoryOption(key, category.name, count)
             }
     }
 
     /** The bulk dialog's Save: [enabled] keys stay on and every other listed category switches off. */
     fun setCategoriesEnabled(options: List<LiveCategoryOption>, enabled: Set<String>) {
         val (on, off) = options.partition { it.key in enabled }
+        // Only categories going from off to on need their channels fetched. Read before saving, since
+        // saving changes the set. Saving with nothing switched on must not start a download.
+        val wasOff = settings.offCategories.value
+        val switchedOn = on.map { it.key }.filter { it in wasOff }
         settings.setCategoriesOff(off.map { it.key }, true)
         settings.setCategoriesOff(on.map { it.key }, false)
-        if (on.isNotEmpty()) viewModelScope.launch { graph.catalogRepository.resyncSourcesOf(on.map { it.key }) }
+        if (switchedOn.isNotEmpty()) viewModelScope.launch { graph.catalogRepository.resyncSourcesOf(switchedOn) }
     }
 
     /**
@@ -1966,8 +1975,11 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
      * so a category hidden here is hidden everywhere, and showing one fetches its channels back.
      */
     private fun setLiveOff(keys: List<String>, off: Boolean) {
+        val wasOff = settings.offCategories.value
         settings.setCategoriesOff(keys, off)
-        if (!off) viewModelScope.launch { graph.catalogRepository.resyncSourcesOf(keys) }
+        // Only those that were off need fetching; "Show all" also passes categories already on.
+        val switchedOn = keys.filter { it in wasOff }
+        if (!off && switchedOn.isNotEmpty()) viewModelScope.launch { graph.catalogRepository.resyncSourcesOf(switchedOn) }
     }
 
     fun moveCategory(key: String, delta: Int) {

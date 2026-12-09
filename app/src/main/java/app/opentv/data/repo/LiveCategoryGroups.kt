@@ -33,12 +33,14 @@ fun offLiveGroupKeys(off: Set<String>, live: List<Category>): List<String> =
  *
  * This covers the old `user_hidden_live_cats` list from before Settings → Categories shared the
  * switched-off store, and the groups a sync bundle brings from another device. It does nothing until
- * the catalogue has categories, so a set read before the first sync is not thrown away.
+ * the catalogue has categories. A hidden group that matches none of them yet (its provider isn't
+ * synced, or is disabled) stays in the list, so a later sync can still apply it.
  */
 fun migrateLiveHiddenCategories(settings: AppSettings, live: List<Category>) {
     val hidden = settings.userHiddenLiveCategories.value
     if (hidden.isEmpty() || live.isEmpty()) return
-    val keys = live.filter { liveGroupKey(it) in hidden }.map { AppSettings.categoryKey(it.sourceId, it.id) }
-    settings.setCategoriesOff(keys, true)
-    settings.setUserHiddenLiveCategories(emptySet())
+    val matched = live.filter { liveGroupKey(it) in hidden }
+    if (matched.isEmpty()) return
+    settings.setCategoriesOff(matched.map { AppSettings.categoryKey(it.sourceId, it.id) }, true)
+    settings.setUserHiddenLiveCategories(hidden - matched.map { liveGroupKey(it) }.toSet())
 }

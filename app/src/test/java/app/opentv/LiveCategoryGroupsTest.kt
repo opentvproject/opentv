@@ -74,4 +74,22 @@ class LiveCategoryGroupsTest {
         assertThat(settings.userHiddenLiveCategories.value).containsExactly(liveGroupKey(sports1))
         assertThat(settings.offCategories.value).isEmpty()
     }
+
+    @Test
+    fun `a hidden group no synced category matches yet is kept for a later sync`() {
+        // A bundle hides Sports and News, but only News has been synced. Sports must survive the
+        // migration, or the hide is lost for good.
+        settings.setUserHiddenLiveCategories(setOf(liveGroupKey(sports1), liveGroupKey(news1)))
+
+        migrateLiveHiddenCategories(settings, listOf(news1))
+
+        assertThat(settings.offCategories.value).containsExactly(AppSettings.categoryKey(1L, "11"))
+        assertThat(settings.userHiddenLiveCategories.value).containsExactly(liveGroupKey(sports1))
+
+        migrateLiveHiddenCategories(settings, listOf(sports1, news1))
+
+        assertThat(settings.offCategories.value)
+            .containsExactly(AppSettings.categoryKey(1L, "11"), AppSettings.categoryKey(1L, "10"))
+        assertThat(settings.userHiddenLiveCategories.value).isEmpty()
+    }
 }

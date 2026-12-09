@@ -84,8 +84,8 @@ class CatalogueRefreshTest {
     private suspend fun refresh(
         incoming: List<Channel>,
         syncStamp: Long = 1_000L,
-        skippedStreamIds: List<String> = emptyList(),
-    ) = db.channels().replaceCatalogue(sourceId, incoming, syncStamp, skippedStreamIds)
+        skipped: Map<String, String?> = emptyMap(),
+    ) = db.channels().replaceCatalogue(sourceId, incoming, syncStamp, skipped)
 
     private suspend fun byStreamId(streamId: String): Channel? =
         db.channels().userStateForSource(sourceId).firstOrNull { it.streamId == streamId }
@@ -182,7 +182,7 @@ class CatalogueRefreshTest {
         // switching the category back on would lose the favourites and renames on it.
         db.channels().upsertAll(listOf(channel("off", categoryId = "news", favourite = true), channel("gone")))
 
-        refresh(listOf(channel("kept")), skippedStreamIds = listOf("off"))
+        refresh(listOf(channel("kept")), skipped = mapOf("off" to "news"))
 
         assertThat(byStreamId("off")?.favourite).isTrue()
         assertThat(byStreamId("gone")).isNull()
@@ -199,7 +199,7 @@ class CatalogueRefreshTest {
             ),
         )
 
-        refresh(emptyList(), skippedStreamIds = listOf("off"))
+        refresh(emptyList(), skipped = mapOf("off" to "news"))
 
         assertThat(byStreamId("off")?.favourite).isTrue()
         assertThat(byStreamId("gone")).isNull()
@@ -217,10 +217,22 @@ class CatalogueRefreshTest {
             ),
         )
 
-        refresh(listOf(channel("visible")), skippedStreamIds = listOf("still-offered"))
+        refresh(listOf(channel("visible")), skipped = mapOf("still-offered" to "news"))
 
         assertThat(byStreamId("still-offered")?.favourite).isTrue()
         assertThat(byStreamId("dropped")).isNull()
+    }
+
+    @Test
+    fun `a channel the provider moves into a switched-off category follows it`() = runBlocking<Unit> {
+        // It was under an enabled category; the provider now files it under a switched-off one. Left
+        // on the old category it would keep showing in the guide, search and favourites.
+        db.channels().upsertAll(listOf(channel("moved", categoryId = "sports", favourite = true)))
+
+        refresh(listOf(channel("kept")), skipped = mapOf("moved" to "news"))
+
+        assertThat(byStreamId("moved")?.categoryId).isEqualTo("news")
+        assertThat(byStreamId("moved")?.favourite).isTrue()
     }
 
     @Test
