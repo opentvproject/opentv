@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.14.6
+
+- **Recording works on HLS channels.** Channels sent as HLS, including ones that carry sound
+  separately from the picture (German public TV, for example), stopped at once with an empty
+  file. They now record properly. (#79)
+- **Put your favourites in your own order.** In the guide, hold a favourite channel and choose
+  Move up, Move down or Move to top. The order is kept, and the player's channel list follows
+  it. (#76)
+- **Open Live TV on Favourites.** A new switch in Settings → Display & playback starts Live TV
+  on your favourites instead of the first category. (#78)
+- **Switched-off categories are no longer downloaded.** Live TV categories you have switched
+  off are skipped when a provider syncs, which makes big providers quicker to load. A new
+  Manage categories window in the Channel manager lets you tick many on or off at once, with
+  search and select all. Thanks to @elsimer-flvs. (#77)
+
 ## 0.14.5
 
 - **Sound is back in full-screen playback.** On some devices a channel played with picture but
