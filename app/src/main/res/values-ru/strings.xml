@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Запись</string>
     <string name="rec_channel_desc">Отображается во время записи в OpenTV</string>
     <string name="rec_error_nothing">Ничего не было записано</string>
+    <string name="rec_error_unsupported">Этот поток имеет формат, который нельзя записать</string>
     <string name="rec_error_usb_no_folder">Папка на USB-накопителе не выбрана. Откройте настройки записи и выберите папку на диске.</string>
     <string name="rec_error_usb_unavailable">USB-накопитель недоступен. Подключите его заново и выберите папку в настройках записи ещё раз.</string>
     <string name="rec_background_prompt_title">Продолжать запись после выхода?</string>

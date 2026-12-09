@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Gravação</string>
     <string name="rec_channel_desc">Mostrado enquanto o OpenTV está a gravar</string>
     <string name="rec_error_nothing">Nada foi gravado</string>
+    <string name="rec_error_unsupported">Esta transmissão está num formato que não pode ser gravado</string>
     <string name="rec_error_usb_no_folder">Nenhuma pasta USB escolhida. Abra as definições de Gravação e escolha uma pasta na sua unidade.</string>
     <string name="rec_error_usb_unavailable">Unidade USB não disponível. Volte a ligar a unidade e escolha novamente a pasta nas definições de Gravação.</string>
     <string name="rec_background_prompt_title">Continuar a gravar ao sair?</string>

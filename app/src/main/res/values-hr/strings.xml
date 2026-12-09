@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Snimanje</string>
     <string name="rec_channel_desc">Prikazuje se dok OpenTV snima</string>
     <string name="rec_error_nothing">Ništa nije snimljeno</string>
+    <string name="rec_error_unsupported">Ovaj je prijenos u formatu koji se ne može snimiti</string>
     <string name="rec_error_usb_no_folder">Nije odabrana USB mapa. Otvorite postavke snimanja i odaberite mapu na svom disku.</string>
     <string name="rec_error_usb_unavailable">USB disk nije dostupan. Ponovno priključite disk i odaberite mapu u postavkama snimanja.</string>
     <string name="rec_background_prompt_title">Nastaviti snimanje kad izađete?</string>

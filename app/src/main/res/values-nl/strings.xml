@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Opname</string>
     <string name="rec_channel_desc">Wordt getoond terwijl OpenTV opneemt</string>
     <string name="rec_error_nothing">Er is niets opgenomen</string>
+    <string name="rec_error_unsupported">Deze stream heeft een formaat dat niet kan worden opgenomen</string>
     <string name="rec_error_usb_no_folder">Geen USB-map gekozen. Open Opname-instellingen en kies een map op je drive.</string>
     <string name="rec_error_usb_unavailable">USB-drive niet beschikbaar. Sluit de drive opnieuw aan en kies de map opnieuw in Opname-instellingen.</string>
     <string name="rec_background_prompt_title">Blijven opnemen als je weggaat?</string>

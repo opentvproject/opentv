@@ -107,6 +107,13 @@ class RecordingService : Service() {
             val buffer = ByteArray(BUFFER_BYTES)
             var lastReport = 0L
             var deadReconnects = 0
+            val counted: suspend (Int) -> Unit = { bytes ->
+                total += bytes
+                if (total - lastReport >= SIZE_REPORT_BYTES) {
+                    lastReport = total
+                    repo.setSize(id, total)
+                }
+            }
 
             // Reconnect loop. Real IPTV `.ts` live endpoints commonly serve a rolling ~30s window and
             // then close the socket, expecting the client to re-request (ExoPlayer does this on its own
@@ -114,33 +121,46 @@ class RecordingService : Service() {
             // when the connection drops we reopen it and keep appending to the same file, until the
             // scheduled end, a user stop, or the stream is genuinely gone (several empty reconnects).
             val scheduledEnd = recording.scheduledEndMillis
-            while (kotlin.coroutines.coroutineContext[Job]?.isActive == true) {
+            val job = checkNotNull(kotlin.coroutines.coroutineContext[Job])
+            val spec = app.opentv.player.StreamSpec.parse(recording.streamUrl)
+            val headers = spec.requestHeaders(recording.userAgent)
+            var url = spec.url
+            var triedPlaylist = false
+            while (job.isActive) {
                 if (scheduledEnd > 0 && System.currentTimeMillis() >= scheduledEnd) break
 
-                val spec = app.opentv.player.StreamSpec.parse(recording.streamUrl)
                 val request = Request.Builder()
-                    .url(spec.url)
-                    .apply { spec.requestHeaders(recording.userAgent).forEach { (k, v) -> header(k, v) } }
+                    .url(url)
+                    .apply { headers.forEach { (k, v) -> header(k, v) } }
                     .build()
                 val call = graph.streamingHttpClient.newCall(request)
                 captures[id]?.call = call
 
+                var playlist: HlsFetcher.Fetched? = null
+                var refused = false
                 val bytesThisLeg = try {
                     call.execute().use { response ->
-                        if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
+                        if (!response.isSuccessful) {
+                            refused = true
+                            throw java.io.IOException("HTTP ${response.code}")
+                        }
+                        if (HlsPlaylist.looksLikePlaylist(response.peekBody(PLAYLIST_SNIFF_BYTES).bytes())) {
+                            // Not video but a playlist pointing at it: this stream is HLS.
+                            playlist = HlsFetcher.Fetched(
+                                response.peekBody(MAX_PLAYLIST_BYTES).string(),
+                                response.request.url.toString(),
+                            )
+                            return@use 0L
+                        }
                         val input = response.body?.byteStream() ?: throw java.io.IOException("Empty response")
                         var leg = 0L
-                        while (kotlin.coroutines.coroutineContext[Job]?.isActive == true) {
+                        while (job.isActive) {
                             val read = input.read(buffer)
                             if (read < 0) break
                             sink.output.write(buffer, 0, read)
-                            total += read
                             leg += read
+                            counted(read)
                             if (scheduledEnd > 0 && System.currentTimeMillis() >= scheduledEnd) break
-                            if (total - lastReport >= SIZE_REPORT_BYTES) {
-                                lastReport = total
-                                repo.setSize(id, total)
-                            }
                         }
                         leg
                     }
@@ -150,6 +170,48 @@ class RecordingService : Service() {
                     // A dropped connection isn't a failure — reconnect and carry on.
                     Log.i(TAG, "Recording $id connection dropped (${t.message}); reconnecting")
                     0L
+                }
+
+                playlist?.let { first ->
+                    // HLS has no single body to copy; follow the playlist until the stream ends.
+                    val control = object : HlsControl {
+                        override fun shouldStop() =
+                            !job.isActive || (scheduledEnd > 0 && System.currentTimeMillis() >= scheduledEnd)
+
+                        override fun sleep(millis: Long) {
+                            val until = System.currentTimeMillis() + millis
+                            while (!shouldStop() && System.currentTimeMillis() < until) Thread.sleep(SLEEP_STEP_MILLIS)
+                        }
+                    }
+                    val output = object : java.io.OutputStream() {
+                        override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
+                        override fun write(b: ByteArray, off: Int, len: Int) {
+                            sink.output.write(b, off, len)
+                            kotlinx.coroutines.runBlocking { counted(len) }
+                        }
+                        override fun flush() = sink.output.flush()
+                    }
+                    try {
+                        HlsCapture(OkHttpHlsFetcher(graph.streamingHttpClient, headers) { captures[id]?.call = it }, output, control)
+                            .run(first)
+                    } catch (t: HlsPlaylist.Unsupported) {
+                        Log.w(TAG, "Recording $id: stream can't be recorded (${t.message})")
+                        if (total == 0L) error = getString(R.string.rec_error_unsupported)
+                    } catch (t: java.io.IOException) {
+                        // Whatever was saved before the stream gave out is still a recording.
+                        Log.i(TAG, "Recording $id HLS capture ended (${t.message})")
+                    } catch (t: androidx.media3.muxer.MuxerException) {
+                        Log.w(TAG, "Recording $id: could not write the file", t)
+                    }
+                }
+                if (playlist != null) break
+
+                // A `.ts` address the server refuses outright is often an HLS-only stream whose
+                // `.m3u8` address was swapped for the raw one; go back to the playlist once.
+                if (refused && total == 0L && !triedPlaylist && url.endsWith(".ts")) {
+                    triedPlaylist = true
+                    url = url.removeSuffix(".ts") + ".m3u8"
+                    continue
                 }
 
                 // Nothing arrived this leg: count it, and give up only after several in a row so a
@@ -324,6 +386,9 @@ class RecordingService : Service() {
         // after this many consecutive reconnects deliver nothing (the stream is genuinely gone).
         private const val MAX_DEAD_RECONNECTS = 5
         private const val RECONNECT_BACKOFF_MILLIS = 1500L
+        private const val PLAYLIST_SNIFF_BYTES = 16L
+        private const val MAX_PLAYLIST_BYTES = 2L * 1024 * 1024
+        private const val SLEEP_STEP_MILLIS = 200L
 
         private const val ACTION_START = "app.opentv.recording.START"
         private const val ACTION_STOP = "app.opentv.recording.STOP"

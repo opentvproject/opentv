@@ -95,6 +95,7 @@
     <string name="rec_channel_name">रिकॉर्डिंग</string>
     <string name="rec_channel_desc">OpenTV के रिकॉर्ड करते समय दिखाया जाता है</string>
     <string name="rec_error_nothing">कुछ भी रिकॉर्ड नहीं हुआ</string>
+    <string name="rec_error_unsupported">यह स्ट्रीम ऐसे फ़ॉर्मैट में है जिसे रिकॉर्ड नहीं किया जा सकता</string>
     <string name="rec_error_usb_no_folder">कोई USB फ़ोल्डर नहीं चुना गया। रिकॉर्डिंग सेटिंग्स खोलें और अपनी ड्राइव पर एक फ़ोल्डर चुनें।</string>
     <string name="rec_error_usb_unavailable">USB ड्राइव उपलब्ध नहीं है। ड्राइव को फिर से लगाएं और रिकॉर्डिंग सेटिंग्स में फिर से फ़ोल्डर चुनें।</string>
     <string name="rec_background_prompt_title">बाहर जाने पर भी रिकॉर्डिंग जारी रखें?</string>

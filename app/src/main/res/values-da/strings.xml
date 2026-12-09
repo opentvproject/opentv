@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Optagelse</string>
     <string name="rec_channel_desc">Vises, mens OpenTV optager</string>
     <string name="rec_error_nothing">Der blev ikke optaget noget</string>
+    <string name="rec_error_unsupported">Denne stream er i et format, der ikke kan optages</string>
     <string name="rec_error_usb_no_folder">Ingen USB-mappe valgt. Åbn optageindstillinger, og vælg en mappe på dit drev.</string>
     <string name="rec_error_usb_unavailable">USB-drevet er ikke tilgængeligt. Sæt drevet i igen, og vælg mappen igen i optageindstillinger.</string>
     <string name="rec_background_prompt_title">Fortsæt optagelse, når du forlader appen?</string>

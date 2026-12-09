@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Registrazione</string>
     <string name="rec_channel_desc">Mostrato mentre OpenTV sta registrando</string>
     <string name="rec_error_nothing">Non è stato registrato nulla</string>
+    <string name="rec_error_unsupported">Questo flusso è in un formato che non può essere registrato</string>
     <string name="rec_error_usb_no_folder">Nessuna cartella USB selezionata. Apri le impostazioni di registrazione e scegli una cartella sulla tua unità.</string>
     <string name="rec_error_usb_unavailable">Unità USB non disponibile. Ricollega l\'unità e scegli di nuovo la cartella nelle impostazioni di registrazione.</string>
     <string name="rec_background_prompt_title">Continuare a registrare quando esci?</string>

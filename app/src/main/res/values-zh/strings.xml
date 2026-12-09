@@ -95,6 +95,7 @@
     <string name="rec_channel_name">录制</string>
     <string name="rec_channel_desc">OpenTV 录制时显示</string>
     <string name="rec_error_nothing">未录制任何内容</string>
+    <string name="rec_error_unsupported">此直播流的格式无法录制</string>
     <string name="rec_error_usb_no_folder">尚未选择 USB 文件夹。请打开“录制”设置，在你的存储设备上选择一个文件夹。</string>
     <string name="rec_error_usb_unavailable">USB 存储设备不可用。请重新插入设备，并在“录制”设置中重新选择文件夹。</string>
     <string name="rec_background_prompt_title">离开后是否继续录制？</string>

@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Felvétel</string>
     <string name="rec_channel_desc">Akkor jelenik meg, amikor az OpenTV felvételt készít</string>
     <string name="rec_error_nothing">Semmi nem lett rögzítve</string>
+    <string name="rec_error_unsupported">Ez az adás olyan formátumú, amelyet nem lehet rögzíteni</string>
     <string name="rec_error_usb_no_folder">Nincs kiválasztva USB-mappa. Nyissa meg a Felvétel beállításait, és válasszon mappát a meghajtón.</string>
     <string name="rec_error_usb_unavailable">Az USB-meghajtó nem érhető el. Csatlakoztassa újra a meghajtót, és válassza ki ismét a mappát a Felvétel beállításaiban.</string>
     <string name="rec_background_prompt_title">Folytatódjon a felvétel kilépéskor?</string>

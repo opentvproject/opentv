@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Nahrávání</string>
     <string name="rec_channel_desc">Zobrazeno, když OpenTV nahrává</string>
     <string name="rec_error_nothing">Nic se nenahrálo</string>
+    <string name="rec_error_unsupported">Tento stream je ve formátu, který nelze nahrát</string>
     <string name="rec_error_usb_no_folder">Nebyla vybrána žádná složka na USB. Otevřete nastavení nahrávání a vyberte složku na svém disku.</string>
     <string name="rec_error_usb_unavailable">USB disk není k dispozici. Znovu připojte disk a v nastavení nahrávání znovu vyberte složku.</string>
     <string name="rec_background_prompt_title">Pokračovat v nahrávání i po opuštění aplikace?</string>

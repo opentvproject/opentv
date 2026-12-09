@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Kayıt</string>
     <string name="rec_channel_desc">OpenTV kayıt yaparken gösterilir</string>
     <string name="rec_error_nothing">Hiçbir şey kaydedilmedi</string>
+    <string name="rec_error_unsupported">Bu yayın kaydedilemeyen bir biçimde</string>
     <string name="rec_error_usb_no_folder">USB klasörü seçilmedi. Kayıt ayarlarını açıp sürücünüzde bir klasör seçin.</string>
     <string name="rec_error_usb_unavailable">USB sürücü kullanılamıyor. Sürücüyü yeniden takıp Kayıt ayarlarından klasörü tekrar seçin.</string>
     <string name="rec_background_prompt_title">Uygulamadan çıkınca kayıt devam etsin mi?</string>

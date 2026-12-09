@@ -158,6 +158,7 @@ dependencies {
     implementation(libs.media3.ui)
     implementation(libs.media3.session)
     implementation(libs.media3.datasource.okhttp)
+    implementation(libs.media3.muxer)
 
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)

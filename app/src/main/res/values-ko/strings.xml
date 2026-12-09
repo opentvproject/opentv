@@ -95,6 +95,7 @@
     <string name="rec_channel_name">녹화</string>
     <string name="rec_channel_desc">OpenTV가 녹화하는 동안 표시됩니다</string>
     <string name="rec_error_nothing">녹화된 내용이 없습니다</string>
+    <string name="rec_error_unsupported">이 스트림은 녹화할 수 없는 형식입니다</string>
     <string name="rec_error_usb_no_folder">선택된 USB 폴더가 없습니다. 녹화 설정을 열어 드라이브에서 폴더를 선택하세요.</string>
     <string name="rec_error_usb_unavailable">USB 드라이브를 사용할 수 없습니다. 드라이브를 다시 연결한 후 녹화 설정에서 폴더를 다시 선택하세요.</string>
     <string name="rec_background_prompt_title">앱을 나가도 녹화를 계속할까요?</string>

@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Ghi hình</string>
     <string name="rec_channel_desc">Hiển thị khi OpenTV đang ghi hình</string>
     <string name="rec_error_nothing">Không có gì được ghi lại</string>
+    <string name="rec_error_unsupported">Luồng này có định dạng không thể ghi lại</string>
     <string name="rec_error_usb_no_folder">Chưa chọn thư mục USB. Mở Cài đặt ghi hình và chọn một thư mục trên ổ đĩa của bạn.</string>
     <string name="rec_error_usb_unavailable">Ổ USB không khả dụng. Cắm lại ổ đĩa và chọn lại thư mục trong Cài đặt ghi hình.</string>
     <string name="rec_background_prompt_title">Tiếp tục ghi hình khi bạn rời khỏi ứng dụng?</string>

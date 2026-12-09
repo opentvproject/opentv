@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Inspelning</string>
     <string name="rec_channel_desc">Visas medan OpenTV spelar in</string>
     <string name="rec_error_nothing">Inget spelades in</string>
+    <string name="rec_error_unsupported">Den här strömmen har ett format som inte kan spelas in</string>
     <string name="rec_error_usb_no_folder">Ingen USB-mapp har valts. Öppna inspelningsinställningarna och välj en mapp på din enhet.</string>
     <string name="rec_error_usb_unavailable">USB-enheten är inte tillgänglig. Anslut enheten igen och välj mappen på nytt i inspelningsinställningarna.</string>
     <string name="rec_background_prompt_title">Fortsätt spela in när du lämnar appen?</string>

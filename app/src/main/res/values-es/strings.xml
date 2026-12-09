@@ -135,6 +135,7 @@
     <string name="rec_channel_name">Grabación</string>
     <string name="rec_channel_desc">Se muestra mientras OpenTV está grabando</string>
     <string name="rec_error_nothing">No se grabó nada</string>
+    <string name="rec_error_unsupported">Esta emisión tiene un formato que no se puede grabar</string>
     <string name="rec_error_usb_no_folder">No se eligió ninguna carpeta USB. Abre Ajustes de grabación y elige una carpeta en tu unidad.</string>
     <string name="rec_error_usb_unavailable">La unidad USB no está disponible. Vuelve a conectar la unidad y elige la carpeta de nuevo en Ajustes de grabación.</string>
     <string name="rec_background_prompt_title">¿Mantener la grabación al salir?</string>

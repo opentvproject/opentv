@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Enregistrement</string>
     <string name="rec_channel_desc">Affiché pendant qu\'OpenTV enregistre</string>
     <string name="rec_error_nothing">Rien n\'a été enregistré</string>
+    <string name="rec_error_unsupported">Ce flux est dans un format qui ne peut pas être enregistré</string>
     <string name="rec_error_usb_no_folder">Aucun dossier USB choisi. Ouvrez les paramètres d\'enregistrement et choisissez un dossier sur votre disque.</string>
     <string name="rec_error_usb_unavailable">Disque USB non disponible. Rebranchez le disque et choisissez à nouveau le dossier dans les paramètres d\'enregistrement.</string>
     <string name="rec_background_prompt_title">Continuer l\'enregistrement en quittant l\'appli ?</string>

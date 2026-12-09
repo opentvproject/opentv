@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Запис</string>
     <string name="rec_channel_desc">Показва се, докато OpenTV записва</string>
     <string name="rec_error_nothing">Нищо не беше записано</string>
+    <string name="rec_error_unsupported">Този поток е във формат, който не може да бъде записан</string>
     <string name="rec_error_usb_no_folder">Не е избрана USB папка. Отворете Настройки за запис и изберете папка на устройството си.</string>
     <string name="rec_error_usb_unavailable">USB устройството не е налично. Включете отново устройството и изберете папката отново в Настройки за запис.</string>
     <string name="rec_background_prompt_title">Да продължи ли записът, когато излезете?</string>

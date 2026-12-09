@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Εγγραφή</string>
     <string name="rec_channel_desc">Εμφανίζεται όσο το OpenTV πραγματοποιεί εγγραφή</string>
     <string name="rec_error_nothing">Δεν έγινε καμία εγγραφή</string>
+    <string name="rec_error_unsupported">Αυτή η ροή έχει μορφή που δεν μπορεί να εγγραφεί</string>
     <string name="rec_error_usb_no_folder">Δεν έχει επιλεγεί φάκελος USB. Ανοίξτε τις Ρυθμίσεις εγγραφής και επιλέξτε έναν φάκελο στον δίσκο σας.</string>
     <string name="rec_error_usb_unavailable">Ο δίσκος USB δεν είναι διαθέσιμος. Συνδέστε ξανά τον δίσκο και επιλέξτε ξανά τον φάκελο στις Ρυθμίσεις εγγραφής.</string>
     <string name="rec_background_prompt_title">Συνέχιση εγγραφής όταν φύγετε;</string>

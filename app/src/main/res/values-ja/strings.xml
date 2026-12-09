@@ -95,6 +95,7 @@
     <string name="rec_channel_name">録画</string>
     <string name="rec_channel_desc">OpenTVが録画している間に表示されます</string>
     <string name="rec_error_nothing">何も録画されませんでした</string>
+    <string name="rec_error_unsupported">このストリームは録画できない形式です</string>
     <string name="rec_error_usb_no_folder">USBフォルダが選択されていません。「録画」設定を開き、ドライブ内のフォルダを選択してください。</string>
     <string name="rec_error_usb_unavailable">USBドライブが利用できません。ドライブを挿し直し、「録画」設定でフォルダを選び直してください。</string>
     <string name="rec_background_prompt_title">離れても録画を続けますか？</string>
