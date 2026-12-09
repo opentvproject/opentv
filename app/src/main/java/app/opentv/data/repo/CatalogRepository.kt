@@ -730,9 +730,9 @@ class CatalogRepository(
 
         categoryDao.upsertAll(liveCategories)
         val categoryNames = liveCategories.associate { it.id to it.name }
-        val stored = channels.withoutOffCategories(source.id)
+        val (stored, skipped) = channels.splitOffCategories(source.id)
         val rows = normalized(stored, categoryNames)
-        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, offCategoryIds(source.id))
+        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
         return SyncResult.Success(stored.size, 0, 0)
     }
@@ -754,9 +754,9 @@ class CatalogRepository(
         }
         categoryDao.upsertAll(liveCategories)
         val categoryNames = liveCategories.associate { it.id to it.name }
-        val stored = channels.withoutOffCategories(source.id)
+        val (stored, skipped) = channels.splitOffCategories(source.id)
         val rows = normalized(stored, categoryNames)
-        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, offCategoryIds(source.id))
+        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
         return SyncResult.Success(stored.size, 0, 0)
     }
@@ -858,9 +858,9 @@ class CatalogRepository(
         // Categories stay complete, so a switched-off one is still listed to switch back on.
         categoryDao.upsertAll(categories)
         val categoryNames = categories.associate { it.id to it.name }
-        val stored = parsed.channels.withoutOffCategories(source.id)
+        val (stored, skipped) = parsed.channels.splitOffCategories(source.id)
         val rows = normalized(stored, categoryNames)
-        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, offCategoryIds(source.id))
+        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
 
         // If the playlist declared its own guide URL and the user did not set one, adopt it.
         if (source.epgUrl.isNullOrBlank() && !parsed.declaredEpgUrl.isNullOrBlank()) {
@@ -872,18 +872,16 @@ class CatalogRepository(
     }
 
     /**
-     * The provider category ids [sourceId] has switched off. Their channels are dropped before the
-     * normalise-and-store step, and their existing rows are kept, so favourites and renames survive.
+     * Splits a downloaded channel list into the channels to store and the stream ids of those left out
+     * because their category is switched off on [sourceId]. The left-out ones skip the normalise-and-store
+     * step; their stream ids tell the cleanup which stored rows the provider still offers, so those keep
+     * their favourites and renames while anything the provider dropped is removed.
      */
-    private fun offCategoryIds(sourceId: Long): List<String> {
-        val prefix = "$sourceId|"
-        return settings.offCategories.value.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }
-    }
-
-    /** Channels whose provider category is switched off on [sourceId], left out of a sync. */
-    private fun List<Channel>.withoutOffCategories(sourceId: Long): List<Channel> {
+    private fun List<Channel>.splitOffCategories(sourceId: Long): Pair<List<Channel>, List<String>> {
         val off = settings.offCategories.value
-        return if (off.isEmpty()) this else filterNot { AppSettings.categoryKey(sourceId, it.categoryId) in off }
+        if (off.isEmpty()) return this to emptyList()
+        val (skipped, kept) = partition { AppSettings.categoryKey(sourceId, it.categoryId) in off }
+        return kept to skipped.map { it.streamId }
     }
 
     /**
@@ -891,8 +889,11 @@ class CatalogRepository(
      * they were off, so their channels aren't stored yet and would show nothing until the next refresh.
      */
     suspend fun resyncSourcesOf(keys: Collection<String>) {
-        val sourceIds = keys.mapNotNull { it.substringBefore('|').toLongOrNull() }.toSet()
-        if (sourceIds.isEmpty()) return
+        liveResyncs.submit(keys.mapNotNull { it.substringBefore('|').toLongOrNull() }.toSet())
+    }
+
+    /** Switching categories on one after another must not start a full live download per switch. */
+    private val liveResyncs = CoalescingRunner<Long> { sourceIds ->
         val now = System.currentTimeMillis()
         enabledSources()
             .filter { it.id in sourceIds && settings.liveEnabled.value && it.syncLive }

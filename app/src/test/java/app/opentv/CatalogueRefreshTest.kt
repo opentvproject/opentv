@@ -84,8 +84,8 @@ class CatalogueRefreshTest {
     private suspend fun refresh(
         incoming: List<Channel>,
         syncStamp: Long = 1_000L,
-        keepCategoryIds: List<String> = emptyList(),
-    ) = db.channels().replaceCatalogue(sourceId, incoming, syncStamp, keepCategoryIds)
+        skippedStreamIds: List<String> = emptyList(),
+    ) = db.channels().replaceCatalogue(sourceId, incoming, syncStamp, skippedStreamIds)
 
     private suspend fun byStreamId(streamId: String): Channel? =
         db.channels().userStateForSource(sourceId).firstOrNull { it.streamId == streamId }
@@ -182,7 +182,7 @@ class CatalogueRefreshTest {
         // switching the category back on would lose the favourites and renames on it.
         db.channels().upsertAll(listOf(channel("off", categoryId = "news", favourite = true), channel("gone")))
 
-        refresh(listOf(channel("kept")), keepCategoryIds = listOf("news"))
+        refresh(listOf(channel("kept")), skippedStreamIds = listOf("off"))
 
         assertThat(byStreamId("off")?.favourite).isTrue()
         assertThat(byStreamId("gone")).isNull()
@@ -199,11 +199,28 @@ class CatalogueRefreshTest {
             ),
         )
 
-        refresh(emptyList(), keepCategoryIds = listOf("news"))
+        refresh(emptyList(), skippedStreamIds = listOf("off"))
 
         assertThat(byStreamId("off")?.favourite).isTrue()
         assertThat(byStreamId("gone")).isNull()
         assertThat(byStreamId("loose")).isNull()
+    }
+
+    @Test
+    fun `a channel the provider drops from a switched-off category is cleared, not kept for good`() = runBlocking<Unit> {
+        // Hidden categories aren't stored on sync, but the provider can still drop channels from
+        // them. Only what it still offers is kept; otherwise those rows would never go away.
+        db.channels().upsertAll(
+            listOf(
+                channel("still-offered", categoryId = "news", favourite = true),
+                channel("dropped", categoryId = "news", favourite = true),
+            ),
+        )
+
+        refresh(listOf(channel("visible")), skippedStreamIds = listOf("still-offered"))
+
+        assertThat(byStreamId("still-offered")?.favourite).isTrue()
+        assertThat(byStreamId("dropped")).isNull()
     }
 
     @Test
