@@ -95,6 +95,7 @@
     <string name="rec_channel_name">ضبط</string>
     <string name="rec_channel_desc">هنگام ضبط OpenTV نمایش داده می‌شود</string>
     <string name="rec_error_nothing">چیزی ضبط نشد</string>
+    <string name="rec_error_unsupported">این پخش قالبی دارد که قابل ضبط نیست</string>
     <string name="rec_error_usb_no_folder">پوشه USB انتخاب نشده است. تنظیمات ضبط را باز کنید و پوشه‌ای روی درایو خود انتخاب کنید.</string>
     <string name="rec_error_usb_unavailable">درایو USB در دسترس نیست. درایو را دوباره وصل کنید و پوشه را دوباره در تنظیمات ضبط انتخاب کنید.</string>
     <string name="rec_background_prompt_title">هنگام خروج، ضبط ادامه یابد؟</string>

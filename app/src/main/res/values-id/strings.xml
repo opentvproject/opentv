@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Rekaman</string>
     <string name="rec_channel_desc">Ditampilkan saat OpenTV sedang merekam</string>
     <string name="rec_error_nothing">Tidak ada yang terekam</string>
+    <string name="rec_error_unsupported">Siaran ini memiliki format yang tidak dapat direkam</string>
     <string name="rec_error_usb_no_folder">Belum ada folder USB dipilih. Buka pengaturan Rekaman dan pilih folder di drive Anda.</string>
     <string name="rec_error_usb_unavailable">Drive USB tidak tersedia. Colokkan ulang drive dan pilih folder lagi di pengaturan Rekaman.</string>
     <string name="rec_background_prompt_title">Lanjutkan rekaman saat Anda keluar?</string>

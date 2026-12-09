@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Opptak</string>
     <string name="rec_channel_desc">Vises mens OpenTV tar opp</string>
     <string name="rec_error_nothing">Ingenting ble tatt opp</string>
+    <string name="rec_error_unsupported">Denne strømmen har et format som ikke kan tas opp</string>
     <string name="rec_error_usb_no_folder">Ingen USB-mappe valgt. Åpne opptaksinnstillinger og velg en mappe på stasjonen din.</string>
     <string name="rec_error_usb_unavailable">USB-stasjonen er ikke tilgjengelig. Koble til stasjonen på nytt og velg mappen igjen i opptaksinnstillinger.</string>
     <string name="rec_background_prompt_title">Fortsette opptak når du forlater appen?</string>

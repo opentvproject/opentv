@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Nagrywanie</string>
     <string name="rec_channel_desc">Wyświetlane, gdy OpenTV nagrywa</string>
     <string name="rec_error_nothing">Nic nie zostało nagrane</string>
+    <string name="rec_error_unsupported">Ten strumień ma format, którego nie można nagrać</string>
     <string name="rec_error_usb_no_folder">Nie wybrano folderu USB. Otwórz ustawienia nagrywania i wybierz folder na dysku.</string>
     <string name="rec_error_usb_unavailable">Dysk USB niedostępny. Podłącz dysk ponownie i wybierz folder ponownie w ustawieniach nagrywania.</string>
     <string name="rec_background_prompt_title">Kontynuować nagrywanie po wyjściu?</string>

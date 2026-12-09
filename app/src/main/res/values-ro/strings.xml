@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Înregistrare</string>
     <string name="rec_channel_desc">Afișat cât timp OpenTV înregistrează</string>
     <string name="rec_error_nothing">Nu s-a înregistrat nimic</string>
+    <string name="rec_error_unsupported">Acest flux are un format care nu poate fi înregistrat</string>
     <string name="rec_error_usb_no_folder">Nu a fost ales niciun folder USB. Deschide Setări înregistrare și alege un folder pe unitatea ta.</string>
     <string name="rec_error_usb_unavailable">Unitatea USB nu este disponibilă. Reconectează unitatea și alege din nou folderul în Setări înregistrare.</string>
     <string name="rec_background_prompt_title">Continuă înregistrarea când ieși din aplicație?</string>

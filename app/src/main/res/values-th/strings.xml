@@ -95,6 +95,7 @@
     <string name="rec_channel_name">การบันทึก</string>
     <string name="rec_channel_desc">แสดงขณะ OpenTV กำลังบันทึก</string>
     <string name="rec_error_nothing">ไม่มีการบันทึกใด ๆ</string>
+    <string name="rec_error_unsupported">สตรีมนี้อยู่ในรูปแบบที่ไม่สามารถบันทึกได้</string>
     <string name="rec_error_usb_no_folder">ยังไม่ได้เลือกโฟลเดอร์ USB เปิดการตั้งค่าการบันทึกแล้วเลือกโฟลเดอร์บนไดรฟ์ของคุณ</string>
     <string name="rec_error_usb_unavailable">ไม่พบไดรฟ์ USB เสียบไดรฟ์ใหม่แล้วเลือกโฟลเดอร์อีกครั้งในการตั้งค่าการบันทึก</string>
     <string name="rec_background_prompt_title">บันทึกต่อไปเมื่อคุณออกจากแอปหรือไม่?</string>

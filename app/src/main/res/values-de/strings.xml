@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Aufnahme</string>
     <string name="rec_channel_desc">Wird angezeigt, während OpenTV aufnimmt</string>
     <string name="rec_error_nothing">Es wurde nichts aufgenommen</string>
+    <string name="rec_error_unsupported">Dieser Stream hat ein Format, das nicht aufgenommen werden kann</string>
     <string name="rec_error_usb_no_folder">Kein USB-Ordner ausgewählt. Öffne die Aufnahme-Einstellungen und wähle einen Ordner auf deinem Laufwerk.</string>
     <string name="rec_error_usb_unavailable">USB-Laufwerk nicht verfügbar. Stecke das Laufwerk erneut ein und wähle den Ordner in den Aufnahme-Einstellungen erneut aus.</string>
     <string name="rec_background_prompt_title">Aufnahme fortsetzen, wenn du die App verlässt?</string>

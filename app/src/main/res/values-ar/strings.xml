@@ -95,6 +95,7 @@
     <string name="rec_channel_name">التسجيل</string>
     <string name="rec_channel_desc">يظهر أثناء تسجيل OpenTV</string>
     <string name="rec_error_nothing">لم يتم تسجيل أي شيء</string>
+    <string name="rec_error_unsupported">هذا البث بتنسيق لا يمكن تسجيله</string>
     <string name="rec_error_usb_no_folder">لم يتم اختيار مجلد USB. افتح إعدادات التسجيل واختر مجلدًا على محرك الأقراص.</string>
     <string name="rec_error_usb_unavailable">محرك USB غير متاح. أعد توصيل المحرك واختر المجلد مرة أخرى في إعدادات التسجيل.</string>
     <string name="rec_background_prompt_title">هل تريد متابعة التسجيل عند مغادرة التطبيق؟</string>

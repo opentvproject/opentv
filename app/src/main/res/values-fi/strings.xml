@@ -95,6 +95,7 @@
     <string name="rec_channel_name">Tallennus</string>
     <string name="rec_channel_desc">Näytetään, kun OpenTV tallentaa</string>
     <string name="rec_error_nothing">Mitään ei tallennettu</string>
+    <string name="rec_error_unsupported">Tämä lähetys on muodossa, jota ei voi tallentaa</string>
     <string name="rec_error_usb_no_folder">USB-kansiota ei ole valittu. Avaa tallennusasetukset ja valitse kansio asemaltasi.</string>
     <string name="rec_error_usb_unavailable">USB-asema ei ole käytettävissä. Kytke asema uudelleen ja valitse kansio uudelleen tallennusasetuksista.</string>
     <string name="rec_background_prompt_title">Jatka tallennusta poistuessasi?</string>

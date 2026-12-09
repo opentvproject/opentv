@@ -14,6 +14,7 @@ import app.opentv.data.model.RecordingStatus
 import app.opentv.data.model.SeriesRule
 import app.opentv.data.db.ChannelDao
 import app.opentv.data.model.Source
+import app.opentv.data.model.SourceKind
 import app.opentv.data.repo.EpgRepository
 import app.opentv.data.repo.RecordingRepository
 import app.opentv.data.repo.SourceRepository
@@ -54,7 +55,7 @@ class RecordingEngine(
             title = title,
             description = programme?.description,
             filePath = locator,
-            streamUrl = recordUrlFor(channel.streamUrl),
+            streamUrl = recordUrlFor(channel.streamUrl, source),
             userAgent = ua,
             scheduledStartMillis = programme?.startUtcMillis ?: 0,
             // Keep going past the listed end by the padding, so an overrun isn't cut off.
@@ -172,7 +173,7 @@ class RecordingEngine(
             title = programme.title,
             description = programme.description,
             filePath = locator,
-            streamUrl = recordUrlFor(recordFrom.streamUrl),
+            streamUrl = recordUrlFor(recordFrom.streamUrl, source),
             userAgent = ua,
             scheduledStartMillis = scheduledStart,
             scheduledEndMillis = scheduledEnd,
@@ -340,16 +341,21 @@ class RecordingEngine(
     /**
      * Live Xtream URLs are cached as `.m3u8` (HLS) for playback, but the raw `.ts` MPEG-TS variant
      * is a single continuous body that captures to a directly-playable file with no segment
-     * stitching. Other URL shapes (plain M3U) are recorded verbatim.
+     * stitching. Any other `.m3u8` is a stream that only exists as HLS — asking its server for a
+     * `.ts` gets a 404 — so it is recorded verbatim and the recorder follows the playlist.
      */
-    private fun recordUrlFor(streamUrl: String): String {
+    private fun recordUrlFor(streamUrl: String, source: Source?): String {
         val spec = app.opentv.player.StreamSpec.parse(streamUrl)
         if (!spec.url.endsWith(".m3u8")) return streamUrl
+        if (source?.kind != SourceKind.XTREAM && !XTREAM_LIVE_URL.matches(spec.url)) return streamUrl
         return spec.copy(url = spec.url.removeSuffix(".m3u8") + ".ts").encode()
     }
 
     private companion object {
         /** A programme starting within this window counts as "on now" and records immediately. */
         const val LEAD_MILLIS = 20_000L
+
+        /** An M3U playlist exported from an Xtream panel: `host/[live/]user/pass/<number>.m3u8`. */
+        val XTREAM_LIVE_URL = Regex("""^https?://[^/]+/(?:live/)?[^/]+/[^/]+/\d+\.m3u8$""")
     }
 }
