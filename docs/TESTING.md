@@ -4,7 +4,7 @@ There is no QA department; there is you, your provider and your telly. This page
 count. The app logs everything it does, so a bug report with a log attached is usually a fix
 within the day — and a "works for me" without one is usually nothing.
 
-On Windows with no device handy, see [TESTING-WINDOWS.md](TESTING-WINDOWS.md) for the emulator setup.
+On Windows, or with no device handy, see [TESTING-WINDOWS.md](TESTING-WINDOWS.md) for the emulator setup.
 
 ## The quick loop (with a Mac/PC on the same network)
 

@@ -7,9 +7,14 @@ the log lines worth reading and how to report a bug. Everything here is PowerShe
 
 ## One-time setup
 
-Install JDK 17 and the Android SDK command-line tools, then set `ANDROID_HOME` to the SDK
-directory and accept the SDK licences. `ANDROID_HOME` is a user environment variable, so it only
-appears in terminals opened after you set it:
+Follow [Setting up in CONTRIBUTING.md](../CONTRIBUTING.md#setting-up) for JDK 17+ and cloning. The
+build compiles against Android SDK platform 36 (`compileSdk` in `app/build.gradle.kts`), which
+Gradle downloads if the licences are accepted. Android Studio users can skip the command line
+below: Device Manager creates the same virtual TV from the same system image.
+
+Otherwise install the Android SDK command-line tools, set `ANDROID_HOME` to the SDK directory and
+accept the SDK licences. `ANDROID_HOME` is a user environment variable, so it only appears in
+terminals opened after you set it:
 
 ```powershell
 [Environment]::SetEnvironmentVariable("ANDROID_HOME", "<path to your SDK>", "User")
@@ -28,6 +33,11 @@ identifiers; `avdmanager` takes `;`-separated ones:
 **Turn the keyboard on.** A new TV AVD may have `hw.keyboard=no`, in which case your PC keyboard
 and the extended-controls D-pad do nothing. Close the emulator and set `hw.keyboard=yes` in
 `%USERPROFILE%\.android\avd\OpenTV_TV.avd\config.ini` (keep a copy of the file first).
+
+The emulator needs hardware virtualisation. If it won't start, or runs painfully slowly, turn on
+virtualisation in the BIOS, enable the Windows Hypervisor Platform feature, and check with
+`& "$env:ANDROID_HOME\emulator\emulator.exe" -accel-check`. Virtual devices live under
+`%USERPROFILE%\.android\avd` and can take several GB.
 
 ## Daily loop
 
@@ -56,6 +66,9 @@ one device is connected, set `$env:ANDROID_SERIAL` to the emulator's serial from
 To check that what is installed is what you just built, compare the APK's hash with
 `Get-FileHash` before and after installing.
 
+This loop tests the debug build only. Release builds are signed differently (see
+[RELEASING.md](RELEASING.md#signing)), so it says nothing about signing or upgrading over a release.
+
 Quit the emulator from its own window, or with `& $adb emu kill`, not by ending the process, so the
 virtual disk is flushed cleanly.
 
@@ -67,8 +80,9 @@ virtual disk is flushed cleanly.
 - **Scripted key presses:** `& $adb shell input keyevent KEYCODE_DPAD_DOWN` (and `_CENTER`,
   `_RIGHT`, `KEYCODE_BACK`). The player's overlay hides within seconds, so send a whole sequence
   in one command rather than one call at a time.
-- **Back from the player can leave a black screen.** The app is still alive but not drawing.
-  Force-stop it and relaunch: `& $adb shell am force-stop app.opentv.debug`, then the launch line.
+- **A black screen after leaving the player** means the app is alive but not drawing. Force-stop
+  and relaunch (`& $adb shell am force-stop app.opentv.debug`, then the launch line). If it
+  happens on a real device too, that is a bug: report it.
 - **If input or the emulator misbehaves**, close it and cold-boot without loading or saving a
   snapshot. You need both flags; `-no-snapshot-save` alone still loads an existing snapshot.
 
@@ -86,8 +100,8 @@ virtual disk is flushed cleanly.
 - **"The server rejected these credentials" (HTTP 401) when the password is right.** Many accounts
   allow one connection. Playing within a minute or two of launching the app, or zapping channels
   quickly, leaves the previous connection open and the provider refuses the next. Wait, and if you
-  need to be sure, read `active_cons` against `max_connections` from the provider's account
-  response. Print only those two fields. Some individual channels also refuse on their own.
+  need to be sure, compare `active_cons` with `max_connections` in the provider's account
+  response, printing only those two fields. Some individual channels also refuse on their own.
 - **The catalogue doesn't refresh when you expect.** It syncs on the first launch after an install
   and on the 6-hour schedule. Forcing the job from adb doesn't help. Use a refresh button in
   Settings → Display & playback → Content instead.
@@ -101,13 +115,15 @@ To tell whether a change caused something, install a build without it on the sam
 the numbers (channel count, `Matcher: N of M`, sync time). Make a second working copy of the commit
 before your change with `git worktree add ..\opentv-baseline <commit>`, build it there, and
 `install -r` it over your build. Both use the same package, so the provider and settings carry
-over. Repeat each measurement a few times: one sync run is not a result. Remove the worktree when
-you're done with `git worktree remove ..\opentv-baseline`.
+over. A new worktree doesn't get your untracked `local.properties`; copy it across if the build
+can't find the SDK. Repeat each measurement a few times: one sync run is not a result. Remove the
+worktree when you're done with `git worktree remove ..\opentv-baseline`.
 
-## Setting up state quickly
+## Setting up state quickly (advanced)
 
 The debug build is debuggable, so you can edit its settings from the PC instead of clicking
-through screens, for example to put the app into a state with many categories switched off:
+through screens, for example to put the app into a state with many categories switched off. The
+file's format is internal and can change between versions, so treat this as a shortcut, not an API:
 
 ```powershell
 & $adb shell am force-stop app.opentv.debug
@@ -127,11 +143,43 @@ Run these before any device check. They need no emulator:
 .\gradlew.bat test                              # all four variants, as CI runs them
 ```
 
+`.\gradlew.bat test` is the `./gradlew test` that [CONTRIBUTING.md](../CONTRIBUTING.md#pull-requests)
+asks you to run before pushing.
+
+## Which checks the emulator can answer
+
+Of the checklist in [TESTING.md](TESTING.md): A, B, C, E and F work well here, since they depend on
+your provider's data, not the hardware. D (playback) and G (fast switching) depend on the device
+and the stream, so treat an emulator pass as a hint and confirm on a real TV or phone when you can.
+The "Recent feature checks" table applies too; say in your report that you used the emulator.
+
+## Before you open a PR
+
+- The unit tests pass.
+- For a change to the interface, you ran the relevant checks above on the emulator.
+- Nothing in the description, screenshots or pasted logs contains your provider's URL, username or
+  password.
+- It is one change, with the *why* in the description ([CONTRIBUTING.md](../CONTRIBUTING.md#pull-requests)).
+
 If a test run seems to do nothing, it passed: Gradle prints failures, not successes. The reports
 are under `app\build\test-results\`.
 
 ## Logs
 
 `& $adb logcat` shows everything; filter by the tag in the line you care about, for example
-`& $adb logcat -s CatalogRepository`. Logs may contain URLs and account details, so review and
-remove credentials before you share any.
+`& $adb logcat -s CatalogRepository`.
+
+The quick loop in [TESTING.md](TESTING.md) is a bash script, so on Windows do its steps by hand:
+the rebuild-install-launch line in the daily loop, then the checklist, then save the log for the
+report. Clear the log before you start so it only holds your run:
+
+```powershell
+& $adb logcat -c                          # before the run
+& $adb logcat -d > testrun.log            # after it: dump what was recorded
+```
+
+Review `testrun.log` for credentials before you attach it. For a bug report use the tags CONTRIBUTING asks for:
+`& $adb logcat -s OpenTV:* EpgRepository:* SyncWorker:*`. Logs and the settings file can contain
+URLs and account details, so review and remove credentials before you share any, and follow
+[Reporting in TESTING.md](TESTING.md#reporting) (device, Android version, OpenTV version, source
+type; for the emulator, say "Android TV emulator, API 36").
