@@ -380,6 +380,12 @@
     <string name="vod_no_shows">कोई शोज़ नहीं</string>
     <string name="vod_no_shows_provider">इस प्रदाता ने कोई शोज़ नहीं दिए।</string>
     <string name="vod_no_shows_add">यहां उसके शोज़ देखने के लिए एक प्रदाता जोड़ें।</string>
+    <string name="vod_movies_failed">फ़िल्में लोड नहीं हो सकीं</string>
+    <string name="vod_shows_failed">शोज़ लोड नहीं हो सके</string>
+    <string name="vod_failed_timeout">प्रदाता ने सूची भेजने में बहुत ज़्यादा समय लिया।</string>
+    <string name="vod_failed_network">प्रदाता से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें।</string>
+    <string name="vod_failed_too_large">यह सूची इस डिवाइस पर लोड करने के लिए बहुत बड़ी है।</string>
+    <string name="vod_failed_server">प्रदाता के सर्वर ने त्रुटि के साथ जवाब दिया।</string>
     <string name="vod_loading_episodes">एपिसोड लोड हो रहे हैं…</string>
     <string name="vod_all">सभी</string>
     <string name="vod_search_hint">फ़िल्में &amp; शोज़ खोजें</string>

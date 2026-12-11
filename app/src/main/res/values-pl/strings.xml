@@ -380,6 +380,12 @@
     <string name="vod_no_shows">Brak seriali</string>
     <string name="vod_no_shows_provider">Ten dostawca nie zwrócił żadnych seriali.</string>
     <string name="vod_no_shows_add">Dodaj dostawcę, aby zobaczyć tutaj jego seriale.</string>
+    <string name="vod_movies_failed">Nie udało się wczytać filmów</string>
+    <string name="vod_shows_failed">Nie udało się wczytać seriali</string>
+    <string name="vod_failed_timeout">Dostawca zbyt długo wysyłał listę.</string>
+    <string name="vod_failed_network">Nie można połączyć się z dostawcą. Sprawdź połączenie.</string>
+    <string name="vod_failed_too_large">Lista jest zbyt duża, aby wczytać ją na tym urządzeniu.</string>
+    <string name="vod_failed_server">Serwer dostawcy odpowiedział błędem.</string>
     <string name="vod_loading_episodes">Wczytywanie odcinków…</string>
     <string name="vod_all">Wszystkie</string>
     <string name="vod_search_hint">Szukaj filmów i seriali</string>

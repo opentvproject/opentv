@@ -380,6 +380,12 @@
     <string name="vod_no_shows">ไม่มีซีรีส์</string>
     <string name="vod_no_shows_provider">ผู้ให้บริการนี้ไม่มีซีรีส์ส่งกลับมา</string>
     <string name="vod_no_shows_add">เพิ่มผู้ให้บริการเพื่อดูซีรีส์ที่นี่</string>
+    <string name="vod_movies_failed">โหลดภาพยนตร์ไม่ได้</string>
+    <string name="vod_shows_failed">โหลดซีรีส์ไม่ได้</string>
+    <string name="vod_failed_timeout">ผู้ให้บริการใช้เวลาส่งรายการนานเกินไป</string>
+    <string name="vod_failed_network">ติดต่อผู้ให้บริการไม่ได้ ตรวจสอบการเชื่อมต่อของคุณ</string>
+    <string name="vod_failed_too_large">รายการมีขนาดใหญ่เกินกว่าที่อุปกรณ์นี้จะโหลดได้</string>
+    <string name="vod_failed_server">เซิร์ฟเวอร์ของผู้ให้บริการตอบกลับด้วยข้อผิดพลาด</string>
     <string name="vod_loading_episodes">กำลังโหลดตอน…</string>
     <string name="vod_all">ทั้งหมด</string>
     <string name="vod_search_hint">ค้นหาภาพยนตร์และซีรีส์</string>

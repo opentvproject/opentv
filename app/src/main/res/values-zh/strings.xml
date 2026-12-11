@@ -380,6 +380,12 @@
     <string name="vod_no_shows">没有剧集</string>
     <string name="vod_no_shows_provider">该提供商未返回任何剧集。</string>
     <string name="vod_no_shows_add">添加提供商以在此查看剧集。</string>
+    <string name="vod_movies_failed">无法加载电影</string>
+    <string name="vod_shows_failed">无法加载剧集</string>
+    <string name="vod_failed_timeout">提供商发送列表的时间过长。</string>
+    <string name="vod_failed_network">无法连接到提供商。请检查网络连接。</string>
+    <string name="vod_failed_too_large">列表过大，此设备无法加载。</string>
+    <string name="vod_failed_server">提供商的服务器返回了错误。</string>
     <string name="vod_loading_episodes">正在加载分集…</string>
     <string name="vod_all">全部</string>
     <string name="vod_search_hint">搜索电影和剧集</string>

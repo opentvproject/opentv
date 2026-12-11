@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
+import app.opentv.data.repo.VodFailure
 import app.opentv.data.repo.liveGroupKey
 import app.opentv.data.model.Category
 import app.opentv.data.repo.moveFavouriteIds
@@ -1426,6 +1427,15 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
 
     @Volatile private var vodRequested = false
 
+    // Why the last load could not fetch movies / shows, when it could not. Null after a load
+    // that worked or that found a genuinely empty list, so the screens keep their plain
+    // "no movies" message for that and only say "couldn't load" when something went wrong.
+    private val _movieLoadFailure = MutableStateFlow<VodFailure?>(null)
+    val movieLoadFailure: StateFlow<VodFailure?> = _movieLoadFailure.asStateFlow()
+
+    private val _seriesLoadFailure = MutableStateFlow<VodFailure?>(null)
+    val seriesLoadFailure: StateFlow<VodFailure?> = _seriesLoadFailure.asStateFlow()
+
     /** How long a fetched VOD catalogue is trusted before a warm launch re-syncs it. */
     private val VOD_TTL_MILLIS = 12L * 60 * 60 * 1000  // 12 hours
 
@@ -1466,16 +1476,21 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
         }
 
         _vodLoading.value = true
-        val synced = StatusBus.during("Loading movies & shows…") {
+        val reports = StatusBus.during("Loading movies & shows…") {
             runCatching {
-                for (source in graph.sourceRepository.enabled()) {
+                graph.sourceRepository.enabled().mapNotNull { source ->
                     graph.catalogRepository.syncVod(source, now)
                 }
-            }.isSuccess
+            }
         }
+        val perSource = reports.getOrNull().orEmpty()
+        _movieLoadFailure.value = perSource.firstNotNullOfOrNull { it.movies }
+        _seriesLoadFailure.value = perSource.firstNotNullOfOrNull { it.series }
         _vodLoading.value = false
         // Stamp the cache only when the fetch actually succeeded, so a failed sync retries on the
         // next open instead of being remembered as "fresh" and leaving the user with no catalogue.
+        val synced = reports.isSuccess &&
+            _movieLoadFailure.value == null && _seriesLoadFailure.value == null
         if (synced) settings.vodSyncedAtMillis = now
         // The catalogue may have grown — recompute the computed home rows off the fresh data.
         loadHomeFeeds()

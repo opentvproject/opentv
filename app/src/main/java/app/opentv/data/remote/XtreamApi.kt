@@ -5,6 +5,7 @@
  */
 package app.opentv.data.remote
 
+import android.util.Log
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Episode
@@ -15,12 +16,15 @@ import app.opentv.data.model.StreamKind
 import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.jsonObject
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -85,7 +89,7 @@ class XtreamApi(
         action: String,
         kind: StreamKind,
     ): List<Category> = withContext(Dispatchers.IO) {
-        getJson(source, action).arrayOrEmpty.mapIndexedNotNull { index, element ->
+        listRows(getJson(source, action), action).mapIndexedNotNull { index, element ->
             val obj = element.jsonObjectOrNull ?: return@mapIndexedNotNull null
             val id = obj["category_id"].asStringOrNull ?: return@mapIndexedNotNull null
             Category(
@@ -99,7 +103,7 @@ class XtreamApi(
     }
 
     suspend fun liveStreams(source: Source): List<Channel> = withContext(Dispatchers.IO) {
-        getJson(source, "get_live_streams").arrayOrEmpty.mapIndexedNotNull { index, element ->
+        listRows(getJson(source, "get_live_streams"), "get_live_streams").mapIndexedNotNull { index, element ->
             val obj = element.jsonObjectOrNull ?: return@mapIndexedNotNull null
             val streamId = obj["stream_id"].asStringOrNull ?: return@mapIndexedNotNull null
             val name = obj["name"].asStringOrNull ?: return@mapIndexedNotNull null
@@ -121,11 +125,24 @@ class XtreamApi(
         }
     }
 
-    suspend fun movies(source: Source): List<Movie> = withContext(Dispatchers.IO) {
-        getJson(source, "get_vod_streams").arrayOrEmpty.mapNotNull { element ->
-            val obj = element.jsonObjectOrNull ?: return@mapNotNull null
-            val streamId = obj["stream_id"].asStringOrNull ?: return@mapNotNull null
-            val name = obj["name"].asStringOrNull ?: return@mapNotNull null
+    /**
+     * The movie list — the whole catalogue, or one category of it when [categoryId] is given.
+     *
+     * The per-category form exists because some panels time out, run out of memory or answer
+     * with nothing when asked for every title at once, yet answer category by category; see
+     * [app.opentv.data.repo.fetchVodList].
+     */
+    suspend fun movies(source: Source, categoryId: String? = null): List<Movie> = withContext(Dispatchers.IO) {
+        val body = getJson(source, "get_vod_streams") { url ->
+            if (categoryId != null) url.addQueryParameter("category_id", categoryId)
+        }
+        var dropped = 0
+        val rows = listRows(body, "get_vod_streams").mapNotNull { element ->
+            val obj = element.jsonObjectOrNull ?: return@mapNotNull null.also { dropped++ }
+            // A row with no id cannot be played — there is nothing to put in its URL.
+            val streamId = (obj["stream_id"] ?: obj["id"]).asStringOrNull
+                ?: return@mapNotNull null.also { dropped++ }
+            val name = obj.titleOrNull() ?: return@mapNotNull null.also { dropped++ }
             val extension = obj["container_extension"].asStringOrNull?.takeIf { it.isNotBlank() }
             Movie(
                 sourceId = source.id,
@@ -150,13 +167,22 @@ class XtreamApi(
                 tmdbId = obj["tmdb_id"].asStringOrNull ?: obj["tmdb"].asStringOrNull,
             )
         }
+        logDropped("get_vod_streams", dropped, rows.size)
+        rows
     }
 
-    suspend fun series(source: Source): List<Series> = withContext(Dispatchers.IO) {
-        getJson(source, "get_series").arrayOrEmpty.mapNotNull { element ->
-            val obj = element.jsonObjectOrNull ?: return@mapNotNull null
-            val seriesId = obj["series_id"].asStringOrNull ?: return@mapNotNull null
-            val name = obj["name"].asStringOrNull ?: return@mapNotNull null
+    /** The series list, whole or for one category. Same contract as [movies]. */
+    suspend fun series(source: Source, categoryId: String? = null): List<Series> = withContext(Dispatchers.IO) {
+        val body = getJson(source, "get_series") { url ->
+            if (categoryId != null) url.addQueryParameter("category_id", categoryId)
+        }
+        var dropped = 0
+        val rows = listRows(body, "get_series").mapNotNull { element ->
+            val obj = element.jsonObjectOrNull ?: return@mapNotNull null.also { dropped++ }
+            // Most panels say series_id; a few reuse the plain "id" the info call takes.
+            val seriesId = (obj["series_id"] ?: obj["id"]).asStringOrNull
+                ?: return@mapNotNull null.also { dropped++ }
+            val name = obj.titleOrNull() ?: return@mapNotNull null.also { dropped++ }
             Series(
                 sourceId = source.id,
                 seriesId = seriesId,
@@ -175,6 +201,8 @@ class XtreamApi(
                 tmdbId = obj["tmdb_id"].asStringOrNull ?: obj["tmdb"].asStringOrNull,
             )
         }
+        logDropped("get_series", dropped, rows.size)
+        rows
     }
 
     /**
@@ -362,6 +390,7 @@ class XtreamApi(
 
     // ---- Plumbing ------------------------------------------------------------------------
 
+    @OptIn(ExperimentalSerializationApi::class)
     private fun getJson(
         source: Source,
         action: String?,
@@ -381,10 +410,19 @@ class XtreamApi(
                 val rootStatus = if (response.code == 404) probeAddress(source) else null
                 throw XtreamException(describeHttpFailure(response.code, rootStatus))
             }
-            val text = response.body?.string().orEmpty()
-            if (text.isBlank()) throw XtreamException("The server returned an empty response.")
+            // Parsed straight off the socket rather than via one big String: a 40,000-title
+            // movie list is tens of megabytes, and holding it as text *and* as a tree at once
+            // is what ran small TV boxes out of memory.
+            val body = response.body?.source()
+            if (body == null || body.exhausted()) {
+                throw XtreamException("The server returned an empty response.")
+            }
             return try {
-                json.parseToJsonElement(text)
+                json.decodeFromStream(JsonElement.serializer(), body.inputStream())
+            } catch (e: java.io.IOException) {
+                // The connection dropped or timed out mid-list: that is a network failure,
+                // not a bad answer, and must stay one so the caller can say so.
+                throw e
             } catch (e: Exception) {
                 // Panels behind a captive portal or Cloudflare return HTML here. Saying
                 // "not valid JSON" is useless to a user; say what it probably means.
@@ -483,14 +521,87 @@ class XtreamApi(
     )
 }
 
+// ---- List shapes ---------------------------------------------------------------------------
+
+/** Field names panels have been seen to wrap a list in, instead of answering with the list. */
+private val LIST_WRAPPER_KEYS = listOf("data", "result", "results", "items", "list", "streams", "movies", "series")
+
+/** Fields only a row carries, never a wrapper or an error. */
+private val ROW_ID_KEYS = listOf("stream_id", "series_id", "category_id")
+
+/**
+ * The rows of a list call, whatever shape the panel sent them in.
+ *
+ * The API says a list is a JSON array, and most panels agree. Some send an object keyed
+ * "0", "1", … instead (a PHP array that lost its order on the way out), and some wrap the
+ * array in an object such as `{"data": [...]}`. Reading only arrays turned both of those into
+ * an empty list, which the app then reported as "this provider has no movies".
+ *
+ * An object that is the panel's account answer (`user_info`), or an explicit error, is not
+ * data: it means the request itself was refused, so it is thrown rather than shown as empty.
+ */
+internal fun listRows(body: JsonElement, action: String?): List<JsonElement> {
+    if (body is JsonArray) return body.toList()
+    // A bare null is how some panels say "nothing here"; any other bare value is not JSON from
+    // a panel at all — the lenient parser reads an HTML error page as one long word.
+    if (body is JsonNull) return emptyList()
+    val obj = body as? JsonObject ?: throw XtreamApi.XtreamException(
+        "The server replied with something that is not a valid catalogue. " +
+            "Check the address and port are correct.",
+    )
+    if (obj.isEmpty()) return emptyList()
+
+    obj["user_info"]?.jsonObjectOrNull?.let { userInfo ->
+        if (userInfo["auth"].asIntOrNull == 0) {
+            throw XtreamApi.XtreamException("Username or password rejected by the server.")
+        }
+        throw XtreamApi.XtreamException(
+            "The server answered ${action ?: "the request"} with account details instead of a list. " +
+                "The account may not include this content.",
+        )
+    }
+    val error = obj["error"].asStringOrNull ?: obj["message"].asStringOrNull?.takeIf {
+        obj["status"].asStringOrNull.equals("error", ignoreCase = true) ||
+            obj["success"].asStringOrNull.equals("false", ignoreCase = true)
+    }
+    if (error != null) throw XtreamApi.XtreamException("The server refused the request: $error")
+
+    for (key in LIST_WRAPPER_KEYS) {
+        (obj[key] as? JsonArray)?.let { return it.toList() }
+        (obj[key] as? JsonObject)?.takeIf { inner -> inner.values.any { it is JsonObject } }
+            ?.let { return listRows(it, action) }
+    }
+    // A list of one, collapsed to the bare row by the panel's serialiser.
+    if (ROW_ID_KEYS.any { it in obj }) return listOf(obj)
+    // Keyed by position: the rows are the values. Anything that is not an object is not a row.
+    val rows = obj.values.filterIsInstance<JsonObject>()
+    if (rows.isEmpty()) {
+        throw XtreamApi.XtreamException(
+            "The server answered ${action ?: "the request"} with something that is not a list.",
+        )
+    }
+    return rows
+}
+
+/** A title's display name. Panels disagree on the field; "name" is the documented one. */
+private fun JsonObject.titleOrNull(): String? =
+    this["name"].asStringOrNull?.takeIf { it.isNotBlank() }
+        ?: this["title"].asStringOrNull?.takeIf { it.isNotBlank() }
+        ?: this["stream_display_name"].asStringOrNull?.takeIf { it.isNotBlank() }
+
+/**
+ * Says how many rows of a list were skipped, so a short catalogue can be explained from the
+ * log instead of guessed at. Only rows with no id or no name of any kind are skipped.
+ */
+private fun logDropped(action: String, dropped: Int, kept: Int) {
+    if (dropped > 0) Log.w("XtreamApi", "$action: skipped $dropped row(s) with no id or name, kept $kept")
+}
+
 // ---- Defensive JSON accessors ------------------------------------------------------------
 // Every one of these returns null rather than throwing. See the class doc for why.
 
 private val JsonElement?.jsonObjectOrNull: JsonObject?
     get() = this as? JsonObject
-
-private val JsonElement.arrayOrEmpty: List<JsonElement>
-    get() = (this as? JsonArray)?.toList() ?: emptyList()
 
 private val JsonElement?.asPrimitiveOrNull: JsonPrimitive?
     get() = this as? JsonPrimitive

@@ -380,6 +380,12 @@
     <string name="vod_no_shows">Нет сериалов</string>
     <string name="vod_no_shows_provider">Этот провайдер не предоставил ни одного сериала.</string>
     <string name="vod_no_shows_add">Добавьте провайдера, чтобы увидеть его сериалы здесь.</string>
+    <string name="vod_movies_failed">Не удалось загрузить фильмы</string>
+    <string name="vod_shows_failed">Не удалось загрузить сериалы</string>
+    <string name="vod_failed_timeout">Провайдер слишком долго отправлял список.</string>
+    <string name="vod_failed_network">Не удалось связаться с провайдером. Проверьте подключение.</string>
+    <string name="vod_failed_too_large">Список слишком большой для загрузки на этом устройстве.</string>
+    <string name="vod_failed_server">Сервер провайдера ответил ошибкой.</string>
     <string name="vod_loading_episodes">Загрузка эпизодов…</string>
     <string name="vod_all">Все</string>
     <string name="vod_search_hint">Поиск фильмов и сериалов</string>
