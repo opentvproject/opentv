@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Movies and shows load from more Xtream providers.** Panels that send their movie or series
+  list in an unusual shape, name titles "title" instead of "name", or time out on the full list
+  now load: when the full list fails or comes back empty, the app asks for it category by
+  category, the way other players do. When the list really can't be loaded, Movies and Shows now
+  say why (too slow, unreachable, too large, or the provider's error) with a Try again button,
+  instead of claiming the provider has none. (#36, #9)
+
 ## 0.14.7
 
 - **Films and episodes open in an external player too.** A film's page has a new "Open in

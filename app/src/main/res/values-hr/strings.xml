@@ -380,6 +380,12 @@
     <string name="vod_no_shows">Nema serija</string>
     <string name="vod_no_shows_provider">Ovaj pružatelj usluge nije vratio nijednu seriju.</string>
     <string name="vod_no_shows_add">Dodajte pružatelja usluge da vidite njegove serije ovdje.</string>
+    <string name="vod_movies_failed">Nije moguće učitati filmove</string>
+    <string name="vod_shows_failed">Nije moguće učitati serije</string>
+    <string name="vod_failed_timeout">Pružatelju je predugo trebalo da pošalje popis.</string>
+    <string name="vod_failed_network">Pružatelj nije dostupan. Provjerite vezu.</string>
+    <string name="vod_failed_too_large">Popis je prevelik da bi se učitao na ovom uređaju.</string>
+    <string name="vod_failed_server">Poslužitelj pružatelja odgovorio je pogreškom.</string>
     <string name="vod_loading_episodes">Učitavanje epizoda…</string>
     <string name="vod_all">Sve</string>
     <string name="vod_search_hint">Pretraži filmove i serije</string>

@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -70,6 +71,7 @@ import app.opentv.data.model.Movie
 import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.parser.displayTitle
+import app.opentv.data.repo.VodFailure
 import app.opentv.ui.VodViewModel
 import coil.compose.AsyncImage
 
@@ -94,6 +96,7 @@ fun MoviesScreen(
     val genreRows by viewModel.movieGenreRows.collectAsState()
     val categoryMovies by viewModel.movies.collectAsState()
     val vodLoading by viewModel.vodLoading.collectAsState()
+    val loadFailure by viewModel.movieLoadFailure.collectAsState()
     val sources by viewModel.sources.collectAsState()
     val selectedSource by viewModel.selectedVodSource.collectAsState()
 
@@ -144,6 +147,11 @@ fun MoviesScreen(
                     browseCategory != null -> MovieCategoryGrid(categoryMovies, viewModel, onOpenMovie)
                     !hasContent -> when {
                         vodLoading || isSyncing -> LoadingVod(stringResource(R.string.vod_loading_movies))
+                        hasSources && loadFailure != null -> VodLoadFailed(
+                            stringResource(R.string.vod_movies_failed),
+                            loadFailure!!,
+                            onRetry = { viewModel.refreshVod() },
+                        )
                         hasSources -> EmptyVod(stringResource(R.string.vod_no_movies), stringResource(R.string.vod_no_movies_provider))
                         else -> EmptyVod(stringResource(R.string.vod_no_movies), stringResource(R.string.vod_no_movies_add))
                     }
@@ -188,6 +196,7 @@ fun SeriesScreen(
     val genreRows by viewModel.seriesGenreRows.collectAsState()
     val categorySeries by viewModel.series.collectAsState()
     val vodLoading by viewModel.vodLoading.collectAsState()
+    val loadFailure by viewModel.seriesLoadFailure.collectAsState()
     val sources by viewModel.sources.collectAsState()
     val selectedSource by viewModel.selectedVodSource.collectAsState()
 
@@ -234,6 +243,11 @@ fun SeriesScreen(
                     browseCategory != null -> SeriesCategoryGrid(categorySeries, onOpenSeries)
                     !hasContent -> when {
                         vodLoading || isSyncing -> LoadingVod(stringResource(R.string.vod_loading_shows))
+                        hasSources && loadFailure != null -> VodLoadFailed(
+                            stringResource(R.string.vod_shows_failed),
+                            loadFailure!!,
+                            onRetry = { viewModel.refreshVod() },
+                        )
                         hasSources -> EmptyVod(stringResource(R.string.vod_no_shows), stringResource(R.string.vod_no_shows_provider))
                         else -> EmptyVod(stringResource(R.string.vod_no_shows), stringResource(R.string.vod_no_shows_add))
                     }
@@ -860,6 +874,41 @@ private fun EmptyVod(title: String, body: String) {
             Text(title, style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(8.dp))
             Text(body, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/**
+ * The provider could not be asked for its list, as opposed to answering that it has none. Says
+ * why in plain words and offers a retry, because a timeout or a dropped connection often clears
+ * up on the second go. A server error also shows the panel's own message underneath, since that
+ * is what a provider's support desk will want to hear.
+ */
+@Composable
+private fun VodLoadFailed(title: String, failure: VodFailure, onRetry: () -> Unit) {
+    val reason = stringResource(
+        when (failure.kind) {
+            VodFailure.Kind.TIMEOUT -> R.string.vod_failed_timeout
+            VodFailure.Kind.NETWORK -> R.string.vod_failed_network
+            VodFailure.Kind.TOO_LARGE -> R.string.vod_failed_too_large
+            // The panel's own words go underneath, e.g. "refused the request (HTTP 403)".
+            VodFailure.Kind.SERVER, VodFailure.Kind.REFUSED -> R.string.vod_failed_server
+        },
+    )
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(title, style = MaterialTheme.typography.headlineSmall)
+            Spacer(Modifier.height(8.dp))
+            Text(reason, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val detail = failure.detail?.takeIf {
+                (failure.kind == VodFailure.Kind.SERVER || failure.kind == VodFailure.Kind.REFUSED) && it.isNotBlank()
+            }
+            if (detail != null) {
+                Spacer(Modifier.height(4.dp))
+                Text(detail, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            }
+            Spacer(Modifier.height(16.dp))
+            Button(onClick = onRetry) { Text(stringResource(R.string.common_try_again)) }
         }
     }
 }

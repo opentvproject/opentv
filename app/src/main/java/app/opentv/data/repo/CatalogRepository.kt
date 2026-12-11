@@ -705,11 +705,23 @@ class CatalogRepository(
         }
     }
 
-    /** Movies + series — best-effort, meant to run in the background so a huge VOD list never
-     * blocks live TV. Silent on failure: an account with no VOD is normal, not an error. */
-    suspend fun syncVod(source: Source, nowUtcMillis: Long) = withContext(Dispatchers.IO) {
-        runCatching { if (source.kind == SourceKind.XTREAM) syncXtreamVod(source, nowUtcMillis) }
-            .onFailure { Log.w(TAG, "VOD sync failed for source ${source.id}", it) }
+    /**
+     * Movies + series — best-effort, meant to run in the background so a huge VOD list never
+     * blocks live TV. Never throws: what could not be loaded comes back in the report, so the
+     * Movies and Shows screens can say so instead of claiming the provider has nothing. Null for
+     * a source kind that has no VOD here (M3U, Stalker).
+     */
+    suspend fun syncVod(source: Source, nowUtcMillis: Long): VodSyncReport? = withContext(Dispatchers.IO) {
+        if (source.kind != SourceKind.XTREAM) return@withContext null
+        try {
+            syncXtreamVod(source, nowUtcMillis)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "VOD sync failed for source ${source.id}", t)
+            val failure = describeVodFailure(t)
+            VodSyncReport(failure, failure)
+        }
     }
 
     private suspend fun syncXtreamLive(source: Source, nowUtcMillis: Long): SyncResult {
@@ -785,32 +797,62 @@ class CatalogRepository(
         return runCatching { stalkerApi.createLink(source, cmd) }.getOrNull() ?: channel.streamUrl
     }
 
-    private suspend fun syncXtreamVod(source: Source, nowUtcMillis: Long) {
+    /**
+     * Movies and series for one Xtream source. Returns what could not be loaded, so the Movies
+     * and Shows screens can tell "the provider has none" apart from "the provider would not say".
+     */
+    private suspend fun syncXtreamVod(source: Source, nowUtcMillis: Long): VodSyncReport {
         // VOD is optional: plenty of accounts have live TV only, and a 404 on get_vod_streams
         // must not cost the user their channel list. Movies and series are gated independently so
         // a user who only turned off, say, Series still gets their movie library refreshed.
         val moviesOn = settings.moviesEnabled.value && source.syncMovies
         val seriesOn = settings.seriesEnabled.value && source.syncSeries
-        if (!moviesOn && !seriesOn) return
+        if (!moviesOn && !seriesOn) return VodSyncReport(null, null)
 
+        // Categories are best-effort: without them titles still list, just ungrouped — and the
+        // per-category fallback below simply has nothing to fall back on.
         val movieCategories =
-            if (moviesOn) runCatching { api.movieCategories(source) }.getOrDefault(emptyList())
+            if (moviesOn) runCatching { api.movieCategories(source) }
+                .onFailure { Log.w(TAG, "Movie categories failed for source ${source.id}", it) }
+                .getOrDefault(emptyList())
             else emptyList()
         val movies =
-            if (moviesOn) runCatching { api.movies(source) }.getOrDefault(emptyList())
-            else emptyList()
+            if (moviesOn) fetchVodList(
+                categoryIds = movieCategories.map { it.id },
+                full = { api.movies(source) },
+                perCategory = { id ->
+                    api.movies(source, id).map { if (it.categoryId == null) it.copy(categoryId = id) else it }
+                },
+                idOf = { it.streamId },
+                label = "movies for source ${source.id}",
+            )
+            else VodListResult(emptyList(), null)
+        movies.failure?.let { Log.w(TAG, "Movies failed for source ${source.id}: $it") }
+
         val seriesCategories =
-            if (seriesOn) runCatching { api.seriesCategories(source) }.getOrDefault(emptyList())
+            if (seriesOn) runCatching { api.seriesCategories(source) }
+                .onFailure { Log.w(TAG, "Series categories failed for source ${source.id}", it) }
+                .getOrDefault(emptyList())
             else emptyList()
         val series =
-            if (seriesOn) runCatching { api.series(source) }.getOrDefault(emptyList())
-            else emptyList()
+            if (seriesOn) fetchVodList(
+                categoryIds = seriesCategories.map { it.id },
+                full = { api.series(source) },
+                perCategory = { id ->
+                    api.series(source, id).map { if (it.categoryId == null) it.copy(categoryId = id) else it }
+                },
+                idOf = { it.seriesId },
+                label = "series for source ${source.id}",
+            )
+            else VodListResult(emptyList(), null)
+        series.failure?.let { Log.w(TAG, "Series failed for source ${source.id}: $it") }
 
         if (movieCategories.isNotEmpty() || seriesCategories.isNotEmpty()) {
             categoryDao.upsertAll(movieCategories + seriesCategories)
         }
-        if (movies.isNotEmpty()) movieDao.upsertAll(movies)
-        if (series.isNotEmpty()) seriesDao.upsertAll(series)
+        if (movies.items.isNotEmpty()) movieDao.upsertAll(movies.items)
+        if (series.items.isNotEmpty()) seriesDao.upsertAll(series.items)
+        return VodSyncReport(movies.failure, series.failure)
     }
 
     private suspend fun syncM3u(source: Source, nowUtcMillis: Long): SyncResult {
@@ -1066,7 +1108,11 @@ class CatalogRepository(
 
     /** Which of a provider's catalogues to load and show (see [Source.syncLive]). */
     suspend fun setSourceContent(sourceId: Long, live: Boolean, movies: Boolean, series: Boolean) =
-        withContext(Dispatchers.IO) { sourceDao.setContent(sourceId, live, movies, series) }
+        withContext(Dispatchers.IO) {
+            sourceDao.setContent(sourceId, live, movies, series)
+            // A type just switched on should load on the next Movies/Shows open, not in 12 hours.
+            settings.setVodSyncedAtMillis(sourceId, 0L)
+        }
 
     suspend fun setLiveFormat(sourceId: Long, format: LiveStreamFormat) = withContext(Dispatchers.IO) {
         val source = sourceDao.byId(sourceId) ?: return@withContext

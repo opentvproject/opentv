@@ -384,6 +384,12 @@
     <string name="vod_no_shows">Sem séries</string>
     <string name="vod_no_shows_provider">Este fornecedor não devolveu nenhuma série.</string>
     <string name="vod_no_shows_add">Adicione um fornecedor para ver aqui as suas séries.</string>
+    <string name="vod_movies_failed">Não foi possível carregar os filmes</string>
+    <string name="vod_shows_failed">Não foi possível carregar as séries</string>
+    <string name="vod_failed_timeout">O fornecedor demorou demasiado a enviar a lista.</string>
+    <string name="vod_failed_network">Não foi possível contactar o fornecedor. Verifique a ligação.</string>
+    <string name="vod_failed_too_large">A lista é demasiado grande para ser carregada neste dispositivo.</string>
+    <string name="vod_failed_server">O servidor do fornecedor respondeu com um erro.</string>
     <string name="vod_loading_episodes">A carregar episódios…</string>
     <string name="vod_all">Todos</string>
     <string name="vod_search_hint">Pesquisar filmes e séries</string>

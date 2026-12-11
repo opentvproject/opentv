@@ -380,6 +380,12 @@
     <string name="vod_no_shows">Няма сериали</string>
     <string name="vod_no_shows_provider">Този доставчик не върна никакви сериали.</string>
     <string name="vod_no_shows_add">Добавете доставчик, за да видите сериалите му тук.</string>
+    <string name="vod_movies_failed">Филмите не можаха да се заредят</string>
+    <string name="vod_shows_failed">Сериалите не можаха да се заредят</string>
+    <string name="vod_failed_timeout">Доставчикът се забави твърде много с изпращането на списъка.</string>
+    <string name="vod_failed_network">Доставчикът не може да бъде достигнат. Проверете връзката си.</string>
+    <string name="vod_failed_too_large">Списъкът е твърде голям, за да се зареди на това устройство.</string>
+    <string name="vod_failed_server">Сървърът на доставчика отговори с грешка.</string>
     <string name="vod_loading_episodes">Зареждане на епизоди…</string>
     <string name="vod_all">Всички</string>
     <string name="vod_search_hint">Търсене на филми &amp; сериали</string>

@@ -380,6 +380,12 @@
     <string name="vod_no_shows">Niciun serial</string>
     <string name="vod_no_shows_provider">Acest furnizor nu a returnat niciun serial.</string>
     <string name="vod_no_shows_add">Adaugă un furnizor pentru a-i vedea serialele aici.</string>
+    <string name="vod_movies_failed">Filmele nu au putut fi încărcate</string>
+    <string name="vod_shows_failed">Serialele nu au putut fi încărcate</string>
+    <string name="vod_failed_timeout">Furnizorul a avut nevoie de prea mult timp pentru a trimite lista.</string>
+    <string name="vod_failed_network">Furnizorul nu poate fi contactat. Verifică-ți conexiunea.</string>
+    <string name="vod_failed_too_large">Lista este prea mare pentru a fi încărcată pe acest dispozitiv.</string>
+    <string name="vod_failed_server">Serverul furnizorului a răspuns cu o eroare.</string>
     <string name="vod_loading_episodes">Se încarcă episoadele…</string>
     <string name="vod_all">Toate</string>
     <string name="vod_search_hint">Caută filme &amp; seriale</string>

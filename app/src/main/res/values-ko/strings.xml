@@ -380,6 +380,12 @@
     <string name="vod_no_shows">시리즈 없음</string>
     <string name="vod_no_shows_provider">이 공급자에서 시리즈를 가져오지 못했습니다.</string>
     <string name="vod_no_shows_add">공급자를 추가하면 여기에서 시리즈를 볼 수 있습니다.</string>
+    <string name="vod_movies_failed">영화를 불러올 수 없습니다</string>
+    <string name="vod_shows_failed">시리즈를 불러올 수 없습니다</string>
+    <string name="vod_failed_timeout">제공업체가 목록을 보내는 데 너무 오래 걸렸습니다.</string>
+    <string name="vod_failed_network">제공업체에 연결할 수 없습니다. 연결 상태를 확인하세요.</string>
+    <string name="vod_failed_too_large">목록이 너무 커서 이 기기에서 불러올 수 없습니다.</string>
+    <string name="vod_failed_server">제공업체 서버가 오류로 응답했습니다.</string>
     <string name="vod_loading_episodes">에피소드를 불러오는 중…</string>
     <string name="vod_all">전체</string>
     <string name="vod_search_hint">영화 및 시리즈 검색</string>
