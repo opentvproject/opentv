@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Afspil den valgte kanal i forhåndsvisningsruden. Slå dette fra, hvis guiden hakker på en ældre boks.</string>
     <string name="settings_preview_sound_title">Forhåndslyd</string>
     <string name="settings_preview_sound_subtitle">Afspil også lyden fra forhåndsvisningskanalen, ikke kun billedet.</string>
+    <string name="settings_guide_indicators_title">Statuslinjer og signalmærker</string>
+    <string name="settings_guide_indicators_subtitle">Vis hvor langt hvert program er nået, og hvor godt hver kanal spiller her. Slå dette fra for en lettere guide på en ældre boks.</string>
     <string name="settings_section_playback">Afspilning</string>
     <string name="settings_subtitles_title">Vis undertekster, når de er tilgængelige</string>
     <string name="settings_subtitles_subtitle">Standardindstillingen for nye kanaler. Mens du ser med, kan du bruge knappen Undertekster i afspilleren til at vælge et bestemt spor eller slå dem fra.</string>

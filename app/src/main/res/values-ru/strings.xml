@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Воспроизводить выбранный канал в окне предпросмотра. Отключите, если телегид подтормаживает на старом устройстве.</string>
     <string name="settings_preview_sound_title">Звук предпросмотра</string>
     <string name="settings_preview_sound_subtitle">Воспроизводить не только изображение, но и звук канала предпросмотра.</string>
+    <string name="settings_guide_indicators_title">Полосы прогресса и метки качества</string>
+    <string name="settings_guide_indicators_subtitle">Показывать, сколько прошло от каждой передачи и насколько хорошо каждый канал работает здесь. Отключите, чтобы облегчить телегид на старом устройстве.</string>
     <string name="settings_section_playback">Воспроизведение</string>
     <string name="settings_subtitles_title">Показывать субтитры, если доступны</string>
     <string name="settings_subtitles_subtitle">Значение по умолчанию для новых каналов. Во время просмотра кнопка «Субтитры» в плеере позволяет выбрать конкретную дорожку или отключить их.</string>

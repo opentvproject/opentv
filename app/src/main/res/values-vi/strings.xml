@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Phát kênh đã chọn trong khung xem trước. Tắt tính năng này nếu lịch phát bị giật trên thiết bị cũ.</string>
     <string name="settings_preview_sound_title">Âm thanh xem trước</string>
     <string name="settings_preview_sound_subtitle">Phát cả âm thanh của kênh xem trước, không chỉ hình ảnh.</string>
+    <string name="settings_guide_indicators_title">Thanh tiến độ và dấu chất lượng</string>
+    <string name="settings_guide_indicators_subtitle">Hiển thị mỗi chương trình đã phát được bao nhiêu và mỗi kênh phát tốt đến đâu ở đây. Tắt tính năng này để lịch phát nhẹ hơn trên thiết bị cũ.</string>
     <string name="settings_section_playback">Phát lại</string>
     <string name="settings_subtitles_title">Hiện phụ đề khi có sẵn</string>
     <string name="settings_subtitles_subtitle">Mặc định cho kênh mới. Khi đang xem, nút Phụ đề trên trình phát cho phép bạn chọn một track cụ thể hoặc tắt phụ đề.</string>

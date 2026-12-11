@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">在预览窗格中播放所选频道。如果节目单在较旧的设备上卡顿，请关闭此项。</string>
     <string name="settings_preview_sound_title">预览声音</string>
     <string name="settings_preview_sound_subtitle">不仅播放画面，也播放预览频道的声音。</string>
+    <string name="settings_guide_indicators_title">进度条和播放质量标记</string>
+    <string name="settings_guide_indicators_subtitle">显示每个节目已播放的进度，以及每个频道在此设备上的播放情况。关闭此项可让节目单在较旧的设备上更流畅。</string>
     <string name="settings_section_playback">播放</string>
     <string name="settings_subtitles_title">有字幕时显示字幕</string>
     <string name="settings_subtitles_subtitle">这是新频道的默认设置。观看时，可通过播放器的“字幕”按钮选择指定字幕轨道或将其关闭。</string>

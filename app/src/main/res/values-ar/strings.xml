@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">تشغيل القناة المحددة في لوحة المعاينة. أوقف هذا الخيار إذا كان الدليل يتقطع على جهاز أقدم.</string>
     <string name="settings_preview_sound_title">صوت المعاينة</string>
     <string name="settings_preview_sound_subtitle">تشغيل صوت قناة المعاينة أيضًا، وليس الصورة فقط.</string>
+    <string name="settings_guide_indicators_title">أشرطة التقدم وعلامات القوة</string>
+    <string name="settings_guide_indicators_subtitle">اعرض مدى تقدم كل برنامج ومدى جودة تشغيل كل قناة هنا. أوقف هذا الخيار للحصول على دليل أخف على جهاز أقدم.</string>
     <string name="settings_section_playback">التشغيل</string>
     <string name="settings_subtitles_title">إظهار الترجمة عند توفرها</string>
     <string name="settings_subtitles_subtitle">الإعداد الافتراضي للقنوات الجديدة. أثناء المشاهدة، يتيح لك زر «الترجمة» في المشغّل اختيار مسار معيّن أو إيقافها.</string>

@@ -330,6 +330,8 @@
     <string name="settings_live_preview_subtitle">Play live TV in the preview pane. Turn this off if the guide stutters on an older box.</string>
     <string name="settings_preview_sound_title">Preview sound</string>
     <string name="settings_preview_sound_subtitle">Play the preview channel\'s audio too, not just the picture.</string>
+    <string name="settings_guide_indicators_title">Progress bars and strength marks</string>
+    <string name="settings_guide_indicators_subtitle">Show how far through each programme is, and how well each channel plays here. Turn this off for a lighter guide on an older box.</string>
     <string name="settings_guide_history_title">Guide history</string>
     <string name="settings_guide_history_one">One day</string>
     <string name="settings_guide_history_three">Three days</string>

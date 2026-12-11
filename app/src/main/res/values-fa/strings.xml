@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">کانال انتخاب‌شده را در قاب پیش‌نمایش پخش می‌کند. اگر راهنما روی دستگاه‌های قدیمی‌تر تکه‌تکه می‌شود، این گزینه را خاموش کنید.</string>
     <string name="settings_preview_sound_title">صدای پیش‌نمایش</string>
     <string name="settings_preview_sound_subtitle">صدای کانال پیش‌نمایش را هم پخش می‌کند، نه فقط تصویر را.</string>
+    <string name="settings_guide_indicators_title">نوارهای پیشرفت و نشانه‌های کیفیت</string>
+    <string name="settings_guide_indicators_subtitle">نشان می‌دهد هر برنامه تا کجا پیش رفته و هر کانال اینجا چقدر خوب پخش می‌شود. برای راهنمای سبک‌تر روی دستگاه‌های قدیمی‌تر، این گزینه را خاموش کنید.</string>
     <string name="settings_section_playback">پخش</string>
     <string name="settings_subtitles_title">نمایش زیرنویس در صورت وجود</string>
     <string name="settings_subtitles_subtitle">حالت پیش‌فرض برای کانال‌های جدید. حین تماشا، دکمه زیرنویس روی پخش‌کننده امکان انتخاب یک زیرنویس مشخص یا خاموش کردن آن را می‌دهد.</string>

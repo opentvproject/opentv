@@ -243,6 +243,8 @@
     <string name="settings_live_preview_subtitle">Reproduce el canal seleccionado en el panel de vista previa. Desactiva esto si la guía se traba en un dispositivo más antiguo.</string>
     <string name="settings_preview_sound_title">Sonido de la vista previa</string>
     <string name="settings_preview_sound_subtitle">Reproduce también el audio del canal de vista previa, no solo la imagen.</string>
+    <string name="settings_guide_indicators_title">Barras de progreso y marcas de calidad</string>
+    <string name="settings_guide_indicators_subtitle">Muestra cuánto lleva cada programa y lo bien que se reproduce cada canal aquí. Desactívalo para una guía más ligera en un dispositivo más antiguo.</string>
     <string name="settings_section_playback">Reproducción</string>
     <string name="settings_subtitles_title">Mostrar subtítulos cuando estén disponibles</string>
     <string name="settings_subtitles_subtitle">El valor predeterminado para canales nuevos. Mientras ves contenido, el botón Subtítulos del reproductor te permite elegir una pista específica o desactivarlos.</string>

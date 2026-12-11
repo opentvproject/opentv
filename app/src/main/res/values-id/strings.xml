@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Putar saluran yang dipilih di panel pratinjau. Matikan jika panduan tersendat di perangkat lama.</string>
     <string name="settings_preview_sound_title">Suara pratinjau</string>
     <string name="settings_preview_sound_subtitle">Putar juga audio saluran pratinjau, bukan hanya gambarnya.</string>
+    <string name="settings_guide_indicators_title">Bilah progres dan tanda kualitas</string>
+    <string name="settings_guide_indicators_subtitle">Tampilkan sejauh mana setiap acara berjalan dan seberapa baik setiap saluran diputar di sini. Matikan agar panduan lebih ringan di perangkat lama.</string>
     <string name="settings_section_playback">Pemutaran</string>
     <string name="settings_subtitles_title">Tampilkan subtitle jika tersedia</string>
     <string name="settings_subtitles_subtitle">Setelan default untuk saluran baru. Saat menonton, tombol Subtitel di pemutar memungkinkan Anda memilih trek tertentu atau mematikannya.</string>

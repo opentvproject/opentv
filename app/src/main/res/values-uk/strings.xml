@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Відтворювати вибраний канал у панелі попереднього перегляду. Вимкніть, якщо програма передач гальмує на старішому пристрої.</string>
     <string name="settings_preview_sound_title">Звук попереднього перегляду</string>
     <string name="settings_preview_sound_subtitle">Відтворювати також звук каналу попереднього перегляду, а не лише зображення.</string>
+    <string name="settings_guide_indicators_title">Смуги прогресу та позначки якості</string>
+    <string name="settings_guide_indicators_subtitle">Показувати, скільки минуло від кожної передачі та наскільки добре кожен канал грає тут. Вимкніть, щоб полегшити програму передач на старішому пристрої.</string>
     <string name="settings_section_playback">Відтворення</string>
     <string name="settings_subtitles_title">Показувати субтитри, якщо доступні</string>
     <string name="settings_subtitles_subtitle">Значення за замовчуванням для нових каналів. Під час перегляду кнопка «Субтитри» в плеєрі дозволяє вибрати конкретну доріжку або вимкнути їх.</string>

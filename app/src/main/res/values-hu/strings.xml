@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Lejátssza a kiválasztott csatornát az előnézeti panelen. Kapcsolja ki, ha a műsorújság akadozik egy régebbi eszközön.</string>
     <string name="settings_preview_sound_title">Előnézet hangja</string>
     <string name="settings_preview_sound_subtitle">Az előnézeti csatorna hangját is lejátssza, nem csak a képet.</string>
+    <string name="settings_guide_indicators_title">Folyamatjelző sávok és minőségjelek</string>
+    <string name="settings_guide_indicators_subtitle">Megmutatja, hol tart az egyes műsor, és mennyire jól játszható itt az egyes csatorna. Kapcsolja ki egy könnyebb műsorújsághoz régebbi eszközön.</string>
     <string name="settings_section_playback">Lejátszás</string>
     <string name="settings_subtitles_title">Feliratok megjelenítése, ha elérhetők</string>
     <string name="settings_subtitles_subtitle">Az új csatornák alapértelmezett beállítása. Nézés közben a lejátszó Feliratok gombjával kiválaszthat egy adott sávot, vagy kikapcsolhatja őket.</string>

@@ -40,7 +40,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,6 +61,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -96,12 +99,22 @@ import kotlinx.coroutines.launch
  * are placed left to right at [MINUTE] width per minute; a leading spacer covers any gap
  * before the first programme, and gaps between programmes get their own spacer. No absolute
  * positioning, no measuring pass — just widths, which is cheap enough for a lazy list of
- * hundreds of channels on a weak TV box.
+ * hundreds of channels on a weak TV box. The widths come from [GuideStrip.layout], and blocks
+ * well off screen are composed as plain spacers of the same width ([GuideStrip.cull]).
+ *
+ * ## What makes a d-pad press cheap
+ *
+ * A press moves the highlight, which recomposes this grid; every row whose inputs did not change
+ * is then skipped. So everything a row is given must be stable between presses: the time comes
+ * in as [nowMillis] from the screen's minute clock (never read here), the strip span only changes
+ * every quarter-screen of horizontal scroll, and each row's strength is remembered.
  */
 @Composable
 fun GuideGrid(
     rows: List<ChannelsViewModel.Row>,
     windowStartMillis: Long,
+    /** The time to the minute, from the screen's [GuideClock] tick. */
+    nowMillis: Long,
     selectedKey: Any?,
     focusRequestKey: Any? = null,
     focusRequestId: Int = 0,
@@ -114,14 +127,25 @@ fun GuideGrid(
     // left-navigation carry focus into the already-visible rail.
     onExitLeftFromChannel: () -> Boolean = { false },
     dayOffset: Int = 0,
+    /** Progress bars and strength marks; off in Settings for a lighter guide (issue #72). */
+    showIndicators: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val scroll = rememberScrollState()
     val listState = rememberLazyListState()
     val returnFocus = remember { FocusRequester() }
     var focusedRowKey by remember { mutableStateOf<Any?>(null) }
-    val now = System.currentTimeMillis()
-    val strength by rememberStrength()
+    val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
+    // Which part of the strip to compose. derivedStateOf only signals when the snapped span
+    // changes, and it is read inside each row's item scope, not here, so scrolling never
+    // recomposes the grid itself. Until the strip has been measured, assume the screen's width.
+    val density = LocalDensity.current.density
+    val screenWidthPx = LocalContext.current.resources.displayMetrics.widthPixels
+    val stripSpan = remember(scroll, density, screenWidthPx) {
+        derivedStateOf {
+            GuideStrip.span(scroll.value, scroll.viewportSize.takeIf { it > 0 } ?: screenWidthPx, density)
+        }
+    }
     // Jumping to another day resets the horizontal scroll to that day's start; a within-day time
     // drift (dayOffset unchanged) leaves the user's scroll position untouched.
     androidx.compose.runtime.LaunchedEffect(dayOffset) { scroll.scrollTo(0) }
@@ -144,15 +168,18 @@ fun GuideGrid(
             verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {
             itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
+                val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
                 GuideRow(
                     row = row,
                     isFirstRow = index == 0,
                     isLastRow = index == rows.lastIndex,
                     windowStartMillis = windowStartMillis,
-                    nowMillis = now,
+                    nowMillis = nowMillis,
                     scroll = scroll,
+                    span = stripSpan.value,
+                    showProgress = showIndicators,
                     isSelected = row.key == selectedKey,
-                    strength = strength(row.primary, row.variants),
+                    strength = rowStrength,
                     focusRequester = if (row.key == focusRequestKey) returnFocus else null,
                     onSelect = { onSelectRow(row) },
                     onOpenOptions = { onOpenRowOptions(row) },
@@ -186,13 +213,16 @@ fun ChannelList(
     onOpenRowOptions: (ChannelsViewModel.Row) -> Unit,
     onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
+    /** The time to the minute, from the screen's [GuideClock] tick. */
+    nowMillis: Long,
     onExitLeftFromChannel: () -> Boolean = { false },
+    /** Progress bars and strength marks; off in Settings for a lighter list (issue #72). */
+    showIndicators: Boolean = true,
     modifier: Modifier = Modifier,
     /** Touch only: what a long press does (a remote has no long press — OK is [onSelectRow]). */
     onLongPressRow: ((ChannelsViewModel.Row) -> Unit)? = null,
 ) {
-    val now = System.currentTimeMillis()
-    val strength by rememberStrength()
+    val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     val listState = rememberLazyListState()
     val returnFocus = remember { FocusRequester() }
     var focusedRowKey by remember { mutableStateOf<Any?>(null) }
@@ -210,13 +240,15 @@ fun ChannelList(
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
+            val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
             ChannelListRow(
                 row = row,
                 isFirstRow = index == 0,
                 isLastRow = index == rows.lastIndex,
-                nowMillis = now,
+                nowMillis = nowMillis,
+                showProgress = showIndicators,
                 isSelected = row.key == selectedKey,
-                strength = strength(row.primary, row.variants),
+                strength = rowStrength,
                 focusRequester = if (row.key == focusRequestKey) returnFocus else null,
                 onSelect = { onSelectRow(row) },
                 onOpenOptions = { onOpenRowOptions(row) },
@@ -231,6 +263,9 @@ fun ChannelList(
         }
     }
 }
+
+/** Stand-in for [rememberStrength] while the marks are switched off: nothing is looked up. */
+private val NO_STRENGTH: (Channel, List<Channel>) -> StreamStrength? = { _, _ -> null }
 
 /** Every copy's measured strength by channel id; empty until something has been tested or watched. */
 @Composable
@@ -296,6 +331,7 @@ private fun ChannelListRow(
     isFirstRow: Boolean,
     isLastRow: Boolean,
     nowMillis: Long,
+    showProgress: Boolean,
     isSelected: Boolean,
     strength: StreamStrength?,
     focusRequester: FocusRequester?,
@@ -389,7 +425,7 @@ private fun ChannelListRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (nowProg != null) {
+            if (nowProg != null && showProgress) {
                 Spacer(Modifier.height(6.dp))
                 Box(
                     Modifier
@@ -469,6 +505,8 @@ private fun GuideRow(
     windowStartMillis: Long,
     nowMillis: Long,
     scroll: androidx.compose.foundation.ScrollState,
+    span: StripSpan?,
+    showProgress: Boolean,
     isSelected: Boolean,
     strength: StreamStrength? = null,
     focusRequester: FocusRequester?,
@@ -598,37 +636,36 @@ private fun GuideRow(
                     )
                 }
             } else {
-                var cursor = windowStartMillis
-                // A programme almost over (or a very short one) would otherwise be a sliver too
-                // thin to read its name — the "Poi n..." problem. We floor each block at
-                // [MIN_BLOCK_WIDTH] so the title stays legible, then carry the borrowed width as
-                // `debt` and repay it out of the following gaps, so everything downstream stays
-                // aligned with the time header instead of drifting right.
-                var debt = 0.dp
-                for (programme in programmes) {
-                    // Clamp to the window's left edge; a programme that started earlier is
-                    // drawn from `windowStart` so its block does not push everything right.
-                    val start = programme.startUtcMillis.coerceAtLeast(windowStartMillis)
-                    val gap = widthFor(cursor, start)
-                    val repaid = minOf(debt, gap)
-                    debt -= repaid
-                    val spacer = gap - repaid
-                    if (spacer > 0.dp) {
-                        Spacer(Modifier.width(spacer))
-                    }
-                    val end = programme.endUtcMillis
-                    val isNow = nowMillis in programme.startUtcMillis until end
-                    val trueWidth = widthFor(start, end)
-                    val drawnWidth = maxOf(trueWidth, MIN_BLOCK_WIDTH)
-                    debt += drawnWidth - trueWidth
-                    ProgrammeBlock(
-                        title = programme.title,
-                        width = drawnWidth,
-                        isNow = isNow,
-                        progress = if (isNow) programme.progressAt(nowMillis) else 0f,
-                        onClick = { onProgramme(programme) },
+                // Laid out once per schedule, then culled to what is near the screen. Blocks are
+                // keyed so a block keeps its focus and state when blocks before it are folded
+                // into a spacer or brought back.
+                val slots = remember(programmes, windowStartMillis) {
+                    GuideStrip.layout(
+                        starts = programmes.map { it.startUtcMillis },
+                        ends = programmes.map { it.endUtcMillis },
+                        windowStartMillis = windowStartMillis,
+                        minuteDp = MINUTE_DP,
+                        minBlockDp = MIN_BLOCK_WIDTH.value,
                     )
-                    cursor = end
+                }
+                val shown = remember(slots, span) { GuideStrip.cull(slots, span) }
+                for (slot in shown) {
+                    when (slot) {
+                        is StripSlot.Gap -> Spacer(Modifier.width(slot.widthDp.dp))
+                        is StripSlot.Block -> {
+                            val programme = programmes[slot.index]
+                            key(programme.startUtcMillis) {
+                                val isNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
+                                ProgrammeBlock(
+                                    title = programme.title,
+                                    width = slot.widthDp.dp,
+                                    isNow = isNow,
+                                    progress = if (isNow && showProgress) programme.progressAt(nowMillis) else 0f,
+                                    onClick = { onProgramme(programme) },
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -708,13 +745,7 @@ private fun handleChannelKey(
     }
 }
 
-/** Minutes between two instants, as guide width. Never negative; tiny slots stay legible. */
-private fun widthFor(fromMillis: Long, toMillis: Long): Dp {
-    val minutes = ((toMillis - fromMillis) / 60_000L).coerceAtLeast(0)
-    return (minutes * MINUTE_DP).dp
-}
-
-// A weak TV box will happily scroll this; the whole strip is ~12h * 60 * 4dp = ~2880dp wide.
+// The whole strip is 24h * 60 * 4dp = 5760dp wide; only the part near the screen is composed.
 private const val MINUTE_DP = 4f
 /**
  * Lazy rows are not guaranteed to have a focus target in the same frame as a scroll. Try

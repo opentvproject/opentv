@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">पूर्वावलोकन पैनल में चुने गए चैनल को चलाएं। अगर पुराने बॉक्स पर गाइड अटकती है तो इसे बंद कर दें।</string>
     <string name="settings_preview_sound_title">पूर्वावलोकन ध्वनि</string>
     <string name="settings_preview_sound_subtitle">सिर्फ़ तस्वीर ही नहीं, पूर्वावलोकन चैनल का ऑडियो भी चलाएं।</string>
+    <string name="settings_guide_indicators_title">प्रगति पट्टियाँ और गुणवत्ता चिह्न</string>
+    <string name="settings_guide_indicators_subtitle">दिखाएं कि हर कार्यक्रम कितना आगे बढ़ चुका है और हर चैनल यहां कितना अच्छा चलता है। पुराने बॉक्स पर हल्की गाइड के लिए इसे बंद कर दें।</string>
     <string name="settings_section_playback">प्लेबैक</string>
     <string name="settings_subtitles_title">उपलब्ध होने पर सबटाइटल दिखाएं</string>
     <string name="settings_subtitles_subtitle">नए चैनलों के लिए डिफ़ॉल्ट सेटिंग। देखते समय, प्लेयर पर सबटाइटल बटन से आप कोई खास ट्रैक चुन सकते हैं या उन्हें बंद कर सकते हैं।</string>

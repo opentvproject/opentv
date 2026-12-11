@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">選択したチャンネルをプレビュー枠で再生します。古い機器で番組表がカクつく場合はオフにしてください。</string>
     <string name="settings_preview_sound_title">プレビュー音声</string>
     <string name="settings_preview_sound_subtitle">映像だけでなく、プレビューチャンネルの音声も再生します。</string>
+    <string name="settings_guide_indicators_title">進行バーと再生品質マーク</string>
+    <string name="settings_guide_indicators_subtitle">各番組の進み具合と、各チャンネルがこの機器でどれだけ快適に再生できるかを表示します。古い機器で番組表を軽くするにはオフにしてください。</string>
     <string name="settings_section_playback">再生</string>
     <string name="settings_subtitles_title">字幕がある場合は表示する</string>
     <string name="settings_subtitles_subtitle">新しいチャンネルのデフォルト設定です。視聴中はプレーヤーの「字幕」ボタンから特定のトラックを選んだり、オフにしたりできます。</string>

@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Odtwarza wybrany kanał w panelu podglądu. Wyłącz tę opcję, jeśli przewodnik zacina się na starszym urządzeniu.</string>
     <string name="settings_preview_sound_title">Dźwięk podglądu</string>
     <string name="settings_preview_sound_subtitle">Odtwarza również dźwięk podglądanego kanału, a nie tylko obraz.</string>
+    <string name="settings_guide_indicators_title">Paski postępu i oznaczenia jakości</string>
+    <string name="settings_guide_indicators_subtitle">Pokazuje, jak daleko jest każdy program i jak dobrze każdy kanał tu działa. Wyłącz tę opcję, aby odciążyć przewodnik na starszym urządzeniu.</string>
     <string name="settings_section_playback">Odtwarzanie</string>
     <string name="settings_subtitles_title">Pokazuj napisy, gdy są dostępne</string>
     <string name="settings_subtitles_subtitle">Ustawienie domyślne dla nowych kanałów. Podczas oglądania przycisk Napisy w odtwarzaczu pozwala wybrać konkretną ścieżkę lub je wyłączyć.</string>

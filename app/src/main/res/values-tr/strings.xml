@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Seçili kanalı önizleme bölmesinde oynatır. Eski bir cihazda rehber takılıyorsa bunu kapatın.</string>
     <string name="settings_preview_sound_title">Önizleme sesi</string>
     <string name="settings_preview_sound_subtitle">Sadece görüntüyü değil, önizlenen kanalın sesini de oynatır.</string>
+    <string name="settings_guide_indicators_title">İlerleme çubukları ve kalite işaretleri</string>
+    <string name="settings_guide_indicators_subtitle">Her programın ne kadar ilerlediğini ve her kanalın burada ne kadar iyi oynadığını gösterir. Eski bir cihazda rehberi hafifletmek için bunu kapatın.</string>
     <string name="settings_section_playback">Oynatma</string>
     <string name="settings_subtitles_title">Mevcut olduğunda altyazıları göster</string>
     <string name="settings_subtitles_subtitle">Yeni kanallar için varsayılan ayardır. İzlerken oynatıcıdaki Altyazılar düğmesi belirli bir parçayı seçmenizi veya altyazıları kapatmanızı sağlar.</string>

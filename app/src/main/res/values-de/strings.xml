@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Spielt den ausgewählten Sender im Vorschaubereich ab. Schalte dies aus, wenn der Guide auf einer älteren Box ruckelt.</string>
     <string name="settings_preview_sound_title">Vorschauton</string>
     <string name="settings_preview_sound_subtitle">Spielt auch den Ton des Vorschausenders ab, nicht nur das Bild.</string>
+    <string name="settings_guide_indicators_title">Fortschrittsbalken und Empfangsmarken</string>
+    <string name="settings_guide_indicators_subtitle">Zeigt, wie weit jede Sendung ist und wie gut jeder Sender hier läuft. Schalte dies aus, damit der Guide auf einer älteren Box leichter läuft.</string>
     <string name="settings_section_playback">Wiedergabe</string>
     <string name="settings_subtitles_title">Untertitel anzeigen, wenn verfügbar</string>
     <string name="settings_subtitles_subtitle">Die Standardeinstellung für neue Sender. Während der Wiedergabe kannst du über die Schaltfläche Untertitel im Player eine bestimmte Spur wählen oder sie ausschalten.</string>

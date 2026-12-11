@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Spela upp den valda kanalen i förhandsvisningsrutan. Stäng av det här om guiden hackar på en äldre box.</string>
     <string name="settings_preview_sound_title">Förhandsljud</string>
     <string name="settings_preview_sound_subtitle">Spela upp ljudet för förhandsvisningskanalen också, inte bara bilden.</string>
+    <string name="settings_guide_indicators_title">Förloppsstaplar och signalmärken</string>
+    <string name="settings_guide_indicators_subtitle">Visa hur långt varje program har kommit och hur bra varje kanal spelar här. Stäng av det här för en lättare guide på en äldre box.</string>
     <string name="settings_section_playback">Uppspelning</string>
     <string name="settings_subtitles_title">Visa undertexter när de finns</string>
     <string name="settings_subtitles_subtitle">Standardinställningen för nya kanaler. Under tittandet kan du med knappen Undertexter i spelaren välja ett visst spår eller stänga av dem.</string>

@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Riproduce il canale selezionato nel riquadro di anteprima. Disattiva questa opzione se la guida è scattosa su un box datato.</string>
     <string name="settings_preview_sound_title">Audio anteprima</string>
     <string name="settings_preview_sound_subtitle">Riproduce anche l\'audio del canale in anteprima, non solo l\'immagine.</string>
+    <string name="settings_guide_indicators_title">Barre di avanzamento e indicatori di qualità</string>
+    <string name="settings_guide_indicators_subtitle">Mostra a che punto è ogni programma e quanto bene si riproduce ogni canale qui. Disattiva questa opzione per una guida più leggera su un box datato.</string>
     <string name="settings_section_playback">Riproduzione</string>
     <string name="settings_subtitles_title">Mostra i sottotitoli quando disponibili</string>
     <string name="settings_subtitles_subtitle">L\'impostazione predefinita per i nuovi canali. Durante la visione, il pulsante Sottotitoli nel player permette di scegliere una traccia specifica o di disattivarli.</string>

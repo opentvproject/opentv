@@ -145,6 +145,7 @@ fun HomeScreen(
     val liveSession = remember { graph.livePlaybackSession }
     val previewMode by settings.guidePreviewMode.collectAsState()
     val channelLayout by settings.channelLayout.collectAsState()
+    val guideIndicators by settings.guideIndicators.collectAsState()
 
     val categories by viewModel.visibleCategoryGroups.collectAsState()
     val rows by viewModel.rows.collectAsState()
@@ -171,7 +172,9 @@ fun HomeScreen(
     var returnFilterResetAttempted by remember { mutableStateOf(true) }
     var guideFocusTargetKey by remember { mutableStateOf<Any?>(null) }
     var guideFocusRequestId by remember { mutableIntStateOf(0) }
-    var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    // The screen's clock, to the minute. It is the only clock the guide reads: rows given a time
+    // that only moves once a minute can be skipped on every d-pad press in between (issue #2).
+    var nowMillis by remember { mutableLongStateOf(GuideClock.minuteFloor(System.currentTimeMillis())) }
 
     // Recording from the guide: what's capturing now, and a scope to kick a capture off.
     val activeRecordings by graph.recordingRepository.observeActive().collectAsState(initial = emptyList())
@@ -260,15 +263,6 @@ fun HomeScreen(
     }
 
     val directionRepeatGate = remember { GuideDirectionRepeatGate() }
-
-    // Re-evaluate "now" once a minute so progress bars advance without leaving the screen.
-    LaunchedEffect(Unit) {
-        while (true) {
-            nowMillis = System.currentTimeMillis()
-            viewModel.tick()
-            delay(60_000)
-        }
-    }
 
     // If the currently selected category gets hidden in settings, return to All Channels.
     LaunchedEffect(categories, selectedCategory) {
@@ -389,6 +383,18 @@ fun HomeScreen(
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    // Advance "now" on each minute boundary so progress bars and the live block move without
+    // leaving the screen. Restarted on every resume, so coming back from the player, another app
+    // or standby shows the right time at once instead of up to a minute late.
+    LaunchedEffect(resumeCount) {
+        while (true) {
+            val wall = System.currentTimeMillis()
+            nowMillis = GuideClock.minuteFloor(wall)
+            viewModel.tick()
+            delay(GuideClock.millisUntilNextMinute(wall))
+        }
     }
 
     // Hold the screen awake while the guide's live preview is playing — otherwise the box's
@@ -735,6 +741,8 @@ fun HomeScreen(
                             onOpenRowOptions = { row -> channelMenu = row },
                             onRowOptionsRelease = {},
                             onFocusRow = { highlightedRow = it },
+                            nowMillis = nowMillis,
+                            showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                         )
                     } else if (channelLayout == AppSettings.ChannelLayout.LIST) {
@@ -752,13 +760,16 @@ fun HomeScreen(
                                 releaseChannelMenuSelectGuardAfterEventTail()
                             },
                             onFocusRow = onFocusChannel,
+                            nowMillis = nowMillis,
                             onExitLeftFromChannel = onExitLeftChannel,
+                            showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                         )
                     } else {
                         GuideGrid(
                             rows = rows,
                             windowStartMillis = windowStart,
+                            nowMillis = nowMillis,
                             dayOffset = guideDayOffset,
                             selectedKey = highlightedRow?.key,
                             focusRequestKey = guideFocusTargetKey,
@@ -776,6 +787,7 @@ fun HomeScreen(
                             onFocusRow = onFocusChannel,
                             onProgramme = { row, programme -> recordTarget = row to programme },
                             onExitLeftFromChannel = onExitLeftChannel,
+                            showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                         )
                     }

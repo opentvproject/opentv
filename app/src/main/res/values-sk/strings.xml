@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Prehráva vybraný kanál v paneli s náhľadom. Ak program na staršom zariadení sekáva, túto funkciu vypnite.</string>
     <string name="settings_preview_sound_title">Zvuk náhľadu</string>
     <string name="settings_preview_sound_subtitle">Prehráva aj zvuk kanála v náhľade, nielen obraz.</string>
+    <string name="settings_guide_indicators_title">Ukazovatele priebehu a značky kvality</string>
+    <string name="settings_guide_indicators_subtitle">Zobrazí, ako ďaleko je každá relácia a ako dobre tu každý kanál hrá. Vypnutím odľahčíte program na staršom zariadení.</string>
     <string name="settings_section_playback">Prehrávanie</string>
     <string name="settings_subtitles_title">Zobrazovať titulky, ak sú k dispozícii</string>
     <string name="settings_subtitles_subtitle">Predvolené nastavenie pre nové kanály. Počas sledovania môžete pomocou tlačidla Titulky v prehrávači vybrať konkrétnu stopu alebo ich vypnúť.</string>

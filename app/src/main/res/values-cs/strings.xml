@@ -171,6 +171,8 @@
     <string name="settings_live_preview_subtitle">Přehrávat vybraný kanál v panelu náhledu. Pokud průvodce na starším zařízení seká, tuto možnost vypněte.</string>
     <string name="settings_preview_sound_title">Zvuk náhledu</string>
     <string name="settings_preview_sound_subtitle">Přehrávat i zvuk náhledového kanálu, nejen obraz.</string>
+    <string name="settings_guide_indicators_title">Ukazatele průběhu a značky kvality</string>
+    <string name="settings_guide_indicators_subtitle">Zobrazit, jak daleko je každý pořad a jak dobře zde každý kanál hraje. Vypnutím odlehčíte průvodce na starším zařízení.</string>
     <string name="settings_section_playback">Přehrávání</string>
     <string name="settings_subtitles_title">Zobrazovat titulky, jsou-li k dispozici</string>
     <string name="settings_subtitles_subtitle">Výchozí nastavení pro nové kanály. Během sledování můžete tlačítkem Titulky v přehrávači vybrat konkrétní stopu nebo je vypnout.</string>
