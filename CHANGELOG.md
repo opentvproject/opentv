@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Hide a channel from the guide.** Open a channel's menu (options key or hold OK) and choose
+  Hide channel. Focus moves up one row and a message names the category, so you know where to
+  restore it in Settings → Channels. Hiding a favourite, or a channel you are recording,
+  asks first.
+
 ## 0.17.5
 
 ### Fixed

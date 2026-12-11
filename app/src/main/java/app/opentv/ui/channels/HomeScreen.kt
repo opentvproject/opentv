@@ -173,6 +173,9 @@ private class OnTopOfTheGuide {
      * offer the exemption so the capture survives standby. Once per session; never blocks recording.
      */
     var showBackgroundPrompt by mutableStateOf(false)
+
+    /** A favourite, or a channel being recorded, is hidden only after this asks first. */
+    var hideConfirm by mutableStateOf<ChannelsViewModel.Row?>(null)
 }
 
 /**
@@ -297,6 +300,32 @@ fun HomeScreen(
     var sportsTakesFocus by remember { mutableStateOf(sportsOpen) }
     // What the page had on now when something was opened.
     var sportsOnNow by remember { mutableStateOf<List<SportEvent>>(emptyList()) }
+
+    // Moves the highlight off the row first: once it has left the list the guide would fall back to
+    // its first row, and the viewer would lose their place.
+    fun hideRow(row: ChannelsViewModel.Row) {
+        val neighbour = rowToFocusAfterHide(rows.map { it.key }, row.key)
+            ?.let { key -> rows.firstOrNull { it.key == key } }
+        if (neighbour != null) {
+            highlightedRow = neighbour
+            guideFocusTargetKey = neighbour.key
+            guideFocusRequestId++
+        }
+        viewModel.setRowHidden(row, true)
+        val name = row.primary.shownName
+        recordScope.launch {
+            // Source and id together: two providers can reuse a category id.
+            val category = graph.catalogRepository.liveCategories()
+                .firstOrNull { it.sourceId == row.primary.sourceId && it.id == row.primary.categoryId }
+                ?.name
+            val message = when {
+                neighbour == null -> context.getString(R.string.guide_channel_hidden_last, name)
+                category == null -> context.getString(R.string.guide_channel_hidden_no_category, name, neighbour.primary.shownName)
+                else -> context.getString(R.string.guide_channel_hidden, name, category, neighbour.primary.shownName)
+            }
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        }
+    }
 
     fun promptBackgroundIfNeeded() {
         if (RecordingBackgroundPrompt.shouldShow(context)) {
@@ -1633,6 +1662,13 @@ fun HomeScreen(
                             onTop.channelMenu = null
                         }
                     }
+                    RecordActionRow(
+                        stringResource(R.string.guide_hide_channel),
+                        blockActivation = onTop.guardChannelMenuSelectUntilRelease,
+                    ) {
+                        onTop.channelMenu = null
+                        if (channel.favourite || recordingThis != null) onTop.hideConfirm = menuRow else hideRow(menuRow)
+                    }
                     if (upcoming.isNotEmpty()) {
                         Spacer(Modifier.height(10.dp))
                         Text(
@@ -1664,6 +1700,53 @@ fun HomeScreen(
 
     onTop.offsetDialogChannel?.let { GuideOffsetDialog(it) { onTop.offsetDialogChannel = null } }
     onTop.mappingDialogChannel?.let { GuideMappingDialog(it) { onTop.mappingDialogChannel = null } }
+    onTop.hideConfirm?.let { row ->
+        val channel = row.primary
+        val recordingIt = activeRecordings.any { it.channelId == channel.id }
+        val startFocus = remember(row.key) { FocusRequester() }
+        Dialog(onDismissRequest = { onTop.hideConfirm = null }) {
+            LaunchedEffect(row.key) { runCatching { startFocus.requestFocus() } }
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 440.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(20.dp),
+            ) {
+                // Focus starts on this inert box, not on an action, so a stray OK confirms nothing.
+                Box(Modifier.size(1.dp).focusRequester(startFocus).focusable())
+                Text(
+                    stringResource(R.string.guide_hide_confirm_title, channel.shownName),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(10.dp))
+                if (channel.favourite) {
+                    Text(
+                        stringResource(R.string.guide_hide_confirm_favourite),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (recordingIt) {
+                    Text(
+                        stringResource(R.string.guide_hide_confirm_recording),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Spacer(Modifier.height(14.dp))
+                RecordActionRow(stringResource(R.string.common_cancel), primary = true) { onTop.hideConfirm = null }
+                RecordActionRow(stringResource(R.string.guide_hide_confirm_action)) {
+                    onTop.hideConfirm = null
+                    hideRow(row)
+                }
+            }
+        }
+    }
 
     if (onTop.showBackgroundPrompt) {
         RecordingBackgroundDialog(

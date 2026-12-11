@@ -131,6 +131,14 @@
     <string name="guide_favourite_removed">Removed “%1$s” from favourites</string>
     <string name="guide_record_now_playing">●  Record what\'s on now</string>
     <string name="guide_later_header">Later — record or remind</string>
+    <string name="guide_hide_channel">Hide channel</string>
+    <string name="guide_hide_confirm_title">Hide %1$s?</string>
+    <string name="guide_hide_confirm_favourite">It is one of your favourites, so it will leave Favourites too.</string>
+    <string name="guide_hide_confirm_recording">You are recording it right now. Hiding it does not stop the recording.</string>
+    <string name="guide_hide_confirm_action">Hide anyway</string>
+    <string name="guide_channel_hidden">%1$s hidden from %2$s. Moved up to %3$s. Restore it in Settings → Channels.</string>
+    <string name="guide_channel_hidden_no_category">%1$s hidden. Moved up to %2$s. Restore it in Settings → Channels.</string>
+    <string name="guide_channel_hidden_last">%1$s hidden. Restore it in Settings → Channels.</string>
     <string name="guide_catchup_earlier">Earlier — watch from start</string>
     <string name="catchup_yesterday">Yesterday %1$s</string>
     <string name="guide_no_info">No guide information</string>
