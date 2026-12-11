@@ -381,6 +381,12 @@
     <string name="vod_no_shows">Nincsenek sorozatok</string>
     <string name="vod_no_shows_provider">Ez a szolgáltató nem adott vissza sorozatokat.</string>
     <string name="vod_no_shows_add">Adjon hozzá egy szolgáltatót, hogy itt lássa a sorozatait.</string>
+    <string name="vod_movies_failed">Nem sikerült betölteni a filmeket</string>
+    <string name="vod_shows_failed">Nem sikerült betölteni a sorozatokat</string>
+    <string name="vod_failed_timeout">A szolgáltató túl sokáig küldte a listát.</string>
+    <string name="vod_failed_network">A szolgáltató nem érhető el. Ellenőrizd a kapcsolatot.</string>
+    <string name="vod_failed_too_large">A lista túl nagy ahhoz, hogy ez az eszköz betöltse.</string>
+    <string name="vod_failed_server">A szolgáltató szervere hibával válaszolt.</string>
     <string name="vod_loading_episodes">Epizódok betöltése…</string>
     <string name="vod_all">Összes</string>
     <string name="vod_search_hint">Filmek &amp; sorozatok keresése</string>

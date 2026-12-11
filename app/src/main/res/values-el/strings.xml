@@ -381,6 +381,12 @@
     <string name="vod_no_shows">Δεν υπάρχουν σειρές</string>
     <string name="vod_no_shows_provider">Αυτός ο πάροχος δεν επέστρεψε καμία σειρά.</string>
     <string name="vod_no_shows_add">Προσθέστε έναν πάροχο για να δείτε τις σειρές του εδώ.</string>
+    <string name="vod_movies_failed">Δεν ήταν δυνατή η φόρτωση ταινιών</string>
+    <string name="vod_shows_failed">Δεν ήταν δυνατή η φόρτωση σειρών</string>
+    <string name="vod_failed_timeout">Ο πάροχος άργησε πολύ να στείλει τη λίστα.</string>
+    <string name="vod_failed_network">Δεν ήταν δυνατή η σύνδεση με τον πάροχο. Ελέγξτε τη σύνδεσή σας.</string>
+    <string name="vod_failed_too_large">Η λίστα είναι πολύ μεγάλη για να φορτωθεί σε αυτή τη συσκευή.</string>
+    <string name="vod_failed_server">Ο διακομιστής του παρόχου απάντησε με σφάλμα.</string>
     <string name="vod_loading_episodes">Φόρτωση επεισοδίων…</string>
     <string name="vod_all">Όλα</string>
     <string name="vod_search_hint">Αναζήτηση ταινιών &amp; σειρών</string>

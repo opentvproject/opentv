@@ -381,6 +381,12 @@
     <string name="vod_no_shows">Geen series</string>
     <string name="vod_no_shows_provider">Deze provider heeft geen series teruggegeven.</string>
     <string name="vod_no_shows_add">Voeg een provider toe om hier de series te zien.</string>
+    <string name="vod_movies_failed">Films konden niet worden geladen</string>
+    <string name="vod_shows_failed">Series konden niet worden geladen</string>
+    <string name="vod_failed_timeout">De provider deed er te lang over om de lijst te sturen.</string>
+    <string name="vod_failed_network">De provider is niet bereikbaar. Controleer je verbinding.</string>
+    <string name="vod_failed_too_large">De lijst is te groot om op dit apparaat te laden.</string>
+    <string name="vod_failed_server">De server van de provider antwoordde met een fout.</string>
     <string name="vod_loading_episodes">Afleveringen laden…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Films en series zoeken</string>

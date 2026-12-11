@@ -381,6 +381,12 @@
     <string name="vod_no_shows">سریالی وجود ندارد</string>
     <string name="vod_no_shows_provider">این ارائه‌دهنده هیچ سریالی برنگرداند.</string>
     <string name="vod_no_shows_add">برای دیدن سریال‌های آن در اینجا، یک ارائه‌دهنده اضافه کنید.</string>
+    <string name="vod_movies_failed">بارگیری فیلم‌ها ممکن نشد</string>
+    <string name="vod_shows_failed">بارگیری سریال‌ها ممکن نشد</string>
+    <string name="vod_failed_timeout">ارسال فهرست از سوی ارائه‌دهنده بیش از حد طول کشید.</string>
+    <string name="vod_failed_network">دسترسی به ارائه‌دهنده ممکن نشد. اتصال خود را بررسی کنید.</string>
+    <string name="vod_failed_too_large">فهرست برای بارگیری در این دستگاه بیش از حد بزرگ است.</string>
+    <string name="vod_failed_server">سرور ارائه‌دهنده با خطا پاسخ داد.</string>
     <string name="vod_loading_episodes">در حال بارگذاری قسمت‌ها…</string>
     <string name="vod_all">همه</string>
     <string name="vod_search_hint">جستجوی فیلم‌ها و سریال‌ها</string>

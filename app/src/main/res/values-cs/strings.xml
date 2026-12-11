@@ -381,6 +381,12 @@
     <string name="vod_no_shows">Žádné seriály</string>
     <string name="vod_no_shows_provider">Tento poskytovatel nevrátil žádné seriály.</string>
     <string name="vod_no_shows_add">Přidejte poskytovatele a zobrazte zde jeho seriály.</string>
+    <string name="vod_movies_failed">Filmy se nepodařilo načíst</string>
+    <string name="vod_shows_failed">Seriály se nepodařilo načíst</string>
+    <string name="vod_failed_timeout">Poskytovateli trvalo odeslání seznamu příliš dlouho.</string>
+    <string name="vod_failed_network">Poskytovatele se nepodařilo zastihnout. Zkontrolujte připojení.</string>
+    <string name="vod_failed_too_large">Seznam je pro toto zařízení příliš velký.</string>
+    <string name="vod_failed_server">Server poskytovatele odpověděl chybou.</string>
     <string name="vod_loading_episodes">Načítání epizod…</string>
     <string name="vod_all">Vše</string>
     <string name="vod_search_hint">Hledat filmy a seriály</string>

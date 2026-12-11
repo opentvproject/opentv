@@ -381,6 +381,12 @@
     <string name="vod_no_shows">Tidak ada acara TV</string>
     <string name="vod_no_shows_provider">Penyedia ini tidak mengembalikan acara TV apa pun.</string>
     <string name="vod_no_shows_add">Tambahkan penyedia untuk melihat acara TV-nya di sini.</string>
+    <string name="vod_movies_failed">Tidak dapat memuat film</string>
+    <string name="vod_shows_failed">Tidak dapat memuat acara TV</string>
+    <string name="vod_failed_timeout">Penyedia terlalu lama mengirim daftar.</string>
+    <string name="vod_failed_network">Penyedia tidak dapat dihubungi. Periksa koneksi Anda.</string>
+    <string name="vod_failed_too_large">Daftar terlalu besar untuk dimuat di perangkat ini.</string>
+    <string name="vod_failed_server">Server penyedia menjawab dengan galat.</string>
     <string name="vod_loading_episodes">Memuat episode…</string>
     <string name="vod_all">Semua</string>
     <string name="vod_search_hint">Cari film &amp; acara TV</string>

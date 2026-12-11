@@ -381,6 +381,12 @@
     <string name="vod_no_shows">Inga serier</string>
     <string name="vod_no_shows_provider">Den här leverantören returnerade inga serier.</string>
     <string name="vod_no_shows_add">Lägg till en leverantör för att se dess serier här.</string>
+    <string name="vod_movies_failed">Det gick inte att läsa in filmer</string>
+    <string name="vod_shows_failed">Det gick inte att läsa in serier</string>
+    <string name="vod_failed_timeout">Leverantören tog för lång tid på sig att skicka listan.</string>
+    <string name="vod_failed_network">Det gick inte att nå leverantören. Kontrollera anslutningen.</string>
+    <string name="vod_failed_too_large">Listan är för stor för att läsas in på den här enheten.</string>
+    <string name="vod_failed_server">Leverantörens server svarade med ett fel.</string>
     <string name="vod_loading_episodes">Läser in avsnitt…</string>
     <string name="vod_all">Alla</string>
     <string name="vod_search_hint">Sök filmer &amp; serier</string>
