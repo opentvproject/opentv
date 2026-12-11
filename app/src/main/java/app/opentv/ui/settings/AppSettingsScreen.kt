@@ -545,6 +545,7 @@ private val OpenTvLanguages: List<Pair<String, String>> = listOf(
     "de" to "Deutsch",
     "it" to "Italiano",
     "pt" to "Português",
+    "pt-BR" to "Português (Brasil)",
     "nl" to "Nederlands",
     "pl" to "Polski",
     "ru" to "Русский",
