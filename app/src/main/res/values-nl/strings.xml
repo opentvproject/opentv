@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Zet er een weer aan in Instellingen → Providers om de zenders weer te zien.</string>
     <string name="guide_yesterday">Gisteren</string>
     <string name="rec_error_interrupted">De opname werd onderbroken voordat er iets was opgeslagen</string>
+    <string name="rec_error_missed">Gemist — het programma was afgelopen voordat de opname kon beginnen</string>
+    <string name="rec_error_missed_off">Gemist — opnemen stond uit</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Gids</string>
     <string name="player_catchup_title">Eerder</string>

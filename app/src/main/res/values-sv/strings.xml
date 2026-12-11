@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Slå på en igen under Inställningar → Leverantörer för att se dess kanaler igen.</string>
     <string name="guide_yesterday">Igår</string>
     <string name="rec_error_interrupted">Inspelningen avbröts innan något hann sparas</string>
+    <string name="rec_error_missed">Missad — programmet hade slutat innan inspelningen kunde starta</string>
+    <string name="rec_error_missed_off">Missad — inspelning var avstängd</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Guide</string>
     <string name="player_catchup_title">Tidigare</string>

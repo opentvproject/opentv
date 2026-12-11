@@ -523,6 +523,8 @@
     <string name="guide_providers_off_desc">설정 → 공급자에서 하나를 다시 켜면 해당 채널이 다시 표시됩니다.</string>
     <string name="guide_yesterday">어제</string>
     <string name="rec_error_interrupted">저장된 내용이 없는 상태에서 녹화가 중단되었습니다</string>
+    <string name="rec_error_missed">놓침 — 녹화를 시작하기 전에 프로그램이 끝났습니다</string>
+    <string name="rec_error_missed_off">놓침 — 녹화가 꺼져 있었습니다</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">편성표</string>
     <string name="player_catchup_title">이전 방송</string>

@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Включете отново някой от тях в Настройки → Доставчици, за да видите каналите му.</string>
     <string name="guide_yesterday">Вчера</string>
     <string name="rec_error_interrupted">Записът беше прекъснат, преди да се запази каквото и да било</string>
+    <string name="rec_error_missed">Пропуснато — предаването е свършило, преди записът да започне</string>
+    <string name="rec_error_missed_off">Пропуснато — записът беше изключен</string>
     <string name="player_live">НА ЖИВО</string>
     <string name="player_guide">Програма</string>
     <string name="player_catchup_title">По-рано</string>

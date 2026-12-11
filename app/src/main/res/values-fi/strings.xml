@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Kytke yksi takaisin päälle kohdassa Asetukset → Palveluntarjoajat nähdäksesi sen kanavat taas.</string>
     <string name="guide_yesterday">Eilen</string>
     <string name="rec_error_interrupted">Tallennus keskeytyi ennen kuin mitään ehdittiin tallentaa</string>
+    <string name="rec_error_missed">Jäi väliin — ohjelma päättyi ennen kuin tallennus ehti alkaa</string>
+    <string name="rec_error_missed_off">Jäi väliin — tallennus oli pois päältä</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Opas</string>
     <string name="player_catchup_title">Aiemmin</string>

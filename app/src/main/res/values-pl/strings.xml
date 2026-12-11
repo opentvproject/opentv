@@ -532,6 +532,8 @@
     <string name="guide_providers_off_desc">Włącz jednego z nich w Ustawienia → Dostawcy, aby znów zobaczyć jego kanały.</string>
     <string name="guide_yesterday">Wczoraj</string>
     <string name="rec_error_interrupted">Nagrywanie zostało przerwane, zanim cokolwiek zapisano</string>
+    <string name="rec_error_missed">Pominięte — program skończył się, zanim nagrywanie mogło się zacząć</string>
+    <string name="rec_error_missed_off">Pominięte — nagrywanie było wyłączone</string>
     <string name="player_live">NA ŻYWO</string>
     <string name="player_guide">Przewodnik</string>
     <string name="player_catchup_title">Wcześniej</string>

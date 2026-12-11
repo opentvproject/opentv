@@ -532,6 +532,8 @@
     <string name="guide_providers_off_desc">Включите один из них в разделе «Настройки → Провайдеры», чтобы снова видеть его каналы.</string>
     <string name="guide_yesterday">Вчера</string>
     <string name="rec_error_interrupted">Запись прервалась, прежде чем что-либо было сохранено</string>
+    <string name="rec_error_missed">Пропущено — передача закончилась до того, как запись могла начаться</string>
+    <string name="rec_error_missed_off">Пропущено — запись была выключена</string>
     <string name="player_live">ЭФИР</string>
     <string name="player_guide">Телегид</string>
     <string name="player_catchup_title">Раньше</string>

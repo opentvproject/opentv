@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Slå på en igjen under Innstillinger → Leverandører for å se kanalene på nytt.</string>
     <string name="guide_yesterday">I går</string>
     <string name="rec_error_interrupted">Opptaket ble avbrutt før noe ble lagret</string>
+    <string name="rec_error_missed">Gått glipp av — programmet var slutt før opptaket kunne starte</string>
+    <string name="rec_error_missed_off">Gått glipp av — opptak var slått av</string>
     <string name="player_live">DIREKTE</string>
     <string name="player_guide">Guide</string>
     <string name="player_catchup_title">Tidligere</string>

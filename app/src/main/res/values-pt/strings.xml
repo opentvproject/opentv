@@ -530,6 +530,8 @@
     <string name="guide_providers_off_desc">Volte a ligar um em Definições → Fornecedores para ver novamente os seus canais.</string>
     <string name="guide_yesterday">Ontem</string>
     <string name="rec_error_interrupted">A gravação foi interrompida antes de ser guardado qualquer conteúdo</string>
+    <string name="rec_error_missed">Perdida — o programa terminou antes de a gravação poder começar</string>
+    <string name="rec_error_missed_off">Perdida — a gravação estava desligada</string>
     <string name="player_live">DIRETO</string>
     <string name="player_guide">Guia</string>
     <string name="player_catchup_title">Antes</string>

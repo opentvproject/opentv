@@ -532,6 +532,8 @@
     <string name="guide_providers_off_desc">Ak chcete znova vidieť kanály, zapnite poskytovateľa v Nastavenia → Poskytovatelia.</string>
     <string name="guide_yesterday">Včera</string>
     <string name="rec_error_interrupted">Nahrávanie sa prerušilo skôr, ako sa čokoľvek uložilo</string>
+    <string name="rec_error_missed">Zmeškané — relácia sa skončila skôr, než sa nahrávanie mohlo začať</string>
+    <string name="rec_error_missed_off">Zmeškané — nahrávanie bolo vypnuté</string>
     <string name="player_live">NAŽIVO</string>
     <string name="player_guide">Program</string>
     <string name="player_catchup_title">Skôr</string>

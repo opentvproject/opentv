@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Ενεργοποιήστε ξανά έναν από τις Ρυθμίσεις → Πάροχοι για να δείτε ξανά τα κανάλια του.</string>
     <string name="guide_yesterday">Χθες</string>
     <string name="rec_error_interrupted">Η εγγραφή διακόπηκε πριν αποθηκευτεί οτιδήποτε</string>
+    <string name="rec_error_missed">Χάθηκε — το πρόγραμμα είχε τελειώσει πριν ξεκινήσει η εγγραφή</string>
+    <string name="rec_error_missed_off">Χάθηκε — η εγγραφή ήταν απενεργοποιημένη</string>
     <string name="player_live">ΖΩΝΤΑΝΑ</string>
     <string name="player_guide">Οδηγός</string>
     <string name="player_catchup_title">Νωρίτερα</string>

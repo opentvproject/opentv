@@ -416,6 +416,15 @@ class RecordingService : Service() {
             }
         }
 
+        /**
+         * Stop every capture, including one an alarm asked for that has not started writing yet:
+         * its start request is already queued ahead of this one.
+         */
+        fun stopAll(context: Context) {
+            val intent = Intent(context, RecordingService::class.java).apply { action = ACTION_STOP_ALL }
+            context.startService(intent)
+        }
+
         fun stop(context: Context, recordingId: Long) {
             val intent = Intent(context, RecordingService::class.java).apply {
                 action = ACTION_STOP

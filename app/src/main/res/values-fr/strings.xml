@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Réactivez-en un dans Paramètres → Fournisseurs pour revoir ses chaînes.</string>
     <string name="guide_yesterday">Hier</string>
     <string name="rec_error_interrupted">L\'enregistrement a été interrompu avant que quoi que ce soit ne soit enregistré</string>
+    <string name="rec_error_missed">Manqué — le programme était terminé avant que l\'enregistrement puisse commencer</string>
+    <string name="rec_error_missed_off">Manqué — l\'enregistrement était désactivé</string>
     <string name="player_live">DIRECT</string>
     <string name="player_guide">Guide</string>
     <string name="player_catchup_title">Plus tôt</string>

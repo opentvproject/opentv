@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Schalte unter Einstellungen → Anbieter einen wieder ein, um seine Sender wieder zu sehen.</string>
     <string name="guide_yesterday">Gestern</string>
     <string name="rec_error_interrupted">Die Aufnahme wurde unterbrochen, bevor etwas gespeichert wurde</string>
+    <string name="rec_error_missed">Verpasst — die Sendung war vorbei, bevor die Aufnahme starten konnte</string>
+    <string name="rec_error_missed_off">Verpasst — Aufnahme war ausgeschaltet</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Guide</string>
     <string name="player_catchup_title">Früher</string>

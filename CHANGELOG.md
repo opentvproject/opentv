@@ -5,7 +5,10 @@
 - **Recording can be switched off.** Settings → Recording has a new Recording switch. Off, every
   Record button, the Recordings shelf in Library and the "about to switch" banner go away, and
   nothing is booked or started. Nothing is deleted: recordings stay, and scheduled ones wait
-  until the switch is turned back on. (#41)
+  until the switch is turned back on. A booking whose programme ended in the meantime is marked
+  as missed rather than started. (#41)
+- **Missed bookings are marked as missed.** A scheduled recording whose programme ended while
+  OpenTV could not start it no longer runs late into an empty file; it shows as missed.
 - **Search by voice.** Search has a microphone button wherever the device has a speech
   recogniser (most Android TV and Google TV boxes, most phones): say a channel or programme and
   the results appear. The Search key on a remote opens Search already listening. (#32)

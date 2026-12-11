@@ -529,6 +529,8 @@
     <string name="guide_providers_off_desc">Reactivează unul în Setări → Furnizori pentru a-i vedea din nou canalele.</string>
     <string name="guide_yesterday">Ieri</string>
     <string name="rec_error_interrupted">Înregistrarea a fost întreruptă înainte să se salveze ceva</string>
+    <string name="rec_error_missed">Ratată — emisiunea se terminase înainte ca înregistrarea să poată începe</string>
+    <string name="rec_error_missed_off">Ratată — înregistrarea era dezactivată</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Ghid</string>
     <string name="player_catchup_title">Mai devreme</string>

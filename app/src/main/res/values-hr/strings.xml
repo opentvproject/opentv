@@ -529,6 +529,8 @@
     <string name="guide_providers_off_desc">Ponovno uključite jednoga u Postavke → Pružatelji usluga da opet vidite njegove kanale.</string>
     <string name="guide_yesterday">Jučer</string>
     <string name="rec_error_interrupted">Snimanje je prekinuto prije nego što je išta spremljeno</string>
+    <string name="rec_error_missed">Propušteno — emisija je završila prije nego što je snimanje moglo početi</string>
+    <string name="rec_error_missed_off">Propušteno — snimanje je bilo isključeno</string>
     <string name="player_live">UŽIVO</string>
     <string name="player_guide">Vodič</string>
     <string name="player_catchup_title">Ranije</string>

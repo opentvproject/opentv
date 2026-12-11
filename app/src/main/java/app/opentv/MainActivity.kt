@@ -345,6 +345,8 @@ private fun OpenTvApp(isTelevision: Boolean) {
     LaunchedEffect(watchRequest) {
         val req = watchRequest ?: return@LaunchedEffect
         app.opentv.core.RecordingSignals.consumeWatch()
+        // Recording switched off since the request was made: nothing to switch to.
+        if (!bootSettings.recordingEnabled.value) return@LaunchedEffect
         val fresh = System.currentTimeMillis() - req.requestedAtMillis < 10 * 60_000L
         if (req.recordingId != 0L && fresh) {
             val rec = runCatching {

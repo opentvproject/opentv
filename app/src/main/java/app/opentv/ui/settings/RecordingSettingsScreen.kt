@@ -79,9 +79,7 @@ import app.opentv.recording.RecordingStorage
 import app.opentv.recording.SmbClient
 import app.opentv.recording.SmbConfig
 import app.opentv.ui.ScreenHeader
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -174,12 +172,9 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
                 subtitle = stringResource(R.string.recset_enabled_desc),
                 checked = recordingEnabled,
             ) { enabled ->
-                settings.setRecordingEnabled(enabled)
-                // Not the screen's own scope: stopping captures and re-arming alarms has to finish
-                // even when the screen is left straight after the switch.
-                CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-                    runCatching { graph.recordingEngine.setEnabled(enabled) }
-                }
+                // The engine changes the setting at once and lines the alarms up behind it, one
+                // press at a time, whether or not this screen is still open.
+                graph.recordingEngine.setEnabled(enabled)
             }
             // Padding and the switch-over only shape a recording, so they go while recording is
             // off. Live pause is not recording and stays.

@@ -532,6 +532,8 @@
     <string name="guide_providers_off_desc">Увімкніть одного в Налаштування → Провайдери, щоб знову побачити його канали.</string>
     <string name="guide_yesterday">Учора</string>
     <string name="rec_error_interrupted">Запис перервано до того, як щось було збережено</string>
+    <string name="rec_error_missed">Пропущено — передача закінчилася до того, як запис міг початися</string>
+    <string name="rec_error_missed_off">Пропущено — запис було вимкнено</string>
     <string name="player_live">ЕФІР</string>
     <string name="player_guide">Програма</string>
     <string name="player_catchup_title">Раніше</string>

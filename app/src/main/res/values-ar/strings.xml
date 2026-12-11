@@ -538,6 +538,8 @@
     <string name="guide_providers_off_desc">أعد تشغيل أحدهم من الإعدادات ← مزوّدو الخدمة لرؤية قنواته مرة أخرى.</string>
     <string name="guide_yesterday">أمس</string>
     <string name="rec_error_interrupted">انقطع التسجيل قبل حفظ أي شيء</string>
+    <string name="rec_error_missed">فاته التسجيل — انتهى البرنامج قبل أن يبدأ التسجيل</string>
+    <string name="rec_error_missed_off">فاته التسجيل — كان التسجيل متوقفًا</string>
     <string name="player_live">مباشر</string>
     <string name="player_guide">الدليل</string>
     <string name="player_catchup_title">سابقًا</string>

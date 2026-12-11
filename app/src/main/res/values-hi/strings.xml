@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">चैनल फिर से देखने के लिए सेटिंग्स → प्रदाता में किसी एक को वापस चालू करें।</string>
     <string name="guide_yesterday">कल</string>
     <string name="rec_error_interrupted">कुछ भी सेव होने से पहले रिकॉर्डिंग रुक गई</string>
+    <string name="rec_error_missed">छूट गया — रिकॉर्डिंग शुरू होने से पहले ही कार्यक्रम खत्म हो गया था</string>
+    <string name="rec_error_missed_off">छूट गया — रिकॉर्डिंग बंद थी</string>
     <string name="player_live">लाइव</string>
     <string name="player_guide">गाइड</string>
     <string name="player_catchup_title">पहले</string>

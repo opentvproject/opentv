@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Kanallarını yeniden görmek için Ayarlar → Sağlayıcılar bölümünden birini tekrar açın.</string>
     <string name="guide_yesterday">Dün</string>
     <string name="rec_error_interrupted">Kayıt, herhangi bir şey kaydedilmeden kesildi</string>
+    <string name="rec_error_missed">Kaçırıldı — program, kayıt başlayamadan bitmişti</string>
+    <string name="rec_error_missed_off">Kaçırıldı — kayıt kapalıydı</string>
     <string name="player_live">CANLI</string>
     <string name="player_guide">Rehber</string>
     <string name="player_catchup_title">Daha önce</string>

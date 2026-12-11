@@ -217,7 +217,10 @@ fun SearchScreen(
             // Open ready to type; a search that arrived with its query already has what it needs.
             val fieldFocus = remember { FocusRequester() }
             LaunchedEffect(Unit) {
-                if (initialQuery.isBlank() && !startWithVoice) runCatching { fieldFocus.requestFocus() }
+                // Listening instead, when the search key opened this and there is something to listen.
+                if (initialQuery.isBlank() && !(startWithVoice && voiceAvailable)) {
+                    runCatching { fieldFocus.requestFocus() }
+                }
             }
             RemoteTextField(
                 value = query,

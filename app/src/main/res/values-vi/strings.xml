@@ -523,6 +523,8 @@
     <string name="guide_providers_off_desc">Bật lại một nhà cung cấp trong Cài đặt → Nhà cung cấp để thấy lại các kênh của nó.</string>
     <string name="guide_yesterday">Hôm qua</string>
     <string name="rec_error_interrupted">Bản ghi bị gián đoạn trước khi lưu được gì</string>
+    <string name="rec_error_missed">Bị lỡ — chương trình đã kết thúc trước khi có thể bắt đầu ghi</string>
+    <string name="rec_error_missed_off">Bị lỡ — tính năng ghi hình đang tắt</string>
     <string name="player_live">TRỰC TIẾP</string>
     <string name="player_guide">Lịch phát</string>
     <string name="player_catchup_title">Trước đó</string>

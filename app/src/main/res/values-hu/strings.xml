@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Kapcsoljon vissza egyet a Beállítások → Szolgáltatók menüben, hogy újra lássa a csatornáit.</string>
     <string name="guide_yesterday">Tegnap</string>
     <string name="rec_error_interrupted">A felvétel megszakadt, mielőtt bármi mentésre került volna</string>
+    <string name="rec_error_missed">Lemaradt — a műsor véget ért, mielőtt a felvétel elindulhatott volna</string>
+    <string name="rec_error_missed_off">Lemaradt — a felvétel ki volt kapcsolva</string>
     <string name="player_live">ÉLŐ</string>
     <string name="player_guide">Műsorújság</string>
     <string name="player_catchup_title">Korábban</string>

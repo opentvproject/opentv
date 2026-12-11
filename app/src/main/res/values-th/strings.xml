@@ -523,6 +523,8 @@
     <string name="guide_providers_off_desc">เปิดผู้ให้บริการกลับมาในการตั้งค่า → ผู้ให้บริการ เพื่อดูช่องของผู้ให้บริการนั้นอีกครั้ง</string>
     <string name="guide_yesterday">เมื่อวาน</string>
     <string name="rec_error_interrupted">การบันทึกถูกขัดจังหวะก่อนที่จะบันทึกสิ่งใดได้</string>
+    <string name="rec_error_missed">พลาด — รายการจบก่อนที่การบันทึกจะเริ่มได้</string>
+    <string name="rec_error_missed_off">พลาด — การบันทึกถูกปิดอยู่</string>
     <string name="player_live">สด</string>
     <string name="player_guide">ผังรายการ</string>
     <string name="player_catchup_title">ก่อนหน้า</string>

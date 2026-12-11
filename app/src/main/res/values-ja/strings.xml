@@ -523,6 +523,8 @@
     <string name="guide_providers_off_desc">「設定 → プロバイダー」でいずれかをオンに戻すと、再びチャンネルが表示されます。</string>
     <string name="guide_yesterday">昨日</string>
     <string name="rec_error_interrupted">何も保存されないうちに録画が中断されました</string>
+    <string name="rec_error_missed">見逃し — 録画を開始する前に番組が終了しました</string>
+    <string name="rec_error_missed_off">見逃し — 録画がオフになっていました</string>
     <string name="player_live">ライブ</string>
     <string name="player_guide">番組表</string>
     <string name="player_catchup_title">以前の番組</string>

@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">برای دیدن دوباره کانال‌ها، یکی را در تنظیمات ← ارائه‌دهندگان روشن کنید.</string>
     <string name="guide_yesterday">دیروز</string>
     <string name="rec_error_interrupted">ضبط پیش از ذخیره شدن چیزی قطع شد</string>
+    <string name="rec_error_missed">از دست رفت — برنامه پیش از شروع ضبط تمام شده بود</string>
+    <string name="rec_error_missed_off">از دست رفت — ضبط خاموش بود</string>
     <string name="player_live">زنده</string>
     <string name="player_guide">راهنما</string>
     <string name="player_catchup_title">قبل‌تر</string>

@@ -768,6 +768,8 @@
     <string name="guide_providers_off_desc">Vuelve a activar uno en Ajustes → Proveedores para ver sus canales de nuevo.</string>
     <string name="guide_yesterday">Ayer</string>
     <string name="rec_error_interrupted">La grabación se interrumpió antes de guardar nada</string>
+    <string name="rec_error_missed">Perdida — el programa terminó antes de que pudiera empezar la grabación</string>
+    <string name="rec_error_missed_off">Perdida — la grabación estaba desactivada</string>
     <string name="player_live">EN VIVO</string>
     <string name="player_guide">Guía</string>
     <string name="player_catchup_title">Antes</string>

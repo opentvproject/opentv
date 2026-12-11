@@ -526,6 +526,8 @@
     <string name="guide_providers_off_desc">Riattivane uno in Impostazioni → Provider per rivedere i suoi canali.</string>
     <string name="guide_yesterday">Ieri</string>
     <string name="rec_error_interrupted">La registrazione è stata interrotta prima che venisse salvato qualcosa</string>
+    <string name="rec_error_missed">Persa — il programma era finito prima che la registrazione potesse iniziare</string>
+    <string name="rec_error_missed_off">Persa — la registrazione era disattivata</string>
     <string name="player_live">DIRETTA</string>
     <string name="player_guide">Guida</string>
     <string name="player_catchup_title">Prima</string>

@@ -523,6 +523,8 @@
     <string name="guide_providers_off_desc">Aktifkan kembali salah satunya di Pengaturan → Penyedia untuk melihat salurannya lagi.</string>
     <string name="guide_yesterday">Kemarin</string>
     <string name="rec_error_interrupted">Rekaman terputus sebelum ada yang tersimpan</string>
+    <string name="rec_error_missed">Terlewat — acara sudah selesai sebelum rekaman bisa dimulai</string>
+    <string name="rec_error_missed_off">Terlewat — perekaman sedang dinonaktifkan</string>
     <string name="player_live">LANGSUNG</string>
     <string name="player_guide">Panduan</string>
     <string name="player_catchup_title">Sebelumnya</string>

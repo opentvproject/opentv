@@ -193,6 +193,8 @@
     <string name="rec_error_nothing">Nada foi gravado</string>
     <string name="rec_error_unsupported">Esta transmissão está em um formato que não permite gravação</string>
     <string name="rec_error_interrupted">A gravação foi interrompida antes que qualquer conteúdo fosse salvo</string>
+    <string name="rec_error_missed">Perdida — o programa terminou antes de a gravação poder começar</string>
+    <string name="rec_error_missed_off">Perdida — a gravação estava desligada</string>
     <string name="rec_error_usb_no_folder">Nenhuma pasta USB selecionada. Abra as configurações de gravação e selecione uma pasta na sua unidade.</string>
     <string name="rec_error_usb_unavailable">Unidade USB indisponível. Reconecte a unidade e selecione novamente a pasta nas configurações de gravação.</string>
     <string name="rec_background_prompt_title">Continuar gravando ao sair?</string>

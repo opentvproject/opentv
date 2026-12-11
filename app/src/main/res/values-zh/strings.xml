@@ -523,6 +523,8 @@
     <string name="guide_providers_off_desc">在“设置 → 提供商”中重新开启一个，即可再次看到其频道。</string>
     <string name="guide_yesterday">昨天</string>
     <string name="rec_error_interrupted">录制在保存任何内容之前被中断</string>
+    <string name="rec_error_missed">已错过 — 节目在录制开始前已结束</string>
+    <string name="rec_error_missed_off">已错过 — 录制功能已关闭</string>
     <string name="player_live">直播</string>
     <string name="player_guide">节目单</string>
     <string name="player_catchup_title">之前</string>
