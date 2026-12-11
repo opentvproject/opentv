@@ -107,6 +107,7 @@
     <string name="player_forward">กรอไปข้างหน้า</string>
     <string name="player_subtitles">คำบรรยาย</string>
     <string name="player_audio">เสียง</string>
+    <string name="player_error_unsupported_container">OpenTV ไม่รู้จักรูปแบบของสตรีมนี้ ลองเปิดช่องในเครื่องเล่นภายนอก เช่น VLC</string>
     <string name="player_quality">คุณภาพ</string>
     <string name="player_aspect">สัดส่วนภาพ</string>
     <string name="player_record">บันทึก</string>

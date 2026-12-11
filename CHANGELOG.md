@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Channels without `.m3u8` in their address play.** An HLS channel whose address has no
+  extension (`/play?id=1`, a short link to a playlist, some Samsung TV Plus and Plex lists) used
+  to stop with "unsupported container". OpenTV now tries it as HLS, and an address that asks for
+  HLS with `type=m3u8` or `output=hls` is opened as HLS straight away. A stream it still can't
+  read says so at once, instead of retrying for half a minute. (#43)
+- **Raw MPEG-TS from udpxy and rtp2httpd plays.** Multicast TV relayed over HTTP is joined
+  mid-stream, and its picture often has no clearly marked starting frame; OpenTV now starts on
+  the next complete picture, as VLC does, instead of never showing one. (#34)
+
 ## 0.14.7
 
 - **Films and episodes open in an external player too.** A film's page has a new "Open in

@@ -107,6 +107,7 @@
     <string name="player_forward">Tua tới</string>
     <string name="player_subtitles">Phụ đề</string>
     <string name="player_audio">Âm thanh</string>
+    <string name="player_error_unsupported_container">OpenTV không nhận ra định dạng của luồng này. Hãy thử mở kênh trong trình phát bên ngoài như VLC.</string>
     <string name="player_quality">Chất lượng</string>
     <string name="player_aspect">Tỷ lệ khung hình</string>
     <string name="player_record">Ghi hình</string>

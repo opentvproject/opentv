@@ -107,6 +107,7 @@
     <string name="player_forward">Kelaa eteen</string>
     <string name="player_subtitles">Tekstitys</string>
     <string name="player_audio">Ääni</string>
+    <string name="player_error_unsupported_container">OpenTV ei tunnista tämän lähetyksen muotoa. Kokeile avata kanava ulkoisessa soittimessa, kuten VLC:ssä.</string>
     <string name="player_quality">Laatu</string>
     <string name="player_aspect">Kuvasuhde</string>
     <string name="player_record">Tallenna</string>

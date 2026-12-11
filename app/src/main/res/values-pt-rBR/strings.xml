@@ -211,6 +211,7 @@
     <string name="player_no_rewind">Não é possível retroceder esta transmissão — o conteúdo anterior pode estar disponível no menu do canal</string>
     <string name="player_subtitles">Legendas</string>
     <string name="player_audio">Áudio</string>
+    <string name="player_error_unsupported_container">O OpenTV não reconhece o formato desta transmissão. Tente abrir o canal em um player externo como o VLC.</string>
     <string name="player_quality">Qualidade</string>
     <string name="player_aspect">Proporção</string>
     <string name="player_record">Gravar</string>

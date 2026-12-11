@@ -107,6 +107,7 @@
     <string name="player_forward">Maju</string>
     <string name="player_subtitles">Subtitel</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV tidak mengenali format siaran ini. Coba buka saluran di pemutar eksternal seperti VLC.</string>
     <string name="player_quality">Kualitas</string>
     <string name="player_aspect">Rasio</string>
     <string name="player_record">Rekam</string>

@@ -17,8 +17,8 @@ internal object AdaptiveLivePolicy {
     const val REBUFFER_STEP_MILLIS = 5_000L
     const val MAX_TARGET_MILLIS = 60_000L
 
-    fun appliesTo(isLive: Boolean, url: String): Boolean =
-        isLive && url.substringBefore('?').endsWith(".m3u8", ignoreCase = true)
+    /** Live HLS, judged by the address (see [StreamFormat.isHls]). */
+    fun appliesTo(isLive: Boolean, url: String): Boolean = isLive && StreamFormat.isHls(url)
 
     fun targetFor(savedTargetMillis: Long?): Long =
         savedTargetMillis

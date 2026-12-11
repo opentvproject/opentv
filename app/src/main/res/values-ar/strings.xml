@@ -107,6 +107,7 @@
     <string name="player_forward">تقديم</string>
     <string name="player_subtitles">الترجمة</string>
     <string name="player_audio">الصوت</string>
+    <string name="player_error_unsupported_container">لا يتعرّف OpenTV على تنسيق هذا البث. جرّب فتح القناة في مشغّل خارجي مثل VLC.</string>
     <string name="player_quality">الجودة</string>
     <string name="player_aspect">نسبة العرض</string>
     <string name="player_record">تسجيل</string>
