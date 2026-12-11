@@ -130,6 +130,32 @@ class ChannelNameNormalizerTest {
     }
 
     @Test
+    fun `an adult marker is never stripped so adult rows cannot fold into a kids channel`() {
+        // Real shape: the provider tags adult rows `XXX -`, which used to read as a country code.
+        val kids = ChannelNameNormalizer.normalize("Disney Channel HD")
+        for (name in listOf("XXX - Disney Channel", "XXX| DISNEY CHANNEL FHD", "(XXX) Disney Channel")) {
+            val adult = ChannelNameNormalizer.normalize(name)
+            assertThat(adult.groupKey).isNotEqualTo(kids.groupKey)
+            assertThat(adult.groupKey).startsWith("xxx")
+        }
+        // Real country codes are still stripped.
+        assertThat(ChannelNameNormalizer.normalize("UK| Disney Channel").groupKey).isEqualTo(kids.groupKey)
+    }
+
+    @Test
+    fun `adult names are recognised whole-word only`() {
+        val adult = listOf("XXX - Foo", "US| ADULT Bar", "Late Night 18+", "Erotica HD", "porn tv")
+        val fine = listOf("Disney Channel", "Sextet TV", "Taxxxi TV", "Adultery Weekly Podcast Radio")
+
+        for (n in adult) assertThat(ChannelNameNormalizer.isAdultName(n)).isTrue()
+        for (n in fine) assertThat(ChannelNameNormalizer.isAdultName(n)).isFalse()
+        // `Adult Swim` is a real mainstream channel and the one honest false positive. A wrongly
+        // "adult" row costs a missing guide; a wrongly "not adult" row costs far more, so the
+        // marker errs loud. Locked in so it stays deliberate.
+        assertThat(ChannelNameNormalizer.isAdultName("Adult Swim")).isTrue()
+    }
+
+    @Test
     fun `group keys ignore case punctuation and spacing`() {
         val keys = listOf("BBC One", "bbc-one", "B B C ONE", "BbcOne")
             .map { ChannelNameNormalizer.groupKeyOf(it) }

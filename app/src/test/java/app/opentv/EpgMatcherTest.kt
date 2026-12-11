@@ -222,6 +222,25 @@ class EpgMatcherTest {
     }
 
     @Test
+    fun `adult channels never borrow a mainstream guide and never lend theirs`() {
+        val idx = index(
+            "disney.us" to "Disney Channel",
+            "cartoonnetwork.us" to "Cartoon Network",
+            "adultswim.us" to "Adult Swim",
+            "xxxsomething.us" to "XXX Something",
+        )
+
+        assertThat(idx.find("XXX - Disney Channel")).isNull()
+        assertThat(idx.find("XXX| Cartoon Network")).isNull()
+        assertThat(idx.find("US| ADULT Cartoon Network HD")).isNull()
+        assertThat(idx.find("18+ Disney Channel")).isNull()
+        assertThat(idx.find("XXX Something")).isNull()
+        // The mainstream channels still match, and so does a real name that merely contains the word.
+        assertThat(idx.find("US| DISNEY CHANNEL HD")).isEqualTo("disney.us")
+        assertThat(idx.find("Cartoon Network")).isEqualTo("cartoonnetwork.us")
+    }
+
+    @Test
     fun `end to end - the exact names from the reporting provider`() {
         // The names that started all this, verbatim from the screen.
         val idx = index(

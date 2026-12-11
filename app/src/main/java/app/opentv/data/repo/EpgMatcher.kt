@@ -72,6 +72,8 @@ object EpgMatcher {
         fun matchName(providerName: String): String? {
             // A divider row (`###### ROMANIA ######`) is a label, not a channel.
             if (ChannelNameNormalizer.isSeparatorRow(providerName)) return null
+            // Adult channels never get a guessed guide: a wrong match here is the worst kind.
+            if (ChannelNameNormalizer.isAdultName(providerName)) return null
             val n = ChannelNameNormalizer.normalize(providerName)
             if (!n.keyFromName || isOnlyTags(n)) return null
             return match(n.groupKey)
@@ -143,6 +145,7 @@ object EpgMatcher {
 
         for ((epgId, name) in aliases) {
             for (candidate in listOf(name, epgId)) {
+                if (ChannelNameNormalizer.isAdultName(candidate)) continue
                 // Full normalise, not bare groupKeyOf: free guides append 'HD' to display
                 // names ('BBC One East HD'), which would otherwise never key-match a
                 // provider's 'BBC ONE EAST'. normalize() strips the quality token.

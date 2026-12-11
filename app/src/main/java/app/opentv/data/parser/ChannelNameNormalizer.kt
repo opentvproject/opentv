@@ -98,8 +98,26 @@ object ChannelNameNormalizer {
      * lose its BBC.
      */
     private val COUNTRY_PREFIX = Regex(
-        """^\s*(?:[\[(]([A-Z]{2,3})[\])]\s*[|:\-–—]?|([A-Z]{2,3})\s*[|:\-–—])\s*"""
+        """^\s*(?:[\[(]((?!XXX\b)[A-Z]{2,3})[\])]\s*[|:\-–—]?|((?!XXX\b)[A-Z]{2,3})\s*[|:\-–—])\s*"""
     )
+
+    /**
+     * Whole-word adult markers providers put in channel names (`XXX | ...`, `ADULT`, `18+`).
+     * Deliberately only unambiguous generic markers, not brand names: the parental PIN covers
+     * categories, and this exists for what happens *before* that: merging and guide matching.
+     */
+    private val ADULT_MARKER = Regex(
+        """(?<![\p{L}\p{Nd}])(?:xxx|porn|adults?|erotic[a]?|18\s?\+|18\s?plus)(?![\p{L}\p{Nd}])""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /**
+     * Whether [raw] announces itself as adult. Such a name must never fold into a mainstream
+     * channel's quality group or borrow its guide: `XXX - Disney` is not `Disney`, and a child
+     * switching quality on one must not land on the other. [COUNTRY_PREFIX] leaves `XXX` in the
+     * name for the same reason, so the group key keeps it (`xxxdisney`).
+     */
+    fun isAdultName(raw: String): Boolean = ADULT_MARKER.containsMatchIn(foldSuperscripts(raw))
 
     /**
      * Decorations providers use as separators or eye-catchers — stripped from the display
