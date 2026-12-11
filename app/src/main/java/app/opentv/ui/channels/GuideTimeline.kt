@@ -6,17 +6,17 @@
 package app.opentv.ui.channels
 
 import androidx.compose.runtime.Immutable
+import kotlin.math.roundToInt
 
 /**
- * The guide's clock. Rows are handed the time to the minute, not to the millisecond: a value
- * that only changes once a minute lets Compose skip every row whose inputs did not change, so a
- * d-pad press redraws the two rows whose highlight moved instead of every row on screen.
+ * The guide's clock. Rows are handed a time that only changes once a minute, on the minute
+ * boundary: an input that stays put between ticks lets Compose skip every row whose inputs did
+ * not change, so a d-pad press redraws the two rows whose highlight moved instead of every row
+ * on screen. The value itself is the real time at the tick, not a rounded one, so after a resume
+ * the live highlight is right at once.
  */
 object GuideClock {
     const val MINUTE_MILLIS = 60_000L
-
-    /** [millis] rounded down to the start of its minute. */
-    fun minuteFloor(millis: Long): Long = millis - Math.floorMod(millis, MINUTE_MILLIS)
 
     /**
      * How long to wait so the next tick lands on the next minute boundary. Never zero, so a tick
@@ -27,24 +27,26 @@ object GuideClock {
 
 /**
  * One piece of a guide row's programme strip, left to right: either empty space or a programme
- * block. Positions and widths are in dp along the strip, measured from the window's start.
+ * block. Sizes are whole pixels along the strip, measured from the window's start.
  */
 @Immutable
 sealed interface StripSlot {
-    val widthDp: Float
+    val widthPx: Int
 
     /** Space with nothing to draw: a gap in the schedule, or blocks culled off screen. */
     @Immutable
-    data class Gap(override val widthDp: Float) : StripSlot
+    data class Gap(override val widthPx: Int) : StripSlot
 
-    /** The programme at [index] in the row's list, drawn [widthDp] wide from [startDp]. */
+    /** The programme at [index] in the row's list, drawn from [startPx] to [endPx]. */
     @Immutable
-    data class Block(val index: Int, val startDp: Float, override val widthDp: Float) : StripSlot
+    data class Block(val index: Int, val startPx: Int, val endPx: Int) : StripSlot {
+        override val widthPx: Int get() = endPx - startPx
+    }
 }
 
-/** The part of the strip worth composing, in dp from the window's start. */
+/** The part of the strip worth composing, in pixels from the window's start. */
 @Immutable
-data class StripSpan(val fromDp: Float, val toDp: Float)
+data class StripSpan(val fromPx: Int, val toPx: Int)
 
 /**
  * The arithmetic behind a guide row's programme strip, kept out of Compose so it can be tested.
@@ -54,8 +56,26 @@ data class StripSpan(val fromDp: Float, val toDp: Float)
  * of the same width, so the strip keeps its exact length (and the scroll its exact extent) while
  * composing a fraction of the blocks. That matters most when the guide scrolls down: each row
  * that comes into view is composed from scratch.
+ *
+ * Everything is in whole pixels taken from rounded *absolute* positions. Rounding each piece's
+ * width on its own would let the error add up along the row — at a fractional density (1.33, or
+ * a 90 % guide size at 2×) blocks would drift off the time header and jump a pixel or two
+ * whenever culling merged a few of them into one spacer.
  */
 object GuideStrip {
+
+    /** Extra blocks kept either side of the visible span. */
+    const val SPAN_NEIGHBOURS = 1
+
+    /**
+     * Blocks always kept either side of the focused one. The scroll trails focus while it
+     * animates and a held RIGHT is not throttled, so the d-pad must find its next block from
+     * focus, not from where the scroll happens to be.
+     */
+    const val FOCUS_NEIGHBOURS = 3
+
+    /** [dp] from the window's start as an absolute pixel offset. */
+    fun px(dp: Float, density: Float): Int = (dp * density).roundToInt()
 
     /**
      * Lays out the programmes of one row. Starts and ends are parallel lists, start-ordered.
@@ -72,26 +92,28 @@ object GuideStrip {
         windowStartMillis: Long,
         minuteDp: Float,
         minBlockDp: Float,
+        density: Float,
     ): List<StripSlot> {
         val slots = ArrayList<StripSlot>(starts.size * 2)
         var cursor = windowStartMillis
         var x = 0f
+        var lastEndPx = 0
         var debt = 0f
         for (i in starts.indices) {
             val start = starts[i].coerceAtLeast(windowStartMillis)
             val gap = widthDp(cursor, start, minuteDp)
             val repaid = minOf(debt, gap)
             debt -= repaid
-            val spacer = gap - repaid
-            if (spacer > 0f) {
-                slots += StripSlot.Gap(spacer)
-                x += spacer
-            }
+            x += gap - repaid
             val end = ends[i]
             val trueWidth = widthDp(start, end, minuteDp)
             val drawn = maxOf(trueWidth, minBlockDp)
             debt += drawn - trueWidth
-            slots += StripSlot.Block(i, x, drawn)
+            val startPx = px(x, density)
+            val endPx = px(x + drawn, density)
+            if (startPx > lastEndPx) slots += StripSlot.Gap(startPx - lastEndPx)
+            slots += StripSlot.Block(i, startPx, endPx)
+            lastEndPx = endPx
             x += drawn
             cursor = end
         }
@@ -105,48 +127,55 @@ object GuideStrip {
      * already there before they slide in. Returns null while the viewport is unknown, which means
      * "compose everything".
      */
-    fun span(scrollPx: Int, viewportPx: Int, density: Float): StripSpan? {
-        if (viewportPx <= 0 || density <= 0f) return null
-        val step = viewportPx / 4f
-        val snapped = (scrollPx / step).toInt() * step
-        val from = snapped - step
-        val to = snapped + viewportPx + 2 * step
-        return StripSpan(from / density, to / density)
+    fun span(scrollPx: Int, viewportPx: Int): StripSpan? {
+        if (viewportPx <= 0) return null
+        val step = maxOf(1, viewportPx / 4)
+        val snapped = scrollPx / step * step
+        return StripSpan(snapped - step, snapped + viewportPx + 2 * step)
     }
 
     /**
-     * [slots] with every block outside [span] folded into gaps, adjacent gaps merged. The block
-     * just before the span and the one just after are always kept, so the d-pad always has a
-     * neighbour to move to and the scroll can follow it, exactly as if every block were there.
-     * The total width never changes.
+     * Which block indices to compose: those overlapping [span] plus [SPAN_NEIGHBOURS] either
+     * side, and [focusedIndex] (when a block in the row has focus) plus [FOCUS_NEIGHBOURS]
+     * either side — wherever the scroll is. Null [span] keeps everything.
      */
-    fun cull(slots: List<StripSlot>, span: StripSpan?): List<StripSlot> {
-        if (span == null) return slots
+    fun keep(slots: List<StripSlot>, span: StripSpan?, focusedIndex: Int = -1): (Int) -> Boolean {
+        if (span == null) return { true }
         val blocks = slots.filterIsInstance<StripSlot.Block>()
-        val first = blocks.indexOfFirst { it.startDp + it.widthDp > span.fromDp }
-        val last = blocks.indexOfLast { it.startDp < span.toDp }
-        // Keep one extra block either side. When nothing overlaps (a row whose schedule ends
-        // early, or starts late), keep the nearest block on each side of the span.
-        val keepFrom = if (first < 0) blocks.size - 1 else maxOf(0, first - 1)
-        val keepTo = if (last < 0) 0 else minOf(blocks.size - 1, last + 1)
+        val first = blocks.indexOfFirst { it.endPx > span.fromPx }
+        val last = blocks.indexOfLast { it.startPx < span.toPx }
+        // When nothing overlaps (a row whose schedule ends early, or starts late), keep the
+        // nearest block on that side of the span.
+        val from = if (first < 0) blocks.size - 1 else first - SPAN_NEIGHBOURS
+        val to = if (last < 0) 0 else last + SPAN_NEIGHBOURS
+        val focusFrom = focusedIndex - FOCUS_NEIGHBOURS
+        val focusTo = focusedIndex + FOCUS_NEIGHBOURS
+        return { i -> i in from..to || (focusedIndex >= 0 && i in focusFrom..focusTo) }
+    }
+
+    /**
+     * [slots] with every block not [keep]-ed folded into gaps, adjacent gaps merged. Sizes are
+     * whole pixels, so the total width and every kept block's edges never change.
+     */
+    fun cull(slots: List<StripSlot>, span: StripSpan?, focusedIndex: Int = -1): List<StripSlot> {
+        if (span == null) return slots
+        val keep = keep(slots, span, focusedIndex)
         val out = ArrayList<StripSlot>(slots.size)
-        var pending = 0f
-        var blockIndex = -1
+        var pending = 0
         for (slot in slots) {
-            val keep = slot is StripSlot.Block && ++blockIndex in keepFrom..keepTo
-            if (keep) {
-                if (pending > 0f) out += StripSlot.Gap(pending)
-                pending = 0f
+            if (slot is StripSlot.Block && keep(slot.index)) {
+                if (pending > 0) out += StripSlot.Gap(pending)
+                pending = 0
                 out += slot
             } else {
-                pending += slot.widthDp
+                pending += slot.widthPx
             }
         }
-        if (pending > 0f) out += StripSlot.Gap(pending)
+        if (pending > 0) out += StripSlot.Gap(pending)
         return out
     }
 
-    /** Minutes between two instants, as strip width. Never negative. */
+    /** Minutes between two instants, as strip width in dp. Never negative. */
     private fun widthDp(fromMillis: Long, toMillis: Long, minuteDp: Float): Float {
         val minutes = ((toMillis - fromMillis) / GuideClock.MINUTE_MILLIS).coerceAtLeast(0)
         return minutes * minuteDp

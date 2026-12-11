@@ -129,10 +129,12 @@ cheapest possible justification.
    pass, but the grid and the channel list both still called `System.currentTimeMillis()` during
    composition and handed it to every row, so every arrow press still recomposed every visible
    row. **Fixed properly after 0.14.7** (with a 9,000-channel report on an Onn box): the screen
-   owns a minute clock that ticks on the minute boundary and on every resume, and rows get the
-   time to the minute, so a press only recomposes the rows whose highlight moved. Each row's
-   strip also composes only the blocks near the screen (the rest of the 24-hour day becomes
-   spacers of the same width), which cuts the cost of every row the vertical scroll brings in.
+   owns a clock that ticks on the minute boundary and on every resume, and rows get a time that
+   only changes at those ticks, so a press only recomposes the rows whose highlight moved. Each
+   row's strip also composes only the blocks near the screen and near the focused block (the
+   rest of the 24-hour day becomes spacers of the same width, laid out in whole pixels from
+   absolute offsets so nothing drifts), which cuts the cost of every row the vertical scroll
+   brings in.
    Progress bars and strength marks can be switched off in Settings (issue #72). **What is
    left:** the preview still re-tunes the stream 700 ms after the highlight settles and the codec
    takes about a second to come up, which is the tail the user feels as a freeze; and these

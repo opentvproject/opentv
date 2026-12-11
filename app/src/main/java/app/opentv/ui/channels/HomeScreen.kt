@@ -172,9 +172,12 @@ fun HomeScreen(
     var returnFilterResetAttempted by remember { mutableStateOf(true) }
     var guideFocusTargetKey by remember { mutableStateOf<Any?>(null) }
     var guideFocusRequestId by remember { mutableIntStateOf(0) }
-    // The screen's clock, to the minute. It is the only clock the guide reads: rows given a time
-    // that only moves once a minute can be skipped on every d-pad press in between (issue #2).
-    var nowMillis by remember { mutableLongStateOf(GuideClock.minuteFloor(System.currentTimeMillis())) }
+    // The screen's clock, for drawing: the real time at each tick, and it only ticks on the minute
+    // boundary (and on resume). It is the only clock the guide reads, so rows given a time that
+    // only moves once a minute can be skipped on every d-pad press in between (issue #2).
+    // Decisions that need the time to the second (what can be recorded now, what is still to
+    // come) read the wall clock themselves.
+    var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
     // Recording from the guide: what's capturing now, and a scope to kick a capture off.
     val activeRecordings by graph.recordingRepository.observeActive().collectAsState(initial = emptyList())
@@ -391,7 +394,7 @@ fun HomeScreen(
     LaunchedEffect(resumeCount) {
         while (true) {
             val wall = System.currentTimeMillis()
-            nowMillis = GuideClock.minuteFloor(wall)
+            nowMillis = wall
             viewModel.tick()
             delay(GuideClock.millisUntilNextMinute(wall))
         }
@@ -814,7 +817,10 @@ fun HomeScreen(
                 chosenVariant = sourceOptions.firstOrNull { it.sourceId == channel.sourceId } ?: sourceOptions.first()
             }
         }
-        val liveNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
+        // The real time, not the drawing clock: a programme that began seconds ago is live now.
+        // Re-read when the dialog opens and on each tick, so it stays right while it is open.
+        val decisionNow = remember(programme, nowMillis) { System.currentTimeMillis() }
+        val liveNow = decisionNow in programme.startUtcMillis until programme.endUtcMillis
         val recordingThis = activeRecordings.firstOrNull { it.channelId == channel.id }
         Dialog(onDismissRequest = { recordTarget = null }) {
             Column(
@@ -878,7 +884,7 @@ fun HomeScreen(
                     Spacer(Modifier.height(16.dp))
                 }
 
-                val isPast = programme.endUtcMillis <= nowMillis
+                val isPast = programme.endUtcMillis <= decisionNow
                 when {
                     liveNow && recordingThis != null -> RecordActionRow(stringResource(R.string.rec_stop_recording), primary = true) {
                         graph.recordingEngine.stop(recordingThis.id)
@@ -1012,7 +1018,9 @@ fun HomeScreen(
         val channel = menuRow.primary
         val nowProg = menuRow.now
         val recordingThis = activeRecordings.firstOrNull { it.channelId == channel.id }
-        val upcoming = menuRow.programmes.filter { it.startUtcMillis > nowMillis }.take(8)
+        // The real time, as in the record dialog: what has already started is not "upcoming".
+        val menuNow = remember(menuRow, nowMillis) { System.currentTimeMillis() }
+        val upcoming = menuRow.programmes.filter { it.startUtcMillis > menuNow }.take(8)
         val heldPressFocusRequester = remember(menuRow.key) { FocusRequester() }
         Dialog(
             onDismissRequest = {

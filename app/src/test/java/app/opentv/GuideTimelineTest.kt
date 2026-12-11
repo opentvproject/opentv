@@ -10,28 +10,12 @@ import app.opentv.ui.channels.GuideStrip
 import app.opentv.ui.channels.StripSlot
 import app.opentv.ui.channels.StripSpan
 import com.google.common.truth.Truth.assertThat
+import kotlin.math.roundToInt
 import org.junit.Test
 
 class GuideTimelineTest {
 
     // ---- Minute clock -------------------------------------------------------------------------
-
-    @Test
-    fun minuteFloorDropsSecondsAndMillis() {
-        val minute = 29_000_000L * 60_000L
-        assertThat(GuideClock.minuteFloor(minute)).isEqualTo(minute)
-        assertThat(GuideClock.minuteFloor(minute + 1)).isEqualTo(minute)
-        assertThat(GuideClock.minuteFloor(minute + 59_999)).isEqualTo(minute)
-        assertThat(GuideClock.minuteFloor(minute + 60_000)).isEqualTo(minute + 60_000)
-    }
-
-    @Test
-    fun everyInstantInAMinuteGivesTheSameValue() {
-        // The whole point: rows see one value for a whole minute, so they can be skipped.
-        val minute = 29_000_000L * 60_000L
-        val values = (0 until 60_000 step 997).map { GuideClock.minuteFloor(minute + it) }.toSet()
-        assertThat(values).containsExactly(minute)
-    }
 
     @Test
     fun nextTickLandsOnTheMinuteBoundary() {
@@ -48,103 +32,119 @@ class GuideTimelineTest {
         assertThat(GuideClock.millisUntilNextMinute(minute)).isEqualTo(60_000L)
     }
 
+    @Test
+    fun ticksStayOnTheBoundaryWhenTheyWakeLate() {
+        // A tick that wakes a little late still aims the next one at the following boundary.
+        var now = 29_000_000L * 60_000L + 12_345L
+        repeat(5) {
+            now += GuideClock.millisUntilNextMinute(now) + 7 // woke 7 ms late
+            assertThat(Math.floorMod(now, 60_000L)).isEqualTo(7L)
+        }
+    }
+
     // ---- Strip layout -------------------------------------------------------------------------
 
     private val window = 1_000L * 60_000L
     private fun at(minutes: Int) = window + minutes * 60_000L
 
+    private fun layout(starts: List<Int>, ends: List<Int>, density: Float = 1f) = GuideStrip.layout(
+        starts = starts.map(::at),
+        ends = ends.map(::at),
+        windowStartMillis = window,
+        minuteDp = 4f,
+        minBlockDp = 72f,
+        density = density,
+    )
+
     @Test
     fun layoutPlacesBlocksByMinuteWithGapSpacers() {
-        val slots = GuideStrip.layout(
-            starts = listOf(at(0), at(60)),
-            ends = listOf(at(30), at(120)),
-            windowStartMillis = window,
-            minuteDp = 4f,
-            minBlockDp = 72f,
-        )
-        assertThat(slots).containsExactly(
-            StripSlot.Block(0, 0f, 120f),
-            StripSlot.Gap(120f),
-            StripSlot.Block(1, 240f, 240f),
+        assertThat(layout(listOf(0, 60), listOf(30, 120))).containsExactly(
+            StripSlot.Block(0, 0, 120),
+            StripSlot.Gap(120),
+            StripSlot.Block(1, 240, 480),
         ).inOrder()
     }
 
     @Test
     fun programmeStartedBeforeTheWindowIsDrawnFromItsStart() {
-        val slots = GuideStrip.layout(
-            starts = listOf(at(-45)),
-            ends = listOf(at(30)),
-            windowStartMillis = window,
-            minuteDp = 4f,
-            minBlockDp = 72f,
-        )
-        assertThat(slots).containsExactly(StripSlot.Block(0, 0f, 120f))
+        assertThat(layout(listOf(-45), listOf(30))).containsExactly(StripSlot.Block(0, 0, 120))
     }
 
     @Test
     fun shortBlockIsFlooredAndTheDebtIsRepaidFromTheNextGap() {
         // A 5-minute show would be 20dp; it borrows 52dp to reach 72dp, and the 30-minute gap
         // that follows (120dp) pays it back, so the next block still starts at its true minute.
-        val slots = GuideStrip.layout(
-            starts = listOf(at(0), at(35)),
-            ends = listOf(at(5), at(65)),
-            windowStartMillis = window,
-            minuteDp = 4f,
-            minBlockDp = 72f,
-        )
-        assertThat(slots).containsExactly(
-            StripSlot.Block(0, 0f, 72f),
-            StripSlot.Gap(68f),
-            StripSlot.Block(1, 140f, 120f),
+        assertThat(layout(listOf(0, 35), listOf(5, 65))).containsExactly(
+            StripSlot.Block(0, 0, 72),
+            StripSlot.Gap(68),
+            StripSlot.Block(1, 140, 260),
         ).inOrder()
+    }
+
+    @Test
+    fun fractionalDensityUsesRoundedAbsoluteEdges() {
+        // 4dp a minute at 1.33 is 5.32px a minute; 72dp at 1.8 (90 % guide at 2x) is 129.6px.
+        for (density in listOf(1.33f, 1.8f, 2.625f)) {
+            val starts = (0 until 40).map { it * 37 }
+            val slots = layout(starts, starts.map { it + if (it % 2 == 0) 5 else 31 }, density)
+            var x = 0
+            for (slot in slots) {
+                if (slot is StripSlot.Block) {
+                    assertThat(slot.startPx).isEqualTo(x)
+                    // Every edge is the rounded absolute position, so it can never drift.
+                    assertThat(slot.startPx).isEqualTo((starts[slot.index] * 4f * density).roundToInt())
+                }
+                x += slot.widthPx
+            }
+        }
+    }
+
+    @Test
+    fun fractionalDensityEdgesMatchTheTimeHeader() {
+        // Back-to-back half hours: each block edge must sit exactly on the header's slot edge.
+        val density = 1.33f
+        val slots = layout((0 until 48).map { it * 30 }, (1..48).map { it * 30 }, density)
+        slots.filterIsInstance<StripSlot.Block>().forEachIndexed { i, block ->
+            assertThat(block.startPx).isEqualTo(GuideStrip.px(i * 120f, density))
+            assertThat(block.endPx).isEqualTo(GuideStrip.px((i + 1) * 120f, density))
+        }
     }
 
     // ---- Visible span -------------------------------------------------------------------------
 
     @Test
     fun spanIsUnknownUntilTheStripIsMeasured() {
-        assertThat(GuideStrip.span(scrollPx = 0, viewportPx = 0, density = 2f)).isNull()
+        assertThat(GuideStrip.span(scrollPx = 0, viewportPx = 0)).isNull()
     }
 
     @Test
     fun spanCoversTheViewportWithAQuarterScreenEitherSide() {
-        // 1600px viewport at density 2 = 800dp; steps of 400px = 200dp.
-        val span = GuideStrip.span(scrollPx = 0, viewportPx = 1600, density = 2f)!!
-        assertThat(span).isEqualTo(StripSpan(fromDp = -200f, toDp = 1200f))
+        assertThat(GuideStrip.span(scrollPx = 0, viewportPx = 1600)).isEqualTo(StripSpan(-400, 2400))
     }
 
     @Test
     fun spanOnlyMovesInQuarterScreenSteps() {
-        val a = GuideStrip.span(scrollPx = 0, viewportPx = 1600, density = 2f)
-        val b = GuideStrip.span(scrollPx = 399, viewportPx = 1600, density = 2f)
-        val c = GuideStrip.span(scrollPx = 400, viewportPx = 1600, density = 2f)
-        assertThat(b).isEqualTo(a)
-        assertThat(c).isEqualTo(StripSpan(fromDp = 0f, toDp = 1400f))
+        val a = GuideStrip.span(scrollPx = 0, viewportPx = 1600)
+        assertThat(GuideStrip.span(scrollPx = 399, viewportPx = 1600)).isEqualTo(a)
+        assertThat(GuideStrip.span(scrollPx = 400, viewportPx = 1600)).isEqualTo(StripSpan(0, 2800))
     }
 
     @Test
     fun spanAlwaysContainsWhatIsOnScreen() {
         val viewport = 1600
-        val density = 2f
         for (scroll in 0..20_000 step 37) {
-            val span = GuideStrip.span(scroll, viewport, density)!!
-            assertThat(span.fromDp).isAtMost(scroll / density)
-            assertThat(span.toDp).isAtLeast((scroll + viewport) / density)
+            val span = GuideStrip.span(scroll, viewport)!!
+            assertThat(span.fromPx).isAtMost(scroll)
+            assertThat(span.toPx).isAtLeast(scroll + viewport)
         }
     }
 
     // ---- Culling ------------------------------------------------------------------------------
 
-    /** Twenty-four one-hour blocks, back to back: 240dp each. */
-    private val day: List<StripSlot> = GuideStrip.layout(
-        starts = (0 until 24).map { at(it * 60) },
-        ends = (0 until 24).map { at(it * 60 + 60) },
-        windowStartMillis = window,
-        minuteDp = 4f,
-        minBlockDp = 72f,
-    )
+    /** Twenty-four one-hour blocks, back to back: 240px each at density 1. */
+    private val day: List<StripSlot> = layout((0 until 24).map { it * 60 }, (1..24).map { it * 60 })
 
-    private fun List<StripSlot>.totalWidth() = sumOf { it.widthDp.toDouble() }
+    private fun List<StripSlot>.totalWidth() = sumOf { it.widthPx }
     private fun List<StripSlot>.blockIndices() = filterIsInstance<StripSlot.Block>().map { it.index }
 
     @Test
@@ -154,60 +154,82 @@ class GuideTimelineTest {
 
     @Test
     fun cullKeepsOverlappingBlocksPlusOneNeighbourEachSide() {
-        // 600..1100dp overlaps hours 2, 3 and 4 (480..1200); 1 and 5 are the neighbours.
-        val shown = GuideStrip.cull(day, StripSpan(600f, 1100f))
+        // 600..1100 overlaps hours 2, 3 and 4 (480..1200); 1 and 5 are the neighbours.
+        val shown = GuideStrip.cull(day, StripSpan(600, 1100))
         assertThat(shown.blockIndices()).containsExactly(1, 2, 3, 4, 5).inOrder()
-        assertThat(shown.first()).isEqualTo(StripSlot.Gap(240f))
-        assertThat(shown.last()).isEqualTo(StripSlot.Gap(18 * 240f))
+        assertThat(shown.first()).isEqualTo(StripSlot.Gap(240))
+        assertThat(shown.last()).isEqualTo(StripSlot.Gap(18 * 240))
     }
 
     @Test
-    fun cullNeverChangesTheStripWidth() {
-        for (from in -500..6_000 step 113) {
-            val shown = GuideStrip.cull(day, StripSpan(from.toFloat(), from + 1_400f))
-            assertThat(shown.totalWidth()).isEqualTo(day.totalWidth())
-            // Adjacent gaps are merged into one spacer.
-            shown.zipWithNext().forEach { (a, b) ->
-                assertThat(a is StripSlot.Gap && b is StripSlot.Gap).isFalse()
+    fun focusedBlockOutsideTheScrollSpanKeepsItsNeighbours() {
+        // The scroll still says hours 2..4 while focus has already run ahead to hour 9 (a held
+        // RIGHT outrunning the scroll animation). The blocks around focus must be there so the
+        // next RIGHT has somewhere to go.
+        val keep = GuideStrip.keep(day, StripSpan(600, 1100), focusedIndex = 9)
+        val kept = (0 until 24).filter(keep)
+        assertThat(kept).containsExactly(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12).inOrder()
+        for (i in 9 - GuideStrip.FOCUS_NEIGHBOURS..9 + GuideStrip.FOCUS_NEIGHBOURS) {
+            assertThat(keep(i)).isTrue()
+        }
+        assertThat(GuideStrip.FOCUS_NEIGHBOURS).isAtLeast(2)
+    }
+
+    @Test
+    fun focusFarFromTheSpanKeepsTwoSeparateRuns() {
+        val shown = GuideStrip.cull(day, StripSpan(0, 500), focusedIndex = 20)
+        assertThat(shown.blockIndices()).containsExactly(0, 1, 2, 3, 17, 18, 19, 20, 21, 22, 23).inOrder()
+        assertThat(shown.totalWidth()).isEqualTo(day.totalWidth())
+    }
+
+    @Test
+    fun noFocusMeansOnlyTheSpan() {
+        val keep = GuideStrip.keep(day, StripSpan(600, 1100), focusedIndex = -1)
+        assertThat((0 until 24).filter(keep)).containsExactly(1, 2, 3, 4, 5).inOrder()
+    }
+
+    @Test
+    fun cullNeverChangesTheStripWidthOrAnyEdge() {
+        for (density in listOf(1f, 1.33f, 1.8f)) {
+            val slots = layout((0 until 60).map { it * 23 }, (0 until 60).map { it * 23 + 9 }, density)
+            val edges = slots.filterIsInstance<StripSlot.Block>().associate { it.index to it.startPx }
+            for (from in -500..9_000 step 113) {
+                for (focus in listOf(-1, 0, 30, 59)) {
+                    val shown = GuideStrip.cull(slots, StripSpan(from, from + 1_400), focus)
+                    assertThat(shown.totalWidth()).isEqualTo(slots.totalWidth())
+                    var x = 0
+                    for (slot in shown) {
+                        if (slot is StripSlot.Block) assertThat(x).isEqualTo(edges.getValue(slot.index))
+                        x += slot.widthPx
+                    }
+                    // Adjacent gaps are merged into one spacer.
+                    shown.zipWithNext().forEach { (a, b) ->
+                        assertThat(a is StripSlot.Gap && b is StripSlot.Gap).isFalse()
+                    }
+                }
             }
         }
     }
 
     @Test
     fun cullAtTheStartKeepsTheFirstBlock() {
-        val shown = GuideStrip.cull(day, StripSpan(-200f, 1200f))
+        val shown = GuideStrip.cull(day, StripSpan(-200, 1200))
         assertThat(shown.blockIndices()).containsExactly(0, 1, 2, 3, 4, 5).inOrder()
     }
 
     @Test
     fun rowWhoseScheduleEndsBeforeTheSpanKeepsItsLastBlock() {
         val short = day.take(3)
-        val shown = GuideStrip.cull(short, StripSpan(2_000f, 3_400f))
+        val shown = GuideStrip.cull(short, StripSpan(2_000, 3_400))
         assertThat(shown.blockIndices()).containsExactly(2)
         assertThat(shown.totalWidth()).isEqualTo(short.totalWidth())
     }
 
     @Test
     fun rowWhoseScheduleStartsAfterTheSpanKeepsItsFirstBlock() {
-        val late = GuideStrip.layout(
-            starts = listOf(at(600), at(660)),
-            ends = listOf(at(660), at(720)),
-            windowStartMillis = window,
-            minuteDp = 4f,
-            minBlockDp = 72f,
-        )
-        val shown = GuideStrip.cull(late, StripSpan(-200f, 1200f))
+        val late = layout(listOf(600, 660), listOf(660, 720))
+        val shown = GuideStrip.cull(late, StripSpan(-200, 1200))
         assertThat(shown.blockIndices()).containsExactly(0)
         assertThat(shown.totalWidth()).isEqualTo(late.totalWidth())
-    }
-
-    @Test
-    fun culledBlocksKeepTheirPositions() {
-        val shown = GuideStrip.cull(day, StripSpan(2_000f, 3_000f))
-        var x = 0f
-        for (slot in shown) {
-            if (slot is StripSlot.Block) assertThat(slot.startDp).isEqualTo(x)
-            x += slot.widthDp
-        }
     }
 }

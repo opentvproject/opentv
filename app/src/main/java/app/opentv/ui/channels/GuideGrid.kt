@@ -43,6 +43,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,6 +61,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -107,13 +109,14 @@ import kotlinx.coroutines.launch
  * A press moves the highlight, which recomposes this grid; every row whose inputs did not change
  * is then skipped. So everything a row is given must be stable between presses: the time comes
  * in as [nowMillis] from the screen's minute clock (never read here), the strip span only changes
- * every quarter-screen of horizontal scroll, and each row's strength is remembered.
+ * every quarter-screen of horizontal scroll (or when focus moves along that row), and each
+ * row's strength is remembered.
  */
 @Composable
 fun GuideGrid(
     rows: List<ChannelsViewModel.Row>,
     windowStartMillis: Long,
-    /** The time to the minute, from the screen's [GuideClock] tick. */
+    /** The time at the screen's last [GuideClock] tick: changes once a minute, on the minute. */
     nowMillis: Long,
     selectedKey: Any?,
     focusRequestKey: Any? = null,
@@ -139,11 +142,10 @@ fun GuideGrid(
     // Which part of the strip to compose. derivedStateOf only signals when the snapped span
     // changes, and it is read inside each row's item scope, not here, so scrolling never
     // recomposes the grid itself. Until the strip has been measured, assume the screen's width.
-    val density = LocalDensity.current.density
     val screenWidthPx = LocalContext.current.resources.displayMetrics.widthPixels
-    val stripSpan = remember(scroll, density, screenWidthPx) {
+    val stripSpan = remember(scroll, screenWidthPx) {
         derivedStateOf {
-            GuideStrip.span(scroll.value, scroll.viewportSize.takeIf { it > 0 } ?: screenWidthPx, density)
+            GuideStrip.span(scroll.value, scroll.viewportSize.takeIf { it > 0 } ?: screenWidthPx)
         }
     }
     // Jumping to another day resets the horizontal scroll to that day's start; a within-day time
@@ -213,7 +215,7 @@ fun ChannelList(
     onOpenRowOptions: (ChannelsViewModel.Row) -> Unit,
     onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
-    /** The time to the minute, from the screen's [GuideClock] tick. */
+    /** The time at the screen's last [GuideClock] tick: changes once a minute, on the minute. */
     nowMillis: Long,
     onExitLeftFromChannel: () -> Boolean = { false },
     /** Progress bars and strength marks; off in Settings for a lighter list (issue #72). */
@@ -479,11 +481,16 @@ private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundat
                 .horizontalScroll(scroll)
                 .background(MaterialTheme.colorScheme.surface),
         ) {
-            // A label every half hour across the whole window.
+            // A label every half hour across the whole window. Widths are differences of rounded
+            // absolute offsets, exactly as the rows' blocks are, so the two never drift apart at a
+            // fractional density.
+            val density = LocalDensity.current.density
             repeat(HOURS_IN_WINDOW * 2) { i ->
                 val slotStart = windowStartMillis + i * HALF_HOUR_MS
+                val fromPx = GuideStrip.px(i * HALF_HOUR_WIDTH.value, density)
+                val toPx = GuideStrip.px((i + 1) * HALF_HOUR_WIDTH.value, density)
                 Box(
-                    Modifier.width(HALF_HOUR_WIDTH).height(28.dp).padding(start = 6.dp),
+                    Modifier.widthPx(toPx - fromPx).height(28.dp).padding(start = 6.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     Text(
@@ -636,32 +643,45 @@ private fun GuideRow(
                     )
                 }
             } else {
-                // Laid out once per schedule, then culled to what is near the screen. Blocks are
-                // keyed so a block keeps its focus and state when blocks before it are folded
+                // Laid out once per schedule (in whole pixels, from rounded absolute offsets), then
+                // culled to what is near the screen and near the focused block. The focused block
+                // is tracked here because the scroll trails focus while it animates: the next
+                // block along must already exist when RIGHT is pressed again. Blocks are keyed by
+                // index so a block keeps its focus and state when blocks before it are folded
                 // into a spacer or brought back.
-                val slots = remember(programmes, windowStartMillis) {
+                val density = LocalDensity.current.density
+                var focusedBlock by remember { mutableIntStateOf(-1) }
+                val slots = remember(programmes, windowStartMillis, density) {
                     GuideStrip.layout(
                         starts = programmes.map { it.startUtcMillis },
                         ends = programmes.map { it.endUtcMillis },
                         windowStartMillis = windowStartMillis,
                         minuteDp = MINUTE_DP,
                         minBlockDp = MIN_BLOCK_WIDTH.value,
+                        density = density,
                     )
                 }
-                val shown = remember(slots, span) { GuideStrip.cull(slots, span) }
+                val shown = remember(slots, span, focusedBlock) { GuideStrip.cull(slots, span, focusedBlock) }
                 for (slot in shown) {
                     when (slot) {
-                        is StripSlot.Gap -> Spacer(Modifier.width(slot.widthDp.dp))
+                        is StripSlot.Gap -> Spacer(Modifier.widthPx(slot.widthPx))
                         is StripSlot.Block -> {
                             val programme = programmes[slot.index]
-                            key(programme.startUtcMillis) {
+                            key(slot.index, programme.startUtcMillis) {
                                 val isNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
                                 ProgrammeBlock(
                                     title = programme.title,
-                                    width = slot.widthDp.dp,
+                                    widthPx = slot.widthPx,
                                     isNow = isNow,
                                     progress = if (isNow && showProgress) programme.progressAt(nowMillis) else 0f,
                                     onClick = { onProgramme(programme) },
+                                    onFocusChange = { isFocused ->
+                                        if (isFocused) {
+                                            focusedBlock = slot.index
+                                        } else if (focusedBlock == slot.index) {
+                                            focusedBlock = -1
+                                        }
+                                    },
                                 )
                             }
                         }
@@ -673,14 +693,21 @@ private fun GuideRow(
 }
 
 @Composable
-private fun ProgrammeBlock(title: String, width: Dp, isNow: Boolean, progress: Float, onClick: () -> Unit) {
+private fun ProgrammeBlock(
+    title: String,
+    widthPx: Int,
+    isNow: Boolean,
+    progress: Float,
+    onClick: () -> Unit,
+    onFocusChange: (Boolean) -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
     // Performance on TV boxes: a guide screen holds hundreds of these, so no `clip()` (each one
     // would get its own render layer) - the shape is drawn by background/border instead - and a
     // single focus node via `clickable` (an extra `focusable()` doubled the focus tree).
     Box(
         Modifier
-            .width(width)
+            .widthPx(widthPx)
             .fillMaxSize()
             .padding(end = 3.dp)
             .background(
@@ -698,7 +725,10 @@ private fun ProgrammeBlock(title: String, width: Dp, isNow: Boolean, progress: F
                     BLOCK_SHAPE,
                 ) else Modifier,
             )
-            .onFocusChanged { focused = it.isFocused }
+            .onFocusChanged {
+                focused = it.isFocused
+                onFocusChange(it.isFocused)
+            }
             .clickable(onClick = onClick),
     ) {
         Text(
@@ -726,6 +756,12 @@ private fun ProgrammeBlock(title: String, width: Dp, isNow: Boolean, progress: F
             )
         }
     }
+}
+
+/** An exact width in pixels: guide strips are laid out in whole pixels so nothing drifts. */
+private fun Modifier.widthPx(px: Int): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minWidth = px, maxWidth = px))
+    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
 
 /**
