@@ -107,6 +107,7 @@
     <string name="player_forward">Avançar</string>
     <string name="player_subtitles">Legendas</string>
     <string name="player_audio">Áudio</string>
+    <string name="player_error_unsupported_container">O OpenTV não reconhece o formato desta transmissão. Experimente abrir o canal num leitor externo como o VLC.</string>
     <string name="player_quality">Qualidade</string>
     <string name="player_aspect">Proporção</string>
     <string name="player_record">Gravar</string>

@@ -8,6 +8,14 @@
   category, the way other players do. When the list really can't be loaded, Movies and Shows now
   say why (too slow, unreachable, too large, or the provider's error) with a Try again button,
   instead of claiming the provider has none. (#36, #9)
+- **Channels without `.m3u8` in their address play.** An HLS channel whose address has no
+  extension (`/play?id=1`, a short link to a playlist, some Samsung TV Plus and Plex lists) used
+  to stop with "unsupported container". OpenTV now tries it as HLS, and an address that asks for
+  HLS with `type=m3u8` or `output=hls` is opened as HLS straight away. A stream it still can't
+  read says so at once, instead of retrying for half a minute. (#43)
+- **Raw MPEG-TS from udpxy and rtp2httpd plays.** Multicast TV relayed over HTTP is joined
+  mid-stream, and its picture often has no clearly marked starting frame; OpenTV now starts on
+  the next complete picture, as VLC does, instead of never showing one. (#34)
 - **Recording can be switched off.** Settings → Recording has a new Recording switch. Off, every
   Record button, the Recordings shelf in Library and the "about to switch" banner go away, and
   nothing is booked or started. Nothing is deleted: recordings stay, and scheduled ones wait

@@ -107,6 +107,7 @@
     <string name="player_forward">Derulare înainte</string>
     <string name="player_subtitles">Subtitrări</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV nu recunoaște formatul acestui flux. Încearcă să deschizi canalul într-un player extern, cum ar fi VLC.</string>
     <string name="player_quality">Calitate</string>
     <string name="player_aspect">Raport aspect</string>
     <string name="player_record">Înregistrare</string>

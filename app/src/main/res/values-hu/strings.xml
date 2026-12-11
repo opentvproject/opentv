@@ -107,6 +107,7 @@
     <string name="player_forward">Előretekerés</string>
     <string name="player_subtitles">Feliratok</string>
     <string name="player_audio">Hang</string>
+    <string name="player_error_unsupported_container">Az OpenTV nem ismeri fel ennek az adásnak a formátumát. Próbálja megnyitni a csatornát egy külső lejátszóban, például a VLC-ben.</string>
     <string name="player_quality">Minőség</string>
     <string name="player_aspect">Képarány</string>
     <string name="player_record">Felvétel</string>

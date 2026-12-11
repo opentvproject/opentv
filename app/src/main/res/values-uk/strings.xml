@@ -107,6 +107,7 @@
     <string name="player_forward">Перемотка вперед</string>
     <string name="player_subtitles">Субтитри</string>
     <string name="player_audio">Аудіо</string>
+    <string name="player_error_unsupported_container">OpenTV не розпізнає формат цього потоку. Спробуйте відкрити канал у зовнішньому плеєрі, наприклад VLC.</string>
     <string name="player_quality">Якість</string>
     <string name="player_aspect">Формат</string>
     <string name="player_record">Запис</string>

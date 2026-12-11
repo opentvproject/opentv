@@ -107,6 +107,7 @@
     <string name="player_forward">Avancer</string>
     <string name="player_subtitles">Sous-titres</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV ne reconnaît pas le format de ce flux. Essayez d\'ouvrir la chaîne dans un lecteur externe comme VLC.</string>
     <string name="player_quality">Qualité</string>
     <string name="player_aspect">Format</string>
     <string name="player_record">Enregistrer</string>

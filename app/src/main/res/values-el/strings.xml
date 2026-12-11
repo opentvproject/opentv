@@ -107,6 +107,7 @@
     <string name="player_forward">Εμπρός</string>
     <string name="player_subtitles">Υπότιτλοι</string>
     <string name="player_audio">Ήχος</string>
+    <string name="player_error_unsupported_container">Το OpenTV δεν αναγνωρίζει τη μορφή αυτής της ροής. Δοκιμάστε να ανοίξετε το κανάλι σε εξωτερική εφαρμογή αναπαραγωγής, όπως το VLC.</string>
     <string name="player_quality">Ποιότητα</string>
     <string name="player_aspect">Αναλογία</string>
     <string name="player_record">Εγγραφή</string>

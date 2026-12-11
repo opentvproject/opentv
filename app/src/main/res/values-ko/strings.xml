@@ -107,6 +107,7 @@
     <string name="player_forward">빨리 감기</string>
     <string name="player_subtitles">자막</string>
     <string name="player_audio">오디오</string>
+    <string name="player_error_unsupported_container">OpenTV가 이 스트림의 형식을 인식하지 못합니다. VLC 같은 외부 플레이어에서 채널을 열어 보세요.</string>
     <string name="player_quality">화질</string>
     <string name="player_aspect">화면비</string>
     <string name="player_record">녹화</string>

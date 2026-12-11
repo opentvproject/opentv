@@ -107,6 +107,7 @@
     <string name="player_forward">جلو بردن</string>
     <string name="player_subtitles">زیرنویس</string>
     <string name="player_audio">صدا</string>
+    <string name="player_error_unsupported_container">OpenTV قالب این پخش را تشخیص نمی‌دهد. کانال را در یک پخش‌کننده خارجی مانند VLC باز کنید.</string>
     <string name="player_quality">کیفیت</string>
     <string name="player_aspect">نسبت تصویر</string>
     <string name="player_record">ضبط</string>
