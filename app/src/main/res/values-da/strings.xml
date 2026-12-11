@@ -383,6 +383,12 @@
     <string name="vod_no_shows">Ingen serier</string>
     <string name="vod_no_shows_provider">Denne udbyder returnerede ingen serier.</string>
     <string name="vod_no_shows_add">Tilføj en udbyder for at se dens serier her.</string>
+    <string name="vod_movies_failed">Kunne ikke indlæse film</string>
+    <string name="vod_shows_failed">Kunne ikke indlæse serier</string>
+    <string name="vod_failed_timeout">Udbyderen var for længe om at sende listen.</string>
+    <string name="vod_failed_network">Udbyderen kunne ikke nås. Tjek din forbindelse.</string>
+    <string name="vod_failed_too_large">Listen er for stor til, at denne enhed kan indlæse den.</string>
+    <string name="vod_failed_server">Udbyderens server svarede med en fejl.</string>
     <string name="vod_loading_episodes">Indlæser episoder…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Søg i film &amp; serier</string>

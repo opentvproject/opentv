@@ -383,6 +383,12 @@
     <string name="vod_no_shows">TV番組がありません</string>
     <string name="vod_no_shows_provider">このプロバイダーからTV番組は取得されませんでした。</string>
     <string name="vod_no_shows_add">プロバイダーを追加すると、ここにTV番組が表示されます。</string>
+    <string name="vod_movies_failed">映画を読み込めませんでした</string>
+    <string name="vod_shows_failed">TV番組を読み込めませんでした</string>
+    <string name="vod_failed_timeout">プロバイダーからのリスト送信に時間がかかりすぎました。</string>
+    <string name="vod_failed_network">プロバイダーに接続できませんでした。接続を確認してください。</string>
+    <string name="vod_failed_too_large">リストが大きすぎて、このデバイスでは読み込めません。</string>
+    <string name="vod_failed_server">プロバイダーのサーバーがエラーを返しました。</string>
     <string name="vod_loading_episodes">エピソードを読み込み中…</string>
     <string name="vod_all">すべて</string>
     <string name="vod_search_hint">映画・TV番組を検索</string>

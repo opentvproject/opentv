@@ -383,6 +383,12 @@
     <string name="vod_no_shows">لا توجد مسلسلات</string>
     <string name="vod_no_shows_provider">لم يقدّم هذا المزوّد أي مسلسلات.</string>
     <string name="vod_no_shows_add">أضف مزوّد خدمة لعرض مسلسلاته هنا.</string>
+    <string name="vod_movies_failed">تعذّر تحميل الأفلام</string>
+    <string name="vod_shows_failed">تعذّر تحميل المسلسلات</string>
+    <string name="vod_failed_timeout">استغرق مزوّد الخدمة وقتًا طويلًا لإرسال القائمة.</string>
+    <string name="vod_failed_network">تعذّر الوصول إلى مزوّد الخدمة. تحقّق من اتصالك.</string>
+    <string name="vod_failed_too_large">القائمة كبيرة جدًا بحيث لا يستطيع هذا الجهاز تحميلها.</string>
+    <string name="vod_failed_server">ردّ خادم مزوّد الخدمة بخطأ.</string>
     <string name="vod_loading_episodes">جارٍ تحميل الحلقات…</string>
     <string name="vod_all">الكل</string>
     <string name="vod_search_hint">البحث عن الأفلام والمسلسلات</string>

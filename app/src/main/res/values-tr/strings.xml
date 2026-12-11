@@ -383,6 +383,12 @@
     <string name="vod_no_shows">Dizi yok</string>
     <string name="vod_no_shows_provider">Bu sağlayıcı hiç dizi döndürmedi.</string>
     <string name="vod_no_shows_add">Dizilerini burada görmek için bir sağlayıcı ekleyin.</string>
+    <string name="vod_movies_failed">Filmler yüklenemedi</string>
+    <string name="vod_shows_failed">Diziler yüklenemedi</string>
+    <string name="vod_failed_timeout">Sağlayıcının listeyi göndermesi çok uzun sürdü.</string>
+    <string name="vod_failed_network">Sağlayıcıya ulaşılamadı. Bağlantınızı kontrol edin.</string>
+    <string name="vod_failed_too_large">Liste bu cihazda yüklenemeyecek kadar büyük.</string>
+    <string name="vod_failed_server">Sağlayıcının sunucusu bir hatayla yanıt verdi.</string>
     <string name="vod_loading_episodes">Bölümler yükleniyor…</string>
     <string name="vod_all">Tümü</string>
     <string name="vod_search_hint">Film ve dizilerde ara</string>

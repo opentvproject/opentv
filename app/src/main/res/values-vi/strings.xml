@@ -383,6 +383,12 @@
     <string name="vod_no_shows">Không có phim bộ</string>
     <string name="vod_no_shows_provider">Nhà cung cấp này không trả về phim bộ nào.</string>
     <string name="vod_no_shows_add">Thêm nhà cung cấp để xem phim bộ của họ ở đây.</string>
+    <string name="vod_movies_failed">Không thể tải phim</string>
+    <string name="vod_shows_failed">Không thể tải phim bộ</string>
+    <string name="vod_failed_timeout">Nhà cung cấp mất quá nhiều thời gian để gửi danh sách.</string>
+    <string name="vod_failed_network">Không thể kết nối với nhà cung cấp. Hãy kiểm tra kết nối của bạn.</string>
+    <string name="vod_failed_too_large">Danh sách quá lớn để tải trên thiết bị này.</string>
+    <string name="vod_failed_server">Máy chủ của nhà cung cấp đã trả về lỗi.</string>
     <string name="vod_loading_episodes">Đang tải tập phim…</string>
     <string name="vod_all">Tất cả</string>
     <string name="vod_search_hint">Tìm phim &amp; phim bộ</string>

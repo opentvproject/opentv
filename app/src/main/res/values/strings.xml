@@ -639,6 +639,12 @@
     <string name="vod_no_shows">No shows</string>
     <string name="vod_no_shows_provider">This provider didn\'t return any shows.</string>
     <string name="vod_no_shows_add">Add a provider to see its shows here.</string>
+    <string name="vod_movies_failed">Couldn\'t load movies</string>
+    <string name="vod_shows_failed">Couldn\'t load shows</string>
+    <string name="vod_failed_timeout">The provider took too long to send the list.</string>
+    <string name="vod_failed_network">The provider couldn\'t be reached. Check your connection.</string>
+    <string name="vod_failed_too_large">The list is too large for this device to load.</string>
+    <string name="vod_failed_server">The provider\'s server answered with an error.</string>
     <string name="vod_loading_episodes">Loading episodes…</string>
     <string name="vod_all">All</string>
     <string name="vod_search_hint">Search movies &amp; shows</string>
