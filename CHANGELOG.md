@@ -7,6 +7,11 @@
   can play on-demand titles as well as live channels. (#86)
 - **Search opens a film's page.** Picking a film in search now shows its page, as it does from
   a category, instead of starting it straight away. (#86)
+- **Settings → Categories follows Original mode.** With the channel list set to Original,
+  Live TV categories are listed under the provider's own names (with prefixes like `UK|`) instead
+  of the shortened, merged ones, the same as in Live TV. (#89)
+- **Brazilian Portuguese.** The app is now fully translated into Português (Brasil). Thanks to
+  @serajr. (#88)
 
 ## 0.14.6
 

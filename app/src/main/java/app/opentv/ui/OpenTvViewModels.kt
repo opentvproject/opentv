@@ -1904,11 +1904,17 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
         val isHidden: Boolean,
         /** Live TV only: every [AppSettings.categoryKey] folded into this group, which hiding switches off. */
         val categoryKeys: List<String> = emptyList(),
+        /**
+         * What the saved order stores for this row. Usually [key]; in Original mode it's the provider's
+         * category id, as the Live TV rail sorts by, while [key] stays unique across providers.
+         */
+        val orderKey: String = key,
     )
 
     private data class Params(
         val kind: StreamKind,
         val sourceId: Long?,
+        val mode: AppSettings.PlaylistMode,
         val hiddenLive: Set<String>,
         val orderLive: List<String>,
         val hiddenMovie: Set<String>,
@@ -1925,7 +1931,7 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
     @OptIn(ExperimentalCoroutinesApi::class)
     val categories: StateFlow<List<CategoryItem>> =
         combine(
-            combine(selectedKind, selectedSource) { kind, sourceId -> kind to sourceId },
+            combine(selectedKind, selectedSource, settings.playlistMode, ::Triple),
             combine(settings.offCategories, settings.liveCategoryOrder, ::CategoryPreferences),
             combine(settings.userHiddenMovieCategories, settings.movieCategoryOrder, ::CategoryPreferences),
             combine(settings.userHiddenSeriesCategories, settings.seriesCategoryOrder, ::CategoryPreferences),
@@ -1933,6 +1939,7 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
             Params(
                 kind = selection.first,
                 sourceId = selection.second,
+                mode = selection.third,
                 hiddenLive = live.hidden,
                 orderLive = live.order,
                 hiddenMovie = movies.hidden,
@@ -1944,7 +1951,28 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
             graph.catalogRepository.observeCategories(p.kind).map { raw ->
                 val scoped = if (p.sourceId == null) raw else raw.filter { it.sourceId == p.sourceId }
                 when (p.kind) {
-                    StreamKind.LIVE -> {
+                    // Original mode lists every provider category under its own name, as the Live TV
+                    // rail does in that mode, so prefixes like "UK|" stay visible here too (#89).
+                    StreamKind.LIVE -> if (p.mode == AppSettings.PlaylistMode.ORIGINAL) {
+                        val groups = scoped.map {
+                            ChannelsViewModel.CategoryGroup(
+                                it.id,
+                                it.name,
+                                listOf(it.id),
+                                listOf(AppSettings.categoryKey(it.sourceId, it.id)),
+                            )
+                        }
+                        sortLiveCategories(groups, p.orderLive).map { g ->
+                            val key = g.categoryKeys.single()
+                            CategoryItem(
+                                key = key,
+                                label = g.label,
+                                isHidden = key in p.hiddenLive,
+                                categoryKeys = g.categoryKeys,
+                                orderKey = g.key,
+                            )
+                        }
+                    } else {
                         val sorted = sortLiveCategories(foldLiveCategories(scoped), p.orderLive)
                         val keysByGroup = scoped.groupBy { liveGroupKey(it) }
                             .mapValues { (_, cats) -> cats.map { AppSettings.categoryKey(it.sourceId, it.id) } }
@@ -2020,13 +2048,17 @@ class CategoriesViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun moveCategory(key: String, delta: Int) {
-        val currentKeys = categories.value.map { it.key }
+        // Saved order is by orderKey; two providers can share a category id in Original mode, so
+        // those rows share one place in the order.
+        val items = categories.value
+        val orderKey = items.firstOrNull { it.key == key }?.orderKey ?: return
+        val currentKeys = items.map { it.orderKey }.distinct()
         val savedOrder = when (selectedKind.value) {
             StreamKind.LIVE -> settings.liveCategoryOrder.value
             StreamKind.MOVIE -> settings.movieCategoryOrder.value
             StreamKind.SERIES -> settings.seriesCategoryOrder.value
         }
-        val mergedOrder = reorderVisibleCategories(currentKeys, savedOrder, key, delta) ?: return
+        val mergedOrder = reorderVisibleCategories(currentKeys, savedOrder, orderKey, delta) ?: return
         when (selectedKind.value) {
             StreamKind.LIVE -> settings.setLiveCategoryOrder(mergedOrder)
             StreamKind.MOVIE -> settings.setMovieCategoryOrder(mergedOrder)
