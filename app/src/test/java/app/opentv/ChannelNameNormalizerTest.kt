@@ -115,6 +115,21 @@ class ChannelNameNormalizerTest {
     }
 
     @Test
+    fun `divider rows are recognised and real names with punctuation are not`() {
+        val dividers = listOf(
+            "###### ROMANIA ######", "#### PRIME ᴿᴬᵂ ⁶⁰ᶠᵖˢ #####", "*** SPORTS ***",
+            "==== UK ====", "###### RELAX 4K ######",
+        )
+        val channels = listOf(
+            "UK| BBC ONE HD", "BBC One...", "ITV+", "[UK] ITV", "Sky Sports+ (HD)",
+            "A&E", "RU| ЗВЕЗДА", "E4", "TV5 Monde - Europe",
+        )
+
+        for (d in dividers) assertThat(ChannelNameNormalizer.isSeparatorRow(d)).isTrue()
+        for (c in channels) assertThat(ChannelNameNormalizer.isSeparatorRow(c)).isFalse()
+    }
+
+    @Test
     fun `group keys ignore case punctuation and spacing`() {
         val keys = listOf("BBC One", "bbc-one", "B B C ONE", "BbcOne")
             .map { ChannelNameNormalizer.groupKeyOf(it) }

@@ -70,8 +70,11 @@ object EpgMatcher {
          * only its country tag, and `ru` would claim `RU TV`. Such a channel gets no guide match.
          */
         fun matchName(providerName: String): String? {
+            // A divider row (`###### ROMANIA ######`) is a label, not a channel.
+            if (ChannelNameNormalizer.isSeparatorRow(providerName)) return null
             val n = ChannelNameNormalizer.normalize(providerName)
-            return if (n.keyFromName) match(n.groupKey) else null
+            if (!n.keyFromName || isOnlyTags(n)) return null
+            return match(n.groupKey)
         }
 
         /** Returns the epg id for a provider channel's group key, or null. */
@@ -148,6 +151,10 @@ object EpgMatcher {
                 // Not just short: a fallback key is the country tag, shared by every
                 // non-Latin channel of that country (see Index.matchName).
                 if (!normalized.keyFromName || key.length < MIN_KEY_LENGTH) continue
+                // `BYU-TV` loses `BYU-` as a country prefix and is left as `TV`. A key made of
+                // nothing but tag words would be the exact-match target of every provider name
+                // that strips down to `TV` (`XXX - RAW TV`).
+                if (isOnlyTags(normalized)) continue
                 byKey.getOrPut(key) { HashSet() }.add(epgId)
                 // Boundaries only when the base name really produced this key; the empty-base
                 // fallback keys off the raw string and its words don't line up.
@@ -166,6 +173,13 @@ object EpgMatcher {
         ambiguous.forEach(exact::remove)
 
         return Index(exact, byKey.keys.sorted(), byKey, wordEnds)
+    }
+
+    /** True when the cleaned name has no word beyond tags, so it cannot identify a channel. */
+    private fun isOnlyTags(n: ChannelNameNormalizer.Normalized): Boolean {
+        // Fallback keys (empty base) don't line up with the base's words; leave those alone.
+        if (ChannelNameNormalizer.groupKeyOf(n.baseName) != n.groupKey) return false
+        return extraWordsAreTags(n.groupKey, 0, ChannelNameNormalizer.wordEndsOf(n.baseName))
     }
 
     /**

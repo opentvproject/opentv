@@ -136,6 +136,24 @@ object ChannelNameNormalizer {
     /** Whether a single token is a non-resolution stream marker (`RAW`, `HEVC`, `60FPS`, `HDR`…). */
     fun isStreamMarker(token: String): Boolean = token.uppercase() in EXTRA_TOKENS
 
+    /**
+     * A run of three or more of the same decoration character at either end: `###### ROMANIA
+     * ######`, `*** SPORTS ***`, `==== PRIME ====`. Providers use these rows as category dividers
+     * that happen to be playable entries. Letters, digits, whitespace and the punctuation that
+     * appears inside real names (`. + & ( ) ' / : [ ]`) don't count, so `BBC One...` and `ITV+++`
+     * style truncations are not dividers.
+     */
+    private val SEPARATOR_ROW = Regex(
+        """^\s*([^\p{L}\p{Nd}\s.+&()'/:\[\]])\1{2,}|([^\p{L}\p{Nd}\s.+&()'/:\[\]])\2{2,}\s*$"""
+    )
+
+    /**
+     * Whether [raw] is a divider row rather than a channel. Guide matching must skip these: the
+     * words inside (`RELAX`, `ROMANIA`) are a category label, and matching them to the real
+     * channel of that name shows a programme on a row that has no stream.
+     */
+    fun isSeparatorRow(raw: String): Boolean = SEPARATOR_ROW.containsMatchIn(foldSuperscripts(raw))
+
     fun normalize(raw: String): Normalized {
         // Fold superscript decorations (ᴴᴰ → HD) so the token pass can see them.
         var working = foldSuperscripts(raw.trim())

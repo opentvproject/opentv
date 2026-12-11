@@ -188,6 +188,40 @@ class EpgMatcherTest {
     }
 
     @Test
+    fun `a guide name that is only a tag word never becomes a match target`() {
+        // Real: the guide's `BYU-TV` reads `BYU-` as a country prefix, leaving the key `tv`, and a
+        // provider's `XXX - RAW TV` strips to the same key. They are unrelated channels.
+        val idx = index("BYU-TV.us2" to "BYU-TV")
+
+        assertThat(idx.find("XXX - RAW TV")).isNull()
+        assertThat(idx.find("US| TV HD")).isNull()
+    }
+
+    @Test
+    fun `a provider name that is only tag words gets no match`() {
+        val idx = index("tv.uk" to "TV Channel", "tvwest.uk" to "TV West")
+
+        assertThat(idx.find("XXX - RAW TV")).isNull()
+        assertThat(idx.find("UK| HD")).isNull()
+    }
+
+    @Test
+    fun `divider rows never match the real channel they are named after`() {
+        // Real: category dividers that are playable rows in the provider list.
+        val idx = index(
+            "relaxtv.cz" to "CZ| RELAX TV",
+            "romaniatv.ro" to "RO| ROMANIA TV",
+            "prime.hu" to "HU| PRIME",
+        )
+
+        assertThat(idx.find("###### RELAX 4K ######")).isNull()
+        assertThat(idx.find("###### ROMANIA ######")).isNull()
+        assertThat(idx.find("#### PRIME ᴿᴬᵂ ⁶⁰ᶠᵖˢ #####")).isNull()
+        // The real channel of the same name still matches.
+        assertThat(idx.find("HU| PRIME")).isEqualTo("prime.hu")
+    }
+
+    @Test
     fun `end to end - the exact names from the reporting provider`() {
         // The names that started all this, verbatim from the screen.
         val idx = index(
