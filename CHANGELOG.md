@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.7
 
 - **Films and episodes open in an external player too.** A film's page has a new "Open in
   external player" button, and holding an episode does the same, so VLC, MX Player and others
