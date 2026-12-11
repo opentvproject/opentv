@@ -139,26 +139,23 @@ class GuideTimelineTest {
         }
     }
 
-    // ---- Culling ------------------------------------------------------------------------------
+    // ---- Which blocks to compose -------------------------------------------------------------
 
     /** Twenty-four one-hour blocks, back to back: 240px each at density 1. */
     private val day: List<StripSlot> = layout((0 until 24).map { it * 60 }, (1..24).map { it * 60 })
 
-    private fun List<StripSlot>.totalWidth() = sumOf { it.widthPx }
-    private fun List<StripSlot>.blockIndices() = filterIsInstance<StripSlot.Block>().map { it.index }
+    private fun List<StripSlot.Block>.indices() = map { it.index }
 
     @Test
-    fun cullWithUnknownSpanKeepsEverything() {
-        assertThat(GuideStrip.cull(day, null)).isSameInstanceAs(day)
+    fun unknownSpanComposesEverything() {
+        assertThat(GuideStrip.toCompose(day, null).indices()).isEqualTo((0 until 24).toList())
     }
 
     @Test
-    fun cullKeepsOverlappingBlocksPlusOneNeighbourEachSide() {
+    fun overlappingBlocksPlusOneNeighbourEachSide() {
         // 600..1100 overlaps hours 2, 3 and 4 (480..1200); 1 and 5 are the neighbours.
-        val shown = GuideStrip.cull(day, StripSpan(600, 1100))
-        assertThat(shown.blockIndices()).containsExactly(1, 2, 3, 4, 5).inOrder()
-        assertThat(shown.first()).isEqualTo(StripSlot.Gap(240))
-        assertThat(shown.last()).isEqualTo(StripSlot.Gap(18 * 240))
+        assertThat(GuideStrip.toCompose(day, StripSpan(600, 1100)).indices())
+            .containsExactly(1, 2, 3, 4, 5).inOrder()
     }
 
     @Test
@@ -167,19 +164,21 @@ class GuideTimelineTest {
         // RIGHT outrunning the scroll animation). The blocks around focus must be there so the
         // next RIGHT has somewhere to go.
         val keep = GuideStrip.keep(day, StripSpan(600, 1100), focusedIndex = 9)
-        val kept = (0 until 24).filter(keep)
-        assertThat(kept).containsExactly(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12).inOrder()
-        for (i in 9 - GuideStrip.FOCUS_NEIGHBOURS..9 + GuideStrip.FOCUS_NEIGHBOURS) {
-            assertThat(keep(i)).isTrue()
-        }
+        assertThat((0 until 24).filter(keep)).containsExactly(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12).inOrder()
         assertThat(GuideStrip.FOCUS_NEIGHBOURS).isAtLeast(2)
     }
 
     @Test
     fun focusFarFromTheSpanKeepsTwoSeparateRuns() {
-        val shown = GuideStrip.cull(day, StripSpan(0, 500), focusedIndex = 20)
-        assertThat(shown.blockIndices()).containsExactly(0, 1, 2, 3, 17, 18, 19, 20, 21, 22, 23).inOrder()
-        assertThat(shown.totalWidth()).isEqualTo(day.totalWidth())
+        assertThat(GuideStrip.toCompose(day, StripSpan(0, 500), focusedIndex = 20).indices())
+            .containsExactly(0, 1, 2, 3, 17, 18, 19, 20, 21, 22, 23).inOrder()
+    }
+
+    @Test
+    fun focusOnTheLastBlockKeepsIt() {
+        // Focus parked on the row's last programme while the scroll span sits far back.
+        assertThat(GuideStrip.toCompose(day, StripSpan(0, 500), focusedIndex = 23).indices())
+            .containsAtLeast(21, 22, 23).inOrder()
     }
 
     @Test
@@ -189,47 +188,37 @@ class GuideTimelineTest {
     }
 
     @Test
-    fun cullNeverChangesTheStripWidthOrAnyEdge() {
+    fun composedBlocksKeepTheirAbsoluteEdgesAndTheStripItsWidth() {
         for (density in listOf(1f, 1.33f, 1.8f)) {
             val slots = layout((0 until 60).map { it * 23 }, (0 until 60).map { it * 23 + 9 }, density)
-            val edges = slots.filterIsInstance<StripSlot.Block>().associate { it.index to it.startPx }
+            val all = slots.filterIsInstance<StripSlot.Block>().associateBy { it.index }
+            val total = GuideStrip.totalWidthPx(slots)
+            assertThat(total).isEqualTo(slots.sumOf { it.widthPx })
             for (from in -500..9_000 step 113) {
                 for (focus in listOf(-1, 0, 30, 59)) {
-                    val shown = GuideStrip.cull(slots, StripSpan(from, from + 1_400), focus)
-                    assertThat(shown.totalWidth()).isEqualTo(slots.totalWidth())
-                    var x = 0
-                    for (slot in shown) {
-                        if (slot is StripSlot.Block) assertThat(x).isEqualTo(edges.getValue(slot.index))
-                        x += slot.widthPx
-                    }
-                    // Adjacent gaps are merged into one spacer.
-                    shown.zipWithNext().forEach { (a, b) ->
-                        assertThat(a is StripSlot.Gap && b is StripSlot.Gap).isFalse()
-                    }
+                    val shown = GuideStrip.toCompose(slots, StripSpan(from, from + 1_400), focus)
+                    shown.forEach { assertThat(it).isEqualTo(all.getValue(it.index)) }
+                    assertThat(shown.indices()).isInOrder()
                 }
             }
         }
     }
 
     @Test
-    fun cullAtTheStartKeepsTheFirstBlock() {
-        val shown = GuideStrip.cull(day, StripSpan(-200, 1200))
-        assertThat(shown.blockIndices()).containsExactly(0, 1, 2, 3, 4, 5).inOrder()
+    fun spanAtTheStartKeepsTheFirstBlock() {
+        assertThat(GuideStrip.toCompose(day, StripSpan(-200, 1200)).indices())
+            .containsExactly(0, 1, 2, 3, 4, 5).inOrder()
     }
 
     @Test
     fun rowWhoseScheduleEndsBeforeTheSpanKeepsItsLastBlock() {
-        val short = day.take(3)
-        val shown = GuideStrip.cull(short, StripSpan(2_000, 3_400))
-        assertThat(shown.blockIndices()).containsExactly(2)
-        assertThat(shown.totalWidth()).isEqualTo(short.totalWidth())
+        assertThat(GuideStrip.toCompose(day.take(3), StripSpan(2_000, 3_400)).indices()).containsExactly(2)
     }
 
     @Test
     fun rowWhoseScheduleStartsAfterTheSpanKeepsItsFirstBlock() {
         val late = layout(listOf(600, 660), listOf(660, 720))
-        val shown = GuideStrip.cull(late, StripSpan(-200, 1200))
-        assertThat(shown.blockIndices()).containsExactly(0)
-        assertThat(shown.totalWidth()).isEqualTo(late.totalWidth())
+        assertThat(GuideStrip.toCompose(late, StripSpan(-200, 1200)).indices()).containsExactly(0)
+        assertThat(GuideStrip.totalWidthPx(late)).isEqualTo(720 * 4)
     }
 }

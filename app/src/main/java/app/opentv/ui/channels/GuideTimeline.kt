@@ -33,7 +33,7 @@ object GuideClock {
 sealed interface StripSlot {
     val widthPx: Int
 
-    /** Space with nothing to draw: a gap in the schedule, or blocks culled off screen. */
+    /** Space with nothing to draw: a gap in the schedule. */
     @Immutable
     data class Gap(override val widthPx: Int) : StripSlot
 
@@ -52,15 +52,14 @@ data class StripSpan(val fromPx: Int, val toPx: Int)
  * The arithmetic behind a guide row's programme strip, kept out of Compose so it can be tested.
  *
  * Every row composes into one shared horizontal scroll that spans the whole day, but only a few
- * hours of it are on screen. [cull] turns the blocks that are well off screen into plain spacers
- * of the same width, so the strip keeps its exact length (and the scroll its exact extent) while
- * composing a fraction of the blocks. That matters most when the guide scrolls down: each row
+ * hours of it are on screen. [toCompose] leaves out the blocks that are well off screen; the
+ * rest are placed at their absolute offsets in a strip of fixed width, so the strip keeps its
+ * exact length (and the scroll its exact extent) while composing a fraction of the blocks. That matters most when the guide scrolls down: each row
  * that comes into view is composed from scratch.
  *
  * Everything is in whole pixels taken from rounded *absolute* positions. Rounding each piece's
  * width on its own would let the error add up along the row — at a fractional density (1.33, or
- * a 90 % guide size at 2×) blocks would drift off the time header and jump a pixel or two
- * whenever culling merged a few of them into one spacer.
+ * a 90 % guide size at 2×) blocks would drift off the time header.
  */
 object GuideStrip {
 
@@ -154,26 +153,18 @@ object GuideStrip {
     }
 
     /**
-     * [slots] with every block not [keep]-ed folded into gaps, adjacent gaps merged. Sizes are
-     * whole pixels, so the total width and every kept block's edges never change.
+     * The blocks of [slots] worth composing, in order. Each keeps its own absolute
+     * [StripSlot.Block.startPx], so leaving the others out never moves a kept block, and the
+     * strip's width ([totalWidthPx]) does not depend on what is composed.
      */
-    fun cull(slots: List<StripSlot>, span: StripSpan?, focusedIndex: Int = -1): List<StripSlot> {
-        if (span == null) return slots
+    fun toCompose(slots: List<StripSlot>, span: StripSpan?, focusedIndex: Int = -1): List<StripSlot.Block> {
         val keep = keep(slots, span, focusedIndex)
-        val out = ArrayList<StripSlot>(slots.size)
-        var pending = 0
-        for (slot in slots) {
-            if (slot is StripSlot.Block && keep(slot.index)) {
-                if (pending > 0) out += StripSlot.Gap(pending)
-                pending = 0
-                out += slot
-            } else {
-                pending += slot.widthPx
-            }
-        }
-        if (pending > 0) out += StripSlot.Gap(pending)
-        return out
+        return slots.filterIsInstance<StripSlot.Block>().filter { keep(it.index) }
     }
+
+    /** The whole strip's width: the end of its last block. */
+    fun totalWidthPx(slots: List<StripSlot>): Int =
+        (slots.lastOrNull { it is StripSlot.Block } as StripSlot.Block?)?.endPx ?: 0
 
     /** Minutes between two instants, as strip width in dp. Never negative. */
     private fun widthDp(fromMillis: Long, toMillis: Long, minuteDp: Float): Float {

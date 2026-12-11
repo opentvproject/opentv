@@ -20,9 +20,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -70,6 +72,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.opentv.R
 import app.opentv.core.ServiceLocator
@@ -97,12 +100,12 @@ import kotlinx.coroutines.launch
  * ## How it lays out without a custom Layout
  *
  * Every row and the time header share one [horizontalScroll] state, so scrolling any of them
- * scrolls all of them in lock-step and the columns stay time-aligned. Within a row, blocks
- * are placed left to right at [MINUTE] width per minute; a leading spacer covers any gap
- * before the first programme, and gaps between programmes get their own spacer. No absolute
- * positioning, no measuring pass — just widths, which is cheap enough for a lazy list of
- * hundreds of channels on a weak TV box. The widths come from [GuideStrip.layout], and blocks
- * well off screen are composed as plain spacers of the same width ([GuideStrip.cull]).
+ * scrolls all of them in lock-step and the columns stay time-aligned. Within a row, each block
+ * sits at its own pixel offset from the window's start, [MINUTE_DP] per minute, inside a strip
+ * as wide as the whole window; the offsets come from [GuideStrip.layout]. No measuring pass —
+ * just fixed sizes and offsets, which is cheap enough for a lazy list of hundreds of channels
+ * on a weak TV box — and blocks well off screen are not composed at all
+ * ([GuideStrip.toCompose]).
  *
  * ## What makes a d-pad press cheap
  *
@@ -644,11 +647,15 @@ private fun GuideRow(
                 }
             } else {
                 // Laid out once per schedule (in whole pixels, from rounded absolute offsets), then
-                // culled to what is near the screen and near the focused block. The focused block
-                // is tracked here because the scroll trails focus while it animates: the next
-                // block along must already exist when RIGHT is pressed again. Blocks are keyed by
-                // index so a block keeps its focus and state when blocks before it are folded
-                // into a spacer or brought back.
+                // only the blocks near the screen and near the focused block are composed. The
+                // focused block is tracked here because the scroll trails focus while it animates:
+                // the next block along must already exist when RIGHT is pressed again.
+                //
+                // Each block is placed at its absolute offset inside a box of the strip's full
+                // width, with no spacers between, and keyed directly in the loop. Adding or
+                // dropping blocks elsewhere in the row then never shifts a block's position among
+                // its siblings, so Compose never disposes and recreates the focused block — which
+                // would drop focus out of the strip.
                 val density = LocalDensity.current.density
                 var focusedBlock by remember { mutableIntStateOf(-1) }
                 val slots = remember(programmes, windowStartMillis, density) {
@@ -661,29 +668,27 @@ private fun GuideRow(
                         density = density,
                     )
                 }
-                val shown = remember(slots, span, focusedBlock) { GuideStrip.cull(slots, span, focusedBlock) }
-                for (slot in shown) {
-                    when (slot) {
-                        is StripSlot.Gap -> Spacer(Modifier.widthPx(slot.widthPx))
-                        is StripSlot.Block -> {
-                            val programme = programmes[slot.index]
-                            key(slot.index, programme.startUtcMillis) {
-                                val isNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
-                                ProgrammeBlock(
-                                    title = programme.title,
-                                    widthPx = slot.widthPx,
-                                    isNow = isNow,
-                                    progress = if (isNow && showProgress) programme.progressAt(nowMillis) else 0f,
-                                    onClick = { onProgramme(programme) },
-                                    onFocusChange = { isFocused ->
-                                        if (isFocused) {
-                                            focusedBlock = slot.index
-                                        } else if (focusedBlock == slot.index) {
-                                            focusedBlock = -1
-                                        }
-                                    },
-                                )
-                            }
+                val shown = remember(slots, span, focusedBlock) { GuideStrip.toCompose(slots, span, focusedBlock) }
+                Box(Modifier.widthPx(GuideStrip.totalWidthPx(slots)).fillMaxHeight()) {
+                    for (block in shown) {
+                        key(block.index, block.startPx) {
+                            val programme = programmes[block.index]
+                            val isNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
+                            ProgrammeBlock(
+                                title = programme.title,
+                                widthPx = block.widthPx,
+                                isNow = isNow,
+                                progress = if (isNow && showProgress) programme.progressAt(nowMillis) else 0f,
+                                onClick = { onProgramme(programme) },
+                                onFocusChange = { isFocused ->
+                                    if (isFocused) {
+                                        focusedBlock = block.index
+                                    } else if (focusedBlock == block.index) {
+                                        focusedBlock = -1
+                                    }
+                                },
+                                modifier = Modifier.offset { IntOffset(block.startPx, 0) },
+                            )
                         }
                     }
                 }
@@ -700,13 +705,14 @@ private fun ProgrammeBlock(
     progress: Float,
     onClick: () -> Unit,
     onFocusChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
     // Performance on TV boxes: a guide screen holds hundreds of these, so no `clip()` (each one
     // would get its own render layer) - the shape is drawn by background/border instead - and a
     // single focus node via `clickable` (an extra `focusable()` doubled the focus tree).
     Box(
-        Modifier
+        modifier
             .widthPx(widthPx)
             .fillMaxSize()
             .padding(end = 3.dp)
