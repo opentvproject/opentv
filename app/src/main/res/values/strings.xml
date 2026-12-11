@@ -645,6 +645,7 @@
     <string name="vod_watch_now">Watch now</string>
     <string name="vod_resume">Resume</string>
     <string name="vod_addon_sources">Add-on sources</string>
+    <string name="vod_play_with">Play with</string>
     <string name="vod_addon_pick_title">Choose a stream</string>
     <string name="vod_addon_loading">Finding streams from your add-ons…</string>
     <string name="vod_addon_none">No streams found from your add-ons for this title. It needs a TMDB key set (for the IMDb match) and an add-on that has it.</string>

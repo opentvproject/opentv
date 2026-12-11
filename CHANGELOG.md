@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Films and episodes open in an external player too.** A film's page has a new "Open in
+  external player" button, and holding an episode does the same, so VLC, MX Player and others
+  can play on-demand titles as well as live channels. (#86)
+- **Search opens a film's page.** Picking a film in search now shows its page, as it does from
+  a category, instead of starting it straight away. (#86)
+
 ## 0.14.6
 
 - **Recording works on HLS channels.** Channels sent as HLS, including ones that carry sound
