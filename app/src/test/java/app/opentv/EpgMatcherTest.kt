@@ -57,6 +57,43 @@ class EpgMatcherTest {
     }
 
     @Test
+    fun `extra guide words that name another channel are refused`() {
+        // Each pair is a real guide where the longer name is a different channel.
+        val cases = listOf(
+            "ZDF" to "ZDF Info",
+            "TVI" to "TVI Reality",
+            "M6" to "M6 Music",
+            "Sony Max" to "Sony Max 2",
+            "NPO 1" to "NPO 1 Extra",
+            "CBS West" to "CBS West Palm Beach",
+            "Sky Cinema Due" to "Sky Cinema Due +24",
+            "Zee Bangla" to "Zee Bangla Cinema",
+            "Nat Geographic" to "Nat Geo Wild",
+        )
+        for ((provider, guide) in cases) {
+            assertThat(index("x.id" to guide).find(provider)).isNull()
+        }
+        // The id form (`SkyCinemaDuePlus24.it`) must not smuggle the same thing in.
+        assertThat(index("SkyCinemaDuePlus24.it" to "Sky Cinema Due +24").find("IT| SKY CINEMA DUE"))
+            .isNull()
+    }
+
+    @Test
+    fun `extra guide words that are only a region or feed tag are accepted`() {
+        assertThat(index("a.id" to "US| BRAVO WEST").find("US| BRAVO HD")).isEqualTo("a.id")
+        assertThat(index("a.id" to "AR| LBC INTERNATIONAL").find("AR| LBC")).isEqualTo("a.id")
+        assertThat(index("a.id" to "KIDS| DISNEY CHANNEL (CA)").find("KIDS| DISNEY")).isEqualTo("a.id")
+        assertThat(index("bbc1.uk" to "BBC1.uk").find("BBC One")).isEqualTo("bbc1.uk")
+    }
+
+    @Test
+    fun `a non-tag longer guide name vetoes a tag-only candidate`() {
+        // If a plain `BBC One Plus 1` exists, `BBC One London` is not the only reading.
+        val idx = index("lon.id" to "BBC One London", "plus.id" to "BBC One Plus Extra")
+        assertThat(idx.find("BBC One")).isNull()
+    }
+
+    @Test
     fun `word ends follow the folded key`() {
         assertThat(ChannelNameNormalizer.wordEndsOf("BBC One London")).containsExactly(3, 4, 10)
         assertThat(ChannelNameNormalizer.wordEndsOf("BridgeTV")).containsExactly(6, 8)

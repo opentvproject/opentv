@@ -32,6 +32,11 @@ import app.opentv.data.parser.ChannelNameNormalizer
  * Keys have no spaces, so a bare `startsWith` let `Bridge` claim `Bridgeport Islanders` and
  * `TNA` claim `TN.ar`.
  *
+ * The words the guide adds must also be **tags** (region, feed, country: `West`, `International`,
+ * `.uk`), see [TAG_WORDS]. `ZDF` is not `ZDF Info`, `Sony Max` is not `Sony Max 2`, `CBS West` is
+ * not `CBS West Palm Beach`. Any longer guide name with other extra words makes the whole match
+ * refuse, even if another candidate would have been the only one left.
+ *
  * ## Why the index is sorted
  *
  * A big provider ships 20k+ channels and only a few hundred get an exact hit; the rest fall
@@ -85,7 +90,12 @@ object EpgMatcher {
             var i = lowerBound(sortedKeys, groupKey)
             while (i < sortedKeys.size && sortedKeys[i].startsWith(groupKey)) {
                 val key = sortedKeys[i++]
-                if (groupKey.length !in wordEndsByKey[key].orEmpty()) continue
+                val ends = wordEndsByKey[key].orEmpty()
+                if (groupKey.length !in ends) continue
+                // A longer guide name that adds anything but a region/feed tag is another
+                // channel, not this one. Refuse outright rather than skip it: skipping would let
+                // a lone `BBC One London` win while a `BBC One Plus 1` sits in the same guide.
+                if (!extraWordsAreTags(key, groupKey.length, ends)) return null
                 val ids = byKey[key]
                 if (ids != null) for (id in ids) if (!consider(id)) return null
             }
@@ -145,6 +155,38 @@ object EpgMatcher {
 
         return Index(exact, byKey.keys.sorted(), byKey, wordEnds)
     }
+
+    /**
+     * Whether everything after [from] in the guide [key] is a region, feed or quality tag
+     * (`West`, `International`, `uk`, `London`), as opposed to a word that names another channel
+     * (`Info`, `Music`, `2`, `Reality`, `Palm Beach`). Words are the segments between [ends].
+     */
+    private fun extraWordsAreTags(key: String, from: Int, ends: Set<Int>): Boolean {
+        var start = from
+        for (end in ends.filter { it > from }.sorted()) {
+            if (key.substring(start, end) !in TAG_WORDS) return false
+            start = end
+        }
+        return true
+    }
+
+    /**
+     * Words a guide may append to a channel's name without it becoming a different channel.
+     * Deliberately short and boring: a missing match has a manual override, a wrong one does
+     * not announce itself. Digits are not tags (`Sony Max 2`, `NPO 1 Extra`, `+24` timeshifts).
+     */
+    private val TAG_WORDS: Set<String> = (
+        // Generic feed/quality words, compass points and UK regions.
+        "tv channel hd sd fhd uhd int intl international europe european eu vip " +
+            "east west north south central " +
+            "london wales scotland ireland england cymru midlands yorkshire " +
+            // ISO country codes: guide ids end `.uk`, `.de`, `.us` and display names `(CA)`.
+            "uk usa ae af al am ao ar at au az ba bd be bf bg bh bo br by ca ch cl cm cn co cr " +
+            "cu cy cz de dk do dz ec ee eg es et fi fr gb ge gh gr gt hk hn hr ht hu ie il in " +
+            "iq ir it jm jo jp ke kr kw kz lb lt lu lv ly ma md mk mt mu mx my na ng ni nl nz " +
+            "om pa pe ph pk pl pr ps pt py qa ro rs ru sa se sg si sk sn sv sy th tn tr tw tz " +
+            "ua ug us uy uz ve vn za zw"
+        ).split(' ').toSet()
 
     /**
      * Below this, keys are too generic to mean anything — `e4` is real, but `tv`, `hd` and
