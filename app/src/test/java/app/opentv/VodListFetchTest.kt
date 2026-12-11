@@ -7,14 +7,17 @@ package app.opentv
 
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.VodFailure
+import app.opentv.data.repo.VodSyncReport
 import app.opentv.data.repo.describeVodFailure
 import app.opentv.data.repo.fetchVodList
+import app.opentv.ui.visibleVodFailure
 import com.google.common.truth.Truth.assertThat
 import java.io.IOException
 import java.net.SocketTimeoutException
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
 /**
@@ -81,7 +84,7 @@ class VodListFetchTest {
     }
 
     @Test
-    fun `per-category requests run at most four at a time`() = runBlocking<Unit> {
+    fun `per-category requests run at most two at a time`() = runBlocking<Unit> {
         val inFlight = AtomicInteger()
         val peak = AtomicInteger()
         fetchVodList(
@@ -95,7 +98,7 @@ class VodListFetchTest {
             },
             idOf = { it.id },
         )
-        assertThat(peak.get()).isAtMost(4)
+        assertThat(peak.get()).isAtMost(2)
     }
 
     @Test
@@ -160,5 +163,93 @@ class VodListFetchTest {
         assertThat(describeVodFailure(IOException()).kind).isEqualTo(VodFailure.Kind.NETWORK)
         assertThat(describeVodFailure(OutOfMemoryError()).kind).isEqualTo(VodFailure.Kind.TOO_LARGE)
         assertThat(describeVodFailure(XtreamApi.XtreamException("x")).kind).isEqualTo(VodFailure.Kind.SERVER)
+    }
+
+    @Test
+    fun `a refused full list is not retried category by category`() = runBlocking<Unit> {
+        var perCategoryCalls = 0
+        val result = fetchVodList(
+            categoryIds = listOf("a", "b"),
+            full = { throw XtreamApi.XtreamException("refused (HTTP 403)", refused = true) },
+            perCategory = { perCategoryCalls++; listOf(Title(it, it)) },
+            idOf = { it.id },
+        )
+        assertThat(perCategoryCalls).isEqualTo(0)
+        assertThat(result.failure?.kind).isEqualTo(VodFailure.Kind.REFUSED)
+    }
+
+    @Test
+    fun `the fallback stops after three failures of the same kind in a row`() = runBlocking<Unit> {
+        val asked = AtomicInteger()
+        val result = fetchVodList(
+            categoryIds = (1..20).map { "$it" },
+            full = { emptyList<Title>() },
+            perCategory = { asked.incrementAndGet(); throw SocketTimeoutException() },
+            idOf = { it.id },
+            concurrency = 1,
+        )
+        assertThat(asked.get()).isEqualTo(3)
+        assertThat(result.failure?.kind).isEqualTo(VodFailure.Kind.TIMEOUT)
+    }
+
+    @Test
+    fun `the fallback keeps to its time budget and keeps what it got`() = runTest {
+        val result = fetchVodList(
+            categoryIds = (1..10).map { "$it" },
+            full = { emptyList<Title>() },
+            // Each category takes 50 s; two at a time, 2 minutes allows four.
+            perCategory = { delay(50_000); listOf(Title(it, it)) },
+            idOf = { it.id },
+        )
+        assertThat(result.items).hasSize(4)
+        // Six of ten never loaded: more than half, so the load is short and says so.
+        assertThat(result.failure?.kind).isEqualTo(VodFailure.Kind.TIMEOUT)
+        assertThat(result.failure?.partial).isTrue()
+    }
+
+    @Test
+    fun `more than half the categories failing is a partial failure that keeps its items`() = runBlocking<Unit> {
+        val result = fetchVodList(
+            categoryIds = listOf("ok", "bad1", "bad2"),
+            full = { emptyList<Title>() },
+            perCategory = {
+                if (it == "ok") listOf(Title("1", it)) else throw XtreamApi.XtreamException("HTTP 500")
+            },
+            idOf = { it.id },
+        )
+        assertThat(result.items.map { it.id }).containsExactly("1")
+        assertThat(result.failure?.partial).isTrue()
+        assertThat(VodSyncReport(result.failure, null).canStampFresh).isFalse()
+    }
+
+    @Test
+    fun `only a passing or permanent outcome stamps the catalogue fresh`() {
+        assertThat(VodSyncReport(null, null).canStampFresh).isTrue()
+        assertThat(VodSyncReport(VodFailure(VodFailure.Kind.SERVER, "HTTP 500"), null).canStampFresh).isTrue()
+        assertThat(VodSyncReport(VodFailure(VodFailure.Kind.REFUSED), null).canStampFresh).isTrue()
+        assertThat(VodSyncReport(null, VodFailure(VodFailure.Kind.TIMEOUT)).canStampFresh).isFalse()
+        assertThat(VodSyncReport(VodFailure(VodFailure.Kind.NETWORK), null).canStampFresh).isFalse()
+    }
+
+    @Test
+    fun `the screen shows only the failure of the source in view`() {
+        val failed = VodFailure(VodFailure.Kind.TIMEOUT)
+        val failures = mapOf(2L to failed)
+        // Source 1 loaded fine (perhaps to nothing): its own normal state.
+        assertThat(visibleVodFailure(failures, selectedSource = 1L, sourceListFailure = null)).isNull()
+        assertThat(visibleVodFailure(failures, selectedSource = 2L, sourceListFailure = null)).isEqualTo(failed)
+        // Every source in view: one of them failed, so say so.
+        assertThat(visibleVodFailure(failures, selectedSource = null, sourceListFailure = null)).isEqualTo(failed)
+        assertThat(visibleVodFailure(emptyMap(), selectedSource = null, sourceListFailure = null)).isNull()
+        // Not even the list of sources could be read: that is a failure whatever is selected.
+        val listFailure = VodFailure(VodFailure.Kind.SERVER, "database")
+        assertThat(visibleVodFailure(emptyMap(), selectedSource = 1L, sourceListFailure = listFailure))
+            .isEqualTo(listFailure)
+    }
+
+    @Test
+    fun `refusals are sorted apart from other server errors`() {
+        assertThat(describeVodFailure(XtreamApi.XtreamException("x", refused = true)).kind)
+            .isEqualTo(VodFailure.Kind.REFUSED)
     }
 }

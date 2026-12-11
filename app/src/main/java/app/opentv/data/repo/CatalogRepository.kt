@@ -824,6 +824,7 @@ class CatalogRepository(
                     api.movies(source, id).map { if (it.categoryId == null) it.copy(categoryId = id) else it }
                 },
                 idOf = { it.streamId },
+                label = "movies for source ${source.id}",
             )
             else VodListResult(emptyList(), null)
         movies.failure?.let { Log.w(TAG, "Movies failed for source ${source.id}: $it") }
@@ -841,6 +842,7 @@ class CatalogRepository(
                     api.series(source, id).map { if (it.categoryId == null) it.copy(categoryId = id) else it }
                 },
                 idOf = { it.seriesId },
+                label = "series for source ${source.id}",
             )
             else VodListResult(emptyList(), null)
         series.failure?.let { Log.w(TAG, "Series failed for source ${source.id}: $it") }
@@ -1106,7 +1108,11 @@ class CatalogRepository(
 
     /** Which of a provider's catalogues to load and show (see [Source.syncLive]). */
     suspend fun setSourceContent(sourceId: Long, live: Boolean, movies: Boolean, series: Boolean) =
-        withContext(Dispatchers.IO) { sourceDao.setContent(sourceId, live, movies, series) }
+        withContext(Dispatchers.IO) {
+            sourceDao.setContent(sourceId, live, movies, series)
+            // A type just switched on should load on the next Movies/Shows open, not in 12 hours.
+            settings.setVodSyncedAtMillis(sourceId, 0L)
+        }
 
     suspend fun setLiveFormat(sourceId: Long, format: LiveStreamFormat) = withContext(Dispatchers.IO) {
         val source = sourceDao.byId(sourceId) ?: return@withContext

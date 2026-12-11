@@ -29,18 +29,24 @@ import org.junit.Test
 class XtreamVodListTest {
 
     private var body: String = "[]"
+    /** What player_api.php answers with. */
+    private var code = 200
+    /** What the bare address answers with, for the 404 probe. */
+    private var rootCode = 200
     private val requested = mutableListOf<String>()
 
     private val http = OkHttpClient.Builder()
         .addInterceptor(
             Interceptor { chain ->
-                requested += chain.request().url.toString()
+                val url = chain.request().url
+                requested += url.toString()
+                val isApi = url.encodedPath.endsWith("/player_api.php")
                 Response.Builder()
                     .request(chain.request())
                     .protocol(Protocol.HTTP_1_1)
-                    .code(200)
-                    .message("OK")
-                    .body(body.toResponseBody("application/json".toMediaType()))
+                    .code(if (isApi) code else rootCode)
+                    .message("-")
+                    .body((if (isApi) body else "").toResponseBody("application/json".toMediaType()))
                     .build()
             },
         )
@@ -100,11 +106,83 @@ class XtreamVodListTest {
     }
 
     @Test
-    fun `an account answer in place of a list is an error`() {
-        body = """{"user_info":{"auth":1,"status":"Active"},"server_info":{"url":"panel.example"}}"""
-        assertThrows(XtreamApi.XtreamException::class.java) {
+    fun `a refused login is flagged as refused`() {
+        body = """{"user_info":{"auth":0}}"""
+        val e = assertThrows(XtreamApi.XtreamException::class.java) {
             runBlocking { api.series(source) }
         }
+        assertThat(e.refused).isTrue()
+    }
+
+    @Test
+    fun `an account answer in place of a list means the account has none of it`() = runBlocking<Unit> {
+        body = """{"user_info":{"auth":1,"status":"Active"},"server_info":{"url":"panel.example"}}"""
+        assertThat(api.series(source)).isEmpty()
+        assertThat(api.movies(source)).isEmpty()
+    }
+
+    @Test
+    fun `a falsy error field is not an error`() = runBlocking<Unit> {
+        for (falsy in listOf("false", "0", "\"0\"", "\"\"", "null")) {
+            body = """{"error":$falsy,"data":[{"stream_id":"1","name":"Alpha"}]}"""
+            assertThat(api.movies(source).map { it.name }).containsExactly("Alpha")
+            body = """{"error":$falsy}"""
+            assertThat(api.movies(source)).isEmpty()
+        }
+    }
+
+    @Test
+    fun `a 404 from an address that answers means the panel offers none`() = runBlocking<Unit> {
+        code = 404
+        rootCode = 200
+        assertThat(api.movies(source)).isEmpty()
+        assertThat(api.series(source, categoryId = "3")).isEmpty()
+    }
+
+    @Test
+    fun `a 404 from a provider that is down is still a failure`() {
+        code = 404
+        rootCode = 503
+        assertThrows(XtreamApi.XtreamException::class.java) {
+            runBlocking { api.movies(source) }
+        }
+    }
+
+    @Test
+    fun `a 403 is a refusal`() {
+        code = 403
+        val e = assertThrows(XtreamApi.XtreamException::class.java) {
+            runBlocking { api.movies(source) }
+        }
+        assertThat(e.refused).isTrue()
+    }
+
+    @Test
+    fun `a 5xx is a failure, not a refusal`() {
+        code = 502
+        val e = assertThrows(XtreamApi.XtreamException::class.java) {
+            runBlocking { api.series(source) }
+        }
+        assertThat(e.refused).isFalse()
+    }
+
+    @Test
+    fun `a body that starts with a byte order mark still parses`() = runBlocking<Unit> {
+        body = "\uFEFF[{\"stream_id\":\"1\",\"name\":\"Alpha\"}]"
+        assertThat(api.movies(source).map { it.name }).containsExactly("Alpha")
+        body = "\uFEFF{\"user_info\":{\"auth\":1,\"status\":\"Active\",\"username\":\"u\"}}"
+        assertThat(api.authenticate(source).username).isEqualTo("u")
+    }
+
+    @Test
+    fun `live keeps its old reading - anything but an array is no rows, never an error`() = runBlocking<Unit> {
+        body = """{"0":{"stream_id":"1","name":"Channel"}}"""
+        assertThat(api.liveStreams(source)).isEmpty()
+        body = """{"user_info":{"auth":0}}"""
+        assertThat(api.liveStreams(source)).isEmpty()
+        assertThat(api.liveCategories(source)).isEmpty()
+        body = """{"error":"Access denied"}"""
+        assertThat(api.liveCategories(source)).isEmpty()
     }
 
     @Test

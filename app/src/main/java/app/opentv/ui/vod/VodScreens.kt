@@ -891,7 +891,8 @@ private fun VodLoadFailed(title: String, failure: VodFailure, onRetry: () -> Uni
             VodFailure.Kind.TIMEOUT -> R.string.vod_failed_timeout
             VodFailure.Kind.NETWORK -> R.string.vod_failed_network
             VodFailure.Kind.TOO_LARGE -> R.string.vod_failed_too_large
-            VodFailure.Kind.SERVER -> R.string.vod_failed_server
+            // The panel's own words go underneath, e.g. "refused the request (HTTP 403)".
+            VodFailure.Kind.SERVER, VodFailure.Kind.REFUSED -> R.string.vod_failed_server
         },
     )
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -899,7 +900,9 @@ private fun VodLoadFailed(title: String, failure: VodFailure, onRetry: () -> Uni
             Text(title, style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(8.dp))
             Text(reason, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            val detail = failure.detail?.takeIf { failure.kind == VodFailure.Kind.SERVER && it.isNotBlank() }
+            val detail = failure.detail?.takeIf {
+                (failure.kind == VodFailure.Kind.SERVER || failure.kind == VodFailure.Kind.REFUSED) && it.isNotBlank()
+            }
             if (detail != null) {
                 Spacer(Modifier.height(4.dp))
                 Text(detail, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
