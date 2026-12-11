@@ -21,8 +21,7 @@ class EpgMatcherTest {
         EpgMatcher.buildIndex(aliases.toList())
 
     /** Matches a provider channel name the way the app does: through its group key. */
-    private fun EpgMatcher.Index.find(providerName: String): String? =
-        match(ChannelNameNormalizer.normalize(providerName).groupKey)
+    private fun EpgMatcher.Index.find(providerName: String): String? = matchName(providerName)
 
     @Test
     fun `a prefix that ends mid-word is not a match`() {
@@ -91,6 +90,32 @@ class EpgMatcherTest {
         // If a plain `BBC One Plus 1` exists, `BBC One London` is not the only reading.
         val idx = index("lon.id" to "BBC One London", "plus.id" to "BBC One Plus Extra")
         assertThat(idx.find("BBC One")).isNull()
+    }
+
+    @Test
+    fun `a name with no letters of its own never matches on its country code`() {
+        // `RU| ЗВЕЗДА` has nothing the key can be built from, so the normaliser falls back to
+        // the raw string and the key becomes `ru`. That must not claim `RU TV` (tag word `tv`)
+        // or any other `RU| …` guide entry.
+        val idx = index(
+            "rutv.ru" to "RU| RU TV",
+            "ru.ru" to "RU",
+            "zvezda.ru" to "RU| ZVEZDA",
+        )
+        assertThat(idx.matchName("RU| ЗВЕЗДА")).isNull()
+        assertThat(idx.matchName("RU| НАШЕ НОВОЕ КИНО HD")).isNull()
+        assertThat(idx.matchName("RU| ЧЕ!")).isNull()
+        // Latin names are unaffected.
+        assertThat(idx.matchName("RU| ZVEZDA HD")).isEqualTo("zvezda.ru")
+    }
+
+    @Test
+    fun `a guide name with no letters of its own is not indexed under its country code`() {
+        // Guide side of the same bug: `RU| КИНО ТВ` must not become the key `ru` and then be
+        // found by an unrelated provider channel called just `RU`.
+        val idx = index("kino.ru" to "RU| КИНО ТВ")
+        assertThat(idx.matchName("RU")).isNull()
+        assertThat(idx.matchName("RU| RU")).isNull()
     }
 
     @Test

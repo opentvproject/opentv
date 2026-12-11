@@ -41,6 +41,13 @@ object ChannelNameNormalizer {
         val qualityLabel: String,
         /** Country hint from a stripped prefix (`UK`, `US`…), or null. */
         val region: String?,
+        /**
+         * False when nothing of the name itself survived cleaning (`RU| ЗВЕЗДА`: the Cyrillic is
+         * not alphanumeric to the key) and [groupKey] fell back to the raw string, so it is
+         * really just the country tag (`ru`). Grouping may use such a key; guide matching must
+         * not.
+         */
+        val keyFromName: Boolean = true,
     )
 
     /** Quality/codec tokens, matched as whole words, case-insensitively. */
@@ -173,6 +180,7 @@ object ChannelNameNormalizer {
             qualityRank = bestRank,
             qualityLabel = labelParts.joinToString(" "),
             region = region,
+            keyFromName = key.isNotEmpty(),
         )
     }
 

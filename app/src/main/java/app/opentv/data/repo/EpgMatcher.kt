@@ -64,6 +64,16 @@ object EpgMatcher {
         /** Offsets in each guide key where a word of its name ends. */
         private val wordEndsByKey: Map<String, Set<Int>>,
     ) {
+        /**
+         * Matches a provider channel by its raw name. Prefer this to [match] with a stored key:
+         * a name with no letters or digits of its own (`RU| ЗВЕЗДА`) has a fallback key that is
+         * only its country tag, and `ru` would claim `RU TV`. Such a channel gets no guide match.
+         */
+        fun matchName(providerName: String): String? {
+            val n = ChannelNameNormalizer.normalize(providerName)
+            return if (n.keyFromName) match(n.groupKey) else null
+        }
+
         /** Returns the epg id for a provider channel's group key, or null. */
         fun match(groupKey: String): String? {
             if (groupKey.length < MIN_KEY_LENGTH) return null
@@ -135,7 +145,9 @@ object EpgMatcher {
                 // provider's 'BBC ONE EAST'. normalize() strips the quality token.
                 val normalized = ChannelNameNormalizer.normalize(candidate)
                 val key = normalized.groupKey
-                if (key.length < MIN_KEY_LENGTH) continue
+                // Not just short: a fallback key is the country tag, shared by every
+                // non-Latin channel of that country (see Index.matchName).
+                if (!normalized.keyFromName || key.length < MIN_KEY_LENGTH) continue
                 byKey.getOrPut(key) { HashSet() }.add(epgId)
                 // Boundaries only when the base name really produced this key; the empty-base
                 // fallback keys off the raw string and its words don't line up.
