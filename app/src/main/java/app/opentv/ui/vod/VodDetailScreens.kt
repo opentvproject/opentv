@@ -8,7 +8,9 @@ package app.opentv.ui.vod
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +31,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.Downloading
@@ -59,6 +62,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -71,6 +75,7 @@ import app.opentv.data.model.Movie
 import app.opentv.data.model.Series
 import app.opentv.data.model.StremioStream
 import app.opentv.data.parser.displayTitle
+import app.opentv.player.ExternalPlayer
 import androidx.compose.runtime.produceState
 import androidx.compose.material.icons.filled.Folder
 import app.opentv.core.AppSettings
@@ -108,6 +113,7 @@ fun MovieDetailScreen(
     val playFocus = remember { FocusRequester() }
     val hasAddons by viewModel.hasAddons.collectAsState()
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     // null = the add-on picker is closed; a (possibly empty) list = show it. Separate flag for the spinner.
     var addonStreams by remember(movieId) { mutableStateOf<List<StremioStream>?>(null) }
     var addonLoading by remember(movieId) { mutableStateOf(false) }
@@ -181,6 +187,10 @@ fun MovieDetailScreen(
                     viewModel.toggleMovieFavourite(m)
                     movie = m.copy(favourite = !m.favourite)
                 }
+                DetailButton(
+                    icon = Icons.AutoMirrored.Filled.OpenInNew,
+                    label = stringResource(R.string.guide_open_external),
+                ) { ExternalPlayer.playVod(context, m.streamUrl, m.displayTitle, VOD_USER_AGENT) }
                 // Only when the user has add-ons set up — queries them for this film's streams.
                 if (hasAddons) {
                     DetailButton(
@@ -765,7 +775,11 @@ private fun DetailButton(
     }
 }
 
-/** One episode row: season/episode marker, title, and a focus highlight; plays on click. */
+/**
+ * One episode row: season/episode marker, title, and a focus highlight; plays on click, and a long
+ * press (or held OK on a remote) opens it in an external player.
+ */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun EpisodeRow(
     ep: Episode,
@@ -774,6 +788,8 @@ private fun EpisodeRow(
     onDownload: (Episode) -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val title = "S${ep.season}E${ep.episodeNumber} · ${ep.title}"
     Row(
         Modifier
             .fillMaxWidth()
@@ -788,9 +804,10 @@ private fun EpisodeRow(
                 if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp))
                 else Modifier,
             )
-            .clickable {
-                onPlay("ep:${ep.id}", ep.streamUrl, "S${ep.season}E${ep.episodeNumber} · ${ep.title}")
-            }
+            .combinedClickable(
+                onClick = { onPlay("ep:${ep.id}", ep.streamUrl, title) },
+                onLongClick = { ExternalPlayer.playVod(context, ep.streamUrl, title, VOD_USER_AGENT) },
+            )
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1078,3 +1095,6 @@ private fun formatRuntime(seconds: Int): String {
     val minutes = totalMinutes % 60
     return if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m"
 }
+
+/** The user agent on-demand playback uses in the app's own player (see MainActivity's VOD routes). */
+private const val VOD_USER_AGENT = "OpenTV/0.1 (Android)"

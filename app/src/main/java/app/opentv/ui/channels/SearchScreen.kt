@@ -84,7 +84,7 @@ import java.util.Locale
 @Composable
 fun SearchScreen(
     onPlayChannel: (Channel) -> Unit,
-    onPlayMovie: (Movie) -> Unit,
+    onOpenMovie: (Movie) -> Unit,
     onOpenSeries: (Series) -> Unit,
     onBack: () -> Unit,
     initialQuery: String = "",
@@ -142,8 +142,10 @@ fun SearchScreen(
                 if (movieResults.isNotEmpty()) {
                     item { SectionHeader(stringResource(R.string.nav_movies)) }
                     items(movieResults, key = { "m${it.id}" }) { movie ->
+                        // Opens the film's page, as a category does, so Download, Favourite and
+                        // the external player are all one step away.
                         VodResultRow(movie.displayTitle, movie.posterUrl, movie.year?.toString()) {
-                            onPlayMovie(movie)
+                            onOpenMovie(movie)
                         }
                     }
                 }
