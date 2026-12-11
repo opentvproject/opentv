@@ -107,7 +107,12 @@ endorses your fork.
 - Device-specific playback bugs — if you own the device, you are uniquely able to fix it
 - Test coverage for `EpgRepository.sync` failure paths (see the end of `docs/ARCHITECTURE.md`)
 - Accessibility: content descriptions, focus order, caption styling
-- Translations
+- Translations — every language is complete, but most were machine-translated. Corrections from
+  native speakers are very welcome: edit `app/src/main/res/values-xx/strings.xml`.
+
+**Adding or changing a string?** Add it to every `values-xx/strings.xml` in the same PR. A test
+(`TranslationCompletenessTest`) fails if any language is missing a string or changes a
+placeholder like `%1$s`. A careful machine translation is fine; say so in the PR.
 
 ## Things that need discussion before you build them
 

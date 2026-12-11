@@ -641,6 +641,7 @@
     <string name="vod_watch_now">Assistir agora</string>
     <string name="vod_resume">Continuar</string>
     <string name="vod_addon_sources">Fontes dos add-ons</string>
+    <string name="vod_play_with">Reproduzir com</string>
     <string name="vod_addon_pick_title">Selecione uma transmissão</string>
     <string name="vod_addon_loading">Buscando transmissões nos seus add-ons…</string>
     <string name="vod_addon_none">Nenhuma transmissão encontrada nos seus add-ons para este título. É necessário configurar uma chave do TMDB (para a correspondência com o IMDb) e ter um add-on que disponibilize este conteúdo.</string>
