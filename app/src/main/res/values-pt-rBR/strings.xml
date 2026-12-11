@@ -441,6 +441,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Mudar de canal automaticamente ao iniciar a gravação</string>
     <string name="recset_autoswitch_desc">Em provedores que permitem apenas uma conexão, muda automaticamente para o canal que será gravado (com um aviso de 30 segundos), evitando a interrupção da transmissão ao vivo</string>
+    <string name="recset_enabled">Gravação</string>
+    <string name="recset_enabled_desc">Desligado oculta todos os botões de gravar e a lista de gravações. Nada é apagado: as gravações continuam lá, e as agendadas são mantidas, mas não serão executadas até você ligar isto de novo. Uma gravação em andamento é interrompida.</string>
     <string name="recset_livepause">Pausar e retroceder a TV ao vivo</string>
     <string name="recset_livepause_desc">Mantém alguns minutos de TV ao vivo na memória para permitir retroceder pela barra de controles. Funciona apenas em transmissões que permitem avançar e retroceder no player (experimental — utiliza mais memória)</string>
     <string name="recset_pw_show">Mostrar senha</string>
@@ -608,6 +610,7 @@
     <!-- ============================ Search ============================ -->
     <string name="search_type_name">Digite um nome</string>
     <string name="search_start_hint">Comece a digitar para buscar canais, filmes e séries.</string>
+    <string name="search_voice">Pesquisar por voz</string>
     <string name="search_no_results">Nenhum resultado para “%1$s”.</string>
 
     <!-- ============================ On-screen keyboard ============================ -->

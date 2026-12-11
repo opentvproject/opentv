@@ -222,6 +222,11 @@ class RecordingEngine(
      * re-setting an existing alarm is idempotent, so this is safe to run every time.
      */
     suspend fun rearmScheduled() {
+        // Switched off: the bookings wait, but nothing of theirs may be armed.
+        if (!settings.recordingEnabled.value) {
+            RecordingScheduler.cancelAll(appContext, repo.scheduled().map { it.id })
+            return
+        }
         val now = System.currentTimeMillis()
         val autoSwitch = settings.recordAutoSwitch.value
         for (rec in repo.scheduled()) {
@@ -229,6 +234,25 @@ class RecordingEngine(
             RecordingScheduler.set(appContext, rec.id, at)
             if (autoSwitch) RecordingScheduler.setWarning(appContext, rec.id, at)
         }
+    }
+
+    /**
+     * Switch the recording feature on or off and bring the alarms in line.
+     *
+     * Off stops whatever is capturing — its file is kept and becomes a finished recording — and
+     * disarms every booking without deleting it. On re-arms those bookings (one whose start passed
+     * meanwhile fires at once, as after a force-stop) and lets the series links book what the
+     * guide has revealed since.
+     */
+    suspend fun setEnabled(enabled: Boolean) {
+        settings.setRecordingEnabled(enabled)
+        if (!enabled) {
+            repo.active().forEach { stop(it.id) }
+            // A pending "about to switch" banner has nothing left to switch to.
+            app.opentv.core.RecordingSignals.clearImminent()
+        }
+        rearmScheduled()
+        if (enabled) rescanSeriesRules()
     }
 
     /** Cancel a scheduled recording: disarm the alarm (and its pre-warning) and drop the row. */
@@ -326,6 +350,8 @@ class RecordingEngine(
      * first set the rule.
      */
     suspend fun rescanSeriesRules() {
+        // Off, the rules are kept but book nothing: bookings made now would only pile up unfired.
+        if (!settings.recordingEnabled.value) return
         val rules = repo.enabledRules()
         if (rules.isEmpty()) return
         val now = System.currentTimeMillis()

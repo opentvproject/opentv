@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Recording can be switched off.** Settings → Recording has a new Recording switch. Off, every
+  Record button, the Recordings shelf in Library and the "about to switch" banner go away, and
+  nothing is booked or started. Nothing is deleted: recordings stay, and scheduled ones wait
+  until the switch is turned back on. (#41)
+- **Search by voice.** Search has a microphone button wherever the device has a speech
+  recogniser (most Android TV and Google TV boxes, most phones): say a channel or programme and
+  the results appear. The Search key on a remote opens Search already listening. (#32)
+
 ## 0.14.7
 
 - **Films and episodes open in an external player too.** A film's page has a new "Open in

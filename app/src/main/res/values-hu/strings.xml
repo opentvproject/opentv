@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">perc</string>
     <string name="recset_autoswitch">Automatikus váltás a felvétel indulásakor</string>
     <string name="recset_autoswitch_desc">Egykapcsolatos szolgáltatónál a képernyő automatikusan átvált a felvételre annak indulásakor (30 másodperces figyelmeztetéssel), hogy az élő adása ne szakadjon meg</string>
+    <string name="recset_enabled">Felvétel</string>
+    <string name="recset_enabled_desc">Kikapcsolva elrejti az összes Felvétel gombot és a felvételek listáját. Semmi sem törlődik: a felvételek megmaradnak, az ütemezettek is, de nem indulnak el, amíg ezt vissza nem kapcsolja. A folyamatban lévő felvétel leáll.</string>
     <string name="recset_livepause">Élő adás szüneteltetése &amp; visszatekerése</string>
     <string name="recset_livepause_desc">Néhány perc élő adást tárol a memóriában, hogy szüneteltetni és visszatekerni lehessen (kísérleti — több memóriát használ)</string>
     <string name="recset_storage_title">Tárhely</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Megjelenítés</string>
     <string name="search_type_name">Írjon be egy nevet</string>
     <string name="search_start_hint">Kezdjen el gépelni a csatornák, filmek és sorozatok kereséséhez.</string>
+    <string name="search_voice">Hangalapú keresés</string>
     <string name="search_no_results">Nincs találat erre: „%1$s”.</string>
     <string name="kbd_space">Szóköz</string>
     <string name="kbd_del">Törlés</string>

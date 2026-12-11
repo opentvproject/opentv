@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">мин</string>
     <string name="recset_autoswitch">Автопереключение при начале записи</string>
     <string name="recset_autoswitch_desc">У провайдеров с одним подключением экран переключится на запись в момент её начала (с предупреждением за 30 секунд), чтобы прямой эфир не обрывался</string>
+    <string name="recset_enabled">Запись</string>
+    <string name="recset_enabled_desc">Если выключено, скрываются все кнопки записи и список записей. Ничего не удаляется: записи остаются, а запланированные сохраняются, но не запустятся, пока вы снова не включите эту функцию. Текущая запись останавливается.</string>
     <string name="recset_livepause">Пауза и перемотка прямого эфира</string>
     <string name="recset_livepause_desc">Хранит в памяти несколько минут прямого эфира, чтобы вы могли поставить его на паузу и перемотать (экспериментальная функция — использует больше памяти)</string>
     <string name="recset_storage_title">Хранилище</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Показать</string>
     <string name="search_type_name">Введите название</string>
     <string name="search_start_hint">Начните вводить, чтобы найти каналы, фильмы и сериалы.</string>
+    <string name="search_voice">Голосовой поиск</string>
     <string name="search_no_results">Нет результатов по запросу «%1$s».</string>
     <string name="kbd_space">Пробел</string>
     <string name="kbd_del">Удал.</string>

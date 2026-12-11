@@ -43,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -78,7 +79,9 @@ import app.opentv.recording.RecordingStorage
 import app.opentv.recording.SmbClient
 import app.opentv.recording.SmbConfig
 import app.opentv.ui.ScreenHeader
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -91,7 +94,8 @@ import kotlinx.coroutines.withContext
 @Composable
 fun RecordingSettingsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
-    val settings = remember { ServiceLocator.get(context).settings }
+    val graph = remember { ServiceLocator.get(context) }
+    val settings = graph.settings
     val scope = rememberCoroutineScope()
 
     var target by remember { mutableStateOf(settings.recordingTarget.value) }
@@ -110,6 +114,7 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
     var padStart by remember { mutableStateOf(settings.recordPadStartMinutes.value) }
     var padEnd by remember { mutableStateOf(settings.recordPadEndMinutes.value) }
     var autoSwitch by remember { mutableStateOf(settings.recordAutoSwitch.value) }
+    val recordingEnabled by settings.recordingEnabled.collectAsState()
     var livePause by remember { mutableStateOf(settings.livePauseEnabled.value) }
 
     // The SAF folder picker. On a granted tree we take a persistable read/write permission so the
@@ -164,25 +169,41 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(20.dp))
         SectionCard(stringResource(R.string.recset_behaviour_title)) {
-            StepperRow(
-                label = stringResource(R.string.recset_pad_start),
-                subtitle = stringResource(R.string.recset_pad_start_desc),
-                value = padStart,
-                unit = stringResource(R.string.recset_minutes_short),
-                min = 0, max = 30,
-            ) { padStart = it; settings.setRecordPadding(padStart, padEnd) }
-            StepperRow(
-                label = stringResource(R.string.recset_pad_end),
-                subtitle = stringResource(R.string.recset_pad_end_desc),
-                value = padEnd,
-                unit = stringResource(R.string.recset_minutes_short),
-                min = 0, max = 60,
-            ) { padEnd = it; settings.setRecordPadding(padStart, padEnd) }
             ToggleRow(
-                label = stringResource(R.string.recset_autoswitch),
-                subtitle = stringResource(R.string.recset_autoswitch_desc),
-                checked = autoSwitch,
-            ) { autoSwitch = it; settings.setRecordAutoSwitch(it) }
+                label = stringResource(R.string.recset_enabled),
+                subtitle = stringResource(R.string.recset_enabled_desc),
+                checked = recordingEnabled,
+            ) { enabled ->
+                settings.setRecordingEnabled(enabled)
+                // Not the screen's own scope: stopping captures and re-arming alarms has to finish
+                // even when the screen is left straight after the switch.
+                CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+                    runCatching { graph.recordingEngine.setEnabled(enabled) }
+                }
+            }
+            // Padding and the switch-over only shape a recording, so they go while recording is
+            // off. Live pause is not recording and stays.
+            if (recordingEnabled) {
+                StepperRow(
+                    label = stringResource(R.string.recset_pad_start),
+                    subtitle = stringResource(R.string.recset_pad_start_desc),
+                    value = padStart,
+                    unit = stringResource(R.string.recset_minutes_short),
+                    min = 0, max = 30,
+                ) { padStart = it; settings.setRecordPadding(padStart, padEnd) }
+                StepperRow(
+                    label = stringResource(R.string.recset_pad_end),
+                    subtitle = stringResource(R.string.recset_pad_end_desc),
+                    value = padEnd,
+                    unit = stringResource(R.string.recset_minutes_short),
+                    min = 0, max = 60,
+                ) { padEnd = it; settings.setRecordPadding(padStart, padEnd) }
+                ToggleRow(
+                    label = stringResource(R.string.recset_autoswitch),
+                    subtitle = stringResource(R.string.recset_autoswitch_desc),
+                    checked = autoSwitch,
+                ) { autoSwitch = it; settings.setRecordAutoSwitch(it) }
+            }
             ToggleRow(
                 label = stringResource(R.string.recset_livepause),
                 subtitle = stringResource(R.string.recset_livepause_desc),

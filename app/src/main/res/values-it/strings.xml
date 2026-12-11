@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Cambio automatico all\'avvio della registrazione</string>
     <string name="recset_autoswitch_desc">Con un provider a connessione singola, sposta lo schermo su una registrazione non appena inizia (con un avviso di 30 secondi) in modo che il tuo stream in diretta non venga interrotto</string>
+    <string name="recset_enabled">Registrazione</string>
+    <string name="recset_enabled_desc">Se disattivato, nasconde tutti i pulsanti Registra e l\'elenco delle registrazioni. Non viene eliminato nulla: le registrazioni restano e quelle programmate vengono conservate, ma non partiranno finché non lo riattivi. Una registrazione in corso viene interrotta.</string>
     <string name="recset_livepause">Pausa e riavvolgimento della TV in diretta</string>
     <string name="recset_livepause_desc">Mantiene in memoria un paio di minuti di TV in diretta per permetterti di metterla in pausa e riavvolgerla (sperimentale — usa più memoria)</string>
     <string name="recset_storage_title">Archiviazione</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Mostra</string>
     <string name="search_type_name">Digita un nome</string>
     <string name="search_start_hint">Inizia a digitare per cercare canali, film e serie.</string>
+    <string name="search_voice">Cerca con la voce</string>
     <string name="search_no_results">Nessun risultato per “%1$s”.</string>
     <string name="kbd_space">Spazio</string>
     <string name="kbd_del">Canc</string>

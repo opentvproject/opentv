@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">phút</string>
     <string name="recset_autoswitch">Tự động chuyển khi bắt đầu ghi hình</string>
     <string name="recset_autoswitch_desc">Với nhà cung cấp chỉ cho một kết nối, tự động chuyển màn hình sang bản ghi khi nó bắt đầu (có cảnh báo trước 30 giây) để luồng trực tiếp của bạn không bị gián đoạn</string>
+    <string name="recset_enabled">Ghi hình</string>
+    <string name="recset_enabled_desc">Khi tắt, mọi nút Ghi và danh sách bản ghi sẽ bị ẩn. Không có gì bị xóa: các bản ghi vẫn còn, và các bản ghi đã hẹn giờ được giữ lại nhưng sẽ không chạy cho đến khi bạn bật lại tùy chọn này. Bản ghi đang chạy sẽ bị dừng.</string>
     <string name="recset_livepause">Tạm dừng &amp; tua lại truyền hình trực tiếp</string>
     <string name="recset_livepause_desc">Giữ vài phút truyền hình trực tiếp trong bộ nhớ để bạn có thể tạm dừng và tua lại (thử nghiệm — dùng nhiều bộ nhớ hơn)</string>
     <string name="recset_storage_title">Bộ nhớ</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Hiện</string>
     <string name="search_type_name">Nhập tên</string>
     <string name="search_start_hint">Bắt đầu nhập để tìm kênh, phim và phim bộ.</string>
+    <string name="search_voice">Tìm bằng giọng nói</string>
     <string name="search_no_results">Không có kết quả cho “%1$s”.</string>
     <string name="kbd_space">Cách</string>
     <string name="kbd_del">Xóa</string>

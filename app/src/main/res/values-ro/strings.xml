@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Comută automat la începerea înregistrării</string>
     <string name="recset_autoswitch_desc">La un furnizor cu o singură conexiune, comută ecranul pe înregistrare când începe (cu o avertizare de 30 de secunde), ca fluxul tău live să nu fie întrerupt</string>
+    <string name="recset_enabled">Înregistrare</string>
+    <string name="recset_enabled_desc">Dezactivat ascunde toate butoanele de înregistrare și lista de înregistrări. Nu se șterge nimic: înregistrările rămân, iar cele programate sunt păstrate, dar nu vor porni până nu reactivezi opțiunea. O înregistrare în curs este oprită.</string>
     <string name="recset_livepause">Pauză &amp; derulare înapoi la TV live</string>
     <string name="recset_livepause_desc">Păstrează câteva minute de TV live în memorie, ca să poți pune pauză și derula înapoi (experimental — folosește mai multă memorie)</string>
     <string name="recset_storage_title">Stocare</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Afișează</string>
     <string name="search_type_name">Introdu un nume</string>
     <string name="search_start_hint">Începe să tastezi pentru a căuta canale, filme și seriale.</string>
+    <string name="search_voice">Caută vocal</string>
     <string name="search_no_results">Niciun rezultat pentru „%1$s”.</string>
     <string name="kbd_space">Spațiu</string>
     <string name="kbd_del">Șterge</string>

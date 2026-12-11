@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Automatski prijeđi kad snimanje počne</string>
     <string name="recset_autoswitch_desc">Kod pružatelja usluge s jednom vezom, prebacuje zaslon na snimanje čim počne (uz upozorenje 30 sekundi ranije) kako se vaš prijenos uživo ne bi prekinuo</string>
+    <string name="recset_enabled">Snimanje</string>
+    <string name="recset_enabled_desc">Isključeno skriva sve gumbe za snimanje i popis snimki. Ništa se ne briše: snimke ostaju, a zakazane se čuvaju, ali neće se pokrenuti dok ovo ponovno ne uključite. Snimanje u tijeku se zaustavlja.</string>
     <string name="recset_livepause">Pauza i premotavanje TV-a uživo</string>
     <string name="recset_livepause_desc">Zadržava nekoliko minuta TV-a uživo u memoriji kako biste ga mogli pauzirati i premotati (eksperimentalno — koristi više memorije)</string>
     <string name="recset_storage_title">Pohrana</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Prikaži</string>
     <string name="search_type_name">Upišite naziv</string>
     <string name="search_start_hint">Počnite tipkati za pretraživanje kanala, filmova i serija.</string>
+    <string name="search_voice">Glasovno pretraživanje</string>
     <string name="search_no_results">Nema rezultata za „%1$s”.</string>
     <string name="kbd_space">Razmak</string>
     <string name="kbd_del">Izbriši</string>

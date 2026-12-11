@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">Min</string>
     <string name="recset_autoswitch">Automatischer Wechsel bei Aufnahmebeginn</string>
     <string name="recset_autoswitch_desc">Wechselt bei einem Anbieter mit nur einer Verbindung den Bildschirm zu einer startenden Aufnahme (mit 30 Sekunden Vorwarnung), damit dein Live-Stream nicht abbricht</string>
+    <string name="recset_enabled">Aufnahme</string>
+    <string name="recset_enabled_desc">Aus blendet alle Aufnahme-Schaltflächen und die Aufnahmenliste aus. Nichts wird gelöscht: Aufnahmen bleiben erhalten, geplante Aufnahmen bleiben gespeichert, starten aber erst wieder, wenn dies eingeschaltet ist. Eine laufende Aufnahme wird beendet.</string>
     <string name="recset_livepause">Live-TV pausieren &amp; zurückspulen</string>
     <string name="recset_livepause_desc">Behält ein paar Minuten Live-TV im Speicher, damit du pausieren und zurückspulen kannst (experimentell — benötigt mehr Arbeitsspeicher)</string>
     <string name="recset_storage_title">Speicher</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Anzeigen</string>
     <string name="search_type_name">Gib einen Namen ein</string>
     <string name="search_start_hint">Beginne zu tippen, um nach Sendern, Filmen und Serien zu suchen.</string>
+    <string name="search_voice">Sprachsuche</string>
     <string name="search_no_results">Keine Ergebnisse für „%1$s”.</string>
     <string name="kbd_space">Leertaste</string>
     <string name="kbd_del">Entf</string>

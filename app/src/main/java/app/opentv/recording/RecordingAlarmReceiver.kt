@@ -49,6 +49,9 @@ class RecordingAlarmReceiver : BroadcastReceiver() {
 
     /** The booking is due: start capturing, then switch the live view to it if auto-switch is on. */
     private fun onDue(context: Context, id: Long) {
+        // An alarm armed before recording was switched off and somehow not disarmed: leave the
+        // booking as it is, to be re-armed when recording is switched back on.
+        if (!ServiceLocator.get(context.applicationContext).settings.recordingEnabled.value) return
         RecordingService.start(context, id)
         val pending = goAsync()
         val app = context.applicationContext
@@ -76,6 +79,7 @@ class RecordingAlarmReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val graph = ServiceLocator.get(app)
+                if (!graph.settings.recordingEnabled.value) return@launch
                 if (!graph.settings.recordAutoSwitch.value) return@launch
                 val rec = graph.recordingRepository.byId(id) ?: return@launch
                 if (!isTailWatchable(rec)) return@launch

@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Automatyczne przełączanie po rozpoczęciu nagrywania</string>
     <string name="recset_autoswitch_desc">U dostawcy z pojedynczym połączeniem ekran przełącza się na nagrywanie w momencie jego rozpoczęcia (z 30-sekundowym ostrzeżeniem), aby transmisja na żywo nie została przerwana</string>
+    <string name="recset_enabled">Nagrywanie</string>
+    <string name="recset_enabled_desc">Wyłączone ukrywa wszystkie przyciski nagrywania i listę nagrań. Nic nie jest usuwane: nagrania zostają, a zaplanowane są zachowane, ale nie uruchomią się, dopóki tego nie włączysz ponownie. Trwające nagrywanie zostaje zatrzymane.</string>
     <string name="recset_livepause">Pauzuj i przewijaj TV na żywo</string>
     <string name="recset_livepause_desc">Przechowuje kilka minut TV na żywo w pamięci, dzięki czemu można ją zatrzymać i przewinąć (funkcja eksperymentalna — zużywa więcej pamięci)</string>
     <string name="recset_storage_title">Pamięć</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Pokaż</string>
     <string name="search_type_name">Wpisz nazwę</string>
     <string name="search_start_hint">Zacznij pisać, aby wyszukać kanały, filmy i seriale.</string>
+    <string name="search_voice">Szukaj głosowo</string>
     <string name="search_no_results">Brak wyników dla „%1$s”.</string>
     <string name="kbd_space">Spacja</string>
     <string name="kbd_del">Usuń</string>

@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Skift automatisk, når optagelsen starter</string>
     <string name="recset_autoswitch_desc">Hos en udbyder med én forbindelse skifter skærmen til en optagelse, når den starter (med en advarsel 30 sekunder før), så din livestream ikke bliver afbrudt</string>
+    <string name="recset_enabled">Optagelse</string>
+    <string name="recset_enabled_desc">Slået fra skjuler alle Optag-knapper og listen over optagelser. Intet slettes: optagelser bliver liggende, og planlagte gemmes, men kører ikke, før dette slås til igen. En igangværende optagelse stoppes.</string>
     <string name="recset_livepause">Sæt live-tv på pause &amp; spol tilbage</string>
     <string name="recset_livepause_desc">Gemmer et par minutters live-tv i hukommelsen, så du kan sætte på pause og spole tilbage (eksperimentelt – bruger mere hukommelse)</string>
     <string name="recset_storage_title">Lagerplads</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Vis</string>
     <string name="search_type_name">Indtast et navn</string>
     <string name="search_start_hint">Begynd at skrive for at søge i kanaler, film og serier.</string>
+    <string name="search_voice">Søg med stemmen</string>
     <string name="search_no_results">Ingen resultater for “%1$s”.</string>
     <string name="kbd_space">Mellemrum</string>
     <string name="kbd_del">Slet</string>

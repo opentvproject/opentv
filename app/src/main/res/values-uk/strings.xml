@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">хв</string>
     <string name="recset_autoswitch">Автоперемикання на початку запису</string>
     <string name="recset_autoswitch_desc">На провайдері з одним з\'єднанням перемикати екран на запис, коли він починається (з попередженням за 30 секунд), щоб не перервати ваш прямий ефір</string>
+    <string name="recset_enabled">Запис</string>
+    <string name="recset_enabled_desc">Якщо вимкнено, приховуються всі кнопки запису та список записів. Нічого не видаляється: записи залишаються, а заплановані зберігаються, але не запустяться, доки ви знову не ввімкнете цю функцію. Поточний запис зупиняється.</string>
     <string name="recset_livepause">Пауза й перемотка прямого ефіру</string>
     <string name="recset_livepause_desc">Тримати в пам\'яті кілька хвилин прямого ефіру, щоб можна було поставити на паузу й перемотати (експериментально — використовує більше пам\'яті)</string>
     <string name="recset_storage_title">Сховище</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Показати</string>
     <string name="search_type_name">Введіть назву</string>
     <string name="search_start_hint">Почніть вводити текст, щоб шукати канали, фільми та серіали.</string>
+    <string name="search_voice">Голосовий пошук</string>
     <string name="search_no_results">Немає результатів для «%1$s».</string>
     <string name="kbd_space">Пробіл</string>
     <string name="kbd_del">Del</string>

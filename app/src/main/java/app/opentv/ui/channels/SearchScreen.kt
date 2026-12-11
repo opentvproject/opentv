@@ -5,7 +5,11 @@
  */
 package app.opentv.ui.channels
 
+import android.app.Activity
+import android.speech.RecognizerIntent
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -27,6 +31,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Backspace
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.IconButton
@@ -40,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import app.opentv.core.ServiceLocator
 import app.opentv.player.ExternalPlayer
@@ -61,6 +67,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
 import app.opentv.core.DeepLinks
+import app.opentv.core.VoiceSearch
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Movie
 import app.opentv.data.model.Series
@@ -88,6 +95,8 @@ fun SearchScreen(
     onOpenSeries: (Series) -> Unit,
     onBack: () -> Unit,
     initialQuery: String = "",
+    // Opened by the remote's search key: start listening straight away, where the device can.
+    startWithVoice: Boolean = false,
     viewModel: ChannelsViewModel = viewModel(),
     vodViewModel: VodViewModel = viewModel(),
 ) {
@@ -106,6 +115,36 @@ fun SearchScreen(
         vodViewModel.setVodSearchQuery(query)
     }
     BackHandler { onBack() }
+
+    // Voice search (#32): the device's own recogniser listens and its best guess becomes the
+    // query. The button only exists where a recogniser does.
+    val voiceAvailable = remember { VoiceSearch.isAvailable(context) }
+    val voiceLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        if (result.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        VoiceSearch.queryFrom(result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS))
+            ?.let { query = it }
+    }
+    fun listen() {
+        // Listed is not the same as willing: a recogniser can vanish between the check and the press.
+        runCatching { voiceLauncher.launch(VoiceSearch.intent()) }
+    }
+    // Saveable, so coming back to Search from a channel does not start listening all over again.
+    var voiceStarted by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (startWithVoice && voiceAvailable && !voiceStarted) {
+            voiceStarted = true
+            listen()
+        }
+    }
+    val micButton: @Composable () -> Unit = {
+        if (voiceAvailable) {
+            IconButton(onClick = { listen() }) {
+                Icon(Icons.Filled.Mic, contentDescription = stringResource(R.string.search_voice))
+            }
+        }
+    }
 
     val results: @Composable () -> Unit = {
         when {
@@ -171,12 +210,15 @@ fun SearchScreen(
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f),
                 )
+                micButton()
                 OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
             }
             Spacer(Modifier.height(12.dp))
             // Open ready to type; a search that arrived with its query already has what it needs.
             val fieldFocus = remember { FocusRequester() }
-            LaunchedEffect(Unit) { if (initialQuery.isBlank()) runCatching { fieldFocus.requestFocus() } }
+            LaunchedEffect(Unit) {
+                if (initialQuery.isBlank() && !startWithVoice) runCatching { fieldFocus.requestFocus() }
+            }
             RemoteTextField(
                 value = query,
                 onValueChange = { query = it.take(DeepLinks.MAX_QUERY) },
@@ -208,6 +250,8 @@ fun SearchScreen(
                 modifier = Modifier.weight(1f),
             )
             Spacer(Modifier.width(12.dp))
+            // Beside Done, in the row above the keyboard: Up from the keyboard reaches both.
+            micButton()
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
 

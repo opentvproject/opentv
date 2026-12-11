@@ -249,6 +249,8 @@
     <string name="recset_minutes_short">λεπτά</string>
     <string name="recset_autoswitch">Αυτόματη εναλλαγή όταν ξεκινά η εγγραφή</string>
     <string name="recset_autoswitch_desc">Σε πάροχο μίας σύνδεσης, μεταβείτε αυτόματα στην εγγραφή όταν ξεκινά (με προειδοποίηση 30 δευτερολέπτων), ώστε να μην διακοπεί η ζωντανή ροή σας</string>
+    <string name="recset_enabled">Εγγραφή</string>
+    <string name="recset_enabled_desc">Όταν είναι ανενεργό, κρύβει κάθε κουμπί εγγραφής και τη λίστα εγγραφών. Τίποτα δεν διαγράφεται: οι εγγραφές μένουν και οι προγραμματισμένες διατηρούνται, αλλά δεν θα εκτελεστούν μέχρι να το ενεργοποιήσετε ξανά. Μια εγγραφή σε εξέλιξη σταματά.</string>
     <string name="recset_livepause">Παύση &amp; επαναφορά ζωντανής τηλεόρασης</string>
     <string name="recset_livepause_desc">Διατηρεί λίγα λεπτά ζωντανής τηλεόρασης στη μνήμη, ώστε να μπορείτε να κάνετε παύση και επαναφορά (πειραματικό — χρησιμοποιεί περισσότερη μνήμη)</string>
     <string name="recset_storage_title">Αποθηκευτικός χώρος</string>
@@ -366,6 +368,7 @@
     <string name="channels_show">Εμφάνιση</string>
     <string name="search_type_name">Πληκτρολογήστε ένα όνομα</string>
     <string name="search_start_hint">Ξεκινήστε να πληκτρολογείτε για αναζήτηση καναλιών, ταινιών και σειρών.</string>
+    <string name="search_voice">Φωνητική αναζήτηση</string>
     <string name="search_no_results">Δεν βρέθηκαν αποτελέσματα για «%1$s».</string>
     <string name="kbd_space">Διάστημα</string>
     <string name="kbd_del">Διαγραφή</string>
