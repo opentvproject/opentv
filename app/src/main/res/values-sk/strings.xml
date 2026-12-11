@@ -107,6 +107,7 @@
     <string name="player_forward">Pretočiť vpred</string>
     <string name="player_subtitles">Titulky</string>
     <string name="player_audio">Zvuk</string>
+    <string name="player_error_unsupported_container">OpenTV nerozpoznáva formát tohto streamu. Skúste kanál otvoriť v externom prehrávači, napríklad VLC.</string>
     <string name="player_quality">Kvalita</string>
     <string name="player_aspect">Pomer strán</string>
     <string name="player_record">Nahrať</string>

@@ -107,6 +107,7 @@
     <string name="player_forward">Premotaj naprijed</string>
     <string name="player_subtitles">Titlovi</string>
     <string name="player_audio">Zvuk</string>
+    <string name="player_error_unsupported_container">OpenTV ne prepoznaje format ovog streama. Pokušajte otvoriti kanal u vanjskom playeru kao što je VLC.</string>
     <string name="player_quality">Kvaliteta</string>
     <string name="player_aspect">Format slike</string>
     <string name="player_record">Snimaj</string>

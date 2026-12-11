@@ -107,6 +107,7 @@
     <string name="player_forward">Vooruitspoelen</string>
     <string name="player_subtitles">Ondertitels</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV herkent het formaat van deze stream niet. Probeer het kanaal te openen in een externe speler zoals VLC.</string>
     <string name="player_quality">Kwaliteit</string>
     <string name="player_aspect">Beeldverhouding</string>
     <string name="player_record">Opnemen</string>

@@ -211,6 +211,7 @@
     <string name="player_no_rewind">This stream can\'t be rewound — the archive may be in the channel menu</string>
     <string name="player_subtitles">Subtitles</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV doesn\'t recognise this stream\'s format. Try opening the channel in an external player such as VLC.</string>
     <string name="player_quality">Quality</string>
     <string name="player_aspect">Aspect</string>
     <string name="player_record">Record</string>

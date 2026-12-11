@@ -107,6 +107,7 @@
     <string name="player_forward">Spol fram</string>
     <string name="player_subtitles">Undertekster</string>
     <string name="player_audio">Lyd</string>
+    <string name="player_error_unsupported_container">OpenTV kjenner ikke igjen formatet på denne strømmen. Prøv å åpne kanalen i en ekstern spiller som VLC.</string>
     <string name="player_quality">Kvalitet</string>
     <string name="player_aspect">Bildeforhold</string>
     <string name="player_record">Ta opp</string>

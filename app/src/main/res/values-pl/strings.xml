@@ -107,6 +107,7 @@
     <string name="player_forward">Przewiń do przodu</string>
     <string name="player_subtitles">Napisy</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV nie rozpoznaje formatu tego strumienia. Spróbuj otworzyć kanał w zewnętrznym odtwarzaczu, na przykład VLC.</string>
     <string name="player_quality">Jakość</string>
     <string name="player_aspect">Proporcje</string>
     <string name="player_record">Nagrywaj</string>

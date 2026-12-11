@@ -147,6 +147,7 @@
     <string name="player_forward">Avanzar</string>
     <string name="player_subtitles">Subtítulos</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV no reconoce el formato de esta emisión. Prueba a abrir el canal en un reproductor externo como VLC.</string>
     <string name="player_quality">Calidad</string>
     <string name="player_aspect">Aspecto</string>
     <string name="player_record">Grabar</string>

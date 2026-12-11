@@ -107,6 +107,7 @@
     <string name="player_forward">快进</string>
     <string name="player_subtitles">字幕</string>
     <string name="player_audio">音频</string>
+    <string name="player_error_unsupported_container">OpenTV 无法识别此流的格式。请尝试在 VLC 等外部播放器中打开该频道。</string>
     <string name="player_quality">画质</string>
     <string name="player_aspect">比例</string>
     <string name="player_record">录制</string>

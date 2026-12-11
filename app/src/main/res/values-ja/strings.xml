@@ -107,6 +107,7 @@
     <string name="player_forward">早送り</string>
     <string name="player_subtitles">字幕</string>
     <string name="player_audio">音声</string>
+    <string name="player_error_unsupported_container">OpenTV はこのストリームの形式を認識できません。VLC などの外部プレーヤーでチャンネルを開いてみてください。</string>
     <string name="player_quality">画質</string>
     <string name="player_aspect">アスペクト</string>
     <string name="player_record">録画</string>

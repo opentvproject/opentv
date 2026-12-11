@@ -107,6 +107,7 @@
     <string name="player_forward">İleri sar</string>
     <string name="player_subtitles">Altyazılar</string>
     <string name="player_audio">Ses</string>
+    <string name="player_error_unsupported_container">OpenTV bu yayının biçimini tanımıyor. Kanalı VLC gibi harici bir oynatıcıda açmayı deneyin.</string>
     <string name="player_quality">Kalite</string>
     <string name="player_aspect">En-boy oranı</string>
     <string name="player_record">Kaydet</string>

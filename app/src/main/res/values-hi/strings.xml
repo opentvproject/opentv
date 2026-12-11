@@ -107,6 +107,7 @@
     <string name="player_forward">फॉरवर्ड</string>
     <string name="player_subtitles">सबटाइटल</string>
     <string name="player_audio">ऑडियो</string>
+    <string name="player_error_unsupported_container">OpenTV इस स्ट्रीम का फ़ॉर्मेट नहीं पहचानता। चैनल को VLC जैसे किसी बाहरी प्लेयर में खोलकर देखें।</string>
     <string name="player_quality">क्वालिटी</string>
     <string name="player_aspect">अनुपात</string>
     <string name="player_record">रिकॉर्ड</string>
