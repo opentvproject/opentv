@@ -10,6 +10,9 @@
 - **Settings → Categories follows Original mode.** With the channel list set to Original,
   Live TV categories are listed under the provider's own names (with prefixes like `UK|`) instead
   of the shortened, merged ones, the same as in Live TV. (#89)
+- **Every language is complete.** All 31 translations now cover the whole app, including newer
+  screens such as Downloads, Manage categories and the connection checks, which used to appear in
+  English. Most of the new text is machine-translated; corrections are welcome on GitHub. (#92)
 - **Brazilian Portuguese.** The app is now fully translated into Português (Brasil). Thanks to
   @serajr. (#88)
 
