@@ -8,6 +8,13 @@
 - **Switch off progress bars and strength marks.** A new switch in Settings → Display &
   playback hides the programme progress bars and the per-channel strength marks in the guide
   and channel list, for a lighter guide on older boxes. They stay on by default. (#72)
+- **Hide channels by their prefix.** Many providers start names with a tag such as `US|` or `PL-VIP|`.
+  Channel manager → Hide by prefix lists the tags in your own catalogue with a count and a few
+  sample names. Tick the ones you don't want (or Select all and untick the ones you keep), check
+  the review list, and those channels are hidden. Categories left with no visible channels switch
+  off. Nothing is deleted, and it works offline with no list of countries built in. Channels
+  without a tag are never touched. "Undo last filter" reverses the most recent run: it shows
+  those channels again and switches those categories back on.
 
 ## 0.14.8
 

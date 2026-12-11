@@ -260,6 +260,49 @@
     <string name="settings_channels_subtitle">Hide or favourite individual channels</string>
     <string name="settings_categories_title">Categories</string>
     <string name="settings_categories_subtitle">Hide or reorder TV channels, shows and VOD categories</string>
+    <string name="prefix_title">Hide by prefix</string>
+    <string name="prefix_subtitle">Hide channels by the tag in front of their name, like US| or HINDI|</string>
+    <string name="prefix_intro">Providers put a tag in front of channel names. Tick the ones you never watch. The tags are the provider\'s own, so check the sample names to see what each one covers.</string>
+    <string name="prefix_loading">Reading your channels…</string>
+    <string name="prefix_empty">No tagged channels found. Add a provider and let it finish syncing first.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d channel</item>
+        <item quantity="other">%1$d channels</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d tag</item>
+        <item quantity="other">%1$d tags</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d category</item>
+        <item quantity="other">%1$d categories</item>
+    </plurals>
+    <string name="prefix_summary">%1$s in %2$s selected</string>
+    <string name="prefix_summary_categories">%1$s would switch off</string>
+    <string name="prefix_row_also">also written %1$s</string>
+    <string name="prefix_review">Review</string>
+    <string name="prefix_done_channels_only">Hid %1$s.</string>
+    <string name="prefix_review_hint">Up and Down scroll. Right shows every line of the group at the top, Left folds it back, or goes to the buttons.</string>
+    <string name="prefix_review_more_hint">Right: show all</string>
+    <string name="prefix_review_fewer_hint">Left: show fewer</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… and %1$d more</item>
+        <item quantity="other">… and %1$d more</item>
+    </plurals>
+    <string name="prefix_undo">Undo last filter (%1$s)</string>
+    <string name="prefix_restored">Restored %1$s. Categories switched back on may take a moment to download.</string>
+    <string name="prefix_leave_title">Discard your selection?</string>
+    <string name="prefix_leave_message">You have tags ticked but nothing has been hidden. If you leave now, your selection is lost.</string>
+    <string name="prefix_leave_discard">Discard</string>
+    <string name="prefix_leave_keep">Keep editing</string>
+    <string name="prefix_select_all">Select all</string>
+    <string name="prefix_clear">Deselect all</string>
+    <string name="prefix_confirm_title">Hide %1$d channels?</string>
+    <string name="prefix_confirm_subtitle">Nothing is deleted. Show channels again under Channels, and switch categories back on under Categories.</string>
+    <string name="prefix_confirm_hide">Hide channels</string>
+    <string name="prefix_categories_header">Categories that will switch off (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$d channels</string>
+    <string name="prefix_done_message">Hid %1$s and switched off %2$s.</string>
     <string name="settings_manage_categories_button">Manage categories (reorder or hide)</string>
     <string name="categories_count_summary">%1$d categories (%2$d hidden)</string>
     <string name="categories_show_all">Show all</string>

@@ -1,0 +1,153 @@
+/*
+ * This file is part of OpenTV.
+ * Copyright (C) 2026 The OpenTV Contributors
+ * Licensed under the GNU General Public License v3.0 or later.
+ */
+package app.opentv.ui.settings
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import app.opentv.core.ServiceLocator
+import app.opentv.data.model.Category
+import app.opentv.data.repo.PrefixFilter
+import app.opentv.data.repo.PrefixFilterUndo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+/**
+ * Drives "Hide by prefix": pick tags, review exactly what would be hidden, then apply.
+ *
+ * The plan the user reviews is the plan that is applied. It is not recomputed at apply time, so a sync
+ * that lands while the confirmation is open cannot widen what gets hidden.
+ */
+class PrefixFilterViewModel(app: Application) : AndroidViewModel(app) {
+    private val graph = ServiceLocator.get(app)
+    private val catalog = graph.catalogRepository
+    private val settings = graph.settings
+
+    enum class Stage { PICK, CONFIRM, DONE }
+
+    data class UiState(
+        val loading: Boolean = true,
+        val groups: List<PrefixFilter.Group> = emptyList(),
+        val selected: Set<String> = emptySet(),
+        val plan: PrefixFilter.Plan = PrefixFilter.Plan(emptyList(), emptyList(), emptyMap()),
+        val stage: Stage = Stage.PICK,
+        val applying: Boolean = false,
+        val hiddenChannels: Int = 0,
+        val switchedOffCategories: Int = 0,
+        /** What the last filter run changed and can still undo; 0/0 when there is nothing to undo. */
+        val undoChannels: Int = 0,
+        val undoCategories: Int = 0,
+        val undoing: Boolean = false,
+        /** Channels brought back by the undo just done, for a one-line confirmation. Null otherwise. */
+        val restoredChannels: Int? = null,
+    ) {
+        val canUndo: Boolean get() = undoChannels > 0 || undoCategories > 0
+    }
+
+    private var index: PrefixFilter.Index? = null
+    private var categories: List<Category> = emptyList()
+
+    private val undoStore = PrefixFilterUndo(File(app.noBackupFilesDir, "prefix_filter_undo.txt"))
+
+    private val _state = MutableStateFlow(UiState())
+    val state: StateFlow<UiState> = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val record = withContext(Dispatchers.IO) { undoStore.load() }
+            _state.update {
+                it.copy(
+                    undoChannels = record?.channelIds?.size ?: 0,
+                    undoCategories = record?.categoryKeys?.size ?: 0,
+                )
+            }
+            reload()
+        }
+    }
+
+    private suspend fun reload() {
+        val rows = catalog.liveChannelsForPrefixFilter()
+        categories = catalog.liveCategories()
+        // Parsing every name is the slow part on a small device, so it happens here, off the main thread,
+        // and only once: ticking a tag afterwards just compares codes against this index.
+        val built = withContext(Dispatchers.Default) { PrefixFilter.index(rows, settings.offCategories.value) }
+        index = built
+        val groups = withContext(Dispatchers.Default) { built.groups() }
+        _state.update { it.copy(loading = false, groups = groups, selected = emptySet(), plan = planFor(emptySet())) }
+    }
+
+    /** Reverses the last filter run only, then shows the restored tags in the picker again. */
+    fun undo() {
+        val s = _state.value
+        if (s.undoing || !s.canUndo) return
+        _state.update { it.copy(undoing = true) }
+        viewModelScope.launch {
+            val record = withContext(Dispatchers.IO) { undoStore.load() }
+            if (record != null) catalog.undoPrefixFilter(record)
+            withContext(Dispatchers.IO) { undoStore.clear() }
+            reload()
+            _state.update {
+                it.copy(
+                    undoing = false,
+                    stage = Stage.PICK,
+                    undoChannels = 0,
+                    undoCategories = 0,
+                    restoredChannels = record?.channelIds?.size ?: 0,
+                )
+            }
+        }
+    }
+
+    fun toggle(code: String) = _state.update { s ->
+        val next = if (code in s.selected) s.selected - code else s.selected + code
+        s.copy(selected = next, plan = planFor(next))
+    }
+
+    fun selectAll() = _state.update { s ->
+        val all = s.groups.map { it.code }.toSet()
+        s.copy(selected = all, plan = planFor(all))
+    }
+
+    fun clear() =_state.update { it.copy(selected = emptySet(), plan = planFor(emptySet())) }
+
+    /** Moves to the confirmation list. Nothing is written yet. */
+    fun review() = _state.update { if (it.plan.isEmpty) it else it.copy(stage = Stage.CONFIRM) }
+
+    fun backToPicker() = _state.update { it.copy(stage = Stage.PICK) }
+
+    /** Writes the reviewed plan, once. */
+    fun apply() {
+        val s = _state.value
+        if (s.applying || s.stage != Stage.CONFIRM || s.plan.isEmpty) return
+        _state.update { it.copy(applying = true) }
+        viewModelScope.launch {
+            // Recorded first: if the app dies partway through, the half-applied run can still be undone.
+            val record = PrefixFilterUndo.Record(s.plan.channels.map { it.id }, s.plan.categoryKeys)
+            withContext(Dispatchers.IO) { undoStore.save(record) }
+            catalog.applyPrefixFilter(s.plan)
+            _state.update {
+                it.copy(
+                    applying = false,
+                    stage = Stage.DONE,
+                    hiddenChannels = s.plan.channels.size,
+                    switchedOffCategories = s.plan.categories.size,
+                    undoChannels = record.channelIds.size,
+                    undoCategories = record.categoryKeys.size,
+                    restoredChannels = null,
+                )
+            }
+        }
+    }
+
+    private fun planFor(selected: Set<String>) =
+        index?.plan(categories, selected) ?: PrefixFilter.Plan(emptyList(), emptyList(), emptyMap())
+}

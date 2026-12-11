@@ -1,0 +1,56 @@
+/*
+ * This file is part of OpenTV.
+ * Copyright (C) 2026 The OpenTV Contributors
+ * Licensed under the GNU General Public License v3.0 or later.
+ */
+package app.opentv.data.repo
+
+import java.io.File
+
+/**
+ * Remembers what the last "Hide by prefix" run changed, so it can be undone. Only the last run is kept:
+ * saving replaces the file, and undoing deletes it.
+ *
+ * It is a plain file, not a settings entry or a table. SharedPreferences are read whole into memory at
+ * startup, and thousands of ids would sit there for the life of the app; a Room table would need a schema
+ * migration for a few kilobytes. A file is read only when this screen opens.
+ *
+ * Format: one line of comma-separated channel ids, then one category key per line.
+ */
+class PrefixFilterUndo(private val file: File) {
+
+    data class Record(val channelIds: List<Long>, val categoryKeys: List<String>) {
+        val isEmpty: Boolean get() = channelIds.isEmpty() && categoryKeys.isEmpty()
+    }
+
+    fun save(record: Record) {
+        if (record.isEmpty) return
+        // Write beside the target and rename, so a crash mid-write leaves the previous record intact
+        // rather than a half-written one.
+        val tmp = File(file.parentFile, file.name + ".tmp")
+        tmp.bufferedWriter().use { out ->
+            out.write(record.channelIds.joinToString(","))
+            out.newLine()
+            // A key holding a line break would corrupt the format. Provider category ids don't, but if one
+            // did, that category is simply not switched back on by the undo.
+            record.categoryKeys.filter { '\n' !in it && '\r' !in it }.forEach { out.write(it); out.newLine() }
+        }
+        if (!tmp.renameTo(file)) {
+            file.delete()
+            tmp.renameTo(file)
+        }
+    }
+
+    /** The saved record, or null if there is none or the file can't be read. */
+    fun load(): Record? = runCatching {
+        if (!file.exists()) return null
+        val lines = file.readLines()
+        val ids = lines.firstOrNull().orEmpty().split(',').mapNotNull { it.trim().toLongOrNull() }
+        val keys = lines.drop(1).filter { it.isNotEmpty() }
+        Record(ids, keys).takeUnless { it.isEmpty }
+    }.getOrNull()
+
+    fun clear() {
+        file.delete()
+    }
+}

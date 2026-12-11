@@ -30,6 +30,7 @@ import app.opentv.data.model.Series
 import app.opentv.data.model.SeriesRule
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
+import app.opentv.data.repo.PrefixRow
 import kotlinx.coroutines.flow.Flow
 
 /** Rows per upsert statement. Keeps a 40,000-channel playlist from building one huge query. */
@@ -237,6 +238,25 @@ interface ChannelDao {
     @Query("UPDATE channels SET hidden = :hidden WHERE id = :id")
     suspend fun setHidden(id: Long, hidden: Boolean)
 
+    /** Hides a batch of channels. Callers chunk [ids]: SQLite caps bound variables per statement. */
+    @Query("UPDATE channels SET hidden = 1 WHERE id IN (:ids)")
+    suspend fun hideByIds(ids: List<Long>)
+
+    /** Undoes [hideByIds]. Same chunking rule. */
+    @Query("UPDATE channels SET hidden = 0 WHERE id IN (:ids)")
+    suspend fun showByIds(ids: List<Long>)
+
+    /**
+     * [hideByIds] over any number of ids in one transaction: one disk sync and one change notice to
+     * watching lists, instead of one of each per 500 channels.
+     */
+    @Transaction
+    suspend fun hideAll(ids: List<Long>) = ids.chunked(500).forEach { hideByIds(it) }
+
+    /** [showByIds] over any number of ids in one transaction. */
+    @Transaction
+    suspend fun showAll(ids: List<Long>) = ids.chunked(500).forEach { showByIds(it) }
+
     @Query("UPDATE channels SET customName = :name WHERE id = :id")
     suspend fun setCustomName(id: Long, name: String?)
 
@@ -246,6 +266,10 @@ interface ChannelDao {
     /** Every channel for a source. The channels table is live-only, so these are its live channels. */
     @Query("SELECT * FROM channels WHERE sourceId = :sourceId")
     suspend fun forSource(sourceId: Long): List<Channel>
+
+    /** Just the columns "Hide by prefix" reads; see [PrefixRow]. */
+    @Query("SELECT id, sourceId, categoryId, name, displayName, hidden FROM channels WHERE sourceId = :sourceId")
+    suspend fun prefixRowsForSource(sourceId: Long): List<PrefixRow>
 
     /** Rewrites one channel's resolved playback URL — used when a source's live stream format changes. */
     @Query("UPDATE channels SET streamUrl = :url WHERE id = :id")

@@ -11,6 +11,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -85,9 +87,11 @@ import kotlinx.coroutines.delay
  * The right pane is always scoped to one category (and optionally one source): a flat list of a
  * 20,000-channel provider is unscrollable on a remote, so browsing is by category by design.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChannelManagerScreen(
     onBack: () -> Unit,
+    onOpenPrefixFilter: () -> Unit = {},
     viewModel: ChannelsViewModel = viewModel(),
 ) {
     val sources by viewModel.sources.collectAsState()
@@ -158,16 +162,18 @@ fun ChannelManagerScreen(
     // at full width.
     if (isCompactWidth()) {
         Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.channels_manager_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.weight(1f),
-                )
+            // Title above, buttons wrapping below: three buttons beside the title would squeeze it on a
+            // narrow screen.
+            Text(stringResource(R.string.channels_manager_title), style = MaterialTheme.typography.headlineSmall)
+            Spacer(Modifier.height(4.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 OutlinedButton(onClick = { showManageCategories = true }) {
                     Text(stringResource(R.string.channels_manage_categories))
                 }
-                Spacer(Modifier.width(8.dp))
+                OutlinedButton(onClick = onOpenPrefixFilter) { Text(stringResource(R.string.prefix_title)) }
                 OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
             }
             Spacer(Modifier.height(12.dp))
@@ -256,6 +262,8 @@ fun ChannelManagerScreen(
             OutlinedButton(onClick = { showManageCategories = true }) {
                 Text(stringResource(R.string.channels_manage_categories))
             }
+            Spacer(Modifier.width(8.dp))
+            OutlinedButton(onClick = onOpenPrefixFilter) { Text(stringResource(R.string.prefix_title)) }
             Spacer(Modifier.width(8.dp))
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }

@@ -75,6 +75,7 @@ import app.opentv.ui.player.PlayerScreen
 import app.opentv.ui.settings.AboutScreen
 import app.opentv.ui.settings.AppSettingsScreen
 import app.opentv.ui.settings.CategorySettingsScreen
+import app.opentv.ui.settings.PrefixFilterScreen
 import app.opentv.ui.settings.DiagnosticsScreen
 import app.opentv.ui.settings.EpgSettingsScreen
 import app.opentv.ui.settings.ParentalControlsScreen
@@ -235,6 +236,7 @@ object Routes {
     const val ADDONS = "addons"
     const val CHANNELS = "channels"
     const val CATEGORIES = "categories"
+    const val PREFIX_FILTER = "prefix-filter"
     const val WEB_MANAGER = "web-manager"
     const val PROFILES = "profiles"
     const val PARENTAL = "parental"
@@ -513,11 +515,18 @@ private fun OpenTvApp(isTelevision: Boolean) {
             }
 
             composable(Routes.CHANNELS) {
-                ChannelManagerScreen(onBack = { navController.popBackStack() })
+                ChannelManagerScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenPrefixFilter = { navController.navigate(Routes.PREFIX_FILTER) },
+                )
             }
 
             composable(Routes.CATEGORIES) {
                 CategorySettingsScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.PREFIX_FILTER) {
+                PrefixFilterScreen(onBack = { navController.popBackStack() })
             }
 
             composable(Routes.WEB_MANAGER) {

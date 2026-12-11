@@ -622,6 +622,36 @@ class CatalogRepository(
 
     suspend fun setChannelHidden(id: Long, hidden: Boolean) = channelDao.setHidden(id, hidden)
 
+    /**
+     * Every stored live channel of every enabled live source, hidden ones included: "Hide by prefix"
+     * needs the hidden ones to know what to ignore, and the whole list to know which categories a hide
+     * would empty. The channels table only holds live channels.
+     */
+    suspend fun liveChannelsForPrefixFilter(): List<PrefixRow> =
+        enabledSources().filter { it.syncLive }.flatMap { channelDao.prefixRowsForSource(it.id) }
+
+    /**
+     * Applies a confirmed [PrefixFilter.Plan] through the two switches the user already has: the per-channel
+     * hidden flag and the switched-off category list. Nothing is deleted, so both can be undone from the
+     * channel manager and Settings → Categories. A category goes off only if the plan emptied it.
+     */
+    suspend fun applyPrefixFilter(plan: PrefixFilter.Plan) {
+        if (plan.isEmpty) return
+        // 500 ids a statement: the same chunk size the other bulk queries here use, well under SQLite's cap.
+        channelDao.hideAll(plan.channels.map { it.id })
+        settings.setCategoriesOff(plan.categoryKeys, true)
+    }
+
+    /**
+     * Reverses one [applyPrefixFilter]: shows the channels it hid and switches its categories back on, then
+     * fetches those categories, which sync skipped while they were off.
+     */
+    suspend fun undoPrefixFilter(record: PrefixFilterUndo.Record) {
+        channelDao.showAll(record.channelIds)
+        settings.setCategoriesOff(record.categoryKeys, false)
+        if (record.categoryKeys.isNotEmpty()) resyncSourcesOf(record.categoryKeys)
+    }
+
     /** Sets (or clears, on blank) a channel's manual rename. Trimmed; a blank name clears it. */
     suspend fun setChannelCustomName(id: Long, name: String?) =
         channelDao.setCustomName(id, name?.trim()?.takeIf { it.isNotBlank() })
