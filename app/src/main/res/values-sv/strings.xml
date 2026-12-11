@@ -250,6 +250,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Byt automatiskt när inspelningen börjar</string>
     <string name="recset_autoswitch_desc">Hos en leverantör med en enda anslutning flyttas skärmen till en inspelning när den börjar (med en 30-sekunders varning), så att din livesändning inte bryts</string>
+    <string name="recset_enabled">Inspelning</string>
+    <string name="recset_enabled_desc">Av döljer alla Spela in-knappar och listan med inspelningar. Inget raderas: inspelningarna finns kvar, och schemalagda behålls men körs inte förrän detta slås på igen. En pågående inspelning stoppas.</string>
     <string name="recset_livepause">Pausa &amp; spola tillbaka live-tv</string>
     <string name="recset_livepause_desc">Håller ett par minuter av live-tv i minnet så att du kan pausa och spola tillbaka det (experimentellt – använder mer minne)</string>
     <string name="recset_storage_title">Lagring</string>
@@ -367,6 +369,7 @@
     <string name="channels_show">Visa</string>
     <string name="search_type_name">Skriv ett namn</string>
     <string name="search_start_hint">Börja skriva för att söka bland kanaler, filmer och serier.</string>
+    <string name="search_voice">Sök med rösten</string>
     <string name="search_no_results">Inga resultat för “%1$s”.</string>
     <string name="kbd_space">Mellanslag</string>
     <string name="kbd_del">Radera</string>
@@ -530,6 +533,8 @@
     <string name="guide_providers_off_desc">Slå på en igen under Inställningar → Leverantörer för att se dess kanaler igen.</string>
     <string name="guide_yesterday">Igår</string>
     <string name="rec_error_interrupted">Inspelningen avbröts innan något hann sparas</string>
+    <string name="rec_error_missed">Missad — programmet hade slutat innan inspelningen kunde starta</string>
+    <string name="rec_error_missed_off">Missad — inspelning var avstängd</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Guide</string>
     <string name="player_catchup_title">Tidigare</string>

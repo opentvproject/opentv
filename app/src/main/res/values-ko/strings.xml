@@ -250,6 +250,8 @@
     <string name="recset_minutes_short">분</string>
     <string name="recset_autoswitch">녹화 시작 시 자동 전환</string>
     <string name="recset_autoswitch_desc">동시 접속이 1개인 공급자의 경우, 녹화가 시작되면 화면이 자동으로 전환됩니다(30초 전 알림). 시청 중인 실시간 스트림이 끊기지 않도록 하기 위함입니다</string>
+    <string name="recset_enabled">녹화</string>
+    <string name="recset_enabled_desc">끄면 모든 녹화 버튼과 녹화 목록이 숨겨집니다. 삭제되는 것은 없습니다. 녹화는 그대로 남고 예약된 녹화도 유지되지만 다시 켤 때까지 실행되지 않습니다. 진행 중인 녹화는 중지됩니다.</string>
     <string name="recset_livepause">실시간 TV 일시정지 및 되감기</string>
     <string name="recset_livepause_desc">최근 몇 분간의 실시간 방송을 메모리에 저장하여 일시정지 및 되감기가 가능하게 합니다(실험적 기능 - 메모리 사용량이 늘어납니다)</string>
     <string name="recset_storage_title">저장 공간</string>
@@ -367,6 +369,7 @@
     <string name="channels_show">표시</string>
     <string name="search_type_name">이름을 입력하세요</string>
     <string name="search_start_hint">입력을 시작하면 채널, 영화, 시리즈를 검색할 수 있습니다.</string>
+    <string name="search_voice">음성으로 검색</string>
     <string name="search_no_results">\'%1$s\'에 대한 검색 결과가 없습니다.</string>
     <string name="kbd_space">스페이스</string>
     <string name="kbd_del">삭제</string>
@@ -527,6 +530,8 @@
     <string name="guide_providers_off_desc">설정 → 공급자에서 하나를 다시 켜면 해당 채널이 다시 표시됩니다.</string>
     <string name="guide_yesterday">어제</string>
     <string name="rec_error_interrupted">저장된 내용이 없는 상태에서 녹화가 중단되었습니다</string>
+    <string name="rec_error_missed">놓침 — 녹화를 시작하기 전에 프로그램이 끝났습니다</string>
+    <string name="rec_error_missed_off">놓침 — 녹화가 꺼져 있었습니다</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">편성표</string>
     <string name="player_catchup_title">이전 방송</string>

@@ -193,6 +193,8 @@
     <string name="rec_error_nothing">Nothing was recorded</string>
     <string name="rec_error_unsupported">This stream is in a format that can\'t be recorded</string>
     <string name="rec_error_interrupted">The recording was interrupted before anything was saved</string>
+    <string name="rec_error_missed">Missed — the programme had ended before the recording could start</string>
+    <string name="rec_error_missed_off">Missed — recording was switched off</string>
     <string name="rec_error_usb_no_folder">No USB folder chosen. Open Recording settings and pick a folder on your drive.</string>
     <string name="rec_error_usb_unavailable">USB drive not available. Re-plug the drive and choose the folder again in Recording settings.</string>
     <string name="rec_background_prompt_title">Keep recording when you leave?</string>
@@ -446,6 +448,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Auto-switch when recording starts</string>
     <string name="recset_autoswitch_desc">On a single-connection provider, move the screen onto a recording as it starts (with a 30-second warning) so your live stream isn\'t cut off</string>
+    <string name="recset_enabled">Recording</string>
+    <string name="recset_enabled_desc">Off hides every Record button and the Recordings list. Nothing is deleted: recordings stay, and scheduled ones are kept but won\'t run until this is back on. A recording in progress is stopped.</string>
     <string name="recset_livepause">Pause &amp; rewind live TV</string>
     <string name="recset_livepause_desc">Hold a couple of minutes of live TV in memory so the transport bar can rewind it. Only works on streams the player can seek in (experimental — uses more memory)</string>
     <string name="recset_pw_show">Show password</string>
@@ -613,6 +617,7 @@
     <!-- ============================ Search ============================ -->
     <string name="search_type_name">Type a name</string>
     <string name="search_start_hint">Start typing to search channels, movies and shows.</string>
+    <string name="search_voice">Search by voice</string>
     <string name="search_no_results">No results for “%1$s”.</string>
 
     <!-- ============================ On-screen keyboard ============================ -->

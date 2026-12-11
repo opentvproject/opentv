@@ -250,6 +250,8 @@
     <string name="recset_minutes_short">นาที</string>
     <string name="recset_autoswitch">สลับอัตโนมัติเมื่อเริ่มการบันทึก</string>
     <string name="recset_autoswitch_desc">สำหรับผู้ให้บริการที่เชื่อมต่อได้ครั้งละหนึ่งรายการ ให้สลับหน้าจอไปยังรายการที่กำลังบันทึกเมื่อเริ่มต้น (พร้อมคำเตือนล่วงหน้า 30 วินาที) เพื่อไม่ให้สตรีมสดของคุณถูกตัด</string>
+    <string name="recset_enabled">การบันทึก</string>
+    <string name="recset_enabled_desc">เมื่อปิด ปุ่มบันทึกทั้งหมดและรายการบันทึกจะถูกซ่อน ไม่มีสิ่งใดถูกลบ: รายการบันทึกยังอยู่ และรายการที่ตั้งเวลาไว้จะถูกเก็บไว้แต่จะไม่ทำงานจนกว่าจะเปิดตัวเลือกนี้อีกครั้ง การบันทึกที่กำลังดำเนินอยู่จะหยุด</string>
     <string name="recset_livepause">หยุดชั่วคราวและถอยหลังทีวีสด</string>
     <string name="recset_livepause_desc">เก็บทีวีสดไว้ในหน่วยความจำสองสามนาทีเพื่อให้คุณหยุดชั่วคราวและถอยหลังได้ (ทดลอง — ใช้หน่วยความจำมากขึ้น)</string>
     <string name="recset_storage_title">พื้นที่จัดเก็บ</string>
@@ -367,6 +369,7 @@
     <string name="channels_show">แสดง</string>
     <string name="search_type_name">พิมพ์ชื่อ</string>
     <string name="search_start_hint">เริ่มพิมพ์เพื่อค้นหาช่อง ภาพยนตร์ และซีรีส์</string>
+    <string name="search_voice">ค้นหาด้วยเสียง</string>
     <string name="search_no_results">ไม่มีผลลัพธ์สำหรับ \"%1$s\"</string>
     <string name="kbd_space">เว้นวรรค</string>
     <string name="kbd_del">ลบ</string>
@@ -527,6 +530,8 @@
     <string name="guide_providers_off_desc">เปิดผู้ให้บริการกลับมาในการตั้งค่า → ผู้ให้บริการ เพื่อดูช่องของผู้ให้บริการนั้นอีกครั้ง</string>
     <string name="guide_yesterday">เมื่อวาน</string>
     <string name="rec_error_interrupted">การบันทึกถูกขัดจังหวะก่อนที่จะบันทึกสิ่งใดได้</string>
+    <string name="rec_error_missed">พลาด — รายการจบก่อนที่การบันทึกจะเริ่มได้</string>
+    <string name="rec_error_missed_off">พลาด — การบันทึกถูกปิดอยู่</string>
     <string name="player_live">สด</string>
     <string name="player_guide">ผังรายการ</string>
     <string name="player_catchup_title">ก่อนหน้า</string>

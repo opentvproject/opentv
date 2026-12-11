@@ -322,6 +322,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Cambiar automáticamente al iniciar una grabación</string>
     <string name="recset_autoswitch_desc">En un proveedor de una sola conexión, cambia la pantalla a una grabación al empezar (con un aviso de 30 segundos) para que tu transmisión en vivo no se corte</string>
+    <string name="recset_enabled">Grabación</string>
+    <string name="recset_enabled_desc">Desactivado oculta todos los botones de grabar y la lista de grabaciones. No se borra nada: las grabaciones se quedan y las programadas se conservan, pero no se ejecutarán hasta que vuelvas a activarlo. Una grabación en curso se detiene.</string>
     <string name="recset_livepause">Pausar y retroceder TV en vivo</string>
     <string name="recset_livepause_desc">Mantiene un par de minutos de TV en vivo en memoria para que puedas pausarla y retrocederla (experimental — usa más memoria)</string>
     <string name="recset_pw_show">Mostrar contraseña</string>
@@ -448,6 +450,7 @@
     <string name="channels_show">Mostrar</string>
     <string name="search_type_name">Escribe un nombre</string>
     <string name="search_start_hint">Empieza a escribir para buscar canales, películas y series.</string>
+    <string name="search_voice">Buscar por voz</string>
     <string name="search_no_results">Sin resultados para «%1$s».</string>
     <string name="kbd_space">Espacio</string>
     <string name="kbd_del">Supr</string>
@@ -772,6 +775,8 @@
     <string name="guide_providers_off_desc">Vuelve a activar uno en Ajustes → Proveedores para ver sus canales de nuevo.</string>
     <string name="guide_yesterday">Ayer</string>
     <string name="rec_error_interrupted">La grabación se interrumpió antes de guardar nada</string>
+    <string name="rec_error_missed">Perdida — el programa terminó antes de que pudiera empezar la grabación</string>
+    <string name="rec_error_missed_off">Perdida — la grabación estaba desactivada</string>
     <string name="player_live">EN VIVO</string>
     <string name="player_guide">Guía</string>
     <string name="player_catchup_title">Antes</string>

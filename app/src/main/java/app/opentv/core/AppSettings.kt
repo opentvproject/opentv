@@ -545,6 +545,21 @@ class AppSettings private constructor(context: Context) {
 
     // ---- Recording behaviour -----------------------------------------------------------------
 
+    /**
+     * The whole recording feature, on or off. On by default, which is how the app has always
+     * behaved. Off is for people who never record and would rather not see a Record button on
+     * every menu: the buttons, the Recordings list and the switch-over banner go, and no alarm is
+     * set. Nothing is deleted — finished recordings stay where they are and bookings wait, unfired,
+     * until this is switched back on.
+     */
+    private val _recordingEnabled = MutableStateFlow(prefs.getBoolean(KEY_REC_ENABLED, true))
+    val recordingEnabled: StateFlow<Boolean> = _recordingEnabled.asStateFlow()
+
+    fun setRecordingEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_REC_ENABLED, enabled).apply()
+        _recordingEnabled.value = enabled
+    }
+
     /** Minutes to start a scheduled recording early, so a late start isn't clipped. */
     private val _recordPadStartMinutes = MutableStateFlow(prefs.getInt(KEY_PAD_START, 1))
     val recordPadStartMinutes: StateFlow<Int> = _recordPadStartMinutes.asStateFlow()
@@ -991,6 +1006,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_PAD_START = "rec_pad_start_min"
         private const val KEY_PAD_END = "rec_pad_end_min"
         private const val KEY_REC_AUTOSWITCH = "rec_auto_switch"
+        private const val KEY_REC_ENABLED = "recording_enabled"
         private const val KEY_LIVE_PAUSE = "live_pause_enabled"
 
         @Volatile private var instance: AppSettings? = null

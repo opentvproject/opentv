@@ -250,6 +250,8 @@
     <string name="recset_minutes_short">dk</string>
     <string name="recset_autoswitch">Kayıt başladığında otomatik geçiş</string>
     <string name="recset_autoswitch_desc">Tek bağlantılı bir sağlayıcıda, canlı yayınınızın kesilmemesi için kayıt başladığında ekranı kayda geçirir (30 saniyelik bir uyarıyla)</string>
+    <string name="recset_enabled">Kayıt</string>
+    <string name="recset_enabled_desc">Kapalıyken tüm Kaydet düğmeleri ve kayıtlar listesi gizlenir. Hiçbir şey silinmez: kayıtlar yerinde kalır, zamanlanmış olanlar saklanır ama bu tekrar açılana kadar çalışmaz. Devam eden bir kayıt durdurulur.</string>
     <string name="recset_livepause">Canlı yayını duraklat ve geri sar</string>
     <string name="recset_livepause_desc">Duraklatıp geri sarabilmeniz için canlı yayının birkaç dakikasını bellekte tutar (deneysel — daha fazla bellek kullanır)</string>
     <string name="recset_storage_title">Depolama</string>
@@ -367,6 +369,7 @@
     <string name="channels_show">Göster</string>
     <string name="search_type_name">Bir ad yazın</string>
     <string name="search_start_hint">Kanalları, filmleri ve dizileri aramak için yazmaya başlayın.</string>
+    <string name="search_voice">Sesle ara</string>
     <string name="search_no_results">“%1$s” için sonuç bulunamadı.</string>
     <string name="kbd_space">Boşluk</string>
     <string name="kbd_del">Sil</string>
@@ -530,6 +533,8 @@
     <string name="guide_providers_off_desc">Kanallarını yeniden görmek için Ayarlar → Sağlayıcılar bölümünden birini tekrar açın.</string>
     <string name="guide_yesterday">Dün</string>
     <string name="rec_error_interrupted">Kayıt, herhangi bir şey kaydedilmeden kesildi</string>
+    <string name="rec_error_missed">Kaçırıldı — program, kayıt başlayamadan bitmişti</string>
+    <string name="rec_error_missed_off">Kaçırıldı — kayıt kapalıydı</string>
     <string name="player_live">CANLI</string>
     <string name="player_guide">Rehber</string>
     <string name="player_catchup_title">Daha önce</string>

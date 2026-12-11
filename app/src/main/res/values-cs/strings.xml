@@ -250,6 +250,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Automaticky přepnout při zahájení nahrávání</string>
     <string name="recset_autoswitch_desc">U poskytovatele s jediným připojením přepne obrazovku na nahrávání v okamžiku jeho zahájení (s 30sekundovým upozorněním), aby se nepřerušilo živé vysílání</string>
+    <string name="recset_enabled">Nahrávání</string>
+    <string name="recset_enabled_desc">Vypnuto skryje všechna tlačítka nahrávání i seznam nahrávek. Nic se nemaže: nahrávky zůstanou a naplánované se zachovají, ale nespustí se, dokud tuto volbu znovu nezapnete. Probíhající nahrávání se zastaví.</string>
     <string name="recset_livepause">Pozastavit a přetáčet živé vysílání</string>
     <string name="recset_livepause_desc">Uchová v paměti pár minut živého vysílání, abyste jej mohli pozastavit a přetočit (experimentální — spotřebovává více paměti)</string>
     <string name="recset_storage_title">Úložiště</string>
@@ -367,6 +369,7 @@
     <string name="channels_show">Zobrazit</string>
     <string name="search_type_name">Zadejte název</string>
     <string name="search_start_hint">Začněte psát a vyhledávejte kanály, filmy a seriály.</string>
+    <string name="search_voice">Hledat hlasem</string>
     <string name="search_no_results">Žádné výsledky pro „%1$s“.</string>
     <string name="kbd_space">Mezerník</string>
     <string name="kbd_del">Smazat</string>
@@ -536,6 +539,8 @@
     <string name="guide_providers_off_desc">Zapněte některého znovu v Nastavení → Poskytovatelé a jeho kanály se opět zobrazí.</string>
     <string name="guide_yesterday">Včera</string>
     <string name="rec_error_interrupted">Nahrávání bylo přerušeno dříve, než se cokoli uložilo</string>
+    <string name="rec_error_missed">Zmeškáno — pořad skončil dřív, než mohlo nahrávání začít</string>
+    <string name="rec_error_missed_off">Zmeškáno — nahrávání bylo vypnuté</string>
     <string name="player_live">ŽIVĚ</string>
     <string name="player_guide">Průvodce</string>
     <string name="player_catchup_title">Dříve</string>

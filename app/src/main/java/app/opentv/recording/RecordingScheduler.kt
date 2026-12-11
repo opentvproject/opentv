@@ -10,6 +10,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import app.opentv.core.AppSettings
 
 /**
  * Books a recording to start at a wall-clock time. Uses an exact alarm so a programme that starts
@@ -47,7 +48,21 @@ object RecordingScheduler {
         am.cancel(pendingIntent(context, recordingId, ACTION_WARN))
     }
 
+    /**
+     * Disarm both alarms of every booking in [recordingIds]. Used when recording is switched off:
+     * the bookings themselves stay, only the alarms that would start them go.
+     */
+    fun cancelAll(context: Context, recordingIds: Collection<Long>) {
+        recordingIds.forEach {
+            cancel(context, it)
+            cancelWarning(context, it)
+        }
+    }
+
     private fun arm(context: Context, pending: PendingIntent, triggerAtMillis: Long) {
+        // With recording switched off nothing may fire. Checked here, where every alarm is set,
+        // so a booking path added later cannot forget it.
+        if (!AppSettings.get(context).recordingEnabled.value) return
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
         try {

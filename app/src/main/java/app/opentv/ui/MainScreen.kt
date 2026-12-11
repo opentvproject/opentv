@@ -10,6 +10,10 @@ import androidx.compose.animation.core.animateDpAsState
 import app.opentv.R
 import app.opentv.core.findActivity
 import app.opentv.core.StatusBus
+import app.opentv.core.VoiceSearch
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -126,6 +130,7 @@ fun MainScreen(
     onPlayDownload: (mediaKey: String, url: String, title: String) -> Unit,
     onPlayCatchup: (mediaKey: String, url: String, title: String, ua: String) -> Unit,
     activeProfileName: String,
+    onOpenVoiceSearch: () -> Unit = onOpenSearch,
 ) {
     // Content-type toggles: a switched-off type has its tab hidden here (and its sync skipped in
     // CatalogRepository). Recordings is never a content type, so it always stays — which also means
@@ -217,8 +222,18 @@ fun MainScreen(
 
     // A phone held upright: no room for a side rail next to the content, so the tabs move to a
     // bar along the bottom and Search / profile / Settings to a slim bar along the top.
+    // The remote's Search key (and its mic key, where the system passes it on) opens Search already
+    // listening. Taken on release so the press cannot also land on the Search screen. (#32)
+    val searchKeys = Modifier.onPreviewKeyEvent { event ->
+        if (!isCurrentDestination || !VoiceSearch.isVoiceSearchKey(event.nativeKeyEvent.keyCode)) {
+            return@onPreviewKeyEvent false
+        }
+        if (event.type == KeyEventType.KeyUp) onOpenVoiceSearch()
+        true
+    }
+
     if (isCompactWidth()) {
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().then(searchKeys)) {
             CompactTopBar(
                 title = stringResource(tab.labelRes),
                 activeProfileName = activeProfileName,
@@ -239,7 +254,7 @@ fun MainScreen(
     // Phones in landscape and tablets draw edge to edge: keep clear of the navigation bar and any
     // camera cutout at the sides and bottom here, and of the status bar above the content below.
     // A TV reports no insets, so nothing moves there.
-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
+    Column(Modifier.fillMaxSize().then(searchKeys).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
       Row(Modifier.weight(1f).fillMaxWidth()) {
         NavRail(
             tabs = visibleTabs,

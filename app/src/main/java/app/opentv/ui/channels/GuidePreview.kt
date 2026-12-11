@@ -86,6 +86,8 @@ fun GuidePreview(
     onAddSource: () -> Unit,
     previewPlayer: ExoPlayer?,
     isRecording: Boolean = false,
+    // Off in Settings → Recordings: the record dot goes, unless there is a recording to stop.
+    recordingEnabled: Boolean = true,
     onRecord: () -> Unit = {},
     dayLabel: String = "",
     canGoPrevDay: Boolean = false,
@@ -200,7 +202,7 @@ fun GuidePreview(
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                if (row != null) {
+                if (row != null && RecordActionPolicy.showsRecordButton(recordingEnabled, isRecording)) {
                     IconButton(onClick = onRecord) {
                         // Red throughout — the record convention — but the glyph switches to a
                         // stop square while a recording is running, so a press visibly does

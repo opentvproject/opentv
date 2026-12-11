@@ -18,6 +18,12 @@ import app.opentv.data.model.SourceKind
 import app.opentv.data.repo.EpgRepository
 import app.opentv.data.repo.RecordingRepository
 import app.opentv.data.repo.SourceRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Turns "record this" into a running capture: it creates the [Recording] row, works out where the
@@ -33,6 +39,26 @@ class RecordingEngine(
     private val epgRepository: EpgRepository,
 ) {
 
+    /**
+     * Held while alarms are brought in line with the recording switch, and while series links
+     * book: each of them reads the switch and acts on it, and two of them interleaved could arm a
+     * booking just after the other disarmed everything.
+     */
+    private val switchLock = Mutex()
+
+    /**
+     * Switch presses, applied one at a time in the order they were made, so a quick off-on-off
+     * ends with the alarms matching the last press. Never closed: the engine lives as long as the
+     * process.
+     */
+    private val switches = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.UNLIMITED)
+
+    init {
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            for (press in switches) runCatching { applySwitch() }
+        }
+    }
+
     /** Start recording [channel] now. [programme], when given, names and time-bounds the capture. */
     suspend fun startChannel(
         channel: Channel,
@@ -40,6 +66,8 @@ class RecordingEngine(
         ruleId: Long? = null,
         profileId: Long = settings.activeProfileId.value,
     ): Long {
+        // A Record press that was already on its way when recording was switched off.
+        if (!settings.recordingEnabled.value) return -1L
         val source = sources.byId(channel.sourceId)
         val ua = source?.userAgent ?: Source.DEFAULT_USER_AGENT
         val now = System.currentTimeMillis()
@@ -142,6 +170,7 @@ class RecordingEngine(
         ruleId: Long? = null,
         profileId: Long = settings.activeProfileId.value,
     ): Long {
+        if (!settings.recordingEnabled.value) return -1L
         // Padding: start early and keep going past the listed end, so a late start or an overrun
         // (sport, news) isn't clipped — the Sky-Q behaviour.
         val padStart = settings.recordPadStartMinutes.value.coerceAtLeast(0) * 60_000L
@@ -197,21 +226,26 @@ class RecordingEngine(
      * and stays failed. Returns true when a retry was actually kicked off.
      */
     suspend fun retry(recording: Recording): Boolean {
-        val now = System.currentTimeMillis()
         val start = recording.scheduledStartMillis
-        val end = recording.scheduledEndMillis
-        return when {
-            start > now + LEAD_MILLIS -> {
+        val decision = RearmPolicy.retry(
+            recordingEnabled = settings.recordingEnabled.value,
+            startMillis = start,
+            endMillis = recording.scheduledEndMillis,
+            nowMillis = System.currentTimeMillis(),
+            leadMillis = LEAD_MILLIS,
+        )
+        return when (decision) {
+            RearmPolicy.Retry.REARM -> {
                 repo.setStatus(recording.id, RecordingStatus.SCHEDULED, null)
                 RecordingScheduler.set(appContext, recording.id, start)
                 true
             }
-            end == 0L || end > now -> {
+            RearmPolicy.Retry.START_NOW -> {
                 repo.setStatus(recording.id, RecordingStatus.SCHEDULED, null)
                 RecordingService.start(appContext, recording.id)
                 true
             }
-            else -> false
+            RearmPolicy.Retry.NONE -> false
         }
     }
 
@@ -219,16 +253,73 @@ class RecordingEngine(
      * Re-arm the exact alarm for every scheduled recording. Alarms are dropped on a force-stop or
      * app update — which the boot receiver does not see — so [app.opentv.OpenTvApp] calls this on
      * each launch. A booking whose start slipped past while the app was dead fires almost at once;
-     * re-setting an existing alarm is idempotent, so this is safe to run every time.
+     * one whose whole slot went by is closed as missed rather than fired into an empty file (see
+     * [RearmPolicy]). Re-setting an existing alarm is idempotent, so this is safe to run every time.
      */
-    suspend fun rearmScheduled() {
+    suspend fun rearmScheduled() = switchLock.withLock {
+        val enabled = settings.recordingEnabled.value
+        rearmLocked(
+            missedError = appContext.getString(
+                if (enabled) app.opentv.R.string.rec_error_missed else app.opentv.R.string.rec_error_missed_off,
+            ),
+        )
+    }
+
+    /** [rearmScheduled] for a caller already holding [switchLock]. */
+    private suspend fun rearmLocked(missedError: String) {
         val now = System.currentTimeMillis()
-        val autoSwitch = settings.recordAutoSwitch.value
-        for (rec in repo.scheduled()) {
-            val at = if (rec.scheduledStartMillis <= now) now + 1_000L else rec.scheduledStartMillis
-            RecordingScheduler.set(appContext, rec.id, at)
-            if (autoSwitch) RecordingScheduler.setWarning(appContext, rec.id, at)
+        val scheduled = repo.scheduled()
+        val plan = RearmPolicy.plan(scheduled, now)
+        val endOf = scheduled.associate { it.id to it.scheduledEndMillis }
+        for (id in plan.missed) {
+            RecordingScheduler.cancel(appContext, id)
+            RecordingScheduler.cancelWarning(appContext, id)
+            repo.closeMissed(id, endOf[id] ?: now, missedError)
         }
+        // Switched off: the bookings wait, but nothing of theirs may be armed.
+        if (!settings.recordingEnabled.value) {
+            RecordingScheduler.cancelAll(appContext, plan.arm.map { it.first })
+            return
+        }
+        val autoSwitch = settings.recordAutoSwitch.value
+        for ((id, at) in plan.arm) {
+            RecordingScheduler.set(appContext, id, at)
+            if (autoSwitch) RecordingScheduler.setWarning(appContext, id, at)
+        }
+    }
+
+    /**
+     * Switch the recording feature on or off. The setting changes at once; bringing the captures
+     * and alarms in line follows in the background, one press at a time.
+     *
+     * Off stops whatever is capturing — its file is kept and becomes a finished recording — and
+     * disarms every booking without deleting it. On re-arms those bookings and lets the series
+     * links book what the guide has revealed since. Either way a booking whose slot went by while
+     * recording was off is closed as missed, not fired.
+     */
+    fun setEnabled(enabled: Boolean) {
+        settings.setRecordingEnabled(enabled)
+        switches.trySend(Unit)
+    }
+
+    /**
+     * Bring captures and alarms in line with the switch as it is now. Reads the setting rather
+     * than the press that queued this, so a run left behind by a later press does no harm.
+     */
+    private suspend fun applySwitch() = switchLock.withLock {
+        val enabled = settings.recordingEnabled.value
+        if (!enabled) {
+            repo.active().forEach { stop(it.id) }
+            // A capture an alarm has asked for but that has not marked itself started yet is not
+            // in the database as recording; the service still has it queued.
+            if (RecordingLiveState.anyClaimed()) runCatching { RecordingService.stopAll(appContext) }
+            // Nothing left to switch to: drop a pending banner and a pending switch-over.
+            app.opentv.core.RecordingSignals.clearImminent()
+            app.opentv.core.RecordingSignals.consumeWatch()
+        }
+        // Whatever ended while this was off was missed because of it.
+        rearmLocked(appContext.getString(app.opentv.R.string.rec_error_missed_off))
+        if (enabled) rescanLocked()
     }
 
     /** Cancel a scheduled recording: disarm the alarm (and its pre-warning) and drop the row. */
@@ -244,6 +335,7 @@ class RecordingEngine(
      * picked up by [scheduleMatching] on the next guide refresh.
      */
     suspend fun recordSeries(channel: Channel, programme: Programme, windowProgrammes: List<Programme>): Long {
+        if (!settings.recordingEnabled.value) return -1L
         val key = titleKeyOf(programme.title)
         val existing = repo.ruleForChannelTitle(channel.id, key)
         val ruleId = existing?.id ?: repo.addRule(
@@ -325,7 +417,14 @@ class RecordingEngine(
      * as the guide reveals it — not just the airings that happened to be in the window when you
      * first set the rule.
      */
-    suspend fun rescanSeriesRules() {
+    suspend fun rescanSeriesRules() = switchLock.withLock {
+        // Off, the rules are kept but book nothing: bookings made now would only pile up unfired.
+        // Checked under the lock, so a switch-off cannot land between the check and the booking.
+        if (settings.recordingEnabled.value) rescanLocked()
+    }
+
+    /** [rescanSeriesRules] for a caller already holding [switchLock]. */
+    private suspend fun rescanLocked() {
         val rules = repo.enabledRules()
         if (rules.isEmpty()) return
         val now = System.currentTimeMillis()

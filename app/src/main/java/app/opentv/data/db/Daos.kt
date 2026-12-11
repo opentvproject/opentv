@@ -942,6 +942,17 @@ interface RecordingDao {
             "WHERE id = :id AND status = 'RECORDING'"
     )
     suspend fun closeOrphan(id: Long, status: RecordingStatus, endedAt: Long, bytes: Long, error: String?): Int
+
+    /**
+     * Close a booking whose whole slot went by without it being started, as failed with [error].
+     * Guarded on the status so a booking that a due alarm started in the meantime is left alone.
+     * Returns the number of rows changed.
+     */
+    @Query(
+        "UPDATE recordings SET status = 'FAILED', endedAtMillis = :endedAt, error = :error " +
+            "WHERE id = :id AND status = 'SCHEDULED'"
+    )
+    suspend fun closeMissed(id: Long, endedAt: Long, error: String): Int
 }
 
 @Dao

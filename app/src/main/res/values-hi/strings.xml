@@ -250,6 +250,8 @@
     <string name="recset_minutes_short">मिनट</string>
     <string name="recset_autoswitch">रिकॉर्डिंग शुरू होने पर ऑटो-स्विच करें</string>
     <string name="recset_autoswitch_desc">सिंगल-कनेक्शन प्रदाता पर, रिकॉर्डिंग शुरू होते ही स्क्रीन को उस पर ले जाएं (30 सेकंड की चेतावनी के साथ) ताकि आपका लाइव स्ट्रीम कट न हो</string>
+    <string name="recset_enabled">रिकॉर्डिंग</string>
+    <string name="recset_enabled_desc">बंद करने पर हर रिकॉर्ड बटन और रिकॉर्डिंग्स की सूची छिप जाती है। कुछ भी हटाया नहीं जाता: रिकॉर्डिंग्स बनी रहती हैं, और शेड्यूल की गई रिकॉर्डिंग्स रखी जाती हैं पर इसे दोबारा चालू करने तक नहीं चलेंगी। चल रही रिकॉर्डिंग रुक जाती है।</string>
     <string name="recset_livepause">लाइव टीवी पॉज़ &amp; रिवाइंड करें</string>
     <string name="recset_livepause_desc">लाइव टीवी को पॉज़ और रिवाइंड करने के लिए कुछ मिनट मेमोरी में रखें (प्रायोगिक — ज़्यादा मेमोरी इस्तेमाल करता है)</string>
     <string name="recset_storage_title">स्टोरेज</string>
@@ -367,6 +369,7 @@
     <string name="channels_show">दिखाएं</string>
     <string name="search_type_name">एक नाम टाइप करें</string>
     <string name="search_start_hint">चैनल, फ़िल्में और शोज़ खोजने के लिए टाइप करना शुरू करें।</string>
+    <string name="search_voice">आवाज़ से खोजें</string>
     <string name="search_no_results">“%1$s” के लिए कोई परिणाम नहीं।</string>
     <string name="kbd_space">स्पेस</string>
     <string name="kbd_del">डिलीट</string>
@@ -530,6 +533,8 @@
     <string name="guide_providers_off_desc">चैनल फिर से देखने के लिए सेटिंग्स → प्रदाता में किसी एक को वापस चालू करें।</string>
     <string name="guide_yesterday">कल</string>
     <string name="rec_error_interrupted">कुछ भी सेव होने से पहले रिकॉर्डिंग रुक गई</string>
+    <string name="rec_error_missed">छूट गया — रिकॉर्डिंग शुरू होने से पहले ही कार्यक्रम खत्म हो गया था</string>
+    <string name="rec_error_missed_off">छूट गया — रिकॉर्डिंग बंद थी</string>
     <string name="player_live">लाइव</string>
     <string name="player_guide">गाइड</string>
     <string name="player_catchup_title">पहले</string>

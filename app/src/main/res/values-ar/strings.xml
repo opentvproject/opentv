@@ -250,6 +250,8 @@
     <string name="recset_minutes_short">د</string>
     <string name="recset_autoswitch">التبديل التلقائي عند بدء التسجيل</string>
     <string name="recset_autoswitch_desc">مع مزوّد يتيح اتصالًا واحدًا فقط، ينتقل العرض إلى التسجيل عند بدئه (مع تحذير قبل 30 ثانية) حتى لا ينقطع بثك المباشر</string>
+    <string name="recset_enabled">التسجيل</string>
+    <string name="recset_enabled_desc">عند الإيقاف تختفي كل أزرار التسجيل وقائمة التسجيلات. لا يُحذف شيء: تبقى التسجيلات، وتُحفظ التسجيلات المجدولة لكنها لن تعمل حتى تعيد تشغيل هذا الخيار. يتوقف أي تسجيل جارٍ.</string>
     <string name="recset_livepause">إيقاف مؤقت وإرجاع البث المباشر</string>
     <string name="recset_livepause_desc">يحتفظ ببضع دقائق من البث المباشر في الذاكرة لتتمكن من إيقافه مؤقتًا وإرجاعه (تجريبي — يستخدم ذاكرة أكبر)</string>
     <string name="recset_storage_title">التخزين</string>
@@ -367,6 +369,7 @@
     <string name="channels_show">إظهار</string>
     <string name="search_type_name">اكتب اسمًا</string>
     <string name="search_start_hint">ابدأ الكتابة للبحث عن القنوات والأفلام والمسلسلات.</string>
+    <string name="search_voice">البحث بالصوت</string>
     <string name="search_no_results">لا توجد نتائج لـ «%1$s».</string>
     <string name="kbd_space">مسافة</string>
     <string name="kbd_del">حذف</string>
@@ -542,6 +545,8 @@
     <string name="guide_providers_off_desc">أعد تشغيل أحدهم من الإعدادات ← مزوّدو الخدمة لرؤية قنواته مرة أخرى.</string>
     <string name="guide_yesterday">أمس</string>
     <string name="rec_error_interrupted">انقطع التسجيل قبل حفظ أي شيء</string>
+    <string name="rec_error_missed">فاته التسجيل — انتهى البرنامج قبل أن يبدأ التسجيل</string>
+    <string name="rec_error_missed_off">فاته التسجيل — كان التسجيل متوقفًا</string>
     <string name="player_live">مباشر</string>
     <string name="player_guide">الدليل</string>
     <string name="player_catchup_title">سابقًا</string>

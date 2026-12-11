@@ -250,6 +250,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Automaticky prepnúť pri začatí nahrávania</string>
     <string name="recset_autoswitch_desc">Pri poskytovateľovi s jediným pripojením presunie obrazovku na nahrávanie hneď po jeho začatí (s 30-sekundovým upozornením), aby sa neprerušilo vaše živé vysielanie</string>
+    <string name="recset_enabled">Nahrávanie</string>
+    <string name="recset_enabled_desc">Vypnuté skryje všetky tlačidlá nahrávania aj zoznam nahrávok. Nič sa nevymaže: nahrávky zostanú a naplánované sa zachovajú, ale nespustia sa, kým túto voľbu znova nezapnete. Prebiehajúce nahrávanie sa zastaví.</string>
     <string name="recset_livepause">Pozastavenie &amp; pretáčanie živého TV</string>
     <string name="recset_livepause_desc">Uchová v pamäti niekoľko minút živého vysielania, aby ste ho mohli pozastaviť a pretočiť späť (experimentálne — využíva viac pamäte)</string>
     <string name="recset_storage_title">Úložisko</string>
@@ -367,6 +369,7 @@
     <string name="channels_show">Zobraziť</string>
     <string name="search_type_name">Zadajte názov</string>
     <string name="search_start_hint">Začnite písať a vyhľadajte kanály, filmy a seriály.</string>
+    <string name="search_voice">Hľadať hlasom</string>
     <string name="search_no_results">Žiadne výsledky pre „%1$s“.</string>
     <string name="kbd_space">Medzera</string>
     <string name="kbd_del">Del</string>
@@ -536,6 +539,8 @@
     <string name="guide_providers_off_desc">Ak chcete znova vidieť kanály, zapnite poskytovateľa v Nastavenia → Poskytovatelia.</string>
     <string name="guide_yesterday">Včera</string>
     <string name="rec_error_interrupted">Nahrávanie sa prerušilo skôr, ako sa čokoľvek uložilo</string>
+    <string name="rec_error_missed">Zmeškané — relácia sa skončila skôr, než sa nahrávanie mohlo začať</string>
+    <string name="rec_error_missed_off">Zmeškané — nahrávanie bolo vypnuté</string>
     <string name="player_live">NAŽIVO</string>
     <string name="player_guide">Program</string>
     <string name="player_catchup_title">Skôr</string>

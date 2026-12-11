@@ -88,4 +88,22 @@ class RecordingOrphanDaoTest {
             assertThat(dao.byId(booked)!!.status).isEqualTo(RecordingStatus.SCHEDULED)
         }
     }
+
+    @Test
+    fun `a missed booking is closed with its reason, and a started one is left alone`() {
+        runBlocking {
+            val dao = database.recordings()
+            val booked = dao.insert(recording(RecordingStatus.SCHEDULED))
+            val started = dao.insert(recording(RecordingStatus.RECORDING))
+
+            assertThat(dao.closeMissed(booked, endedAt = 9_000L, error = "Missed")).isEqualTo(1)
+            assertThat(dao.closeMissed(started, endedAt = 9_000L, error = "Missed")).isEqualTo(0)
+
+            val row = dao.byId(booked)!!
+            assertThat(row.status).isEqualTo(RecordingStatus.FAILED)
+            assertThat(row.error).isEqualTo("Missed")
+            assertThat(row.endedAtMillis).isEqualTo(9_000L)
+            assertThat(dao.byId(started)!!.status).isEqualTo(RecordingStatus.RECORDING)
+        }
+    }
 }
