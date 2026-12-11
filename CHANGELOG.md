@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.8
 
 - **Movies and shows load from more Xtream providers.** Panels that send their movie or series
   list in an unusual shape, name titles "title" instead of "name", or time out on the full list
