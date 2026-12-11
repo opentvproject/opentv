@@ -23,15 +23,23 @@ import app.opentv.data.parser.ChannelNameNormalizer
  * that is the only candidate, but if the guide carries `BBC One London` *and* `BBC One
  * Wales` and nothing plain, we refuse to guess between regions.
  *
+ * ## Only the guide may be the longer name, and only at a word boundary
+ *
+ * The extra words on a provider name are what tell channels apart: `US| NBC 10 KNOXVILLE` is
+ * not a guide's plain `NBC`, `AU| ABC KIDS` is not `ABC Boston`. So a provider key never claims
+ * a *shorter* guide key. The guide may only extend the provider's name (`BBC One` → `BBC One
+ * London`), and only where the provider's key ends on a **word boundary** of the guide name.
+ * Keys have no spaces, so a bare `startsWith` let `Bridge` claim `Bridgeport Islanders` and
+ * `TNA` claim `TN.ar`.
+ *
  * ## Why the index is sorted
  *
  * A big provider ships 20k+ channels and only a few hundred get an exact hit; the rest fall
  * through to the prefix tier. Scanning every guide alias for each of those — O(channels ×
  * aliases) — is hundreds of millions of comparisons on a TV box, which pins a core for minutes
- * and reads as a frozen "loading". So the keys are sorted once and the two prefix relations are
- * answered without a full scan: "a guide key extends the provider key" is a contiguous range
- * found by binary search; "the provider key extends a guide key" is at most `key.length` exact
- * lookups (one per prefix). Per channel that is ~O(log A + matches) instead of O(A).
+ * and reads as a frozen "loading". So the keys are sorted once and "a guide key extends the
+ * provider key" is a contiguous range found by binary search: ~O(log A + matches) per channel
+ * instead of O(A).
  */
 object EpgMatcher {
 
@@ -48,6 +56,8 @@ object EpgMatcher {
         private val sortedKeys: List<String>,
         /** Every epg id seen for a given key (usually one; more than one is the ambiguous case). */
         private val byKey: Map<String, Set<String>>,
+        /** Offsets in each guide key where a word of its name ends. */
+        private val wordEndsByKey: Map<String, Set<Int>>,
     ) {
         /** Returns the epg id for a provider channel's group key, or null. */
         fun match(groupKey: String): String? {
@@ -55,11 +65,10 @@ object EpgMatcher {
 
             exact[groupKey]?.let { return it }
 
-            // Prefix tier: the provider name extends the guide name or vice versa
-            // ("skysportsmainevent" vs "skysportsmainevt"; "bbcone" vs "bbconelondon").
-            // Accepted only when every candidate agrees on a single epg id. Collecting the two
-            // relations below and demanding a single distinct epg id reproduces the old full-scan
-            // result exactly — just without visiting every alias.
+            // Prefix tier: the guide name extends the provider name ("bbcone" vs
+            // "bbconelondon"), ending on a word of the guide name. Accepted only when every
+            // candidate agrees on a single epg id. The reverse (provider name longer than the
+            // guide's) is deliberately not tried; see the class comment.
             var found: String? = null
 
             // `false` means "two different epg ids seen" — the caller must give up (ambiguous).
@@ -71,21 +80,14 @@ object EpgMatcher {
                 return found == epgId
             }
 
-            // Relation 1: a guide key *is a prefix of* the provider key (groupKey startsWith key).
-            // There are at most groupKey.length such prefixes; test each against the exact key set.
-            for (len in MIN_KEY_LENGTH..groupKey.length) {
-                val ids = byKey[groupKey.substring(0, len)] ?: continue
-                for (id in ids) if (!consider(id)) return null
-            }
-
-            // Relation 2: a guide key *extends* the provider key (key startsWith groupKey). Sorted
-            // keys with that prefix are contiguous, so walk from the first key >= groupKey while it
-            // still starts with groupKey.
+            // Sorted keys with the provider key as a prefix are contiguous, so walk from the
+            // first key >= groupKey while it still starts with groupKey.
             var i = lowerBound(sortedKeys, groupKey)
             while (i < sortedKeys.size && sortedKeys[i].startsWith(groupKey)) {
-                val ids = byKey[sortedKeys[i]]
+                val key = sortedKeys[i++]
+                if (groupKey.length !in wordEndsByKey[key].orEmpty()) continue
+                val ids = byKey[key]
                 if (ids != null) for (id in ids) if (!consider(id)) return null
-                i++
             }
 
             return found
@@ -114,15 +116,23 @@ object EpgMatcher {
         val exact = HashMap<String, String>()
         val ambiguous = HashSet<String>()
         val byKey = HashMap<String, MutableSet<String>>()
+        val wordEnds = HashMap<String, MutableSet<Int>>()
 
         for ((epgId, name) in aliases) {
             for (candidate in listOf(name, epgId)) {
                 // Full normalise, not bare groupKeyOf: free guides append 'HD' to display
                 // names ('BBC One East HD'), which would otherwise never key-match a
                 // provider's 'BBC ONE EAST'. normalize() strips the quality token.
-                val key = ChannelNameNormalizer.normalize(candidate).groupKey
+                val normalized = ChannelNameNormalizer.normalize(candidate)
+                val key = normalized.groupKey
                 if (key.length < MIN_KEY_LENGTH) continue
                 byKey.getOrPut(key) { HashSet() }.add(epgId)
+                // Boundaries only when the base name really produced this key; the empty-base
+                // fallback keys off the raw string and its words don't line up.
+                if (ChannelNameNormalizer.groupKeyOf(normalized.baseName) == key) {
+                    wordEnds.getOrPut(key) { HashSet() }
+                        .addAll(ChannelNameNormalizer.wordEndsOf(normalized.baseName))
+                }
                 val existing = exact.putIfAbsent(key, epgId)
                 if (existing != null && existing != epgId) {
                     // Two different guide channels normalise to the same key. Neither can
@@ -133,7 +143,7 @@ object EpgMatcher {
         }
         ambiguous.forEach(exact::remove)
 
-        return Index(exact, byKey.keys.sorted(), byKey)
+        return Index(exact, byKey.keys.sorted(), byKey, wordEnds)
     }
 
     /**

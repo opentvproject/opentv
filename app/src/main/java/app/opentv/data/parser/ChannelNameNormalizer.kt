@@ -183,16 +183,34 @@ object ChannelNameNormalizer {
      * the middle — false negatives here mean channels with no guide, which is the failure
      * users actually notice. The word-number folding handles `BBC ONE` vs `BBC 1`.
      */
-    fun groupKeyOf(name: String): String {
-        // Split CamelCase first so `BbcOne` sees the same words as `BBC One`, then fold
-        // number WORDS to digits — whole words only, never substrings, or `money` becomes
-        // `m1y` on one side of a match and not the other.
-        val spaced = CAMEL_BOUNDARY.replace(name, "$1 $2")
-        return spaced.lowercase()
+    fun groupKeyOf(name: String): String = keyWordsOf(name).joinToString("")
+
+    /**
+     * Offsets inside [groupKeyOf]`(name)` at which a word ends (the full length included).
+     *
+     * The group key throws the spaces away, so `bridge` looks like a prefix of
+     * `bridgeportislanders`. The matcher uses these offsets to accept a prefix match only where
+     * a real word ends: `bbc1` ends a word in `BBC One London` (offset 4), `bridge` does not in
+     * `Bridgeport Islanders`.
+     */
+    fun wordEndsOf(name: String): Set<Int> {
+        val ends = HashSet<Int>()
+        var offset = 0
+        for (word in keyWordsOf(name)) {
+            offset += word.length
+            ends += offset
+        }
+        return ends
+    }
+
+    // Split CamelCase first so `BbcOne` sees the same words as `BBC One`, then fold
+    // number WORDS to digits — whole words only, never substrings, or `money` becomes
+    // `m1y` on one side of a match and not the other.
+    private fun keyWordsOf(name: String): List<String> =
+        CAMEL_BOUNDARY.replace(name, "$1 $2").lowercase()
             .split(NON_ALNUM)
             .filter { it.isNotEmpty() }
-            .joinToString("") { word -> NUMBER_WORDS[word] ?: word }
-    }
+            .map { word -> NUMBER_WORDS[word] ?: word }
 
     private val CAMEL_BOUNDARY = Regex("""([a-z])([A-Z])""")
     private val NON_ALNUM = Regex("""[^a-zA-Z0-9]+""")

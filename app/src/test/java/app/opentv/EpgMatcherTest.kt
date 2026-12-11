@@ -20,15 +20,54 @@ class EpgMatcherTest {
     private fun index(vararg aliases: Pair<String, String>) =
         EpgMatcher.buildIndex(aliases.toList())
 
-    private fun keyOf(providerName: String) =
-        ChannelNameNormalizer.normalize(providerName).groupKey
+    /** Matches a provider channel name the way the app does: through its group key. */
+    private fun EpgMatcher.Index.find(providerName: String): String? =
+        match(ChannelNameNormalizer.normalize(providerName).groupKey)
+
+    @Test
+    fun `a prefix that ends mid-word is not a match`() {
+        // Real wrong matches: the provider key is a prefix of the guide key only because keys
+        // have no spaces.
+        val cases = listOf(
+            "Bridge" to "Bridgeport Islanders",
+            "Dave" to "Davenport",
+            "TNA" to "TN.ar",
+            "La" to "Laredo",
+        )
+        for ((provider, guide) in cases) {
+            assertThat(index("x.id" to guide).find(provider)).isNull()
+        }
+    }
+
+    @Test
+    fun `a provider name with extra words never claims a shorter guide name`() {
+        // The extra words are the difference between channels: a local NBC affiliate is not the
+        // guide's plain NBC, and ABC Kids is not ABC Boston.
+        val idx = index("nbc.id" to "NBC", "abc.id" to "ABC Boston", "bbc.id" to "BBC One")
+        assertThat(idx.find("US| NBC 10 KNOXVILLE TN (WBIR)")).isNull()
+        assertThat(idx.find("AU| ABC KIDS NATIONAL")).isNull()
+        assertThat(idx.find("UK| BBC ONE LONDON HD")).isNull()
+    }
+
+    @Test
+    fun `a guide name that extends the provider name on a word boundary still matches`() {
+        // The number-word fold shifts offsets (one -> 1); the boundary must follow the key.
+        assertThat(index("a.id" to "BBC1 London").find("UK| BBC ONE")).isEqualTo("a.id")
+        assertThat(index("a.id" to "BBC One London").find("BbcOne")).isEqualTo("a.id")
+    }
+
+    @Test
+    fun `word ends follow the folded key`() {
+        assertThat(ChannelNameNormalizer.wordEndsOf("BBC One London")).containsExactly(3, 4, 10)
+        assertThat(ChannelNameNormalizer.wordEndsOf("BridgeTV")).containsExactly(6, 8)
+    }
 
     @Test
     fun `provider channel matches guide channel by normalised name`() {
         val idx = index("bbc1.uk" to "BBC One", "itv1.uk" to "ITV1")
 
-        assertThat(idx.match(keyOf("UK| BBC ONE FHD"))).isEqualTo("bbc1.uk")
-        assertThat(idx.match(keyOf("UK - ITV 1 HD"))).isEqualTo("itv1.uk")
+        assertThat(idx.find("UK| BBC ONE FHD")).isEqualTo("bbc1.uk")
+        assertThat(idx.find("UK - ITV 1 HD")).isEqualTo("itv1.uk")
     }
 
     @Test
@@ -44,7 +83,7 @@ class EpgMatcherTest {
         val idx = index("bbc1london.uk" to "BBC One London")
 
         // Provider says just "BBC One"; the only candidate is the London region — take it.
-        assertThat(idx.match(keyOf("UK| BBC ONE"))).isEqualTo("bbc1london.uk")
+        assertThat(idx.find("UK| BBC ONE")).isEqualTo("bbc1london.uk")
     }
 
     @Test
@@ -56,7 +95,7 @@ class EpgMatcherTest {
 
         // Two regions fit and nothing exact does. Guessing here shows the wrong regional
         // news against the channel — refuse, and let the manual override decide.
-        assertThat(idx.match(keyOf("UK| BBC ONE"))).isNull()
+        assertThat(idx.find("UK| BBC ONE")).isNull()
     }
 
     @Test
@@ -66,14 +105,14 @@ class EpgMatcherTest {
             "cnn.int" to "CNN",
         )
 
-        assertThat(idx.match(keyOf("CNN"))).isNull()
+        assertThat(idx.find("CNN")).isNull()
     }
 
     @Test
     fun `unknown channels match nothing`() {
         val idx = index("bbc1.uk" to "BBC One")
 
-        assertThat(idx.match(keyOf("UK| SOME SHOP CHANNEL"))).isNull()
+        assertThat(idx.find("UK| SOME SHOP CHANNEL")).isNull()
     }
 
     @Test
@@ -83,7 +122,7 @@ class EpgMatcherTest {
         assertThat(idx.match("e")).isNull()
         // But two characters is a real channel name in Britain.
         val e4 = index("e4.uk" to "E4")
-        assertThat(e4.match(keyOf("UK| E4 HD"))).isEqualTo("e4.uk")
+        assertThat(e4.find("UK| E4 HD")).isEqualTo("e4.uk")
     }
 
     @Test
@@ -96,9 +135,9 @@ class EpgMatcherTest {
             "skyatlantic.uk" to "Sky Atlantic",
         )
 
-        assertThat(idx.match(keyOf("UK| BBC ONE HD/RAW"))).isEqualTo("bbc1.uk")
-        assertThat(idx.match(keyOf("UK| BBC TWO FHD"))).isEqualTo("bbc2.uk")
-        assertThat(idx.match(keyOf("UK| CHANNEL 4 hevc"))).isEqualTo("channel4.uk")
-        assertThat(idx.match(keyOf("UK| SKY ATLANTIC ᴴᴰ"))).isEqualTo("skyatlantic.uk")
+        assertThat(idx.find("UK| BBC ONE HD/RAW")).isEqualTo("bbc1.uk")
+        assertThat(idx.find("UK| BBC TWO FHD")).isEqualTo("bbc2.uk")
+        assertThat(idx.find("UK| CHANNEL 4 hevc")).isEqualTo("channel4.uk")
+        assertThat(idx.find("UK| SKY ATLANTIC ᴴᴰ")).isEqualTo("skyatlantic.uk")
     }
 }
