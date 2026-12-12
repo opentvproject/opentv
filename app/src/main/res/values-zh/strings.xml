@@ -107,6 +107,7 @@
     <string name="player_forward">快进</string>
     <string name="player_subtitles">字幕</string>
     <string name="player_audio">音频</string>
+    <string name="player_error_unsupported_container">OpenTV 无法识别此流的格式。请尝试在 VLC 等外部播放器中打开该频道。</string>
     <string name="player_quality">画质</string>
     <string name="player_aspect">比例</string>
     <string name="player_record">录制</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">分钟</string>
     <string name="recset_autoswitch">录制开始时自动切换</string>
     <string name="recset_autoswitch_desc">对于单连接提供商，录制开始时会自动切换画面（提前 30 秒提示），以免中断你正在观看的直播</string>
+    <string name="recset_enabled">录制</string>
+    <string name="recset_enabled_desc">关闭后将隐藏所有录制按钮和录制列表。不会删除任何内容：录制文件保留，预约的录制也会保留，但在重新开启之前不会执行。正在进行的录制会停止。</string>
     <string name="recset_livepause">暂停并回退直播电视</string>
     <string name="recset_livepause_desc">在内存中保留几分钟的直播内容，以便暂停和回退（实验性功能——会占用更多内存）</string>
     <string name="recset_storage_title">存储</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">显示</string>
     <string name="search_type_name">输入名称</string>
     <string name="search_start_hint">开始输入以搜索频道、电影和剧集。</string>
+    <string name="search_voice">语音搜索</string>
     <string name="search_no_results">没有找到与“%1$s”相关的结果。</string>
     <string name="kbd_space">空格</string>
     <string name="kbd_del">删除</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">没有剧集</string>
     <string name="vod_no_shows_provider">该提供商未返回任何剧集。</string>
     <string name="vod_no_shows_add">添加提供商以在此查看剧集。</string>
+    <string name="vod_movies_failed">无法加载电影</string>
+    <string name="vod_shows_failed">无法加载剧集</string>
+    <string name="vod_failed_timeout">提供商发送列表的时间过长。</string>
+    <string name="vod_failed_network">无法连接到提供商。请检查网络连接。</string>
+    <string name="vod_failed_too_large">列表过大，此设备无法加载。</string>
+    <string name="vod_failed_server">提供商的服务器返回了错误。</string>
     <string name="vod_loading_episodes">正在加载分集…</string>
     <string name="vod_all">全部</string>
     <string name="vod_search_hint">搜索电影和剧集</string>
@@ -522,6 +532,8 @@
     <string name="guide_providers_off_desc">在“设置 → 提供商”中重新开启一个，即可再次看到其频道。</string>
     <string name="guide_yesterday">昨天</string>
     <string name="rec_error_interrupted">录制在保存任何内容之前被中断</string>
+    <string name="rec_error_missed">已错过 — 节目在录制开始前已结束</string>
+    <string name="rec_error_missed_off">已错过 — 录制功能已关闭</string>
     <string name="player_live">直播</string>
     <string name="player_guide">节目单</string>
     <string name="player_catchup_title">之前</string>

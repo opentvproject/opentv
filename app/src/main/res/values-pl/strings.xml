@@ -107,6 +107,7 @@
     <string name="player_forward">Przewiń do przodu</string>
     <string name="player_subtitles">Napisy</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV nie rozpoznaje formatu tego strumienia. Spróbuj otworzyć kanał w zewnętrznym odtwarzaczu, na przykład VLC.</string>
     <string name="player_quality">Jakość</string>
     <string name="player_aspect">Proporcje</string>
     <string name="player_record">Nagrywaj</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Automatyczne przełączanie po rozpoczęciu nagrywania</string>
     <string name="recset_autoswitch_desc">U dostawcy z pojedynczym połączeniem ekran przełącza się na nagrywanie w momencie jego rozpoczęcia (z 30-sekundowym ostrzeżeniem), aby transmisja na żywo nie została przerwana</string>
+    <string name="recset_enabled">Nagrywanie</string>
+    <string name="recset_enabled_desc">Wyłączone ukrywa wszystkie przyciski nagrywania i listę nagrań. Nic nie jest usuwane: nagrania zostają, a zaplanowane są zachowane, ale nie uruchomią się, dopóki tego nie włączysz ponownie. Trwające nagrywanie zostaje zatrzymane.</string>
     <string name="recset_livepause">Pauzuj i przewijaj TV na żywo</string>
     <string name="recset_livepause_desc">Przechowuje kilka minut TV na żywo w pamięci, dzięki czemu można ją zatrzymać i przewinąć (funkcja eksperymentalna — zużywa więcej pamięci)</string>
     <string name="recset_storage_title">Pamięć</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Pokaż</string>
     <string name="search_type_name">Wpisz nazwę</string>
     <string name="search_start_hint">Zacznij pisać, aby wyszukać kanały, filmy i seriale.</string>
+    <string name="search_voice">Szukaj głosowo</string>
     <string name="search_no_results">Brak wyników dla „%1$s”.</string>
     <string name="kbd_space">Spacja</string>
     <string name="kbd_del">Usuń</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Brak seriali</string>
     <string name="vod_no_shows_provider">Ten dostawca nie zwrócił żadnych seriali.</string>
     <string name="vod_no_shows_add">Dodaj dostawcę, aby zobaczyć tutaj jego seriale.</string>
+    <string name="vod_movies_failed">Nie udało się wczytać filmów</string>
+    <string name="vod_shows_failed">Nie udało się wczytać seriali</string>
+    <string name="vod_failed_timeout">Dostawca zbyt długo wysyłał listę.</string>
+    <string name="vod_failed_network">Nie można połączyć się z dostawcą. Sprawdź połączenie.</string>
+    <string name="vod_failed_too_large">Lista jest zbyt duża, aby wczytać ją na tym urządzeniu.</string>
+    <string name="vod_failed_server">Serwer dostawcy odpowiedział błędem.</string>
     <string name="vod_loading_episodes">Wczytywanie odcinków…</string>
     <string name="vod_all">Wszystkie</string>
     <string name="vod_search_hint">Szukaj filmów i seriali</string>
@@ -531,6 +541,8 @@
     <string name="guide_providers_off_desc">Włącz jednego z nich w Ustawienia → Dostawcy, aby znów zobaczyć jego kanały.</string>
     <string name="guide_yesterday">Wczoraj</string>
     <string name="rec_error_interrupted">Nagrywanie zostało przerwane, zanim cokolwiek zapisano</string>
+    <string name="rec_error_missed">Pominięte — program skończył się, zanim nagrywanie mogło się zacząć</string>
+    <string name="rec_error_missed_off">Pominięte — nagrywanie było wyłączone</string>
     <string name="player_live">NA ŻYWO</string>
     <string name="player_guide">Przewodnik</string>
     <string name="player_catchup_title">Wcześniej</string>

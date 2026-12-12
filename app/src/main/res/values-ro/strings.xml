@@ -107,6 +107,7 @@
     <string name="player_forward">Derulare înainte</string>
     <string name="player_subtitles">Subtitrări</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV nu recunoaște formatul acestui flux. Încearcă să deschizi canalul într-un player extern, cum ar fi VLC.</string>
     <string name="player_quality">Calitate</string>
     <string name="player_aspect">Raport aspect</string>
     <string name="player_record">Înregistrare</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Comută automat la începerea înregistrării</string>
     <string name="recset_autoswitch_desc">La un furnizor cu o singură conexiune, comută ecranul pe înregistrare când începe (cu o avertizare de 30 de secunde), ca fluxul tău live să nu fie întrerupt</string>
+    <string name="recset_enabled">Înregistrare</string>
+    <string name="recset_enabled_desc">Dezactivat ascunde toate butoanele de înregistrare și lista de înregistrări. Nu se șterge nimic: înregistrările rămân, iar cele programate sunt păstrate, dar nu vor porni până nu reactivezi opțiunea. O înregistrare în curs este oprită.</string>
     <string name="recset_livepause">Pauză &amp; derulare înapoi la TV live</string>
     <string name="recset_livepause_desc">Păstrează câteva minute de TV live în memorie, ca să poți pune pauză și derula înapoi (experimental — folosește mai multă memorie)</string>
     <string name="recset_storage_title">Stocare</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Afișează</string>
     <string name="search_type_name">Introdu un nume</string>
     <string name="search_start_hint">Începe să tastezi pentru a căuta canale, filme și seriale.</string>
+    <string name="search_voice">Caută vocal</string>
     <string name="search_no_results">Niciun rezultat pentru „%1$s”.</string>
     <string name="kbd_space">Spațiu</string>
     <string name="kbd_del">Șterge</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Niciun serial</string>
     <string name="vod_no_shows_provider">Acest furnizor nu a returnat niciun serial.</string>
     <string name="vod_no_shows_add">Adaugă un furnizor pentru a-i vedea serialele aici.</string>
+    <string name="vod_movies_failed">Filmele nu au putut fi încărcate</string>
+    <string name="vod_shows_failed">Serialele nu au putut fi încărcate</string>
+    <string name="vod_failed_timeout">Furnizorul a avut nevoie de prea mult timp pentru a trimite lista.</string>
+    <string name="vod_failed_network">Furnizorul nu poate fi contactat. Verifică-ți conexiunea.</string>
+    <string name="vod_failed_too_large">Lista este prea mare pentru a fi încărcată pe acest dispozitiv.</string>
+    <string name="vod_failed_server">Serverul furnizorului a răspuns cu o eroare.</string>
     <string name="vod_loading_episodes">Se încarcă episoadele…</string>
     <string name="vod_all">Toate</string>
     <string name="vod_search_hint">Caută filme &amp; seriale</string>
@@ -528,6 +538,8 @@
     <string name="guide_providers_off_desc">Reactivează unul în Setări → Furnizori pentru a-i vedea din nou canalele.</string>
     <string name="guide_yesterday">Ieri</string>
     <string name="rec_error_interrupted">Înregistrarea a fost întreruptă înainte să se salveze ceva</string>
+    <string name="rec_error_missed">Ratată — emisiunea se terminase înainte ca înregistrarea să poată începe</string>
+    <string name="rec_error_missed_off">Ratată — înregistrarea era dezactivată</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Ghid</string>
     <string name="player_catchup_title">Mai devreme</string>

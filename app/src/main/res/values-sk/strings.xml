@@ -107,6 +107,7 @@
     <string name="player_forward">Pretočiť vpred</string>
     <string name="player_subtitles">Titulky</string>
     <string name="player_audio">Zvuk</string>
+    <string name="player_error_unsupported_container">OpenTV nerozpoznáva formát tohto streamu. Skúste kanál otvoriť v externom prehrávači, napríklad VLC.</string>
     <string name="player_quality">Kvalita</string>
     <string name="player_aspect">Pomer strán</string>
     <string name="player_record">Nahrať</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Automaticky prepnúť pri začatí nahrávania</string>
     <string name="recset_autoswitch_desc">Pri poskytovateľovi s jediným pripojením presunie obrazovku na nahrávanie hneď po jeho začatí (s 30-sekundovým upozornením), aby sa neprerušilo vaše živé vysielanie</string>
+    <string name="recset_enabled">Nahrávanie</string>
+    <string name="recset_enabled_desc">Vypnuté skryje všetky tlačidlá nahrávania aj zoznam nahrávok. Nič sa nevymaže: nahrávky zostanú a naplánované sa zachovajú, ale nespustia sa, kým túto voľbu znova nezapnete. Prebiehajúce nahrávanie sa zastaví.</string>
     <string name="recset_livepause">Pozastavenie &amp; pretáčanie živého TV</string>
     <string name="recset_livepause_desc">Uchová v pamäti niekoľko minút živého vysielania, aby ste ho mohli pozastaviť a pretočiť späť (experimentálne — využíva viac pamäte)</string>
     <string name="recset_storage_title">Úložisko</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Zobraziť</string>
     <string name="search_type_name">Zadajte názov</string>
     <string name="search_start_hint">Začnite písať a vyhľadajte kanály, filmy a seriály.</string>
+    <string name="search_voice">Hľadať hlasom</string>
     <string name="search_no_results">Žiadne výsledky pre „%1$s“.</string>
     <string name="kbd_space">Medzera</string>
     <string name="kbd_del">Del</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Žiadne seriály</string>
     <string name="vod_no_shows_provider">Tento poskytovateľ nevrátil žiadne seriály.</string>
     <string name="vod_no_shows_add">Pridajte poskytovateľa a zobrazíte tu jeho seriály.</string>
+    <string name="vod_movies_failed">Filmy sa nepodarilo načítať</string>
+    <string name="vod_shows_failed">Seriály sa nepodarilo načítať</string>
+    <string name="vod_failed_timeout">Poskytovateľovi trvalo odoslanie zoznamu príliš dlho.</string>
+    <string name="vod_failed_network">Poskytovateľa sa nepodarilo zastihnúť. Skontrolujte pripojenie.</string>
+    <string name="vod_failed_too_large">Zoznam je pre toto zariadenie príliš veľký.</string>
+    <string name="vod_failed_server">Server poskytovateľa odpovedal chybou.</string>
     <string name="vod_loading_episodes">Načítavajú sa epizódy…</string>
     <string name="vod_all">Všetko</string>
     <string name="vod_search_hint">Hľadať filmy &amp; seriály</string>
@@ -531,6 +541,8 @@
     <string name="guide_providers_off_desc">Ak chcete znova vidieť kanály, zapnite poskytovateľa v Nastavenia → Poskytovatelia.</string>
     <string name="guide_yesterday">Včera</string>
     <string name="rec_error_interrupted">Nahrávanie sa prerušilo skôr, ako sa čokoľvek uložilo</string>
+    <string name="rec_error_missed">Zmeškané — relácia sa skončila skôr, než sa nahrávanie mohlo začať</string>
+    <string name="rec_error_missed_off">Zmeškané — nahrávanie bolo vypnuté</string>
     <string name="player_live">NAŽIVO</string>
     <string name="player_guide">Program</string>
     <string name="player_catchup_title">Skôr</string>

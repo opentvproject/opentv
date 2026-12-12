@@ -107,6 +107,7 @@
     <string name="player_forward">Avancer</string>
     <string name="player_subtitles">Sous-titres</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV ne reconnaît pas le format de ce flux. Essayez d\'ouvrir la chaîne dans un lecteur externe comme VLC.</string>
     <string name="player_quality">Qualité</string>
     <string name="player_aspect">Format</string>
     <string name="player_record">Enregistrer</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Bascule automatique au début de l\'enregistrement</string>
     <string name="recset_autoswitch_desc">Avec un fournisseur à connexion unique, bascule l\'écran sur un enregistrement dès son démarrage (avec un avertissement de 30 secondes) afin que votre flux en direct ne soit pas coupé</string>
+    <string name="recset_enabled">Enregistrement</string>
+    <string name="recset_enabled_desc">Désactivé, masque tous les boutons d\'enregistrement et la liste des enregistrements. Rien n\'est supprimé : les enregistrements restent, et ceux programmés sont conservés mais ne se lanceront pas tant que l\'option n\'est pas réactivée. Un enregistrement en cours est arrêté.</string>
     <string name="recset_livepause">Pause et retour arrière en direct</string>
     <string name="recset_livepause_desc">Conserve quelques minutes de TV en direct en mémoire afin de pouvoir la mettre en pause et la rembobiner (expérimental — utilise plus de mémoire)</string>
     <string name="recset_storage_title">Stockage</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Afficher</string>
     <string name="search_type_name">Saisissez un nom</string>
     <string name="search_start_hint">Commencez à taper pour rechercher des chaînes, films et séries.</string>
+    <string name="search_voice">Recherche vocale</string>
     <string name="search_no_results">Aucun résultat pour « %1$s ».</string>
     <string name="kbd_space">Espace</string>
     <string name="kbd_del">Suppr</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Aucune série</string>
     <string name="vod_no_shows_provider">Ce fournisseur n\'a renvoyé aucune série.</string>
     <string name="vod_no_shows_add">Ajoutez un fournisseur pour voir ses séries ici.</string>
+    <string name="vod_movies_failed">Impossible de charger les films</string>
+    <string name="vod_shows_failed">Impossible de charger les séries</string>
+    <string name="vod_failed_timeout">Le fournisseur a mis trop de temps à envoyer la liste.</string>
+    <string name="vod_failed_network">Le fournisseur est injoignable. Vérifiez votre connexion.</string>
+    <string name="vod_failed_too_large">La liste est trop volumineuse pour être chargée sur cet appareil.</string>
+    <string name="vod_failed_server">Le serveur du fournisseur a répondu par une erreur.</string>
     <string name="vod_loading_episodes">Chargement des épisodes…</string>
     <string name="vod_all">Tout</string>
     <string name="vod_search_hint">Rechercher des films et séries</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Réactivez-en un dans Paramètres → Fournisseurs pour revoir ses chaînes.</string>
     <string name="guide_yesterday">Hier</string>
     <string name="rec_error_interrupted">L\'enregistrement a été interrompu avant que quoi que ce soit ne soit enregistré</string>
+    <string name="rec_error_missed">Manqué — le programme était terminé avant que l\'enregistrement puisse commencer</string>
+    <string name="rec_error_missed_off">Manqué — l\'enregistrement était désactivé</string>
     <string name="player_live">DIRECT</string>
     <string name="player_guide">Guide</string>
     <string name="player_catchup_title">Plus tôt</string>

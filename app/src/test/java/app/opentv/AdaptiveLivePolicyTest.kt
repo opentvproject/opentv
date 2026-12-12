@@ -24,6 +24,14 @@ class AdaptiveLivePolicyTest {
     }
 
     @Test
+    fun `policy follows an explicit HLS format parameter`() {
+        assertThat(AdaptiveLivePolicy.appliesTo(true, "https://example.com/play?id=1&type=m3u8"))
+            .isTrue()
+        assertThat(AdaptiveLivePolicy.appliesTo(true, "https://example.com/play?id=1"))
+            .isFalse()
+    }
+
+    @Test
     fun `new channels start at the safety target`() {
         assertThat(AdaptiveLivePolicy.targetFor(null)).isEqualTo(30_000L)
     }

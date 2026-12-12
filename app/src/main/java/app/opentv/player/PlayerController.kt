@@ -10,6 +10,7 @@ import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
@@ -32,6 +33,8 @@ import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+import androidx.media3.extractor.DefaultExtractorsFactory
+import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
 import app.opentv.core.DecoderPreference
@@ -113,6 +116,9 @@ class PlayerController(
     /** Channel-surf debounce for this controller — longer for the preview so browsing is calm. */
     private val switchDebounceMillis = if (preview) PREVIEW_SWITCH_DEBOUNCE_MILLIS else SWITCH_DEBOUNCE_MILLIS
 
+    /** For the error messages; the application context, so the player never holds an Activity. */
+    private val appContext: Context = context.applicationContext
+
     sealed interface State {
         data object Idle : State
         data class Buffering(val title: String) : State
@@ -150,6 +156,12 @@ class PlayerController(
     private var consecutiveFailures = 0
     private var currentLiveTargetMillis = AdaptiveLivePolicy.DEFAULT_TARGET_MILLIS
     private var currentReachedReady = false
+
+    /**
+     * The address being retried as HLS because it failed as a plain file (#43). Kept while that
+     * channel stays tuned, so a reconnect or a manual retry goes straight to what worked.
+     */
+    private var hlsFallbackUrl: String? = null
 
     private val liveTargetPreferences = context.getSharedPreferences(
         LIVE_TARGET_PREFERENCES,
@@ -213,27 +225,33 @@ class PlayerController(
      * stream perfectly well. ExoPlayer's default is to give up almost immediately on those,
      * which surfaces to the user as a channel that "doesn't work" but plays fine on the
      * second try. We retry them with backoff instead. 401 and 404 are not retried — those
-     * genuinely will not fix themselves.
+     * genuinely will not fix themselves, and neither does a stream that could not be parsed.
+     * The decisions live in [StreamFormat.loadRetryDelayMillis].
      */
     private val loadErrorPolicy = object : DefaultLoadErrorHandlingPolicy() {
         override fun getRetryDelayMsFor(info: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
             val statusCode =
                 (info.exception as? HttpDataSource.InvalidResponseCodeException)?.responseCode
-
-            return when (statusCode) {
-                401, 404, 410 -> C_TIME_UNSET
-                403, 405, 429, 500, 502, 503, 504 -> backoffFor(info.errorCount)
-                null -> backoffFor(info.errorCount) // network blips
-                else -> super.getRetryDelayMsFor(info)
-            }
+            return StreamFormat.loadRetryDelayMillis(info.exception, statusCode, info.errorCount)
+                ?: super.getRetryDelayMsFor(info)
         }
 
-        override fun getMinimumLoadableRetryCount(dataType: Int): Int = MAX_LOAD_RETRIES
-
-        private fun backoffFor(errorCount: Int): Long =
-            if (errorCount > MAX_LOAD_RETRIES) C_TIME_UNSET
-            else minOf(INITIAL_BACKOFF_MILLIS * (1L shl (errorCount - 1)), MAX_BACKOFF_MILLIS)
+        override fun getMinimumLoadableRetryCount(dataType: Int): Int = StreamFormat.MAX_LOAD_RETRIES
     }
+
+    /**
+     * MPEG-TS that may start on any I-frame, the way VLC does. A raw broadcast feed relayed over
+     * HTTP (udpxy, rtp2httpd, a tuner) is joined mid-stream, and many encoders send an IDR frame
+     * rarely or never and don't mark their other I-frames as random-access points; without this
+     * the picture never starts. (#34) HLS segments are read by the HLS module's own extractors
+     * and are not affected.
+     *
+     * FLAG_DETECT_ACCESS_UNITS is deliberately not set: Media3 says to leave it off for streams
+     * that carry access-unit delimiters, which broadcast H.264 does, and with it on such a stream
+     * froze on its first frame.
+     */
+    private val extractorsFactory = DefaultExtractorsFactory()
+        .setTsExtractorFlags(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES)
 
     /**
      * Held so captions can be turned on and off at runtime. Prefer the device language when
@@ -283,7 +301,7 @@ class PlayerController(
         .setSeekBackIncrementMs(SEEK_INCREMENT_MILLIS)
         .setSeekForwardIncrementMs(SEEK_INCREMENT_MILLIS)
         .setMediaSourceFactory(
-            DefaultMediaSourceFactory(dataSourceFactory)
+            DefaultMediaSourceFactory(dataSourceFactory, extractorsFactory)
                 .setDrmSessionManagerProvider(drmProvider)
                 .setLoadErrorHandlingPolicy(loadErrorPolicy),
         )
@@ -355,16 +373,38 @@ class PlayerController(
                 }
 
                 override fun onPlayerError(error: PlaybackException) {
-                    consecutiveFailures++
                     val request = current
+                    val asHlsFallback = request != null && hlsFallbackUrl == request.url
+                    val recovery = StreamFormat.recoveryFor(
+                        errorCode = error.errorCode,
+                        cause = error.cause,
+                        declaredMimeType = player.currentMediaItem?.localConfiguration?.mimeType,
+                        isHlsFallback = asHlsFallback,
+                    )
+                    if (recovery == StreamFormat.Recovery.RETRY_AS_HLS && request != null) {
+                        // Not a failure the viewer needs to see yet: the same address, read as
+                        // what it most likely is. The spinner stays up.
+                        hlsFallbackUrl = request.url
+                        this@PlayerController.play(request, false, null, true)
+                        return
+                    }
+                    consecutiveFailures++
+                    val restart = recovery == StreamFormat.Recovery.RESTART &&
+                        consecutiveFailures < MAX_AUTO_RESTARTS
                     _state.value = State.Error(
                         title = request?.title.orEmpty(),
-                        message = PlaybackErrors.describe(error),
-                        canRetry = consecutiveFailures < MAX_AUTO_RESTARTS,
+                        // Read as HLS it failed too: what the viewer needs to know is that the
+                        // stream's format isn't one we can play, not why the HLS reading failed.
+                        message = if (asHlsFallback && recovery == StreamFormat.Recovery.GIVE_UP) {
+                            PlaybackErrors.unsupportedContainer(appContext)
+                        } else {
+                            PlaybackErrors.describe(appContext, error)
+                        },
+                        canRetry = restart,
                     )
                     // One silent restart covers the common case of a provider dropping the
                     // connection when another device on the account starts streaming.
-                    if (consecutiveFailures < MAX_AUTO_RESTARTS && request != null) {
+                    if (restart && request != null) {
                         scope.launch {
                             delay(AUTO_RESTART_DELAY_MILLIS)
                             if (current == request) this@PlayerController.play(request, false, null, true)
@@ -403,7 +443,9 @@ class PlayerController(
 
         switchJob = scope.launch {
             if (debounce) delay(debounceMillis ?: switchDebounceMillis)
-            consecutiveFailures = 0
+            // A silent restart keeps counting, so a stream that never starts stops being retried.
+            if (!restart) consecutiveFailures = 0
+            if (hlsFallbackUrl != request.url) hlsFallbackUrl = null
             diagnostics?.onPlayRequested(request, restart)
             currentReachedReady = false
             // A playlist can give a channel its own headers and licence, after a `|` on the URL.
@@ -421,6 +463,11 @@ class PlayerController(
             val mediaItem = MediaItem.Builder()
                 .setUri(spec.url)
                 .apply {
+                    // Declared when the address says HLS without ending in `.m3u8`, or after it
+                    // failed as a plain file; otherwise Media3 works it out from the address.
+                    val mimeType = if (hlsFallbackUrl == request.url) MimeTypes.APPLICATION_M3U8
+                    else StreamFormat.declaredMimeType(spec.url)
+                    mimeType?.let(::setMimeType)
                     drmConfigurationFor(spec)?.let(::setDrmConfiguration)
                     if (spec.isClearKey && !spec.licenseIsUrl) spec.clearKeyJson()?.let { setTag(ClearKeySet(it)) }
                     if (adaptiveHls) {
@@ -623,14 +670,8 @@ class PlayerController(
     private companion object {
         const val DEFAULT_USER_AGENT = "OpenTV/0.1 (Android)"
 
-        /** ExoPlayer's "do not retry" sentinel. */
-        const val C_TIME_UNSET = androidx.media3.common.C.TIME_UNSET
-
         const val SWITCH_DEBOUNCE_MILLIS = 350L
         const val SEEK_INCREMENT_MILLIS = 15_000L
-        const val INITIAL_BACKOFF_MILLIS = 500L
-        const val MAX_BACKOFF_MILLIS = 8_000L
-        const val MAX_LOAD_RETRIES = 5
         const val MAX_AUTO_RESTARTS = 3
         const val STARTUP_TIMEOUT_MILLIS = 30_000L
         const val AUTO_RESTART_DELAY_MILLIS = 1_500L
@@ -676,7 +717,8 @@ class PlayerController(
     private fun liveTargetKey(channelId: Long): String = "channel_$channelId"
 
     private fun usesAdaptiveHlsPolicy(request: Request): Boolean =
-        AdaptiveLivePolicy.appliesTo(request.isLive, StreamSpec.parse(request.url).url)
+        AdaptiveLivePolicy.appliesTo(request.isLive, StreamSpec.parse(request.url).url) ||
+            (request.isLive && hlsFallbackUrl == request.url)
 
     /**
      * What Media3 needs to know about a protected stream. ClearKey keys in the playlist still

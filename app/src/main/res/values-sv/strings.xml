@@ -107,6 +107,7 @@
     <string name="player_forward">Spola fram</string>
     <string name="player_subtitles">Undertexter</string>
     <string name="player_audio">Ljud</string>
+    <string name="player_error_unsupported_container">OpenTV känner inte igen formatet på den här strömmen. Prova att öppna kanalen i en extern spelare som VLC.</string>
     <string name="player_quality">Kvalitet</string>
     <string name="player_aspect">Bildformat</string>
     <string name="player_record">Spela in</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Byt automatiskt när inspelningen börjar</string>
     <string name="recset_autoswitch_desc">Hos en leverantör med en enda anslutning flyttas skärmen till en inspelning när den börjar (med en 30-sekunders varning), så att din livesändning inte bryts</string>
+    <string name="recset_enabled">Inspelning</string>
+    <string name="recset_enabled_desc">Av döljer alla Spela in-knappar och listan med inspelningar. Inget raderas: inspelningarna finns kvar, och schemalagda behålls men körs inte förrän detta slås på igen. En pågående inspelning stoppas.</string>
     <string name="recset_livepause">Pausa &amp; spola tillbaka live-tv</string>
     <string name="recset_livepause_desc">Håller ett par minuter av live-tv i minnet så att du kan pausa och spola tillbaka det (experimentellt – använder mer minne)</string>
     <string name="recset_storage_title">Lagring</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Visa</string>
     <string name="search_type_name">Skriv ett namn</string>
     <string name="search_start_hint">Börja skriva för att söka bland kanaler, filmer och serier.</string>
+    <string name="search_voice">Sök med rösten</string>
     <string name="search_no_results">Inga resultat för “%1$s”.</string>
     <string name="kbd_space">Mellanslag</string>
     <string name="kbd_del">Radera</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Inga serier</string>
     <string name="vod_no_shows_provider">Den här leverantören returnerade inga serier.</string>
     <string name="vod_no_shows_add">Lägg till en leverantör för att se dess serier här.</string>
+    <string name="vod_movies_failed">Det gick inte att läsa in filmer</string>
+    <string name="vod_shows_failed">Det gick inte att läsa in serier</string>
+    <string name="vod_failed_timeout">Leverantören tog för lång tid på sig att skicka listan.</string>
+    <string name="vod_failed_network">Det gick inte att nå leverantören. Kontrollera anslutningen.</string>
+    <string name="vod_failed_too_large">Listan är för stor för att läsas in på den här enheten.</string>
+    <string name="vod_failed_server">Leverantörens server svarade med ett fel.</string>
     <string name="vod_loading_episodes">Läser in avsnitt…</string>
     <string name="vod_all">Alla</string>
     <string name="vod_search_hint">Sök filmer &amp; serier</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Slå på en igen under Inställningar → Leverantörer för att se dess kanaler igen.</string>
     <string name="guide_yesterday">Igår</string>
     <string name="rec_error_interrupted">Inspelningen avbröts innan något hann sparas</string>
+    <string name="rec_error_missed">Missad — programmet hade slutat innan inspelningen kunde starta</string>
+    <string name="rec_error_missed_off">Missad — inspelning var avstängd</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Guide</string>
     <string name="player_catchup_title">Tidigare</string>

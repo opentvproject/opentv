@@ -59,6 +59,10 @@ class RecordingRepository(
     suspend fun closeOrphan(id: Long, status: RecordingStatus, atMillis: Long, bytes: Long, error: String?): Boolean =
         dao.closeOrphan(id, status, atMillis, bytes, error) > 0
 
+    /** Close a booking whose slot is over without it having started. See [RecordingDao.closeMissed]. */
+    suspend fun closeMissed(id: Long, endedAt: Long, error: String): Boolean =
+        dao.closeMissed(id, endedAt, error) > 0
+
     // ---- Series-link rules -------------------------------------------------------------------
 
     suspend fun addRule(rule: SeriesRule): Long = ruleDao.insert(rule)

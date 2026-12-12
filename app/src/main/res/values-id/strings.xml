@@ -107,6 +107,7 @@
     <string name="player_forward">Maju</string>
     <string name="player_subtitles">Subtitel</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV tidak mengenali format siaran ini. Coba buka saluran di pemutar eksternal seperti VLC.</string>
     <string name="player_quality">Kualitas</string>
     <string name="player_aspect">Rasio</string>
     <string name="player_record">Rekam</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">mnt</string>
     <string name="recset_autoswitch">Alih otomatis saat rekaman dimulai</string>
     <string name="recset_autoswitch_desc">Pada penyedia dengan koneksi tunggal, alihkan layar ke rekaman saat mulai (dengan peringatan 30 detik) agar siaran langsung Anda tidak terputus</string>
+    <string name="recset_enabled">Rekaman</string>
+    <string name="recset_enabled_desc">Jika nonaktif, semua tombol Rekam dan daftar rekaman disembunyikan. Tidak ada yang dihapus: rekaman tetap ada, dan rekaman terjadwal disimpan tetapi tidak akan berjalan sampai ini diaktifkan lagi. Rekaman yang sedang berjalan dihentikan.</string>
     <string name="recset_livepause">Jeda &amp; mundur TV langsung</string>
     <string name="recset_livepause_desc">Menyimpan beberapa menit TV langsung di memori agar Anda dapat menjeda dan memutar mundur (eksperimental — menggunakan lebih banyak memori)</string>
     <string name="recset_storage_title">Penyimpanan</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Tampilkan</string>
     <string name="search_type_name">Ketik nama</string>
     <string name="search_start_hint">Mulai mengetik untuk mencari saluran, film, dan acara TV.</string>
+    <string name="search_voice">Cari dengan suara</string>
     <string name="search_no_results">Tidak ada hasil untuk \"%1$s\".</string>
     <string name="kbd_space">Spasi</string>
     <string name="kbd_del">Del</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Tidak ada acara TV</string>
     <string name="vod_no_shows_provider">Penyedia ini tidak mengembalikan acara TV apa pun.</string>
     <string name="vod_no_shows_add">Tambahkan penyedia untuk melihat acara TV-nya di sini.</string>
+    <string name="vod_movies_failed">Tidak dapat memuat film</string>
+    <string name="vod_shows_failed">Tidak dapat memuat acara TV</string>
+    <string name="vod_failed_timeout">Penyedia terlalu lama mengirim daftar.</string>
+    <string name="vod_failed_network">Penyedia tidak dapat dihubungi. Periksa koneksi Anda.</string>
+    <string name="vod_failed_too_large">Daftar terlalu besar untuk dimuat di perangkat ini.</string>
+    <string name="vod_failed_server">Server penyedia menjawab dengan galat.</string>
     <string name="vod_loading_episodes">Memuat episode…</string>
     <string name="vod_all">Semua</string>
     <string name="vod_search_hint">Cari film &amp; acara TV</string>
@@ -522,6 +532,8 @@
     <string name="guide_providers_off_desc">Aktifkan kembali salah satunya di Pengaturan → Penyedia untuk melihat salurannya lagi.</string>
     <string name="guide_yesterday">Kemarin</string>
     <string name="rec_error_interrupted">Rekaman terputus sebelum ada yang tersimpan</string>
+    <string name="rec_error_missed">Terlewat — acara sudah selesai sebelum rekaman bisa dimulai</string>
+    <string name="rec_error_missed_off">Terlewat — perekaman sedang dinonaktifkan</string>
     <string name="player_live">LANGSUNG</string>
     <string name="player_guide">Panduan</string>
     <string name="player_catchup_title">Sebelumnya</string>

@@ -225,8 +225,9 @@ object Routes {
     const val HOME = "home"
     const val ADD_SOURCE = "add-source"
     const val PLAYER = "player/{channelId}"
-    // The optional text is what a deep link (opentv://search?q=…) asked to search for.
-    const val SEARCH = "search?q={q}"
+    // The optional text is what a deep link (opentv://search?q=…) asked to search for; voice=1 is
+    // the remote's search key, which opens Search listening.
+    const val SEARCH = "search?q={q}&voice={voice}"
     const val EPG_SETTINGS = "epg-settings"
     const val APP_SETTINGS = "app-settings"
     const val SETTINGS_HUB = "settings"
@@ -255,7 +256,8 @@ object Routes {
     const val VOD_PLAYER = "vod?key={key}&url={url}&title={title}&ua={ua}"
 
     fun player(channelId: Long) = "player/$channelId"
-    fun search(query: String = "") = "search?q=${java.net.URLEncoder.encode(query, "UTF-8")}"
+    fun search(query: String = "", voice: Boolean = false) =
+        "search?q=${java.net.URLEncoder.encode(query, "UTF-8")}&voice=${if (voice) 1 else 0}"
     fun seriesDetail(seriesId: Long) = "series/$seriesId"
     fun movieDetail(movieId: Long) = "movie/$movieId"
     fun editSource(sourceId: Long) = "edit-source/$sourceId"
@@ -343,6 +345,8 @@ private fun OpenTvApp(isTelevision: Boolean) {
     LaunchedEffect(watchRequest) {
         val req = watchRequest ?: return@LaunchedEffect
         app.opentv.core.RecordingSignals.consumeWatch()
+        // Recording switched off since the request was made: nothing to switch to.
+        if (!bootSettings.recordingEnabled.value) return@LaunchedEffect
         val fresh = System.currentTimeMillis() - req.requestedAtMillis < 10 * 60_000L
         if (req.recordingId != 0L && fresh) {
             val rec = runCatching {
@@ -422,6 +426,9 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onAddSource = { navController.navigate(Routes.ADD_SOURCE) },
                     onRefresh = sourcesViewModel::refreshAll,
                     onOpenSearch = { navController.navigate(Routes.search()) },
+                    onOpenVoiceSearch = {
+                        navController.navigate(Routes.search(voice = true)) { launchSingleTop = true }
+                    },
                     onOpenSettings = { navController.navigate(Routes.SETTINGS_HUB) },
                     onOpenProfiles = { navController.navigate(Routes.PROFILES) },
                     onPlayRecording = { rec ->
@@ -471,6 +478,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     .orEmpty()
                 SearchScreen(
                     initialQuery = initialQuery,
+                    startWithVoice = entry.arguments?.getString("voice") == "1",
                     onPlayChannel = { channel -> navController.navigate(Routes.player(channel.id)) },
                     onOpenMovie = { movie -> navController.navigate(Routes.movieDetail(movie.id)) },
                     onOpenSeries = { series -> navController.navigate(Routes.seriesDetail(series.id)) },
@@ -648,8 +656,9 @@ private fun OpenTvApp(isTelevision: Boolean) {
         // build is updated by Play itself, so it never looks for one.
         if (!BuildConfig.PLAY_STORE) UpdateGate()
 
-        // "About to switch to a recording" banner — shows 30s before an auto-switch fires.
-        RecordingSwitchBanner()
+        // "About to switch to a recording" banner — shows 30s before an auto-switch fires. Not at
+        // all with recording switched off in Settings → Recordings.
+        if (bootSettings.recordingEnabled.collectAsState().value) RecordingSwitchBanner()
     }
 }
 

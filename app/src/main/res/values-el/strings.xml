@@ -107,6 +107,7 @@
     <string name="player_forward">Εμπρός</string>
     <string name="player_subtitles">Υπότιτλοι</string>
     <string name="player_audio">Ήχος</string>
+    <string name="player_error_unsupported_container">Το OpenTV δεν αναγνωρίζει τη μορφή αυτής της ροής. Δοκιμάστε να ανοίξετε το κανάλι σε εξωτερική εφαρμογή αναπαραγωγής, όπως το VLC.</string>
     <string name="player_quality">Ποιότητα</string>
     <string name="player_aspect">Αναλογία</string>
     <string name="player_record">Εγγραφή</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">λεπτά</string>
     <string name="recset_autoswitch">Αυτόματη εναλλαγή όταν ξεκινά η εγγραφή</string>
     <string name="recset_autoswitch_desc">Σε πάροχο μίας σύνδεσης, μεταβείτε αυτόματα στην εγγραφή όταν ξεκινά (με προειδοποίηση 30 δευτερολέπτων), ώστε να μην διακοπεί η ζωντανή ροή σας</string>
+    <string name="recset_enabled">Εγγραφή</string>
+    <string name="recset_enabled_desc">Όταν είναι ανενεργό, κρύβει κάθε κουμπί εγγραφής και τη λίστα εγγραφών. Τίποτα δεν διαγράφεται: οι εγγραφές μένουν και οι προγραμματισμένες διατηρούνται, αλλά δεν θα εκτελεστούν μέχρι να το ενεργοποιήσετε ξανά. Μια εγγραφή σε εξέλιξη σταματά.</string>
     <string name="recset_livepause">Παύση &amp; επαναφορά ζωντανής τηλεόρασης</string>
     <string name="recset_livepause_desc">Διατηρεί λίγα λεπτά ζωντανής τηλεόρασης στη μνήμη, ώστε να μπορείτε να κάνετε παύση και επαναφορά (πειραματικό — χρησιμοποιεί περισσότερη μνήμη)</string>
     <string name="recset_storage_title">Αποθηκευτικός χώρος</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Εμφάνιση</string>
     <string name="search_type_name">Πληκτρολογήστε ένα όνομα</string>
     <string name="search_start_hint">Ξεκινήστε να πληκτρολογείτε για αναζήτηση καναλιών, ταινιών και σειρών.</string>
+    <string name="search_voice">Φωνητική αναζήτηση</string>
     <string name="search_no_results">Δεν βρέθηκαν αποτελέσματα για «%1$s».</string>
     <string name="kbd_space">Διάστημα</string>
     <string name="kbd_del">Διαγραφή</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Δεν υπάρχουν σειρές</string>
     <string name="vod_no_shows_provider">Αυτός ο πάροχος δεν επέστρεψε καμία σειρά.</string>
     <string name="vod_no_shows_add">Προσθέστε έναν πάροχο για να δείτε τις σειρές του εδώ.</string>
+    <string name="vod_movies_failed">Δεν ήταν δυνατή η φόρτωση ταινιών</string>
+    <string name="vod_shows_failed">Δεν ήταν δυνατή η φόρτωση σειρών</string>
+    <string name="vod_failed_timeout">Ο πάροχος άργησε πολύ να στείλει τη λίστα.</string>
+    <string name="vod_failed_network">Δεν ήταν δυνατή η σύνδεση με τον πάροχο. Ελέγξτε τη σύνδεσή σας.</string>
+    <string name="vod_failed_too_large">Η λίστα είναι πολύ μεγάλη για να φορτωθεί σε αυτή τη συσκευή.</string>
+    <string name="vod_failed_server">Ο διακομιστής του παρόχου απάντησε με σφάλμα.</string>
     <string name="vod_loading_episodes">Φόρτωση επεισοδίων…</string>
     <string name="vod_all">Όλα</string>
     <string name="vod_search_hint">Αναζήτηση ταινιών &amp; σειρών</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Ενεργοποιήστε ξανά έναν από τις Ρυθμίσεις → Πάροχοι για να δείτε ξανά τα κανάλια του.</string>
     <string name="guide_yesterday">Χθες</string>
     <string name="rec_error_interrupted">Η εγγραφή διακόπηκε πριν αποθηκευτεί οτιδήποτε</string>
+    <string name="rec_error_missed">Χάθηκε — το πρόγραμμα είχε τελειώσει πριν ξεκινήσει η εγγραφή</string>
+    <string name="rec_error_missed_off">Χάθηκε — η εγγραφή ήταν απενεργοποιημένη</string>
     <string name="player_live">ΖΩΝΤΑΝΑ</string>
     <string name="player_guide">Οδηγός</string>
     <string name="player_catchup_title">Νωρίτερα</string>

@@ -107,6 +107,7 @@
     <string name="player_forward">Spol frem</string>
     <string name="player_subtitles">Undertekster</string>
     <string name="player_audio">Lyd</string>
+    <string name="player_error_unsupported_container">OpenTV genkender ikke formatet på denne stream. Prøv at åbne kanalen i en ekstern afspiller som VLC.</string>
     <string name="player_quality">Kvalitet</string>
     <string name="player_aspect">Billedformat</string>
     <string name="player_record">Optag</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Skift automatisk, når optagelsen starter</string>
     <string name="recset_autoswitch_desc">Hos en udbyder med én forbindelse skifter skærmen til en optagelse, når den starter (med en advarsel 30 sekunder før), så din livestream ikke bliver afbrudt</string>
+    <string name="recset_enabled">Optagelse</string>
+    <string name="recset_enabled_desc">Slået fra skjuler alle Optag-knapper og listen over optagelser. Intet slettes: optagelser bliver liggende, og planlagte gemmes, men kører ikke, før dette slås til igen. En igangværende optagelse stoppes.</string>
     <string name="recset_livepause">Sæt live-tv på pause &amp; spol tilbage</string>
     <string name="recset_livepause_desc">Gemmer et par minutters live-tv i hukommelsen, så du kan sætte på pause og spole tilbage (eksperimentelt – bruger mere hukommelse)</string>
     <string name="recset_storage_title">Lagerplads</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Vis</string>
     <string name="search_type_name">Indtast et navn</string>
     <string name="search_start_hint">Begynd at skrive for at søge i kanaler, film og serier.</string>
+    <string name="search_voice">Søg med stemmen</string>
     <string name="search_no_results">Ingen resultater for “%1$s”.</string>
     <string name="kbd_space">Mellemrum</string>
     <string name="kbd_del">Slet</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Ingen serier</string>
     <string name="vod_no_shows_provider">Denne udbyder returnerede ingen serier.</string>
     <string name="vod_no_shows_add">Tilføj en udbyder for at se dens serier her.</string>
+    <string name="vod_movies_failed">Kunne ikke indlæse film</string>
+    <string name="vod_shows_failed">Kunne ikke indlæse serier</string>
+    <string name="vod_failed_timeout">Udbyderen var for længe om at sende listen.</string>
+    <string name="vod_failed_network">Udbyderen kunne ikke nås. Tjek din forbindelse.</string>
+    <string name="vod_failed_too_large">Listen er for stor til, at denne enhed kan indlæse den.</string>
+    <string name="vod_failed_server">Udbyderens server svarede med en fejl.</string>
     <string name="vod_loading_episodes">Indlæser episoder…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Søg i film &amp; serier</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Slå en til igen under Indstillinger → Udbydere for at se dens kanaler igen.</string>
     <string name="guide_yesterday">I går</string>
     <string name="rec_error_interrupted">Optagelsen blev afbrudt, før noget blev gemt</string>
+    <string name="rec_error_missed">Gik glip af — programmet var slut, før optagelsen kunne starte</string>
+    <string name="rec_error_missed_off">Gik glip af — optagelse var slået fra</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Guide</string>
     <string name="player_catchup_title">Tidligere</string>

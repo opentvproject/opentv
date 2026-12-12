@@ -107,6 +107,7 @@
     <string name="player_forward">Vorspulen</string>
     <string name="player_subtitles">Untertitel</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV erkennt das Format dieses Streams nicht. Öffne den Sender in einem externen Player wie VLC.</string>
     <string name="player_quality">Qualität</string>
     <string name="player_aspect">Format</string>
     <string name="player_record">Aufnehmen</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">Min</string>
     <string name="recset_autoswitch">Automatischer Wechsel bei Aufnahmebeginn</string>
     <string name="recset_autoswitch_desc">Wechselt bei einem Anbieter mit nur einer Verbindung den Bildschirm zu einer startenden Aufnahme (mit 30 Sekunden Vorwarnung), damit dein Live-Stream nicht abbricht</string>
+    <string name="recset_enabled">Aufnahme</string>
+    <string name="recset_enabled_desc">Aus blendet alle Aufnahme-Schaltflächen und die Aufnahmenliste aus. Nichts wird gelöscht: Aufnahmen bleiben erhalten, geplante Aufnahmen bleiben gespeichert, starten aber erst wieder, wenn dies eingeschaltet ist. Eine laufende Aufnahme wird beendet.</string>
     <string name="recset_livepause">Live-TV pausieren &amp; zurückspulen</string>
     <string name="recset_livepause_desc">Behält ein paar Minuten Live-TV im Speicher, damit du pausieren und zurückspulen kannst (experimentell — benötigt mehr Arbeitsspeicher)</string>
     <string name="recset_storage_title">Speicher</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Anzeigen</string>
     <string name="search_type_name">Gib einen Namen ein</string>
     <string name="search_start_hint">Beginne zu tippen, um nach Sendern, Filmen und Serien zu suchen.</string>
+    <string name="search_voice">Sprachsuche</string>
     <string name="search_no_results">Keine Ergebnisse für „%1$s”.</string>
     <string name="kbd_space">Leertaste</string>
     <string name="kbd_del">Entf</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Keine Serien</string>
     <string name="vod_no_shows_provider">Dieser Anbieter hat keine Serien zurückgegeben.</string>
     <string name="vod_no_shows_add">Füge einen Anbieter hinzu, um seine Serien hier zu sehen.</string>
+    <string name="vod_movies_failed">Filme konnten nicht geladen werden</string>
+    <string name="vod_shows_failed">Serien konnten nicht geladen werden</string>
+    <string name="vod_failed_timeout">Der Anbieter hat zu lange gebraucht, um die Liste zu senden.</string>
+    <string name="vod_failed_network">Der Anbieter ist nicht erreichbar. Prüfe deine Verbindung.</string>
+    <string name="vod_failed_too_large">Die Liste ist zu groß, um sie auf diesem Gerät zu laden.</string>
+    <string name="vod_failed_server">Der Server des Anbieters hat mit einem Fehler geantwortet.</string>
     <string name="vod_loading_episodes">Episoden werden geladen…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Filme &amp; Serien suchen</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Schalte unter Einstellungen → Anbieter einen wieder ein, um seine Sender wieder zu sehen.</string>
     <string name="guide_yesterday">Gestern</string>
     <string name="rec_error_interrupted">Die Aufnahme wurde unterbrochen, bevor etwas gespeichert wurde</string>
+    <string name="rec_error_missed">Verpasst — die Sendung war vorbei, bevor die Aufnahme starten konnte</string>
+    <string name="rec_error_missed_off">Verpasst — Aufnahme war ausgeschaltet</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Guide</string>
     <string name="player_catchup_title">Früher</string>

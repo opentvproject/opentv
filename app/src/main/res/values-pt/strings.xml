@@ -107,6 +107,7 @@
     <string name="player_forward">Avançar</string>
     <string name="player_subtitles">Legendas</string>
     <string name="player_audio">Áudio</string>
+    <string name="player_error_unsupported_container">O OpenTV não reconhece o formato desta transmissão. Experimente abrir o canal num leitor externo como o VLC.</string>
     <string name="player_quality">Qualidade</string>
     <string name="player_aspect">Proporção</string>
     <string name="player_record">Gravar</string>
@@ -252,6 +253,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Mudança automática quando a gravação começa</string>
     <string name="recset_autoswitch_desc">Num fornecedor de ligação única, muda o ecrã para uma gravação assim que esta começa (com um aviso de 30 segundos) para que a sua transmissão em direto não seja cortada</string>
+    <string name="recset_enabled">Gravação</string>
+    <string name="recset_enabled_desc">Desligado oculta todos os botões de gravar e a lista de gravações. Nada é apagado: as gravações mantêm-se, e as agendadas são guardadas, mas não serão executadas até voltar a ligar esta opção. Uma gravação em curso é parada.</string>
     <string name="recset_livepause">Pausar e retroceder TV em direto</string>
     <string name="recset_livepause_desc">Mantém alguns minutos de TV em direto na memória para que possa pausar e retroceder (experimental — usa mais memória)</string>
     <string name="recset_storage_title">Armazenamento</string>
@@ -372,6 +375,7 @@
     <string name="channels_show">Mostrar</string>
     <string name="search_type_name">Escreva um nome</string>
     <string name="search_start_hint">Comece a escrever para pesquisar canais, filmes e séries.</string>
+    <string name="search_voice">Pesquisar por voz</string>
     <string name="search_no_results">Sem resultados para “%1$s”.</string>
     <string name="kbd_space">Espaço</string>
     <string name="kbd_del">Apagar</string>
@@ -386,6 +390,12 @@
     <string name="vod_no_shows">Sem séries</string>
     <string name="vod_no_shows_provider">Este fornecedor não devolveu nenhuma série.</string>
     <string name="vod_no_shows_add">Adicione um fornecedor para ver aqui as suas séries.</string>
+    <string name="vod_movies_failed">Não foi possível carregar os filmes</string>
+    <string name="vod_shows_failed">Não foi possível carregar as séries</string>
+    <string name="vod_failed_timeout">O fornecedor demorou demasiado a enviar a lista.</string>
+    <string name="vod_failed_network">Não foi possível contactar o fornecedor. Verifique a ligação.</string>
+    <string name="vod_failed_too_large">A lista é demasiado grande para ser carregada neste dispositivo.</string>
+    <string name="vod_failed_server">O servidor do fornecedor respondeu com um erro.</string>
     <string name="vod_loading_episodes">A carregar episódios…</string>
     <string name="vod_all">Todos</string>
     <string name="vod_search_hint">Pesquisar filmes e séries</string>
@@ -529,6 +539,8 @@
     <string name="guide_providers_off_desc">Volte a ligar um em Definições → Fornecedores para ver novamente os seus canais.</string>
     <string name="guide_yesterday">Ontem</string>
     <string name="rec_error_interrupted">A gravação foi interrompida antes de ser guardado qualquer conteúdo</string>
+    <string name="rec_error_missed">Perdida — o programa terminou antes de a gravação poder começar</string>
+    <string name="rec_error_missed_off">Perdida — a gravação estava desligada</string>
     <string name="player_live">DIRETO</string>
     <string name="player_guide">Guia</string>
     <string name="player_catchup_title">Antes</string>

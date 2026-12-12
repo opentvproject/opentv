@@ -193,6 +193,8 @@
     <string name="rec_error_nothing">Nada foi gravado</string>
     <string name="rec_error_unsupported">Esta transmissão está em um formato que não permite gravação</string>
     <string name="rec_error_interrupted">A gravação foi interrompida antes que qualquer conteúdo fosse salvo</string>
+    <string name="rec_error_missed">Perdida — o programa terminou antes de a gravação poder começar</string>
+    <string name="rec_error_missed_off">Perdida — a gravação estava desligada</string>
     <string name="rec_error_usb_no_folder">Nenhuma pasta USB selecionada. Abra as configurações de gravação e selecione uma pasta na sua unidade.</string>
     <string name="rec_error_usb_unavailable">Unidade USB indisponível. Reconecte a unidade e selecione novamente a pasta nas configurações de gravação.</string>
     <string name="rec_background_prompt_title">Continuar gravando ao sair?</string>
@@ -211,6 +213,7 @@
     <string name="player_no_rewind">Não é possível retroceder esta transmissão — o conteúdo anterior pode estar disponível no menu do canal</string>
     <string name="player_subtitles">Legendas</string>
     <string name="player_audio">Áudio</string>
+    <string name="player_error_unsupported_container">O OpenTV não reconhece o formato desta transmissão. Tente abrir o canal em um player externo como o VLC.</string>
     <string name="player_quality">Qualidade</string>
     <string name="player_aspect">Proporção</string>
     <string name="player_record">Gravar</string>
@@ -443,6 +446,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Mudar de canal automaticamente ao iniciar a gravação</string>
     <string name="recset_autoswitch_desc">Em provedores que permitem apenas uma conexão, muda automaticamente para o canal que será gravado (com um aviso de 30 segundos), evitando a interrupção da transmissão ao vivo</string>
+    <string name="recset_enabled">Gravação</string>
+    <string name="recset_enabled_desc">Desligado oculta todos os botões de gravar e a lista de gravações. Nada é apagado: as gravações continuam lá, e as agendadas são mantidas, mas não serão executadas até você ligar isto de novo. Uma gravação em andamento é interrompida.</string>
     <string name="recset_livepause">Pausar e retroceder a TV ao vivo</string>
     <string name="recset_livepause_desc">Mantém alguns minutos de TV ao vivo na memória para permitir retroceder pela barra de controles. Funciona apenas em transmissões que permitem avançar e retroceder no player (experimental — utiliza mais memória)</string>
     <string name="recset_pw_show">Mostrar senha</string>
@@ -610,6 +615,7 @@
     <!-- ============================ Search ============================ -->
     <string name="search_type_name">Digite um nome</string>
     <string name="search_start_hint">Comece a digitar para buscar canais, filmes e séries.</string>
+    <string name="search_voice">Pesquisar por voz</string>
     <string name="search_no_results">Nenhum resultado para “%1$s”.</string>
 
     <!-- ============================ On-screen keyboard ============================ -->
@@ -632,6 +638,12 @@
     <string name="vod_no_shows">Nenhuma série</string>
     <string name="vod_no_shows_provider">Este provedor não disponibilizou nenhuma série.</string>
     <string name="vod_no_shows_add">Adicione um provedor para visualizar suas séries aqui.</string>
+    <string name="vod_movies_failed">Não foi possível carregar os filmes</string>
+    <string name="vod_shows_failed">Não foi possível carregar as séries</string>
+    <string name="vod_failed_timeout">O provedor demorou demais para enviar a lista.</string>
+    <string name="vod_failed_network">Não foi possível acessar o provedor. Verifique sua conexão.</string>
+    <string name="vod_failed_too_large">A lista é grande demais para ser carregada neste dispositivo.</string>
+    <string name="vod_failed_server">O servidor do provedor respondeu com um erro.</string>
     <string name="vod_loading_episodes">Carregando episódios…</string>
     <string name="vod_all">Todos</string>
     <string name="vod_search_hint">Buscar filmes e séries</string>

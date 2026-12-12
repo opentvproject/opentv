@@ -107,6 +107,7 @@
     <string name="player_forward">Превъртане напред</string>
     <string name="player_subtitles">Субтитри</string>
     <string name="player_audio">Аудио</string>
+    <string name="player_error_unsupported_container">OpenTV не разпознава формата на този поток. Опитайте да отворите канала във външен плейър, например VLC.</string>
     <string name="player_quality">Качество</string>
     <string name="player_aspect">Съотношение</string>
     <string name="player_record">Запис</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">мин</string>
     <string name="recset_autoswitch">Автоматично превключване при започване на запис</string>
     <string name="recset_autoswitch_desc">При доставчик с една връзка премества екрана към записа при започването му (с 30-секундно предупреждение), за да не прекъсне излъчването ви на живо</string>
+    <string name="recset_enabled">Запис</string>
+    <string name="recset_enabled_desc">Изключено скрива всички бутони за запис и списъка със записи. Нищо не се изтрива: записите остават, а насрочените се запазват, но няма да се изпълнят, докато това не се включи отново. Текущ запис се спира.</string>
     <string name="recset_livepause">Пауза &amp; превъртане на телевизия на живо</string>
     <string name="recset_livepause_desc">Задържа няколко минути телевизия на живо в паметта, за да можете да я поставяте на пауза и превъртате (експериментално — използва повече памет)</string>
     <string name="recset_storage_title">Памет</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Показване</string>
     <string name="search_type_name">Въведете име</string>
     <string name="search_start_hint">Започнете да пишете, за да търсите канали, филми и сериали.</string>
+    <string name="search_voice">Търсене с глас</string>
     <string name="search_no_results">Няма резултати за „%1$s“.</string>
     <string name="kbd_space">Интервал</string>
     <string name="kbd_del">Изтр.</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Няма сериали</string>
     <string name="vod_no_shows_provider">Този доставчик не върна никакви сериали.</string>
     <string name="vod_no_shows_add">Добавете доставчик, за да видите сериалите му тук.</string>
+    <string name="vod_movies_failed">Филмите не можаха да се заредят</string>
+    <string name="vod_shows_failed">Сериалите не можаха да се заредят</string>
+    <string name="vod_failed_timeout">Доставчикът се забави твърде много с изпращането на списъка.</string>
+    <string name="vod_failed_network">Доставчикът не може да бъде достигнат. Проверете връзката си.</string>
+    <string name="vod_failed_too_large">Списъкът е твърде голям, за да се зареди на това устройство.</string>
+    <string name="vod_failed_server">Сървърът на доставчика отговори с грешка.</string>
     <string name="vod_loading_episodes">Зареждане на епизоди…</string>
     <string name="vod_all">Всички</string>
     <string name="vod_search_hint">Търсене на филми &amp; сериали</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Включете отново някой от тях в Настройки → Доставчици, за да видите каналите му.</string>
     <string name="guide_yesterday">Вчера</string>
     <string name="rec_error_interrupted">Записът беше прекъснат, преди да се запази каквото и да било</string>
+    <string name="rec_error_missed">Пропуснато — предаването е свършило, преди записът да започне</string>
+    <string name="rec_error_missed_off">Пропуснато — записът беше изключен</string>
     <string name="player_live">НА ЖИВО</string>
     <string name="player_guide">Програма</string>
     <string name="player_catchup_title">По-рано</string>

@@ -107,6 +107,7 @@
     <string name="player_forward">Vooruitspoelen</string>
     <string name="player_subtitles">Ondertitels</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV herkent het formaat van deze stream niet. Probeer het kanaal te openen in een externe speler zoals VLC.</string>
     <string name="player_quality">Kwaliteit</string>
     <string name="player_aspect">Beeldverhouding</string>
     <string name="player_record">Opnemen</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Automatisch wisselen wanneer opname begint</string>
     <string name="recset_autoswitch_desc">Bij een provider met één verbinding schakelt het scherm over naar een opname zodra deze begint (met een waarschuwing van 30 seconden), zodat je live stream niet wordt afgebroken</string>
+    <string name="recset_enabled">Opname</string>
+    <string name="recset_enabled_desc">Uit verbergt alle opnameknoppen en de lijst met opnames. Er wordt niets verwijderd: opnames blijven staan en geplande opnames worden bewaard, maar starten pas weer als dit weer aanstaat. Een lopende opname wordt gestopt.</string>
     <string name="recset_livepause">Live tv pauzeren en terugspoelen</string>
     <string name="recset_livepause_desc">Houdt een paar minuten live tv in het geheugen zodat je kunt pauzeren en terugspoelen (experimenteel — gebruikt meer geheugen)</string>
     <string name="recset_storage_title">Opslag</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Tonen</string>
     <string name="search_type_name">Typ een naam</string>
     <string name="search_start_hint">Begin met typen om zenders, films en series te zoeken.</string>
+    <string name="search_voice">Zoeken met je stem</string>
     <string name="search_no_results">Geen resultaten voor “%1$s”.</string>
     <string name="kbd_space">Spatie</string>
     <string name="kbd_del">Wis</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Geen series</string>
     <string name="vod_no_shows_provider">Deze provider heeft geen series teruggegeven.</string>
     <string name="vod_no_shows_add">Voeg een provider toe om hier de series te zien.</string>
+    <string name="vod_movies_failed">Films konden niet worden geladen</string>
+    <string name="vod_shows_failed">Series konden niet worden geladen</string>
+    <string name="vod_failed_timeout">De provider deed er te lang over om de lijst te sturen.</string>
+    <string name="vod_failed_network">De provider is niet bereikbaar. Controleer je verbinding.</string>
+    <string name="vod_failed_too_large">De lijst is te groot om op dit apparaat te laden.</string>
+    <string name="vod_failed_server">De server van de provider antwoordde met een fout.</string>
     <string name="vod_loading_episodes">Afleveringen laden…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Films en series zoeken</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Zet er een weer aan in Instellingen → Providers om de zenders weer te zien.</string>
     <string name="guide_yesterday">Gisteren</string>
     <string name="rec_error_interrupted">De opname werd onderbroken voordat er iets was opgeslagen</string>
+    <string name="rec_error_missed">Gemist — het programma was afgelopen voordat de opname kon beginnen</string>
+    <string name="rec_error_missed_off">Gemist — opnemen stond uit</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Gids</string>
     <string name="player_catchup_title">Eerder</string>

@@ -35,6 +35,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import app.opentv.core.AppSettings
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -107,6 +109,11 @@ fun LibraryScreen(
     val viewModel: LibraryViewModel = viewModel()
     val downloads by viewModel.downloads.collectAsState()
     var section by remember { mutableStateOf(Section.FILMS) }
+    // With recording switched off in Settings → Recordings, the Recordings shelf goes too. The
+    // recordings themselves are untouched and come back with the setting.
+    val context = LocalContext.current
+    val recordingEnabled by remember { AppSettings.get(context) }.recordingEnabled.collectAsState()
+    val shown = if (section == Section.RECORDINGS && !recordingEnabled) Section.FILMS else section
 
     val films = downloads.filter { it.mediaKey.startsWith("movie:") }
     val episodes = downloads.filter { it.mediaKey.startsWith("ep:") }
@@ -117,24 +124,26 @@ fun LibraryScreen(
 
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             FilterChip(
-                selected = section == Section.FILMS,
+                selected = shown == Section.FILMS,
                 onClick = { section = Section.FILMS },
                 label = { Text(stringResource(R.string.library_films)) },
             )
             FilterChip(
-                selected = section == Section.SHOWS,
+                selected = shown == Section.SHOWS,
                 onClick = { section = Section.SHOWS },
                 label = { Text(stringResource(R.string.library_shows)) },
             )
-            FilterChip(
-                selected = section == Section.RECORDINGS,
-                onClick = { section = Section.RECORDINGS },
-                label = { Text(stringResource(R.string.library_recordings)) },
-            )
+            if (recordingEnabled) {
+                FilterChip(
+                    selected = shown == Section.RECORDINGS,
+                    onClick = { section = Section.RECORDINGS },
+                    label = { Text(stringResource(R.string.library_recordings)) },
+                )
+            }
         }
         Spacer(Modifier.height(16.dp))
 
-        when (section) {
+        when (shown) {
             Section.FILMS -> FilmsSection(films, onPlay, viewModel)
             Section.SHOWS -> ShowsSection(episodes, onPlay, viewModel)
             Section.RECORDINGS -> RecordingsScreen(onPlay = onPlayRecording)

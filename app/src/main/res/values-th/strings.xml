@@ -107,6 +107,7 @@
     <string name="player_forward">กรอไปข้างหน้า</string>
     <string name="player_subtitles">คำบรรยาย</string>
     <string name="player_audio">เสียง</string>
+    <string name="player_error_unsupported_container">OpenTV ไม่รู้จักรูปแบบของสตรีมนี้ ลองเปิดช่องในเครื่องเล่นภายนอก เช่น VLC</string>
     <string name="player_quality">คุณภาพ</string>
     <string name="player_aspect">สัดส่วนภาพ</string>
     <string name="player_record">บันทึก</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">นาที</string>
     <string name="recset_autoswitch">สลับอัตโนมัติเมื่อเริ่มการบันทึก</string>
     <string name="recset_autoswitch_desc">สำหรับผู้ให้บริการที่เชื่อมต่อได้ครั้งละหนึ่งรายการ ให้สลับหน้าจอไปยังรายการที่กำลังบันทึกเมื่อเริ่มต้น (พร้อมคำเตือนล่วงหน้า 30 วินาที) เพื่อไม่ให้สตรีมสดของคุณถูกตัด</string>
+    <string name="recset_enabled">การบันทึก</string>
+    <string name="recset_enabled_desc">เมื่อปิด ปุ่มบันทึกทั้งหมดและรายการบันทึกจะถูกซ่อน ไม่มีสิ่งใดถูกลบ: รายการบันทึกยังอยู่ และรายการที่ตั้งเวลาไว้จะถูกเก็บไว้แต่จะไม่ทำงานจนกว่าจะเปิดตัวเลือกนี้อีกครั้ง การบันทึกที่กำลังดำเนินอยู่จะหยุด</string>
     <string name="recset_livepause">หยุดชั่วคราวและถอยหลังทีวีสด</string>
     <string name="recset_livepause_desc">เก็บทีวีสดไว้ในหน่วยความจำสองสามนาทีเพื่อให้คุณหยุดชั่วคราวและถอยหลังได้ (ทดลอง — ใช้หน่วยความจำมากขึ้น)</string>
     <string name="recset_storage_title">พื้นที่จัดเก็บ</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">แสดง</string>
     <string name="search_type_name">พิมพ์ชื่อ</string>
     <string name="search_start_hint">เริ่มพิมพ์เพื่อค้นหาช่อง ภาพยนตร์ และซีรีส์</string>
+    <string name="search_voice">ค้นหาด้วยเสียง</string>
     <string name="search_no_results">ไม่มีผลลัพธ์สำหรับ \"%1$s\"</string>
     <string name="kbd_space">เว้นวรรค</string>
     <string name="kbd_del">ลบ</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">ไม่มีซีรีส์</string>
     <string name="vod_no_shows_provider">ผู้ให้บริการนี้ไม่มีซีรีส์ส่งกลับมา</string>
     <string name="vod_no_shows_add">เพิ่มผู้ให้บริการเพื่อดูซีรีส์ที่นี่</string>
+    <string name="vod_movies_failed">โหลดภาพยนตร์ไม่ได้</string>
+    <string name="vod_shows_failed">โหลดซีรีส์ไม่ได้</string>
+    <string name="vod_failed_timeout">ผู้ให้บริการใช้เวลาส่งรายการนานเกินไป</string>
+    <string name="vod_failed_network">ติดต่อผู้ให้บริการไม่ได้ ตรวจสอบการเชื่อมต่อของคุณ</string>
+    <string name="vod_failed_too_large">รายการมีขนาดใหญ่เกินกว่าที่อุปกรณ์นี้จะโหลดได้</string>
+    <string name="vod_failed_server">เซิร์ฟเวอร์ของผู้ให้บริการตอบกลับด้วยข้อผิดพลาด</string>
     <string name="vod_loading_episodes">กำลังโหลดตอน…</string>
     <string name="vod_all">ทั้งหมด</string>
     <string name="vod_search_hint">ค้นหาภาพยนตร์และซีรีส์</string>
@@ -522,6 +532,8 @@
     <string name="guide_providers_off_desc">เปิดผู้ให้บริการกลับมาในการตั้งค่า → ผู้ให้บริการ เพื่อดูช่องของผู้ให้บริการนั้นอีกครั้ง</string>
     <string name="guide_yesterday">เมื่อวาน</string>
     <string name="rec_error_interrupted">การบันทึกถูกขัดจังหวะก่อนที่จะบันทึกสิ่งใดได้</string>
+    <string name="rec_error_missed">พลาด — รายการจบก่อนที่การบันทึกจะเริ่มได้</string>
+    <string name="rec_error_missed_off">พลาด — การบันทึกถูกปิดอยู่</string>
     <string name="player_live">สด</string>
     <string name="player_guide">ผังรายการ</string>
     <string name="player_catchup_title">ก่อนหน้า</string>

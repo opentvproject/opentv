@@ -5,10 +5,12 @@
  */
 package app.opentv.player
 
+import android.content.Context
 import androidx.annotation.OptIn
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.HttpDataSource
+import app.opentv.R
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
@@ -23,7 +25,7 @@ import java.net.UnknownHostException
 @OptIn(UnstableApi::class)
 object PlaybackErrors {
 
-    fun describe(error: PlaybackException): String {
+    fun describe(context: Context, error: PlaybackException): String {
         (error.cause as? HttpDataSource.InvalidResponseCodeException)?.let {
             return describeHttpStatus(it.responseCode)
         }
@@ -41,6 +43,8 @@ object PlaybackErrors {
 
             PlaybackException.ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE ->
                 "The server sent a web page instead of a stream. The link may have expired."
+
+            PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED -> unsupportedContainer(context)
 
             PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED,
             PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED ->
@@ -73,6 +77,13 @@ object PlaybackErrors {
             else -> "Playback failed (${error.errorCodeName})."
         }
     }
+
+    /**
+     * Nothing recognised the stream, as a file or as HLS (#43). Said plainly, because VLC playing
+     * the same address otherwise looks like an OpenTV bug with no way forward.
+     */
+    fun unsupportedContainer(context: Context): String =
+        context.getString(R.string.player_error_unsupported_container)
 
     fun describeHttpStatus(code: Int): String = when (code) {
         401 -> "The server rejected these credentials. Check the username and password."

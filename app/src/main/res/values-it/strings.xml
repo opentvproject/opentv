@@ -107,6 +107,7 @@
     <string name="player_forward">Avanza</string>
     <string name="player_subtitles">Sottotitoli</string>
     <string name="player_audio">Audio</string>
+    <string name="player_error_unsupported_container">OpenTV non riconosce il formato di questo flusso. Prova ad aprire il canale in un lettore esterno come VLC.</string>
     <string name="player_quality">Qualità</string>
     <string name="player_aspect">Formato</string>
     <string name="player_record">Registra</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Cambio automatico all\'avvio della registrazione</string>
     <string name="recset_autoswitch_desc">Con un provider a connessione singola, sposta lo schermo su una registrazione non appena inizia (con un avviso di 30 secondi) in modo che il tuo stream in diretta non venga interrotto</string>
+    <string name="recset_enabled">Registrazione</string>
+    <string name="recset_enabled_desc">Se disattivato, nasconde tutti i pulsanti Registra e l\'elenco delle registrazioni. Non viene eliminato nulla: le registrazioni restano e quelle programmate vengono conservate, ma non partiranno finché non lo riattivi. Una registrazione in corso viene interrotta.</string>
     <string name="recset_livepause">Pausa e riavvolgimento della TV in diretta</string>
     <string name="recset_livepause_desc">Mantiene in memoria un paio di minuti di TV in diretta per permetterti di metterla in pausa e riavvolgerla (sperimentale — usa più memoria)</string>
     <string name="recset_storage_title">Archiviazione</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Mostra</string>
     <string name="search_type_name">Digita un nome</string>
     <string name="search_start_hint">Inizia a digitare per cercare canali, film e serie.</string>
+    <string name="search_voice">Cerca con la voce</string>
     <string name="search_no_results">Nessun risultato per “%1$s”.</string>
     <string name="kbd_space">Spazio</string>
     <string name="kbd_del">Canc</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Nessuna serie</string>
     <string name="vod_no_shows_provider">Questo provider non ha restituito alcuna serie.</string>
     <string name="vod_no_shows_add">Aggiungi un provider per vedere qui le sue serie.</string>
+    <string name="vod_movies_failed">Impossibile caricare i film</string>
+    <string name="vod_shows_failed">Impossibile caricare le serie</string>
+    <string name="vod_failed_timeout">Il provider ha impiegato troppo tempo per inviare l\'elenco.</string>
+    <string name="vod_failed_network">Impossibile raggiungere il provider. Controlla la connessione.</string>
+    <string name="vod_failed_too_large">L\'elenco è troppo grande per essere caricato su questo dispositivo.</string>
+    <string name="vod_failed_server">Il server del provider ha risposto con un errore.</string>
     <string name="vod_loading_episodes">Caricamento episodi…</string>
     <string name="vod_all">Tutti</string>
     <string name="vod_search_hint">Cerca film e serie</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Riattivane uno in Impostazioni → Provider per rivedere i suoi canali.</string>
     <string name="guide_yesterday">Ieri</string>
     <string name="rec_error_interrupted">La registrazione è stata interrotta prima che venisse salvato qualcosa</string>
+    <string name="rec_error_missed">Persa — il programma era finito prima che la registrazione potesse iniziare</string>
+    <string name="rec_error_missed_off">Persa — la registrazione era disattivata</string>
     <string name="player_live">DIRETTA</string>
     <string name="player_guide">Guida</string>
     <string name="player_catchup_title">Prima</string>

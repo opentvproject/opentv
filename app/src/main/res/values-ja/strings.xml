@@ -107,6 +107,7 @@
     <string name="player_forward">早送り</string>
     <string name="player_subtitles">字幕</string>
     <string name="player_audio">音声</string>
+    <string name="player_error_unsupported_container">OpenTV はこのストリームの形式を認識できません。VLC などの外部プレーヤーでチャンネルを開いてみてください。</string>
     <string name="player_quality">画質</string>
     <string name="player_aspect">アスペクト</string>
     <string name="player_record">録画</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">分</string>
     <string name="recset_autoswitch">録画開始時に自動切り替え</string>
     <string name="recset_autoswitch_desc">同時接続数が1のプロバイダーでは、録画開始時に画面が自動的に切り替わります（30秒前に通知）。視聴中のライブ配信が途切れないようにするためです</string>
+    <string name="recset_enabled">録画</string>
+    <string name="recset_enabled_desc">オフにすると、すべての録画ボタンと録画一覧が非表示になります。何も削除されません。録画はそのまま残り、予約も保持されますが、再びオンにするまで実行されません。進行中の録画は停止します。</string>
     <string name="recset_livepause">ライブTVの一時停止・巻き戻し</string>
     <string name="recset_livepause_desc">直近数分間のライブTVをメモリに保持し、一時停止や巻き戻しができるようにします（試験的機能——メモリ使用量が増加します）</string>
     <string name="recset_storage_title">ストレージ</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">表示</string>
     <string name="search_type_name">名前を入力</string>
     <string name="search_start_hint">入力を始めると、チャンネル、映画、TV番組を検索できます。</string>
+    <string name="search_voice">音声で検索</string>
     <string name="search_no_results">「%1$s」の検索結果はありません。</string>
     <string name="kbd_space">スペース</string>
     <string name="kbd_del">削除</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">TV番組がありません</string>
     <string name="vod_no_shows_provider">このプロバイダーからTV番組は取得されませんでした。</string>
     <string name="vod_no_shows_add">プロバイダーを追加すると、ここにTV番組が表示されます。</string>
+    <string name="vod_movies_failed">映画を読み込めませんでした</string>
+    <string name="vod_shows_failed">TV番組を読み込めませんでした</string>
+    <string name="vod_failed_timeout">プロバイダーからのリスト送信に時間がかかりすぎました。</string>
+    <string name="vod_failed_network">プロバイダーに接続できませんでした。接続を確認してください。</string>
+    <string name="vod_failed_too_large">リストが大きすぎて、このデバイスでは読み込めません。</string>
+    <string name="vod_failed_server">プロバイダーのサーバーがエラーを返しました。</string>
     <string name="vod_loading_episodes">エピソードを読み込み中…</string>
     <string name="vod_all">すべて</string>
     <string name="vod_search_hint">映画・TV番組を検索</string>
@@ -522,6 +532,8 @@
     <string name="guide_providers_off_desc">「設定 → プロバイダー」でいずれかをオンに戻すと、再びチャンネルが表示されます。</string>
     <string name="guide_yesterday">昨日</string>
     <string name="rec_error_interrupted">何も保存されないうちに録画が中断されました</string>
+    <string name="rec_error_missed">見逃し — 録画を開始する前に番組が終了しました</string>
+    <string name="rec_error_missed_off">見逃し — 録画がオフになっていました</string>
     <string name="player_live">ライブ</string>
     <string name="player_guide">番組表</string>
     <string name="player_catchup_title">以前の番組</string>

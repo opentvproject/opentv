@@ -107,6 +107,7 @@
     <string name="player_forward">Kelaa eteen</string>
     <string name="player_subtitles">Tekstitys</string>
     <string name="player_audio">Ääni</string>
+    <string name="player_error_unsupported_container">OpenTV ei tunnista tämän lähetyksen muotoa. Kokeile avata kanava ulkoisessa soittimessa, kuten VLC:ssä.</string>
     <string name="player_quality">Laatu</string>
     <string name="player_aspect">Kuvasuhde</string>
     <string name="player_record">Tallenna</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">min</string>
     <string name="recset_autoswitch">Vaihda automaattisesti tallennuksen alkaessa</string>
     <string name="recset_autoswitch_desc">Yhden yhteyden palveluntarjoajalla siirtää näytön tallennukselle sen alkaessa (30 sekunnin varoituksella), jotta live-lähetyksesi ei katkea</string>
+    <string name="recset_enabled">Tallennus</string>
+    <string name="recset_enabled_desc">Pois päältä piilottaa kaikki Tallenna-painikkeet ja tallenteiden luettelon. Mitään ei poisteta: tallenteet säilyvät, ja ajastetut säilytetään, mutta ne eivät käynnisty ennen kuin tämä otetaan taas käyttöön. Käynnissä oleva tallennus pysäytetään.</string>
     <string name="recset_livepause">Tauota ja kelaa live-TV:tä</string>
     <string name="recset_livepause_desc">Pitää muutaman minuutin live-TV:tä muistissa, jotta voit tauottaa ja kelata sitä (kokeellinen — käyttää enemmän muistia)</string>
     <string name="recset_storage_title">Tallennustila</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Näytä</string>
     <string name="search_type_name">Kirjoita nimi</string>
     <string name="search_start_hint">Ala kirjoittaa etsiäksesi kanavia, elokuvia ja sarjoja.</string>
+    <string name="search_voice">Puhehaku</string>
     <string name="search_no_results">Ei tuloksia haulle “%1$s”.</string>
     <string name="kbd_space">Väli</string>
     <string name="kbd_del">Poista</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Ei sarjoja</string>
     <string name="vod_no_shows_provider">Tämä palveluntarjoaja ei palauttanut yhtään sarjaa.</string>
     <string name="vod_no_shows_add">Lisää palveluntarjoaja nähdäksesi sen sarjat täällä.</string>
+    <string name="vod_movies_failed">Elokuvia ei voitu ladata</string>
+    <string name="vod_shows_failed">Sarjoja ei voitu ladata</string>
+    <string name="vod_failed_timeout">Palveluntarjoajalla kesti liian kauan lähettää luettelo.</string>
+    <string name="vod_failed_network">Palveluntarjoajaan ei saatu yhteyttä. Tarkista yhteytesi.</string>
+    <string name="vod_failed_too_large">Luettelo on liian suuri ladattavaksi tällä laitteella.</string>
+    <string name="vod_failed_server">Palveluntarjoajan palvelin vastasi virheellä.</string>
     <string name="vod_loading_episodes">Ladataan jaksoja…</string>
     <string name="vod_all">Kaikki</string>
     <string name="vod_search_hint">Hae elokuvia ja sarjoja</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Kytke yksi takaisin päälle kohdassa Asetukset → Palveluntarjoajat nähdäksesi sen kanavat taas.</string>
     <string name="guide_yesterday">Eilen</string>
     <string name="rec_error_interrupted">Tallennus keskeytyi ennen kuin mitään ehdittiin tallentaa</string>
+    <string name="rec_error_missed">Jäi väliin — ohjelma päättyi ennen kuin tallennus ehti alkaa</string>
+    <string name="rec_error_missed_off">Jäi väliin — tallennus oli pois päältä</string>
     <string name="player_live">LIVE</string>
     <string name="player_guide">Opas</string>
     <string name="player_catchup_title">Aiemmin</string>

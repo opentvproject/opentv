@@ -107,6 +107,7 @@
     <string name="player_forward">Előretekerés</string>
     <string name="player_subtitles">Feliratok</string>
     <string name="player_audio">Hang</string>
+    <string name="player_error_unsupported_container">Az OpenTV nem ismeri fel ennek az adásnak a formátumát. Próbálja megnyitni a csatornát egy külső lejátszóban, például a VLC-ben.</string>
     <string name="player_quality">Minőség</string>
     <string name="player_aspect">Képarány</string>
     <string name="player_record">Felvétel</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">perc</string>
     <string name="recset_autoswitch">Automatikus váltás a felvétel indulásakor</string>
     <string name="recset_autoswitch_desc">Egykapcsolatos szolgáltatónál a képernyő automatikusan átvált a felvételre annak indulásakor (30 másodperces figyelmeztetéssel), hogy az élő adása ne szakadjon meg</string>
+    <string name="recset_enabled">Felvétel</string>
+    <string name="recset_enabled_desc">Kikapcsolva elrejti az összes Felvétel gombot és a felvételek listáját. Semmi sem törlődik: a felvételek megmaradnak, az ütemezettek is, de nem indulnak el, amíg ezt vissza nem kapcsolja. A folyamatban lévő felvétel leáll.</string>
     <string name="recset_livepause">Élő adás szüneteltetése &amp; visszatekerése</string>
     <string name="recset_livepause_desc">Néhány perc élő adást tárol a memóriában, hogy szüneteltetni és visszatekerni lehessen (kísérleti — több memóriát használ)</string>
     <string name="recset_storage_title">Tárhely</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">Megjelenítés</string>
     <string name="search_type_name">Írjon be egy nevet</string>
     <string name="search_start_hint">Kezdjen el gépelni a csatornák, filmek és sorozatok kereséséhez.</string>
+    <string name="search_voice">Hangalapú keresés</string>
     <string name="search_no_results">Nincs találat erre: „%1$s”.</string>
     <string name="kbd_space">Szóköz</string>
     <string name="kbd_del">Törlés</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">Nincsenek sorozatok</string>
     <string name="vod_no_shows_provider">Ez a szolgáltató nem adott vissza sorozatokat.</string>
     <string name="vod_no_shows_add">Adjon hozzá egy szolgáltatót, hogy itt lássa a sorozatait.</string>
+    <string name="vod_movies_failed">Nem sikerült betölteni a filmeket</string>
+    <string name="vod_shows_failed">Nem sikerült betölteni a sorozatokat</string>
+    <string name="vod_failed_timeout">A szolgáltató túl sokáig küldte a listát.</string>
+    <string name="vod_failed_network">A szolgáltató nem érhető el. Ellenőrizd a kapcsolatot.</string>
+    <string name="vod_failed_too_large">A lista túl nagy ahhoz, hogy ez az eszköz betöltse.</string>
+    <string name="vod_failed_server">A szolgáltató szervere hibával válaszolt.</string>
     <string name="vod_loading_episodes">Epizódok betöltése…</string>
     <string name="vod_all">Összes</string>
     <string name="vod_search_hint">Filmek &amp; sorozatok keresése</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">Kapcsoljon vissza egyet a Beállítások → Szolgáltatók menüben, hogy újra lássa a csatornáit.</string>
     <string name="guide_yesterday">Tegnap</string>
     <string name="rec_error_interrupted">A felvétel megszakadt, mielőtt bármi mentésre került volna</string>
+    <string name="rec_error_missed">Lemaradt — a műsor véget ért, mielőtt a felvétel elindulhatott volna</string>
+    <string name="rec_error_missed_off">Lemaradt — a felvétel ki volt kapcsolva</string>
     <string name="player_live">ÉLŐ</string>
     <string name="player_guide">Műsorújság</string>
     <string name="player_catchup_title">Korábban</string>

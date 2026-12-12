@@ -175,6 +175,8 @@ fun PlayerScreen(
     val tracks by controller.tracks.collectAsState()
     // What's recording right now, so the Record button can show as armed for this channel.
     val activeRecordings by graph.recordingRepository.observeActive().collectAsState(initial = emptyList())
+    // Settings → Recordings can switch recording off; the Record chip then goes from the bar.
+    val recordingEnabled by settings.recordingEnabled.collectAsState()
 
     // Hold the screen awake while the player is on screen. A view-level keepScreenOn flag isn't
     // reliable on every TV box, so we set the window flag on the Activity directly — that's what
@@ -977,15 +979,17 @@ fun PlayerScreen(
                         ) { settings.setStatsOverlayEnabled(!statsOverlay); interaction++ },
                     )
                     val recordingThis = activeRecordings.any { it.channelId == currentId }
-                    add(
-                        ChipSpec(
-                            icon = Icons.Filled.FiberManualRecord,
-                            label = if (recordingThis) stringResource(R.string.common_stop) else stringResource(R.string.player_record),
-                            measureLabel = stringResource(R.string.player_record),
-                            selected = recordingThis,
-                            tint = Color(0xFFE53935),
-                        ) { toggleRecord() },
-                    )
+                    if (app.opentv.ui.channels.RecordActionPolicy.showsRecordButton(recordingEnabled, recordingThis)) {
+                        add(
+                            ChipSpec(
+                                icon = Icons.Filled.FiberManualRecord,
+                                label = if (recordingThis) stringResource(R.string.common_stop) else stringResource(R.string.player_record),
+                                measureLabel = stringResource(R.string.player_record),
+                                selected = recordingThis,
+                                tint = Color(0xFFE53935),
+                            ) { toggleRecord() },
+                        )
+                    }
                     if (pipSupported) {
                         add(ChipSpec(Icons.Filled.PictureInPictureAlt, stringResource(R.string.player_pop_out), false) {
                             (context.findActivity() as? app.opentv.MainActivity)?.enterPipNow()

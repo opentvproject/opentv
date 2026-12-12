@@ -41,6 +41,9 @@ object RecordingLiveState {
     /** True while the capture service owns [id]. */
     fun isClaimed(id: Long): Boolean = id in claimed
 
+    /** Whether any capture is claimed — running, or asked for and not yet started. */
+    fun anyClaimed(): Boolean = claimed.isNotEmpty()
+
     /** id -> the absolute file path the capture is currently writing to. */
     private val active = ConcurrentHashMap<Long, String>()
 

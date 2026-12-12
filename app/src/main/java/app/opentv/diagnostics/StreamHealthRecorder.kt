@@ -397,7 +397,7 @@ class StreamHealthRecorder(
         val s = session ?: return
         s.fatalErrors++
         s.failed = true
-        s.lastError = PlaybackErrors.describe(error)
+        s.lastError = PlaybackErrors.describe(context, error)
         // The picture is gone from here until the next READY: that is stalled time.
         if (s.firstReadyAt != 0L && s.stallStartedAt == 0L) s.stallStartedAt = SystemClock.elapsedRealtime()
     }

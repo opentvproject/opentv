@@ -107,6 +107,7 @@
     <string name="player_forward">جلو بردن</string>
     <string name="player_subtitles">زیرنویس</string>
     <string name="player_audio">صدا</string>
+    <string name="player_error_unsupported_container">OpenTV قالب این پخش را تشخیص نمی‌دهد. کانال را در یک پخش‌کننده خارجی مانند VLC باز کنید.</string>
     <string name="player_quality">کیفیت</string>
     <string name="player_aspect">نسبت تصویر</string>
     <string name="player_record">ضبط</string>
@@ -251,6 +252,8 @@
     <string name="recset_minutes_short">دقیقه</string>
     <string name="recset_autoswitch">تعویض خودکار هنگام شروع ضبط</string>
     <string name="recset_autoswitch_desc">در ارائه‌دهندگان تک‌اتصالی، با شروع ضبط، صفحه را به آن منتقل می‌کند (با ۳۰ ثانیه هشدار قبلی) تا پخش زنده شما قطع نشود</string>
+    <string name="recset_enabled">ضبط</string>
+    <string name="recset_enabled_desc">در حالت خاموش، همهٔ دکمه‌های ضبط و فهرست ضبط‌ها پنهان می‌شوند. چیزی حذف نمی‌شود: ضبط‌ها می‌مانند و ضبط‌های زمان‌بندی‌شده نگه داشته می‌شوند، اما تا روشن کردن دوبارهٔ این گزینه اجرا نمی‌شوند. ضبطِ در حال انجام متوقف می‌شود.</string>
     <string name="recset_livepause">توقف موقت و عقب بردن پخش زنده</string>
     <string name="recset_livepause_desc">چند دقیقه از پخش زنده را در حافظه نگه می‌دارد تا بتوانید آن را متوقف یا عقب ببرید (آزمایشی — حافظه بیشتری مصرف می‌کند)</string>
     <string name="recset_storage_title">حافظه</string>
@@ -368,6 +371,7 @@
     <string name="channels_show">نمایش</string>
     <string name="search_type_name">نامی تایپ کنید</string>
     <string name="search_start_hint">برای جستجوی کانال‌ها، فیلم‌ها و سریال‌ها، تایپ را شروع کنید.</string>
+    <string name="search_voice">جستجوی صوتی</string>
     <string name="search_no_results">نتیجه‌ای برای «%1$s» یافت نشد.</string>
     <string name="kbd_space">فاصله</string>
     <string name="kbd_del">حذف</string>
@@ -382,6 +386,12 @@
     <string name="vod_no_shows">سریالی وجود ندارد</string>
     <string name="vod_no_shows_provider">این ارائه‌دهنده هیچ سریالی برنگرداند.</string>
     <string name="vod_no_shows_add">برای دیدن سریال‌های آن در اینجا، یک ارائه‌دهنده اضافه کنید.</string>
+    <string name="vod_movies_failed">بارگیری فیلم‌ها ممکن نشد</string>
+    <string name="vod_shows_failed">بارگیری سریال‌ها ممکن نشد</string>
+    <string name="vod_failed_timeout">ارسال فهرست از سوی ارائه‌دهنده بیش از حد طول کشید.</string>
+    <string name="vod_failed_network">دسترسی به ارائه‌دهنده ممکن نشد. اتصال خود را بررسی کنید.</string>
+    <string name="vod_failed_too_large">فهرست برای بارگیری در این دستگاه بیش از حد بزرگ است.</string>
+    <string name="vod_failed_server">سرور ارائه‌دهنده با خطا پاسخ داد.</string>
     <string name="vod_loading_episodes">در حال بارگذاری قسمت‌ها…</string>
     <string name="vod_all">همه</string>
     <string name="vod_search_hint">جستجوی فیلم‌ها و سریال‌ها</string>
@@ -525,6 +535,8 @@
     <string name="guide_providers_off_desc">برای دیدن دوباره کانال‌ها، یکی را در تنظیمات ← ارائه‌دهندگان روشن کنید.</string>
     <string name="guide_yesterday">دیروز</string>
     <string name="rec_error_interrupted">ضبط پیش از ذخیره شدن چیزی قطع شد</string>
+    <string name="rec_error_missed">از دست رفت — برنامه پیش از شروع ضبط تمام شده بود</string>
+    <string name="rec_error_missed_off">از دست رفت — ضبط خاموش بود</string>
     <string name="player_live">زنده</string>
     <string name="player_guide">راهنما</string>
     <string name="player_catchup_title">قبل‌تر</string>
