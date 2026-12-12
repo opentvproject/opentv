@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nenhum leitor externo instalado</string>
     <string name="guide_record_now_playing">●  Gravar o que está a dar agora</string>
     <string name="guide_later_header">Mais tarde — gravar ou lembrar</string>
+    <string name="guide_hide_channel">Ocultar canal</string>
+    <string name="guide_hide_confirm_title">Ocultar %1$s?</string>
+    <string name="guide_hide_confirm_favourite">É um dos seus favoritos, por isso também sairá dos Favoritos.</string>
+    <string name="guide_hide_confirm_recording">Está a gravá-lo neste momento. Ocultá-lo não para a gravação.</string>
+    <string name="guide_hide_confirm_action">Ocultar mesmo assim</string>
+    <string name="guide_channel_hidden">%1$s ocultado de %2$s. Subiu para %3$s. Reponha-o em Definições → Canais.</string>
+    <string name="guide_channel_hidden_no_category">%1$s ocultado. Subiu para %2$s. Reponha-o em Definições → Canais.</string>
+    <string name="guide_channel_hidden_last">%1$s ocultado. Reponha-o em Definições → Canais.</string>
     <string name="guide_no_info">Sem informação do guia</string>
     <string name="guide_next_prefix">A seguir  %1$s  %2$s</string>
     <string name="guide_loading_channels">A carregar os seus canais</string>

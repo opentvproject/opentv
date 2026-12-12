@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Chưa cài trình phát ngoài</string>
     <string name="guide_record_now_playing">●  Ghi lại chương trình đang chiếu</string>
     <string name="guide_later_header">Sắp tới — ghi hoặc nhắc hẹn</string>
+    <string name="guide_hide_channel">Ẩn kênh</string>
+    <string name="guide_hide_confirm_title">Ẩn %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Đây là một trong các kênh yêu thích của bạn, nên kênh cũng sẽ bị bỏ khỏi Yêu thích.</string>
+    <string name="guide_hide_confirm_recording">Bạn đang ghi hình kênh này. Ẩn kênh không dừng việc ghi hình.</string>
+    <string name="guide_hide_confirm_action">Vẫn ẩn</string>
+    <string name="guide_channel_hidden">Đã ẩn %1$s khỏi %2$s. Đã chuyển lên %3$s. Khôi phục trong Cài đặt → Kênh.</string>
+    <string name="guide_channel_hidden_no_category">Đã ẩn %1$s. Đã chuyển lên %2$s. Khôi phục trong Cài đặt → Kênh.</string>
+    <string name="guide_channel_hidden_last">Đã ẩn %1$s. Khôi phục trong Cài đặt → Kênh.</string>
     <string name="guide_no_info">Không có thông tin chương trình</string>
     <string name="guide_next_prefix">Tiếp theo  %1$s  %2$s</string>
     <string name="guide_loading_channels">Đang tải kênh của bạn</string>

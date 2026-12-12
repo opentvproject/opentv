@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Brak zainstalowanego odtwarzacza zewnętrznego</string>
     <string name="guide_record_now_playing">●  Nagraj to, co jest teraz emitowane</string>
     <string name="guide_later_header">Później — nagraj lub przypomnij</string>
+    <string name="guide_hide_channel">Ukryj kanał</string>
+    <string name="guide_hide_confirm_title">Ukryć %1$s?</string>
+    <string name="guide_hide_confirm_favourite">To jeden z twoich ulubionych, więc zniknie też z Ulubionych.</string>
+    <string name="guide_hide_confirm_recording">Właśnie go nagrywasz. Ukrycie nie zatrzyma nagrywania.</string>
+    <string name="guide_hide_confirm_action">Ukryj mimo to</string>
+    <string name="guide_channel_hidden">Ukryto %1$s w kategorii %2$s. Przeniesiono wyżej na %3$s. Przywrócisz go w Ustawienia → Kanały.</string>
+    <string name="guide_channel_hidden_no_category">Ukryto %1$s. Przeniesiono wyżej na %2$s. Przywrócisz go w Ustawienia → Kanały.</string>
+    <string name="guide_channel_hidden_last">Ukryto %1$s. Przywrócisz go w Ustawienia → Kanały.</string>
     <string name="guide_no_info">Brak informacji z przewodnika</string>
     <string name="guide_next_prefix">Następnie  %1$s  %2$s</string>
     <string name="guide_loading_channels">Wczytywanie Twoich kanałów</string>

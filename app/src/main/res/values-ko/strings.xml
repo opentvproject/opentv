@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">설치된 외부 플레이어가 없습니다</string>
     <string name="guide_record_now_playing">●  지금 방송 중인 프로그램 녹화</string>
     <string name="guide_later_header">나중에 - 녹화 또는 알림</string>
+    <string name="guide_hide_channel">채널 숨기기</string>
+    <string name="guide_hide_confirm_title">%1$s 채널을 숨길까요?</string>
+    <string name="guide_hide_confirm_favourite">즐겨찾기에 있는 채널이므로 즐겨찾기에서도 빠집니다.</string>
+    <string name="guide_hide_confirm_recording">지금 이 채널을 녹화하고 있습니다. 숨겨도 녹화는 멈추지 않습니다.</string>
+    <string name="guide_hide_confirm_action">그래도 숨기기</string>
+    <string name="guide_channel_hidden">%2$s에서 %1$s 채널을 숨겼습니다. 위의 %3$s(으)로 이동했습니다. 설정 → 채널에서 복원할 수 있습니다.</string>
+    <string name="guide_channel_hidden_no_category">%1$s 채널을 숨겼습니다. 위의 %2$s(으)로 이동했습니다. 설정 → 채널에서 복원할 수 있습니다.</string>
+    <string name="guide_channel_hidden_last">%1$s 채널을 숨겼습니다. 설정 → 채널에서 복원할 수 있습니다.</string>
     <string name="guide_no_info">편성표 정보 없음</string>
     <string name="guide_next_prefix">다음  %1$s  %2$s</string>
     <string name="guide_loading_channels">채널을 불러오는 중</string>

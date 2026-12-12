@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nije instaliran vanjski player</string>
     <string name="guide_record_now_playing">●  Snimi ono što je sada na programu</string>
     <string name="guide_later_header">Kasnije — snimi ili postavi podsjetnik</string>
+    <string name="guide_hide_channel">Sakrij kanal</string>
+    <string name="guide_hide_confirm_title">Sakriti %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Ovo je jedan od vaših favorita, pa će nestati i iz Favorita.</string>
+    <string name="guide_hide_confirm_recording">Upravo ga snimate. Skrivanje ne zaustavlja snimanje.</string>
+    <string name="guide_hide_confirm_action">Svejedno sakrij</string>
+    <string name="guide_channel_hidden">%1$s skriven iz kategorije %2$s. Pomaknuto gore na %3$s. Vratite ga u Postavke → Kanali.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skriven. Pomaknuto gore na %2$s. Vratite ga u Postavke → Kanali.</string>
+    <string name="guide_channel_hidden_last">%1$s skriven. Vratite ga u Postavke → Kanali.</string>
     <string name="guide_no_info">Nema podataka vodiča</string>
     <string name="guide_next_prefix">Sljedeće  %1$s  %2$s</string>
     <string name="guide_loading_channels">Učitavanje vaših kanala</string>

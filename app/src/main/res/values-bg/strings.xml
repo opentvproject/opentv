@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Няма инсталиран външен плейър</string>
     <string name="guide_record_now_playing">●  Запиши текущото предаване</string>
     <string name="guide_later_header">По-късно — запис или напомняне</string>
+    <string name="guide_hide_channel">Скриване на канала</string>
+    <string name="guide_hide_confirm_title">Да се скрие ли %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Каналът е сред любимите ви, затова ще бъде премахнат и от Любими.</string>
+    <string name="guide_hide_confirm_recording">В момента записвате този канал. Скриването му не спира записа.</string>
+    <string name="guide_hide_confirm_action">Скриване въпреки това</string>
+    <string name="guide_channel_hidden">%1$s е скрит от %2$s. Преместено нагоре към %3$s. Можете да го възстановите от Настройки → Канали.</string>
+    <string name="guide_channel_hidden_no_category">%1$s е скрит. Преместено нагоре към %2$s. Можете да го възстановите от Настройки → Канали.</string>
+    <string name="guide_channel_hidden_last">%1$s е скрит. Можете да го възстановите от Настройки → Канали.</string>
     <string name="guide_no_info">Няма информация за програмата</string>
     <string name="guide_next_prefix">Следва  %1$s  %2$s</string>
     <string name="guide_loading_channels">Зареждане на вашите канали</string>

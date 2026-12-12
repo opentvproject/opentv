@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">未安装外部播放器</string>
     <string name="guide_record_now_playing">●  录制正在播出的节目</string>
     <string name="guide_later_header">稍后——录制或提醒</string>
+    <string name="guide_hide_channel">隐藏频道</string>
+    <string name="guide_hide_confirm_title">隐藏 %1$s？</string>
+    <string name="guide_hide_confirm_favourite">该频道在你的收藏中，隐藏后也会从收藏中移除。</string>
+    <string name="guide_hide_confirm_recording">你正在录制该频道。隐藏不会停止录制。</string>
+    <string name="guide_hide_confirm_action">仍然隐藏</string>
+    <string name="guide_channel_hidden">已将 %1$s 从 %2$s 中隐藏。已上移到 %3$s。可在 设置 → 频道 中恢复。</string>
+    <string name="guide_channel_hidden_no_category">已隐藏 %1$s。已上移到 %2$s。可在 设置 → 频道 中恢复。</string>
+    <string name="guide_channel_hidden_last">已隐藏 %1$s。可在 设置 → 频道 中恢复。</string>
     <string name="guide_no_info">暂无节目单信息</string>
     <string name="guide_next_prefix">接下来  %1$s  %2$s</string>
     <string name="guide_loading_channels">正在加载你的频道</string>

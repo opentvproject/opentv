@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">外部プレーヤーがインストールされていません</string>
     <string name="guide_record_now_playing">●  現在の番組を録画</string>
     <string name="guide_later_header">あとで——録画またはリマインダー</string>
+    <string name="guide_hide_channel">チャンネルを非表示</string>
+    <string name="guide_hide_confirm_title">%1$s を非表示にしますか？</string>
+    <string name="guide_hide_confirm_favourite">お気に入りに登録されているため、お気に入りからも外れます。</string>
+    <string name="guide_hide_confirm_recording">現在このチャンネルを録画中です。非表示にしても録画は止まりません。</string>
+    <string name="guide_hide_confirm_action">非表示にする</string>
+    <string name="guide_channel_hidden">%1$s を %2$s から非表示にしました。上の %3$s に移動しました。設定 → チャンネル で元に戻せます。</string>
+    <string name="guide_channel_hidden_no_category">%1$s を非表示にしました。上の %2$s に移動しました。設定 → チャンネル で元に戻せます。</string>
+    <string name="guide_channel_hidden_last">%1$s を非表示にしました。設定 → チャンネル で元に戻せます。</string>
     <string name="guide_no_info">番組表情報がありません</string>
     <string name="guide_next_prefix">次  %1$s  %2$s</string>
     <string name="guide_loading_channels">チャンネルを読み込み中</string>

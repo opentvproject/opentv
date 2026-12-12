@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">ไม่มีเครื่องเล่นภายนอกติดตั้งอยู่</string>
     <string name="guide_record_now_playing">●  บันทึกรายการที่กำลังฉาย</string>
     <string name="guide_later_header">ภายหลัง — บันทึกหรือแจ้งเตือน</string>
+    <string name="guide_hide_channel">ซ่อนช่อง</string>
+    <string name="guide_hide_confirm_title">ซ่อน %1$s ใช่ไหม</string>
+    <string name="guide_hide_confirm_favourite">ช่องนี้อยู่ในรายการโปรดของคุณ จึงจะถูกนำออกจากรายการโปรดด้วย</string>
+    <string name="guide_hide_confirm_recording">คุณกำลังบันทึกช่องนี้อยู่ การซ่อนช่องจะไม่หยุดการบันทึก</string>
+    <string name="guide_hide_confirm_action">ยืนยันการซ่อน</string>
+    <string name="guide_channel_hidden">ซ่อน %1$s จาก %2$s แล้ว ย้ายขึ้นไปที่ %3$s กู้คืนได้ที่ การตั้งค่า → ช่อง</string>
+    <string name="guide_channel_hidden_no_category">ซ่อน %1$s แล้ว ย้ายขึ้นไปที่ %2$s กู้คืนได้ที่ การตั้งค่า → ช่อง</string>
+    <string name="guide_channel_hidden_last">ซ่อน %1$s แล้ว กู้คืนได้ที่ การตั้งค่า → ช่อง</string>
     <string name="guide_no_info">ไม่มีข้อมูลผังรายการ</string>
     <string name="guide_next_prefix">ถัดไป  %1$s  %2$s</string>
     <string name="guide_loading_channels">กำลังโหลดช่องของคุณ</string>

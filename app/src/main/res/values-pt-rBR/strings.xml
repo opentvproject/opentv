@@ -130,6 +130,14 @@
     <string name="guide_favourite_removed">“%1$s” removido dos favoritos</string>
     <string name="guide_record_now_playing">●  Gravar o programa atual</string>
     <string name="guide_later_header">Mais tarde — gravar ou lembrar</string>
+    <string name="guide_hide_channel">Ocultar canal</string>
+    <string name="guide_hide_confirm_title">Ocultar %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Ele é um dos seus favoritos, então também vai sair dos Favoritos.</string>
+    <string name="guide_hide_confirm_recording">Você está gravando este canal agora. Ocultá-lo não interrompe a gravação.</string>
+    <string name="guide_hide_confirm_action">Ocultar mesmo assim</string>
+    <string name="guide_channel_hidden">%1$s ocultado de %2$s. Seleção movida para cima, em %3$s. Restaure-o em Configurações → Canais.</string>
+    <string name="guide_channel_hidden_no_category">%1$s ocultado. Seleção movida para cima, em %2$s. Restaure-o em Configurações → Canais.</string>
+    <string name="guide_channel_hidden_last">%1$s ocultado. Restaure-o em Configurações → Canais.</string>
     <string name="guide_catchup_earlier">Anteriores — assistir desde o início</string>
     <string name="catchup_yesterday">Ontem %1$s</string>
     <string name="guide_no_info">Sem informações de programação</string>

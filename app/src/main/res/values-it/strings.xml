@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nessun player esterno installato</string>
     <string name="guide_record_now_playing">●  Registra il programma in onda</string>
     <string name="guide_later_header">Più tardi — registra o imposta un promemoria</string>
+    <string name="guide_hide_channel">Nascondi canale</string>
+    <string name="guide_hide_confirm_title">Nascondere %1$s?</string>
+    <string name="guide_hide_confirm_favourite">È uno dei tuoi preferiti, quindi uscirà anche dai Preferiti.</string>
+    <string name="guide_hide_confirm_recording">Lo stai registrando adesso. Nasconderlo non interrompe la registrazione.</string>
+    <string name="guide_hide_confirm_action">Nascondi comunque</string>
+    <string name="guide_channel_hidden">%1$s nascosto da %2$s. Spostato su %3$s. Puoi ripristinarlo in Impostazioni → Canali.</string>
+    <string name="guide_channel_hidden_no_category">%1$s nascosto. Spostato su %2$s. Puoi ripristinarlo in Impostazioni → Canali.</string>
+    <string name="guide_channel_hidden_last">%1$s nascosto. Puoi ripristinarlo in Impostazioni → Canali.</string>
     <string name="guide_no_info">Nessuna informazione sul programma</string>
     <string name="guide_next_prefix">Poi  %1$s  %2$s</string>
     <string name="guide_loading_channels">Caricamento dei tuoi canali</string>

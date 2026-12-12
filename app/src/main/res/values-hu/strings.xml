@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nincs telepítve külső lejátszó</string>
     <string name="guide_record_now_playing">●  A jelenlegi műsor rögzítése</string>
     <string name="guide_later_header">Később — rögzítés vagy emlékeztető</string>
+    <string name="guide_hide_channel">Csatorna elrejtése</string>
+    <string name="guide_hide_confirm_title">Elrejti ezt: %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Ez az egyik kedvence, ezért a Kedvencek közül is eltűnik.</string>
+    <string name="guide_hide_confirm_recording">Éppen rögzíti. Az elrejtés nem állítja le a felvételt.</string>
+    <string name="guide_hide_confirm_action">Elrejtés mindenképp</string>
+    <string name="guide_channel_hidden">%1$s elrejtve itt: %2$s. Kijelölés feljebb: %3$s. Visszaállítás: Beállítások → Csatornák.</string>
+    <string name="guide_channel_hidden_no_category">%1$s elrejtve. Kijelölés feljebb: %2$s. Visszaállítás: Beállítások → Csatornák.</string>
+    <string name="guide_channel_hidden_last">%1$s elrejtve. Visszaállítás: Beállítások → Csatornák.</string>
     <string name="guide_no_info">Nincs műsorinformáció</string>
     <string name="guide_next_prefix">Következő  %1$s  %2$s</string>
     <string name="guide_loading_channels">Csatornák betöltése</string>

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Ingen ekstern afspiller installeret</string>
     <string name="guide_record_now_playing">●  Optag det, der vises nu</string>
     <string name="guide_later_header">Senere – optag eller påmind</string>
+    <string name="guide_hide_channel">Skjul kanal</string>
+    <string name="guide_hide_confirm_title">Skjul %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Den er en af dine favoritter, så den forsvinder også fra Favoritter.</string>
+    <string name="guide_hide_confirm_recording">Du optager den lige nu. At skjule den stopper ikke optagelsen.</string>
+    <string name="guide_hide_confirm_action">Skjul alligevel</string>
+    <string name="guide_channel_hidden">%1$s skjult fra %2$s. Flyttet op til %3$s. Gendan den under Indstillinger → Kanaler.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skjult. Flyttet op til %2$s. Gendan den under Indstillinger → Kanaler.</string>
+    <string name="guide_channel_hidden_last">%1$s skjult. Gendan den under Indstillinger → Kanaler.</string>
     <string name="guide_no_info">Ingen guideinformation</string>
     <string name="guide_next_prefix">Næste  %1$s  %2$s</string>
     <string name="guide_loading_channels">Indlæser dine kanaler</string>

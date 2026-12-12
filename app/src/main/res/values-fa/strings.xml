@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">هیچ پخش‌کننده خارجی نصب نشده است</string>
     <string name="guide_record_now_playing">●  ضبط برنامه در حال پخش</string>
     <string name="guide_later_header">بعداً — ضبط یا یادآوری</string>
+    <string name="guide_hide_channel">پنهان کردن کانال</string>
+    <string name="guide_hide_confirm_title">%1$s پنهان شود؟</string>
+    <string name="guide_hide_confirm_favourite">این کانال از علاقه‌مندی‌های شماست، پس از علاقه‌مندی‌ها هم حذف می‌شود.</string>
+    <string name="guide_hide_confirm_recording">در حال حاضر این کانال را ضبط می‌کنید. پنهان کردن آن ضبط را متوقف نمی‌کند.</string>
+    <string name="guide_hide_confirm_action">در هر صورت پنهان شود</string>
+    <string name="guide_channel_hidden">%1$s از %2$s پنهان شد. انتخاب به %3$s در بالا رفت. آن را از تنظیمات ← کانال‌ها بازگردانید.</string>
+    <string name="guide_channel_hidden_no_category">%1$s پنهان شد. انتخاب به %2$s در بالا رفت. آن را از تنظیمات ← کانال‌ها بازگردانید.</string>
+    <string name="guide_channel_hidden_last">%1$s پنهان شد. آن را از تنظیمات ← کانال‌ها بازگردانید.</string>
     <string name="guide_no_info">اطلاعاتی از راهنما موجود نیست</string>
     <string name="guide_next_prefix">بعدی  %1$s  %2$s</string>
     <string name="guide_loading_channels">در حال بارگذاری کانال‌های شما</string>

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Geen externe speler geïnstalleerd</string>
     <string name="guide_record_now_playing">●  Opnemen wat er nu is</string>
     <string name="guide_later_header">Later — opnemen of herinneren</string>
+    <string name="guide_hide_channel">Zender verbergen</string>
+    <string name="guide_hide_confirm_title">%1$s verbergen?</string>
+    <string name="guide_hide_confirm_favourite">Het is een van je favorieten, dus hij verdwijnt ook uit Favorieten.</string>
+    <string name="guide_hide_confirm_recording">Je neemt hem nu op. Verbergen stopt de opname niet.</string>
+    <string name="guide_hide_confirm_action">Toch verbergen</string>
+    <string name="guide_channel_hidden">%1$s verborgen in %2$s. Omhoog verplaatst naar %3$s. Herstel hem via Instellingen → Zenders.</string>
+    <string name="guide_channel_hidden_no_category">%1$s verborgen. Omhoog verplaatst naar %2$s. Herstel hem via Instellingen → Zenders.</string>
+    <string name="guide_channel_hidden_last">%1$s verborgen. Herstel hem via Instellingen → Zenders.</string>
     <string name="guide_no_info">Geen gidsinformatie</string>
     <string name="guide_next_prefix">Volgende  %1$s  %2$s</string>
     <string name="guide_loading_channels">Je zenders laden</string>

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Není nainstalován žádný externí přehrávač</string>
     <string name="guide_record_now_playing">●  Nahrát právě vysílaný pořad</string>
     <string name="guide_later_header">Později — nahrát nebo připomenout</string>
+    <string name="guide_hide_channel">Skrýt kanál</string>
+    <string name="guide_hide_confirm_title">Skrýt %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Je to jeden z vašich oblíbených kanálů, takže zmizí i z Oblíbených.</string>
+    <string name="guide_hide_confirm_recording">Tento kanál právě nahráváte. Skrytí nahrávání nezastaví.</string>
+    <string name="guide_hide_confirm_action">Přesto skrýt</string>
+    <string name="guide_channel_hidden">%1$s skryto z kategorie %2$s. Přesunuto nahoru na %3$s. Obnovíte ho v Nastavení → Kanály.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skryto. Přesunuto nahoru na %2$s. Obnovíte ho v Nastavení → Kanály.</string>
+    <string name="guide_channel_hidden_last">%1$s skryto. Obnovíte ho v Nastavení → Kanály.</string>
     <string name="guide_no_info">Žádné informace o programu</string>
     <string name="guide_next_prefix">Další  %1$s  %2$s</string>
     <string name="guide_loading_channels">Načítání vašich kanálů</string>
