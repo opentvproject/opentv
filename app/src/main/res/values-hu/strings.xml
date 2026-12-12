@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Ez az egyik kedvence, ezért a Kedvencek közül is eltűnik.</string>
     <string name="guide_hide_confirm_recording">Éppen rögzíti. Az elrejtés nem állítja le a felvételt.</string>
     <string name="guide_hide_confirm_action">Elrejtés mindenképp</string>
-    <string name="guide_channel_hidden">%1$s elrejtve itt: %2$s. Kijelölés feljebb: %3$s. Visszaállítás: Beállítások → Csatornák.</string>
-    <string name="guide_channel_hidden_no_category">%1$s elrejtve. Kijelölés feljebb: %2$s. Visszaállítás: Beállítások → Csatornák.</string>
+    <string name="guide_channel_hidden">%1$s elrejtve itt: %2$s. Most itt: %3$s. Visszaállítás: Beállítások → Csatornák.</string>
+    <string name="guide_channel_hidden_no_category">%1$s elrejtve. Most itt: %2$s. Visszaállítás: Beállítások → Csatornák.</string>
     <string name="guide_channel_hidden_last">%1$s elrejtve. Visszaállítás: Beállítások → Csatornák.</string>
     <string name="guide_no_info">Nincs műsorinformáció</string>
     <string name="guide_next_prefix">Következő  %1$s  %2$s</string>

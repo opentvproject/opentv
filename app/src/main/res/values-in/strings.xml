@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Saluran ini salah satu favorit Anda, jadi juga akan keluar dari Favorit.</string>
     <string name="guide_hide_confirm_recording">Anda sedang merekamnya. Menyembunyikannya tidak menghentikan rekaman.</string>
     <string name="guide_hide_confirm_action">Tetap sembunyikan</string>
-    <string name="guide_channel_hidden">%1$s disembunyikan dari %2$s. Pindah ke atas ke %3$s. Pulihkan di Pengaturan → Saluran.</string>
-    <string name="guide_channel_hidden_no_category">%1$s disembunyikan. Pindah ke atas ke %2$s. Pulihkan di Pengaturan → Saluran.</string>
+    <string name="guide_channel_hidden">%1$s disembunyikan dari %2$s. Sekarang di %3$s. Pulihkan di Pengaturan → Saluran.</string>
+    <string name="guide_channel_hidden_no_category">%1$s disembunyikan. Sekarang di %2$s. Pulihkan di Pengaturan → Saluran.</string>
     <string name="guide_channel_hidden_last">%1$s disembunyikan. Pulihkan di Pengaturan → Saluran.</string>
     <string name="guide_no_info">Tidak ada info panduan</string>
     <string name="guide_next_prefix">Berikutnya  %1$s  %2$s</string>

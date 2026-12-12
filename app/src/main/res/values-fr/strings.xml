@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">C\'est l\'une de vos favorites : elle quittera aussi les Favoris.</string>
     <string name="guide_hide_confirm_recording">Vous l\'enregistrez en ce moment. La masquer n\'arrête pas l\'enregistrement.</string>
     <string name="guide_hide_confirm_action">Masquer quand même</string>
-    <string name="guide_channel_hidden">%1$s masquée dans %2$s. Sélection remontée sur %3$s. Rétablissez-la dans Paramètres → Chaînes.</string>
-    <string name="guide_channel_hidden_no_category">%1$s masquée. Sélection remontée sur %2$s. Rétablissez-la dans Paramètres → Chaînes.</string>
+    <string name="guide_channel_hidden">%1$s masquée dans %2$s. Vous êtes maintenant sur %3$s. Rétablissez-la dans Paramètres → Chaînes.</string>
+    <string name="guide_channel_hidden_no_category">%1$s masquée. Vous êtes maintenant sur %2$s. Rétablissez-la dans Paramètres → Chaînes.</string>
     <string name="guide_channel_hidden_last">%1$s masquée. Rétablissez-la dans Paramètres → Chaînes.</string>
     <string name="guide_no_info">Aucune information de programme</string>
     <string name="guide_next_prefix">Ensuite  %1$s  %2$s</string>

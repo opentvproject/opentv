@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Bu kanal favorilerinizden biri, bu yüzden Favoriler\'den de çıkacak.</string>
     <string name="guide_hide_confirm_recording">Bu kanalı şu anda kaydediyorsunuz. Gizlemek kaydı durdurmaz.</string>
     <string name="guide_hide_confirm_action">Yine de gizle</string>
-    <string name="guide_channel_hidden">%1$s, %2$s kategorisinden gizlendi. Yukarıdaki %3$s kanalına geçildi. Ayarlar → Kanallar bölümünden geri getirebilirsiniz.</string>
-    <string name="guide_channel_hidden_no_category">%1$s gizlendi. Yukarıdaki %2$s kanalına geçildi. Ayarlar → Kanallar bölümünden geri getirebilirsiniz.</string>
+    <string name="guide_channel_hidden">%1$s, %2$s kategorisinden gizlendi. Şimdi %3$s kanalındasınız. Ayarlar → Kanallar bölümünden geri getirebilirsiniz.</string>
+    <string name="guide_channel_hidden_no_category">%1$s gizlendi. Şimdi %2$s kanalındasınız. Ayarlar → Kanallar bölümünden geri getirebilirsiniz.</string>
     <string name="guide_channel_hidden_last">%1$s gizlendi. Ayarlar → Kanallar bölümünden geri getirebilirsiniz.</string>
     <string name="guide_no_info">Rehber bilgisi yok</string>
     <string name="guide_next_prefix">Sıradaki  %1$s  %2$s</string>

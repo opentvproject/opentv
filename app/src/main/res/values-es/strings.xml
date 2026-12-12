@@ -86,8 +86,8 @@
     <string name="guide_hide_confirm_favourite">Es uno de tus favoritos, así que también saldrá de Favoritos.</string>
     <string name="guide_hide_confirm_recording">Lo estás grabando ahora mismo. Ocultarlo no detiene la grabación.</string>
     <string name="guide_hide_confirm_action">Ocultar de todos modos</string>
-    <string name="guide_channel_hidden">%1$s oculto de %2$s. Se ha movido la selección a %3$s. Puedes restaurarlo en Ajustes → Canales.</string>
-    <string name="guide_channel_hidden_no_category">%1$s oculto. Se ha movido la selección a %2$s. Puedes restaurarlo en Ajustes → Canales.</string>
+    <string name="guide_channel_hidden">%1$s oculto de %2$s. Ahora en %3$s. Puedes restaurarlo en Ajustes → Canales.</string>
+    <string name="guide_channel_hidden_no_category">%1$s oculto. Ahora en %2$s. Puedes restaurarlo en Ajustes → Canales.</string>
     <string name="guide_channel_hidden_last">%1$s oculto. Puedes restaurarlo en Ajustes → Canales.</string>
     <string name="guide_no_info">No hay información de la guía</string>
     <string name="guide_next_prefix">Siguiente  %1$s  %2$s</string>

@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Se on yksi suosikeistasi, joten se poistuu myös Suosikeista.</string>
     <string name="guide_hide_confirm_recording">Tallennat sitä parhaillaan. Piilottaminen ei pysäytä tallennusta.</string>
     <string name="guide_hide_confirm_action">Piilota silti</string>
-    <string name="guide_channel_hidden">%1$s piilotettu kategoriasta %2$s. Siirrytty ylös kanavaan %3$s. Palauta se kohdasta Asetukset → Kanavat.</string>
-    <string name="guide_channel_hidden_no_category">%1$s piilotettu. Siirrytty ylös kanavaan %2$s. Palauta se kohdasta Asetukset → Kanavat.</string>
+    <string name="guide_channel_hidden">%1$s piilotettu kategoriasta %2$s. Nyt kanavalla %3$s. Palauta se kohdasta Asetukset → Kanavat.</string>
+    <string name="guide_channel_hidden_no_category">%1$s piilotettu. Nyt kanavalla %2$s. Palauta se kohdasta Asetukset → Kanavat.</string>
     <string name="guide_channel_hidden_last">%1$s piilotettu. Palauta se kohdasta Asetukset → Kanavat.</string>
     <string name="guide_no_info">Ei opastietoja</string>
     <string name="guide_next_prefix">Seuraavaksi  %1$s  %2$s</string>

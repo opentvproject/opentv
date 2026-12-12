@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Este unul dintre favoritele tale, deci va dispărea și din Favorite.</string>
     <string name="guide_hide_confirm_recording">Îl înregistrezi chiar acum. Ascunderea lui nu oprește înregistrarea.</string>
     <string name="guide_hide_confirm_action">Ascunde oricum</string>
-    <string name="guide_channel_hidden">%1$s a fost ascuns din %2$s. Mutat mai sus la %3$s. Îl poți restabili din Setări → Canale.</string>
-    <string name="guide_channel_hidden_no_category">%1$s a fost ascuns. Mutat mai sus la %2$s. Îl poți restabili din Setări → Canale.</string>
+    <string name="guide_channel_hidden">%1$s a fost ascuns din %2$s. Acum pe %3$s. Îl poți restabili din Setări → Canale.</string>
+    <string name="guide_channel_hidden_no_category">%1$s a fost ascuns. Acum pe %2$s. Îl poți restabili din Setări → Canale.</string>
     <string name="guide_channel_hidden_last">%1$s a fost ascuns. Îl poți restabili din Setări → Canale.</string>
     <string name="guide_no_info">Nu există informații despre ghid</string>
     <string name="guide_next_prefix">Următorul  %1$s  %2$s</string>

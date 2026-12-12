@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Er gehört zu deinen Favoriten und verschwindet deshalb auch aus den Favoriten.</string>
     <string name="guide_hide_confirm_recording">Du nimmst ihn gerade auf. Das Ausblenden stoppt die Aufnahme nicht.</string>
     <string name="guide_hide_confirm_action">Trotzdem ausblenden</string>
-    <string name="guide_channel_hidden">%1$s aus %2$s ausgeblendet. Nach oben zu %3$s gewechselt. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
-    <string name="guide_channel_hidden_no_category">%1$s ausgeblendet. Nach oben zu %2$s gewechselt. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
+    <string name="guide_channel_hidden">%1$s aus %2$s ausgeblendet. Jetzt auf %3$s. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
+    <string name="guide_channel_hidden_no_category">%1$s ausgeblendet. Jetzt auf %2$s. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
     <string name="guide_channel_hidden_last">%1$s ausgeblendet. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
     <string name="guide_no_info">Keine Programminformationen</string>
     <string name="guide_next_prefix">Danach  %1$s  %2$s</string>

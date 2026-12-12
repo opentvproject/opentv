@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Je to jeden z vašich obľúbených kanálov, takže zmizne aj z Obľúbených.</string>
     <string name="guide_hide_confirm_recording">Tento kanál práve nahrávate. Skrytie nahrávanie nezastaví.</string>
     <string name="guide_hide_confirm_action">Napriek tomu skryť</string>
-    <string name="guide_channel_hidden">%1$s skryté z kategórie %2$s. Presunuté vyššie na %3$s. Obnovíte ho v Nastavenia → Kanály.</string>
-    <string name="guide_channel_hidden_no_category">%1$s skryté. Presunuté vyššie na %2$s. Obnovíte ho v Nastavenia → Kanály.</string>
+    <string name="guide_channel_hidden">%1$s skryté z kategórie %2$s. Teraz ste na %3$s. Obnovíte ho v Nastavenia → Kanály.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skryté. Teraz ste na %2$s. Obnovíte ho v Nastavenia → Kanály.</string>
     <string name="guide_channel_hidden_last">%1$s skryté. Obnovíte ho v Nastavenia → Kanály.</string>
     <string name="guide_no_info">Žiadne informácie o programe</string>
     <string name="guide_next_prefix">Ďalej  %1$s  %2$s</string>

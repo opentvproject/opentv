@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Это один из ваших избранных каналов, поэтому он исчезнет и из Избранного.</string>
     <string name="guide_hide_confirm_recording">Вы сейчас записываете этот канал. Скрытие не остановит запись.</string>
     <string name="guide_hide_confirm_action">Всё равно скрыть</string>
-    <string name="guide_channel_hidden">%1$s скрыт из категории %2$s. Выбор перемещён выше, на %3$s. Вернуть его можно в Настройки → Каналы.</string>
-    <string name="guide_channel_hidden_no_category">%1$s скрыт. Выбор перемещён выше, на %2$s. Вернуть его можно в Настройки → Каналы.</string>
+    <string name="guide_channel_hidden">%1$s скрыт из категории %2$s. Теперь выбран %3$s. Вернуть его можно в Настройки → Каналы.</string>
+    <string name="guide_channel_hidden_no_category">%1$s скрыт. Теперь выбран %2$s. Вернуть его можно в Настройки → Каналы.</string>
     <string name="guide_channel_hidden_last">%1$s скрыт. Вернуть его можно в Настройки → Каналы.</string>
     <string name="guide_no_info">Нет данных телегида</string>
     <string name="guide_next_prefix">Далее  %1$s  %2$s</string>

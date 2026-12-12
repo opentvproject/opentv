@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Den är en av dina favoriter, så den försvinner även från Favoriter.</string>
     <string name="guide_hide_confirm_recording">Du spelar in den just nu. Att dölja den stoppar inte inspelningen.</string>
     <string name="guide_hide_confirm_action">Dölj ändå</string>
-    <string name="guide_channel_hidden">%1$s dold från %2$s. Flyttade upp till %3$s. Återställ den under Inställningar → Kanaler.</string>
-    <string name="guide_channel_hidden_no_category">%1$s dold. Flyttade upp till %2$s. Återställ den under Inställningar → Kanaler.</string>
+    <string name="guide_channel_hidden">%1$s dold från %2$s. Nu på %3$s. Återställ den under Inställningar → Kanaler.</string>
+    <string name="guide_channel_hidden_no_category">%1$s dold. Nu på %2$s. Återställ den under Inställningar → Kanaler.</string>
     <string name="guide_channel_hidden_last">%1$s dold. Återställ den under Inställningar → Kanaler.</string>
     <string name="guide_no_info">Ingen guideinformation</string>
     <string name="guide_next_prefix">Nästa  %1$s  %2$s</string>

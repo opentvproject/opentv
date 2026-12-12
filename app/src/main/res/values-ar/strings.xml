@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">إنها من قنواتك المفضلة، لذا ستُزال من المفضلة أيضًا.</string>
     <string name="guide_hide_confirm_recording">أنت تسجّل هذه القناة الآن. إخفاؤها لا يوقف التسجيل.</string>
     <string name="guide_hide_confirm_action">إخفاء على أي حال</string>
-    <string name="guide_channel_hidden">تم إخفاء %1$s من %2$s. انتقل التحديد إلى %3$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
-    <string name="guide_channel_hidden_no_category">تم إخفاء %1$s. انتقل التحديد إلى %2$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
+    <string name="guide_channel_hidden">تم إخفاء %1$s من %2$s. التحديد الآن على %3$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
+    <string name="guide_channel_hidden_no_category">تم إخفاء %1$s. التحديد الآن على %2$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
     <string name="guide_channel_hidden_last">تم إخفاء %1$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
     <string name="guide_no_info">لا توجد معلومات دليل البرامج</string>
     <string name="guide_next_prefix">التالي  %1$s  %2$s</string>

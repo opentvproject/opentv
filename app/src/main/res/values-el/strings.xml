@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">Είναι ένα από τα αγαπημένα σας, οπότε θα αφαιρεθεί και από τα Αγαπημένα.</string>
     <string name="guide_hide_confirm_recording">Το εγγράφετε αυτή τη στιγμή. Η απόκρυψη δεν σταματά την εγγραφή.</string>
     <string name="guide_hide_confirm_action">Απόκρυψη ούτως ή άλλως</string>
-    <string name="guide_channel_hidden">Το %1$s αποκρύφτηκε από την κατηγορία %2$s. Μετακίνηση πάνω στο %3$s. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
-    <string name="guide_channel_hidden_no_category">Το %1$s αποκρύφτηκε. Μετακίνηση πάνω στο %2$s. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
+    <string name="guide_channel_hidden">Το %1$s αποκρύφτηκε από την κατηγορία %2$s. Τώρα στο %3$s. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
+    <string name="guide_channel_hidden_no_category">Το %1$s αποκρύφτηκε. Τώρα στο %2$s. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
     <string name="guide_channel_hidden_last">Το %1$s αποκρύφτηκε. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
     <string name="guide_no_info">Δεν υπάρχουν πληροφορίες οδηγού</string>
     <string name="guide_next_prefix">Επόμενο  %1$s  %2$s</string>

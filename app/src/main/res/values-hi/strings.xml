@@ -46,8 +46,8 @@
     <string name="guide_hide_confirm_favourite">यह आपके पसंदीदा चैनलों में से एक है, इसलिए यह पसंदीदा से भी हट जाएगा।</string>
     <string name="guide_hide_confirm_recording">आप इसे अभी रिकॉर्ड कर रहे हैं। इसे छिपाने से रिकॉर्डिंग नहीं रुकती।</string>
     <string name="guide_hide_confirm_action">फिर भी छिपाएं</string>
-    <string name="guide_channel_hidden">%1$s को %2$s से छिपाया गया। ऊपर %3$s पर ले जाया गया। इसे सेटिंग्स → चैनल में वापस लाएं।</string>
-    <string name="guide_channel_hidden_no_category">%1$s छिपाया गया। ऊपर %2$s पर ले जाया गया। इसे सेटिंग्स → चैनल में वापस लाएं।</string>
+    <string name="guide_channel_hidden">%1$s को %2$s से छिपाया गया। अब %3$s पर। इसे सेटिंग्स → चैनल में वापस लाएं।</string>
+    <string name="guide_channel_hidden_no_category">%1$s छिपाया गया। अब %2$s पर। इसे सेटिंग्स → चैनल में वापस लाएं।</string>
     <string name="guide_channel_hidden_last">%1$s छिपाया गया। इसे सेटिंग्स → चैनल में वापस लाएं।</string>
     <string name="guide_no_info">कोई गाइड जानकारी नहीं</string>
     <string name="guide_next_prefix">अगला  %1$s  %2$s</string>
