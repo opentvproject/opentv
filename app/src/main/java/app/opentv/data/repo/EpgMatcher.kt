@@ -23,15 +23,32 @@ import app.opentv.data.parser.ChannelNameNormalizer
  * that is the only candidate, but if the guide carries `BBC One London` *and* `BBC One
  * Wales` and nothing plain, we refuse to guess between regions.
  *
+ * ## A longer name may only add tag words, at a word boundary
+ *
+ * Either side may be the longer name, but only where the shorter key ends on a **word
+ * boundary** of the longer name. Keys have no spaces, so a bare `startsWith` let `Bridge` claim
+ * `Bridgeport Islanders` and `TNA` claim `TN.ar`.
+ *
+ * The extra words must also be **tags** (region, feed, country: `West`, `International`, `.uk`,
+ * `Channel`), see [TAG_WORDS]. Other extra words are what tell channels apart: `ZDF` is not `ZDF
+ * Info`, `Sony Max` is not `Sony Max 2`, `US| NBC 10 KNOXVILLE` is not a guide's plain `NBC`. A
+ * longer *guide* name with other extra words makes the whole match refuse, even if another
+ * candidate would have been the only one left; a shorter guide name that doesn't fit is only
+ * skipped, and a longer *provider* name may only add the country codes providers really use as
+ * feed suffixes ([PROVIDER_SUFFIX_TAGS]).
+ *
+ * A name made of nothing but tags (`USA`, `RU TV`, `beIN`) matches only exactly: as the short
+ * side of a prefix it is a country or a region, not a channel. One made only of the generic words
+ * in [GENERIC_WORDS] (`TV`) never matches at all.
+ *
  * ## Why the index is sorted
  *
  * A big provider ships 20k+ channels and only a few hundred get an exact hit; the rest fall
  * through to the prefix tier. Scanning every guide alias for each of those — O(channels ×
  * aliases) — is hundreds of millions of comparisons on a TV box, which pins a core for minutes
- * and reads as a frozen "loading". So the keys are sorted once and the two prefix relations are
- * answered without a full scan: "a guide key extends the provider key" is a contiguous range
- * found by binary search; "the provider key extends a guide key" is at most `key.length` exact
- * lookups (one per prefix). Per channel that is ~O(log A + matches) instead of O(A).
+ * and reads as a frozen "loading". So the keys are sorted once and "a guide key extends the
+ * provider key" is a contiguous range found by binary search: ~O(log A + matches) per channel
+ * instead of O(A).
  */
 object EpgMatcher {
 
@@ -43,23 +60,42 @@ object EpgMatcher {
     )
 
     class Index internal constructor(
+        /** Every usable guide key, tag-only ones included, for the exact tier. */
         private val exact: Map<String, String>,
-        /** Distinct normalised keys, sorted ascending, for binary-searched prefix ranges. */
+        /** Distinct keys that may take part in prefix matching, sorted for binary search. */
         private val sortedKeys: List<String>,
-        /** Every epg id seen for a given key (usually one; more than one is the ambiguous case). */
+        /** Every epg id seen for a prefix-matchable key (more than one is the ambiguous case). */
         private val byKey: Map<String, Set<String>>,
+        /** Ascending offsets in each prefix-matchable key where a word of its name ends. */
+        private val wordEndsByKey: Map<String, IntArray>,
     ) {
-        /** Returns the epg id for a provider channel's group key, or null. */
-        fun match(groupKey: String): String? {
-            if (groupKey.length < MIN_KEY_LENGTH) return null
+        /**
+         * Matches a provider channel by its raw name, not a stored group key: a name with no
+         * letters or digits of its own (`RU| ЗВЕЗДА`) has a fallback key that is only its country
+         * tag, and `ru` would claim `RU TV`. Such a channel gets no guide match.
+         */
+        fun matchName(providerName: String): String? {
+            // A divider row (`###### ROMANIA ######`) is a label, not a channel.
+            if (ChannelNameNormalizer.isSeparatorRow(providerName)) return null
+            val n = ChannelNameNormalizer.normalize(providerName)
+            if (!n.keyFromName) return null
+            // Adult channels never get a guessed guide: a wrong match here is the worst kind.
+            if (isAdult(providerName, n.groupKey)) return null
+            val key = n.groupKey
+            if (key.length < MIN_KEY_LENGTH) return null
+            val ends = sortedEnds(n.baseName)
+            if (allWordsIn(key, 0, ends, GENERIC_WORDS)) return null
 
-            exact[groupKey]?.let { return it }
+            exact[key]?.let { return it }
 
-            // Prefix tier: the provider name extends the guide name or vice versa
-            // ("skysportsmainevent" vs "skysportsmainevt"; "bbcone" vs "bbconelondon").
-            // Accepted only when every candidate agrees on a single epg id. Collecting the two
-            // relations below and demanding a single distinct epg id reproduces the old full-scan
-            // result exactly — just without visiting every alias.
+            // `USA`, `BR` or `TV West` identify a channel only when the guide says exactly that;
+            // as the short side of a prefix match they are a country or a region, not a name.
+            if (allWordsIn(key, 0, ends, TAG_WORDS)) return null
+            return matchPrefix(key, ends)
+        }
+
+        private fun matchPrefix(groupKey: String, providerEnds: IntArray): String? {
+            // Accepted only when every candidate, from either direction, agrees on one epg id.
             var found: String? = null
 
             // `false` means "two different epg ids seen" — the caller must give up (ambiguous).
@@ -71,21 +107,32 @@ object EpgMatcher {
                 return found == epgId
             }
 
-            // Relation 1: a guide key *is a prefix of* the provider key (groupKey startsWith key).
-            // There are at most groupKey.length such prefixes; test each against the exact key set.
-            for (len in MIN_KEY_LENGTH..groupKey.length) {
-                val ids = byKey[groupKey.substring(0, len)] ?: continue
-                for (id in ids) if (!consider(id)) return null
-            }
-
-            // Relation 2: a guide key *extends* the provider key (key startsWith groupKey). Sorted
-            // keys with that prefix are contiguous, so walk from the first key >= groupKey while it
-            // still starts with groupKey.
+            // Guide longer: sorted keys with the provider key as a prefix are contiguous, so walk
+            // from the first key >= groupKey while it still starts with groupKey.
             var i = lowerBound(sortedKeys, groupKey)
             while (i < sortedKeys.size && sortedKeys[i].startsWith(groupKey)) {
-                val ids = byKey[sortedKeys[i]]
+                val key = sortedKeys[i++]
+                val ends = wordEndsByKey[key] ?: continue
+                if (ends.binarySearch(groupKey.length) < 0) continue
+                // A longer guide name that adds anything but a region/feed tag is another
+                // channel, not this one. Refuse outright rather than skip it: skipping would let
+                // a lone `BBC One London` win while a `BBC One Plus 1` sits in the same guide.
+                if (!allWordsIn(key, groupKey.length, ends, TAG_WORDS)) return null
+                val ids = byKey[key]
                 if (ids != null) for (id in ids) if (!consider(id)) return null
-                i++
+            }
+
+            // Provider longer, by tag words only (`Discovery Channel`, `US| HBO EAST`). Unlike the
+            // other direction, a shorter guide name with non-tag extra words is skipped, not a
+            // veto: plain `NBC` beside `NBC 10 KNOXVILLE` says nothing about which NBC this is.
+            // Longest first, because `HBO East` describes `HBO EAST USA` better than `HBO` does.
+            for (e in providerEnds.size - 2 downTo 0) {
+                val end = providerEnds[e]
+                if (end < MIN_KEY_LENGTH) break
+                val ids = byKey[groupKey.substring(0, end)] ?: continue
+                if (!allWordsIn(groupKey, end, providerEnds, PROVIDER_SUFFIX_TAGS)) continue
+                for (id in ids) if (!consider(id)) return null
+                break
             }
 
             return found
@@ -114,26 +161,109 @@ object EpgMatcher {
         val exact = HashMap<String, String>()
         val ambiguous = HashSet<String>()
         val byKey = HashMap<String, MutableSet<String>>()
+        val wordEnds = HashMap<String, MutableSet<Int>>()
 
         for ((epgId, name) in aliases) {
             for (candidate in listOf(name, epgId)) {
                 // Full normalise, not bare groupKeyOf: free guides append 'HD' to display
                 // names ('BBC One East HD'), which would otherwise never key-match a
                 // provider's 'BBC ONE EAST'. normalize() strips the quality token.
-                val key = ChannelNameNormalizer.normalize(candidate).groupKey
-                if (key.length < MIN_KEY_LENGTH) continue
-                byKey.getOrPut(key) { HashSet() }.add(epgId)
+                val normalized = ChannelNameNormalizer.normalize(candidate)
+                val key = normalized.groupKey
+                // Not just short: a fallback key is the country tag, shared by every
+                // non-Latin channel of that country (see Index.matchName).
+                if (!normalized.keyFromName || key.length < MIN_KEY_LENGTH) continue
+                if (isAdult(candidate, key)) continue
+                val ends = sortedEnds(normalized.baseName)
+                // `BYU-TV` loses `BYU-` as a country prefix and is left as `TV`, which every
+                // provider name that strips down to `TV` (`US| TV HD`) would hit exactly.
+                if (allWordsIn(key, 0, ends, GENERIC_WORDS)) continue
                 val existing = exact.putIfAbsent(key, epgId)
                 if (existing != null && existing != epgId) {
                     // Two different guide channels normalise to the same key. Neither can
                     // be trusted for exact matching; drop the key rather than pick a side.
                     ambiguous += key
                 }
+                // A name of tags alone (`USA`, `RU TV`) is matched exactly or not at all.
+                if (allWordsIn(key, 0, ends, TAG_WORDS)) continue
+                byKey.getOrPut(key) { HashSet() }.add(epgId)
+                wordEnds.getOrPut(key) { HashSet() }.addAll(ends.asList())
             }
         }
         ambiguous.forEach(exact::remove)
 
-        return Index(exact, byKey.keys.sorted(), byKey)
+        return Index(
+            exact,
+            byKey.keys.sorted(),
+            byKey,
+            wordEnds.mapValues { (_, ends) -> ends.sorted().toIntArray() },
+        )
+    }
+
+    private fun sortedEnds(baseName: String): IntArray =
+        ChannelNameNormalizer.wordEndsOf(baseName).sorted().toIntArray()
+
+    /**
+     * [ChannelNameNormalizer.isAdultName], less `Adult Swim`: a mainstream cartoon channel whose
+     * name carries the marker word. Keyed on the whole cleaned key so `XXX Adult Swim` or
+     * `Adult Swim 18+` still count as adult.
+     */
+    private fun isAdult(raw: String, key: String): Boolean =
+        key != ADULT_SWIM_KEY && ChannelNameNormalizer.isAdultName(raw)
+
+    private const val ADULT_SWIM_KEY = "adultswim"
+
+    /**
+     * Whether every word of [key] after offset [from] is in [words]. Words are the segments
+     * between the ascending [ends]; [from] must itself be 0 or a word end.
+     */
+    private fun allWordsIn(key: String, from: Int, ends: IntArray, words: Set<String>): Boolean {
+        var start = from
+        for (end in ends) {
+            if (end <= from) continue
+            if (key.substring(start, end) !in words) return false
+            start = end
+        }
+        return true
+    }
+
+    /**
+     * Words so generic that a name made of nothing else (`TV`, `TV Channel`) names no channel
+     * at all, even when both sides agree on it. Quality words are here for guide names the
+     * normaliser leaves them in.
+     */
+    private val GENERIC_WORDS: Set<String> = setOf("tv", "channel", "hd", "sd", "fhd", "uhd")
+
+    /**
+     * Words a name may gain or lose without it becoming a different channel.
+     * Deliberately short and boring: a missing match has a manual override, a wrong one does
+     * not announce itself. Digits are not tags (`Sony Max 2`, `NPO 1 Extra`, `+24` timeshifts).
+     */
+    private val TAG_WORDS: Set<String> = GENERIC_WORDS + (
+        // Feed words, compass points and UK regions.
+        "int intl international europe european eu vip " +
+            "east west north south central " +
+            "london wales scotland ireland england cymru midlands yorkshire " +
+            // ISO country codes: guide ids end `.uk`, `.de`, `.us` and display names `(CA)`.
+            "uk usa ae af al am ao ar at au az ba bd be bf bg bh bo br by ca ch cl cm cn co cr " +
+            "cu cy cz de dk do dz ec ee eg es et fi fr gb ge gh gr gt hk hn hr ht hu ie il in " +
+            "iq ir it jm jo jp ke kr kw kz lb lt lu lv ly ma md mk mt mu mx my na ng ni nl nz " +
+            "om pa pe ph pk pl pr ps pt py qa ro rs ru sa se sg si sk sn sv sy th tn tr tw tz " +
+            "ua ug us uy uz ve vn za zw"
+        ).split(' ').toSet()
+
+    /**
+     * [TAG_WORDS] for the provider-longer direction, with the two-letter country codes cut down
+     * to ones providers really append as a feed suffix. A guide that indexes a bare `NBC` would
+     * otherwise take `US| NBC SN` (Sports Network; `sn` is Senegal) as plain NBC. `in`, `it` and
+     * `be` are left out because they end ordinary names as English words. The guide-longer
+     * direction keeps every code: there the suffix is usually a guide id's `.sn`-style country.
+     */
+    private val PROVIDER_SUFFIX_TAGS: Set<String> = run {
+        val feedCodes = "uk us ca au nz ie gb de fr es nl pl pt br mx ar".split(' ').toSet()
+        TAG_WORDS.filterTo(HashSet()) { word ->
+            word.length != 2 || word in GENERIC_WORDS || word in feedCodes
+        }
     }
 
     /**

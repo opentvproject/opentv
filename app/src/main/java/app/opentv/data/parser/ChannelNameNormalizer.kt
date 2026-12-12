@@ -41,6 +41,13 @@ object ChannelNameNormalizer {
         val qualityLabel: String,
         /** Country hint from a stripped prefix (`UK`, `US`…), or null. */
         val region: String?,
+        /**
+         * False when nothing of the name itself survived cleaning (`RU| ЗВЕЗДА`: the Cyrillic is
+         * not alphanumeric to the key) and [groupKey] fell back to the raw string, so it is
+         * really just the country tag (`ru`). Grouping may use such a key; guide matching must
+         * not.
+         */
+        val keyFromName: Boolean = true,
     )
 
     /** Quality/codec tokens, matched as whole words, case-insensitively. */
@@ -91,8 +98,26 @@ object ChannelNameNormalizer {
      * lose its BBC.
      */
     private val COUNTRY_PREFIX = Regex(
-        """^\s*(?:[\[(]([A-Z]{2,3})[\])]\s*[|:\-–—]?|([A-Z]{2,3})\s*[|:\-–—])\s*"""
+        """^\s*(?:[\[(]((?!XXX\b)[A-Z]{2,3})[\])]\s*[|:\-–—]?|((?!XXX\b)[A-Z]{2,3})\s*[|:\-–—])\s*"""
     )
+
+    /**
+     * Whole-word adult markers providers put in channel names (`XXX | ...`, `ADULT`, `18+`).
+     * Deliberately only unambiguous generic markers, not brand names: the parental PIN covers
+     * categories, and this exists for what happens *before* that: merging and guide matching.
+     */
+    private val ADULT_MARKER = Regex(
+        """(?<![\p{L}\p{Nd}])(?:xxx|porn|adults?|erotic[a]?|18\s?\+|18\s?plus)(?![\p{L}\p{Nd}])""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /**
+     * Whether [raw] announces itself as adult. Such a name must never fold into a mainstream
+     * channel's quality group or borrow its guide: `XXX - Disney` is not `Disney`, and a child
+     * switching quality on one must not land on the other. [COUNTRY_PREFIX] leaves `XXX` in the
+     * name for the same reason, so the group key keeps it (`xxxdisney`).
+     */
+    fun isAdultName(raw: String): Boolean = ADULT_MARKER.containsMatchIn(foldSuperscripts(raw))
 
     /**
      * Decorations providers use as separators or eye-catchers — stripped from the display
@@ -128,6 +153,24 @@ object ChannelNameNormalizer {
 
     /** Whether a single token is a non-resolution stream marker (`RAW`, `HEVC`, `60FPS`, `HDR`…). */
     fun isStreamMarker(token: String): Boolean = token.uppercase() in EXTRA_TOKENS
+
+    /**
+     * A run of three or more of the same decoration character at either end: `###### ROMANIA
+     * ######`, `*** SPORTS ***`, `==== PRIME ====`. Providers use these rows as category dividers
+     * that happen to be playable entries. Letters, digits, whitespace and the punctuation that
+     * appears inside real names (`. + & ( ) ' / : [ ]`) don't count, so `BBC One...` and `ITV+++`
+     * style truncations are not dividers.
+     */
+    private val SEPARATOR_ROW = Regex(
+        """^\s*([^\p{L}\p{Nd}\s.+&()'/:\[\]])\1{2,}|([^\p{L}\p{Nd}\s.+&()'/:\[\]])\2{2,}\s*$"""
+    )
+
+    /**
+     * Whether [raw] is a divider row rather than a channel. Guide matching must skip these: the
+     * words inside (`RELAX`, `ROMANIA`) are a category label, and matching them to the real
+     * channel of that name shows a programme on a row that has no stream.
+     */
+    fun isSeparatorRow(raw: String): Boolean = SEPARATOR_ROW.containsMatchIn(foldSuperscripts(raw))
 
     fun normalize(raw: String): Normalized {
         // Fold superscript decorations (ᴴᴰ → HD) so the token pass can see them.
@@ -173,6 +216,7 @@ object ChannelNameNormalizer {
             qualityRank = bestRank,
             qualityLabel = labelParts.joinToString(" "),
             region = region,
+            keyFromName = key.isNotEmpty(),
         )
     }
 
@@ -183,16 +227,34 @@ object ChannelNameNormalizer {
      * the middle — false negatives here mean channels with no guide, which is the failure
      * users actually notice. The word-number folding handles `BBC ONE` vs `BBC 1`.
      */
-    fun groupKeyOf(name: String): String {
-        // Split CamelCase first so `BbcOne` sees the same words as `BBC One`, then fold
-        // number WORDS to digits — whole words only, never substrings, or `money` becomes
-        // `m1y` on one side of a match and not the other.
-        val spaced = CAMEL_BOUNDARY.replace(name, "$1 $2")
-        return spaced.lowercase()
+    fun groupKeyOf(name: String): String = keyWordsOf(name).joinToString("")
+
+    /**
+     * Offsets inside [groupKeyOf]`(name)` at which a word ends (the full length included).
+     *
+     * The group key throws the spaces away, so `bridge` looks like a prefix of
+     * `bridgeportislanders`. The matcher uses these offsets to accept a prefix match only where
+     * a real word ends: `bbc1` ends a word in `BBC One London` (offset 4), `bridge` does not in
+     * `Bridgeport Islanders`.
+     */
+    fun wordEndsOf(name: String): Set<Int> {
+        val ends = HashSet<Int>()
+        var offset = 0
+        for (word in keyWordsOf(name)) {
+            offset += word.length
+            ends += offset
+        }
+        return ends
+    }
+
+    // Split CamelCase first so `BbcOne` sees the same words as `BBC One`, then fold
+    // number WORDS to digits — whole words only, never substrings, or `money` becomes
+    // `m1y` on one side of a match and not the other.
+    private fun keyWordsOf(name: String): List<String> =
+        CAMEL_BOUNDARY.replace(name, "$1 $2").lowercase()
             .split(NON_ALNUM)
             .filter { it.isNotEmpty() }
-            .joinToString("") { word -> NUMBER_WORDS[word] ?: word }
-    }
+            .map { word -> NUMBER_WORDS[word] ?: word }
 
     private val CAMEL_BOUNDARY = Regex("""([a-z])([A-Z])""")
     private val NON_ALNUM = Regex("""[^a-zA-Z0-9]+""")

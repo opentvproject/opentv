@@ -20,15 +20,195 @@ class EpgMatcherTest {
     private fun index(vararg aliases: Pair<String, String>) =
         EpgMatcher.buildIndex(aliases.toList())
 
-    private fun keyOf(providerName: String) =
-        ChannelNameNormalizer.normalize(providerName).groupKey
+    /** Matches a provider channel name the way the app does: through its group key. */
+    private fun EpgMatcher.Index.find(providerName: String): String? = matchName(providerName)
+
+    @Test
+    fun `a prefix that ends mid-word is not a match`() {
+        // Real wrong matches: the provider key is a prefix of the guide key only because keys
+        // have no spaces.
+        val cases = listOf(
+            "Bridge" to "Bridgeport Islanders",
+            "Dave" to "Davenport",
+            "TNA" to "TN.ar",
+            "La" to "Laredo",
+        )
+        for ((provider, guide) in cases) {
+            assertThat(index("x.id" to guide).find(provider)).isNull()
+        }
+    }
+
+    @Test
+    fun `a provider name with extra words that are not tags never claims a shorter guide name`() {
+        // The extra words are the difference between channels: a local NBC affiliate is not the
+        // guide's plain NBC, and ABC Kids is not ABC Boston.
+        val idx = index("nbc.id" to "NBC", "abc.id" to "ABC Boston", "disc.id" to "Discovery")
+        assertThat(idx.find("US| NBC 10 KNOXVILLE TN (WBIR)")).isNull()
+        assertThat(idx.find("US| NBC 10 KNOXVILLE")).isNull()
+        assertThat(idx.find("AU| ABC KIDS NATIONAL")).isNull()
+        assertThat(idx.find("Discovery Science")).isNull()
+    }
+
+    @Test
+    fun `a provider suffix that is a rarely used country code is not a feed tag`() {
+        // Real: a guide alias that cleans to bare `NBC` sits on CNBC Canada, and `US| NBC SN HD` is
+        // NBC Sports Network. `sn` is Senegal's code, not a feed suffix anyone appends.
+        assertThat(index("ca.CNBC Canada" to "NBC").find("US| NBC SN HD")).isNull()
+        // The suffixes providers do use still count.
+        assertThat(index("x.id" to "NBC").find("US| NBC US")).isEqualTo("x.id")
+    }
+
+    @Test
+    fun `a provider name may extend the guide name by tag words only`() {
+        // Feed, region and `Channel` words on the provider side don't make it another channel.
+        val cases = listOf(
+            "Discovery Channel" to "Discovery",
+            "History Channel" to "History",
+            "Fox News Channel" to "Fox News",
+            "US| CNN USA" to "CNN",
+            "Disney Channel UK" to "Disney Channel",
+            "Disney Channel UK" to "Disney",
+            "US| HBO EAST" to "HBO",
+            "UK| BBC ONE LONDON HD" to "BBC One",
+        )
+        for ((provider, guide) in cases) {
+            assertThat(index("x.id" to guide).find(provider)).isEqualTo("x.id")
+        }
+    }
+
+    @Test
+    fun `a provider extension prefers the longest guide name and refuses a split`() {
+        val idx = index("hbo.id" to "HBO", "hboeast.id" to "HBO East")
+        assertThat(idx.find("US| HBO EAST USA")).isEqualTo("hboeast.id")
+        // Both directions fit (`Disney` + channel, `Disney Channel` + uk) on different ids.
+        val split = index("disney.id" to "Disney", "disneyuk.id" to "Disney Channel UK")
+        assertThat(split.find("Disney Channel")).isNull()
+    }
+
+    @Test
+    fun `names made only of tag words still match exactly`() {
+        // Guide and provider agree exactly, so there is nothing to guess.
+        val cases = listOf(
+            "AR| TN" to "TN",
+            "US| USA HD" to "USA",
+            "USA" to "US| USA HD",
+            "DE: BR HD" to "BR",
+            "DE: HR HD" to "HR",
+            "RU TV" to "RU TV",
+            "Be TV" to "BeTV",
+            "BeTV" to "Be TV",
+            "My TV" to "My TV",
+            "TV West" to "TV West",
+            "Central TV" to "Central TV",
+            "beIN" to "beIN",
+        )
+        for ((provider, guide) in cases) {
+            assertThat(index("x.id" to guide).find(provider)).isEqualTo("x.id")
+        }
+    }
+
+    @Test
+    fun `a name made only of tag words never matches by prefix in either direction`() {
+        // `USA East` is not `USA` with a feed tag: `USA` alone is too generic to extend.
+        assertThat(index("usa.id" to "USA").find("US| USA EAST")).isNull()
+        assertThat(index("usa.id" to "USA East").find("US| USA")).isNull()
+        // `beIN` splits into the country codes `be` + `in`; a guide channel called `BE` is not it.
+        assertThat(index("be.id" to "BE").find("beIN")).isNull()
+        assertThat(index("rutv.id" to "RU TV").find("RU| RU")).isNull()
+    }
+
+    @Test
+    fun `adult swim keeps its guide but adult-marked names around it do not`() {
+        val idx = index("adultswim.us" to "Adult Swim", "cn.us" to "Cartoon Network")
+        assertThat(idx.find("Adult Swim")).isEqualTo("adultswim.us")
+        assertThat(idx.find("US| ADULT SWIM HD")).isEqualTo("adultswim.us")
+        assertThat(idx.find("XXX Adult Swim")).isNull()
+        assertThat(idx.find("Adult Swim 18+")).isNull()
+        assertThat(idx.find("US| ADULT Cartoon Network HD")).isNull()
+    }
+
+    @Test
+    fun `a guide name that extends the provider name on a word boundary still matches`() {
+        // The number-word fold shifts offsets (one -> 1); the boundary must follow the key.
+        assertThat(index("a.id" to "BBC1 London").find("UK| BBC ONE")).isEqualTo("a.id")
+        assertThat(index("a.id" to "BBC One London").find("BbcOne")).isEqualTo("a.id")
+    }
+
+    @Test
+    fun `extra guide words that name another channel are refused`() {
+        // Each pair is a real guide where the longer name is a different channel.
+        val cases = listOf(
+            "ZDF" to "ZDF Info",
+            "TVI" to "TVI Reality",
+            "M6" to "M6 Music",
+            "Sony Max" to "Sony Max 2",
+            "NPO 1" to "NPO 1 Extra",
+            "CBS West" to "CBS West Palm Beach",
+            "Sky Cinema Due" to "Sky Cinema Due +24",
+            "Zee Bangla" to "Zee Bangla Cinema",
+            "Nat Geographic" to "Nat Geo Wild",
+        )
+        for ((provider, guide) in cases) {
+            assertThat(index("x.id" to guide).find(provider)).isNull()
+        }
+        // The id form (`SkyCinemaDuePlus24.it`) must not smuggle the same thing in.
+        assertThat(index("SkyCinemaDuePlus24.it" to "Sky Cinema Due +24").find("IT| SKY CINEMA DUE"))
+            .isNull()
+    }
+
+    @Test
+    fun `extra guide words that are only a region or feed tag are accepted`() {
+        assertThat(index("a.id" to "US| BRAVO WEST").find("US| BRAVO HD")).isEqualTo("a.id")
+        assertThat(index("a.id" to "AR| LBC INTERNATIONAL").find("AR| LBC")).isEqualTo("a.id")
+        assertThat(index("a.id" to "KIDS| DISNEY CHANNEL (CA)").find("KIDS| DISNEY")).isEqualTo("a.id")
+        assertThat(index("bbc1.uk" to "BBC1.uk").find("BBC One")).isEqualTo("bbc1.uk")
+    }
+
+    @Test
+    fun `a non-tag longer guide name vetoes a tag-only candidate`() {
+        // If a plain `BBC One Plus 1` exists, `BBC One London` is not the only reading.
+        val idx = index("lon.id" to "BBC One London", "plus.id" to "BBC One Plus Extra")
+        assertThat(idx.find("BBC One")).isNull()
+    }
+
+    @Test
+    fun `a name with no letters of its own never matches on its country code`() {
+        // `RU| ЗВЕЗДА` has nothing the key can be built from, so the normaliser falls back to
+        // the raw string and the key becomes `ru`. That must not claim `RU TV` (tag word `tv`)
+        // or any other `RU| …` guide entry.
+        val idx = index(
+            "rutv.ru" to "RU| RU TV",
+            "ru.ru" to "RU",
+            "zvezda.ru" to "RU| ZVEZDA",
+        )
+        assertThat(idx.matchName("RU| ЗВЕЗДА")).isNull()
+        assertThat(idx.matchName("RU| НАШЕ НОВОЕ КИНО HD")).isNull()
+        assertThat(idx.matchName("RU| ЧЕ!")).isNull()
+        // Latin names are unaffected.
+        assertThat(idx.matchName("RU| ZVEZDA HD")).isEqualTo("zvezda.ru")
+    }
+
+    @Test
+    fun `a guide name with no letters of its own is not indexed under its country code`() {
+        // Guide side of the same bug: `RU| КИНО ТВ` must not become the key `ru` and then be
+        // found by an unrelated provider channel called just `RU`.
+        val idx = index("kino.ru" to "RU| КИНО ТВ")
+        assertThat(idx.matchName("RU")).isNull()
+        assertThat(idx.matchName("RU| RU")).isNull()
+    }
+
+    @Test
+    fun `word ends follow the folded key`() {
+        assertThat(ChannelNameNormalizer.wordEndsOf("BBC One London")).containsExactly(3, 4, 10)
+        assertThat(ChannelNameNormalizer.wordEndsOf("BridgeTV")).containsExactly(6, 8)
+    }
 
     @Test
     fun `provider channel matches guide channel by normalised name`() {
         val idx = index("bbc1.uk" to "BBC One", "itv1.uk" to "ITV1")
 
-        assertThat(idx.match(keyOf("UK| BBC ONE FHD"))).isEqualTo("bbc1.uk")
-        assertThat(idx.match(keyOf("UK - ITV 1 HD"))).isEqualTo("itv1.uk")
+        assertThat(idx.find("UK| BBC ONE FHD")).isEqualTo("bbc1.uk")
+        assertThat(idx.find("UK - ITV 1 HD")).isEqualTo("itv1.uk")
     }
 
     @Test
@@ -36,7 +216,7 @@ class EpgMatcherTest {
         // Providers that do fill in epg_channel_id often use the id form directly.
         val idx = index("bbc1.uk" to "BBC One")
 
-        assertThat(idx.match(ChannelNameNormalizer.groupKeyOf("bbc1.uk"))).isEqualTo("bbc1.uk")
+        assertThat(idx.find("bbc1.uk")).isEqualTo("bbc1.uk")
     }
 
     @Test
@@ -44,7 +224,7 @@ class EpgMatcherTest {
         val idx = index("bbc1london.uk" to "BBC One London")
 
         // Provider says just "BBC One"; the only candidate is the London region — take it.
-        assertThat(idx.match(keyOf("UK| BBC ONE"))).isEqualTo("bbc1london.uk")
+        assertThat(idx.find("UK| BBC ONE")).isEqualTo("bbc1london.uk")
     }
 
     @Test
@@ -56,7 +236,7 @@ class EpgMatcherTest {
 
         // Two regions fit and nothing exact does. Guessing here shows the wrong regional
         // news against the channel — refuse, and let the manual override decide.
-        assertThat(idx.match(keyOf("UK| BBC ONE"))).isNull()
+        assertThat(idx.find("UK| BBC ONE")).isNull()
     }
 
     @Test
@@ -66,24 +246,77 @@ class EpgMatcherTest {
             "cnn.int" to "CNN",
         )
 
-        assertThat(idx.match(keyOf("CNN"))).isNull()
+        assertThat(idx.find("CNN")).isNull()
     }
 
     @Test
     fun `unknown channels match nothing`() {
         val idx = index("bbc1.uk" to "BBC One")
 
-        assertThat(idx.match(keyOf("UK| SOME SHOP CHANNEL"))).isNull()
+        assertThat(idx.find("UK| SOME SHOP CHANNEL")).isNull()
     }
 
     @Test
     fun `keys too short to mean anything never match`() {
         val idx = index("e.uk" to "E")
 
-        assertThat(idx.match("e")).isNull()
+        assertThat(idx.find("E")).isNull()
         // But two characters is a real channel name in Britain.
         val e4 = index("e4.uk" to "E4")
-        assertThat(e4.match(keyOf("UK| E4 HD"))).isEqualTo("e4.uk")
+        assertThat(e4.find("UK| E4 HD")).isEqualTo("e4.uk")
+    }
+
+    @Test
+    fun `a guide name that is only a tag word never becomes a match target`() {
+        // Real: the guide's `BYU-TV` reads `BYU-` as a country prefix, leaving the key `tv`, and a
+        // provider's `XXX - RAW TV` strips to the same key. They are unrelated channels.
+        val idx = index("BYU-TV.us2" to "BYU-TV")
+
+        assertThat(idx.find("XXX - RAW TV")).isNull()
+        assertThat(idx.find("US| TV HD")).isNull()
+    }
+
+    @Test
+    fun `a provider name that is only tag words gets no match`() {
+        val idx = index("tv.uk" to "TV Channel", "tvwest.uk" to "TV West")
+
+        assertThat(idx.find("XXX - RAW TV")).isNull()
+        assertThat(idx.find("UK| HD")).isNull()
+    }
+
+    @Test
+    fun `divider rows never match the real channel they are named after`() {
+        // Real: category dividers that are playable rows in the provider list.
+        val idx = index(
+            "relaxtv.cz" to "CZ| RELAX TV",
+            "romaniatv.ro" to "RO| ROMANIA TV",
+            "prime.hu" to "HU| PRIME",
+        )
+
+        assertThat(idx.find("###### RELAX 4K ######")).isNull()
+        assertThat(idx.find("###### ROMANIA ######")).isNull()
+        assertThat(idx.find("#### PRIME ᴿᴬᵂ ⁶⁰ᶠᵖˢ #####")).isNull()
+        // The real channel of the same name still matches.
+        assertThat(idx.find("HU| PRIME")).isEqualTo("prime.hu")
+    }
+
+    @Test
+    fun `adult channels never borrow a mainstream guide and never lend theirs`() {
+        val idx = index(
+            "disney.us" to "Disney Channel",
+            "cartoonnetwork.us" to "Cartoon Network",
+            "adultswim.us" to "Adult Swim",
+            "xxxsomething.us" to "XXX Something",
+        )
+
+        assertThat(idx.find("XXX - Disney Channel")).isNull()
+        assertThat(idx.find("XXX| Cartoon Network")).isNull()
+        assertThat(idx.find("US| ADULT Cartoon Network HD")).isNull()
+        assertThat(idx.find("18+ Disney Channel")).isNull()
+        assertThat(idx.find("XXX Something")).isNull()
+        // The mainstream channels still match, and so does a real name that merely contains the word.
+        assertThat(idx.find("US| DISNEY CHANNEL HD")).isEqualTo("disney.us")
+        assertThat(idx.find("Cartoon Network")).isEqualTo("cartoonnetwork.us")
     }
 
     @Test
@@ -96,9 +329,9 @@ class EpgMatcherTest {
             "skyatlantic.uk" to "Sky Atlantic",
         )
 
-        assertThat(idx.match(keyOf("UK| BBC ONE HD/RAW"))).isEqualTo("bbc1.uk")
-        assertThat(idx.match(keyOf("UK| BBC TWO FHD"))).isEqualTo("bbc2.uk")
-        assertThat(idx.match(keyOf("UK| CHANNEL 4 hevc"))).isEqualTo("channel4.uk")
-        assertThat(idx.match(keyOf("UK| SKY ATLANTIC ᴴᴰ"))).isEqualTo("skyatlantic.uk")
+        assertThat(idx.find("UK| BBC ONE HD/RAW")).isEqualTo("bbc1.uk")
+        assertThat(idx.find("UK| BBC TWO FHD")).isEqualTo("bbc2.uk")
+        assertThat(idx.find("UK| CHANNEL 4 hevc")).isEqualTo("channel4.uk")
+        assertThat(idx.find("UK| SKY ATLANTIC ᴴᴰ")).isEqualTo("skyatlantic.uk")
     }
 }

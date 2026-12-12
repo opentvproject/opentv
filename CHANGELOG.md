@@ -8,6 +8,14 @@
 - **Switch off progress bars and strength marks.** A new switch in Settings → Display &
   playback hides the programme progress bars and the per-channel strength marks in the guide
   and channel list, for a lighter guide on older boxes. They stay on by default. (#72)
+- **Fewer wrong guides.** The guide no longer pairs a channel with another one whose name merely
+  starts the same way (`Bridge` with `Bridgeport Islanders`, a local `NBC 10 KNOXVILLE` with the
+  network `NBC`, `ZDF` with `ZDF Info`). Divider rows and adult-marked channels get no guessed
+  guide. A channel that now shows no guide can still be matched by hand.
+- **`XXX|` channels in M3U playlists are kept apart from mainstream ones.** `XXX` is no longer
+  read as a country code, so `XXX| Disney Channel` stops folding into `Disney Channel`. In an M3U
+  playlist, an `XXX|` channel that shares its `tvg-id` with an earlier entry gets a new identity
+  once, and loses its favourite, hidden and renamed state that one time.
 
 ## 0.14.8
 

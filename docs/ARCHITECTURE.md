@@ -99,6 +99,34 @@ This is why `M3uParser` works so hard to produce a **stable** `streamId` for pla
 every refresh looks like a completely new set of channels, and the user's favourites silently
 vanish.
 
+## Adult content and merging: what is covered, and a known gap
+
+Parental controls are **category based**: the user marks category groups adult, and the guide,
+All channels and search hide them until the PIN unlocks the session. That filter runs on the
+*lists*. Two things happen before it, and they are where a wrong merge could put an adult stream
+in front of a child, so they are deliberately conservative:
+
+- **Grouping.** `ChannelNameNormalizer` never strips an `XXX` prefix as a country code, so
+  `XXX - Disney Channel` keeps its own group key and cannot fold into `Disney Channel`.
+- **Guide matching.** `EpgMatcher` gives a name with a whole-word adult marker (`XXX`, `porn`,
+  `adult`, `18+`, `erotic`) no guide match and keeps such names out of the index. It errs loud:
+  a missing guide is an annoyance, a wrong one is not. The one exception is a name that cleans
+  to exactly `Adult Swim`; `XXX Adult Swim` or `Adult Swim 18+` are still refused.
+
+**Known gap (not fixed in the matcher change, and not introduced by it).**
+`ChannelDao.variantsInGroup` collects every channel with the same group key across *all*
+categories and does not check the adult-hidden set. Quality switching (`variants`) and the record
+source picker (`recordSourceOptions`) use it. So if a mainstream channel and a channel in a
+locked category ever share a group key, the switcher can land on the locked stream. Adult
+channels with a plain brand name and no marker are protected only by their category being locked.
+Both the query and the unfiltered grouping date from v0.3.0.
+
+It is not fixed alongside the matcher because the fix changes playback paths, not matching: the
+DAO query needs the locked category ids and the unlock state threaded through
+`CatalogRepository.variants` and `recordSourceOptions`, with its own tests and its own
+review. The intended fix is to drop locked-category channels from that group lookup unless the
+session is unlocked. Until then, do not describe parental controls as covering quality variants.
+
 ## SQLite's bound-variable limit is a real constraint here
 
 Two queries are written in a non-obvious way because of it, and both are marked in the code.
