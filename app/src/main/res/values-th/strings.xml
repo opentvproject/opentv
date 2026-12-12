@@ -556,6 +556,47 @@
     <string name="settings_edit_provider_title">แก้ไขผู้ให้บริการ</string>
     <string name="settings_categories_title">หมวดหมู่</string>
     <string name="settings_categories_subtitle">ซ่อนหรือจัดเรียงหมวดหมู่ช่องทีวี ซีรีส์ และ VOD ใหม่</string>
+    <string name="prefix_title">ซ่อนตามคำนำหน้า</string>
+    <string name="prefix_subtitle">ซ่อนช่องตามแท็กที่อยู่หน้าชื่อ เช่น US| หรือ HINDI|</string>
+    <string name="prefix_intro">ผู้ให้บริการจะใส่แท็กไว้หน้าชื่อช่อง ติ๊กแท็กที่คุณไม่เคยดู แท็กเป็นของผู้ให้บริการเอง จึงควรดูชื่อตัวอย่างเพื่อดูว่าแต่ละแท็กครอบคลุมอะไรบ้าง</string>
+    <string name="prefix_loading">กำลังอ่านช่องของคุณ…</string>
+    <string name="prefix_empty">ไม่พบช่องที่มีแท็ก เพิ่มผู้ให้บริการและรอให้ซิงค์เสร็จก่อน</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="other">%1$d ช่อง</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="other">%1$d แท็ก</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="other">%1$d หมวดหมู่</item>
+    </plurals>
+    <string name="prefix_summary">เลือกแล้ว %1$s ใน %2$s</string>
+    <string name="prefix_summary_categories">จะปิด %1$s</string>
+    <string name="prefix_row_also">เขียนเป็น %1$s ด้วย</string>
+    <string name="prefix_review">ตรวจสอบ</string>
+    <string name="prefix_done_channels_only">ซ่อน %1$s แล้ว</string>
+    <string name="prefix_review_hint">ขึ้นและลงเพื่อเลื่อน ขวาแสดงทุกบรรทัดของกลุ่มบนสุด ซ้ายพับกลับหรือไปที่ปุ่ม</string>
+    <string name="prefix_review_more_hint">ขวา: แสดงทั้งหมด</string>
+    <string name="prefix_review_fewer_hint">ซ้าย: แสดงน้อยลง</string>
+    <plurals name="prefix_n_more">
+        <item quantity="other">… และอีก %1$d รายการ</item>
+    </plurals>
+    <string name="prefix_undo">เลิกทำตัวกรองล่าสุด (%1$s)</string>
+    <string name="prefix_restored">กู้คืน %1$s แล้ว หมวดหมู่ที่เปิดกลับมาอาจใช้เวลาสักครู่ในการดาวน์โหลด</string>
+    <string name="prefix_leave_title">ทิ้งรายการที่เลือกไหม</string>
+    <string name="prefix_leave_message">คุณติ๊กแท็กไว้แต่ยังไม่ได้ซ่อนอะไรเลย หากออกตอนนี้ รายการที่เลือกจะหายไป</string>
+    <string name="prefix_leave_discard">ทิ้ง</string>
+    <string name="prefix_leave_keep">แก้ไขต่อ</string>
+    <string name="prefix_select_all">เลือกทั้งหมด</string>
+    <string name="prefix_clear">ยกเลิกการเลือกทั้งหมด</string>
+    <string name="prefix_confirm_title">ซ่อน %1$s ไหม</string>
+    <string name="prefix_confirm_subtitle">ไม่มีสิ่งใดถูกลบ แสดงช่องอีกครั้งได้ที่ ช่อง และเปิดหมวดหมู่กลับได้ที่ หมวดหมู่</string>
+    <string name="prefix_confirm_hide">ซ่อนช่อง</string>
+    <string name="prefix_categories_header">หมวดหมู่ที่จะปิด (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">ซ่อน %1$s และปิด %2$s แล้ว</string>
+    <string name="prefix_replaces_undo">เลิกทำได้เฉพาะตัวกรองล่าสุดเท่านั้น ตัวกรองนี้จะแทนที่การเลิกทำของตัวกรองก่อนหน้า (%1$s)</string>
+    <string name="prefix_save_failed">ไม่มีสิ่งใดถูกซ่อน: บันทึกข้อมูลสำหรับเลิกทำไม่ได้ ลองเพิ่มพื้นที่เก็บข้อมูลแล้วลองอีกครั้ง</string>
     <string name="settings_manage_categories_button">จัดการหมวดหมู่ (จัดเรียงหรือซ่อน)</string>
     <string name="categories_count_summary">%1$d หมวดหมู่ (ซ่อน %2$d)</string>
     <string name="categories_show_all">แสดงทั้งหมด</string>

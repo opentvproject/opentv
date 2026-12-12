@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Szolgáltató szerkesztése</string>
     <string name="settings_categories_title">Kategóriák</string>
     <string name="settings_categories_subtitle">TV-csatorna-, sorozat- és VOD-kategóriák elrejtése vagy átrendezése</string>
+    <string name="prefix_title">Elrejtés előtag szerint</string>
+    <string name="prefix_subtitle">Csatornák elrejtése a nevük előtti címke alapján, például US| vagy HINDI|</string>
+    <string name="prefix_intro">A szolgáltatók címkét tesznek a csatornanevek elé. Jelölje be azokat, amelyeket soha nem néz. A címkéket a szolgáltató adja, ezért a mintanevekből nézze meg, mit takar az egyes címke.</string>
+    <string name="prefix_loading">Csatornák beolvasása…</string>
+    <string name="prefix_empty">Nem található címkés csatorna. Adjon hozzá egy szolgáltatót, és várja meg, amíg befejezi a szinkronizálást.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d csatorna</item>
+        <item quantity="other">%1$d csatorna</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d címke</item>
+        <item quantity="other">%1$d címke</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d kategória</item>
+        <item quantity="other">%1$d kategória</item>
+    </plurals>
+    <string name="prefix_summary">Kijelölve: %1$s (%2$s)</string>
+    <string name="prefix_summary_categories">Kikapcsolódna: %1$s</string>
+    <string name="prefix_row_also">más írásmóddal: %1$s</string>
+    <string name="prefix_review">Áttekintés</string>
+    <string name="prefix_done_channels_only">Elrejtve: %1$s.</string>
+    <string name="prefix_review_hint">A Fel és Le görget. A Jobbra a legfelső csoport minden sorát megmutatja, a Balra visszacsukja, vagy a gombokra lép.</string>
+    <string name="prefix_review_more_hint">Jobbra: összes megjelenítése</string>
+    <string name="prefix_review_fewer_hint">Balra: kevesebb megjelenítése</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… és még %1$d</item>
+        <item quantity="other">… és még %1$d</item>
+    </plurals>
+    <string name="prefix_undo">Utolsó szűrő visszavonása (%1$s)</string>
+    <string name="prefix_restored">Visszaállítva: %1$s. A visszakapcsolt kategóriák letöltése eltarthat egy ideig.</string>
+    <string name="prefix_leave_title">Elveti a kijelölést?</string>
+    <string name="prefix_leave_message">Bejelölt címkéket, de még semmi sincs elrejtve. Ha most kilép, a kijelölés elvész.</string>
+    <string name="prefix_leave_discard">Elvetés</string>
+    <string name="prefix_leave_keep">Szerkesztés folytatása</string>
+    <string name="prefix_select_all">Összes kijelölése</string>
+    <string name="prefix_clear">Kijelölés megszüntetése</string>
+    <string name="prefix_confirm_title">Elrejtés: %1$s?</string>
+    <string name="prefix_confirm_subtitle">Semmi sem törlődik. A csatornákat a Csatornák menüpontban jelenítheti meg újra, a kategóriákat a Kategóriák menüpontban kapcsolhatja vissza.</string>
+    <string name="prefix_confirm_hide">Csatornák elrejtése</string>
+    <string name="prefix_categories_header">Kikapcsolandó kategóriák (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Elrejtve: %1$s. Kikapcsolva: %2$s.</string>
+    <string name="prefix_replaces_undo">Csak az utolsó szűrő vonható vissza. Ez felváltja az előző szűrő visszavonását (%1$s).</string>
+    <string name="prefix_save_failed">Semmi sem lett elrejtve: a visszavonási adatokat nem sikerült menteni. Szabadítson fel tárhelyet, és próbálja újra.</string>
     <string name="settings_manage_categories_button">Kategóriák kezelése (átrendezés vagy elrejtés)</string>
     <string name="categories_count_summary">%1$d kategória (%2$d elrejtve)</string>
     <string name="categories_show_all">Összes megjelenítése</string>

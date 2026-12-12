@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">प्रदाता एडिट करें</string>
     <string name="settings_categories_title">श्रेणियां</string>
     <string name="settings_categories_subtitle">टीवी चैनल, शोज़ और VOD श्रेणियां छिपाएं या उनका क्रम बदलें</string>
+    <string name="prefix_title">प्रीफ़िक्स से छिपाएं</string>
+    <string name="prefix_subtitle">चैनलों को उनके नाम के आगे लगे टैग से छिपाएं, जैसे US| या HINDI|</string>
+    <string name="prefix_intro">प्रदाता चैनलों के नाम के आगे एक टैग लगाते हैं। जिन्हें आप कभी नहीं देखते, उन्हें चुनें। टैग प्रदाता के अपने होते हैं, इसलिए हर टैग में क्या शामिल है यह जानने के लिए उदाहरण नाम देखें।</string>
+    <string name="prefix_loading">आपके चैनल पढ़े जा रहे हैं…</string>
+    <string name="prefix_empty">टैग वाले कोई चैनल नहीं मिले। एक प्रदाता जोड़ें और पहले उसका सिंक पूरा होने दें।</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d चैनल</item>
+        <item quantity="other">%1$d चैनल</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d टैग</item>
+        <item quantity="other">%1$d टैग</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d श्रेणी</item>
+        <item quantity="other">%1$d श्रेणियां</item>
+    </plurals>
+    <string name="prefix_summary">%2$s में %1$s चुने गए</string>
+    <string name="prefix_summary_categories">बंद होंगी: %1$s</string>
+    <string name="prefix_row_also">%1$s के रूप में भी लिखा जाता है</string>
+    <string name="prefix_review">समीक्षा करें</string>
+    <string name="prefix_done_channels_only">%1$s छिपाए गए।</string>
+    <string name="prefix_review_hint">ऊपर और नीचे से स्क्रॉल करें। दायां सबसे ऊपर वाले समूह की हर पंक्ति दिखाता है, बायां उसे फिर से समेटता है या बटनों पर ले जाता है।</string>
+    <string name="prefix_review_more_hint">दायां: सभी दिखाएं</string>
+    <string name="prefix_review_fewer_hint">बायां: कम दिखाएं</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… और %1$d अन्य</item>
+        <item quantity="other">… और %1$d अन्य</item>
+    </plurals>
+    <string name="prefix_undo">अंतिम फ़िल्टर पूर्ववत करें (%1$s)</string>
+    <string name="prefix_restored">%1$s वापस लाए गए। फिर से चालू की गई श्रेणियों को डाउनलोड होने में थोड़ा समय लग सकता है।</string>
+    <string name="prefix_leave_title">अपना चयन छोड़ें?</string>
+    <string name="prefix_leave_message">आपने टैग चुने हैं, लेकिन अभी तक कुछ भी छिपाया नहीं गया है। अगर आप अभी निकलते हैं, तो आपका चयन खो जाएगा।</string>
+    <string name="prefix_leave_discard">छोड़ें</string>
+    <string name="prefix_leave_keep">संपादन जारी रखें</string>
+    <string name="prefix_select_all">सभी चुनें</string>
+    <string name="prefix_clear">सभी का चयन हटाएं</string>
+    <string name="prefix_confirm_title">%1$s छिपाएं?</string>
+    <string name="prefix_confirm_subtitle">कुछ भी हटाया नहीं जाता। चैनलों को चैनल में फिर से दिखाएं, और श्रेणियों को श्रेणियां में फिर से चालू करें।</string>
+    <string name="prefix_confirm_hide">चैनल छिपाएं</string>
+    <string name="prefix_categories_header">बंद होने वाली श्रेणियां (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">%1$s छिपाए गए और %2$s बंद की गईं।</string>
+    <string name="prefix_replaces_undo">केवल अंतिम फ़िल्टर पूर्ववत किया जा सकता है। यह आपके पिछले फ़िल्टर (%1$s) को पूर्ववत करने के विकल्प की जगह ले लेगा।</string>
+    <string name="prefix_save_failed">कुछ भी नहीं छिपाया गया: पूर्ववत करने का रिकॉर्ड सहेजा नहीं जा सका। थोड़ी स्टोरेज खाली करें और फिर से कोशिश करें।</string>
     <string name="settings_manage_categories_button">श्रेणियां प्रबंधित करें (क्रम बदलें या छिपाएं)</string>
     <string name="categories_count_summary">%1$d श्रेणियां (%2$d छिपी हुई)</string>
     <string name="categories_show_all">सभी दिखाएं</string>

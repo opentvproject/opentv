@@ -562,6 +562,55 @@
     <string name="settings_edit_provider_title">Editează furnizorul</string>
     <string name="settings_categories_title">Categorii</string>
     <string name="settings_categories_subtitle">Ascunde sau reordonează categoriile de canale TV, seriale și VOD</string>
+    <string name="prefix_title">Ascunde după prefix</string>
+    <string name="prefix_subtitle">Ascunde canalele după eticheta din fața numelui, cum ar fi US| sau HINDI|</string>
+    <string name="prefix_intro">Furnizorii pun o etichetă în fața numelor canalelor. Bifează-le pe cele pe care nu le urmărești niciodată. Etichetele sunt ale furnizorului, așa că verifică numele de exemplu ca să vezi ce acoperă fiecare.</string>
+    <string name="prefix_loading">Se citesc canalele tale…</string>
+    <string name="prefix_empty">Nu s-au găsit canale cu etichete. Adaugă un furnizor și lasă-l să termine mai întâi sincronizarea.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d canal</item>
+        <item quantity="few">%1$d canale</item>
+        <item quantity="other">%1$d de canale</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d etichetă</item>
+        <item quantity="few">%1$d etichete</item>
+        <item quantity="other">%1$d de etichete</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d categorie</item>
+        <item quantity="few">%1$d categorii</item>
+        <item quantity="other">%1$d de categorii</item>
+    </plurals>
+    <string name="prefix_summary">Selecție: %1$s în %2$s</string>
+    <string name="prefix_summary_categories">Ar dezactiva și %1$s</string>
+    <string name="prefix_row_also">scrisă și %1$s</string>
+    <string name="prefix_review">Verifică</string>
+    <string name="prefix_done_channels_only">Ai ascuns %1$s.</string>
+    <string name="prefix_review_hint">Sus și Jos derulează. Dreapta arată toate rândurile grupului de sus, Stânga îl restrânge sau trece la butoane.</string>
+    <string name="prefix_review_more_hint">Dreapta: arată tot</string>
+    <string name="prefix_review_fewer_hint">Stânga: arată mai puțin</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… și încă %1$d</item>
+        <item quantity="few">… și încă %1$d</item>
+        <item quantity="other">… și încă %1$d</item>
+    </plurals>
+    <string name="prefix_undo">Anulează ultimul filtru (%1$s)</string>
+    <string name="prefix_restored">Ai restaurat %1$s. Categoriile reactivate pot avea nevoie de un moment pentru descărcare.</string>
+    <string name="prefix_leave_title">Renunți la selecție?</string>
+    <string name="prefix_leave_message">Ai bifat etichete, dar nu s-a ascuns nimic. Dacă ieși acum, selecția se pierde.</string>
+    <string name="prefix_leave_discard">Renunță</string>
+    <string name="prefix_leave_keep">Continuă editarea</string>
+    <string name="prefix_select_all">Selectează tot</string>
+    <string name="prefix_clear">Deselectează tot</string>
+    <string name="prefix_confirm_title">Ascunzi %1$s?</string>
+    <string name="prefix_confirm_subtitle">Nu se șterge nimic. Reafișează canalele din Canale și reactivează categoriile din Categorii.</string>
+    <string name="prefix_confirm_hide">Ascunde canalele</string>
+    <string name="prefix_categories_header">Categorii care vor fi dezactivate (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Ai ascuns %1$s și ai dezactivat %2$s.</string>
+    <string name="prefix_replaces_undo">Doar ultimul filtru poate fi anulat. Acesta înlocuiește anularea filtrului tău anterior (%1$s).</string>
+    <string name="prefix_save_failed">Nu s-a ascuns nimic: datele pentru anulare nu au putut fi salvate. Eliberează spațiu de stocare și încearcă din nou.</string>
     <string name="settings_manage_categories_button">Gestionează categoriile (reordonare sau ascundere)</string>
     <string name="categories_count_summary">%1$d categorii (%2$d ascunse)</string>
     <string name="categories_show_all">Afișează tot</string>

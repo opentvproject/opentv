@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Modifica provider</string>
     <string name="settings_categories_title">Categorie</string>
     <string name="settings_categories_subtitle">Nascondi o riordina le categorie di canali TV, serie e VOD</string>
+    <string name="prefix_title">Nascondi per prefisso</string>
+    <string name="prefix_subtitle">Nascondi i canali in base all\'etichetta davanti al nome, come US| o HINDI|</string>
+    <string name="prefix_intro">I provider mettono un\'etichetta davanti al nome dei canali. Spunta quelle che non guardi mai. Le etichette sono del provider, quindi controlla i nomi di esempio per capire cosa copre ciascuna.</string>
+    <string name="prefix_loading">Lettura dei tuoi canali…</string>
+    <string name="prefix_empty">Nessun canale con etichetta trovato. Aggiungi un provider e attendi che finisca la sincronizzazione.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d canale</item>
+        <item quantity="other">%1$d canali</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d etichetta</item>
+        <item quantity="other">%1$d etichette</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d categoria</item>
+        <item quantity="other">%1$d categorie</item>
+    </plurals>
+    <string name="prefix_summary">Selezione: %1$s in %2$s</string>
+    <string name="prefix_summary_categories">Disattiverebbe anche %1$s</string>
+    <string name="prefix_row_also">scritta anche %1$s</string>
+    <string name="prefix_review">Rivedi</string>
+    <string name="prefix_done_channels_only">Hai nascosto %1$s.</string>
+    <string name="prefix_review_hint">Su e Giù scorrono. Destra mostra tutte le righe del gruppo in alto, Sinistra lo richiude o va ai pulsanti.</string>
+    <string name="prefix_review_more_hint">Destra: mostra tutto</string>
+    <string name="prefix_review_fewer_hint">Sinistra: mostra meno</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… e %1$d altro</item>
+        <item quantity="other">… e altri %1$d</item>
+    </plurals>
+    <string name="prefix_undo">Annulla l\'ultimo filtro (%1$s)</string>
+    <string name="prefix_restored">Hai ripristinato %1$s. Le categorie riattivate potrebbero richiedere un momento per il download.</string>
+    <string name="prefix_leave_title">Scartare la selezione?</string>
+    <string name="prefix_leave_message">Hai spuntato delle etichette ma non è stato nascosto nulla. Se esci ora, la selezione andrà persa.</string>
+    <string name="prefix_leave_discard">Scarta</string>
+    <string name="prefix_leave_keep">Continua a modificare</string>
+    <string name="prefix_select_all">Seleziona tutte</string>
+    <string name="prefix_clear">Deseleziona tutte</string>
+    <string name="prefix_confirm_title">Nascondere %1$s?</string>
+    <string name="prefix_confirm_subtitle">Non viene eliminato nulla. Mostra di nuovo i canali in Canali e riattiva le categorie in Categorie.</string>
+    <string name="prefix_confirm_hide">Nascondi canali</string>
+    <string name="prefix_categories_header">Categorie che verranno disattivate (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Hai nascosto %1$s e disattivato %2$s.</string>
+    <string name="prefix_replaces_undo">Si può annullare solo l\'ultimo filtro. Questo sostituisce l\'annullamento del filtro precedente (%1$s).</string>
+    <string name="prefix_save_failed">Non è stato nascosto nulla: impossibile salvare i dati per l\'annullamento. Libera un po\' di spazio e riprova.</string>
     <string name="settings_manage_categories_button">Gestisci categorie (riordina o nascondi)</string>
     <string name="categories_count_summary">%1$d categorie (%2$d nascoste)</string>
     <string name="categories_show_all">Mostra tutte</string>

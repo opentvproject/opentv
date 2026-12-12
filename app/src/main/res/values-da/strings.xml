@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Rediger udbyder</string>
     <string name="settings_categories_title">Kategorier</string>
     <string name="settings_categories_subtitle">Skjul eller omarranger kategorier for TV-kanaler, serier og VOD</string>
+    <string name="prefix_title">Skjul efter præfiks</string>
+    <string name="prefix_subtitle">Skjul kanaler efter mærket foran deres navn, f.eks. US| eller HINDI|</string>
+    <string name="prefix_intro">Udbydere sætter et mærke foran kanalnavne. Markér dem, du aldrig ser. Mærkerne er udbyderens egne, så tjek eksempelnavnene for at se, hvad hvert mærke dækker.</string>
+    <string name="prefix_loading">Læser dine kanaler…</string>
+    <string name="prefix_empty">Ingen kanaler med mærker fundet. Tilføj en udbyder, og lad den synkronisere færdig først.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanaler</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d mærke</item>
+        <item quantity="other">%1$d mærker</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d kategori</item>
+        <item quantity="other">%1$d kategorier</item>
+    </plurals>
+    <string name="prefix_summary">%1$s i %2$s valgt</string>
+    <string name="prefix_summary_categories">Slår også %1$s fra</string>
+    <string name="prefix_row_also">også skrevet %1$s</string>
+    <string name="prefix_review">Gennemse</string>
+    <string name="prefix_done_channels_only">Skjulte %1$s.</string>
+    <string name="prefix_review_hint">Op og Ned ruller. Højre viser alle linjer i gruppen øverst, Venstre folder den sammen igen eller går til knapperne.</string>
+    <string name="prefix_review_more_hint">Højre: vis alle</string>
+    <string name="prefix_review_fewer_hint">Venstre: vis færre</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… og %1$d mere</item>
+        <item quantity="other">… og %1$d mere</item>
+    </plurals>
+    <string name="prefix_undo">Fortryd sidste filter (%1$s)</string>
+    <string name="prefix_restored">Gendannede %1$s. Kategorier, der er slået til igen, kan tage et øjeblik at downloade.</string>
+    <string name="prefix_leave_title">Kassér dit valg?</string>
+    <string name="prefix_leave_message">Du har markeret mærker, men intet er skjult. Hvis du går nu, mister du dit valg.</string>
+    <string name="prefix_leave_discard">Kassér</string>
+    <string name="prefix_leave_keep">Fortsæt redigering</string>
+    <string name="prefix_select_all">Vælg alle</string>
+    <string name="prefix_clear">Fravælg alle</string>
+    <string name="prefix_confirm_title">Skjul %1$s?</string>
+    <string name="prefix_confirm_subtitle">Intet slettes. Vis kanaler igen under Kanaler, og slå kategorier til igen under Kategorier.</string>
+    <string name="prefix_confirm_hide">Skjul kanaler</string>
+    <string name="prefix_categories_header">Kategorier, der slås fra (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Skjulte %1$s og slog %2$s fra.</string>
+    <string name="prefix_replaces_undo">Kun det sidste filter kan fortrydes. Dette erstatter fortrydelsen af dit forrige filter (%1$s).</string>
+    <string name="prefix_save_failed">Intet blev skjult: oplysningerne til at fortryde kunne ikke gemmes. Frigør noget lagerplads, og prøv igen.</string>
     <string name="settings_manage_categories_button">Administrer kategorier (omarranger eller skjul)</string>
     <string name="categories_count_summary">%1$d kategorier (%2$d skjult)</string>
     <string name="categories_show_all">Vis alle</string>
