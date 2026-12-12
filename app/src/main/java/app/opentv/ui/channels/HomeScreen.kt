@@ -313,9 +313,13 @@ fun HomeScreen(
         }
         viewModel.setRowHidden(row, true)
         val name = row.primary.shownName
+        // The rail's own label, so the message names the category the viewer can see there: the
+        // provider's raw name (e.g. "4K UHD 3840P" shown as "3840P") would not match anything on
+        // screen. Source and id together, because two providers can reuse a category id.
+        val categoryKey = AppSettings.categoryKey(row.primary.sourceId, row.primary.categoryId)
+        val railLabel = categories.firstOrNull { categoryKey in it.categoryKeys }?.label
         recordScope.launch {
-            // Source and id together: two providers can reuse a category id.
-            val category = graph.catalogRepository.liveCategories()
+            val category = railLabel ?: graph.catalogRepository.liveCategories()
                 .firstOrNull { it.sourceId == row.primary.sourceId && it.id == row.primary.categoryId }
                 ?.name
             val message = when {
