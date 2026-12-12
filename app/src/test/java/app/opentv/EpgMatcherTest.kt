@@ -39,13 +39,83 @@ class EpgMatcherTest {
     }
 
     @Test
-    fun `a provider name with extra words never claims a shorter guide name`() {
+    fun `a provider name with extra words that are not tags never claims a shorter guide name`() {
         // The extra words are the difference between channels: a local NBC affiliate is not the
         // guide's plain NBC, and ABC Kids is not ABC Boston.
-        val idx = index("nbc.id" to "NBC", "abc.id" to "ABC Boston", "bbc.id" to "BBC One")
+        val idx = index("nbc.id" to "NBC", "abc.id" to "ABC Boston", "disc.id" to "Discovery")
         assertThat(idx.find("US| NBC 10 KNOXVILLE TN (WBIR)")).isNull()
+        assertThat(idx.find("US| NBC 10 KNOXVILLE")).isNull()
         assertThat(idx.find("AU| ABC KIDS NATIONAL")).isNull()
-        assertThat(idx.find("UK| BBC ONE LONDON HD")).isNull()
+        assertThat(idx.find("Discovery Science")).isNull()
+    }
+
+    @Test
+    fun `a provider name may extend the guide name by tag words only`() {
+        // Feed, region and `Channel` words on the provider side don't make it another channel.
+        val cases = listOf(
+            "Discovery Channel" to "Discovery",
+            "History Channel" to "History",
+            "Fox News Channel" to "Fox News",
+            "US| CNN USA" to "CNN",
+            "Disney Channel UK" to "Disney Channel",
+            "Disney Channel UK" to "Disney",
+            "US| HBO EAST" to "HBO",
+            "UK| BBC ONE LONDON HD" to "BBC One",
+        )
+        for ((provider, guide) in cases) {
+            assertThat(index("x.id" to guide).find(provider)).isEqualTo("x.id")
+        }
+    }
+
+    @Test
+    fun `a provider extension prefers the longest guide name and refuses a split`() {
+        val idx = index("hbo.id" to "HBO", "hboeast.id" to "HBO East")
+        assertThat(idx.find("US| HBO EAST USA")).isEqualTo("hboeast.id")
+        // Both directions fit (`Disney` + channel, `Disney Channel` + uk) on different ids.
+        val split = index("disney.id" to "Disney", "disneyuk.id" to "Disney Channel UK")
+        assertThat(split.find("Disney Channel")).isNull()
+    }
+
+    @Test
+    fun `names made only of tag words still match exactly`() {
+        // Guide and provider agree exactly, so there is nothing to guess.
+        val cases = listOf(
+            "AR| TN" to "TN",
+            "US| USA HD" to "USA",
+            "USA" to "US| USA HD",
+            "DE: BR HD" to "BR",
+            "DE: HR HD" to "HR",
+            "RU TV" to "RU TV",
+            "Be TV" to "BeTV",
+            "BeTV" to "Be TV",
+            "My TV" to "My TV",
+            "TV West" to "TV West",
+            "Central TV" to "Central TV",
+            "beIN" to "beIN",
+        )
+        for ((provider, guide) in cases) {
+            assertThat(index("x.id" to guide).find(provider)).isEqualTo("x.id")
+        }
+    }
+
+    @Test
+    fun `a name made only of tag words never matches by prefix in either direction`() {
+        // `USA East` is not `USA` with a feed tag: `USA` alone is too generic to extend.
+        assertThat(index("usa.id" to "USA").find("US| USA EAST")).isNull()
+        assertThat(index("usa.id" to "USA East").find("US| USA")).isNull()
+        // `beIN` splits into the country codes `be` + `in`; a guide channel called `BE` is not it.
+        assertThat(index("be.id" to "BE").find("beIN")).isNull()
+        assertThat(index("rutv.id" to "RU TV").find("RU| RU")).isNull()
+    }
+
+    @Test
+    fun `adult swim keeps its guide but adult-marked names around it do not`() {
+        val idx = index("adultswim.us" to "Adult Swim", "cn.us" to "Cartoon Network")
+        assertThat(idx.find("Adult Swim")).isEqualTo("adultswim.us")
+        assertThat(idx.find("US| ADULT SWIM HD")).isEqualTo("adultswim.us")
+        assertThat(idx.find("XXX Adult Swim")).isNull()
+        assertThat(idx.find("Adult Swim 18+")).isNull()
+        assertThat(idx.find("US| ADULT Cartoon Network HD")).isNull()
     }
 
     @Test
@@ -137,7 +207,7 @@ class EpgMatcherTest {
         // Providers that do fill in epg_channel_id often use the id form directly.
         val idx = index("bbc1.uk" to "BBC One")
 
-        assertThat(idx.match(ChannelNameNormalizer.groupKeyOf("bbc1.uk"))).isEqualTo("bbc1.uk")
+        assertThat(idx.find("bbc1.uk")).isEqualTo("bbc1.uk")
     }
 
     @Test
@@ -181,7 +251,7 @@ class EpgMatcherTest {
     fun `keys too short to mean anything never match`() {
         val idx = index("e.uk" to "E")
 
-        assertThat(idx.match("e")).isNull()
+        assertThat(idx.find("E")).isNull()
         // But two characters is a real channel name in Britain.
         val e4 = index("e4.uk" to "E4")
         assertThat(e4.find("UK| E4 HD")).isEqualTo("e4.uk")

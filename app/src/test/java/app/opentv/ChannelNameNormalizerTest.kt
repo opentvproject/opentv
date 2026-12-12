@@ -151,7 +151,8 @@ class ChannelNameNormalizerTest {
         for (n in fine) assertThat(ChannelNameNormalizer.isAdultName(n)).isFalse()
         // `Adult Swim` is a real mainstream channel and the one honest false positive. A wrongly
         // "adult" row costs a missing guide; a wrongly "not adult" row costs far more, so the
-        // marker errs loud. Locked in so it stays deliberate.
+        // marker errs loud. Locked in so it stays deliberate; the guide matcher carries its own
+        // one-name exception so the channel keeps its guide (see EpgMatcherTest).
         assertThat(ChannelNameNormalizer.isAdultName("Adult Swim")).isTrue()
     }
 

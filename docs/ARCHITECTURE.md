@@ -110,7 +110,8 @@ in front of a child, so they are deliberately conservative:
   `XXX - Disney Channel` keeps its own group key and cannot fold into `Disney Channel`.
 - **Guide matching.** `EpgMatcher` gives a name with a whole-word adult marker (`XXX`, `porn`,
   `adult`, `18+`, `erotic`) no guide match and keeps such names out of the index. It errs loud:
-  `Adult Swim` loses its guide too. A missing guide is an annoyance; a wrong one is not.
+  a missing guide is an annoyance, a wrong one is not. The one exception is a name that cleans
+  to exactly `Adult Swim`; `XXX Adult Swim` or `Adult Swim 18+` are still refused.
 
 **Known gap (not fixed in the matcher change, and not introduced by it).**
 `ChannelDao.variantsInGroup` collects every channel with the same group key across *all*
