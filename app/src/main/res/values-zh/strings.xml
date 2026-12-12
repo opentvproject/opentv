@@ -556,6 +556,47 @@
     <string name="settings_edit_provider_title">编辑提供商</string>
     <string name="settings_categories_title">分类</string>
     <string name="settings_categories_subtitle">隐藏或重新排序电视频道、剧集和点播分类</string>
+    <string name="prefix_title">按前缀隐藏</string>
+    <string name="prefix_subtitle">按频道名称前的标签隐藏频道，例如 US| 或 HINDI|</string>
+    <string name="prefix_intro">提供商会在频道名称前加上标签。勾选从不观看的标签。标签由提供商自行定义，请查看示例名称了解每个标签涵盖的内容。</string>
+    <string name="prefix_loading">正在读取频道…</string>
+    <string name="prefix_empty">未找到带标签的频道。请先添加提供商并等待同步完成。</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="other">%1$d 个频道</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="other">%1$d 个标签</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="other">%1$d 个分类</item>
+    </plurals>
+    <string name="prefix_summary">已在 %2$s 中选择 %1$s</string>
+    <string name="prefix_summary_categories">将关闭 %1$s</string>
+    <string name="prefix_row_also">也写作 %1$s</string>
+    <string name="prefix_review">检查</string>
+    <string name="prefix_done_channels_only">已隐藏 %1$s。</string>
+    <string name="prefix_review_hint">上下键滚动。右键显示顶部分组的所有行，左键将其收起或转到按钮。</string>
+    <string name="prefix_review_more_hint">右键：全部显示</string>
+    <string name="prefix_review_fewer_hint">左键：显示更少</string>
+    <plurals name="prefix_n_more">
+        <item quantity="other">… 还有 %1$d 项</item>
+    </plurals>
+    <string name="prefix_undo">撤销上一次筛选（%1$s）</string>
+    <string name="prefix_restored">已恢复 %1$s。重新开启的分类可能需要一点时间下载。</string>
+    <string name="prefix_leave_title">放弃所选内容？</string>
+    <string name="prefix_leave_message">你已勾选标签，但尚未隐藏任何内容。如果现在离开，所选内容将会丢失。</string>
+    <string name="prefix_leave_discard">放弃</string>
+    <string name="prefix_leave_keep">继续编辑</string>
+    <string name="prefix_select_all">全选</string>
+    <string name="prefix_clear">取消全选</string>
+    <string name="prefix_confirm_title">隐藏 %1$s？</string>
+    <string name="prefix_confirm_subtitle">不会删除任何内容。可在“频道”中重新显示频道，在“分类”中重新开启分类。</string>
+    <string name="prefix_confirm_hide">隐藏频道</string>
+    <string name="prefix_categories_header">将关闭的分类（%1$d）</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">已隐藏 %1$s，并关闭 %2$s。</string>
+    <string name="prefix_replaces_undo">只能撤销最后一次筛选。应用此次筛选后，将无法再撤销上一次筛选（%1$s）。</string>
+    <string name="prefix_save_failed">未隐藏任何内容：无法保存撤销记录。请释放一些存储空间后重试。</string>
     <string name="settings_manage_categories_button">管理分类（排序或隐藏）</string>
     <string name="categories_count_summary">%1$d 个分类（%2$d 个已隐藏）</string>
     <string name="categories_show_all">全部显示</string>

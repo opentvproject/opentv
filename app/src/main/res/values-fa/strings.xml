@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">ویرایش ارائه‌دهنده</string>
     <string name="settings_categories_title">دسته‌ها</string>
     <string name="settings_categories_subtitle">پنهان کردن یا تغییر ترتیب دسته‌های کانال‌ها، سریال‌ها و VOD</string>
+    <string name="prefix_title">پنهان کردن بر اساس پیشوند</string>
+    <string name="prefix_subtitle">پنهان کردن کانال‌ها بر اساس برچسب جلوی نامشان، مانند US| یا HINDI|</string>
+    <string name="prefix_intro">ارائه‌دهندگان یک برچسب جلوی نام کانال‌ها می‌گذارند. برچسب‌هایی را که هرگز تماشا نمی‌کنید علامت بزنید. برچسب‌ها مال خود ارائه‌دهنده‌اند، پس نام‌های نمونه را ببینید تا بفهمید هر کدام شامل چه چیزی است.</string>
+    <string name="prefix_loading">در حال خواندن کانال‌های شما…</string>
+    <string name="prefix_empty">کانال برچسب‌داری پیدا نشد. یک ارائه‌دهنده اضافه کنید و بگذارید ابتدا همگام‌سازی را تمام کند.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d کانال</item>
+        <item quantity="other">%1$d کانال</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d برچسب</item>
+        <item quantity="other">%1$d برچسب</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d دسته</item>
+        <item quantity="other">%1$d دسته</item>
+    </plurals>
+    <string name="prefix_summary">انتخاب‌شده: %1$s در %2$s</string>
+    <string name="prefix_summary_categories">خاموش می‌شود: %1$s</string>
+    <string name="prefix_row_also">به شکل %1$s هم نوشته می‌شود</string>
+    <string name="prefix_review">بازبینی</string>
+    <string name="prefix_done_channels_only">%1$s پنهان شد.</string>
+    <string name="prefix_review_hint">بالا و پایین پیمایش می‌کنند. راست همه ردیف‌های گروه بالایی را نشان می‌دهد، چپ آن را دوباره جمع می‌کند یا به دکمه‌ها می‌رود.</string>
+    <string name="prefix_review_more_hint">راست: نمایش همه</string>
+    <string name="prefix_review_fewer_hint">چپ: نمایش کمتر</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… و %1$d مورد دیگر</item>
+        <item quantity="other">… و %1$d مورد دیگر</item>
+    </plurals>
+    <string name="prefix_undo">لغو آخرین فیلتر (%1$s)</string>
+    <string name="prefix_restored">%1$s بازگردانده شد. بارگیری دسته‌هایی که دوباره روشن شده‌اند ممکن است کمی طول بکشد.</string>
+    <string name="prefix_leave_title">انتخاب شما کنار گذاشته شود؟</string>
+    <string name="prefix_leave_message">برچسب‌هایی را علامت زده‌اید ولی هنوز چیزی پنهان نشده است. اگر اکنون خارج شوید، انتخابتان از دست می‌رود.</string>
+    <string name="prefix_leave_discard">کنار گذاشتن</string>
+    <string name="prefix_leave_keep">ادامه ویرایش</string>
+    <string name="prefix_select_all">انتخاب همه</string>
+    <string name="prefix_clear">لغو انتخاب همه</string>
+    <string name="prefix_confirm_title">%1$s پنهان شود؟</string>
+    <string name="prefix_confirm_subtitle">چیزی حذف نمی‌شود. کانال‌ها را از بخش کانال‌ها دوباره نمایش دهید و دسته‌ها را از بخش دسته‌ها دوباره روشن کنید.</string>
+    <string name="prefix_confirm_hide">پنهان کردن کانال‌ها</string>
+    <string name="prefix_categories_header">دسته‌هایی که خاموش می‌شوند (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">%1$s پنهان شد و %2$s خاموش شد.</string>
+    <string name="prefix_replaces_undo">فقط آخرین فیلتر قابل لغو است. این فیلتر جای امکان لغو فیلتر قبلی شما (%1$s) را می‌گیرد.</string>
+    <string name="prefix_save_failed">چیزی پنهان نشد: سابقه لغو ذخیره نشد. کمی فضای ذخیره‌سازی آزاد کنید و دوباره تلاش کنید.</string>
     <string name="settings_manage_categories_button">مدیریت دسته‌ها (تغییر ترتیب یا پنهان کردن)</string>
     <string name="categories_count_summary">%1$d دسته (%2$d پنهان)</string>
     <string name="categories_show_all">نمایش همه</string>

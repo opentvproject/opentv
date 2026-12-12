@@ -556,6 +556,47 @@
     <string name="settings_edit_provider_title">Sửa nhà cung cấp</string>
     <string name="settings_categories_title">Danh mục</string>
     <string name="settings_categories_subtitle">Ẩn hoặc sắp xếp lại danh mục kênh TV, phim bộ và VOD</string>
+    <string name="prefix_title">Ẩn theo tiền tố</string>
+    <string name="prefix_subtitle">Ẩn kênh theo thẻ đứng trước tên kênh, như US| hoặc HINDI|</string>
+    <string name="prefix_intro">Nhà cung cấp đặt một thẻ trước tên kênh. Đánh dấu những thẻ bạn không bao giờ xem. Các thẻ do nhà cung cấp tự đặt, vì vậy hãy xem tên mẫu để biết mỗi thẻ bao gồm những gì.</string>
+    <string name="prefix_loading">Đang đọc các kênh của bạn…</string>
+    <string name="prefix_empty">Không tìm thấy kênh nào có thẻ. Hãy thêm nhà cung cấp và chờ đồng bộ xong trước.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="other">%1$d kênh</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="other">%1$d thẻ</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="other">%1$d danh mục</item>
+    </plurals>
+    <string name="prefix_summary">Đã chọn %1$s trong %2$s</string>
+    <string name="prefix_summary_categories">Sẽ tắt %1$s</string>
+    <string name="prefix_row_also">còn được viết là %1$s</string>
+    <string name="prefix_review">Xem lại</string>
+    <string name="prefix_done_channels_only">Đã ẩn %1$s.</string>
+    <string name="prefix_review_hint">Lên và Xuống để cuộn. Phải hiện mọi dòng của nhóm trên cùng, Trái thu gọn lại hoặc chuyển đến các nút.</string>
+    <string name="prefix_review_more_hint">Phải: hiện tất cả</string>
+    <string name="prefix_review_fewer_hint">Trái: hiện ít hơn</string>
+    <plurals name="prefix_n_more">
+        <item quantity="other">… và %1$d mục khác</item>
+    </plurals>
+    <string name="prefix_undo">Hoàn tác bộ lọc gần nhất (%1$s)</string>
+    <string name="prefix_restored">Đã khôi phục %1$s. Các danh mục được bật lại có thể mất một lúc để tải xuống.</string>
+    <string name="prefix_leave_title">Bỏ lựa chọn của bạn?</string>
+    <string name="prefix_leave_message">Bạn đã đánh dấu thẻ nhưng chưa ẩn gì cả. Nếu rời đi bây giờ, lựa chọn của bạn sẽ bị mất.</string>
+    <string name="prefix_leave_discard">Bỏ</string>
+    <string name="prefix_leave_keep">Tiếp tục chỉnh sửa</string>
+    <string name="prefix_select_all">Chọn tất cả</string>
+    <string name="prefix_clear">Bỏ chọn tất cả</string>
+    <string name="prefix_confirm_title">Ẩn %1$s?</string>
+    <string name="prefix_confirm_subtitle">Không có gì bị xóa. Hiện lại kênh trong Kênh và bật lại danh mục trong Danh mục.</string>
+    <string name="prefix_confirm_hide">Ẩn kênh</string>
+    <string name="prefix_categories_header">Danh mục sẽ bị tắt (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Đã ẩn %1$s và tắt %2$s.</string>
+    <string name="prefix_replaces_undo">Chỉ có thể hoàn tác bộ lọc gần nhất. Bộ lọc này sẽ thay thế thao tác hoàn tác của bộ lọc trước đó của bạn (%1$s).</string>
+    <string name="prefix_save_failed">Chưa ẩn gì cả: không thể lưu dữ liệu hoàn tác. Hãy giải phóng bớt dung lượng và thử lại.</string>
     <string name="settings_manage_categories_button">Quản lý danh mục (sắp xếp hoặc ẩn)</string>
     <string name="categories_count_summary">%1$d danh mục (%2$d đã ẩn)</string>
     <string name="categories_show_all">Hiện tất cả</string>

@@ -556,6 +556,47 @@
     <string name="settings_edit_provider_title">Edit penyedia</string>
     <string name="settings_categories_title">Kategori</string>
     <string name="settings_categories_subtitle">Sembunyikan atau susun ulang kategori saluran TV, acara TV, dan VOD</string>
+    <string name="prefix_title">Sembunyikan menurut prefiks</string>
+    <string name="prefix_subtitle">Sembunyikan saluran menurut tag di depan namanya, seperti US| atau HINDI|</string>
+    <string name="prefix_intro">Penyedia menaruh tag di depan nama saluran. Centang tag yang tidak pernah Anda tonton. Tag tersebut buatan penyedia sendiri, jadi periksa nama contoh untuk melihat cakupan masing-masing.</string>
+    <string name="prefix_loading">Membaca saluran Anda…</string>
+    <string name="prefix_empty">Tidak ada saluran bertag. Tambahkan penyedia dan biarkan sinkronisasi selesai terlebih dahulu.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="other">%1$d saluran</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="other">%1$d tag</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="other">%1$d kategori</item>
+    </plurals>
+    <string name="prefix_summary">%1$s dalam %2$s dipilih</string>
+    <string name="prefix_summary_categories">%1$s akan dimatikan</string>
+    <string name="prefix_row_also">juga ditulis %1$s</string>
+    <string name="prefix_review">Tinjau</string>
+    <string name="prefix_done_channels_only">%1$s disembunyikan.</string>
+    <string name="prefix_review_hint">Atas dan Bawah untuk menggulir. Kanan menampilkan semua baris grup teratas, Kiri melipatnya kembali atau pindah ke tombol.</string>
+    <string name="prefix_review_more_hint">Kanan: tampilkan semua</string>
+    <string name="prefix_review_fewer_hint">Kiri: tampilkan lebih sedikit</string>
+    <plurals name="prefix_n_more">
+        <item quantity="other">… dan %1$d lainnya</item>
+    </plurals>
+    <string name="prefix_undo">Urungkan filter terakhir (%1$s)</string>
+    <string name="prefix_restored">%1$s dipulihkan. Kategori yang dinyalakan kembali mungkin perlu waktu sebentar untuk diunduh.</string>
+    <string name="prefix_leave_title">Buang pilihan Anda?</string>
+    <string name="prefix_leave_message">Anda sudah mencentang tag, tetapi belum ada yang disembunyikan. Jika keluar sekarang, pilihan Anda akan hilang.</string>
+    <string name="prefix_leave_discard">Buang</string>
+    <string name="prefix_leave_keep">Lanjut mengedit</string>
+    <string name="prefix_select_all">Pilih semua</string>
+    <string name="prefix_clear">Batalkan semua pilihan</string>
+    <string name="prefix_confirm_title">Sembunyikan %1$s?</string>
+    <string name="prefix_confirm_subtitle">Tidak ada yang dihapus. Tampilkan lagi saluran di Saluran, dan nyalakan kembali kategori di Kategori.</string>
+    <string name="prefix_confirm_hide">Sembunyikan saluran</string>
+    <string name="prefix_categories_header">Kategori yang akan dimatikan (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">%1$s disembunyikan dan %2$s dimatikan.</string>
+    <string name="prefix_replaces_undo">Hanya filter terakhir yang dapat diurungkan. Filter ini menggantikan urungan untuk filter Anda sebelumnya (%1$s).</string>
+    <string name="prefix_save_failed">Tidak ada yang disembunyikan: catatan urungan tidak dapat disimpan. Kosongkan sebagian penyimpanan dan coba lagi.</string>
     <string name="settings_manage_categories_button">Kelola kategori (susun ulang atau sembunyikan)</string>
     <string name="categories_count_summary">%1$d kategori (%2$d tersembunyi)</string>
     <string name="categories_show_all">Tampilkan semua</string>
