@@ -173,6 +173,8 @@
     <string name="settings_live_preview_subtitle">Reproduz o canal selecionado no painel de pré-visualização. Desative se o guia engasgar numa box mais antiga.</string>
     <string name="settings_preview_sound_title">Som na pré-visualização</string>
     <string name="settings_preview_sound_subtitle">Reproduz também o áudio do canal em pré-visualização, não só a imagem.</string>
+    <string name="settings_guide_indicators_title">Barras de progresso e indicadores de qualidade</string>
+    <string name="settings_guide_indicators_subtitle">Mostra quanto já passou de cada programa e quão bem cada canal funciona aqui. Desative para um guia mais leve numa box mais antiga.</string>
     <string name="settings_section_playback">Reprodução</string>
     <string name="settings_subtitles_title">Mostrar legendas quando disponíveis</string>
     <string name="settings_subtitles_subtitle">A predefinição para novos canais. Durante a visualização, o botão Legendas no leitor permite escolher uma faixa específica ou desativá-las.</string>

@@ -122,15 +122,23 @@ cheapest possible justification.
 2. **The guide, fast to move with the remote (issue #2).** Two users, on two different cheap
    sticks (Xiaomi TV Stick 2nd gen, Shield TV), say the same thing: moving around the EPG with
    the d-pad is laggy. It is the most-reported thing our users say, and the fastest guide
-   navigation is the complaint every app in the category has. **Improved in 0.12.3** — the guide
-   read the clock afresh on every pass, so every arrow press invalidated every visible row; the
-   clock now comes from the screen's, and the rows' callbacks are remembered. Measured on a
-   stick: ten presses down the guide redrew **77 rows before, 30 after**, the draw halved, and
-   the input latency fell from 21 ms to 14 ms — one frame instead of two. **What is left:** the
-   preview still re-tunes the stream 700 ms after the highlight settles and the codec takes
-   about a second to come up, which is the tail the user feels as a freeze; and the p90 frame is
-   still ~75 ms, which the measurements point at the vertical scroll rather than at the
-   composition.
+   navigation is the complaint every app in the category has. **Improved in 0.12.3** — the rows'
+   callbacks are remembered. Measured on a stick: ten presses down the guide redrew **77 rows
+   before, 30 after**, the draw halved, and the input latency fell from 21 ms to 14 ms — one frame
+   instead of two. That release also meant to stop the guide reading the clock afresh on every
+   pass, but the grid and the channel list both still called `System.currentTimeMillis()` during
+   composition and handed it to every row, so every arrow press still recomposed every visible
+   row. **Fixed properly after 0.14.7** (with a 9,000-channel report on an Onn box): the screen
+   owns a clock that ticks on the minute boundary and on every resume, and rows get a time that
+   only changes at those ticks, so a press only recomposes the rows whose highlight moved. Each
+   row's strip also composes only the blocks near the screen and near the focused block (the
+   rest of the 24-hour day becomes spacers of the same width, laid out in whole pixels from
+   absolute offsets so nothing drifts), which cuts the cost of every row the vertical scroll
+   brings in.
+   Progress bars and strength marks can be switched off in Settings (issue #72). **What is
+   left:** the preview still re-tunes the stream 700 ms after the highlight settles and the codec
+   takes about a second to come up, which is the tail the user feels as a freeze; and these
+   changes have not yet been re-measured on a stick.
 3. **A settings file you can export and import.** The LAN sync moves the *state* (positions,
    favourites, hidden channels, recordings); it does not move the *configuration* — the sources,
    the preferences, the recording target. That is what issue #10 asks for, and it is the

@@ -1,0 +1,174 @@
+/*
+ * This file is part of OpenTV.
+ * Copyright (C) 2026 The OpenTV Contributors
+ * Licensed under the GNU General Public License v3.0 or later.
+ */
+package app.opentv.ui.channels
+
+import androidx.compose.runtime.Immutable
+import kotlin.math.roundToInt
+
+/**
+ * The guide's clock. Rows are handed a time that only changes once a minute, on the minute
+ * boundary: an input that stays put between ticks lets Compose skip every row whose inputs did
+ * not change, so a d-pad press redraws the two rows whose highlight moved instead of every row
+ * on screen. The value itself is the real time at the tick, not a rounded one, so after a resume
+ * the live highlight is right at once.
+ */
+object GuideClock {
+    const val MINUTE_MILLIS = 60_000L
+
+    /**
+     * How long to wait so the next tick lands on the next minute boundary. Never zero, so a tick
+     * that wakes exactly on the boundary waits a full minute rather than spinning.
+     */
+    fun millisUntilNextMinute(millis: Long): Long = MINUTE_MILLIS - Math.floorMod(millis, MINUTE_MILLIS)
+}
+
+/**
+ * One piece of a guide row's programme strip, left to right: either empty space or a programme
+ * block. Sizes are whole pixels along the strip, measured from the window's start.
+ */
+@Immutable
+sealed interface StripSlot {
+    val widthPx: Int
+
+    /** Space with nothing to draw: a gap in the schedule. */
+    @Immutable
+    data class Gap(override val widthPx: Int) : StripSlot
+
+    /** The programme at [index] in the row's list, drawn from [startPx] to [endPx]. */
+    @Immutable
+    data class Block(val index: Int, val startPx: Int, val endPx: Int) : StripSlot {
+        override val widthPx: Int get() = endPx - startPx
+    }
+}
+
+/** The part of the strip worth composing, in pixels from the window's start. */
+@Immutable
+data class StripSpan(val fromPx: Int, val toPx: Int)
+
+/**
+ * The arithmetic behind a guide row's programme strip, kept out of Compose so it can be tested.
+ *
+ * Every row composes into one shared horizontal scroll that spans the whole day, but only a few
+ * hours of it are on screen. [toCompose] leaves out the blocks that are well off screen; the
+ * rest are placed at their absolute offsets in a strip of fixed width, so the strip keeps its
+ * exact length (and the scroll its exact extent) while composing a fraction of the blocks. That matters most when the guide scrolls down: each row
+ * that comes into view is composed from scratch.
+ *
+ * Everything is in whole pixels taken from rounded *absolute* positions. Rounding each piece's
+ * width on its own would let the error add up along the row — at a fractional density (1.33, or
+ * a 90 % guide size at 2×) blocks would drift off the time header.
+ */
+object GuideStrip {
+
+    /** Extra blocks kept either side of the visible span. */
+    const val SPAN_NEIGHBOURS = 1
+
+    /**
+     * Blocks always kept either side of the focused one. The scroll trails focus while it
+     * animates and a held RIGHT is not throttled, so the d-pad must find its next block from
+     * focus, not from where the scroll happens to be.
+     */
+    const val FOCUS_NEIGHBOURS = 3
+
+    /** [dp] from the window's start as an absolute pixel offset. */
+    fun px(dp: Float, density: Float): Int = (dp * density).roundToInt()
+
+    /**
+     * Lays out the programmes of one row. Starts and ends are parallel lists, start-ordered.
+     *
+     * A programme almost over (or a very short one) would otherwise be a sliver too thin to read
+     * its name, so each block is floored at [minBlockDp] and the borrowed width is carried as
+     * debt and repaid out of the following gaps; everything downstream stays aligned with the
+     * time header instead of drifting right. A programme that started before the window is
+     * drawn from the window's start.
+     */
+    fun layout(
+        starts: List<Long>,
+        ends: List<Long>,
+        windowStartMillis: Long,
+        minuteDp: Float,
+        minBlockDp: Float,
+        density: Float,
+    ): List<StripSlot> {
+        val slots = ArrayList<StripSlot>(starts.size * 2)
+        var cursor = windowStartMillis
+        var x = 0f
+        var lastEndPx = 0
+        var debt = 0f
+        for (i in starts.indices) {
+            val start = starts[i].coerceAtLeast(windowStartMillis)
+            val gap = widthDp(cursor, start, minuteDp)
+            val repaid = minOf(debt, gap)
+            debt -= repaid
+            x += gap - repaid
+            val end = ends[i]
+            val trueWidth = widthDp(start, end, minuteDp)
+            val drawn = maxOf(trueWidth, minBlockDp)
+            debt += drawn - trueWidth
+            val startPx = px(x, density)
+            val endPx = px(x + drawn, density)
+            if (startPx > lastEndPx) slots += StripSlot.Gap(startPx - lastEndPx)
+            slots += StripSlot.Block(i, startPx, endPx)
+            lastEndPx = endPx
+            x += drawn
+            cursor = end
+        }
+        return slots
+    }
+
+    /**
+     * The span to compose for a scroll position. The position is rounded down to a step of a
+     * quarter of the viewport, so the span — and with it every row — only changes every few
+     * presses instead of on every pixel of scroll; a step of margin either side means blocks are
+     * already there before they slide in. Returns null while the viewport is unknown, which means
+     * "compose everything".
+     */
+    fun span(scrollPx: Int, viewportPx: Int): StripSpan? {
+        if (viewportPx <= 0) return null
+        val step = maxOf(1, viewportPx / 4)
+        val snapped = scrollPx / step * step
+        return StripSpan(snapped - step, snapped + viewportPx + 2 * step)
+    }
+
+    /**
+     * Which block indices to compose: those overlapping [span] plus [SPAN_NEIGHBOURS] either
+     * side, and [focusedIndex] (when a block in the row has focus) plus [FOCUS_NEIGHBOURS]
+     * either side — wherever the scroll is. Null [span] keeps everything.
+     */
+    fun keep(slots: List<StripSlot>, span: StripSpan?, focusedIndex: Int = -1): (Int) -> Boolean {
+        if (span == null) return { true }
+        val blocks = slots.filterIsInstance<StripSlot.Block>()
+        val first = blocks.indexOfFirst { it.endPx > span.fromPx }
+        val last = blocks.indexOfLast { it.startPx < span.toPx }
+        // When nothing overlaps (a row whose schedule ends early, or starts late), keep the
+        // nearest block on that side of the span.
+        val from = if (first < 0) blocks.size - 1 else first - SPAN_NEIGHBOURS
+        val to = if (last < 0) 0 else last + SPAN_NEIGHBOURS
+        val focusFrom = focusedIndex - FOCUS_NEIGHBOURS
+        val focusTo = focusedIndex + FOCUS_NEIGHBOURS
+        return { i -> i in from..to || (focusedIndex >= 0 && i in focusFrom..focusTo) }
+    }
+
+    /**
+     * The blocks of [slots] worth composing, in order. Each keeps its own absolute
+     * [StripSlot.Block.startPx], so leaving the others out never moves a kept block, and the
+     * strip's width ([totalWidthPx]) does not depend on what is composed.
+     */
+    fun toCompose(slots: List<StripSlot>, span: StripSpan?, focusedIndex: Int = -1): List<StripSlot.Block> {
+        val keep = keep(slots, span, focusedIndex)
+        return slots.filterIsInstance<StripSlot.Block>().filter { keep(it.index) }
+    }
+
+    /** The whole strip's width: the end of its last block. */
+    fun totalWidthPx(slots: List<StripSlot>): Int =
+        (slots.lastOrNull { it is StripSlot.Block } as StripSlot.Block?)?.endPx ?: 0
+
+    /** Minutes between two instants, as strip width in dp. Never negative. */
+    private fun widthDp(fromMillis: Long, toMillis: Long, minuteDp: Float): Float {
+        val minutes = ((toMillis - fromMillis) / GuideClock.MINUTE_MILLIS).coerceAtLeast(0)
+        return minutes * minuteDp
+    }
+}

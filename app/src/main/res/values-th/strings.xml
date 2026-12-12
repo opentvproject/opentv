@@ -172,6 +172,8 @@
     <string name="settings_live_preview_subtitle">เล่นช่องที่เลือกในแผงตัวอย่าง ปิดตัวเลือกนี้หากผังรายการกระตุกบนอุปกรณ์รุ่นเก่า</string>
     <string name="settings_preview_sound_title">เสียงตัวอย่าง</string>
     <string name="settings_preview_sound_subtitle">เล่นเสียงของช่องตัวอย่างด้วย ไม่ใช่แค่ภาพ</string>
+    <string name="settings_guide_indicators_title">แถบความคืบหน้าและเครื่องหมายคุณภาพ</string>
+    <string name="settings_guide_indicators_subtitle">แสดงว่าแต่ละรายการดำเนินไปถึงไหนแล้ว และแต่ละช่องเล่นได้ดีแค่ไหนที่นี่ ปิดตัวเลือกนี้เพื่อให้ผังรายการเบาลงบนอุปกรณ์รุ่นเก่า</string>
     <string name="settings_section_playback">การเล่น</string>
     <string name="settings_subtitles_title">แสดงคำบรรยายเมื่อมีให้ใช้งาน</string>
     <string name="settings_subtitles_subtitle">ค่าเริ่มต้นสำหรับช่องใหม่ ขณะรับชม ปุ่มคำบรรยายในเครื่องเล่นให้คุณเลือกแทร็กที่ต้องการหรือปิดคำบรรยายได้</string>

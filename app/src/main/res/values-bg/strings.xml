@@ -172,6 +172,8 @@
     <string name="settings_live_preview_subtitle">Възпроизвежда избрания канал в панела за преглед. Изключете това, ако програмата забива на по-стара приставка.</string>
     <string name="settings_preview_sound_title">Звук при преглед</string>
     <string name="settings_preview_sound_subtitle">Възпроизвежда и звука на канала за преглед, не само картината.</string>
+    <string name="settings_guide_indicators_title">Ленти за напредък и оценки на сигнала</string>
+    <string name="settings_guide_indicators_subtitle">Показва докъде е стигнало всяко предаване и колко добре върви всеки канал тук. Изключете това за по-лека програма на по-стара приставка.</string>
     <string name="settings_section_playback">Възпроизвеждане</string>
     <string name="settings_subtitles_title">Показване на субтитри, когато има налични</string>
     <string name="settings_subtitles_subtitle">По подразбиране за нови канали. По време на гледане бутонът Субтитри на плейъра ви позволява да изберете конкретна пътека или да ги изключите.</string>

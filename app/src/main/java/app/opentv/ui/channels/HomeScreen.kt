@@ -145,6 +145,7 @@ fun HomeScreen(
     val liveSession = remember { graph.livePlaybackSession }
     val previewMode by settings.guidePreviewMode.collectAsState()
     val channelLayout by settings.channelLayout.collectAsState()
+    val guideIndicators by settings.guideIndicators.collectAsState()
 
     val categories by viewModel.visibleCategoryGroups.collectAsState()
     val rows by viewModel.rows.collectAsState()
@@ -171,6 +172,11 @@ fun HomeScreen(
     var returnFilterResetAttempted by remember { mutableStateOf(true) }
     var guideFocusTargetKey by remember { mutableStateOf<Any?>(null) }
     var guideFocusRequestId by remember { mutableIntStateOf(0) }
+    // The screen's clock, for drawing: the real time at each tick, and it only ticks on the minute
+    // boundary (and on resume). It is the only clock the guide reads, so rows given a time that
+    // only moves once a minute can be skipped on every d-pad press in between (issue #2).
+    // Decisions that need the time to the second (what can be recorded now, what is still to
+    // come) read the wall clock themselves.
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
     // Recording from the guide: what's capturing now, and a scope to kick a capture off.
@@ -262,15 +268,6 @@ fun HomeScreen(
     }
 
     val directionRepeatGate = remember { GuideDirectionRepeatGate() }
-
-    // Re-evaluate "now" once a minute so progress bars advance without leaving the screen.
-    LaunchedEffect(Unit) {
-        while (true) {
-            nowMillis = System.currentTimeMillis()
-            viewModel.tick()
-            delay(60_000)
-        }
-    }
 
     // If the currently selected category gets hidden in settings, return to All Channels.
     LaunchedEffect(categories, selectedCategory) {
@@ -391,6 +388,18 @@ fun HomeScreen(
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    // Advance "now" on each minute boundary so progress bars and the live block move without
+    // leaving the screen. Restarted on every resume, so coming back from the player, another app
+    // or standby shows the right time at once instead of up to a minute late.
+    LaunchedEffect(resumeCount) {
+        while (true) {
+            val wall = System.currentTimeMillis()
+            nowMillis = wall
+            viewModel.tick()
+            delay(GuideClock.millisUntilNextMinute(wall))
+        }
     }
 
     // Hold the screen awake while the guide's live preview is playing — otherwise the box's
@@ -738,6 +747,8 @@ fun HomeScreen(
                             onOpenRowOptions = { row -> channelMenu = row },
                             onRowOptionsRelease = {},
                             onFocusRow = { highlightedRow = it },
+                            nowMillis = nowMillis,
+                            showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                         )
                     } else if (channelLayout == AppSettings.ChannelLayout.LIST) {
@@ -755,13 +766,16 @@ fun HomeScreen(
                                 releaseChannelMenuSelectGuardAfterEventTail()
                             },
                             onFocusRow = onFocusChannel,
+                            nowMillis = nowMillis,
                             onExitLeftFromChannel = onExitLeftChannel,
+                            showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                         )
                     } else {
                         GuideGrid(
                             rows = rows,
                             windowStartMillis = windowStart,
+                            nowMillis = nowMillis,
                             dayOffset = guideDayOffset,
                             selectedKey = highlightedRow?.key,
                             focusRequestKey = guideFocusTargetKey,
@@ -779,6 +793,7 @@ fun HomeScreen(
                             onFocusRow = onFocusChannel,
                             onProgramme = { row, programme -> recordTarget = row to programme },
                             onExitLeftFromChannel = onExitLeftChannel,
+                            showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                         )
                     }
@@ -805,7 +820,10 @@ fun HomeScreen(
                 chosenVariant = sourceOptions.firstOrNull { it.sourceId == channel.sourceId } ?: sourceOptions.first()
             }
         }
-        val liveNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
+        // The real time, not the drawing clock: a programme that began seconds ago is live now.
+        // Re-read when the dialog opens and on each tick, so it stays right while it is open.
+        val decisionNow = remember(programme, nowMillis) { System.currentTimeMillis() }
+        val liveNow = decisionNow in programme.startUtcMillis until programme.endUtcMillis
         val recordingThis = activeRecordings.firstOrNull { it.channelId == channel.id }
         Dialog(onDismissRequest = { recordTarget = null }) {
             Column(
@@ -870,7 +888,7 @@ fun HomeScreen(
                     Spacer(Modifier.height(16.dp))
                 }
 
-                val isPast = programme.endUtcMillis <= nowMillis
+                val isPast = programme.endUtcMillis <= decisionNow
                 val action = RecordActionPolicy.programmeAction(
                     recordingEnabled = recordingEnabled,
                     liveNow = liveNow,
@@ -1014,7 +1032,9 @@ fun HomeScreen(
         val channel = menuRow.primary
         val nowProg = menuRow.now
         val recordingThis = activeRecordings.firstOrNull { it.channelId == channel.id }
-        val upcoming = menuRow.programmes.filter { it.startUtcMillis > nowMillis }.take(8)
+        // The real time, as in the record dialog: what has already started is not "upcoming".
+        val menuNow = remember(menuRow, nowMillis) { System.currentTimeMillis() }
+        val upcoming = menuRow.programmes.filter { it.startUtcMillis > menuNow }.take(8)
         val heldPressFocusRequester = remember(menuRow.key) { FocusRequester() }
         Dialog(
             onDismissRequest = {

@@ -236,6 +236,13 @@ class AppSettings private constructor(context: Context) {
     private val _guidePreviewSound = MutableStateFlow(prefs.getBoolean(KEY_PREVIEW_SOUND, false))
     val guidePreviewSound: StateFlow<Boolean> = _guidePreviewSound.asStateFlow()
 
+    /**
+     * Whether the guide and channel list draw programme progress bars and per-channel strength
+     * marks. On by default; switching them off keeps the guide lighter on a slow box (issue #72).
+     */
+    private val _guideIndicators = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_INDICATORS, true))
+    val guideIndicators: StateFlow<Boolean> = _guideIndicators.asStateFlow()
+
     /** The profile whose watch history is active. Defaults to the built-in profile (id 1). */
     private val _activeProfileId = MutableStateFlow(prefs.getLong(KEY_ACTIVE_PROFILE, 1L))
     val activeProfileId: StateFlow<Long> = _activeProfileId.asStateFlow()
@@ -479,6 +486,11 @@ class AppSettings private constructor(context: Context) {
     fun setGuidePreviewSound(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_PREVIEW_SOUND, enabled).apply()
         _guidePreviewSound.value = enabled
+    }
+
+    fun setGuideIndicators(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_GUIDE_INDICATORS, enabled).apply()
+        _guideIndicators.value = enabled
     }
 
     /** Whether launching the app jumps straight back to the last channel you watched. */
@@ -955,6 +967,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_GUIDE_HISTORY = "guide_history"
         private const val KEY_PREVIEW_VIDEO = "guide_preview_video"
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
+        private const val KEY_GUIDE_INDICATORS = "guide_indicators"
         private const val KEY_PREVIEW_MODE = "guide_preview_mode"
         private const val KEY_PIN_HASH = "parental_pin_hash"
         private const val KEY_HIDDEN_CATS = "hidden_categories"

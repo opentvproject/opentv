@@ -172,6 +172,8 @@
     <string name="settings_live_preview_subtitle">Lit la chaîne sélectionnée dans le panneau d\'aperçu. Désactivez cette option si le guide rame sur un boîtier ancien.</string>
     <string name="settings_preview_sound_title">Son de l\'aperçu</string>
     <string name="settings_preview_sound_subtitle">Diffuse aussi le son de la chaîne en aperçu, pas seulement l\'image.</string>
+    <string name="settings_guide_indicators_title">Barres de progression et indicateurs de qualité</string>
+    <string name="settings_guide_indicators_subtitle">Affiche l\'avancement de chaque programme et la qualité de lecture de chaque chaîne ici. Désactivez cette option pour alléger le guide sur un boîtier ancien.</string>
     <string name="settings_section_playback">Lecture</string>
     <string name="settings_subtitles_title">Afficher les sous-titres lorsqu\'ils sont disponibles</string>
     <string name="settings_subtitles_subtitle">Le réglage par défaut pour les nouvelles chaînes. Pendant le visionnage, le bouton Sous-titres du lecteur permet de choisir une piste précise ou de les désactiver.</string>

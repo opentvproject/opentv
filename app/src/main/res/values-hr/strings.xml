@@ -172,6 +172,8 @@
     <string name="settings_live_preview_subtitle">Reproducira odabrani kanal u prozoru pregleda. Isključite ovo ako vodič trza na starijem uređaju.</string>
     <string name="settings_preview_sound_title">Zvuk pregleda</string>
     <string name="settings_preview_sound_subtitle">Reproducira i zvuk kanala u pregledu, ne samo sliku.</string>
+    <string name="settings_guide_indicators_title">Trake napretka i oznake kvalitete</string>
+    <string name="settings_guide_indicators_subtitle">Prikazuje koliko je svaka emisija odmakla i koliko se dobro svaki kanal ovdje reproducira. Isključite ovo za lakši vodič na starijem uređaju.</string>
     <string name="settings_section_playback">Reprodukcija</string>
     <string name="settings_subtitles_title">Prikaži titlove kad su dostupni</string>
     <string name="settings_subtitles_subtitle">Zadana postavka za nove kanale. Tijekom gledanja, gumb Titlovi na playeru omogućuje odabir određenog zapisa ili njihovo isključivanje.</string>

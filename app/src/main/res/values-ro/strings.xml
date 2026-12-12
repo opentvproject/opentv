@@ -172,6 +172,8 @@
     <string name="settings_live_preview_subtitle">Redă canalul selectat în panoul de previzualizare. Dezactivează dacă ghidul are sacadări pe un dispozitiv mai vechi.</string>
     <string name="settings_preview_sound_title">Sunet previzualizare</string>
     <string name="settings_preview_sound_subtitle">Redă și sunetul canalului previzualizat, nu doar imaginea.</string>
+    <string name="settings_guide_indicators_title">Bare de progres și marcaje de calitate</string>
+    <string name="settings_guide_indicators_subtitle">Arată cât a rulat din fiecare emisiune și cât de bine merge fiecare canal aici. Dezactivează pentru un ghid mai ușor pe un dispozitiv mai vechi.</string>
     <string name="settings_section_playback">Redare</string>
     <string name="settings_subtitles_title">Afișează subtitrări când sunt disponibile</string>
     <string name="settings_subtitles_subtitle">Setarea implicită pentru canale noi. În timpul vizionării, butonul Subtitrări din player îți permite să alegi o pistă anume sau să le dezactivezi.</string>

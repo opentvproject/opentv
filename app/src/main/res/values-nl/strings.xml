@@ -172,6 +172,8 @@
     <string name="settings_live_preview_subtitle">Speelt de geselecteerde zender af in het voorbeeldvenster. Zet dit uit als de gids hapert op een oudere box.</string>
     <string name="settings_preview_sound_title">Voorbeeldgeluid</string>
     <string name="settings_preview_sound_subtitle">Speelt ook het geluid van de voorbeeldzender af, niet alleen het beeld.</string>
+    <string name="settings_guide_indicators_title">Voortgangsbalken en kwaliteitslabels</string>
+    <string name="settings_guide_indicators_subtitle">Toont hoe ver elk programma is en hoe goed elke zender hier speelt. Zet dit uit voor een lichtere gids op een oudere box.</string>
     <string name="settings_section_playback">Weergave</string>
     <string name="settings_subtitles_title">Ondertitels tonen indien beschikbaar</string>
     <string name="settings_subtitles_subtitle">De standaard voor nieuwe zenders. Tijdens het kijken kun je met de knop Ondertitels in de speler een specifiek spoor kiezen of ze uitzetten.</string>

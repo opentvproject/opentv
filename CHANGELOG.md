@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **A faster guide on slower boxes.** Moving through the guide with the remote no longer
+  redraws every channel on screen at each press, and each channel only builds the programmes
+  near the screen instead of the whole day, which helps most with big line-ups. (#2)
+- **Switch off progress bars and strength marks.** A new switch in Settings → Display &
+  playback hides the programme progress bars and the per-channel strength marks in the guide
+  and channel list, for a lighter guide on older boxes. They stay on by default. (#72)
+
 ## 0.14.8
 
 - **Movies and shows load from more Xtream providers.** Panels that send their movie or series

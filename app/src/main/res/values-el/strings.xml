@@ -172,6 +172,8 @@
     <string name="settings_live_preview_subtitle">Αναπαραγωγή του επιλεγμένου καναλιού στο παράθυρο προεπισκόπησης. Απενεργοποιήστε το αν ο οδηγός κολλάει σε παλαιότερη συσκευή.</string>
     <string name="settings_preview_sound_title">Ήχος προεπισκόπησης</string>
     <string name="settings_preview_sound_subtitle">Αναπαραγωγή και του ήχου του καναλιού προεπισκόπησης, όχι μόνο της εικόνας.</string>
+    <string name="settings_guide_indicators_title">Γραμμές προόδου και ενδείξεις ποιότητας</string>
+    <string name="settings_guide_indicators_subtitle">Εμφάνιση του πόσο έχει προχωρήσει κάθε πρόγραμμα και πόσο καλά παίζει κάθε κανάλι εδώ. Απενεργοποιήστε το για πιο ελαφρύ οδηγό σε παλαιότερη συσκευή.</string>
     <string name="settings_section_playback">Αναπαραγωγή</string>
     <string name="settings_subtitles_title">Εμφάνιση υποτίτλων όταν είναι διαθέσιμοι</string>
     <string name="settings_subtitles_subtitle">Η προεπιλογή για νέα κανάλια. Κατά την παρακολούθηση, το κουμπί Υπότιτλοι στον player σάς επιτρέπει να επιλέξετε συγκεκριμένο κομμάτι ή να τους απενεργοποιήσετε.</string>

@@ -172,6 +172,8 @@
     <string name="settings_live_preview_subtitle">Toista valittu kanava esikatseluruudussa. Poista käytöstä, jos opas nykii vanhemmalla laitteella.</string>
     <string name="settings_preview_sound_title">Esikatselun ääni</string>
     <string name="settings_preview_sound_subtitle">Toista myös esikatselukanavan ääni, ei vain kuvaa.</string>
+    <string name="settings_guide_indicators_title">Edistymispalkit ja laatumerkit</string>
+    <string name="settings_guide_indicators_subtitle">Näytä, kuinka pitkällä kukin ohjelma on ja kuinka hyvin kukin kanava toimii täällä. Poista käytöstä, niin opas kevenee vanhemmalla laitteella.</string>
     <string name="settings_section_playback">Toisto</string>
     <string name="settings_subtitles_title">Näytä tekstitys, kun saatavilla</string>
     <string name="settings_subtitles_subtitle">Oletus uusille kanaville. Katsellessasi soittimen Tekstitys-painikkeella voit valita tietyn raidan tai poistaa ne käytöstä.</string>

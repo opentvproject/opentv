@@ -329,6 +329,8 @@
     <string name="settings_live_preview_subtitle">Reproduz a TV ao vivo no painel de prévia. Desative esta opção se o guia apresentar travamentos em dispositivos mais antigos.</string>
     <string name="settings_preview_sound_title">Áudio da prévia</string>
     <string name="settings_preview_sound_subtitle">Reproduz também o áudio do canal na prévia, não apenas a imagem.</string>
+    <string name="settings_guide_indicators_title">Barras de progresso e indicadores de qualidade</string>
+    <string name="settings_guide_indicators_subtitle">Mostra quanto já passou de cada programa e como cada canal reproduz neste dispositivo. Desative esta opção para deixar o guia mais leve em dispositivos mais antigos.</string>
     <string name="settings_guide_history_title">Histórico do guia</string>
     <string name="settings_guide_history_one">Um dia</string>
     <string name="settings_guide_history_three">Três dias</string>
