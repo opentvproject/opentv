@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.9
 
 - **A faster guide on slower boxes.** Moving through the guide with the remote no longer
   redraws every channel on screen at each press, and each channel only builds the programmes
