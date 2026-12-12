@@ -566,10 +566,10 @@
     <string name="settings_categories_title">Kategorie</string>
     <string name="settings_categories_subtitle">Skrývejte nebo měňte pořadí kategorií TV kanálů, seriálů a VOD</string>
     <string name="prefix_title">Skrýt podle prefixu</string>
-    <string name="prefix_subtitle">Skrývejte kanály podle štítku před jejich názvem, např. US| nebo HINDI|</string>
-    <string name="prefix_intro">Poskytovatelé dávají před názvy kanálů štítek. Zaškrtněte ty, které nikdy nesledujete. Štítky určuje sám poskytovatel, proto se podívejte na ukázkové názvy, co který z nich zahrnuje.</string>
+    <string name="prefix_subtitle">Skrývejte kanály podle předpony před jejich názvem, např. US| nebo HINDI|</string>
+    <string name="prefix_intro">Poskytovatelé dávají před názvy kanálů předponu. Zaškrtněte ty, které nikdy nesledujete. Předpony určuje sám poskytovatel, proto se podívejte na ukázkové názvy, co která z nich zahrnuje.</string>
     <string name="prefix_loading">Načítání vašich kanálů…</string>
-    <string name="prefix_empty">Nebyly nalezeny žádné kanály se štítky. Přidejte poskytovatele a nechte ho nejprve dokončit synchronizaci.</string>
+    <string name="prefix_empty">Nebyly nalezeny žádné kanály s předponami. Přidejte poskytovatele a nechte ho nejprve dokončit synchronizaci.</string>
     <plurals name="prefix_n_channels">
         <item quantity="one">%1$d kanál</item>
         <item quantity="few">%1$d kanály</item>
@@ -577,10 +577,10 @@
         <item quantity="other">%1$d kanálů</item>
     </plurals>
     <plurals name="prefix_n_tags">
-        <item quantity="one">%1$d štítek</item>
-        <item quantity="few">%1$d štítky</item>
-        <item quantity="many">%1$d štítku</item>
-        <item quantity="other">%1$d štítků</item>
+        <item quantity="one">%1$d předpona</item>
+        <item quantity="few">%1$d předpony</item>
+        <item quantity="many">%1$d předpony</item>
+        <item quantity="other">%1$d předpon</item>
     </plurals>
     <plurals name="prefix_n_categories">
         <item quantity="one">%1$d kategorie</item>
@@ -605,7 +605,7 @@
     <string name="prefix_undo">Vrátit poslední filtr (%1$s)</string>
     <string name="prefix_restored">Obnoveno: %1$s. Stažení znovu zapnutých kategorií může chvíli trvat.</string>
     <string name="prefix_leave_title">Zahodit výběr?</string>
-    <string name="prefix_leave_message">Zaškrtli jste štítky, ale nic nebylo skryto. Pokud teď odejdete, výběr se ztratí.</string>
+    <string name="prefix_leave_message">Zaškrtli jste předpony, ale nic nebylo skryto. Pokud teď odejdete, výběr se ztratí.</string>
     <string name="prefix_leave_discard">Zahodit</string>
     <string name="prefix_leave_keep">Pokračovat v úpravách</string>
     <string name="prefix_select_all">Vybrat vše</string>

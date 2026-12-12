@@ -192,27 +192,27 @@
     <string name="settings_categories_title">Categorías</string>
     <string name="settings_categories_subtitle">Ocultar o reordenar categorías de TV, series y películas</string>
     <string name="prefix_title">Ocultar por prefijo</string>
-    <string name="prefix_subtitle">Oculta canales por la etiqueta que precede a su nombre, como US| o HINDI|</string>
-    <string name="prefix_intro">Los proveedores ponen una etiqueta delante del nombre de los canales. Marca las que nunca ves. Las etiquetas son las del proveedor, así que mira los nombres de ejemplo para saber qué cubre cada una.</string>
+    <string name="prefix_subtitle">Oculta canales por el código que precede a su nombre, como US| o HINDI|</string>
+    <string name="prefix_intro">Los proveedores ponen un código delante del nombre de los canales. Marca los que nunca ves. Los códigos son los del proveedor, así que mira los nombres de ejemplo para saber qué cubre cada uno.</string>
     <string name="prefix_loading">Leyendo tus canales…</string>
-    <string name="prefix_empty">No se encontraron canales con etiqueta. Añade un proveedor y espera a que termine de sincronizar.</string>
+    <string name="prefix_empty">No se encontraron canales con código. Añade un proveedor y espera a que termine de sincronizar.</string>
     <plurals name="prefix_n_channels">
         <item quantity="one">%1$d canal</item>
         <item quantity="other">%1$d canales</item>
     </plurals>
     <plurals name="prefix_n_tags">
-        <item quantity="one">%1$d etiqueta</item>
-        <item quantity="other">%1$d etiquetas</item>
+        <item quantity="one">%1$d código</item>
+        <item quantity="other">%1$d códigos</item>
     </plurals>
     <plurals name="prefix_n_categories">
         <item quantity="one">%1$d categoría</item>
         <item quantity="other">%1$d categorías</item>
     </plurals>
-    <string name="prefix_summary">%1$s en %2$s seleccionadas</string>
-    <string name="prefix_summary_categories">%1$s se desactivarían</string>
-    <string name="prefix_row_also">también escrita %1$s</string>
+    <string name="prefix_summary">Selección: %1$s en %2$s</string>
+    <string name="prefix_summary_categories">Desactivaría también %1$s</string>
+    <string name="prefix_row_also">también escrito %1$s</string>
     <string name="prefix_review">Revisar</string>
-    <string name="prefix_done_channels_only">Se ocultaron %1$s.</string>
+    <string name="prefix_done_channels_only">Ocultado: %1$s.</string>
     <string name="prefix_review_hint">Arriba y abajo desplazan. Derecha muestra todas las líneas del grupo de arriba, izquierda lo pliega, o va a los botones.</string>
     <string name="prefix_review_more_hint">Derecha: mostrar todo</string>
     <string name="prefix_review_fewer_hint">Izquierda: mostrar menos</string>
@@ -221,9 +221,9 @@
         <item quantity="other">… y %1$d más</item>
     </plurals>
     <string name="prefix_undo">Deshacer el último filtro (%1$s)</string>
-    <string name="prefix_restored">Se restauraron %1$s. Las categorías reactivadas pueden tardar un momento en descargarse.</string>
+    <string name="prefix_restored">Restaurado: %1$s. Las categorías reactivadas pueden tardar un momento en descargarse.</string>
     <string name="prefix_leave_title">¿Descartar la selección?</string>
-    <string name="prefix_leave_message">Has marcado etiquetas pero no se ha ocultado nada. Si sales ahora, se pierde la selección.</string>
+    <string name="prefix_leave_message">Has marcado códigos pero no se ha ocultado nada. Si sales ahora, se pierde la selección.</string>
     <string name="prefix_leave_discard">Descartar</string>
     <string name="prefix_leave_keep">Seguir editando</string>
     <string name="prefix_select_all">Seleccionar todo</string>
@@ -233,7 +233,7 @@
     <string name="prefix_confirm_hide">Ocultar canales</string>
     <string name="prefix_categories_header">Categorías que se desactivarán (%1$d)</string>
     <string name="prefix_group_header">%1$s · %2$s</string>
-    <string name="prefix_done_message">Se ocultaron %1$s y se desactivaron %2$s.</string>
+    <string name="prefix_done_message">Ocultado: %1$s. Desactivado: %2$s.</string>
     <string name="prefix_replaces_undo">Solo se puede deshacer el último filtro. Este sustituye al deshacer de tu filtro anterior (%1$s).</string>
     <string name="prefix_save_failed">No se ocultó nada: no se pudo guardar el registro para deshacer. Libera algo de espacio e inténtalo de nuevo.</string>
     <string name="settings_manage_categories_button">Gestionar categorías (reordenar u ocultar)</string>

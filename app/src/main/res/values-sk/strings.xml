@@ -566,10 +566,10 @@
     <string name="settings_categories_title">Kategórie</string>
     <string name="settings_categories_subtitle">Skryť alebo zmeniť poradie kategórií TV kanálov, seriálov a VOD</string>
     <string name="prefix_title">Skryť podľa prefixu</string>
-    <string name="prefix_subtitle">Skryť kanály podľa štítka pred ich názvom, napr. US| alebo HINDI|</string>
-    <string name="prefix_intro">Poskytovatelia dávajú pred názvy kanálov štítok. Označte tie, ktoré nikdy nepozeráte. Štítky určuje sám poskytovateľ, preto si pozrite ukážkové názvy, čo ktorý z nich zahŕňa.</string>
+    <string name="prefix_subtitle">Skryť kanály podľa predpony pred ich názvom, napr. US| alebo HINDI|</string>
+    <string name="prefix_intro">Poskytovatelia dávajú pred názvy kanálov predponu. Označte tie, ktoré nikdy nepozeráte. Predpony určuje sám poskytovateľ, preto si pozrite ukážkové názvy, čo ktorá z nich zahŕňa.</string>
     <string name="prefix_loading">Načítavajú sa vaše kanály…</string>
-    <string name="prefix_empty">Nenašli sa žiadne kanály so štítkami. Pridajte poskytovateľa a nechajte ho najprv dokončiť synchronizáciu.</string>
+    <string name="prefix_empty">Nenašli sa žiadne kanály s predponami. Pridajte poskytovateľa a nechajte ho najprv dokončiť synchronizáciu.</string>
     <plurals name="prefix_n_channels">
         <item quantity="one">%1$d kanál</item>
         <item quantity="few">%1$d kanály</item>
@@ -577,10 +577,10 @@
         <item quantity="other">%1$d kanálov</item>
     </plurals>
     <plurals name="prefix_n_tags">
-        <item quantity="one">%1$d štítok</item>
-        <item quantity="few">%1$d štítky</item>
-        <item quantity="many">%1$d štítka</item>
-        <item quantity="other">%1$d štítkov</item>
+        <item quantity="one">%1$d predpona</item>
+        <item quantity="few">%1$d predpony</item>
+        <item quantity="many">%1$d predpony</item>
+        <item quantity="other">%1$d predpôn</item>
     </plurals>
     <plurals name="prefix_n_categories">
         <item quantity="one">%1$d kategória</item>
@@ -605,7 +605,7 @@
     <string name="prefix_undo">Vrátiť posledný filter (%1$s)</string>
     <string name="prefix_restored">Obnovené: %1$s. Stiahnutie znova zapnutých kategórií môže chvíľu trvať.</string>
     <string name="prefix_leave_title">Zahodiť výber?</string>
-    <string name="prefix_leave_message">Označili ste štítky, ale nič nebolo skryté. Ak teraz odídete, výber sa stratí.</string>
+    <string name="prefix_leave_message">Označili ste predpony, ale nič nebolo skryté. Ak teraz odídete, výber sa stratí.</string>
     <string name="prefix_leave_discard">Zahodiť</string>
     <string name="prefix_leave_keep">Pokračovať v úpravách</string>
     <string name="prefix_select_all">Vybrať všetko</string>

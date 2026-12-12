@@ -560,17 +560,17 @@
     <string name="settings_categories_title">Kategóriák</string>
     <string name="settings_categories_subtitle">TV-csatorna-, sorozat- és VOD-kategóriák elrejtése vagy átrendezése</string>
     <string name="prefix_title">Elrejtés előtag szerint</string>
-    <string name="prefix_subtitle">Csatornák elrejtése a nevük előtti címke alapján, például US| vagy HINDI|</string>
-    <string name="prefix_intro">A szolgáltatók címkét tesznek a csatornanevek elé. Jelölje be azokat, amelyeket soha nem néz. A címkéket a szolgáltató adja, ezért a mintanevekből nézze meg, mit takar az egyes címke.</string>
+    <string name="prefix_subtitle">Csatornák elrejtése a nevük elején álló előtag alapján, például US| vagy HINDI|</string>
+    <string name="prefix_intro">A szolgáltatók előtagot tesznek a csatornanevek elé. Jelölje be azokat, amelyeket soha nem néz. Az előtagokat a szolgáltató adja, ezért a mintanevekből nézze meg, mit takar az egyes előtag.</string>
     <string name="prefix_loading">Csatornák beolvasása…</string>
-    <string name="prefix_empty">Nem található címkés csatorna. Adjon hozzá egy szolgáltatót, és várja meg, amíg befejezi a szinkronizálást.</string>
+    <string name="prefix_empty">Nem található előtaggal ellátott csatorna. Adjon hozzá egy szolgáltatót, és várja meg, amíg befejezi a szinkronizálást.</string>
     <plurals name="prefix_n_channels">
         <item quantity="one">%1$d csatorna</item>
         <item quantity="other">%1$d csatorna</item>
     </plurals>
     <plurals name="prefix_n_tags">
-        <item quantity="one">%1$d címke</item>
-        <item quantity="other">%1$d címke</item>
+        <item quantity="one">%1$d előtag</item>
+        <item quantity="other">%1$d előtag</item>
     </plurals>
     <plurals name="prefix_n_categories">
         <item quantity="one">%1$d kategória</item>
@@ -591,7 +591,7 @@
     <string name="prefix_undo">Utolsó szűrő visszavonása (%1$s)</string>
     <string name="prefix_restored">Visszaállítva: %1$s. A visszakapcsolt kategóriák letöltése eltarthat egy ideig.</string>
     <string name="prefix_leave_title">Elveti a kijelölést?</string>
-    <string name="prefix_leave_message">Bejelölt címkéket, de még semmi sincs elrejtve. Ha most kilép, a kijelölés elvész.</string>
+    <string name="prefix_leave_message">Bejelölt előtagokat, de még semmi sincs elrejtve. Ha most kilép, a kijelölés elvész.</string>
     <string name="prefix_leave_discard">Elvetés</string>
     <string name="prefix_leave_keep">Szerkesztés folytatása</string>
     <string name="prefix_select_all">Összes kijelölése</string>

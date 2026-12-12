@@ -560,17 +560,17 @@
     <string name="settings_categories_title">Categorie</string>
     <string name="settings_categories_subtitle">Nascondi o riordina le categorie di canali TV, serie e VOD</string>
     <string name="prefix_title">Nascondi per prefisso</string>
-    <string name="prefix_subtitle">Nascondi i canali in base all\'etichetta davanti al nome, come US| o HINDI|</string>
-    <string name="prefix_intro">I provider mettono un\'etichetta davanti al nome dei canali. Spunta quelle che non guardi mai. Le etichette sono del provider, quindi controlla i nomi di esempio per capire cosa copre ciascuna.</string>
+    <string name="prefix_subtitle">Nascondi i canali in base alla sigla davanti al nome, come US| o HINDI|</string>
+    <string name="prefix_intro">I provider mettono una sigla davanti al nome dei canali. Spunta quelle che non guardi mai. Le sigle sono del provider, quindi controlla i nomi di esempio per capire cosa copre ciascuna.</string>
     <string name="prefix_loading">Lettura dei tuoi canali…</string>
-    <string name="prefix_empty">Nessun canale con etichetta trovato. Aggiungi un provider e attendi che finisca la sincronizzazione.</string>
+    <string name="prefix_empty">Nessun canale con sigla trovato. Aggiungi un provider e attendi che finisca la sincronizzazione.</string>
     <plurals name="prefix_n_channels">
         <item quantity="one">%1$d canale</item>
         <item quantity="other">%1$d canali</item>
     </plurals>
     <plurals name="prefix_n_tags">
-        <item quantity="one">%1$d etichetta</item>
-        <item quantity="other">%1$d etichette</item>
+        <item quantity="one">%1$d sigla</item>
+        <item quantity="other">%1$d sigle</item>
     </plurals>
     <plurals name="prefix_n_categories">
         <item quantity="one">%1$d categoria</item>
@@ -591,7 +591,7 @@
     <string name="prefix_undo">Annulla l\'ultimo filtro (%1$s)</string>
     <string name="prefix_restored">Hai ripristinato %1$s. Le categorie riattivate potrebbero richiedere un momento per il download.</string>
     <string name="prefix_leave_title">Scartare la selezione?</string>
-    <string name="prefix_leave_message">Hai spuntato delle etichette ma non è stato nascosto nulla. Se esci ora, la selezione andrà persa.</string>
+    <string name="prefix_leave_message">Hai spuntato delle sigle ma non è stato nascosto nulla. Se esci ora, la selezione andrà persa.</string>
     <string name="prefix_leave_discard">Scarta</string>
     <string name="prefix_leave_keep">Continua a modificare</string>
     <string name="prefix_select_all">Seleziona tutte</string>

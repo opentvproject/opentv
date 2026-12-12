@@ -560,17 +560,17 @@
     <string name="settings_categories_title">دسته‌ها</string>
     <string name="settings_categories_subtitle">پنهان کردن یا تغییر ترتیب دسته‌های کانال‌ها، سریال‌ها و VOD</string>
     <string name="prefix_title">پنهان کردن بر اساس پیشوند</string>
-    <string name="prefix_subtitle">پنهان کردن کانال‌ها بر اساس برچسب جلوی نامشان، مانند US| یا HINDI|</string>
-    <string name="prefix_intro">ارائه‌دهندگان یک برچسب جلوی نام کانال‌ها می‌گذارند. برچسب‌هایی را که هرگز تماشا نمی‌کنید علامت بزنید. برچسب‌ها مال خود ارائه‌دهنده‌اند، پس نام‌های نمونه را ببینید تا بفهمید هر کدام شامل چه چیزی است.</string>
+    <string name="prefix_subtitle">پنهان کردن کانال‌ها بر اساس پیشوند جلوی نامشان، مانند US| یا HINDI|</string>
+    <string name="prefix_intro">ارائه‌دهندگان یک پیشوند جلوی نام کانال‌ها می‌گذارند. پیشوندهایی را که هرگز تماشا نمی‌کنید علامت بزنید. پیشوندها مال خود ارائه‌دهنده‌اند، پس نام‌های نمونه را ببینید تا بفهمید هر کدام شامل چه چیزی است.</string>
     <string name="prefix_loading">در حال خواندن کانال‌های شما…</string>
-    <string name="prefix_empty">کانال برچسب‌داری پیدا نشد. یک ارائه‌دهنده اضافه کنید و بگذارید ابتدا همگام‌سازی را تمام کند.</string>
+    <string name="prefix_empty">کانالی با پیشوند پیدا نشد. یک ارائه‌دهنده اضافه کنید و بگذارید ابتدا همگام‌سازی را تمام کند.</string>
     <plurals name="prefix_n_channels">
         <item quantity="one">%1$d کانال</item>
         <item quantity="other">%1$d کانال</item>
     </plurals>
     <plurals name="prefix_n_tags">
-        <item quantity="one">%1$d برچسب</item>
-        <item quantity="other">%1$d برچسب</item>
+        <item quantity="one">%1$d پیشوند</item>
+        <item quantity="other">%1$d پیشوند</item>
     </plurals>
     <plurals name="prefix_n_categories">
         <item quantity="one">%1$d دسته</item>
@@ -591,7 +591,7 @@
     <string name="prefix_undo">لغو آخرین فیلتر (%1$s)</string>
     <string name="prefix_restored">%1$s بازگردانده شد. بارگیری دسته‌هایی که دوباره روشن شده‌اند ممکن است کمی طول بکشد.</string>
     <string name="prefix_leave_title">انتخاب شما کنار گذاشته شود؟</string>
-    <string name="prefix_leave_message">برچسب‌هایی را علامت زده‌اید ولی هنوز چیزی پنهان نشده است. اگر اکنون خارج شوید، انتخابتان از دست می‌رود.</string>
+    <string name="prefix_leave_message">پیشوندهایی را علامت زده‌اید ولی هنوز چیزی پنهان نشده است. اگر اکنون خارج شوید، انتخابتان از دست می‌رود.</string>
     <string name="prefix_leave_discard">کنار گذاشتن</string>
     <string name="prefix_leave_keep">ادامه ویرایش</string>
     <string name="prefix_select_all">انتخاب همه</string>
