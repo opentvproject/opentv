@@ -16,6 +16,16 @@ No account. No subscription. No server of ours between you and your provider.
 > or **[PayPal](https://www.paypal.com/donate/?business=leetobin1982@gmail.com&item_name=Support+OpenTV&no_recurring=0&currency_code=GBP)**.
 > Entirely optional; the app is never paywalled.
 
+### On iPhone, iPad or Apple TV?
+
+There is also **[OpenTV for iPhone, iPad and Apple TV](https://apps.apple.com/app/id6841135471)**
+on the App Store. It is a separate app, written from scratch in Swift for Apple's platforms, and
+it is a one-off paid download: that covers Apple's developer fees and the extra work of building
+and supporting a second app. It is not open source.
+
+**Nothing changes here:** the Android, Android TV and Fire TV app in this repository stays free,
+open source under the GPL, and never paywalled.
+
 ## Why this exists
 
 There is a recurring pattern in this corner of the app world. A promising IPTV player appears.
