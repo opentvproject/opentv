@@ -23,22 +23,27 @@ class PrefixFilterUndo(private val file: File) {
         val isEmpty: Boolean get() = channelIds.isEmpty() && categoryKeys.isEmpty()
     }
 
-    fun save(record: Record) {
-        if (record.isEmpty) return
+    /**
+     * Writes [record] in place of any earlier one. False when it could not be written (a full disk is
+     * common on TV sticks): the caller must then not make the change, since it could not be undone.
+     */
+    fun save(record: Record): Boolean {
+        if (record.isEmpty) return true
         // Write beside the target and rename, so a crash mid-write leaves the previous record intact
         // rather than a half-written one.
         val tmp = File(file.parentFile, file.name + ".tmp")
-        tmp.bufferedWriter().use { out ->
-            out.write(record.channelIds.joinToString(","))
-            out.newLine()
-            // A key holding a line break would corrupt the format. Provider category ids don't, but if one
-            // did, that category is simply not switched back on by the undo.
-            record.categoryKeys.filter { '\n' !in it && '\r' !in it }.forEach { out.write(it); out.newLine() }
-        }
-        if (!tmp.renameTo(file)) {
-            file.delete()
-            tmp.renameTo(file)
-        }
+        val written = runCatching {
+            tmp.bufferedWriter().use { out ->
+                out.write(record.channelIds.joinToString(","))
+                out.newLine()
+                // A key holding a line break would corrupt the format. Provider category ids don't, but if
+                // one did, that category is simply not switched back on by the undo.
+                record.categoryKeys.filter { '\n' !in it && '\r' !in it }.forEach { out.write(it); out.newLine() }
+            }
+        }.isSuccess
+        if (written && (tmp.renameTo(file) || (file.delete() && tmp.renameTo(file)))) return true
+        tmp.delete()
+        return false
     }
 
     /** The saved record, or null if there is none or the file can't be read. */

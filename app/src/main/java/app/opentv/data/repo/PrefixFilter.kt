@@ -46,7 +46,8 @@ object PrefixFilter {
      * One row of the picker.
      *
      * @property code merged tag (`US` for both `US|` and `USA|`).
-     * @property spellings the tags the provider actually wrote for it, so the picker can show `US, USA`.
+     * @property spellings the tags the provider actually wrote for it, tier included, so the picker can
+     *   show `US, USA, US-VIP`.
      * @property count visible channels under this tag.
      * @property samples a few channel names so the user can judge what the tag means.
      */
@@ -96,7 +97,10 @@ object PrefixFilter {
             return byCode.map { (code, rows) ->
                 Group(
                     code = code,
-                    spellings = rows.map { it.parsed.raw }.distinct().sorted(),
+                    // With the tier kept (`UK-SPORTS`): ticking UK takes those channels too, so the picker
+                    // has to say so.
+                    spellings = rows.map { e -> e.parsed.tier?.let { "${e.parsed.raw}-$it" } ?: e.parsed.raw }
+                        .distinct().sorted(),
                     count = rows.size,
                     // Everything after the pipe: displayName only strips 2-3 letter tags, so for PRIME, TUBI
                     // and the like it would repeat the tag the row is already named after.

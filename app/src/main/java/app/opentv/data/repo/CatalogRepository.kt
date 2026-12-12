@@ -639,17 +639,23 @@ class CatalogRepository(
         if (plan.isEmpty) return
         // 500 ids a statement: the same chunk size the other bulk queries here use, well under SQLite's cap.
         channelDao.hideAll(plan.channels.map { it.id })
-        settings.setCategoriesOff(plan.categoryKeys, true)
+        // The plan judged "empty" from what was stored when the screen opened. A sync since then may have
+        // brought a new channel into one of these categories; switching it off would hide that channel too,
+        // without the user ever having seen it in the review. So check again, after the hide.
+        val stillEmpty = plan.categories
+            .filter { channelDao.visibleCountInCategory(it.sourceId, it.id) == 0 }
+            .map { AppSettings.categoryKey(it.sourceId, it.id) }
+        settings.setCategoriesOff(stillEmpty, true)
     }
 
     /**
-     * Reverses one [applyPrefixFilter]: shows the channels it hid and switches its categories back on, then
-     * fetches those categories, which sync skipped while they were off.
+     * Reverses one [applyPrefixFilter]: shows the channels it hid and switches its categories back on.
+     * Local only and quick. The caller fetches the categories afterwards ([resyncSourcesOf]), without
+     * waiting: sync skipped them while they were off, and that download can take minutes.
      */
     suspend fun undoPrefixFilter(record: PrefixFilterUndo.Record) {
         channelDao.showAll(record.channelIds)
         settings.setCategoriesOff(record.categoryKeys, false)
-        if (record.categoryKeys.isNotEmpty()) resyncSourcesOf(record.categoryKeys)
     }
 
     /** Sets (or clears, on blank) a channel's manual rename. Trimmed; a blank name clears it. */

@@ -25,16 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.key.type
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FilterAlt
@@ -66,13 +57,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
-import app.opentv.data.parser.ChannelPrefix
 import app.opentv.data.repo.PrefixFilter
 import app.opentv.ui.ScreenHeader
 import app.opentv.ui.settings.PrefixFilterViewModel.Stage
 
 /**
- * Settings → Hide by prefix. Three steps: pick tags, review the exact list, apply. Nothing is written
+ * Channel manager → Hide by prefix. Three steps: pick tags, review the exact list, apply. Nothing is written
  * until the user presses "Hide channels" on the review step.
  */
 @Composable
@@ -136,6 +126,12 @@ private fun ColumnScope.PickStep(
         icon = Icons.Filled.FilterAlt,
         subtitle = stringResource(R.string.prefix_subtitle),
     ) {
+        // Beside Done, not on a line of its own under the intro: there a remote could not reach it, since
+        // Up from Select all lands on the header row and skips anything between.
+        if (state.canUndo) {
+            OutlinedButton(onClick = viewModel::undo, enabled = !state.undoing) { Text(undoLabel(state)) }
+            Spacer(Modifier.width(8.dp))
+        }
         OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
     }
 
@@ -146,9 +142,6 @@ private fun ColumnScope.PickStep(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.widthIn(max = 760.dp),
     )
-    if (state.canUndo) {
-        TextButton(onClick = viewModel::undo, enabled = !state.undoing) { Text(undoLabel(state)) }
-    }
     state.restoredChannels?.let {
         Text(
             stringResource(
@@ -309,7 +302,10 @@ private fun ColumnScope.ConfirmStep(state: PrefixFilterViewModel.UiState, viewMo
     LaunchedEffect(Unit) { runCatching { backFocus.requestFocus() } }
 
     ScreenHeader(
-        stringResource(R.string.prefix_confirm_title, plan.channels.size),
+        stringResource(
+            R.string.prefix_confirm_title,
+            pluralStringResource(R.plurals.prefix_n_channels, plan.channels.size, plan.channels.size),
+        ),
         icon = Icons.Filled.FilterAlt,
         subtitle = stringResource(R.string.prefix_confirm_subtitle),
     ) {
@@ -318,9 +314,27 @@ private fun ColumnScope.ConfirmStep(state: PrefixFilterViewModel.UiState, viewMo
             onClick = viewModel::backToPicker,
             modifier = Modifier.focusRequester(backFocus),
         ) { Text(stringResource(R.string.common_back)) }
-        Button(onClick = viewModel::apply, enabled = !state.applying) {
+        Button(onClick = viewModel::apply, enabled = !state.applying && !state.undoing) {
             Text(stringResource(R.string.prefix_confirm_hide))
         }
+    }
+
+    // Only the last run can be undone, so say when this one would take that away from an earlier run.
+    if (state.canUndo) {
+        Text(
+            stringResource(R.string.prefix_replaces_undo, undoCountLabel(state)),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+    }
+    if (state.saveFailed) {
+        Text(
+            stringResource(R.string.prefix_save_failed),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.padding(top = 8.dp),
+        )
     }
 
     Spacer(Modifier.height(12.dp))
@@ -329,10 +343,12 @@ private fun ColumnScope.ConfirmStep(state: PrefixFilterViewModel.UiState, viewMo
 }
 
 @Composable
-private fun undoLabel(state: PrefixFilterViewModel.UiState): String = stringResource(
-    R.string.prefix_undo,
-    pluralStringResource(R.plurals.prefix_n_channels, state.undoChannels, state.undoChannels),
-)
+private fun undoCountLabel(state: PrefixFilterViewModel.UiState): String =
+    pluralStringResource(R.plurals.prefix_n_channels, state.undoChannels, state.undoChannels)
+
+@Composable
+private fun undoLabel(state: PrefixFilterViewModel.UiState): String =
+    stringResource(R.string.prefix_undo, undoCountLabel(state))
 
 @Composable
 private fun ColumnScope.DoneStep(

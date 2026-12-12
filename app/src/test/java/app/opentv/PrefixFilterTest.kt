@@ -57,6 +57,23 @@ class PrefixFilterTest {
     }
 
     @Test
+    fun `spellings keep the tier so the picker shows what a tick also takes`() {
+        val groups = PrefixFilter.summarise(
+            listOf(
+                channel("UK| ITV", "a"),
+                channel("UK-SPORTS| SKY 1", "a"),
+                channel("uk-sports| SKY 2", "a"),
+            ),
+            emptySet(),
+        )
+
+        val uk = groups.single()
+        assertThat(uk.code).isEqualTo("UK")
+        assertThat(uk.count).isEqualTo(3)
+        assertThat(uk.spellings).containsExactly("UK", "UK-SPORTS").inOrder()
+    }
+
+    @Test
     fun `orders by count then code and shows at most three distinct samples`() {
         val channels = listOf("A", "B", "C", "D", "A").map { channel("US| $it", "a") } +
             channel("PL| X", "a")
@@ -269,4 +286,5 @@ class PrefixFilterTest {
         assertThat(index.plan(cats, setOf("UK")).categories).isEmpty()
         assertThat(index.plan(cats, setOf("US")).categories.map { it.id }).isEmpty()
         assertThat(index.plan(cats, setOf("US", "UK")).categories.map { it.id }).containsExactly("a")
-    }}
+    }
+}

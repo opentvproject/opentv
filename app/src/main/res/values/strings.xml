@@ -297,12 +297,14 @@
     <string name="prefix_leave_keep">Keep editing</string>
     <string name="prefix_select_all">Select all</string>
     <string name="prefix_clear">Deselect all</string>
-    <string name="prefix_confirm_title">Hide %1$d channels?</string>
+    <string name="prefix_confirm_title">Hide %1$s?</string>
     <string name="prefix_confirm_subtitle">Nothing is deleted. Show channels again under Channels, and switch categories back on under Categories.</string>
     <string name="prefix_confirm_hide">Hide channels</string>
     <string name="prefix_categories_header">Categories that will switch off (%1$d)</string>
-    <string name="prefix_group_header">%1$s · %2$d channels</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
     <string name="prefix_done_message">Hid %1$s and switched off %2$s.</string>
+    <string name="prefix_replaces_undo">Only the last filter can be undone. This one replaces the undo for your previous filter (%1$s).</string>
+    <string name="prefix_save_failed">Nothing was hidden: the undo record could not be saved. Free up some storage and try again.</string>
     <string name="settings_manage_categories_button">Manage categories (reorder or hide)</string>
     <string name="categories_count_summary">%1$d categories (%2$d hidden)</string>
     <string name="categories_show_all">Show all</string>

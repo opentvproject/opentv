@@ -267,6 +267,10 @@ interface ChannelDao {
     @Query("SELECT * FROM channels WHERE sourceId = :sourceId")
     suspend fun forSource(sourceId: Long): List<Channel>
 
+    /** Channels still showing in one category. */
+    @Query("SELECT COUNT(*) FROM channels WHERE sourceId = :sourceId AND categoryId = :categoryId AND hidden = 0")
+    suspend fun visibleCountInCategory(sourceId: Long, categoryId: String): Int
+
     /** Just the columns "Hide by prefix" reads; see [PrefixRow]. */
     @Query("SELECT id, sourceId, categoryId, name, displayName, hidden FROM channels WHERE sourceId = :sourceId")
     suspend fun prefixRowsForSource(sourceId: Long): List<PrefixRow>

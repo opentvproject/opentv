@@ -13,6 +13,7 @@ import app.opentv.data.model.Category
 import app.opentv.data.repo.PrefixFilter
 import app.opentv.data.repo.PrefixFilterUndo
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,6 +50,8 @@ class PrefixFilterViewModel(app: Application) : AndroidViewModel(app) {
         val undoing: Boolean = false,
         /** Channels brought back by the undo just done, for a one-line confirmation. Null otherwise. */
         val restoredChannels: Int? = null,
+        /** The last Hide was refused because its undo record could not be written. */
+        val saveFailed: Boolean = false,
     ) {
         val canUndo: Boolean get() = undoChannels > 0 || undoCategories > 0
     }
@@ -88,12 +91,24 @@ class PrefixFilterViewModel(app: Application) : AndroidViewModel(app) {
     /** Reverses the last filter run only, then shows the restored tags in the picker again. */
     fun undo() {
         val s = _state.value
-        if (s.undoing || !s.canUndo) return
+        if (s.undoing || s.applying || !s.canUndo) return
         _state.update { it.copy(undoing = true) }
         viewModelScope.launch {
-            val record = withContext(Dispatchers.IO) { undoStore.load() }
-            if (record != null) catalog.undoPrefixFilter(record)
-            withContext(Dispatchers.IO) { undoStore.clear() }
+            // Undoing and forgetting the record happen together or not at all. Leaving the screen half-way
+            // used to keep a record of a run already undone, and a later Undo would then unhide channels
+            // the user had hidden on purpose since.
+            val record = withContext(NonCancellable + Dispatchers.IO) {
+                undoStore.load()?.also {
+                    catalog.undoPrefixFilter(it)
+                    undoStore.clear()
+                }
+            }
+            // The download of the categories just switched back on runs in the repository's own scope and
+            // is not awaited, as the other screens that switch categories on do: it can take minutes, and
+            // a run started meanwhile must not have its new undo record cleared when this one finishes.
+            if (record != null && record.categoryKeys.isNotEmpty()) {
+                viewModelScope.launch { catalog.resyncSourcesOf(record.categoryKeys) }
+            }
             reload()
             _state.update {
                 it.copy(
@@ -117,22 +132,30 @@ class PrefixFilterViewModel(app: Application) : AndroidViewModel(app) {
         s.copy(selected = all, plan = planFor(all))
     }
 
-    fun clear() =_state.update { it.copy(selected = emptySet(), plan = planFor(emptySet())) }
+    fun clear() = _state.update { it.copy(selected = emptySet(), plan = planFor(emptySet())) }
 
-    /** Moves to the confirmation list. Nothing is written yet. */
-    fun review() = _state.update { if (it.plan.isEmpty) it else it.copy(stage = Stage.CONFIRM) }
+    /** Moves to the confirmation list. Nothing is written yet. Refused while an undo is still running. */
+    fun review() = _state.update {
+        if (it.plan.isEmpty || it.undoing) it else it.copy(stage = Stage.CONFIRM, saveFailed = false)
+    }
 
     fun backToPicker() = _state.update { it.copy(stage = Stage.PICK) }
 
     /** Writes the reviewed plan, once. */
     fun apply() {
         val s = _state.value
-        if (s.applying || s.stage != Stage.CONFIRM || s.plan.isEmpty) return
-        _state.update { it.copy(applying = true) }
+        if (s.applying || s.undoing || s.stage != Stage.CONFIRM || s.plan.isEmpty) return
+        _state.update { it.copy(applying = true, saveFailed = false) }
         viewModelScope.launch {
             // Recorded first: if the app dies partway through, the half-applied run can still be undone.
+            // If the record can't be written, nothing is hidden: a change with no way back is worse than
+            // no change.
             val record = PrefixFilterUndo.Record(s.plan.channels.map { it.id }, s.plan.categoryKeys)
-            withContext(Dispatchers.IO) { undoStore.save(record) }
+            val saved = withContext(Dispatchers.IO) { undoStore.save(record) }
+            if (!saved) {
+                _state.update { it.copy(applying = false, saveFailed = true) }
+                return@launch
+            }
             catalog.applyPrefixFilter(s.plan)
             _state.update {
                 it.copy(

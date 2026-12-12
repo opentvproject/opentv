@@ -76,6 +76,21 @@ class PrefixFilterUndoTest {
     }
 
     @Test
+    fun `a record that cannot be written reports false instead of throwing`() {
+        // A folder that doesn't exist stands in for a full or read-only disk: the write fails either way.
+        val undo = PrefixFilterUndo(File(tmp.root, "missing/undo.txt"))
+
+        assertThat(undo.save(Record(listOf(1L), listOf("1|a")))).isFalse()
+        assertThat(undo.load()).isNull()
+        assertThat(File(tmp.root, "missing").exists()).isFalse()
+    }
+
+    @Test
+    fun `a written record reports true`() {
+        assertThat(undo().save(Record(listOf(1L), emptyList()))).isTrue()
+    }
+
+    @Test
     fun `a damaged file loads as what can be read, never throws`() {
         val file = File(tmp.root, "undo.txt")
         file.writeText("1,x,3\n\n1|a\n")

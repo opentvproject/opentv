@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -39,6 +40,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -165,18 +167,36 @@ internal fun ColumnScope.ReviewList(plan: PrefixFilter.Plan, buttonsFocus: Focus
     ) {
         sections.forEachIndexed { index, section ->
             val isExpanded = section.key in expanded
+            // Touch: tapping a header or "N more" does what Right and Left do on a remote. A tap gesture,
+            // not clickable(): clickable would make each row a focus stop, which this list avoids (above).
+            val toggle = {
+                if (section.foldable) {
+                    if (isExpanded) {
+                        val start = starts[index]
+                        expanded = expanded - section.key
+                        scope.launch { listState.scrollToItem(start) }
+                    } else {
+                        expanded = expanded + section.key
+                    }
+                }
+            }
             stickyHeader(key = "h|${section.key}") {
                 ReviewHeader(
                     section = section,
                     expanded = isExpanded,
                     current = index == active,
-                    modifier = Modifier.background(background),
+                    modifier = Modifier
+                        .background(background)
+                        .pointerInput(section.key, isExpanded, starts) { detectTapGestures { toggle() } },
                 )
             }
             items(section.shown(isExpanded), key = null) { line -> ReviewLine(line) }
             if (section.foldable && !isExpanded) {
                 item(key = "m|${section.key}") {
-                    ReviewMore(section.total - REVIEW_PREVIEW)
+                    ReviewMore(
+                        section.total - REVIEW_PREVIEW,
+                        Modifier.pointerInput(section.key) { detectTapGestures { toggle() } },
+                    )
                 }
             }
         }
@@ -194,7 +214,11 @@ private fun ReviewHeader(section: ReviewSection, expanded: Boolean, current: Boo
     val title = if (section.code == null) {
         stringResource(R.string.prefix_categories_header, section.total)
     } else {
-        stringResource(R.string.prefix_group_header, section.code, section.total)
+        stringResource(
+            R.string.prefix_group_header,
+            section.code,
+            pluralStringResource(R.plurals.prefix_n_channels, section.total, section.total),
+        )
     }
     val hint = when {
         !section.foldable -> null
@@ -244,12 +268,12 @@ private fun ReviewLine(text: String) {
 }
 
 @Composable
-private fun ReviewMore(hidden: Int) {
+private fun ReviewMore(hidden: Int, modifier: Modifier = Modifier) {
     Text(
         pluralStringResource(R.plurals.prefix_n_more, hidden, hidden),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 5.dp),
     )
