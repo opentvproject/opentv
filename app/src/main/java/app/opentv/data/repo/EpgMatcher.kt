@@ -34,7 +34,8 @@ import app.opentv.data.parser.ChannelNameNormalizer
  * Info`, `Sony Max` is not `Sony Max 2`, `US| NBC 10 KNOXVILLE` is not a guide's plain `NBC`. A
  * longer *guide* name with other extra words makes the whole match refuse, even if another
  * candidate would have been the only one left; a shorter guide name that doesn't fit is only
- * skipped.
+ * skipped, and a longer *provider* name may only add the country codes providers really use as
+ * feed suffixes ([PROVIDER_SUFFIX_TAGS]).
  *
  * A name made of nothing but tags (`USA`, `RU TV`, `beIN`) matches only exactly: as the short
  * side of a prefix it is a country or a region, not a channel. One made only of the generic words
@@ -129,7 +130,7 @@ object EpgMatcher {
                 val end = providerEnds[e]
                 if (end < MIN_KEY_LENGTH) break
                 val ids = byKey[groupKey.substring(0, end)] ?: continue
-                if (!allWordsIn(groupKey, end, providerEnds, TAG_WORDS)) continue
+                if (!allWordsIn(groupKey, end, providerEnds, PROVIDER_SUFFIX_TAGS)) continue
                 for (id in ids) if (!consider(id)) return null
                 break
             }
@@ -250,6 +251,20 @@ object EpgMatcher {
             "om pa pe ph pk pl pr ps pt py qa ro rs ru sa se sg si sk sn sv sy th tn tr tw tz " +
             "ua ug us uy uz ve vn za zw"
         ).split(' ').toSet()
+
+    /**
+     * [TAG_WORDS] for the provider-longer direction, with the two-letter country codes cut down
+     * to ones providers really append as a feed suffix. A guide that indexes a bare `NBC` would
+     * otherwise take `US| NBC SN` (Sports Network; `sn` is Senegal) as plain NBC. `in`, `it` and
+     * `be` are left out because they end ordinary names as English words. The guide-longer
+     * direction keeps every code: there the suffix is usually a guide id's `.sn`-style country.
+     */
+    private val PROVIDER_SUFFIX_TAGS: Set<String> = run {
+        val feedCodes = "uk us ca au nz ie gb de fr es nl pl pt br mx ar".split(' ').toSet()
+        TAG_WORDS.filterTo(HashSet()) { word ->
+            word.length != 2 || word in GENERIC_WORDS || word in feedCodes
+        }
+    }
 
     /**
      * Below this, keys are too generic to mean anything — `e4` is real, but `tv`, `hd` and

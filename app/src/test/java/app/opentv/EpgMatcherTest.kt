@@ -50,6 +50,15 @@ class EpgMatcherTest {
     }
 
     @Test
+    fun `a provider suffix that is a rarely used country code is not a feed tag`() {
+        // Real: a guide alias that cleans to bare `NBC` sits on CNBC Canada, and `US| NBC SN HD` is
+        // NBC Sports Network. `sn` is Senegal's code, not a feed suffix anyone appends.
+        assertThat(index("ca.CNBC Canada" to "NBC").find("US| NBC SN HD")).isNull()
+        // The suffixes providers do use still count.
+        assertThat(index("x.id" to "NBC").find("US| NBC US")).isEqualTo("x.id")
+    }
+
+    @Test
     fun `a provider name may extend the guide name by tag words only`() {
         // Feed, region and `Channel` words on the provider side don't make it another channel.
         val cases = listOf(
