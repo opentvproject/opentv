@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.9
 
 - **A faster guide on slower boxes.** Moving through the guide with the remote no longer
   redraws every channel on screen at each press, and each channel only builds the programmes
@@ -15,6 +15,14 @@
   off. Nothing is deleted, and it works offline with no list of countries built in. Channels
   without a tag are never touched. "Undo last filter" reverses the most recent run: it shows
   those channels again and switches those categories back on.
+- **Fewer wrong guides.** The guide no longer pairs a channel with another one whose name merely
+  starts the same way (`Bridge` with `Bridgeport Islanders`, a local `NBC 10 KNOXVILLE` with the
+  network `NBC`, `ZDF` with `ZDF Info`). Divider rows and adult-marked channels get no guessed
+  guide. A channel that now shows no guide can still be matched by hand.
+- **`XXX|` channels in M3U playlists are kept apart from mainstream ones.** `XXX` is no longer
+  read as a country code, so `XXX| Disney Channel` stops folding into `Disney Channel`. In an M3U
+  playlist, an `XXX|` channel that shares its `tvg-id` with an earlier entry gets a new identity
+  once, and loses its favourite, hidden and renamed state that one time.
 
 ## 0.14.8
 

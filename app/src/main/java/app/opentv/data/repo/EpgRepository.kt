@@ -442,7 +442,8 @@ class EpgRepository(
         var matched = 0
 
         for (channel in channels) {
-            val newMatch = index.match(channel.groupKey)
+            // By name, not the stored groupKey: see EpgMatcher.Index.matchName.
+            val newMatch = index.matchName(channel.name)
             if (newMatch != channel.matchedEpgId) {
                 channelDao.setMatchedEpgId(channel.id, newMatch)
             }
