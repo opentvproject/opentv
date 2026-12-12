@@ -1149,7 +1149,10 @@ class CatalogRepository(
          * Bump this whenever the normaliser changes in a way that should re-process
          * already-imported channels. The app compares it against a stored value on launch
          * and runs [renormalizeAll] once when it moves.
+         *
+         * 3: `XXX|` is no longer stripped as a country code, so adult rows need their stored
+         * group key rebuilt or they keep folding into the mainstream channel until a full sync.
          */
-        const val NORMALIZER_VERSION = 2
+        const val NORMALIZER_VERSION = 3
     }
 }
