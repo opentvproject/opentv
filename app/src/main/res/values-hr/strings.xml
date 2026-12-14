@@ -562,6 +562,55 @@
     <string name="settings_edit_provider_title">Uredi pružatelja usluge</string>
     <string name="settings_categories_title">Kategorije</string>
     <string name="settings_categories_subtitle">Sakrijte ili preraspodijelite kategorije TV kanala, serija i VOD-a</string>
+    <string name="prefix_title">Sakrij prema prefiksu</string>
+    <string name="prefix_subtitle">Sakrijte kanale prema oznaci ispred njihova naziva, npr. US| ili HINDI|</string>
+    <string name="prefix_intro">Pružatelji usluge stavljaju oznaku ispred naziva kanala. Označite one koje nikad ne gledate. Oznake određuje sam pružatelj usluge, pa pogledajte primjere naziva kako biste vidjeli što koja obuhvaća.</string>
+    <string name="prefix_loading">Čitanje vaših kanala…</string>
+    <string name="prefix_empty">Nisu pronađeni kanali s oznakama. Dodajte pružatelja usluge i pričekajte da najprije završi sinkronizaciju.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="few">%1$d kanala</item>
+        <item quantity="other">%1$d kanala</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d oznaka</item>
+        <item quantity="few">%1$d oznake</item>
+        <item quantity="other">%1$d oznaka</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d kategorija</item>
+        <item quantity="few">%1$d kategorije</item>
+        <item quantity="other">%1$d kategorija</item>
+    </plurals>
+    <string name="prefix_summary">Odabrano: %1$s (%2$s)</string>
+    <string name="prefix_summary_categories">Isključit će se: %1$s</string>
+    <string name="prefix_row_also">piše se i %1$s</string>
+    <string name="prefix_review">Pregledaj</string>
+    <string name="prefix_done_channels_only">Sakriveno: %1$s.</string>
+    <string name="prefix_review_hint">Gore i Dolje pomiču popis. Desno prikazuje sve retke gornje grupe, Lijevo je ponovno sažima ili prelazi na gumbe.</string>
+    <string name="prefix_review_more_hint">Desno: prikaži sve</string>
+    <string name="prefix_review_fewer_hint">Lijevo: prikaži manje</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… i još %1$d</item>
+        <item quantity="few">… i još %1$d</item>
+        <item quantity="other">… i još %1$d</item>
+    </plurals>
+    <string name="prefix_undo">Poništi zadnji filtar (%1$s)</string>
+    <string name="prefix_restored">Vraćeno: %1$s. Preuzimanje ponovno uključenih kategorija može potrajati trenutak.</string>
+    <string name="prefix_leave_title">Odbaciti odabir?</string>
+    <string name="prefix_leave_message">Označili ste oznake, ali ništa nije sakriveno. Ako sada izađete, odabir će se izgubiti.</string>
+    <string name="prefix_leave_discard">Odbaci</string>
+    <string name="prefix_leave_keep">Nastavi uređivati</string>
+    <string name="prefix_select_all">Odaberi sve</string>
+    <string name="prefix_clear">Poništi odabir</string>
+    <string name="prefix_confirm_title">Sakriti %1$s?</string>
+    <string name="prefix_confirm_subtitle">Ništa se ne briše. Kanale ponovno prikažite u odjeljku Kanali, a kategorije ponovno uključite u odjeljku Kategorije.</string>
+    <string name="prefix_confirm_hide">Sakrij kanale</string>
+    <string name="prefix_categories_header">Kategorije koje će se isključiti (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Sakriveno: %1$s. Isključeno: %2$s.</string>
+    <string name="prefix_replaces_undo">Može se poništiti samo zadnji filtar. Ovaj zamjenjuje poništavanje vašeg prethodnog filtra (%1$s).</string>
+    <string name="prefix_save_failed">Ništa nije sakriveno: podaci za poništavanje nisu se mogli spremiti. Oslobodite malo prostora za pohranu i pokušajte ponovno.</string>
     <string name="settings_manage_categories_button">Upravljaj kategorijama (redoslijed ili skrivanje)</string>
     <string name="categories_count_summary">Kategorija: %1$d (skriveno: %2$d)</string>
     <string name="categories_show_all">Prikaži sve</string>

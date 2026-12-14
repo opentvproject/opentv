@@ -556,6 +556,47 @@
     <string name="settings_edit_provider_title">공급자 편집</string>
     <string name="settings_categories_title">카테고리</string>
     <string name="settings_categories_subtitle">TV 채널, 시리즈, VOD 카테고리 숨기기 또는 순서 변경</string>
+    <string name="prefix_title">접두어로 숨기기</string>
+    <string name="prefix_subtitle">US| 또는 HINDI|처럼 채널 이름 앞에 붙은 태그로 채널 숨기기</string>
+    <string name="prefix_intro">공급자는 채널 이름 앞에 태그를 붙입니다. 시청하지 않는 태그를 선택하세요. 태그는 공급자가 정한 것이므로 예시 이름을 보고 각 태그에 무엇이 포함되는지 확인하세요.</string>
+    <string name="prefix_loading">채널을 읽는 중…</string>
+    <string name="prefix_empty">태그가 있는 채널이 없습니다. 공급자를 추가하고 먼저 동기화가 끝날 때까지 기다리세요.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="other">채널 %1$d개</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="other">태그 %1$d개</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="other">카테고리 %1$d개</item>
+    </plurals>
+    <string name="prefix_summary">%2$s에서 %1$s 선택됨</string>
+    <string name="prefix_summary_categories">꺼질 항목: %1$s</string>
+    <string name="prefix_row_also">다른 표기: %1$s</string>
+    <string name="prefix_review">검토</string>
+    <string name="prefix_done_channels_only">%1$s 숨김 완료.</string>
+    <string name="prefix_review_hint">위아래로 스크롤합니다. 오른쪽은 맨 위 그룹의 모든 줄을 보여 주고, 왼쪽은 다시 접거나 버튼으로 이동합니다.</string>
+    <string name="prefix_review_more_hint">오른쪽: 모두 표시</string>
+    <string name="prefix_review_fewer_hint">왼쪽: 적게 표시</string>
+    <plurals name="prefix_n_more">
+        <item quantity="other">… 외 %1$d개</item>
+    </plurals>
+    <string name="prefix_undo">마지막 필터 실행 취소(%1$s)</string>
+    <string name="prefix_restored">%1$s 복원됨. 다시 켠 카테고리는 다운로드하는 데 잠시 걸릴 수 있습니다.</string>
+    <string name="prefix_leave_title">선택 항목을 버릴까요?</string>
+    <string name="prefix_leave_message">태그를 선택했지만 아직 숨긴 항목이 없습니다. 지금 나가면 선택 내용이 사라집니다.</string>
+    <string name="prefix_leave_discard">버리기</string>
+    <string name="prefix_leave_keep">계속 편집</string>
+    <string name="prefix_select_all">모두 선택</string>
+    <string name="prefix_clear">모두 선택 해제</string>
+    <string name="prefix_confirm_title">%1$s 숨길까요?</string>
+    <string name="prefix_confirm_subtitle">아무것도 삭제되지 않습니다. 채널은 채널에서 다시 표시하고, 카테고리는 카테고리에서 다시 켜세요.</string>
+    <string name="prefix_confirm_hide">채널 숨기기</string>
+    <string name="prefix_categories_header">꺼질 카테고리(%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">%1$s 숨김, %2$s 끔.</string>
+    <string name="prefix_replaces_undo">마지막 필터만 실행 취소할 수 있습니다. 이 필터를 적용하면 이전 필터(%1$s)는 실행 취소할 수 없게 됩니다.</string>
+    <string name="prefix_save_failed">아무것도 숨기지 않았습니다. 실행 취소 기록을 저장할 수 없습니다. 저장 공간을 확보한 후 다시 시도하세요.</string>
     <string name="settings_manage_categories_button">카테고리 관리(순서 변경 또는 숨기기)</string>
     <string name="categories_count_summary">카테고리 %1$d개(%2$d개 숨김)</string>
     <string name="categories_show_all">모두 표시</string>

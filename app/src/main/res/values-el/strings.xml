@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Επεξεργασία παρόχου</string>
     <string name="settings_categories_title">Κατηγορίες</string>
     <string name="settings_categories_subtitle">Απόκρυψη ή αναδιάταξη κατηγοριών τηλεοπτικών καναλιών, σειρών και VOD</string>
+    <string name="prefix_title">Απόκρυψη κατά πρόθεμα</string>
+    <string name="prefix_subtitle">Απόκρυψη καναλιών με βάση την ετικέτα μπροστά από το όνομά τους, όπως US| ή HINDI|</string>
+    <string name="prefix_intro">Οι πάροχοι βάζουν μια ετικέτα μπροστά από τα ονόματα των καναλιών. Επιλέξτε όσες δεν παρακολουθείτε ποτέ. Οι ετικέτες είναι του ίδιου του παρόχου, οπότε δείτε τα ονόματα-παραδείγματα για να καταλάβετε τι καλύπτει η καθεμία.</string>
+    <string name="prefix_loading">Ανάγνωση των καναλιών σας…</string>
+    <string name="prefix_empty">Δεν βρέθηκαν κανάλια με ετικέτα. Προσθέστε έναν πάροχο και αφήστε τον να ολοκληρώσει πρώτα τον συγχρονισμό.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d κανάλι</item>
+        <item quantity="other">%1$d κανάλια</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d ετικέτα</item>
+        <item quantity="other">%1$d ετικέτες</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d κατηγορία</item>
+        <item quantity="other">%1$d κατηγορίες</item>
+    </plurals>
+    <string name="prefix_summary">Επιλογή: %1$s σε %2$s</string>
+    <string name="prefix_summary_categories">Θα απενεργοποιηθούν επίσης: %1$s</string>
+    <string name="prefix_row_also">γράφεται επίσης %1$s</string>
+    <string name="prefix_review">Έλεγχος</string>
+    <string name="prefix_done_channels_only">Αποκρύφθηκαν: %1$s.</string>
+    <string name="prefix_review_hint">Πάνω και Κάτω για κύλιση. Το Δεξί δείχνει όλες τις γραμμές της πρώτης ομάδας, το Αριστερό τη συμπτύσσει ή μεταβαίνει στα κουμπιά.</string>
+    <string name="prefix_review_more_hint">Δεξί: εμφάνιση όλων</string>
+    <string name="prefix_review_fewer_hint">Αριστερό: εμφάνιση λιγότερων</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… και %1$d ακόμη</item>
+        <item quantity="other">… και %1$d ακόμη</item>
+    </plurals>
+    <string name="prefix_undo">Αναίρεση τελευταίου φίλτρου (%1$s)</string>
+    <string name="prefix_restored">Επαναφέρθηκαν: %1$s. Οι κατηγορίες που ενεργοποιήθηκαν ξανά μπορεί να χρειαστούν λίγο χρόνο για λήψη.</string>
+    <string name="prefix_leave_title">Απόρριψη της επιλογής σας;</string>
+    <string name="prefix_leave_message">Έχετε επιλέξει ετικέτες αλλά δεν έχει αποκρυφτεί τίποτα. Αν φύγετε τώρα, η επιλογή σας θα χαθεί.</string>
+    <string name="prefix_leave_discard">Απόρριψη</string>
+    <string name="prefix_leave_keep">Συνέχεια επεξεργασίας</string>
+    <string name="prefix_select_all">Επιλογή όλων</string>
+    <string name="prefix_clear">Αποεπιλογή όλων</string>
+    <string name="prefix_confirm_title">Απόκρυψη: %1$s;</string>
+    <string name="prefix_confirm_subtitle">Τίποτα δεν διαγράφεται. Εμφανίστε ξανά κανάλια από τα Κανάλια και ενεργοποιήστε ξανά κατηγορίες από τις Κατηγορίες.</string>
+    <string name="prefix_confirm_hide">Απόκρυψη καναλιών</string>
+    <string name="prefix_categories_header">Κατηγορίες που θα απενεργοποιηθούν (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Αποκρύφθηκαν: %1$s. Απενεργοποιήθηκαν: %2$s.</string>
+    <string name="prefix_replaces_undo">Μόνο το τελευταίο φίλτρο μπορεί να αναιρεθεί. Αυτό αντικαθιστά την αναίρεση του προηγούμενου φίλτρου σας (%1$s).</string>
+    <string name="prefix_save_failed">Δεν αποκρύφθηκε τίποτα: δεν ήταν δυνατή η αποθήκευση των στοιχείων αναίρεσης. Ελευθερώστε λίγο χώρο αποθήκευσης και δοκιμάστε ξανά.</string>
     <string name="settings_manage_categories_button">Διαχείριση κατηγοριών (αναδιάταξη ή απόκρυψη)</string>
     <string name="categories_count_summary">%1$d κατηγορίες (%2$d κρυφές)</string>
     <string name="categories_show_all">Εμφάνιση όλων</string>

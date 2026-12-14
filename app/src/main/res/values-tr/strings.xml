@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Sağlayıcıyı düzenle</string>
     <string name="settings_categories_title">Kategoriler</string>
     <string name="settings_categories_subtitle">TV kanalı, dizi ve VOD kategorilerini gizleyin veya yeniden sıralayın</string>
+    <string name="prefix_title">Ön eke göre gizle</string>
+    <string name="prefix_subtitle">Kanalları adlarının önündeki etikete göre gizleyin, örneğin US| veya HINDI|</string>
+    <string name="prefix_intro">Sağlayıcılar kanal adlarının önüne bir etiket koyar. Hiç izlemediklerinizi işaretleyin. Etiketler sağlayıcının kendisine aittir; her birinin neyi kapsadığını görmek için örnek adlara bakın.</string>
+    <string name="prefix_loading">Kanallarınız okunuyor…</string>
+    <string name="prefix_empty">Etiketli kanal bulunamadı. Bir sağlayıcı ekleyin ve önce senkronizasyonun bitmesini bekleyin.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanal</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d etiket</item>
+        <item quantity="other">%1$d etiket</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d kategori</item>
+        <item quantity="other">%1$d kategori</item>
+    </plurals>
+    <string name="prefix_summary">Seçilen: %1$s (%2$s)</string>
+    <string name="prefix_summary_categories">Kapatılacak: %1$s</string>
+    <string name="prefix_row_also">ayrıca %1$s olarak yazılır</string>
+    <string name="prefix_review">İncele</string>
+    <string name="prefix_done_channels_only">%1$s gizlendi.</string>
+    <string name="prefix_review_hint">Yukarı ve Aşağı kaydırır. Sağ, en üstteki grubun tüm satırlarını gösterir; Sol grubu yeniden daraltır veya düğmelere geçer.</string>
+    <string name="prefix_review_more_hint">Sağ: tümünü göster</string>
+    <string name="prefix_review_fewer_hint">Sol: daha az göster</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… ve %1$d tane daha</item>
+        <item quantity="other">… ve %1$d tane daha</item>
+    </plurals>
+    <string name="prefix_undo">Son filtreyi geri al (%1$s)</string>
+    <string name="prefix_restored">%1$s geri yüklendi. Yeniden açılan kategorilerin indirilmesi biraz sürebilir.</string>
+    <string name="prefix_leave_title">Seçiminizden vazgeçilsin mi?</string>
+    <string name="prefix_leave_message">Etiketleri işaretlediniz ancak henüz hiçbir şey gizlenmedi. Şimdi çıkarsanız seçiminiz kaybolur.</string>
+    <string name="prefix_leave_discard">Vazgeç</string>
+    <string name="prefix_leave_keep">Düzenlemeye devam et</string>
+    <string name="prefix_select_all">Tümünü seç</string>
+    <string name="prefix_clear">Tüm seçimleri kaldır</string>
+    <string name="prefix_confirm_title">%1$s gizlensin mi?</string>
+    <string name="prefix_confirm_subtitle">Hiçbir şey silinmez. Kanalları Kanallar bölümünden yeniden gösterin, kategorileri Kategoriler bölümünden yeniden açın.</string>
+    <string name="prefix_confirm_hide">Kanalları gizle</string>
+    <string name="prefix_categories_header">Kapatılacak kategoriler (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">%1$s gizlendi, %2$s kapatıldı.</string>
+    <string name="prefix_replaces_undo">Yalnızca son filtre geri alınabilir. Bu filtre, önceki filtrenizin geri alma seçeneğinin yerini alır (%1$s).</string>
+    <string name="prefix_save_failed">Hiçbir şey gizlenmedi: geri alma kaydı kaydedilemedi. Biraz depolama alanı açıp tekrar deneyin.</string>
     <string name="settings_manage_categories_button">Kategorileri yönet (sırala veya gizle)</string>
     <string name="categories_count_summary">%1$d kategori (%2$d gizli)</string>
     <string name="categories_show_all">Tümünü göster</string>

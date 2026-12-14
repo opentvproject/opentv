@@ -562,6 +562,51 @@
     <string name="settings_edit_provider_title">Editar fornecedor</string>
     <string name="settings_categories_title">Categorias</string>
     <string name="settings_categories_subtitle">Oculte ou reordene categorias de canais de TV, séries e VOD</string>
+    <string name="prefix_title">Ocultar por prefixo</string>
+    <string name="prefix_subtitle">Oculte canais pela etiqueta à frente do nome, como US| ou HINDI|</string>
+    <string name="prefix_intro">Os fornecedores colocam uma etiqueta à frente do nome dos canais. Marque as que nunca vê. As etiquetas são do próprio fornecedor, por isso veja os nomes de exemplo para saber o que cada uma abrange.</string>
+    <string name="prefix_loading">A ler os seus canais…</string>
+    <string name="prefix_empty">Nenhum canal com etiqueta encontrado. Adicione um fornecedor e deixe-o terminar a sincronização primeiro.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d canal</item>
+        <item quantity="other">%1$d canais</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d etiqueta</item>
+        <item quantity="other">%1$d etiquetas</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d categoria</item>
+        <item quantity="other">%1$d categorias</item>
+    </plurals>
+    <string name="prefix_summary">Seleção: %1$s em %2$s</string>
+    <string name="prefix_summary_categories">Também desativaria %1$s</string>
+    <string name="prefix_row_also">também escrita %1$s</string>
+    <string name="prefix_review">Rever</string>
+    <string name="prefix_done_channels_only">Ocultou %1$s.</string>
+    <string name="prefix_review_hint">Cima e Baixo deslocam. Direita mostra todas as linhas do grupo no topo, Esquerda recolhe-o ou vai para os botões.</string>
+    <string name="prefix_review_more_hint">Direita: mostrar tudo</string>
+    <string name="prefix_review_fewer_hint">Esquerda: mostrar menos</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… e mais %1$d</item>
+        <item quantity="other">… e mais %1$d</item>
+    </plurals>
+    <string name="prefix_undo">Anular o último filtro (%1$s)</string>
+    <string name="prefix_restored">Repôs %1$s. As categorias reativadas podem demorar um momento a transferir.</string>
+    <string name="prefix_leave_title">Descartar a seleção?</string>
+    <string name="prefix_leave_message">Marcou etiquetas, mas nada foi ocultado. Se sair agora, a seleção perde-se.</string>
+    <string name="prefix_leave_discard">Descartar</string>
+    <string name="prefix_leave_keep">Continuar a editar</string>
+    <string name="prefix_select_all">Selecionar tudo</string>
+    <string name="prefix_clear">Desmarcar tudo</string>
+    <string name="prefix_confirm_title">Ocultar %1$s?</string>
+    <string name="prefix_confirm_subtitle">Nada é eliminado. Volte a mostrar canais em Canais e reative categorias em Categorias.</string>
+    <string name="prefix_confirm_hide">Ocultar canais</string>
+    <string name="prefix_categories_header">Categorias que serão desativadas (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Ocultou %1$s e desativou %2$s.</string>
+    <string name="prefix_replaces_undo">Só é possível anular o último filtro. Este substitui a anulação do seu filtro anterior (%1$s).</string>
+    <string name="prefix_save_failed">Nada foi ocultado: não foi possível guardar o registo para anular. Liberte algum espaço de armazenamento e tente novamente.</string>
     <string name="settings_manage_categories_button">Gerir categorias (reordenar ou ocultar)</string>
     <string name="categories_count_summary">%1$d categorias (%2$d ocultas)</string>
     <string name="categories_show_all">Mostrar todas</string>

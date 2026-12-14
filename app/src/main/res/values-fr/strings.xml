@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Modifier le fournisseur</string>
     <string name="settings_categories_title">Catégories</string>
     <string name="settings_categories_subtitle">Masquez ou réorganisez les catégories de chaînes TV, de séries et de VOD</string>
+    <string name="prefix_title">Masquer par préfixe</string>
+    <string name="prefix_subtitle">Masquez les chaînes selon l\'étiquette placée devant leur nom, comme US| ou HINDI|</string>
+    <string name="prefix_intro">Les fournisseurs placent une étiquette devant le nom des chaînes. Cochez celles que vous ne regardez jamais. Les étiquettes sont propres au fournisseur : vérifiez les noms d\'exemple pour voir ce que chacune couvre.</string>
+    <string name="prefix_loading">Lecture de vos chaînes…</string>
+    <string name="prefix_empty">Aucune chaîne étiquetée trouvée. Ajoutez un fournisseur et laissez-le d\'abord terminer sa synchronisation.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d chaîne</item>
+        <item quantity="other">%1$d chaînes</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d étiquette</item>
+        <item quantity="other">%1$d étiquettes</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d catégorie</item>
+        <item quantity="other">%1$d catégories</item>
+    </plurals>
+    <string name="prefix_summary">Sélection : %1$s dans %2$s</string>
+    <string name="prefix_summary_categories">Désactiverait aussi %1$s</string>
+    <string name="prefix_row_also">aussi écrite %1$s</string>
+    <string name="prefix_review">Vérifier</string>
+    <string name="prefix_done_channels_only">Vous avez masqué %1$s.</string>
+    <string name="prefix_review_hint">Haut et Bas font défiler. Droite affiche toutes les lignes du groupe du haut, Gauche le replie ou va aux boutons.</string>
+    <string name="prefix_review_more_hint">Droite : tout afficher</string>
+    <string name="prefix_review_fewer_hint">Gauche : afficher moins</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… et %1$d autre</item>
+        <item quantity="other">… et %1$d autres</item>
+    </plurals>
+    <string name="prefix_undo">Annuler le dernier filtre (%1$s)</string>
+    <string name="prefix_restored">Vous avez rétabli %1$s. Les catégories réactivées peuvent mettre un moment à se télécharger.</string>
+    <string name="prefix_leave_title">Abandonner votre sélection ?</string>
+    <string name="prefix_leave_message">Vous avez coché des étiquettes, mais rien n\'a été masqué. Si vous quittez maintenant, votre sélection sera perdue.</string>
+    <string name="prefix_leave_discard">Abandonner</string>
+    <string name="prefix_leave_keep">Continuer la modification</string>
+    <string name="prefix_select_all">Tout sélectionner</string>
+    <string name="prefix_clear">Tout désélectionner</string>
+    <string name="prefix_confirm_title">Masquer %1$s ?</string>
+    <string name="prefix_confirm_subtitle">Rien n\'est supprimé. Réaffichez les chaînes dans Chaînes et réactivez les catégories dans Catégories.</string>
+    <string name="prefix_confirm_hide">Masquer les chaînes</string>
+    <string name="prefix_categories_header">Catégories qui seront désactivées (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Vous avez masqué %1$s et désactivé %2$s.</string>
+    <string name="prefix_replaces_undo">Seul le dernier filtre peut être annulé. Celui-ci remplace l\'annulation de votre filtre précédent (%1$s).</string>
+    <string name="prefix_save_failed">Rien n\'a été masqué : les données d\'annulation n\'ont pas pu être enregistrées. Libérez de l\'espace de stockage et réessayez.</string>
     <string name="settings_manage_categories_button">Gérer les catégories (réorganiser ou masquer)</string>
     <string name="categories_count_summary">%1$d catégories (%2$d masquées)</string>
     <string name="categories_show_all">Tout afficher</string>

@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Редактиране на доставчик</string>
     <string name="settings_categories_title">Категории</string>
     <string name="settings_categories_subtitle">Скриване или пренареждане на категориите с канали, сериали и VOD</string>
+    <string name="prefix_title">Скриване по префикс</string>
+    <string name="prefix_subtitle">Скриване на канали по етикета пред името им, например US| или HINDI|</string>
+    <string name="prefix_intro">Доставчиците поставят етикет пред имената на каналите. Отметнете тези, които никога не гледате. Етикетите са на самия доставчик, затова вижте примерните имена, за да разберете какво обхваща всеки.</string>
+    <string name="prefix_loading">Четене на каналите ви…</string>
+    <string name="prefix_empty">Не са намерени канали с етикети. Добавете доставчик и изчакайте първо да завърши синхронизирането.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d канал</item>
+        <item quantity="other">%1$d канала</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d етикет</item>
+        <item quantity="other">%1$d етикета</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d категория</item>
+        <item quantity="other">%1$d категории</item>
+    </plurals>
+    <string name="prefix_summary">Избрани: %1$s в %2$s</string>
+    <string name="prefix_summary_categories">Ще се изключат: %1$s</string>
+    <string name="prefix_row_also">изписван също %1$s</string>
+    <string name="prefix_review">Преглед</string>
+    <string name="prefix_done_channels_only">Скрити: %1$s.</string>
+    <string name="prefix_review_hint">Нагоре и Надолу превъртат. Надясно показва всички редове на горната група, Наляво я свива или отива към бутоните.</string>
+    <string name="prefix_review_more_hint">Надясно: покажи всички</string>
+    <string name="prefix_review_fewer_hint">Наляво: покажи по-малко</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… и още %1$d</item>
+        <item quantity="other">… и още %1$d</item>
+    </plurals>
+    <string name="prefix_undo">Отмяна на последния филтър (%1$s)</string>
+    <string name="prefix_restored">Възстановени: %1$s. Изтеглянето на отново включените категории може да отнеме малко време.</string>
+    <string name="prefix_leave_title">Да се отхвърли ли изборът ви?</string>
+    <string name="prefix_leave_message">Отметнали сте етикети, но нищо не е скрито. Ако излезете сега, изборът ви ще се загуби.</string>
+    <string name="prefix_leave_discard">Отхвърли</string>
+    <string name="prefix_leave_keep">Продължи редакцията</string>
+    <string name="prefix_select_all">Избери всички</string>
+    <string name="prefix_clear">Премахни избора</string>
+    <string name="prefix_confirm_title">Скриване на %1$s?</string>
+    <string name="prefix_confirm_subtitle">Нищо не се изтрива. Показвайте отново канали от Канали и включвайте отново категории от Категории.</string>
+    <string name="prefix_confirm_hide">Скрий каналите</string>
+    <string name="prefix_categories_header">Категории, които ще бъдат изключени (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Скрити: %1$s. Изключени: %2$s.</string>
+    <string name="prefix_replaces_undo">Само последният филтър може да бъде отменен. Този заменя отмяната на предишния ви филтър (%1$s).</string>
+    <string name="prefix_save_failed">Нищо не беше скрито: данните за отмяна не можаха да бъдат запазени. Освободете място в хранилището и опитайте отново.</string>
     <string name="settings_manage_categories_button">Управление на категориите (пренареждане или скриване)</string>
     <string name="categories_count_summary">%1$d категории (%2$d скрити)</string>
     <string name="categories_show_all">Покажи всички</string>

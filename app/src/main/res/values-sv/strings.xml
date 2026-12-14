@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Redigera leverantör</string>
     <string name="settings_categories_title">Kategorier</string>
     <string name="settings_categories_subtitle">Dölj eller ordna om kategorier för tv-kanaler, serier och VOD</string>
+    <string name="prefix_title">Dölj efter prefix</string>
+    <string name="prefix_subtitle">Dölj kanaler efter taggen framför namnet, som US| eller HINDI|</string>
+    <string name="prefix_intro">Leverantörer sätter en tagg framför kanalnamnen. Bocka för dem du aldrig tittar på. Taggarna är leverantörens egna, så kolla exempelnamnen för att se vad varje tagg omfattar.</string>
+    <string name="prefix_loading">Läser dina kanaler…</string>
+    <string name="prefix_empty">Inga kanaler med taggar hittades. Lägg till en leverantör och låt den synka klart först.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d kanal</item>
+        <item quantity="other">%1$d kanaler</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d tagg</item>
+        <item quantity="other">%1$d taggar</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d kategori</item>
+        <item quantity="other">%1$d kategorier</item>
+    </plurals>
+    <string name="prefix_summary">%1$s i %2$s valda</string>
+    <string name="prefix_summary_categories">Stänger också av %1$s</string>
+    <string name="prefix_row_also">skrivs även %1$s</string>
+    <string name="prefix_review">Granska</string>
+    <string name="prefix_done_channels_only">Dolde %1$s.</string>
+    <string name="prefix_review_hint">Upp och Ned rullar. Höger visar alla rader i gruppen överst, Vänster fäller ihop den igen eller går till knapparna.</string>
+    <string name="prefix_review_more_hint">Höger: visa alla</string>
+    <string name="prefix_review_fewer_hint">Vänster: visa färre</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… och %1$d till</item>
+        <item quantity="other">… och %1$d till</item>
+    </plurals>
+    <string name="prefix_undo">Ångra senaste filtret (%1$s)</string>
+    <string name="prefix_restored">Återställde %1$s. Kategorier som slagits på igen kan ta en stund att ladda ner.</string>
+    <string name="prefix_leave_title">Släng ditt val?</string>
+    <string name="prefix_leave_message">Du har bockat för taggar men inget har dolts. Om du lämnar nu går ditt val förlorat.</string>
+    <string name="prefix_leave_discard">Släng</string>
+    <string name="prefix_leave_keep">Fortsätt redigera</string>
+    <string name="prefix_select_all">Markera alla</string>
+    <string name="prefix_clear">Avmarkera alla</string>
+    <string name="prefix_confirm_title">Dölj %1$s?</string>
+    <string name="prefix_confirm_subtitle">Inget raderas. Visa kanaler igen under Kanaler och slå på kategorier igen under Kategorier.</string>
+    <string name="prefix_confirm_hide">Dölj kanaler</string>
+    <string name="prefix_categories_header">Kategorier som stängs av (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">Dolde %1$s och stängde av %2$s.</string>
+    <string name="prefix_replaces_undo">Bara det senaste filtret kan ångras. Det här ersätter ångra för ditt förra filter (%1$s).</string>
+    <string name="prefix_save_failed">Inget doldes: informationen för att ångra kunde inte sparas. Frigör lite lagringsutrymme och försök igen.</string>
     <string name="settings_manage_categories_button">Hantera kategorier (ordna om eller dölj)</string>
     <string name="categories_count_summary">%1$d kategorier (%2$d dolda)</string>
     <string name="categories_show_all">Visa alla</string>

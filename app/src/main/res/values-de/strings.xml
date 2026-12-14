@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Anbieter bearbeiten</string>
     <string name="settings_categories_title">Kategorien</string>
     <string name="settings_categories_subtitle">TV-Sender-, Serien- und VOD-Kategorien ausblenden oder neu anordnen</string>
+    <string name="prefix_title">Nach Präfix ausblenden</string>
+    <string name="prefix_subtitle">Sender anhand des Kürzels vor ihrem Namen ausblenden, z. B. US| oder HINDI|</string>
+    <string name="prefix_intro">Anbieter setzen ein Kürzel vor die Sendernamen. Hake die an, die du nie schaust. Die Kürzel stammen vom Anbieter selbst, also prüfe anhand der Beispielnamen, was jedes umfasst.</string>
+    <string name="prefix_loading">Deine Sender werden gelesen…</string>
+    <string name="prefix_empty">Keine Sender mit Kürzel gefunden. Füge einen Anbieter hinzu und lass ihn zuerst fertig synchronisieren.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d Sender</item>
+        <item quantity="other">%1$d Sender</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d Kürzel</item>
+        <item quantity="other">%1$d Kürzel</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d Kategorie</item>
+        <item quantity="other">%1$d Kategorien</item>
+    </plurals>
+    <string name="prefix_summary">Ausgewählt: %1$s (%2$s)</string>
+    <string name="prefix_summary_categories">Wird ausgeschaltet: %1$s</string>
+    <string name="prefix_row_also">auch geschrieben als %1$s</string>
+    <string name="prefix_review">Prüfen</string>
+    <string name="prefix_done_channels_only">%1$s ausgeblendet.</string>
+    <string name="prefix_review_hint">Hoch und Runter scrollen. Rechts zeigt jede Zeile der obersten Gruppe, Links klappt sie wieder ein oder wechselt zu den Schaltflächen.</string>
+    <string name="prefix_review_more_hint">Rechts: alle anzeigen</string>
+    <string name="prefix_review_fewer_hint">Links: weniger anzeigen</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… und %1$d weiterer</item>
+        <item quantity="other">… und %1$d weitere</item>
+    </plurals>
+    <string name="prefix_undo">Letzten Filter rückgängig machen (%1$s)</string>
+    <string name="prefix_restored">%1$s wiederhergestellt. Wieder eingeschaltete Kategorien brauchen eventuell einen Moment zum Herunterladen.</string>
+    <string name="prefix_leave_title">Auswahl verwerfen?</string>
+    <string name="prefix_leave_message">Du hast Kürzel angehakt, aber noch nichts ausgeblendet. Wenn du jetzt gehst, geht deine Auswahl verloren.</string>
+    <string name="prefix_leave_discard">Verwerfen</string>
+    <string name="prefix_leave_keep">Weiter bearbeiten</string>
+    <string name="prefix_select_all">Alle auswählen</string>
+    <string name="prefix_clear">Alle abwählen</string>
+    <string name="prefix_confirm_title">%1$s ausblenden?</string>
+    <string name="prefix_confirm_subtitle">Nichts wird gelöscht. Sender blendest du unter Sender wieder ein, Kategorien schaltest du unter Kategorien wieder ein.</string>
+    <string name="prefix_confirm_hide">Sender ausblenden</string>
+    <string name="prefix_categories_header">Kategorien, die ausgeschaltet werden (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">%1$s ausgeblendet und %2$s ausgeschaltet.</string>
+    <string name="prefix_replaces_undo">Nur der letzte Filter kann rückgängig gemacht werden. Dieser ersetzt das Rückgängigmachen deines vorherigen Filters (%1$s).</string>
+    <string name="prefix_save_failed">Nichts wurde ausgeblendet: Die Daten zum Rückgängigmachen konnten nicht gespeichert werden. Gib etwas Speicher frei und versuche es erneut.</string>
     <string name="settings_manage_categories_button">Kategorien verwalten (sortieren oder ausblenden)</string>
     <string name="categories_count_summary">%1$d Kategorien (%2$d ausgeblendet)</string>
     <string name="categories_show_all">Alle anzeigen</string>

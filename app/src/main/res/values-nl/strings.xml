@@ -559,6 +559,51 @@
     <string name="settings_edit_provider_title">Provider bewerken</string>
     <string name="settings_categories_title">Categorieën</string>
     <string name="settings_categories_subtitle">Categorieën van tv-zenders, series en VOD verbergen of herschikken</string>
+    <string name="prefix_title">Verbergen op voorvoegsel</string>
+    <string name="prefix_subtitle">Verberg zenders op het label voor hun naam, zoals US| of HINDI|</string>
+    <string name="prefix_intro">Providers zetten een label voor de namen van zenders. Vink de labels aan die je nooit bekijkt. De labels zijn van de provider zelf, dus kijk naar de voorbeeldnamen om te zien wat elk label omvat.</string>
+    <string name="prefix_loading">Je zenders worden gelezen…</string>
+    <string name="prefix_empty">Geen zenders met een label gevonden. Voeg een provider toe en laat die eerst klaar synchroniseren.</string>
+    <plurals name="prefix_n_channels">
+        <item quantity="one">%1$d zender</item>
+        <item quantity="other">%1$d zenders</item>
+    </plurals>
+    <plurals name="prefix_n_tags">
+        <item quantity="one">%1$d label</item>
+        <item quantity="other">%1$d labels</item>
+    </plurals>
+    <plurals name="prefix_n_categories">
+        <item quantity="one">%1$d categorie</item>
+        <item quantity="other">%1$d categorieën</item>
+    </plurals>
+    <string name="prefix_summary">%1$s in %2$s geselecteerd</string>
+    <string name="prefix_summary_categories">Schakelt ook %1$s uit</string>
+    <string name="prefix_row_also">ook geschreven als %1$s</string>
+    <string name="prefix_review">Controleren</string>
+    <string name="prefix_done_channels_only">%1$s verborgen.</string>
+    <string name="prefix_review_hint">Omhoog en Omlaag scrollen. Rechts toont elke regel van de bovenste groep, Links klapt die weer in of gaat naar de knoppen.</string>
+    <string name="prefix_review_more_hint">Rechts: alles tonen</string>
+    <string name="prefix_review_fewer_hint">Links: minder tonen</string>
+    <plurals name="prefix_n_more">
+        <item quantity="one">… en nog %1$d</item>
+        <item quantity="other">… en nog %1$d</item>
+    </plurals>
+    <string name="prefix_undo">Laatste filter ongedaan maken (%1$s)</string>
+    <string name="prefix_restored">%1$s hersteld. Weer ingeschakelde categorieën kunnen even nodig hebben om te downloaden.</string>
+    <string name="prefix_leave_title">Je selectie verwerpen?</string>
+    <string name="prefix_leave_message">Je hebt labels aangevinkt, maar er is nog niets verborgen. Als je nu weggaat, ben je je selectie kwijt.</string>
+    <string name="prefix_leave_discard">Verwerpen</string>
+    <string name="prefix_leave_keep">Verder bewerken</string>
+    <string name="prefix_select_all">Alles selecteren</string>
+    <string name="prefix_clear">Alles deselecteren</string>
+    <string name="prefix_confirm_title">%1$s verbergen?</string>
+    <string name="prefix_confirm_subtitle">Er wordt niets verwijderd. Toon zenders weer via Zenders en schakel categorieën weer in via Categorieën.</string>
+    <string name="prefix_confirm_hide">Zenders verbergen</string>
+    <string name="prefix_categories_header">Categorieën die worden uitgeschakeld (%1$d)</string>
+    <string name="prefix_group_header">%1$s · %2$s</string>
+    <string name="prefix_done_message">%1$s verborgen en %2$s uitgeschakeld.</string>
+    <string name="prefix_replaces_undo">Alleen het laatste filter kan ongedaan worden gemaakt. Dit filter vervangt het ongedaan maken van je vorige filter (%1$s).</string>
+    <string name="prefix_save_failed">Er is niets verborgen: de gegevens om dit ongedaan te maken konden niet worden opgeslagen. Maak wat opslagruimte vrij en probeer het opnieuw.</string>
     <string name="settings_manage_categories_button">Categorieën beheren (herschikken of verbergen)</string>
     <string name="categories_count_summary">%1$d categorieën (%2$d verborgen)</string>
     <string name="categories_show_all">Alles tonen</string>
