@@ -253,6 +253,10 @@ interface ChannelDao {
     @Transaction
     suspend fun hideAll(ids: List<Long>) = ids.chunked(500).forEach { hideByIds(it) }
 
+    /** Which of [ids] are hidden already. Callers chunk [ids], as for [hideByIds]. */
+    @Query("SELECT id FROM channels WHERE id IN (:ids) AND hidden = 1")
+    suspend fun hiddenAmong(ids: List<Long>): List<Long>
+
     /** [showByIds] over any number of ids in one transaction. */
     @Transaction
     suspend fun showAll(ids: List<Long>) = ids.chunked(500).forEach { showByIds(it) }

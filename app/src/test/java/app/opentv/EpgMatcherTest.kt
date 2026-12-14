@@ -159,7 +159,7 @@ class EpgMatcherTest {
     @Test
     fun `extra guide words that are only a region or feed tag are accepted`() {
         assertThat(index("a.id" to "US| BRAVO WEST").find("US| BRAVO HD")).isEqualTo("a.id")
-        assertThat(index("a.id" to "AR| LBC INTERNATIONAL").find("AR| LBC")).isEqualTo("a.id")
+        assertThat(index("a.id" to "AR| LBC (LB)").find("AR| LBC")).isEqualTo("a.id")
         assertThat(index("a.id" to "KIDS| DISNEY CHANNEL (CA)").find("KIDS| DISNEY")).isEqualTo("a.id")
         assertThat(index("bbc1.uk" to "BBC1.uk").find("BBC One")).isEqualTo("bbc1.uk")
     }
@@ -333,5 +333,50 @@ class EpgMatcherTest {
         assertThat(idx.find("UK| BBC TWO FHD")).isEqualTo("bbc2.uk")
         assertThat(idx.find("UK| CHANNEL 4 hevc")).isEqualTo("channel4.uk")
         assertThat(idx.find("UK| SKY ATLANTIC ᴴᴰ")).isEqualTo("skyatlantic.uk")
+    }
+
+    @Test
+    fun `central, vip, international and europe are part of a name, not a feed tag`() {
+        val pairs = listOf(
+            "Comedy Central" to "Comedy",
+            "Sky Cinema VIP" to "Sky Cinema",
+            "CNN International" to "CNN",
+            "Eurosport Europe" to "Eurosport",
+        )
+        for ((a, b) in pairs) {
+            // Either side may be the longer one.
+            assertThat(index("x.id" to b).find(a)).isNull()
+            assertThat(index("x.id" to a).find(b)).isNull()
+        }
+    }
+
+    @Test
+    fun `feed and region tags still extend a name`() {
+        val cases = listOf(
+            "Discovery Channel" to "Discovery",
+            "UK| BBC ONE LONDON HD" to "BBC One",
+            "US| CNN USA" to "CNN",
+            "US| HBO EAST" to "HBO",
+        )
+        for ((provider, guide) in cases) {
+            assertThat(index("x.id" to guide).find(provider)).isEqualTo("x.id")
+        }
+    }
+
+    @Test
+    fun `a banner on one side only keeps the guide, a divider gets none`() {
+        val idx = index("sbo.uk" to "Sky Sports Box Office", "news.uk" to "News", "uks.uk" to "UK Sports")
+        assertThat(idx.find("*** Sky Sports Box Office")).isEqualTo("sbo.uk")
+        assertThat(idx.find("===== UK SPORTS =====")).isNull()
+        assertThat(idx.find("#### NEWS ####")).isNull()
+    }
+
+    @Test
+    fun `adult swim feeds keep their guide`() {
+        assertThat(index("as.uk" to "Adult Swim").find("Adult Swim UK")).isEqualTo("as.uk")
+        assertThat(index("as.ca" to "Adult Swim Canada").find("Adult Swim Canada HD")).isEqualTo("as.ca")
+        assertThat(index("as.ca" to "Adult Swim Canada").find("XXX Adult Swim")).isNull()
+        assertThat(index("as.us" to "Adult Swim").find("XXX Adult Swim")).isNull()
+        assertThat(index("as.us" to "Adult Swim").find("Adult Swim XXX")).isNull()
     }
 }

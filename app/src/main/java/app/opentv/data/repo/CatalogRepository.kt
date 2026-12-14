@@ -634,18 +634,35 @@ class CatalogRepository(
      * Applies a confirmed [PrefixFilter.Plan] through the two switches the user already has: the per-channel
      * hidden flag and the switched-off category list. Nothing is deleted, so both can be undone from the
      * channel manager and Settings → Categories. A category goes off only if the plan emptied it.
+     *
+     * [saveUndo] is handed the undo record before anything changes (see [PrefixFilterUndo.planned]); if it
+     * returns false nothing is changed and this returns null. Otherwise returns what was really done:
+     * the channels hidden and the categories switched off, which can be fewer than the plan listed.
      */
-    suspend fun applyPrefixFilter(plan: PrefixFilter.Plan) {
-        if (plan.isEmpty) return
+    suspend fun applyPrefixFilter(
+        plan: PrefixFilter.Plan,
+        saveUndo: suspend (PrefixFilterUndo.Record) -> Boolean,
+    ): PrefixFilterUndo.Record? {
+        if (plan.isEmpty) return PrefixFilterUndo.Record(emptyList(), emptyList())
+        val ids = plan.channels.map { it.id }
+        val hiddenBefore = ids.chunked(500).flatMap { channelDao.hiddenAmong(it) }.toSet()
+        val planned = PrefixFilterUndo.planned(plan, hiddenBefore, settings.offCategories.value)
+        // Every channel was hidden since the review (by hand, or by another run): nothing left to do.
+        if (planned.channelIds.isEmpty()) return PrefixFilterUndo.Record(emptyList(), emptyList())
+        if (!saveUndo(planned)) return null
         // 500 ids a statement: the same chunk size the other bulk queries here use, well under SQLite's cap.
-        channelDao.hideAll(plan.channels.map { it.id })
+        channelDao.hideAll(planned.channelIds)
         // The plan judged "empty" from what was stored when the screen opened. A sync since then may have
         // brought a new channel into one of these categories; switching it off would hide that channel too,
         // without the user ever having seen it in the review. So check again, after the hide.
+        val plannedKeys = planned.categoryKeys.toSet()
         val stillEmpty = plan.categories
+            .filter { AppSettings.categoryKey(it.sourceId, it.id) in plannedKeys }
             .filter { channelDao.visibleCountInCategory(it.sourceId, it.id) == 0 }
             .map { AppSettings.categoryKey(it.sourceId, it.id) }
-        settings.setCategoriesOff(stillEmpty, true)
+        val applied = PrefixFilterUndo.applied(planned, stillEmpty)
+        settings.setCategoriesOff(applied.categoryKeys, true)
+        return applied
     }
 
     /**
@@ -1043,19 +1060,11 @@ class CatalogRepository(
                 qualityLabel = label,
                 // Providers ship decorative separator rows ('#### UK GENERAL ####') as
                 // channels. They are headings, not channels — hide them on import.
-                hidden = channel.hidden || isSeparatorRow(channel.name),
+                hidden = channel.hidden || ChannelNameNormalizer.isSeparatorRow(channel.name),
             )
         }
 
         return stamped
-    }
-
-    /** Decorative list headings: starts AND ends with a run of banner characters. */
-    private fun isSeparatorRow(rawName: String): Boolean {
-        val t = rawName.trim()
-        return t.length >= 6 &&
-            t.take(3).all { it in SEPARATOR_CHARS } &&
-            t.takeLast(3).all { it in SEPARATOR_CHARS }
     }
 
     /**
@@ -1179,7 +1188,6 @@ class CatalogRepository(
 
         /** Rows fetched for the accent-blind check to pick [SEARCH_LIMIT] from. */
         private const val SEARCH_LOOSE_LIMIT = 2_000
-        val SEPARATOR_CHARS = setOf('#', '*', '=', '~', '-', '_', '•', '█', '▓', '|')
 
         /**
          * Bump this whenever the normaliser changes in a way that should re-process
@@ -1188,7 +1196,9 @@ class CatalogRepository(
          *
          * 3: `XXX|` is no longer stripped as a country code, so adult rows need their stored
          * group key rebuilt or they keep folding into the mainstream channel until a full sync.
+         * 4: divider rows use the one rule shared with guide matching, which also knows banners
+         * made of other decoration (`★★★ UK ★★★`) and rows of decoration alone.
          */
-        const val NORMALIZER_VERSION = 3
+        const val NORMALIZER_VERSION = 4
     }
 }

@@ -119,10 +119,13 @@ class ChannelNameNormalizerTest {
         val dividers = listOf(
             "###### ROMANIA ######", "#### PRIME ᴿᴬᵂ ⁶⁰ᶠᵖˢ #####", "*** SPORTS ***",
             "==== UK ====", "###### RELAX 4K ######",
+            "===== UK SPORTS =====", "------", "#### NEWS ####", "★★★ UK ★★★", "*****",
         )
         val channels = listOf(
             "UK| BBC ONE HD", "BBC One...", "ITV+", "[UK] ITV", "Sky Sports+ (HD)",
             "A&E", "RU| ЗВЕЗДА", "E4", "TV5 Monde - Europe",
+            // Decoration at one end only is an eye-catcher on a real channel, not a divider.
+            "*** Sky Sports Box Office", "UK| ESPN ###", "", "-",
         )
 
         for (d in dividers) assertThat(ChannelNameNormalizer.isSeparatorRow(d)).isTrue()

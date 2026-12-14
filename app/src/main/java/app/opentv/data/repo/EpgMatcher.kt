@@ -29,8 +29,9 @@ import app.opentv.data.parser.ChannelNameNormalizer
  * boundary** of the longer name. Keys have no spaces, so a bare `startsWith` let `Bridge` claim
  * `Bridgeport Islanders` and `TNA` claim `TN.ar`.
  *
- * The extra words must also be **tags** (region, feed, country: `West`, `International`, `.uk`,
- * `Channel`), see [TAG_WORDS]. Other extra words are what tell channels apart: `ZDF` is not `ZDF
+ * The extra words must also be **tags** (region, feed, country: `West`, `London`, `.uk`,
+ * `Channel`), see [EXTENSION_TAGS]. `Central`, `VIP`, `International` and `Europe` are not, as
+ * they are part of too many names: `Comedy Central` is not `Comedy`. Other extra words are what tell channels apart: `ZDF` is not `ZDF
  * Info`, `Sony Max` is not `Sony Max 2`, `US| NBC 10 KNOXVILLE` is not a guide's plain `NBC`. A
  * longer *guide* name with other extra words makes the whole match refuse, even if another
  * candidate would have been the only one left; a shorter guide name that doesn't fit is only
@@ -80,10 +81,10 @@ object EpgMatcher {
             val n = ChannelNameNormalizer.normalize(providerName)
             if (!n.keyFromName) return null
             // Adult channels never get a guessed guide: a wrong match here is the worst kind.
-            if (isAdult(providerName, n.groupKey)) return null
             val key = n.groupKey
-            if (key.length < MIN_KEY_LENGTH) return null
             val ends = sortedEnds(n.baseName)
+            if (isAdult(providerName, key, ends)) return null
+            if (key.length < MIN_KEY_LENGTH) return null
             if (allWordsIn(key, 0, ends, GENERIC_WORDS)) return null
 
             exact[key]?.let { return it }
@@ -117,7 +118,7 @@ object EpgMatcher {
                 // A longer guide name that adds anything but a region/feed tag is another
                 // channel, not this one. Refuse outright rather than skip it: skipping would let
                 // a lone `BBC One London` win while a `BBC One Plus 1` sits in the same guide.
-                if (!allWordsIn(key, groupKey.length, ends, TAG_WORDS)) return null
+                if (!allWordsIn(key, groupKey.length, ends, EXTENSION_TAGS)) return null
                 val ids = byKey[key]
                 if (ids != null) for (id in ids) if (!consider(id)) return null
             }
@@ -173,8 +174,8 @@ object EpgMatcher {
                 // Not just short: a fallback key is the country tag, shared by every
                 // non-Latin channel of that country (see Index.matchName).
                 if (!normalized.keyFromName || key.length < MIN_KEY_LENGTH) continue
-                if (isAdult(candidate, key)) continue
                 val ends = sortedEnds(normalized.baseName)
+                if (isAdult(candidate, key, ends)) continue
                 // `BYU-TV` loses `BYU-` as a country prefix and is left as `TV`, which every
                 // provider name that strips down to `TV` (`US| TV HD`) would hit exactly.
                 if (allWordsIn(key, 0, ends, GENERIC_WORDS)) continue
@@ -205,11 +206,18 @@ object EpgMatcher {
 
     /**
      * [ChannelNameNormalizer.isAdultName], less `Adult Swim`: a mainstream cartoon channel whose
-     * name carries the marker word. Keyed on the whole cleaned key so `XXX Adult Swim` or
-     * `Adult Swim 18+` still count as adult.
+     * name carries the marker word. Its national feeds count too (`Adult Swim UK`, `Adult Swim
+     * Canada HD`): the key must start with `adultswim` and add only tag words or a country name.
+     * Anything before it (`XXX Adult Swim`) or any other word after it (`Adult Swim 18+`) still
+     * counts as adult.
      */
-    private fun isAdult(raw: String, key: String): Boolean =
-        key != ADULT_SWIM_KEY && ChannelNameNormalizer.isAdultName(raw)
+    private fun isAdult(raw: String, key: String, ends: IntArray): Boolean {
+        if (!ChannelNameNormalizer.isAdultName(raw)) return false
+        val adultSwimFeed = key.startsWith(ADULT_SWIM_KEY) &&
+            ends.binarySearch(ADULT_SWIM_KEY.length) >= 0 &&
+            allWordsIn(key, ADULT_SWIM_KEY.length, ends, ADULT_SWIM_FEED_WORDS)
+        return !adultSwimFeed
+    }
 
     private const val ADULT_SWIM_KEY = "adultswim"
 
@@ -253,7 +261,25 @@ object EpgMatcher {
         ).split(' ').toSet()
 
     /**
-     * [TAG_WORDS] for the provider-longer direction, with the two-letter country codes cut down
+     * What may follow `Adult Swim` in the name of one of its feeds: tags, plus the country names
+     * its feeds go by. Elsewhere these are not tags.
+     */
+    private val ADULT_SWIM_FEED_WORDS: Set<String> =
+        TAG_WORDS + "canada america australia brasil brazil latam latino".split(' ')
+
+    /**
+     * Tag words that are nonetheless part of a channel's own name often enough that a name may
+     * not gain or lose them: `Comedy Central` is not `Comedy`, `Sky Cinema VIP` is not `Sky
+     * Cinema`, `CNN International` is not `CNN`. They stay in [TAG_WORDS], so a name made of
+     * nothing else (`Central TV`) still matches only exactly.
+     */
+    private val NAME_TAGS: Set<String> = setOf("central", "vip", "international", "europe")
+
+    /** The tags a longer guide name may add to a provider name. */
+    private val EXTENSION_TAGS: Set<String> = TAG_WORDS - NAME_TAGS
+
+    /**
+     * [EXTENSION_TAGS] for the provider-longer direction, with the two-letter country codes cut down
      * to ones providers really append as a feed suffix. A guide that indexes a bare `NBC` would
      * otherwise take `US| NBC SN` (Sports Network; `sn` is Senegal) as plain NBC. `in`, `it` and
      * `be` are left out because they end ordinary names as English words. The guide-longer
@@ -261,7 +287,7 @@ object EpgMatcher {
      */
     private val PROVIDER_SUFFIX_TAGS: Set<String> = run {
         val feedCodes = "uk us ca au nz ie gb de fr es nl pl pt br mx ar".split(' ').toSet()
-        TAG_WORDS.filterTo(HashSet()) { word ->
+        EXTENSION_TAGS.filterTo(HashSet()) { word ->
             word.length != 2 || word in GENERIC_WORDS || word in feedCodes
         }
     }

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **Hide by prefix reports what it really did.** A category that gained a channel during the review
+  is spared, and the Done message and the undo count now leave it out. Undo no longer switches on a
+  category, or shows a channel, that was already off or hidden before the run, and an Undo with
+  nothing left to restore no longer says "0 channels restored".
+- **Fewer wrong guides, more right ones.** `Comedy Central` and `Comedy`, or `Sky Cinema VIP` and
+  `Sky Cinema`, no longer share a guide: `Central`, `VIP`, `International` and `Europe` are part of
+  a channel's name, not a feed tag. A channel with decoration on one side only (`*** Sky Sports Box
+  Office`) gets its guide again; divider rows are recognised by one rule for hiding and for the
+  guide. Adult Swim's national feeds (`Adult Swim UK`, `Adult Swim Canada`) get their guide too.
+
 ## 0.14.9
 
 - **A faster guide on slower boxes.** Moving through the guide with the remote no longer

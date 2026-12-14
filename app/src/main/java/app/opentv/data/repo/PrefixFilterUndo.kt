@@ -58,4 +58,29 @@ class PrefixFilterUndo(private val file: File) {
     fun clear() {
         file.delete()
     }
+
+    companion object {
+        /**
+         * The record written before a run touches anything, so a run cut short can still be undone. It
+         * leaves out what was already so before the run: a channel already hidden and a category already
+         * switched off were not this run's doing, and an Undo must not show or switch them on. If the
+         * record of what the run really did ([applied]) can't be written afterwards, this one stays, and
+         * at worst it lists a category the run spared, which is on anyway.
+         */
+        fun planned(plan: PrefixFilter.Plan, hiddenBefore: Set<Long>, offBefore: Set<String>): Record =
+            Record(
+                plan.channels.map { it.id }.filter { it !in hiddenBefore },
+                plan.categoryKeys.filter { it !in offBefore },
+            )
+
+        /**
+         * What a run really did: every channel in [planned] was hidden, but only the categories found
+         * still empty after the hide ([stillEmpty]) were switched off; the rest were spared because a
+         * channel arrived in them since the review.
+         */
+        fun applied(planned: Record, stillEmpty: Collection<String>): Record {
+            val empty = stillEmpty.toSet()
+            return planned.copy(categoryKeys = planned.categoryKeys.filter { it in empty })
+        }
+    }
 }
