@@ -155,22 +155,34 @@ object ChannelNameNormalizer {
     fun isStreamMarker(token: String): Boolean = token.uppercase() in EXTRA_TOKENS
 
     /**
-     * A run of three or more of the same decoration character at either end: `###### ROMANIA
-     * ######`, `*** SPORTS ***`, `==== PRIME ====`. Providers use these rows as category dividers
-     * that happen to be playable entries. Letters, digits, whitespace and the punctuation that
-     * appears inside real names (`. + & ( ) ' / : [ ]`) don't count, so `BBC One...` and `ITV+++`
-     * style truncations are not dividers.
+     * One character of a divider's banner: anything but letters, digits, whitespace and the
+     * punctuation that appears inside real names (`. + & ( ) ' / : [ ]`), so `BBC One...` and
+     * `ITV+++` style truncations are not banners.
      */
-    private val SEPARATOR_ROW = Regex(
-        """^\s*([^\p{L}\p{Nd}\s.+&()'/:\[\]])\1{2,}|([^\p{L}\p{Nd}\s.+&()'/:\[\]])\2{2,}\s*$"""
-    )
+    private const val BANNER_CHAR = """[^\p{L}\p{Nd}\s.+&()'/:\[\]]"""
+
+    /** At least three banner characters at the start AND at the end: `==== UK ====`. */
+    private val BANNER_BOTH_ENDS = Regex("""^\s*$BANNER_CHAR{3,}.*$BANNER_CHAR{3,}\s*$""")
+
+    /** Not one letter or digit, in any script: `------`, `*****`. */
+    private val NO_LETTER_OR_DIGIT = Regex("""[\p{L}\p{N}]""")
 
     /**
-     * Whether [raw] is a divider row rather than a channel. Guide matching must skip these: the
-     * words inside (`RELAX`, `ROMANIA`) are a category label, and matching them to the real
-     * channel of that name shows a programme on a row that has no stream.
+     * Whether [raw] is a divider row rather than a channel: `###### ROMANIA ######`,
+     * `*** SPORTS ***`, `==== PRIME ====`, or a row of nothing but decoration (`------`).
+     * Providers use these rows as category headings that happen to be playable entries.
+     *
+     * The one rule for both uses: import hides these rows, and guide matching skips them (the
+     * words inside, `RELAX` or `ROMANIA`, are a category label, and matching them to the real
+     * channel of that name shows a programme on a row with no stream). Decoration at one end
+     * only does not count: `*** Sky Sports Box Office` is a real channel with an eye-catcher,
+     * still shown, so it must still get its guide.
      */
-    fun isSeparatorRow(raw: String): Boolean = SEPARATOR_ROW.containsMatchIn(foldSuperscripts(raw))
+    fun isSeparatorRow(raw: String): Boolean {
+        val t = foldSuperscripts(raw).trim()
+        if (BANNER_BOTH_ENDS.matches(t)) return true
+        return t.length >= 3 && !NO_LETTER_OR_DIGIT.containsMatchIn(t)
+    }
 
     fun normalize(raw: String): Normalized {
         // Fold superscript decorations (ᴴᴰ → HD) so the token pass can see them.

@@ -116,7 +116,9 @@ class PrefixFilterViewModel(app: Application) : AndroidViewModel(app) {
                     stage = Stage.PICK,
                     undoChannels = 0,
                     undoCategories = 0,
-                    restoredChannels = record?.channelIds?.size ?: 0,
+                    // No record (cleared elsewhere, or unreadable): nothing was restored, so say nothing
+                    // rather than "0 channels restored".
+                    restoredChannels = record?.channelIds?.size,
                 )
             }
         }
@@ -150,21 +152,29 @@ class PrefixFilterViewModel(app: Application) : AndroidViewModel(app) {
             // Recorded first: if the app dies partway through, the half-applied run can still be undone.
             // If the record can't be written, nothing is hidden: a change with no way back is worse than
             // no change.
-            val record = PrefixFilterUndo.Record(s.plan.channels.map { it.id }, s.plan.categoryKeys)
-            val saved = withContext(Dispatchers.IO) { undoStore.save(record) }
-            if (!saved) {
+            val done = withContext(NonCancellable) {
+                catalog.applyPrefixFilter(s.plan) { planned ->
+                    withContext(Dispatchers.IO) { undoStore.save(planned) }
+                }?.also { applied ->
+                    // Then rewritten with what was really done, which can be less than planned: a category
+                    // that gained a channel since the review is spared. If this write fails the first
+                    // record stays; it lists nothing that was hidden or off before the run.
+                    if (!applied.isEmpty) withContext(Dispatchers.IO) { undoStore.save(applied) }
+                }
+            }
+            if (done == null) {
                 _state.update { it.copy(applying = false, saveFailed = true) }
                 return@launch
             }
-            catalog.applyPrefixFilter(s.plan)
             _state.update {
                 it.copy(
                     applying = false,
                     stage = Stage.DONE,
-                    hiddenChannels = s.plan.channels.size,
-                    switchedOffCategories = s.plan.categories.size,
-                    undoChannels = record.channelIds.size,
-                    undoCategories = record.categoryKeys.size,
+                    hiddenChannels = done.channelIds.size,
+                    switchedOffCategories = done.categoryKeys.size,
+                    // Nothing done leaves the previous record, and its Undo, as it was.
+                    undoChannels = if (done.isEmpty) it.undoChannels else done.channelIds.size,
+                    undoCategories = if (done.isEmpty) it.undoCategories else done.categoryKeys.size,
                     restoredChannels = null,
                 )
             }
