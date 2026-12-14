@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.14.10
 
+- **Hide channels by their prefix.** Many providers start names with a tag such as `US|` or `PL-VIP|`.
+  Channel manager → Hide by prefix lists the tags in your own catalogue with a count and a few
+  sample names. Tick the ones you don't want (or Select all and untick the ones you keep), check
+  the review list, and those channels are hidden. Categories left with no visible channels switch
+  off. Nothing is deleted, and it works offline with no list of countries built in. Channels
+  without a tag are never touched. "Undo last filter" reverses the most recent run: it shows
+  those channels again and switches those categories back on.
 - **Hide by prefix reports what it really did.** A category that gained a channel during the review
   is spared, and the Done message and the undo count now leave it out. Undo no longer switches on a
   category, or shows a channel, that was already off or hidden before the run, and an Undo with
@@ -20,13 +27,6 @@
 - **Switch off progress bars and strength marks.** A new switch in Settings → Display &
   playback hides the programme progress bars and the per-channel strength marks in the guide
   and channel list, for a lighter guide on older boxes. They stay on by default. (#72)
-- **Hide channels by their prefix.** Many providers start names with a tag such as `US|` or `PL-VIP|`.
-  Channel manager → Hide by prefix lists the tags in your own catalogue with a count and a few
-  sample names. Tick the ones you don't want (or Select all and untick the ones you keep), check
-  the review list, and those channels are hidden. Categories left with no visible channels switch
-  off. Nothing is deleted, and it works offline with no list of countries built in. Channels
-  without a tag are never touched. "Undo last filter" reverses the most recent run: it shows
-  those channels again and switches those categories back on.
 - **Fewer wrong guides.** The guide no longer pairs a channel with another one whose name merely
   starts the same way (`Bridge` with `Bridgeport Islanders`, a local `NBC 10 KNOXVILLE` with the
   network `NBC`, `ZDF` with `ZDF Info`). Divider rows and adult-marked channels get no guessed
