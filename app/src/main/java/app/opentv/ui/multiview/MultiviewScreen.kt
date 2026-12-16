@@ -662,13 +662,16 @@ private fun ChannelPickerDialog(
     val graph = remember { ServiceLocator.get(context) }
     var items by remember { mutableStateOf<List<PlaybackQueue.Item>?>(null) }
     LaunchedEffect(Unit) {
-        // The list being browsed in the guide, when there is one; otherwise favourites, otherwise
-        // everything. The same lists the player zaps through, so the order is familiar.
-        items = PlaybackQueue.items.ifEmpty {
-            val favourites = graph.catalogRepository.observeFavouriteChannels().firstOrNull().orEmpty()
-            val list = favourites.ifEmpty { graph.catalogRepository.observeChannels(null).firstOrNull().orEmpty() }
-            list.take(PICKER_LIMIT).map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number) }
+        // The list being browsed in the guide, when there is one, otherwise favourites — the same
+        // lists the player zaps through, so the order is familiar — then every other channel.
+        val all = graph.catalogRepository.observeChannels(null).firstOrNull().orEmpty()
+            .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number) }
+        val first = PlaybackQueue.items.ifEmpty {
+            graph.catalogRepository.observeFavouriteChannels().firstOrNull().orEmpty()
+                .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number) }
         }
+        val firstIds = first.mapTo(HashSet()) { it.id }
+        items = (first + all.filter { it.id !in firstIds }).take(PICKER_LIMIT)
     }
     MenuDialog(stringResource(R.string.mv_pick_channel), onDismiss, scrollable = false) { first ->
         val list = items

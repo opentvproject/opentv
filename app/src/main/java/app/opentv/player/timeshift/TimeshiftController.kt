@@ -139,7 +139,17 @@ class TimeshiftController(
 
     fun goLive() {
         val player = controller.player
-        if (onLocal || currentMode() == TimeshiftMath.Mode.NATIVE) player.seekToDefaultPosition()
+        if (onLocal || currentMode() == TimeshiftMath.Mode.NATIVE) {
+            // To the same live point "behind live" is measured from. Not seekToDefaultPosition():
+            // a live HLS window keeps the default position it had when it was prepared, which for
+            // the local buffer is its very first chunk.
+            val window = player.duration.takeIf { it != C.TIME_UNSET && it > 0 }
+            if (window != null) {
+                player.seekTo((window - baselineMillis()).coerceAtLeast(0L))
+            } else {
+                player.seekToDefaultPosition()
+            }
+        }
         player.playWhenReady = true
         tick()
     }
@@ -159,7 +169,11 @@ class TimeshiftController(
             baselineMillis = baselineMillis(),
             safetyMillis = safetyMillis(),
         )
-        if (target == null) player.seekToDefaultPosition() else player.seekTo(target)
+        if (target == null) {
+            player.seekTo((window - baselineMillis()).coerceAtLeast(0L))
+        } else {
+            player.seekTo(target)
+        }
     }
 
     private fun startLocal(playWhenReady: Boolean) {
