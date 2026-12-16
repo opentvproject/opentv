@@ -1,0 +1,795 @@
+/*
+ * This file is part of OpenTV.
+ * Copyright (C) 2026 The OpenTV Contributors
+ * Licensed under the GNU General Public License v3.0 or later.
+ */
+package app.opentv.ui.multiview
+
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.annotation.OptIn
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.ui.PlayerView
+import app.opentv.R
+import app.opentv.core.AppSettings
+import app.opentv.core.ServiceLocator
+import app.opentv.core.findActivity
+import app.opentv.data.model.Channel
+import app.opentv.data.model.Source
+import app.opentv.data.model.shownName
+import app.opentv.multiview.MoveDirection
+import app.opentv.multiview.MultiviewCapability
+import app.opentv.multiview.MultiviewErrors
+import app.opentv.multiview.MultiviewLayout
+import app.opentv.multiview.MultiviewState
+import app.opentv.multiview.MultiviewStore
+import app.opentv.multiview.TileRect
+import app.opentv.player.PlaybackQueue
+import app.opentv.player.PlayerController
+import app.opentv.ui.RemoteTextField
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
+
+/**
+ * Two to four live channels on screen at once.
+ *
+ * Each channel on screen has a player of its own — one stream, one decoder — taken from a small
+ * pool when the channel arrives and handed back when it leaves. Players follow *channels*, not
+ * tiles: swapping two tiles moves their pictures without re-tuning either, so a swap is instant
+ * and costs the provider nothing.
+ *
+ * Only the focused tile has sound; the D-pad moves the focus and the sound with it. OK opens that
+ * tile's actions. The screen remembers what it was showing, so it comes back as it was left, and
+ * any arrangement can be saved under a name.
+ */
+@OptIn(UnstableApi::class)
+@Composable
+fun MultiviewScreen(
+    onOpenChannel: (Long) -> Unit,
+    onBack: () -> Unit,
+) {
+    app.opentv.ui.LandscapeOnPhones()
+    app.opentv.ui.HideSystemBars()
+
+    val context = LocalContext.current
+    val view = LocalView.current
+    val graph = remember { ServiceLocator.get(context) }
+    val settings = remember { graph.settings }
+    val store = remember { MultiviewStore.get(context) }
+    val maxTiles = remember { MultiviewCapability.maxTiles(context) }
+    val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
+    val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient) }
+    val playlistMode by settings.playlistMode.collectAsState()
+    val savedLayouts by store.saved.collectAsState()
+    val rawNames = playlistMode == AppSettings.PlaylistMode.ORIGINAL
+
+    var state by remember { mutableStateOf(store.last().fittedTo(maxTiles)) }
+    var zoomed by remember { mutableStateOf(false) }
+    var swapFrom by remember { mutableStateOf<Int?>(null) }
+    var dialog by remember { mutableStateOf<MvDialog>(MvDialog.None) }
+    val channels = remember { mutableStateMapOf<Long, Channel>() }
+    // Each tile's player state, reported up from the tiles so one tile's failure can be explained
+    // by what the others from the same provider are doing.
+    val tileStates = remember { mutableStateMapOf<Long, PlayerController.State>() }
+    val rootFocus = remember { FocusRequester() }
+
+    fun update(next: MultiviewState) {
+        state = next
+        store.saveLast(next)
+        if (next.count < 2) zoomed = false
+    }
+
+    DisposableEffect(Unit) {
+        val window = context.findActivity()?.window
+        window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        view.keepScreenOn = true
+        onDispose {
+            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            view.keepScreenOn = false
+            pool.releaseAll()
+            scope.cancel()
+        }
+    }
+
+    fun applyAudio() {
+        state.channelIds.forEachIndexed { index, id ->
+            pool.get(id)?.player?.volume = if (index == state.focused) 1f else 0f
+        }
+    }
+
+    suspend fun tune(controller: PlayerController, channel: Channel) {
+        val source = graph.sourceRepository.byId(channel.sourceId)
+        val url = graph.catalogRepository.resolvePlaybackUrl(channel, source)
+        controller.play(
+            PlayerController.Request(
+                url = url,
+                title = channel.shownName(rawNames),
+                userAgent = source?.userAgent ?: Source.DEFAULT_USER_AGENT,
+                isLive = true,
+                channelId = channel.id,
+                sourceId = channel.sourceId,
+                groupKey = channel.groupKey,
+            ),
+            debounce = false,
+        )
+    }
+
+    // Bring the players in line with the channels on screen: release the ones that left, tune the
+    // ones that arrived. A channel the catalogue no longer has is dropped from its tile.
+    LaunchedEffect(state.channelIds) {
+        pool.retainOnly(state.channelIds.toSet())
+        tileStates.keys.retainAll(state.channelIds.toSet())
+        val gone = mutableListOf<Long>()
+        for (id in state.channelIds) {
+            val channel = channels[id] ?: graph.catalogRepository.channel(id)?.also { channels[id] = it }
+            if (channel == null) {
+                gone += id
+                continue
+            }
+            if (!pool.has(id)) {
+                val controller = pool.acquire(id)
+                controller.player.volume = 0f
+                tune(controller, channel)
+            }
+        }
+        if (gone.isNotEmpty()) {
+            update(MultiviewState(state.channelIds - gone.toSet(), state.layout, state.focused).fittedTo(maxTiles))
+        }
+        applyAudio()
+    }
+    LaunchedEffect(state.focused) { applyAudio() }
+
+    LaunchedEffect(dialog) {
+        if (dialog == MvDialog.None) runCatching { rootFocus.requestFocus() }
+    }
+
+    fun handleBack() {
+        when {
+            swapFrom != null -> swapFrom = null
+            zoomed -> zoomed = false
+            else -> onBack()
+        }
+    }
+    BackHandler(enabled = dialog == MvDialog.None) { handleBack() }
+
+    fun activate(index: Int) {
+        val from = swapFrom
+        if (from != null) {
+            update(state.copy(focused = index).swap(from, index))
+            swapFrom = null
+        } else if (index == state.focused) {
+            dialog = MvDialog.TileMenu
+        } else {
+            state = state.copy(focused = index)
+        }
+    }
+
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black)
+            .onPreviewKeyEvent { event ->
+                if (dialog != MvDialog.None) return@onPreviewKeyEvent false
+                if (event.key == Key.Back || event.key == Key.Escape) {
+                    if (event.type == KeyEventType.KeyUp) handleBack()
+                    return@onPreviewKeyEvent true
+                }
+                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                val direction = when (event.key) {
+                    Key.DirectionUp -> MoveDirection.UP
+                    Key.DirectionDown -> MoveDirection.DOWN
+                    Key.DirectionLeft -> MoveDirection.LEFT
+                    Key.DirectionRight -> MoveDirection.RIGHT
+                    else -> null
+                }
+                when {
+                    direction != null -> {
+                        if (!zoomed) state = state.move(direction)
+                        true
+                    }
+                    event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter -> {
+                        if (state.count == 0) dialog = MvDialog.Picker(replaceIndex = null)
+                        else activate(state.focused)
+                        true
+                    }
+                    event.key == Key.Menu || event.key == Key.Info -> {
+                        dialog = if (state.count == 0) MvDialog.Picker(null) else MvDialog.TileMenu
+                        true
+                    }
+                    else -> false
+                }
+            }
+            .focusRequester(rootFocus)
+            .focusable(),
+    ) {
+        val density = LocalDensity.current
+        val screenWidthPx = with(density) { maxWidth.roundToPx() }
+        val screenHeightPx = with(density) { maxHeight.roundToPx() }
+        val rects: List<TileRect> = when {
+            state.layout != null -> state.layout!!.tiles()
+            else -> listOf(FULL)
+        }
+
+        // Small tiles ask for small pictures; the zoomed tile may have the full picture.
+        LaunchedEffect(state.channelIds, state.layout, state.focused, zoomed, screenWidthPx, screenHeightPx) {
+            state.channelIds.forEachIndexed { index, id ->
+                val controller = pool.get(id) ?: return@forEachIndexed
+                val rect = rects.getOrNull(index) ?: FULL
+                if ((zoomed && index == state.focused) || rect == FULL) {
+                    controller.setVideoCap(null, null)
+                } else {
+                    val cap = MultiviewLayout.videoCapFor(rect, screenWidthPx, screenHeightPx)
+                    controller.setVideoCap(cap.maxWidth, cap.maxHeight)
+                }
+            }
+        }
+
+        state.channelIds.forEachIndexed { index, id ->
+            if (zoomed && index != state.focused) return@forEachIndexed
+            val rect = if (zoomed) FULL else rects.getOrNull(index) ?: return@forEachIndexed
+            val controller = pool.get(id)
+            key(id) {
+                val tileState = controller?.state?.collectAsState()?.value ?: PlayerController.State.Idle
+                val httpCode = controller?.lastErrorHttpCode?.collectAsState()?.value
+                SideEffect { tileStates[id] = tileState }
+                val channel = channels[id]
+                val othersPlaying = state.channelIds.count { other ->
+                    other != id && channels[other]?.sourceId == channel?.sourceId &&
+                        tileStates[other] is PlayerController.State.Playing
+                }
+                Tile(
+                    controller = controller,
+                    name = channel?.shownName(rawNames).orEmpty(),
+                    tileState = tileState,
+                    connectionLimit = tileState is PlayerController.State.Error &&
+                        MultiviewErrors.likelyConnectionLimit(httpCode, othersPlaying),
+                    focused = index == state.focused,
+                    swapSource = swapFrom == index,
+                    showLabels = !zoomed,
+                    onTap = { activate(index) },
+                    onLongPress = { state = state.copy(focused = index); dialog = MvDialog.TileMenu },
+                    modifier = Modifier
+                        .offset(x = maxWidth * rect.left, y = maxHeight * rect.top)
+                        .size(maxWidth * rect.width, maxHeight * rect.height),
+                )
+            }
+        }
+
+        if (state.count == 0) {
+            EmptyMultiview(
+                maxTiles = maxTiles,
+                hasSaved = savedLayouts.isNotEmpty(),
+                onAdd = { dialog = MvDialog.Picker(null) },
+                onOpenSaved = { dialog = MvDialog.Saved },
+                modifier = Modifier.align(Alignment.Center),
+            )
+        }
+
+        if (swapFrom != null) {
+            Hint(stringResource(R.string.mv_swap_hint), Modifier.align(Alignment.TopCenter).padding(top = 16.dp))
+        }
+    }
+
+    when (val open = dialog) {
+        MvDialog.None -> Unit
+        MvDialog.TileMenu -> {
+            val focusedId = state.channelIds.getOrNull(state.focused)
+            TileMenu(
+                title = stringResource(
+                    R.string.mv_menu_title,
+                    state.focused + 1,
+                    focusedId?.let { channels[it]?.shownName(rawNames) }.orEmpty(),
+                ),
+                state = state,
+                zoomed = zoomed,
+                canAdd = state.canAdd(maxTiles),
+                hasSaved = savedLayouts.isNotEmpty(),
+                onZoom = { zoomed = !zoomed; dialog = MvDialog.None },
+                onOpenPlayer = { focusedId?.let(onOpenChannel); dialog = MvDialog.None },
+                onSwap = { swapFrom = state.focused; dialog = MvDialog.None },
+                onChange = { dialog = MvDialog.Picker(replaceIndex = state.focused) },
+                onRemove = { update(state.remove(state.focused)); dialog = MvDialog.None },
+                onAdd = { dialog = MvDialog.Picker(null) },
+                onLayout = { update(state.withLayout(it)); dialog = MvDialog.None },
+                onSave = { dialog = MvDialog.Save },
+                onOpenSaved = { dialog = MvDialog.Saved },
+                onDismiss = { dialog = MvDialog.None },
+            )
+        }
+        is MvDialog.Picker -> ChannelPickerDialog(
+            onScreen = state.channelIds.toSet(),
+            rawNames = rawNames,
+            onPick = { id ->
+                val index = open.replaceIndex
+                val next = if (index != null) state.replace(index, id) else state.add(id, maxTiles)
+                if (index == null && next == state && !state.canAdd(maxTiles)) {
+                    Toast.makeText(context, context.getString(R.string.mv_limit, maxTiles), Toast.LENGTH_SHORT).show()
+                }
+                update(next)
+                dialog = MvDialog.None
+            },
+            onDismiss = { dialog = MvDialog.None },
+        )
+        MvDialog.Save -> SaveDialog(
+            initial = store.suggestName(stringResource(R.string.mv_default_name)),
+            onSave = { name ->
+                store.save(name, state)
+                Toast.makeText(context, context.getString(R.string.mv_saved_as, name.trim()), Toast.LENGTH_SHORT).show()
+                dialog = MvDialog.None
+            },
+            onDismiss = { dialog = MvDialog.None },
+        )
+        MvDialog.Saved -> SavedDialog(
+            store = store,
+            onLoad = { saved ->
+                update(saved.snapshot.toState().fittedTo(maxTiles))
+                dialog = MvDialog.None
+            },
+            onDismiss = { dialog = MvDialog.None },
+        )
+    }
+}
+
+private val FULL = TileRect(0f, 0f, 1f, 1f)
+
+private sealed interface MvDialog {
+    data object None : MvDialog
+    data object TileMenu : MvDialog
+    data class Picker(val replaceIndex: Int?) : MvDialog
+    data object Save : MvDialog
+    data object Saved : MvDialog
+}
+
+/**
+ * The players behind the tiles, keyed by channel. A player whose channel leaves the screen is
+ * stopped and kept for the next channel that arrives, so adding and removing tiles doesn't build
+ * and tear down ExoPlayer instances — the same reasoning as the single live player's.
+ */
+@OptIn(UnstableApi::class)
+private class TilePlayers(
+    private val context: android.content.Context,
+    private val scope: CoroutineScope,
+    private val httpClient: OkHttpClient,
+) {
+    private val byChannel = mutableStateMapOf<Long, PlayerController>()
+    private val free = ArrayDeque<PlayerController>()
+
+    fun get(channelId: Long): PlayerController? = byChannel[channelId]
+
+    fun has(channelId: Long): Boolean = channelId in byChannel
+
+    fun acquire(channelId: Long): PlayerController =
+        byChannel[channelId] ?: (
+            free.removeFirstOrNull() ?: PlayerController(
+                context = context,
+                scope = scope,
+                httpClient = httpClient,
+                subtitlesEnabled = false,
+                // Short buffers: four deep live buffers is more memory than a TV box has to spare,
+                // and a tile is not where a viewer notices the odd stall.
+                preview = true,
+            )
+            ).also { byChannel[channelId] = it }
+
+    fun retainOnly(channelIds: Set<Long>) {
+        byChannel.keys.filter { it !in channelIds }.forEach { id ->
+            byChannel.remove(id)?.let {
+                it.stop()
+                it.setVideoCap(null, null)
+                free.addLast(it)
+            }
+        }
+    }
+
+    fun releaseAll() {
+        (byChannel.values + free).forEach { runCatching { it.release() } }
+        byChannel.clear()
+        free.clear()
+    }
+}
+
+@OptIn(UnstableApi::class)
+@Composable
+private fun Tile(
+    controller: PlayerController?,
+    name: String,
+    tileState: PlayerController.State,
+    connectionLimit: Boolean,
+    focused: Boolean,
+    swapSource: Boolean,
+    showLabels: Boolean,
+    onTap: () -> Unit,
+    onLongPress: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val accent = MaterialTheme.colorScheme.primary
+    Box(
+        modifier
+            .padding(2.dp)
+            .background(Color.Black)
+            .then(
+                when {
+                    swapSource -> Modifier.border(3.dp, Color(0xFFFFC107))
+                    focused && showLabels -> Modifier.border(3.dp, accent)
+                    else -> Modifier
+                },
+            )
+            .pointerInput(Unit) { detectTapGestures(onTap = { onTap() }, onLongPress = { onLongPress() }) },
+    ) {
+        AndroidView(
+            modifier = Modifier.fillMaxSize().padding(3.dp),
+            factory = { ctx ->
+                PlayerView(ctx).apply {
+                    useController = false
+                    layoutParams = ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                    )
+                }
+            },
+            update = { if (it.player !== controller?.player) it.player = controller?.player },
+            onRelease = { it.player = null },
+        )
+
+        when (tileState) {
+            is PlayerController.State.Buffering ->
+                CircularProgressIndicator(Modifier.align(Alignment.Center).size(36.dp))
+            is PlayerController.State.Error ->
+                Column(
+                    Modifier
+                        .align(Alignment.Center)
+                        .padding(12.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color.Black.copy(alpha = 0.8f))
+                        .padding(12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        stringResource(if (connectionLimit) R.string.mv_tile_limit else R.string.mv_tile_failed),
+                        color = Color.White,
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                    if (focused) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            stringResource(R.string.mv_tile_hint),
+                            color = Color.White.copy(alpha = 0.7f),
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    }
+                }
+            else -> Unit
+        }
+
+        if (showLabels && name.isNotEmpty()) {
+            Row(
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(8.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(Color.Black.copy(alpha = 0.6f))
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (focused) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.VolumeUp,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                }
+                Text(
+                    name,
+                    color = Color.White,
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyMultiview(
+    maxTiles: Int,
+    hasSaved: Boolean,
+    onAdd: () -> Unit,
+    onOpenSaved: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val first = remember { FocusRequester() }
+    Column(modifier.padding(32.dp).widthIn(max = 560.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(stringResource(R.string.mv_title), style = MaterialTheme.typography.headlineSmall, color = Color.White)
+        Spacer(Modifier.height(12.dp))
+        Text(
+            if (maxTiles >= 2) stringResource(R.string.mv_empty, maxTiles) else stringResource(R.string.mv_unavailable),
+            color = Color.White.copy(alpha = 0.8f),
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(20.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(onClick = onAdd, modifier = Modifier.focusRequester(first)) { Text(stringResource(R.string.mv_add_channel)) }
+            if (hasSaved) OutlinedButton(onClick = onOpenSaved) { Text(stringResource(R.string.mv_saved)) }
+        }
+    }
+}
+
+@Composable
+private fun Hint(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        color = Color.White,
+        style = MaterialTheme.typography.titleMedium,
+        modifier = modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color.Black.copy(alpha = 0.8f))
+            .padding(horizontal = 18.dp, vertical = 10.dp),
+    )
+}
+
+@Composable
+private fun TileMenu(
+    title: String,
+    state: MultiviewState,
+    zoomed: Boolean,
+    canAdd: Boolean,
+    hasSaved: Boolean,
+    onZoom: () -> Unit,
+    onOpenPlayer: () -> Unit,
+    onSwap: () -> Unit,
+    onChange: () -> Unit,
+    onRemove: () -> Unit,
+    onAdd: () -> Unit,
+    onLayout: (MultiviewLayout) -> Unit,
+    onSave: () -> Unit,
+    onOpenSaved: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    MenuDialog(title, onDismiss) { first ->
+        if (state.count >= 2) {
+            MenuRow(stringResource(if (zoomed) R.string.mv_exit_full_screen else R.string.mv_full_screen), first, onClick = onZoom)
+        }
+        MenuRow(stringResource(R.string.mv_open_player), if (state.count < 2) first else null, onClick = onOpenPlayer)
+        if (state.count >= 2 && !zoomed) MenuRow(stringResource(R.string.mv_swap), onClick = onSwap)
+        MenuRow(stringResource(R.string.mv_change_channel), onClick = onChange)
+        MenuRow(stringResource(R.string.mv_remove), onClick = onRemove)
+        if (canAdd) MenuRow(stringResource(R.string.mv_add_channel), onClick = onAdd)
+        MultiviewLayout.optionsFor(state.count).takeIf { it.size > 1 }?.forEach { layout ->
+            MenuRow(layoutLabel(layout), selected = layout == state.layout) { onLayout(layout) }
+        }
+        MenuRow(stringResource(R.string.mv_save), onClick = onSave)
+        if (hasSaved) MenuRow(stringResource(R.string.mv_saved), onClick = onOpenSaved)
+        MenuRow(stringResource(R.string.common_cancel), onClick = onDismiss)
+    }
+}
+
+@Composable
+private fun layoutLabel(layout: MultiviewLayout): String = stringResource(
+    when (layout) {
+        MultiviewLayout.SIDE_BY_SIDE -> R.string.mv_layout_side_by_side
+        MultiviewLayout.ONE_PLUS_TWO -> R.string.mv_layout_one_plus_two
+        MultiviewLayout.ONE_PLUS_THREE -> R.string.mv_layout_one_plus_three
+        MultiviewLayout.GRID_2X2 -> R.string.mv_layout_grid
+    },
+)
+
+@Composable
+private fun ChannelPickerDialog(
+    onScreen: Set<Long>,
+    rawNames: Boolean,
+    onPick: (Long) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    val graph = remember { ServiceLocator.get(context) }
+    var items by remember { mutableStateOf<List<PlaybackQueue.Item>?>(null) }
+    LaunchedEffect(Unit) {
+        // The list being browsed in the guide, when there is one, otherwise favourites — the same
+        // lists the player zaps through, so the order is familiar — then every other channel.
+        val all = graph.catalogRepository.observeChannels(null).firstOrNull().orEmpty()
+            .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number) }
+        val first = PlaybackQueue.items.ifEmpty {
+            graph.catalogRepository.observeFavouriteChannels().firstOrNull().orEmpty()
+                .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number) }
+        }
+        val firstIds = first.mapTo(HashSet()) { it.id }
+        items = (first + all.filter { it.id !in firstIds }).take(PICKER_LIMIT)
+    }
+    MenuDialog(stringResource(R.string.mv_pick_channel), onDismiss, scrollable = false) { first ->
+        val list = items
+        when {
+            list == null -> CircularProgressIndicator(Modifier.padding(16.dp))
+            list.isEmpty() -> Text(stringResource(R.string.mv_no_channels), color = Color.White, modifier = Modifier.padding(8.dp))
+            else -> LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                itemsIndexed(list, key = { _, item -> item.id }) { index, item ->
+                    val label = listOfNotNull(item.number?.toString(), item.name).joinToString("  ")
+                    MenuRow(
+                        label,
+                        focusRequester = if (index == 0) first else null,
+                        selected = item.id in onScreen,
+                        trailing = if (item.id in onScreen) stringResource(R.string.mv_on_screen) else null,
+                    ) { onPick(item.id) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SaveDialog(initial: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
+    var name by remember { mutableStateOf(initial) }
+    MenuDialog(stringResource(R.string.mv_save), onDismiss) { first ->
+        RemoteTextField(
+            value = name,
+            onValueChange = { name = it },
+            label = { Text(stringResource(R.string.mv_name)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().focusRequester(first),
+        )
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Button(onClick = { onSave(name) }, enabled = name.isNotBlank()) { Text(stringResource(R.string.common_save)) }
+            OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
+        }
+    }
+}
+
+@Composable
+private fun SavedDialog(
+    store: MultiviewStore,
+    onLoad: (app.opentv.multiview.SavedMultiview) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val saved by store.saved.collectAsState()
+    MenuDialog(stringResource(R.string.mv_saved), onDismiss) { first ->
+        saved.forEachIndexed { index, entry ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    MenuRow(entry.name, if (index == 0) first else null) { onLoad(entry) }
+                }
+                Spacer(Modifier.width(8.dp))
+                OutlinedButton(onClick = { store.delete(entry.name) }) { Text(stringResource(R.string.common_delete)) }
+            }
+        }
+        if (saved.isEmpty()) MenuRow(stringResource(R.string.common_cancel), first, onClick = onDismiss)
+    }
+}
+
+@Composable
+private fun MenuDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    scrollable: Boolean = true,
+    content: @Composable (first: FocusRequester) -> Unit,
+) {
+    val first = remember { FocusRequester() }
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier
+                .widthIn(max = 520.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(Color(0xF0101418))
+                .padding(16.dp)
+                .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.75f))
+            Spacer(Modifier.height(6.dp))
+            content(first)
+        }
+    }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(60)
+        runCatching { first.requestFocus() }
+    }
+}
+
+@Composable
+private fun MenuRow(
+    label: String,
+    focusRequester: FocusRequester? = null,
+    selected: Boolean = false,
+    trailing: String? = null,
+    onClick: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+            .onFocusChanged { focused = it.isFocused }
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (focused) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.07f))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val fg = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
+        Text(label, color = fg, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (trailing != null) {
+            Text(trailing, color = fg.copy(alpha = 0.7f), style = MaterialTheme.typography.labelMedium)
+            Spacer(Modifier.width(6.dp))
+        }
+        if (selected) Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.common_selected), tint = fg)
+    }
+}
+
+private const val PICKER_LIMIT = 5_000

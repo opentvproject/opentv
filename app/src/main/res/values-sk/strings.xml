@@ -255,7 +255,6 @@
     <string name="recset_enabled">Nahrávanie</string>
     <string name="recset_enabled_desc">Vypnuté skryje všetky tlačidlá nahrávania aj zoznam nahrávok. Nič sa nevymaže: nahrávky zostanú a naplánované sa zachovajú, ale nespustia sa, kým túto voľbu znova nezapnete. Prebiehajúce nahrávanie sa zastaví.</string>
     <string name="recset_livepause">Pozastavenie &amp; pretáčanie živého TV</string>
-    <string name="recset_livepause_desc">Uchová v pamäti niekoľko minút živého vysielania, aby ste ho mohli pozastaviť a pretočiť späť (experimentálne — využíva viac pamäte)</string>
     <string name="recset_storage_title">Úložisko</string>
     <string name="recset_storage_reading">Načítava sa…</string>
     <string name="recset_storage_used">%1$s využité · %2$d nahrávok</string>

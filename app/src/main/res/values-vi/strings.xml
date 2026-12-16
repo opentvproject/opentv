@@ -255,7 +255,6 @@
     <string name="recset_enabled">Ghi hình</string>
     <string name="recset_enabled_desc">Khi tắt, mọi nút Ghi và danh sách bản ghi sẽ bị ẩn. Không có gì bị xóa: các bản ghi vẫn còn, và các bản ghi đã hẹn giờ được giữ lại nhưng sẽ không chạy cho đến khi bạn bật lại tùy chọn này. Bản ghi đang chạy sẽ bị dừng.</string>
     <string name="recset_livepause">Tạm dừng &amp; tua lại truyền hình trực tiếp</string>
-    <string name="recset_livepause_desc">Giữ vài phút truyền hình trực tiếp trong bộ nhớ để bạn có thể tạm dừng và tua lại (thử nghiệm — dùng nhiều bộ nhớ hơn)</string>
     <string name="recset_storage_title">Bộ nhớ</string>
     <string name="recset_storage_reading">Đang đọc…</string>
     <string name="recset_storage_used">Đã dùng %1$s · %2$d bản ghi</string>

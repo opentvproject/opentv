@@ -95,6 +95,7 @@ fun AppSettingsScreen(
     val startOnFavourites by settings.startOnFavourites.collectAsState()
     val externalDefault by settings.externalPlayerDefault.collectAsState()
     val invertChannelKeys by settings.invertChannelKeys.collectAsState()
+    val autoFrameRate by settings.autoFrameRate.collectAsState()
     val language by settings.languageTag.collectAsState()
     val uiScalePercent by settings.uiScalePercent.collectAsState()
     val guideScalePercent by settings.guideScalePercent.collectAsState()
@@ -425,6 +426,15 @@ fun AppSettingsScreen(
                 checked = invertChannelKeys,
                 onToggle = settings::setInvertChannelKeys,
             )
+            // Refresh-rate switching is a television's job; a phone or tablet has nothing to switch.
+            if (app.opentv.isRunningOnTelevision(context)) {
+                ToggleRow(
+                    title = stringResource(R.string.afr_title),
+                    subtitle = stringResource(R.string.afr_subtitle),
+                    checked = autoFrameRate,
+                    onToggle = settings::setAutoFrameRate,
+                )
+            }
             Spacer(Modifier.height(8.dp))
             BufferPresetSection(settings)
             Spacer(Modifier.height(8.dp))

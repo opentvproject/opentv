@@ -337,6 +337,8 @@ class RecordingEngine(
     suspend fun recordSeries(channel: Channel, programme: Programme, windowProgrammes: List<Programme>): Long {
         if (!settings.recordingEnabled.value) return -1L
         val key = titleKeyOf(programme.title)
+        // A title with no letters or digits would match every such title on the channel.
+        if (key.isEmpty()) return -1L
         val existing = repo.ruleForChannelTitle(channel.id, key)
         val ruleId = existing?.id ?: repo.addRule(
             SeriesRule(
@@ -365,10 +367,70 @@ class RecordingEngine(
 
     /** Book every not-yet-booked airing in [programmes] whose title matches the rule. */
     suspend fun scheduleMatching(channel: Channel, titleKey: String, ruleId: Long, programmes: List<Programme>) {
+        if (titleKey.isEmpty()) return
         val now = System.currentTimeMillis()
         programmes
-            .filter { it.endUtcMillis > now && titleKeyOf(it.title) == titleKey }
+            .filter {
+                it.endUtcMillis > now &&
+                    (RecurringRules.titleKey(it.title) == titleKey || RecurringRules.legacyTitleKey(it.title) == titleKey)
+            }
             .forEach { recordProgramme(channel, it, ruleId) }
+    }
+
+    /**
+     * Record [channel] at [programme]'s time every day — or every week on its day, with [weekly] —
+     * whatever the guide says is on. Books the next week of slots now; later ones are booked by
+     * the rescan after each guide refresh. One already on when the rule is made starts at once.
+     */
+    suspend fun recordSlot(
+        channel: Channel,
+        programme: Programme,
+        weekly: Boolean,
+        windowProgrammes: List<Programme>,
+    ): Long {
+        if (!settings.recordingEnabled.value) return -1L
+        val slot = RecurringRules.slotFor(programme, java.time.ZoneId.systemDefault(), weekly)
+        val rule = repo.ruleForChannelSlot(channel.id, slot.startMinute, slot.days) ?: SeriesRule(
+            channelId = channel.id,
+            channelName = channel.displayName,
+            titleKey = "",
+            title = programme.title,
+            createdAtMillis = System.currentTimeMillis(),
+            slotStartMinute = slot.startMinute,
+            slotDurationMinutes = slot.durationMinutes,
+            slotDays = slot.days,
+        ).let { it.copy(id = repo.addRule(it)) }
+        scheduleSlots(channel, rule, windowProgrammes, allowStartNow = true)
+        return rule.id
+    }
+
+    /**
+     * Book [rule]'s slots over the coming week. Each booking is named after what the guide has on
+     * at that time when it knows, else the rule's own title. A slot already under way is only
+     * started when [allowStartNow] (the rule was just made): a rescan mid-slot must not start a
+     * second copy of a recording that is already running or was stopped on purpose.
+     */
+    private suspend fun scheduleSlots(
+        channel: Channel,
+        rule: SeriesRule,
+        programmes: List<Programme>,
+        allowStartNow: Boolean,
+    ) {
+        val now = System.currentTimeMillis()
+        val occurrences = RecurringRules.occurrences(rule, now, now + SLOT_HORIZON_MILLIS, java.time.ZoneId.systemDefault())
+        for (slot in occurrences) {
+            if (slot.startMillis <= now + LEAD_MILLIS && !allowStartNow) continue
+            val guide = RecurringRules.programmeAt(programmes, slot.startMillis)
+            val airing = Programme(
+                feedId = 0,
+                epgChannelId = "",
+                startUtcMillis = slot.startMillis,
+                endUtcMillis = slot.endMillis,
+                title = guide?.title?.takeIf { it.isNotBlank() } ?: rule.title,
+                description = guide?.description,
+            )
+            recordProgramme(channel, airing, rule.id)
+        }
     }
 
     /**
@@ -409,7 +471,7 @@ class RecordingEngine(
             .toSet()
 
     /** Loose title match key — case- and punctuation-insensitive, so "Countryfile" == "countryfile". */
-    fun titleKeyOf(title: String): String = title.lowercase().replace(Regex("[^a-z0-9]"), "")
+    fun titleKeyOf(title: String): String = RecurringRules.titleKey(title)
 
     /**
      * Re-scan every series-link rule against the freshly-synced guide and book any new matching
@@ -433,7 +495,11 @@ class RecordingEngine(
             val upcoming = channel.epgCandidates
                 .flatMap { epgId -> epgRepository.upcoming(epgId, now, 200) }
                 .distinctBy { it.startUtcMillis to it.title }
-            scheduleMatching(channel, rule.titleKey, rule.id, upcoming)
+            if (rule.isSlot) {
+                scheduleSlots(channel, rule, upcoming, allowStartNow = false)
+            } else {
+                scheduleMatching(channel, rule.titleKey, rule.id, upcoming)
+            }
         }
     }
 
@@ -453,6 +519,9 @@ class RecordingEngine(
     private companion object {
         /** A programme starting within this window counts as "on now" and records immediately. */
         const val LEAD_MILLIS = 20_000L
+
+        /** How far ahead a time-slot rule is booked: a week, so a weekly slot always has its next one. */
+        const val SLOT_HORIZON_MILLIS = 7L * 24 * 60 * 60_000L
 
         /** An M3U playlist exported from an Xtream panel: `host/[live/]user/pass/<number>.m3u8`. */
         val XTREAM_LIVE_URL = Regex("""^https?://[^/]+/(?:live/)?[^/]+/[^/]+/\d+\.m3u8$""")

@@ -280,6 +280,25 @@ private fun formatWhen(utcMillis: Long): String =
     java.text.SimpleDateFormat("EEE d MMM, HH:mm", java.util.Locale.getDefault())
         .format(java.util.Date(utcMillis))
 
+/** "Every day at 18:00 on BBC One" / "Every Monday at 18:00 on BBC One". */
+@Composable
+private fun slotDescription(rule: SeriesRule): String {
+    val minute = rule.slotStartMinute ?: 0
+    val time = java.time.LocalTime.of((minute / 60).coerceIn(0, 23), minute % 60)
+    val clock = java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT).format(time)
+    val days = java.time.DayOfWeek.entries.filter { rule.slotDays and app.opentv.recording.RecurringRules.dayBit(it) != 0 }
+    return when {
+        rule.slotDays and app.opentv.recording.RecurringRules.EVERY_DAY == app.opentv.recording.RecurringRules.EVERY_DAY ->
+            stringResource(R.string.rec_slot_daily, clock, rule.channelName)
+        else -> stringResource(
+            R.string.rec_slot_weekly,
+            days.joinToString(", ") { it.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault()) },
+            clock,
+            rule.channelName,
+        )
+    }
+}
+
 @Composable
 private fun SeriesRuleRow(rule: SeriesRule, upcomingCount: Int, nextAtMillis: Long?, onRemove: () -> Unit) {
     Row(
@@ -311,6 +330,10 @@ private fun SeriesRuleRow(rule: SeriesRule, upcomingCount: Int, nextAtMillis: Lo
             // Show when the next episode actually records, once one's on the schedule; otherwise the
             // rule is armed but the guide hasn't revealed the next airing yet.
             val line = when {
+                rule.isSlot -> listOfNotNull(
+                    slotDescription(rule),
+                    nextAtMillis?.let { stringResource(R.string.rec_slot_next, formatWhen(it)) },
+                ).joinToString("  ·  ")
                 nextAtMillis != null && upcomingCount > 1 ->
                     stringResource(R.string.rec_series_next_more, formatWhen(nextAtMillis), upcomingCount - 1)
                 nextAtMillis != null ->

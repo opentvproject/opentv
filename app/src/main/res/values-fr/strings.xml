@@ -255,7 +255,6 @@
     <string name="recset_enabled">Enregistrement</string>
     <string name="recset_enabled_desc">Désactivé, masque tous les boutons d\'enregistrement et la liste des enregistrements. Rien n\'est supprimé : les enregistrements restent, et ceux programmés sont conservés mais ne se lanceront pas tant que l\'option n\'est pas réactivée. Un enregistrement en cours est arrêté.</string>
     <string name="recset_livepause">Pause et retour arrière en direct</string>
-    <string name="recset_livepause_desc">Conserve quelques minutes de TV en direct en mémoire afin de pouvoir la mettre en pause et la rembobiner (expérimental — utilise plus de mémoire)</string>
     <string name="recset_storage_title">Stockage</string>
     <string name="recset_storage_reading">Chargement…</string>
     <string name="recset_storage_used">%1$s utilisés · %2$d enregistrements</string>

@@ -255,7 +255,6 @@
     <string name="recset_enabled">Felvétel</string>
     <string name="recset_enabled_desc">Kikapcsolva elrejti az összes Felvétel gombot és a felvételek listáját. Semmi sem törlődik: a felvételek megmaradnak, az ütemezettek is, de nem indulnak el, amíg ezt vissza nem kapcsolja. A folyamatban lévő felvétel leáll.</string>
     <string name="recset_livepause">Élő adás szüneteltetése &amp; visszatekerése</string>
-    <string name="recset_livepause_desc">Néhány perc élő adást tárol a memóriában, hogy szüneteltetni és visszatekerni lehessen (kísérleti — több memóriát használ)</string>
     <string name="recset_storage_title">Tárhely</string>
     <string name="recset_storage_reading">Beolvasás…</string>
     <string name="recset_storage_used">%1$s felhasználva · %2$d felvétel</string>

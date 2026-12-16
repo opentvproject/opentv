@@ -255,7 +255,6 @@
     <string name="recset_enabled">Înregistrare</string>
     <string name="recset_enabled_desc">Dezactivat ascunde toate butoanele de înregistrare și lista de înregistrări. Nu se șterge nimic: înregistrările rămân, iar cele programate sunt păstrate, dar nu vor porni până nu reactivezi opțiunea. O înregistrare în curs este oprită.</string>
     <string name="recset_livepause">Pauză &amp; derulare înapoi la TV live</string>
-    <string name="recset_livepause_desc">Păstrează câteva minute de TV live în memorie, ca să poți pune pauză și derula înapoi (experimental — folosește mai multă memorie)</string>
     <string name="recset_storage_title">Stocare</string>
     <string name="recset_storage_reading">Se citește…</string>
     <string name="recset_storage_used">%1$s folosiți · %2$d înregistrări</string>

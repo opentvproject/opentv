@@ -494,7 +494,6 @@
     <string name="recset_enabled">Gravação</string>
     <string name="recset_enabled_desc">Desligado oculta todos os botões de gravar e a lista de gravações. Nada é apagado: as gravações continuam lá, e as agendadas são mantidas, mas não serão executadas até você ligar isto de novo. Uma gravação em andamento é interrompida.</string>
     <string name="recset_livepause">Pausar e retroceder a TV ao vivo</string>
-    <string name="recset_livepause_desc">Mantém alguns minutos de TV ao vivo na memória para permitir retroceder pela barra de controles. Funciona apenas em transmissões que permitem avançar e retroceder no player (experimental — utiliza mais memória)</string>
     <string name="recset_pw_show">Mostrar senha</string>
     <string name="recset_pw_hide">Ocultar senha</string>
     <string name="recset_storage_title">Armazenamento</string>

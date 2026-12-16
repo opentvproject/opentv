@@ -255,7 +255,6 @@
     <string name="recset_enabled">Nagrywanie</string>
     <string name="recset_enabled_desc">Wyłączone ukrywa wszystkie przyciski nagrywania i listę nagrań. Nic nie jest usuwane: nagrania zostają, a zaplanowane są zachowane, ale nie uruchomią się, dopóki tego nie włączysz ponownie. Trwające nagrywanie zostaje zatrzymane.</string>
     <string name="recset_livepause">Pauzuj i przewijaj TV na żywo</string>
-    <string name="recset_livepause_desc">Przechowuje kilka minut TV na żywo w pamięci, dzięki czemu można ją zatrzymać i przewinąć (funkcja eksperymentalna — zużywa więcej pamięci)</string>
     <string name="recset_storage_title">Pamięć</string>
     <string name="recset_storage_reading">Odczytywanie…</string>
     <string name="recset_storage_used">Wykorzystano %1$s · %2$d nagrań</string>

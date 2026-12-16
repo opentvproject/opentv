@@ -255,7 +255,6 @@
     <string name="recset_enabled">التسجيل</string>
     <string name="recset_enabled_desc">عند الإيقاف تختفي كل أزرار التسجيل وقائمة التسجيلات. لا يُحذف شيء: تبقى التسجيلات، وتُحفظ التسجيلات المجدولة لكنها لن تعمل حتى تعيد تشغيل هذا الخيار. يتوقف أي تسجيل جارٍ.</string>
     <string name="recset_livepause">إيقاف مؤقت وإرجاع البث المباشر</string>
-    <string name="recset_livepause_desc">يحتفظ ببضع دقائق من البث المباشر في الذاكرة لتتمكن من إيقافه مؤقتًا وإرجاعه (تجريبي — يستخدم ذاكرة أكبر)</string>
     <string name="recset_storage_title">التخزين</string>
     <string name="recset_storage_reading">جارٍ القراءة…</string>
     <string name="recset_storage_used">%1$s مستخدمة · %2$d تسجيل</string>

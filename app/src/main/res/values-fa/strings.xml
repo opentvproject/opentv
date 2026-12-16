@@ -255,7 +255,6 @@
     <string name="recset_enabled">ضبط</string>
     <string name="recset_enabled_desc">در حالت خاموش، همهٔ دکمه‌های ضبط و فهرست ضبط‌ها پنهان می‌شوند. چیزی حذف نمی‌شود: ضبط‌ها می‌مانند و ضبط‌های زمان‌بندی‌شده نگه داشته می‌شوند، اما تا روشن کردن دوبارهٔ این گزینه اجرا نمی‌شوند. ضبطِ در حال انجام متوقف می‌شود.</string>
     <string name="recset_livepause">توقف موقت و عقب بردن پخش زنده</string>
-    <string name="recset_livepause_desc">چند دقیقه از پخش زنده را در حافظه نگه می‌دارد تا بتوانید آن را متوقف یا عقب ببرید (آزمایشی — حافظه بیشتری مصرف می‌کند)</string>
     <string name="recset_storage_title">حافظه</string>
     <string name="recset_storage_reading">در حال خواندن…</string>
     <string name="recset_storage_used">%1$s استفاده‌شده · %2$d ضبط</string>

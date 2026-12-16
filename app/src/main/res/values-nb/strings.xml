@@ -255,7 +255,6 @@
     <string name="recset_enabled">Opptak</string>
     <string name="recset_enabled_desc">Av skjuler alle Ta opp-knapper og listen over opptak. Ingenting slettes: opptakene blir liggende, og planlagte beholdes, men kjører ikke før dette slås på igjen. Et pågående opptak stoppes.</string>
     <string name="recset_livepause">Pause og spol tilbake direktesending</string>
-    <string name="recset_livepause_desc">Holder et par minutter med direktesending i minnet slik at du kan pause og spole tilbake den (eksperimentelt — bruker mer minne)</string>
     <string name="recset_storage_title">Lagring</string>
     <string name="recset_storage_reading">Leser…</string>
     <string name="recset_storage_used">%1$s brukt · %2$d opptak</string>

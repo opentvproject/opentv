@@ -747,6 +747,36 @@ class AppSettings private constructor(context: Context) {
         _livePauseEnabled.value = enabled
     }
 
+    /**
+     * How far back live TV can be rewound once it has been paused, in minutes. A stream with its
+     * own rewind window uses that instead; any other is buffered to this device's cache, capped by
+     * this and by a share of the free space, whichever is smaller.
+     */
+    private val _timeshiftMinutes = MutableStateFlow(
+        prefs.getInt(KEY_TIMESHIFT_MINUTES, DEFAULT_TIMESHIFT_MINUTES)
+            .coerceIn(MIN_TIMESHIFT_MINUTES, MAX_TIMESHIFT_MINUTES),
+    )
+    val timeshiftMinutes: StateFlow<Int> = _timeshiftMinutes.asStateFlow()
+
+    fun setTimeshiftMinutes(minutes: Int) {
+        val value = minutes.coerceIn(MIN_TIMESHIFT_MINUTES, MAX_TIMESHIFT_MINUTES)
+        prefs.edit().putInt(KEY_TIMESHIFT_MINUTES, value).apply()
+        _timeshiftMinutes.value = value
+    }
+
+    /**
+     * Switch the television to the programme's frame rate (24, 25, 50…) while it plays, the way a
+     * Blu-ray player does, so motion doesn't judder. Off by default: on many TVs the switch blanks
+     * the screen for a second or two, which a viewer should choose rather than discover.
+     */
+    private val _autoFrameRate = MutableStateFlow(prefs.getBoolean(KEY_AUTO_FRAME_RATE, false))
+    val autoFrameRate: StateFlow<Boolean> = _autoFrameRate.asStateFlow()
+
+    fun setAutoFrameRate(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AUTO_FRAME_RATE, enabled).apply()
+        _autoFrameRate.value = enabled
+    }
+
     // ---- Content types -----------------------------------------------------------------------
 
     /**
@@ -1185,6 +1215,12 @@ class AppSettings private constructor(context: Context) {
 
         /** String-set keys whose entries begin `sourceId|`, which a restore has to renumber. */
         val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS)
+
+        private const val KEY_TIMESHIFT_MINUTES = "timeshift_minutes"
+        private const val KEY_AUTO_FRAME_RATE = "auto_frame_rate"
+        const val DEFAULT_TIMESHIFT_MINUTES = 30
+        const val MIN_TIMESHIFT_MINUTES = 5
+        const val MAX_TIMESHIFT_MINUTES = 120
 
         @Volatile private var instance: AppSettings? = null
 

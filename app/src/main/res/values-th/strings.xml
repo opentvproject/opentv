@@ -255,7 +255,6 @@
     <string name="recset_enabled">การบันทึก</string>
     <string name="recset_enabled_desc">เมื่อปิด ปุ่มบันทึกทั้งหมดและรายการบันทึกจะถูกซ่อน ไม่มีสิ่งใดถูกลบ: รายการบันทึกยังอยู่ และรายการที่ตั้งเวลาไว้จะถูกเก็บไว้แต่จะไม่ทำงานจนกว่าจะเปิดตัวเลือกนี้อีกครั้ง การบันทึกที่กำลังดำเนินอยู่จะหยุด</string>
     <string name="recset_livepause">หยุดชั่วคราวและถอยหลังทีวีสด</string>
-    <string name="recset_livepause_desc">เก็บทีวีสดไว้ในหน่วยความจำสองสามนาทีเพื่อให้คุณหยุดชั่วคราวและถอยหลังได้ (ทดลอง — ใช้หน่วยความจำมากขึ้น)</string>
     <string name="recset_storage_title">พื้นที่จัดเก็บ</string>
     <string name="recset_storage_reading">กำลังอ่าน…</string>
     <string name="recset_storage_used">ใช้ไป %1$s · การบันทึก %2$d รายการ</string>

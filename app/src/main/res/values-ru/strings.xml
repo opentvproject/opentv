@@ -255,7 +255,6 @@
     <string name="recset_enabled">Запись</string>
     <string name="recset_enabled_desc">Если выключено, скрываются все кнопки записи и список записей. Ничего не удаляется: записи остаются, а запланированные сохраняются, но не запустятся, пока вы снова не включите эту функцию. Текущая запись останавливается.</string>
     <string name="recset_livepause">Пауза и перемотка прямого эфира</string>
-    <string name="recset_livepause_desc">Хранит в памяти несколько минут прямого эфира, чтобы вы могли поставить его на паузу и перемотать (экспериментальная функция — использует больше памяти)</string>
     <string name="recset_storage_title">Хранилище</string>
     <string name="recset_storage_reading">Чтение…</string>
     <string name="recset_storage_used">Использовано %1$s · записей: %2$d</string>

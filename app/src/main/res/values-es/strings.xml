@@ -372,7 +372,6 @@
     <string name="recset_enabled">Grabación</string>
     <string name="recset_enabled_desc">Desactivado oculta todos los botones de grabar y la lista de grabaciones. No se borra nada: las grabaciones se quedan y las programadas se conservan, pero no se ejecutarán hasta que vuelvas a activarlo. Una grabación en curso se detiene.</string>
     <string name="recset_livepause">Pausar y retroceder TV en vivo</string>
-    <string name="recset_livepause_desc">Mantiene un par de minutos de TV en vivo en memoria para que puedas pausarla y retrocederla (experimental — usa más memoria)</string>
     <string name="recset_pw_show">Mostrar contraseña</string>
     <string name="recset_pw_hide">Ocultar contraseña</string>
     <string name="recset_storage_title">Almacenamiento</string>
