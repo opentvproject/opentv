@@ -1,7 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.15.0
 
+- **Watch up to four channels at once.** Multiview puts two, three or four channels on screen side
+  by side or one large with smaller ones beside it, depending on what the box can play (a phone
+  gets two). Add a channel from a channel's menu in the guide or with the Multiview button on the
+  player bar. The channel you move to has the sound; OK on it offers full screen, swap, change or
+  remove, and Back returns to the grid. Save a multiview under a name ("Football", "News") and
+  bring it back in one press. If your provider refuses another stream, the tile says so: your plan
+  may allow fewer channels at once.
+- **Pause and rewind live TV.** With Settings → Recording → Pause & rewind live TV on, pause a
+  channel and carry on where you left it, rewind, skip forward and jump back to Live; the bar shows
+  how far behind live you are. Channels with their own rewind window use it; for others OpenTV
+  keeps a copy on the box from the moment you pause, up to the rewind buffer you choose (5 minutes
+  to 2 hours, 30 minutes by default), and deletes it when you change channel. The remote's
+  play/pause, rewind and fast-forward keys now work in the player.
 - **Live preview in the guide, on by default on a TV.** The guide plays the highlighted or current
   channel muted beside its programme details; it now starts on for TV mode and off for phone mode
   until you choose. How long it waits before tuning is set in Settings → Live TV & reminders.
@@ -21,10 +34,25 @@
 - **Guide fixes per channel.** From a channel's menu: shift its guide earlier or later when the
   times are off, or pick its guide by hand when the name match is wrong. Extra XMLTV addresses can
   be filed under one provider, and the background refresh interval (3–24 h) is a setting.
+- **Match the TV's frame rate.** On a TV, a new switch in Settings → Display & playback changes the
+  screen to the programme's frame rate (24, 25, 50…) while it plays, so motion doesn't judder.
+  Off by default, as some TVs go dark for a moment when they switch.
+- **Playback speed for films and episodes.** A Speed button plays on-demand titles, catch-up and
+  recordings from 0.5× to 2×.
+- **Record the same time every day or week.** From a programme's record menu, "Record every day at
+  this time" or "Record every week at this time" records that slot whatever the guide calls it,
+  which also helps on channels with a missing or wrong guide. Series links now recognise a
+  programme even when the guide adds "New:" or "(R)" to its title, and work for titles in any
+  alphabet.
+- **Record to network and cloud folders.** The recordings folder can be any folder the system
+  picker offers, including network shares or cloud folders added by a storage app, and OpenTV says
+  when the folder can no longer be reached.
 - **Back up & restore.** Save providers, guides, favourite, hidden and renamed channels, channel
-  order, settings and reminders to a file, and restore it on another box. Logins are only included
-  if you tick the box and accept the warning; without them providers come back switched off,
-  waiting for their login, and their channel choices are applied once their channels load.
+  order, settings, reminders, recurring recordings and saved multiviews to a file, and restore it
+  on another box. Logins are only included if you tick the box and accept the warning; without
+  them providers come back switched off, waiting for their login, and their channel choices are
+  applied once their channels load.
+- **Every new screen is translated** into all 31 languages.
 
 ## 0.14.10
 
