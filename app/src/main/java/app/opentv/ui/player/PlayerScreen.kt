@@ -47,6 +47,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.Check
@@ -96,6 +97,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -140,10 +142,10 @@ import java.util.Locale
 /**
  * Full-screen live playback.
  *
- * The video fills the screen with no chrome. A single control bar slides up from the bottom and
- * holds everything — transport (play/pause, rewind, forward), and pickers for subtitles, audio,
- * quality and aspect ratio. It hides after a few seconds and any remote button brings it back.
- * Nothing is ever left permanently painted over the picture.
+ * The video fills the screen with no permanent controls. A control bar at the bottom holds
+ * transport (play/pause, rewind, forward), and pickers for subtitles, audio, quality and aspect
+ * ratio. An explicit back button appears at the top start while the controls are visible.
+ * The controls hide after a few seconds, leaving the picture clear.
  *
  * Subtitles and audio come from the actual tracks in the stream ([PlayerController.tracks]) and
  * are selected explicitly — that is the fix for "captions on but nothing shows", which happens
@@ -644,6 +646,12 @@ fun PlayerScreen(
         }
     }
 
+    // Explicit exit: keep the live stream available to the guide.
+    fun exitPlayer() {
+        liveSession.prepareHandoff(LivePlaybackSession.Surface.GUIDE)
+        onBack()
+    }
+
     // Back steps back out one layer at a time — channel list, then picker, then the control bar —
     // and only leaves the player once nothing is on screen. From immersive it's a single press out,
     // so it never traps you. Leaving hands the stream to the guide, which carries on showing it
@@ -658,10 +666,7 @@ fun PlayerScreen(
             suggestion != null -> suggestion = null
             // The stats panel is a sticky switch; Back is the obvious way to be rid of it.
             statsOverlay -> settings.setStatsOverlayEnabled(false)
-            else -> {
-                liveSession.prepareHandoff(LivePlaybackSession.Surface.GUIDE)
-                onBack()
-            }
+            else -> exitPlayer()
         }
     }
     // A phone's back gesture; the remote's Back key is taken in the key handler below.
@@ -789,10 +794,22 @@ fun PlayerScreen(
             }
         }
 
+        val backButtonVisible = controlsVisible && !inPip && panel == Panel.NONE &&
+            !channelListVisible && !showBackgroundPrompt
+
         // Stream health, top-left, for as long as the viewer has it switched on.
         val stats = liveStats
         if (statsOverlay && stats != null && !inPip && !channelListVisible) {
-            StreamStatsOverlay(stats, Modifier.align(Alignment.TopStart).padding(24.dp))
+            val statsModifier = if (backButtonVisible) {
+                Modifier
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                    )
+                    .padding(start = 24.dp, top = 84.dp, end = 24.dp, bottom = 24.dp)
+            } else {
+                Modifier.padding(24.dp)
+            }
+            StreamStatsOverlay(stats, Modifier.align(Alignment.TopStart).then(statsModifier))
         }
 
         // The buffering rescue: an offer while the screen is otherwise clear, or a note that the
@@ -853,6 +870,18 @@ fun PlayerScreen(
             }
 
             else -> Unit
+        }
+
+        if (backButtonVisible) {
+            PlayerBackButton(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                    )
+                    .padding(24.dp),
+                onClick = ::exitPlayer,
+            )
         }
 
         val channelTitle = when (val s = state) {
@@ -1103,6 +1132,34 @@ fun PlayerScreen(
                 context.requestIgnoreBatteryOptimizations()
             },
             onDismiss = { showBackgroundPrompt = false },
+        )
+    }
+}
+
+/** Explicit player exit, with the same focus colors as the transport controls. */
+@Composable
+private fun PlayerBackButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val container = if (focused) MaterialTheme.colorScheme.primary else Color.Black.copy(alpha = 0.72f)
+    val content = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
+
+    Box(
+        modifier = modifier
+            .size(48.dp)
+            .onFocusChanged { focused = it.isFocused }
+            .clip(RoundedCornerShape(50))
+            .background(container)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = stringResource(R.string.common_back),
+            modifier = Modifier.size(24.dp),
+            tint = content,
         )
     }
 }
