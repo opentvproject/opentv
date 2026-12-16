@@ -10,7 +10,7 @@ import android.app.AlarmManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
+import androidx.core.net.toUri
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -48,7 +48,7 @@ object ReminderPermissions {
      */
     fun openExactAlarmSettings(context: Context): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false
-        val pkg = Uri.parse("package:${context.packageName}")
+        val pkg = "package:${context.packageName}".toUri()
         val attempts = listOf(
             Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, pkg),
             Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg),

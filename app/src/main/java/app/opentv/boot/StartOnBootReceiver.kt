@@ -8,10 +8,10 @@ package app.opentv.boot
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
+import androidx.core.net.toUri
 import app.opentv.MainActivity
 import app.opentv.core.AppSettings
 import app.opentv.core.isTelevisionDevice
@@ -56,10 +56,9 @@ class StartOnBootReceiver : BroadcastReceiver() {
 
         /** Opens the system page for "Display over other apps", where the box has one. */
         fun openOverlaySettings(context: Context): Boolean {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return false
             val intent = Intent(
                 Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                Uri.parse("package:${context.packageName}"),
+                "package:${context.packageName}".toUri(),
             ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             return runCatching { context.startActivity(intent) }.isSuccess
         }
