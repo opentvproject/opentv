@@ -1,0 +1,280 @@
+/*
+ * This file is part of OpenTV.
+ * Copyright (C) 2026 The OpenTV Contributors
+ * Licensed under the GNU General Public License v3.0 or later.
+ */
+package app.opentv
+
+import android.app.Application
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import app.opentv.backup.BackupCodec
+import app.opentv.backup.BackupException
+import app.opentv.backup.BackupFile
+import app.opentv.backup.BackupManager
+import app.opentv.core.AppSettings
+import app.opentv.data.db.OpenTvDatabase
+import app.opentv.data.model.Channel
+import app.opentv.data.model.Reminder
+import app.opentv.data.model.Source
+import app.opentv.data.model.SourceKind
+import app.opentv.data.remote.XtreamApi
+import app.opentv.data.repo.EpgRepository
+import com.google.common.truth.Truth.assertThat
+import java.io.File
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
+import org.junit.After
+import org.junit.Assert.assertThrows
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * A backup written on one install and restored on a fresh one, through real (in-memory)
+ * databases: the channel choices, reminders, guides and settings come back attached to the same
+ * provider channels even though every local id is different.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class, sdk = [33])
+class BackupRoundTripTest {
+
+    private val now = 1_800_000_000_000L
+    private val hour = 60L * 60L * 1000L
+    private lateinit var settings: AppSettings
+    private lateinit var pendingDir: File
+    private val opened = mutableListOf<OpenTvDatabase>()
+    private val armed = mutableListOf<Reminder>()
+
+    @Before
+    fun setUp() {
+        settings = AppSettings.get(ApplicationProvider.getApplicationContext())
+        pendingDir = createTempDirectory()
+    }
+
+    @After
+    fun tearDown() {
+        settings.writeRawPreferences(mapOf(ZAP to null, TMDB to null, OFF_CATS to null))
+        settings.setFavouriteOrder(emptyList())
+        opened.forEach { it.close() }
+        pendingDir.deleteRecursively()
+    }
+
+    private fun createTempDirectory(): File = File.createTempFile("backup", "").also { it.delete(); it.mkdirs() }
+
+    private fun newDb(): OpenTvDatabase = Room.inMemoryDatabaseBuilder(
+        ApplicationProvider.getApplicationContext(),
+        OpenTvDatabase::class.java,
+    ).allowMainThreadQueries().build().also { opened += it }
+
+    private fun epg(db: OpenTvDatabase): EpgRepository {
+        val http = OkHttpClient()
+        return EpgRepository(
+            programmeDao = db.programmes(), feedDao = db.epgFeeds(), aliasDao = db.epgAliases(),
+            channelDao = db.channels(), sourceDao = db.sources(), api = XtreamApi(http), http = http,
+            settings = settings,
+        )
+    }
+
+    private fun manager(db: OpenTvDatabase, sync: suspend (Source) -> Unit = {}) = BackupManager(
+        db = db,
+        settings = settings,
+        epg = epg(db),
+        pendingFile = File(pendingDir, "pending-${opened.size}.json"),
+        syncCatalogue = sync,
+        armReminder = { armed += it },
+    )
+
+    private fun channel(sourceId: Long, stream: String) = Channel(
+        sourceId = sourceId, streamId = stream, name = stream, displayName = stream, groupKey = stream,
+        categoryId = "cat", logoUrl = null, epgChannelId = null, number = null,
+        streamUrl = "http://example.invalid/live/$stream",
+    )
+
+    /** What a provider's channel download does: write its channels and mark the list loaded. */
+    private suspend fun loadChannels(db: OpenTvDatabase, sourceId: Long, vararg streams: String) {
+        db.channels().upsertAll(streams.map { channel(sourceId, it) })
+        db.sources().markCatalogSynced(sourceId, now)
+    }
+
+    /** Device A: a provider, three channels with choices on them, a reminder, a guide and settings. */
+    private suspend fun setUpDeviceA(db: OpenTvDatabase): Long {
+        val sourceId = db.sources().insert(
+            Source(
+                name = "Test provider", kind = SourceKind.XTREAM, url = "http://panel.example.invalid:8080",
+                username = "test-user", password = "test-pass",
+            ),
+        )
+        loadChannels(db, sourceId, "s1", "s2", "s3")
+        val c = { s: String -> runBlocking { db.channels().bySourceStream(sourceId, s)!! } }
+        db.channels().setFavourite(c("s1").id, true)
+        db.channels().setHidden(c("s2").id, true)
+        db.channels().setCustomName(c("s3").id, "My channel")
+        db.channels().setEpgOverride(c("s3").id, "guide.three")
+        settings.setFavouriteOrder(listOf(c("s1").id))
+        db.reminders().insert(
+            Reminder(
+                channelId = c("s3").id, channelName = "My channel", title = "The film",
+                startUtcMillis = now + hour, endUtcMillis = now + 2 * hour,
+            ),
+        )
+        epg(db).addCustomFeed("Extra", "http://guide.example.invalid/extra.xml", sourceId)
+        settings.writeRawPreferences(
+            mapOf(ZAP to 150, TMDB to "test-tmdb-key", OFF_CATS to setOf("$sourceId|sports", "999|gone")),
+        )
+        return sourceId
+    }
+
+    /** A fresh install that already has some other provider, so local ids differ from device A's. */
+    private suspend fun newDeviceB(): OpenTvDatabase = newDb().also {
+        it.sources().insert(Source(name = "Other", kind = SourceKind.M3U, url = "http://other.invalid/a.m3u"))
+    }
+
+    private suspend fun OpenTvDatabase.restored(): Source =
+        sources().observeAll().first().single { it.name == "Test provider" }
+
+    @Test
+    fun `with logins, everything comes back on the new install`() = runBlocking<Unit> {
+        val a = newDb()
+        setUpDeviceA(a)
+        val text = BackupCodec.encode(manager(a).export(includeCredentials = true, nowMillis = now))
+        val file = BackupCodec.decode(text)
+        assertThat(file.includesCredentials).isTrue()
+
+        // Forget this device's settings, as a fresh install would not have them.
+        settings.writeRawPreferences(mapOf(ZAP to null, TMDB to null, OFF_CATS to null))
+        settings.setFavouriteOrder(emptyList())
+
+        val b = newDeviceB()
+        val report = manager(b) { source -> loadChannels(b, source.id, "s1", "s2", "s3") }.restore(file, now)
+
+        val source = b.restored()
+        assertThat(source.id).isNotEqualTo(a.restored().id)
+        assertThat(source.username).isEqualTo("test-user")
+        assertThat(source.password).isEqualTo("test-pass")
+        assertThat(report.providersAdded).isEqualTo(1)
+        assertThat(report.providersNeedingLogin).isEmpty()
+        assertThat(report.waiting).isEqualTo(0)
+
+        val s1 = b.channels().bySourceStream(source.id, "s1")!!
+        val s2 = b.channels().bySourceStream(source.id, "s2")!!
+        val s3 = b.channels().bySourceStream(source.id, "s3")!!
+        assertThat(s1.favourite).isTrue()
+        assertThat(s2.hidden).isTrue()
+        assertThat(s3.customName).isEqualTo("My channel")
+        assertThat(s3.epgOverrideId).isEqualTo("guide.three")
+        assertThat(settings.favouriteOrder.value).containsExactly(s1.id)
+
+        val reminder = b.reminders().upcoming(now).single()
+        assertThat(reminder.channelId).isEqualTo(s3.id)
+        assertThat(armed.single().id).isEqualTo(reminder.id)
+
+        val feed = b.epgFeeds().byUrl("http://guide.example.invalid/extra.xml")!!
+        assertThat(feed.providerSourceId).isEqualTo(source.id)
+
+        val prefs = settings.rawPreferences()
+        assertThat(prefs[ZAP]).isEqualTo(150)
+        assertThat(prefs[TMDB]).isEqualTo("test-tmdb-key")
+        // Renumbered to the new provider id; the entry for a provider not in the backup is dropped.
+        assertThat(prefs[OFF_CATS]).isEqualTo(setOf("${source.id}|sports"))
+    }
+
+    @Test
+    fun `without logins, nothing secret is written and choices wait for the login`() = runBlocking<Unit> {
+        val a = newDb()
+        setUpDeviceA(a)
+        val file = manager(a).export(includeCredentials = false, nowMillis = now)
+        val text = BackupCodec.encode(file)
+        assertThat(text).doesNotContain("test-user")
+        assertThat(text).doesNotContain("test-pass")
+        assertThat(text).doesNotContain("test-tmdb-key")
+
+        val b = newDeviceB()
+        var synced = 0
+        val restorer = manager(b) { synced++ }
+        val report = restorer.restore(BackupCodec.decode(text), now)
+        assertThat(synced).isEqualTo(0)
+        assertThat(report.providersNeedingLogin).containsExactly("Test provider")
+        assertThat(report.waiting).isEqualTo(3)
+        assertThat(restorer.hasPending()).isTrue()
+
+        // The viewer types the login in; the next background sync loads the channels.
+        val source = b.restored()
+        assertThat(source.enabled).isFalse()
+        b.sources().insert(source.copy(username = "test-user", password = "test-pass", enabled = true))
+        loadChannels(b, source.id, "s1", "s2", "s3")
+        assertThat(restorer.applyPending(now)).isEqualTo(4) // three channels and the reminder
+        assertThat(restorer.hasPending()).isFalse()
+        assertThat(b.channels().bySourceStream(source.id, "s1")!!.favourite).isTrue()
+        assertThat(b.channels().bySourceStream(source.id, "s3")!!.customName).isEqualTo("My channel")
+    }
+
+    @Test
+    fun `restoring onto an install that already has the provider reuses it`() = runBlocking<Unit> {
+        val a = newDb()
+        val sourceId = setUpDeviceA(a)
+        val file = manager(a).export(includeCredentials = true, nowMillis = now)
+        // Restore onto the same install: nothing is duplicated.
+        val report = manager(a).restore(file, now)
+        assertThat(report.providersAdded).isEqualTo(0)
+        assertThat(report.providersReused).isEqualTo(1)
+        assertThat(a.sources().enabled().map { it.id }).contains(sourceId)
+        assertThat(a.reminders().upcoming(now)).hasSize(1)
+    }
+
+    @Test
+    fun `addresses lose their logins when logins are left out`() {
+        assertThat(BackupCodec.serverOnly("http://u:p@host.invalid:8080/get.php?username=u&password=p"))
+            .isEqualTo("http://host.invalid:8080")
+        assertThat(BackupCodec.stripUserInfo("https://u:p@host.invalid/portal/c/"))
+            .isEqualTo("https://host.invalid/portal/c/")
+        assertThat(BackupCodec.stripUserInfo("http://host.invalid/c/")).isEqualTo("http://host.invalid/c/")
+        val m3u = Source(
+            name = "List", kind = SourceKind.M3U,
+            url = "http://host.invalid/get.php?username=u&password=p&type=m3u_plus",
+        )
+        val out = BackupCodec.exportSource(m3u, includeCredentials = false)
+        assertThat(out.url).isEqualTo("http://host.invalid")
+        assertThat(out.credentialsOmitted).isTrue()
+        assertThat(BackupCodec.restoreSource(out).enabled).isFalse()
+    }
+
+    @Test
+    fun `guide addresses carrying a login are spotted`() {
+        assertThat(BackupCodec.looksLikeItHasLogin("http://h.invalid/xmltv.php?username=u&password=p")).isTrue()
+        assertThat(BackupCodec.looksLikeItHasLogin("http://u:p@h.invalid/epg.xml")).isTrue()
+        assertThat(BackupCodec.looksLikeItHasLogin("https://h.invalid/epg.xml.gz")).isFalse()
+        assertThat(BackupCodec.looksLikeItHasLogin("https://h.invalid/epg.xml?country=uk")).isFalse()
+    }
+
+    @Test
+    fun `device-only settings stay on the device`() {
+        val raw = mapOf<String, Any?>("last_channel_id" to 42L, "app_mode" to "TV", ZAP to 0, "vod_synced_at:3" to 1L)
+        assertThat(BackupCodec.exportPreferences(raw, includeSecrets = true).keys).containsExactly(ZAP)
+    }
+
+    @Test
+    fun `every preference type survives the file`() {
+        val raw = mapOf<String, Any?>("b" to true, "i" to 3, "l" to 4L, "f" to 1.5f, "s" to "x", "set" to setOf("a", "b"))
+        val restored = BackupCodec.restorePreferences(BackupCodec.exportPreferences(raw, includeSecrets = false), emptyMap())
+        assertThat(restored).isEqualTo(raw)
+    }
+
+    @Test
+    fun `files that are not backups are refused`() {
+        assertThrows(BackupException::class.java) { BackupCodec.decode("{\"hello\":1}") }
+        assertThrows(BackupException::class.java) { BackupCodec.decode("not json") }
+        val future = BackupCodec.encode(BackupFile(version = BackupFile.VERSION + 1))
+        val e = assertThrows(BackupException::class.java) { BackupCodec.decode(future) }
+        assertThat(e.reason).isEqualTo(BackupException.Reason.TOO_NEW)
+    }
+
+    private companion object {
+        const val ZAP = "zap_delay_millis"
+        const val TMDB = "tmdb_api_key"
+        const val OFF_CATS = "off_categories"
+    }
+}

@@ -98,4 +98,47 @@
     <string name="livetv_allow">Allow</string>
     <string name="livetv_no_reminders">None. Set one from a programme in the guide, or from Search.</string>
 
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Back up &amp; restore</string>
+    <string name="backup_subtitle">Save providers, favourites, settings and reminders to a file</string>
+    <string name="backup_export_title">Back up</string>
+    <string name="backup_export_note">Saves your providers, guides, favourite, hidden and renamed channels, channel order, settings and reminders to a file you choose. Recordings and the guide itself are not included.</string>
+    <string name="backup_include_logins">Include provider logins</string>
+    <string name="backup_logins_warning_title">Put your logins in the file?</string>
+    <string name="backup_logins_warning">The file will contain your provider usernames, passwords and MAC addresses, and other saved passwords, as plain text. Anyone who gets the file can use your subscription. Only keep it somewhere private, and do not share it.\n\nWithout logins, providers come back switched off and ask for their login again.</string>
+    <string name="backup_logins_include">Include logins</string>
+    <string name="backup_logins_warning_short">This backup will contain your logins in plain text. Keep it private.</string>
+    <string name="backup_export_button">Save backup…</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_save_failed">Could not save the backup.</string>
+    <string name="backup_import_title">Restore</string>
+    <string name="backup_import_note">Adds what a backup holds to this device. Nothing here is deleted: providers already set up are kept and matched, and channel choices are added to yours.</string>
+    <string name="backup_import_button">Choose a backup…</string>
+    <string name="backup_working">Working…</string>
+    <string name="backup_not_a_backup">That file is not an OpenTV backup.</string>
+    <string name="backup_too_new">That backup was made by a newer OpenTV. Update the app, then try again.</string>
+    <string name="backup_restore_confirm_title">Restore this backup?</string>
+    <string name="backup_restore_summary">Made %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d provider</item>
+        <item quantity="other">%d providers</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d channel choice (favourite, hidden or renamed)</item>
+        <item quantity="other">%d channel choices (favourite, hidden or renamed)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">This backup has no logins: new providers come back switched off until you type their login in Providers.</string>
+    <string name="backup_restore_merge_note">Downloading each provider\'s channels can take a few minutes.</string>
+    <string name="backup_restore_button">Restore</string>
+    <string name="backup_restore_failed">The restore stopped part-way. Anything already restored is kept; you can run it again.</string>
+    <string name="backup_restored_title">Restored</string>
+    <string name="backup_restored_summary">Providers added: %1$d, already here: %2$d. Channel choices applied: %3$d. Reminders: %4$d.</string>
+    <string name="backup_restored_need_login">Waiting for a login: %1$s. Open Providers to type it in.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d channel choice will be applied once its provider\'s channels have loaded.</item>
+        <item quantity="other">%d channel choices will be applied once their providers\' channels have loaded.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV restarts now to use the restored settings.</string>
+    <string name="backup_restart">Restart</string>
+
 </resources>

@@ -315,9 +315,17 @@ interface ChannelDao {
     )
     suspend fun byEpgIds(epgIds: List<String>): List<Channel>
 
-    /** Channels carrying something a backup has to keep: a rename or a hand-picked guide. */
-    @Query("SELECT * FROM channels WHERE customName IS NOT NULL OR epgOverrideId IS NOT NULL")
-    suspend fun customised(): List<Channel>
+    /** Channels carrying a choice a backup has to keep: starred, hidden, renamed or a picked guide. */
+    @Query(
+        """
+        SELECT * FROM channels
+        WHERE favourite = 1 OR hidden = 1 OR customName IS NOT NULL OR epgOverrideId IS NOT NULL
+        """
+    )
+    suspend fun withViewerChoices(): List<Channel>
+
+    @Query("SELECT * FROM channels WHERE id IN (:ids)")
+    suspend fun byIds(ids: List<Long>): List<Channel>
 
     @Query("SELECT * FROM channels WHERE sourceId = :sourceId AND streamId = :streamId LIMIT 1")
     suspend fun bySourceStream(sourceId: Long, streamId: String): Channel?

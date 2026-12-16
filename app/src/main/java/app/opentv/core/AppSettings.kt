@@ -1173,6 +1173,8 @@ class AppSettings private constructor(context: Context) {
         val DEVICE_ONLY_KEYS: Set<String> = setOf(
             KEY_SYNC_DEVICE_ID, KEY_USB_TREE, KEY_USB_LABEL, KEY_LAST_CHANNEL, KEY_RESUME_NEXT,
             KEY_FAVOURITE_ORDER, KEY_EPG_SUGGESTION, KEY_UI_SCALE, KEY_OPTIMISE_CATS,
+            // TV or phone is a fact about the device: a phone's backup must not turn a TV box into a phone.
+            KEY_APP_MODE,
         )
 
         /** Prefix-matched device-only keys (one entry per provider). */

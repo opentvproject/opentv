@@ -66,6 +66,10 @@ class SyncWorker(
                 "feed(s), ${summary.channelsMatched}/${summary.channelsTotal} channels matched",
         )
 
+        // A restored backup's channel choices wait for their provider's channels; apply what can be.
+        runCatching { app.opentv.backup.BackupManager.from(applicationContext).applyPending(now) }
+            .onFailure { Log.w(TAG, "Applying restored choices failed: ${it.message}") }
+
         // Book any newly-revealed series-link airings from this fresh guide.
         runCatching { graph.recordingEngine.rescanSeriesRules() }
 
