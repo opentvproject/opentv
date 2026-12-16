@@ -16,10 +16,13 @@ import app.opentv.core.AppSettings
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Reminder
+import app.opentv.data.model.SeriesRule
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.EpgRepository
+import app.opentv.multiview.MultiviewSnapshot
+import app.opentv.multiview.MultiviewStore
 import com.google.common.truth.Truth.assertThat
 import java.io.File
 import kotlinx.coroutines.flow.first
@@ -35,8 +38,8 @@ import org.robolectric.annotation.Config
 
 /**
  * A backup written on one install and restored on a fresh one, through real (in-memory)
- * databases: the channel choices, reminders, guides and settings come back attached to the same
- * provider channels even though every local id is different.
+ * databases: the channel choices, reminders, recurring recordings, saved multiviews, guides and
+ * settings come back attached to the same provider channels even though every local id is different.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [33])
@@ -45,22 +48,33 @@ class BackupRoundTripTest {
     private val now = 1_800_000_000_000L
     private val hour = 60L * 60L * 1000L
     private lateinit var settings: AppSettings
+    private lateinit var multiviews: MultiviewStore
     private lateinit var pendingDir: File
     private val opened = mutableListOf<OpenTvDatabase>()
     private val armed = mutableListOf<Reminder>()
+    private var rescans = 0
 
     @Before
     fun setUp() {
         settings = AppSettings.get(ApplicationProvider.getApplicationContext())
+        multiviews = MultiviewStore.get(ApplicationProvider.getApplicationContext())
         pendingDir = createTempDirectory()
     }
 
     @After
     fun tearDown() {
-        settings.writeRawPreferences(mapOf(ZAP to null, TMDB to null, OFF_CATS to null))
-        settings.setFavouriteOrder(emptyList())
+        forgetDevice()
         opened.forEach { it.close() }
         pendingDir.deleteRecursively()
+    }
+
+    /** What a fresh install would not have: this device's settings, order and saved multiviews. */
+    private fun forgetDevice() {
+        settings.writeRawPreferences(
+            mapOf(ZAP to null, TMDB to null, OFF_CATS to null, TIMESHIFT to null, FRAME_RATE to null),
+        )
+        settings.setFavouriteOrder(emptyList())
+        multiviews.saved.value.forEach { multiviews.delete(it.name) }
     }
 
     private fun createTempDirectory(): File = File.createTempFile("backup", "").also { it.delete(); it.mkdirs() }
@@ -86,6 +100,8 @@ class BackupRoundTripTest {
         pendingFile = File(pendingDir, "pending-${opened.size}.json"),
         syncCatalogue = sync,
         armReminder = { armed += it },
+        multiviews = multiviews,
+        onRulesRestored = { rescans++ },
     )
 
     private fun channel(sourceId: Long, stream: String) = Channel(
@@ -100,7 +116,10 @@ class BackupRoundTripTest {
         db.sources().markCatalogSynced(sourceId, now)
     }
 
-    /** Device A: a provider, three channels with choices on them, a reminder, a guide and settings. */
+    /**
+     * Device A: a provider, three channels with choices on them, a reminder, a series link and a
+     * daily time slot, a saved multiview, a guide and settings.
+     */
     private suspend fun setUpDeviceA(db: OpenTvDatabase): Long {
         val sourceId = db.sources().insert(
             Source(
@@ -121,9 +140,25 @@ class BackupRoundTripTest {
                 startUtcMillis = now + hour, endUtcMillis = now + 2 * hour,
             ),
         )
+        db.seriesRules().insert(
+            SeriesRule(channelId = c("s1").id, channelName = "s1", titleKey = "thenews", title = "The News"),
+        )
+        db.seriesRules().insert(
+            SeriesRule(
+                channelId = c("s2").id, channelName = "s2", titleKey = "", title = "18:00 slot",
+                slotStartMinute = 18 * 60, slotDurationMinutes = 30, slotDays = 0b111_1111,
+            ),
+        )
+        multiviews.save(
+            "Sport",
+            MultiviewSnapshot(layout = null, channelIds = listOf(c("s3").id, c("s1").id), focused = 1).toState(),
+        )
         epg(db).addCustomFeed("Extra", "http://guide.example.invalid/extra.xml", sourceId)
         settings.writeRawPreferences(
-            mapOf(ZAP to 150, TMDB to "test-tmdb-key", OFF_CATS to setOf("$sourceId|sports", "999|gone")),
+            mapOf(
+                ZAP to 150, TMDB to "test-tmdb-key", OFF_CATS to setOf("$sourceId|sports", "999|gone"),
+                TIMESHIFT to 45, FRAME_RATE to true,
+            ),
         )
         return sourceId
     }
@@ -144,9 +179,11 @@ class BackupRoundTripTest {
         val file = BackupCodec.decode(text)
         assertThat(file.includesCredentials).isTrue()
 
+        assertThat(file.recordingRules).hasSize(2)
+        assertThat(file.multiviews.single().channels.map { it.streamId }).containsExactly("s3", "s1").inOrder()
+
         // Forget this device's settings, as a fresh install would not have them.
-        settings.writeRawPreferences(mapOf(ZAP to null, TMDB to null, OFF_CATS to null))
-        settings.setFavouriteOrder(emptyList())
+        forgetDevice()
 
         val b = newDeviceB()
         val report = manager(b) { source -> loadChannels(b, source.id, "s1", "s2", "s3") }.restore(file, now)
@@ -172,6 +209,24 @@ class BackupRoundTripTest {
         assertThat(reminder.channelId).isEqualTo(s3.id)
         assertThat(armed.single().id).isEqualTo(reminder.id)
 
+        val rules = b.seriesRules().observeAll().first()
+        assertThat(report.recordingRulesRestored).isEqualTo(2)
+        assertThat(rescans).isEqualTo(1)
+        val link = rules.single { it.slotStartMinute == null }
+        assertThat(link.channelId).isEqualTo(s1.id)
+        assertThat(link.titleKey).isEqualTo("thenews")
+        val slot = rules.single { it.slotStartMinute != null }
+        assertThat(slot.channelId).isEqualTo(s2.id)
+        assertThat(slot.slotStartMinute).isEqualTo(18 * 60)
+        assertThat(slot.slotDurationMinutes).isEqualTo(30)
+        assertThat(slot.slotDays).isEqualTo(0b111_1111)
+
+        assertThat(report.multiviewsRestored).isEqualTo(1)
+        val sport = multiviews.saved.value.single()
+        assertThat(sport.name).isEqualTo("Sport")
+        assertThat(sport.snapshot.channelIds).containsExactly(s3.id, s1.id).inOrder()
+        assertThat(sport.snapshot.focused).isEqualTo(1)
+
         val feed = b.epgFeeds().byUrl("http://guide.example.invalid/extra.xml")!!
         assertThat(feed.providerSourceId).isEqualTo(source.id)
 
@@ -180,6 +235,9 @@ class BackupRoundTripTest {
         assertThat(prefs[TMDB]).isEqualTo("test-tmdb-key")
         // Renumbered to the new provider id; the entry for a provider not in the backup is dropped.
         assertThat(prefs[OFF_CATS]).isEqualTo(setOf("${source.id}|sports"))
+        // Timeshift length and frame-rate matching are the viewer's choices, so they travel too.
+        assertThat(prefs[TIMESHIFT]).isEqualTo(45)
+        assertThat(prefs[FRAME_RATE]).isEqualTo(true)
     }
 
     @Test
@@ -192,6 +250,7 @@ class BackupRoundTripTest {
         assertThat(text).doesNotContain("test-pass")
         assertThat(text).doesNotContain("test-tmdb-key")
 
+        forgetDevice()
         val b = newDeviceB()
         var synced = 0
         val restorer = manager(b) { synced++ }
@@ -206,8 +265,14 @@ class BackupRoundTripTest {
         assertThat(source.enabled).isFalse()
         b.sources().insert(source.copy(username = "test-user", password = "test-pass", enabled = true))
         loadChannels(b, source.id, "s1", "s2", "s3")
-        assertThat(restorer.applyPending(now)).isEqualTo(4) // three channels and the reminder
+        // Three channels, the reminder, two recurring recordings and the multiview.
+        assertThat(restorer.applyPending(now)).isEqualTo(7)
         assertThat(restorer.hasPending()).isFalse()
+        assertThat(b.seriesRules().observeAll().first()).hasSize(2)
+        assertThat(multiviews.saved.value.single().snapshot.channelIds).containsExactly(
+            b.channels().bySourceStream(source.id, "s3")!!.id,
+            b.channels().bySourceStream(source.id, "s1")!!.id,
+        ).inOrder()
         assertThat(b.channels().bySourceStream(source.id, "s1")!!.favourite).isTrue()
         assertThat(b.channels().bySourceStream(source.id, "s3")!!.customName).isEqualTo("My channel")
     }
@@ -223,6 +288,10 @@ class BackupRoundTripTest {
         assertThat(report.providersReused).isEqualTo(1)
         assertThat(a.sources().enabled().map { it.id }).contains(sourceId)
         assertThat(a.reminders().upcoming(now)).hasSize(1)
+        assertThat(a.seriesRules().observeAll().first()).hasSize(2)
+        assertThat(report.recordingRulesRestored).isEqualTo(0)
+        assertThat(multiviews.saved.value).hasSize(1)
+        assertThat(report.multiviewsRestored).isEqualTo(0)
     }
 
     @Test
@@ -276,5 +345,7 @@ class BackupRoundTripTest {
         const val ZAP = "zap_delay_millis"
         const val TMDB = "tmdb_api_key"
         const val OFF_CATS = "off_categories"
+        const val TIMESHIFT = "timeshift_minutes"
+        const val FRAME_RATE = "auto_frame_rate"
     }
 }

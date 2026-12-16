@@ -69,6 +69,19 @@ class MultiviewStore private constructor(context: Context) {
 
     fun delete(name: String) = writeSaved(_saved.value.filterNot { it.name == name })
 
+    /**
+     * Adds [saved] unless a multiview of that name is already here, which a restore leaves as the
+     * viewer has it. False when it was not added.
+     */
+    fun addIfAbsent(saved: SavedMultiview): Boolean {
+        val name = saved.name.trim().take(MAX_NAME)
+        if (name.isEmpty() || saved.snapshot.channelIds.isEmpty()) return false
+        if (_saved.value.any { it.name.equals(name, ignoreCase = true) }) return false
+        if (_saved.value.size >= MAX_SAVED) return false
+        writeSaved(_saved.value + saved.copy(name = name))
+        return true
+    }
+
     /** A name not yet used, for the save dialog to start from: "Multiview 1", "Multiview 2"… */
     fun suggestName(prefix: String): String {
         val taken = _saved.value.map { it.name.lowercase() }.toSet()

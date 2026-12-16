@@ -34,7 +34,10 @@ import kotlinx.serialization.json.longOrNull
  * - **Channel choices** (favourites, hidden, renamed, a hand-picked guide, the favourites order),
  *   keyed by provider and the provider's own stream id. Local database ids differ on every install,
  *   so nothing here is keyed by one.
- * - **Guides** the viewer added or switched on, **settings**, and **reminders** still to come.
+ * - **Guides** the viewer added or switched on, **settings** (timeshift length and frame-rate
+ *   matching among them), and **reminders** still to come.
+ * - **Recurring recordings** (series links and daily or weekly time slots) and **saved
+ *   multiviews**, keyed by provider and stream id like the channel choices.
  * - Film and episode favourites and watch history, in the device-sync bundle's own format.
  *
  * Never in it: anything describing this box rather than the viewer (a storage grant, a sync
@@ -57,6 +60,10 @@ data class BackupFile(
     /** Favourites in the viewer's own order. */
     val favouriteOrder: List<BackupChannelRef> = emptyList(),
     val reminders: List<BackupReminder> = emptyList(),
+    /** Series links and time-slot recordings. */
+    val recordingRules: List<BackupRecordingRule> = emptyList(),
+    /** Multiviews saved under a name, tiles in order. */
+    val multiviews: List<BackupMultiview> = emptyList(),
     /** Film/episode favourites and watch history, as a [app.opentv.sync.SyncBundle] JSON string. */
     val vodBundle: String? = null,
 ) {
@@ -122,6 +129,30 @@ data class BackupReminder(
     val startUtcMillis: Long,
     val endUtcMillis: Long,
     val autoTune: Boolean = false,
+)
+
+/** A recurring recording: a series link by title, or a time slot when [slotStartMinute] is set. */
+@Serializable
+data class BackupRecordingRule(
+    val sourceRef: Long,
+    val streamId: String,
+    val channelName: String,
+    val titleKey: String,
+    val title: String,
+    val createdAtMillis: Long = 0,
+    val enabled: Boolean = true,
+    val slotStartMinute: Int? = null,
+    val slotDurationMinutes: Int = 0,
+    val slotDays: Int = 0,
+)
+
+/** A saved multiview: its name, its layout's name and its channels in tile order. */
+@Serializable
+data class BackupMultiview(
+    val name: String,
+    val layout: String? = null,
+    val channels: List<BackupChannelRef> = emptyList(),
+    val focused: Int = 0,
 )
 
 /** One stored preference with its type, since SharedPreferences cares and JSON does not. */

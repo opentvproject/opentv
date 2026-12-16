@@ -12,8 +12,12 @@ import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.Reminder
+import app.opentv.data.model.SeriesRule
 import app.opentv.data.model.Source
 import app.opentv.data.repo.EpgRepository
+import app.opentv.multiview.MultiviewSnapshot
+import app.opentv.multiview.MultiviewStore
+import app.opentv.multiview.SavedMultiview
 import app.opentv.reminders.Reminders
 import app.opentv.sync.SyncEngine
 import java.io.File
@@ -35,7 +39,8 @@ import kotlinx.serialization.json.Json
  * 1. At once: providers, guides and settings are written, and each provider that can sign in has
  *    its channel list downloaded ([syncCatalogue]).
  * 2. Whenever channels exist: favourites, hidden and renamed channels, picked guides, the favourite
- *    order, reminders and film history are applied by matching provider and stream id. What
+ *    order, reminders, recurring recordings, saved multiviews and film history are applied by
+ *    matching provider and stream id. What
  *    cannot be matched yet is kept in a small pending file and tried again after every background
  *    sync ([applyPending]), until its provider has loaded or it is clearly gone.
  *
@@ -53,6 +58,10 @@ class BackupManager(
     private val armReminder: (Reminder) -> Unit,
     /** Film/episode favourites and history, via the device-sync bundle. Null leaves them out. */
     private val vodState: VodState? = null,
+    /** Saved multiviews. Null leaves them out. */
+    private val multiviews: MultiviewStore? = null,
+    /** Books the airings of recurring recordings a restore has just added. */
+    private val onRulesRestored: suspend () -> Unit = {},
     private val appVersion: String = "",
 ) {
 
@@ -69,6 +78,8 @@ class BackupManager(
         val settingsRestored: Int,
         val channelChoicesApplied: Int,
         val remindersRestored: Int,
+        val recordingRulesRestored: Int,
+        val multiviewsRestored: Int,
         /** Channel choices waiting for a provider's channel list (applied by a later sync). */
         val waiting: Int,
     )
@@ -92,6 +103,23 @@ class BackupManager(
                     logoUrl = r.logoUrl, title = r.title, startUtcMillis = r.startUtcMillis,
                     endUtcMillis = r.endUtcMillis, autoTune = r.autoTune,
                 )
+            }
+            val rules = db.seriesRules().observeAll().first().mapNotNull { rule ->
+                val channel = db.channels().byIds(listOf(rule.channelId)).firstOrNull() ?: return@mapNotNull null
+                if (channel.sourceId !in sourceIds) return@mapNotNull null
+                BackupRecordingRule(
+                    sourceRef = channel.sourceId, streamId = channel.streamId, channelName = rule.channelName,
+                    titleKey = rule.titleKey, title = rule.title, createdAtMillis = rule.createdAtMillis,
+                    enabled = rule.enabled, slotStartMinute = rule.slotStartMinute,
+                    slotDurationMinutes = rule.slotDurationMinutes, slotDays = rule.slotDays,
+                )
+            }
+            val savedMultiviews = multiviews?.saved?.value.orEmpty().mapNotNull { saved ->
+                val ids = saved.snapshot.channelIds
+                val byId = db.channels().byIds(ids).filter { it.sourceId in sourceIds }.associateBy { it.id }
+                val refs = ids.mapNotNull { id -> byId[id]?.let { BackupChannelRef(it.sourceId, it.streamId) } }
+                if (refs.isEmpty()) null
+                else BackupMultiview(saved.name, saved.snapshot.layout, refs, saved.snapshot.focused)
             }
             val feeds = db.epgFeeds().all().mapNotNull { feed ->
                 when {
@@ -119,6 +147,8 @@ class BackupManager(
                 },
                 favouriteOrder = ordered,
                 reminders = reminders,
+                recordingRules = rules,
+                multiviews = savedMultiviews,
                 vodBundle = vodState?.let { runCatching { it.gather() }.getOrNull() },
             )
         }
@@ -175,10 +205,17 @@ class BackupManager(
                 channels = file.channels.mapNotNull { c -> idMap[c.sourceRef]?.let { c.copy(sourceRef = it) } },
                 favouriteOrder = file.favouriteOrder.mapNotNull { r -> idMap[r.sourceRef]?.let { r.copy(sourceRef = it) } },
                 reminders = file.reminders.mapNotNull { r -> idMap[r.sourceRef]?.let { r.copy(sourceRef = it) } },
+                recordingRules = file.recordingRules.mapNotNull { r -> idMap[r.sourceRef]?.let { r.copy(sourceRef = it) } },
+                multiviews = file.multiviews.mapNotNull { m ->
+                    // A tile whose provider was not restored is left out; the rest of the multiview comes back.
+                    val refs = m.channels.mapNotNull { r -> idMap[r.sourceRef]?.let { r.copy(sourceRef = it) } }
+                    if (refs.isEmpty()) null else m.copy(channels = refs)
+                },
                 vodBundle = file.vodBundle,
             )
             val outcome = apply(pending, nowMillis)
             save(outcome.left)
+            if (outcome.rulesApplied > 0) runCatching { onRulesRestored() }
 
             RestoreReport(
                 providersAdded = added,
@@ -187,6 +224,8 @@ class BackupManager(
                 settingsRestored = prefs.size,
                 channelChoicesApplied = outcome.channelsApplied,
                 remindersRestored = outcome.remindersApplied,
+                recordingRulesRestored = outcome.rulesApplied,
+                multiviewsRestored = outcome.multiviewsApplied,
                 waiting = outcome.left?.channels?.size ?: 0,
             )
         }
@@ -200,12 +239,18 @@ class BackupManager(
         }
         val outcome = apply(pending, nowMillis)
         save(outcome.left)
-        outcome.channelsApplied + outcome.remindersApplied
+        outcome.channelsApplied + outcome.remindersApplied + outcome.rulesApplied + outcome.multiviewsApplied
     }
 
     fun hasPending(): Boolean = pendingFile.isFile
 
-    private data class Outcome(val channelsApplied: Int, val remindersApplied: Int, val left: Pending?)
+    private data class Outcome(
+        val channelsApplied: Int,
+        val remindersApplied: Int,
+        val rulesApplied: Int,
+        val multiviewsApplied: Int,
+        val left: Pending?,
+    )
 
     /**
      * One pass over [pending]. An entry whose channel is found is applied; one whose provider has
@@ -253,6 +298,47 @@ class BackupManager(
             reminders++
         }
 
+        var rules = 0
+        val waitingRules = ArrayList<BackupRecordingRule>()
+        for (r in pending.recordingRules) {
+            val channel = channelDao.bySourceStream(r.sourceRef, r.streamId)
+            if (channel == null) {
+                if (waits(r.sourceRef)) waitingRules += r
+                continue
+            }
+            val ruleDao = db.seriesRules()
+            val duplicate = if (r.slotStartMinute != null) {
+                ruleDao.forChannelSlot(channel.id, r.slotStartMinute, r.slotDays)
+            } else {
+                ruleDao.forChannelTitle(channel.id, r.titleKey)
+            }
+            if (duplicate != null) continue
+            ruleDao.insert(
+                SeriesRule(
+                    channelId = channel.id, channelName = r.channelName, titleKey = r.titleKey, title = r.title,
+                    createdAtMillis = r.createdAtMillis, enabled = r.enabled, slotStartMinute = r.slotStartMinute,
+                    slotDurationMinutes = r.slotDurationMinutes, slotDays = r.slotDays,
+                ),
+            )
+            rules++
+        }
+
+        // A multiview is put back whole, so it waits until every one of its providers has loaded;
+        // a tile whose channel is then missing is left out rather than holding the rest back.
+        var multiviewsApplied = 0
+        val waitingMultiviews = ArrayList<BackupMultiview>()
+        for (m in pending.multiviews) {
+            val store = multiviews ?: break
+            if (m.channels.any { waits(it.sourceRef) }) {
+                waitingMultiviews += m
+                continue
+            }
+            val ids = m.channels.mapNotNull { channelDao.bySourceStream(it.sourceRef, it.streamId)?.id }.distinct()
+            if (ids.isEmpty()) continue
+            val snapshot = MultiviewSnapshot(m.layout, ids, m.focused.coerceIn(0, ids.size - 1))
+            if (store.addIfAbsent(SavedMultiview(m.name, snapshot))) multiviewsApplied++
+        }
+
         // The favourite order and film history are applied once nothing is waiting, so the order
         // is not written half-resolved and the history is not merged into an empty catalogue.
         val everythingLoaded = waitingChannels.isEmpty() && waitingReminders.isEmpty() &&
@@ -269,8 +355,11 @@ class BackupManager(
             vodLeft = null
         }
 
-        val left = Pending(pending.createdAtMillis, waitingChannels, orderLeft, waitingReminders, vodLeft)
-        return Outcome(applied, reminders, left.takeUnless { it.isEmpty() })
+        val left = Pending(
+            pending.createdAtMillis, waitingChannels, orderLeft, waitingReminders, waitingRules,
+            waitingMultiviews, vodLeft,
+        )
+        return Outcome(applied, reminders, rules, multiviewsApplied, left.takeUnless { it.isEmpty() })
     }
 
     @Serializable
@@ -279,9 +368,12 @@ class BackupManager(
         val channels: List<BackupChannel> = emptyList(),
         val favouriteOrder: List<BackupChannelRef> = emptyList(),
         val reminders: List<BackupReminder> = emptyList(),
+        val recordingRules: List<BackupRecordingRule> = emptyList(),
+        val multiviews: List<BackupMultiview> = emptyList(),
         val vodBundle: String? = null,
     ) {
-        fun isEmpty() = channels.isEmpty() && favouriteOrder.isEmpty() && reminders.isEmpty() && vodBundle == null
+        fun isEmpty() = channels.isEmpty() && favouriteOrder.isEmpty() && reminders.isEmpty() &&
+            recordingRules.isEmpty() && multiviews.isEmpty() && vodBundle == null
     }
 
     private fun load(): Pending? =
@@ -320,6 +412,8 @@ class BackupManager(
                     override suspend fun gather(): String = engine.encode(engine.gather())
                     override suspend fun apply(bundleJson: String) { engine.apply(engine.decode(bundleJson)) }
                 },
+                multiviews = MultiviewStore.get(app),
+                onRulesRestored = { graph.recordingEngine.rescanSeriesRules() },
                 appVersion = BuildConfig.VERSION_NAME,
             )
         }
