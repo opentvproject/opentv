@@ -902,4 +902,190 @@
     <string name="diag_session_watched">katsottu %s</string>
     <string name="diag_clear">Tyhjennä vianmääritystiedot</string>
     <string name="diag_privacy">Kaikki täällä mitataan ja säilytetään vain tässä laitteessa. Mitään ei lähetetä minnekään.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Oppaan päivitysväli</string>
+    <string name="epg_refresh_note">Kuinka usein OpenTV lataa oppaan ja kanavaluettelon taustalla. ”Päivitä opas nyt” toimii aina heti.</string>
+    <string name="epg_refresh_hours">%1$d h</string>
+    <string name="epg_for_provider">Käytä tätä opasta palveluntarjoajalle</string>
+    <string name="epg_for_all_providers">Mikä tahansa palveluntarjoaja</string>
+    <string name="epg_extra_for_provider">Lisäopas: %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d kanavan opasajat on siirretty. Muuta sitä oppaassa kanavan valikosta.</item>
+        <item quantity="other">%1$d kanavan opasajat on siirretty. Muuta niitä oppaassa kunkin kanavan valikosta.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Oppaan ajat ovat väärin…</string>
+    <string name="guide_menu_mapping">Valitse kanavan opas…</string>
+    <string name="guide_offset_title">Siirrä tämän kanavan opasta</string>
+    <string name="guide_offset_no_guide">Tällä kanavalla ei ole vielä opasta. Valitse sille ensin opas ja siirrä sitä sitten, jos ajat eivät täsmää.</string>
+    <string name="guide_offset_none">Ajat julkaistun mukaan</string>
+    <string name="guide_offset_current">Opasta siirretty %1$s</string>
+    <string name="guide_offset_note">Koskee kaikkia kanavia, jotka käyttävät opasta ”%1$s”.</string>
+    <string name="guide_offset_step">Siirrä %1$s</string>
+    <string name="guide_offset_reset">Palauta julkaistut ajat</string>
+    <string name="guide_mapping_title">Valitse opas</string>
+    <string name="guide_mapping_current_auto">Nyt: täsmäytetty automaattisesti nimen perusteella.</string>
+    <string name="guide_mapping_current_manual">Nyt: valittu käsin (%1$s).</string>
+    <string name="guide_mapping_search">Hae oppaan kanavia</string>
+    <string name="guide_mapping_use_auto">Täsmäytä taas automaattisesti</string>
+    <string name="guide_mapping_no_results">Oppaassa ei ole sen nimistä kanavaa. Kokeile lyhyempää nimeä tai ota alueesi opas käyttöön kohdassa Asetukset → TV-opas.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">Oppaassa</string>
+    <string name="guide_search_on_now">Nyt · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Tälle on jo asetettu muistutus</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Alkaa %1$d minuutin kuluttua kanavalla %2$s</item>
+        <item quantity="other">Alkaa %1$d minuutin kuluttua kanavalla %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Muistutus</string>
+    <string name="reminder_alert_switch">Vaihda</string>
+    <string name="reminder_alert_dismiss">Hylkää</string>
+    <string name="reminder_alert_stay">Pysy tässä</string>
+    <string name="reminder_alert_switching_in">Vaihdetaan %1$d s kuluttua</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Edellinen kanava</string>
+    <string name="zap_number">Numero</string>
+    <string name="zap_pad_hint">Kanavanumero</string>
+    <string name="zap_pad_go">Siirry</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Live-TV ja muistutukset</string>
+    <string name="livetv_subtitle">Kanavanvaihto, oppaan esikatselu, käynnistys ja muistutukset</string>
+    <string name="livetv_section_zapping">Kanavanvaihto</string>
+    <string name="livetv_zap_delay_title">Odotus ennen viritystä</string>
+    <string name="livetv_zap_delay_note">Kanavan nimi vaihtuu heti; kuva odottaa näin kauan seuraavaa painallusta, joten jos pidät CH+:aa pohjassa kymmenen kanavan yli, vain se kanava avautuu, johon pysähdyt. Lyhyempi tuntuu nopeammalta, pidempi säästää hidasta laitetta.</string>
+    <string name="livetv_zap_keys_note">Koko näytössä: Ylös/Alas tai CH+/CH− vaihtaa kanavaa, numeronäppäimillä kirjoitat kanavanumeron, ja kaukosäätimen Last-näppäin (tai palkin Edellinen kanava -painike) palaa edelliselle kanavalle. Numero-painike avaa numeronäppäimistön.</string>
+    <string name="livetv_section_preview">Oppaan esikatselu</string>
+    <string name="livetv_preview_default_note">Toistaa kanavaa oppaan sisällä mykistettynä. Oletuksena päällä TV:ssä, pois puhelimessa.</string>
+    <string name="livetv_preview_delay_title">Odotus ennen esikatselua</string>
+    <string name="livetv_preview_delay_note">Kun esikatselu seuraa korostettua kanavaa (Asetukset → Näyttö ja toisto), se odottaa, että korostus pysyy paikallaan näin kauan, ennen kuin virittää.</string>
+    <string name="livetv_delay_instant">Heti</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Käynnistys</string>
+    <string name="livetv_boot_title">Avaa OpenTV, kun TV käynnistyy</string>
+    <string name="livetv_boot_subtitle">Laitteelle, jota käytetään vain TV:n katseluun. Yhdessä Näyttö ja toisto -kohdan asetuksen ”Jatka viimeisimmältä kanavalta käynnistyksessä” kanssa käynnistyy suoraan kanavalle.</string>
+    <string name="livetv_boot_needs_overlay">Android antaa sovelluksen avautua käynnistyksessä vain, jos sillä on lupa ”Näkyminen muiden sovellusten päällä”. OpenTV ei näytä mitään muiden sovellusten päällä; se tarvitsee luvan vain tähän.</string>
+    <string name="livetv_boot_blocked_play">Tämä Android-versio ei anna Google Playsta asennettujen sovellusten avautua itsestään käynnistyksessä. Aseta sen sijaan OpenTV TV:n aloitussovellukseksi, jos laitteesi sallii sen.</string>
+    <string name="livetv_boot_open_overlay">Avaa ”Näkyminen muiden sovellusten päällä”</string>
+    <string name="livetv_boot_last_channel_note">Avautuminen viimeksi katsotulle kanavalle on erillinen kytkin: ”Jatka viimeisimmältä kanavalta käynnistyksessä” kohdassa Näyttö ja toisto.</string>
+    <string name="livetv_no_settings_page">Tässä laitteessa ei ole sille asetussivua. Katso kohdasta Asetukset → Sovellukset → OpenTV → Luvat.</string>
+    <string name="livetv_section_reminders">Muistutukset</string>
+    <string name="livetv_lead_title">Muistuta minua</string>
+    <string name="livetv_lead_note">Kuinka aikaisin muistutus hälyttää. Automaattisesti vaihtavat muistutukset vaihtavat kanavan aina alussa.</string>
+    <string name="livetv_lead_at_start">Alussa</string>
+    <string name="livetv_lead_minutes">%1$d min ennen</string>
+    <string name="livetv_notifications_off">Ilmoitukset ovat pois päältä, joten muistutus ei tavoita sinua, kun OpenTV on suljettu.</string>
+    <string name="livetv_exact_off">Tarkat hälytykset ovat pois päältä, joten muistutukset voivat tulla muutaman minuutin myöhässä.</string>
+    <string name="livetv_allow">Salli</string>
+    <string name="livetv_no_reminders">Ei yhtään. Aseta muistutus ohjelmalle oppaassa tai Haussa.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Varmuuskopiointi ja palautus</string>
+    <string name="backup_subtitle">Tallenna palveluntarjoajat, suosikit, asetukset, muistutukset ja tallennukset tiedostoon</string>
+    <string name="backup_export_title">Varmuuskopioi</string>
+    <string name="backup_export_note">Tallentaa palveluntarjoajasi, oppaat, suosikki-, piilotetut ja uudelleennimetyt kanavat, kanavajärjestyksen, asetukset, muistutukset, toistuvat tallennukset ja tallennetut Multiview-näkymät valitsemaasi tiedostoon. Tallennetut ohjelmat ja itse opas eivät sisälly.</string>
+    <string name="backup_include_logins">Sisällytä palveluntarjoajien kirjautumistiedot</string>
+    <string name="backup_logins_warning_title">Tallennetaanko kirjautumistiedot tiedostoon?</string>
+    <string name="backup_logins_warning">Tiedosto sisältää palveluntarjoajiesi käyttäjänimet, salasanat ja MAC-osoitteet sekä muut tallennetut salasanat salaamattomana tekstinä. Kuka tahansa, joka saa tiedoston, voi käyttää tilaustasi. Säilytä sitä vain yksityisessä paikassa äläkä jaa sitä.\n\nIlman kirjautumistietoja palveluntarjoajat palautuvat pois käytöstä ja pyytävät kirjautumista uudelleen.</string>
+    <string name="backup_logins_include">Sisällytä kirjautumistiedot</string>
+    <string name="backup_logins_warning_short">Tämä varmuuskopio sisältää kirjautumistietosi salaamattomana. Pidä se yksityisenä.</string>
+    <string name="backup_export_button">Tallenna varmuuskopio…</string>
+    <string name="backup_saved">Varmuuskopio tallennettu.</string>
+    <string name="backup_save_failed">Varmuuskopion tallennus epäonnistui.</string>
+    <string name="backup_import_title">Palauta</string>
+    <string name="backup_import_note">Lisää varmuuskopion sisällön tähän laitteeseen. Mitään ei poisteta: jo määritetyt palveluntarjoajat säilyvät ja täsmäytetään, ja kanavavalinnat lisätään omiisi.</string>
+    <string name="backup_import_button">Valitse varmuuskopio…</string>
+    <string name="backup_working">Käsitellään…</string>
+    <string name="backup_not_a_backup">Tiedosto ei ole OpenTV-varmuuskopio.</string>
+    <string name="backup_too_new">Varmuuskopio on tehty uudemmalla OpenTV:llä. Päivitä sovellus ja yritä uudelleen.</string>
+    <string name="backup_restore_confirm_title">Palautetaanko tämä varmuuskopio?</string>
+    <string name="backup_restore_summary">Tehty %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d palveluntarjoaja</item>
+        <item quantity="other">%d palveluntarjoajaa</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d kanavavalinta (suosikki, piilotettu tai uudelleennimetty)</item>
+        <item quantity="other">%d kanavavalintaa (suosikki, piilotettu tai uudelleennimetty)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Tässä varmuuskopiossa ei ole kirjautumistietoja: uudet palveluntarjoajat palautuvat pois käytöstä, kunnes kirjoitat niiden kirjautumistiedot kohdassa Palveluntarjoajat.</string>
+    <string name="backup_restore_merge_note">Kunkin palveluntarjoajan kanavien lataaminen voi kestää muutaman minuutin.</string>
+    <string name="backup_restore_button">Palauta</string>
+    <string name="backup_restore_failed">Palautus pysähtyi kesken. Jo palautettu säilyy; voit ajaa sen uudelleen.</string>
+    <string name="backup_restored_title">Palautettu</string>
+    <string name="backup_restored_summary">Palveluntarjoajia lisätty: %1$d, jo olemassa: %2$d. Kanavavalintoja otettu käyttöön: %3$d. Muistutuksia: %4$d.</string>
+    <string name="backup_restored_need_login">Odottaa kirjautumista: %1$s. Kirjoita se kohdassa Palveluntarjoajat.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d kanavavalinta otetaan käyttöön, kun sen palveluntarjoajan kanavat on ladattu.</item>
+        <item quantity="other">%d kanavavalintaa otetaan käyttöön, kun niiden palveluntarjoajien kanavat on ladattu.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV käynnistyy nyt uudelleen ottaakseen palautetut asetukset käyttöön.</string>
+    <string name="backup_restart">Käynnistä uudelleen</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Katso jopa %1$d kanavaa kerralla. Aloita lisäämällä kanava.</string>
+    <string name="mv_add_channel">Lisää kanava</string>
+    <string name="mv_add_to_multiview">Lisää Multiview-näkymään</string>
+    <string name="mv_change_channel">Vaihda kanava</string>
+    <string name="mv_remove">Poista Multiview-näkymästä</string>
+    <string name="mv_swap">Vaihda toisen ruudun kanssa</string>
+    <string name="mv_swap_hint">Siirry ruutuun, jonka kanssa haluat vaihtaa, ja paina OK. Takaisin peruuttaa.</string>
+    <string name="mv_full_screen">Koko näyttö</string>
+    <string name="mv_exit_full_screen">Takaisin Multiview-näkymään</string>
+    <string name="mv_open_player">Avaa soittimessa</string>
+    <string name="mv_layout_side_by_side">Asettelu: rinnakkain</string>
+    <string name="mv_layout_one_plus_two">Asettelu: yksi iso, kaksi pientä</string>
+    <string name="mv_layout_one_plus_three">Asettelu: yksi iso, kolme pientä</string>
+    <string name="mv_layout_grid">Asettelu: 2 × 2 -ruudukko</string>
+    <string name="mv_save">Tallenna tämä Multiview</string>
+    <string name="mv_saved">Tallennetut Multiview-näkymät</string>
+    <string name="mv_name">Nimi</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Tallennettu nimellä %1$s</string>
+    <string name="mv_pick_channel">Valitse kanava</string>
+    <string name="mv_on_screen">Näytöllä</string>
+    <string name="mv_tile_failed">Tämä kanava ei käynnistynyt.</string>
+    <string name="mv_tile_limit">Palveluntarjoajasi hylkäsi uuden streamin. Tilauksesi saattaa sallia vähemmän samanaikaisia kanavia kuin Multiview toistaa.</string>
+    <string name="mv_tile_hint">OK: valinnat</string>
+    <string name="mv_limit">Tämä laite voi toistaa %1$d kanavaa kerralla.</string>
+    <string name="mv_menu_title">Ruutu %1$d · %2$s</string>
+    <string name="mv_no_channels">Valittavia kanavia ei ole vielä.</string>
+    <string name="mv_unavailable">Tämä laite voi toistaa vain yhtä kanavaa kerrallaan.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Live</string>
+    <string name="ts_paused">Tauotettu</string>
+    <string name="ts_behind_live">%1$s jäljessä livestä</string>
+    <string name="ts_can_rewind">enintään %1$s taaksepäin</string>
+    <string name="ts_preparing">Käynnistetään taukopuskuria…</string>
+    <string name="ts_failed">Tätä kanavaa ei voi tauottaa eikä kelata taakse, joten se jatkuu livenä.</string>
+    <string name="ts_setting_desc">Tauota, kelaa taakse ja palaa liveen. Käyttää kanavan omaa kelausikkunaa, jos sellainen on; muuten OpenTV pitää kanavasta kopiota tässä laitteessa siitä hetkestä, kun tauotat (se poistetaan, kun vaihdat kanavaa).</string>
+    <string name="ts_minutes">Kelauspuskuri</string>
+    <string name="ts_minutes_desc">Kuinka kauas taaksepäin voit kelata tauotuksen jälkeen. Myös vapaa tila rajoittaa.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Sovita TV:n kuvataajuus</string>
+    <string name="afr_subtitle">Vaihtaa TV:n ohjelman kuvataajuudelle (24, 25, 50…) toiston ajaksi, jotta liike ei nyi. Jotkin TV:t pimenevät hetkeksi vaihtaessaan.</string>
+    <string name="speed_title">Nopeus</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Tallenna joka päivä tähän aikaan</string>
+    <string name="rec_record_weekly">Tallenna joka viikko tähän aikaan</string>
+    <string name="rec_slot_set_daily">%1$s tallennetaan joka päivä tähän aikaan</string>
+    <string name="rec_slot_set_weekly">%1$s tallennetaan joka viikko tähän aikaan</string>
+    <string name="rec_slot_daily">Joka päivä klo %1$s kanavalla %2$s</string>
+    <string name="rec_slot_weekly">Joka viikko (%1$s) klo %2$s kanavalla %3$s</string>
+    <string name="rec_slot_next">seuraava %1$s</string>
+    <string name="recset_saf_network_hint">Mikä tahansa järjestelmän valitsimessa näkyvä kansio toimii, ei vain USB-asemat: tallennustilasovellus, joka lisää valitsimeen verkkojakoja (SMB) tai pilvikansioita, antaa tallentaa suoraan niihin. Verkkokansioon tallentaminen vaatii vakaan yhteyden.</string>
+    <string name="recset_saf_unreachable">Tähän kansioon ei saada juuri nyt yhteyttä. Kytke asema takaisin, tarkista tallennustilasovellus tai valitse kansio uudelleen.</string>
 </resources>

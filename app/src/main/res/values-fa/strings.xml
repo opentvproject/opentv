@@ -902,4 +902,190 @@
     <string name="diag_session_watched">%s تماشا شد</string>
     <string name="diag_clear">پاک کردن داده‌های عیب‌یابی</string>
     <string name="diag_privacy">همه‌چیز اینجا فقط روی همین دستگاه اندازه‌گیری و نگهداری می‌شود. چیزی بارگذاری نمی‌شود.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">به‌روزرسانی راهنما هر</string>
+    <string name="epg_refresh_note">اینکه OpenTV هر چند وقت یک‌بار راهنما و فهرست کانال‌ها را در پس‌زمینه دانلود کند. «به‌روزرسانی راهنما اکنون» همیشه بی‌درنگ کار می‌کند.</string>
+    <string name="epg_refresh_hours">%1$d ساعت</string>
+    <string name="epg_for_provider">استفاده از این راهنما برای</string>
+    <string name="epg_for_all_providers">هر ارائه‌دهنده‌ای</string>
+    <string name="epg_extra_for_provider">راهنمای اضافی برای %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">زمان‌های راهنمای %1$d کانال جابه‌جا شده است. آن را از منوی همان کانال در راهنما تغییر دهید.</item>
+        <item quantity="other">زمان‌های راهنمای %1$d کانال جابه‌جا شده است. آن‌ها را از منوی هر کانال در راهنما تغییر دهید.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">زمان‌های راهنما اشتباه است…</string>
+    <string name="guide_menu_mapping">انتخاب راهنمای این کانال…</string>
+    <string name="guide_offset_title">جابه‌جا کردن راهنمای این کانال</string>
+    <string name="guide_offset_no_guide">این کانال هنوز راهنما ندارد. ابتدا راهنمای آن را انتخاب کنید، سپس اگر زمان‌ها درست نیست آن را جابه‌جا کنید.</string>
+    <string name="guide_offset_none">زمان‌های راهنما مطابق انتشار</string>
+    <string name="guide_offset_current">راهنما %1$s جابه‌جا شده</string>
+    <string name="guide_offset_note">برای همه کانال‌هایی که از راهنمای «%1$s» استفاده می‌کنند اعمال می‌شود.</string>
+    <string name="guide_offset_step">جابه‌جایی %1$s</string>
+    <string name="guide_offset_reset">بازگشت به زمان‌های منتشرشده</string>
+    <string name="guide_mapping_title">انتخاب راهنما</string>
+    <string name="guide_mapping_current_auto">اکنون: به‌طور خودکار بر اساس نام تطبیق داده شده.</string>
+    <string name="guide_mapping_current_manual">اکنون: به‌صورت دستی انتخاب شده (%1$s).</string>
+    <string name="guide_mapping_search">جستجو در کانال‌های راهنما</string>
+    <string name="guide_mapping_use_auto">تطبیق خودکار دوباره</string>
+    <string name="guide_mapping_no_results">هیچ کانال راهنمایی با این نام نیست. نام کوتاه‌تری امتحان کنید، یا راهنمایی برای منطقه خود در تنظیمات ← راهنمای تلویزیون روشن کنید.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">در راهنما</string>
+    <string name="guide_search_on_now">در حال پخش · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">برای این برنامه از قبل یادآور تنظیم شده است</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">%1$d دقیقه دیگر در %2$s شروع می‌شود</item>
+        <item quantity="other">%1$d دقیقه دیگر در %2$s شروع می‌شود</item>
+    </plurals>
+    <string name="reminder_alert_heading">یادآور</string>
+    <string name="reminder_alert_switch">رفتن به کانال</string>
+    <string name="reminder_alert_dismiss">رد کردن</string>
+    <string name="reminder_alert_stay">ماندن در اینجا</string>
+    <string name="reminder_alert_switching_in">تغییر کانال تا %1$d ثانیه دیگر</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">کانال قبلی</string>
+    <string name="zap_number">شماره</string>
+    <string name="zap_pad_hint">شماره کانال</string>
+    <string name="zap_pad_go">برو</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">تلویزیون زنده و یادآورها</string>
+    <string name="livetv_subtitle">تعویض کانال، پیش‌نمایش راهنما، راه‌اندازی و یادآورها</string>
+    <string name="livetv_section_zapping">تعویض کانال</string>
+    <string name="livetv_zap_delay_title">مکث پیش از تنظیم کانال</string>
+    <string name="livetv_zap_delay_note">نام کانال فوراً عوض می‌شود؛ تصویر به همین اندازه منتظر فشار بعدی می‌ماند، پس اگر CH+ را نگه دارید و از ده کانال بگذرید، فقط کانالی که روی آن می‌ایستید باز می‌شود. کوتاه‌تر سریع‌تر به نظر می‌رسد؛ بلندتر با دستگاه کند مهربان‌تر است.</string>
+    <string name="livetv_zap_keys_note">در حالت تمام‌صفحه: بالا/پایین یا CH+/CH− کانال را عوض می‌کنند، دکمه‌های عددی شماره کانال را وارد می‌کنند، و دکمه Last کنترل (یا دکمه «کانال قبلی» در نوار) به کانال قبلی برمی‌گردد. دکمه «شماره» صفحه‌کلید عددی را باز می‌کند.</string>
+    <string name="livetv_section_preview">پیش‌نمایش راهنما</string>
+    <string name="livetv_preview_default_note">کانال را بی‌صدا داخل راهنما پخش می‌کند. به‌طور پیش‌فرض روی تلویزیون روشن و روی گوشی خاموش است.</string>
+    <string name="livetv_preview_delay_title">مکث پیش از پیش‌نمایش</string>
+    <string name="livetv_preview_delay_note">وقتی پیش‌نمایش کانال انتخاب‌شده را دنبال می‌کند (تنظیمات ← نمایش و پخش)، پیش از تنظیم کانال صبر می‌کند تا انتخاب به همین اندازه ثابت بماند.</string>
+    <string name="livetv_delay_instant">بی‌درنگ</string>
+    <string name="livetv_delay_ms">%1$d میلی‌ثانیه</string>
+    <string name="livetv_delay_seconds">%1$.1f ثانیه</string>
+    <string name="livetv_section_startup">راه‌اندازی</string>
+    <string name="livetv_boot_title">باز کردن OpenTV هنگام روشن شدن تلویزیون</string>
+    <string name="livetv_boot_subtitle">برای دستگاهی که فقط برای تلویزیون استفاده می‌شود. همراه با «ادامه آخرین کانال هنگام راه‌اندازی» در نمایش و پخش، مستقیم روی یک کانال شروع می‌کند.</string>
+    <string name="livetv_boot_needs_overlay">Android فقط به برنامه‌ای اجازه می‌دهد هنگام راه‌اندازی باز شود که مجوز «نمایش روی برنامه‌های دیگر» داشته باشد. OpenTV چیزی روی برنامه‌های دیگر نمایش نمی‌دهد؛ این مجوز را فقط برای همین کار لازم دارد.</string>
+    <string name="livetv_boot_blocked_play">این نسخه Android اجازه نمی‌دهد برنامه‌های Google Play هنگام راه‌اندازی خودشان باز شوند. اگر دستگاهتان اجازه می‌دهد، به‌جای آن OpenTV را برنامه صفحه اصلی تلویزیون قرار دهید.</string>
+    <string name="livetv_boot_open_overlay">باز کردن «نمایش روی برنامه‌های دیگر»</string>
+    <string name="livetv_boot_last_channel_note">باز شدن روی آخرین کانال تماشاشده یک کلید جداگانه است: «ادامه آخرین کانال هنگام راه‌اندازی» در نمایش و پخش.</string>
+    <string name="livetv_no_settings_page">این دستگاه صفحه تنظیماتی برای این کار ندارد. در تنظیمات ← برنامه‌ها ← OpenTV ← مجوزها بگردید.</string>
+    <string name="livetv_section_reminders">یادآورها</string>
+    <string name="livetv_lead_title">یادآوری کن</string>
+    <string name="livetv_lead_note">یادآور چقدر زودتر به صدا درآید. یادآورهای تعویض خودکار همیشه در زمان شروع کانال را عوض می‌کنند.</string>
+    <string name="livetv_lead_at_start">در زمان شروع</string>
+    <string name="livetv_lead_minutes">%1$d دقیقه قبل</string>
+    <string name="livetv_notifications_off">اعلان‌ها خاموش است، پس وقتی OpenTV بسته است یادآور به شما نمی‌رسد.</string>
+    <string name="livetv_exact_off">زنگ‌های دقیق خاموش است، پس ممکن است یادآورها چند دقیقه دیرتر به صدا درآیند.</string>
+    <string name="livetv_allow">اجازه دادن</string>
+    <string name="livetv_no_reminders">هیچ. از یک برنامه در راهنما یا از جستجو یادآور تنظیم کنید.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">پشتیبان‌گیری و بازیابی</string>
+    <string name="backup_subtitle">ذخیره ارائه‌دهندگان، علاقه‌مندی‌ها، تنظیمات، یادآورها و ضبط‌ها در یک فایل</string>
+    <string name="backup_export_title">پشتیبان‌گیری</string>
+    <string name="backup_export_note">ارائه‌دهندگان، راهنماها، کانال‌های علاقه‌مندی، پنهان و تغییرنام‌داده، ترتیب کانال‌ها، تنظیمات، یادآورها، ضبط‌های تکرارشونده و نماهای چندگانه ذخیره‌شده را در فایلی که انتخاب می‌کنید ذخیره می‌کند. برنامه‌های ضبط‌شده و خود راهنما شامل نمی‌شوند.</string>
+    <string name="backup_include_logins">شامل اطلاعات ورود ارائه‌دهندگان</string>
+    <string name="backup_logins_warning_title">اطلاعات ورود در فایل قرار گیرد؟</string>
+    <string name="backup_logins_warning">فایل شامل نام‌های کاربری، گذرواژه‌ها و نشانی‌های MAC ارائه‌دهندگان شما و دیگر گذرواژه‌های ذخیره‌شده، به‌صورت متن ساده خواهد بود. هر کسی که فایل را به دست آورد می‌تواند از اشتراک شما استفاده کند. آن را فقط در جایی خصوصی نگه دارید و با کسی به اشتراک نگذارید.\n\nبدون اطلاعات ورود، ارائه‌دهندگان خاموش برمی‌گردند و دوباره اطلاعات ورود را می‌خواهند.</string>
+    <string name="backup_logins_include">شامل اطلاعات ورود</string>
+    <string name="backup_logins_warning_short">این پشتیبان اطلاعات ورود شما را به‌صورت متن ساده دارد. آن را خصوصی نگه دارید.</string>
+    <string name="backup_export_button">ذخیره پشتیبان…</string>
+    <string name="backup_saved">پشتیبان ذخیره شد.</string>
+    <string name="backup_save_failed">ذخیره پشتیبان ممکن نشد.</string>
+    <string name="backup_import_title">بازیابی</string>
+    <string name="backup_import_note">محتوای پشتیبان را به این دستگاه اضافه می‌کند. چیزی از اینجا حذف نمی‌شود: ارائه‌دهندگانی که از قبل تنظیم شده‌اند نگه داشته و تطبیق داده می‌شوند، و انتخاب‌های کانال به انتخاب‌های شما اضافه می‌شوند.</string>
+    <string name="backup_import_button">انتخاب پشتیبان…</string>
+    <string name="backup_working">در حال انجام…</string>
+    <string name="backup_not_a_backup">این فایل پشتیبان OpenTV نیست.</string>
+    <string name="backup_too_new">این پشتیبان با نسخه جدیدتری از OpenTV ساخته شده است. برنامه را به‌روز کنید و دوباره امتحان کنید.</string>
+    <string name="backup_restore_confirm_title">این پشتیبان بازیابی شود؟</string>
+    <string name="backup_restore_summary">ساخته‌شده در %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d ارائه‌دهنده</item>
+        <item quantity="other">%d ارائه‌دهنده</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d انتخاب کانال (علاقه‌مندی، پنهان یا تغییرنام‌داده)</item>
+        <item quantity="other">%d انتخاب کانال (علاقه‌مندی، پنهان یا تغییرنام‌داده)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">این پشتیبان اطلاعات ورود ندارد: ارائه‌دهندگان جدید خاموش برمی‌گردند تا زمانی که اطلاعات ورودشان را در «ارائه‌دهندگان» وارد کنید.</string>
+    <string name="backup_restore_merge_note">دانلود کانال‌های هر ارائه‌دهنده ممکن است چند دقیقه طول بکشد.</string>
+    <string name="backup_restore_button">بازیابی</string>
+    <string name="backup_restore_failed">بازیابی در میانه راه متوقف شد. هر چه تاکنون بازیابی شده نگه داشته می‌شود؛ می‌توانید دوباره آن را اجرا کنید.</string>
+    <string name="backup_restored_title">بازیابی شد</string>
+    <string name="backup_restored_summary">ارائه‌دهندگان افزوده‌شده: %1$d، از قبل موجود: %2$d. انتخاب‌های کانال اعمال‌شده: %3$d. یادآورها: %4$d.</string>
+    <string name="backup_restored_need_login">در انتظار اطلاعات ورود: %1$s. برای وارد کردن آن، «ارائه‌دهندگان» را باز کنید.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d انتخاب کانال پس از بارگذاری کانال‌های ارائه‌دهنده‌اش اعمال می‌شود.</item>
+        <item quantity="other">%d انتخاب کانال پس از بارگذاری کانال‌های ارائه‌دهندگانشان اعمال می‌شوند.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV اکنون برای استفاده از تنظیمات بازیابی‌شده دوباره راه‌اندازی می‌شود.</string>
+    <string name="backup_restart">راه‌اندازی دوباره</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">نمای چندگانه</string>
+    <string name="mv_empty">تا %1$d کانال را هم‌زمان تماشا کنید. برای شروع یک کانال اضافه کنید.</string>
+    <string name="mv_add_channel">افزودن کانال</string>
+    <string name="mv_add_to_multiview">افزودن به نمای چندگانه</string>
+    <string name="mv_change_channel">تغییر کانال</string>
+    <string name="mv_remove">حذف از نمای چندگانه</string>
+    <string name="mv_swap">جابه‌جایی با کاشی دیگر</string>
+    <string name="mv_swap_hint">به کاشی‌ای که می‌خواهید با آن جابه‌جا شود بروید و OK را بزنید. بازگشت لغو می‌کند.</string>
+    <string name="mv_full_screen">تمام‌صفحه</string>
+    <string name="mv_exit_full_screen">بازگشت به نمای چندگانه</string>
+    <string name="mv_open_player">باز کردن در پخش‌کننده</string>
+    <string name="mv_layout_side_by_side">چیدمان: کنار هم</string>
+    <string name="mv_layout_one_plus_two">چیدمان: یکی بزرگ، دو تا کوچک</string>
+    <string name="mv_layout_one_plus_three">چیدمان: یکی بزرگ، سه تا کوچک</string>
+    <string name="mv_layout_grid">چیدمان: شبکه چهارتایی</string>
+    <string name="mv_save">ذخیره این نمای چندگانه</string>
+    <string name="mv_saved">نماهای چندگانه ذخیره‌شده</string>
+    <string name="mv_name">نام</string>
+    <string name="mv_default_name">نمای چندگانه</string>
+    <string name="mv_saved_as">با نام %1$s ذخیره شد</string>
+    <string name="mv_pick_channel">انتخاب کانال</string>
+    <string name="mv_on_screen">روی صفحه</string>
+    <string name="mv_tile_failed">این کانال شروع نشد.</string>
+    <string name="mv_tile_limit">ارائه‌دهنده شما جریان دیگری را نپذیرفت. ممکن است اشتراک شما کانال‌های هم‌زمان کمتری از آنچه نمای چندگانه پخش می‌کند مجاز بداند.</string>
+    <string name="mv_tile_hint">OK برای گزینه‌ها</string>
+    <string name="mv_limit">این دستگاه می‌تواند %1$d کانال را هم‌زمان پخش کند.</string>
+    <string name="mv_menu_title">کاشی %1$d · %2$s</string>
+    <string name="mv_no_channels">هنوز کانالی برای انتخاب نیست.</string>
+    <string name="mv_unavailable">این دستگاه فقط می‌تواند یک کانال را در هر لحظه پخش کند.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">زنده</string>
+    <string name="ts_paused">متوقف</string>
+    <string name="ts_behind_live">%1$s عقب‌تر از پخش زنده</string>
+    <string name="ts_can_rewind">تا %1$s به عقب</string>
+    <string name="ts_preparing">در حال آغاز بافر توقف…</string>
+    <string name="ts_failed">این کانال را نمی‌توان متوقف کرد و عقب برد، پس به‌صورت زنده ادامه می‌یابد.</string>
+    <string name="ts_setting_desc">توقف موقت، عقب بردن و رسیدن دوباره به پخش زنده. اگر کانال پنجره عقب‌بردن خودش را داشته باشد از آن استفاده می‌کند؛ در غیر این صورت OpenTV از لحظه توقف یک نسخه از کانال را روی این دستگاه نگه می‌دارد (با تعویض کانال حذف می‌شود).</string>
+    <string name="ts_minutes">بافر عقب بردن</string>
+    <string name="ts_minutes_desc">پس از توقف تا چه اندازه می‌توانید به عقب برگردید. به فضای آزاد هم بستگی دارد.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">تطبیق نرخ فریم تلویزیون</string>
+    <string name="afr_subtitle">هنگام پخش، تلویزیون را به نرخ فریم برنامه (24، 25، 50…) می‌برد تا حرکت لرزش نداشته باشد. برخی تلویزیون‌ها هنگام تغییر لحظه‌ای سیاه می‌شوند.</string>
+    <string name="speed_title">سرعت</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">ضبط هر روز در این ساعت</string>
+    <string name="rec_record_weekly">ضبط هر هفته در این ساعت</string>
+    <string name="rec_slot_set_daily">%1$s هر روز در این ساعت ضبط می‌شود</string>
+    <string name="rec_slot_set_weekly">%1$s هر هفته در این ساعت ضبط می‌شود</string>
+    <string name="rec_slot_daily">هر روز ساعت %1$s در %2$s</string>
+    <string name="rec_slot_weekly">هر %1$s ساعت %2$s در %3$s</string>
+    <string name="rec_slot_next">بعدی: %1$s</string>
+    <string name="recset_saf_network_hint">هر پوشه‌ای که انتخابگر سیستم نشان می‌دهد اینجا کار می‌کند، نه فقط درایوهای USB: برنامه ذخیره‌سازی‌ای که اشتراک‌های شبکه (SMB) یا پوشه‌های ابری را به انتخابگر اضافه کند، امکان ضبط مستقیم در آن‌ها را می‌دهد. ضبط در پوشه شبکه به اتصال پایدار نیاز دارد.</string>
+    <string name="recset_saf_unreachable">اکنون نمی‌توان به این پوشه دسترسی داشت. درایو را دوباره وصل کنید، برنامه ذخیره‌سازی را بررسی کنید، یا پوشه را دوباره انتخاب کنید.</string>
 </resources>

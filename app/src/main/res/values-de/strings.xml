@@ -902,4 +902,189 @@
     <string name="diag_session_watched">%s geschaut</string>
     <string name="diag_clear">Diagnosedaten löschen</string>
     <string name="diag_privacy">Alles hier wird nur auf diesem Gerät gemessen und gespeichert. Nichts wird hochgeladen.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Guide aktualisieren alle</string>
+    <string name="epg_refresh_note">Wie oft OpenTV den Guide und die Senderliste im Hintergrund herunterlädt. „Guide jetzt aktualisieren“ funktioniert immer sofort.</string>
+    <string name="epg_refresh_hours">%1$d Std.</string>
+    <string name="epg_for_provider">Diesen Guide verwenden für</string>
+    <string name="epg_for_all_providers">Alle Anbieter</string>
+    <string name="epg_extra_for_provider">Zusätzlicher Guide für %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">Bei %1$d Sender sind die Guide-Zeiten verschoben. Ändern kannst du das im Menü dieses Senders im Guide.</item>
+        <item quantity="other">Bei %1$d Sendern sind die Guide-Zeiten verschoben. Ändern kannst du das im Menü des jeweiligen Senders im Guide.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Guide-Zeiten stimmen nicht…</string>
+    <string name="guide_menu_mapping">Guide für diesen Sender wählen…</string>
+    <string name="guide_offset_title">Guide dieses Senders verschieben</string>
+    <string name="guide_offset_no_guide">Dieser Sender hat noch keinen Guide. Wähle zuerst seinen Guide und verschiebe ihn dann, falls die Zeiten nicht stimmen.</string>
+    <string name="guide_offset_none">Guide-Zeiten wie veröffentlicht</string>
+    <string name="guide_offset_current">Guide um %1$s verschoben</string>
+    <string name="guide_offset_note">Gilt für jeden Sender, der den Guide „%1$s“ verwendet.</string>
+    <string name="guide_offset_step">Um %1$s verschieben</string>
+    <string name="guide_offset_reset">Zurück zu den veröffentlichten Zeiten</string>
+    <string name="guide_mapping_title">Guide wählen</string>
+    <string name="guide_mapping_current_auto">Aktuell: automatisch per Name zugeordnet.</string>
+    <string name="guide_mapping_current_manual">Aktuell: von Hand gewählt (%1$s).</string>
+    <string name="guide_mapping_search">Guide-Sender durchsuchen</string>
+    <string name="guide_mapping_use_auto">Wieder automatisch zuordnen</string>
+    <string name="guide_mapping_no_results">Kein Guide-Sender mit diesem Namen. Versuche einen kürzeren Namen oder aktiviere unter Einstellungen → TV-Guide einen Guide für deine Region.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">Im Guide</string>
+    <string name="guide_search_on_now">Läuft jetzt · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Hierfür ist bereits eine Erinnerung festgelegt</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Beginnt in %1$d Minute auf %2$s</item>
+        <item quantity="other">Beginnt in %1$d Minuten auf %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Erinnerung</string>
+    <string name="reminder_alert_switch">Umschalten</string>
+    <string name="reminder_alert_dismiss">Schließen</string>
+    <string name="reminder_alert_stay">Hierbleiben</string>
+    <string name="reminder_alert_switching_in">Umschalten in %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Letzter Sender</string>
+    <string name="zap_number">Nummer</string>
+    <string name="zap_pad_hint">Sendernummer</string>
+    <string name="zap_pad_go">Los</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Live-TV &amp; Erinnerungen</string>
+    <string name="livetv_subtitle">Umschalten, Guide-Vorschau, Start und Erinnerungen</string>
+    <string name="livetv_section_zapping">Sender wechseln</string>
+    <string name="livetv_zap_delay_title">Warten vor dem Umschalten</string>
+    <string name="livetv_zap_delay_note">Der Sendername wechselt sofort; das Bild wartet so lange auf einen weiteren Tastendruck. Hältst du CH+ über zehn Sender gedrückt, wird nur der geöffnet, bei dem du aufhörst. Kürzer fühlt sich flotter an; länger schont eine langsame Box.</string>
+    <string name="livetv_zap_keys_note">Im Vollbild: Hoch/Runter oder CH+/CH− wechseln den Sender, Zifferntasten geben eine Sendernummer ein, und die Taste „Last“ der Fernbedienung (oder die Schaltfläche „Letzter Sender“ in der Leiste) springt zum vorherigen Sender zurück. Die Schaltfläche „Nummer“ öffnet ein Ziffernfeld.</string>
+    <string name="livetv_section_preview">Guide-Vorschau</string>
+    <string name="livetv_preview_default_note">Spielt den Sender stumm im Guide ab. Auf einem Fernseher standardmäßig an, auf einem Handy aus.</string>
+    <string name="livetv_preview_delay_title">Warten vor der Vorschau</string>
+    <string name="livetv_preview_delay_note">Wenn die Vorschau dem markierten Sender folgt (Einstellungen → Anzeige &amp; Wiedergabe), wartet sie so lange, bis die Markierung stillsteht, bevor sie umschaltet.</string>
+    <string name="livetv_delay_instant">Sofort</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Start</string>
+    <string name="livetv_boot_title">OpenTV beim Einschalten des Fernsehers öffnen</string>
+    <string name="livetv_boot_subtitle">Für eine Box, die nur zum Fernsehen dient. Kombiniere es mit „Letzten Sender beim Start fortsetzen“ unter Anzeige &amp; Wiedergabe, um direkt mit einem Sender zu starten.</string>
+    <string name="livetv_boot_needs_overlay">Android lässt eine App beim Start nur öffnen, wenn sie „Über anderen Apps einblenden“ darf. OpenTV blendet nichts über anderen Apps ein; die Berechtigung wird nur dafür benötigt.</string>
+    <string name="livetv_boot_blocked_play">Diese Android-Version erlaubt Apps aus Google Play nicht, sich beim Start selbst zu öffnen. Lege OpenTV stattdessen als Startbildschirm-App des Fernsehers fest, falls deine Box das zulässt.</string>
+    <string name="livetv_boot_open_overlay">„Über anderen Apps einblenden“ öffnen</string>
+    <string name="livetv_boot_last_channel_note">Das Öffnen mit dem zuletzt gesehenen Sender ist ein eigener Schalter: „Letzten Sender beim Start fortsetzen“ unter Anzeige &amp; Wiedergabe.</string>
+    <string name="livetv_no_settings_page">Diese Box hat dafür keine Einstellungsseite. Sieh unter Einstellungen → Apps → OpenTV → Berechtigungen nach.</string>
+    <string name="livetv_section_reminders">Erinnerungen</string>
+    <string name="livetv_lead_title">Erinnern</string>
+    <string name="livetv_lead_note">Wie früh eine Erinnerung ausgelöst wird. Erinnerungen mit automatischem Umschalten wechseln den Sender immer zu Beginn.</string>
+    <string name="livetv_lead_at_start">Zu Beginn</string>
+    <string name="livetv_lead_minutes">%1$d Min. vorher</string>
+    <string name="livetv_notifications_off">Benachrichtigungen sind aus, daher erreicht dich keine Erinnerung, solange OpenTV geschlossen ist.</string>
+    <string name="livetv_exact_off">Genaue Wecker sind aus, daher können Erinnerungen ein paar Minuten zu spät kommen.</string>
+    <string name="livetv_allow">Erlauben</string>
+    <string name="livetv_no_reminders">Keine. Lege eine über eine Sendung im Guide oder über die Suche fest.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Sichern &amp; wiederherstellen</string>
+    <string name="backup_subtitle">Anbieter, Favoriten, Einstellungen, Erinnerungen und Aufnahmen in einer Datei speichern</string>
+    <string name="backup_export_title">Sichern</string>
+    <string name="backup_export_note">Speichert deine Anbieter, Guides, favorisierten, ausgeblendeten und umbenannten Sender, die Senderreihenfolge, Einstellungen, Erinnerungen, wiederkehrenden Aufnahmen und gespeicherten Multiviews in einer Datei deiner Wahl. Aufgenommene Sendungen und der Guide selbst sind nicht enthalten.</string>
+    <string name="backup_include_logins">Anbieter-Anmeldedaten einschließen</string>
+    <string name="backup_logins_warning_title">Anmeldedaten in die Datei schreiben?</string>
+    <string name="backup_logins_warning">Die Datei enthält deine Benutzernamen, Passwörter und MAC-Adressen der Anbieter sowie andere gespeicherte Passwörter im Klartext. Wer die Datei bekommt, kann dein Abo nutzen. Bewahre sie nur an einem privaten Ort auf und gib sie nicht weiter.\n\nOhne Anmeldedaten kommen Anbieter deaktiviert zurück und fragen erneut nach ihrer Anmeldung.</string>
+    <string name="backup_logins_include">Anmeldedaten einschließen</string>
+    <string name="backup_logins_warning_short">Diese Sicherung enthält deine Anmeldedaten im Klartext. Bewahre sie privat auf.</string>
+    <string name="backup_export_button">Sicherung speichern…</string>
+    <string name="backup_saved">Sicherung gespeichert.</string>
+    <string name="backup_save_failed">Die Sicherung konnte nicht gespeichert werden.</string>
+    <string name="backup_import_title">Wiederherstellen</string>
+    <string name="backup_import_note">Fügt den Inhalt einer Sicherung diesem Gerät hinzu. Hier wird nichts gelöscht: Bereits eingerichtete Anbieter bleiben erhalten und werden zugeordnet, und Senderauswahlen werden zu deinen hinzugefügt.</string>
+    <string name="backup_import_button">Sicherung auswählen…</string>
+    <string name="backup_working">Wird bearbeitet…</string>
+    <string name="backup_not_a_backup">Diese Datei ist keine OpenTV-Sicherung.</string>
+    <string name="backup_too_new">Diese Sicherung stammt von einer neueren OpenTV-Version. Aktualisiere die App und versuche es dann erneut.</string>
+    <string name="backup_restore_confirm_title">Diese Sicherung wiederherstellen?</string>
+    <string name="backup_restore_summary">Erstellt %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d Anbieter</item>
+        <item quantity="other">%d Anbieter</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d Senderauswahl (Favorit, ausgeblendet oder umbenannt)</item>
+        <item quantity="other">%d Senderauswahlen (Favorit, ausgeblendet oder umbenannt)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Diese Sicherung enthält keine Anmeldedaten: Neue Anbieter bleiben deaktiviert, bis du ihre Anmeldedaten unter Anbieter eingibst.</string>
+    <string name="backup_restore_merge_note">Das Herunterladen der Sender jedes Anbieters kann ein paar Minuten dauern.</string>
+    <string name="backup_restore_button">Wiederherstellen</string>
+    <string name="backup_restore_failed">Die Wiederherstellung wurde mittendrin abgebrochen. Bereits Wiederhergestelltes bleibt erhalten; du kannst sie erneut ausführen.</string>
+    <string name="backup_restored_title">Wiederhergestellt</string>
+    <string name="backup_restored_summary">Anbieter hinzugefügt: %1$d, bereits vorhanden: %2$d. Senderauswahlen übernommen: %3$d. Erinnerungen: %4$d.</string>
+    <string name="backup_restored_need_login">Wartet auf Anmeldedaten: %1$s. Öffne Anbieter, um sie einzugeben.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d Senderauswahl wird übernommen, sobald die Sender ihres Anbieters geladen sind.</item>
+        <item quantity="other">%d Senderauswahlen werden übernommen, sobald die Sender ihrer Anbieter geladen sind.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV startet jetzt neu, um die wiederhergestellten Einstellungen zu verwenden.</string>
+    <string name="backup_restart">Neu starten</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Sieh bis zu %1$d Sender gleichzeitig. Füge einen Sender hinzu, um zu beginnen.</string>
+    <string name="mv_add_channel">Sender hinzufügen</string>
+    <string name="mv_add_to_multiview">Zu Multiview hinzufügen</string>
+    <string name="mv_change_channel">Sender wechseln</string>
+    <string name="mv_remove">Aus Multiview entfernen</string>
+    <string name="mv_swap">Mit anderer Kachel tauschen</string>
+    <string name="mv_swap_hint">Gehe zur Kachel, mit der getauscht werden soll, und drücke OK. Zurück bricht ab.</string>
+    <string name="mv_full_screen">Vollbild</string>
+    <string name="mv_exit_full_screen">Zurück zu Multiview</string>
+    <string name="mv_open_player">Im Player öffnen</string>
+    <string name="mv_layout_side_by_side">Layout: nebeneinander</string>
+    <string name="mv_layout_one_plus_two">Layout: eins groß, zwei klein</string>
+    <string name="mv_layout_one_plus_three">Layout: eins groß, drei klein</string>
+    <string name="mv_layout_grid">Layout: Raster aus vier</string>
+    <string name="mv_save">Diese Multiview speichern</string>
+    <string name="mv_saved">Gespeicherte Multiviews</string>
+    <string name="mv_name">Name</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Gespeichert als %1$s</string>
+    <string name="mv_pick_channel">Sender wählen</string>
+    <string name="mv_on_screen">Auf dem Bildschirm</string>
+    <string name="mv_tile_failed">Dieser Sender ist nicht gestartet.</string>
+    <string name="mv_tile_limit">Dein Anbieter hat einen weiteren Stream abgelehnt. Dein Abo erlaubt eventuell weniger gleichzeitige Sender, als Multiview gerade abspielt.</string>
+    <string name="mv_tile_hint">OK für Optionen</string>
+    <string name="mv_limit">Dieses Gerät kann %1$d Sender gleichzeitig abspielen.</string>
+    <string name="mv_menu_title">Kachel %1$d · %2$s</string>
+    <string name="mv_no_channels">Noch keine Sender zur Auswahl.</string>
+    <string name="mv_unavailable">Dieses Gerät kann nur einen Sender gleichzeitig abspielen.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Live</string>
+    <string name="ts_paused">Pausiert</string>
+    <string name="ts_behind_live">%1$s hinter live</string>
+    <string name="ts_can_rewind">bis zu %1$s zurück</string>
+    <string name="ts_preparing">Pausenpuffer wird gestartet…</string>
+    <string name="ts_failed">Dieser Sender lässt sich nicht pausieren und zurückspulen, er läuft also live weiter.</string>
+    <string name="ts_setting_desc">Pausieren, zurückspulen und wieder zu live aufholen. Nutzt das eigene Rückspulfenster des Senders, falls vorhanden; andernfalls speichert OpenTV ab dem Moment, in dem du pausierst, eine Kopie des Senders auf diesem Gerät (sie wird gelöscht, wenn du den Sender wechselst).</string>
+    <string name="ts_minutes">Rückspulpuffer</string>
+    <string name="ts_minutes_desc">Wie weit du nach dem Pausieren zurückspulen kannst. Auch durch den freien Speicher begrenzt.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Bildrate des Fernsehers anpassen</string>
+    <string name="afr_subtitle">Schaltet den Fernseher während der Wiedergabe auf die Bildrate der Sendung um (24, 25, 50…), damit Bewegungen nicht ruckeln. Manche Fernseher werden beim Umschalten kurz schwarz.</string>
+    <string name="speed_title">Geschwindigkeit</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Täglich zu dieser Zeit aufnehmen</string>
+    <string name="rec_record_weekly">Wöchentlich zu dieser Zeit aufnehmen</string>
+    <string name="rec_slot_set_daily">%1$s wird jeden Tag zu dieser Zeit aufgenommen</string>
+    <string name="rec_slot_set_weekly">%1$s wird jede Woche zu dieser Zeit aufgenommen</string>
+    <string name="rec_slot_daily">Täglich um %1$s auf %2$s</string>
+    <string name="rec_slot_weekly">Jeden %1$s um %2$s auf %3$s</string>
+    <string name="rec_slot_next">nächste: %1$s</string>
+    <string name="recset_saf_network_hint">Hier funktioniert jeder Ordner, den die Systemauswahl anzeigt, nicht nur USB-Laufwerke: Eine Speicher-App, die Netzwerkfreigaben (SMB) oder Cloud-Ordner zur Auswahl hinzufügt, ermöglicht direkte Aufnahmen dorthin. Aufnahmen in einen Netzwerkordner brauchen eine stabile Verbindung.</string>
+    <string name="recset_saf_unreachable">Dieser Ordner ist gerade nicht erreichbar. Schließe das Laufwerk wieder an, überprüfe die Speicher-App oder wähle den Ordner erneut.</string>
 </resources>

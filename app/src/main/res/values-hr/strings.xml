@@ -912,4 +912,195 @@
     <string name="diag_session_watched">gledano %s</string>
     <string name="diag_clear">Očisti dijagnostičke podatke</string>
     <string name="diag_privacy">Sve se ovdje mjeri i čuva samo na ovom uređaju. Ništa se ne prenosi.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Osvježi vodič svakih</string>
+    <string name="epg_refresh_note">Koliko često OpenTV u pozadini preuzima vodič i popis kanala. „Ažuriraj vodič sada“ uvijek radi odmah.</string>
+    <string name="epg_refresh_hours">%1$d h</string>
+    <string name="epg_for_provider">Koristi ovaj vodič za</string>
+    <string name="epg_for_all_providers">Bilo koji pružatelj usluga</string>
+    <string name="epg_extra_for_provider">Dodatni vodič za %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d kanal ima pomaknuta vremena u vodiču. Promijenite to u izborniku tog kanala u vodiču.</item>
+        <item quantity="few">%1$d kanala imaju pomaknuta vremena u vodiču. Promijenite ih u izborniku svakog kanala u vodiču.</item>
+        <item quantity="other">%1$d kanala ima pomaknuta vremena u vodiču. Promijenite ih u izborniku svakog kanala u vodiču.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Vremena u vodiču nisu točna…</string>
+    <string name="guide_menu_mapping">Odaberi vodič za ovaj kanal…</string>
+    <string name="guide_offset_title">Pomakni vodič ovog kanala</string>
+    <string name="guide_offset_no_guide">Ovaj kanal još nema vodič. Najprije mu odaberite vodič, a zatim ga pomaknite ako vremena ne odgovaraju.</string>
+    <string name="guide_offset_none">Vremena kako su objavljena</string>
+    <string name="guide_offset_current">Vodič pomaknut %1$s</string>
+    <string name="guide_offset_note">Vrijedi za svaki kanal koji koristi vodič „%1$s“.</string>
+    <string name="guide_offset_step">Pomakni %1$s</string>
+    <string name="guide_offset_reset">Vrati objavljena vremena</string>
+    <string name="guide_mapping_title">Odaberite vodič</string>
+    <string name="guide_mapping_current_auto">Trenutno: povezano automatski prema nazivu.</string>
+    <string name="guide_mapping_current_manual">Trenutno: odabrano ručno (%1$s).</string>
+    <string name="guide_mapping_search">Pretraži kanale vodiča</string>
+    <string name="guide_mapping_use_auto">Ponovno poveži automatski</string>
+    <string name="guide_mapping_no_results">Nema kanala vodiča s tim nazivom. Pokušajte s kraćim nazivom ili uključite vodič za svoju regiju u Postavke → TV vodič.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">U vodiču</string>
+    <string name="guide_search_on_now">Upravo traje · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Podsjetnik je već postavljen</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Počinje za %1$d minutu na %2$s</item>
+        <item quantity="few">Počinje za %1$d minute na %2$s</item>
+        <item quantity="other">Počinje za %1$d minuta na %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Podsjetnik</string>
+    <string name="reminder_alert_switch">Prebaci</string>
+    <string name="reminder_alert_dismiss">Odbaci</string>
+    <string name="reminder_alert_stay">Ostani ovdje</string>
+    <string name="reminder_alert_switching_in">Prebacivanje za %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Prethodni kanal</string>
+    <string name="zap_number">Broj</string>
+    <string name="zap_pad_hint">Broj kanala</string>
+    <string name="zap_pad_go">Idi</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">TV uživo i podsjetnici</string>
+    <string name="livetv_subtitle">Promjena kanala, pregled u vodiču, pokretanje i podsjetnici</string>
+    <string name="livetv_section_zapping">Promjena kanala</string>
+    <string name="livetv_zap_delay_title">Čekanje prije ugađanja</string>
+    <string name="livetv_zap_delay_note">Naziv kanala mijenja se odmah; slika ovoliko čeka na sljedeći pritisak, pa ako držite CH+ kroz deset kanala, otvara se samo onaj na kojem stanete. Kraće djeluje brže, a duže je blaže prema sporom uređaju.</string>
+    <string name="livetv_zap_keys_note">Na cijelom zaslonu: Gore/Dolje ili CH+/CH− mijenjaju kanal, brojčane tipke upisuju broj kanala, a tipka Last na daljinskom (ili gumb Prethodni kanal na traci) vraća na prethodni kanal. Gumb Broj otvara brojčanu tipkovnicu.</string>
+    <string name="livetv_section_preview">Pregled u vodiču</string>
+    <string name="livetv_preview_default_note">Reproducira kanal unutar vodiča, bez zvuka. Na TV-u je zadano uključeno, na telefonu isključeno.</string>
+    <string name="livetv_preview_delay_title">Čekanje prije pregleda</string>
+    <string name="livetv_preview_delay_note">Kad pregled prati označeni kanal (Postavke → Prikaz i reprodukcija), prije ugađanja čeka da oznaka ovoliko dugo miruje.</string>
+    <string name="livetv_delay_instant">Odmah</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Pokretanje</string>
+    <string name="livetv_boot_title">Otvori OpenTV pri pokretanju TV-a</string>
+    <string name="livetv_boot_subtitle">Za uređaj koji služi samo za TV. U kombinaciji s „Nastavi zadnji kanal pri pokretanju“ u Prikaz i reprodukcija pokreće se izravno na kanalu.</string>
+    <string name="livetv_boot_needs_overlay">Android aplikaciji dopušta otvaranje pri pokretanju samo ako ima dopuštenje „Prikaz iznad drugih aplikacija“. OpenTV ne prikazuje ništa iznad drugih aplikacija; dopuštenje mu treba samo za ovo.</string>
+    <string name="livetv_boot_blocked_play">Ova verzija Androida ne dopušta aplikacijama s Google Playa da se same otvore pri pokretanju. Umjesto toga postavite OpenTV kao početnu aplikaciju TV-a, ako vaš uređaj to dopušta.</string>
+    <string name="livetv_boot_open_overlay">Otvori „Prikaz iznad drugih aplikacija“</string>
+    <string name="livetv_boot_last_channel_note">Otvaranje na zadnjem gledanom kanalu zasebna je postavka: „Nastavi zadnji kanal pri pokretanju“ u Prikaz i reprodukcija.</string>
+    <string name="livetv_no_settings_page">Ovaj uređaj nema stranicu postavki za to. Potražite u Postavke → Aplikacije → OpenTV → Dopuštenja.</string>
+    <string name="livetv_section_reminders">Podsjetnici</string>
+    <string name="livetv_lead_title">Podsjeti me</string>
+    <string name="livetv_lead_note">Koliko ranije se podsjetnik oglašava. Podsjetnici s automatskim prebacivanjem uvijek mijenjaju kanal na početku.</string>
+    <string name="livetv_lead_at_start">Na početku</string>
+    <string name="livetv_lead_minutes">%1$d min prije</string>
+    <string name="livetv_notifications_off">Obavijesti su isključene, pa vas podsjetnik ne može dosegnuti dok je OpenTV zatvoren.</string>
+    <string name="livetv_exact_off">Točni alarmi su isključeni, pa se podsjetnici mogu oglasiti nekoliko minuta kasnije.</string>
+    <string name="livetv_allow">Dopusti</string>
+    <string name="livetv_no_reminders">Nema ih. Postavite podsjetnik na emisiji u vodiču ili iz Pretraživanja.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Sigurnosna kopija i vraćanje</string>
+    <string name="backup_subtitle">Spremite pružatelje usluga, favorite, postavke, podsjetnike i snimanja u datoteku</string>
+    <string name="backup_export_title">Sigurnosna kopija</string>
+    <string name="backup_export_note">Sprema vaše pružatelje usluga, vodiče, omiljene, skrivene i preimenovane kanale, redoslijed kanala, postavke, podsjetnike, ponavljajuća snimanja i spremljene Multiview prikaze u datoteku koju odaberete. Snimljene emisije i sam vodič nisu uključeni.</string>
+    <string name="backup_include_logins">Uključi prijave pružatelja usluga</string>
+    <string name="backup_logins_warning_title">Spremiti prijave u datoteku?</string>
+    <string name="backup_logins_warning">Datoteka će sadržavati korisnička imena, lozinke i MAC adrese vaših pružatelja usluga te ostale spremljene lozinke kao običan tekst. Svatko tko dođe do datoteke može koristiti vašu pretplatu. Čuvajte je samo na privatnom mjestu i ne dijelite je.\n\nBez prijava pružatelji usluga vraćaju se isključeni i ponovno traže prijavu.</string>
+    <string name="backup_logins_include">Uključi prijave</string>
+    <string name="backup_logins_warning_short">Ova sigurnosna kopija sadržavat će vaše prijave kao običan tekst. Čuvajte je na privatnom mjestu.</string>
+    <string name="backup_export_button">Spremi sigurnosnu kopiju…</string>
+    <string name="backup_saved">Sigurnosna kopija spremljena.</string>
+    <string name="backup_save_failed">Spremanje sigurnosne kopije nije uspjelo.</string>
+    <string name="backup_import_title">Vraćanje</string>
+    <string name="backup_import_note">Dodaje sadržaj sigurnosne kopije na ovaj uređaj. Ovdje se ništa ne briše: već postavljeni pružatelji usluga zadržavaju se i povezuju, a postavke kanala dodaju se vašima.</string>
+    <string name="backup_import_button">Odaberi sigurnosnu kopiju…</string>
+    <string name="backup_working">Obrada…</string>
+    <string name="backup_not_a_backup">Ta datoteka nije sigurnosna kopija OpenTV-a.</string>
+    <string name="backup_too_new">Tu sigurnosnu kopiju izradila je novija verzija OpenTV-a. Ažurirajte aplikaciju pa pokušajte ponovno.</string>
+    <string name="backup_restore_confirm_title">Vratiti ovu sigurnosnu kopiju?</string>
+    <string name="backup_restore_summary">Izrađeno %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d pružatelj usluga</item>
+        <item quantity="few">%d pružatelja usluga</item>
+        <item quantity="other">%d pružatelja usluga</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d postavka kanala (omiljen, skriven ili preimenovan)</item>
+        <item quantity="few">%d postavke kanala (omiljen, skriven ili preimenovan)</item>
+        <item quantity="other">%d postavki kanala (omiljen, skriven ili preimenovan)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Ova sigurnosna kopija nema prijava: novi pružatelji usluga vraćaju se isključeni dok ne upišete njihovu prijavu u Pružatelji usluga.</string>
+    <string name="backup_restore_merge_note">Preuzimanje kanala svakog pružatelja usluga može potrajati nekoliko minuta.</string>
+    <string name="backup_restore_button">Vrati</string>
+    <string name="backup_restore_failed">Vraćanje se zaustavilo napola. Sve što je već vraćeno zadržava se; možete ga pokrenuti ponovno.</string>
+    <string name="backup_restored_title">Vraćeno</string>
+    <string name="backup_restored_summary">Dodano pružatelja usluga: %1$d, već postoji: %2$d. Primijenjeno postavki kanala: %3$d. Podsjetnika: %4$d.</string>
+    <string name="backup_restored_need_login">Čeka se prijava: %1$s. Otvorite Pružatelji usluga da biste je upisali.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d postavka kanala primijenit će se kad se učitaju kanali njezina pružatelja usluga.</item>
+        <item quantity="few">%d postavke kanala primijenit će se kad se učitaju kanali njihovih pružatelja usluga.</item>
+        <item quantity="other">%d postavki kanala primijenit će se kad se učitaju kanali njihovih pružatelja usluga.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV se sada ponovno pokreće kako bi primijenio vraćene postavke.</string>
+    <string name="backup_restart">Ponovno pokreni</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Gledajte više kanala odjednom (najviše %1$d). Za početak dodajte kanal.</string>
+    <string name="mv_add_channel">Dodaj kanal</string>
+    <string name="mv_add_to_multiview">Dodaj u Multiview</string>
+    <string name="mv_change_channel">Promijeni kanal</string>
+    <string name="mv_remove">Ukloni iz Multiviewa</string>
+    <string name="mv_swap">Zamijeni s drugim prozorom</string>
+    <string name="mv_swap_hint">Prijeđite na prozor s kojim želite zamjenu i pritisnite OK. Natrag poništava.</string>
+    <string name="mv_full_screen">Cijeli zaslon</string>
+    <string name="mv_exit_full_screen">Natrag na Multiview</string>
+    <string name="mv_open_player">Otvori u playeru</string>
+    <string name="mv_layout_side_by_side">Raspored: jedan pokraj drugog</string>
+    <string name="mv_layout_one_plus_two">Raspored: jedan veliki, dva mala</string>
+    <string name="mv_layout_one_plus_three">Raspored: jedan veliki, tri mala</string>
+    <string name="mv_layout_grid">Raspored: mreža 2 × 2</string>
+    <string name="mv_save">Spremi ovaj Multiview</string>
+    <string name="mv_saved">Spremljeni Multiview prikazi</string>
+    <string name="mv_name">Naziv</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Spremljeno kao %1$s</string>
+    <string name="mv_pick_channel">Odaberite kanal</string>
+    <string name="mv_on_screen">Na zaslonu</string>
+    <string name="mv_tile_failed">Ovaj se kanal nije pokrenuo.</string>
+    <string name="mv_tile_limit">Vaš pružatelj usluga odbio je još jedan stream. Vaša pretplata možda dopušta manje kanala odjednom nego što Multiview reproducira.</string>
+    <string name="mv_tile_hint">OK za opcije</string>
+    <string name="mv_limit">Najveći broj kanala koje ovaj uređaj može reproducirati odjednom: %1$d.</string>
+    <string name="mv_menu_title">Prozor %1$d · %2$s</string>
+    <string name="mv_no_channels">Još nema kanala za odabir.</string>
+    <string name="mv_unavailable">Ovaj uređaj može reproducirati samo jedan kanal odjednom.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Uživo</string>
+    <string name="ts_paused">Pauzirano</string>
+    <string name="ts_behind_live">%1$s iza prijenosa uživo</string>
+    <string name="ts_can_rewind">do %1$s unatrag</string>
+    <string name="ts_preparing">Pokretanje međuspremnika za pauzu…</string>
+    <string name="ts_failed">Ovaj se kanal ne može pauzirati ni premotati, pa se nastavlja uživo.</string>
+    <string name="ts_setting_desc">Pauzirajte, premotajte natrag i sustignite prijenos uživo. Koristi vlastiti prozor za premotavanje kanala kad ga ima; inače OpenTV od trenutka pauze čuva kopiju kanala na ovom uređaju (briše se kad promijenite kanal).</string>
+    <string name="ts_minutes">Međuspremnik za premotavanje</string>
+    <string name="ts_minutes_desc">Koliko daleko unatrag možete premotati nakon pauze. Ograničeno je i slobodnim prostorom.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Uskladi broj sličica TV-a</string>
+    <string name="afr_subtitle">Tijekom reprodukcije prebacuje TV na broj sličica u sekundi emisije (24, 25, 50…) kako slika ne bi trzala. Neki TV-i pri prebacivanju na trenutak potamne.</string>
+    <string name="speed_title">Brzina</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Snimaj svaki dan u ovo vrijeme</string>
+    <string name="rec_record_weekly">Snimaj svaki tjedan u ovo vrijeme</string>
+    <string name="rec_slot_set_daily">%1$s snimat će se svaki dan u ovo vrijeme</string>
+    <string name="rec_slot_set_weekly">%1$s snimat će se svaki tjedan u ovo vrijeme</string>
+    <string name="rec_slot_daily">Svaki dan u %1$s na %2$s</string>
+    <string name="rec_slot_weekly">Svaki tjedan (%1$s) u %2$s na %3$s</string>
+    <string name="rec_slot_next">sljedeće: %1$s</string>
+    <string name="recset_saf_network_hint">Ovdje radi svaka mapa koju prikazuje sistemski birač, ne samo USB diskovi: aplikacija za pohranu koja biraču dodaje mrežne mape (SMB) ili mape u oblaku omogućuje vam snimanje izravno u njih. Snimanje u mrežnu mapu zahtijeva stabilnu vezu.</string>
+    <string name="recset_saf_unreachable">Ova mapa trenutačno nije dostupna. Ponovno priključite disk, provjerite aplikaciju za pohranu ili ponovno odaberite mapu.</string>
 </resources>

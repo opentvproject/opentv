@@ -892,4 +892,184 @@
     <string name="diag_session_watched">ditonton %s</string>
     <string name="diag_clear">Hapus data diagnostik</string>
     <string name="diag_privacy">Semua yang ada di sini diukur dan disimpan hanya di perangkat ini. Tidak ada yang diunggah.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Segarkan panduan setiap</string>
+    <string name="epg_refresh_note">Seberapa sering OpenTV mengunduh panduan dan daftar saluran di latar belakang. “Perbarui panduan sekarang” selalu langsung berfungsi.</string>
+    <string name="epg_refresh_hours">%1$d jam</string>
+    <string name="epg_for_provider">Gunakan panduan ini untuk</string>
+    <string name="epg_for_all_providers">Semua penyedia</string>
+    <string name="epg_extra_for_provider">Panduan tambahan untuk %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="other">Waktu panduan di %1$d saluran telah digeser. Ubah dari menu masing-masing saluran di panduan.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Waktu panduan salah…</string>
+    <string name="guide_menu_mapping">Pilih panduan saluran ini…</string>
+    <string name="guide_offset_title">Geser panduan saluran ini</string>
+    <string name="guide_offset_no_guide">Saluran ini belum punya panduan. Pilih panduannya dulu, lalu geser jika waktunya meleset.</string>
+    <string name="guide_offset_none">Waktu panduan sesuai aslinya</string>
+    <string name="guide_offset_current">Panduan digeser %1$s</string>
+    <string name="guide_offset_note">Berlaku untuk setiap saluran yang memakai panduan “%1$s”.</string>
+    <string name="guide_offset_step">Geser %1$s</string>
+    <string name="guide_offset_reset">Kembali ke waktu asli</string>
+    <string name="guide_mapping_title">Pilih panduan</string>
+    <string name="guide_mapping_current_auto">Sekarang: dicocokkan otomatis berdasarkan nama.</string>
+    <string name="guide_mapping_current_manual">Sekarang: dipilih manual (%1$s).</string>
+    <string name="guide_mapping_search">Cari saluran panduan</string>
+    <string name="guide_mapping_use_auto">Cocokkan otomatis lagi</string>
+    <string name="guide_mapping_no_results">Tidak ada saluran panduan dengan nama itu. Coba nama yang lebih pendek, atau aktifkan panduan untuk wilayah Anda di Pengaturan → Panduan TV.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">Di panduan</string>
+    <string name="guide_search_on_now">Sedang tayang · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Pengingat untuk acara ini sudah diatur</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="other">Mulai dalam %1$d menit di %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Pengingat</string>
+    <string name="reminder_alert_switch">Pindah</string>
+    <string name="reminder_alert_dismiss">Tutup</string>
+    <string name="reminder_alert_stay">Tetap di sini</string>
+    <string name="reminder_alert_switching_in">Pindah dalam %1$d dtk</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Saluran sebelumnya</string>
+    <string name="zap_number">Nomor</string>
+    <string name="zap_pad_hint">Nomor saluran</string>
+    <string name="zap_pad_go">Buka</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">TV Langsung &amp; pengingat</string>
+    <string name="livetv_subtitle">Ganti saluran, pratinjau panduan, saat memulai, dan pengingat</string>
+    <string name="livetv_section_zapping">Ganti saluran</string>
+    <string name="livetv_zap_delay_title">Jeda sebelum memutar</string>
+    <string name="livetv_zap_delay_note">Nama saluran langsung berubah; gambar menunggu selama ini untuk tekanan berikutnya, jadi menahan CH+ melewati sepuluh saluran hanya membuka saluran tempat Anda berhenti. Lebih singkat terasa lebih gesit; lebih lama lebih ramah untuk perangkat yang lambat.</string>
+    <string name="livetv_zap_keys_note">Dalam layar penuh: Atas/Bawah atau CH+/CH− mengganti saluran, tombol angka mengetik nomor saluran, dan tombol Last di remote (atau tombol Saluran sebelumnya di bilah) kembali ke saluran sebelumnya. Tombol Nomor membuka papan angka.</string>
+    <string name="livetv_section_preview">Pratinjau panduan</string>
+    <string name="livetv_preview_default_note">Memutar saluran di dalam panduan tanpa suara. Aktif secara default di TV, nonaktif di ponsel.</string>
+    <string name="livetv_preview_delay_title">Jeda sebelum pratinjau</string>
+    <string name="livetv_preview_delay_note">Saat pratinjau mengikuti saluran yang disorot (Pengaturan → Tampilan &amp; pemutaran), pratinjau menunggu sorotan diam selama ini sebelum memutar.</string>
+    <string name="livetv_delay_instant">Seketika</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f dtk</string>
+    <string name="livetv_section_startup">Saat memulai</string>
+    <string name="livetv_boot_title">Buka OpenTV saat TV menyala</string>
+    <string name="livetv_boot_subtitle">Untuk perangkat yang hanya dipakai menonton TV. Gabungkan dengan “Lanjutkan saluran terakhir saat memulai” di Tampilan &amp; pemutaran agar langsung mulai di sebuah saluran.</string>
+    <string name="livetv_boot_needs_overlay">Android hanya mengizinkan aplikasi terbuka saat perangkat menyala jika aplikasi itu diizinkan “Tampilkan di atas aplikasi lain”. OpenTV tidak menampilkan apa pun di atas aplikasi lain; izin ini hanya diperlukan untuk hal ini.</string>
+    <string name="livetv_boot_blocked_play">Versi Android ini tidak mengizinkan aplikasi dari Google Play membuka dirinya sendiri saat perangkat menyala. Jadikan OpenTV sebagai aplikasi layar utama TV, jika perangkat Anda mengizinkannya.</string>
+    <string name="livetv_boot_open_overlay">Buka “Tampilkan di atas aplikasi lain”</string>
+    <string name="livetv_boot_last_channel_note">Membuka saluran terakhir yang ditonton adalah tombol terpisah: “Lanjutkan saluran terakhir saat memulai”, di Tampilan &amp; pemutaran.</string>
+    <string name="livetv_no_settings_page">Perangkat ini tidak punya halaman setelan untuk itu. Lihat di Setelan → Aplikasi → OpenTV → Izin.</string>
+    <string name="livetv_section_reminders">Pengingat</string>
+    <string name="livetv_lead_title">Ingatkan saya</string>
+    <string name="livetv_lead_note">Seberapa awal pengingat berbunyi. Pengingat alih otomatis selalu mengganti saluran saat acara mulai.</string>
+    <string name="livetv_lead_at_start">Saat mulai</string>
+    <string name="livetv_lead_minutes">%1$d mnt sebelumnya</string>
+    <string name="livetv_notifications_off">Notifikasi nonaktif, jadi pengingat tidak dapat menjangkau Anda saat OpenTV ditutup.</string>
+    <string name="livetv_exact_off">Alarm tepat waktu nonaktif, jadi pengingat mungkin terlambat beberapa menit.</string>
+    <string name="livetv_allow">Izinkan</string>
+    <string name="livetv_no_reminders">Belum ada. Atur dari acara di panduan, atau dari Cari.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Cadangkan &amp; pulihkan</string>
+    <string name="backup_subtitle">Simpan penyedia, favorit, pengaturan, pengingat, dan rekaman ke sebuah file</string>
+    <string name="backup_export_title">Cadangkan</string>
+    <string name="backup_export_note">Menyimpan penyedia, panduan, saluran favorit, tersembunyi, dan yang diganti namanya, urutan saluran, pengaturan, pengingat, rekaman berulang, dan multiview tersimpan Anda ke file yang Anda pilih. Acara yang direkam dan isi panduan itu sendiri tidak disertakan.</string>
+    <string name="backup_include_logins">Sertakan login penyedia</string>
+    <string name="backup_logins_warning_title">Masukkan login Anda ke file?</string>
+    <string name="backup_logins_warning">File akan berisi nama pengguna, kata sandi, dan alamat MAC penyedia Anda, serta kata sandi tersimpan lainnya, sebagai teks biasa. Siapa pun yang mendapatkan file ini dapat memakai langganan Anda. Simpan hanya di tempat pribadi, dan jangan dibagikan.\n\nTanpa login, penyedia akan kembali dalam keadaan nonaktif dan meminta login lagi.</string>
+    <string name="backup_logins_include">Sertakan login</string>
+    <string name="backup_logins_warning_short">Cadangan ini akan berisi login Anda sebagai teks biasa. Jaga kerahasiaannya.</string>
+    <string name="backup_export_button">Simpan cadangan…</string>
+    <string name="backup_saved">Cadangan disimpan.</string>
+    <string name="backup_save_failed">Tidak dapat menyimpan cadangan.</string>
+    <string name="backup_import_title">Pulihkan</string>
+    <string name="backup_import_note">Menambahkan isi cadangan ke perangkat ini. Tidak ada yang dihapus: penyedia yang sudah diatur tetap ada dan dicocokkan, dan pilihan saluran ditambahkan ke milik Anda.</string>
+    <string name="backup_import_button">Pilih cadangan…</string>
+    <string name="backup_working">Memproses…</string>
+    <string name="backup_not_a_backup">File itu bukan cadangan OpenTV.</string>
+    <string name="backup_too_new">Cadangan itu dibuat oleh OpenTV versi yang lebih baru. Perbarui aplikasi, lalu coba lagi.</string>
+    <string name="backup_restore_confirm_title">Pulihkan cadangan ini?</string>
+    <string name="backup_restore_summary">Dibuat %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="other">%d penyedia</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="other">%d pilihan saluran (favorit, tersembunyi, atau diganti nama)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Cadangan ini tidak berisi login: penyedia baru akan kembali nonaktif sampai Anda mengetik loginnya di Penyedia.</string>
+    <string name="backup_restore_merge_note">Mengunduh saluran setiap penyedia bisa memakan waktu beberapa menit.</string>
+    <string name="backup_restore_button">Pulihkan</string>
+    <string name="backup_restore_failed">Pemulihan berhenti di tengah jalan. Apa pun yang sudah dipulihkan tetap disimpan; Anda bisa menjalankannya lagi.</string>
+    <string name="backup_restored_title">Dipulihkan</string>
+    <string name="backup_restored_summary">Penyedia ditambahkan: %1$d, sudah ada: %2$d. Pilihan saluran diterapkan: %3$d. Pengingat: %4$d.</string>
+    <string name="backup_restored_need_login">Menunggu login: %1$s. Buka Penyedia untuk mengetiknya.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="other">%d pilihan saluran akan diterapkan setelah saluran penyedianya selesai dimuat.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV dimulai ulang sekarang untuk memakai pengaturan yang dipulihkan.</string>
+    <string name="backup_restart">Mulai ulang</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Tonton hingga %1$d saluran sekaligus. Tambahkan saluran untuk memulai.</string>
+    <string name="mv_add_channel">Tambah saluran</string>
+    <string name="mv_add_to_multiview">Tambahkan ke multiview</string>
+    <string name="mv_change_channel">Ganti saluran</string>
+    <string name="mv_remove">Hapus dari multiview</string>
+    <string name="mv_swap">Tukar dengan kotak lain</string>
+    <string name="mv_swap_hint">Pindah ke kotak yang ingin ditukar, lalu tekan OK. Kembali untuk membatalkan.</string>
+    <string name="mv_full_screen">Layar penuh</string>
+    <string name="mv_exit_full_screen">Kembali ke multiview</string>
+    <string name="mv_open_player">Buka di pemutar</string>
+    <string name="mv_layout_side_by_side">Tata letak: berdampingan</string>
+    <string name="mv_layout_one_plus_two">Tata letak: satu besar, dua kecil</string>
+    <string name="mv_layout_one_plus_three">Tata letak: satu besar, tiga kecil</string>
+    <string name="mv_layout_grid">Tata letak: kisi empat</string>
+    <string name="mv_save">Simpan multiview ini</string>
+    <string name="mv_saved">Multiview tersimpan</string>
+    <string name="mv_name">Nama</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Disimpan sebagai %1$s</string>
+    <string name="mv_pick_channel">Pilih saluran</string>
+    <string name="mv_on_screen">Di layar</string>
+    <string name="mv_tile_failed">Saluran ini tidak dapat dimulai.</string>
+    <string name="mv_tile_limit">Penyedia Anda menolak siaran tambahan. Paket Anda mungkin mengizinkan lebih sedikit saluran sekaligus daripada yang sedang diputar multiview.</string>
+    <string name="mv_tile_hint">OK untuk opsi</string>
+    <string name="mv_limit">Perangkat ini dapat memutar %1$d saluran sekaligus.</string>
+    <string name="mv_menu_title">Kotak %1$d · %2$s</string>
+    <string name="mv_no_channels">Belum ada saluran untuk dipilih.</string>
+    <string name="mv_unavailable">Perangkat ini hanya dapat memutar satu saluran dalam satu waktu.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Langsung</string>
+    <string name="ts_paused">Dijeda</string>
+    <string name="ts_behind_live">%1$s di belakang siaran langsung</string>
+    <string name="ts_can_rewind">hingga %1$s ke belakang</string>
+    <string name="ts_preparing">Memulai buffer jeda…</string>
+    <string name="ts_failed">Saluran ini tidak dapat dijeda dan diputar mundur, jadi tetap berjalan langsung.</string>
+    <string name="ts_setting_desc">Jeda, putar mundur, dan kejar siaran langsung. Memakai jendela putar mundur milik saluran jika ada; jika tidak, OpenTV menyimpan salinan saluran di perangkat ini sejak Anda menjeda (dihapus saat Anda mengganti saluran).</string>
+    <string name="ts_minutes">Buffer putar mundur</string>
+    <string name="ts_minutes_desc">Seberapa jauh Anda bisa memutar mundur setelah menjeda. Juga dibatasi oleh ruang kosong.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Sesuaikan frame rate TV</string>
+    <string name="afr_subtitle">Mengalihkan TV ke frame rate acara (24, 25, 50…) selama diputar, agar gerakan tidak tersendat. Beberapa TV menjadi gelap sesaat saat beralih.</string>
+    <string name="speed_title">Kecepatan</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Rekam setiap hari pada jam ini</string>
+    <string name="rec_record_weekly">Rekam setiap minggu pada jam ini</string>
+    <string name="rec_slot_set_daily">%1$s akan direkam pada jam ini setiap hari</string>
+    <string name="rec_slot_set_weekly">%1$s akan direkam pada jam ini setiap minggu</string>
+    <string name="rec_slot_daily">Setiap hari pukul %1$s di %2$s</string>
+    <string name="rec_slot_weekly">Setiap %1$s pukul %2$s di %3$s</string>
+    <string name="rec_slot_next">%1$s berikutnya</string>
+    <string name="recset_saf_network_hint">Folder apa pun yang ditampilkan pemilih sistem bisa dipakai di sini, bukan hanya drive USB: aplikasi penyimpanan yang menambahkan folder jaringan (SMB) atau folder cloud ke pemilih memungkinkan Anda merekam langsung ke sana. Merekam ke folder jaringan memerlukan koneksi yang stabil.</string>
+    <string name="recset_saf_unreachable">Folder ini tidak dapat dijangkau saat ini. Colokkan kembali drive-nya, periksa aplikasi penyimpanan, atau pilih ulang folder.</string>
 </resources>

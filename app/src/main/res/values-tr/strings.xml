@@ -902,4 +902,189 @@
     <string name="diag_session_watched">%s izlendi</string>
     <string name="diag_clear">Tanılama verilerini temizle</string>
     <string name="diag_privacy">Buradaki her şey yalnızca bu cihazda ölçülür ve saklanır. Hiçbir şey yüklenmez.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Rehberi yenileme sıklığı</string>
+    <string name="epg_refresh_note">OpenTV\'nin rehberi ve kanal listesini arka planda ne sıklıkla indireceği. “Rehberi şimdi güncelle” her zaman anında çalışır.</string>
+    <string name="epg_refresh_hours">%1$d sa</string>
+    <string name="epg_for_provider">Bu rehberi şunun için kullan</string>
+    <string name="epg_for_all_providers">Tüm sağlayıcılar</string>
+    <string name="epg_extra_for_provider">%1$s için ek rehber</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d kanalın rehber saatleri kaydırıldı. Bunu rehberde o kanalın menüsünden değiştirin.</item>
+        <item quantity="other">%1$d kanalın rehber saatleri kaydırıldı. Bunları rehberde her kanalın kendi menüsünden değiştirin.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Rehber saatleri yanlış…</string>
+    <string name="guide_menu_mapping">Bu kanalın rehberini seç…</string>
+    <string name="guide_offset_title">Bu kanalın rehberini kaydır</string>
+    <string name="guide_offset_no_guide">Bu kanalın henüz rehberi yok. Önce rehberini seçin, saatler kaymışsa ardından kaydırın.</string>
+    <string name="guide_offset_none">Yayınlandığı gibi rehber saatleri</string>
+    <string name="guide_offset_current">Rehber %1$s kaydırıldı</string>
+    <string name="guide_offset_note">“%1$s” rehberini kullanan tüm kanallar için geçerlidir.</string>
+    <string name="guide_offset_step">%1$s kaydır</string>
+    <string name="guide_offset_reset">Yayınlanan saatlere dön</string>
+    <string name="guide_mapping_title">Bir rehber seçin</string>
+    <string name="guide_mapping_current_auto">Şu an: ada göre otomatik eşleştirildi.</string>
+    <string name="guide_mapping_current_manual">Şu an: elle seçildi (%1$s).</string>
+    <string name="guide_mapping_search">Rehber kanallarında ara</string>
+    <string name="guide_mapping_use_auto">Yeniden otomatik eşleştir</string>
+    <string name="guide_mapping_no_results">Bu adla bir rehber kanalı yok. Daha kısa bir ad deneyin veya Ayarlar → TV rehberi bölümünden bölgeniz için bir rehber açın.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">Rehberde</string>
+    <string name="guide_search_on_now">Şimdi yayında · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Bunun için zaten bir hatırlatma ayarlı</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">%1$d dakika sonra %2$s kanalında başlıyor</item>
+        <item quantity="other">%1$d dakika sonra %2$s kanalında başlıyor</item>
+    </plurals>
+    <string name="reminder_alert_heading">Hatırlatma</string>
+    <string name="reminder_alert_switch">Geç</string>
+    <string name="reminder_alert_dismiss">Kapat</string>
+    <string name="reminder_alert_stay">Burada kal</string>
+    <string name="reminder_alert_switching_in">%1$d sn içinde geçiliyor</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Önceki kanal</string>
+    <string name="zap_number">Numara</string>
+    <string name="zap_pad_hint">Kanal numarası</string>
+    <string name="zap_pad_go">Git</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Canlı TV ve hatırlatmalar</string>
+    <string name="livetv_subtitle">Kanal değiştirme, rehber önizlemesi, başlangıç ve hatırlatmalar</string>
+    <string name="livetv_section_zapping">Kanal değiştirme</string>
+    <string name="livetv_zap_delay_title">Kanalı açmadan önce bekle</string>
+    <string name="livetv_zap_delay_note">Kanal adı hemen değişir; görüntü başka bir basış için bu kadar bekler, böylece CH+ tuşunu on kanal boyunca basılı tutarsanız yalnızca durduğunuz kanal açılır. Kısa süre daha çevik hissettirir; uzun süre yavaş bir cihazı daha az zorlar.</string>
+    <string name="livetv_zap_keys_note">Tam ekranda: Yukarı/Aşağı veya CH+/CH− kanal değiştirir, sayı tuşları kanal numarası yazar, kumandanın Last tuşu (veya çubuktaki Önceki kanal düğmesi) bir önceki kanala döner. Numara düğmesi bir sayı tuş takımı açar.</string>
+    <string name="livetv_section_preview">Rehber önizlemesi</string>
+    <string name="livetv_preview_default_note">Kanalı rehberin içinde sessiz oynatır. TV\'de varsayılan olarak açık, telefonda kapalıdır.</string>
+    <string name="livetv_preview_delay_title">Önizlemeden önce bekle</string>
+    <string name="livetv_preview_delay_note">Önizleme vurgulanan kanalı takip ettiğinde (Ayarlar → Görüntü ve oynatma), kanalı açmadan önce vurgunun bu kadar süre sabit kalmasını bekler.</string>
+    <string name="livetv_delay_instant">Anında</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f sn</string>
+    <string name="livetv_section_startup">Başlangıç</string>
+    <string name="livetv_boot_title">TV açılınca OpenTV\'yi aç</string>
+    <string name="livetv_boot_subtitle">Yalnızca TV için kullanılan bir cihaz için. Doğrudan bir kanalla başlamak için Görüntü ve oynatma bölümündeki “Başlangıçta son kanaldan devam et” ile birlikte kullanın.</string>
+    <string name="livetv_boot_needs_overlay">Android, bir uygulamanın başlangıçta açılmasına yalnızca “Diğer uygulamaların üzerinde göster” izni varsa izin verir. OpenTV diğer uygulamaların üzerinde hiçbir şey göstermez; izne yalnızca bunun için ihtiyaç duyar.</string>
+    <string name="livetv_boot_blocked_play">Android\'in bu sürümü, Google Play\'den yüklenen uygulamaların başlangıçta kendiliğinden açılmasına izin vermez. Cihazınız izin veriyorsa bunun yerine OpenTV\'yi TV\'nin ana ekran uygulaması yapın.</string>
+    <string name="livetv_boot_open_overlay">“Diğer uygulamaların üzerinde göster”i aç</string>
+    <string name="livetv_boot_last_channel_note">En son izlenen kanalda açılmak ayrı bir ayardır: Görüntü ve oynatma bölümündeki “Başlangıçta son kanaldan devam et”.</string>
+    <string name="livetv_no_settings_page">Bu cihazda bunun için bir ayar sayfası yok. Ayarlar → Uygulamalar → OpenTV → İzinler altına bakın.</string>
+    <string name="livetv_section_reminders">Hatırlatmalar</string>
+    <string name="livetv_lead_title">Hatırlatma zamanı</string>
+    <string name="livetv_lead_note">Hatırlatmanın ne kadar önce çalacağı. Otomatik geçişli hatırlatmalar kanalı her zaman program başlarken değiştirir.</string>
+    <string name="livetv_lead_at_start">Başlarken</string>
+    <string name="livetv_lead_minutes">%1$d dk önce</string>
+    <string name="livetv_notifications_off">Bildirimler kapalı, bu yüzden OpenTV kapalıyken hatırlatmalar size ulaşamaz.</string>
+    <string name="livetv_exact_off">Tam zamanlı alarmlar kapalı, bu yüzden hatırlatmalar birkaç dakika gecikebilir.</string>
+    <string name="livetv_allow">İzin ver</string>
+    <string name="livetv_no_reminders">Yok. Rehberdeki bir programdan veya Ara\'dan bir hatırlatma ayarlayın.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Yedekle ve geri yükle</string>
+    <string name="backup_subtitle">Sağlayıcıları, favorileri, ayarları, hatırlatmaları ve kayıtları bir dosyaya kaydedin</string>
+    <string name="backup_export_title">Yedekle</string>
+    <string name="backup_export_note">Sağlayıcılarınızı, rehberlerinizi, favori, gizli ve yeniden adlandırılmış kanallarınızı, kanal sıranızı, ayarlarınızı, hatırlatmalarınızı, yinelenen kayıtlarınızı ve kayıtlı çoklu izleme düzenlerinizi seçtiğiniz bir dosyaya kaydeder. Kaydedilmiş programlar ve rehberin kendisi dahil değildir.</string>
+    <string name="backup_include_logins">Sağlayıcı giriş bilgilerini dahil et</string>
+    <string name="backup_logins_warning_title">Giriş bilgileriniz dosyaya eklensin mi?</string>
+    <string name="backup_logins_warning">Dosya; sağlayıcı kullanıcı adlarınızı, parolalarınızı ve MAC adreslerinizi, ayrıca kayıtlı diğer parolaları düz metin olarak içerecek. Dosyayı ele geçiren herkes aboneliğinizi kullanabilir. Yalnızca gizli bir yerde saklayın ve paylaşmayın.\n\nGiriş bilgileri olmadan sağlayıcılar kapalı olarak geri gelir ve giriş bilgilerini yeniden ister.</string>
+    <string name="backup_logins_include">Giriş bilgilerini dahil et</string>
+    <string name="backup_logins_warning_short">Bu yedek, giriş bilgilerinizi düz metin olarak içerecek. Gizli tutun.</string>
+    <string name="backup_export_button">Yedeği kaydet…</string>
+    <string name="backup_saved">Yedek kaydedildi.</string>
+    <string name="backup_save_failed">Yedek kaydedilemedi.</string>
+    <string name="backup_import_title">Geri yükle</string>
+    <string name="backup_import_note">Bir yedekte bulunanları bu cihaza ekler. Buradaki hiçbir şey silinmez: zaten kurulu sağlayıcılar korunur ve eşleştirilir, kanal tercihleri de sizinkilere eklenir.</string>
+    <string name="backup_import_button">Bir yedek seçin…</string>
+    <string name="backup_working">İşleniyor…</string>
+    <string name="backup_not_a_backup">Bu dosya bir OpenTV yedeği değil.</string>
+    <string name="backup_too_new">Bu yedek daha yeni bir OpenTV ile oluşturulmuş. Uygulamayı güncelleyin, sonra tekrar deneyin.</string>
+    <string name="backup_restore_confirm_title">Bu yedek geri yüklensin mi?</string>
+    <string name="backup_restore_summary">Oluşturulma: %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d sağlayıcı</item>
+        <item quantity="other">%d sağlayıcı</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d kanal tercihi (favori, gizli veya yeniden adlandırılmış)</item>
+        <item quantity="other">%d kanal tercihi (favori, gizli veya yeniden adlandırılmış)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Bu yedekte giriş bilgisi yok: yeni sağlayıcılar, Sağlayıcılar bölümünde giriş bilgilerini yazana kadar kapalı olarak gelir.</string>
+    <string name="backup_restore_merge_note">Her sağlayıcının kanallarını indirmek birkaç dakika sürebilir.</string>
+    <string name="backup_restore_button">Geri yükle</string>
+    <string name="backup_restore_failed">Geri yükleme yarıda kaldı. Önceden geri yüklenenler korunur; işlemi yeniden çalıştırabilirsiniz.</string>
+    <string name="backup_restored_title">Geri yüklendi</string>
+    <string name="backup_restored_summary">Eklenen sağlayıcı: %1$d, zaten mevcut: %2$d. Uygulanan kanal tercihi: %3$d. Hatırlatma: %4$d.</string>
+    <string name="backup_restored_need_login">Giriş bilgisi bekleniyor: %1$s. Yazmak için Sağlayıcılar\'ı açın.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d kanal tercihi, sağlayıcısının kanalları yüklenince uygulanacak.</item>
+        <item quantity="other">%d kanal tercihi, sağlayıcılarının kanalları yüklenince uygulanacak.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV, geri yüklenen ayarları kullanmak için şimdi yeniden başlıyor.</string>
+    <string name="backup_restart">Yeniden başlat</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Çoklu izleme</string>
+    <string name="mv_empty">Aynı anda en fazla %1$d kanal izleyin. Başlamak için bir kanal ekleyin.</string>
+    <string name="mv_add_channel">Kanal ekle</string>
+    <string name="mv_add_to_multiview">Çoklu izlemeye ekle</string>
+    <string name="mv_change_channel">Kanalı değiştir</string>
+    <string name="mv_remove">Çoklu izlemeden kaldır</string>
+    <string name="mv_swap">Başka bir kutuyla yer değiştir</string>
+    <string name="mv_swap_hint">Yer değiştirilecek kutuya gidip OK\'ye basın. Geri tuşu iptal eder.</string>
+    <string name="mv_full_screen">Tam ekran</string>
+    <string name="mv_exit_full_screen">Çoklu izlemeye dön</string>
+    <string name="mv_open_player">Oynatıcıda aç</string>
+    <string name="mv_layout_side_by_side">Düzen: yan yana</string>
+    <string name="mv_layout_one_plus_two">Düzen: bir büyük, iki küçük</string>
+    <string name="mv_layout_one_plus_three">Düzen: bir büyük, üç küçük</string>
+    <string name="mv_layout_grid">Düzen: dörtlü ızgara</string>
+    <string name="mv_save">Bu çoklu izlemeyi kaydet</string>
+    <string name="mv_saved">Kayıtlı çoklu izlemeler</string>
+    <string name="mv_name">Ad</string>
+    <string name="mv_default_name">Çoklu izleme</string>
+    <string name="mv_saved_as">%1$s olarak kaydedildi</string>
+    <string name="mv_pick_channel">Bir kanal seçin</string>
+    <string name="mv_on_screen">Ekranda</string>
+    <string name="mv_tile_failed">Bu kanal başlamadı.</string>
+    <string name="mv_tile_limit">Sağlayıcınız bir yayını daha reddetti. Paketiniz, çoklu izlemenin oynattığından daha az kanala aynı anda izin veriyor olabilir.</string>
+    <string name="mv_tile_hint">Seçenekler için OK</string>
+    <string name="mv_limit">Bu cihaz aynı anda %1$d kanal oynatabilir.</string>
+    <string name="mv_menu_title">Kutu %1$d · %2$s</string>
+    <string name="mv_no_channels">Henüz seçilecek kanal yok.</string>
+    <string name="mv_unavailable">Bu cihaz aynı anda yalnızca bir kanal oynatabilir.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Canlı</string>
+    <string name="ts_paused">Duraklatıldı</string>
+    <string name="ts_behind_live">Canlının %1$s gerisinde</string>
+    <string name="ts_can_rewind">%1$s geriye kadar</string>
+    <string name="ts_preparing">Duraklatma arabelleği başlatılıyor…</string>
+    <string name="ts_failed">Bu kanal duraklatılıp geri sarılamıyor, bu yüzden canlı devam ediyor.</string>
+    <string name="ts_setting_desc">Duraklatın, geri sarın ve canlı yayına yetişin. Varsa kanalın kendi geri sarma aralığını kullanır; yoksa OpenTV, duraklattığınız andan itibaren kanalın bir kopyasını bu cihazda tutar (kanal değiştirdiğinizde silinir).</string>
+    <string name="ts_minutes">Geri sarma arabelleği</string>
+    <string name="ts_minutes_desc">Duraklattıktan sonra ne kadar geri sarabileceğiniz. Boş alanla da sınırlıdır.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">TV\'nin kare hızını eşleştir</string>
+    <string name="afr_subtitle">Oynatma sırasında TV\'yi programın kare hızına (24, 25, 50…) geçirir, böylece hareketler takılmaz. Bazı TV\'ler geçiş sırasında bir an kararır.</string>
+    <string name="speed_title">Hız</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Her gün bu saatte kaydet</string>
+    <string name="rec_record_weekly">Her hafta bu saatte kaydet</string>
+    <string name="rec_slot_set_daily">%1$s her gün bu saatte kaydedilecek</string>
+    <string name="rec_slot_set_weekly">%1$s her hafta bu saatte kaydedilecek</string>
+    <string name="rec_slot_daily">Her gün %1$s, %2$s kanalında</string>
+    <string name="rec_slot_weekly">Her %1$s %2$s, %3$s kanalında</string>
+    <string name="rec_slot_next">sonraki: %1$s</string>
+    <string name="recset_saf_network_hint">Sistem seçicisinin gösterdiği her klasör burada çalışır, yalnızca USB sürücüler değil: seçiciye ağ paylaşımları (SMB) veya bulut klasörleri ekleyen bir depolama uygulaması, doğrudan bunlara kayıt yapmanızı sağlar. Bir ağ klasörüne kayıt için kararlı bir bağlantı gerekir.</string>
+    <string name="recset_saf_unreachable">Bu klasöre şu anda ulaşılamıyor. Sürücüyü yeniden takın, depolama uygulamasını kontrol edin veya klasörü yeniden seçin.</string>
 </resources>

@@ -902,4 +902,189 @@
     <string name="diag_session_watched">sett %s</string>
     <string name="diag_clear">Rensa diagnostikdata</string>
     <string name="diag_privacy">Allt här mäts och sparas bara på den här enheten. Inget laddas upp.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Uppdatera guiden var</string>
+    <string name="epg_refresh_note">Hur ofta OpenTV hämtar guiden och kanallistan i bakgrunden. ”Uppdatera guiden nu” fungerar alltid direkt.</string>
+    <string name="epg_refresh_hours">%1$d tim</string>
+    <string name="epg_for_provider">Använd den här guiden för</string>
+    <string name="epg_for_all_providers">Alla leverantörer</string>
+    <string name="epg_extra_for_provider">Extra guide för %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d kanal har flyttade guidetider. Ändra det från kanalens meny i guiden.</item>
+        <item quantity="other">%1$d kanaler har flyttade guidetider. Ändra dem från varje kanals meny i guiden.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Guidetiderna stämmer inte…</string>
+    <string name="guide_menu_mapping">Välj guide för den här kanalen…</string>
+    <string name="guide_offset_title">Flytta den här kanalens guide</string>
+    <string name="guide_offset_no_guide">Den här kanalen har ingen guide än. Välj först dess guide och flytta den sedan om tiderna inte stämmer.</string>
+    <string name="guide_offset_none">Guidetider som publicerade</string>
+    <string name="guide_offset_current">Guiden flyttad %1$s</string>
+    <string name="guide_offset_note">Gäller alla kanaler som använder guiden ”%1$s”.</string>
+    <string name="guide_offset_step">Flytta %1$s</string>
+    <string name="guide_offset_reset">Tillbaka till de publicerade tiderna</string>
+    <string name="guide_mapping_title">Välj en guide</string>
+    <string name="guide_mapping_current_auto">Nu: matchad automatiskt efter namn.</string>
+    <string name="guide_mapping_current_manual">Nu: vald manuellt (%1$s).</string>
+    <string name="guide_mapping_search">Sök bland guidekanalerna</string>
+    <string name="guide_mapping_use_auto">Matcha automatiskt igen</string>
+    <string name="guide_mapping_no_results">Ingen guidekanal med det namnet. Prova ett kortare namn, eller slå på en guide för din region under Inställningar → TV-guide.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">I guiden</string>
+    <string name="guide_search_on_now">Visas nu · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Det finns redan en påminnelse för det här</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Börjar om %1$d minut på %2$s</item>
+        <item quantity="other">Börjar om %1$d minuter på %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Påminnelse</string>
+    <string name="reminder_alert_switch">Byt</string>
+    <string name="reminder_alert_dismiss">Stäng</string>
+    <string name="reminder_alert_stay">Stanna kvar</string>
+    <string name="reminder_alert_switching_in">Byter om %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Föregående kanal</string>
+    <string name="zap_number">Nummer</string>
+    <string name="zap_pad_hint">Kanalnummer</string>
+    <string name="zap_pad_go">Gå</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Live-tv &amp; påminnelser</string>
+    <string name="livetv_subtitle">Kanalbyte, guideförhandsvisning, start och påminnelser</string>
+    <string name="livetv_section_zapping">Byta kanal</string>
+    <string name="livetv_zap_delay_title">Vänta innan inställning</string>
+    <string name="livetv_zap_delay_note">Kanalnamnet byts direkt; bilden väntar så här länge på ett nytt tryck, så om du håller in CH+ genom tio kanaler öppnas bara den du stannar på. Kortare känns kvickare; längre är snällare mot en långsam box.</string>
+    <string name="livetv_zap_keys_note">I helskärm: Upp/Ned eller CH+/CH− byter kanal, siffertangenterna skriver ett kanalnummer och fjärrkontrollens Last-knapp (eller knappen Föregående kanal i fältet) går tillbaka till kanalen innan. Knappen Nummer öppnar en sifferknappsats.</string>
+    <string name="livetv_section_preview">Guideförhandsvisning</string>
+    <string name="livetv_preview_default_note">Spelar kanalen utan ljud inne i guiden. På som standard på en tv, av på en telefon.</string>
+    <string name="livetv_preview_delay_title">Vänta innan förhandsvisning</string>
+    <string name="livetv_preview_delay_note">När förhandsvisningen följer den markerade kanalen (Inställningar → Skärm &amp; uppspelning) väntar den tills markeringen har stått still så här länge innan den ställer in kanalen.</string>
+    <string name="livetv_delay_instant">Direkt</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Start</string>
+    <string name="livetv_boot_title">Öppna OpenTV när tv:n startar</string>
+    <string name="livetv_boot_subtitle">För en box som bara används till tv. Kombinera med ”Återuppta senaste kanal vid start” under Skärm &amp; uppspelning för att starta direkt på en kanal.</string>
+    <string name="livetv_boot_needs_overlay">Android låter bara en app öppnas vid start om den får ”Visa ovanpå andra appar”. OpenTV ritar inget ovanpå andra appar; behörigheten behövs bara för detta.</string>
+    <string name="livetv_boot_blocked_play">Den här Android-versionen låter inte appar från Google Play öppna sig själva vid start. Ställ i stället in OpenTV som tv:ns startskärmsapp, om din box tillåter det.</string>
+    <string name="livetv_boot_open_overlay">Öppna ”Visa ovanpå andra appar”</string>
+    <string name="livetv_boot_last_channel_note">Att öppna på den senast sedda kanalen är ett separat reglage: ”Återuppta senaste kanal vid start” under Skärm &amp; uppspelning.</string>
+    <string name="livetv_no_settings_page">Den här boxen har ingen inställningssida för det. Titta under Inställningar → Appar → OpenTV → Behörigheter.</string>
+    <string name="livetv_section_reminders">Påminnelser</string>
+    <string name="livetv_lead_title">Påminn mig</string>
+    <string name="livetv_lead_note">Hur tidigt en påminnelse går igång. Påminnelser med automatiskt byte byter alltid kanal vid starten.</string>
+    <string name="livetv_lead_at_start">Vid starten</string>
+    <string name="livetv_lead_minutes">%1$d min innan</string>
+    <string name="livetv_notifications_off">Aviseringar är avstängda, så en påminnelse kan inte nå dig medan OpenTV är stängd.</string>
+    <string name="livetv_exact_off">Exakta alarm är avstängda, så påminnelser kan komma några minuter för sent.</string>
+    <string name="livetv_allow">Tillåt</string>
+    <string name="livetv_no_reminders">Inga. Skapa en från ett program i guiden eller från Sök.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Säkerhetskopiera &amp; återställ</string>
+    <string name="backup_subtitle">Spara leverantörer, favoriter, inställningar, påminnelser och inspelningar till en fil</string>
+    <string name="backup_export_title">Säkerhetskopiera</string>
+    <string name="backup_export_note">Sparar dina leverantörer, guider, favoritkanaler, dolda och omdöpta kanaler, kanalordning, inställningar, påminnelser, återkommande inspelningar och sparade multiviews till en fil du väljer. Inspelade program och själva guiden ingår inte.</string>
+    <string name="backup_include_logins">Ta med leverantörsinloggningar</string>
+    <string name="backup_logins_warning_title">Lägga dina inloggningar i filen?</string>
+    <string name="backup_logins_warning">Filen kommer att innehålla dina användarnamn, lösenord och MAC-adresser hos leverantörer, och andra sparade lösenord, som vanlig text. Alla som får filen kan använda ditt abonnemang. Förvara den bara på ett privat ställe och dela den inte.\n\nUtan inloggningar kommer leverantörer tillbaka avstängda och ber om sin inloggning igen.</string>
+    <string name="backup_logins_include">Ta med inloggningar</string>
+    <string name="backup_logins_warning_short">Den här säkerhetskopian kommer att innehålla dina inloggningar som vanlig text. Håll den privat.</string>
+    <string name="backup_export_button">Spara säkerhetskopia…</string>
+    <string name="backup_saved">Säkerhetskopian sparades.</string>
+    <string name="backup_save_failed">Det gick inte att spara säkerhetskopian.</string>
+    <string name="backup_import_title">Återställ</string>
+    <string name="backup_import_note">Lägger till innehållet i en säkerhetskopia på den här enheten. Inget här raderas: leverantörer som redan är konfigurerade behålls och matchas, och kanalval läggs till dina.</string>
+    <string name="backup_import_button">Välj en säkerhetskopia…</string>
+    <string name="backup_working">Arbetar…</string>
+    <string name="backup_not_a_backup">Den filen är inte en säkerhetskopia från OpenTV.</string>
+    <string name="backup_too_new">Den säkerhetskopian gjordes av en nyare OpenTV. Uppdatera appen och försök igen.</string>
+    <string name="backup_restore_confirm_title">Återställa den här säkerhetskopian?</string>
+    <string name="backup_restore_summary">Skapad %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d leverantör</item>
+        <item quantity="other">%d leverantörer</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d kanalval (favorit, dold eller omdöpt)</item>
+        <item quantity="other">%d kanalval (favorit, dold eller omdöpt)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Den här säkerhetskopian har inga inloggningar: nya leverantörer kommer tillbaka avstängda tills du skriver in deras inloggning under Leverantörer.</string>
+    <string name="backup_restore_merge_note">Det kan ta några minuter att hämta varje leverantörs kanaler.</string>
+    <string name="backup_restore_button">Återställ</string>
+    <string name="backup_restore_failed">Återställningen avbröts halvvägs. Det som redan återställts behålls; du kan köra den igen.</string>
+    <string name="backup_restored_title">Återställd</string>
+    <string name="backup_restored_summary">Leverantörer tillagda: %1$d, fanns redan: %2$d. Kanalval tillämpade: %3$d. Påminnelser: %4$d.</string>
+    <string name="backup_restored_need_login">Väntar på inloggning: %1$s. Öppna Leverantörer för att skriva in den.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d kanalval tillämpas när leverantörens kanaler har lästs in.</item>
+        <item quantity="other">%d kanalval tillämpas när leverantörernas kanaler har lästs in.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV startar om nu för att använda de återställda inställningarna.</string>
+    <string name="backup_restart">Starta om</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Titta på upp till %1$d kanaler samtidigt. Lägg till en kanal för att börja.</string>
+    <string name="mv_add_channel">Lägg till kanal</string>
+    <string name="mv_add_to_multiview">Lägg till i multiview</string>
+    <string name="mv_change_channel">Byt kanal</string>
+    <string name="mv_remove">Ta bort från multiview</string>
+    <string name="mv_swap">Byt plats med en annan ruta</string>
+    <string name="mv_swap_hint">Gå till rutan du vill byta med och tryck på OK. Tillbaka avbryter.</string>
+    <string name="mv_full_screen">Helskärm</string>
+    <string name="mv_exit_full_screen">Tillbaka till multiview</string>
+    <string name="mv_open_player">Öppna i spelaren</string>
+    <string name="mv_layout_side_by_side">Layout: sida vid sida</string>
+    <string name="mv_layout_one_plus_two">Layout: en stor, två små</string>
+    <string name="mv_layout_one_plus_three">Layout: en stor, tre små</string>
+    <string name="mv_layout_grid">Layout: rutnät med fyra</string>
+    <string name="mv_save">Spara den här multiview</string>
+    <string name="mv_saved">Sparade multiviews</string>
+    <string name="mv_name">Namn</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Sparad som %1$s</string>
+    <string name="mv_pick_channel">Välj en kanal</string>
+    <string name="mv_on_screen">På skärmen</string>
+    <string name="mv_tile_failed">Den här kanalen startade inte.</string>
+    <string name="mv_tile_limit">Din leverantör nekade ytterligare en ström. Ditt abonnemang kanske tillåter färre kanaler samtidigt än vad multiview spelar.</string>
+    <string name="mv_tile_hint">OK för alternativ</string>
+    <string name="mv_limit">Den här enheten kan spela %1$d kanaler samtidigt.</string>
+    <string name="mv_menu_title">Ruta %1$d · %2$s</string>
+    <string name="mv_no_channels">Inga kanaler att välja mellan än.</string>
+    <string name="mv_unavailable">Den här enheten kan bara spela en kanal åt gången.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Live</string>
+    <string name="ts_paused">Pausad</string>
+    <string name="ts_behind_live">%1$s efter live</string>
+    <string name="ts_can_rewind">upp till %1$s bakåt</string>
+    <string name="ts_preparing">Startar pausbufferten…</string>
+    <string name="ts_failed">Den här kanalen kan inte pausas och spolas tillbaka, så den fortsätter live.</string>
+    <string name="ts_setting_desc">Pausa, spola tillbaka och ikapp till live. Använder kanalens eget återspolningsfönster om den har ett; annars sparar OpenTV en kopia av kanalen på den här enheten från det ögonblick du pausar (den raderas när du byter kanal).</string>
+    <string name="ts_minutes">Återspolningsbuffert</string>
+    <string name="ts_minutes_desc">Hur långt bakåt du kan spola när du har pausat. Begränsas även av ledigt utrymme.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Matcha tv:ns bildfrekvens</string>
+    <string name="afr_subtitle">Ställer om tv:n till programmets bildfrekvens (24, 25, 50…) under uppspelningen så att rörelser inte hackar. Vissa tv-apparater blir svarta en kort stund när de byter.</string>
+    <string name="speed_title">Hastighet</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Spela in varje dag vid den här tiden</string>
+    <string name="rec_record_weekly">Spela in varje vecka vid den här tiden</string>
+    <string name="rec_slot_set_daily">%1$s spelas in vid den här tiden varje dag</string>
+    <string name="rec_slot_set_weekly">%1$s spelas in vid den här tiden varje vecka</string>
+    <string name="rec_slot_daily">Varje dag kl. %1$s på %2$s</string>
+    <string name="rec_slot_weekly">Varje %1$s kl. %2$s på %3$s</string>
+    <string name="rec_slot_next">nästa %1$s</string>
+    <string name="recset_saf_network_hint">Alla mappar som systemets väljare visar fungerar här, inte bara USB-enheter: en lagringsapp som lägger till nätverksresurser (SMB) eller molnmappar i väljaren låter dig spela in direkt till dem. Inspelning till en nätverksmapp kräver en stabil anslutning.</string>
+    <string name="recset_saf_unreachable">Den här mappen går inte att nå just nu. Anslut enheten igen, kontrollera lagringsappen eller välj mappen igen.</string>
 </resources>

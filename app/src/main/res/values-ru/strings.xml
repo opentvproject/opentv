@@ -922,4 +922,199 @@
     <string name="diag_session_watched">просмотрено %s</string>
     <string name="diag_clear">Очистить данные диагностики</string>
     <string name="diag_privacy">Всё здесь измеряется и хранится только на этом устройстве. Ничего не отправляется.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Обновлять телегид каждые</string>
+    <string name="epg_refresh_note">Как часто OpenTV загружает телегид и список каналов в фоне. «Обновить телегид сейчас» срабатывает сразу в любой момент.</string>
+    <string name="epg_refresh_hours">%1$d ч</string>
+    <string name="epg_for_provider">Использовать этот телегид для</string>
+    <string name="epg_for_all_providers">Любой провайдер</string>
+    <string name="epg_extra_for_provider">Дополнительный телегид для %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">У %1$d канала сдвинуто время в телегиде. Изменить это можно в меню канала в телегиде.</item>
+        <item quantity="few">У %1$d каналов сдвинуто время в телегиде. Изменить это можно в меню каждого канала в телегиде.</item>
+        <item quantity="many">У %1$d каналов сдвинуто время в телегиде. Изменить это можно в меню каждого канала в телегиде.</item>
+        <item quantity="other">У %1$d канала сдвинуто время в телегиде. Изменить это можно в меню каждого канала в телегиде.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Неверное время в телегиде…</string>
+    <string name="guide_menu_mapping">Выбрать телегид для канала…</string>
+    <string name="guide_offset_title">Сдвинуть телегид канала</string>
+    <string name="guide_offset_no_guide">У этого канала пока нет телегида. Сначала выберите для него телегид, а затем сдвиньте, если время не совпадает.</string>
+    <string name="guide_offset_none">Время как в телегиде</string>
+    <string name="guide_offset_current">Телегид сдвинут на %1$s</string>
+    <string name="guide_offset_note">Действует для всех каналов, использующих телегид «%1$s».</string>
+    <string name="guide_offset_step">Сдвинуть на %1$s</string>
+    <string name="guide_offset_reset">Вернуть исходное время</string>
+    <string name="guide_mapping_title">Выберите телегид</string>
+    <string name="guide_mapping_current_auto">Сейчас: подобран автоматически по названию.</string>
+    <string name="guide_mapping_current_manual">Сейчас: выбран вручную (%1$s).</string>
+    <string name="guide_mapping_search">Поиск по каналам телегида</string>
+    <string name="guide_mapping_use_auto">Снова подбирать автоматически</string>
+    <string name="guide_mapping_no_results">В телегиде нет канала с таким названием. Попробуйте название покороче или включите телегид для своего региона в разделе Настройки → Телегид.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">В телегиде</string>
+    <string name="guide_search_on_now">Сейчас в эфире · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Напоминание уже установлено</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Начнётся через %1$d минуту на %2$s</item>
+        <item quantity="few">Начнётся через %1$d минуты на %2$s</item>
+        <item quantity="many">Начнётся через %1$d минут на %2$s</item>
+        <item quantity="other">Начнётся через %1$d минуты на %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Напоминание</string>
+    <string name="reminder_alert_switch">Переключить</string>
+    <string name="reminder_alert_dismiss">Закрыть</string>
+    <string name="reminder_alert_stay">Остаться</string>
+    <string name="reminder_alert_switching_in">Переключение через %1$d с</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Предыдущий канал</string>
+    <string name="zap_number">Номер</string>
+    <string name="zap_pad_hint">Номер канала</string>
+    <string name="zap_pad_go">Перейти</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Прямой эфир и напоминания</string>
+    <string name="livetv_subtitle">Переключение каналов, предпросмотр в телегиде, запуск и напоминания</string>
+    <string name="livetv_section_zapping">Переключение каналов</string>
+    <string name="livetv_zap_delay_title">Задержка перед включением</string>
+    <string name="livetv_zap_delay_note">Название канала меняется сразу, а изображение ждёт столько времени следующего нажатия — поэтому, если удерживать CH+ на десяти каналах, откроется только тот, на котором вы остановитесь. Короче — отзывчивее; дольше — бережнее к медленной приставке.</string>
+    <string name="livetv_zap_keys_note">В полноэкранном режиме: Вверх/Вниз или CH+/CH− переключают канал, цифровые кнопки вводят номер канала, а кнопка Last на пульте (или кнопка «Предыдущий канал» на панели) возвращает к предыдущему каналу. Кнопка «Номер» открывает цифровую панель.</string>
+    <string name="livetv_section_preview">Предпросмотр в телегиде</string>
+    <string name="livetv_preview_default_note">Показывает канал прямо в телегиде, без звука. По умолчанию включено на телевизоре и выключено на телефоне.</string>
+    <string name="livetv_preview_delay_title">Задержка перед предпросмотром</string>
+    <string name="livetv_preview_delay_note">Когда предпросмотр следует за выделенным каналом (Настройки → Экран и воспроизведение), он ждёт, пока выделение задержится на канале столько времени, и только потом включает его.</string>
+    <string name="livetv_delay_instant">Сразу</string>
+    <string name="livetv_delay_ms">%1$d мс</string>
+    <string name="livetv_delay_seconds">%1$.1f с</string>
+    <string name="livetv_section_startup">Запуск</string>
+    <string name="livetv_boot_title">Открывать OpenTV при включении телевизора</string>
+    <string name="livetv_boot_subtitle">Для приставки, которая используется только для ТВ. Вместе с параметром «Открывать последний канал при запуске» в разделе «Экран и воспроизведение» сразу запускается канал.</string>
+    <string name="livetv_boot_needs_overlay">Android разрешает приложению открываться при запуске, только если у него есть разрешение «Показывать поверх других приложений». OpenTV ничего не показывает поверх других приложений; разрешение нужно только для этого.</string>
+    <string name="livetv_boot_blocked_play">Эта версия Android не позволяет приложениям из Google Play открываться самостоятельно при запуске. Если приставка позволяет, сделайте OpenTV главным приложением (лаунчером) телевизора.</string>
+    <string name="livetv_boot_open_overlay">Открыть «Показывать поверх других приложений»</string>
+    <string name="livetv_boot_last_channel_note">Открытие последнего просмотренного канала включается отдельно: «Открывать последний канал при запуске» в разделе «Экран и воспроизведение».</string>
+    <string name="livetv_no_settings_page">На этой приставке нет страницы настроек для этого. Посмотрите в Настройки → Приложения → OpenTV → Разрешения.</string>
+    <string name="livetv_section_reminders">Напоминания</string>
+    <string name="livetv_lead_title">Напоминать</string>
+    <string name="livetv_lead_note">За сколько времени срабатывает напоминание. Напоминания с автопереключением всегда меняют канал в момент начала.</string>
+    <string name="livetv_lead_at_start">В момент начала</string>
+    <string name="livetv_lead_minutes">За %1$d мин</string>
+    <string name="livetv_notifications_off">Уведомления выключены, поэтому напоминание не дойдёт до вас, пока OpenTV закрыт.</string>
+    <string name="livetv_exact_off">Точные будильники выключены, поэтому напоминания могут срабатывать с опозданием на несколько минут.</string>
+    <string name="livetv_allow">Разрешить</string>
+    <string name="livetv_no_reminders">Нет. Установите напоминание для передачи в телегиде или в поиске.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Резервная копия и восстановление</string>
+    <string name="backup_subtitle">Сохранить провайдеров, избранное, настройки, напоминания и записи в файл</string>
+    <string name="backup_export_title">Резервная копия</string>
+    <string name="backup_export_note">Сохраняет в выбранный файл провайдеров, телегиды, избранные, скрытые и переименованные каналы, порядок каналов, настройки, напоминания, повторяющиеся записи и сохранённые мультиэкраны. Записанные передачи и сам телегид не сохраняются.</string>
+    <string name="backup_include_logins">Включить данные входа провайдеров</string>
+    <string name="backup_logins_warning_title">Сохранить данные входа в файл?</string>
+    <string name="backup_logins_warning">Файл будет содержать имена пользователей, пароли и MAC-адреса провайдеров, а также другие сохранённые пароли в открытом виде. Любой, кто получит файл, сможет пользоваться вашей подпиской. Храните его в надёжном месте и никому не передавайте.\n\nБез данных входа провайдеры восстановятся выключенными и снова запросят логин.</string>
+    <string name="backup_logins_include">Включить данные входа</string>
+    <string name="backup_logins_warning_short">Эта резервная копия будет содержать данные входа в открытом виде. Не передавайте её никому.</string>
+    <string name="backup_export_button">Сохранить копию…</string>
+    <string name="backup_saved">Резервная копия сохранена.</string>
+    <string name="backup_save_failed">Не удалось сохранить резервную копию.</string>
+    <string name="backup_import_title">Восстановление</string>
+    <string name="backup_import_note">Добавляет содержимое резервной копии на это устройство. Здесь ничего не удаляется: уже настроенные провайдеры сохраняются и сопоставляются, а настройки каналов добавляются к вашим.</string>
+    <string name="backup_import_button">Выбрать резервную копию…</string>
+    <string name="backup_working">Выполняется…</string>
+    <string name="backup_not_a_backup">Этот файл не является резервной копией OpenTV.</string>
+    <string name="backup_too_new">Эта резервная копия создана более новой версией OpenTV. Обновите приложение и попробуйте снова.</string>
+    <string name="backup_restore_confirm_title">Восстановить эту резервную копию?</string>
+    <string name="backup_restore_summary">Создана %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d провайдер</item>
+        <item quantity="few">%d провайдера</item>
+        <item quantity="many">%d провайдеров</item>
+        <item quantity="other">%d провайдера</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d настройка канала (избранный, скрытый или переименованный)</item>
+        <item quantity="few">%d настройки каналов (избранные, скрытые или переименованные)</item>
+        <item quantity="many">%d настроек каналов (избранные, скрытые или переименованные)</item>
+        <item quantity="other">%d настройки каналов (избранные, скрытые или переименованные)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">В этой резервной копии нет данных входа: новые провайдеры восстановятся выключенными, пока вы не введёте логин в разделе «Провайдеры».</string>
+    <string name="backup_restore_merge_note">Загрузка каналов каждого провайдера может занять несколько минут.</string>
+    <string name="backup_restore_button">Восстановить</string>
+    <string name="backup_restore_failed">Восстановление прервалось на полпути. Уже восстановленное сохранено; можно запустить его снова.</string>
+    <string name="backup_restored_title">Восстановлено</string>
+    <string name="backup_restored_summary">Добавлено провайдеров: %1$d, уже были: %2$d. Применено настроек каналов: %3$d. Напоминаний: %4$d.</string>
+    <string name="backup_restored_need_login">Ожидает логина: %1$s. Откройте «Провайдеры», чтобы ввести его.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d настройка канала будет применена, когда загрузятся каналы провайдера.</item>
+        <item quantity="few">%d настройки каналов будут применены, когда загрузятся каналы провайдеров.</item>
+        <item quantity="many">%d настроек каналов будут применены, когда загрузятся каналы провайдеров.</item>
+        <item quantity="other">%d настройки каналов будут применены, когда загрузятся каналы провайдеров.</item>
+    </plurals>
+    <string name="backup_restored_restart">Сейчас OpenTV перезапустится, чтобы применить восстановленные настройки.</string>
+    <string name="backup_restart">Перезапустить</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Мультиэкран</string>
+    <string name="mv_empty">Смотрите до %1$d каналов одновременно. Чтобы начать, добавьте канал.</string>
+    <string name="mv_add_channel">Добавить канал</string>
+    <string name="mv_add_to_multiview">Добавить в мультиэкран</string>
+    <string name="mv_change_channel">Сменить канал</string>
+    <string name="mv_remove">Убрать из мультиэкрана</string>
+    <string name="mv_swap">Поменять местами с другим окном</string>
+    <string name="mv_swap_hint">Перейдите к окну, с которым нужно поменяться, и нажмите OK. «Назад» — отмена.</string>
+    <string name="mv_full_screen">На весь экран</string>
+    <string name="mv_exit_full_screen">Вернуться в мультиэкран</string>
+    <string name="mv_open_player">Открыть в плеере</string>
+    <string name="mv_layout_side_by_side">Раскладка: рядом</string>
+    <string name="mv_layout_one_plus_two">Раскладка: одно большое, два малых</string>
+    <string name="mv_layout_one_plus_three">Раскладка: одно большое, три малых</string>
+    <string name="mv_layout_grid">Раскладка: сетка из четырёх</string>
+    <string name="mv_save">Сохранить этот мультиэкран</string>
+    <string name="mv_saved">Сохранённые мультиэкраны</string>
+    <string name="mv_name">Название</string>
+    <string name="mv_default_name">Мультиэкран</string>
+    <string name="mv_saved_as">Сохранено как %1$s</string>
+    <string name="mv_pick_channel">Выберите канал</string>
+    <string name="mv_on_screen">На экране</string>
+    <string name="mv_tile_failed">Этот канал не запустился.</string>
+    <string name="mv_tile_limit">Провайдер отклонил ещё один поток. Возможно, ваш тариф допускает меньше одновременных каналов, чем сейчас воспроизводит мультиэкран.</string>
+    <string name="mv_tile_hint">OK — параметры</string>
+    <string name="mv_limit">Это устройство может воспроизводить до %1$d каналов одновременно.</string>
+    <string name="mv_menu_title">Окно %1$d · %2$s</string>
+    <string name="mv_no_channels">Пока не из чего выбрать: каналов нет.</string>
+    <string name="mv_unavailable">Это устройство может воспроизводить только один канал одновременно.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Эфир</string>
+    <string name="ts_paused">Пауза</string>
+    <string name="ts_behind_live">%1$s от эфира</string>
+    <string name="ts_can_rewind">назад до %1$s</string>
+    <string name="ts_preparing">Запуск буфера паузы…</string>
+    <string name="ts_failed">Этот канал нельзя поставить на паузу и перемотать, поэтому он продолжает идти в прямом эфире.</string>
+    <string name="ts_setting_desc">Пауза, перемотка назад и возврат к прямому эфиру. Если у канала есть своё окно перемотки, используется оно; иначе OpenTV с момента паузы сохраняет копию канала на этом устройстве (она удаляется при смене канала).</string>
+    <string name="ts_minutes">Буфер перемотки</string>
+    <string name="ts_minutes_desc">Насколько далеко назад можно перемотать после паузы. Также ограничено свободным местом.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Подстраивать частоту кадров телевизора</string>
+    <string name="afr_subtitle">Переключать телевизор на частоту кадров передачи (24, 25, 50…) во время воспроизведения, чтобы движение не дёргалось. Некоторые телевизоры на мгновение гаснут при переключении.</string>
+    <string name="speed_title">Скорость</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Записывать каждый день в это время</string>
+    <string name="rec_record_weekly">Записывать каждую неделю в это время</string>
+    <string name="rec_slot_set_daily">%1$s будет записываться каждый день в это время</string>
+    <string name="rec_slot_set_weekly">%1$s будет записываться каждую неделю в это время</string>
+    <string name="rec_slot_daily">Каждый день в %1$s на %2$s</string>
+    <string name="rec_slot_weekly">Каждую неделю (%1$s) в %2$s на %3$s</string>
+    <string name="rec_slot_next">следующая: %1$s</string>
+    <string name="recset_saf_network_hint">Подойдёт любая папка, которую показывает системный выбор файлов, а не только USB-накопители: приложение-хранилище, добавляющее в выбор сетевые папки (SMB) или облачные папки, позволяет записывать прямо в них. Для записи в сетевую папку нужно стабильное подключение.</string>
+    <string name="recset_saf_unreachable">Эта папка сейчас недоступна. Подключите накопитель снова, проверьте приложение-хранилище или выберите папку заново.</string>
 </resources>

@@ -892,4 +892,185 @@
     <string name="diag_session_watched">观看 %s</string>
     <string name="diag_clear">清除诊断数据</string>
     <string name="diag_privacy">此处的所有数据仅在本设备上测量和保存，不会上传任何内容。</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">节目单刷新间隔</string>
+    <string name="epg_refresh_note">OpenTV 在后台下载节目单和频道列表的频率。“立即更新节目单”随时都能立刻生效。</string>
+    <string name="epg_refresh_hours">%1$d 小时</string>
+    <string name="epg_for_provider">此节目单用于</string>
+    <string name="epg_for_all_providers">所有提供商</string>
+    <string name="epg_extra_for_provider">%1$s 的附加节目单</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="other">有 %1$d 个频道的节目单时间已调整。可在节目单中通过各频道的菜单更改。</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">节目单时间不对…</string>
+    <string name="guide_menu_mapping">选择此频道的节目单…</string>
+    <string name="guide_offset_title">调整此频道的节目单时间</string>
+    <string name="guide_offset_no_guide">此频道还没有节目单。请先选择节目单，如果时间不准再进行调整。</string>
+    <string name="guide_offset_none">按节目单原始时间</string>
+    <string name="guide_offset_current">节目单已调整 %1$s</string>
+    <string name="guide_offset_note">适用于所有使用节目单“%1$s”的频道。</string>
+    <string name="guide_offset_step">调整 %1$s</string>
+    <string name="guide_offset_reset">恢复原始时间</string>
+    <string name="guide_mapping_title">选择节目单</string>
+    <string name="guide_mapping_current_auto">当前：按名称自动匹配。</string>
+    <string name="guide_mapping_current_manual">当前：手动选择（%1$s）。</string>
+    <string name="guide_mapping_search">搜索节目单频道</string>
+    <string name="guide_mapping_use_auto">重新自动匹配</string>
+    <string name="guide_mapping_no_results">没有这个名称的节目单频道。试试更短的名称，或在 设置 → 电视节目单 中开启你所在地区的节目单。</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">节目单中</string>
+    <string name="guide_search_on_now">正在播出 · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">已为此节目设置提醒</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="other">%1$d 分钟后在 %2$s 开始</item>
+    </plurals>
+    <string name="reminder_alert_heading">提醒</string>
+    <string name="reminder_alert_switch">切换</string>
+    <string name="reminder_alert_dismiss">关闭</string>
+    <string name="reminder_alert_stay">留在此处</string>
+    <string name="reminder_alert_switching_in">%1$d 秒后切换</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">上一台</string>
+    <string name="zap_number">数字</string>
+    <string name="zap_pad_hint">频道号</string>
+    <string name="zap_pad_go">转到</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">直播与提醒</string>
+    <string name="livetv_subtitle">换台、节目单预览、开机启动与提醒</string>
+    <string name="livetv_section_zapping">换台</string>
+    <string name="livetv_zap_delay_title">换台前等待</string>
+    <string name="livetv_zap_delay_note">频道名称会立即变化；画面则等待这么久，看你是否继续按键。所以按住 CH+ 连跳十个频道，也只会打开你最后停下的那个。时间越短越灵敏，越长对性能较弱的盒子越友好。</string>
+    <string name="livetv_zap_keys_note">全屏时：上/下键或 CH+/CH− 换台，数字键输入频道号，遥控器的 Last 键（或操作栏上的“上一台”按钮）返回之前的频道。“数字”按钮会打开数字键盘。</string>
+    <string name="livetv_section_preview">节目单预览</string>
+    <string name="livetv_preview_default_note">在节目单内静音播放频道。电视上默认开启，手机上默认关闭。</string>
+    <string name="livetv_preview_delay_title">预览前等待</string>
+    <string name="livetv_preview_delay_note">当预览跟随当前选中的频道时（设置 → 显示与播放），选中项停留这么久后才会开始播放。</string>
+    <string name="livetv_delay_instant">立即</string>
+    <string name="livetv_delay_ms">%1$d 毫秒</string>
+    <string name="livetv_delay_seconds">%1$.1f 秒</string>
+    <string name="livetv_section_startup">开机启动</string>
+    <string name="livetv_boot_title">电视开机时打开 OpenTV</string>
+    <string name="livetv_boot_subtitle">适用于专门用来看电视的盒子。配合“显示与播放”中的“启动时恢复上次观看的频道”，开机即可直接进入频道。</string>
+    <string name="livetv_boot_needs_overlay">Android 只允许获得“显示在其他应用的上层”权限的应用在开机时自动打开。OpenTV 不会在其他应用上层显示任何内容，申请此权限仅为这一用途。</string>
+    <string name="livetv_boot_blocked_play">此版本的 Android 不允许来自 Google Play 的应用在开机时自行打开。如果你的盒子支持，可以改为将 OpenTV 设为电视的主屏幕应用。</string>
+    <string name="livetv_boot_open_overlay">打开“显示在其他应用的上层”</string>
+    <string name="livetv_boot_last_channel_note">打开时进入上次观看的频道是另一个开关：“显示与播放”中的“启动时恢复上次观看的频道”。</string>
+    <string name="livetv_no_settings_page">此盒子没有对应的设置页面。请前往 设置 → 应用 → OpenTV → 权限 查看。</string>
+    <string name="livetv_section_reminders">提醒</string>
+    <string name="livetv_lead_title">提前提醒</string>
+    <string name="livetv_lead_note">提醒提前多久响起。自动切换提醒总是在节目开始时换台。</string>
+    <string name="livetv_lead_at_start">开始时</string>
+    <string name="livetv_lead_minutes">提前 %1$d 分钟</string>
+    <string name="livetv_notifications_off">通知已关闭，OpenTV 未打开时将无法收到提醒。</string>
+    <string name="livetv_exact_off">精确闹钟已关闭，提醒可能会晚几分钟。</string>
+    <string name="livetv_allow">允许</string>
+    <string name="livetv_no_reminders">暂无。可在节目单中的节目或搜索中设置。</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">备份与恢复</string>
+    <string name="backup_subtitle">将提供商、收藏、设置、提醒和录制保存到文件</string>
+    <string name="backup_export_title">备份</string>
+    <string name="backup_export_note">将你的提供商、节目单、已收藏/已隐藏/已重命名的频道、频道顺序、设置、提醒、周期录制和已保存的多画面保存到你选择的文件中。不包括已录制的节目和节目单数据本身。</string>
+    <string name="backup_include_logins">包含提供商登录信息</string>
+    <string name="backup_logins_warning_title">要把登录信息放进文件吗？</string>
+    <string name="backup_logins_warning">文件将以明文形式包含你的提供商用户名、密码和 MAC 地址，以及其他已保存的密码。任何拿到此文件的人都能使用你的订阅。请仅存放在私密位置，不要分享。\n\n不含登录信息时，恢复后的提供商处于关闭状态，并需要重新输入登录信息。</string>
+    <string name="backup_logins_include">包含登录信息</string>
+    <string name="backup_logins_warning_short">此备份将以明文包含你的登录信息。请妥善保管。</string>
+    <string name="backup_export_button">保存备份…</string>
+    <string name="backup_saved">备份已保存。</string>
+    <string name="backup_save_failed">无法保存备份。</string>
+    <string name="backup_import_title">恢复</string>
+    <string name="backup_import_note">将备份中的内容添加到此设备。这里的任何内容都不会被删除：已设置的提供商会保留并进行匹配，频道选择会添加到你现有的选择中。</string>
+    <string name="backup_import_button">选择备份…</string>
+    <string name="backup_working">处理中…</string>
+    <string name="backup_not_a_backup">该文件不是 OpenTV 备份。</string>
+    <string name="backup_too_new">该备份由更新版本的 OpenTV 创建。请更新应用后重试。</string>
+    <string name="backup_restore_confirm_title">恢复此备份？</string>
+    <string name="backup_restore_summary">创建于 %1$s。</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="other">%d 个提供商</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="other">%d 项频道选择（收藏、隐藏或重命名）</item>
+    </plurals>
+    <string name="backup_restore_no_logins">此备份不含登录信息：新的提供商恢复后处于关闭状态，直到你在“提供商”中输入登录信息。</string>
+    <string name="backup_restore_merge_note">下载每个提供商的频道可能需要几分钟。</string>
+    <string name="backup_restore_button">恢复</string>
+    <string name="backup_restore_failed">恢复中途停止。已恢复的内容会保留，你可以再次运行。</string>
+    <string name="backup_restored_title">已恢复</string>
+    <string name="backup_restored_summary">新增提供商：%1$d，已存在：%2$d。已应用频道选择：%3$d。提醒：%4$d。</string>
+    <string name="backup_restored_need_login">等待登录信息：%1$s。打开“提供商”进行输入。</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="other">%d 项频道选择将在相应提供商的频道加载完成后应用。</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV 将立即重启以使用恢复的设置。</string>
+    <string name="backup_restart">重启</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">多画面</string>
+    <string name="mv_empty">最多可同时观看 %1$d 个频道。添加一个频道即可开始。</string>
+    <string name="mv_add_channel">添加频道</string>
+    <string name="mv_add_to_multiview">添加到多画面</string>
+    <string name="mv_change_channel">更换频道</string>
+    <string name="mv_remove">从多画面中移除</string>
+    <string name="mv_swap">与其他画面交换</string>
+    <string name="mv_swap_hint">移到要交换的画面上并按 OK。按返回键取消。</string>
+    <string name="mv_full_screen">全屏</string>
+    <string name="mv_exit_full_screen">返回多画面</string>
+    <string name="mv_open_player">在播放器中打开</string>
+    <string name="mv_layout_side_by_side">布局：左右并排</string>
+    <string name="mv_layout_one_plus_two">布局：一大两小</string>
+    <string name="mv_layout_one_plus_three">布局：一大三小</string>
+    <string name="mv_layout_grid">布局：四宫格</string>
+    <string name="mv_save">保存此多画面</string>
+    <string name="mv_saved">已保存的多画面</string>
+    <string name="mv_name">名称</string>
+    <string name="mv_default_name">多画面</string>
+    <string name="mv_saved_as">已保存为“%1$s”</string>
+    <string name="mv_pick_channel">选择频道</string>
+    <string name="mv_on_screen">正在显示</string>
+    <string name="mv_tile_failed">此频道未能开始播放。</string>
+    <string name="mv_tile_limit">你的提供商拒绝了新的串流。你的套餐允许同时观看的频道数可能少于多画面正在播放的数量。</string>
+    <string name="mv_tile_hint">按 OK 查看选项</string>
+    <string name="mv_limit">此设备可同时播放 %1$d 个频道。</string>
+    <string name="mv_menu_title">画面 %1$d · %2$s</string>
+    <string name="mv_no_channels">暂无可选择的频道。</string>
+    <string name="mv_unavailable">此设备一次只能播放一个频道。</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">直播</string>
+    <string name="ts_paused">已暂停</string>
+    <string name="ts_behind_live">落后直播 %1$s</string>
+    <string name="ts_can_rewind">最多可回退 %1$s</string>
+    <string name="ts_preparing">正在启动暂停缓冲…</string>
+    <string name="ts_failed">此频道无法暂停和回退，将继续直播。</string>
+    <string name="ts_setting_desc">暂停、回退并追上直播。如果频道自带回退时段就使用它；否则从你按下暂停的那一刻起，OpenTV 会在此设备上保存一份频道副本（换台时删除）。</string>
+    <string name="ts_minutes">回退缓冲</string>
+    <string name="ts_minutes_desc">暂停后最多能回退多久。同时受剩余空间限制。</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">匹配电视帧率</string>
+    <string name="afr_subtitle">播放时将电视切换到节目的帧率（24、25、50…），让画面运动不卡顿。部分电视切换时会短暂黑屏。</string>
+    <string name="speed_title">速度</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">每天在此时间录制</string>
+    <string name="rec_record_weekly">每周在此时间录制</string>
+    <string name="rec_slot_set_daily">%1$s 将在每天此时间录制</string>
+    <string name="rec_slot_set_weekly">%1$s 将在每周此时间录制</string>
+    <string name="rec_slot_daily">每天 %1$s · %2$s</string>
+    <string name="rec_slot_weekly">每%1$s %2$s · %3$s</string>
+    <string name="rec_slot_next">下次：%1$s</string>
+    <string name="recset_saf_network_hint">不只是 USB 存储设备，系统文件选择器中显示的任何文件夹都可以使用：如果某个存储应用将网络共享（SMB）或云端文件夹添加到选择器中，就能直接录制到那里。录制到网络文件夹需要稳定的连接。</string>
+    <string name="recset_saf_unreachable">目前无法访问此文件夹。请重新插入存储设备、检查存储应用，或重新选择文件夹。</string>
 </resources>

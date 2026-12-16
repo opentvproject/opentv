@@ -912,4 +912,195 @@
     <string name="diag_session_watched">urmărit %s</string>
     <string name="diag_clear">Șterge datele de diagnosticare</string>
     <string name="diag_privacy">Totul de aici este măsurat și păstrat doar pe acest dispozitiv. Nimic nu este încărcat.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Actualizează ghidul la fiecare</string>
+    <string name="epg_refresh_note">Cât de des descarcă OpenTV ghidul și lista de canale în fundal. „Actualizează ghidul acum” funcționează oricând, imediat.</string>
+    <string name="epg_refresh_hours">%1$d h</string>
+    <string name="epg_for_provider">Folosește acest ghid pentru</string>
+    <string name="epg_for_all_providers">Orice furnizor</string>
+    <string name="epg_extra_for_provider">Ghid suplimentar pentru %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d canal are orele din ghid decalate. Modifică asta din meniul canalului în ghid.</item>
+        <item quantity="few">%1$d canale au orele din ghid decalate. Modifică asta din meniul fiecărui canal în ghid.</item>
+        <item quantity="other">%1$d de canale au orele din ghid decalate. Modifică asta din meniul fiecărui canal în ghid.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Orele din ghid sunt greșite…</string>
+    <string name="guide_menu_mapping">Alege ghidul acestui canal…</string>
+    <string name="guide_offset_title">Decalează ghidul acestui canal</string>
+    <string name="guide_offset_no_guide">Acest canal nu are încă ghid. Alege-i mai întâi ghidul, apoi decalează-l dacă orele nu se potrivesc.</string>
+    <string name="guide_offset_none">Orele din ghid, așa cum sunt publicate</string>
+    <string name="guide_offset_current">Ghid decalat cu %1$s</string>
+    <string name="guide_offset_note">Se aplică tuturor canalelor care folosesc ghidul „%1$s”.</string>
+    <string name="guide_offset_step">Decalează cu %1$s</string>
+    <string name="guide_offset_reset">Înapoi la orele publicate</string>
+    <string name="guide_mapping_title">Alege un ghid</string>
+    <string name="guide_mapping_current_auto">Acum: asociat automat după nume.</string>
+    <string name="guide_mapping_current_manual">Acum: ales manual (%1$s).</string>
+    <string name="guide_mapping_search">Caută în canalele ghidului</string>
+    <string name="guide_mapping_use_auto">Asociază din nou automat</string>
+    <string name="guide_mapping_no_results">Niciun canal din ghid cu acest nume. Încearcă un nume mai scurt sau activează un ghid pentru regiunea ta în Setări → Ghid TV.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">În ghid</string>
+    <string name="guide_search_on_now">Acum · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Ai deja un memento pentru asta</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Începe în %1$d minut pe %2$s</item>
+        <item quantity="few">Începe în %1$d minute pe %2$s</item>
+        <item quantity="other">Începe în %1$d de minute pe %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Memento</string>
+    <string name="reminder_alert_switch">Comută</string>
+    <string name="reminder_alert_dismiss">Închide</string>
+    <string name="reminder_alert_stay">Rămâi aici</string>
+    <string name="reminder_alert_switching_in">Comutare în %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Ultimul canal</string>
+    <string name="zap_number">Număr</string>
+    <string name="zap_pad_hint">Numărul canalului</string>
+    <string name="zap_pad_go">Mergi</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">TV Live &amp; mementouri</string>
+    <string name="livetv_subtitle">Schimbarea canalelor, previzualizarea în ghid, pornirea și mementourile</string>
+    <string name="livetv_section_zapping">Schimbarea canalului</string>
+    <string name="livetv_zap_delay_title">Așteptare înainte de comutare</string>
+    <string name="livetv_zap_delay_note">Numele canalului se schimbă imediat; imaginea așteaptă atât pentru o nouă apăsare, așa că dacă ții apăsat CH+ peste zece canale se deschide doar cel la care te oprești. Mai scurt pare mai rapid; mai lung menajează un dispozitiv lent.</string>
+    <string name="livetv_zap_keys_note">Pe ecran complet: Sus/Jos sau CH+/CH− schimbă canalul, tastele numerice introduc un număr de canal, iar tasta Last a telecomenzii (sau butonul Ultimul canal din bară) revine la canalul anterior. Butonul Număr deschide o tastatură numerică.</string>
+    <string name="livetv_section_preview">Previzualizare în ghid</string>
+    <string name="livetv_preview_default_note">Redă canalul în interiorul ghidului, fără sunet. Activată implicit pe TV, dezactivată pe telefon.</string>
+    <string name="livetv_preview_delay_title">Așteptare înainte de previzualizare</string>
+    <string name="livetv_preview_delay_note">Când previzualizarea urmează canalul evidențiat (Setări → Afișaj &amp; redare), așteaptă ca evidențierea să stea pe loc atât înainte de comutare.</string>
+    <string name="livetv_delay_instant">Imediat</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Pornire</string>
+    <string name="livetv_boot_title">Deschide OpenTV la pornirea televizorului</string>
+    <string name="livetv_boot_subtitle">Pentru un dispozitiv folosit doar pentru TV. Combină cu „Reia ultimul canal la pornire” din Afișaj &amp; redare ca să pornești direct pe un canal.</string>
+    <string name="livetv_boot_needs_overlay">Android permite unei aplicații să se deschidă la pornire doar dacă are voie să „Afișeze peste alte aplicații”. OpenTV nu afișează nimic peste alte aplicații; are nevoie de permisiune doar pentru asta.</string>
+    <string name="livetv_boot_blocked_play">Această versiune de Android nu permite aplicațiilor din Google Play să se deschidă singure la pornire. Setează în schimb OpenTV ca aplicație de pornire (home) a televizorului, dacă dispozitivul permite.</string>
+    <string name="livetv_boot_open_overlay">Deschide „Afișare peste alte aplicații”</string>
+    <string name="livetv_boot_last_channel_note">Deschiderea pe ultimul canal vizionat este o opțiune separată: „Reia ultimul canal la pornire”, în Afișaj &amp; redare.</string>
+    <string name="livetv_no_settings_page">Acest dispozitiv nu are o pagină de setări pentru asta. Caută în Setări → Aplicații → OpenTV → Permisiuni.</string>
+    <string name="livetv_section_reminders">Mementouri</string>
+    <string name="livetv_lead_title">Amintește-mi</string>
+    <string name="livetv_lead_note">Cu cât timp înainte pornește un memento. Mementourile cu comutare automată schimbă canalul mereu la început.</string>
+    <string name="livetv_lead_at_start">La început</string>
+    <string name="livetv_lead_minutes">Cu %1$d min înainte</string>
+    <string name="livetv_notifications_off">Notificările sunt dezactivate, așa că un memento nu ajunge la tine cât timp OpenTV este închis.</string>
+    <string name="livetv_exact_off">Alarmele exacte sunt dezactivate, așa că mementourile pot porni cu câteva minute întârziere.</string>
+    <string name="livetv_allow">Permite</string>
+    <string name="livetv_no_reminders">Niciunul. Setează unul de la o emisiune din ghid sau din Căutare.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Backup &amp; restaurare</string>
+    <string name="backup_subtitle">Salvează furnizorii, favoritele, setările, mementourile și înregistrările într-un fișier</string>
+    <string name="backup_export_title">Backup</string>
+    <string name="backup_export_note">Salvează furnizorii, ghidurile, canalele favorite, ascunse și redenumite, ordinea canalelor, setările, mementourile, înregistrările recurente și ecranele multiview salvate într-un fișier ales de tine. Emisiunile înregistrate și ghidul în sine nu sunt incluse.</string>
+    <string name="backup_include_logins">Include datele de autentificare ale furnizorilor</string>
+    <string name="backup_logins_warning_title">Pui datele de autentificare în fișier?</string>
+    <string name="backup_logins_warning">Fișierul va conține numele de utilizator, parolele și adresele MAC ale furnizorilor, precum și alte parole salvate, ca text simplu. Oricine obține fișierul îți poate folosi abonamentul. Păstrează-l doar într-un loc privat și nu-l distribui.\n\nFără datele de autentificare, furnizorii revin dezactivați și îți cer din nou autentificarea.</string>
+    <string name="backup_logins_include">Include datele de autentificare</string>
+    <string name="backup_logins_warning_short">Acest backup va conține datele tale de autentificare ca text simplu. Păstrează-l privat.</string>
+    <string name="backup_export_button">Salvează backupul…</string>
+    <string name="backup_saved">Backup salvat.</string>
+    <string name="backup_save_failed">Backupul nu a putut fi salvat.</string>
+    <string name="backup_import_title">Restaurare</string>
+    <string name="backup_import_note">Adaugă pe acest dispozitiv ce conține un backup. Nimic de aici nu se șterge: furnizorii deja configurați sunt păstrați și asociați, iar alegerile de canale se adaugă la ale tale.</string>
+    <string name="backup_import_button">Alege un backup…</string>
+    <string name="backup_working">Se lucrează…</string>
+    <string name="backup_not_a_backup">Acest fișier nu este un backup OpenTV.</string>
+    <string name="backup_too_new">Acest backup a fost creat de o versiune mai nouă de OpenTV. Actualizează aplicația, apoi încearcă din nou.</string>
+    <string name="backup_restore_confirm_title">Restaurezi acest backup?</string>
+    <string name="backup_restore_summary">Creat %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d furnizor</item>
+        <item quantity="few">%d furnizori</item>
+        <item quantity="other">%d de furnizori</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d alegere de canal (favorit, ascuns sau redenumit)</item>
+        <item quantity="few">%d alegeri de canale (favorite, ascunse sau redenumite)</item>
+        <item quantity="other">%d de alegeri de canale (favorite, ascunse sau redenumite)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Acest backup nu conține date de autentificare: furnizorii noi revin dezactivați până când le introduci datele în Furnizori.</string>
+    <string name="backup_restore_merge_note">Descărcarea canalelor fiecărui furnizor poate dura câteva minute.</string>
+    <string name="backup_restore_button">Restaurează</string>
+    <string name="backup_restore_failed">Restaurarea s-a oprit la jumătate. Ce s-a restaurat deja se păstrează; o poți rula din nou.</string>
+    <string name="backup_restored_title">Restaurat</string>
+    <string name="backup_restored_summary">Furnizori adăugați: %1$d, deja existenți: %2$d. Alegeri de canale aplicate: %3$d. Mementouri: %4$d.</string>
+    <string name="backup_restored_need_login">Se așteaptă autentificarea: %1$s. Deschide Furnizori pentru a o introduce.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d alegere de canal va fi aplicată după ce se încarcă canalele furnizorului.</item>
+        <item quantity="few">%d alegeri de canale vor fi aplicate după ce se încarcă canalele furnizorilor.</item>
+        <item quantity="other">%d de alegeri de canale vor fi aplicate după ce se încarcă canalele furnizorilor.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV repornește acum pentru a folosi setările restaurate.</string>
+    <string name="backup_restart">Repornește</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Urmărește până la %1$d canale simultan. Adaugă un canal ca să începi.</string>
+    <string name="mv_add_channel">Adaugă canal</string>
+    <string name="mv_add_to_multiview">Adaugă în multiview</string>
+    <string name="mv_change_channel">Schimbă canalul</string>
+    <string name="mv_remove">Elimină din multiview</string>
+    <string name="mv_swap">Schimbă cu altă fereastră</string>
+    <string name="mv_swap_hint">Mergi la fereastra cu care vrei să schimbi și apasă OK. Înapoi anulează.</string>
+    <string name="mv_full_screen">Ecran complet</string>
+    <string name="mv_exit_full_screen">Înapoi la multiview</string>
+    <string name="mv_open_player">Deschide în player</string>
+    <string name="mv_layout_side_by_side">Aranjare: unul lângă altul</string>
+    <string name="mv_layout_one_plus_two">Aranjare: una mare, două mici</string>
+    <string name="mv_layout_one_plus_three">Aranjare: una mare, trei mici</string>
+    <string name="mv_layout_grid">Aranjare: grilă de patru</string>
+    <string name="mv_save">Salvează acest multiview</string>
+    <string name="mv_saved">Multiview-uri salvate</string>
+    <string name="mv_name">Nume</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Salvat ca %1$s</string>
+    <string name="mv_pick_channel">Alege un canal</string>
+    <string name="mv_on_screen">Pe ecran</string>
+    <string name="mv_tile_failed">Acest canal nu a pornit.</string>
+    <string name="mv_tile_limit">Furnizorul a refuzat încă un flux. Abonamentul tău poate permite mai puține canale simultan decât redă multiview.</string>
+    <string name="mv_tile_hint">OK pentru opțiuni</string>
+    <string name="mv_limit">Acest dispozitiv poate reda %1$d canale simultan.</string>
+    <string name="mv_menu_title">Fereastra %1$d · %2$s</string>
+    <string name="mv_no_channels">Încă nu există canale din care să alegi.</string>
+    <string name="mv_unavailable">Acest dispozitiv poate reda doar un canal odată.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Live</string>
+    <string name="ts_paused">Pauză</string>
+    <string name="ts_behind_live">%1$s în urma transmisiei live</string>
+    <string name="ts_can_rewind">până la %1$s înapoi</string>
+    <string name="ts_preparing">Se pornește bufferul de pauză…</string>
+    <string name="ts_failed">Acest canal nu poate fi pus pe pauză și derulat înapoi, așa că rămâne live.</string>
+    <string name="ts_setting_desc">Pune pe pauză, derulează înapoi și revino la live. Folosește fereastra de derulare a canalului când există; altfel OpenTV păstrează o copie a canalului pe acest dispozitiv din momentul în care pui pauză (se șterge când schimbi canalul).</string>
+    <string name="ts_minutes">Buffer de derulare</string>
+    <string name="ts_minutes_desc">Cât de mult poți derula înapoi după pauză. Limitat și de spațiul liber.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Potrivește rata de cadre a televizorului</string>
+    <string name="afr_subtitle">Comută televizorul la rata de cadre a emisiunii (24, 25, 50…) în timpul redării, ca mișcarea să nu sacadeze. Unele televizoare se întunecă o clipă când comută.</string>
+    <string name="speed_title">Viteză</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Înregistrează zilnic la această oră</string>
+    <string name="rec_record_weekly">Înregistrează săptămânal la această oră</string>
+    <string name="rec_slot_set_daily">%1$s se va înregistra zilnic la această oră</string>
+    <string name="rec_slot_set_weekly">%1$s se va înregistra săptămânal la această oră</string>
+    <string name="rec_slot_daily">Zilnic la %1$s pe %2$s</string>
+    <string name="rec_slot_weekly">În fiecare %1$s la %2$s pe %3$s</string>
+    <string name="rec_slot_next">următoarea: %1$s</string>
+    <string name="recset_saf_network_hint">Aici merge orice folder afișat de selectorul sistemului, nu doar unitățile USB: o aplicație de stocare care adaugă partajări de rețea (SMB) sau foldere cloud în selector îți permite să înregistrezi direct în ele. Înregistrarea într-un folder de rețea necesită o conexiune stabilă.</string>
+    <string name="recset_saf_unreachable">Acest folder nu poate fi accesat acum. Reconectează unitatea, verifică aplicația de stocare sau alege din nou folderul.</string>
 </resources>

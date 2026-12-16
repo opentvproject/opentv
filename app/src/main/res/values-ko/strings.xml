@@ -892,4 +892,185 @@
     <string name="diag_session_watched">%s 시청</string>
     <string name="diag_clear">진단 데이터 지우기</string>
     <string name="diag_privacy">여기의 모든 데이터는 이 기기에서만 측정되고 보관됩니다. 아무것도 업로드되지 않습니다.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">편성표 새로 고침 간격</string>
+    <string name="epg_refresh_note">OpenTV가 백그라운드에서 편성표와 채널 목록을 다운로드하는 주기입니다. ‘지금 편성표 업데이트’는 언제든 바로 실행됩니다.</string>
+    <string name="epg_refresh_hours">%1$d시간</string>
+    <string name="epg_for_provider">이 편성표를 사용할 공급자</string>
+    <string name="epg_for_all_providers">모든 공급자</string>
+    <string name="epg_extra_for_provider">%1$s용 추가 편성표</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="other">채널 %1$d개의 편성표 시간이 조정되어 있습니다. 편성표에서 각 채널의 메뉴로 변경하세요.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">편성표 시간이 맞지 않음…</string>
+    <string name="guide_menu_mapping">이 채널의 편성표 선택…</string>
+    <string name="guide_offset_title">이 채널의 편성표 시간 조정</string>
+    <string name="guide_offset_no_guide">이 채널에는 아직 편성표가 없습니다. 먼저 편성표를 선택한 다음, 시간이 맞지 않으면 조정하세요.</string>
+    <string name="guide_offset_none">편성표 원래 시간</string>
+    <string name="guide_offset_current">편성표를 %1$s 조정함</string>
+    <string name="guide_offset_note">‘%1$s’ 편성표를 사용하는 모든 채널에 적용됩니다.</string>
+    <string name="guide_offset_step">%1$s 조정</string>
+    <string name="guide_offset_reset">원래 시간으로 되돌리기</string>
+    <string name="guide_mapping_title">편성표 선택</string>
+    <string name="guide_mapping_current_auto">현재: 이름으로 자동 매칭됨</string>
+    <string name="guide_mapping_current_manual">현재: 직접 선택함(%1$s)</string>
+    <string name="guide_mapping_search">편성표 채널 검색</string>
+    <string name="guide_mapping_use_auto">다시 자동 매칭</string>
+    <string name="guide_mapping_no_results">그 이름의 편성표 채널이 없습니다. 더 짧은 이름으로 시도하거나 설정 → 편성표에서 사용 중인 지역의 편성표를 켜세요.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">편성표</string>
+    <string name="guide_search_on_now">방송 중 · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">이미 알림이 설정되어 있습니다</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="other">%2$s에서 %1$d분 후 시작</item>
+    </plurals>
+    <string name="reminder_alert_heading">알림</string>
+    <string name="reminder_alert_switch">전환</string>
+    <string name="reminder_alert_dismiss">닫기</string>
+    <string name="reminder_alert_stay">계속 보기</string>
+    <string name="reminder_alert_switching_in">%1$d초 후 전환</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">이전 채널</string>
+    <string name="zap_number">번호</string>
+    <string name="zap_pad_hint">채널 번호</string>
+    <string name="zap_pad_go">이동</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">실시간 TV 및 알림</string>
+    <string name="livetv_subtitle">채널 전환, 편성표 미리보기, 시작 및 알림</string>
+    <string name="livetv_section_zapping">채널 전환</string>
+    <string name="livetv_zap_delay_title">채널 전환 대기 시간</string>
+    <string name="livetv_zap_delay_note">채널 이름은 바로 바뀌지만, 화면은 다음 입력을 이 시간만큼 기다린 뒤 전환됩니다. 그래서 CH+를 누른 채 채널 10개를 넘겨도 멈춘 채널만 열립니다. 짧을수록 빠릿하고, 길수록 느린 기기에 부담이 적습니다.</string>
+    <string name="livetv_zap_keys_note">전체 화면에서: 위/아래 또는 CH+/CH−로 채널을 바꾸고, 숫자 키로 채널 번호를 입력하며, 리모컨의 Last 키(또는 바의 ‘이전 채널’ 버튼)로 직전 채널로 돌아갑니다. ‘번호’ 버튼을 누르면 숫자 패드가 열립니다.</string>
+    <string name="livetv_section_preview">편성표 미리보기</string>
+    <string name="livetv_preview_default_note">편성표 안에서 채널을 음소거로 재생합니다. TV에서는 기본으로 켜져 있고, 휴대폰에서는 꺼져 있습니다.</string>
+    <string name="livetv_preview_delay_title">미리보기 대기 시간</string>
+    <string name="livetv_preview_delay_note">미리보기가 선택한 채널을 따라가도록 설정된 경우(설정 → 화면 및 재생), 선택이 이 시간 동안 머문 뒤에 채널을 엽니다.</string>
+    <string name="livetv_delay_instant">즉시</string>
+    <string name="livetv_delay_ms">%1$dms</string>
+    <string name="livetv_delay_seconds">%1$.1f초</string>
+    <string name="livetv_section_startup">시작</string>
+    <string name="livetv_boot_title">TV가 켜지면 OpenTV 열기</string>
+    <string name="livetv_boot_subtitle">TV 시청 전용 기기에 적합합니다. 화면 및 재생의 ‘시작 시 마지막 채널 이어보기’와 함께 사용하면 바로 채널이 재생됩니다.</string>
+    <string name="livetv_boot_needs_overlay">Android에서는 ‘다른 앱 위에 표시’가 허용된 앱만 시작할 때 열 수 있습니다. OpenTV는 다른 앱 위에 아무것도 표시하지 않으며, 오직 이 기능을 위해 권한이 필요합니다.</string>
+    <string name="livetv_boot_blocked_play">이 Android 버전에서는 Google Play 앱이 시작 시 스스로 열릴 수 없습니다. 기기에서 지원한다면 대신 OpenTV를 TV의 홈 앱으로 설정하세요.</string>
+    <string name="livetv_boot_open_overlay">‘다른 앱 위에 표시’ 열기</string>
+    <string name="livetv_boot_last_channel_note">마지막으로 본 채널로 여는 기능은 별도 설정입니다: 화면 및 재생의 ‘시작 시 마지막 채널 이어보기’.</string>
+    <string name="livetv_no_settings_page">이 기기에는 해당 설정 페이지가 없습니다. 설정 → 앱 → OpenTV → 권한에서 확인하세요.</string>
+    <string name="livetv_section_reminders">알림</string>
+    <string name="livetv_lead_title">알림 시점</string>
+    <string name="livetv_lead_note">알림이 얼마나 일찍 울릴지 정합니다. 자동 전환 알림은 항상 시작 시각에 채널을 바꿉니다.</string>
+    <string name="livetv_lead_at_start">시작할 때</string>
+    <string name="livetv_lead_minutes">%1$d분 전</string>
+    <string name="livetv_notifications_off">알림이 꺼져 있어 OpenTV가 닫혀 있는 동안에는 알림을 받을 수 없습니다.</string>
+    <string name="livetv_exact_off">정확한 알람이 꺼져 있어 알림이 몇 분 늦게 울릴 수 있습니다.</string>
+    <string name="livetv_allow">허용</string>
+    <string name="livetv_no_reminders">없음. 편성표의 프로그램이나 검색에서 설정하세요.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">백업 및 복원</string>
+    <string name="backup_subtitle">공급자, 즐겨찾기, 설정, 알림, 녹화를 파일로 저장</string>
+    <string name="backup_export_title">백업</string>
+    <string name="backup_export_note">공급자, 편성표, 즐겨찾기·숨김·이름 변경한 채널, 채널 순서, 설정, 알림, 반복 녹화, 저장한 멀티뷰를 선택한 파일에 저장합니다. 녹화된 프로그램과 편성표 데이터 자체는 포함되지 않습니다.</string>
+    <string name="backup_include_logins">공급자 로그인 정보 포함</string>
+    <string name="backup_logins_warning_title">파일에 로그인 정보를 넣을까요?</string>
+    <string name="backup_logins_warning">파일에 공급자 사용자 이름, 비밀번호, MAC 주소 및 기타 저장된 비밀번호가 일반 텍스트로 들어갑니다. 파일을 손에 넣은 사람은 누구나 내 구독을 사용할 수 있습니다. 안전한 곳에만 보관하고 공유하지 마세요.\n\n로그인 정보가 없으면 공급자는 꺼진 상태로 복원되며 로그인 정보를 다시 입력해야 합니다.</string>
+    <string name="backup_logins_include">로그인 정보 포함</string>
+    <string name="backup_logins_warning_short">이 백업에는 로그인 정보가 일반 텍스트로 들어갑니다. 안전하게 보관하세요.</string>
+    <string name="backup_export_button">백업 저장…</string>
+    <string name="backup_saved">백업을 저장했습니다.</string>
+    <string name="backup_save_failed">백업을 저장할 수 없습니다.</string>
+    <string name="backup_import_title">복원</string>
+    <string name="backup_import_note">백업 내용을 이 기기에 추가합니다. 여기 있는 것은 아무것도 삭제되지 않습니다. 이미 설정된 공급자는 그대로 두고 매칭하며, 채널 설정은 현재 설정에 추가됩니다.</string>
+    <string name="backup_import_button">백업 선택…</string>
+    <string name="backup_working">처리 중…</string>
+    <string name="backup_not_a_backup">이 파일은 OpenTV 백업이 아닙니다.</string>
+    <string name="backup_too_new">이 백업은 더 새로운 버전의 OpenTV에서 만들어졌습니다. 앱을 업데이트한 뒤 다시 시도하세요.</string>
+    <string name="backup_restore_confirm_title">이 백업을 복원할까요?</string>
+    <string name="backup_restore_summary">생성: %1$s</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="other">공급자 %d개</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="other">채널 설정 %d개(즐겨찾기, 숨김 또는 이름 변경)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">이 백업에는 로그인 정보가 없습니다. 새 공급자는 공급자 메뉴에서 로그인 정보를 입력할 때까지 꺼진 상태로 복원됩니다.</string>
+    <string name="backup_restore_merge_note">각 공급자의 채널을 다운로드하는 데 몇 분 걸릴 수 있습니다.</string>
+    <string name="backup_restore_button">복원</string>
+    <string name="backup_restore_failed">복원이 중간에 멈췄습니다. 이미 복원된 항목은 유지되며, 다시 실행할 수 있습니다.</string>
+    <string name="backup_restored_title">복원 완료</string>
+    <string name="backup_restored_summary">추가된 공급자: %1$d, 기존 공급자: %2$d. 적용된 채널 설정: %3$d. 알림: %4$d.</string>
+    <string name="backup_restored_need_login">로그인 정보 대기 중: %1$s. 공급자 메뉴를 열어 입력하세요.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="other">채널 설정 %d개는 해당 공급자의 채널을 불러온 뒤 적용됩니다.</item>
+    </plurals>
+    <string name="backup_restored_restart">복원된 설정을 적용하기 위해 지금 OpenTV를 다시 시작합니다.</string>
+    <string name="backup_restart">다시 시작</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">멀티뷰</string>
+    <string name="mv_empty">최대 %1$d개 채널을 한 번에 시청할 수 있습니다. 채널을 추가해 시작하세요.</string>
+    <string name="mv_add_channel">채널 추가</string>
+    <string name="mv_add_to_multiview">멀티뷰에 추가</string>
+    <string name="mv_change_channel">채널 변경</string>
+    <string name="mv_remove">멀티뷰에서 제거</string>
+    <string name="mv_swap">다른 화면과 바꾸기</string>
+    <string name="mv_swap_hint">바꿀 화면으로 이동해 OK를 누르세요. 뒤로 버튼을 누르면 취소됩니다.</string>
+    <string name="mv_full_screen">전체 화면</string>
+    <string name="mv_exit_full_screen">멀티뷰로 돌아가기</string>
+    <string name="mv_open_player">플레이어에서 열기</string>
+    <string name="mv_layout_side_by_side">레이아웃: 좌우 나란히</string>
+    <string name="mv_layout_one_plus_two">레이아웃: 큰 화면 1개, 작은 화면 2개</string>
+    <string name="mv_layout_one_plus_three">레이아웃: 큰 화면 1개, 작은 화면 3개</string>
+    <string name="mv_layout_grid">레이아웃: 4분할</string>
+    <string name="mv_save">이 멀티뷰 저장</string>
+    <string name="mv_saved">저장된 멀티뷰</string>
+    <string name="mv_name">이름</string>
+    <string name="mv_default_name">멀티뷰</string>
+    <string name="mv_saved_as">‘%1$s’(으)로 저장됨</string>
+    <string name="mv_pick_channel">채널 선택</string>
+    <string name="mv_on_screen">화면에 표시 중</string>
+    <string name="mv_tile_failed">이 채널을 시작하지 못했습니다.</string>
+    <string name="mv_tile_limit">공급자가 추가 스트림을 거부했습니다. 요금제에서 동시에 볼 수 있는 채널 수가 멀티뷰에서 재생 중인 수보다 적을 수 있습니다.</string>
+    <string name="mv_tile_hint">OK로 옵션 보기</string>
+    <string name="mv_limit">이 기기는 한 번에 %1$d개 채널을 재생할 수 있습니다.</string>
+    <string name="mv_menu_title">화면 %1$d · %2$s</string>
+    <string name="mv_no_channels">아직 선택할 수 있는 채널이 없습니다.</string>
+    <string name="mv_unavailable">이 기기는 한 번에 한 채널만 재생할 수 있습니다.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">실시간</string>
+    <string name="ts_paused">일시정지됨</string>
+    <string name="ts_behind_live">실시간보다 %1$s 늦음</string>
+    <string name="ts_can_rewind">최대 %1$s 전까지</string>
+    <string name="ts_preparing">일시정지 버퍼 시작 중…</string>
+    <string name="ts_failed">이 채널은 일시정지와 되감기를 할 수 없어 실시간으로 계속 재생됩니다.</string>
+    <string name="ts_setting_desc">일시정지, 되감기 후 실시간으로 따라잡을 수 있습니다. 채널 자체에 되감기 범위가 있으면 그것을 사용하고, 없으면 일시정지한 순간부터 OpenTV가 이 기기에 채널 사본을 보관합니다(채널을 바꾸면 삭제됩니다).</string>
+    <string name="ts_minutes">되감기 버퍼</string>
+    <string name="ts_minutes_desc">일시정지한 뒤 얼마나 뒤로 되감을 수 있는지 정합니다. 여유 공간에 따라서도 제한됩니다.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">TV 프레임 레이트 맞추기</string>
+    <string name="afr_subtitle">재생하는 동안 TV를 프로그램의 프레임 레이트(24, 25, 50…)로 전환해 움직임이 끊기지 않게 합니다. 일부 TV는 전환할 때 잠시 화면이 꺼집니다.</string>
+    <string name="speed_title">속도</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">매일 이 시간에 녹화</string>
+    <string name="rec_record_weekly">매주 이 시간에 녹화</string>
+    <string name="rec_slot_set_daily">%1$s: 매일 이 시간에 녹화됩니다</string>
+    <string name="rec_slot_set_weekly">%1$s: 매주 이 시간에 녹화됩니다</string>
+    <string name="rec_slot_daily">매일 %1$s · %2$s</string>
+    <string name="rec_slot_weekly">매주 %1$s %2$s · %3$s</string>
+    <string name="rec_slot_next">다음: %1$s</string>
+    <string name="recset_saf_network_hint">USB 드라이브뿐 아니라 시스템 폴더 선택기에 보이는 폴더라면 어디든 사용할 수 있습니다. 네트워크 공유(SMB)나 클라우드 폴더를 선택기에 추가하는 저장소 앱을 사용하면 그곳에 바로 녹화할 수 있습니다. 네트워크 폴더에 녹화하려면 안정적인 연결이 필요합니다.</string>
+    <string name="recset_saf_unreachable">지금은 이 폴더에 접근할 수 없습니다. 드라이브를 다시 연결하거나, 저장소 앱을 확인하거나, 폴더를 다시 선택하세요.</string>
 </resources>

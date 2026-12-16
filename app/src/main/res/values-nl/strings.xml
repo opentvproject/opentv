@@ -902,4 +902,189 @@
     <string name="diag_session_watched">%s bekeken</string>
     <string name="diag_clear">Diagnosegegevens wissen</string>
     <string name="diag_privacy">Alles hier wordt alleen op dit apparaat gemeten en bewaard. Er wordt niets geüpload.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Gids vernieuwen elke</string>
+    <string name="epg_refresh_note">Hoe vaak OpenTV de gids en zenderlijst op de achtergrond downloadt. “Gids nu bijwerken” werkt altijd meteen.</string>
+    <string name="epg_refresh_hours">%1$d u</string>
+    <string name="epg_for_provider">Deze gids gebruiken voor</string>
+    <string name="epg_for_all_providers">Elke provider</string>
+    <string name="epg_extra_for_provider">Extra gids voor %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">Bij %1$d zender zijn de gidstijden verschoven. Wijzig dit via het menu van die zender in de gids.</item>
+        <item quantity="other">Bij %1$d zenders zijn de gidstijden verschoven. Wijzig dit via het menu van elke zender in de gids.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Gidstijden kloppen niet…</string>
+    <string name="guide_menu_mapping">Gids voor deze zender kiezen…</string>
+    <string name="guide_offset_title">Gids van deze zender verschuiven</string>
+    <string name="guide_offset_no_guide">Deze zender heeft nog geen gids. Kies eerst de gids en verschuif hem daarna als de tijden niet kloppen.</string>
+    <string name="guide_offset_none">Gidstijden zoals gepubliceerd</string>
+    <string name="guide_offset_current">Gids %1$s verschoven</string>
+    <string name="guide_offset_note">Geldt voor elke zender die de gids “%1$s” gebruikt.</string>
+    <string name="guide_offset_step">%1$s verschuiven</string>
+    <string name="guide_offset_reset">Terug naar de gepubliceerde tijden</string>
+    <string name="guide_mapping_title">Kies een gids</string>
+    <string name="guide_mapping_current_auto">Nu: automatisch gekoppeld op naam.</string>
+    <string name="guide_mapping_current_manual">Nu: handmatig gekozen (%1$s).</string>
+    <string name="guide_mapping_search">Gidszenders zoeken</string>
+    <string name="guide_mapping_use_auto">Weer automatisch koppelen</string>
+    <string name="guide_mapping_no_results">Geen gidszender met die naam. Probeer een kortere naam, of zet een gids voor je regio aan in Instellingen → Tv-gids.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">In de gids</string>
+    <string name="guide_search_on_now">Nu op · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Hiervoor is al een herinnering ingesteld</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Begint over %1$d minuut op %2$s</item>
+        <item quantity="other">Begint over %1$d minuten op %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Herinnering</string>
+    <string name="reminder_alert_switch">Overschakelen</string>
+    <string name="reminder_alert_dismiss">Sluiten</string>
+    <string name="reminder_alert_stay">Hier blijven</string>
+    <string name="reminder_alert_switching_in">Overschakelen over %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Vorige zender</string>
+    <string name="zap_number">Nummer</string>
+    <string name="zap_pad_hint">Zendernummer</string>
+    <string name="zap_pad_go">Ga</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Live tv en herinneringen</string>
+    <string name="livetv_subtitle">Zappen, gidsvoorbeeld, opstarten en herinneringen</string>
+    <string name="livetv_section_zapping">Van zender wisselen</string>
+    <string name="livetv_zap_delay_title">Wachten voor afstemmen</string>
+    <string name="livetv_zap_delay_note">De zendernaam verandert meteen; het beeld wacht zo lang op een volgende druk, dus als je CH+ ingedrukt houdt over tien zenders, opent alleen de zender waar je stopt. Korter voelt vlotter; langer is vriendelijker voor een trage box.</string>
+    <string name="livetv_zap_keys_note">In volledig scherm: Omhoog/Omlaag of CH+/CH− wisselen van zender, cijfertoetsen typen een zendernummer en de Last-toets van de afstandsbediening (of de knop Vorige zender in de balk) gaat terug naar de vorige zender. De knop Nummer opent een cijferblok.</string>
+    <string name="livetv_section_preview">Gidsvoorbeeld</string>
+    <string name="livetv_preview_default_note">Speelt de zender zonder geluid af in de gids. Standaard aan op een tv, uit op een telefoon.</string>
+    <string name="livetv_preview_delay_title">Wachten voor voorbeeld</string>
+    <string name="livetv_preview_delay_note">Als het voorbeeld de gemarkeerde zender volgt (Instellingen → Beeld en afspelen), wacht het tot de markering zo lang stilstaat voordat het afstemt.</string>
+    <string name="livetv_delay_instant">Direct</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Opstarten</string>
+    <string name="livetv_boot_title">OpenTV openen als de tv start</string>
+    <string name="livetv_boot_subtitle">Voor een box die alleen voor tv wordt gebruikt. Combineer met “Laatste zender hervatten bij opstarten” in Beeld en afspelen om meteen op een zender te starten.</string>
+    <string name="livetv_boot_needs_overlay">Android laat een app alleen bij het opstarten openen als die “Weergeven vóór andere apps” mag. OpenTV tekent niets over andere apps; het heeft de toestemming alleen hiervoor nodig.</string>
+    <string name="livetv_boot_blocked_play">Deze Android-versie laat apps uit Google Play zichzelf niet openen bij het opstarten. Stel OpenTV in plaats daarvan in als startscherm-app van de tv, als je box dat toestaat.</string>
+    <string name="livetv_boot_open_overlay">“Weergeven vóór andere apps” openen</string>
+    <string name="livetv_boot_last_channel_note">Openen op de laatst bekeken zender is een aparte schakelaar: “Laatste zender hervatten bij opstarten”, in Beeld en afspelen.</string>
+    <string name="livetv_no_settings_page">Deze box heeft daar geen instellingenpagina voor. Kijk onder Instellingen → Apps → OpenTV → Rechten.</string>
+    <string name="livetv_section_reminders">Herinneringen</string>
+    <string name="livetv_lead_title">Herinner mij</string>
+    <string name="livetv_lead_note">Hoe vroeg een herinnering afgaat. Herinneringen met automatisch overschakelen wisselen altijd bij de start van zender.</string>
+    <string name="livetv_lead_at_start">Bij de start</string>
+    <string name="livetv_lead_minutes">%1$d min van tevoren</string>
+    <string name="livetv_notifications_off">Meldingen staan uit, dus een herinnering kan je niet bereiken als OpenTV gesloten is.</string>
+    <string name="livetv_exact_off">Exacte wekkers staan uit, dus herinneringen kunnen een paar minuten te laat afgaan.</string>
+    <string name="livetv_allow">Toestaan</string>
+    <string name="livetv_no_reminders">Geen. Stel er een in vanuit een programma in de gids, of via Zoeken.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Back-up en herstel</string>
+    <string name="backup_subtitle">Providers, favorieten, instellingen, herinneringen en opnames opslaan in een bestand</string>
+    <string name="backup_export_title">Back-up maken</string>
+    <string name="backup_export_note">Slaat je providers, gidsen, favoriete, verborgen en hernoemde zenders, zendervolgorde, instellingen, herinneringen, terugkerende opnames en opgeslagen multiviews op in een bestand naar keuze. Opgenomen programma\'s en de gids zelf worden niet meegenomen.</string>
+    <string name="backup_include_logins">Inloggegevens van providers meenemen</string>
+    <string name="backup_logins_warning_title">Je inloggegevens in het bestand zetten?</string>
+    <string name="backup_logins_warning">Het bestand bevat je gebruikersnamen, wachtwoorden en MAC-adressen van providers, en andere opgeslagen wachtwoorden, als leesbare tekst. Iedereen die het bestand krijgt, kan je abonnement gebruiken. Bewaar het alleen op een privéplek en deel het niet.\n\nZonder inloggegevens komen providers uitgeschakeld terug en vragen ze opnieuw om in te loggen.</string>
+    <string name="backup_logins_include">Inloggegevens meenemen</string>
+    <string name="backup_logins_warning_short">Deze back-up bevat je inloggegevens als leesbare tekst. Houd hem privé.</string>
+    <string name="backup_export_button">Back-up opslaan…</string>
+    <string name="backup_saved">Back-up opgeslagen.</string>
+    <string name="backup_save_failed">Kan de back-up niet opslaan.</string>
+    <string name="backup_import_title">Herstellen</string>
+    <string name="backup_import_note">Voegt de inhoud van een back-up toe aan dit apparaat. Hier wordt niets verwijderd: providers die al zijn ingesteld blijven behouden en worden gekoppeld, en zenderkeuzes worden aan de jouwe toegevoegd.</string>
+    <string name="backup_import_button">Kies een back-up…</string>
+    <string name="backup_working">Bezig…</string>
+    <string name="backup_not_a_backup">Dat bestand is geen OpenTV-back-up.</string>
+    <string name="backup_too_new">Die back-up is gemaakt met een nieuwere OpenTV. Werk de app bij en probeer het opnieuw.</string>
+    <string name="backup_restore_confirm_title">Deze back-up herstellen?</string>
+    <string name="backup_restore_summary">Gemaakt %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d provider</item>
+        <item quantity="other">%d providers</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d zenderkeuze (favoriet, verborgen of hernoemd)</item>
+        <item quantity="other">%d zenderkeuzes (favoriet, verborgen of hernoemd)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Deze back-up bevat geen inloggegevens: nieuwe providers blijven uitgeschakeld tot je hun inloggegevens invult bij Providers.</string>
+    <string name="backup_restore_merge_note">Het downloaden van de zenders van elke provider kan een paar minuten duren.</string>
+    <string name="backup_restore_button">Herstellen</string>
+    <string name="backup_restore_failed">Het herstel is halverwege gestopt. Wat al is hersteld, blijft behouden; je kunt het opnieuw uitvoeren.</string>
+    <string name="backup_restored_title">Hersteld</string>
+    <string name="backup_restored_summary">Providers toegevoegd: %1$d, al aanwezig: %2$d. Zenderkeuzes toegepast: %3$d. Herinneringen: %4$d.</string>
+    <string name="backup_restored_need_login">Wacht op inloggegevens: %1$s. Open Providers om ze in te vullen.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d zenderkeuze wordt toegepast zodra de zenders van de provider zijn geladen.</item>
+        <item quantity="other">%d zenderkeuzes worden toegepast zodra de zenders van hun providers zijn geladen.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV start nu opnieuw om de herstelde instellingen te gebruiken.</string>
+    <string name="backup_restart">Opnieuw starten</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Kijk naar maximaal %1$d zenders tegelijk. Voeg een zender toe om te beginnen.</string>
+    <string name="mv_add_channel">Zender toevoegen</string>
+    <string name="mv_add_to_multiview">Toevoegen aan multiview</string>
+    <string name="mv_change_channel">Andere zender</string>
+    <string name="mv_remove">Verwijderen uit multiview</string>
+    <string name="mv_swap">Wisselen met andere tegel</string>
+    <string name="mv_swap_hint">Ga naar de tegel om mee te wisselen en druk op OK. Terug annuleert.</string>
+    <string name="mv_full_screen">Volledig scherm</string>
+    <string name="mv_exit_full_screen">Terug naar multiview</string>
+    <string name="mv_open_player">Openen in de speler</string>
+    <string name="mv_layout_side_by_side">Indeling: naast elkaar</string>
+    <string name="mv_layout_one_plus_two">Indeling: één groot, twee klein</string>
+    <string name="mv_layout_one_plus_three">Indeling: één groot, drie klein</string>
+    <string name="mv_layout_grid">Indeling: raster van vier</string>
+    <string name="mv_save">Deze multiview opslaan</string>
+    <string name="mv_saved">Opgeslagen multiviews</string>
+    <string name="mv_name">Naam</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Opgeslagen als %1$s</string>
+    <string name="mv_pick_channel">Kies een zender</string>
+    <string name="mv_on_screen">Op het scherm</string>
+    <string name="mv_tile_failed">Deze zender is niet gestart.</string>
+    <string name="mv_tile_limit">Je provider weigerde nog een stream. Je abonnement staat misschien minder zenders tegelijk toe dan multiview nu afspeelt.</string>
+    <string name="mv_tile_hint">OK voor opties</string>
+    <string name="mv_limit">Dit apparaat kan %1$d zenders tegelijk afspelen.</string>
+    <string name="mv_menu_title">Tegel %1$d · %2$s</string>
+    <string name="mv_no_channels">Nog geen zenders om uit te kiezen.</string>
+    <string name="mv_unavailable">Dit apparaat kan maar één zender tegelijk afspelen.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Live</string>
+    <string name="ts_paused">Gepauzeerd</string>
+    <string name="ts_behind_live">%1$s achter op live</string>
+    <string name="ts_can_rewind">tot %1$s terug</string>
+    <string name="ts_preparing">Pauzebuffer starten…</string>
+    <string name="ts_failed">Deze zender kan niet worden gepauzeerd en teruggespoeld, dus hij gaat live door.</string>
+    <string name="ts_setting_desc">Pauzeren, terugspoelen en weer bijlopen tot live. Gebruikt het eigen terugspoelvenster van de zender als die er een heeft; anders bewaart OpenTV vanaf het moment dat je pauzeert een kopie van de zender op dit apparaat (die wordt verwijderd als je van zender wisselt).</string>
+    <string name="ts_minutes">Terugspoelbuffer</string>
+    <string name="ts_minutes_desc">Hoe ver je kunt terugspoelen na het pauzeren. Ook beperkt door vrije ruimte.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Framerate van de tv aanpassen</string>
+    <string name="afr_subtitle">Zet de tv tijdens het afspelen op de framerate van het programma (24, 25, 50…), zodat beweging niet hapert. Sommige tv\'s worden even zwart bij het overschakelen.</string>
+    <string name="speed_title">Snelheid</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Elke dag op deze tijd opnemen</string>
+    <string name="rec_record_weekly">Elke week op deze tijd opnemen</string>
+    <string name="rec_slot_set_daily">%1$s wordt elke dag op deze tijd opgenomen</string>
+    <string name="rec_slot_set_weekly">%1$s wordt elke week op deze tijd opgenomen</string>
+    <string name="rec_slot_daily">Elke dag om %1$s op %2$s</string>
+    <string name="rec_slot_weekly">Elke %1$s om %2$s op %3$s</string>
+    <string name="rec_slot_next">volgende %1$s</string>
+    <string name="recset_saf_network_hint">Elke map die de systeemkiezer toont werkt hier, niet alleen USB-drives: met een opslag-app die netwerkshares (SMB) of cloudmappen aan de kiezer toevoegt, kun je er rechtstreeks naartoe opnemen. Opnemen naar een netwerkmap vraagt een stabiele verbinding.</string>
+    <string name="recset_saf_unreachable">Deze map is nu niet bereikbaar. Sluit de drive opnieuw aan, controleer de opslag-app of kies de map opnieuw.</string>
 </resources>

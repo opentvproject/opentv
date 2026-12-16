@@ -902,4 +902,189 @@
     <string name="diag_session_watched">regardé %s</string>
     <string name="diag_clear">Effacer les données de diagnostic</string>
     <string name="diag_privacy">Tout est mesuré et conservé uniquement sur cet appareil. Rien n\'est envoyé.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Actualiser le guide toutes les</string>
+    <string name="epg_refresh_note">Fréquence à laquelle OpenTV télécharge le guide et la liste des chaînes en arrière-plan. « Mettre à jour le guide maintenant » fonctionne toujours immédiatement.</string>
+    <string name="epg_refresh_hours">%1$d h</string>
+    <string name="epg_for_provider">Utiliser ce guide pour</string>
+    <string name="epg_for_all_providers">Tous les fournisseurs</string>
+    <string name="epg_extra_for_provider">Guide supplémentaire pour %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d chaîne a ses horaires de guide décalés. Modifiez-les depuis le menu de cette chaîne dans le guide.</item>
+        <item quantity="other">%1$d chaînes ont leurs horaires de guide décalés. Modifiez-les depuis le menu de chaque chaîne dans le guide.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Horaires du guide erronés…</string>
+    <string name="guide_menu_mapping">Choisir le guide de cette chaîne…</string>
+    <string name="guide_offset_title">Décaler le guide de cette chaîne</string>
+    <string name="guide_offset_no_guide">Cette chaîne n\'a pas encore de guide. Choisissez d\'abord son guide, puis décalez-le si les horaires ne correspondent pas.</string>
+    <string name="guide_offset_none">Horaires du guide tels que publiés</string>
+    <string name="guide_offset_current">Guide décalé de %1$s</string>
+    <string name="guide_offset_note">S\'applique à toutes les chaînes qui utilisent le guide « %1$s ».</string>
+    <string name="guide_offset_step">Décaler de %1$s</string>
+    <string name="guide_offset_reset">Revenir aux horaires publiés</string>
+    <string name="guide_mapping_title">Choisir un guide</string>
+    <string name="guide_mapping_current_auto">Actuellement : associé automatiquement par le nom.</string>
+    <string name="guide_mapping_current_manual">Actuellement : choisi manuellement (%1$s).</string>
+    <string name="guide_mapping_search">Rechercher parmi les chaînes du guide</string>
+    <string name="guide_mapping_use_auto">Associer de nouveau automatiquement</string>
+    <string name="guide_mapping_no_results">Aucune chaîne du guide ne porte ce nom. Essayez un nom plus court, ou activez un guide pour votre région dans Paramètres → Guide TV.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">Dans le guide</string>
+    <string name="guide_search_on_now">En ce moment · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Un rappel est déjà programmé pour ce programme</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Commence dans %1$d minute sur %2$s</item>
+        <item quantity="other">Commence dans %1$d minutes sur %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Rappel</string>
+    <string name="reminder_alert_switch">Basculer</string>
+    <string name="reminder_alert_dismiss">Ignorer</string>
+    <string name="reminder_alert_stay">Rester ici</string>
+    <string name="reminder_alert_switching_in">Bascule dans %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Chaîne précédente</string>
+    <string name="zap_number">Numéro</string>
+    <string name="zap_pad_hint">Numéro de chaîne</string>
+    <string name="zap_pad_go">Valider</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">TV en direct et rappels</string>
+    <string name="livetv_subtitle">Changement de chaîne, aperçu dans le guide, démarrage et rappels</string>
+    <string name="livetv_section_zapping">Changement de chaîne</string>
+    <string name="livetv_zap_delay_title">Délai avant de changer</string>
+    <string name="livetv_zap_delay_note">Le nom de la chaîne change aussitôt ; l\'image attend ce délai au cas où vous appuieriez de nouveau, si bien que maintenir CH+ sur dix chaînes n\'ouvre que celle où vous vous arrêtez. Plus court, c\'est plus réactif ; plus long ménage un boîtier lent.</string>
+    <string name="livetv_zap_keys_note">En plein écran : Haut/Bas ou CH+/CH− changent de chaîne, les touches numériques saisissent un numéro de chaîne, et la touche « chaîne précédente » de la télécommande (ou le bouton Chaîne précédente de la barre) revient à la chaîne d\'avant. Le bouton Numéro ouvre un pavé numérique.</string>
+    <string name="livetv_section_preview">Aperçu dans le guide</string>
+    <string name="livetv_preview_default_note">Lit la chaîne dans le guide, sans le son. Activé par défaut sur un téléviseur, désactivé sur un téléphone.</string>
+    <string name="livetv_preview_delay_title">Délai avant l\'aperçu</string>
+    <string name="livetv_preview_delay_note">Quand l\'aperçu suit la chaîne sélectionnée (Paramètres → Affichage et lecture), il attend que la sélection reste immobile pendant ce délai avant de se lancer.</string>
+    <string name="livetv_delay_instant">Immédiat</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Démarrage</string>
+    <string name="livetv_boot_title">Ouvrir OpenTV au démarrage du téléviseur</string>
+    <string name="livetv_boot_subtitle">Pour un boîtier dédié à la TV. Combinez avec « Reprendre la dernière chaîne au démarrage » dans Affichage et lecture pour démarrer directement sur une chaîne.</string>
+    <string name="livetv_boot_needs_overlay">Android ne permet à une application de s\'ouvrir au démarrage que si elle peut « Afficher par-dessus les autres applis ». OpenTV n\'affiche rien par-dessus les autres applis ; il n\'a besoin de cette autorisation que pour cela.</string>
+    <string name="livetv_boot_blocked_play">Cette version d\'Android ne permet pas aux applications de Google Play de s\'ouvrir seules au démarrage. Définissez plutôt OpenTV comme application d\'accueil du téléviseur, si votre boîtier le permet.</string>
+    <string name="livetv_boot_open_overlay">Ouvrir « Afficher par-dessus les autres applis »</string>
+    <string name="livetv_boot_last_channel_note">L\'ouverture sur la dernière chaîne regardée est un réglage distinct : « Reprendre la dernière chaîne au démarrage », dans Affichage et lecture.</string>
+    <string name="livetv_no_settings_page">Ce boîtier n\'a pas de page de réglages pour cela. Regardez dans Paramètres → Applications → OpenTV → Autorisations.</string>
+    <string name="livetv_section_reminders">Rappels</string>
+    <string name="livetv_lead_title">Me prévenir</string>
+    <string name="livetv_lead_note">Combien de temps à l\'avance un rappel se déclenche. Les rappels avec bascule automatique changent toujours de chaîne au début.</string>
+    <string name="livetv_lead_at_start">Au début</string>
+    <string name="livetv_lead_minutes">%1$d min avant</string>
+    <string name="livetv_notifications_off">Les notifications sont désactivées : un rappel ne peut donc pas vous parvenir quand OpenTV est fermé.</string>
+    <string name="livetv_exact_off">Les alarmes exactes sont désactivées : les rappels peuvent se déclencher avec quelques minutes de retard.</string>
+    <string name="livetv_allow">Autoriser</string>
+    <string name="livetv_no_reminders">Aucun. Programmez-en un depuis un programme du guide, ou depuis Rechercher.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Sauvegarde et restauration</string>
+    <string name="backup_subtitle">Enregistrer fournisseurs, favoris, paramètres, rappels et enregistrements dans un fichier</string>
+    <string name="backup_export_title">Sauvegarder</string>
+    <string name="backup_export_note">Enregistre vos fournisseurs, guides, chaînes favorites, masquées et renommées, l\'ordre des chaînes, les paramètres, les rappels, les enregistrements récurrents et les Multiview enregistrés dans un fichier de votre choix. Les programmes enregistrés et le guide lui-même ne sont pas inclus.</string>
+    <string name="backup_include_logins">Inclure les identifiants des fournisseurs</string>
+    <string name="backup_logins_warning_title">Mettre vos identifiants dans le fichier ?</string>
+    <string name="backup_logins_warning">Le fichier contiendra en clair les noms d\'utilisateur, mots de passe et adresses MAC de vos fournisseurs, ainsi que les autres mots de passe enregistrés. Toute personne qui obtient le fichier peut utiliser votre abonnement. Conservez-le uniquement dans un endroit privé et ne le partagez pas.\n\nSans identifiants, les fournisseurs reviennent désactivés et redemandent leurs identifiants.</string>
+    <string name="backup_logins_include">Inclure les identifiants</string>
+    <string name="backup_logins_warning_short">Cette sauvegarde contiendra vos identifiants en clair. Gardez-la privée.</string>
+    <string name="backup_export_button">Enregistrer la sauvegarde…</string>
+    <string name="backup_saved">Sauvegarde enregistrée.</string>
+    <string name="backup_save_failed">Impossible d\'enregistrer la sauvegarde.</string>
+    <string name="backup_import_title">Restaurer</string>
+    <string name="backup_import_note">Ajoute le contenu d\'une sauvegarde à cet appareil. Rien n\'est supprimé ici : les fournisseurs déjà configurés sont conservés et associés, et les choix de chaînes s\'ajoutent aux vôtres.</string>
+    <string name="backup_import_button">Choisir une sauvegarde…</string>
+    <string name="backup_working">En cours…</string>
+    <string name="backup_not_a_backup">Ce fichier n\'est pas une sauvegarde OpenTV.</string>
+    <string name="backup_too_new">Cette sauvegarde provient d\'une version plus récente d\'OpenTV. Mettez l\'application à jour, puis réessayez.</string>
+    <string name="backup_restore_confirm_title">Restaurer cette sauvegarde ?</string>
+    <string name="backup_restore_summary">Créée : %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d fournisseur</item>
+        <item quantity="other">%d fournisseurs</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d choix de chaîne (favorite, masquée ou renommée)</item>
+        <item quantity="other">%d choix de chaînes (favorites, masquées ou renommées)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Cette sauvegarde ne contient aucun identifiant : les nouveaux fournisseurs reviennent désactivés jusqu\'à ce que vous saisissiez leurs identifiants dans Fournisseurs.</string>
+    <string name="backup_restore_merge_note">Le téléchargement des chaînes de chaque fournisseur peut prendre quelques minutes.</string>
+    <string name="backup_restore_button">Restaurer</string>
+    <string name="backup_restore_failed">La restauration s\'est arrêtée en cours de route. Ce qui a déjà été restauré est conservé ; vous pouvez la relancer.</string>
+    <string name="backup_restored_title">Restauration terminée</string>
+    <string name="backup_restored_summary">Fournisseurs ajoutés : %1$d, déjà présents : %2$d. Choix de chaînes appliqués : %3$d. Rappels : %4$d.</string>
+    <string name="backup_restored_need_login">En attente d\'identifiants : %1$s. Ouvrez Fournisseurs pour les saisir.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d choix de chaîne sera appliqué une fois les chaînes de son fournisseur chargées.</item>
+        <item quantity="other">%d choix de chaînes seront appliqués une fois les chaînes de leurs fournisseurs chargées.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV redémarre maintenant pour appliquer les paramètres restaurés.</string>
+    <string name="backup_restart">Redémarrer</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Regardez jusqu\'à %1$d chaînes à la fois. Ajoutez une chaîne pour commencer.</string>
+    <string name="mv_add_channel">Ajouter une chaîne</string>
+    <string name="mv_add_to_multiview">Ajouter au Multiview</string>
+    <string name="mv_change_channel">Changer de chaîne</string>
+    <string name="mv_remove">Retirer du Multiview</string>
+    <string name="mv_swap">Échanger avec une autre vignette</string>
+    <string name="mv_swap_hint">Placez-vous sur la vignette à échanger et appuyez sur OK. Retour pour annuler.</string>
+    <string name="mv_full_screen">Plein écran</string>
+    <string name="mv_exit_full_screen">Retour au Multiview</string>
+    <string name="mv_open_player">Ouvrir dans le lecteur</string>
+    <string name="mv_layout_side_by_side">Disposition : côte à côte</string>
+    <string name="mv_layout_one_plus_two">Disposition : une grande, deux petites</string>
+    <string name="mv_layout_one_plus_three">Disposition : une grande, trois petites</string>
+    <string name="mv_layout_grid">Disposition : grille de quatre</string>
+    <string name="mv_save">Enregistrer ce Multiview</string>
+    <string name="mv_saved">Multiview enregistrés</string>
+    <string name="mv_name">Nom</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Enregistré sous %1$s</string>
+    <string name="mv_pick_channel">Choisir une chaîne</string>
+    <string name="mv_on_screen">À l\'écran</string>
+    <string name="mv_tile_failed">Cette chaîne n\'a pas démarré.</string>
+    <string name="mv_tile_limit">Votre fournisseur a refusé un flux supplémentaire. Votre abonnement autorise peut-être moins de chaînes simultanées que le Multiview n\'en lit.</string>
+    <string name="mv_tile_hint">OK pour les options</string>
+    <string name="mv_limit">Cet appareil peut lire %1$d chaînes à la fois.</string>
+    <string name="mv_menu_title">Vignette %1$d · %2$s</string>
+    <string name="mv_no_channels">Aucune chaîne à choisir pour l\'instant.</string>
+    <string name="mv_unavailable">Cet appareil ne peut lire qu\'une chaîne à la fois.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Direct</string>
+    <string name="ts_paused">En pause</string>
+    <string name="ts_behind_live">%1$s de retard sur le direct</string>
+    <string name="ts_can_rewind">jusqu\'à %1$s en arrière</string>
+    <string name="ts_preparing">Démarrage du tampon de pause…</string>
+    <string name="ts_failed">Cette chaîne ne peut pas être mise en pause ni reculée, elle continue donc en direct.</string>
+    <string name="ts_setting_desc">Mettez en pause, reculez et rattrapez le direct. Utilise la fenêtre de retour en arrière de la chaîne si elle en a une ; sinon, OpenTV conserve une copie de la chaîne sur cet appareil dès que vous mettez en pause (elle est supprimée quand vous changez de chaîne).</string>
+    <string name="ts_minutes">Tampon de retour en arrière</string>
+    <string name="ts_minutes_desc">Jusqu\'où vous pouvez reculer une fois en pause. Également limité par l\'espace libre.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Adapter la fréquence d\'images du téléviseur</string>
+    <string name="afr_subtitle">Passe le téléviseur à la fréquence d\'images du programme (24, 25, 50…) pendant la lecture, pour éviter les saccades. Certains téléviseurs affichent un écran noir un instant lors du changement.</string>
+    <string name="speed_title">Vitesse</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Enregistrer chaque jour à cette heure</string>
+    <string name="rec_record_weekly">Enregistrer chaque semaine à cette heure</string>
+    <string name="rec_slot_set_daily">%1$s sera enregistré à cette heure chaque jour</string>
+    <string name="rec_slot_set_weekly">%1$s sera enregistré à cette heure chaque semaine</string>
+    <string name="rec_slot_daily">Chaque jour à %1$s sur %2$s</string>
+    <string name="rec_slot_weekly">Chaque %1$s à %2$s sur %3$s</string>
+    <string name="rec_slot_next">prochain : %1$s</string>
+    <string name="recset_saf_network_hint">Tout dossier proposé par le sélecteur du système fonctionne ici, pas seulement les clés USB : une application de stockage qui ajoute des partages réseau (SMB) ou des dossiers cloud au sélecteur vous permet d\'y enregistrer directement. L\'enregistrement vers un dossier réseau nécessite une connexion stable.</string>
+    <string name="recset_saf_unreachable">Ce dossier est inaccessible pour le moment. Rebranchez le disque, vérifiez l\'application de stockage ou choisissez à nouveau le dossier.</string>
 </resources>

@@ -963,4 +963,190 @@
     <string name="diag_session_watched">watched %s</string>
     <string name="diag_clear">Clear diagnostics data</string>
     <string name="diag_privacy">Everything here is measured and kept on this device only. Nothing is uploaded.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Refresh the guide every</string>
+    <string name="epg_refresh_note">How often OpenTV downloads the guide and channel list in the background. \"Update guide now\" always works straight away.</string>
+    <string name="epg_refresh_hours">%1$d h</string>
+    <string name="epg_for_provider">Use this guide for</string>
+    <string name="epg_for_all_providers">Any provider</string>
+    <string name="epg_extra_for_provider">Extra guide for %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d channel has its guide times moved. Change it from that channel\'s menu in the guide.</item>
+        <item quantity="other">%1$d channels have their guide times moved. Change them from each channel\'s menu in the guide.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Guide times are wrong…</string>
+    <string name="guide_menu_mapping">Choose this channel\'s guide…</string>
+    <string name="guide_offset_title">Move this channel\'s guide</string>
+    <string name="guide_offset_no_guide">This channel has no guide yet. Choose its guide first, then move it if the times are out.</string>
+    <string name="guide_offset_none">Guide times as published</string>
+    <string name="guide_offset_current">Guide moved %1$s</string>
+    <string name="guide_offset_note">Applies to every channel that uses the guide \"%1$s\".</string>
+    <string name="guide_offset_step">Move %1$s</string>
+    <string name="guide_offset_reset">Back to the published times</string>
+    <string name="guide_mapping_title">Choose a guide</string>
+    <string name="guide_mapping_current_auto">Now: matched automatically by name.</string>
+    <string name="guide_mapping_current_manual">Now: chosen by hand (%1$s).</string>
+    <string name="guide_mapping_search">Search the guide channels</string>
+    <string name="guide_mapping_use_auto">Match automatically again</string>
+    <string name="guide_mapping_no_results">No guide channel by that name. Try a shorter name, or turn on a guide for your region in Settings → TV guide.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">In the guide</string>
+    <string name="guide_search_on_now">On now · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">A reminder is already set for this</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Starts in %1$d minute on %2$s</item>
+        <item quantity="other">Starts in %1$d minutes on %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Reminder</string>
+    <string name="reminder_alert_switch">Switch</string>
+    <string name="reminder_alert_dismiss">Dismiss</string>
+    <string name="reminder_alert_stay">Stay here</string>
+    <string name="reminder_alert_switching_in">Switching in %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Last channel</string>
+    <string name="zap_number">Number</string>
+    <string name="zap_pad_hint">Channel number</string>
+    <string name="zap_pad_go">Go</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Live TV &amp; reminders</string>
+    <string name="livetv_subtitle">Channel changing, guide preview, start-up and reminders</string>
+    <string name="livetv_section_zapping">Changing channel</string>
+    <string name="livetv_zap_delay_title">Wait before tuning</string>
+    <string name="livetv_zap_delay_note">The channel name changes at once; the picture waits this long for another press, so holding CH+ through ten channels only opens the one you stop on. Shorter feels snappier; longer is kinder to a slow box.</string>
+    <string name="livetv_zap_keys_note">In full screen: Up/Down or CH+/CH− change channel, number keys type a channel number, and the remote\'s Last key (or the Last channel button on the bar) goes back to the channel before. The Number button opens a number pad.</string>
+    <string name="livetv_section_preview">Guide preview</string>
+    <string name="livetv_preview_default_note">Plays the channel inside the guide, muted. On by default on a TV, off on a phone.</string>
+    <string name="livetv_preview_delay_title">Wait before previewing</string>
+    <string name="livetv_preview_delay_note">When the preview follows the highlighted channel (Settings → Display &amp; playback), it waits for the highlight to rest this long before tuning.</string>
+    <string name="livetv_delay_instant">Instant</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Start-up</string>
+    <string name="livetv_boot_title">Open OpenTV when the TV starts</string>
+    <string name="livetv_boot_subtitle">For a box used only for TV. Combine with \"Resume last channel on startup\" in Display &amp; playback to start straight on a channel.</string>
+    <string name="livetv_boot_needs_overlay">Android only lets an app open at start-up if it may \"Display over other apps\". OpenTV draws nothing over other apps; it needs the permission for this alone.</string>
+    <string name="livetv_boot_blocked_play">This version of Android does not let apps from Google Play open themselves at start-up. Set OpenTV as the TV\'s home app instead, if your box allows it.</string>
+    <string name="livetv_boot_open_overlay">Open \"Display over other apps\"</string>
+    <string name="livetv_boot_last_channel_note">Opening on the last channel watched is a separate switch: \"Resume last channel on startup\", in Display &amp; playback.</string>
+    <string name="livetv_no_settings_page">This box has no settings page for that. Look under Settings → Apps → OpenTV → Permissions.</string>
+    <string name="livetv_section_reminders">Reminders</string>
+    <string name="livetv_lead_title">Remind me</string>
+    <string name="livetv_lead_note">How early a reminder goes off. Auto-switch reminders always change channel at the start.</string>
+    <string name="livetv_lead_at_start">At the start</string>
+    <string name="livetv_lead_minutes">%1$d min before</string>
+    <string name="livetv_notifications_off">Notifications are off, so a reminder cannot reach you while OpenTV is closed.</string>
+    <string name="livetv_exact_off">Exact alarms are off, so reminders may go off a few minutes late.</string>
+    <string name="livetv_allow">Allow</string>
+    <string name="livetv_no_reminders">None. Set one from a programme in the guide, or from Search.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Back up &amp; restore</string>
+    <string name="backup_subtitle">Save providers, favourites, settings, reminders and recordings to a file</string>
+    <string name="backup_export_title">Back up</string>
+    <string name="backup_export_note">Saves your providers, guides, favourite, hidden and renamed channels, channel order, settings, reminders, recurring recordings and saved multiviews to a file you choose. Recorded programmes and the guide itself are not included.</string>
+    <string name="backup_include_logins">Include provider logins</string>
+    <string name="backup_logins_warning_title">Put your logins in the file?</string>
+    <string name="backup_logins_warning">The file will contain your provider usernames, passwords and MAC addresses, and other saved passwords, as plain text. Anyone who gets the file can use your subscription. Only keep it somewhere private, and do not share it.\n\nWithout logins, providers come back switched off and ask for their login again.</string>
+    <string name="backup_logins_include">Include logins</string>
+    <string name="backup_logins_warning_short">This backup will contain your logins in plain text. Keep it private.</string>
+    <string name="backup_export_button">Save backup…</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_save_failed">Could not save the backup.</string>
+    <string name="backup_import_title">Restore</string>
+    <string name="backup_import_note">Adds what a backup holds to this device. Nothing here is deleted: providers already set up are kept and matched, and channel choices are added to yours.</string>
+    <string name="backup_import_button">Choose a backup…</string>
+    <string name="backup_working">Working…</string>
+    <string name="backup_not_a_backup">That file is not an OpenTV backup.</string>
+    <string name="backup_too_new">That backup was made by a newer OpenTV. Update the app, then try again.</string>
+    <string name="backup_restore_confirm_title">Restore this backup?</string>
+    <string name="backup_restore_summary">Made %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d provider</item>
+        <item quantity="other">%d providers</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d channel choice (favourite, hidden or renamed)</item>
+        <item quantity="other">%d channel choices (favourite, hidden or renamed)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">This backup has no logins: new providers come back switched off until you type their login in Providers.</string>
+    <string name="backup_restore_merge_note">Downloading each provider\'s channels can take a few minutes.</string>
+    <string name="backup_restore_button">Restore</string>
+    <string name="backup_restore_failed">The restore stopped part-way. Anything already restored is kept; you can run it again.</string>
+    <string name="backup_restored_title">Restored</string>
+    <string name="backup_restored_summary">Providers added: %1$d, already here: %2$d. Channel choices applied: %3$d. Reminders: %4$d.</string>
+    <string name="backup_restored_need_login">Waiting for a login: %1$s. Open Providers to type it in.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d channel choice will be applied once its provider\'s channels have loaded.</item>
+        <item quantity="other">%d channel choices will be applied once their providers\' channels have loaded.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV restarts now to use the restored settings.</string>
+    <string name="backup_restart">Restart</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Watch up to %1$d channels at once. Add a channel to start.</string>
+    <string name="mv_add_channel">Add channel</string>
+    <string name="mv_add_to_multiview">Add to multiview</string>
+    <string name="mv_change_channel">Change channel</string>
+    <string name="mv_remove">Remove from multiview</string>
+    <string name="mv_swap">Swap with another tile</string>
+    <string name="mv_swap_hint">Move to the tile to swap with and press OK. Back cancels.</string>
+    <string name="mv_full_screen">Full screen</string>
+    <string name="mv_exit_full_screen">Back to multiview</string>
+    <string name="mv_open_player">Open in the player</string>
+    <string name="mv_layout_side_by_side">Layout: side by side</string>
+    <string name="mv_layout_one_plus_two">Layout: one large, two small</string>
+    <string name="mv_layout_one_plus_three">Layout: one large, three small</string>
+    <string name="mv_layout_grid">Layout: grid of four</string>
+    <string name="mv_save">Save this multiview</string>
+    <string name="mv_saved">Saved multiviews</string>
+    <string name="mv_name">Name</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Saved as %1$s</string>
+    <string name="mv_pick_channel">Choose a channel</string>
+    <string name="mv_on_screen">On screen</string>
+    <string name="mv_tile_failed">This channel didn\'t start.</string>
+    <string name="mv_tile_limit">Your provider refused another stream. Your plan may allow fewer channels at once than multiview is playing.</string>
+    <string name="mv_tile_hint">OK for options</string>
+    <string name="mv_limit">This device can play %1$d channels at once.</string>
+    <string name="mv_menu_title">Tile %1$d · %2$s</string>
+    <string name="mv_no_channels">No channels to choose from yet.</string>
+    <string name="mv_unavailable">This device can only play one channel at a time.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Live</string>
+    <string name="ts_paused">Paused</string>
+    <string name="ts_behind_live">%1$s behind live</string>
+    <string name="ts_can_rewind">up to %1$s back</string>
+    <string name="ts_preparing">Starting the pause buffer…</string>
+    <string name="ts_failed">This channel can\'t be paused and rewound, so it carries on live.</string>
+    <string name="ts_setting_desc">Pause, rewind and catch up to live. Uses the channel\'s own rewind window when it has one; otherwise OpenTV keeps a copy of the channel on this device from the moment you pause (it is deleted when you change channel).</string>
+    <string name="ts_minutes">Rewind buffer</string>
+    <string name="ts_minutes_desc">How far back you can rewind once paused. Limited by free space too.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Match the TV\'s frame rate</string>
+    <string name="afr_subtitle">Switch the TV to the programme\'s frame rate (24, 25, 50…) while it plays, so motion doesn\'t judder. Some TVs go dark for a moment when they switch.</string>
+    <string name="speed_title">Speed</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Record every day at this time</string>
+    <string name="rec_record_weekly">Record every week at this time</string>
+    <string name="rec_slot_set_daily">%1$s will record at this time every day</string>
+    <string name="rec_slot_set_weekly">%1$s will record at this time every week</string>
+    <string name="rec_slot_daily">Every day at %1$s on %2$s</string>
+    <string name="rec_slot_weekly">Every %1$s at %2$s on %3$s</string>
+    <string name="rec_slot_next">next %1$s</string>
+    <string name="recset_saf_network_hint">Any folder the system picker shows works here, not only USB drives: a storage app that adds network shares (SMB) or cloud folders to the picker lets you record straight to them. Recording to a network folder needs a steady connection.</string>
+    <string name="recset_saf_unreachable">This folder can\'t be reached right now. Plug the drive back in, check the storage app, or choose the folder again.</string>
 </resources>

@@ -922,4 +922,199 @@
     <string name="diag_session_watched">sledováno %s</string>
     <string name="diag_clear">Vymazat diagnostická data</string>
     <string name="diag_privacy">Vše zde se měří a ukládá pouze v tomto zařízení. Nic se neodesílá.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Obnovovat program každých</string>
+    <string name="epg_refresh_note">Jak často OpenTV stahuje na pozadí program a seznam kanálů. „Aktualizovat program nyní“ funguje vždy okamžitě.</string>
+    <string name="epg_refresh_hours">%1$d h</string>
+    <string name="epg_for_provider">Použít tento program pro</string>
+    <string name="epg_for_all_providers">Libovolný poskytovatel</string>
+    <string name="epg_extra_for_provider">Další program pro %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d kanál má posunuté časy v programu. Změníte to v nabídce tohoto kanálu v průvodci.</item>
+        <item quantity="few">%1$d kanály mají posunuté časy v programu. Změníte to v nabídce každého kanálu v průvodci.</item>
+        <item quantity="many">%1$d kanálu má posunuté časy v programu. Změníte to v nabídce každého kanálu v průvodci.</item>
+        <item quantity="other">%1$d kanálů má posunuté časy v programu. Změníte to v nabídce každého kanálu v průvodci.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Časy v programu nesedí…</string>
+    <string name="guide_menu_mapping">Vybrat program tohoto kanálu…</string>
+    <string name="guide_offset_title">Posunout program tohoto kanálu</string>
+    <string name="guide_offset_no_guide">Tento kanál zatím nemá program. Nejprve mu program vyberte a pak ho posuňte, pokud časy nesedí.</string>
+    <string name="guide_offset_none">Časy podle programu</string>
+    <string name="guide_offset_current">Program posunut o %1$s</string>
+    <string name="guide_offset_note">Platí pro všechny kanály, které používají program „%1$s“.</string>
+    <string name="guide_offset_step">Posunout o %1$s</string>
+    <string name="guide_offset_reset">Zpět na zveřejněné časy</string>
+    <string name="guide_mapping_title">Vyberte program</string>
+    <string name="guide_mapping_current_auto">Nyní: přiřazeno automaticky podle názvu.</string>
+    <string name="guide_mapping_current_manual">Nyní: vybráno ručně (%1$s).</string>
+    <string name="guide_mapping_search">Hledat kanály v programu</string>
+    <string name="guide_mapping_use_auto">Znovu přiřazovat automaticky</string>
+    <string name="guide_mapping_no_results">V programu není kanál s tímto názvem. Zkuste kratší název nebo zapněte program pro svůj region v Nastavení → TV program.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">V průvodci</string>
+    <string name="guide_search_on_now">Právě běží · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Připomenutí je už nastaveno</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Začíná za %1$d minutu na %2$s</item>
+        <item quantity="few">Začíná za %1$d minuty na %2$s</item>
+        <item quantity="many">Začíná za %1$d minuty na %2$s</item>
+        <item quantity="other">Začíná za %1$d minut na %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Připomenutí</string>
+    <string name="reminder_alert_switch">Přepnout</string>
+    <string name="reminder_alert_dismiss">Zavřít</string>
+    <string name="reminder_alert_stay">Zůstat</string>
+    <string name="reminder_alert_switching_in">Přepnutí za %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Předchozí kanál</string>
+    <string name="zap_number">Číslo</string>
+    <string name="zap_pad_hint">Číslo kanálu</string>
+    <string name="zap_pad_go">Přejít</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Živé TV a připomenutí</string>
+    <string name="livetv_subtitle">Přepínání kanálů, náhled v průvodci, spuštění a připomenutí</string>
+    <string name="livetv_section_zapping">Přepínání kanálů</string>
+    <string name="livetv_zap_delay_title">Prodleva před naladěním</string>
+    <string name="livetv_zap_delay_note">Název kanálu se změní hned; obraz počká tak dlouho na další stisk, takže když podržíte CH+ přes deset kanálů, otevře se jen ten, na kterém skončíte. Kratší je svižnější; delší šetří pomalý přijímač.</string>
+    <string name="livetv_zap_keys_note">Na celé obrazovce: Nahoru/Dolů nebo CH+/CH− přepínají kanál, číselná tlačítka zadávají číslo kanálu a tlačítko Last na ovladači (nebo tlačítko „Předchozí kanál“ na liště) vrátí předchozí kanál. Tlačítko „Číslo“ otevře číselnou klávesnici.</string>
+    <string name="livetv_section_preview">Náhled v průvodci</string>
+    <string name="livetv_preview_default_note">Přehrává kanál přímo v průvodci, bez zvuku. Ve výchozím stavu zapnuto na televizi, vypnuto na telefonu.</string>
+    <string name="livetv_preview_delay_title">Prodleva před náhledem</string>
+    <string name="livetv_preview_delay_note">Když náhled sleduje zvýrazněný kanál (Nastavení → Zobrazení a přehrávání), počká, až zvýraznění na kanálu zůstane tak dlouho, a teprve pak ho naladí.</string>
+    <string name="livetv_delay_instant">Okamžitě</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Spuštění</string>
+    <string name="livetv_boot_title">Otevřít OpenTV po zapnutí televize</string>
+    <string name="livetv_boot_subtitle">Pro přijímač používaný jen na TV. V kombinaci s volbou „Po spuštění obnovit poslední kanál“ v sekci Zobrazení a přehrávání začne rovnou na kanálu.</string>
+    <string name="livetv_boot_needs_overlay">Android dovolí aplikaci otevřít se při spuštění jen tehdy, když má oprávnění „Zobrazení přes ostatní aplikace“. OpenTV přes jiné aplikace nic nezobrazuje; oprávnění potřebuje jen kvůli tomuto.</string>
+    <string name="livetv_boot_blocked_play">Tato verze Androidu nedovoluje aplikacím z Google Play, aby se samy otevřely při spuštění. Pokud to váš přijímač umožňuje, nastavte OpenTV jako domovskou aplikaci televize.</string>
+    <string name="livetv_boot_open_overlay">Otevřít „Zobrazení přes ostatní aplikace“</string>
+    <string name="livetv_boot_last_channel_note">Otevření naposledy sledovaného kanálu je samostatný přepínač: „Po spuštění obnovit poslední kanál“ v sekci Zobrazení a přehrávání.</string>
+    <string name="livetv_no_settings_page">Tento přijímač pro to nemá stránku nastavení. Podívejte se do Nastavení → Aplikace → OpenTV → Oprávnění.</string>
+    <string name="livetv_section_reminders">Připomenutí</string>
+    <string name="livetv_lead_title">Připomenout</string>
+    <string name="livetv_lead_note">Jak dlouho předem se připomenutí ozve. Připomenutí s automatickým přepnutím vždy přepnou kanál na začátku.</string>
+    <string name="livetv_lead_at_start">Na začátku</string>
+    <string name="livetv_lead_minutes">%1$d min předem</string>
+    <string name="livetv_notifications_off">Oznámení jsou vypnutá, takže když je OpenTV zavřené, připomenutí se k vám nedostane.</string>
+    <string name="livetv_exact_off">Přesné budíky jsou vypnuté, takže se připomenutí mohou ozvat o několik minut později.</string>
+    <string name="livetv_allow">Povolit</string>
+    <string name="livetv_no_reminders">Žádná. Nastavte si ho u pořadu v průvodci nebo ve Vyhledávání.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Záloha a obnovení</string>
+    <string name="backup_subtitle">Uložit poskytovatele, oblíbené, nastavení, připomenutí a nahrávky do souboru</string>
+    <string name="backup_export_title">Zálohovat</string>
+    <string name="backup_export_note">Uloží do zvoleného souboru vaše poskytovatele, programy, oblíbené, skryté a přejmenované kanály, pořadí kanálů, nastavení, připomenutí, opakované nahrávky a uložená rozložení Multiview. Nahrané pořady a samotný program se neukládají.</string>
+    <string name="backup_include_logins">Zahrnout přihlašovací údaje poskytovatelů</string>
+    <string name="backup_logins_warning_title">Uložit přihlašovací údaje do souboru?</string>
+    <string name="backup_logins_warning">Soubor bude obsahovat uživatelská jména, hesla a MAC adresy poskytovatelů a další uložená hesla jako prostý text. Kdokoli soubor získá, může používat vaše předplatné. Uchovávejte ho jen na soukromém místě a nesdílejte ho.\n\nBez přihlašovacích údajů se poskytovatelé obnoví vypnutí a znovu si o přihlášení řeknou.</string>
+    <string name="backup_logins_include">Zahrnout přihlašovací údaje</string>
+    <string name="backup_logins_warning_short">Tato záloha bude obsahovat přihlašovací údaje jako prostý text. Uchovejte ji v soukromí.</string>
+    <string name="backup_export_button">Uložit zálohu…</string>
+    <string name="backup_saved">Záloha uložena.</string>
+    <string name="backup_save_failed">Zálohu se nepodařilo uložit.</string>
+    <string name="backup_import_title">Obnovit</string>
+    <string name="backup_import_note">Přidá obsah zálohy do tohoto zařízení. Nic se tu nemaže: již nastavení poskytovatelé zůstanou a spárují se a volby kanálů se přidají k vašim.</string>
+    <string name="backup_import_button">Vybrat zálohu…</string>
+    <string name="backup_working">Probíhá…</string>
+    <string name="backup_not_a_backup">Tento soubor není záloha OpenTV.</string>
+    <string name="backup_too_new">Tuto zálohu vytvořila novější verze OpenTV. Aktualizujte aplikaci a zkuste to znovu.</string>
+    <string name="backup_restore_confirm_title">Obnovit tuto zálohu?</string>
+    <string name="backup_restore_summary">Vytvořeno %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d poskytovatel</item>
+        <item quantity="few">%d poskytovatelé</item>
+        <item quantity="many">%d poskytovatele</item>
+        <item quantity="other">%d poskytovatelů</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d volba kanálu (oblíbený, skrytý nebo přejmenovaný)</item>
+        <item quantity="few">%d volby kanálů (oblíbené, skryté nebo přejmenované)</item>
+        <item quantity="many">%d volby kanálů (oblíbené, skryté nebo přejmenované)</item>
+        <item quantity="other">%d voleb kanálů (oblíbené, skryté nebo přejmenované)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Tato záloha neobsahuje přihlašovací údaje: noví poskytovatelé se obnoví vypnutí, dokud nezadáte jejich přihlášení v sekci Poskytovatelé.</string>
+    <string name="backup_restore_merge_note">Stažení kanálů od každého poskytovatele může trvat několik minut.</string>
+    <string name="backup_restore_button">Obnovit</string>
+    <string name="backup_restore_failed">Obnovení se zastavilo v polovině. Co už bylo obnoveno, zůstává; můžete ho spustit znovu.</string>
+    <string name="backup_restored_title">Obnoveno</string>
+    <string name="backup_restored_summary">Přidaní poskytovatelé: %1$d, již existující: %2$d. Použité volby kanálů: %3$d. Připomenutí: %4$d.</string>
+    <string name="backup_restored_need_login">Čeká na přihlášení: %1$s. Zadejte ho v sekci Poskytovatelé.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d volba kanálu se použije, až se načtou kanály jejího poskytovatele.</item>
+        <item quantity="few">%d volby kanálů se použijí, až se načtou kanály jejich poskytovatelů.</item>
+        <item quantity="many">%d volby kanálů se použije, až se načtou kanály jejich poskytovatelů.</item>
+        <item quantity="other">%d voleb kanálů se použije, až se načtou kanály jejich poskytovatelů.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV se nyní restartuje, aby použilo obnovená nastavení.</string>
+    <string name="backup_restart">Restartovat</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Sledujte více kanálů najednou (až %1$d). Začněte přidáním kanálu.</string>
+    <string name="mv_add_channel">Přidat kanál</string>
+    <string name="mv_add_to_multiview">Přidat do Multiview</string>
+    <string name="mv_change_channel">Změnit kanál</string>
+    <string name="mv_remove">Odebrat z Multiview</string>
+    <string name="mv_swap">Prohodit s jiným oknem</string>
+    <string name="mv_swap_hint">Přejděte na okno, se kterým chcete prohodit, a stiskněte OK. Zpět akci zruší.</string>
+    <string name="mv_full_screen">Celá obrazovka</string>
+    <string name="mv_exit_full_screen">Zpět do Multiview</string>
+    <string name="mv_open_player">Otevřít v přehrávači</string>
+    <string name="mv_layout_side_by_side">Rozložení: vedle sebe</string>
+    <string name="mv_layout_one_plus_two">Rozložení: jedno velké, dvě malá</string>
+    <string name="mv_layout_one_plus_three">Rozložení: jedno velké, tři malá</string>
+    <string name="mv_layout_grid">Rozložení: mřížka čtyř</string>
+    <string name="mv_save">Uložit toto rozložení Multiview</string>
+    <string name="mv_saved">Uložená rozložení Multiview</string>
+    <string name="mv_name">Název</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Uloženo jako %1$s</string>
+    <string name="mv_pick_channel">Vyberte kanál</string>
+    <string name="mv_on_screen">Na obrazovce</string>
+    <string name="mv_tile_failed">Tento kanál se nespustil.</string>
+    <string name="mv_tile_limit">Poskytovatel odmítl další stream. Váš tarif možná povoluje méně souběžných kanálů, než kolik jich Multiview přehrává.</string>
+    <string name="mv_tile_hint">OK pro možnosti</string>
+    <string name="mv_limit">Nejvyšší počet kanálů, které toto zařízení přehraje najednou: %1$d.</string>
+    <string name="mv_menu_title">Okno %1$d · %2$s</string>
+    <string name="mv_no_channels">Zatím nejsou žádné kanály na výběr.</string>
+    <string name="mv_unavailable">Toto zařízení může přehrávat jen jeden kanál najednou.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Živě</string>
+    <string name="ts_paused">Pozastaveno</string>
+    <string name="ts_behind_live">%1$s za živým vysíláním</string>
+    <string name="ts_can_rewind">až %1$s zpět</string>
+    <string name="ts_preparing">Spouštění vyrovnávací paměti pro pozastavení…</string>
+    <string name="ts_failed">Tento kanál nelze pozastavit ani přetočit, takže dál běží živě.</string>
+    <string name="ts_setting_desc">Pozastavení, přetáčení zpět a dohnání živého vysílání. Pokud má kanál vlastní okno pro přetáčení, použije se; jinak OpenTV od chvíle pozastavení ukládá kopii kanálu do tohoto zařízení (smaže se při přepnutí kanálu).</string>
+    <string name="ts_minutes">Paměť pro přetáčení</string>
+    <string name="ts_minutes_desc">Jak daleko zpět můžete po pozastavení přetočit. Omezeno i volným místem.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Přizpůsobit snímkovou frekvenci televize</string>
+    <string name="afr_subtitle">Během přehrávání přepne televizi na snímkovou frekvenci pořadu (24, 25, 50…), aby pohyb necukal. Některé televize při přepnutí na chvíli ztmavnou.</string>
+    <string name="speed_title">Rychlost</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Nahrávat každý den v tento čas</string>
+    <string name="rec_record_weekly">Nahrávat každý týden v tento čas</string>
+    <string name="rec_slot_set_daily">%1$s se bude nahrávat každý den v tento čas</string>
+    <string name="rec_slot_set_weekly">%1$s se bude nahrávat každý týden v tento čas</string>
+    <string name="rec_slot_daily">Každý den v %1$s na %2$s</string>
+    <string name="rec_slot_weekly">Každý týden (%1$s) v %2$s na %3$s</string>
+    <string name="rec_slot_next">příště %1$s</string>
+    <string name="recset_saf_network_hint">Funguje tu každá složka, kterou ukáže systémový výběr, nejen USB disky: aplikace úložiště, která do výběru přidá síťová sdílení (SMB) nebo cloudové složky, vám umožní nahrávat přímo do nich. Nahrávání do síťové složky vyžaduje stabilní připojení.</string>
+    <string name="recset_saf_unreachable">Tato složka je teď nedostupná. Znovu připojte disk, zkontrolujte aplikaci úložiště nebo složku vyberte znovu.</string>
 </resources>

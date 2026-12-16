@@ -959,4 +959,190 @@
     <string name="diag_session_watched">%s assistidos</string>
     <string name="diag_clear">Limpar dados de diagnóstico</string>
     <string name="diag_privacy">Todas as medições e informações são armazenadas exclusivamente neste dispositivo. Nenhum dado é enviado para servidores externos.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Atualizar o guia a cada</string>
+    <string name="epg_refresh_note">Com que frequência o OpenTV baixa o guia e a lista de canais em segundo plano. “Atualizar guia agora” funciona sempre na hora.</string>
+    <string name="epg_refresh_hours">%1$d h</string>
+    <string name="epg_for_provider">Usar este guia para</string>
+    <string name="epg_for_all_providers">Qualquer provedor</string>
+    <string name="epg_extra_for_provider">Guia extra para %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d canal está com os horários do guia ajustados. Altere isso pelo menu desse canal no guia.</item>
+        <item quantity="other">%1$d canais estão com os horários do guia ajustados. Altere isso pelo menu de cada canal no guia.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Horários do guia errados…</string>
+    <string name="guide_menu_mapping">Escolher o guia deste canal…</string>
+    <string name="guide_offset_title">Ajustar o guia deste canal</string>
+    <string name="guide_offset_no_guide">Este canal ainda não tem guia. Escolha o guia dele primeiro e depois ajuste-o se os horários estiverem errados.</string>
+    <string name="guide_offset_none">Horários do guia como publicados</string>
+    <string name="guide_offset_current">Guia ajustado em %1$s</string>
+    <string name="guide_offset_note">Vale para todos os canais que usam o guia “%1$s”.</string>
+    <string name="guide_offset_step">Ajustar %1$s</string>
+    <string name="guide_offset_reset">Voltar aos horários publicados</string>
+    <string name="guide_mapping_title">Escolher um guia</string>
+    <string name="guide_mapping_current_auto">Agora: associado automaticamente pelo nome.</string>
+    <string name="guide_mapping_current_manual">Agora: escolhido manualmente (%1$s).</string>
+    <string name="guide_mapping_search">Buscar nos canais do guia</string>
+    <string name="guide_mapping_use_auto">Associar automaticamente de novo</string>
+    <string name="guide_mapping_no_results">Nenhum canal do guia com esse nome. Tente um nome mais curto ou ative um guia para sua região em Configurações → Guia de TV.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">No guia</string>
+    <string name="guide_search_on_now">No ar agora · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Já existe um lembrete para isto</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Começa em %1$d minuto em %2$s</item>
+        <item quantity="other">Começa em %1$d minutos em %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Lembrete</string>
+    <string name="reminder_alert_switch">Mudar</string>
+    <string name="reminder_alert_dismiss">Dispensar</string>
+    <string name="reminder_alert_stay">Ficar aqui</string>
+    <string name="reminder_alert_switching_in">Mudando em %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Último canal</string>
+    <string name="zap_number">Número</string>
+    <string name="zap_pad_hint">Número do canal</string>
+    <string name="zap_pad_go">Ir</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">TV ao vivo e lembretes</string>
+    <string name="livetv_subtitle">Troca de canal, prévia no guia, inicialização e lembretes</string>
+    <string name="livetv_section_zapping">Troca de canal</string>
+    <string name="livetv_zap_delay_title">Espera antes de sintonizar</string>
+    <string name="livetv_zap_delay_note">O nome do canal muda na hora; a imagem espera esse tempo por outro toque, então segurar CH+ por dez canais abre só aquele em que você parar. Mais curto parece mais ágil; mais longo poupa um aparelho lento.</string>
+    <string name="livetv_zap_keys_note">Em tela cheia: Cima/Baixo ou CH+/CH− trocam de canal, as teclas numéricas digitam o número de um canal e a tecla Último do controle remoto (ou o botão Último canal na barra) volta ao canal anterior. O botão Número abre um teclado numérico.</string>
+    <string name="livetv_section_preview">Prévia no guia</string>
+    <string name="livetv_preview_default_note">Reproduz o canal dentro do guia, sem som. Ativada por padrão na TV, desativada no celular.</string>
+    <string name="livetv_preview_delay_title">Espera antes da prévia</string>
+    <string name="livetv_preview_delay_note">Quando a prévia acompanha o canal destacado (Configurações → Exibição e reprodução), ela espera o destaque ficar parado por esse tempo antes de sintonizar.</string>
+    <string name="livetv_delay_instant">Imediato</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Inicialização</string>
+    <string name="livetv_boot_title">Abrir o OpenTV quando a TV ligar</string>
+    <string name="livetv_boot_subtitle">Para um aparelho usado só para TV. Combine com “Retomar o último canal ao iniciar”, em Exibição e reprodução, para começar direto em um canal.</string>
+    <string name="livetv_boot_needs_overlay">O Android só deixa um app abrir na inicialização se ele puder “Sobrepor a outros apps”. O OpenTV não desenha nada sobre outros apps; ele precisa da permissão só para isso.</string>
+    <string name="livetv_boot_blocked_play">Esta versão do Android não deixa apps do Google Play se abrirem sozinhos na inicialização. Se o seu aparelho permitir, defina o OpenTV como app de tela inicial da TV.</string>
+    <string name="livetv_boot_open_overlay">Abrir “Sobrepor a outros apps”</string>
+    <string name="livetv_boot_last_channel_note">Abrir no último canal assistido é uma opção separada: “Retomar o último canal ao iniciar”, em Exibição e reprodução.</string>
+    <string name="livetv_no_settings_page">Este aparelho não tem uma página de configurações para isso. Procure em Configurações → Apps → OpenTV → Permissões.</string>
+    <string name="livetv_section_reminders">Lembretes</string>
+    <string name="livetv_lead_title">Lembrar-me</string>
+    <string name="livetv_lead_note">Com quanta antecedência o lembrete dispara. Lembretes com mudança automática sempre trocam de canal no início.</string>
+    <string name="livetv_lead_at_start">No início</string>
+    <string name="livetv_lead_minutes">%1$d min antes</string>
+    <string name="livetv_notifications_off">As notificações estão desativadas, então um lembrete não chega até você com o OpenTV fechado.</string>
+    <string name="livetv_exact_off">Os alarmes exatos estão desativados, então os lembretes podem disparar alguns minutos atrasados.</string>
+    <string name="livetv_allow">Permitir</string>
+    <string name="livetv_no_reminders">Nenhum. Defina um a partir de um programa no guia ou na Busca.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Backup e restauração</string>
+    <string name="backup_subtitle">Salve provedores, favoritos, configurações, lembretes e gravações em um arquivo</string>
+    <string name="backup_export_title">Fazer backup</string>
+    <string name="backup_export_note">Salva seus provedores, guias, canais favoritos, ocultos e renomeados, a ordem dos canais, configurações, lembretes, gravações recorrentes e multitelas salvas em um arquivo de sua escolha. Programas gravados e o próprio guia não são incluídos.</string>
+    <string name="backup_include_logins">Incluir logins dos provedores</string>
+    <string name="backup_logins_warning_title">Colocar seus logins no arquivo?</string>
+    <string name="backup_logins_warning">O arquivo terá seus nomes de usuário, senhas e endereços MAC dos provedores, e outras senhas salvas, em texto simples. Qualquer pessoa com o arquivo pode usar sua assinatura. Guarde-o em local privado e não o compartilhe.\n\nSem os logins, os provedores voltam desativados e pedem o login de novo.</string>
+    <string name="backup_logins_include">Incluir logins</string>
+    <string name="backup_logins_warning_short">Este backup terá seus logins em texto simples. Mantenha-o privado.</string>
+    <string name="backup_export_button">Salvar backup…</string>
+    <string name="backup_saved">Backup salvo.</string>
+    <string name="backup_save_failed">Não foi possível salvar o backup.</string>
+    <string name="backup_import_title">Restaurar</string>
+    <string name="backup_import_note">Adiciona a este dispositivo o que o backup contém. Nada aqui é excluído: provedores já configurados são mantidos e associados, e as escolhas de canais são somadas às suas.</string>
+    <string name="backup_import_button">Escolher um backup…</string>
+    <string name="backup_working">Processando…</string>
+    <string name="backup_not_a_backup">Esse arquivo não é um backup do OpenTV.</string>
+    <string name="backup_too_new">Esse backup foi feito por uma versão mais nova do OpenTV. Atualize o app e tente de novo.</string>
+    <string name="backup_restore_confirm_title">Restaurar este backup?</string>
+    <string name="backup_restore_summary">Feito em %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d provedor</item>
+        <item quantity="other">%d provedores</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d escolha de canal (favorito, oculto ou renomeado)</item>
+        <item quantity="other">%d escolhas de canais (favoritos, ocultos ou renomeados)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Este backup não tem logins: novos provedores voltam desativados até você digitar o login deles em Provedores.</string>
+    <string name="backup_restore_merge_note">Baixar os canais de cada provedor pode levar alguns minutos.</string>
+    <string name="backup_restore_button">Restaurar</string>
+    <string name="backup_restore_failed">A restauração parou no meio. O que já foi restaurado é mantido; você pode executá-la de novo.</string>
+    <string name="backup_restored_title">Restaurado</string>
+    <string name="backup_restored_summary">Provedores adicionados: %1$d, já existentes: %2$d. Escolhas de canais aplicadas: %3$d. Lembretes: %4$d.</string>
+    <string name="backup_restored_need_login">Aguardando login: %1$s. Abra Provedores para digitá-lo.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d escolha de canal será aplicada quando os canais do provedor terminarem de carregar.</item>
+        <item quantity="other">%d escolhas de canais serão aplicadas quando os canais dos provedores terminarem de carregar.</item>
+    </plurals>
+    <string name="backup_restored_restart">O OpenTV vai reiniciar agora para usar as configurações restauradas.</string>
+    <string name="backup_restart">Reiniciar</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multitela</string>
+    <string name="mv_empty">Assista a até %1$d canais ao mesmo tempo. Adicione um canal para começar.</string>
+    <string name="mv_add_channel">Adicionar canal</string>
+    <string name="mv_add_to_multiview">Adicionar à multitela</string>
+    <string name="mv_change_channel">Trocar canal</string>
+    <string name="mv_remove">Remover da multitela</string>
+    <string name="mv_swap">Trocar com outro quadro</string>
+    <string name="mv_swap_hint">Vá até o quadro com que quer trocar e pressione OK. Voltar cancela.</string>
+    <string name="mv_full_screen">Tela cheia</string>
+    <string name="mv_exit_full_screen">Voltar à multitela</string>
+    <string name="mv_open_player">Abrir no player</string>
+    <string name="mv_layout_side_by_side">Layout: lado a lado</string>
+    <string name="mv_layout_one_plus_two">Layout: um grande, dois pequenos</string>
+    <string name="mv_layout_one_plus_three">Layout: um grande, três pequenos</string>
+    <string name="mv_layout_grid">Layout: grade de quatro</string>
+    <string name="mv_save">Salvar esta multitela</string>
+    <string name="mv_saved">Multitelas salvas</string>
+    <string name="mv_name">Nome</string>
+    <string name="mv_default_name">Multitela</string>
+    <string name="mv_saved_as">Salva como %1$s</string>
+    <string name="mv_pick_channel">Escolha um canal</string>
+    <string name="mv_on_screen">Na tela</string>
+    <string name="mv_tile_failed">Este canal não iniciou.</string>
+    <string name="mv_tile_limit">Seu provedor recusou outra transmissão. Seu plano pode permitir menos canais simultâneos do que a multitela está reproduzindo.</string>
+    <string name="mv_tile_hint">OK para opções</string>
+    <string name="mv_limit">Este dispositivo reproduz até %1$d canais ao mesmo tempo.</string>
+    <string name="mv_menu_title">Quadro %1$d · %2$s</string>
+    <string name="mv_no_channels">Ainda não há canais para escolher.</string>
+    <string name="mv_unavailable">Este dispositivo só reproduz um canal por vez.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Ao vivo</string>
+    <string name="ts_paused">Pausado</string>
+    <string name="ts_behind_live">%1$s atrás do ao vivo</string>
+    <string name="ts_can_rewind">até %1$s para trás</string>
+    <string name="ts_preparing">Iniciando o buffer de pausa…</string>
+    <string name="ts_failed">Este canal não pode ser pausado nem retrocedido, então continua ao vivo.</string>
+    <string name="ts_setting_desc">Pause, retroceda e volte ao ao vivo. Usa a janela de retrocesso do próprio canal quando houver; caso contrário, o OpenTV guarda uma cópia do canal neste dispositivo a partir do momento em que você pausa (ela é apagada quando você troca de canal).</string>
+    <string name="ts_minutes">Buffer de retrocesso</string>
+    <string name="ts_minutes_desc">Até onde você pode retroceder depois de pausar. Também é limitado pelo espaço livre.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Ajustar a taxa de quadros da TV</string>
+    <string name="afr_subtitle">Muda a TV para a taxa de quadros do programa (24, 25, 50…) durante a reprodução, para que o movimento não trepide. Algumas TVs ficam pretas por um instante ao mudar.</string>
+    <string name="speed_title">Velocidade</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Gravar todo dia neste horário</string>
+    <string name="rec_record_weekly">Gravar toda semana neste horário</string>
+    <string name="rec_slot_set_daily">%1$s será gravado neste horário todos os dias</string>
+    <string name="rec_slot_set_weekly">%1$s será gravado neste horário todas as semanas</string>
+    <string name="rec_slot_daily">Todo dia às %1$s em %2$s</string>
+    <string name="rec_slot_weekly">Toda semana, %1$s às %2$s, em %3$s</string>
+    <string name="rec_slot_next">próxima: %1$s</string>
+    <string name="recset_saf_network_hint">Qualquer pasta que o seletor do sistema mostrar funciona aqui, não só unidades USB: um app de armazenamento que adicione compartilhamentos de rede (SMB) ou pastas na nuvem ao seletor permite gravar direto neles. Gravar em uma pasta de rede exige uma conexão estável.</string>
+    <string name="recset_saf_unreachable">Não é possível acessar esta pasta agora. Reconecte a unidade, verifique o app de armazenamento ou escolha a pasta de novo.</string>
 </resources>

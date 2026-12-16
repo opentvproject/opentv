@@ -892,4 +892,184 @@
     <string name="diag_session_watched">đã xem %s</string>
     <string name="diag_clear">Xóa dữ liệu chẩn đoán</string>
     <string name="diag_privacy">Mọi thứ ở đây được đo và lưu chỉ trên thiết bị này. Không có gì được tải lên.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Làm mới lịch phát mỗi</string>
+    <string name="epg_refresh_note">Tần suất OpenTV tải lịch phát và danh sách kênh ở chế độ nền. “Cập nhật lịch phát ngay” luôn có tác dụng tức thì.</string>
+    <string name="epg_refresh_hours">%1$d giờ</string>
+    <string name="epg_for_provider">Dùng lịch phát này cho</string>
+    <string name="epg_for_all_providers">Mọi nhà cung cấp</string>
+    <string name="epg_extra_for_provider">Lịch phát bổ sung cho %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="other">%1$d kênh đã được dời giờ lịch phát. Thay đổi trong menu của từng kênh trên lịch phát.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Giờ lịch phát bị sai…</string>
+    <string name="guide_menu_mapping">Chọn lịch phát cho kênh này…</string>
+    <string name="guide_offset_title">Dời lịch phát của kênh này</string>
+    <string name="guide_offset_no_guide">Kênh này chưa có lịch phát. Hãy chọn lịch phát trước, rồi dời nếu giờ bị lệch.</string>
+    <string name="guide_offset_none">Giờ lịch phát gốc</string>
+    <string name="guide_offset_current">Đã dời lịch phát %1$s</string>
+    <string name="guide_offset_note">Áp dụng cho mọi kênh dùng lịch phát “%1$s”.</string>
+    <string name="guide_offset_step">Dời %1$s</string>
+    <string name="guide_offset_reset">Trở về giờ gốc</string>
+    <string name="guide_mapping_title">Chọn lịch phát</string>
+    <string name="guide_mapping_current_auto">Hiện tại: tự động khớp theo tên.</string>
+    <string name="guide_mapping_current_manual">Hiện tại: chọn thủ công (%1$s).</string>
+    <string name="guide_mapping_search">Tìm kênh trong lịch phát</string>
+    <string name="guide_mapping_use_auto">Tự động khớp lại</string>
+    <string name="guide_mapping_no_results">Không có kênh lịch phát nào mang tên đó. Hãy thử tên ngắn hơn, hoặc bật lịch phát cho khu vực của bạn trong Cài đặt → Lịch phát TV.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">Trong lịch phát</string>
+    <string name="guide_search_on_now">Đang chiếu · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Đã đặt nhắc hẹn cho chương trình này</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="other">Bắt đầu sau %1$d phút trên %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Nhắc hẹn</string>
+    <string name="reminder_alert_switch">Chuyển</string>
+    <string name="reminder_alert_dismiss">Bỏ qua</string>
+    <string name="reminder_alert_stay">Ở lại đây</string>
+    <string name="reminder_alert_switching_in">Chuyển sau %1$d giây</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Kênh trước</string>
+    <string name="zap_number">Số</string>
+    <string name="zap_pad_hint">Số kênh</string>
+    <string name="zap_pad_go">Đi</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Truyền hình trực tiếp &amp; nhắc hẹn</string>
+    <string name="livetv_subtitle">Chuyển kênh, xem trước trong lịch phát, khởi động và nhắc hẹn</string>
+    <string name="livetv_section_zapping">Chuyển kênh</string>
+    <string name="livetv_zap_delay_title">Chờ trước khi mở kênh</string>
+    <string name="livetv_zap_delay_note">Tên kênh đổi ngay; hình ảnh chờ khoảng thời gian này xem bạn có bấm tiếp không, nên giữ CH+ qua mười kênh chỉ mở kênh bạn dừng lại. Ngắn hơn thì nhanh nhạy hơn; dài hơn thì nhẹ nhàng hơn với thiết bị chậm.</string>
+    <string name="livetv_zap_keys_note">Ở chế độ toàn màn hình: Lên/Xuống hoặc CH+/CH− để chuyển kênh, phím số để nhập số kênh, và phím Last trên điều khiển (hoặc nút Kênh trước trên thanh) để quay lại kênh trước đó. Nút Số mở bàn phím số.</string>
+    <string name="livetv_section_preview">Xem trước trong lịch phát</string>
+    <string name="livetv_preview_default_note">Phát kênh ngay trong lịch phát, ở chế độ tắt tiếng. Mặc định bật trên TV, tắt trên điện thoại.</string>
+    <string name="livetv_preview_delay_title">Chờ trước khi xem trước</string>
+    <string name="livetv_preview_delay_note">Khi phần xem trước đi theo kênh đang được chọn (Cài đặt → Hiển thị &amp; phát lại), nó chờ vùng chọn dừng yên trong khoảng này rồi mới mở kênh.</string>
+    <string name="livetv_delay_instant">Tức thì</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f giây</string>
+    <string name="livetv_section_startup">Khởi động</string>
+    <string name="livetv_boot_title">Mở OpenTV khi TV khởi động</string>
+    <string name="livetv_boot_subtitle">Dành cho thiết bị chỉ dùng để xem TV. Kết hợp với “Tiếp tục kênh gần nhất khi khởi động” trong Hiển thị &amp; phát lại để vào thẳng một kênh.</string>
+    <string name="livetv_boot_needs_overlay">Android chỉ cho phép ứng dụng tự mở khi khởi động nếu ứng dụng được phép “Hiển thị trên các ứng dụng khác”. OpenTV không hiển thị gì trên ứng dụng khác; nó chỉ cần quyền này cho việc đó.</string>
+    <string name="livetv_boot_blocked_play">Phiên bản Android này không cho ứng dụng từ Google Play tự mở khi khởi động. Thay vào đó, hãy đặt OpenTV làm ứng dụng màn hình chính của TV, nếu thiết bị của bạn cho phép.</string>
+    <string name="livetv_boot_open_overlay">Mở “Hiển thị trên các ứng dụng khác”</string>
+    <string name="livetv_boot_last_channel_note">Mở vào kênh xem gần nhất là một công tắc riêng: “Tiếp tục kênh gần nhất khi khởi động”, trong Hiển thị &amp; phát lại.</string>
+    <string name="livetv_no_settings_page">Thiết bị này không có trang cài đặt cho mục đó. Hãy xem trong Cài đặt → Ứng dụng → OpenTV → Quyền.</string>
+    <string name="livetv_section_reminders">Nhắc hẹn</string>
+    <string name="livetv_lead_title">Nhắc tôi</string>
+    <string name="livetv_lead_note">Nhắc hẹn báo trước bao lâu. Nhắc hẹn tự động chuyển luôn đổi kênh đúng lúc bắt đầu.</string>
+    <string name="livetv_lead_at_start">Lúc bắt đầu</string>
+    <string name="livetv_lead_minutes">Trước %1$d phút</string>
+    <string name="livetv_notifications_off">Thông báo đang tắt, nên nhắc hẹn không thể đến với bạn khi OpenTV đang đóng.</string>
+    <string name="livetv_exact_off">Báo thức chính xác đang tắt, nên nhắc hẹn có thể đến trễ vài phút.</string>
+    <string name="livetv_allow">Cho phép</string>
+    <string name="livetv_no_reminders">Chưa có. Hãy đặt từ một chương trình trong lịch phát, hoặc từ Tìm kiếm.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Sao lưu &amp; khôi phục</string>
+    <string name="backup_subtitle">Lưu nhà cung cấp, mục yêu thích, cài đặt, nhắc hẹn và bản ghi vào một tệp</string>
+    <string name="backup_export_title">Sao lưu</string>
+    <string name="backup_export_note">Lưu nhà cung cấp, lịch phát, các kênh yêu thích, đã ẩn và đã đổi tên, thứ tự kênh, cài đặt, nhắc hẹn, lịch ghi định kỳ và các bố cục đa màn hình đã lưu vào tệp bạn chọn. Không bao gồm các chương trình đã ghi và bản thân dữ liệu lịch phát.</string>
+    <string name="backup_include_logins">Bao gồm thông tin đăng nhập nhà cung cấp</string>
+    <string name="backup_logins_warning_title">Đưa thông tin đăng nhập vào tệp?</string>
+    <string name="backup_logins_warning">Tệp sẽ chứa tên người dùng, mật khẩu và địa chỉ MAC của nhà cung cấp, cùng các mật khẩu đã lưu khác, dưới dạng văn bản thuần. Bất kỳ ai có tệp đều có thể dùng gói thuê bao của bạn. Chỉ cất ở nơi riêng tư và không chia sẻ.\n\nNếu không có thông tin đăng nhập, nhà cung cấp sẽ được khôi phục ở trạng thái tắt và yêu cầu đăng nhập lại.</string>
+    <string name="backup_logins_include">Bao gồm thông tin đăng nhập</string>
+    <string name="backup_logins_warning_short">Bản sao lưu này sẽ chứa thông tin đăng nhập của bạn dưới dạng văn bản thuần. Hãy giữ kín.</string>
+    <string name="backup_export_button">Lưu bản sao lưu…</string>
+    <string name="backup_saved">Đã lưu bản sao lưu.</string>
+    <string name="backup_save_failed">Không thể lưu bản sao lưu.</string>
+    <string name="backup_import_title">Khôi phục</string>
+    <string name="backup_import_note">Thêm nội dung của bản sao lưu vào thiết bị này. Không có gì ở đây bị xóa: các nhà cung cấp đã thiết lập được giữ lại và khớp, còn các lựa chọn kênh được thêm vào lựa chọn của bạn.</string>
+    <string name="backup_import_button">Chọn bản sao lưu…</string>
+    <string name="backup_working">Đang xử lý…</string>
+    <string name="backup_not_a_backup">Tệp đó không phải bản sao lưu OpenTV.</string>
+    <string name="backup_too_new">Bản sao lưu đó được tạo bởi phiên bản OpenTV mới hơn. Hãy cập nhật ứng dụng rồi thử lại.</string>
+    <string name="backup_restore_confirm_title">Khôi phục bản sao lưu này?</string>
+    <string name="backup_restore_summary">Tạo lúc %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="other">%d nhà cung cấp</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="other">%d lựa chọn kênh (yêu thích, đã ẩn hoặc đã đổi tên)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Bản sao lưu này không có thông tin đăng nhập: nhà cung cấp mới sẽ ở trạng thái tắt cho đến khi bạn nhập thông tin đăng nhập trong Nhà cung cấp.</string>
+    <string name="backup_restore_merge_note">Việc tải kênh của từng nhà cung cấp có thể mất vài phút.</string>
+    <string name="backup_restore_button">Khôi phục</string>
+    <string name="backup_restore_failed">Quá trình khôi phục dừng giữa chừng. Những gì đã khôi phục vẫn được giữ; bạn có thể chạy lại.</string>
+    <string name="backup_restored_title">Đã khôi phục</string>
+    <string name="backup_restored_summary">Nhà cung cấp đã thêm: %1$d, đã có sẵn: %2$d. Lựa chọn kênh đã áp dụng: %3$d. Nhắc hẹn: %4$d.</string>
+    <string name="backup_restored_need_login">Đang chờ đăng nhập: %1$s. Mở Nhà cung cấp để nhập.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="other">%d lựa chọn kênh sẽ được áp dụng khi kênh của nhà cung cấp tải xong.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV sẽ khởi động lại ngay để dùng cài đặt đã khôi phục.</string>
+    <string name="backup_restart">Khởi động lại</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Đa màn hình</string>
+    <string name="mv_empty">Xem tối đa %1$d kênh cùng lúc. Thêm một kênh để bắt đầu.</string>
+    <string name="mv_add_channel">Thêm kênh</string>
+    <string name="mv_add_to_multiview">Thêm vào đa màn hình</string>
+    <string name="mv_change_channel">Đổi kênh</string>
+    <string name="mv_remove">Xóa khỏi đa màn hình</string>
+    <string name="mv_swap">Đổi chỗ với ô khác</string>
+    <string name="mv_swap_hint">Di chuyển đến ô muốn đổi chỗ rồi nhấn OK. Nhấn Quay lại để hủy.</string>
+    <string name="mv_full_screen">Toàn màn hình</string>
+    <string name="mv_exit_full_screen">Quay lại đa màn hình</string>
+    <string name="mv_open_player">Mở trong trình phát</string>
+    <string name="mv_layout_side_by_side">Bố cục: cạnh nhau</string>
+    <string name="mv_layout_one_plus_two">Bố cục: một lớn, hai nhỏ</string>
+    <string name="mv_layout_one_plus_three">Bố cục: một lớn, ba nhỏ</string>
+    <string name="mv_layout_grid">Bố cục: lưới bốn ô</string>
+    <string name="mv_save">Lưu bố cục đa màn hình này</string>
+    <string name="mv_saved">Bố cục đa màn hình đã lưu</string>
+    <string name="mv_name">Tên</string>
+    <string name="mv_default_name">Đa màn hình</string>
+    <string name="mv_saved_as">Đã lưu thành %1$s</string>
+    <string name="mv_pick_channel">Chọn một kênh</string>
+    <string name="mv_on_screen">Trên màn hình</string>
+    <string name="mv_tile_failed">Kênh này không khởi động được.</string>
+    <string name="mv_tile_limit">Nhà cung cấp của bạn đã từ chối thêm một luồng. Gói của bạn có thể cho phép xem cùng lúc ít kênh hơn số kênh đa màn hình đang phát.</string>
+    <string name="mv_tile_hint">OK để xem tùy chọn</string>
+    <string name="mv_limit">Thiết bị này có thể phát %1$d kênh cùng lúc.</string>
+    <string name="mv_menu_title">Ô %1$d · %2$s</string>
+    <string name="mv_no_channels">Chưa có kênh nào để chọn.</string>
+    <string name="mv_unavailable">Thiết bị này chỉ có thể phát một kênh mỗi lúc.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Trực tiếp</string>
+    <string name="ts_paused">Đã tạm dừng</string>
+    <string name="ts_behind_live">Chậm %1$s so với trực tiếp</string>
+    <string name="ts_can_rewind">tua lại tối đa %1$s</string>
+    <string name="ts_preparing">Đang khởi động bộ đệm tạm dừng…</string>
+    <string name="ts_failed">Kênh này không thể tạm dừng và tua lại, nên vẫn tiếp tục phát trực tiếp.</string>
+    <string name="ts_setting_desc">Tạm dừng, tua lại và bắt kịp trực tiếp. Dùng khoảng tua lại riêng của kênh nếu có; nếu không, OpenTV giữ một bản sao của kênh trên thiết bị này từ lúc bạn tạm dừng (bản sao bị xóa khi bạn đổi kênh).</string>
+    <string name="ts_minutes">Bộ đệm tua lại</string>
+    <string name="ts_minutes_desc">Bạn có thể tua lại bao xa sau khi tạm dừng. Cũng bị giới hạn bởi dung lượng trống.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Khớp tốc độ khung hình của TV</string>
+    <string name="afr_subtitle">Chuyển TV sang tốc độ khung hình của chương trình (24, 25, 50…) trong khi phát, để chuyển động không bị giật. Một số TV sẽ tối màn hình trong giây lát khi chuyển.</string>
+    <string name="speed_title">Tốc độ</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Ghi hình hằng ngày vào giờ này</string>
+    <string name="rec_record_weekly">Ghi hình hằng tuần vào giờ này</string>
+    <string name="rec_slot_set_daily">%1$s sẽ được ghi vào giờ này mỗi ngày</string>
+    <string name="rec_slot_set_weekly">%1$s sẽ được ghi vào giờ này mỗi tuần</string>
+    <string name="rec_slot_daily">Hằng ngày lúc %1$s trên %2$s</string>
+    <string name="rec_slot_weekly">Mỗi %1$s lúc %2$s trên %3$s</string>
+    <string name="rec_slot_next">%1$s tới</string>
+    <string name="recset_saf_network_hint">Mọi thư mục mà bộ chọn hệ thống hiển thị đều dùng được ở đây, không chỉ ổ USB: một ứng dụng lưu trữ có thêm thư mục mạng chia sẻ (SMB) hoặc thư mục đám mây vào bộ chọn sẽ cho phép bạn ghi thẳng vào đó. Ghi vào thư mục mạng cần kết nối ổn định.</string>
+    <string name="recset_saf_unreachable">Hiện không thể truy cập thư mục này. Hãy cắm lại ổ, kiểm tra ứng dụng lưu trữ hoặc chọn lại thư mục.</string>
 </resources>

@@ -902,4 +902,190 @@
     <string name="diag_session_watched">nézve: %s</string>
     <string name="diag_clear">Diagnosztikai adatok törlése</string>
     <string name="diag_privacy">Itt minden mérés csak ezen az eszközön történik és tárolódik. Semmi sem kerül feltöltésre.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Műsorújság frissítési gyakorisága</string>
+    <string name="epg_refresh_note">Milyen gyakran töltse le az OpenTV a háttérben a műsorújságot és a csatornalistát. A „Műsorújság frissítése most” mindig azonnal működik.</string>
+    <string name="epg_refresh_hours">%1$d óra</string>
+    <string name="epg_for_provider">Műsorújság használata ehhez</string>
+    <string name="epg_for_all_providers">Bármely szolgáltató</string>
+    <string name="epg_extra_for_provider">További műsorújság: %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d csatorna műsoridői el vannak tolva. Ezt a csatorna menüjében módosíthatja a műsorújságban.</item>
+        <item quantity="other">%1$d csatorna műsoridői el vannak tolva. Ezeket az egyes csatornák menüjében módosíthatja a műsorújságban.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Rosszak a műsoridők…</string>
+    <string name="guide_menu_mapping">Műsorújság kiválasztása a csatornához…</string>
+    <string name="guide_offset_title">A csatorna műsorújságának eltolása</string>
+    <string name="guide_offset_no_guide">Ennek a csatornának még nincs műsorújsága. Előbb válassza ki a műsorújságát, majd tolja el, ha az időpontok nem stimmelnek.</string>
+    <string name="guide_offset_none">A közzétett műsoridők</string>
+    <string name="guide_offset_current">Műsorújság eltolva: %1$s</string>
+    <string name="guide_offset_note">Minden olyan csatornára vonatkozik, amely a(z) „%1$s” műsorújságot használja.</string>
+    <string name="guide_offset_step">Eltolás: %1$s</string>
+    <string name="guide_offset_reset">Vissza a közzétett időpontokra</string>
+    <string name="guide_mapping_title">Műsorújság kiválasztása</string>
+    <string name="guide_mapping_current_auto">Jelenleg: automatikusan, név alapján párosítva.</string>
+    <string name="guide_mapping_current_manual">Jelenleg: kézzel kiválasztva (%1$s).</string>
+    <string name="guide_mapping_search">Keresés a műsorújság csatornái között</string>
+    <string name="guide_mapping_use_auto">Ismét automatikus párosítás</string>
+    <string name="guide_mapping_no_results">Nincs ilyen nevű csatorna a műsorújságban. Próbáljon rövidebb nevet, vagy kapcsoljon be egy műsorújságot a régiójához itt: Beállítások → Műsorújság.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">A műsorújságban</string>
+    <string name="guide_search_on_now">Most megy · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Ehhez már van emlékeztető</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">%1$d perc múlva kezdődik itt: %2$s</item>
+        <item quantity="other">%1$d perc múlva kezdődik itt: %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Emlékeztető</string>
+    <string name="reminder_alert_switch">Átváltás</string>
+    <string name="reminder_alert_dismiss">Elvetés</string>
+    <string name="reminder_alert_stay">Maradok</string>
+    <string name="reminder_alert_switching_in">Átváltás %1$d mp múlva</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Előző csatorna</string>
+    <string name="zap_number">Szám</string>
+    <string name="zap_pad_hint">Csatornaszám</string>
+    <string name="zap_pad_go">Ugrás</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Élő TV &amp; emlékeztetők</string>
+    <string name="livetv_subtitle">Csatornaváltás, előnézet a műsorújságban, indítás és emlékeztetők</string>
+    <string name="livetv_section_zapping">Csatornaváltás</string>
+    <string name="livetv_zap_delay_title">Várakozás hangolás előtt</string>
+    <string name="livetv_zap_delay_note">A csatorna neve azonnal változik; a kép ennyit vár a következő gombnyomásra, így ha a CH+ gombot tíz csatornán át nyomva tartja, csak az nyílik meg, amelyiknél megáll. A rövidebb fürgébbnek érződik, a hosszabb kíméletesebb a lassú készülékkel.</string>
+    <string name="livetv_zap_keys_note">Teljes képernyőn: a Fel/Le vagy a CH+/CH− csatornát vált, a számgombokkal csatornaszámot írhat be, a távirányító Last gombja (vagy a sávon az Előző csatorna gomb) az előző csatornára vált vissza. A Szám gomb számbillentyűzetet nyit meg.</string>
+    <string name="livetv_section_preview">Előnézet a műsorújságban</string>
+    <string name="livetv_preview_default_note">A csatornát a műsorújságon belül, némítva játssza le. TV-n alapból be van kapcsolva, telefonon ki.</string>
+    <string name="livetv_preview_delay_title">Várakozás előnézet előtt</string>
+    <string name="livetv_preview_delay_note">Ha az előnézet a kijelölt csatornát követi (Beállítások → Kijelző &amp; lejátszás), hangolás előtt megvárja, hogy a kijelölés ennyi ideig egy helyen maradjon.</string>
+    <string name="livetv_delay_instant">Azonnal</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f mp</string>
+    <string name="livetv_section_startup">Indítás</string>
+    <string name="livetv_boot_title">Az OpenTV megnyitása a TV bekapcsolásakor</string>
+    <string name="livetv_boot_subtitle">Csak TV-nézésre használt készülékhez. A Kijelző &amp; lejátszás „Utolsó csatorna folytatása indításkor” beállításával együtt egyből egy csatornán indul.</string>
+    <string name="livetv_boot_needs_overlay">Az Android csak akkor engedi, hogy egy alkalmazás induláskor megnyíljon, ha engedélye van a „Megjelenítés más alkalmazások felett” funkcióhoz. Az OpenTV semmit nem jelenít meg más alkalmazások felett; az engedélyre csak ehhez van szüksége.</string>
+    <string name="livetv_boot_blocked_play">Ez az Android-verzió nem engedi, hogy a Google Playről telepített alkalmazások induláskor maguktól megnyíljanak. Ehelyett állítsa be az OpenTV-t a TV kezdőalkalmazásaként, ha a készülék lehetővé teszi.</string>
+    <string name="livetv_boot_open_overlay">„Megjelenítés más alkalmazások felett” megnyitása</string>
+    <string name="livetv_boot_last_channel_note">A legutóbb nézett csatornán való megnyitás külön kapcsoló: „Utolsó csatorna folytatása indításkor”, a Kijelző &amp; lejátszás menüben.</string>
+    <string name="livetv_no_settings_page">Ezen a készüléken nincs ehhez beállítási oldal. Nézze meg itt: Beállítások → Alkalmazások → OpenTV → Engedélyek.</string>
+    <string name="livetv_section_reminders">Emlékeztetők</string>
+    <string name="livetv_lead_title">Emlékeztessen</string>
+    <string name="livetv_lead_note">Mennyivel előbb szóljon az emlékeztető. Az automatikus váltású emlékeztetők mindig a kezdéskor váltanak csatornát.</string>
+    <string name="livetv_lead_at_start">Kezdéskor</string>
+    <string name="livetv_lead_minutes">%1$d perccel előtte</string>
+    <string name="livetv_notifications_off">Az értesítések ki vannak kapcsolva, így az emlékeztető nem éri el, amíg az OpenTV be van zárva.</string>
+    <string name="livetv_exact_off">A pontos ébresztések ki vannak kapcsolva, így az emlékeztetők néhány percet késhetnek.</string>
+    <string name="livetv_allow">Engedélyezés</string>
+    <string name="livetv_no_reminders">Nincs. Állítson be egyet egy műsornál a műsorújságban vagy a Keresésben.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Biztonsági mentés &amp; visszaállítás</string>
+    <string name="backup_subtitle">Szolgáltatók, kedvencek, beállítások, emlékeztetők és felvételek mentése fájlba</string>
+    <string name="backup_export_title">Biztonsági mentés</string>
+    <string name="backup_export_note">Egy Ön által választott fájlba menti a szolgáltatókat, a műsorújságokat, a kedvenc, rejtett és átnevezett csatornákat, a csatornasorrendet, a beállításokat, az emlékeztetőket, az ismétlődő felvételeket és a mentett Multiview-nézeteket. A rögzített műsorok és maga a műsorújság nem kerülnek bele.</string>
+    <string name="backup_include_logins">Szolgáltatói belépési adatok mentése</string>
+    <string name="backup_logins_warning_title">Belépési adatok a fájlba?</string>
+    <string name="backup_logins_warning">A fájl titkosítatlan szövegként fogja tartalmazni a szolgáltatói felhasználóneveket, jelszavakat és MAC-címeket, valamint az egyéb mentett jelszavakat. Aki hozzájut a fájlhoz, használhatja az előfizetését. Csak biztonságos helyen tárolja, és ne ossza meg.\n\nBelépési adatok nélkül a szolgáltatók kikapcsolva kerülnek vissza, és újra kérik a belépést.</string>
+    <string name="backup_logins_include">Belépési adatokkal</string>
+    <string name="backup_logins_warning_short">Ez a mentés titkosítatlanul tartalmazza a belépési adatait. Tartsa biztonságos helyen.</string>
+    <string name="backup_export_button">Mentés…</string>
+    <string name="backup_saved">Biztonsági mentés kész.</string>
+    <string name="backup_save_failed">Nem sikerült menteni a biztonsági mentést.</string>
+    <string name="backup_import_title">Visszaállítás</string>
+    <string name="backup_import_note">A mentés tartalmát hozzáadja ehhez az eszközhöz. Semmi nem törlődik: a már beállított szolgáltatók megmaradnak és párosításra kerülnek, a csatornabeállítások pedig hozzáadódnak a meglévőkhöz.</string>
+    <string name="backup_import_button">Mentés kiválasztása…</string>
+    <string name="backup_working">Folyamatban…</string>
+    <string name="backup_not_a_backup">Ez a fájl nem OpenTV-mentés.</string>
+    <string name="backup_too_new">Ez a mentés egy újabb OpenTV-vel készült. Frissítse az alkalmazást, majd próbálja újra.</string>
+    <string name="backup_restore_confirm_title">Visszaállítja ezt a mentést?</string>
+    <string name="backup_restore_summary">Készült: %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d szolgáltató</item>
+        <item quantity="other">%d szolgáltató</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d csatornabeállítás (kedvenc, rejtett vagy átnevezett)</item>
+        <item quantity="other">%d csatornabeállítás (kedvenc, rejtett vagy átnevezett)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Ebben a mentésben nincsenek belépési adatok: az új szolgáltatók kikapcsolva kerülnek vissza, amíg meg nem adja a belépési adataikat a Szolgáltatók menüben.</string>
+    <string name="backup_restore_merge_note">Az egyes szolgáltatók csatornáinak letöltése néhány percig tarthat.</string>
+    <string name="backup_restore_button">Visszaállítás</string>
+    <string name="backup_restore_failed">A visszaállítás félúton leállt. A már visszaállított adatok megmaradnak; újra elindíthatja.</string>
+    <string name="backup_restored_title">Visszaállítva</string>
+    <string name="backup_restored_summary">Hozzáadott szolgáltatók: %1$d, már meglévők: %2$d. Alkalmazott csatornabeállítások: %3$d. Emlékeztetők: %4$d.</string>
+    <string name="backup_restored_need_login">Belépésre vár: %1$s. Nyissa meg a Szolgáltatók menüt a megadásához.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d csatornabeállítás akkor lép érvénybe, amikor a szolgáltatója csatornái betöltődtek.</item>
+        <item quantity="other">%d csatornabeállítás akkor lép érvénybe, amikor a szolgáltatóik csatornái betöltődtek.</item>
+    </plurals>
+    <string name="backup_restored_restart">Az OpenTV most újraindul, hogy a visszaállított beállításokat használja.</string>
+    <string name="backup_restart">Újraindítás</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Nézzen akár %1$d csatornát egyszerre. A kezdéshez adjon hozzá egy csatornát.</string>
+    <string name="mv_add_channel">Csatorna hozzáadása</string>
+    <string name="mv_add_to_multiview">Hozzáadás a Multiview-hoz</string>
+    <string name="mv_change_channel">Csatornaváltás</string>
+    <string name="mv_remove">Eltávolítás a Multiview-ból</string>
+    <string name="mv_swap">Csere egy másik ablakkal</string>
+    <string name="mv_swap_hint">Lépjen arra az ablakra, amellyel cserélni szeretne, és nyomja meg az OK gombot. A Vissza megszakítja.</string>
+    <string name="mv_full_screen">Teljes képernyő</string>
+    <string name="mv_exit_full_screen">Vissza a Multiview-hoz</string>
+    <string name="mv_open_player">Megnyitás a lejátszóban</string>
+    <string name="mv_layout_side_by_side">Elrendezés: egymás mellett</string>
+    <string name="mv_layout_one_plus_two">Elrendezés: egy nagy, két kicsi</string>
+    <string name="mv_layout_one_plus_three">Elrendezés: egy nagy, három kicsi</string>
+    <string name="mv_layout_grid">Elrendezés: 2 × 2 rács</string>
+    <string name="mv_save">Multiview mentése</string>
+    <string name="mv_saved">Mentett Multiview-nézetek</string>
+    <string name="mv_name">Név</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Mentve ezen a néven: %1$s</string>
+    <string name="mv_pick_channel">Válasszon csatornát</string>
+    <string name="mv_on_screen">A képernyőn</string>
+    <string name="mv_tile_failed">Ez a csatorna nem indult el.</string>
+    <string name="mv_tile_limit">A szolgáltató elutasított egy újabb streamet. Lehet, hogy az előfizetése kevesebb csatornát enged egyszerre, mint amennyit a Multiview lejátszik.</string>
+    <string name="mv_tile_hint">OK: lehetőségek</string>
+    <string name="mv_limit">Ez az eszköz egyszerre %1$d csatornát tud lejátszani.</string>
+    <string name="mv_menu_title">%1$d. ablak · %2$s</string>
+    <string name="mv_no_channels">Még nincs választható csatorna.</string>
+    <string name="mv_unavailable">Ez az eszköz egyszerre csak egy csatornát tud lejátszani.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Élő</string>
+    <string name="ts_paused">Szüneteltetve</string>
+    <string name="ts_behind_live">%1$s késés az élő adáshoz képest</string>
+    <string name="ts_can_rewind">legfeljebb %1$s visszatekerhető</string>
+    <string name="ts_preparing">A szüneteltetési puffer indítása…</string>
+    <string name="ts_failed">Ez a csatorna nem szüneteltethető és nem tekerhető vissza, ezért élőben folytatódik.</string>
+    <string name="ts_setting_desc">Szüneteltetés, visszatekerés és az élő adás utolérése. Ha a csatornának saját visszatekerési ablaka van, azt használja; különben az OpenTV a szüneteltetés pillanatától másolatot tárol a csatornáról ezen az eszközön (csatornaváltáskor törlődik).</string>
+    <string name="ts_minutes">Visszatekerési puffer</string>
+    <string name="ts_minutes_desc">Szüneteltetés után milyen messzire tekerhet vissza. A szabad hely is korlátozza.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Képfrekvencia illesztése a TV-hez</string>
+    <string name="afr_subtitle">Lejátszás közben a TV-t a műsor képfrekvenciájára (24, 25, 50…) váltja, hogy a mozgás ne akadozzon. Egyes TV-k váltáskor egy pillanatra elsötétülnek.</string>
+    <string name="speed_title">Sebesség</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Rögzítés minden nap ebben az időpontban</string>
+    <string name="rec_record_weekly">Rögzítés minden héten ebben az időpontban</string>
+    <string name="rec_slot_set_daily">A(z) %1$s minden nap ebben az időpontban rögzítésre kerül</string>
+    <string name="rec_slot_set_weekly">A(z) %1$s minden héten ebben az időpontban rögzítésre kerül</string>
+    <string name="rec_slot_daily">Minden nap %1$s-kor, csatorna: %2$s</string>
+    <string name="rec_slot_weekly">Minden héten (%1$s) %2$s-kor, csatorna: %3$s</string>
+    <string name="rec_slot_next">következő: %1$s</string>
+    <string name="recset_saf_network_hint">Bármely mappa működik, amelyet a rendszer fájlválasztója mutat, nem csak az USB-meghajtók: egy tárhelyalkalmazás, amely hálózati megosztásokat (SMB) vagy felhőmappákat ad a választóhoz, lehetővé teszi, hogy közvetlenül oda rögzítsen. A hálózati mappába való rögzítéshez stabil kapcsolat kell.</string>
+    <string name="recset_saf_unreachable">Ez a mappa jelenleg nem érhető el. Csatlakoztassa újra a meghajtót, ellenőrizze a tárhelyalkalmazást, vagy válassza ki újra a mappát.</string>
 </resources>

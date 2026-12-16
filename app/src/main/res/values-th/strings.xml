@@ -892,4 +892,185 @@
     <string name="diag_session_watched">ดูแล้ว %s</string>
     <string name="diag_clear">ล้างข้อมูลการวินิจฉัย</string>
     <string name="diag_privacy">ทุกอย่างที่นี่วัดและเก็บไว้บนอุปกรณ์นี้เท่านั้น ไม่มีการอัปโหลดใด ๆ</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">รีเฟรชผังรายการทุก</string>
+    <string name="epg_refresh_note">ความถี่ที่ OpenTV ดาวน์โหลดผังรายการและรายชื่อช่องในเบื้องหลัง “อัปเดตผังรายการตอนนี้” ใช้ได้ทันทีเสมอ</string>
+    <string name="epg_refresh_hours">%1$d ชม.</string>
+    <string name="epg_for_provider">ใช้ผังรายการนี้กับ</string>
+    <string name="epg_for_all_providers">ผู้ให้บริการทุกราย</string>
+    <string name="epg_extra_for_provider">ผังรายการเพิ่มเติมสำหรับ %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="other">มี %1$d ช่องที่เลื่อนเวลาในผังรายการไว้ เปลี่ยนได้จากเมนูของแต่ละช่องในผังรายการ</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">เวลาในผังรายการไม่ตรง…</string>
+    <string name="guide_menu_mapping">เลือกผังรายการของช่องนี้…</string>
+    <string name="guide_offset_title">เลื่อนผังรายการของช่องนี้</string>
+    <string name="guide_offset_no_guide">ช่องนี้ยังไม่มีผังรายการ เลือกผังรายการของช่องก่อน แล้วค่อยเลื่อนหากเวลาไม่ตรง</string>
+    <string name="guide_offset_none">เวลาตามผังรายการที่เผยแพร่</string>
+    <string name="guide_offset_current">เลื่อนผังรายการแล้ว %1$s</string>
+    <string name="guide_offset_note">มีผลกับทุกช่องที่ใช้ผังรายการ “%1$s”</string>
+    <string name="guide_offset_step">เลื่อน %1$s</string>
+    <string name="guide_offset_reset">กลับไปใช้เวลาที่เผยแพร่</string>
+    <string name="guide_mapping_title">เลือกผังรายการ</string>
+    <string name="guide_mapping_current_auto">ตอนนี้: จับคู่อัตโนมัติจากชื่อ</string>
+    <string name="guide_mapping_current_manual">ตอนนี้: เลือกเอง (%1$s)</string>
+    <string name="guide_mapping_search">ค้นหาช่องในผังรายการ</string>
+    <string name="guide_mapping_use_auto">จับคู่อัตโนมัติอีกครั้ง</string>
+    <string name="guide_mapping_no_results">ไม่มีช่องในผังรายการที่ใช้ชื่อนี้ ลองใช้ชื่อที่สั้นลง หรือเปิดผังรายการสำหรับภูมิภาคของคุณในการตั้งค่า → ผังรายการทีวี</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">ในผังรายการ</string>
+    <string name="guide_search_on_now">กำลังออกอากาศ · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">ตั้งการแจ้งเตือนสำหรับรายการนี้ไว้แล้ว</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="other">เริ่มในอีก %1$d นาทีทาง %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">การแจ้งเตือน</string>
+    <string name="reminder_alert_switch">เปลี่ยนช่อง</string>
+    <string name="reminder_alert_dismiss">ปิด</string>
+    <string name="reminder_alert_stay">อยู่ที่นี่</string>
+    <string name="reminder_alert_switching_in">จะเปลี่ยนช่องใน %1$d วิ</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">ช่องก่อนหน้า</string>
+    <string name="zap_number">หมายเลข</string>
+    <string name="zap_pad_hint">หมายเลขช่อง</string>
+    <string name="zap_pad_go">ไป</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">ทีวีสดและการแจ้งเตือน</string>
+    <string name="livetv_subtitle">การเปลี่ยนช่อง ตัวอย่างในผังรายการ การเริ่มต้น และการแจ้งเตือน</string>
+    <string name="livetv_section_zapping">การเปลี่ยนช่อง</string>
+    <string name="livetv_zap_delay_title">รอก่อนจูนช่อง</string>
+    <string name="livetv_zap_delay_note">ชื่อช่องจะเปลี่ยนทันที ส่วนภาพจะรอการกดครั้งถัดไปตามเวลานี้ ดังนั้นการกด CH+ ค้างผ่านสิบช่องจะเปิดเฉพาะช่องที่คุณหยุด ค่าสั้นจะตอบสนองไวกว่า ค่ายาวจะช่วยกล่องที่ทำงานช้า</string>
+    <string name="livetv_zap_keys_note">ในโหมดเต็มจอ: ขึ้น/ลง หรือ CH+/CH− ใช้เปลี่ยนช่อง ปุ่มตัวเลขใช้พิมพ์หมายเลขช่อง และปุ่ม Last บนรีโมต (หรือปุ่ม “ช่องก่อนหน้า” บนแถบ) จะกลับไปยังช่องก่อนหน้า ปุ่ม “หมายเลข” จะเปิดแป้นตัวเลข</string>
+    <string name="livetv_section_preview">ตัวอย่างในผังรายการ</string>
+    <string name="livetv_preview_default_note">เล่นช่องภายในผังรายการแบบปิดเสียง เปิดเป็นค่าเริ่มต้นบนทีวี และปิดบนโทรศัพท์</string>
+    <string name="livetv_preview_delay_title">รอก่อนแสดงตัวอย่าง</string>
+    <string name="livetv_preview_delay_note">เมื่อตัวอย่างเล่นตามช่องที่ไฮไลต์ (การตั้งค่า → การแสดงผลและการเล่น) จะรอให้ไฮไลต์หยุดนิ่งตามเวลานี้ก่อนจูนช่อง</string>
+    <string name="livetv_delay_instant">ทันที</string>
+    <string name="livetv_delay_ms">%1$d มิลลิวินาที</string>
+    <string name="livetv_delay_seconds">%1$.1f วินาที</string>
+    <string name="livetv_section_startup">การเริ่มต้น</string>
+    <string name="livetv_boot_title">เปิด OpenTV เมื่อทีวีเริ่มทำงาน</string>
+    <string name="livetv_boot_subtitle">สำหรับกล่องที่ใช้ดูทีวีเท่านั้น ใช้ร่วมกับ “เปิดช่องล่าสุดต่อเมื่อเริ่มแอป” ในการแสดงผลและการเล่น เพื่อเริ่มที่ช่องทันที</string>
+    <string name="livetv_boot_needs_overlay">Android อนุญาตให้แอปเปิดเองตอนเริ่มเครื่องได้ก็ต่อเมื่อแอปได้รับสิทธิ์ “แสดงทับแอปอื่น” OpenTV ไม่ได้แสดงสิ่งใดทับแอปอื่น แต่ต้องใช้สิทธิ์นี้เพื่อการนี้เท่านั้น</string>
+    <string name="livetv_boot_blocked_play">Android เวอร์ชันนี้ไม่อนุญาตให้แอปจาก Google Play เปิดตัวเองตอนเริ่มเครื่อง ให้ตั้ง OpenTV เป็นแอปหน้าหลักของทีวีแทน หากกล่องของคุณรองรับ</string>
+    <string name="livetv_boot_open_overlay">เปิด “แสดงทับแอปอื่น”</string>
+    <string name="livetv_boot_last_channel_note">การเปิดที่ช่องที่ดูล่าสุดเป็นสวิตช์แยกต่างหาก: “เปิดช่องล่าสุดต่อเมื่อเริ่มแอป” ในการแสดงผลและการเล่น</string>
+    <string name="livetv_no_settings_page">กล่องนี้ไม่มีหน้าการตั้งค่าสำหรับเรื่องนี้ ให้ดูที่การตั้งค่า → แอป → OpenTV → สิทธิ์</string>
+    <string name="livetv_section_reminders">การแจ้งเตือน</string>
+    <string name="livetv_lead_title">แจ้งเตือนฉัน</string>
+    <string name="livetv_lead_note">ให้การแจ้งเตือนดังล่วงหน้านานเท่าใด การแจ้งเตือนที่เปลี่ยนช่องอัตโนมัติจะเปลี่ยนช่องตอนเริ่มรายการเสมอ</string>
+    <string name="livetv_lead_at_start">ตอนเริ่ม</string>
+    <string name="livetv_lead_minutes">ก่อน %1$d นาที</string>
+    <string name="livetv_notifications_off">การแจ้งเตือนของระบบปิดอยู่ จึงแจ้งเตือนคุณไม่ได้ขณะที่ปิด OpenTV</string>
+    <string name="livetv_exact_off">การปลุกแบบตรงเวลาปิดอยู่ การแจ้งเตือนจึงอาจช้าไปสองสามนาที</string>
+    <string name="livetv_allow">อนุญาต</string>
+    <string name="livetv_no_reminders">ไม่มี ตั้งได้จากรายการในผังรายการ หรือจากการค้นหา</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">สำรองและกู้คืน</string>
+    <string name="backup_subtitle">บันทึกผู้ให้บริการ รายการโปรด การตั้งค่า การแจ้งเตือน และการบันทึกลงในไฟล์</string>
+    <string name="backup_export_title">สำรองข้อมูล</string>
+    <string name="backup_export_note">บันทึกผู้ให้บริการ ผังรายการ ช่องโปรด ช่องที่ซ่อนและเปลี่ยนชื่อ ลำดับช่อง การตั้งค่า การแจ้งเตือน การบันทึกแบบซ้ำ และมัลติวิวที่บันทึกไว้ ลงในไฟล์ที่คุณเลือก ไม่รวมรายการที่บันทึกแล้วและตัวผังรายการเอง</string>
+    <string name="backup_include_logins">รวมข้อมูลเข้าสู่ระบบของผู้ให้บริการ</string>
+    <string name="backup_logins_warning_title">ใส่ข้อมูลเข้าสู่ระบบลงในไฟล์ไหม</string>
+    <string name="backup_logins_warning">ไฟล์จะมีชื่อผู้ใช้ รหัสผ่าน และที่อยู่ MAC ของผู้ให้บริการ รวมถึงรหัสผ่านอื่นที่บันทึกไว้ เป็นข้อความธรรมดา ใครก็ตามที่ได้ไฟล์นี้ไปจะใช้การสมัครสมาชิกของคุณได้ เก็บไว้ในที่ส่วนตัวเท่านั้น และอย่าแชร์\n\nหากไม่มีข้อมูลเข้าสู่ระบบ ผู้ให้บริการจะกลับมาในสถานะปิด และขอข้อมูลเข้าสู่ระบบอีกครั้ง</string>
+    <string name="backup_logins_include">รวมข้อมูลเข้าสู่ระบบ</string>
+    <string name="backup_logins_warning_short">ข้อมูลสำรองนี้จะมีข้อมูลเข้าสู่ระบบของคุณเป็นข้อความธรรมดา โปรดเก็บไว้เป็นส่วนตัว</string>
+    <string name="backup_export_button">บันทึกข้อมูลสำรอง…</string>
+    <string name="backup_saved">บันทึกข้อมูลสำรองแล้ว</string>
+    <string name="backup_save_failed">บันทึกข้อมูลสำรองไม่ได้</string>
+    <string name="backup_import_title">กู้คืน</string>
+    <string name="backup_import_note">เพิ่มสิ่งที่อยู่ในข้อมูลสำรองลงในอุปกรณ์นี้ ไม่มีสิ่งใดในเครื่องถูกลบ: ผู้ให้บริการที่ตั้งค่าไว้แล้วจะถูกเก็บไว้และจับคู่ และตัวเลือกช่องจะถูกเพิ่มเข้าไปในของคุณ</string>
+    <string name="backup_import_button">เลือกข้อมูลสำรอง…</string>
+    <string name="backup_working">กำลังดำเนินการ…</string>
+    <string name="backup_not_a_backup">ไฟล์นี้ไม่ใช่ข้อมูลสำรองของ OpenTV</string>
+    <string name="backup_too_new">ข้อมูลสำรองนี้สร้างด้วย OpenTV เวอร์ชันที่ใหม่กว่า อัปเดตแอปแล้วลองอีกครั้ง</string>
+    <string name="backup_restore_confirm_title">กู้คืนข้อมูลสำรองนี้ไหม</string>
+    <string name="backup_restore_summary">สร้างเมื่อ %1$s</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="other">ผู้ให้บริการ %d ราย</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="other">ตัวเลือกช่อง %d รายการ (โปรด ซ่อน หรือเปลี่ยนชื่อ)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">ข้อมูลสำรองนี้ไม่มีข้อมูลเข้าสู่ระบบ: ผู้ให้บริการใหม่จะอยู่ในสถานะปิดจนกว่าคุณจะป้อนข้อมูลเข้าสู่ระบบใน “ผู้ให้บริการ”</string>
+    <string name="backup_restore_merge_note">การดาวน์โหลดช่องของผู้ให้บริการแต่ละรายอาจใช้เวลาสองสามนาที</string>
+    <string name="backup_restore_button">กู้คืน</string>
+    <string name="backup_restore_failed">การกู้คืนหยุดกลางคัน สิ่งที่กู้คืนแล้วจะยังอยู่ คุณสามารถเรียกใช้อีกครั้งได้</string>
+    <string name="backup_restored_title">กู้คืนแล้ว</string>
+    <string name="backup_restored_summary">เพิ่มผู้ให้บริการ: %1$d มีอยู่แล้ว: %2$d ใช้ตัวเลือกช่อง: %3$d การแจ้งเตือน: %4$d</string>
+    <string name="backup_restored_need_login">รอข้อมูลเข้าสู่ระบบ: %1$s เปิด “ผู้ให้บริการ” เพื่อป้อน</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="other">ตัวเลือกช่อง %d รายการจะถูกใช้เมื่อโหลดช่องของผู้ให้บริการเสร็จแล้ว</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV จะรีสตาร์ทเดี๋ยวนี้เพื่อใช้การตั้งค่าที่กู้คืน</string>
+    <string name="backup_restart">รีสตาร์ท</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">มัลติวิว</string>
+    <string name="mv_empty">ดูได้สูงสุด %1$d ช่องพร้อมกัน เพิ่มช่องเพื่อเริ่มต้น</string>
+    <string name="mv_add_channel">เพิ่มช่อง</string>
+    <string name="mv_add_to_multiview">เพิ่มลงในมัลติวิว</string>
+    <string name="mv_change_channel">เปลี่ยนช่อง</string>
+    <string name="mv_remove">นำออกจากมัลติวิว</string>
+    <string name="mv_swap">สลับกับช่องจออื่น</string>
+    <string name="mv_swap_hint">ไปที่ช่องจอที่ต้องการสลับแล้วกด OK กดย้อนกลับเพื่อยกเลิก</string>
+    <string name="mv_full_screen">เต็มจอ</string>
+    <string name="mv_exit_full_screen">กลับไปที่มัลติวิว</string>
+    <string name="mv_open_player">เปิดในเครื่องเล่น</string>
+    <string name="mv_layout_side_by_side">เลย์เอาต์: เคียงข้างกัน</string>
+    <string name="mv_layout_one_plus_two">เลย์เอาต์: ใหญ่หนึ่ง เล็กสอง</string>
+    <string name="mv_layout_one_plus_three">เลย์เอาต์: ใหญ่หนึ่ง เล็กสาม</string>
+    <string name="mv_layout_grid">เลย์เอาต์: ตาราง 4 ช่อง</string>
+    <string name="mv_save">บันทึกมัลติวิวนี้</string>
+    <string name="mv_saved">มัลติวิวที่บันทึกไว้</string>
+    <string name="mv_name">ชื่อ</string>
+    <string name="mv_default_name">มัลติวิว</string>
+    <string name="mv_saved_as">บันทึกเป็น %1$s แล้ว</string>
+    <string name="mv_pick_channel">เลือกช่อง</string>
+    <string name="mv_on_screen">บนหน้าจอ</string>
+    <string name="mv_tile_failed">ช่องนี้ไม่เริ่มเล่น</string>
+    <string name="mv_tile_limit">ผู้ให้บริการของคุณปฏิเสธสตรีมเพิ่มเติม แพ็กเกจของคุณอาจอนุญาตให้ดูพร้อมกันได้น้อยกว่าจำนวนช่องที่มัลติวิวกำลังเล่น</string>
+    <string name="mv_tile_hint">OK เพื่อดูตัวเลือก</string>
+    <string name="mv_limit">อุปกรณ์นี้เล่นได้ %1$d ช่องพร้อมกัน</string>
+    <string name="mv_menu_title">ช่องจอ %1$d · %2$s</string>
+    <string name="mv_no_channels">ยังไม่มีช่องให้เลือก</string>
+    <string name="mv_unavailable">อุปกรณ์นี้เล่นได้ทีละช่องเท่านั้น</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">สด</string>
+    <string name="ts_paused">หยุดชั่วคราว</string>
+    <string name="ts_behind_live">ช้ากว่าสด %1$s</string>
+    <string name="ts_can_rewind">ถอยกลับได้ถึง %1$s</string>
+    <string name="ts_preparing">กำลังเริ่มบัฟเฟอร์หยุดชั่วคราว…</string>
+    <string name="ts_failed">ช่องนี้หยุดชั่วคราวและถอยกลับไม่ได้ จึงเล่นสดต่อไป</string>
+    <string name="ts_setting_desc">หยุดชั่วคราว ถอยกลับ และตามทันรายการสด ใช้ช่วงย้อนหลังของช่องเองหากมี ไม่เช่นนั้น OpenTV จะเก็บสำเนาของช่องไว้ในอุปกรณ์นี้ตั้งแต่ตอนที่คุณกดหยุดชั่วคราว (จะถูกลบเมื่อคุณเปลี่ยนช่อง)</string>
+    <string name="ts_minutes">บัฟเฟอร์ถอยกลับ</string>
+    <string name="ts_minutes_desc">ถอยกลับได้ไกลแค่ไหนหลังหยุดชั่วคราว ขึ้นอยู่กับพื้นที่ว่างด้วย</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">ปรับเฟรมเรตของทีวีให้ตรงกัน</string>
+    <string name="afr_subtitle">สลับทีวีไปใช้เฟรมเรตของรายการ (24, 25, 50…) ขณะเล่น เพื่อให้ภาพเคลื่อนไหวไม่กระตุก ทีวีบางรุ่นจะดับไปครู่หนึ่งขณะสลับ</string>
+    <string name="speed_title">ความเร็ว</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">บันทึกทุกวันในเวลานี้</string>
+    <string name="rec_record_weekly">บันทึกทุกสัปดาห์ในเวลานี้</string>
+    <string name="rec_slot_set_daily">%1$s จะบันทึกในเวลานี้ทุกวัน</string>
+    <string name="rec_slot_set_weekly">%1$s จะบันทึกในเวลานี้ทุกสัปดาห์</string>
+    <string name="rec_slot_daily">ทุกวัน เวลา %1$s ทาง %2$s</string>
+    <string name="rec_slot_weekly">ทุก%1$s เวลา %2$s ทาง %3$s</string>
+    <string name="rec_slot_next">ครั้งถัดไป %1$s</string>
+    <string name="recset_saf_network_hint">ใช้โฟลเดอร์ใดก็ได้ที่ตัวเลือกไฟล์ของระบบแสดง ไม่ใช่แค่ไดรฟ์ USB: แอปจัดเก็บข้อมูลที่เพิ่มการแชร์เครือข่าย (SMB) หรือโฟลเดอร์คลาวด์ลงในตัวเลือก จะให้คุณบันทึกลงในโฟลเดอร์เหล่านั้นได้โดยตรง การบันทึกลงโฟลเดอร์เครือข่ายต้องใช้การเชื่อมต่อที่เสถียร</string>
+    <string name="recset_saf_unreachable">เข้าถึงโฟลเดอร์นี้ไม่ได้ในขณะนี้ เสียบไดรฟ์กลับเข้าไป ตรวจสอบแอปจัดเก็บข้อมูล หรือเลือกโฟลเดอร์อีกครั้ง</string>
 </resources>
