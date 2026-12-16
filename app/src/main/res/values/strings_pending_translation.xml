@@ -60,4 +60,42 @@
     <string name="reminder_alert_stay">Stay here</string>
     <string name="reminder_alert_switching_in">Switching in %1$d s</string>
 
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Last channel</string>
+    <string name="zap_number">Number</string>
+    <string name="zap_pad_hint">Channel number</string>
+    <string name="zap_pad_go">Go</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Live TV &amp; reminders</string>
+    <string name="livetv_subtitle">Channel changing, guide preview, start-up and reminders</string>
+    <string name="livetv_section_zapping">Changing channel</string>
+    <string name="livetv_zap_delay_title">Wait before tuning</string>
+    <string name="livetv_zap_delay_note">The channel name changes at once; the picture waits this long for another press, so holding CH+ through ten channels only opens the one you stop on. Shorter feels snappier; longer is kinder to a slow box.</string>
+    <string name="livetv_zap_keys_note">In full screen: Up/Down or CH+/CH− change channel, number keys type a channel number, and the remote\'s Last key (or the Last channel button on the bar) goes back to the channel before. The Number button opens a number pad.</string>
+    <string name="livetv_section_preview">Guide preview</string>
+    <string name="livetv_preview_default_note">Plays the channel inside the guide, muted. On by default on a TV, off on a phone.</string>
+    <string name="livetv_preview_delay_title">Wait before previewing</string>
+    <string name="livetv_preview_delay_note">When the preview follows the highlighted channel (Settings → Display &amp; playback), it waits for the highlight to rest this long before tuning.</string>
+    <string name="livetv_delay_instant">Instant</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Start-up</string>
+    <string name="livetv_boot_title">Open OpenTV when the TV starts</string>
+    <string name="livetv_boot_subtitle">For a box used only for TV. Combine with \"Resume last channel on startup\" in Display &amp; playback to start straight on a channel.</string>
+    <string name="livetv_boot_needs_overlay">Android only lets an app open at start-up if it may \"Display over other apps\". OpenTV draws nothing over other apps; it needs the permission for this alone.</string>
+    <string name="livetv_boot_blocked_play">This version of Android does not let apps from Google Play open themselves at start-up. Set OpenTV as the TV\'s home app instead, if your box allows it.</string>
+    <string name="livetv_boot_open_overlay">Open \"Display over other apps\"</string>
+    <string name="livetv_boot_last_channel_note">Opening on the last channel watched is a separate switch: \"Resume last channel on startup\", in Display &amp; playback.</string>
+    <string name="livetv_no_settings_page">This box has no settings page for that. Look under Settings → Apps → OpenTV → Permissions.</string>
+    <string name="livetv_section_reminders">Reminders</string>
+    <string name="livetv_lead_title">Remind me</string>
+    <string name="livetv_lead_note">How early a reminder goes off. Auto-switch reminders always change channel at the start.</string>
+    <string name="livetv_lead_at_start">At the start</string>
+    <string name="livetv_lead_minutes">%1$d min before</string>
+    <string name="livetv_notifications_off">Notifications are off, so a reminder cannot reach you while OpenTV is closed.</string>
+    <string name="livetv_exact_off">Exact alarms are off, so reminders may go off a few minutes late.</string>
+    <string name="livetv_allow">Allow</string>
+    <string name="livetv_no_reminders">None. Set one from a programme in the guide, or from Search.</string>
+
 </resources>

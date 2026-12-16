@@ -256,6 +256,7 @@ object Routes {
     const val PARENTAL = "parental"
     const val SYNC = "sync"
     const val REC_SETTINGS = "recording-settings"
+    const val LIVE_TV_SETTINGS = "live-tv-settings"
     const val ABOUT = "about"
     const val DIAGNOSTICS = "diagnostics"
     const val OPTIMISE = "optimise"
@@ -514,6 +515,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onOpenParental = { navController.navigate(Routes.PARENTAL) },
                     onOpenSync = { navController.navigate(Routes.SYNC) },
                     onOpenRecordings = { navController.navigate(Routes.REC_SETTINGS) },
+                    onOpenLiveTv = { navController.navigate(Routes.LIVE_TV_SETTINGS) },
                     onOpenDiagnostics = { navController.navigate(Routes.DIAGNOSTICS) },
                     onOpenAbout = { navController.navigate(Routes.ABOUT) },
                     onBack = { navController.popBackStack() },
@@ -526,6 +528,10 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
             composable(Routes.REC_SETTINGS) {
                 RecordingSettingsScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.LIVE_TV_SETTINGS) {
+                app.opentv.ui.settings.LiveTvSettingsScreen(onBack = { navController.popBackStack() })
             }
 
             composable(Routes.CHANNELS) {
