@@ -5,7 +5,6 @@
  */
 package app.opentv.ui.player
 
-import android.os.Build
 import android.view.Display
 import androidx.annotation.OptIn
 import androidx.compose.runtime.Composable
@@ -41,7 +40,7 @@ fun AutoFrameRate(player: ExoPlayer) {
     val settings = remember { ServiceLocator.get(context).settings }
     val enabled by settings.autoFrameRate.collectAsState()
     val television = remember { isRunningOnTelevision(context) }
-    if (!enabled || !television || Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+    if (!enabled || !television) return
 
     DisposableEffect(player) {
         val window = context.findActivity()?.window

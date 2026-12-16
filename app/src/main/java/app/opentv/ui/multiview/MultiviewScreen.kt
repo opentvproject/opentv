@@ -133,7 +133,9 @@ fun MultiviewScreen(
     val maxTiles = remember { MultiviewCapability.maxTiles(context) }
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
     val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient) }
-    val rawNames = settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL
+    val playlistMode by settings.playlistMode.collectAsState()
+    val savedLayouts by store.saved.collectAsState()
+    val rawNames = playlistMode == AppSettings.PlaylistMode.ORIGINAL
 
     var state by remember { mutableStateOf(store.last().fittedTo(maxTiles)) }
     var zoomed by remember { mutableStateOf(false) }
@@ -330,7 +332,7 @@ fun MultiviewScreen(
         if (state.count == 0) {
             EmptyMultiview(
                 maxTiles = maxTiles,
-                hasSaved = store.saved.collectAsState().value.isNotEmpty(),
+                hasSaved = savedLayouts.isNotEmpty(),
                 onAdd = { dialog = MvDialog.Picker(null) },
                 onOpenSaved = { dialog = MvDialog.Saved },
                 modifier = Modifier.align(Alignment.Center),
@@ -355,7 +357,7 @@ fun MultiviewScreen(
                 state = state,
                 zoomed = zoomed,
                 canAdd = state.canAdd(maxTiles),
-                hasSaved = store.saved.value.isNotEmpty(),
+                hasSaved = savedLayouts.isNotEmpty(),
                 onZoom = { zoomed = !zoomed; dialog = MvDialog.None },
                 onOpenPlayer = { focusedId?.let(onOpenChannel); dialog = MvDialog.None },
                 onSwap = { swapFrom = state.focused; dialog = MvDialog.None },
