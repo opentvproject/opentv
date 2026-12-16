@@ -204,6 +204,8 @@ fun PlayerScreen(
     // reliable on every TV box, so we set the window flag on the Activity directly — that's what
     // actually stops the system screensaver from firing mid-programme. keepScreenOn stays on too,
     // as a belt-and-braces backstop.
+    AutoFrameRate(controller.player)
+
     DisposableEffect(Unit) {
         liveSession.attach(LivePlaybackSession.Surface.PLAYER)
         val window = context.findActivity()?.window

@@ -51,4 +51,10 @@
     <string name="ts_setting_desc">Pause, rewind and catch up to live. Uses the channel\'s own rewind window when it has one; otherwise OpenTV keeps a copy of the channel on this device from the moment you pause (it is deleted when you change channel).</string>
     <string name="ts_minutes">Rewind buffer</string>
     <string name="ts_minutes_desc">How far back you can rewind once paused. Limited by free space too.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Match the TV\'s frame rate</string>
+    <string name="afr_subtitle">Switch the TV to the programme\'s frame rate (24, 25, 50…) while it plays, so motion doesn\'t judder. Some TVs go dark for a moment when they switch.</string>
+    <string name="speed_title">Speed</string>
+    <string name="speed_value">%1$s×</string>
 </resources>
