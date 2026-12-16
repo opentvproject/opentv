@@ -145,11 +145,25 @@ class MainActivity : ComponentActivity() {
                             },
                         ) {
                             OpenTvApp(isTelevision = isTelevision)
+                            // A reminder due while the app is on screen: its own Switch alert.
+                            app.opentv.ui.reminders.ReminderOverlay()
                         }
                     }
                 }
             }
         }
+    }
+
+    // While the app is on screen a due reminder is shown as its own alert rather than a
+    // notification; the alarm receiver reads this to decide which.
+    override fun onStart() {
+        super.onStart()
+        app.opentv.reminders.ReminderAlerts.appInForeground = true
+    }
+
+    override fun onStop() {
+        app.opentv.reminders.ReminderAlerts.appInForeground = false
+        super.onStop()
     }
 
     // singleTask: a reminder tapped while the app is already running arrives here, not a fresh

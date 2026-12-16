@@ -299,6 +299,29 @@ interface ChannelDao {
     @Query("UPDATE channels SET matchedEpgId = :epgId WHERE id = :id")
     suspend fun setMatchedEpgId(id: Long, epgId: String?)
 
+    /**
+     * Visible channels fed by any of these guide channel ids, by whichever route — a manual
+     * choice, the provider's tvg-id or the name match. Guide search turns programmes back into
+     * channels with it; callers chunk [epgIds] under the bound-variable cap.
+     */
+    @Query(
+        """
+        SELECT * FROM channels
+        WHERE hidden = 0 AND $LIVE_ON
+          AND (epgOverrideId IN (:epgIds) OR epgChannelId IN (:epgIds) OR matchedEpgId IN (:epgIds))
+        ORDER BY sortIndex, displayName
+        LIMIT 2000
+        """
+    )
+    suspend fun byEpgIds(epgIds: List<String>): List<Channel>
+
+    /** Channels carrying something a backup has to keep: a rename or a hand-picked guide. */
+    @Query("SELECT * FROM channels WHERE customName IS NOT NULL OR epgOverrideId IS NOT NULL")
+    suspend fun customised(): List<Channel>
+
+    @Query("SELECT * FROM channels WHERE sourceId = :sourceId AND streamId = :streamId LIMIT 1")
+    suspend fun bySourceStream(sourceId: Long, streamId: String): Channel?
+
     @Query("UPDATE channels SET epgOverrideId = :epgId WHERE id = :id")
     suspend fun setEpgOverride(id: Long, epgId: String?)
 
@@ -430,7 +453,11 @@ interface EpgFeedDao {
     @Query("SELECT * FROM epg_feeds WHERE enabled = 1")
     suspend fun enabled(): List<EpgFeed>
 
-    @Query("SELECT * FROM epg_feeds WHERE providerSourceId = :sourceId")
+    /**
+     * The provider's own guide (the panel's xmltv.php). Extra guide URLs filed under a provider
+     * carry the same providerSourceId but a URL of their own, and are not it.
+     */
+    @Query("SELECT * FROM epg_feeds WHERE providerSourceId = :sourceId AND url IS NULL LIMIT 1")
     suspend fun forProvider(sourceId: Long): EpgFeed?
 
     @Query("SELECT * FROM epg_feeds WHERE url = :url")
@@ -479,6 +506,17 @@ interface EpgChannelAliasDao {
 
     @Query("DELETE FROM epg_channels WHERE feedId = :feedId")
     suspend fun deleteForFeed(feedId: Long)
+
+    /** Guide channels whose name or id contains the pattern, for picking a channel's guide by hand. */
+    @Query(
+        """
+        SELECT * FROM epg_channels
+        WHERE displayName LIKE :pattern ESCAPE '\' OR epgId LIKE :pattern ESCAPE '\'
+        ORDER BY displayName
+        LIMIT :limit
+        """
+    )
+    suspend fun search(pattern: String, limit: Int): List<EpgChannelAlias>
 }
 
 @Dao
@@ -554,6 +592,22 @@ interface ProgrammeDao {
         """
     )
     suspend fun finished(channelId: String, nowUtcMillis: Long, sinceUtcMillis: Long, limit: Int): List<Programme>
+
+    /**
+     * Guide search: programmes not yet over whose title or description contains the pattern,
+     * soonest first. A LIKE scan rather than an index: it runs once per settled query, over a
+     * table pruned to the retention window, and full-text search would double the guide's size.
+     */
+    @Query(
+        """
+        SELECT * FROM programmes
+        WHERE endUtcMillis > :afterUtcMillis
+          AND (title LIKE :pattern ESCAPE '\' OR description LIKE :pattern ESCAPE '\')
+        ORDER BY startUtcMillis
+        LIMIT :limit
+        """
+    )
+    suspend fun search(pattern: String, afterUtcMillis: Long, limit: Int): List<Programme>
 
     @Query("SELECT COUNT(*) FROM programmes WHERE feedId = :feedId")
     suspend fun countForFeed(feedId: Long): Int

@@ -6,6 +6,8 @@
 package app.opentv.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import app.opentv.ui.RemoteTextField
@@ -33,10 +36,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
+import app.opentv.core.ServiceLocator
+import app.opentv.data.work.SyncWorker
 import app.opentv.data.model.EpgFeed
 import app.opentv.ui.EpgViewModel
 import app.opentv.ui.ScreenHeader
@@ -59,6 +66,13 @@ fun EpgSettingsScreen(
     var showAdd by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
     var newUrl by remember { mutableStateOf("") }
+    // Which provider a new URL is filed under; null files it under no provider.
+    var newForSource by remember { mutableStateOf<Long?>(null) }
+    val context = LocalContext.current
+    val graph = remember { ServiceLocator.get(context) }
+    val sources by graph.sourceRepository.observeAll().collectAsState(initial = emptyList())
+    val refreshHours by graph.settings.epgRefreshHours.collectAsState()
+    val offsetCount = graph.settings.epgOffsets.collectAsState().value.size
 
     Column(
         Modifier
@@ -118,9 +132,40 @@ fun EpgSettingsScreen(
         }
 
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            item(key = "refresh-interval") {
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(stringResource(R.string.epg_refresh_title), style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            stringResource(R.string.epg_refresh_note),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        ChoiceChips(
+                            options = EPG_REFRESH_CHOICES.map { it to stringResource(R.string.epg_refresh_hours, it) },
+                            selected = refreshHours,
+                            onSelect = { hours ->
+                                graph.settings.setEpgRefreshHours(hours)
+                                SyncWorker.schedule(context, intervalChanged = true)
+                            },
+                        )
+                        if (offsetCount > 0) {
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                pluralStringResource(R.plurals.epg_offsets_in_use, offsetCount, offsetCount),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
             items(ui.feeds, key = { it.id }) { feed ->
                 FeedRow(
                     feed = feed,
+                    providerName = feed.providerSourceId?.takeIf { feed.url != null }
+                        ?.let { id -> sources.firstOrNull { it.id == id }?.name },
                     onToggle = { enabled -> viewModel.setEnabled(feed, enabled) },
                     onRemove = { viewModel.remove(feed) },
                 )
@@ -148,12 +193,26 @@ fun EpgSettingsScreen(
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
                             )
+                            if (sources.isNotEmpty()) {
+                                Spacer(Modifier.height(8.dp))
+                                Text(
+                                    stringResource(R.string.epg_for_provider),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                ChoiceChips(
+                                    options = listOf<Pair<Long?, String>>(null to stringResource(R.string.epg_for_all_providers)) +
+                                        sources.map { it.id to it.name },
+                                    selected = newForSource,
+                                    onSelect = { newForSource = it },
+                                )
+                            }
                             Spacer(Modifier.height(12.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Button(
                                     onClick = {
-                                        viewModel.addCustom(newName, newUrl)
-                                        newName = ""; newUrl = ""; showAdd = false
+                                        viewModel.addCustom(newName, newUrl, newForSource)
+                                        newName = ""; newUrl = ""; newForSource = null; showAdd = false
                                     },
                                     enabled = newUrl.isNotBlank(),
                                 ) { Text(stringResource(R.string.epg_add_guide)) }
@@ -170,6 +229,7 @@ fun EpgSettingsScreen(
 @Composable
 private fun FeedRow(
     feed: EpgFeed,
+    providerName: String?,
     onToggle: (Boolean) -> Unit,
     onRemove: () -> Unit,
 ) {
@@ -182,6 +242,13 @@ private fun FeedRow(
         ) {
             Column(Modifier.weight(1f)) {
                 Text(feed.name, style = MaterialTheme.typography.titleMedium)
+                if (providerName != null) {
+                    Text(
+                        stringResource(R.string.epg_extra_for_provider, providerName),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 // The last sync outcome, verbatim — success counts or the actual error.
                 // A guide that fails must say so where the user can see it.
                 if (feed.lastResult.isNotEmpty()) {
@@ -193,12 +260,31 @@ private fun FeedRow(
                 }
             }
 
-            // User-added feeds can be removed; provider and built-in ones only toggled.
-            if (!feed.builtIn && feed.providerSourceId == null) {
+            // User-added feeds (extra provider URLs included) can be removed; a provider's own
+            // guide and the built-in ones only toggled.
+            if (!feed.builtIn && feed.url != null) {
                 TextButton(onClick = onRemove) { Text(stringResource(R.string.common_remove)) }
                 Spacer(Modifier.width(4.dp))
             }
             Switch(checked = feed.enabled, onCheckedChange = onToggle)
+        }
+    }
+}
+
+/** How often the background refresh may run, in hours. */
+private val EPG_REFRESH_CHOICES = listOf(3, 6, 12, 24)
+
+/** A wrapping row of single-choice chips — d-pad friendly, and short enough for a phone. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun <T> ChoiceChips(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        for ((value, label) in options) {
+            FilterChip(
+                selected = value == selected,
+                onClick = { onSelect(value) },
+                label = { Text(label) },
+            )
         }
     }
 }

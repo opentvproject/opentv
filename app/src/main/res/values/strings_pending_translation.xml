@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  This file is part of OpenTV.
+  Copyright (C) 2026 The OpenTV Contributors
+  Licensed under the GNU General Public License v3.0 or later.
+
+  English text for the guide-preview, zapping, reminders, guide-correction and backup features,
+  waiting for translation. Kept apart from strings.xml on purpose: every string there is in all
+  31 languages (TranslationCompletenessTest), and these have not been translated yet. Until they
+  are, Android shows the English text in every language.
+
+  To translate: move a string into strings.xml and add it to every values-xx/strings.xml in the
+  same change, as CONTRIBUTING.md describes.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Refresh the guide every</string>
+    <string name="epg_refresh_note">How often OpenTV downloads the guide and channel list in the background. "Update now" always works straight away.</string>
+    <string name="epg_refresh_hours">%1$d h</string>
+    <string name="epg_for_provider">Use this guide for</string>
+    <string name="epg_for_all_providers">Any provider</string>
+    <string name="epg_extra_for_provider">Extra guide for %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d channel has its guide times moved. Change it from that channel\'s menu in the guide.</item>
+        <item quantity="other">%1$d channels have their guide times moved. Change them from each channel\'s menu in the guide.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Guide times are wrong…</string>
+    <string name="guide_menu_mapping">Choose this channel\'s guide…</string>
+    <string name="guide_offset_title">Move this channel\'s guide</string>
+    <string name="guide_offset_no_guide">This channel has no guide yet. Choose its guide first, then move it if the times are out.</string>
+    <string name="guide_offset_none">Guide times as published</string>
+    <string name="guide_offset_current">Guide moved %1$s</string>
+    <string name="guide_offset_note">Applies to every channel that uses the guide \"%1$s\".</string>
+    <string name="guide_offset_step">Move %1$s</string>
+    <string name="guide_offset_reset">Back to the published times</string>
+    <string name="guide_mapping_title">Choose a guide</string>
+    <string name="guide_mapping_current_auto">Now: matched automatically by name.</string>
+    <string name="guide_mapping_current_manual">Now: chosen by hand (%1$s).</string>
+    <string name="guide_mapping_search">Search the guide channels</string>
+    <string name="guide_mapping_use_auto">Match automatically again</string>
+    <string name="guide_mapping_no_results">No guide channel by that name. Try a shorter name, or turn on a guide for your region in Settings → TV guide.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">In the guide</string>
+    <string name="guide_search_on_now">On now · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">A reminder is already set for this</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Starts in %1$d minute on %2$s</item>
+        <item quantity="other">Starts in %1$d minutes on %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Reminder</string>
+    <string name="reminder_alert_switch">Switch</string>
+    <string name="reminder_alert_dismiss">Dismiss</string>
+    <string name="reminder_alert_stay">Stay here</string>
+    <string name="reminder_alert_switching_in">Switching in %1$d s</string>
+
+</resources>

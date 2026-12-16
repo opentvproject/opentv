@@ -93,10 +93,10 @@ import app.opentv.core.findActivity
 import app.opentv.core.requestIgnoreBatteryOptimizations
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Programme
-import app.opentv.data.model.Reminder
 import app.opentv.data.model.shownName
 import app.opentv.player.ExternalPlayer
-import app.opentv.reminders.ReminderScheduler
+import app.opentv.reminders.Reminders
+import app.opentv.ui.reminders.rememberNotificationPermissionAsker
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
 import app.opentv.player.LivePlaybackSession
@@ -188,6 +188,11 @@ fun HomeScreen(
     var recordTarget by remember { mutableStateOf<Pair<ChannelsViewModel.Row, Programme>?>(null) }
     // The channel whose OK menu (Watch / Record / Schedule) is open.
     var channelMenu by remember { mutableStateOf<ChannelsViewModel.Row?>(null) }
+    // Booking a reminder is when to ask for notifications: the viewer has just said they want one.
+    val askNotifications = rememberNotificationPermissionAsker()
+    // Guide corrections opened from that menu: move the channel's guide times, or pick its guide.
+    var offsetDialogChannel by remember { mutableStateOf<Channel?>(null) }
+    var mappingDialogChannel by remember { mutableStateOf<Channel?>(null) }
     // A held Select opens the dialog before release. While true, the dialog consumes that same
     // press's repeats and key-up so its initially focused Watch action cannot activate itself.
     var guardChannelMenuSelectUntilRelease by remember { mutableStateOf(false) }
@@ -952,8 +957,7 @@ fun HomeScreen(
                         RecordActionRow(stringResource(R.string.guide_cancel_reminder)) {
                             recordScope.launch {
                                 graph.reminderRepository.forProgramme(channel.id, programme.startUtcMillis)?.let {
-                                    ReminderScheduler.cancel(context, it.id)
-                                    graph.reminderRepository.delete(it.id)
+                                    Reminders.cancel(context, it)
                                 }
                             }
                             Toast.makeText(context, context.getString(R.string.guide_reminder_removed), Toast.LENGTH_SHORT).show()
@@ -961,12 +965,14 @@ fun HomeScreen(
                         }
                     } else {
                         RecordActionRow(stringResource(R.string.guide_remind_me)) {
-                            recordScope.launch { setReminder(graph, context, channel, programme, autoTune = false) }
+                            recordScope.launch { Reminders.book(context, channel, programme, autoTune = false) }
+                            askNotifications()
                             Toast.makeText(context, context.getString(R.string.guide_reminder_set, programme.title), Toast.LENGTH_LONG).show()
                             recordTarget = null
                         }
                         RecordActionRow(stringResource(R.string.guide_auto_switch)) {
-                            recordScope.launch { setReminder(graph, context, channel, programme, autoTune = true) }
+                            recordScope.launch { Reminders.book(context, channel, programme, autoTune = true) }
+                            askNotifications()
                             Toast.makeText(context, context.getString(R.string.guide_will_switch, channel.shownName), Toast.LENGTH_LONG).show()
                             recordTarget = null
                         }
@@ -1149,6 +1155,20 @@ fun HomeScreen(
                         channelMenu = null
                         recordScope.launch { ExternalPlayer.play(context, channel, chooser = true) }
                     }
+                    RecordActionRow(
+                        stringResource(R.string.guide_menu_offset),
+                        blockActivation = guardChannelMenuSelectUntilRelease,
+                    ) {
+                        channelMenu = null
+                        offsetDialogChannel = channel
+                    }
+                    RecordActionRow(
+                        stringResource(R.string.guide_menu_mapping),
+                        blockActivation = guardChannelMenuSelectUntilRelease,
+                    ) {
+                        channelMenu = null
+                        mappingDialogChannel = channel
+                    }
                     when (RecordActionPolicy.channelAction(recordingEnabled, recordingThis != null)) {
                         RecordActionPolicy.ChannelAction.STOP_RECORDING -> RecordActionRow(
                             stringResource(R.string.rec_stop_recording),
@@ -1211,6 +1231,9 @@ fun HomeScreen(
         }
     }
 
+    offsetDialogChannel?.let { GuideOffsetDialog(it) { offsetDialogChannel = null } }
+    mappingDialogChannel?.let { GuideMappingDialog(it) { mappingDialogChannel = null } }
+
     if (showBackgroundPrompt) {
         RecordingBackgroundDialog(
             onAllow = {
@@ -1236,30 +1259,6 @@ private fun Modifier.containRailVerticalFocus(
     }
     event.type == KeyEventType.KeyDown && direction != null &&
         GuideVerticalFocusBoundary.shouldConsume(blockUp, blockDown, direction)
-}
-
-/** Inserts a reminder for a future programme and arms its alarm. No-op if one already exists. */
-private suspend fun setReminder(
-    graph: ServiceLocator.Graph,
-    context: android.content.Context,
-    channel: Channel,
-    programme: Programme,
-    autoTune: Boolean,
-) {
-    if (graph.reminderRepository.forProgramme(channel.id, programme.startUtcMillis) != null) return
-    val id = graph.reminderRepository.insert(
-        Reminder(
-            channelId = channel.id,
-            channelName = channel.displayName,
-            logoUrl = channel.logoUrl,
-            title = programme.title,
-            startUtcMillis = programme.startUtcMillis,
-            endUtcMillis = programme.endUtcMillis,
-            autoTune = autoTune,
-            createdAtMillis = System.currentTimeMillis(),
-        ),
-    )
-    ReminderScheduler.set(context, id, programme.startUtcMillis)
 }
 
 /**
@@ -1313,7 +1312,7 @@ private fun CompactCategoryBar(
 }
 
 @Composable
-private fun RecordActionRow(
+internal fun RecordActionRow(
     label: String,
     primary: Boolean = false,
     blockActivation: Boolean = false,

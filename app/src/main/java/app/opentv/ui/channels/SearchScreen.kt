@@ -99,6 +99,7 @@ fun SearchScreen(
     startWithVoice: Boolean = false,
     viewModel: ChannelsViewModel = viewModel(),
     vodViewModel: VodViewModel = viewModel(),
+    guideViewModel: GuideSearchViewModel = viewModel(),
 ) {
     // Starts with whatever a deep link (opentv://search?q=…) asked for; empty otherwise.
     var query by remember(initialQuery) { mutableStateOf(initialQuery) }
@@ -108,11 +109,14 @@ fun SearchScreen(
     val channelResults by viewModel.searchResults.collectAsState()
     val movieResults by vodViewModel.movieResults.collectAsState()
     val seriesResults by vodViewModel.seriesResults.collectAsState()
-    val anyResults = channelResults.isNotEmpty() || movieResults.isNotEmpty() || seriesResults.isNotEmpty()
+    val programmeResults by guideViewModel.results.collectAsState()
+    val anyResults = channelResults.isNotEmpty() || movieResults.isNotEmpty() || seriesResults.isNotEmpty() ||
+        programmeResults.isNotEmpty()
 
     LaunchedEffect(query) {
         viewModel.setSearchQuery(query)
         vodViewModel.setVodSearchQuery(query)
+        guideViewModel.setQuery(query)
     }
     BackHandler { onBack() }
 
@@ -176,6 +180,16 @@ fun SearchScreen(
                             },
                             onToggleFavourite = toggleFavourite,
                         )
+                    }
+                }
+                // What's on: programmes in the guide whose title or description matches.
+                if (programmeResults.isNotEmpty()) {
+                    item { SectionHeader(stringResource(R.string.guide_search_section)) }
+                    items(programmeResults, key = { "p${it.programme.epgChannelId}:${it.programme.startUtcMillis}" }) { hit ->
+                        GuideSearchRow(hit) { channel ->
+                            if (externalDefault) scope.launch { ExternalPlayer.play(context, channel, chooser = false) }
+                            else onPlayChannel(channel)
+                        }
                     }
                 }
                 if (movieResults.isNotEmpty()) {

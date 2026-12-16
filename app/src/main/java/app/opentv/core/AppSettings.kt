@@ -92,6 +92,8 @@ class AppSettings private constructor(context: Context) {
     fun setAppMode(mode: AppMode) {
         prefs.edit().putString(KEY_APP_MODE, mode.name).apply()
         _appMode.value = mode
+        // The guide's live preview follows the surface until the viewer picks for themselves.
+        if (!prefs.contains(KEY_PREVIEW_VIDEO)) _guidePreviewVideo.value = mode == AppMode.TV
     }
 
     /**
@@ -228,8 +230,15 @@ class AppSettings private constructor(context: Context) {
         _decoderPreference.value = preference
     }
 
-    /** Whether the selected channel plays live inside the guide's preview pane. */
-    private val _guidePreviewVideo = MutableStateFlow(prefs.getBoolean(KEY_PREVIEW_VIDEO, true))
+    /**
+     * Whether the selected channel plays live inside the guide's preview pane.
+     *
+     * Until the viewer chooses, a television plays it and a phone does not: on a TV the preview is
+     * what makes the guide feel alive, while on a phone it is a second stream over mobile data
+     * that nobody asked for. Once set either way the choice is kept, whichever surface is in use.
+     */
+    private val _guidePreviewVideo =
+        MutableStateFlow(prefs.getBoolean(KEY_PREVIEW_VIDEO, _appMode.value == AppMode.TV))
     val guidePreviewVideo: StateFlow<Boolean> = _guidePreviewVideo.asStateFlow()
 
     /** Whether the guide preview plays sound (off by default — quieter while browsing). */
@@ -554,6 +563,126 @@ class AppSettings private constructor(context: Context) {
     var resumeOnNextLaunch: Boolean
         get() = prefs.getBoolean(KEY_RESUME_NEXT, false)
         set(value) { prefs.edit().putBoolean(KEY_RESUME_NEXT, value).apply() }
+
+    // ---- Zapping, preview timing, start-up --------------------------------------------------
+
+    /**
+     * How long a channel change waits for the next press before it actually tunes, in ms.
+     *
+     * Every press inside the window is folded into one tune, so a short delay feels snappier on a
+     * fast line and a longer one stops a slow box opening (and abandoning) a stream per channel
+     * when the viewer holds CH+. The banner always changes at once; only the tune waits.
+     */
+    private val _zapDelayMillis = MutableStateFlow(prefs.getInt(KEY_ZAP_DELAY, DEFAULT_ZAP_DELAY_MILLIS))
+    val zapDelayMillis: StateFlow<Int> = _zapDelayMillis.asStateFlow()
+
+    fun setZapDelayMillis(millis: Int) {
+        val value = millis.coerceIn(0, MAX_DELAY_MILLIS)
+        prefs.edit().putInt(KEY_ZAP_DELAY, value).apply()
+        _zapDelayMillis.value = value
+    }
+
+    /** How long the highlight has to rest on a channel before the guide's preview tunes to it. */
+    private val _previewDelayMillis =
+        MutableStateFlow(prefs.getInt(KEY_PREVIEW_DELAY, DEFAULT_PREVIEW_DELAY_MILLIS))
+    val previewDelayMillis: StateFlow<Int> = _previewDelayMillis.asStateFlow()
+
+    fun setPreviewDelayMillis(millis: Int) {
+        val value = millis.coerceIn(0, MAX_DELAY_MILLIS)
+        prefs.edit().putInt(KEY_PREVIEW_DELAY, value).apply()
+        _previewDelayMillis.value = value
+    }
+
+    /**
+     * Open OpenTV when the television finishes starting up. Off by default: taking over the home
+     * screen is something a viewer opts into, never something an app decides for them.
+     */
+    private val _startOnBoot = MutableStateFlow(prefs.getBoolean(KEY_START_ON_BOOT, false))
+    val startOnBoot: StateFlow<Boolean> = _startOnBoot.asStateFlow()
+
+    fun setStartOnBoot(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_START_ON_BOOT, enabled).apply()
+        _startOnBoot.value = enabled
+    }
+
+    // ---- Reminders ---------------------------------------------------------------------------
+
+    /** Minutes before a programme starts that its reminder goes off. 0 rings at the start. */
+    private val _reminderLeadMinutes = MutableStateFlow(prefs.getInt(KEY_REMINDER_LEAD, 0))
+    val reminderLeadMinutes: StateFlow<Int> = _reminderLeadMinutes.asStateFlow()
+
+    fun setReminderLeadMinutes(minutes: Int) {
+        val value = minutes.coerceIn(0, MAX_REMINDER_LEAD_MINUTES)
+        prefs.edit().putInt(KEY_REMINDER_LEAD, value).apply()
+        _reminderLeadMinutes.value = value
+    }
+
+    // ---- Guide refresh and corrections -------------------------------------------------------
+
+    /**
+     * How often the guide (and the catalogue with it) refreshes in the background, in hours.
+     * Six suits most providers; a provider that rewrites its guide through the day wants less, and
+     * a slow box on a big guide wants more.
+     */
+    private val _epgRefreshHours =
+        MutableStateFlow(prefs.getInt(KEY_EPG_REFRESH_HOURS, DEFAULT_EPG_REFRESH_HOURS))
+    val epgRefreshHours: StateFlow<Int> = _epgRefreshHours.asStateFlow()
+
+    fun setEpgRefreshHours(hours: Int) {
+        val value = hours.coerceIn(1, 48)
+        prefs.edit().putInt(KEY_EPG_REFRESH_HOURS, value).apply()
+        _epgRefreshHours.value = value
+    }
+
+    /**
+     * Per-guide-channel time corrections, in minutes, keyed by the guide channel id.
+     *
+     * Keyed by the guide channel rather than the provider channel on purpose: a guide that is an
+     * hour out is wrong for every channel fed from it, and keying by the guide keeps the shift
+     * attached when a resync renumbers the provider's channels. See [app.opentv.data.repo.EpgOffsets].
+     */
+    private val _epgOffsets = MutableStateFlow(readEpgOffsets())
+    val epgOffsets: StateFlow<Map<String, Int>> = _epgOffsets.asStateFlow()
+
+    @Synchronized
+    fun setEpgOffset(epgChannelId: String, minutes: Int) {
+        val clamped = minutes.coerceIn(-MAX_EPG_OFFSET_MINUTES, MAX_EPG_OFFSET_MINUTES)
+        val next = if (clamped == 0) _epgOffsets.value - epgChannelId
+        else _epgOffsets.value + (epgChannelId to clamped)
+        if (next == _epgOffsets.value) return
+        prefs.edit().putString(KEY_EPG_OFFSETS, addonJson.encodeToString(next)).apply()
+        _epgOffsets.value = next
+    }
+
+    private fun readEpgOffsets(): Map<String, Int> =
+        runCatching {
+            prefs.getString(KEY_EPG_OFFSETS, null)?.let { addonJson.decodeFromString<Map<String, Int>>(it) }
+        }.getOrNull().orEmpty()
+
+    // ---- Backup ------------------------------------------------------------------------------
+
+    /** Every stored preference, raw, for a backup file. See [app.opentv.backup.BackupPrefs]. */
+    fun rawPreferences(): Map<String, Any?> = prefs.all.toMap()
+
+    /**
+     * Writes restored preferences in one go. The flows above were read when this object was made,
+     * so a restore is followed by a restart rather than trying to re-read forty of them by hand.
+     */
+    fun writeRawPreferences(values: Map<String, Any?>): Boolean {
+        val edit = prefs.edit()
+        for ((key, value) in values) {
+            when (value) {
+                null -> edit.remove(key)
+                is Boolean -> edit.putBoolean(key, value)
+                is Int -> edit.putInt(key, value)
+                is Long -> edit.putLong(key, value)
+                is Float -> edit.putFloat(key, value)
+                is String -> edit.putString(key, value)
+                is Set<*> -> edit.putStringSet(key, value.filterIsInstance<String>().toSet())
+            }
+        }
+        return edit.commit()
+    }
 
     // ---- Recording behaviour -----------------------------------------------------------------
 
@@ -1021,6 +1150,39 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_REC_AUTOSWITCH = "rec_auto_switch"
         private const val KEY_REC_ENABLED = "recording_enabled"
         private const val KEY_LIVE_PAUSE = "live_pause_enabled"
+        private const val KEY_ZAP_DELAY = "zap_delay_millis"
+        private const val KEY_PREVIEW_DELAY = "guide_preview_delay_millis"
+        private const val KEY_START_ON_BOOT = "start_on_boot"
+        private const val KEY_REMINDER_LEAD = "reminder_lead_minutes"
+        private const val KEY_EPG_REFRESH_HOURS = "epg_refresh_hours"
+        private const val KEY_EPG_OFFSETS = "epg_offsets"
+
+        /** The full-screen player's own surf debounce, which is what the zap delay replaces. */
+        const val DEFAULT_ZAP_DELAY_MILLIS = 350
+        const val DEFAULT_PREVIEW_DELAY_MILLIS = 700
+        const val MAX_DELAY_MILLIS = 3_000
+        const val MAX_REMINDER_LEAD_MINUTES = 60
+        const val DEFAULT_EPG_REFRESH_HOURS = 6
+        /** Wide enough for a guide published in the wrong zone anywhere on Earth, and no wider. */
+        const val MAX_EPG_OFFSET_MINUTES = 14 * 60
+
+        /**
+         * Keys a backup never carries: they describe this device rather than the viewer's choices
+         * (an id on this install, a storage grant, a sync identity) or are re-derived on launch.
+         */
+        val DEVICE_ONLY_KEYS: Set<String> = setOf(
+            KEY_SYNC_DEVICE_ID, KEY_USB_TREE, KEY_USB_LABEL, KEY_LAST_CHANNEL, KEY_RESUME_NEXT,
+            KEY_FAVOURITE_ORDER, KEY_EPG_SUGGESTION, KEY_UI_SCALE, KEY_OPTIMISE_CATS,
+        )
+
+        /** Prefix-matched device-only keys (one entry per provider). */
+        val DEVICE_ONLY_PREFIXES: Set<String> = setOf("$KEY_VOD_SYNCED_AT:")
+
+        /** Keys that are secrets: carried only when the viewer asks for credentials in the file. */
+        val SECRET_KEYS: Set<String> = setOf(KEY_SMB_PASS, KEY_TMDB_KEY, KEY_PIN_HASH)
+
+        /** String-set keys whose entries begin `sourceId|`, which a restore has to renumber. */
+        val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS)
 
         @Volatile private var instance: AppSettings? = null
 
