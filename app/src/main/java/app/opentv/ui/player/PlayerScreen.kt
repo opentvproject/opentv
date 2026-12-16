@@ -700,7 +700,15 @@ fun PlayerScreen(
             // The stats panel is a sticky switch; Back is the obvious way to be rid of it.
             statsOverlay -> settings.setStatsOverlayEnabled(false)
             else -> {
-                liveSession.prepareHandoff(LivePlaybackSession.Surface.GUIDE)
+                if (timeshiftStatus.timeshifted) {
+                    // Paused or behind live, the player is not showing the live channel the guide
+                    // would carry on with (it may be playing this device's own buffer): handing it
+                    // over would leave the preview frozen, or playing a buffer about to be deleted.
+                    timeshift.release()
+                    liveSession.stop()
+                } else {
+                    liveSession.prepareHandoff(LivePlaybackSession.Surface.GUIDE)
+                }
                 onBack()
             }
         }
@@ -1086,6 +1094,10 @@ fun PlayerScreen(
                     if (multiviewAvailable) {
                         add(ChipSpec(Icons.Filled.GridView, stringResource(R.string.mv_title), false) {
                             // The channel on screen becomes a tile; the others are the last multiview's.
+                            // This player lets go of its stream (and any pause buffer) first, so the
+                            // tiles never compete with it for the provider's connections.
+                            timeshift.release()
+                            liveSession.stop()
                             app.opentv.multiview.MultiviewRequests.add(context, currentId ?: queueId ?: 0L)
                         })
                     }

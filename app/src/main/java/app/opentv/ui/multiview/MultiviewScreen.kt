@@ -70,6 +70,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -77,6 +78,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.PlayerView
 import app.opentv.R
@@ -154,6 +157,10 @@ fun MultiviewScreen(
     }
 
     DisposableEffect(Unit) {
+        // The guide's preview and the full-screen player share one live player, and it would
+        // otherwise keep its stream open until the screen below has finished animating away: one
+        // stream more than the tiles, on a line that may allow only as many as there are tiles.
+        graph.livePlaybackSession.stop()
         val window = context.findActivity()?.window
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         view.keepScreenOn = true
@@ -188,9 +195,30 @@ fun MultiviewScreen(
         )
     }
 
+    // Out of sight (Home, another app, the screen off) every tile lets go of its stream, and they
+    // tune again on return: nobody is watching four hidden channels, and the provider still counts them.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var started by remember { mutableStateOf(true) }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> started = true
+                Lifecycle.Event.ON_STOP -> started = false
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
     // Bring the players in line with the channels on screen: release the ones that left, tune the
     // ones that arrived. A channel the catalogue no longer has is dropped from its tile.
-    LaunchedEffect(state.channelIds) {
+    LaunchedEffect(state.channelIds, started) {
+        if (!started) {
+            pool.retainOnly(emptySet())
+            tileStates.clear()
+            return@LaunchedEffect
+        }
         pool.retainOnly(state.channelIds.toSet())
         tileStates.keys.retainAll(state.channelIds.toSet())
         val gone = mutableListOf<Long>()
