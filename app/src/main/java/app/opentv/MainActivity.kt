@@ -226,6 +226,7 @@ object Routes {
     const val HOME = "home"
     const val ADD_SOURCE = "add-source"
     const val PLAYER = "player/{channelId}"
+    const val MULTIVIEW = "multiview"
     // The optional text is what a deep link (opentv://search?q=…) asked to search for; voice=1 is
     // the remote's search key, which opens Search listening.
     const val SEARCH = "search?q={q}&voice={voice}"
@@ -323,6 +324,19 @@ private fun OpenTvApp(isTelevision: Boolean) {
         if (id != null && id != 0L) {
             app.opentv.core.PlayRequests.consume()
             navController.navigate(Routes.player(id))
+        }
+    }
+
+    // "Add to multiview" from the guide or the player: the channel is already in the stored
+    // multiview, this only opens it. Replaces a multiview already open rather than stacking one.
+    val multiviewRequest by app.opentv.multiview.MultiviewRequests.open.collectAsState()
+    LaunchedEffect(multiviewRequest) {
+        if (!multiviewRequest) return@LaunchedEffect
+        app.opentv.multiview.MultiviewRequests.consume()
+        runCatching {
+            navController.navigate(Routes.MULTIVIEW) {
+                popUpTo(Routes.MULTIVIEW) { inclusive = true }
+            }
         }
     }
 
@@ -579,6 +593,17 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 val channelId = entry.arguments?.getString("channelId")?.toLongOrNull()
                 PlayerScreen(
                     channelId = channelId,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            composable(Routes.MULTIVIEW) {
+                app.opentv.ui.multiview.MultiviewScreen(
+                    onOpenChannel = { id ->
+                        navController.navigate(Routes.player(id)) {
+                            popUpTo(Routes.MULTIVIEW) { inclusive = true }
+                        }
+                    },
                     onBack = { navController.popBackStack() },
                 )
             }

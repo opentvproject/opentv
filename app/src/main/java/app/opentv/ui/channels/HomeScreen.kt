@@ -1149,6 +1149,16 @@ fun HomeScreen(
                         channelMenu = null
                         recordScope.launch { ExternalPlayer.play(context, channel, chooser = true) }
                     }
+                    // Several channels at once. Not offered on a device that can only play one.
+                    if (remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }) {
+                        RecordActionRow(
+                            stringResource(R.string.mv_add_to_multiview),
+                            blockActivation = guardChannelMenuSelectUntilRelease,
+                        ) {
+                            channelMenu = null
+                            app.opentv.multiview.MultiviewRequests.add(context, channel.id)
+                        }
+                    }
                     when (RecordActionPolicy.channelAction(recordingEnabled, recordingThis != null)) {
                         RecordActionPolicy.ChannelAction.STOP_RECORDING -> RecordActionRow(
                             stringResource(R.string.rec_stop_recording),

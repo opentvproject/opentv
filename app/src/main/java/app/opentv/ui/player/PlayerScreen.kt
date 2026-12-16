@@ -53,6 +53,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.FastRewind
 import androidx.compose.material.icons.filled.FiberManualRecord
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Pause
@@ -256,6 +257,7 @@ fun PlayerScreen(
         }
     }
     LaunchedEffect(paused) { app.opentv.core.PipState.isPlaying = !paused }
+    val multiviewAvailable = remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }
     val barFocus = remember { FocusRequester() }
     val panelFocus = remember { FocusRequester() }
     val rootFocus = remember { FocusRequester() }
@@ -989,6 +991,12 @@ fun PlayerScreen(
                                 tint = Color(0xFFE53935),
                             ) { toggleRecord() },
                         )
+                    }
+                    if (multiviewAvailable) {
+                        add(ChipSpec(Icons.Filled.GridView, stringResource(R.string.mv_title), false) {
+                            // The channel on screen becomes a tile; the others are the last multiview's.
+                            app.opentv.multiview.MultiviewRequests.add(context, currentId ?: queueId ?: 0L)
+                        })
                     }
                     if (pipSupported) {
                         add(ChipSpec(Icons.Filled.PictureInPictureAlt, stringResource(R.string.player_pop_out), false) {

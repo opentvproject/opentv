@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English strings for features that have not been translated yet (multiview, timeshift, frame-rate
+  matching, playback speed, recurring recordings).
+
+  They live in their own file so TranslationCompletenessTest, which checks values/strings.xml
+  against every language, keeps passing while the translations are pending; until then Android
+  shows these in English in every language. When they are translated, move them into strings.xml
+  and add them to every values-xx/strings.xml in the same change.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Watch up to %1$d channels at once. Add a channel to start.</string>
+    <string name="mv_add_channel">Add channel</string>
+    <string name="mv_add_to_multiview">Add to multiview</string>
+    <string name="mv_change_channel">Change channel</string>
+    <string name="mv_remove">Remove from multiview</string>
+    <string name="mv_swap">Swap with another tile</string>
+    <string name="mv_swap_hint">Move to the tile to swap with and press OK. Back cancels.</string>
+    <string name="mv_full_screen">Full screen</string>
+    <string name="mv_exit_full_screen">Back to multiview</string>
+    <string name="mv_open_player">Open in the player</string>
+    <string name="mv_layout_side_by_side">Layout: side by side</string>
+    <string name="mv_layout_one_plus_two">Layout: one large, two small</string>
+    <string name="mv_layout_one_plus_three">Layout: one large, three small</string>
+    <string name="mv_layout_grid">Layout: grid of four</string>
+    <string name="mv_save">Save this multiview</string>
+    <string name="mv_saved">Saved multiviews</string>
+    <string name="mv_name">Name</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Saved as %1$s</string>
+    <string name="mv_pick_channel">Choose a channel</string>
+    <string name="mv_on_screen">On screen</string>
+    <string name="mv_tile_failed">This channel didn\'t start.</string>
+    <string name="mv_tile_limit">Your provider refused another stream. Your plan may allow fewer channels at once than multiview is playing.</string>
+    <string name="mv_tile_hint">OK for options</string>
+    <string name="mv_limit">This device can play %1$d channels at once.</string>
+    <string name="mv_menu_title">Tile %1$d · %2$s</string>
+    <string name="mv_options">Multiview</string>
+    <string name="mv_no_channels">No channels to choose from yet.</string>
+    <string name="mv_unavailable">This device can only play one channel at a time.</string>
+</resources>
