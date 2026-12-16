@@ -283,6 +283,14 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
         }
 
         if (target == AppSettings.RecordingTarget.USB) {
+            // A folder can go away after it was chosen (drive unplugged, share offline): check it
+            // each time this screen shows it, off the main thread — for a network share it is a
+            // round-trip.
+            var folderReachable by remember(usbTree) { mutableStateOf<Boolean?>(null) }
+            LaunchedEffect(usbTree) {
+                val tree = usbTree ?: return@LaunchedEffect
+                folderReachable = withContext(Dispatchers.IO) { RecordingStorage.safFolderWritable(context, tree) }
+            }
             Spacer(Modifier.height(16.dp))
             SectionCard(stringResource(R.string.recset_usb_section)) {
                 val label = usbLabel
@@ -314,9 +322,23 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
                         else stringResource(R.string.recset_usb_choose),
                     )
                 }
+                if (usbTree != null && folderReachable == false) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        stringResource(R.string.recset_saf_unreachable),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 Spacer(Modifier.height(10.dp))
                 Text(
                     stringResource(R.string.recset_usb_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    stringResource(R.string.recset_saf_network_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

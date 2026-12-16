@@ -57,4 +57,15 @@
     <string name="afr_subtitle">Switch the TV to the programme\'s frame rate (24, 25, 50…) while it plays, so motion doesn\'t judder. Some TVs go dark for a moment when they switch.</string>
     <string name="speed_title">Speed</string>
     <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Record every day at this time</string>
+    <string name="rec_record_weekly">Record every week at this time</string>
+    <string name="rec_slot_set_daily">%1$s will record at this time every day</string>
+    <string name="rec_slot_set_weekly">%1$s will record at this time every week</string>
+    <string name="rec_slot_daily">Every day at %1$s on %2$s</string>
+    <string name="rec_slot_weekly">Every %1$s at %2$s on %3$s</string>
+    <string name="rec_slot_next">next %1$s</string>
+    <string name="recset_saf_network_hint">Any folder the system picker shows works here, not only USB drives: a storage app that adds network shares (SMB) or cloud folders to the picker lets you record straight to them. Recording to a network folder needs a steady connection.</string>
+    <string name="recset_saf_unreachable">This folder can\'t be reached right now. Plug the drive back in, check the storage app, or choose the folder again.</string>
 </resources>

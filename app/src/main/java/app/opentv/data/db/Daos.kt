@@ -995,8 +995,14 @@ interface SeriesRuleDao {
     @Query("SELECT * FROM series_rules WHERE enabled = 1")
     suspend fun enabled(): List<SeriesRule>
 
-    @Query("SELECT * FROM series_rules WHERE channelId = :channelId AND titleKey = :titleKey LIMIT 1")
+    @Query("SELECT * FROM series_rules WHERE channelId = :channelId AND titleKey = :titleKey AND slotStartMinute IS NULL LIMIT 1")
     suspend fun forChannelTitle(channelId: Long, titleKey: String): SeriesRule?
+
+    @Query(
+        "SELECT * FROM series_rules WHERE channelId = :channelId AND slotStartMinute = :startMinute " +
+            "AND slotDays = :days LIMIT 1",
+    )
+    suspend fun forChannelSlot(channelId: Long, startMinute: Int, days: Int): SeriesRule?
 
     @Insert
     suspend fun insert(rule: SeriesRule): Long

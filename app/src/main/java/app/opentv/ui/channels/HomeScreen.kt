@@ -981,6 +981,21 @@ fun HomeScreen(
                         promptBackgroundIfNeeded()
                         recordTarget = null
                     }
+                    // The same time every day or week, whatever the guide calls it.
+                    listOf(false to R.string.rec_record_daily, true to R.string.rec_record_weekly).forEach { (weekly, label) ->
+                        RecordActionRow(stringResource(label)) {
+                            recordScope.launch {
+                                graph.recordingEngine.recordSlot(channel, programme, weekly, targetRow.programmes)
+                            }
+                            Toast.makeText(
+                                context,
+                                context.getString(if (weekly) R.string.rec_slot_set_weekly else R.string.rec_slot_set_daily, channel.shownName),
+                                Toast.LENGTH_LONG,
+                            ).show()
+                            promptBackgroundIfNeeded()
+                            recordTarget = null
+                        }
+                    }
                 }
                 RecordActionRow(stringResource(R.string.guide_watch_channel)) {
                     recordTarget = null

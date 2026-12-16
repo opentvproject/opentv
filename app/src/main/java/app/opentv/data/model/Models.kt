@@ -506,10 +506,13 @@ data class Recording(
 }
 
 /**
- * A series-link rule: record every future airing of a programme on a channel.
+ * A recurring recording on a channel: either a series link (every airing of a programme title) or
+ * a time slot (the same time every day, or every week).
  *
- * Xtream/XMLTV rarely give a stable series id, so matching is by normalised title on a specific
- * channel. A periodic scan turns matching upcoming programmes into scheduled recordings.
+ * Xtream/XMLTV rarely give a stable series id, so a series link matches by normalised title on a
+ * specific channel. A slot needs no guide at all — it is the "record the news at six every day"
+ * that a VCR did — which also makes it the answer for a channel whose guide is missing or wrong.
+ * A periodic scan turns either into scheduled recordings (see [app.opentv.recording.RecurringRules]).
  */
 @Entity(tableName = "series_rules", indices = [Index(value = ["channelId"])])
 data class SeriesRule(
@@ -522,7 +525,18 @@ data class SeriesRule(
     val title: String,
     val createdAtMillis: Long = 0,
     val enabled: Boolean = true,
-)
+    /**
+     * For a time-slot rule, the local start time as minutes after midnight; null for a series link.
+     * Local time on purpose: "every day at 18:00" stays at 18:00 across a clock change.
+     */
+    val slotStartMinute: Int? = null,
+    /** How long a slot recording runs, in minutes. */
+    @ColumnInfo(defaultValue = "0") val slotDurationMinutes: Int = 0,
+    /** Which days a slot records on: bit 0 Monday … bit 6 Sunday. */
+    @ColumnInfo(defaultValue = "0") val slotDays: Int = 0,
+) {
+    val isSlot: Boolean get() = slotStartMinute != null
+}
 
 /**
  * A one-off reminder for a future programme.
