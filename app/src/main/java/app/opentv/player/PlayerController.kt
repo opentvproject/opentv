@@ -29,6 +29,7 @@ import androidx.media3.exoplayer.drm.DrmSessionManager
 import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.LocalMediaDrmCallback
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
@@ -297,17 +298,19 @@ class PlayerController(
     /**
      * The renderers factory, and with it the decoder choice.
      *
-     * Only built when the user asked for the software decoder: the default factory is
-     * ExoPlayer's, and a custom one has to be told to keep the decoder fallback on so a
-     * codec that refuses to start is not the end of the road.
+     * The software-decoder preference puts the software decoder first and keeps the decoder
+     * fallback on, so a codec that refuses to start is not the end of the road. Otherwise this
+     * is ExoPlayer's default factory. Either way the emulator's decoders lose seamless
+     * resolution switching, which they get wrong (see [EmulatorDecoderWorkaround]).
      */
-    private val renderersFactory: DefaultRenderersFactory? =
+    private val renderersFactory: DefaultRenderersFactory =
         if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
             DefaultRenderersFactory(context)
-                .setMediaCodecSelector(SoftwareFirstCodecSelector())
+                .setMediaCodecSelector(EmulatorDecoderWorkaround(SoftwareFirstCodecSelector()))
                 .setEnableDecoderFallback(true)
         } else {
-            null
+            DefaultRenderersFactory(context)
+                .setMediaCodecSelector(EmulatorDecoderWorkaround(MediaCodecSelector.DEFAULT))
         }
 
     val player: ExoPlayer = ExoPlayer.Builder(context)
@@ -320,7 +323,7 @@ class PlayerController(
         )
         .setTrackSelector(trackSelector)
         .setLivePlaybackSpeedControl(livePlaybackSpeedControl)
-        .apply { renderersFactory?.let { setRenderersFactory(it) } }
+        .setRenderersFactory(renderersFactory)
         .setLoadControl(
             DefaultLoadControl.Builder()
                 .setBufferDurationsMs(

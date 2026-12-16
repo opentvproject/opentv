@@ -75,6 +75,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
@@ -96,6 +97,7 @@ import app.opentv.multiview.MultiviewLayout
 import app.opentv.multiview.MultiviewState
 import app.opentv.multiview.MultiviewStore
 import app.opentv.multiview.TileRect
+import app.opentv.multiview.VideoCap
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
 import app.opentv.ui.RemoteTextField
@@ -149,6 +151,23 @@ fun MultiviewScreen(
     // by what the others from the same provider are doing.
     val tileStates = remember { mutableStateMapOf<Long, PlayerController.State>() }
     val rootFocus = remember { FocusRequester() }
+
+    // The tile area in pixels, as last measured; zero until the first layout.
+    var screenPx by remember { mutableStateOf(IntSize.Zero) }
+
+    // The largest picture a tile's player should ask for, or null for no limit: small tiles ask
+    // for small pictures; a full-screen or zoomed tile may have the full picture.
+    fun capFor(index: Int): VideoCap? {
+        val rect = state.layout?.tiles()?.getOrNull(index) ?: FULL
+        if ((zoomed && index == state.focused) || rect == FULL) return null
+        if (screenPx.width <= 0 || screenPx.height <= 0) return null
+        return MultiviewLayout.videoCapFor(rect, screenPx.width, screenPx.height)
+    }
+
+    fun applyCap(controller: PlayerController, index: Int) {
+        val cap = capFor(index)
+        controller.setVideoCap(cap?.maxWidth, cap?.maxHeight)
+    }
 
     fun update(next: MultiviewState) {
         state = next
@@ -231,6 +250,9 @@ fun MultiviewScreen(
             if (!pool.has(id)) {
                 val controller = pool.acquire(id)
                 controller.player.volume = 0f
+                // The tile's limit goes on before the stream is opened, so the first rendition
+                // picked is already the tile's size rather than full HD switched down later.
+                applyCap(controller, state.channelIds.indexOf(id))
                 tune(controller, channel)
             }
         }
@@ -311,18 +333,15 @@ fun MultiviewScreen(
             state.layout != null -> state.layout!!.tiles()
             else -> listOf(FULL)
         }
+        SideEffect { screenPx = IntSize(screenWidthPx, screenHeightPx) }
 
-        // Small tiles ask for small pictures; the zoomed tile may have the full picture.
-        LaunchedEffect(state.channelIds, state.layout, state.focused, zoomed, screenWidthPx, screenHeightPx) {
+        // Keep each tile's limit in step with its size. Also re-run as players arrive: a tile
+        // whose channel was still being looked up when the layout changed has no player yet, and
+        // would otherwise keep decoding the full picture until the next layout change.
+        val playersReady = state.channelIds.count { pool.has(it) }
+        LaunchedEffect(state.channelIds, state.layout, state.focused, zoomed, screenWidthPx, screenHeightPx, playersReady) {
             state.channelIds.forEachIndexed { index, id ->
-                val controller = pool.get(id) ?: return@forEachIndexed
-                val rect = rects.getOrNull(index) ?: FULL
-                if ((zoomed && index == state.focused) || rect == FULL) {
-                    controller.setVideoCap(null, null)
-                } else {
-                    val cap = MultiviewLayout.videoCapFor(rect, screenWidthPx, screenHeightPx)
-                    controller.setVideoCap(cap.maxWidth, cap.maxHeight)
-                }
+                pool.get(id)?.let { applyCap(it, index) }
             }
         }
 
