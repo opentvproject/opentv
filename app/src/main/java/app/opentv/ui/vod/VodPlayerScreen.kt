@@ -48,6 +48,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ClosedCaption
@@ -97,6 +98,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -549,6 +551,20 @@ fun VodPlayerScreen(
             else -> Unit
         }
 
+        if (controlsVisible && !showResume && vodPanel == VodPanel.NONE &&
+            !showExternalSubtitleDialog
+        ) {
+            VodBackButton(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                    )
+                    .padding(24.dp),
+                onClick = onBack,
+            )
+        }
+
         AnimatedVisibility(
             visible = controlsVisible && !showResume,
             enter = fadeIn(),
@@ -721,6 +737,35 @@ fun VodPlayerScreen(
                 onDismiss = { showExternalSubtitleDialog = false },
             )
         }
+    }
+}
+
+/** Explicit exit, styled like the Live TV back button. */
+@Composable
+private fun VodBackButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val container = if (focused) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.14f)
+    val content = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
+
+    Box(
+        modifier = modifier
+            .size(48.dp)
+            .onFocusChanged { focused = it.isFocused }
+            .clip(RoundedCornerShape(50))
+            .background(container)
+            .clickable(role = Role.Button, onClick = onClick)
+            .focusable(),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = stringResource(R.string.common_back),
+            modifier = Modifier.size(24.dp),
+            tint = content,
+        )
     }
 }
 
