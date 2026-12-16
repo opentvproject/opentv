@@ -1,5 +1,31 @@
 # Changelog
 
+## Unreleased
+
+- **Live preview in the guide, on by default on a TV.** The guide plays the highlighted or current
+  channel muted beside its programme details; it now starts on for TV mode and off for phone mode
+  until you choose. How long it waits before tuning is set in Settings → Live TV & reminders.
+- **Faster channel changing.** The wait before tuning after Up/Down or CH+/CH− is adjustable
+  (instant to 1.2 s). The remote's Last key, or the new Last channel button on the player bar,
+  flips between this channel and the one before. Number keys work on playlists without channel
+  numbers (by position), and a Number button opens an on-screen number pad.
+- **Open OpenTV when the TV starts.** Off by default and TV only. On Android 10 and later it needs
+  "Display over other apps", which the settings page shows and opens.
+- **Reminders that find you.** While OpenTV is open a reminder appears on screen with Switch and
+  Dismiss (auto-switch reminders count down and change channel); when it is closed it arrives as
+  a notification. Choose how early reminders go off, see and cancel them in Settings → Live TV &
+  reminders, which also asks for the notification and exact-alarm permissions they need.
+  Reminders survive a restart of the box.
+- **Search the guide.** Search finds programmes by title and description, with what is on now
+  first; pick one to watch, set a reminder or auto-switch.
+- **Guide fixes per channel.** From a channel's menu: shift its guide earlier or later when the
+  times are off, or pick its guide by hand when the name match is wrong. Extra XMLTV addresses can
+  be filed under one provider, and the background refresh interval (3–24 h) is a setting.
+- **Back up & restore.** Save providers, guides, favourite, hidden and renamed channels, channel
+  order, settings and reminders to a file, and restore it on another box. Logins are only included
+  if you tick the box and accept the warning; without them providers come back switched off,
+  waiting for their login, and their channel choices are applied once their channels load.
+
 ## 0.14.10
 
 - **Hide channels by their prefix.** Many providers start names with a tag such as `US|` or `PL-VIP|`.
