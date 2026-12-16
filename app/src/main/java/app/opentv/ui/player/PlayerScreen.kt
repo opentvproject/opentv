@@ -48,6 +48,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AspectRatio
+import androidx.compose.material.icons.filled.Dialpad
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.FastForward
@@ -214,6 +216,8 @@ fun PlayerScreen(
     var previousId by remember { mutableStateOf<Long?>(null) }
     // Digits typed on the remote accumulate here, then jump to that channel number after a beat.
     var numberEntry by remember { mutableStateOf("") }
+    // The on-screen number pad, for touch screens and remotes with no digit keys.
+    var numberPadVisible by remember { mutableStateOf(false) }
     var paused by remember { mutableStateOf(false) }
     var resizeMode by remember { mutableIntStateOf(settings.playerResizeMode.value) }
 
@@ -318,6 +322,8 @@ fun PlayerScreen(
                     groupKey = channel.groupKey,
                 ),
                 debounce = debounce,
+                // The viewer's zap delay (Settings → Live TV); a deliberate pick never waits.
+                debounceMillis = if (debounce) settings.zapDelayMillis.value.toLong() else null,
             )
         }
     }
@@ -650,6 +656,7 @@ fun PlayerScreen(
     // rather than reloading it.
     fun handleBack() {
         when {
+            numberPadVisible -> { numberPadVisible = false; numberEntry = "" }
             channelListVisible -> channelListVisible = false
             panel != Panel.NONE -> panel = Panel.NONE
             infoExpanded -> infoExpanded = false
@@ -668,21 +675,35 @@ fun PlayerScreen(
     BackHandler { handleBack() }
 
     // Number entry: once digits stop coming, jump to that channel number in the browsing list.
-    LaunchedEffect(numberEntry) {
-        if (numberEntry.isEmpty()) return@LaunchedEffect
-        delay(NUMBER_ENTRY_TIMEOUT_MILLIS)
+    fun commitNumberEntry() {
         val num = numberEntry.toIntOrNull()
         numberEntry = ""
-        val target = num?.let { n -> queue.firstOrNull { it.number == n } }
+        numberPadVisible = false
+        val target = num?.let { ZapPolicy.indexInQueue(queue, it) }?.let(queue::get)
         if (target != null) {
             showBanner(target.id)
             playChannelId(target.id)
         }
     }
+    LaunchedEffect(numberEntry) {
+        if (numberEntry.isEmpty()) return@LaunchedEffect
+        delay(NUMBER_ENTRY_TIMEOUT_MILLIS)
+        commitNumberEntry()
+    }
+
+    /** Back to the channel watched before this one; pressing again comes straight back. */
+    fun jumpToLastChannel() {
+        val target = ZapPolicy.lastChannelTarget(previousId, queueId ?: currentId) ?: return
+        showBanner(target)
+        playChannelId(target)
+    }
 
     // Focus the channel list when it opens; hand focus back to the video catcher when it closes.
     LaunchedEffect(Unit) {
         runCatching { rootFocus.requestFocus() }
+    }
+    LaunchedEffect(numberPadVisible) {
+        if (!numberPadVisible && !controlsVisible && !channelListVisible) runCatching { rootFocus.requestFocus() }
     }
     LaunchedEffect(channelListVisible) {
         if (channelListVisible) {
@@ -709,9 +730,13 @@ fun PlayerScreen(
                 when {
                     // Typing a channel number jumps to it, TiviMate-style.
                     digit != null -> {
-                        numberEntry = (numberEntry + digit).take(4)
+                        numberEntry = (numberEntry + digit).take(ZapPolicy.MAX_DIGITS)
                         reveal(); interaction++; true
                     }
+                    // The remote's Last / Recall key flips between this channel and the last one.
+                    ZapPolicy.isLastChannelKey(event.key) -> { jumpToLastChannel(); true }
+                    // The on-screen number pad owns the d-pad while it's up.
+                    numberPadVisible -> false
                     // Info shows the banner, and a second press expands it to the full synopsis.
                     // Menu is accepted as an alias because plenty of remotes — Fire TV's included —
                     // have no Info key at all; those users also get the Info button on the bar.
@@ -775,8 +800,19 @@ fun PlayerScreen(
             update = { it.resizeMode = resizeMode },
         )
 
+        if (numberPadVisible && !inPip) {
+            ZapNumberPad(
+                typed = numberEntry,
+                onDigit = { d -> numberEntry = (numberEntry + d).take(ZapPolicy.MAX_DIGITS) },
+                onDelete = { numberEntry = numberEntry.dropLast(1) },
+                onGo = { commitNumberEntry() },
+                onClose = { numberPadVisible = false; numberEntry = "" },
+                modifier = Modifier.align(Alignment.CenterEnd).padding(32.dp),
+            )
+        }
+
         // The channel number as you type it, top-right, until it resolves.
-        if (numberEntry.isNotEmpty() && !inPip) {
+        if (numberEntry.isNotEmpty() && !inPip && !numberPadVisible) {
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
@@ -942,6 +978,17 @@ fun PlayerScreen(
                     add(ChipSpec(Icons.Filled.Info, stringResource(R.string.player_info), false) {
                         showBanner(currentId, expand = true)
                     })
+                    if (ZapPolicy.lastChannelTarget(previousId, queueId ?: currentId) != null) {
+                        add(ChipSpec(Icons.Filled.SwapHoriz, stringResource(R.string.zap_last_channel), false) {
+                            jumpToLastChannel(); interaction++
+                        })
+                    }
+                    if (queue.isNotEmpty()) {
+                        add(ChipSpec(Icons.Filled.Dialpad, stringResource(R.string.zap_number), numberPadVisible) {
+                            controlsVisible = false
+                            numberPadVisible = true
+                        })
+                    }
                     val favourite = variants.firstOrNull { it.id == currentId }?.favourite ?: false
                     add(
                         ChipSpec(

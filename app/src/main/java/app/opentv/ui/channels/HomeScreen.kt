@@ -453,7 +453,10 @@ fun HomeScreen(
             return@LaunchedEffect
         }
         val source = graph.sourceRepository.byId(channel.sourceId)
-        liveSession.playPreview(
+        // Following the highlight waits for it to rest — the viewer's own preview delay — so
+        // scrolling past twenty channels opens one stream, not twenty.
+        val followHighlight = previewMode == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL
+        liveSession.play(
             PlayerController.Request(
                 url = channel.streamUrl,
                 title = channel.shownName,
@@ -461,7 +464,8 @@ fun HomeScreen(
                 isLive = true,
                 channelId = channel.id,
             ),
-            debounce = previewMode == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL,
+            debounce = followHighlight,
+            debounceMillis = if (followHighlight) settings.previewDelayMillis.value.toLong() else null,
         )
     }
 

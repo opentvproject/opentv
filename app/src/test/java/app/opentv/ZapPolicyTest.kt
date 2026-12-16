@@ -1,0 +1,56 @@
+/*
+ * This file is part of OpenTV.
+ * Copyright (C) 2026 The OpenTV Contributors
+ * Licensed under the GNU General Public License v3.0 or later.
+ */
+package app.opentv
+
+import androidx.compose.ui.input.key.Key
+import app.opentv.player.PlaybackQueue
+import app.opentv.ui.player.ZapPolicy
+import com.google.common.truth.Truth.assertThat
+import org.junit.Test
+
+class ZapPolicyTest {
+
+    @Test
+    fun `a numbered line-up is taken at its word`() {
+        assertThat(ZapPolicy.indexForNumber(listOf(101, 102, 105), 105)).isEqualTo(2)
+        // 3 is not a channel number here, even though there is a third channel.
+        assertThat(ZapPolicy.indexForNumber(listOf(101, 102, 105), 3)).isNull()
+    }
+
+    @Test
+    fun `an unnumbered line-up is numbered by position`() {
+        val numbers = listOf<Int?>(null, null, null)
+        assertThat(ZapPolicy.indexForNumber(numbers, 1)).isEqualTo(0)
+        assertThat(ZapPolicy.indexForNumber(numbers, 3)).isEqualTo(2)
+        assertThat(ZapPolicy.indexForNumber(numbers, 4)).isNull()
+        assertThat(ZapPolicy.indexForNumber(numbers, 0)).isNull()
+    }
+
+    @Test
+    fun `a partly numbered line-up only matches real numbers`() {
+        assertThat(ZapPolicy.indexForNumber(listOf(null, 7, null), 2)).isNull()
+        assertThat(ZapPolicy.indexForNumber(listOf(null, 7, null), 7)).isEqualTo(1)
+    }
+
+    @Test
+    fun `the queue form reads the item numbers`() {
+        val queue = listOf(PlaybackQueue.Item(10, "A", null, 1), PlaybackQueue.Item(11, "B", null, 2))
+        assertThat(ZapPolicy.indexInQueue(queue, 2)).isEqualTo(1)
+    }
+
+    @Test
+    fun `last channel goes back, and not to the channel already on`() {
+        assertThat(ZapPolicy.lastChannelTarget(previousId = 5, currentId = 9)).isEqualTo(5)
+        assertThat(ZapPolicy.lastChannelTarget(previousId = 9, currentId = 9)).isNull()
+        assertThat(ZapPolicy.lastChannelTarget(previousId = null, currentId = 9)).isNull()
+    }
+
+    @Test
+    fun `only the remote's last key means last channel`() {
+        assertThat(ZapPolicy.isLastChannelKey(Key.LastChannel)).isTrue()
+        assertThat(ZapPolicy.isLastChannelKey(Key.Back)).isFalse()
+    }
+}
