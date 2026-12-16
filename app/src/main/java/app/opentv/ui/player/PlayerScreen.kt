@@ -1143,7 +1143,7 @@ private fun PlayerBackButton(
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val container = if (focused) MaterialTheme.colorScheme.primary else Color.Black.copy(alpha = 0.72f)
+    val container = if (focused) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.14f)
     val content = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
 
     Box(
