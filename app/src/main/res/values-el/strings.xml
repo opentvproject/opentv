@@ -255,7 +255,6 @@
     <string name="recset_enabled">Εγγραφή</string>
     <string name="recset_enabled_desc">Όταν είναι ανενεργό, κρύβει κάθε κουμπί εγγραφής και τη λίστα εγγραφών. Τίποτα δεν διαγράφεται: οι εγγραφές μένουν και οι προγραμματισμένες διατηρούνται, αλλά δεν θα εκτελεστούν μέχρι να το ενεργοποιήσετε ξανά. Μια εγγραφή σε εξέλιξη σταματά.</string>
     <string name="recset_livepause">Παύση &amp; επαναφορά ζωντανής τηλεόρασης</string>
-    <string name="recset_livepause_desc">Διατηρεί λίγα λεπτά ζωντανής τηλεόρασης στη μνήμη, ώστε να μπορείτε να κάνετε παύση και επαναφορά (πειραματικό — χρησιμοποιεί περισσότερη μνήμη)</string>
     <string name="recset_storage_title">Αποθηκευτικός χώρος</string>
     <string name="recset_storage_reading">Ανάγνωση…</string>
     <string name="recset_storage_used">%1$s σε χρήση · %2$d εγγραφές</string>

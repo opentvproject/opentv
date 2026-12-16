@@ -38,7 +38,17 @@
     <string name="mv_tile_hint">OK for options</string>
     <string name="mv_limit">This device can play %1$d channels at once.</string>
     <string name="mv_menu_title">Tile %1$d · %2$s</string>
-    <string name="mv_options">Multiview</string>
     <string name="mv_no_channels">No channels to choose from yet.</string>
     <string name="mv_unavailable">This device can only play one channel at a time.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Live</string>
+    <string name="ts_paused">Paused</string>
+    <string name="ts_behind_live">%1$s behind live</string>
+    <string name="ts_can_rewind">up to %1$s back</string>
+    <string name="ts_preparing">Starting the pause buffer…</string>
+    <string name="ts_failed">This channel can\'t be paused and rewound, so it carries on live.</string>
+    <string name="ts_setting_desc">Pause, rewind and catch up to live. Uses the channel\'s own rewind window when it has one; otherwise OpenTV keeps a copy of the channel on this device from the moment you pause (it is deleted when you change channel).</string>
+    <string name="ts_minutes">Rewind buffer</string>
+    <string name="ts_minutes_desc">How far back you can rewind once paused. Limited by free space too.</string>
 </resources>

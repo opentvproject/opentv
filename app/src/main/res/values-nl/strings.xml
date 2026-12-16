@@ -255,7 +255,6 @@
     <string name="recset_enabled">Opname</string>
     <string name="recset_enabled_desc">Uit verbergt alle opnameknoppen en de lijst met opnames. Er wordt niets verwijderd: opnames blijven staan en geplande opnames worden bewaard, maar starten pas weer als dit weer aanstaat. Een lopende opname wordt gestopt.</string>
     <string name="recset_livepause">Live tv pauzeren en terugspoelen</string>
-    <string name="recset_livepause_desc">Houdt een paar minuten live tv in het geheugen zodat je kunt pauzeren en terugspoelen (experimenteel — gebruikt meer geheugen)</string>
     <string name="recset_storage_title">Opslag</string>
     <string name="recset_storage_reading">Lezen…</string>
     <string name="recset_storage_used">%1$s gebruikt · %2$d opnames</string>

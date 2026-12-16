@@ -255,7 +255,6 @@
     <string name="recset_enabled">Запис</string>
     <string name="recset_enabled_desc">Изключено скрива всички бутони за запис и списъка със записи. Нищо не се изтрива: записите остават, а насрочените се запазват, но няма да се изпълнят, докато това не се включи отново. Текущ запис се спира.</string>
     <string name="recset_livepause">Пауза &amp; превъртане на телевизия на живо</string>
-    <string name="recset_livepause_desc">Задържа няколко минути телевизия на живо в паметта, за да можете да я поставяте на пауза и превъртате (експериментално — използва повече памет)</string>
     <string name="recset_storage_title">Памет</string>
     <string name="recset_storage_reading">Четене…</string>
     <string name="recset_storage_used">%1$s използвани · %2$d записа</string>

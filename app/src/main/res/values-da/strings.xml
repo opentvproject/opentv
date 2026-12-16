@@ -255,7 +255,6 @@
     <string name="recset_enabled">Optagelse</string>
     <string name="recset_enabled_desc">Slået fra skjuler alle Optag-knapper og listen over optagelser. Intet slettes: optagelser bliver liggende, og planlagte gemmes, men kører ikke, før dette slås til igen. En igangværende optagelse stoppes.</string>
     <string name="recset_livepause">Sæt live-tv på pause &amp; spol tilbage</string>
-    <string name="recset_livepause_desc">Gemmer et par minutters live-tv i hukommelsen, så du kan sætte på pause og spole tilbage (eksperimentelt – bruger mere hukommelse)</string>
     <string name="recset_storage_title">Lagerplads</string>
     <string name="recset_storage_reading">Læser…</string>
     <string name="recset_storage_used">%1$s brugt · %2$d optagelser</string>

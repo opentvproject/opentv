@@ -255,7 +255,6 @@
     <string name="recset_enabled">Tallennus</string>
     <string name="recset_enabled_desc">Pois päältä piilottaa kaikki Tallenna-painikkeet ja tallenteiden luettelon. Mitään ei poisteta: tallenteet säilyvät, ja ajastetut säilytetään, mutta ne eivät käynnisty ennen kuin tämä otetaan taas käyttöön. Käynnissä oleva tallennus pysäytetään.</string>
     <string name="recset_livepause">Tauota ja kelaa live-TV:tä</string>
-    <string name="recset_livepause_desc">Pitää muutaman minuutin live-TV:tä muistissa, jotta voit tauottaa ja kelata sitä (kokeellinen — käyttää enemmän muistia)</string>
     <string name="recset_storage_title">Tallennustila</string>
     <string name="recset_storage_reading">Luetaan…</string>
     <string name="recset_storage_used">%1$s käytetty · %2$d tallennetta</string>

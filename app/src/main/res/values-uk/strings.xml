@@ -255,7 +255,6 @@
     <string name="recset_enabled">Запис</string>
     <string name="recset_enabled_desc">Якщо вимкнено, приховуються всі кнопки запису та список записів. Нічого не видаляється: записи залишаються, а заплановані зберігаються, але не запустяться, доки ви знову не ввімкнете цю функцію. Поточний запис зупиняється.</string>
     <string name="recset_livepause">Пауза й перемотка прямого ефіру</string>
-    <string name="recset_livepause_desc">Тримати в пам\'яті кілька хвилин прямого ефіру, щоб можна було поставити на паузу й перемотати (експериментально — використовує більше пам\'яті)</string>
     <string name="recset_storage_title">Сховище</string>
     <string name="recset_storage_reading">Читання…</string>
     <string name="recset_storage_used">Використано %1$s · записів: %2$d</string>

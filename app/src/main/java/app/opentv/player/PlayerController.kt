@@ -142,6 +142,12 @@ class PlayerController(
         val externalSubtitleUri: Uri? = null,
         val externalSubtitleMimeType: String? = null,
         val externalSubtitleLabel: String? = null,
+        /**
+         * A fixed distance to hold from the live edge, instead of the adaptive one learned per
+         * channel. Set for the local timeshift buffer, whose "live" is a file on this device that
+         * never stalls, so the cushion an IPTV feed needs would only put the picture further back.
+         */
+        val liveTargetOffsetMillis: Long? = null,
     )
 
     private val _state = MutableStateFlow<State>(State.Idle)
@@ -463,7 +469,7 @@ class PlayerController(
             httpFactory.setDefaultRequestProperties(spec.requestHeaders(request.userAgent))
             _state.value = State.Buffering(request.title)
 
-            val adaptiveHls = usesAdaptiveHlsPolicy(request)
+            val adaptiveHls = usesAdaptiveHlsPolicy(request) && request.liveTargetOffsetMillis == null
             val savedLiveTarget = request.channelId.takeIf { adaptiveHls && it != 0L }?.let { channelId ->
                 val key = liveTargetKey(channelId)
                 if (liveTargetPreferences.contains(key)) liveTargetPreferences.getLong(key, 0L) else null
@@ -480,7 +486,14 @@ class PlayerController(
                     mimeType?.let(::setMimeType)
                     drmConfigurationFor(spec)?.let(::setDrmConfiguration)
                     if (spec.isClearKey && !spec.licenseIsUrl) spec.clearKeyJson()?.let { setTag(ClearKeySet(it)) }
-                    if (adaptiveHls) {
+                    val fixedLiveOffset = request.liveTargetOffsetMillis
+                    if (fixedLiveOffset != null) {
+                        setLiveConfiguration(
+                            MediaItem.LiveConfiguration.Builder()
+                                .setTargetOffsetMs(fixedLiveOffset)
+                                .build(),
+                        )
+                    } else if (adaptiveHls) {
                         setLiveConfiguration(
                             MediaItem.LiveConfiguration.Builder()
                                 .setTargetOffsetMs(currentLiveTargetMillis)

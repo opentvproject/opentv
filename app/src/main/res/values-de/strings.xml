@@ -255,7 +255,6 @@
     <string name="recset_enabled">Aufnahme</string>
     <string name="recset_enabled_desc">Aus blendet alle Aufnahme-Schaltflächen und die Aufnahmenliste aus. Nichts wird gelöscht: Aufnahmen bleiben erhalten, geplante Aufnahmen bleiben gespeichert, starten aber erst wieder, wenn dies eingeschaltet ist. Eine laufende Aufnahme wird beendet.</string>
     <string name="recset_livepause">Live-TV pausieren &amp; zurückspulen</string>
-    <string name="recset_livepause_desc">Behält ein paar Minuten Live-TV im Speicher, damit du pausieren und zurückspulen kannst (experimentell — benötigt mehr Arbeitsspeicher)</string>
     <string name="recset_storage_title">Speicher</string>
     <string name="recset_storage_reading">Wird gelesen…</string>
     <string name="recset_storage_used">%1$s belegt · %2$d Aufnahmen</string>

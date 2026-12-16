@@ -498,7 +498,6 @@
     <string name="recset_enabled">Recording</string>
     <string name="recset_enabled_desc">Off hides every Record button and the Recordings list. Nothing is deleted: recordings stay, and scheduled ones are kept but won\'t run until this is back on. A recording in progress is stopped.</string>
     <string name="recset_livepause">Pause &amp; rewind live TV</string>
-    <string name="recset_livepause_desc">Hold a couple of minutes of live TV in memory so the transport bar can rewind it. Only works on streams the player can seek in (experimental — uses more memory)</string>
     <string name="recset_pw_show">Show password</string>
     <string name="recset_pw_hide">Hide password</string>
     <string name="recset_storage_title">Storage</string>

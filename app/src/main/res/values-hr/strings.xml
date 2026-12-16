@@ -255,7 +255,6 @@
     <string name="recset_enabled">Snimanje</string>
     <string name="recset_enabled_desc">Isključeno skriva sve gumbe za snimanje i popis snimki. Ništa se ne briše: snimke ostaju, a zakazane se čuvaju, ali neće se pokrenuti dok ovo ponovno ne uključite. Snimanje u tijeku se zaustavlja.</string>
     <string name="recset_livepause">Pauza i premotavanje TV-a uživo</string>
-    <string name="recset_livepause_desc">Zadržava nekoliko minuta TV-a uživo u memoriji kako biste ga mogli pauzirati i premotati (eksperimentalno — koristi više memorije)</string>
     <string name="recset_storage_title">Pohrana</string>
     <string name="recset_storage_reading">Čitanje…</string>
     <string name="recset_storage_used">%1$s iskorišteno · %2$d snimki</string>

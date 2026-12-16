@@ -114,6 +114,7 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
     var autoSwitch by remember { mutableStateOf(settings.recordAutoSwitch.value) }
     val recordingEnabled by settings.recordingEnabled.collectAsState()
     var livePause by remember { mutableStateOf(settings.livePauseEnabled.value) }
+    var timeshiftMinutes by remember { mutableStateOf(settings.timeshiftMinutes.value) }
 
     // The SAF folder picker. On a granted tree we take a persistable read/write permission so the
     // grant (and thus playback of what we record there) survives restarts, then remember the folder.
@@ -201,9 +202,20 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
             }
             ToggleRow(
                 label = stringResource(R.string.recset_livepause),
-                subtitle = stringResource(R.string.recset_livepause_desc),
+                subtitle = stringResource(R.string.ts_setting_desc),
                 checked = livePause,
             ) { livePause = it; settings.setLivePauseEnabled(it) }
+            if (livePause) {
+                StepperRow(
+                    label = stringResource(R.string.ts_minutes),
+                    subtitle = stringResource(R.string.ts_minutes_desc),
+                    value = timeshiftMinutes,
+                    unit = stringResource(R.string.recset_minutes_short),
+                    min = AppSettings.MIN_TIMESHIFT_MINUTES,
+                    max = AppSettings.MAX_TIMESHIFT_MINUTES,
+                    step = 5,
+                ) { timeshiftMinutes = it; settings.setTimeshiftMinutes(it) }
+            }
         }
 
         Spacer(Modifier.height(20.dp))
@@ -399,6 +411,7 @@ private fun StepperRow(
     unit: String,
     min: Int,
     max: Int,
+    step: Int = 1,
     onChange: (Int) -> Unit,
 ) {
     Row(
@@ -410,14 +423,14 @@ private fun StepperRow(
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
-        StepButton(Icons.Filled.Remove, enabled = value > min) { onChange((value - 1).coerceAtLeast(min)) }
+        StepButton(Icons.Filled.Remove, enabled = value > min) { onChange((value - step).coerceAtLeast(min)) }
         Text(
             "$value $unit",
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.widthIn(min = 64.dp).padding(horizontal = 8.dp),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
-        StepButton(Icons.Filled.Add, enabled = value < max) { onChange((value + 1).coerceAtMost(max)) }
+        StepButton(Icons.Filled.Add, enabled = value < max) { onChange((value + step).coerceAtMost(max)) }
     }
 }
 

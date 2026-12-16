@@ -255,7 +255,6 @@
     <string name="recset_enabled">Rekaman</string>
     <string name="recset_enabled_desc">Jika nonaktif, semua tombol Rekam dan daftar rekaman disembunyikan. Tidak ada yang dihapus: rekaman tetap ada, dan rekaman terjadwal disimpan tetapi tidak akan berjalan sampai ini diaktifkan lagi. Rekaman yang sedang berjalan dihentikan.</string>
     <string name="recset_livepause">Jeda &amp; mundur TV langsung</string>
-    <string name="recset_livepause_desc">Menyimpan beberapa menit TV langsung di memori agar Anda dapat menjeda dan memutar mundur (eksperimental — menggunakan lebih banyak memori)</string>
     <string name="recset_storage_title">Penyimpanan</string>
     <string name="recset_storage_reading">Membaca…</string>
     <string name="recset_storage_used">%1$s terpakai · %2$d rekaman</string>
