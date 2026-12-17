@@ -62,6 +62,9 @@
 - **Live TV and Movies keep their tabs.** Switching a content type off in Settings to sync faster
   also hid its tab, even with its channels or films still there and found by Search, which could
   leave a phone with only Shows. A tab now stays while there is something to show in it. (#106)
+- **The guide describes the programme you are on.** Moving right along a row now shows that
+  programme's time, title and description at the top of the guide, instead of always what is on
+  now. (#105)
 - **Every new screen is translated** into all 31 languages.
 
 ## 0.14.10

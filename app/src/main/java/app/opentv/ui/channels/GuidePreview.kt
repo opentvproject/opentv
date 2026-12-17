@@ -63,7 +63,8 @@ import java.util.Locale
  *
  * As focus moves down the channel list, [row] follows it and the pane shows that channel's
  * logo alongside what's on now, how far through it is, what's next, and a synopsis when the
- * guide carries one — the "info on the EPG" people ask for before they'll judge a guide.
+ * guide carries one. With focus on a later programme block, the pane describes that programme
+ * instead ([focusedProgramme]) — the "info on the EPG" people ask for before they'll judge a guide.
  * Pressing it plays the channel full-screen.
  *
  * ## Inline video
@@ -93,6 +94,8 @@ fun GuidePreview(
     canGoPrevDay: Boolean = false,
     onPrevDay: () -> Unit = {},
     onNextDay: () -> Unit = {},
+    /** The programme block the d-pad is on, if any: the pane then describes it (issue #105). */
+    focusedProgramme: GuideInfoPolicy.FocusedProgramme? = null,
     modifier: Modifier = Modifier,
 ) {
     // Too narrow for the video card beside the details (a tablet held upright, split screen): the
@@ -253,7 +256,9 @@ fun GuidePreview(
 
             Spacer(Modifier.height(10.dp))
 
-            val nowProg = row.now
+            // The programme under the d-pad when it is on a block, otherwise what is on now.
+            val info = GuideInfoPolicy.info(row, focusedProgramme, nowMillis)
+            val nowProg = info.shown
             if (nowProg != null) {
                 Text(
                     "${formatTime(nowProg.startUtcMillis)}–${formatTime(nowProg.endUtcMillis)}   ${nowProg.title}",
@@ -262,11 +267,13 @@ fun GuidePreview(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(6.dp))
-                LinearProgressIndicator(
-                    progress = { nowProg.progressAt(nowMillis) },
-                    modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
-                )
+                if (info.airing) {
+                    Spacer(Modifier.height(6.dp))
+                    LinearProgressIndicator(
+                        progress = { nowProg.progressAt(nowMillis) },
+                        modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
+                    )
+                }
                 nowProg.description?.takeIf { it.isNotBlank() }?.let { synopsis ->
                     Spacer(Modifier.height(8.dp))
                     Text(
@@ -285,7 +292,7 @@ fun GuidePreview(
                 )
             }
 
-            row.next?.let { next ->
+            info.following?.let { next ->
                 Spacer(Modifier.weight(1f))
                 Text(
                     stringResource(R.string.guide_next_prefix, formatTime(next.startUtcMillis), next.title),

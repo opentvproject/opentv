@@ -169,6 +169,9 @@ fun HomeScreen(
     // by default it remains on the last full-screen channel, with focus-following available as a
     // setting for viewers who prefer the old browse-to-preview behaviour.
     var highlightedRow by remember { mutableStateOf<ChannelsViewModel.Row?>(null) }
+    // The programme block the d-pad is on, so the detail pane follows it along the row (#105).
+    // Null while focus is on a channel cell: the pane then shows what is on now.
+    var focusedProgramme by remember { mutableStateOf<GuideInfoPolicy.FocusedProgramme?>(null) }
     var currentChannelId by remember { mutableLongStateOf(settings.lastChannelId) }
     var pendingGuideReturnSelection by remember { mutableStateOf(true) }
     // Starts spent: nothing has been watched yet, so the opening list is not to be reset.
@@ -725,11 +728,13 @@ fun HomeScreen(
                     canGoPrevDay = guideDayOffset > 0,
                     onPrevDay = { viewModel.nudgeGuideDay(-1) },
                     onNextDay = { viewModel.nudgeGuideDay(1) },
+                    focusedProgramme = focusedProgramme,
                 )
                 // Shared by both layouts: focus follows the highlight and collapses the rail; LEFT
                 // from the leftmost element reopens the rail (consumed only when it was hidden).
                 val onFocusChannel: (ChannelsViewModel.Row) -> Unit = {
                     highlightedRow = it
+                    focusedProgramme = null
                     railExpanded = false
                     pendingRailFocus = false
                 }
@@ -761,7 +766,10 @@ fun HomeScreen(
                             onLongPressRow = { row -> channelMenu = row },
                             onOpenRowOptions = { row -> channelMenu = row },
                             onRowOptionsRelease = {},
-                            onFocusRow = { highlightedRow = it },
+                            onFocusRow = {
+                                highlightedRow = it
+                                focusedProgramme = null
+                            },
                             nowMillis = nowMillis,
                             showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
@@ -807,6 +815,12 @@ fun HomeScreen(
                             },
                             onFocusRow = onFocusChannel,
                             onProgramme = { row, programme -> recordTarget = row to programme },
+                            // A programme block is in its channel's row: the row is highlighted (the
+                            // preview follows it in that mode) and the pane describes the programme.
+                            onFocusProgramme = { row, programme ->
+                                onFocusChannel(row)
+                                focusedProgramme = GuideInfoPolicy.FocusedProgramme(row.key, programme.startUtcMillis)
+                            },
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
