@@ -230,6 +230,20 @@ class EpgRepository(
     }
 
     /**
+     * A removed provider takes its guides with it: its own guide and any extra guide URLs filed
+     * under it (issue #109). Left behind, they could only fail ("Provider for this guide no
+     * longer exists.") and, being a provider's guide, offered no Remove button.
+     */
+    suspend fun removeFeedsForProvider(sourceId: Long) {
+        feedDao.allForProvider(sourceId).forEach { removeFeed(it) }
+    }
+
+    /** Clears guides whose provider is gone — rows left by versions before the #109 fix. */
+    suspend fun removeOrphanedFeeds() {
+        feedDao.orphaned().forEach { removeFeed(it) }
+    }
+
+    /**
      * Makes sure the standing feed rows exist: one per provider source, plus the curated
      * built-in list. Insert-if-absent, so user toggles survive every call.
      *
@@ -240,6 +254,7 @@ class EpgRepository(
      * on/off choice and the programmes already downloaded.
      */
     suspend fun ensureFeeds() {
+        removeOrphanedFeeds()
         for (source in sourceDao.enabled()) {
             if (feedDao.forProvider(source.id) == null) {
                 feedDao.insert(

@@ -65,6 +65,9 @@
 - **The guide describes the programme you are on.** Moving right along a row now shows that
   programme's time, title and description at the top of the guide, instead of always what is on
   now. (#105)
+- **Removing a provider removes its guides.** Its own guide and any guide addresses filed under it
+  no longer stay behind in TV guides with no Remove button; ones left by earlier versions are
+  cleared when you open TV guides. (#109)
 - **Every new screen is translated** into all 31 languages.
 
 ## 0.14.10

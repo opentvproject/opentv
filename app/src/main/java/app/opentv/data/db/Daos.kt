@@ -472,6 +472,20 @@ interface EpgFeedDao {
     @Query("SELECT * FROM epg_feeds WHERE providerSourceId = :sourceId AND url IS NULL LIMIT 1")
     suspend fun forProvider(sourceId: Long): EpgFeed?
 
+    /** Every feed filed under a provider: its own guide and any extra guide URLs (issue #109). */
+    @Query("SELECT * FROM epg_feeds WHERE providerSourceId = :sourceId")
+    suspend fun allForProvider(sourceId: Long): List<EpgFeed>
+
+    /**
+     * Feeds filed under a provider that no longer exists. Before issue #109 was fixed, removing a
+     * provider left its guide rows behind, with no way to remove them from the settings screen.
+     */
+    @Query(
+        "SELECT * FROM epg_feeds WHERE providerSourceId IS NOT NULL " +
+            "AND providerSourceId NOT IN (SELECT id FROM sources)",
+    )
+    suspend fun orphaned(): List<EpgFeed>
+
     @Query("SELECT * FROM epg_feeds WHERE url = :url")
     suspend fun byUrl(url: String): EpgFeed?
 

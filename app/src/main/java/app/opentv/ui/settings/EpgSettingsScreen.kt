@@ -70,7 +70,10 @@ fun EpgSettingsScreen(
     var newForSource by remember { mutableStateOf<Long?>(null) }
     val context = LocalContext.current
     val graph = remember { ServiceLocator.get(context) }
-    val sources by graph.sourceRepository.observeAll().collectAsState(initial = emptyList())
+    // Null until the provider list has loaded, so no provider guide looks orphaned meanwhile.
+    val loadedSources by graph.sourceRepository.observeAll().collectAsState(initial = null)
+    val sources = loadedSources.orEmpty()
+    val providerIds = loadedSources?.mapTo(HashSet()) { it.id }
     val refreshHours by graph.settings.epgRefreshHours.collectAsState()
     val offsetCount = graph.settings.epgOffsets.collectAsState().value.size
 
@@ -166,6 +169,7 @@ fun EpgSettingsScreen(
                     feed = feed,
                     providerName = feed.providerSourceId?.takeIf { feed.url != null }
                         ?.let { id -> sources.firstOrNull { it.id == id }?.name },
+                    removable = isRemovableFeed(feed, providerIds),
                     onToggle = { enabled -> viewModel.setEnabled(feed, enabled) },
                     onRemove = { viewModel.remove(feed) },
                 )
@@ -230,6 +234,7 @@ fun EpgSettingsScreen(
 private fun FeedRow(
     feed: EpgFeed,
     providerName: String?,
+    removable: Boolean,
     onToggle: (Boolean) -> Unit,
     onRemove: () -> Unit,
 ) {
@@ -260,15 +265,26 @@ private fun FeedRow(
                 }
             }
 
-            // User-added feeds (extra provider URLs included) can be removed; a provider's own
-            // guide and the built-in ones only toggled.
-            if (!feed.builtIn && feed.url != null) {
+            if (removable) {
                 TextButton(onClick = onRemove) { Text(stringResource(R.string.common_remove)) }
                 Spacer(Modifier.width(4.dp))
             }
             Switch(checked = feed.enabled, onCheckedChange = onToggle)
         }
     }
+}
+
+/**
+ * Whether a guide row gets a Remove button. User-added feeds (extra provider URLs included) can be
+ * removed; the built-in ones and a provider's own guide are only toggled — except a provider guide
+ * whose provider is gone, which nothing else would ever clear (issue #109). [providerIds] is null
+ * until the provider list has loaded.
+ */
+internal fun isRemovableFeed(feed: EpgFeed, providerIds: Set<Long>?): Boolean = when {
+    feed.builtIn -> false
+    feed.url != null -> true
+    feed.providerSourceId == null -> true
+    else -> providerIds != null && feed.providerSourceId !in providerIds
 }
 
 /** How often the background refresh may run, in hours. */
