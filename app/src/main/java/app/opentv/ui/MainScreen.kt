@@ -75,6 +75,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
+import kotlinx.coroutines.flow.distinctUntilChanged
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -106,6 +107,18 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
     LIBRARY(R.string.nav_library, Icons.Filled.VideoLibrary),
 }
 
+/**
+ * The tabs to show, in order, for which content types are on screen. Recordings (Library) is
+ * always there, so the shell is never empty.
+ */
+internal fun visibleTabs(live: Boolean, movies: Boolean, series: Boolean): List<Tab> = buildList {
+    if (live) add(Tab.LIVE)
+    if (movies || series) add(Tab.MY_VIEW)
+    if (movies) add(Tab.MOVIES)
+    if (series) add(Tab.SHOWS)
+    add(Tab.LIBRARY)
+}
+
 private val RAIL_COLLAPSED = 76.dp
 private val RAIL_EXPANDED = 236.dp
 
@@ -133,22 +146,28 @@ fun MainScreen(
     activeProfileName: String,
     onOpenVoiceSearch: () -> Unit = onOpenSearch,
 ) {
-    // Content-type toggles: a switched-off type has its tab hidden here (and its sync skipped in
-    // CatalogRepository). Recordings is never a content type, so it always stays — which also means
-    // there is always at least one tab and never a blank shell, even with all three types off.
+    // Content-type toggles: switching a type off skips its sync (CatalogRepository). Its tab goes
+    // only when there is also nothing of that type on the device — a type switched off to sync
+    // faster, with its channels or films still there and still found by Search, used to lose its
+    // tab and leave no way to them (#106). Recordings is never a content type, so it always stays,
+    // which also means there is always at least one tab and never a blank shell.
     val context = LocalContext.current
     val settings = remember { AppSettings.get(context) }
     val liveEnabled by settings.liveEnabled.collectAsState()
     val moviesEnabled by settings.moviesEnabled.collectAsState()
     val seriesEnabled by settings.seriesEnabled.collectAsState()
-    val visibleTabs = remember(liveEnabled, moviesEnabled, seriesEnabled) {
-        buildList {
-            if (liveEnabled) add(Tab.LIVE)
-            if (moviesEnabled || seriesEnabled) add(Tab.MY_VIEW)
-            if (moviesEnabled) add(Tab.MOVIES)
-            if (seriesEnabled) add(Tab.SHOWS)
-            add(Tab.LIBRARY)
-        }
+    val database = remember { ServiceLocator.get(context).database }
+    val hasLive by remember { database.channels().observeAny().distinctUntilChanged() }.collectAsState(null as Boolean?)
+    val hasMovies by remember { database.movies().observeAny().distinctUntilChanged() }.collectAsState(null as Boolean?)
+    val hasSeries by remember { database.series().observeAny().distinctUntilChanged() }.collectAsState(null as Boolean?)
+    val visibleTabs = remember(liveEnabled, moviesEnabled, seriesEnabled, hasLive, hasMovies, hasSeries) {
+        visibleTabs(
+            // Until the database has answered, a tab is assumed to have something: hiding it for
+            // that moment would bounce a viewer coming back to it onto another tab.
+            live = liveEnabled || hasLive != false,
+            movies = moviesEnabled || hasMovies != false,
+            series = seriesEnabled || hasSeries != false,
+        )
     }
     // The default/home tab is the first visible one — Live TV.
     val homeTab = visibleTabs.first()

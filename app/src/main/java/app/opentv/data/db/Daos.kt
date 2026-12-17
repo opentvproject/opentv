@@ -232,6 +232,10 @@ interface ChannelDao {
     @Query("SELECT COUNT(*) FROM channels WHERE hidden = 0 AND $LIVE_ON")
     fun observeVisibleCount(): Flow<Int>
 
+    /** Whether there is any channel to show at all; keeps the Live TV tab on screen (#106). */
+    @Query("SELECT EXISTS(SELECT 1 FROM channels WHERE $LIVE_ON)")
+    fun observeAny(): Flow<Boolean>
+
     @Query("UPDATE channels SET favourite = :favourite WHERE id = :id")
     suspend fun setFavourite(id: Long, favourite: Boolean)
 
@@ -680,6 +684,10 @@ interface MovieDao {
     @Query("SELECT COUNT(*) FROM movies")
     suspend fun count(): Int
 
+    /** Whether there is any movie to show at all; keeps the Movies tab on screen (#106). */
+    @Query("SELECT EXISTS(SELECT 1 FROM movies WHERE $MOVIES_ON)")
+    fun observeAny(): Flow<Boolean>
+
     /**
      * Fallback for More-Like-This when a movie has no genre to match on: other titles from the same
      * source (and category, when it has one), best-rated first. Never returns the movie itself.
@@ -785,6 +793,10 @@ interface SeriesDao {
     /** How many series are on disk — the cheap "did the library grow" check for the home feeds. */
     @Query("SELECT COUNT(*) FROM series")
     suspend fun count(): Int
+
+    /** Whether there is any series to show at all; keeps the Shows tab on screen (#106). */
+    @Query("SELECT EXISTS(SELECT 1 FROM series WHERE $SERIES_ON)")
+    fun observeAny(): Flow<Boolean>
 
     /** Fallback for More-Like-This when a series has no genre: same source/category, best-rated first. */
     @Query(

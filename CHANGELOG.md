@@ -59,6 +59,9 @@
   Back from that channel returned to the guide, so the remote could never get out of OpenTV. After
   backing out of full screen, Back in the guide now asks whether to exit, and Exit stops playback
   and closes the app. (#108)
+- **Live TV and Movies keep their tabs.** Switching a content type off in Settings to sync faster
+  also hid its tab, even with its channels or films still there and found by Search, which could
+  leave a phone with only Shows. A tab now stays while there is something to show in it. (#106)
 - **Every new screen is translated** into all 31 languages.
 
 ## 0.14.10
