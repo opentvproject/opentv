@@ -52,6 +52,9 @@
   on another box. Logins are only included if you tick the box and accept the warning; without
   them providers come back switched off, waiting for their login, and their channel choices are
   applied once their channels load.
+- **Xtream servers with a path in their address work.** A server address such as
+  `http://example.com:8080/iptv` now keeps its `/iptv` for logging in, the guide and every stream,
+  instead of asking the bare host and reporting "no Xtream API" (HTTP 404). (#107)
 - **Every new screen is translated** into all 31 languages.
 
 ## 0.14.10

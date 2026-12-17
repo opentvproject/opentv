@@ -107,10 +107,15 @@ class SourceRepository(
             // stripping Xtream API paths would be wrong; just tidy the trailing slash.
             if (kind == SourceKind.STALKER) return url.trimEnd('/')
 
+            // Only the API script and what follows it go. A path *before* it is part of the
+            // server address — a panel behind a reverse proxy lives at http://host/iptv, and
+            // its API at http://host/iptv/player_api.php — so it has to survive.
             url = url.substringBefore("/player_api.php")
                 .substringBefore("/panel_api.php")
                 .substringBefore("/get.php")
                 .substringBefore("/xmltv.php")
+                .substringBefore('?')
+                .substringBefore('#')
             return url.trimEnd('/')
         }
 

@@ -101,4 +101,38 @@ class SourceUrlTest {
     fun `a network playlist has no local file`() {
         assertThat(SourceRepository.localFile("http://example.com/playlist.m3u")).isNull()
     }
+
+    // #107: a panel behind a reverse proxy lives under a path, and the path is the server.
+
+    @Test
+    fun `keeps a path prefix on the server address`() {
+        assertThat(SourceRepository.normaliseUrl("http://example.com:8080/iptv", SourceKind.XTREAM))
+            .isEqualTo("http://example.com:8080/iptv")
+        assertThat(SourceRepository.normaliseUrl("http://example.com:8080/iptv/", SourceKind.XTREAM))
+            .isEqualTo("http://example.com:8080/iptv")
+        assertThat(SourceRepository.normaliseUrl("example.com/a/b", SourceKind.XTREAM))
+            .isEqualTo("http://example.com/a/b")
+    }
+
+    @Test
+    fun `strips api scripts pasted under a path prefix but keeps the prefix`() {
+        assertThat(
+            SourceRepository.normaliseUrl(
+                "http://example.com:8080/iptv/player_api.php?username=u&password=p",
+                SourceKind.XTREAM,
+            ),
+        ).isEqualTo("http://example.com:8080/iptv")
+        assertThat(
+            SourceRepository.normaliseUrl(
+                "http://example.com:8080/iptv/get.php?username=u&password=p&type=m3u_plus&output=ts",
+                SourceKind.XTREAM,
+            ),
+        ).isEqualTo("http://example.com:8080/iptv")
+    }
+
+    @Test
+    fun `drops a stray query left on a bare server address`() {
+        assertThat(SourceRepository.normaliseUrl("http://example.com:8080/?username=u", SourceKind.XTREAM))
+            .isEqualTo("http://example.com:8080")
+    }
 }

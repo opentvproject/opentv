@@ -58,4 +58,11 @@ class DownloadSizesTest {
         assertEquals(other, DownloadSizes.withCurrentLogin(other, "http://h", "bob", "pw2"))
         assertEquals("http://h/movie/a/b/1.mkv", DownloadSizes.withCurrentLogin("http://h/movie/a/b/1.mkv", "http://h", null, null))
     }
+
+    @Test fun `a server under a path keeps its path when the login is swapped in`() {
+        assertEquals(
+            "http://h:8080/iptv/movie/bob/pw2/123.mkv",
+            DownloadSizes.withCurrentLogin("http://h:8080/iptv/movie/alice/pw1/123.mkv", "http://h:8080/iptv", "bob", "pw2"),
+        )
+    }
 }
