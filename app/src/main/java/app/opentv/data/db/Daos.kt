@@ -232,6 +232,10 @@ interface ChannelDao {
     @Query("SELECT COUNT(*) FROM channels WHERE hidden = 0 AND $LIVE_ON")
     fun observeVisibleCount(): Flow<Int>
 
+    /** Whether there is any channel to show at all; keeps the Live TV tab on screen (#106). */
+    @Query("SELECT EXISTS(SELECT 1 FROM channels WHERE $LIVE_ON)")
+    fun observeAny(): Flow<Boolean>
+
     @Query("UPDATE channels SET favourite = :favourite WHERE id = :id")
     suspend fun setFavourite(id: Long, favourite: Boolean)
 
@@ -298,6 +302,37 @@ interface ChannelDao {
 
     @Query("UPDATE channels SET matchedEpgId = :epgId WHERE id = :id")
     suspend fun setMatchedEpgId(id: Long, epgId: String?)
+
+    /**
+     * Visible channels fed by any of these guide channel ids, by whichever route — a manual
+     * choice, the provider's tvg-id or the name match. Guide search turns programmes back into
+     * channels with it; callers chunk [epgIds] under the bound-variable cap.
+     */
+    @Query(
+        """
+        SELECT * FROM channels
+        WHERE hidden = 0 AND $LIVE_ON
+          AND (epgOverrideId IN (:epgIds) OR epgChannelId IN (:epgIds) OR matchedEpgId IN (:epgIds))
+        ORDER BY sortIndex, displayName
+        LIMIT 2000
+        """
+    )
+    suspend fun byEpgIds(epgIds: List<String>): List<Channel>
+
+    /** Channels carrying a choice a backup has to keep: starred, hidden, renamed or a picked guide. */
+    @Query(
+        """
+        SELECT * FROM channels
+        WHERE favourite = 1 OR hidden = 1 OR customName IS NOT NULL OR epgOverrideId IS NOT NULL
+        """
+    )
+    suspend fun withViewerChoices(): List<Channel>
+
+    @Query("SELECT * FROM channels WHERE id IN (:ids)")
+    suspend fun byIds(ids: List<Long>): List<Channel>
+
+    @Query("SELECT * FROM channels WHERE sourceId = :sourceId AND streamId = :streamId LIMIT 1")
+    suspend fun bySourceStream(sourceId: Long, streamId: String): Channel?
 
     @Query("UPDATE channels SET epgOverrideId = :epgId WHERE id = :id")
     suspend fun setEpgOverride(id: Long, epgId: String?)
@@ -430,8 +465,26 @@ interface EpgFeedDao {
     @Query("SELECT * FROM epg_feeds WHERE enabled = 1")
     suspend fun enabled(): List<EpgFeed>
 
-    @Query("SELECT * FROM epg_feeds WHERE providerSourceId = :sourceId")
+    /**
+     * The provider's own guide (the panel's xmltv.php). Extra guide URLs filed under a provider
+     * carry the same providerSourceId but a URL of their own, and are not it.
+     */
+    @Query("SELECT * FROM epg_feeds WHERE providerSourceId = :sourceId AND url IS NULL LIMIT 1")
     suspend fun forProvider(sourceId: Long): EpgFeed?
+
+    /** Every feed filed under a provider: its own guide and any extra guide URLs (issue #109). */
+    @Query("SELECT * FROM epg_feeds WHERE providerSourceId = :sourceId")
+    suspend fun allForProvider(sourceId: Long): List<EpgFeed>
+
+    /**
+     * Feeds filed under a provider that no longer exists. Before issue #109 was fixed, removing a
+     * provider left its guide rows behind, with no way to remove them from the settings screen.
+     */
+    @Query(
+        "SELECT * FROM epg_feeds WHERE providerSourceId IS NOT NULL " +
+            "AND providerSourceId NOT IN (SELECT id FROM sources)",
+    )
+    suspend fun orphaned(): List<EpgFeed>
 
     @Query("SELECT * FROM epg_feeds WHERE url = :url")
     suspend fun byUrl(url: String): EpgFeed?
@@ -479,6 +532,17 @@ interface EpgChannelAliasDao {
 
     @Query("DELETE FROM epg_channels WHERE feedId = :feedId")
     suspend fun deleteForFeed(feedId: Long)
+
+    /** Guide channels whose name or id contains the pattern, for picking a channel's guide by hand. */
+    @Query(
+        """
+        SELECT * FROM epg_channels
+        WHERE displayName LIKE :pattern ESCAPE '\' OR epgId LIKE :pattern ESCAPE '\'
+        ORDER BY displayName
+        LIMIT :limit
+        """
+    )
+    suspend fun search(pattern: String, limit: Int): List<EpgChannelAlias>
 }
 
 @Dao
@@ -555,6 +619,22 @@ interface ProgrammeDao {
     )
     suspend fun finished(channelId: String, nowUtcMillis: Long, sinceUtcMillis: Long, limit: Int): List<Programme>
 
+    /**
+     * Guide search: programmes not yet over whose title or description contains the pattern,
+     * soonest first. A LIKE scan rather than an index: it runs once per settled query, over a
+     * table pruned to the retention window, and full-text search would double the guide's size.
+     */
+    @Query(
+        """
+        SELECT * FROM programmes
+        WHERE endUtcMillis > :afterUtcMillis
+          AND (title LIKE :pattern ESCAPE '\' OR description LIKE :pattern ESCAPE '\')
+        ORDER BY startUtcMillis
+        LIMIT :limit
+        """
+    )
+    suspend fun search(pattern: String, afterUtcMillis: Long, limit: Int): List<Programme>
+
     @Query("SELECT COUNT(*) FROM programmes WHERE feedId = :feedId")
     suspend fun countForFeed(feedId: Long): Int
 
@@ -617,6 +697,10 @@ interface MovieDao {
      *  from "same as last time" without loading every row (see VodViewModel.loadHomeFeeds). */
     @Query("SELECT COUNT(*) FROM movies")
     suspend fun count(): Int
+
+    /** Whether there is any movie to show at all; keeps the Movies tab on screen (#106). */
+    @Query("SELECT EXISTS(SELECT 1 FROM movies WHERE $MOVIES_ON)")
+    fun observeAny(): Flow<Boolean>
 
     /**
      * Fallback for More-Like-This when a movie has no genre to match on: other titles from the same
@@ -723,6 +807,10 @@ interface SeriesDao {
     /** How many series are on disk — the cheap "did the library grow" check for the home feeds. */
     @Query("SELECT COUNT(*) FROM series")
     suspend fun count(): Int
+
+    /** Whether there is any series to show at all; keeps the Shows tab on screen (#106). */
+    @Query("SELECT EXISTS(SELECT 1 FROM series WHERE $SERIES_ON)")
+    fun observeAny(): Flow<Boolean>
 
     /** Fallback for More-Like-This when a series has no genre: same source/category, best-rated first. */
     @Query(
@@ -995,8 +1083,14 @@ interface SeriesRuleDao {
     @Query("SELECT * FROM series_rules WHERE enabled = 1")
     suspend fun enabled(): List<SeriesRule>
 
-    @Query("SELECT * FROM series_rules WHERE channelId = :channelId AND titleKey = :titleKey LIMIT 1")
+    @Query("SELECT * FROM series_rules WHERE channelId = :channelId AND titleKey = :titleKey AND slotStartMinute IS NULL LIMIT 1")
     suspend fun forChannelTitle(channelId: Long, titleKey: String): SeriesRule?
+
+    @Query(
+        "SELECT * FROM series_rules WHERE channelId = :channelId AND slotStartMinute = :startMinute " +
+            "AND slotDays = :days LIMIT 1",
+    )
+    suspend fun forChannelSlot(channelId: Long, startMinute: Int, days: Int): SeriesRule?
 
     @Insert
     suspend fun insert(rule: SeriesRule): Long

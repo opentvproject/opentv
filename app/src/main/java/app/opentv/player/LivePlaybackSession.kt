@@ -80,6 +80,16 @@ class LivePlaybackSession(
         if (pendingHandoff == null) stop()
     }
 
+    private var backedOutOfPlayer = false
+
+    /** The viewer left full screen with Back; the guide reads this once, when it opens. (#108) */
+    fun noteBackedOutOfPlayer() {
+        backedOutOfPlayer = true
+    }
+
+    /** Whether the guide was reached by Back from full screen, clearing it for next time. */
+    fun consumeBackedOutOfPlayer(): Boolean = backedOutOfPlayer.also { backedOutOfPlayer = false }
+
     fun prepareHandoff(target: Surface) {
         pendingHandoff = target
         handoffExpiryJob?.cancel()

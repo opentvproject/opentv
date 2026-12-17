@@ -255,7 +255,6 @@
     <string name="recset_enabled">التسجيل</string>
     <string name="recset_enabled_desc">عند الإيقاف تختفي كل أزرار التسجيل وقائمة التسجيلات. لا يُحذف شيء: تبقى التسجيلات، وتُحفظ التسجيلات المجدولة لكنها لن تعمل حتى تعيد تشغيل هذا الخيار. يتوقف أي تسجيل جارٍ.</string>
     <string name="recset_livepause">إيقاف مؤقت وإرجاع البث المباشر</string>
-    <string name="recset_livepause_desc">يحتفظ ببضع دقائق من البث المباشر في الذاكرة لتتمكن من إيقافه مؤقتًا وإرجاعه (تجريبي — يستخدم ذاكرة أكبر)</string>
     <string name="recset_storage_title">التخزين</string>
     <string name="recset_storage_reading">جارٍ القراءة…</string>
     <string name="recset_storage_used">%1$s مستخدمة · %2$d تسجيل</string>
@@ -943,4 +942,210 @@
     <string name="diag_session_watched">تمت مشاهدة %s</string>
     <string name="diag_clear">مسح بيانات التشخيص</string>
     <string name="diag_privacy">كل ما هنا يُقاس ويُحفظ على هذا الجهاز فقط. لا يُرفع أي شيء.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">تحديث الدليل كل</string>
+    <string name="epg_refresh_note">عدد مرات تنزيل OpenTV للدليل وقائمة القنوات في الخلفية. يعمل «تحديث الدليل الآن» فورًا دائمًا.</string>
+    <string name="epg_refresh_hours">%1$d س</string>
+    <string name="epg_for_provider">استخدام هذا الدليل لـ</string>
+    <string name="epg_for_all_providers">أي مزوّد</string>
+    <string name="epg_extra_for_provider">دليل إضافي لـ %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="zero">%1$d قناة نُقلت أوقات دليلها. غيّر ذلك من قائمة كل قناة في الدليل.</item>
+        <item quantity="one">قناة واحدة نُقلت أوقات دليلها. غيّر ذلك من قائمة تلك القناة في الدليل.</item>
+        <item quantity="two">قناتان نُقلت أوقات دليلهما. غيّر ذلك من قائمة كل قناة في الدليل.</item>
+        <item quantity="few">%1$d قنوات نُقلت أوقات دليلها. غيّر ذلك من قائمة كل قناة في الدليل.</item>
+        <item quantity="many">%1$d قناة نُقلت أوقات دليلها. غيّر ذلك من قائمة كل قناة في الدليل.</item>
+        <item quantity="other">%1$d قناة نُقلت أوقات دليلها. غيّر ذلك من قائمة كل قناة في الدليل.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">أوقات الدليل خاطئة…</string>
+    <string name="guide_menu_mapping">اختيار دليل هذه القناة…</string>
+    <string name="guide_offset_title">نقل دليل هذه القناة</string>
+    <string name="guide_offset_no_guide">لا يوجد دليل لهذه القناة بعد. اختر دليلها أولًا، ثم انقله إذا كانت الأوقات غير مضبوطة.</string>
+    <string name="guide_offset_none">أوقات الدليل كما نُشرت</string>
+    <string name="guide_offset_current">نُقل الدليل %1$s</string>
+    <string name="guide_offset_note">ينطبق على كل قناة تستخدم الدليل «%1$s».</string>
+    <string name="guide_offset_step">نقل %1$s</string>
+    <string name="guide_offset_reset">العودة إلى الأوقات المنشورة</string>
+    <string name="guide_mapping_title">اختيار دليل</string>
+    <string name="guide_mapping_current_auto">الآن: مطابَق تلقائيًا حسب الاسم.</string>
+    <string name="guide_mapping_current_manual">الآن: مُختار يدويًا (%1$s).</string>
+    <string name="guide_mapping_search">البحث في قنوات الدليل</string>
+    <string name="guide_mapping_use_auto">المطابقة تلقائيًا مرة أخرى</string>
+    <string name="guide_mapping_no_results">لا توجد قناة دليل بهذا الاسم. جرّب اسمًا أقصر، أو فعّل دليلًا لمنطقتك من الإعدادات ← دليل البرامج.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">في الدليل</string>
+    <string name="guide_search_on_now">يُعرض الآن · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">تم ضبط تذكير لهذا البرنامج بالفعل</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="zero">يبدأ بعد %1$d دقيقة على %2$s</item>
+        <item quantity="one">يبدأ بعد دقيقة واحدة على %2$s</item>
+        <item quantity="two">يبدأ بعد دقيقتين على %2$s</item>
+        <item quantity="few">يبدأ بعد %1$d دقائق على %2$s</item>
+        <item quantity="many">يبدأ بعد %1$d دقيقة على %2$s</item>
+        <item quantity="other">يبدأ بعد %1$d دقيقة على %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">تذكير</string>
+    <string name="reminder_alert_switch">انتقال</string>
+    <string name="reminder_alert_dismiss">تجاهل</string>
+    <string name="reminder_alert_stay">البقاء هنا</string>
+    <string name="reminder_alert_switching_in">الانتقال خلال %1$d ث</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">القناة السابقة</string>
+    <string name="zap_number">رقم</string>
+    <string name="zap_pad_hint">رقم القناة</string>
+    <string name="zap_pad_go">انتقال</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">التلفزيون المباشر والتذكيرات</string>
+    <string name="livetv_subtitle">تغيير القنوات ومعاينة الدليل وبدء التشغيل والتذكيرات</string>
+    <string name="livetv_section_zapping">تغيير القناة</string>
+    <string name="livetv_zap_delay_title">الانتظار قبل الضبط</string>
+    <string name="livetv_zap_delay_note">يتغيّر اسم القناة فورًا، أما الصورة فتنتظر هذه المدة تحسّبًا لضغطة أخرى، لذا فإن الاستمرار في الضغط على CH+ عبر عشر قنوات لا يفتح إلا القناة التي تتوقف عندها. المدة الأقصر أسرع استجابة، والأطول أرفق بالجهاز البطيء.</string>
+    <string name="livetv_zap_keys_note">في وضع ملء الشاشة: يغيّر زرّا أعلى/أسفل أو CH+/CH− القناة، وتُدخل أزرار الأرقام رقم قناة، ويعيدك زر Last في جهاز التحكم (أو زر «القناة السابقة» في الشريط) إلى القناة السابقة. يفتح زر «رقم» لوحة أرقام.</string>
+    <string name="livetv_section_preview">معاينة الدليل</string>
+    <string name="livetv_preview_default_note">يشغّل القناة داخل الدليل بدون صوت. مفعّل افتراضيًا على التلفزيون، ومعطّل على الهاتف.</string>
+    <string name="livetv_preview_delay_title">الانتظار قبل المعاينة</string>
+    <string name="livetv_preview_delay_note">عندما تتبع المعاينة القناة المحددة (الإعدادات ← العرض والتشغيل)، تنتظر حتى يستقر التحديد هذه المدة قبل الضبط.</string>
+    <string name="livetv_delay_instant">فوري</string>
+    <string name="livetv_delay_ms">%1$d ملي ثانية</string>
+    <string name="livetv_delay_seconds">%1$.1f ث</string>
+    <string name="livetv_section_startup">بدء التشغيل</string>
+    <string name="livetv_boot_title">فتح OpenTV عند تشغيل التلفزيون</string>
+    <string name="livetv_boot_subtitle">لجهاز يُستخدم للتلفزيون فقط. اجمعه مع «استئناف آخر قناة عند بدء التشغيل» في العرض والتشغيل لتبدأ مباشرة على قناة.</string>
+    <string name="livetv_boot_needs_overlay">لا يسمح Android لتطبيق بالفتح عند بدء التشغيل إلا إذا كان مسموحًا له بـ«الظهور فوق التطبيقات الأخرى». لا يرسم OpenTV أي شيء فوق التطبيقات الأخرى، بل يحتاج هذا الإذن لهذا الغرض وحده.</string>
+    <string name="livetv_boot_blocked_play">لا يسمح هذا الإصدار من Android للتطبيقات المثبّتة من Google Play بفتح نفسها عند بدء التشغيل. اضبط OpenTV كتطبيق الشاشة الرئيسية للتلفزيون بدلًا من ذلك، إن كان جهازك يسمح بذلك.</string>
+    <string name="livetv_boot_open_overlay">فتح «الظهور فوق التطبيقات الأخرى»</string>
+    <string name="livetv_boot_last_channel_note">الفتح على آخر قناة شاهدتها خيار منفصل: «استئناف آخر قناة عند بدء التشغيل» في العرض والتشغيل.</string>
+    <string name="livetv_no_settings_page">لا توجد صفحة إعدادات لذلك على هذا الجهاز. ابحث في الإعدادات ← التطبيقات ← OpenTV ← الأذونات.</string>
+    <string name="livetv_section_reminders">التذكيرات</string>
+    <string name="livetv_lead_title">ذكّرني</string>
+    <string name="livetv_lead_note">كم من الوقت مسبقًا يعمل التذكير. تذكيرات الانتقال التلقائي تغيّر القناة دائمًا عند البداية.</string>
+    <string name="livetv_lead_at_start">عند البداية</string>
+    <string name="livetv_lead_minutes">قبل %1$d د</string>
+    <string name="livetv_notifications_off">الإشعارات متوقفة، لذا لا يمكن أن يصلك التذكير أثناء إغلاق OpenTV.</string>
+    <string name="livetv_exact_off">المنبّهات الدقيقة متوقفة، لذا قد تتأخر التذكيرات بضع دقائق.</string>
+    <string name="livetv_allow">السماح</string>
+    <string name="livetv_no_reminders">لا شيء. اضبط تذكيرًا من برنامج في الدليل أو من البحث.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">النسخ الاحتياطي والاستعادة</string>
+    <string name="backup_subtitle">حفظ مزوّدي الخدمة والمفضلة والإعدادات والتذكيرات والتسجيلات في ملف</string>
+    <string name="backup_export_title">نسخ احتياطي</string>
+    <string name="backup_export_note">يحفظ مزوّديك وأدلتك، والقنوات المفضلة والمخفية والمُعاد تسميتها، وترتيب القنوات، والإعدادات، والتذكيرات، والتسجيلات المتكررة، والعروض المتعددة المحفوظة في ملف تختاره. لا يشمل البرامج المسجّلة ولا الدليل نفسه.</string>
+    <string name="backup_include_logins">تضمين بيانات دخول المزوّدين</string>
+    <string name="backup_logins_warning_title">وضع بيانات الدخول في الملف؟</string>
+    <string name="backup_logins_warning">سيحتوي الملف على أسماء المستخدمين وكلمات المرور وعناوين MAC الخاصة بمزوّديك، وكلمات مرور محفوظة أخرى، كنص عادي. يمكن لأي شخص يحصل على الملف استخدام اشتراكك. احفظه في مكان خاص فقط، ولا تشاركه.\n\nبدون بيانات الدخول، يعود المزوّدون معطّلين ويطلبون بيانات الدخول من جديد.</string>
+    <string name="backup_logins_include">تضمين بيانات الدخول</string>
+    <string name="backup_logins_warning_short">ستحتوي هذه النسخة الاحتياطية على بيانات دخولك كنص عادي. احتفظ بها في مكان خاص.</string>
+    <string name="backup_export_button">حفظ نسخة احتياطية…</string>
+    <string name="backup_saved">تم حفظ النسخة الاحتياطية.</string>
+    <string name="backup_save_failed">تعذّر حفظ النسخة الاحتياطية.</string>
+    <string name="backup_import_title">استعادة</string>
+    <string name="backup_import_note">يضيف محتوى النسخة الاحتياطية إلى هذا الجهاز. لا يُحذف أي شيء هنا: يُحتفظ بالمزوّدين المُعدّين مسبقًا وتتم مطابقتهم، وتُضاف اختيارات القنوات إلى اختياراتك.</string>
+    <string name="backup_import_button">اختيار نسخة احتياطية…</string>
+    <string name="backup_working">جارٍ العمل…</string>
+    <string name="backup_not_a_backup">هذا الملف ليس نسخة احتياطية من OpenTV.</string>
+    <string name="backup_too_new">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من OpenTV. حدّث التطبيق ثم حاول مرة أخرى.</string>
+    <string name="backup_restore_confirm_title">استعادة هذه النسخة الاحتياطية؟</string>
+    <string name="backup_restore_summary">أُنشئت %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="zero">%d مزوّد</item>
+        <item quantity="one">مزوّد واحد</item>
+        <item quantity="two">مزوّدان</item>
+        <item quantity="few">%d مزوّدين</item>
+        <item quantity="many">%d مزوّدًا</item>
+        <item quantity="other">%d مزوّد</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="zero">%d اختيار للقنوات (مفضلة أو مخفية أو مُعاد تسميتها)</item>
+        <item quantity="one">اختيار واحد للقنوات (مفضلة أو مخفية أو مُعاد تسميتها)</item>
+        <item quantity="two">اختياران للقنوات (مفضلة أو مخفية أو مُعاد تسميتها)</item>
+        <item quantity="few">%d اختيارات للقنوات (مفضلة أو مخفية أو مُعاد تسميتها)</item>
+        <item quantity="many">%d اختيارًا للقنوات (مفضلة أو مخفية أو مُعاد تسميتها)</item>
+        <item quantity="other">%d اختيار للقنوات (مفضلة أو مخفية أو مُعاد تسميتها)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">لا تحتوي هذه النسخة الاحتياطية على بيانات دخول: يعود المزوّدون الجدد معطّلين حتى تكتب بيانات دخولهم في «مزوّدو الخدمة».</string>
+    <string name="backup_restore_merge_note">قد يستغرق تنزيل قنوات كل مزوّد بضع دقائق.</string>
+    <string name="backup_restore_button">استعادة</string>
+    <string name="backup_restore_failed">توقفت الاستعادة في منتصفها. يُحتفظ بكل ما تمت استعادته، ويمكنك تشغيلها مرة أخرى.</string>
+    <string name="backup_restored_title">تمت الاستعادة</string>
+    <string name="backup_restored_summary">المزوّدون المضافون: %1$d، الموجودون مسبقًا: %2$d. اختيارات القنوات المطبّقة: %3$d. التذكيرات: %4$d.</string>
+    <string name="backup_restored_need_login">في انتظار بيانات الدخول: %1$s. افتح «مزوّدو الخدمة» لكتابتها.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="zero">سيُطبَّق %d اختيار للقنوات بعد تحميل قنوات مزوّديها.</item>
+        <item quantity="one">سيُطبَّق اختيار واحد للقنوات بعد تحميل قنوات مزوّده.</item>
+        <item quantity="two">سيُطبَّق اختياران للقنوات بعد تحميل قنوات مزوّديهما.</item>
+        <item quantity="few">سيُطبَّق %d اختيارات للقنوات بعد تحميل قنوات مزوّديها.</item>
+        <item quantity="many">سيُطبَّق %d اختيارًا للقنوات بعد تحميل قنوات مزوّديها.</item>
+        <item quantity="other">سيُطبَّق %d اختيار للقنوات بعد تحميل قنوات مزوّديها.</item>
+    </plurals>
+    <string name="backup_restored_restart">سيُعاد تشغيل OpenTV الآن لاستخدام الإعدادات المستعادة.</string>
+    <string name="backup_restart">إعادة التشغيل</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">العرض المتعدد</string>
+    <string name="mv_empty">شاهد حتى %1$d قنوات في وقت واحد. أضف قناة للبدء.</string>
+    <string name="mv_add_channel">إضافة قناة</string>
+    <string name="mv_add_to_multiview">إضافة إلى العرض المتعدد</string>
+    <string name="mv_change_channel">تغيير القناة</string>
+    <string name="mv_remove">إزالة من العرض المتعدد</string>
+    <string name="mv_swap">تبديل مع مربع آخر</string>
+    <string name="mv_swap_hint">انتقل إلى المربع المراد التبديل معه واضغط OK. يلغي «رجوع» العملية.</string>
+    <string name="mv_full_screen">ملء الشاشة</string>
+    <string name="mv_exit_full_screen">العودة إلى العرض المتعدد</string>
+    <string name="mv_open_player">فتح في المشغّل</string>
+    <string name="mv_layout_side_by_side">التخطيط: جنبًا إلى جنب</string>
+    <string name="mv_layout_one_plus_two">التخطيط: واحد كبير واثنان صغيران</string>
+    <string name="mv_layout_one_plus_three">التخطيط: واحد كبير وثلاثة صغيرة</string>
+    <string name="mv_layout_grid">التخطيط: شبكة من أربعة</string>
+    <string name="mv_save">حفظ هذا العرض المتعدد</string>
+    <string name="mv_saved">العروض المتعددة المحفوظة</string>
+    <string name="mv_name">الاسم</string>
+    <string name="mv_default_name">عرض متعدد</string>
+    <string name="mv_saved_as">حُفظ باسم %1$s</string>
+    <string name="mv_pick_channel">اختيار قناة</string>
+    <string name="mv_on_screen">على الشاشة</string>
+    <string name="mv_tile_failed">لم تبدأ هذه القناة.</string>
+    <string name="mv_tile_limit">رفض مزوّدك بثًا إضافيًا. قد تسمح باقتك بعدد من القنوات المتزامنة أقل مما يشغّله العرض المتعدد.</string>
+    <string name="mv_tile_hint">OK للخيارات</string>
+    <string name="mv_limit">يمكن لهذا الجهاز تشغيل %1$d قنوات في وقت واحد.</string>
+    <string name="mv_menu_title">المربع %1$d · %2$s</string>
+    <string name="mv_no_channels">لا توجد قنوات للاختيار منها بعد.</string>
+    <string name="mv_unavailable">يمكن لهذا الجهاز تشغيل قناة واحدة فقط في كل مرة.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">مباشر</string>
+    <string name="ts_paused">متوقف مؤقتًا</string>
+    <string name="ts_behind_live">متأخر %1$s عن البث المباشر</string>
+    <string name="ts_can_rewind">حتى %1$s للخلف</string>
+    <string name="ts_preparing">جارٍ بدء ذاكرة الإيقاف المؤقت…</string>
+    <string name="ts_failed">لا يمكن إيقاف هذه القناة مؤقتًا وإرجاعها، لذا يستمر البث المباشر.</string>
+    <string name="ts_setting_desc">أوقف مؤقتًا، وأرجِع، والحق بالبث المباشر. يستخدم نافذة الإرجاع الخاصة بالقناة إن وُجدت، وإلا يحتفظ OpenTV بنسخة من القناة على هذا الجهاز منذ لحظة الإيقاف المؤقت (تُحذف عند تغيير القناة).</string>
+    <string name="ts_minutes">ذاكرة الإرجاع</string>
+    <string name="ts_minutes_desc">المدى الذي يمكنك الإرجاع إليه بعد الإيقاف المؤقت. تحدّه المساحة الفارغة أيضًا.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">مطابقة معدل إطارات التلفزيون</string>
+    <string name="afr_subtitle">تبديل التلفزيون إلى معدل إطارات البرنامج (24، 25، 50…) أثناء تشغيله، حتى لا تتقطع الحركة. تُظلم بعض أجهزة التلفزيون للحظة عند التبديل.</string>
+    <string name="speed_title">السرعة</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">التسجيل كل يوم في هذا الوقت</string>
+    <string name="rec_record_weekly">التسجيل كل أسبوع في هذا الوقت</string>
+    <string name="rec_slot_set_daily">سيُسجَّل %1$s في هذا الوقت كل يوم</string>
+    <string name="rec_slot_set_weekly">سيُسجَّل %1$s في هذا الوقت كل أسبوع</string>
+    <string name="rec_slot_daily">كل يوم في %1$s على %2$s</string>
+    <string name="rec_slot_weekly">كل %1$s في %2$s على %3$s</string>
+    <string name="rec_slot_next">التالي: %1$s</string>
+    <string name="recset_saf_network_hint">يصلح هنا أي مجلد يعرضه منتقي النظام، وليس محركات USB فقط: تطبيق تخزين يضيف مشاركات الشبكة (SMB) أو مجلدات سحابية إلى المنتقي يتيح لك التسجيل إليها مباشرة. يتطلب التسجيل إلى مجلد شبكة اتصالًا مستقرًا.</string>
+    <string name="recset_saf_unreachable">لا يمكن الوصول إلى هذا المجلد الآن. أعد توصيل المحرك، أو تحقق من تطبيق التخزين، أو اختر المجلد مرة أخرى.</string>
 </resources>

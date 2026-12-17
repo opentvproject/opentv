@@ -1,5 +1,75 @@
 # Changelog
 
+## 0.15.0
+
+- **Watch up to four channels at once.** Multiview puts two, three or four channels on screen side
+  by side or one large with smaller ones beside it, depending on what the box can play (a phone
+  gets two). Add a channel from a channel's menu in the guide or with the Multiview button on the
+  player bar. The channel you move to has the sound; OK on it offers full screen, swap, change or
+  remove, and Back returns to the grid. Save a multiview under a name ("Football", "News") and
+  bring it back in one press. If your provider refuses another stream, the tile says so: your plan
+  may allow fewer channels at once.
+- **Pause and rewind live TV.** With Settings → Recording → Pause & rewind live TV on, pause a
+  channel and carry on where you left it, rewind, skip forward and jump back to Live; the bar shows
+  how far behind live you are. Channels with their own rewind window use it; for others OpenTV
+  keeps a copy on the box from the moment you pause, up to the rewind buffer you choose (5 minutes
+  to 2 hours, 30 minutes by default), and deletes it when you change channel. The remote's
+  play/pause, rewind and fast-forward keys now work in the player.
+- **Live preview in the guide, on by default on a TV.** The guide plays the highlighted or current
+  channel muted beside its programme details; it now starts on for TV mode and off for phone mode
+  until you choose. How long it waits before tuning is set in Settings → Live TV & reminders.
+- **Faster channel changing.** The wait before tuning after Up/Down or CH+/CH− is adjustable
+  (instant to 1.2 s). The remote's Last key, or the new Last channel button on the player bar,
+  flips between this channel and the one before. Number keys work on playlists without channel
+  numbers (by position), and a Number button opens an on-screen number pad.
+- **Open OpenTV when the TV starts.** Off by default and TV only. On Android 10 and later it needs
+  "Display over other apps", which the settings page shows and opens.
+- **Reminders that find you.** While OpenTV is open a reminder appears on screen with Switch and
+  Dismiss (auto-switch reminders count down and change channel); when it is closed it arrives as
+  a notification. Choose how early reminders go off, see and cancel them in Settings → Live TV &
+  reminders, which also asks for the notification and exact-alarm permissions they need.
+  Reminders survive a restart of the box.
+- **Search the guide.** Search finds programmes by title and description, with what is on now
+  first; pick one to watch, set a reminder or auto-switch.
+- **Guide fixes per channel.** From a channel's menu: shift its guide earlier or later when the
+  times are off, or pick its guide by hand when the name match is wrong. Extra XMLTV addresses can
+  be filed under one provider, and the background refresh interval (3–24 h) is a setting.
+- **Match the TV's frame rate.** On a TV, a new switch in Settings → Display & playback changes the
+  screen to the programme's frame rate (24, 25, 50…) while it plays, so motion doesn't judder.
+  Off by default, as some TVs go dark for a moment when they switch.
+- **Playback speed for films and episodes.** A Speed button plays on-demand titles, catch-up and
+  recordings from 0.5× to 2×.
+- **Record the same time every day or week.** From a programme's record menu, "Record every day at
+  this time" or "Record every week at this time" records that slot whatever the guide calls it,
+  which also helps on channels with a missing or wrong guide. Series links now recognise a
+  programme even when the guide adds "New:" or "(R)" to its title, and work for titles in any
+  alphabet.
+- **Record to network and cloud folders.** The recordings folder can be any folder the system
+  picker offers, including network shares or cloud folders added by a storage app, and OpenTV says
+  when the folder can no longer be reached.
+- **Back up & restore.** Save providers, guides, favourite, hidden and renamed channels, channel
+  order, settings, reminders, recurring recordings and saved multiviews to a file, and restore it
+  on another box. Logins are only included if you tick the box and accept the warning; without
+  them providers come back switched off, waiting for their login, and their channel choices are
+  applied once their channels load.
+- **Xtream servers with a path in their address work.** A server address such as
+  `http://example.com:8080/iptv` now keeps its `/iptv` for logging in, the guide and every stream,
+  instead of asking the bare host and reporting "no Xtream API" (HTTP 404). (#107)
+- **Back on the remote leaves the app again.** Back in the guide returned to the last channel, and
+  Back from that channel returned to the guide, so the remote could never get out of OpenTV. After
+  backing out of full screen, Back in the guide now asks whether to exit, and Exit stops playback
+  and closes the app. (#108)
+- **Live TV and Movies keep their tabs.** Switching a content type off in Settings to sync faster
+  also hid its tab, even with its channels or films still there and found by Search, which could
+  leave a phone with only Shows. A tab now stays while there is something to show in it. (#106)
+- **The guide describes the programme you are on.** Moving right along a row now shows that
+  programme's time, title and description at the top of the guide, instead of always what is on
+  now. (#105)
+- **Removing a provider removes its guides.** Its own guide and any guide addresses filed under it
+  no longer stay behind in TV guides with no Remove button; ones left by earlier versions are
+  cleared when you open TV guides. (#109)
+- **Every new screen is translated** into all 31 languages.
+
 ## 0.14.10
 
 - **Hide channels by their prefix.** Many providers start names with a tag such as `US|` or `PL-VIP|`.

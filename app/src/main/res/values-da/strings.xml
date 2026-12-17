@@ -255,7 +255,6 @@
     <string name="recset_enabled">Optagelse</string>
     <string name="recset_enabled_desc">Slået fra skjuler alle Optag-knapper og listen over optagelser. Intet slettes: optagelser bliver liggende, og planlagte gemmes, men kører ikke, før dette slås til igen. En igangværende optagelse stoppes.</string>
     <string name="recset_livepause">Sæt live-tv på pause &amp; spol tilbage</string>
-    <string name="recset_livepause_desc">Gemmer et par minutters live-tv i hukommelsen, så du kan sætte på pause og spole tilbage (eksperimentelt – bruger mere hukommelse)</string>
     <string name="recset_storage_title">Lagerplads</string>
     <string name="recset_storage_reading">Læser…</string>
     <string name="recset_storage_used">%1$s brugt · %2$d optagelser</string>
@@ -903,4 +902,189 @@
     <string name="diag_session_watched">set %s</string>
     <string name="diag_clear">Ryd diagnosticeringsdata</string>
     <string name="diag_privacy">Alt her måles og gemmes kun på denne enhed. Intet uploades.</string>
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Opdater guiden hver</string>
+    <string name="epg_refresh_note">Hvor ofte OpenTV henter guiden og kanallisten i baggrunden. “Opdater guiden nu” virker altid med det samme.</string>
+    <string name="epg_refresh_hours">%1$d t</string>
+    <string name="epg_for_provider">Brug denne guide til</string>
+    <string name="epg_for_all_providers">Alle udbydere</string>
+    <string name="epg_extra_for_provider">Ekstra guide til %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d kanal har flyttede guidetider. Ret det fra kanalens menu i guiden.</item>
+        <item quantity="other">%1$d kanaler har flyttede guidetider. Ret dem fra hver kanals menu i guiden.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Guidetiderne er forkerte…</string>
+    <string name="guide_menu_mapping">Vælg guide til denne kanal…</string>
+    <string name="guide_offset_title">Flyt denne kanals guide</string>
+    <string name="guide_offset_no_guide">Denne kanal har ingen guide endnu. Vælg først dens guide, og flyt den derefter, hvis tiderne er forkerte.</string>
+    <string name="guide_offset_none">Guidetider som udgivet</string>
+    <string name="guide_offset_current">Guide flyttet %1$s</string>
+    <string name="guide_offset_note">Gælder for alle kanaler, der bruger guiden “%1$s”.</string>
+    <string name="guide_offset_step">Flyt %1$s</string>
+    <string name="guide_offset_reset">Tilbage til de udgivne tider</string>
+    <string name="guide_mapping_title">Vælg en guide</string>
+    <string name="guide_mapping_current_auto">Nu: matchet automatisk efter navn.</string>
+    <string name="guide_mapping_current_manual">Nu: valgt manuelt (%1$s).</string>
+    <string name="guide_mapping_search">Søg i guidekanalerne</string>
+    <string name="guide_mapping_use_auto">Match automatisk igen</string>
+    <string name="guide_mapping_no_results">Ingen guidekanal med det navn. Prøv et kortere navn, eller slå en guide til for din region under Indstillinger → TV-guide.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">I guiden</string>
+    <string name="guide_search_on_now">Vises nu · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Der er allerede en påmindelse for dette</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Starter om %1$d minut på %2$s</item>
+        <item quantity="other">Starter om %1$d minutter på %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Påmindelse</string>
+    <string name="reminder_alert_switch">Skift</string>
+    <string name="reminder_alert_dismiss">Luk</string>
+    <string name="reminder_alert_stay">Bliv her</string>
+    <string name="reminder_alert_switching_in">Skifter om %1$d s</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Forrige kanal</string>
+    <string name="zap_number">Nummer</string>
+    <string name="zap_pad_hint">Kanalnummer</string>
+    <string name="zap_pad_go">Gå</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Live-tv &amp; påmindelser</string>
+    <string name="livetv_subtitle">Kanalskift, guideforhåndsvisning, opstart og påmindelser</string>
+    <string name="livetv_section_zapping">Kanalskift</string>
+    <string name="livetv_zap_delay_title">Vent før indstilling</string>
+    <string name="livetv_zap_delay_note">Kanalnavnet skifter med det samme; billedet venter så længe på et nyt tryk, så hvis du holder CH+ nede gennem ti kanaler, åbnes kun den, du stopper på. Kortere føles kvikkere; længere er mere skånsomt for en langsom boks.</string>
+    <string name="livetv_zap_keys_note">I fuld skærm: Op/Ned eller CH+/CH− skifter kanal, taltasterne indtaster et kanalnummer, og fjernbetjeningens Last-tast (eller knappen Forrige kanal på bjælken) går tilbage til den forrige kanal. Knappen Nummer åbner et taltastatur.</string>
+    <string name="livetv_section_preview">Guideforhåndsvisning</string>
+    <string name="livetv_preview_default_note">Afspiller kanalen uden lyd inde i guiden. Som standard slået til på et tv og fra på en telefon.</string>
+    <string name="livetv_preview_delay_title">Vent før forhåndsvisning</string>
+    <string name="livetv_preview_delay_note">Når forhåndsvisningen følger den markerede kanal (Indstillinger → Skærm &amp; afspilning), venter den, til markeringen har ligget stille så længe, før den skifter.</string>
+    <string name="livetv_delay_instant">Med det samme</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f s</string>
+    <string name="livetv_section_startup">Opstart</string>
+    <string name="livetv_boot_title">Åbn OpenTV, når tv\'et starter</string>
+    <string name="livetv_boot_subtitle">Til en boks, der kun bruges til tv. Kombiner med “Genoptag seneste kanal ved start” under Skærm &amp; afspilning for at starte direkte på en kanal.</string>
+    <string name="livetv_boot_needs_overlay">Android lader kun en app åbne ved opstart, hvis den må “Vis oven på andre apps”. OpenTV tegner intet oven på andre apps; den skal kun bruge tilladelsen til dette.</string>
+    <string name="livetv_boot_blocked_play">Denne Android-version lader ikke apps fra Google Play åbne sig selv ved opstart. Indstil i stedet OpenTV som tv\'ets startskærmsapp, hvis din boks tillader det.</string>
+    <string name="livetv_boot_open_overlay">Åbn “Vis oven på andre apps”</string>
+    <string name="livetv_boot_last_channel_note">At åbne på den sidst sete kanal er en separat kontakt: “Genoptag seneste kanal ved start” under Skærm &amp; afspilning.</string>
+    <string name="livetv_no_settings_page">Denne boks har ingen indstillingsside til det. Se under Indstillinger → Apps → OpenTV → Tilladelser.</string>
+    <string name="livetv_section_reminders">Påmindelser</string>
+    <string name="livetv_lead_title">Påmind mig</string>
+    <string name="livetv_lead_note">Hvor tidligt en påmindelse går i gang. Påmindelser med automatisk skift skifter altid kanal ved starten.</string>
+    <string name="livetv_lead_at_start">Ved starten</string>
+    <string name="livetv_lead_minutes">%1$d min. før</string>
+    <string name="livetv_notifications_off">Notifikationer er slået fra, så en påmindelse kan ikke nå dig, mens OpenTV er lukket.</string>
+    <string name="livetv_exact_off">Præcise alarmer er slået fra, så påmindelser kan komme et par minutter for sent.</string>
+    <string name="livetv_allow">Tillad</string>
+    <string name="livetv_no_reminders">Ingen. Opret en fra et program i guiden eller fra Søg.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Sikkerhedskopiér &amp; gendan</string>
+    <string name="backup_subtitle">Gem udbydere, favoritter, indstillinger, påmindelser og optagelser i en fil</string>
+    <string name="backup_export_title">Sikkerhedskopiér</string>
+    <string name="backup_export_note">Gemmer dine udbydere, guides, favorit-, skjulte og omdøbte kanaler, kanalrækkefølge, indstillinger, påmindelser, gentagne optagelser og gemte multiviews i en fil, du vælger. Optagede programmer og selve guiden er ikke med.</string>
+    <string name="backup_include_logins">Medtag udbyderlogins</string>
+    <string name="backup_logins_warning_title">Gem dine logins i filen?</string>
+    <string name="backup_logins_warning">Filen vil indeholde dine brugernavne, adgangskoder og MAC-adresser til udbydere samt andre gemte adgangskoder som almindelig tekst. Alle, der får fat i filen, kan bruge dit abonnement. Opbevar den kun et privat sted, og del den ikke.\n\nUden logins kommer udbydere tilbage slået fra og beder om deres login igen.</string>
+    <string name="backup_logins_include">Medtag logins</string>
+    <string name="backup_logins_warning_short">Denne sikkerhedskopi vil indeholde dine logins som almindelig tekst. Hold den privat.</string>
+    <string name="backup_export_button">Gem sikkerhedskopi…</string>
+    <string name="backup_saved">Sikkerhedskopi gemt.</string>
+    <string name="backup_save_failed">Sikkerhedskopien kunne ikke gemmes.</string>
+    <string name="backup_import_title">Gendan</string>
+    <string name="backup_import_note">Tilføjer indholdet af en sikkerhedskopi til denne enhed. Intet her slettes: udbydere, der allerede er sat op, beholdes og matches, og kanalvalg føjes til dine.</string>
+    <string name="backup_import_button">Vælg en sikkerhedskopi…</string>
+    <string name="backup_working">Arbejder…</string>
+    <string name="backup_not_a_backup">Den fil er ikke en OpenTV-sikkerhedskopi.</string>
+    <string name="backup_too_new">Den sikkerhedskopi er lavet af en nyere OpenTV. Opdater appen, og prøv igen.</string>
+    <string name="backup_restore_confirm_title">Gendan denne sikkerhedskopi?</string>
+    <string name="backup_restore_summary">Lavet %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d udbyder</item>
+        <item quantity="other">%d udbydere</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d kanalvalg (favorit, skjult eller omdøbt)</item>
+        <item quantity="other">%d kanalvalg (favorit, skjult eller omdøbt)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Denne sikkerhedskopi har ingen logins: nye udbydere kommer tilbage slået fra, indtil du indtaster deres login under Udbydere.</string>
+    <string name="backup_restore_merge_note">Det kan tage et par minutter at hente hver udbyders kanaler.</string>
+    <string name="backup_restore_button">Gendan</string>
+    <string name="backup_restore_failed">Gendannelsen stoppede halvvejs. Det, der allerede er gendannet, beholdes; du kan køre den igen.</string>
+    <string name="backup_restored_title">Gendannet</string>
+    <string name="backup_restored_summary">Udbydere tilføjet: %1$d, fandtes allerede: %2$d. Kanalvalg anvendt: %3$d. Påmindelser: %4$d.</string>
+    <string name="backup_restored_need_login">Venter på login: %1$s. Åbn Udbydere for at indtaste det.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d kanalvalg anvendes, når udbyderens kanaler er indlæst.</item>
+        <item quantity="other">%d kanalvalg anvendes, når udbydernes kanaler er indlæst.</item>
+    </plurals>
+    <string name="backup_restored_restart">OpenTV genstarter nu for at bruge de gendannede indstillinger.</string>
+    <string name="backup_restart">Genstart</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Multiview</string>
+    <string name="mv_empty">Se op til %1$d kanaler på én gang. Tilføj en kanal for at starte.</string>
+    <string name="mv_add_channel">Tilføj kanal</string>
+    <string name="mv_add_to_multiview">Føj til multiview</string>
+    <string name="mv_change_channel">Skift kanal</string>
+    <string name="mv_remove">Fjern fra multiview</string>
+    <string name="mv_swap">Byt med et andet felt</string>
+    <string name="mv_swap_hint">Gå til det felt, der skal byttes med, og tryk på OK. Tilbage annullerer.</string>
+    <string name="mv_full_screen">Fuld skærm</string>
+    <string name="mv_exit_full_screen">Tilbage til multiview</string>
+    <string name="mv_open_player">Åbn i afspilleren</string>
+    <string name="mv_layout_side_by_side">Layout: side om side</string>
+    <string name="mv_layout_one_plus_two">Layout: én stor, to små</string>
+    <string name="mv_layout_one_plus_three">Layout: én stor, tre små</string>
+    <string name="mv_layout_grid">Layout: gitter med fire</string>
+    <string name="mv_save">Gem denne multiview</string>
+    <string name="mv_saved">Gemte multiviews</string>
+    <string name="mv_name">Navn</string>
+    <string name="mv_default_name">Multiview</string>
+    <string name="mv_saved_as">Gemt som %1$s</string>
+    <string name="mv_pick_channel">Vælg en kanal</string>
+    <string name="mv_on_screen">På skærmen</string>
+    <string name="mv_tile_failed">Denne kanal startede ikke.</string>
+    <string name="mv_tile_limit">Din udbyder afviste endnu en stream. Dit abonnement tillader måske færre kanaler på én gang, end multiview afspiller.</string>
+    <string name="mv_tile_hint">OK for valgmuligheder</string>
+    <string name="mv_limit">Denne enhed kan afspille %1$d kanaler på én gang.</string>
+    <string name="mv_menu_title">Felt %1$d · %2$s</string>
+    <string name="mv_no_channels">Ingen kanaler at vælge mellem endnu.</string>
+    <string name="mv_unavailable">Denne enhed kan kun afspille én kanal ad gangen.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Live</string>
+    <string name="ts_paused">På pause</string>
+    <string name="ts_behind_live">%1$s efter live</string>
+    <string name="ts_can_rewind">op til %1$s tilbage</string>
+    <string name="ts_preparing">Starter pausebufferen…</string>
+    <string name="ts_failed">Denne kanal kan ikke sættes på pause og spoles tilbage, så den fortsætter live.</string>
+    <string name="ts_setting_desc">Sæt på pause, spol tilbage og indhent live. Bruger kanalens eget tilbagespolingsvindue, hvis den har et; ellers gemmer OpenTV en kopi af kanalen på denne enhed fra det øjeblik, du sætter på pause (den slettes, når du skifter kanal).</string>
+    <string name="ts_minutes">Tilbagespolingsbuffer</string>
+    <string name="ts_minutes_desc">Hvor langt du kan spole tilbage efter pause. Begrænses også af ledig plads.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Tilpas tv\'ets billedfrekvens</string>
+    <string name="afr_subtitle">Skifter tv\'et til programmets billedfrekvens (24, 25, 50…) under afspilning, så bevægelser ikke hakker. Nogle tv\'er bliver sorte et øjeblik, når de skifter.</string>
+    <string name="speed_title">Hastighed</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Optag hver dag på dette tidspunkt</string>
+    <string name="rec_record_weekly">Optag hver uge på dette tidspunkt</string>
+    <string name="rec_slot_set_daily">%1$s optages hver dag på dette tidspunkt</string>
+    <string name="rec_slot_set_weekly">%1$s optages hver uge på dette tidspunkt</string>
+    <string name="rec_slot_daily">Hver dag kl. %1$s på %2$s</string>
+    <string name="rec_slot_weekly">Hver %1$s kl. %2$s på %3$s</string>
+    <string name="rec_slot_next">næste %1$s</string>
+    <string name="recset_saf_network_hint">Alle mapper, som systemets vælger viser, virker her, ikke kun USB-drev: en lagringsapp, der føjer netværksdrev (SMB) eller cloudmapper til vælgeren, lader dig optage direkte til dem. Optagelse til en netværksmappe kræver en stabil forbindelse.</string>
+    <string name="recset_saf_unreachable">Denne mappe kan ikke nås lige nu. Sæt drevet i igen, tjek lagringsappen, eller vælg mappen igen.</string>
 </resources>

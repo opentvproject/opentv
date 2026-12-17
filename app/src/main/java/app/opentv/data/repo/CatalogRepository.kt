@@ -137,6 +137,8 @@ class CatalogRepository(
     private val settings: AppSettings,
     /** Runs after a category re-fetch stores channels, to join them to the cached guide. */
     private val onLiveResynced: suspend () -> Unit = {},
+    /** Runs after a provider is deleted, so its guides go with it (issue #109). */
+    private val onSourceDeleted: suspend (Long) -> Unit = {},
 ) {
 
     /** TMDB back-fill for VOD detail pages, gated on a user-supplied key. See [TmdbClient]. */
@@ -1178,6 +1180,7 @@ class CatalogRepository(
         seriesDao.deleteForSource(sourceId)
         episodeDao.deleteForSource(sourceId)
         sourceDao.delete(sourceId)
+        onSourceDeleted(sourceId)
     }
 
     companion object {

@@ -93,10 +93,10 @@ import app.opentv.core.findActivity
 import app.opentv.core.requestIgnoreBatteryOptimizations
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Programme
-import app.opentv.data.model.Reminder
 import app.opentv.data.model.shownName
 import app.opentv.player.ExternalPlayer
-import app.opentv.reminders.ReminderScheduler
+import app.opentv.reminders.Reminders
+import app.opentv.ui.reminders.rememberNotificationPermissionAsker
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
 import app.opentv.player.LivePlaybackSession
@@ -143,6 +143,9 @@ fun HomeScreen(
     val compact = isCompactWidth()
     val previewEnabled = previewSetting && !compact
     val liveSession = remember { graph.livePlaybackSession }
+    // Reached by Back from full screen: Back here then leaves the app rather than going
+    // straight back to full screen, which made the two an endless loop on a remote (#108).
+    val cameBackFromPlayer = remember { liveSession.consumeBackedOutOfPlayer() }
     val previewMode by settings.guidePreviewMode.collectAsState()
     val channelLayout by settings.channelLayout.collectAsState()
     val guideIndicators by settings.guideIndicators.collectAsState()
@@ -166,6 +169,9 @@ fun HomeScreen(
     // by default it remains on the last full-screen channel, with focus-following available as a
     // setting for viewers who prefer the old browse-to-preview behaviour.
     var highlightedRow by remember { mutableStateOf<ChannelsViewModel.Row?>(null) }
+    // The programme block the d-pad is on, so the detail pane follows it along the row (#105).
+    // Null while focus is on a channel cell: the pane then shows what is on now.
+    var focusedProgramme by remember { mutableStateOf<GuideInfoPolicy.FocusedProgramme?>(null) }
     var currentChannelId by remember { mutableLongStateOf(settings.lastChannelId) }
     var pendingGuideReturnSelection by remember { mutableStateOf(true) }
     // Starts spent: nothing has been watched yet, so the opening list is not to be reset.
@@ -188,6 +194,11 @@ fun HomeScreen(
     var recordTarget by remember { mutableStateOf<Pair<ChannelsViewModel.Row, Programme>?>(null) }
     // The channel whose OK menu (Watch / Record / Schedule) is open.
     var channelMenu by remember { mutableStateOf<ChannelsViewModel.Row?>(null) }
+    // Booking a reminder is when to ask for notifications: the viewer has just said they want one.
+    val askNotifications = rememberNotificationPermissionAsker()
+    // Guide corrections opened from that menu: move the channel's guide times, or pick its guide.
+    var offsetDialogChannel by remember { mutableStateOf<Channel?>(null) }
+    var mappingDialogChannel by remember { mutableStateOf<Channel?>(null) }
     // A held Select opens the dialog before release. While true, the dialog consumes that same
     // press's repeats and key-up so its initially focused Watch action cannot activate itself.
     var guardChannelMenuSelectUntilRelease by remember { mutableStateOf(false) }
@@ -448,7 +459,10 @@ fun HomeScreen(
             return@LaunchedEffect
         }
         val source = graph.sourceRepository.byId(channel.sourceId)
-        liveSession.playPreview(
+        // Following the highlight waits for it to rest — the viewer's own preview delay — so
+        // scrolling past twenty channels opens one stream, not twenty.
+        val followHighlight = previewMode == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL
+        liveSession.play(
             PlayerController.Request(
                 url = channel.streamUrl,
                 title = channel.shownName,
@@ -456,15 +470,19 @@ fun HomeScreen(
                 isLive = true,
                 channelId = channel.id,
             ),
-            debounce = previewMode == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL,
+            debounce = followHighlight,
+            debounceMillis = if (followHighlight) settings.previewDelayMillis.value.toLong() else null,
         )
     }
 
-    val guideBackEnabled = currentChannelId > 0L &&
-        channelMenu == null &&
-        recordTarget == null &&
-        pendingLiveChannel == null &&
-        !showBackgroundPrompt
+    val guideBackEnabled = GuideBackPolicy.resumesChannel(
+        currentChannelId = currentChannelId,
+        overlayOpen = channelMenu != null ||
+            recordTarget != null ||
+            pendingLiveChannel != null ||
+            showBackgroundPrompt,
+        cameBackFromPlayer = cameBackFromPlayer,
+    )
     fun returnToCurrentChannel() {
         val visibleChannel = rows.asSequence()
             .flatMap { sequenceOf(it.primary) + it.variants.asSequence() }
@@ -710,11 +728,13 @@ fun HomeScreen(
                     canGoPrevDay = guideDayOffset > 0,
                     onPrevDay = { viewModel.nudgeGuideDay(-1) },
                     onNextDay = { viewModel.nudgeGuideDay(1) },
+                    focusedProgramme = focusedProgramme,
                 )
                 // Shared by both layouts: focus follows the highlight and collapses the rail; LEFT
                 // from the leftmost element reopens the rail (consumed only when it was hidden).
                 val onFocusChannel: (ChannelsViewModel.Row) -> Unit = {
                     highlightedRow = it
+                    focusedProgramme = null
                     railExpanded = false
                     pendingRailFocus = false
                 }
@@ -746,7 +766,10 @@ fun HomeScreen(
                             onLongPressRow = { row -> channelMenu = row },
                             onOpenRowOptions = { row -> channelMenu = row },
                             onRowOptionsRelease = {},
-                            onFocusRow = { highlightedRow = it },
+                            onFocusRow = {
+                                highlightedRow = it
+                                focusedProgramme = null
+                            },
                             nowMillis = nowMillis,
                             showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
@@ -792,6 +815,12 @@ fun HomeScreen(
                             },
                             onFocusRow = onFocusChannel,
                             onProgramme = { row, programme -> recordTarget = row to programme },
+                            // A programme block is in its channel's row: the row is highlighted (the
+                            // preview follows it in that mode) and the pane describes the programme.
+                            onFocusProgramme = { row, programme ->
+                                onFocusChannel(row)
+                                focusedProgramme = GuideInfoPolicy.FocusedProgramme(row.key, programme.startUtcMillis)
+                            },
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
@@ -952,8 +981,7 @@ fun HomeScreen(
                         RecordActionRow(stringResource(R.string.guide_cancel_reminder)) {
                             recordScope.launch {
                                 graph.reminderRepository.forProgramme(channel.id, programme.startUtcMillis)?.let {
-                                    ReminderScheduler.cancel(context, it.id)
-                                    graph.reminderRepository.delete(it.id)
+                                    Reminders.cancel(context, it)
                                 }
                             }
                             Toast.makeText(context, context.getString(R.string.guide_reminder_removed), Toast.LENGTH_SHORT).show()
@@ -961,12 +989,14 @@ fun HomeScreen(
                         }
                     } else {
                         RecordActionRow(stringResource(R.string.guide_remind_me)) {
-                            recordScope.launch { setReminder(graph, context, channel, programme, autoTune = false) }
+                            recordScope.launch { Reminders.book(context, channel, programme, autoTune = false) }
+                            askNotifications()
                             Toast.makeText(context, context.getString(R.string.guide_reminder_set, programme.title), Toast.LENGTH_LONG).show()
                             recordTarget = null
                         }
                         RecordActionRow(stringResource(R.string.guide_auto_switch)) {
-                            recordScope.launch { setReminder(graph, context, channel, programme, autoTune = true) }
+                            recordScope.launch { Reminders.book(context, channel, programme, autoTune = true) }
+                            askNotifications()
                             Toast.makeText(context, context.getString(R.string.guide_will_switch, channel.shownName), Toast.LENGTH_LONG).show()
                             recordTarget = null
                         }
@@ -980,6 +1010,21 @@ fun HomeScreen(
                         Toast.makeText(context, context.getString(R.string.rec_series_recording_set, programme.title), Toast.LENGTH_LONG).show()
                         promptBackgroundIfNeeded()
                         recordTarget = null
+                    }
+                    // The same time every day or week, whatever the guide calls it.
+                    listOf(false to R.string.rec_record_daily, true to R.string.rec_record_weekly).forEach { (weekly, label) ->
+                        RecordActionRow(stringResource(label)) {
+                            recordScope.launch {
+                                graph.recordingEngine.recordSlot(channel, programme, weekly, targetRow.programmes)
+                            }
+                            Toast.makeText(
+                                context,
+                                context.getString(if (weekly) R.string.rec_slot_set_weekly else R.string.rec_slot_set_daily, channel.shownName),
+                                Toast.LENGTH_LONG,
+                            ).show()
+                            promptBackgroundIfNeeded()
+                            recordTarget = null
+                        }
                     }
                 }
                 RecordActionRow(stringResource(R.string.guide_watch_channel)) {
@@ -1149,6 +1194,30 @@ fun HomeScreen(
                         channelMenu = null
                         recordScope.launch { ExternalPlayer.play(context, channel, chooser = true) }
                     }
+                    RecordActionRow(
+                        stringResource(R.string.guide_menu_offset),
+                        blockActivation = guardChannelMenuSelectUntilRelease,
+                    ) {
+                        channelMenu = null
+                        offsetDialogChannel = channel
+                    }
+                    RecordActionRow(
+                        stringResource(R.string.guide_menu_mapping),
+                        blockActivation = guardChannelMenuSelectUntilRelease,
+                    ) {
+                        channelMenu = null
+                        mappingDialogChannel = channel
+                    }
+                    // Several channels at once. Not offered on a device that can only play one.
+                    if (remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }) {
+                        RecordActionRow(
+                            stringResource(R.string.mv_add_to_multiview),
+                            blockActivation = guardChannelMenuSelectUntilRelease,
+                        ) {
+                            channelMenu = null
+                            app.opentv.multiview.MultiviewRequests.add(context, channel.id)
+                        }
+                    }
                     when (RecordActionPolicy.channelAction(recordingEnabled, recordingThis != null)) {
                         RecordActionPolicy.ChannelAction.STOP_RECORDING -> RecordActionRow(
                             stringResource(R.string.rec_stop_recording),
@@ -1211,6 +1280,9 @@ fun HomeScreen(
         }
     }
 
+    offsetDialogChannel?.let { GuideOffsetDialog(it) { offsetDialogChannel = null } }
+    mappingDialogChannel?.let { GuideMappingDialog(it) { mappingDialogChannel = null } }
+
     if (showBackgroundPrompt) {
         RecordingBackgroundDialog(
             onAllow = {
@@ -1236,30 +1308,6 @@ private fun Modifier.containRailVerticalFocus(
     }
     event.type == KeyEventType.KeyDown && direction != null &&
         GuideVerticalFocusBoundary.shouldConsume(blockUp, blockDown, direction)
-}
-
-/** Inserts a reminder for a future programme and arms its alarm. No-op if one already exists. */
-private suspend fun setReminder(
-    graph: ServiceLocator.Graph,
-    context: android.content.Context,
-    channel: Channel,
-    programme: Programme,
-    autoTune: Boolean,
-) {
-    if (graph.reminderRepository.forProgramme(channel.id, programme.startUtcMillis) != null) return
-    val id = graph.reminderRepository.insert(
-        Reminder(
-            channelId = channel.id,
-            channelName = channel.displayName,
-            logoUrl = channel.logoUrl,
-            title = programme.title,
-            startUtcMillis = programme.startUtcMillis,
-            endUtcMillis = programme.endUtcMillis,
-            autoTune = autoTune,
-            createdAtMillis = System.currentTimeMillis(),
-        ),
-    )
-    ReminderScheduler.set(context, id, programme.startUtcMillis)
 }
 
 /**
@@ -1313,7 +1361,7 @@ private fun CompactCategoryBar(
 }
 
 @Composable
-private fun RecordActionRow(
+internal fun RecordActionRow(
     label: String,
     primary: Boolean = false,
     blockActivation: Boolean = false,

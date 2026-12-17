@@ -114,6 +114,7 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
     var autoSwitch by remember { mutableStateOf(settings.recordAutoSwitch.value) }
     val recordingEnabled by settings.recordingEnabled.collectAsState()
     var livePause by remember { mutableStateOf(settings.livePauseEnabled.value) }
+    var timeshiftMinutes by remember { mutableStateOf(settings.timeshiftMinutes.value) }
 
     // The SAF folder picker. On a granted tree we take a persistable read/write permission so the
     // grant (and thus playback of what we record there) survives restarts, then remember the folder.
@@ -201,9 +202,20 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
             }
             ToggleRow(
                 label = stringResource(R.string.recset_livepause),
-                subtitle = stringResource(R.string.recset_livepause_desc),
+                subtitle = stringResource(R.string.ts_setting_desc),
                 checked = livePause,
             ) { livePause = it; settings.setLivePauseEnabled(it) }
+            if (livePause) {
+                StepperRow(
+                    label = stringResource(R.string.ts_minutes),
+                    subtitle = stringResource(R.string.ts_minutes_desc),
+                    value = timeshiftMinutes,
+                    unit = stringResource(R.string.recset_minutes_short),
+                    min = AppSettings.MIN_TIMESHIFT_MINUTES,
+                    max = AppSettings.MAX_TIMESHIFT_MINUTES,
+                    step = 5,
+                ) { timeshiftMinutes = it; settings.setTimeshiftMinutes(it) }
+            }
         }
 
         Spacer(Modifier.height(20.dp))
@@ -271,6 +283,14 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
         }
 
         if (target == AppSettings.RecordingTarget.USB) {
+            // A folder can go away after it was chosen (drive unplugged, share offline): check it
+            // each time this screen shows it, off the main thread — for a network share it is a
+            // round-trip.
+            var folderReachable by remember(usbTree) { mutableStateOf<Boolean?>(null) }
+            LaunchedEffect(usbTree) {
+                val tree = usbTree ?: return@LaunchedEffect
+                folderReachable = withContext(Dispatchers.IO) { RecordingStorage.safFolderWritable(context, tree) }
+            }
             Spacer(Modifier.height(16.dp))
             SectionCard(stringResource(R.string.recset_usb_section)) {
                 val label = usbLabel
@@ -302,9 +322,23 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
                         else stringResource(R.string.recset_usb_choose),
                     )
                 }
+                if (usbTree != null && folderReachable == false) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        stringResource(R.string.recset_saf_unreachable),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 Spacer(Modifier.height(10.dp))
                 Text(
                     stringResource(R.string.recset_usb_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    stringResource(R.string.recset_saf_network_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -399,6 +433,7 @@ private fun StepperRow(
     unit: String,
     min: Int,
     max: Int,
+    step: Int = 1,
     onChange: (Int) -> Unit,
 ) {
     Row(
@@ -410,14 +445,14 @@ private fun StepperRow(
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
-        StepButton(Icons.Filled.Remove, enabled = value > min) { onChange((value - 1).coerceAtLeast(min)) }
+        StepButton(Icons.Filled.Remove, enabled = value > min) { onChange((value - step).coerceAtLeast(min)) }
         Text(
             "$value $unit",
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.widthIn(min = 64.dp).padding(horizontal = 8.dp),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
-        StepButton(Icons.Filled.Add, enabled = value < max) { onChange((value + 1).coerceAtMost(max)) }
+        StepButton(Icons.Filled.Add, enabled = value < max) { onChange((value + step).coerceAtMost(max)) }
     }
 }
 

@@ -5,6 +5,7 @@
  */
 package app.opentv.ui
 
+import android.app.Activity
 import android.content.pm.ActivityInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -32,32 +33,64 @@ fun isCompactWidth(): Boolean = LocalConfiguration.current.screenWidthDp < COMPA
  * back when it leaves — video is 16:9, and a portrait player wastes two thirds of the display.
  * Either landscape way up, following the sensor. Tablets and TVs are left alone: a tablet is fine
  * to watch in whichever way it is being held.
+ *
+ * Counted, so one full-screen screen can follow another (player to multiview): the screen being
+ * left lets go after the new one has taken hold, and only the last one out hands rotation back.
  */
 @Composable
 fun LandscapeOnPhones() {
     val activity = LocalContext.current.findActivity() ?: return
     val isPhone = LocalConfiguration.current.smallestScreenWidthDp < COMPACT_WIDTH_DP
     DisposableEffect(activity, isPhone) {
-        if (isPhone) activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        if (isPhone) {
+            landscapeHolders.hold(activity)
+            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        }
         onDispose {
-            if (isPhone) activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+            if (isPhone && landscapeHolders.release(activity)) {
+                activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+            }
         }
     }
 }
+
+/** How many screens of each activity currently want something; touched on the main thread only. */
+private class Holders {
+    private val counts = java.util.WeakHashMap<Activity, Int>()
+
+    fun hold(activity: Activity) {
+        counts[activity] = (counts[activity] ?: 0) + 1
+    }
+
+    /** True when that was the last one. */
+    fun release(activity: Activity): Boolean {
+        val left = (counts[activity] ?: 1) - 1
+        if (left <= 0) counts.remove(activity) else counts[activity] = left
+        return left <= 0
+    }
+}
+
+private val landscapeHolders = Holders()
+private val hiddenBarsHolders = Holders()
 
 /**
  * Hides the status bar and the navigation bar for as long as a full-screen player is on screen,
  * and puts them back when it leaves. A swipe from the edge brings them back for a moment, so the
  * phone's own Back and Home stay within reach. A TV has no system bars, so nothing changes there.
+ * Counted like [LandscapeOnPhones].
  */
 @Composable
 fun HideSystemBars() {
-    val window = LocalContext.current.findActivity()?.window ?: return
+    val activity = LocalContext.current.findActivity() ?: return
+    val window = activity.window ?: return
     val view = LocalView.current
     DisposableEffect(window, view) {
         val bars = WindowCompat.getInsetsController(window, view)
         bars.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        hiddenBarsHolders.hold(activity)
         bars.hide(WindowInsetsCompat.Type.systemBars())
-        onDispose { bars.show(WindowInsetsCompat.Type.systemBars()) }
+        onDispose {
+            if (hiddenBarsHolders.release(activity)) bars.show(WindowInsetsCompat.Type.systemBars())
+        }
     }
 }

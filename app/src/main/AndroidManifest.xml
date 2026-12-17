@@ -33,6 +33,11 @@
          notification where the OS declines it. -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
+    <!-- "Open OpenTV when the TV starts" (off by default). From Android 10 a boot broadcast may
+         only open a screen if the user has granted "Display over other apps"; OpenTV draws no
+         overlays and uses the grant for nothing else. The user grants it in system settings. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
     <!--
       Lets the app install the update APK it downloads itself. Sideloaded builds get no
       updates from any store, so self-update is the only route new versions reach users.
@@ -181,6 +186,15 @@
         <!-- Fires a programme reminder when its alarm goes off; re-arms reminders after a reboot. -->
         <receiver
             android:name=".reminders.ReminderAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Opens the app after the TV boots, when the viewer has switched that on. -->
+        <receiver
+            android:name=".boot.StartOnBootReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

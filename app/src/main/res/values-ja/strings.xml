@@ -255,7 +255,6 @@
     <string name="recset_enabled">録画</string>
     <string name="recset_enabled_desc">オフにすると、すべての録画ボタンと録画一覧が非表示になります。何も削除されません。録画はそのまま残り、予約も保持されますが、再びオンにするまで実行されません。進行中の録画は停止します。</string>
     <string name="recset_livepause">ライブTVの一時停止・巻き戻し</string>
-    <string name="recset_livepause_desc">直近数分間のライブTVをメモリに保持し、一時停止や巻き戻しができるようにします（試験的機能——メモリ使用量が増加します）</string>
     <string name="recset_storage_title">ストレージ</string>
     <string name="recset_storage_reading">読み込み中…</string>
     <string name="recset_storage_used">%1$s使用・録画%2$d件</string>
@@ -893,4 +892,185 @@
     <string name="diag_session_watched">%s視聴</string>
     <string name="diag_clear">診断データを消去</string>
     <string name="diag_privacy">ここにあるすべての情報はこの端末上でのみ測定・保存されます。何もアップロードされません。</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">番組表の更新間隔</string>
+    <string name="epg_refresh_note">OpenTVがバックグラウンドで番組表とチャンネルリストをダウンロードする頻度です。「番組表を今すぐ更新」はいつでもすぐに実行できます。</string>
+    <string name="epg_refresh_hours">%1$d時間</string>
+    <string name="epg_for_provider">この番組表を使うプロバイダー</string>
+    <string name="epg_for_all_providers">すべてのプロバイダー</string>
+    <string name="epg_extra_for_provider">%1$s用の追加番組表</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="other">%1$dチャンネルの番組表の時刻をずらしています。番組表の各チャンネルのメニューから変更できます。</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">番組表の時刻がずれている…</string>
+    <string name="guide_menu_mapping">このチャンネルの番組表を選択…</string>
+    <string name="guide_offset_title">このチャンネルの番組表をずらす</string>
+    <string name="guide_offset_no_guide">このチャンネルにはまだ番組表がありません。先に番組表を選択し、時刻がずれていればずらしてください。</string>
+    <string name="guide_offset_none">番組表どおりの時刻</string>
+    <string name="guide_offset_current">番組表を%1$sずらしています</string>
+    <string name="guide_offset_note">番組表「%1$s」を使うすべてのチャンネルに適用されます。</string>
+    <string name="guide_offset_step">%1$sずらす</string>
+    <string name="guide_offset_reset">番組表どおりの時刻に戻す</string>
+    <string name="guide_mapping_title">番組表を選択</string>
+    <string name="guide_mapping_current_auto">現在：名前で自動照合</string>
+    <string name="guide_mapping_current_manual">現在：手動で選択（%1$s）</string>
+    <string name="guide_mapping_search">番組表のチャンネルを検索</string>
+    <string name="guide_mapping_use_auto">自動照合に戻す</string>
+    <string name="guide_mapping_no_results">その名前の番組表チャンネルはありません。短い名前で試すか、設定 → 番組表でお住まいの地域の番組表をオンにしてください。</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">番組表</string>
+    <string name="guide_search_on_now">放送中・%1$s</string>
+    <string name="guide_search_when">%1$s・%2$s</string>
+    <string name="guide_search_already_reminded">この番組にはリマインダーを設定済みです</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="other">%1$d分後に%2$sで開始</item>
+    </plurals>
+    <string name="reminder_alert_heading">リマインダー</string>
+    <string name="reminder_alert_switch">切り替える</string>
+    <string name="reminder_alert_dismiss">閉じる</string>
+    <string name="reminder_alert_stay">このまま</string>
+    <string name="reminder_alert_switching_in">%1$d秒後に切り替え</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">前のチャンネル</string>
+    <string name="zap_number">番号</string>
+    <string name="zap_pad_hint">チャンネル番号</string>
+    <string name="zap_pad_go">移動</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">ライブTVとリマインダー</string>
+    <string name="livetv_subtitle">チャンネル切り替え、番組表プレビュー、起動時の動作、リマインダー</string>
+    <string name="livetv_section_zapping">チャンネル切り替え</string>
+    <string name="livetv_zap_delay_title">選局までの待ち時間</string>
+    <string name="livetv_zap_delay_note">チャンネル名はすぐに変わりますが、映像は次のボタン操作をこの時間だけ待ってから切り替わります。そのためCH+を押し続けて10チャンネル進めても、止めたチャンネルだけが開きます。短いほど軽快に、長いほど処理の遅い機器にやさしくなります。</string>
+    <string name="livetv_zap_keys_note">全画面表示中：上下キーまたはCH+／CH−でチャンネル切り替え、数字キーでチャンネル番号を入力、リモコンの「Last」キー（またはバーの「前のチャンネル」ボタン）で直前のチャンネルに戻ります。「番号」ボタンでテンキーが開きます。</string>
+    <string name="livetv_section_preview">番組表プレビュー</string>
+    <string name="livetv_preview_default_note">番組表の中でチャンネルを消音で再生します。テレビではオン、スマートフォンではオフが初期設定です。</string>
+    <string name="livetv_preview_delay_title">プレビューまでの待ち時間</string>
+    <string name="livetv_preview_delay_note">プレビューが選択中のチャンネルに追従する設定（設定 → 画面と再生）のとき、選択がこの時間止まってから選局します。</string>
+    <string name="livetv_delay_instant">すぐに</string>
+    <string name="livetv_delay_ms">%1$dミリ秒</string>
+    <string name="livetv_delay_seconds">%1$.1f秒</string>
+    <string name="livetv_section_startup">起動時</string>
+    <string name="livetv_boot_title">テレビの起動時にOpenTVを開く</string>
+    <string name="livetv_boot_subtitle">テレビ専用の機器向けです。「画面と再生」の「起動時に前回のチャンネルを再開」と組み合わせると、起動してすぐチャンネルが映ります。</string>
+    <string name="livetv_boot_needs_overlay">Androidでは、「他のアプリの上に重ねて表示」を許可されたアプリしか起動時に開けません。OpenTVは他のアプリの上には何も表示せず、この目的のためだけにこの権限を使います。</string>
+    <string name="livetv_boot_blocked_play">このバージョンのAndroidでは、Google Playのアプリが起動時に自動で開くことはできません。お使いの機器で可能なら、OpenTVをテレビのホームアプリに設定してください。</string>
+    <string name="livetv_boot_open_overlay">「他のアプリの上に重ねて表示」を開く</string>
+    <string name="livetv_boot_last_channel_note">最後に見ていたチャンネルで開くのは別の設定です：「画面と再生」の「起動時に前回のチャンネルを再開」。</string>
+    <string name="livetv_no_settings_page">この機器にはその設定ページがありません。設定 → アプリ → OpenTV → 権限 を確認してください。</string>
+    <string name="livetv_section_reminders">リマインダー</string>
+    <string name="livetv_lead_title">通知のタイミング</string>
+    <string name="livetv_lead_note">リマインダーをどれくらい前に通知するかです。自動切り替えのリマインダーは常に開始時刻にチャンネルを切り替えます。</string>
+    <string name="livetv_lead_at_start">開始時</string>
+    <string name="livetv_lead_minutes">%1$d分前</string>
+    <string name="livetv_notifications_off">通知がオフのため、OpenTVを閉じている間はリマインダーが届きません。</string>
+    <string name="livetv_exact_off">正確なアラームがオフのため、リマインダーが数分遅れることがあります。</string>
+    <string name="livetv_allow">許可</string>
+    <string name="livetv_no_reminders">ありません。番組表の番組や検索から設定できます。</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">バックアップと復元</string>
+    <string name="backup_subtitle">プロバイダー、お気に入り、設定、リマインダー、録画をファイルに保存</string>
+    <string name="backup_export_title">バックアップ</string>
+    <string name="backup_export_note">プロバイダー、番組表、お気に入り・非表示・名前を変更したチャンネル、チャンネルの順序、設定、リマインダー、繰り返し録画、保存したマルチビューを、選んだファイルに保存します。録画した番組と番組表データそのものは含まれません。</string>
+    <string name="backup_include_logins">プロバイダーのログイン情報を含める</string>
+    <string name="backup_logins_warning_title">ログイン情報をファイルに含めますか？</string>
+    <string name="backup_logins_warning">ファイルには、プロバイダーのユーザー名、パスワード、MACアドレス、その他の保存済みパスワードが平文で含まれます。ファイルを入手した人は誰でもあなたの契約を利用できます。人目に触れない場所に保管し、共有しないでください。\n\nログイン情報を含めない場合、プロバイダーはオフの状態で復元され、ログイン情報の再入力が必要になります。</string>
+    <string name="backup_logins_include">ログイン情報を含める</string>
+    <string name="backup_logins_warning_short">このバックアップにはログイン情報が平文で含まれます。人目に触れない場所に保管してください。</string>
+    <string name="backup_export_button">バックアップを保存…</string>
+    <string name="backup_saved">バックアップを保存しました。</string>
+    <string name="backup_save_failed">バックアップを保存できませんでした。</string>
+    <string name="backup_import_title">復元</string>
+    <string name="backup_import_note">バックアップの内容をこの端末に追加します。ここにあるものは何も削除されません。設定済みのプロバイダーはそのまま残して照合し、チャンネルの設定は今の設定に追加されます。</string>
+    <string name="backup_import_button">バックアップを選択…</string>
+    <string name="backup_working">処理中…</string>
+    <string name="backup_not_a_backup">このファイルはOpenTVのバックアップではありません。</string>
+    <string name="backup_too_new">このバックアップは新しいバージョンのOpenTVで作成されています。アプリを更新してからもう一度お試しください。</string>
+    <string name="backup_restore_confirm_title">このバックアップを復元しますか？</string>
+    <string name="backup_restore_summary">作成日時：%1$s</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="other">プロバイダー%d件</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="other">チャンネルの設定%d件（お気に入り・非表示・名前変更）</item>
+    </plurals>
+    <string name="backup_restore_no_logins">このバックアップにはログイン情報がありません。新しいプロバイダーは、「プロバイダー」でログイン情報を入力するまでオフのまま復元されます。</string>
+    <string name="backup_restore_merge_note">各プロバイダーのチャンネルのダウンロードには数分かかることがあります。</string>
+    <string name="backup_restore_button">復元</string>
+    <string name="backup_restore_failed">復元が途中で止まりました。復元済みの内容は残っているので、もう一度実行できます。</string>
+    <string name="backup_restored_title">復元しました</string>
+    <string name="backup_restored_summary">追加したプロバイダー：%1$d、既存：%2$d。適用したチャンネルの設定：%3$d。リマインダー：%4$d。</string>
+    <string name="backup_restored_need_login">ログイン情報の入力待ち：%1$s。「プロバイダー」を開いて入力してください。</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="other">チャンネルの設定%d件は、プロバイダーのチャンネルの読み込み後に適用されます。</item>
+    </plurals>
+    <string name="backup_restored_restart">復元した設定を使うため、OpenTVを再起動します。</string>
+    <string name="backup_restart">再起動</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">マルチビュー</string>
+    <string name="mv_empty">最大%1$dチャンネルを同時に視聴できます。チャンネルを追加して始めましょう。</string>
+    <string name="mv_add_channel">チャンネルを追加</string>
+    <string name="mv_add_to_multiview">マルチビューに追加</string>
+    <string name="mv_change_channel">チャンネルを変更</string>
+    <string name="mv_remove">マルチビューから削除</string>
+    <string name="mv_swap">別の画面と入れ替え</string>
+    <string name="mv_swap_hint">入れ替える画面に移動してOKを押してください。戻るでキャンセルします。</string>
+    <string name="mv_full_screen">全画面</string>
+    <string name="mv_exit_full_screen">マルチビューに戻る</string>
+    <string name="mv_open_player">プレーヤーで開く</string>
+    <string name="mv_layout_side_by_side">レイアウト：横並び</string>
+    <string name="mv_layout_one_plus_two">レイアウト：大1・小2</string>
+    <string name="mv_layout_one_plus_three">レイアウト：大1・小3</string>
+    <string name="mv_layout_grid">レイアウト：4分割</string>
+    <string name="mv_save">このマルチビューを保存</string>
+    <string name="mv_saved">保存したマルチビュー</string>
+    <string name="mv_name">名前</string>
+    <string name="mv_default_name">マルチビュー</string>
+    <string name="mv_saved_as">「%1$s」として保存しました</string>
+    <string name="mv_pick_channel">チャンネルを選択</string>
+    <string name="mv_on_screen">表示中</string>
+    <string name="mv_tile_failed">このチャンネルを再生できませんでした。</string>
+    <string name="mv_tile_limit">プロバイダーがこれ以上のストリームを拒否しました。ご契約のプランで同時に視聴できるチャンネル数が、マルチビューで再生中の数より少ない可能性があります。</string>
+    <string name="mv_tile_hint">OKでオプション</string>
+    <string name="mv_limit">この端末では%1$dチャンネルを同時に再生できます。</string>
+    <string name="mv_menu_title">画面%1$d・%2$s</string>
+    <string name="mv_no_channels">選択できるチャンネルがまだありません。</string>
+    <string name="mv_unavailable">この端末では一度に1チャンネルしか再生できません。</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">ライブ</string>
+    <string name="ts_paused">一時停止中</string>
+    <string name="ts_behind_live">ライブから%1$s遅れ</string>
+    <string name="ts_can_rewind">最大%1$s前まで</string>
+    <string name="ts_preparing">一時停止バッファを準備中…</string>
+    <string name="ts_failed">このチャンネルは一時停止や巻き戻しができないため、ライブのまま再生を続けます。</string>
+    <string name="ts_setting_desc">一時停止、巻き戻し、ライブへの追いつきができます。チャンネル自体に巻き戻し可能な範囲があればそれを使い、ない場合は一時停止した時点からOpenTVがこの端末にチャンネルのコピーを保存します（チャンネルを変えると削除されます）。</string>
+    <string name="ts_minutes">巻き戻しバッファ</string>
+    <string name="ts_minutes_desc">一時停止後にどこまで巻き戻せるかです。空き容量によっても制限されます。</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">テレビのフレームレートを合わせる</string>
+    <string name="afr_subtitle">再生中はテレビを番組のフレームレート（24、25、50…）に切り替え、動きのカクつきを防ぎます。切り替え時に一瞬画面が暗くなるテレビもあります。</string>
+    <string name="speed_title">再生速度</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">毎日この時間に録画</string>
+    <string name="rec_record_weekly">毎週この時間に録画</string>
+    <string name="rec_slot_set_daily">%1$sを毎日この時間に録画します</string>
+    <string name="rec_slot_set_weekly">%1$sを毎週この時間に録画します</string>
+    <string name="rec_slot_daily">毎日 %1$s・%2$s</string>
+    <string name="rec_slot_weekly">毎週%1$s %2$s・%3$s</string>
+    <string name="rec_slot_next">次回 %1$s</string>
+    <string name="recset_saf_network_hint">USBドライブに限らず、システムのフォルダ選択画面に表示されるフォルダならどれでも使えます。ネットワーク共有（SMB）やクラウドフォルダを選択画面に追加するストレージアプリを使えば、そこへ直接録画できます。ネットワークフォルダへの録画には安定した接続が必要です。</string>
+    <string name="recset_saf_unreachable">現在このフォルダにアクセスできません。ドライブを挿し直すか、ストレージアプリを確認するか、フォルダを選び直してください。</string>
 </resources>

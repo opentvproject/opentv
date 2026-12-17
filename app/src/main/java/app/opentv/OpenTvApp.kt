@@ -94,9 +94,7 @@ class OpenTvApp : Application(), ImageLoaderFactory {
             runCatching {
                 val now = System.currentTimeMillis()
                 graph.reminderRepository.deleteEndedBefore(now)
-                graph.reminderRepository.upcoming(now).forEach {
-                    app.opentv.reminders.ReminderScheduler.set(this@OpenTvApp, it.id, it.startUtcMillis)
-                }
+                app.opentv.reminders.Reminders.rearmAll(this@OpenTvApp, now)
             }
         }
 

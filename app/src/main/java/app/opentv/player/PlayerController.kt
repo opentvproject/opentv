@@ -29,6 +29,7 @@ import androidx.media3.exoplayer.drm.DrmSessionManager
 import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.LocalMediaDrmCallback
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
@@ -142,6 +143,12 @@ class PlayerController(
         val externalSubtitleUri: Uri? = null,
         val externalSubtitleMimeType: String? = null,
         val externalSubtitleLabel: String? = null,
+        /**
+         * A fixed distance to hold from the live edge, instead of the adaptive one learned per
+         * channel. Set for the local timeshift buffer, whose "live" is a file on this device that
+         * never stalls, so the cushion an IPTV feed needs would only put the picture further back.
+         */
+        val liveTargetOffsetMillis: Long? = null,
     )
 
     private val _state = MutableStateFlow<State>(State.Idle)
@@ -150,6 +157,13 @@ class PlayerController(
     /** The current stream's tracks (audio/text/video), for the in-player pickers. */
     private val _tracks = MutableStateFlow(Tracks.EMPTY)
     val tracks: StateFlow<Tracks> = _tracks.asStateFlow()
+
+    /**
+     * The HTTP status the last failure came with, when it was an HTTP refusal. Multiview reads it
+     * to tell a provider's connection limit (403, 429, …) from a channel that is simply down.
+     */
+    private val _lastErrorHttpCode = MutableStateFlow<Int?>(null)
+    val lastErrorHttpCode: StateFlow<Int?> = _lastErrorHttpCode.asStateFlow()
 
     private var switchJob: Job? = null
     private var current: Request? = null
@@ -284,17 +298,19 @@ class PlayerController(
     /**
      * The renderers factory, and with it the decoder choice.
      *
-     * Only built when the user asked for the software decoder: the default factory is
-     * ExoPlayer's, and a custom one has to be told to keep the decoder fallback on so a
-     * codec that refuses to start is not the end of the road.
+     * The software-decoder preference puts the software decoder first and keeps the decoder
+     * fallback on, so a codec that refuses to start is not the end of the road. Otherwise this
+     * is ExoPlayer's default factory. Either way the emulator's decoders lose seamless
+     * resolution switching, which they get wrong (see [EmulatorDecoderWorkaround]).
      */
-    private val renderersFactory: DefaultRenderersFactory? =
+    private val renderersFactory: DefaultRenderersFactory =
         if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
             DefaultRenderersFactory(context)
-                .setMediaCodecSelector(SoftwareFirstCodecSelector())
+                .setMediaCodecSelector(EmulatorDecoderWorkaround(SoftwareFirstCodecSelector()))
                 .setEnableDecoderFallback(true)
         } else {
-            null
+            DefaultRenderersFactory(context)
+                .setMediaCodecSelector(EmulatorDecoderWorkaround(MediaCodecSelector.DEFAULT))
         }
 
     val player: ExoPlayer = ExoPlayer.Builder(context)
@@ -307,7 +323,7 @@ class PlayerController(
         )
         .setTrackSelector(trackSelector)
         .setLivePlaybackSpeedControl(livePlaybackSpeedControl)
-        .apply { renderersFactory?.let { setRenderersFactory(it) } }
+        .setRenderersFactory(renderersFactory)
         .setLoadControl(
             DefaultLoadControl.Builder()
                 .setBufferDurationsMs(
@@ -373,6 +389,8 @@ class PlayerController(
                 }
 
                 override fun onPlayerError(error: PlaybackException) {
+                    _lastErrorHttpCode.value =
+                        (error.cause as? HttpDataSource.InvalidResponseCodeException)?.responseCode
                     val request = current
                     val asHlsFallback = request != null && hlsFallbackUrl == request.url
                     val recovery = StreamFormat.recoveryFor(
@@ -445,6 +463,7 @@ class PlayerController(
             if (debounce) delay(debounceMillis ?: switchDebounceMillis)
             // A silent restart keeps counting, so a stream that never starts stops being retried.
             if (!restart) consecutiveFailures = 0
+            _lastErrorHttpCode.value = null
             if (hlsFallbackUrl != request.url) hlsFallbackUrl = null
             diagnostics?.onPlayRequested(request, restart)
             currentReachedReady = false
@@ -453,7 +472,7 @@ class PlayerController(
             httpFactory.setDefaultRequestProperties(spec.requestHeaders(request.userAgent))
             _state.value = State.Buffering(request.title)
 
-            val adaptiveHls = usesAdaptiveHlsPolicy(request)
+            val adaptiveHls = usesAdaptiveHlsPolicy(request) && request.liveTargetOffsetMillis == null
             val savedLiveTarget = request.channelId.takeIf { adaptiveHls && it != 0L }?.let { channelId ->
                 val key = liveTargetKey(channelId)
                 if (liveTargetPreferences.contains(key)) liveTargetPreferences.getLong(key, 0L) else null
@@ -470,7 +489,14 @@ class PlayerController(
                     mimeType?.let(::setMimeType)
                     drmConfigurationFor(spec)?.let(::setDrmConfiguration)
                     if (spec.isClearKey && !spec.licenseIsUrl) spec.clearKeyJson()?.let { setTag(ClearKeySet(it)) }
-                    if (adaptiveHls) {
+                    val fixedLiveOffset = request.liveTargetOffsetMillis
+                    if (fixedLiveOffset != null) {
+                        setLiveConfiguration(
+                            MediaItem.LiveConfiguration.Builder()
+                                .setTargetOffsetMs(fixedLiveOffset)
+                                .build(),
+                        )
+                    } else if (adaptiveHls) {
                         setLiveConfiguration(
                             MediaItem.LiveConfiguration.Builder()
                                 .setTargetOffsetMs(currentLiveTargetMillis)
@@ -605,6 +631,20 @@ class PlayerController(
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
             .clearOverridesOfType(C.TRACK_TYPE_AUDIO)
             .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, false)
+            .build()
+    }
+
+    /**
+     * Caps the picture the track selector picks, for a player whose view is only part of the
+     * screen (a multiview tile). With an adaptive stream this picks the lowest rung that still
+     * fills the tile; a single-rendition stream is unaffected and plays as it is. Null clears it.
+     */
+    fun setVideoCap(maxWidth: Int?, maxHeight: Int?) {
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .apply {
+                if (maxWidth == null || maxHeight == null) clearVideoSizeConstraints()
+                else setMaxVideoSize(maxWidth, maxHeight)
+            }
             .build()
     }
 

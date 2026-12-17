@@ -255,7 +255,6 @@
     <string name="recset_enabled">रिकॉर्डिंग</string>
     <string name="recset_enabled_desc">बंद करने पर हर रिकॉर्ड बटन और रिकॉर्डिंग्स की सूची छिप जाती है। कुछ भी हटाया नहीं जाता: रिकॉर्डिंग्स बनी रहती हैं, और शेड्यूल की गई रिकॉर्डिंग्स रखी जाती हैं पर इसे दोबारा चालू करने तक नहीं चलेंगी। चल रही रिकॉर्डिंग रुक जाती है।</string>
     <string name="recset_livepause">लाइव टीवी पॉज़ &amp; रिवाइंड करें</string>
-    <string name="recset_livepause_desc">लाइव टीवी को पॉज़ और रिवाइंड करने के लिए कुछ मिनट मेमोरी में रखें (प्रायोगिक — ज़्यादा मेमोरी इस्तेमाल करता है)</string>
     <string name="recset_storage_title">स्टोरेज</string>
     <string name="recset_storage_reading">पढ़ा जा रहा है…</string>
     <string name="recset_storage_used">%1$s इस्तेमाल हुआ · %2$d रिकॉर्डिंग्स</string>
@@ -903,4 +902,190 @@
     <string name="diag_session_watched">%s देखा</string>
     <string name="diag_clear">जांच का डेटा साफ़ करें</string>
     <string name="diag_privacy">यहां सब कुछ सिर्फ़ इसी डिवाइस पर मापा और रखा जाता है। कुछ भी अपलोड नहीं होता।</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">गाइड को हर बार रीफ़्रेश करें</string>
+    <string name="epg_refresh_note">OpenTV बैकग्राउंड में गाइड और चैनल सूची कितनी बार डाउनलोड करे। “अभी गाइड अपडेट करें” हमेशा तुरंत काम करता है।</string>
+    <string name="epg_refresh_hours">%1$d घंटे</string>
+    <string name="epg_for_provider">यह गाइड इसके लिए इस्तेमाल करें</string>
+    <string name="epg_for_all_providers">कोई भी प्रदाता</string>
+    <string name="epg_extra_for_provider">%1$s के लिए अतिरिक्त गाइड</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d चैनल के गाइड समय खिसकाए गए हैं। इसे गाइड में उस चैनल के मेन्यू से बदलें।</item>
+        <item quantity="other">%1$d चैनलों के गाइड समय खिसकाए गए हैं। इन्हें गाइड में हर चैनल के मेन्यू से बदलें।</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">गाइड के समय गलत हैं…</string>
+    <string name="guide_menu_mapping">इस चैनल की गाइड चुनें…</string>
+    <string name="guide_offset_title">इस चैनल की गाइड खिसकाएं</string>
+    <string name="guide_offset_no_guide">इस चैनल की अभी कोई गाइड नहीं है। पहले इसकी गाइड चुनें, फिर समय गलत हों तो उसे खिसकाएं।</string>
+    <string name="guide_offset_none">गाइड के समय जैसे प्रकाशित हुए</string>
+    <string name="guide_offset_current">गाइड %1$s खिसकाई गई</string>
+    <string name="guide_offset_note">“%1$s” गाइड इस्तेमाल करने वाले हर चैनल पर लागू होता है।</string>
+    <string name="guide_offset_step">%1$s खिसकाएं</string>
+    <string name="guide_offset_reset">प्रकाशित समय पर वापस जाएं</string>
+    <string name="guide_mapping_title">गाइड चुनें</string>
+    <string name="guide_mapping_current_auto">अभी: नाम से अपने-आप मिलाई गई।</string>
+    <string name="guide_mapping_current_manual">अभी: हाथ से चुनी गई (%1$s)।</string>
+    <string name="guide_mapping_search">गाइड चैनल खोजें</string>
+    <string name="guide_mapping_use_auto">फिर से अपने-आप मिलाएं</string>
+    <string name="guide_mapping_no_results">इस नाम का कोई गाइड चैनल नहीं है। छोटा नाम आज़माएं, या सेटिंग्स → टीवी गाइड में अपने क्षेत्र की गाइड चालू करें।</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">गाइड में</string>
+    <string name="guide_search_on_now">अभी चल रहा है · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">इसके लिए रिमाइंडर पहले से सेट है</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">%2$s पर %1$d मिनट में शुरू होगा</item>
+        <item quantity="other">%2$s पर %1$d मिनट में शुरू होगा</item>
+    </plurals>
+    <string name="reminder_alert_heading">रिमाइंडर</string>
+    <string name="reminder_alert_switch">चैनल बदलें</string>
+    <string name="reminder_alert_dismiss">खारिज करें</string>
+    <string name="reminder_alert_stay">यहीं रहें</string>
+    <string name="reminder_alert_switching_in">%1$d सेकंड में चैनल बदलेगा</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">पिछला चैनल</string>
+    <string name="zap_number">नंबर</string>
+    <string name="zap_pad_hint">चैनल नंबर</string>
+    <string name="zap_pad_go">जाएं</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">लाइव टीवी &amp; रिमाइंडर</string>
+    <string name="livetv_subtitle">चैनल बदलना, गाइड पूर्वावलोकन, स्टार्टअप और रिमाइंडर</string>
+    <string name="livetv_section_zapping">चैनल बदलना</string>
+    <string name="livetv_zap_delay_title">ट्यून करने से पहले रुकें</string>
+    <string name="livetv_zap_delay_note">चैनल का नाम तुरंत बदल जाता है; तस्वीर इतनी देर अगले बटन दबाने का इंतज़ार करती है, इसलिए CH+ दबाए रखकर दस चैनल पार करने पर सिर्फ़ वही चैनल खुलता है जिस पर आप रुकते हैं। कम समय तेज़ लगता है; ज़्यादा समय धीमे बॉक्स के लिए बेहतर है।</string>
+    <string name="livetv_zap_keys_note">फ़ुल स्क्रीन में: ऊपर/नीचे या CH+/CH− चैनल बदलते हैं, नंबर बटन चैनल नंबर टाइप करते हैं, और रिमोट का Last बटन (या बार पर “पिछला चैनल” बटन) पिछले चैनल पर ले जाता है। “नंबर” बटन नंबर पैड खोलता है।</string>
+    <string name="livetv_section_preview">गाइड पूर्वावलोकन</string>
+    <string name="livetv_preview_default_note">गाइड के अंदर चैनल को बिना आवाज़ के चलाता है। टीवी पर डिफ़ॉल्ट रूप से चालू, फ़ोन पर बंद।</string>
+    <string name="livetv_preview_delay_title">पूर्वावलोकन से पहले रुकें</string>
+    <string name="livetv_preview_delay_note">जब पूर्वावलोकन चुने गए चैनल के साथ चलता है (सेटिंग्स → डिस्प्ले &amp; प्लेबैक), तो ट्यून करने से पहले वह चयन के इतनी देर टिके रहने का इंतज़ार करता है।</string>
+    <string name="livetv_delay_instant">तुरंत</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f सेकंड</string>
+    <string name="livetv_section_startup">स्टार्टअप</string>
+    <string name="livetv_boot_title">टीवी चालू होने पर OpenTV खोलें</string>
+    <string name="livetv_boot_subtitle">सिर्फ़ टीवी के लिए इस्तेमाल होने वाले बॉक्स के लिए। सीधे किसी चैनल पर शुरू करने के लिए इसे डिस्प्ले &amp; प्लेबैक में “स्टार्टअप पर आखिरी चैनल फिर से शुरू करें” के साथ इस्तेमाल करें।</string>
+    <string name="livetv_boot_needs_overlay">Android किसी ऐप को स्टार्टअप पर तभी खुलने देता है जब उसे “दूसरे ऐप्लिकेशन के ऊपर दिखाएं” की अनुमति हो। OpenTV दूसरे ऐप्स के ऊपर कुछ नहीं दिखाता; उसे यह अनुमति सिर्फ़ इसी काम के लिए चाहिए।</string>
+    <string name="livetv_boot_blocked_play">Android का यह वर्शन Google Play के ऐप्स को स्टार्टअप पर अपने-आप खुलने नहीं देता। अगर आपका बॉक्स अनुमति देता है, तो इसकी जगह OpenTV को टीवी का होम ऐप बनाएं।</string>
+    <string name="livetv_boot_open_overlay">“दूसरे ऐप्लिकेशन के ऊपर दिखाएं” खोलें</string>
+    <string name="livetv_boot_last_channel_note">आखिरी देखे गए चैनल पर खुलना एक अलग स्विच है: डिस्प्ले &amp; प्लेबैक में “स्टार्टअप पर आखिरी चैनल फिर से शुरू करें”।</string>
+    <string name="livetv_no_settings_page">इस बॉक्स में इसके लिए कोई सेटिंग पेज नहीं है। सेटिंग्स → ऐप्स → OpenTV → अनुमतियां में देखें।</string>
+    <string name="livetv_section_reminders">रिमाइंडर</string>
+    <string name="livetv_lead_title">मुझे याद दिलाएं</string>
+    <string name="livetv_lead_note">रिमाइंडर कितनी पहले बजे। अपने-आप चैनल बदलने वाले रिमाइंडर हमेशा शुरुआत पर ही चैनल बदलते हैं।</string>
+    <string name="livetv_lead_at_start">शुरुआत पर</string>
+    <string name="livetv_lead_minutes">%1$d मिनट पहले</string>
+    <string name="livetv_notifications_off">सूचनाएं बंद हैं, इसलिए OpenTV बंद होने पर रिमाइंडर आप तक नहीं पहुंच सकता।</string>
+    <string name="livetv_exact_off">सटीक अलार्म बंद हैं, इसलिए रिमाइंडर कुछ मिनट देर से बज सकते हैं।</string>
+    <string name="livetv_allow">अनुमति दें</string>
+    <string name="livetv_no_reminders">कोई नहीं। गाइड में किसी प्रोग्राम से, या खोज से रिमाइंडर सेट करें।</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">बैकअप &amp; रीस्टोर</string>
+    <string name="backup_subtitle">प्रदाता, पसंदीदा, सेटिंग्स, रिमाइंडर और रिकॉर्डिंग्स एक फ़ाइल में सेव करें</string>
+    <string name="backup_export_title">बैकअप लें</string>
+    <string name="backup_export_note">आपके प्रदाता, गाइड, पसंदीदा, छिपे हुए और नाम बदले गए चैनल, चैनल क्रम, सेटिंग्स, रिमाइंडर, दोहराई जाने वाली रिकॉर्डिंग्स और सेव किए गए मल्टीव्यू आपकी चुनी फ़ाइल में सेव करता है। रिकॉर्ड किए गए प्रोग्राम और गाइड खुद शामिल नहीं हैं।</string>
+    <string name="backup_include_logins">प्रदाता लॉगिन शामिल करें</string>
+    <string name="backup_logins_warning_title">अपने लॉगिन फ़ाइल में डालें?</string>
+    <string name="backup_logins_warning">फ़ाइल में आपके प्रदाता के यूज़रनेम, पासवर्ड और MAC पते, और दूसरे सेव किए गए पासवर्ड सादे टेक्स्ट में होंगे। जिसके पास भी यह फ़ाइल पहुंचेगी वह आपकी सदस्यता इस्तेमाल कर सकता है। इसे सिर्फ़ किसी निजी जगह रखें, और किसी से शेयर न करें।\n\nलॉगिन के बिना, प्रदाता बंद हालत में वापस आते हैं और फिर से लॉगिन मांगते हैं।</string>
+    <string name="backup_logins_include">लॉगिन शामिल करें</string>
+    <string name="backup_logins_warning_short">इस बैकअप में आपके लॉगिन सादे टेक्स्ट में होंगे। इसे निजी रखें।</string>
+    <string name="backup_export_button">बैकअप सेव करें…</string>
+    <string name="backup_saved">बैकअप सेव हो गया।</string>
+    <string name="backup_save_failed">बैकअप सेव नहीं हो सका।</string>
+    <string name="backup_import_title">रीस्टोर</string>
+    <string name="backup_import_note">बैकअप में जो है उसे इस डिवाइस में जोड़ता है। यहां कुछ भी डिलीट नहीं होता: पहले से सेट प्रदाता बने रहते हैं और मिलाए जाते हैं, और चैनल से जुड़े विकल्प आपके विकल्पों में जुड़ जाते हैं।</string>
+    <string name="backup_import_button">बैकअप चुनें…</string>
+    <string name="backup_working">काम चल रहा है…</string>
+    <string name="backup_not_a_backup">यह फ़ाइल OpenTV बैकअप नहीं है।</string>
+    <string name="backup_too_new">यह बैकअप OpenTV के नए वर्शन से बनाया गया था। ऐप अपडेट करें, फिर दोबारा कोशिश करें।</string>
+    <string name="backup_restore_confirm_title">यह बैकअप रीस्टोर करें?</string>
+    <string name="backup_restore_summary">%1$s को बनाया गया।</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d प्रदाता</item>
+        <item quantity="other">%d प्रदाता</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d चैनल विकल्प (पसंदीदा, छिपा हुआ या नाम बदला गया)</item>
+        <item quantity="other">%d चैनल विकल्प (पसंदीदा, छिपे हुए या नाम बदले गए)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">इस बैकअप में लॉगिन नहीं हैं: नए प्रदाता तब तक बंद रहेंगे जब तक आप “प्रदाता” में उनका लॉगिन नहीं डालते।</string>
+    <string name="backup_restore_merge_note">हर प्रदाता के चैनल डाउनलोड होने में कुछ मिनट लग सकते हैं।</string>
+    <string name="backup_restore_button">रीस्टोर करें</string>
+    <string name="backup_restore_failed">रीस्टोर बीच में रुक गया। जो पहले ही रीस्टोर हो चुका है वह बना रहेगा; आप इसे फिर से चला सकते हैं।</string>
+    <string name="backup_restored_title">रीस्टोर हो गया</string>
+    <string name="backup_restored_summary">जोड़े गए प्रदाता: %1$d, पहले से मौजूद: %2$d। लागू किए गए चैनल विकल्प: %3$d। रिमाइंडर: %4$d।</string>
+    <string name="backup_restored_need_login">लॉगिन का इंतज़ार: %1$s। उसे डालने के लिए “प्रदाता” खोलें।</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d चैनल विकल्प उसके प्रदाता के चैनल लोड होते ही लागू होगा।</item>
+        <item quantity="other">%d चैनल विकल्प उनके प्रदाताओं के चैनल लोड होते ही लागू होंगे।</item>
+    </plurals>
+    <string name="backup_restored_restart">रीस्टोर की गई सेटिंग्स इस्तेमाल करने के लिए OpenTV अब रीस्टार्ट होगा।</string>
+    <string name="backup_restart">रीस्टार्ट करें</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">मल्टीव्यू</string>
+    <string name="mv_empty">एक साथ %1$d चैनल तक देखें। शुरू करने के लिए एक चैनल जोड़ें।</string>
+    <string name="mv_add_channel">चैनल जोड़ें</string>
+    <string name="mv_add_to_multiview">मल्टीव्यू में जोड़ें</string>
+    <string name="mv_change_channel">चैनल बदलें</string>
+    <string name="mv_remove">मल्टीव्यू से हटाएं</string>
+    <string name="mv_swap">दूसरी टाइल से अदला-बदली करें</string>
+    <string name="mv_swap_hint">जिस टाइल से बदलना है उस पर जाएं और OK दबाएं। Back से रद्द होता है।</string>
+    <string name="mv_full_screen">फ़ुल स्क्रीन</string>
+    <string name="mv_exit_full_screen">मल्टीव्यू पर वापस</string>
+    <string name="mv_open_player">प्लेयर में खोलें</string>
+    <string name="mv_layout_side_by_side">लेआउट: अगल-बगल</string>
+    <string name="mv_layout_one_plus_two">लेआउट: एक बड़ी, दो छोटी</string>
+    <string name="mv_layout_one_plus_three">लेआउट: एक बड़ी, तीन छोटी</string>
+    <string name="mv_layout_grid">लेआउट: चार का ग्रिड</string>
+    <string name="mv_save">यह मल्टीव्यू सेव करें</string>
+    <string name="mv_saved">सेव किए गए मल्टीव्यू</string>
+    <string name="mv_name">नाम</string>
+    <string name="mv_default_name">मल्टीव्यू</string>
+    <string name="mv_saved_as">%1$s नाम से सेव हुआ</string>
+    <string name="mv_pick_channel">चैनल चुनें</string>
+    <string name="mv_on_screen">स्क्रीन पर</string>
+    <string name="mv_tile_failed">यह चैनल शुरू नहीं हुआ।</string>
+    <string name="mv_tile_limit">आपके प्रदाता ने एक और स्ट्रीम देने से मना कर दिया। हो सकता है आपका प्लान एक साथ उतने चैनलों की अनुमति न दे जितने मल्टीव्यू चला रहा है।</string>
+    <string name="mv_tile_hint">विकल्पों के लिए OK</string>
+    <string name="mv_limit">यह डिवाइस एक साथ %1$d चैनल चला सकता है।</string>
+    <string name="mv_menu_title">टाइल %1$d · %2$s</string>
+    <string name="mv_no_channels">अभी चुनने के लिए कोई चैनल नहीं है।</string>
+    <string name="mv_unavailable">यह डिवाइस एक बार में सिर्फ़ एक चैनल चला सकता है।</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">लाइव</string>
+    <string name="ts_paused">पॉज़ है</string>
+    <string name="ts_behind_live">लाइव से %1$s पीछे</string>
+    <string name="ts_can_rewind">%1$s तक पीछे</string>
+    <string name="ts_preparing">पॉज़ बफ़र शुरू हो रहा है…</string>
+    <string name="ts_failed">इस चैनल को पॉज़ और रिवाइंड नहीं किया जा सकता, इसलिए यह लाइव चलता रहेगा।</string>
+    <string name="ts_setting_desc">लाइव को पॉज़ करें, रिवाइंड करें और फिर लाइव तक पहुंचें। चैनल की अपनी रिवाइंड सुविधा हो तो उसी का इस्तेमाल होता है; वरना पॉज़ करते ही OpenTV चैनल की एक कॉपी इस डिवाइस पर रखता है (चैनल बदलने पर वह डिलीट हो जाती है)।</string>
+    <string name="ts_minutes">रिवाइंड बफ़र</string>
+    <string name="ts_minutes_desc">पॉज़ करने के बाद आप कितना पीछे जा सकते हैं। खाली जगह से भी सीमित है।</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">टीवी का फ़्रेम रेट मिलाएं</string>
+    <string name="afr_subtitle">प्रोग्राम चलते समय टीवी को उसके फ़्रेम रेट (24, 25, 50…) पर बदलें, ताकि मोशन झटके न खाए। कुछ टीवी बदलते समय पल भर के लिए काले हो जाते हैं।</string>
+    <string name="speed_title">स्पीड</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">हर दिन इस समय रिकॉर्ड करें</string>
+    <string name="rec_record_weekly">हर हफ़्ते इस समय रिकॉर्ड करें</string>
+    <string name="rec_slot_set_daily">%1$s हर दिन इस समय रिकॉर्ड होगा</string>
+    <string name="rec_slot_set_weekly">%1$s हर हफ़्ते इस समय रिकॉर्ड होगा</string>
+    <string name="rec_slot_daily">हर दिन %1$s बजे %2$s पर</string>
+    <string name="rec_slot_weekly">हर %1$s %2$s बजे %3$s पर</string>
+    <string name="rec_slot_next">अगला %1$s</string>
+    <string name="recset_saf_network_hint">सिस्टम पिकर में दिखने वाला कोई भी फ़ोल्डर यहां काम करता है, सिर्फ़ USB ड्राइव नहीं: जो स्टोरेज ऐप पिकर में नेटवर्क शेयर (SMB) या क्लाउड फ़ोल्डर जोड़ता है, उससे आप सीधे उनमें रिकॉर्ड कर सकते हैं। नेटवर्क फ़ोल्डर में रिकॉर्ड करने के लिए स्थिर कनेक्शन चाहिए।</string>
+    <string name="recset_saf_unreachable">इस फ़ोल्डर तक अभी नहीं पहुंचा जा सकता। ड्राइव फिर से लगाएं, स्टोरेज ऐप जांचें, या फ़ोल्डर फिर से चुनें।</string>
 </resources>
