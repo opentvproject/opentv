@@ -74,6 +74,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import app.opentv.core.AppSettings
+import app.opentv.core.ServiceLocator
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -176,7 +177,13 @@ fun MainScreen(
             title = { Text(stringResource(R.string.exit_title)) },
             text = { Text(stringResource(R.string.exit_body)) },
             confirmButton = {
-                TextButton(onClick = { showExit = false; context.findActivity()?.finish() }) {
+                TextButton(onClick = {
+                    showExit = false
+                    // Stop the stream first so no sound outlives the window, then close every
+                    // screen of the app, not just this one.
+                    ServiceLocator.get(context).livePlaybackSession.stop()
+                    context.findActivity()?.finishAffinity()
+                }) {
                     Text(stringResource(R.string.exit_confirm))
                 }
             },

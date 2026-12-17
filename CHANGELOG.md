@@ -55,6 +55,10 @@
 - **Xtream servers with a path in their address work.** A server address such as
   `http://example.com:8080/iptv` now keeps its `/iptv` for logging in, the guide and every stream,
   instead of asking the bare host and reporting "no Xtream API" (HTTP 404). (#107)
+- **Back on the remote leaves the app again.** Back in the guide returned to the last channel, and
+  Back from that channel returned to the guide, so the remote could never get out of OpenTV. After
+  backing out of full screen, Back in the guide now asks whether to exit, and Exit stops playback
+  and closes the app. (#108)
 - **Every new screen is translated** into all 31 languages.
 
 ## 0.14.10

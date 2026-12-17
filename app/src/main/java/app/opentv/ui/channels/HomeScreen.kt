@@ -143,6 +143,9 @@ fun HomeScreen(
     val compact = isCompactWidth()
     val previewEnabled = previewSetting && !compact
     val liveSession = remember { graph.livePlaybackSession }
+    // Reached by Back from full screen: Back here then leaves the app rather than going
+    // straight back to full screen, which made the two an endless loop on a remote (#108).
+    val cameBackFromPlayer = remember { liveSession.consumeBackedOutOfPlayer() }
     val previewMode by settings.guidePreviewMode.collectAsState()
     val channelLayout by settings.channelLayout.collectAsState()
     val guideIndicators by settings.guideIndicators.collectAsState()
@@ -469,11 +472,14 @@ fun HomeScreen(
         )
     }
 
-    val guideBackEnabled = currentChannelId > 0L &&
-        channelMenu == null &&
-        recordTarget == null &&
-        pendingLiveChannel == null &&
-        !showBackgroundPrompt
+    val guideBackEnabled = GuideBackPolicy.resumesChannel(
+        currentChannelId = currentChannelId,
+        overlayOpen = channelMenu != null ||
+            recordTarget != null ||
+            pendingLiveChannel != null ||
+            showBackgroundPrompt,
+        cameBackFromPlayer = cameBackFromPlayer,
+    )
     fun returnToCurrentChannel() {
         val visibleChannel = rows.asSequence()
             .flatMap { sequenceOf(it.primary) + it.variants.asSequence() }

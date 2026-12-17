@@ -709,6 +709,7 @@ fun PlayerScreen(
                 } else {
                     liveSession.prepareHandoff(LivePlaybackSession.Surface.GUIDE)
                 }
+                liveSession.noteBackedOutOfPlayer()
                 onBack()
             }
         }
