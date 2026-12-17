@@ -61,6 +61,7 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PowerSettingsNew
+import androidx.compose.material.icons.filled.SlowMotionVideo
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -188,6 +189,7 @@ fun VodPlayerScreen(
     }
     val state by controller.state.collectAsState()
     val tracks by controller.tracks.collectAsState()
+    app.opentv.ui.player.AutoFrameRate(controller.player)
 
     var paused by remember { mutableStateOf(false) }
     // Resume prompt: if there's a saved position, ask "continue or start over" before playing rather
@@ -202,6 +204,9 @@ fun VodPlayerScreen(
     var durationMs by remember { mutableLongStateOf(0L) }
     var scrubbing by remember { mutableStateOf(false) }
     var scrubValue by remember { mutableFloatStateOf(0f) }
+    // Playback speed: films, episodes, catch-up and recordings alike. Back to normal for each new item.
+    var speed by remember(streamUrl) { mutableFloatStateOf(1f) }
+    LaunchedEffect(speed) { controller.player.setPlaybackSpeed(speed) }
     var nextEpisode by remember(mediaKey) { mutableStateOf<app.opentv.data.model.Episode?>(null) }
     var nextEpisodeDismissed by remember(mediaKey) { mutableStateOf(false) }
     var showExternalSubtitleDialog by remember { mutableStateOf(false) }
@@ -612,7 +617,14 @@ fun VodPlayerScreen(
                     )
                     .padding(horizontal = 28.dp, vertical = 20.dp),
             ) {
-                if (vodPanel != VodPanel.NONE) {
+                if (vodPanel == VodPanel.SPEED) {
+                    SpeedPanel(
+                        current = speed,
+                        firstFocus = panelFocus,
+                        onPick = { speed = it; vodPanel = VodPanel.NONE; interaction++ },
+                    )
+                    Spacer(Modifier.height(16.dp))
+                } else if (vodPanel != VodPanel.NONE) {
                     TrackPanel(
                         panel = vodPanel,
                         controller = controller,
@@ -739,6 +751,14 @@ fun VodPlayerScreen(
                     Spacer(Modifier.width(10.dp))
                     VodChip(Icons.Filled.Audiotrack, stringResource(R.string.player_audio)) {
                         vodPanel = if (vodPanel == VodPanel.AUDIO) VodPanel.NONE else VodPanel.AUDIO
+                        interaction++
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    VodChip(
+                        Icons.Filled.SlowMotionVideo,
+                        stringResource(R.string.speed_title) + " " + stringResource(R.string.speed_value, speedLabel(speed)),
+                    ) {
+                        vodPanel = if (vodPanel == VodPanel.SPEED) VodPanel.NONE else VodPanel.SPEED
                         interaction++
                     }
                     if (showNextEpisodePrompt) {
@@ -1036,7 +1056,37 @@ private fun Modifier.repeatVodSeekOnHold(
         }
 }
 
-private enum class VodPanel { NONE, SUBTITLES, AUDIO }
+private enum class VodPanel { NONE, SUBTITLES, AUDIO, SPEED }
+
+private val SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f)
+
+private fun speedLabel(speed: Float): String =
+    if (speed == speed.toInt().toFloat()) speed.toInt().toString()
+    else java.text.DecimalFormat("0.##").format(speed.toDouble())
+
+@Composable
+private fun SpeedPanel(current: Float, firstFocus: FocusRequester, onPick: (Float) -> Unit) {
+    Column(
+        Modifier
+            .widthIn(max = 420.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(Color.Black.copy(alpha = 0.92f))
+            .padding(16.dp),
+    ) {
+        Text(stringResource(R.string.speed_title), style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.7f))
+        Spacer(Modifier.height(8.dp))
+        Column(Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState())) {
+            SPEEDS.forEachIndexed { index, value ->
+                TrackRow(
+                    stringResource(R.string.speed_value, speedLabel(value)),
+                    value == current,
+                    { onPick(value) },
+                    if (index == 0) firstFocus else null,
+                )
+            }
+        }
+    }
+}
 
 @OptIn(UnstableApi::class)
 @Composable

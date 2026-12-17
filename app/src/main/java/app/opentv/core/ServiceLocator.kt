@@ -107,6 +107,7 @@ object ServiceLocator {
                 http = httpClient,
                 settings = settings,
                 onLiveResynced = { epgRepository.runMatcher() },
+                onSourceDeleted = { sourceId -> epgRepository.removeFeedsForProvider(sourceId) },
             )
         }
 

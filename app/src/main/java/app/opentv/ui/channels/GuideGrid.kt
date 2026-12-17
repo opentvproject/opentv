@@ -129,6 +129,12 @@ fun GuideGrid(
     onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
     onProgramme: (ChannelsViewModel.Row, Programme) -> Unit = { _, _ -> },
+    /**
+     * The d-pad landed on a programme block. The host shows that programme in the detail pane
+     * (issue #105) and treats its row as the highlighted channel, as focusing the channel cell
+     * does ([onFocusRow]).
+     */
+    onFocusProgramme: (ChannelsViewModel.Row, Programme) -> Unit = { _, _ -> },
     // Returns true if it handled the key (rail was hidden, so consume it); false to let normal
     // left-navigation carry focus into the already-visible rail.
     onExitLeftFromChannel: () -> Boolean = { false },
@@ -194,6 +200,7 @@ fun GuideGrid(
                         onFocusRow(row)
                     },
                     onProgramme = { programme -> onProgramme(row, programme) },
+                    onProgrammeFocus = { programme -> onFocusProgramme(row, programme) },
                     onExitLeft = onExitLeftFromChannel,
                 )
             }
@@ -525,6 +532,7 @@ private fun GuideRow(
     onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
     onProgramme: (Programme) -> Unit,
+    onProgrammeFocus: (Programme) -> Unit = {},
     onExitLeft: () -> Boolean = { false },
 ) {
     // Focus (the d-pad border) just moves the highlight. Selection (the filled cell) is the
@@ -683,6 +691,7 @@ private fun GuideRow(
                                 onFocusChange = { isFocused ->
                                     if (isFocused) {
                                         focusedBlock = block.index
+                                        onProgrammeFocus(programme)
                                     } else if (focusedBlock == block.index) {
                                         focusedBlock = -1
                                     }

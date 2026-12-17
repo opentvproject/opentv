@@ -6,6 +6,8 @@
    - USE_EXACT_ALARM, which is for alarm-clock and calendar apps (scheduling falls back to
      SCHEDULE_EXACT_ALARM, which the user grants, or to an inexact alarm);
    - full-screen intents, which are for calls and alarms (reminders arrive as ordinary notifications);
+   - "Display over other apps", which only lets "open on TV start-up" work on Android 10+ (the
+     option says so where it cannot work);
    - donation links (hidden in code via BuildConfig.PLAY_STORE).
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -15,6 +17,7 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" tools:node="remove" />
 
     <!--

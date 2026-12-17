@@ -255,7 +255,6 @@
     <string name="recset_enabled">Εγγραφή</string>
     <string name="recset_enabled_desc">Όταν είναι ανενεργό, κρύβει κάθε κουμπί εγγραφής και τη λίστα εγγραφών. Τίποτα δεν διαγράφεται: οι εγγραφές μένουν και οι προγραμματισμένες διατηρούνται, αλλά δεν θα εκτελεστούν μέχρι να το ενεργοποιήσετε ξανά. Μια εγγραφή σε εξέλιξη σταματά.</string>
     <string name="recset_livepause">Παύση &amp; επαναφορά ζωντανής τηλεόρασης</string>
-    <string name="recset_livepause_desc">Διατηρεί λίγα λεπτά ζωντανής τηλεόρασης στη μνήμη, ώστε να μπορείτε να κάνετε παύση και επαναφορά (πειραματικό — χρησιμοποιεί περισσότερη μνήμη)</string>
     <string name="recset_storage_title">Αποθηκευτικός χώρος</string>
     <string name="recset_storage_reading">Ανάγνωση…</string>
     <string name="recset_storage_used">%1$s σε χρήση · %2$d εγγραφές</string>
@@ -903,4 +902,190 @@
     <string name="diag_session_watched">παρακολούθηση %s</string>
     <string name="diag_clear">Εκκαθάριση δεδομένων διαγνωστικών</string>
     <string name="diag_privacy">Όλα εδώ μετρώνται και φυλάσσονται μόνο σε αυτή τη συσκευή. Τίποτα δεν αποστέλλεται.</string>
+
+    <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
+    <string name="epg_refresh_title">Ανανέωση οδηγού κάθε</string>
+    <string name="epg_refresh_note">Πόσο συχνά το OpenTV κατεβάζει τον οδηγό και τη λίστα καναλιών στο παρασκήνιο. Το «Ενημέρωση οδηγού τώρα» λειτουργεί πάντα αμέσως.</string>
+    <string name="epg_refresh_hours">%1$d ώ.</string>
+    <string name="epg_for_provider">Χρήση αυτού του οδηγού για</string>
+    <string name="epg_for_all_providers">Οποιονδήποτε πάροχο</string>
+    <string name="epg_extra_for_provider">Επιπλέον οδηγός για %1$s</string>
+    <plurals name="epg_offsets_in_use">
+        <item quantity="one">%1$d κανάλι έχει μετατοπισμένες ώρες οδηγού. Αλλάξτε το από το μενού του καναλιού στον οδηγό.</item>
+        <item quantity="other">%1$d κανάλια έχουν μετατοπισμένες ώρες οδηγού. Αλλάξτε τα από το μενού κάθε καναλιού στον οδηγό.</item>
+    </plurals>
+
+    <!-- ============================ Guide: per-channel corrections ============================ -->
+    <string name="guide_menu_offset">Λάθος ώρες στον οδηγό…</string>
+    <string name="guide_menu_mapping">Επιλογή οδηγού για αυτό το κανάλι…</string>
+    <string name="guide_offset_title">Μετατόπιση οδηγού καναλιού</string>
+    <string name="guide_offset_no_guide">Αυτό το κανάλι δεν έχει ακόμη οδηγό. Επιλέξτε πρώτα τον οδηγό του και μετά μετατοπίστε τον αν οι ώρες δεν ταιριάζουν.</string>
+    <string name="guide_offset_none">Ώρες οδηγού όπως δημοσιεύτηκαν</string>
+    <string name="guide_offset_current">Οδηγός μετατοπισμένος κατά %1$s</string>
+    <string name="guide_offset_note">Ισχύει για κάθε κανάλι που χρησιμοποιεί τον οδηγό «%1$s».</string>
+    <string name="guide_offset_step">Μετατόπιση %1$s</string>
+    <string name="guide_offset_reset">Επαναφορά στις δημοσιευμένες ώρες</string>
+    <string name="guide_mapping_title">Επιλογή οδηγού</string>
+    <string name="guide_mapping_current_auto">Τώρα: αντιστοιχίστηκε αυτόματα βάσει ονόματος.</string>
+    <string name="guide_mapping_current_manual">Τώρα: επιλέχθηκε χειροκίνητα (%1$s).</string>
+    <string name="guide_mapping_search">Αναζήτηση στα κανάλια του οδηγού</string>
+    <string name="guide_mapping_use_auto">Αυτόματη αντιστοίχιση ξανά</string>
+    <string name="guide_mapping_no_results">Κανένα κανάλι οδηγού με αυτό το όνομα. Δοκιμάστε ένα συντομότερο όνομα ή ενεργοποιήστε έναν οδηγό για την περιοχή σας στις Ρυθμίσεις → Οδηγός τηλεόρασης.</string>
+
+    <!-- ============================ Guide search ============================ -->
+    <string name="guide_search_section">Στον οδηγό</string>
+    <string name="guide_search_on_now">Τώρα · %1$s</string>
+    <string name="guide_search_when">%1$s · %2$s</string>
+    <string name="guide_search_already_reminded">Υπάρχει ήδη υπενθύμιση για αυτό</string>
+
+    <!-- ============================ Reminders ============================ -->
+    <plurals name="reminder_starts_in">
+        <item quantity="one">Ξεκινά σε %1$d λεπτό στο %2$s</item>
+        <item quantity="other">Ξεκινά σε %1$d λεπτά στο %2$s</item>
+    </plurals>
+    <string name="reminder_alert_heading">Υπενθύμιση</string>
+    <string name="reminder_alert_switch">Μετάβαση</string>
+    <string name="reminder_alert_dismiss">Παράβλεψη</string>
+    <string name="reminder_alert_stay">Παραμονή εδώ</string>
+    <string name="reminder_alert_switching_in">Μετάβαση σε %1$d δ.</string>
+
+    <!-- ============================ Zapping ============================ -->
+    <string name="zap_last_channel">Προηγούμενο κανάλι</string>
+    <string name="zap_number">Αριθμός</string>
+    <string name="zap_pad_hint">Αριθμός καναλιού</string>
+    <string name="zap_pad_go">Μετάβαση</string>
+
+    <!-- ============================ Settings → Live TV ============================ -->
+    <string name="livetv_title">Ζωντανή TV &amp; υπενθυμίσεις</string>
+    <string name="livetv_subtitle">Αλλαγή καναλιού, προεπισκόπηση οδηγού, εκκίνηση και υπενθυμίσεις</string>
+    <string name="livetv_section_zapping">Αλλαγή καναλιού</string>
+    <string name="livetv_zap_delay_title">Αναμονή πριν τον συντονισμό</string>
+    <string name="livetv_zap_delay_note">Το όνομα του καναλιού αλλάζει αμέσως· η εικόνα περιμένει τόσο για επόμενο πάτημα, οπότε αν κρατήσετε πατημένο το CH+ για δέκα κανάλια ανοίγει μόνο αυτό στο οποίο σταματάτε. Μικρότερη τιμή δίνει πιο γρήγορη αίσθηση· μεγαλύτερη βοηθά μια αργή συσκευή.</string>
+    <string name="livetv_zap_keys_note">Σε πλήρη οθόνη: τα Πάνω/Κάτω ή CH+/CH− αλλάζουν κανάλι, τα αριθμητικά πλήκτρα πληκτρολογούν αριθμό καναλιού και το πλήκτρο Last του τηλεχειριστηρίου (ή το κουμπί Προηγούμενο κανάλι στη γραμμή) επιστρέφει στο προηγούμενο κανάλι. Το κουμπί Αριθμός ανοίγει αριθμητικό πληκτρολόγιο.</string>
+    <string name="livetv_section_preview">Προεπισκόπηση οδηγού</string>
+    <string name="livetv_preview_default_note">Αναπαράγει το κανάλι μέσα στον οδηγό, χωρίς ήχο. Ενεργή από προεπιλογή σε τηλεόραση, ανενεργή σε τηλέφωνο.</string>
+    <string name="livetv_preview_delay_title">Αναμονή πριν την προεπισκόπηση</string>
+    <string name="livetv_preview_delay_note">Όταν η προεπισκόπηση ακολουθεί το επισημασμένο κανάλι (Ρυθμίσεις → Οθόνη &amp; αναπαραγωγή), περιμένει να μείνει η επισήμανση ακίνητη τόσο χρόνο πριν τον συντονισμό.</string>
+    <string name="livetv_delay_instant">Άμεσα</string>
+    <string name="livetv_delay_ms">%1$d ms</string>
+    <string name="livetv_delay_seconds">%1$.1f δ.</string>
+    <string name="livetv_section_startup">Εκκίνηση</string>
+    <string name="livetv_boot_title">Άνοιγμα του OpenTV όταν ανοίγει η τηλεόραση</string>
+    <string name="livetv_boot_subtitle">Για συσκευή που χρησιμοποιείται μόνο για TV. Συνδυάστε το με τη «Συνέχιση τελευταίου καναλιού κατά την εκκίνηση» στο Οθόνη &amp; αναπαραγωγή για να ξεκινάτε κατευθείαν σε κανάλι.</string>
+    <string name="livetv_boot_needs_overlay">Το Android επιτρέπει σε μια εφαρμογή να ανοίγει κατά την εκκίνηση μόνο αν έχει την άδεια «Εμφάνιση πάνω από άλλες εφαρμογές». Το OpenTV δεν εμφανίζει τίποτα πάνω από άλλες εφαρμογές· χρειάζεται την άδεια μόνο για αυτό.</string>
+    <string name="livetv_boot_blocked_play">Αυτή η έκδοση του Android δεν επιτρέπει σε εφαρμογές από το Google Play να ανοίγουν μόνες τους κατά την εκκίνηση. Ορίστε αντί γι\' αυτό το OpenTV ως εφαρμογή αρχικής οθόνης της τηλεόρασης, αν το επιτρέπει η συσκευή σας.</string>
+    <string name="livetv_boot_open_overlay">Άνοιγμα «Εμφάνιση πάνω από άλλες εφαρμογές»</string>
+    <string name="livetv_boot_last_channel_note">Το άνοιγμα στο τελευταίο κανάλι που είδατε είναι ξεχωριστή επιλογή: «Συνέχιση τελευταίου καναλιού κατά την εκκίνηση», στο Οθόνη &amp; αναπαραγωγή.</string>
+    <string name="livetv_no_settings_page">Αυτή η συσκευή δεν έχει σελίδα ρυθμίσεων για αυτό. Δείτε στις Ρυθμίσεις → Εφαρμογές → OpenTV → Άδειες.</string>
+    <string name="livetv_section_reminders">Υπενθυμίσεις</string>
+    <string name="livetv_lead_title">Υπενθύμιση</string>
+    <string name="livetv_lead_note">Πόσο νωρίτερα ειδοποιεί μια υπενθύμιση. Οι υπενθυμίσεις με αυτόματη εναλλαγή αλλάζουν πάντα κανάλι στην αρχή.</string>
+    <string name="livetv_lead_at_start">Στην αρχή</string>
+    <string name="livetv_lead_minutes">%1$d λεπ. πριν</string>
+    <string name="livetv_notifications_off">Οι ειδοποιήσεις είναι απενεργοποιημένες, οπότε μια υπενθύμιση δεν μπορεί να σας φτάσει όσο το OpenTV είναι κλειστό.</string>
+    <string name="livetv_exact_off">Τα ακριβή ξυπνητήρια είναι απενεργοποιημένα, οπότε οι υπενθυμίσεις μπορεί να καθυστερήσουν λίγα λεπτά.</string>
+    <string name="livetv_allow">Να επιτρέπεται</string>
+    <string name="livetv_no_reminders">Καμία. Ορίστε μία από ένα πρόγραμμα στον οδηγό ή από την Αναζήτηση.</string>
+
+    <!-- ============================ Back up & restore ============================ -->
+    <string name="backup_title">Αντίγραφο ασφαλείας &amp; επαναφορά</string>
+    <string name="backup_subtitle">Αποθήκευση παρόχων, αγαπημένων, ρυθμίσεων, υπενθυμίσεων και εγγραφών σε αρχείο</string>
+    <string name="backup_export_title">Αντίγραφο ασφαλείας</string>
+    <string name="backup_export_note">Αποθηκεύει τους παρόχους, τους οδηγούς, τα αγαπημένα, κρυφά και μετονομασμένα κανάλια, τη σειρά καναλιών, τις ρυθμίσεις, τις υπενθυμίσεις, τις επαναλαμβανόμενες εγγραφές και τις αποθηκευμένες πολλαπλές προβολές σε αρχείο της επιλογής σας. Τα εγγεγραμμένα προγράμματα και ο ίδιος ο οδηγός δεν περιλαμβάνονται.</string>
+    <string name="backup_include_logins">Συμπερίληψη στοιχείων σύνδεσης παρόχων</string>
+    <string name="backup_logins_warning_title">Να μπουν τα στοιχεία σύνδεσης στο αρχείο;</string>
+    <string name="backup_logins_warning">Το αρχείο θα περιέχει τα ονόματα χρήστη, τους κωδικούς πρόσβασης και τις διευθύνσεις MAC των παρόχων σας, καθώς και άλλους αποθηκευμένους κωδικούς, ως απλό κείμενο. Όποιος αποκτήσει το αρχείο μπορεί να χρησιμοποιήσει τη συνδρομή σας. Κρατήστε το μόνο σε ιδιωτικό σημείο και μην το μοιραστείτε.\n\nΧωρίς στοιχεία σύνδεσης, οι πάροχοι επανέρχονται απενεργοποιημένοι και ζητούν ξανά σύνδεση.</string>
+    <string name="backup_logins_include">Συμπερίληψη στοιχείων σύνδεσης</string>
+    <string name="backup_logins_warning_short">Αυτό το αντίγραφο θα περιέχει τα στοιχεία σύνδεσής σας ως απλό κείμενο. Κρατήστε το ιδιωτικό.</string>
+    <string name="backup_export_button">Αποθήκευση αντιγράφου…</string>
+    <string name="backup_saved">Το αντίγραφο αποθηκεύτηκε.</string>
+    <string name="backup_save_failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου.</string>
+    <string name="backup_import_title">Επαναφορά</string>
+    <string name="backup_import_note">Προσθέτει σε αυτή τη συσκευή ό,τι περιέχει ένα αντίγραφο. Τίποτα εδώ δεν διαγράφεται: οι πάροχοι που έχουν ήδη ρυθμιστεί διατηρούνται και αντιστοιχίζονται, και οι επιλογές καναλιών προστίθενται στις δικές σας.</string>
+    <string name="backup_import_button">Επιλογή αντιγράφου…</string>
+    <string name="backup_working">Επεξεργασία…</string>
+    <string name="backup_not_a_backup">Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του OpenTV.</string>
+    <string name="backup_too_new">Αυτό το αντίγραφο δημιουργήθηκε από νεότερη έκδοση του OpenTV. Ενημερώστε την εφαρμογή και δοκιμάστε ξανά.</string>
+    <string name="backup_restore_confirm_title">Επαναφορά αυτού του αντιγράφου;</string>
+    <string name="backup_restore_summary">Δημιουργήθηκε %1$s.</string>
+    <plurals name="backup_restore_providers">
+        <item quantity="one">%d πάροχος</item>
+        <item quantity="other">%d πάροχοι</item>
+    </plurals>
+    <plurals name="backup_restore_channels">
+        <item quantity="one">%d επιλογή καναλιού (αγαπημένο, κρυφό ή μετονομασμένο)</item>
+        <item quantity="other">%d επιλογές καναλιών (αγαπημένα, κρυφά ή μετονομασμένα)</item>
+    </plurals>
+    <string name="backup_restore_no_logins">Αυτό το αντίγραφο δεν έχει στοιχεία σύνδεσης: οι νέοι πάροχοι επανέρχονται απενεργοποιημένοι μέχρι να πληκτρολογήσετε τα στοιχεία τους στους Παρόχους.</string>
+    <string name="backup_restore_merge_note">Η λήψη των καναλιών κάθε παρόχου μπορεί να διαρκέσει μερικά λεπτά.</string>
+    <string name="backup_restore_button">Επαναφορά</string>
+    <string name="backup_restore_failed">Η επαναφορά σταμάτησε στη μέση. Ό,τι έχει ήδη επανέλθει διατηρείται· μπορείτε να την εκτελέσετε ξανά.</string>
+    <string name="backup_restored_title">Ολοκληρώθηκε η επαναφορά</string>
+    <string name="backup_restored_summary">Πάροχοι που προστέθηκαν: %1$d, υπήρχαν ήδη: %2$d. Επιλογές καναλιών που εφαρμόστηκαν: %3$d. Υπενθυμίσεις: %4$d.</string>
+    <string name="backup_restored_need_login">Αναμονή για σύνδεση: %1$s. Ανοίξτε τους Παρόχους για να την πληκτρολογήσετε.</string>
+    <plurals name="backup_restored_waiting">
+        <item quantity="one">%d επιλογή καναλιού θα εφαρμοστεί μόλις φορτωθούν τα κανάλια του παρόχου της.</item>
+        <item quantity="other">%d επιλογές καναλιών θα εφαρμοστούν μόλις φορτωθούν τα κανάλια των παρόχων τους.</item>
+    </plurals>
+    <string name="backup_restored_restart">Το OpenTV επανεκκινείται τώρα για να χρησιμοποιήσει τις ρυθμίσεις που επανήλθαν.</string>
+    <string name="backup_restart">Επανεκκίνηση</string>
+
+    <!-- ============================ Multiview ============================ -->
+    <string name="mv_title">Πολλαπλή προβολή</string>
+    <string name="mv_empty">Δείτε έως %1$d κανάλια ταυτόχρονα. Προσθέστε ένα κανάλι για να ξεκινήσετε.</string>
+    <string name="mv_add_channel">Προσθήκη καναλιού</string>
+    <string name="mv_add_to_multiview">Προσθήκη σε πολλαπλή προβολή</string>
+    <string name="mv_change_channel">Αλλαγή καναλιού</string>
+    <string name="mv_remove">Αφαίρεση από πολλαπλή προβολή</string>
+    <string name="mv_swap">Αντιμετάθεση με άλλο πλαίσιο</string>
+    <string name="mv_swap_hint">Μεταβείτε στο πλαίσιο που θέλετε να αντιμεταθέσετε και πατήστε OK. Το Πίσω ακυρώνει.</string>
+    <string name="mv_full_screen">Πλήρης οθόνη</string>
+    <string name="mv_exit_full_screen">Πίσω στην πολλαπλή προβολή</string>
+    <string name="mv_open_player">Άνοιγμα στον player</string>
+    <string name="mv_layout_side_by_side">Διάταξη: δίπλα-δίπλα</string>
+    <string name="mv_layout_one_plus_two">Διάταξη: ένα μεγάλο, δύο μικρά</string>
+    <string name="mv_layout_one_plus_three">Διάταξη: ένα μεγάλο, τρία μικρά</string>
+    <string name="mv_layout_grid">Διάταξη: πλέγμα τεσσάρων</string>
+    <string name="mv_save">Αποθήκευση αυτής της πολλαπλής προβολής</string>
+    <string name="mv_saved">Αποθηκευμένες πολλαπλές προβολές</string>
+    <string name="mv_name">Όνομα</string>
+    <string name="mv_default_name">Πολλαπλή προβολή</string>
+    <string name="mv_saved_as">Αποθηκεύτηκε ως %1$s</string>
+    <string name="mv_pick_channel">Επιλέξτε κανάλι</string>
+    <string name="mv_on_screen">Στην οθόνη</string>
+    <string name="mv_tile_failed">Αυτό το κανάλι δεν ξεκίνησε.</string>
+    <string name="mv_tile_limit">Ο πάροχός σας αρνήθηκε άλλη ροή. Η συνδρομή σας ίσως επιτρέπει λιγότερα ταυτόχρονα κανάλια από όσα παίζει η πολλαπλή προβολή.</string>
+    <string name="mv_tile_hint">OK για επιλογές</string>
+    <string name="mv_limit">Αυτή η συσκευή μπορεί να παίξει %1$d κανάλια ταυτόχρονα.</string>
+    <string name="mv_menu_title">Πλαίσιο %1$d · %2$s</string>
+    <string name="mv_no_channels">Δεν υπάρχουν ακόμη κανάλια για επιλογή.</string>
+    <string name="mv_unavailable">Αυτή η συσκευή μπορεί να παίξει μόνο ένα κανάλι κάθε φορά.</string>
+
+    <!-- ============================ Pause and rewind live TV ============================ -->
+    <string name="ts_live">Ζωντανά</string>
+    <string name="ts_paused">Σε παύση</string>
+    <string name="ts_behind_live">%1$s πίσω από το ζωντανό</string>
+    <string name="ts_can_rewind">έως %1$s πίσω</string>
+    <string name="ts_preparing">Έναρξη buffer παύσης…</string>
+    <string name="ts_failed">Αυτό το κανάλι δεν υποστηρίζει παύση και επιστροφή, οπότε συνεχίζει ζωντανά.</string>
+    <string name="ts_setting_desc">Παύση, επιστροφή και συγχρονισμός με το ζωντανό. Χρησιμοποιεί το παράθυρο επιστροφής του ίδιου του καναλιού όταν υπάρχει· αλλιώς το OpenTV κρατά ένα αντίγραφο του καναλιού σε αυτή τη συσκευή από τη στιγμή που πατάτε παύση (διαγράφεται όταν αλλάζετε κανάλι).</string>
+    <string name="ts_minutes">Buffer επιστροφής</string>
+    <string name="ts_minutes_desc">Πόσο πίσω μπορείτε να γυρίσετε μετά την παύση. Περιορίζεται και από τον ελεύθερο χώρο.</string>
+
+    <!-- ============================ Frame rate and speed ============================ -->
+    <string name="afr_title">Αντιστοίχιση ρυθμού καρέ τηλεόρασης</string>
+    <string name="afr_subtitle">Αλλάζει την τηλεόραση στον ρυθμό καρέ του προγράμματος (24, 25, 50…) κατά την αναπαραγωγή, ώστε η κίνηση να μην κάνει τινάγματα. Ορισμένες τηλεοράσεις σκοτεινιάζουν για μια στιγμή όταν αλλάζουν.</string>
+    <string name="speed_title">Ταχύτητα</string>
+    <string name="speed_value">%1$s×</string>
+
+    <!-- ============================ Recurring recordings ============================ -->
+    <string name="rec_record_daily">Εγγραφή κάθε μέρα αυτή την ώρα</string>
+    <string name="rec_record_weekly">Εγγραφή κάθε εβδομάδα αυτή την ώρα</string>
+    <string name="rec_slot_set_daily">Το %1$s θα εγγράφεται αυτή την ώρα κάθε μέρα</string>
+    <string name="rec_slot_set_weekly">Το %1$s θα εγγράφεται αυτή την ώρα κάθε εβδομάδα</string>
+    <string name="rec_slot_daily">Κάθε μέρα στις %1$s στο %2$s</string>
+    <string name="rec_slot_weekly">Κάθε εβδομάδα (%1$s) στις %2$s στο %3$s</string>
+    <string name="rec_slot_next">επόμενη: %1$s</string>
+    <string name="recset_saf_network_hint">Εδώ λειτουργεί κάθε φάκελος που εμφανίζει το εργαλείο επιλογής του συστήματος, όχι μόνο οι μονάδες USB: μια εφαρμογή αποθήκευσης που προσθέτει κοινόχρηστους φακέλους δικτύου (SMB) ή φακέλους cloud στο εργαλείο επιλογής σάς επιτρέπει να εγγράφετε απευθείας σε αυτούς. Η εγγραφή σε φάκελο δικτύου χρειάζεται σταθερή σύνδεση.</string>
+    <string name="recset_saf_unreachable">Αυτός ο φάκελος δεν είναι προσβάσιμος αυτή τη στιγμή. Συνδέστε ξανά τη μονάδα, ελέγξτε την εφαρμογή αποθήκευσης ή επιλέξτε ξανά τον φάκελο.</string>
 </resources>

@@ -145,11 +145,25 @@ class MainActivity : ComponentActivity() {
                             },
                         ) {
                             OpenTvApp(isTelevision = isTelevision)
+                            // A reminder due while the app is on screen: its own Switch alert.
+                            app.opentv.ui.reminders.ReminderOverlay()
                         }
                     }
                 }
             }
         }
+    }
+
+    // While the app is on screen a due reminder is shown as its own alert rather than a
+    // notification; the alarm receiver reads this to decide which.
+    override fun onStart() {
+        super.onStart()
+        app.opentv.reminders.ReminderAlerts.appInForeground = true
+    }
+
+    override fun onStop() {
+        app.opentv.reminders.ReminderAlerts.appInForeground = false
+        super.onStop()
     }
 
     // singleTask: a reminder tapped while the app is already running arrives here, not a fresh
@@ -226,6 +240,7 @@ object Routes {
     const val HOME = "home"
     const val ADD_SOURCE = "add-source"
     const val PLAYER = "player/{channelId}"
+    const val MULTIVIEW = "multiview"
     // The optional text is what a deep link (opentv://search?q=…) asked to search for; voice=1 is
     // the remote's search key, which opens Search listening.
     const val SEARCH = "search?q={q}&voice={voice}"
@@ -242,6 +257,8 @@ object Routes {
     const val PARENTAL = "parental"
     const val SYNC = "sync"
     const val REC_SETTINGS = "recording-settings"
+    const val LIVE_TV_SETTINGS = "live-tv-settings"
+    const val BACKUP = "backup"
     const val ABOUT = "about"
     const val DIAGNOSTICS = "diagnostics"
     const val OPTIMISE = "optimise"
@@ -323,6 +340,19 @@ private fun OpenTvApp(isTelevision: Boolean) {
         if (id != null && id != 0L) {
             app.opentv.core.PlayRequests.consume()
             navController.navigate(Routes.player(id))
+        }
+    }
+
+    // "Add to multiview" from the guide or the player: the channel is already in the stored
+    // multiview, this only opens it. Replaces a multiview already open rather than stacking one.
+    val multiviewRequest by app.opentv.multiview.MultiviewRequests.open.collectAsState()
+    LaunchedEffect(multiviewRequest) {
+        if (!multiviewRequest) return@LaunchedEffect
+        app.opentv.multiview.MultiviewRequests.consume()
+        runCatching {
+            navController.navigate(Routes.MULTIVIEW) {
+                popUpTo(Routes.MULTIVIEW) { inclusive = true }
+            }
         }
     }
 
@@ -500,6 +530,8 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onOpenParental = { navController.navigate(Routes.PARENTAL) },
                     onOpenSync = { navController.navigate(Routes.SYNC) },
                     onOpenRecordings = { navController.navigate(Routes.REC_SETTINGS) },
+                    onOpenLiveTv = { navController.navigate(Routes.LIVE_TV_SETTINGS) },
+                    onOpenBackup = { navController.navigate(Routes.BACKUP) },
                     onOpenDiagnostics = { navController.navigate(Routes.DIAGNOSTICS) },
                     onOpenAbout = { navController.navigate(Routes.ABOUT) },
                     onBack = { navController.popBackStack() },
@@ -512,6 +544,14 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
             composable(Routes.REC_SETTINGS) {
                 RecordingSettingsScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.BACKUP) {
+                app.opentv.ui.settings.BackupScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.LIVE_TV_SETTINGS) {
+                app.opentv.ui.settings.LiveTvSettingsScreen(onBack = { navController.popBackStack() })
             }
 
             composable(Routes.CHANNELS) {
@@ -579,6 +619,17 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 val channelId = entry.arguments?.getString("channelId")?.toLongOrNull()
                 PlayerScreen(
                     channelId = channelId,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            composable(Routes.MULTIVIEW) {
+                app.opentv.ui.multiview.MultiviewScreen(
+                    onOpenChannel = { id ->
+                        navController.navigate(Routes.player(id)) {
+                            popUpTo(Routes.MULTIVIEW) { inclusive = true }
+                        }
+                    },
                     onBack = { navController.popBackStack() },
                 )
             }

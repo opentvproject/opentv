@@ -350,13 +350,13 @@ class XtreamApi(
     // ---- URL construction ----------------------------------------------------------------
 
     fun liveStreamUrl(source: Source, streamId: String): String =
-        "${source.url}/live/${source.username}/${source.password}/$streamId.${source.liveFormat.extension}"
+        "${root(source)}/live/${source.username}/${source.password}/$streamId.${source.liveFormat.extension}"
 
     fun vodStreamUrl(source: Source, streamId: String, extension: String?): String =
-        "${source.url}/movie/${source.username}/${source.password}/$streamId.${extension ?: "mp4"}"
+        "${root(source)}/movie/${source.username}/${source.password}/$streamId.${extension ?: "mp4"}"
 
     fun seriesStreamUrl(source: Source, episodeId: String, extension: String?): String =
-        "${source.url}/series/${source.username}/${source.password}/$episodeId.${extension ?: "mp4"}"
+        "${root(source)}/series/${source.username}/${source.password}/$episodeId.${extension ?: "mp4"}"
 
     /**
      * Catch-up / archive stream for a past programme. Uses the widely-supported path form
@@ -376,10 +376,28 @@ class XtreamApi(
             .apply { timeZone = zoneOf(source.timezone) }
             .format(java.util.Date(startUtcMillis))
         val minutes = durationMinutes.coerceAtLeast(1)
-        return "${source.url}/timeshift/${source.username}/${source.password}/$minutes/$stamp/$streamId.ts"
+        return "${root(source)}/timeshift/${source.username}/${source.password}/$minutes/$stamp/$streamId.ts"
     }
 
     companion object {
+        /**
+         * One of the panel's scripts (`player_api.php`, `xmltv.php`) under the server address.
+         *
+         * The script goes *under* the address, not at the root of its host: some panels sit
+         * behind a reverse proxy at `http://host:8080/iptv`, and their API is then
+         * `http://host:8080/iptv/player_api.php`. Replacing the path, as this once did, asked
+         * the host root instead and got a 404 for a perfectly good login. Any query or
+         * fragment left on the address is dropped; the caller adds its own.
+         */
+        fun endpointUrl(server: String, file: String): HttpUrl? {
+            val base = server.trim().toHttpUrlOrNull() ?: return null
+            return base.newBuilder()
+                .query(null)
+                .fragment(null)
+                .addPathSegment(file)
+                .build()
+        }
+
         /**
          * The zone a provider's clock runs on.
          *
@@ -397,8 +415,7 @@ class XtreamApi(
     }
 
     private fun xmltvUrl(source: Source, prevDays: Int?, nextDays: Int?): HttpUrl =
-        baseUrl(source).newBuilder()
-            .encodedPath("/xmltv.php")
+        endpoint(source, "xmltv.php").newBuilder()
             .addQueryParameter("username", source.username.orEmpty())
             .addQueryParameter("password", source.password.orEmpty())
             .apply {
@@ -410,9 +427,12 @@ class XtreamApi(
             }
             .build()
 
-    private fun baseUrl(source: Source): HttpUrl =
-        source.url.toHttpUrlOrNull()
+    private fun endpoint(source: Source, file: String): HttpUrl =
+        endpointUrl(source.url, file)
             ?: throw XtreamException("\"${source.url}\" is not a valid server address.")
+
+    /** The server address streams hang off, with no trailing slash, path prefix and all. */
+    private fun root(source: Source): String = source.url.trimEnd('/')
 
     // ---- Plumbing ------------------------------------------------------------------------
 
@@ -421,8 +441,7 @@ class XtreamApi(
         action: String?,
         extra: (HttpUrl.Builder) -> Unit = {},
     ): JsonElement {
-        val builder = baseUrl(source).newBuilder()
-            .encodedPath("/player_api.php")
+        val builder = endpoint(source, "player_api.php").newBuilder()
             .addQueryParameter("username", source.username.orEmpty())
             .addQueryParameter("password", source.password.orEmpty())
         if (action != null) builder.addQueryParameter("action", action)

@@ -66,6 +66,10 @@ class SyncWorker(
                 "feed(s), ${summary.channelsMatched}/${summary.channelsTotal} channels matched",
         )
 
+        // A restored backup's channel choices wait for their provider's channels; apply what can be.
+        runCatching { app.opentv.backup.BackupManager.from(applicationContext).applyPending(now) }
+            .onFailure { Log.w(TAG, "Applying restored choices failed: ${it.message}") }
+
         // Book any newly-revealed series-link airings from this fresh guide.
         runCatching { graph.recordingEngine.rescanSeriesRules() }
 
@@ -99,8 +103,14 @@ class SyncWorker(
             )
         }
 
-        fun schedule(context: Context) {
-            val request = PeriodicWorkRequestBuilder<SyncWorker>(6, TimeUnit.HOURS)
+        /**
+         * Keeps the periodic refresh running at the viewer's chosen interval. [intervalChanged]
+         * is true only when that interval has just been changed: the existing schedule is then
+         * replaced, where an ordinary launch keeps it (and its place in the queue) as it is.
+         */
+        fun schedule(context: Context, intervalChanged: Boolean = false) {
+            val hours = app.opentv.core.AppSettings.get(context).epgRefreshHours.value.toLong()
+            val request = PeriodicWorkRequestBuilder<SyncWorker>(hours, TimeUnit.HOURS)
                 .setConstraints(
                     Constraints.Builder()
                         .setRequiredNetworkType(NetworkType.CONNECTED)
@@ -115,7 +125,7 @@ class SyncWorker(
 
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 WORK_NAME,
-                ExistingPeriodicWorkPolicy.KEEP,
+                if (intervalChanged) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP,
                 request,
             )
         }

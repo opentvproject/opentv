@@ -1021,9 +1021,9 @@ class EpgViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun addCustom(name: String, url: String) {
+    fun addCustom(name: String, url: String, providerSourceId: Long? = null) {
         viewModelScope.launch {
-            graph.epgRepository.addCustomFeed(name, url)
+            graph.epgRepository.addCustomFeed(name, url, providerSourceId)
             refresh()
         }
     }

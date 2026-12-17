@@ -47,7 +47,13 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
             try {
                 val repo = ServiceLocator.get(context).reminderRepository
                 val reminder = repo.byId(id) ?: return@launch
-                notify(context.applicationContext, reminder)
+                // On screen already: the app's own alert, with a Switch button the remote reaches.
+                // Otherwise a notification, which is what reaches a phone in a pocket.
+                if (ReminderAlerts.appInForeground) {
+                    ReminderAlerts.post(reminder)
+                } else {
+                    notify(context.applicationContext, reminder)
+                }
                 repo.markFired(id)
             } finally {
                 pending.finish()
@@ -59,9 +65,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val repo = ServiceLocator.get(context).reminderRepository
-                val now = System.currentTimeMillis()
-                repo.upcoming(now).forEach { r -> ReminderScheduler.set(context, r.id, r.startUtcMillis) }
+                Reminders.rearmAll(context.applicationContext)
             } finally {
                 pending.finish()
             }
@@ -84,7 +88,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setContentTitle(reminder.title)
-            .setContentText(context.getString(R.string.reminder_starting_now, reminder.channelName))
+            .setContentText(reminderLine(context, reminder, System.currentTimeMillis()))
             .setSmallIcon(R.drawable.ic_opentv_logo)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -119,6 +123,16 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
     }
 
     companion object {
+        /** "Starting now on BBC One" at the start; "Starts in 5 min on BBC One" with a lead time. */
+        fun reminderLine(context: Context, reminder: Reminder, nowMillis: Long): String {
+            val minutes = ReminderTiming.minutesUntilStart(reminder.startUtcMillis, nowMillis)
+            return if (minutes == 0) {
+                context.getString(R.string.reminder_starting_now, reminder.channelName)
+            } else {
+                context.resources.getQuantityString(R.plurals.reminder_starts_in, minutes, minutes, reminder.channelName)
+            }
+        }
+
         private const val CHANNEL_ID = "reminders"
         private const val NOTIFICATION_BASE = 5000
     }

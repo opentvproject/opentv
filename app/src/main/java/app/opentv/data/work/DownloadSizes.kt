@@ -37,7 +37,7 @@ object DownloadSizes {
         return "${base.trimEnd('/')}/${match.groupValues[1]}/$username/$password/${match.groupValues[2]}"
     }
 
-    private val XTREAM_VOD = Regex("^https?://[^/]+/(movie|series)/[^/]+/[^/]+/([^/?]+)$")
+    private val XTREAM_VOD = Regex("^https?://[^/]+(?:/.*)?/(movie|series)/[^/]+/[^/]+/([^/?]+)$")
 
     /** "1.4 GB", "700 MB", "512 KB" — decimal units, the way storage is sold and shown in Settings. */
     fun format(bytes: Long): String = when {

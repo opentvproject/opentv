@@ -68,6 +68,9 @@ class RecordingRepository(
     suspend fun addRule(rule: SeriesRule): Long = ruleDao.insert(rule)
     suspend fun deleteRule(id: Long) = ruleDao.delete(id)
     suspend fun enabledRules(): List<SeriesRule> = ruleDao.enabled()
+    suspend fun ruleForChannelSlot(channelId: Long, startMinute: Int, days: Int): SeriesRule? =
+        ruleDao.forChannelSlot(channelId, startMinute, days)
+
     suspend fun ruleForChannelTitle(channelId: Long, titleKey: String): SeriesRule? =
         ruleDao.forChannelTitle(channelId, titleKey)
 

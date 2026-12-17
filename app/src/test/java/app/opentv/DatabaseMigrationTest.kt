@@ -84,6 +84,7 @@ class DatabaseMigrationTest {
         OpenTvDatabase.MIGRATION_12_13,
         OpenTvDatabase.MIGRATION_13_14,
         OpenTvDatabase.MIGRATION_14_15,
+        OpenTvDatabase.MIGRATION_15_16,
     )
 
     /** A v2 database with the things a user would miss if the upgrade wiped them. */
@@ -194,6 +195,26 @@ class DatabaseMigrationTest {
             assertThat(it.getString(0)).isNull()
         }
 
+        db.close()
+    }
+
+    @Test
+    fun `a series link from before time slots stays a series link`() {
+        helper.createDatabase(databaseName, 15).apply {
+            execSQL(
+                "INSERT INTO series_rules (id, channelId, channelName, titleKey, title, createdAtMillis, enabled) " +
+                    "VALUES (3, 7, 'BBC One', 'countryfile', 'Countryfile', 0, 1)",
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(databaseName, 16, true, OpenTvDatabase.MIGRATION_15_16)
+        db.query("SELECT slotStartMinute, slotDurationMinutes, slotDays, title FROM series_rules WHERE id = 3").use {
+            assertThat(it.moveToFirst()).isTrue()
+            assertThat(it.isNull(0)).isTrue()
+            assertThat(it.getInt(1)).isEqualTo(0)
+            assertThat(it.getInt(2)).isEqualTo(0)
+            assertThat(it.getString(3)).isEqualTo("Countryfile")
+        }
         db.close()
     }
 }

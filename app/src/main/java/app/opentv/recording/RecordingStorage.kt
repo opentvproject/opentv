@@ -165,6 +165,17 @@ object RecordingStorage {
         }
     }
 
+    /**
+     * Whether the chosen folder can still be written: a USB drive that was unplugged, a network
+     * share whose storage app lost its connection, or a grant the user revoked all read false.
+     * Asks the folder's provider, which for a network share is a network round-trip: call off
+     * the main thread.
+     */
+    fun safFolderWritable(context: Context, treeUri: String): Boolean = runCatching {
+        val tree = DocumentFile.fromTreeUri(context, Uri.parse(treeUri)) ?: return@runCatching false
+        tree.exists() && tree.canWrite()
+    }.getOrDefault(false)
+
     /** Recordings are MPEG-TS `.ts`; anything else falls back to a generic video type. */
     private fun mimeForFilename(filename: String): String =
         if (filename.endsWith(".ts", ignoreCase = true)) "video/mp2t" else "video/*"
