@@ -1,6 +1,6 @@
 # OpenTV
 
-**A free, open-source IPTV player for Android TV, Fire TV, phones and tablets.**
+**A free, open-source IPTV player for Android TV, Fire TV, phones and tablets** — coming to Google Play, with a companion app for Apple TV, iPhone, iPad and Mac.
 
 No account. No subscription. No server of ours between you and your provider.
 
@@ -16,15 +16,36 @@ No account. No subscription. No server of ours between you and your provider.
 > or **[PayPal](https://www.paypal.com/donate/?business=leetobin1982@gmail.com&item_name=Support+OpenTV&no_recurring=0&currency_code=GBP)**.
 > Entirely optional; the app is never paywalled.
 
-### On iPhone, iPad or Apple TV?
+## Get OpenTV
 
-There is also **[OpenTV for iPhone, iPad and Apple TV](https://apps.apple.com/app/id6841135471)**
-on the App Store. It is a separate app, written from scratch in Swift for Apple's platforms, and
-it is a one-off paid download: that covers Apple's developer fees and the extra work of building
-and supporting a second app. It is not open source.
+| Device | Where | Status |
+| --- | --- | --- |
+| Android TV, Google TV, phones and tablets | **Google Play** | Coming very soon: version 0.15 is in Google's review now |
+| Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.github.io/opentv/)) | Available now: v0.15.0 |
+| Apple TV | **[App Store](https://apps.apple.com/app/id6841135471)** | Available now |
+| iPhone, iPad and Mac | **[App Store](https://apps.apple.com/app/id6841135471)** | In Apple's review |
 
-**Nothing changes here:** the Android, Android TV and Fire TV app in this repository stays free,
-open source under the GPL, and never paywalled.
+The Android app in this repository is free, open source under the GPL, and never paywalled,
+whichever way you install it. The Play Store and GitHub builds are signed differently, so to
+switch between them, uninstall one before installing the other.
+
+**OpenTV for Apple devices** is a separate app, written from scratch in Swift for Apple's
+platforms. It is paid on the App Store, which covers Apple's developer fees and the extra work of
+building and supporting a second app. It is not open source.
+
+## Help OpenTV grow
+
+OpenTV has no marketing budget. A few minutes of your time makes a real difference:
+
+- **Leave an honest review.** A rating and a sentence on
+  [the App Store](https://apps.apple.com/app/id6841135471) (and Google Play once it's live) is the
+  single biggest thing that helps other people find it. Bugs get fixed fastest when they're
+  reported here as an issue, as well.
+- **Test the new version and report what breaks.** Try 0.15 on your TV box or phone and
+  [open an issue](https://github.com/opentvproject/opentv/issues/new/choose) with your device and
+  what happened. Every bug fixed in 0.15 came from a report like that.
+- **Star this repository** and mention OpenTV wherever people ask for an IPTV player.
+- **Translate.** OpenTV speaks 31 languages; corrections from native speakers are very welcome.
 
 ## Why this exists
 
@@ -44,18 +65,21 @@ keep it alive. That is the entire point.
 
 ## What it does
 
-- **Live TV** from Xtream Codes logins and plain M3U/M3U8 playlists
-- **A guide that stays put** — XMLTV EPG that survives restarts, refreshes incrementally, and
-  never wipes itself
+- **Live TV** from Xtream Codes logins and plain M3U/M3U8 playlists, several providers at once
+- **A guide that stays put** — XMLTV EPG that survives restarts and refreshes incrementally, with
+  a live preview of the highlighted channel, guide search, extra XMLTV guides and time offsets
+- **Multiview** — watch up to 4 channels at once, and save your layouts
+- **Pause and rewind live TV** (timeshift), plus **catch-up / archive** where your provider offers it
+- **Zapping made for a remote** — type a channel number, jump back to the last channel, zap delay
 - **Recording (DVR)** — record to the box, a USB drive or your NAS (SMB); schedule from the
-  guide; series-link a whole show; play back in-app with full seeking
-- **Catch-up / archive** where your provider offers it, plus **programme reminders**
-- **Movies and series** with resume and per-profile watch history
+  guide; repeating time slots; series-link a whole show; play back in-app with full seeking
+- **Programme reminders**, auto frame rate and playback speed
+- **Movies and series** with resume, up next and per-profile watch history
 - **Favourites, categories, hide channels, search**, picture-in-picture, aspect control, and
   hand-off to an external player
 - **Free sync between your own devices** — favourites, watch history and NAS recordings, over
-  your wifi or Tailscale, with no server of ours
-- **Multiple languages** (fully translated to Spanish), a parental PIN, profiles, and self-updates
+  your wifi or Tailscale, with no server of ours; **backup and restore** of your settings
+- **31 languages**, a parental PIN, profiles, and self-updates (GitHub build)
 - **D-pad first** — designed for a remote, works with a touchscreen
 - **One APK** for Android TV, Fire TV, phones and tablets
 
