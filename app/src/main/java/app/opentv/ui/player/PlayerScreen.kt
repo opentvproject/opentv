@@ -880,7 +880,7 @@ fun PlayerScreen(
         }
 
         val backButtonVisible = controlsVisible && !inPip && panel == Panel.NONE &&
-            !channelListVisible && !showBackgroundPrompt
+            !channelListVisible && !showBackgroundPrompt && !numberPadVisible
 
         // Stream health, top-left, for as long as the viewer has it switched on.
         val stats = liveStats
