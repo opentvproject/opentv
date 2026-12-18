@@ -10,8 +10,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.OpenableColumns
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -48,6 +50,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ClosedCaption
@@ -77,6 +80,8 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -98,11 +103,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.media3.common.C
+import androidx.media3.common.Player
 import androidx.media3.common.Tracks
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -120,6 +127,7 @@ import java.util.Locale
 import app.opentv.ui.formatDuration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
@@ -175,7 +183,9 @@ fun VodPlayerScreen(
         val p = controller.player
         val ceiling = if (growingRec) p.bufferedPosition.coerceAtLeast(0L)
         else (p.duration.takeIf { it > 0 } ?: Long.MAX_VALUE)
-        p.seekTo((p.currentPosition + deltaMs).coerceIn(0L, ceiling))
+        val position = p.currentPosition
+        val target = (position + deltaMs).coerceIn(0L, ceiling)
+        if (target != position) p.seekTo(target)
     }
     val state by controller.state.collectAsState()
     val tracks by controller.tracks.collectAsState()
@@ -211,6 +221,24 @@ fun VodPlayerScreen(
     val rootFocus = remember { FocusRequester() }
 
     fun reveal() { controlsVisible = true; interaction++ }
+
+    // The transport chips and the focused TV seek bar share the native skip behavior.
+    // A hold accelerates the distance, not the rate of seek requests.
+    fun seekStep(direction: Int, multiplier: Int = 1) {
+        if (growingRec) {
+            seekRelative(15_000L * direction * multiplier)
+        } else if (multiplier == 1) {
+            if (direction < 0) controller.seekBackward() else controller.seekForward()
+        } else if (controller.isSeekable &&
+            controller.player.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM)
+        ) {
+            // Read the increments configured by PlayerController rather than duplicating them.
+            val p = controller.player
+            val increment = if (direction < 0) p.seekBackIncrement else p.seekForwardIncrement
+            seekRelative(increment * direction * multiplier)
+        }
+        interaction++
+    }
 
     LaunchedEffect(mediaKey) {
         val episodeId = mediaKey.removePrefix("ep:").takeIf { it != mediaKey }?.toLongOrNull()
@@ -490,6 +518,9 @@ fun VodPlayerScreen(
         }
     }
 
+    val repeatSeekEnabled = isTelevision && controlsVisible && !showResume &&
+        vodPanel == VodPanel.NONE && !showExternalSubtitleDialog && !stoppedWithTheScreen
+
     Box(
         Modifier
             .fillMaxSize()
@@ -554,6 +585,20 @@ fun VodPlayerScreen(
             else -> Unit
         }
 
+        if (controlsVisible && !showResume && vodPanel == VodPanel.NONE &&
+            !showExternalSubtitleDialog
+        ) {
+            VodBackButton(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                    )
+                    .padding(24.dp),
+                onClick = onBack,
+            )
+        }
+
         AnimatedVisibility(
             visible = controlsVisible && !showResume,
             enter = fadeIn(),
@@ -614,7 +659,8 @@ fun VodPlayerScreen(
                 Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
                 Spacer(Modifier.height(8.dp))
 
-                // Seek bar with times either side. Left/right/down moves focus to the transport buttons.
+                // On TV, left/right seek without leaving the focused slider; down still reaches
+                // the transport buttons. Keep the existing keyboard behavior outside TV mode.
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(formatDuration(if (scrubbing) scrubValue.toLong() else positionMs), color = Color.White)
                     Spacer(Modifier.width(12.dp))
@@ -630,6 +676,18 @@ fun VodPlayerScreen(
                         },
                         modifier = Modifier
                             .weight(1f)
+                            .repeatVodSeekOnHold(
+                                enabled = repeatSeekEnabled,
+                                mediaKey = mediaKey,
+                                directionForKey = { key ->
+                                    when (key) {
+                                        Key.DirectionLeft -> -1
+                                        Key.DirectionRight -> 1
+                                        else -> null
+                                    }
+                                },
+                                onStep = ::seekStep,
+                            )
                             .focusProperties {
                                 left = rewindFocus
                                 right = forwardFocus
@@ -652,9 +710,17 @@ fun VodPlayerScreen(
                 Spacer(Modifier.height(10.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    VodChip(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), rewindFocus) {
-                        if (growingRec) seekRelative(-15_000) else controller.seekBackward(); interaction++
-                    }
+                    VodChip(
+                        icon = Icons.Filled.FastRewind,
+                        label = stringResource(R.string.player_rewind),
+                        focusRequester = rewindFocus,
+                        modifier = Modifier.repeatVodSeekOnHold(
+                            enabled = repeatSeekEnabled,
+                            mediaKey = mediaKey,
+                            directionForKey = { key -> if (isVodSelectKey(key)) -1 else null },
+                            onStep = ::seekStep,
+                        ),
+                    ) { seekStep(-1) }
                     Spacer(Modifier.width(10.dp))
                     VodChip(
                         icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
@@ -666,9 +732,17 @@ fun VodPlayerScreen(
                         interaction++
                     }
                     Spacer(Modifier.width(10.dp))
-                    VodChip(Icons.Filled.FastForward, stringResource(R.string.player_forward), forwardFocus) {
-                        if (growingRec) seekRelative(15_000) else controller.seekForward(); interaction++
-                    }
+                    VodChip(
+                        icon = Icons.Filled.FastForward,
+                        label = stringResource(R.string.player_forward),
+                        focusRequester = forwardFocus,
+                        modifier = Modifier.repeatVodSeekOnHold(
+                            enabled = repeatSeekEnabled,
+                            mediaKey = mediaKey,
+                            directionForKey = { key -> if (isVodSelectKey(key)) 1 else null },
+                            onStep = ::seekStep,
+                        ),
+                    ) { seekStep(1) }
                     Spacer(Modifier.width(20.dp))
                     VodChip(Icons.Filled.ClosedCaption, stringResource(R.string.player_subtitles)) {
                         vodPanel = if (vodPanel == VodPanel.SUBTITLES) VodPanel.NONE else VodPanel.SUBTITLES
@@ -741,6 +815,35 @@ fun VodPlayerScreen(
                 onDismiss = { showExternalSubtitleDialog = false },
             )
         }
+    }
+}
+
+/** Explicit exit, styled like the Live TV back button. */
+@Composable
+private fun VodBackButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val container = if (focused) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.14f)
+    val content = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
+
+    Box(
+        modifier = modifier
+            .size(48.dp)
+            .onFocusChanged { focused = it.isFocused }
+            .clip(RoundedCornerShape(50))
+            .background(container)
+            .clickable(role = Role.Button, onClick = onClick)
+            .focusable(),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = stringResource(R.string.common_back),
+            modifier = Modifier.size(24.dp),
+            tint = content,
+        )
     }
 }
 
@@ -821,13 +924,14 @@ private fun VodChip(
     icon: ImageVector,
     label: String,
     focusRequester: FocusRequester? = null,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
     val container = if (focused) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.14f)
     val content = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
     Row(
-        modifier = Modifier
+        modifier = modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(12.dp))
@@ -858,6 +962,98 @@ private fun VodChip(
         Spacer(Modifier.width(6.dp))
         Text(label, style = MaterialTheme.typography.labelLarge, color = content)
     }
+}
+
+private const val VOD_SEEK_HOLD_DELAY_MILLIS = 400L
+private const val VOD_SEEK_REPEAT_MILLIS = 250L
+private const val VOD_SEEK_ACCEL_STAGE_1_MILLIS = 5_000L
+private const val VOD_SEEK_ACCEL_STAGE_2_MILLIS = 10_000L
+private const val VOD_SEEK_ACCEL_FACTOR_1 = 5
+private const val VOD_SEEK_ACCEL_FACTOR_2 = 10
+
+private fun vodSeekMultiplier(heldMillis: Long): Int = when {
+    heldMillis >= VOD_SEEK_ACCEL_STAGE_2_MILLIS -> VOD_SEEK_ACCEL_FACTOR_2
+    heldMillis >= VOD_SEEK_ACCEL_STAGE_1_MILLIS -> VOD_SEEK_ACCEL_FACTOR_1
+    else -> 1
+}
+
+private fun isVodSelectKey(key: Key): Boolean =
+    key == Key.DirectionCenter || key == Key.Enter || key == Key.NumPadEnter
+
+private class VodSeekPress {
+    var key: Key? = null
+    var job: Job? = null
+
+    fun stop() {
+        job?.cancel()
+        job = null
+        key = null
+    }
+}
+
+/**
+ * A TV-only key hold: seek once immediately, then repeat at a controlled rate until release.
+ * Increase the skip distance after a sustained hold without increasing the seek request rate.
+ * Consume both halves of handled keys so the native slider/clickable cannot seek or click again.
+ * Cancel on focus loss, window focus loss, a change of media, or removal/disable of the controls.
+ */
+@Composable
+private fun Modifier.repeatVodSeekOnHold(
+    enabled: Boolean,
+    mediaKey: String,
+    directionForKey: (Key) -> Int?,
+    onStep: (direction: Int, multiplier: Int) -> Unit,
+): Modifier {
+    val scope = rememberCoroutineScope()
+    val press = remember { VodSeekPress() }
+    val latestOnStep by rememberUpdatedState(onStep)
+    val view = LocalView.current
+
+    DisposableEffect(enabled, mediaKey, view) {
+        val observer = view.viewTreeObserver
+        val listener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
+            if (!hasFocus) press.stop()
+        }
+        if (enabled && observer.isAlive) observer.addOnWindowFocusChangeListener(listener)
+        onDispose {
+            press.stop()
+            if (enabled && observer.isAlive) observer.removeOnWindowFocusChangeListener(listener)
+        }
+    }
+
+    return this
+        .onFocusChanged { if (!it.hasFocus) press.stop() }
+        .onPreviewKeyEvent { event ->
+            if (!enabled) return@onPreviewKeyEvent false
+            val key = event.key
+            val direction = directionForKey(key) ?: return@onPreviewKeyEvent false
+            when (event.type) {
+                KeyEventType.KeyDown -> {
+                    // OS repeats are consumed: the coroutine provides the repeat cadence.
+                    // Ignore a key already held when focus moves onto this control.
+                    if (event.nativeKeyEvent.repeatCount == 0 && press.key != key) {
+                        press.stop()
+                        press.key = key
+                        val pressedAt = SystemClock.elapsedRealtime()
+                        latestOnStep(direction, 1)
+                        press.job = scope.launch {
+                            delay(VOD_SEEK_HOLD_DELAY_MILLIS)
+                            while (isActive && press.key == key && view.hasWindowFocus()) {
+                                val heldMillis = SystemClock.elapsedRealtime() - pressedAt
+                                latestOnStep(direction, vodSeekMultiplier(heldMillis))
+                                delay(VOD_SEEK_REPEAT_MILLIS)
+                            }
+                        }
+                    }
+                    true
+                }
+                KeyEventType.KeyUp -> {
+                    if (press.key == key) press.stop()
+                    true
+                }
+                else -> false
+            }
+        }
 }
 
 private enum class VodPanel { NONE, SUBTITLES, AUDIO, SPEED }
