@@ -5,7 +5,9 @@
  */
 package app.opentv.ui.settings
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
@@ -851,19 +853,20 @@ private fun ToggleRow(
     checked: Boolean,
     onToggle: (Boolean) -> Unit,
 ) {
+    var focused by remember { mutableStateOf(false) }
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable { onToggle(!checked) },
+            .onFocusChanged { focused = it.isFocused }
+            .settingsRowFocus(focused)
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                onToggle(!checked)
+            }
+            .padding(ROW_FOCUS_PADDING),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).widthIn(max = 640.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            RowLabel(title, subtitle, focused)
         }
         Spacer(Modifier.width(16.dp))
         Switch(checked = checked, onCheckedChange = onToggle)
@@ -885,6 +888,7 @@ private fun ContentToggleRow(
     onToggle: (Boolean) -> Unit,
     onRefresh: () -> Unit,
 ) {
+    var focused by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -893,14 +897,14 @@ private fun ContentToggleRow(
             Modifier
                 .weight(1f)
                 .widthIn(max = 640.dp)
-                .clickable { onToggle(!checked) },
+                .onFocusChanged { focused = it.isFocused }
+                .settingsRowFocus(focused)
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                    onToggle(!checked)
+                }
+                .padding(ROW_FOCUS_PADDING),
         ) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            RowLabel(title, subtitle, focused)
         }
         Spacer(Modifier.width(8.dp))
         // Nothing to refresh for a hidden section: it isn't synced.
@@ -914,6 +918,38 @@ private fun ContentToggleRow(
         Switch(checked = checked, onCheckedChange = onToggle, enabled = !checked || canTurnOff)
     }
 }
+
+/** Title and subtitle of a settings row, in the focused colours when the d-pad is on it. */
+@Composable
+private fun RowLabel(title: String, subtitle: String, focused: Boolean) {
+    Text(
+        title,
+        style = MaterialTheme.typography.titleMedium,
+        color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer else Color.Unspecified,
+    )
+    Text(
+        subtitle,
+        style = MaterialTheme.typography.bodyMedium,
+        color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer
+        else MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/**
+ * The d-pad highlight the Settings hub's rows use: a rounded, primary-tinted card with a primary
+ * edge. The rows turn off the default indication, which drew a flat grey box hugging the text.
+ */
+@Composable
+private fun Modifier.settingsRowFocus(focused: Boolean): Modifier = this
+    .clip(ROW_FOCUS_SHAPE)
+    .background(if (focused) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+    .then(
+        if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, ROW_FOCUS_SHAPE)
+        else Modifier,
+    )
+
+private val ROW_FOCUS_SHAPE = RoundedCornerShape(14.dp)
+private val ROW_FOCUS_PADDING = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
 
 private fun ContentSection.labelRes(): Int = when (this) {
     ContentSection.LIVE -> R.string.nav_live_tv
