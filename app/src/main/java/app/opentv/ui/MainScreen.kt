@@ -222,6 +222,7 @@ fun MainScreen(
                     onOpenSearch = onOpenSearch,
                     hasSources = hasSources,
                     isSyncing = isSyncing,
+                    isTelevision = isTelevision,
                 )
                 Tab.SHOWS -> SeriesScreen(
                     onOpenSeries = onOpenSeries,
@@ -229,6 +230,7 @@ fun MainScreen(
                     onOpenSearch = onOpenSearch,
                     hasSources = hasSources,
                     isSyncing = isSyncing,
+                    isTelevision = isTelevision,
                 )
                 Tab.LIBRARY -> LibraryScreen(onPlay = onPlayDownload, onPlayRecording = onPlayRecording)
             }

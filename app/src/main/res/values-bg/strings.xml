@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Зареждане на епизоди…</string>
     <string name="vod_all">Всички</string>
     <string name="vod_search_hint">Търсене на филми &amp; сериали</string>
+    <string name="vod_category_button">Категория: %1$s</string>
+    <string name="vod_category_picker_title">Изберете категория</string>
+    <string name="vod_category_filter_hint">Намерете категория</string>
+    <string name="vod_category_none_match">Няма съвпадащи категории.</string>
+    <string name="common_close">Затваряне</string>
     <string name="vod_continue_watching">Продължи гледането</string>
     <string name="vod_large_provider_note">При голям доставчик първия път може да отнеме няколко минути.</string>
     <string name="vod_recommended">Препоръчано за вас</string>

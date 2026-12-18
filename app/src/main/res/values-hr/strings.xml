@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Učitavanje epizoda…</string>
     <string name="vod_all">Sve</string>
     <string name="vod_search_hint">Pretraži filmove i serije</string>
+    <string name="vod_category_button">Kategorija: %1$s</string>
+    <string name="vod_category_picker_title">Odaberite kategoriju</string>
+    <string name="vod_category_filter_hint">Pronađi kategoriju</string>
+    <string name="vod_category_none_match">Nijedna kategorija ne odgovara.</string>
+    <string name="common_close">Zatvori</string>
     <string name="vod_continue_watching">Nastavi gledati</string>
     <string name="vod_large_provider_note">Kod velikog pružatelja usluge prvi put može potrajati nekoliko minuta.</string>
     <string name="vod_recommended">Preporučeno za vas</string>

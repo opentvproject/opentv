@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">در حال بارگذاری قسمت‌ها…</string>
     <string name="vod_all">همه</string>
     <string name="vod_search_hint">جستجوی فیلم‌ها و سریال‌ها</string>
+    <string name="vod_category_button">دسته: %1$s</string>
+    <string name="vod_category_picker_title">یک دسته انتخاب کنید</string>
+    <string name="vod_category_filter_hint">یافتن دسته</string>
+    <string name="vod_category_none_match">هیچ دسته‌ای مطابقت ندارد.</string>
+    <string name="common_close">بستن</string>
     <string name="vod_continue_watching">ادامه تماشا</string>
     <string name="vod_large_provider_note">برای ارائه‌دهنده‌های بزرگ، بار اول ممکن است چند دقیقه طول بکشد.</string>
     <string name="vod_recommended">پیشنهادشده برای شما</string>

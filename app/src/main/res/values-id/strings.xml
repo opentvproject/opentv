@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Memuat episode…</string>
     <string name="vod_all">Semua</string>
     <string name="vod_search_hint">Cari film &amp; acara TV</string>
+    <string name="vod_category_button">Kategori: %1$s</string>
+    <string name="vod_category_picker_title">Pilih kategori</string>
+    <string name="vod_category_filter_hint">Cari kategori</string>
+    <string name="vod_category_none_match">Tidak ada kategori yang cocok.</string>
+    <string name="common_close">Tutup</string>
     <string name="vod_continue_watching">Lanjutkan menonton</string>
     <string name="vod_large_provider_note">Penyedia besar bisa memakan waktu beberapa menit pada percobaan pertama.</string>
     <string name="vod_recommended">Direkomendasikan untuk Anda</string>

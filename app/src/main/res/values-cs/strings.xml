@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Načítání epizod…</string>
     <string name="vod_all">Vše</string>
     <string name="vod_search_hint">Hledat filmy a seriály</string>
+    <string name="vod_category_button">Kategorie: %1$s</string>
+    <string name="vod_category_picker_title">Vyberte kategorii</string>
+    <string name="vod_category_filter_hint">Najít kategorii</string>
+    <string name="vod_category_none_match">Žádná kategorie neodpovídá.</string>
+    <string name="common_close">Zavřít</string>
     <string name="vod_continue_watching">Rozkoukané</string>
     <string name="vod_large_provider_note">U velkého poskytovatele to může poprvé trvat několik minut.</string>
     <string name="vod_recommended">Doporučené pro vás</string>

@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Bölümler yükleniyor…</string>
     <string name="vod_all">Tümü</string>
     <string name="vod_search_hint">Film ve dizilerde ara</string>
+    <string name="vod_category_button">Kategori: %1$s</string>
+    <string name="vod_category_picker_title">Bir kategori seçin</string>
+    <string name="vod_category_filter_hint">Kategori bul</string>
+    <string name="vod_category_none_match">Eşleşen kategori yok.</string>
+    <string name="common_close">Kapat</string>
     <string name="vod_continue_watching">İzlemeye devam et</string>
     <string name="vod_large_provider_note">Büyük bir sağlayıcıda ilk seferde bu birkaç dakika sürebilir.</string>
     <string name="vod_recommended">Size özel öneriler</string>

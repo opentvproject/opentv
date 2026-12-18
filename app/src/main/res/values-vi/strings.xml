@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Đang tải tập phim…</string>
     <string name="vod_all">Tất cả</string>
     <string name="vod_search_hint">Tìm phim &amp; phim bộ</string>
+    <string name="vod_category_button">Danh mục: %1$s</string>
+    <string name="vod_category_picker_title">Chọn danh mục</string>
+    <string name="vod_category_filter_hint">Tìm danh mục</string>
+    <string name="vod_category_none_match">Không có danh mục nào khớp.</string>
+    <string name="common_close">Đóng</string>
     <string name="vod_continue_watching">Tiếp tục xem</string>
     <string name="vod_large_provider_note">Với nhà cung cấp lớn, lần đầu có thể mất vài phút.</string>
     <string name="vod_recommended">Đề xuất cho bạn</string>

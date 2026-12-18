@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">एपिसोड लोड हो रहे हैं…</string>
     <string name="vod_all">सभी</string>
     <string name="vod_search_hint">फ़िल्में &amp; शोज़ खोजें</string>
+    <string name="vod_category_button">श्रेणी: %1$s</string>
+    <string name="vod_category_picker_title">एक श्रेणी चुनें</string>
+    <string name="vod_category_filter_hint">श्रेणी खोजें</string>
+    <string name="vod_category_none_match">कोई श्रेणी मेल नहीं खाती।</string>
+    <string name="common_close">बंद करें</string>
     <string name="vod_continue_watching">देखना जारी रखें</string>
     <string name="vod_large_provider_note">बड़े प्रदाता के लिए पहली बार में कुछ मिनट लग सकते हैं।</string>
     <string name="vod_recommended">आपके लिए अनुशंसित</string>

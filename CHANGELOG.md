@@ -8,6 +8,11 @@
   tap on the row can no longer hide a tab; switching it back on brings the tab straight back and
   syncs it. The last section on can't be switched off. This replaces 0.15.0's stopgap of keeping a
   switched-off tab while it still had content (#106).
+- **Categories no longer take over Movies and Shows on a phone.** The side list of categories took
+  more than half of an upright phone. On phones it is now one button above the posters, "Category:
+  All", which opens the full list (with a box to narrow it when there are many) and closes once you
+  pick one. With more than one provider, provider chips sit above it, as on Live TV. TVs, tablets
+  and other wide screens keep the side list. (#114)
 
 ## 0.15.0
 

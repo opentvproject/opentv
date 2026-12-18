@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Afleveringen laden…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Films en series zoeken</string>
+    <string name="vod_category_button">Categorie: %1$s</string>
+    <string name="vod_category_picker_title">Kies een categorie</string>
+    <string name="vod_category_filter_hint">Categorie zoeken</string>
+    <string name="vod_category_none_match">Geen categorieën gevonden.</string>
+    <string name="common_close">Sluiten</string>
     <string name="vod_continue_watching">Verdergaan met kijken</string>
     <string name="vod_large_provider_note">Bij een grote provider kan dit de eerste keer een paar minuten duren.</string>
     <string name="vod_recommended">Aanbevolen voor jou</string>

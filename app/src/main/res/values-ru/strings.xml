@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Загрузка эпизодов…</string>
     <string name="vod_all">Все</string>
     <string name="vod_search_hint">Поиск фильмов и сериалов</string>
+    <string name="vod_category_button">Категория: %1$s</string>
+    <string name="vod_category_picker_title">Выберите категорию</string>
+    <string name="vod_category_filter_hint">Найти категорию</string>
+    <string name="vod_category_none_match">Подходящих категорий нет.</string>
+    <string name="common_close">Закрыть</string>
     <string name="vod_continue_watching">Продолжить просмотр</string>
     <string name="vod_large_provider_note">У крупных провайдеров первая загрузка может занять пару минут.</string>
     <string name="vod_recommended">Рекомендуем вам</string>

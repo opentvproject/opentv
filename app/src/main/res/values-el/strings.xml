@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Φόρτωση επεισοδίων…</string>
     <string name="vod_all">Όλα</string>
     <string name="vod_search_hint">Αναζήτηση ταινιών &amp; σειρών</string>
+    <string name="vod_category_button">Κατηγορία: %1$s</string>
+    <string name="vod_category_picker_title">Επιλέξτε κατηγορία</string>
+    <string name="vod_category_filter_hint">Εύρεση κατηγορίας</string>
+    <string name="vod_category_none_match">Καμία κατηγορία δεν ταιριάζει.</string>
+    <string name="common_close">Κλείσιμο</string>
     <string name="vod_continue_watching">Συνέχιση παρακολούθησης</string>
     <string name="vod_large_provider_note">Ένας μεγάλος πάροχος μπορεί να χρειαστεί μερικά λεπτά την πρώτη φορά.</string>
     <string name="vod_recommended">Προτεινόμενα για εσάς</string>

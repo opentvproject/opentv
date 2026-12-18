@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Epizódok betöltése…</string>
     <string name="vod_all">Összes</string>
     <string name="vod_search_hint">Filmek &amp; sorozatok keresése</string>
+    <string name="vod_category_button">Kategória: %1$s</string>
+    <string name="vod_category_picker_title">Válassz kategóriát</string>
+    <string name="vod_category_filter_hint">Kategória keresése</string>
+    <string name="vod_category_none_match">Nincs egyező kategória.</string>
+    <string name="common_close">Bezárás</string>
     <string name="vod_continue_watching">Nézés folytatása</string>
     <string name="vod_large_provider_note">Nagyobb szolgáltató esetén ez első alkalommal néhány percet is igénybe vehet.</string>
     <string name="vod_recommended">Ajánlott Önnek</string>

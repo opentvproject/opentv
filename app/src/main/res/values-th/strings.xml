@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">กำลังโหลดตอน…</string>
     <string name="vod_all">ทั้งหมด</string>
     <string name="vod_search_hint">ค้นหาภาพยนตร์และซีรีส์</string>
+    <string name="vod_category_button">หมวดหมู่: %1$s</string>
+    <string name="vod_category_picker_title">เลือกหมวดหมู่</string>
+    <string name="vod_category_filter_hint">ค้นหาหมวดหมู่</string>
+    <string name="vod_category_none_match">ไม่มีหมวดหมู่ที่ตรงกัน</string>
+    <string name="common_close">ปิด</string>
     <string name="vod_continue_watching">ดูต่อ</string>
     <string name="vod_large_provider_note">ผู้ให้บริการรายใหญ่อาจใช้เวลาสองสามนาทีในครั้งแรก</string>
     <string name="vod_recommended">แนะนำสำหรับคุณ</string>

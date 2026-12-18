@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">에피소드를 불러오는 중…</string>
     <string name="vod_all">전체</string>
     <string name="vod_search_hint">영화 및 시리즈 검색</string>
+    <string name="vod_category_button">카테고리: %1$s</string>
+    <string name="vod_category_picker_title">카테고리 선택</string>
+    <string name="vod_category_filter_hint">카테고리 찾기</string>
+    <string name="vod_category_none_match">일치하는 카테고리가 없습니다.</string>
+    <string name="common_close">닫기</string>
     <string name="vod_continue_watching">이어보기</string>
     <string name="vod_large_provider_note">콘텐츠가 많은 공급자는 처음 로드할 때 몇 분 정도 걸릴 수 있습니다.</string>
     <string name="vod_recommended">회원님을 위한 추천</string>

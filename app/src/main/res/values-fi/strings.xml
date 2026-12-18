@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Ladataan jaksoja…</string>
     <string name="vod_all">Kaikki</string>
     <string name="vod_search_hint">Hae elokuvia ja sarjoja</string>
+    <string name="vod_category_button">Luokka: %1$s</string>
+    <string name="vod_category_picker_title">Valitse luokka</string>
+    <string name="vod_category_filter_hint">Etsi luokka</string>
+    <string name="vod_category_none_match">Yksikään luokka ei vastaa hakua.</string>
+    <string name="common_close">Sulje</string>
     <string name="vod_continue_watching">Jatka katselua</string>
     <string name="vod_large_provider_note">Suurella palveluntarjoajalla tämä voi kestää pari minuuttia ensimmäisellä kerralla.</string>
     <string name="vod_recommended">Suositellut sinulle</string>

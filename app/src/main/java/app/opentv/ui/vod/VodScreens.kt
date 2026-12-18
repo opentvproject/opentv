@@ -78,7 +78,8 @@ import coil.compose.AsyncImage
 /**
  * Movies: a row-based home — Continue Watching, Recommended, Recently added and a row per genre.
  * The left rail provides provider and category navigation; the content pane remains dedicated to
- * search, shelves, or the selected category grid.
+ * search, shelves, or the selected category grid. On a phone the rail becomes a category button
+ * above the posters instead (see [VodCategoryPickerLayout], #114).
  */
 @Composable
 fun MoviesScreen(
@@ -87,6 +88,7 @@ fun MoviesScreen(
     onOpenSearch: () -> Unit,
     hasSources: Boolean,
     isSyncing: Boolean,
+    isTelevision: Boolean = false,
     viewModel: VodViewModel = viewModel(),
 ) {
     val categories by viewModel.movieCategories.collectAsState()
@@ -112,13 +114,70 @@ fun MoviesScreen(
     var browseCategory by rememberSaveable { mutableStateOf<String?>(null) }
 
     LaunchedEffect(categories, browseCategory) {
-        if (browseCategory != null && categories.isNotEmpty() && categories.none { "${it.sourceId}:${it.id}" == browseCategory }) {
+        if (browseCategory != null && categories.isNotEmpty() && categories.none { it.browseKey() == browseCategory }) {
             browseCategory = null
         }
     }
 
     val hasContent = resume.isNotEmpty() || recommended.isNotEmpty() ||
         recentlyAdded.isNotEmpty() || genreRows.isNotEmpty()
+
+    val pane: @Composable (Modifier) -> Unit = { modifier ->
+        Box(modifier) {
+            when {
+                browseCategory != null -> MovieCategoryGrid(categoryMovies, viewModel, onOpenMovie)
+                !hasContent -> when {
+                    vodLoading || isSyncing -> LoadingVod(stringResource(R.string.vod_loading_movies))
+                    hasSources && loadFailure != null -> VodLoadFailed(
+                        stringResource(R.string.vod_movies_failed),
+                        loadFailure!!,
+                        onRetry = { viewModel.refreshVod() },
+                    )
+                    hasSources -> EmptyVod(stringResource(R.string.vod_no_movies), stringResource(R.string.vod_no_movies_provider))
+                    else -> EmptyVod(stringResource(R.string.vod_no_movies), stringResource(R.string.vod_no_movies_add))
+                }
+                else -> LazyColumn(
+                    contentPadding = PaddingValues(vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    if (resume.isNotEmpty()) item(key = "cw") { ContinueWatchingRow(resume, onResume) }
+                    if (recommended.isNotEmpty()) item(key = "rec") {
+                        MoviePosterRow(stringResource(R.string.vod_recommended), recommended, onOpenMovie)
+                    }
+                    if (recentlyAdded.isNotEmpty()) item(key = "recent") {
+                        MoviePosterRow(stringResource(R.string.vod_recently_added), recentlyAdded, onOpenMovie)
+                    }
+                    items(genreRows, key = { "g:${it.genre}" }) { group ->
+                        MoviePosterRow(group.genre, group.items, onOpenMovie)
+                    }
+                }
+            }
+        }
+    }
+
+    if (prefersVodCategoryPicker(isTelevision)) {
+        VodCategoryPickerLayout(
+            allLabel = stringResource(R.string.vod_all),
+            categories = categories,
+            selectedCategory = browseCategory,
+            sources = sources,
+            selectedSource = selectedSource,
+            onSelectAll = {
+                browseCategory = null
+                viewModel.selectMovieCategory(null)
+            },
+            onSelectCategory = { category ->
+                browseCategory = category.browseKey()
+                viewModel.selectVodSource(category.sourceId)
+                viewModel.selectMovieCategory(category.id)
+            },
+            onSelectAllSources = { browseCategory = null; viewModel.selectVodSource(null) },
+            onSelectSource = { id -> browseCategory = null; viewModel.selectVodSource(id) },
+            content = pane,
+        )
+        return
+    }
 
     Row(Modifier.fillMaxSize()) {
         VodCategoryRail(
@@ -133,7 +192,7 @@ fun MoviesScreen(
                 viewModel.selectMovieCategory(null)
             },
             onSelectCategory = { category ->
-                browseCategory = "${category.sourceId}:${category.id}"
+                browseCategory = category.browseKey()
                 viewModel.selectVodSource(category.sourceId)
                 viewModel.selectMovieCategory(category.id)
             },
@@ -142,37 +201,7 @@ fun MoviesScreen(
         )
         Column(Modifier.weight(1f).fillMaxHeight()) {
             SearchAffordance(onOpenSearch)
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                when {
-                    browseCategory != null -> MovieCategoryGrid(categoryMovies, viewModel, onOpenMovie)
-                    !hasContent -> when {
-                        vodLoading || isSyncing -> LoadingVod(stringResource(R.string.vod_loading_movies))
-                        hasSources && loadFailure != null -> VodLoadFailed(
-                            stringResource(R.string.vod_movies_failed),
-                            loadFailure!!,
-                            onRetry = { viewModel.refreshVod() },
-                        )
-                        hasSources -> EmptyVod(stringResource(R.string.vod_no_movies), stringResource(R.string.vod_no_movies_provider))
-                        else -> EmptyVod(stringResource(R.string.vod_no_movies), stringResource(R.string.vod_no_movies_add))
-                    }
-                    else -> LazyColumn(
-                        contentPadding = PaddingValues(vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp),
-                        modifier = Modifier.fillMaxSize(),
-                    ) {
-                        if (resume.isNotEmpty()) item(key = "cw") { ContinueWatchingRow(resume, onResume) }
-                        if (recommended.isNotEmpty()) item(key = "rec") {
-                            MoviePosterRow(stringResource(R.string.vod_recommended), recommended, onOpenMovie)
-                        }
-                        if (recentlyAdded.isNotEmpty()) item(key = "recent") {
-                            MoviePosterRow(stringResource(R.string.vod_recently_added), recentlyAdded, onOpenMovie)
-                        }
-                        items(genreRows, key = { "g:${it.genre}" }) { group ->
-                            MoviePosterRow(group.genre, group.items, onOpenMovie)
-                        }
-                    }
-                }
-            }
+            pane(Modifier.weight(1f).fillMaxWidth())
         }
     }
 }
@@ -188,6 +217,7 @@ fun SeriesScreen(
     onOpenSearch: () -> Unit,
     hasSources: Boolean,
     isSyncing: Boolean,
+    isTelevision: Boolean = false,
     viewModel: VodViewModel = viewModel(),
 ) {
     val categories by viewModel.seriesCategories.collectAsState()
@@ -209,12 +239,66 @@ fun SeriesScreen(
     var browseCategory by rememberSaveable { mutableStateOf<String?>(null) }
 
     LaunchedEffect(categories, browseCategory) {
-        if (browseCategory != null && categories.isNotEmpty() && categories.none { "${it.sourceId}:${it.id}" == browseCategory }) {
+        if (browseCategory != null && categories.isNotEmpty() && categories.none { it.browseKey() == browseCategory }) {
             browseCategory = null
         }
     }
 
     val hasContent = resume.isNotEmpty() || recentlyAdded.isNotEmpty() || genreRows.isNotEmpty()
+
+    val pane: @Composable (Modifier) -> Unit = { modifier ->
+        Box(modifier) {
+            when {
+                browseCategory != null -> SeriesCategoryGrid(categorySeries, onOpenSeries)
+                !hasContent -> when {
+                    vodLoading || isSyncing -> LoadingVod(stringResource(R.string.vod_loading_shows))
+                    hasSources && loadFailure != null -> VodLoadFailed(
+                        stringResource(R.string.vod_shows_failed),
+                        loadFailure!!,
+                        onRetry = { viewModel.refreshVod() },
+                    )
+                    hasSources -> EmptyVod(stringResource(R.string.vod_no_shows), stringResource(R.string.vod_no_shows_provider))
+                    else -> EmptyVod(stringResource(R.string.vod_no_shows), stringResource(R.string.vod_no_shows_add))
+                }
+                else -> LazyColumn(
+                    contentPadding = PaddingValues(vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    if (resume.isNotEmpty()) item(key = "cw") { ContinueWatchingRow(resume, onResume) }
+                    if (recentlyAdded.isNotEmpty()) item(key = "recent") {
+                        SeriesPosterRow(stringResource(R.string.vod_recently_added), recentlyAdded, onOpenSeries)
+                    }
+                    items(genreRows, key = { "g:${it.genre}" }) { group ->
+                        SeriesPosterRow(group.genre, group.items, onOpenSeries)
+                    }
+                }
+            }
+        }
+    }
+
+    if (prefersVodCategoryPicker(isTelevision)) {
+        VodCategoryPickerLayout(
+            allLabel = stringResource(R.string.vod_all),
+            categories = categories,
+            selectedCategory = browseCategory,
+            sources = sources,
+            selectedSource = selectedSource,
+            onSelectAll = {
+                browseCategory = null
+                viewModel.selectSeriesCategory(null)
+            },
+            onSelectCategory = { category ->
+                browseCategory = category.browseKey()
+                viewModel.selectVodSource(category.sourceId)
+                viewModel.selectSeriesCategory(category.id)
+            },
+            onSelectAllSources = { browseCategory = null; viewModel.selectVodSource(null) },
+            onSelectSource = { id -> browseCategory = null; viewModel.selectVodSource(id) },
+            content = pane,
+        )
+        return
+    }
 
     Row(Modifier.fillMaxSize()) {
         VodCategoryRail(
@@ -229,7 +313,7 @@ fun SeriesScreen(
                 viewModel.selectSeriesCategory(null)
             },
             onSelectCategory = { category ->
-                browseCategory = "${category.sourceId}:${category.id}"
+                browseCategory = category.browseKey()
                 viewModel.selectVodSource(category.sourceId)
                 viewModel.selectSeriesCategory(category.id)
             },
@@ -238,34 +322,7 @@ fun SeriesScreen(
         )
         Column(Modifier.weight(1f).fillMaxHeight()) {
             SearchAffordance(onOpenSearch)
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                when {
-                    browseCategory != null -> SeriesCategoryGrid(categorySeries, onOpenSeries)
-                    !hasContent -> when {
-                        vodLoading || isSyncing -> LoadingVod(stringResource(R.string.vod_loading_shows))
-                        hasSources && loadFailure != null -> VodLoadFailed(
-                            stringResource(R.string.vod_shows_failed),
-                            loadFailure!!,
-                            onRetry = { viewModel.refreshVod() },
-                        )
-                        hasSources -> EmptyVod(stringResource(R.string.vod_no_shows), stringResource(R.string.vod_no_shows_provider))
-                        else -> EmptyVod(stringResource(R.string.vod_no_shows), stringResource(R.string.vod_no_shows_add))
-                    }
-                    else -> LazyColumn(
-                        contentPadding = PaddingValues(vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp),
-                        modifier = Modifier.fillMaxSize(),
-                    ) {
-                        if (resume.isNotEmpty()) item(key = "cw") { ContinueWatchingRow(resume, onResume) }
-                        if (recentlyAdded.isNotEmpty()) item(key = "recent") {
-                            SeriesPosterRow(stringResource(R.string.vod_recently_added), recentlyAdded, onOpenSeries)
-                        }
-                        items(genreRows, key = { "g:${it.genre}" }) { group ->
-                            SeriesPosterRow(group.genre, group.items, onOpenSeries)
-                        }
-                    }
-                }
-            }
+            pane(Modifier.weight(1f).fillMaxWidth())
         }
     }
 }
@@ -797,15 +854,9 @@ private fun VodCategoryRail(
             item(key = "all") {
                 VodRailEntry(label = allLabel, selected = selectedCategory == null, onClick = onSelectAll)
             }
-            items(categories, key = { "${it.sourceId}:${it.id}" }) { category ->
-                val categoryKey = "${category.sourceId}:${category.id}"
-                val sourceName = sources.firstOrNull { it.id == category.sourceId }?.name
-                val label = if (selectedSource == null && sources.size > 1 && sourceName != null) {
-                    "$sourceName · ${category.name}"
-                } else {
-                    category.name
-                }
-                VodRailEntry(label = label, selected = selectedCategory == categoryKey) {
+            items(categories, key = { it.browseKey() }) { category ->
+                val label = categoryLabel(category, sources, selectedSource)
+                VodRailEntry(label = label, selected = selectedCategory == category.browseKey()) {
                     onSelectCategory(category)
                 }
             }

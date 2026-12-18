@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Chargement des épisodes…</string>
     <string name="vod_all">Tout</string>
     <string name="vod_search_hint">Rechercher des films et séries</string>
+    <string name="vod_category_button">Catégorie : %1$s</string>
+    <string name="vod_category_picker_title">Choisir une catégorie</string>
+    <string name="vod_category_filter_hint">Trouver une catégorie</string>
+    <string name="vod_category_none_match">Aucune catégorie ne correspond.</string>
+    <string name="common_close">Fermer</string>
     <string name="vod_continue_watching">Continuer à regarder</string>
     <string name="vod_large_provider_note">Un fournisseur avec beaucoup de contenu peut prendre quelques minutes la première fois.</string>
     <string name="vod_recommended">Recommandé pour vous</string>

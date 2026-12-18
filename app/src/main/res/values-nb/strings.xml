@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">Laster episoder…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Søk i filmer og serier</string>
+    <string name="vod_category_button">Kategori: %1$s</string>
+    <string name="vod_category_picker_title">Velg en kategori</string>
+    <string name="vod_category_filter_hint">Finn en kategori</string>
+    <string name="vod_category_none_match">Ingen kategorier passer.</string>
+    <string name="common_close">Lukk</string>
     <string name="vod_continue_watching">Fortsett å se</string>
     <string name="vod_large_provider_note">Hos en stor leverandør kan dette ta et par minutter første gang.</string>
     <string name="vod_recommended">Anbefalt for deg</string>

@@ -398,6 +398,11 @@
     <string name="vod_loading_episodes">エピソードを読み込み中…</string>
     <string name="vod_all">すべて</string>
     <string name="vod_search_hint">映画・TV番組を検索</string>
+    <string name="vod_category_button">カテゴリ: %1$s</string>
+    <string name="vod_category_picker_title">カテゴリを選択</string>
+    <string name="vod_category_filter_hint">カテゴリを検索</string>
+    <string name="vod_category_none_match">一致するカテゴリはありません。</string>
+    <string name="common_close">閉じる</string>
     <string name="vod_continue_watching">続きから再生</string>
     <string name="vod_large_provider_note">プロバイダーの規模が大きい場合、初回は数分かかることがあります。</string>
     <string name="vod_recommended">あなたへのおすすめ</string>
