@@ -17,12 +17,11 @@ import app.opentv.data.model.EpgFeed
 import app.opentv.data.model.Programme
 import app.opentv.data.model.Source
 import app.opentv.data.parser.ChannelNameNormalizer
+import app.opentv.data.parser.GuideCompression
 import app.opentv.data.parser.XmltvParser
 import app.opentv.data.remote.XtreamApi
-import java.io.BufferedInputStream
 import java.io.InputStream
 import java.util.concurrent.TimeUnit
-import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -447,9 +446,9 @@ class EpgRepository(
     /**
      * Opens a feed as a decompressed XML stream.
      *
-     * Several of the free guide sources publish `.gz` files (a national guide compresses
-     * roughly 10:1), and providers occasionally gzip xmltv.php without saying so. Sniffing
-     * the first two bytes for the gzip magic number handles both, regardless of what the
+     * Several of the free guide sources publish `.gz` or `.xz` files (a national guide
+     * compresses roughly 10:1), and providers occasionally gzip xmltv.php without saying so.
+     * [GuideCompression] sniffs the magic bytes, so all of these work regardless of what the
      * URL or the headers claim.
      */
     private suspend fun openFeedStream(feed: EpgFeed, window: GuideWindow): InputStream {
@@ -470,12 +469,7 @@ class EpgRepository(
             else -> throw IllegalStateException("Feed has no URL and no provider.")
         }
 
-        val buffered = BufferedInputStream(raw, 8 * 1024)
-        buffered.mark(2)
-        val b1 = buffered.read()
-        val b2 = buffered.read()
-        buffered.reset()
-        return if (b1 == 0x1f && b2 == 0x8b) GZIPInputStream(buffered) else buffered
+        return GuideCompression.open(raw)
     }
 
     private fun openUrl(url: String): InputStream {

@@ -57,9 +57,10 @@ copyleft, so none of them changes what this project owes — but their notices a
 | ZXing core (barcode / QR) | Apache-2.0 |
 | Coil | Apache-2.0 |
 | SMBJ (`com.hierynomus:smbj`) | Apache-2.0 |
+| XZ for Java (`org.tukaani:xz`) | 0BSD |
 | JUnit, Truth, Robolectric (test only) | Apache-2.0 / MIT |
 
-Apache-2.0 is compatible with GPL-3.0. Their copyright notices are reproduced in the jars
+Apache-2.0 and 0BSD are compatible with GPL-3.0 (0BSD places no conditions at all). Their copyright notices are reproduced in the jars
 themselves and are preserved by the build; nothing in this repository removes them.
 
 The XMLTV guides linked from the app (`docs`/the in-app guide settings) are third-party data,

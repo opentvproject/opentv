@@ -13,6 +13,7 @@
   All", which opens the full list (with a box to narrow it when there are many) and closes once you
   pick one. With more than one provider, provider chips sit above it, as on Live TV. TVs, tablets
   and other wide screens keep the side list. (#114)
+- XMLTV guides compressed with xz (`.xz`) now load, as do guides in a `.zip`; gzip keeps working. The format is recognised from the file itself, whatever the address or server says. (#115)
 
 ## 0.15.0
 
