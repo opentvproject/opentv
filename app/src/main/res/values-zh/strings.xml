@@ -153,7 +153,11 @@
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_note">电视盒子在“跟随系统”下会保持深色。选择“深色”或“浅色”可强制指定。</string>
     <string name="settings_section_content">内容</string>
-    <string name="settings_content_note">关闭不需要的内容可加快同步速度，随时可以重新开启。</string>
+    <string name="settings_content_note">隐藏你不看的内容。隐藏的部分不会同步，因此更新更快。</string>
+    <string name="settings_content_hide_title">隐藏%1$s？</string>
+    <string name="settings_content_hide_body">它的标签页和搜索结果将被隐藏，并且不再同步。你可以在 设置 → 内容 中重新打开。</string>
+    <string name="settings_content_hide_confirm">隐藏</string>
+    <string name="settings_content_last_one">至少要保留一个部分处于开启状态。</string>
     <string name="settings_content_live_subtitle">频道与节目单。</string>
     <string name="settings_content_movies_subtitle">电影库。</string>
     <string name="settings_content_series_subtitle">剧集库。</string>

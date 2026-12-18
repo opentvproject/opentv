@@ -117,7 +117,10 @@ class OpenTvApp : Application(), ImageLoaderFactory {
             // refresh window are skipped), but it is what makes the free regional guide turn
             // itself on and download the first time — without waiting for the user to find
             // the refresh button. ensureFeeds + auto-enable-by-region + matcher all live here.
-            graph.epgRepository.syncAll(System.currentTimeMillis(), force = false)
+            // Not with Live TV switched off in Settings → Content: the guide is part of it.
+            if (graph.settings.liveEnabled.value) {
+                graph.epgRepository.syncAll(System.currentTimeMillis(), force = false)
+            }
         }
     }
 }

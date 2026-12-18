@@ -153,7 +153,11 @@
     <string name="settings_theme_light">สว่าง</string>
     <string name="settings_theme_note">กล่องทีวีจะยังคงเป็นธีมมืดเมื่อเลือก \"ตามระบบ\" เลือกมืดหรือสว่างเพื่อบังคับใช้ธีมนั้น</string>
     <string name="settings_section_content">เนื้อหา</string>
-    <string name="settings_content_note">ปิดสิ่งที่คุณไม่ได้ใช้เพื่อให้ซิงค์เร็วขึ้น เปิดกลับมาได้ทุกเมื่อ</string>
+    <string name="settings_content_note">ซ่อนสิ่งที่คุณไม่ได้ดู ส่วนที่ซ่อนจะไม่ถูกซิงค์ การอัปเดตจึงเร็วขึ้น</string>
+    <string name="settings_content_hide_title">ซ่อน%1$sไหม</string>
+    <string name="settings_content_hide_body">แท็บและผลลัพธ์ในการค้นหาจะถูกซ่อน และจะไม่ถูกซิงค์ คุณเปิดกลับได้ที่ การตั้งค่า → เนื้อหา</string>
+    <string name="settings_content_hide_confirm">ซ่อน</string>
+    <string name="settings_content_last_one">ต้องเปิดไว้อย่างน้อยหนึ่งส่วน</string>
     <string name="settings_content_live_subtitle">ช่องต่าง ๆ และผังรายการทีวี</string>
     <string name="settings_content_movies_subtitle">คลังภาพยนตร์</string>
     <string name="settings_content_series_subtitle">คลังซีรีส์</string>

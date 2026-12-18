@@ -153,7 +153,11 @@
     <string name="settings_theme_light">ライト</string>
     <string name="settings_theme_note">テレビ機器では「システムに従う」を選んでもダークのままです。強制するには「ダーク」または「ライト」を選んでください。</string>
     <string name="settings_section_content">コンテンツ</string>
-    <string name="settings_content_note">使わない項目をオフにすると同期が速くなります。いつでも再度オンにできます。</string>
+    <string name="settings_content_note">見ないものは非表示にできます。非表示のセクションは同期されないため、更新が速くなります。</string>
+    <string name="settings_content_hide_title">%1$sを非表示にしますか？</string>
+    <string name="settings_content_hide_body">タブと検索結果が非表示になり、同期もされなくなります。設定 → コンテンツからいつでも再表示できます。</string>
+    <string name="settings_content_hide_confirm">非表示</string>
+    <string name="settings_content_last_one">少なくとも1つのセクションはオンのままにする必要があります。</string>
     <string name="settings_content_live_subtitle">チャンネルと番組表。</string>
     <string name="settings_content_movies_subtitle">映画ライブラリ。</string>
     <string name="settings_content_series_subtitle">TV番組ライブラリ。</string>

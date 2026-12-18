@@ -153,7 +153,11 @@
     <string name="settings_theme_light">라이트</string>
     <string name="settings_theme_note">TV 셋톱박스는 \'시스템 설정 따르기\'를 선택해도 다크 모드로 유지됩니다. 강제로 지정하려면 다크 또는 라이트를 선택하세요.</string>
     <string name="settings_section_content">콘텐츠</string>
-    <string name="settings_content_note">사용하지 않는 항목을 꺼두면 동기화 속도가 빨라집니다. 언제든지 다시 켤 수 있습니다.</string>
+    <string name="settings_content_note">보지 않는 항목은 숨기세요. 숨긴 섹션은 동기화되지 않아 업데이트가 더 빠릅니다.</string>
+    <string name="settings_content_hide_title">%1$s을(를) 숨길까요?</string>
+    <string name="settings_content_hide_body">해당 탭과 검색 결과가 숨겨지고 동기화되지 않습니다. 설정 → 콘텐츠에서 다시 켤 수 있습니다.</string>
+    <string name="settings_content_hide_confirm">숨기기</string>
+    <string name="settings_content_last_one">최소 하나의 섹션은 켜져 있어야 합니다.</string>
     <string name="settings_content_live_subtitle">채널 및 편성표.</string>
     <string name="settings_content_movies_subtitle">영화 라이브러리.</string>
     <string name="settings_content_series_subtitle">시리즈 라이브러리.</string>

@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Світла</string>
     <string name="settings_theme_note">На ТВ-приставках тема залишається темною при виборі «Як у системі». Виберіть «Темна» або «Світла», щоб задати примусово.</string>
     <string name="settings_section_content">Вміст</string>
-    <string name="settings_content_note">Вимкніть те, чим не користуєтеся, щоб синхронізація йшла швидше. Увімкнути можна будь-коли.</string>
+    <string name="settings_content_note">Сховайте те, що не дивитеся. Приховані розділи не синхронізуються, тож оновлення швидше.</string>
+    <string name="settings_content_hide_title">Сховати розділ «%1$s»?</string>
+    <string name="settings_content_hide_body">Його вкладку та результати в Пошуку буде приховано, і він не синхронізуватиметься. Увімкнути його знову можна в Налаштування → Вміст.</string>
+    <string name="settings_content_hide_confirm">Сховати</string>
+    <string name="settings_content_last_one">Принаймні один розділ має залишатися ввімкненим.</string>
     <string name="settings_content_live_subtitle">Канали та програма передач.</string>
     <string name="settings_content_movies_subtitle">Бібліотека фільмів.</string>
     <string name="settings_content_series_subtitle">Бібліотека серіалів.</string>

@@ -75,7 +75,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
-import kotlinx.coroutines.flow.distinctUntilChanged
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -146,28 +145,17 @@ fun MainScreen(
     activeProfileName: String,
     onOpenVoiceSearch: () -> Unit = onOpenSearch,
 ) {
-    // Content-type toggles: switching a type off skips its sync (CatalogRepository). Its tab goes
-    // only when there is also nothing of that type on the device — a type switched off to sync
-    // faster, with its channels or films still there and still found by Search, used to lose its
-    // tab and leave no way to them (#106). Recordings is never a content type, so it always stays,
-    // which also means there is always at least one tab and never a blank shell.
+    // Sections (Settings → Content): a tab shows exactly when its section is on. A section that is
+    // off is also left out of Search and sync, so there is nothing of it to reach (#106). The last
+    // section can't be switched off, and Recordings (Library) is always there, so the shell is
+    // never empty.
     val context = LocalContext.current
     val settings = remember { AppSettings.get(context) }
     val liveEnabled by settings.liveEnabled.collectAsState()
     val moviesEnabled by settings.moviesEnabled.collectAsState()
     val seriesEnabled by settings.seriesEnabled.collectAsState()
-    val database = remember { ServiceLocator.get(context).database }
-    val hasLive by remember { database.channels().observeAny().distinctUntilChanged() }.collectAsState(null as Boolean?)
-    val hasMovies by remember { database.movies().observeAny().distinctUntilChanged() }.collectAsState(null as Boolean?)
-    val hasSeries by remember { database.series().observeAny().distinctUntilChanged() }.collectAsState(null as Boolean?)
-    val visibleTabs = remember(liveEnabled, moviesEnabled, seriesEnabled, hasLive, hasMovies, hasSeries) {
-        visibleTabs(
-            // Until the database has answered, a tab is assumed to have something: hiding it for
-            // that moment would bounce a viewer coming back to it onto another tab.
-            live = liveEnabled || hasLive != false,
-            movies = moviesEnabled || hasMovies != false,
-            series = seriesEnabled || hasSeries != false,
-        )
+    val visibleTabs = remember(liveEnabled, moviesEnabled, seriesEnabled) {
+        visibleTabs(live = liveEnabled, movies = moviesEnabled, series = seriesEnabled)
     }
     // The default/home tab is the first visible one — Live TV.
     val homeTab = visibleTabs.first()

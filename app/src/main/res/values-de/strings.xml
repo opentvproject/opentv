@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_note">TV-Boxen bleiben bei „Systemeinstellung folgen” dunkel. Wähle Dunkel oder Hell, um es zu erzwingen.</string>
     <string name="settings_section_content">Inhalt</string>
-    <string name="settings_content_note">Schalte aus, was du nicht brauchst, um schneller zu synchronisieren. Du kannst es jederzeit wieder einschalten.</string>
+    <string name="settings_content_note">Blende aus, was du nicht schaust. Ausgeblendete Bereiche werden nicht synchronisiert, so geht die Aktualisierung schneller.</string>
+    <string name="settings_content_hide_title">%1$s ausblenden?</string>
+    <string name="settings_content_hide_body">Der Tab und seine Ergebnisse in der Suche werden ausgeblendet und nicht mehr synchronisiert. Du kannst ihn unter Einstellungen → Inhalt wieder einschalten.</string>
+    <string name="settings_content_hide_confirm">Ausblenden</string>
+    <string name="settings_content_last_one">Mindestens ein Bereich muss eingeschaltet bleiben.</string>
     <string name="settings_content_live_subtitle">Sender und TV-Guide.</string>
     <string name="settings_content_movies_subtitle">Die Filmbibliothek.</string>
     <string name="settings_content_series_subtitle">Die Serienbibliothek.</string>

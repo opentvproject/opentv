@@ -553,6 +553,8 @@ class EpgRepository(
         nowUtcMillis: Long,
         limit: Int = GuideSearch.RESULT_LIMIT,
     ): List<GuideSearch.Hit> = withContext(Dispatchers.IO) {
+        // The guide belongs to Live TV: with that section switched off, Search finds no programmes.
+        if (!settings.liveEnabled.value) return@withContext emptyList()
         val pattern = GuideSearch.likePattern(query) ?: return@withContext emptyList()
         val offsets = settings.epgOffsets.value
         val spread = EpgOffsets.maxSpreadMillis(offsets)

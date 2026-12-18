@@ -153,7 +153,11 @@
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_note">تبقى أجهزة التلفاز داكنة عند اختيار «اتباع النظام». اختر داكن أو فاتح لفرض أحدهما.</string>
     <string name="settings_section_content">المحتوى</string>
-    <string name="settings_content_note">أوقف تشغيل ما لا تستخدمه لتسريع المزامنة. يمكنك إعادة تشغيله في أي وقت.</string>
+    <string name="settings_content_note">أخفِ ما لا تشاهده. الأقسام المخفية لا تتم مزامنتها، لذا تصبح التحديثات أسرع.</string>
+    <string name="settings_content_hide_title">إخفاء %1$s؟</string>
+    <string name="settings_content_hide_body">سيتم إخفاء علامة التبويب الخاصة به ونتائجه في البحث، ولن تتم مزامنته. يمكنك إعادة تشغيله من الإعدادات ← المحتوى.</string>
+    <string name="settings_content_hide_confirm">إخفاء</string>
+    <string name="settings_content_last_one">يجب أن يبقى قسم واحد على الأقل مفعّلًا.</string>
     <string name="settings_content_live_subtitle">القنوات ودليل البرامج.</string>
     <string name="settings_content_movies_subtitle">مكتبة الأفلام.</string>
     <string name="settings_content_series_subtitle">مكتبة المسلسلات.</string>

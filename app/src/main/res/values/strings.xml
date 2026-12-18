@@ -351,7 +351,11 @@
     <string name="settings_size_reset">Reset</string>
     <string name="settings_size_percent">%1$d%%</string>
     <string name="settings_section_content">Content</string>
-    <string name="settings_content_note">Turn off what you don\'t use to sync faster. Turn back on anytime.</string>
+    <string name="settings_content_note">Hide what you don\'t watch. Hidden sections aren\'t synced, so updates are faster.</string>
+    <string name="settings_content_hide_title">Hide %1$s?</string>
+    <string name="settings_content_hide_body">Its tab and its results in Search will be hidden, and it won\'t sync. You can turn it back on in Settings → Content.</string>
+    <string name="settings_content_hide_confirm">Hide</string>
+    <string name="settings_content_last_one">At least one section has to stay on.</string>
     <string name="settings_content_live_subtitle">Channels and the TV guide.</string>
     <string name="settings_content_movies_subtitle">The movie library.</string>
     <string name="settings_content_series_subtitle">The series library.</string>

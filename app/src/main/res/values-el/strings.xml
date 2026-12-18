@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Φωτεινό</string>
     <string name="settings_theme_note">Οι συσκευές τηλεόρασης παραμένουν σκούρες στην επιλογή «Ακολούθηση συστήματος». Επιλέξτε Σκούρο ή Φωτεινό για να το ορίσετε.</string>
     <string name="settings_section_content">Περιεχόμενο</string>
-    <string name="settings_content_note">Απενεργοποιήστε ό,τι δεν χρησιμοποιείτε για ταχύτερο συγχρονισμό. Ενεργοποιήστε το ξανά όποτε θέλετε.</string>
+    <string name="settings_content_note">Αποκρύψτε ό,τι δεν παρακολουθείτε. Οι κρυφές ενότητες δεν συγχρονίζονται, οπότε οι ενημερώσεις γίνονται πιο γρήγορα.</string>
+    <string name="settings_content_hide_title">Απόκρυψη: %1$s;</string>
+    <string name="settings_content_hide_body">Η καρτέλα και τα αποτελέσματά της στην Αναζήτηση θα κρυφτούν και δεν θα συγχρονίζεται. Μπορείτε να την ενεργοποιήσετε ξανά από Ρυθμίσεις → Περιεχόμενο.</string>
+    <string name="settings_content_hide_confirm">Απόκρυψη</string>
+    <string name="settings_content_last_one">Τουλάχιστον μία ενότητα πρέπει να μείνει ενεργή.</string>
     <string name="settings_content_live_subtitle">Κανάλια και οδηγός τηλεόρασης.</string>
     <string name="settings_content_movies_subtitle">Η βιβλιοθήκη ταινιών.</string>
     <string name="settings_content_series_subtitle">Η βιβλιοθήκη σειρών.</string>

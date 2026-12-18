@@ -270,7 +270,11 @@
     <string name="settings_ui_size_title">Tamaño de la interfaz</string>
     <string name="settings_ui_size_note">Escala el texto y los elementos de la interfaz en toda la aplicación.</string>
     <string name="settings_section_content">Contenido</string>
-    <string name="settings_content_note">Desactiva lo que no uses para sincronizar más rápido. Vuelve a activarlo cuando quieras.</string>
+    <string name="settings_content_note">Oculta lo que no ves. Las secciones ocultas no se sincronizan, así que las actualizaciones son más rápidas.</string>
+    <string name="settings_content_hide_title">¿Ocultar %1$s?</string>
+    <string name="settings_content_hide_body">Su pestaña y sus resultados en Buscar se ocultarán y no se sincronizará. Puedes volver a activarla en Ajustes → Contenido.</string>
+    <string name="settings_content_hide_confirm">Ocultar</string>
+    <string name="settings_content_last_one">Al menos una sección tiene que seguir activada.</string>
     <string name="settings_content_live_subtitle">Canales y la guía de TV.</string>
     <string name="settings_content_movies_subtitle">La biblioteca de películas.</string>
     <string name="settings_content_series_subtitle">La biblioteca de series.</string>

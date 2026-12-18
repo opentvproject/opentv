@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Jasny</string>
     <string name="settings_theme_note">Dekodery TV pozostają ciemne przy opcji \"Zgodnie z systemem\". Wybierz Ciemny lub Jasny, aby to wymusić.</string>
     <string name="settings_section_content">Zawartość</string>
-    <string name="settings_content_note">Wyłącz to, czego nie używasz, aby przyspieszyć synchronizację. Możesz włączyć ponownie w dowolnym momencie.</string>
+    <string name="settings_content_note">Ukryj to, czego nie oglądasz. Ukryte sekcje nie są synchronizowane, więc aktualizacja jest szybsza.</string>
+    <string name="settings_content_hide_title">Ukryć: %1$s?</string>
+    <string name="settings_content_hide_body">Karta i jej wyniki w Wyszukiwaniu zostaną ukryte, a sekcja nie będzie synchronizowana. Możesz ją z powrotem włączyć w Ustawienia → Zawartość.</string>
+    <string name="settings_content_hide_confirm">Ukryj</string>
+    <string name="settings_content_last_one">Co najmniej jedna sekcja musi pozostać włączona.</string>
     <string name="settings_content_live_subtitle">Kanały i przewodnik TV.</string>
     <string name="settings_content_movies_subtitle">Biblioteka filmów.</string>
     <string name="settings_content_series_subtitle">Biblioteka seriali.</string>

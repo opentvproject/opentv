@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Ljust</string>
     <string name="settings_theme_note">TV-boxar förblir mörka vid \"Följ systemet\". Välj Mörkt eller Ljust för att tvinga fram det.</string>
     <string name="settings_section_content">Innehåll</string>
-    <string name="settings_content_note">Stäng av det du inte använder för att synka snabbare. Slå på det igen när som helst.</string>
+    <string name="settings_content_note">Dölj det du inte tittar på. Dolda avsnitt synkas inte, så uppdateringar går snabbare.</string>
+    <string name="settings_content_hide_title">Dölja %1$s?</string>
+    <string name="settings_content_hide_body">Fliken och dess resultat i Sök döljs, och den synkas inte. Du kan slå på den igen under Inställningar → Innehåll.</string>
+    <string name="settings_content_hide_confirm">Dölj</string>
+    <string name="settings_content_last_one">Minst ett avsnitt måste vara påslaget.</string>
     <string name="settings_content_live_subtitle">Kanaler och TV-guiden.</string>
     <string name="settings_content_movies_subtitle">Filmbiblioteket.</string>
     <string name="settings_content_series_subtitle">Seriebiblioteket.</string>

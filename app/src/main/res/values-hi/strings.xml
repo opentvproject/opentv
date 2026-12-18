@@ -153,7 +153,11 @@
     <string name="settings_theme_light">लाइट</string>
     <string name="settings_theme_note">\"सिस्टम फॉलो करें\" पर टीवी बॉक्स डार्क ही रहते हैं। इसे तय करने के लिए डार्क या लाइट चुनें।</string>
     <string name="settings_section_content">सामग्री</string>
-    <string name="settings_content_note">तेज़ सिंक के लिए जो इस्तेमाल न करें उसे बंद करें। इसे कभी भी वापस चालू करें।</string>
+    <string name="settings_content_note">जो आप नहीं देखते उसे छिपाएँ। छिपे हुए सेक्शन सिंक नहीं होते, इसलिए अपडेट तेज़ होते हैं।</string>
+    <string name="settings_content_hide_title">%1$s छिपाएँ?</string>
+    <string name="settings_content_hide_body">इसका टैब और खोज में इसके नतीजे छिप जाएँगे, और यह सिंक नहीं होगा। आप इसे सेटिंग्स → सामग्री में फिर से चालू कर सकते हैं।</string>
+    <string name="settings_content_hide_confirm">छिपाएँ</string>
+    <string name="settings_content_last_one">कम से कम एक सेक्शन चालू रहना चाहिए।</string>
     <string name="settings_content_live_subtitle">चैनल और टीवी गाइड।</string>
     <string name="settings_content_movies_subtitle">फ़िल्म लाइब्रेरी।</string>
     <string name="settings_content_series_subtitle">सीरीज़ लाइब्रेरी।</string>

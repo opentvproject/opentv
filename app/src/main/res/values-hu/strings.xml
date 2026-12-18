@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Világos</string>
     <string name="settings_theme_note">A TV-eszközök sötét témában maradnak a „Rendszer követése” beállításnál. Válassza a Sötét vagy Világos lehetőséget a kényszerítéséhez.</string>
     <string name="settings_section_content">Tartalom</string>
-    <string name="settings_content_note">Kapcsolja ki, amit nem használ, a gyorsabb szinkronizálásért. Bármikor visszakapcsolhatja.</string>
+    <string name="settings_content_note">Rejtsd el, amit nem nézel. A rejtett részek nem szinkronizálódnak, így gyorsabb a frissítés.</string>
+    <string name="settings_content_hide_title">Elrejted: %1$s?</string>
+    <string name="settings_content_hide_body">A lapja és a keresési találatai elrejtődnek, és nem szinkronizálódik. A Beállítások → Tartalom alatt bármikor visszakapcsolhatod.</string>
+    <string name="settings_content_hide_confirm">Elrejtés</string>
+    <string name="settings_content_last_one">Legalább egy résznek bekapcsolva kell maradnia.</string>
     <string name="settings_content_live_subtitle">Csatornák és a műsorújság.</string>
     <string name="settings_content_movies_subtitle">A filmkönyvtár.</string>
     <string name="settings_content_series_subtitle">A sorozatkönyvtár.</string>

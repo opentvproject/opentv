@@ -780,41 +780,62 @@ class AppSettings private constructor(context: Context) {
     // ---- Content types -----------------------------------------------------------------------
 
     /**
-     * Which content types the user wants synced and shown. Turning one off skips fetching that
-     * type's catalogue on the next sync (the speed-up) and hides its tab; already-synced rows are
-     * left in place, so turning it back on and refreshing brings everything straight back.
+     * Which sections (Live TV, Movies, Shows) are shown. A section switched off loses its tab,
+     * drops out of Search and My Views, and is skipped when syncing (see [ContentSections]).
+     * Already-synced rows are left in place, so switching it back on shows them straight away
+     * while a fresh sync runs. The last section that is on can't be switched off.
      */
-    private val _liveEnabled = MutableStateFlow(prefs.getBoolean(KEY_CONTENT_LIVE, true))
+    private val initialSections = ContentSections.normalised(
+        ContentSections.State(
+            live = prefs.getBoolean(KEY_CONTENT_LIVE, true),
+            movies = prefs.getBoolean(KEY_CONTENT_MOVIES, true),
+            series = prefs.getBoolean(KEY_CONTENT_SERIES, true),
+        ),
+    )
+
+    private val _liveEnabled = MutableStateFlow(initialSections.live)
     val liveEnabled: StateFlow<Boolean> = _liveEnabled.asStateFlow()
 
-    private val _moviesEnabled = MutableStateFlow(prefs.getBoolean(KEY_CONTENT_MOVIES, true))
+    private val _moviesEnabled = MutableStateFlow(initialSections.movies)
     val moviesEnabled: StateFlow<Boolean> = _moviesEnabled.asStateFlow()
 
-    private val _seriesEnabled = MutableStateFlow(prefs.getBoolean(KEY_CONTENT_SERIES, true))
+    private val _seriesEnabled = MutableStateFlow(initialSections.series)
     val seriesEnabled: StateFlow<Boolean> = _seriesEnabled.asStateFlow()
 
-    fun setLiveEnabled(enabled: Boolean) {
-        prefs.edit().putBoolean(KEY_CONTENT_LIVE, enabled).apply()
-        _liveEnabled.value = enabled
+    /** The three section switches as they stand now. */
+    fun contentSections(): ContentSections.State =
+        ContentSections.State(_liveEnabled.value, _moviesEnabled.value, _seriesEnabled.value)
+
+    /**
+     * Switch a section on or off. Returns false, changing nothing, when asked to switch off the
+     * last section still on.
+     */
+    fun setSectionEnabled(section: ContentSection, enabled: Boolean): Boolean {
+        if (!enabled && !ContentSections.canTurnOff(section, contentSections())) return false
+        when (section) {
+            ContentSection.LIVE -> {
+                prefs.edit().putBoolean(KEY_CONTENT_LIVE, enabled).apply()
+                _liveEnabled.value = enabled
+            }
+            // Also reset the VOD freshness stamp so the next Movies/Shows open re-syncs immediately
+            // rather than waiting out the cache TTL — turning a section on should show it now.
+            ContentSection.MOVIES -> {
+                prefs.edit().putBoolean(KEY_CONTENT_MOVIES, enabled).clearVodSyncStamps().apply()
+                _moviesEnabled.value = enabled
+            }
+            ContentSection.SERIES -> {
+                prefs.edit().putBoolean(KEY_CONTENT_SERIES, enabled).clearVodSyncStamps().apply()
+                _seriesEnabled.value = enabled
+            }
+        }
+        return true
     }
 
-    fun setMoviesEnabled(enabled: Boolean) {
-        // Also reset the VOD freshness stamp so the next Movies/Shows open re-syncs immediately
-        // rather than waiting out the cache TTL — turning a content type on should show it now.
-        prefs.edit()
-            .putBoolean(KEY_CONTENT_MOVIES, enabled)
-            .clearVodSyncStamps()
-            .apply()
-        _moviesEnabled.value = enabled
-    }
+    fun setLiveEnabled(enabled: Boolean): Boolean = setSectionEnabled(ContentSection.LIVE, enabled)
 
-    fun setSeriesEnabled(enabled: Boolean) {
-        prefs.edit()
-            .putBoolean(KEY_CONTENT_SERIES, enabled)
-            .clearVodSyncStamps()
-            .apply()
-        _seriesEnabled.value = enabled
-    }
+    fun setMoviesEnabled(enabled: Boolean): Boolean = setSectionEnabled(ContentSection.MOVIES, enabled)
+
+    fun setSeriesEnabled(enabled: Boolean): Boolean = setSectionEnabled(ContentSection.SERIES, enabled)
 
     /**
      * UI language override. Blank = follow the device; otherwise a BCP-47 tag ("en", "es").

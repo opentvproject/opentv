@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Светла</string>
     <string name="settings_theme_note">Телевизионните приставки остават тъмни при „Според системата“. Изберете Тъмна или Светла, за да я зададете принудително.</string>
     <string name="settings_section_content">Съдържание</string>
-    <string name="settings_content_note">Изключете това, което не използвате, за да синхронизирате по-бързо. Можете да го включите обратно по всяко време.</string>
+    <string name="settings_content_note">Скрийте това, което не гледате. Скритите раздели не се синхронизират, така че обновяването е по-бързо.</string>
+    <string name="settings_content_hide_title">Да се скрие ли %1$s?</string>
+    <string name="settings_content_hide_body">Разделът и резултатите му в Търсене ще бъдат скрити и няма да се синхронизира. Можете да го включите отново от Настройки → Съдържание.</string>
+    <string name="settings_content_hide_confirm">Скриване</string>
+    <string name="settings_content_last_one">Поне един раздел трябва да остане включен.</string>
     <string name="settings_content_live_subtitle">Канали и телевизионна програма.</string>
     <string name="settings_content_movies_subtitle">Библиотеката с филми.</string>
     <string name="settings_content_series_subtitle">Библиотеката със сериали.</string>

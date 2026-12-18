@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Svetlý</string>
     <string name="settings_theme_note">TV zariadenia zostávajú pri nastavení „Podľa systému“ tmavé. Ak to chcete vynútiť, vyberte Tmavý alebo Svetlý.</string>
     <string name="settings_section_content">Obsah</string>
-    <string name="settings_content_note">Vypnite to, čo nepoužívate, a synchronizácia bude rýchlejšia. Kedykoľvek to môžete znova zapnúť.</string>
+    <string name="settings_content_note">Skryte, čo nepozeráte. Skryté sekcie sa nesynchronizujú, takže aktualizácie sú rýchlejšie.</string>
+    <string name="settings_content_hide_title">Skryť %1$s?</string>
+    <string name="settings_content_hide_body">Jeho karta aj výsledky vo Vyhľadávaní budú skryté a nebude sa synchronizovať. Znova ho zapnete v Nastavenia → Obsah.</string>
+    <string name="settings_content_hide_confirm">Skryť</string>
+    <string name="settings_content_last_one">Aspoň jedna sekcia musí zostať zapnutá.</string>
     <string name="settings_content_live_subtitle">Kanály a TV program.</string>
     <string name="settings_content_movies_subtitle">Knižnica filmov.</string>
     <string name="settings_content_series_subtitle">Knižnica seriálov.</string>

@@ -36,7 +36,10 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -194,9 +197,12 @@ class CatalogRepository(
         episodeDao.observeForSeries(sourceId, seriesId)
 
     // Searches ignore case and accents (see SearchFold): the database over-matches, and the rows
-    // are checked properly here before the usual cap is applied.
-    fun searchChannels(query: String): Flow<List<Channel>> = searchChannels(query, includeHidden = false)
+    // are checked properly here before the usual cap is applied. A section switched off in
+    // Settings → Content finds nothing: its tab is hidden, so Search must not lead back into it.
+    fun searchChannels(query: String): Flow<List<Channel>> =
+        whenSectionOn(settings.liveEnabled) { searchChannels(query, includeHidden = false) }
 
+    /** The channel manager's search (Settings): a tool for tidying channels, so not gated. */
     fun searchChannelsIncludingHidden(query: String): Flow<List<Channel>> =
         searchChannels(query, includeHidden = true)
 
@@ -208,13 +214,20 @@ class CatalogRepository(
                     .take(SEARCH_LIMIT).toList()
             }
 
-    fun searchMovies(query: String): Flow<List<Movie>> =
+    fun searchMovies(query: String): Flow<List<Movie>> = whenSectionOn(settings.moviesEnabled) {
         movieDao.searchLoose(SearchFold.likePattern(query), query.trim(), SEARCH_LOOSE_LIMIT)
             .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
+    }
 
-    fun searchSeries(query: String): Flow<List<Series>> =
+    fun searchSeries(query: String): Flow<List<Series>> = whenSectionOn(settings.seriesEnabled) {
         seriesDao.searchLoose(SearchFold.likePattern(query), query.trim(), SEARCH_LOOSE_LIMIT)
             .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
+    }
+
+    /** [results] while the section is on, nothing while it is off; follows the switch live. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun <T> whenSectionOn(section: Flow<Boolean>, results: () -> Flow<List<T>>): Flow<List<T>> =
+        section.flatMapLatest { on -> if (on) results() else flowOf(emptyList()) }
 
     suspend fun channel(id: Long): Channel? = channelDao.byId(id)
 

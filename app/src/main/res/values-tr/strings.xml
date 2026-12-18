@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Açık</string>
     <string name="settings_theme_note">TV kutuları \"Sistemi izle\" seçeneğinde koyu kalır. Zorlamak için Koyu veya Açık\'ı seçin.</string>
     <string name="settings_section_content">İçerik</string>
-    <string name="settings_content_note">Kullanmadıklarınızı kapatarak senkronizasyonu hızlandırın. İstediğiniz zaman tekrar açabilirsiniz.</string>
+    <string name="settings_content_note">İzlemediklerinizi gizleyin. Gizli bölümler eşitlenmez, bu yüzden güncellemeler daha hızlı olur.</string>
+    <string name="settings_content_hide_title">%1$s gizlensin mi?</string>
+    <string name="settings_content_hide_body">Sekmesi ve Arama\'daki sonuçları gizlenir ve eşitlenmez. Ayarlar → İçerik bölümünden yeniden açabilirsiniz.</string>
+    <string name="settings_content_hide_confirm">Gizle</string>
+    <string name="settings_content_last_one">En az bir bölüm açık kalmalıdır.</string>
     <string name="settings_content_live_subtitle">Kanallar ve TV rehberi.</string>
     <string name="settings_content_movies_subtitle">Film kitaplığı.</string>
     <string name="settings_content_series_subtitle">Dizi kitaplığı.</string>

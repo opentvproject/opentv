@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Terang</string>
     <string name="settings_theme_note">Perangkat TV tetap gelap pada \"Ikuti sistem\". Pilih Gelap atau Terang untuk memaksanya.</string>
     <string name="settings_section_content">Konten</string>
-    <string name="settings_content_note">Matikan yang tidak Anda pakai agar sinkronisasi lebih cepat. Bisa dinyalakan lagi kapan saja.</string>
+    <string name="settings_content_note">Sembunyikan yang tidak Anda tonton. Bagian yang disembunyikan tidak disinkronkan, jadi pembaruan lebih cepat.</string>
+    <string name="settings_content_hide_title">Sembunyikan %1$s?</string>
+    <string name="settings_content_hide_body">Tab dan hasilnya di Cari akan disembunyikan, dan tidak akan disinkronkan. Anda bisa menyalakannya lagi di Pengaturan → Konten.</string>
+    <string name="settings_content_hide_confirm">Sembunyikan</string>
+    <string name="settings_content_last_one">Setidaknya satu bagian harus tetap aktif.</string>
     <string name="settings_content_live_subtitle">Saluran dan panduan TV.</string>
     <string name="settings_content_movies_subtitle">Pustaka film.</string>
     <string name="settings_content_series_subtitle">Pustaka series.</string>

@@ -27,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -59,6 +60,8 @@ import android.widget.Toast
 import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
+import app.opentv.core.ContentSection
+import app.opentv.core.ContentSections
 import app.opentv.core.DecoderPreference
 import app.opentv.core.SizePercent
 import app.opentv.core.SleepTimer
@@ -116,6 +119,37 @@ fun AppSettingsScreen(
     val onRefreshContent: () -> Unit = {
         SyncWorker.refreshNow(context)
         Toast.makeText(context, refreshingMessage, Toast.LENGTH_SHORT).show()
+    }
+
+    // Section switches (#106). On needs no asking and syncs the section straight away. Off asks
+    // first — a stray tap on the row hid a whole tab — and the last section on can't go at all.
+    val sections = ContentSections.State(liveEnabled, moviesEnabled, seriesEnabled)
+    var confirmHide by remember { mutableStateOf<ContentSection?>(null) }
+    val lastOneMessage = stringResource(R.string.settings_content_last_one)
+    val onSectionToggle: (ContentSection, Boolean) -> Unit = { section, on ->
+        when {
+            on -> if (settings.setSectionEnabled(section, true)) onRefreshContent()
+            !ContentSections.canTurnOff(section, sections) ->
+                Toast.makeText(context, lastOneMessage, Toast.LENGTH_SHORT).show()
+            else -> confirmHide = section
+        }
+    }
+    confirmHide?.let { section ->
+        val name = stringResource(section.labelRes())
+        AlertDialog(
+            onDismissRequest = { confirmHide = null },
+            title = { Text(stringResource(R.string.settings_content_hide_title, name)) },
+            text = { Text(stringResource(R.string.settings_content_hide_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    settings.setSectionEnabled(section, false)
+                    confirmHide = null
+                }) { Text(stringResource(R.string.settings_content_hide_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmHide = null }) { Text(stringResource(R.string.common_cancel)) }
+            },
+        )
     }
 
     Column(
@@ -223,27 +257,20 @@ fun AppSettingsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(4.dp))
-            ContentToggleRow(
-                title = stringResource(R.string.nav_live_tv),
-                subtitle = stringResource(R.string.settings_content_live_subtitle),
-                checked = liveEnabled,
-                onToggle = settings::setLiveEnabled,
-                onRefresh = onRefreshContent,
-            )
-            ContentToggleRow(
-                title = stringResource(R.string.nav_movies),
-                subtitle = stringResource(R.string.settings_content_movies_subtitle),
-                checked = moviesEnabled,
-                onToggle = settings::setMoviesEnabled,
-                onRefresh = onRefreshContent,
-            )
-            ContentToggleRow(
-                title = stringResource(R.string.nav_shows),
-                subtitle = stringResource(R.string.settings_content_series_subtitle),
-                checked = seriesEnabled,
-                onToggle = settings::setSeriesEnabled,
-                onRefresh = onRefreshContent,
-            )
+            listOf(
+                ContentSection.LIVE to R.string.settings_content_live_subtitle,
+                ContentSection.MOVIES to R.string.settings_content_movies_subtitle,
+                ContentSection.SERIES to R.string.settings_content_series_subtitle,
+            ).forEach { (section, subtitle) ->
+                ContentToggleRow(
+                    title = stringResource(section.labelRes()),
+                    subtitle = stringResource(subtitle),
+                    checked = sections.isOn(section),
+                    canTurnOff = ContentSections.canTurnOff(section, sections),
+                    onToggle = { onSectionToggle(section, it) },
+                    onRefresh = onRefreshContent,
+                )
+            }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = onOpenCategories,
@@ -763,15 +790,17 @@ private fun ToggleRow(
 }
 
 /**
- * A [ToggleRow] with a refresh button in front of the switch: toggle the content type on/off, or
- * tap refresh to re-sync it now. Only the label column toggles on tap, so the refresh button and
- * switch stay independently focusable for d-pad users.
+ * A [ToggleRow] with a refresh button in front of the switch: toggle the section on/off, or tap
+ * refresh to re-sync it now. Only the label column toggles on tap, so the refresh button and
+ * switch stay independently focusable for d-pad users. Every tap goes through [onToggle], which
+ * asks before hiding anything; the last section on draws its switch greyed out.
  */
 @Composable
 private fun ContentToggleRow(
     title: String,
     subtitle: String,
     checked: Boolean,
+    canTurnOff: Boolean,
     onToggle: (Boolean) -> Unit,
     onRefresh: () -> Unit,
 ) {
@@ -793,13 +822,20 @@ private fun ContentToggleRow(
             )
         }
         Spacer(Modifier.width(8.dp))
-        IconButton(onClick = onRefresh) {
+        // Nothing to refresh for a hidden section: it isn't synced.
+        IconButton(onClick = onRefresh, enabled = checked) {
             Icon(
                 Icons.Filled.Refresh,
                 contentDescription = stringResource(R.string.settings_content_refresh),
             )
         }
         Spacer(Modifier.width(8.dp))
-        Switch(checked = checked, onCheckedChange = onToggle)
+        Switch(checked = checked, onCheckedChange = onToggle, enabled = !checked || canTurnOff)
     }
+}
+
+private fun ContentSection.labelRes(): Int = when (this) {
+    ContentSection.LIVE -> R.string.nav_live_tv
+    ContentSection.MOVIES -> R.string.nav_movies
+    ContentSection.SERIES -> R.string.nav_shows
 }

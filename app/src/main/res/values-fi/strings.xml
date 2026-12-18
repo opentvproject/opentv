@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Vaalea</string>
     <string name="settings_theme_note">TV-laitteet pysyvät tummina asetuksella \"Järjestelmän mukaan\". Valitse Tumma tai Vaalea pakottaaksesi sen.</string>
     <string name="settings_section_content">Sisältö</string>
-    <string name="settings_content_note">Poista käytöstä se, mitä et käytä, niin synkronointi on nopeampaa. Ota takaisin käyttöön milloin tahansa.</string>
+    <string name="settings_content_note">Piilota se, mitä et katso. Piilotettuja osioita ei synkronoida, joten päivitykset ovat nopeampia.</string>
+    <string name="settings_content_hide_title">Piilotetaanko %1$s?</string>
+    <string name="settings_content_hide_body">Sen välilehti ja tulokset Haussa piilotetaan, eikä sitä synkronoida. Voit ottaa sen takaisin käyttöön kohdassa Asetukset → Sisältö.</string>
+    <string name="settings_content_hide_confirm">Piilota</string>
+    <string name="settings_content_last_one">Vähintään yhden osion on oltava päällä.</string>
     <string name="settings_content_live_subtitle">Kanavat ja TV-opas.</string>
     <string name="settings_content_movies_subtitle">Elokuvakirjasto.</string>
     <string name="settings_content_series_subtitle">Sarjakirjasto.</string>

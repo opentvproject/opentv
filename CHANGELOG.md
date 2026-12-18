@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.1
+
+- **Settings → Content switches now mean "show this section".** Switching off Live TV, Movies or
+  Shows hides its tab, leaves it out of Search (programmes from the guide too, for Live TV) and My
+  Views, and stops it syncing, guide included for Live TV. Switching it off asks first, so a stray
+  tap on the row can no longer hide a tab; switching it back on brings the tab straight back and
+  syncs it. The last section on can't be switched off. This replaces 0.15.0's stopgap of keeping a
+  switched-off tab while it still had content (#106).
+
 ## 0.15.0
 
 - **Watch up to four channels at once.** Multiview puts two, three or four channels on screen side
