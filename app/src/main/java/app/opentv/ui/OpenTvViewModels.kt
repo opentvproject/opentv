@@ -56,6 +56,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.combine
@@ -626,7 +627,14 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             .onEach { if (!guideBuilt && !startupPending.value) { guideBuilt = true; StatusBus.set(null) } }
             // The last rows are kept while the guide is off screen (full-screen TV, a detail page),
             // so coming back shows the guide at once and focus can land on the channel just watched.
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+            // stateIn compares each new list with the last one (every row, every programme); on a
+            // big provider that took over 5 s and froze the remote (ANR) when it ran on Main, so the
+            // sharing coroutine runs on Default too. Compose reads the StateFlow from any thread.
+            .stateIn(
+                CoroutineScope(viewModelScope.coroutineContext + Dispatchers.Default),
+                SharingStarted.WhileSubscribed(5_000),
+                emptyList(),
+            )
 
     private fun buildRows(
         channels: List<Channel>,

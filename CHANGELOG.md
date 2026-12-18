@@ -23,6 +23,9 @@
 - **Back can no longer leave a blank screen.** Pressing Back twice quickly when leaving the player
   or a settings page could remove the main screen too, leaving an empty app or closing it without
   asking "Leave OpenTV?". Back now only ever leaves the screen you are on.
+- **Fewer freezes on big playlists on slower TV sticks.** Each guide update compared the whole channel
+  list on the thread that handles the remote; with thousands of channels that could freeze OpenTV long
+  enough for Android to close it. That work now happens in the background.
 
 ## 0.15.0
 
