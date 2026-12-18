@@ -20,6 +20,9 @@
   sent each film's full stream address, which for Xtream Codes includes the username and password.
   It now sends the same scrambled keys as NAS sync, and favourites, hidden channels and NAS
   recordings now come across too. It also lets the iPhone, iPad and Apple TV app sync with Android.
+- **Back can no longer leave a blank screen.** Pressing Back twice quickly when leaving the player
+  or a settings page could remove the main screen too, leaving an empty app or closing it without
+  asking "Leave OpenTV?". Back now only ever leaves the screen you are on.
 
 ## 0.15.0
 
