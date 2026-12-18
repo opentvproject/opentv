@@ -14,6 +14,8 @@
   pick one. With more than one provider, provider chips sit above it, as on Live TV. TVs, tablets
   and other wide screens keep the side list. (#114)
 - XMLTV guides compressed with xz (`.xz`) now load, as do guides in a `.zip`; gzip keeps working. The format is recognised from the file itself, whatever the address or server says. (#115)
+- Protected channels written with Kodi's newer DRM lines, `#KODIPROP:inputstream.adaptive.drm_legacy` and `#KODIPROP:inputstream.adaptive.drm` (ClearKey keys or a Widevine licence server, with its headers), now play. A DRM line OpenTV can't read is skipped for that channel instead of failing the playlist. (#116)
+- `#EXTVLCOPT` header values in quotes (`http-user-agent="Mozilla/5.0 …"`) are now sent without the quotes, and the channel's User-Agent, Origin and Referer go with licence requests as well as the stream. (#116)
 
 ## 0.15.0
 

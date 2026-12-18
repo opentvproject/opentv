@@ -26,7 +26,10 @@ data class StreamSpec(
     val headers: Map<String, String> = emptyMap(),
     /** `clearkey` or `com.widevine.alpha`, as Kodi's inputstream.adaptive names them. */
     val licenseType: String? = null,
-    /** A licence server URL, or ClearKey keys: `kid:key[,kid:key]` in hex, or a JSON key set. */
+    /**
+     * A licence server URL, optionally followed by Kodi's `|Name=value&…` request headers; or
+     * ClearKey keys: `kid:key[,kid:key]` in hex, a JSON key set, or a `data:` URI holding one.
+     */
     val licenseKey: String? = null,
 ) {
     val isClearKey: Boolean get() = licenseType.equals("clearkey", ignoreCase = true) ||
@@ -38,6 +41,21 @@ data class StreamSpec(
     val licenseIsUrl: Boolean get() = licenseKey?.let {
         it.startsWith("http://", ignoreCase = true) || it.startsWith("https://", ignoreCase = true)
     } == true
+
+    /** The licence server to ask, without any `|headers` Kodi put after it. */
+    val licenseUrl: String? get() = licenseKey?.takeIf { licenseIsUrl }?.substringBefore('|')?.trim()
+
+    /**
+     * Headers for the licence request: the channel's own (User-Agent, Origin, Referer… — a
+     * licence server checks the same things the CDN does), then any written after the licence
+     * URL, which win. Kodi's old `license_key` adds `|body|response` fields after the headers;
+     * those are not supported and are dropped.
+     */
+    val licenseRequestHeaders: Map<String, String> get() {
+        val extra = licenseKey?.takeIf { licenseIsUrl }?.split('|')?.getOrNull(1)
+            ?.let(::parseHeaderList).orEmpty()
+        return headers.filterKeys { name -> extra.keys.none { it.equals(name, ignoreCase = true) } } + extra
+    }
 
     /** The header a player should send as its User-Agent, if the playlist set one for this channel. */
     val userAgent: String? get() = headers.entries.firstOrNull { it.key.equals("User-Agent", true) }?.value
@@ -63,6 +81,7 @@ data class StreamSpec(
     fun clearKeyJson(): String? {
         val raw = licenseKey?.trim()?.takeIf { it.isNotEmpty() && !licenseIsUrl } ?: return null
         if (raw.startsWith("{")) return raw
+        if (raw.startsWith("data:", ignoreCase = true)) return dataUriJson(raw)
         val keys = raw.split(',').mapNotNull { pair ->
             val parts = pair.trim().split(':')
             if (parts.size != 2) return@mapNotNull null
@@ -110,6 +129,20 @@ data class StreamSpec(
                 }
             }
             return headers
+        }
+
+        /** `data:application/json;base64,…` (or percent-encoded) → the JSON key set in it. */
+        private fun dataUriJson(uri: String): String? {
+            val comma = uri.indexOf(',')
+            if (comma < 0) return null
+            val meta = uri.substring(5, comma)
+            val payload = uri.substring(comma + 1)
+            val text = if (meta.endsWith(";base64", ignoreCase = true)) {
+                payload.replace('-', '+').replace('_', '/').decodeBase64()?.utf8()
+            } else {
+                dec(payload)
+            }
+            return text?.trim()?.takeIf { it.startsWith("{") }
         }
 
         private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")

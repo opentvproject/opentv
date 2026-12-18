@@ -80,7 +80,8 @@ object M3uParser {
                 line.startsWith("#EXTVLCOPT:", ignoreCase = true) -> {
                     val option = line.substringAfter(':')
                     val name = option.substringBefore('=').trim().lowercase()
-                    val value = option.substringAfter('=', "").trim()
+                    // Some playlists quote the value: http-user-agent="Mozilla/5.0 (…)". (#116)
+                    val value = unquote(option.substringAfter('=', "").trim())
                     when (name) {
                         "http-user-agent" -> pendingHeaders["User-Agent"] = value
                         "http-referrer", "http-referer" -> pendingHeaders["Referer"] = value
@@ -100,8 +101,21 @@ object M3uParser {
                     when (name) {
                         "inputstream.adaptive.license_type" -> pendingLicenseType = value
                         "inputstream.adaptive.license_key" -> pendingLicenseKey = value
-                        "inputstream.adaptive.stream_headers", "inputstream.adaptive.common_headers" ->
+                        "inputstream.adaptive.stream_headers", "inputstream.adaptive.common_headers",
+                        "inputstream.adaptive.manifest_headers" ->
                             pendingHeaders.putAll(StreamSpec.parseHeaderList(value))
+                        // The newer forms (#116) win over license_type/license_key, as in Kodi.
+                        // One that can't be read is logged and ignored: the channel still loads.
+                        "inputstream.adaptive.drm_legacy", "inputstream.adaptive.drm" -> {
+                            val licence = if (name.endsWith("drm_legacy")) KodiDrm.parseLegacy(value)
+                            else KodiDrm.parseJson(value)
+                            if (licence != null) {
+                                pendingLicenseType = licence.type
+                                pendingLicenseKey = licence.key
+                            } else {
+                                android.util.Log.w(TAG, "Ignoring unreadable or unsupported $name for the next channel")
+                            }
+                        }
                     }
                 }
 
@@ -203,6 +217,14 @@ object M3uParser {
             licenseKey = licenseKey ?: existing.licenseKey,
         ).encode()
     }
+
+    private const val TAG = "M3uParser"
+
+    /** A value wrapped in one pair of double or single quotes, without them. */
+    private fun unquote(value: String): String =
+        if (value.length >= 2 && (value.first() == '"' && value.last() == '"' ||
+                value.first() == '\'' && value.last() == '\'')
+        ) value.substring(1, value.length - 1).trim() else value
 
     /** `#EXTHTTP:{"cookie":"…","User-Agent":"…"}` — a small flat JSON object of headers. */
     internal fun extHttpHeaders(json: String): Map<String, String> =

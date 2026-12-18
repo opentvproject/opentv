@@ -773,8 +773,8 @@ class PlayerController(
         return MediaItem.DrmConfiguration.Builder(uuid)
             .apply {
                 if (spec.licenseIsUrl) {
-                    setLicenseUri(spec.licenseKey)
-                    setLicenseRequestHeaders(spec.headers)
+                    setLicenseUri(spec.licenseUrl)
+                    setLicenseRequestHeaders(spec.licenseRequestHeaders)
                 }
             }
             .build()
