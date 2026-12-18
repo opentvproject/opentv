@@ -27,6 +27,13 @@
   list on the thread that handles the remote; with thousands of channels that could freeze OpenTV long
   enough for Android to close it. That work now happens in the background.
 - Settings → Display & playback now shows a small preview of the Live TV screen under Interface size and Guide size, shaped like your screen and drawn at the sizes you pick, with how many channels will fit. On a phone held upright it asks you to turn the phone sideways.
+- **Moving through Live TV with the remote can no longer freeze the app.** When a press of up or
+  down found nothing to move to on screen, the category list (and in some cases the guide) went
+  looking through every remaining entry for one, building each as it went. With hundreds of
+  categories or thousands of channels on a slow TV stick, a single press could take long enough for
+  Android to report OpenTV as not responding. The category list now moves to the next entry itself,
+  and the guide first scrolls the next row onto the screen, so a press never builds more than a
+  screenful.
 
 ## 0.15.0
 

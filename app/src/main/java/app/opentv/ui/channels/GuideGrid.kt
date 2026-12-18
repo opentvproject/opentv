@@ -65,6 +65,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -85,6 +86,9 @@ import app.opentv.diagnostics.StreamStrength
 import app.opentv.diagnostics.StrengthGrade
 import app.opentv.diagnostics.score
 import app.opentv.ui.ChannelsViewModel
+import app.opentv.ui.LazyListDpadFocus
+import app.opentv.ui.boundedDpadSteps
+import app.opentv.ui.trackDpadItem
 import coil.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -148,6 +152,10 @@ fun GuideGrid(
     val listState = rememberLazyListState()
     val returnFocus = remember { FocusRequester() }
     var focusedRowKey by remember { mutableStateOf<Any?>(null) }
+    // Keeps UP/DOWN to rows that are on screen (see boundedDpadSteps) on a guide of thousands.
+    val dpad = remember { LazyListDpadFocus() }
+    val dpadScope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
     val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     // Which part of the strip to compose. derivedStateOf only signals when the snapped span
     // changes, and it is read inside each row's item scope, not here, so scrolling never
@@ -178,6 +186,7 @@ fun GuideGrid(
             state = listState,
             contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(GuideFit.ROW_GAP_DP.dp),
+            modifier = Modifier.boundedDpadSteps(listState, dpad, dpadScope, focusManager),
         ) {
             itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
                 val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
@@ -203,6 +212,7 @@ fun GuideGrid(
                     onProgramme = { programme -> onProgramme(row, programme) },
                     onProgrammeFocus = { programme -> onFocusProgramme(row, programme) },
                     onExitLeft = onExitLeftFromChannel,
+                    modifier = Modifier.trackDpadItem(dpad, index),
                 )
             }
         }
@@ -239,6 +249,9 @@ fun ChannelList(
     val listState = rememberLazyListState()
     val returnFocus = remember { FocusRequester() }
     var focusedRowKey by remember { mutableStateOf<Any?>(null) }
+    val dpad = remember { LazyListDpadFocus() }
+    val dpadScope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
     androidx.compose.runtime.LaunchedEffect(focusRequestId, focusRequestKey) {
         val index = rows.indexOfFirst { it.key == focusRequestKey }
         if (focusRequestId > 0 && index >= 0) {
@@ -247,7 +260,7 @@ fun ChannelList(
         }
     }
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().boundedDpadSteps(listState, dpad, dpadScope, focusManager),
         state = listState,
         contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -272,6 +285,7 @@ fun ChannelList(
                 },
                 onExitLeft = onExitLeftFromChannel,
                 onLongPress = onLongPressRow?.let { { it(row) } },
+                modifier = Modifier.trackDpadItem(dpad, index),
             )
         }
     }
@@ -354,10 +368,11 @@ private fun ChannelListRow(
     onFocus: () -> Unit,
     onExitLeft: () -> Boolean,
     onLongPress: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .background(
@@ -535,13 +550,14 @@ private fun GuideRow(
     onProgramme: (Programme) -> Unit,
     onProgrammeFocus: (Programme) -> Unit = {},
     onExitLeft: () -> Boolean = { false },
+    modifier: Modifier = Modifier,
 ) {
     // Focus (the d-pad border) just moves the highlight. Selection (the filled cell) is the
     // channel the preview is playing — it only changes when you press OK.
     var focused by remember { mutableStateOf(false) }
 
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .height(ROW_HEIGHT)
             // Never let a held vertical direction fall out of the lazy guide at either edge.

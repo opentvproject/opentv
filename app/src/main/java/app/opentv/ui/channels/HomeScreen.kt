@@ -33,6 +33,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -104,6 +105,9 @@ import app.opentv.player.LivePlaybackSession
 import app.opentv.ui.ChannelsViewModel
 import app.opentv.ui.RecordingBackgroundDialog
 import app.opentv.ui.RecordingBackgroundPrompt
+import app.opentv.ui.LazyListDpadFocus
+import app.opentv.ui.ownedDpadItem
+import app.opentv.ui.ownedDpadSteps
 import coil.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -248,6 +252,10 @@ fun HomeScreen(
     )
     val railFocusRequester = remember { FocusRequester() }
     val railListState = rememberLazyListState()
+    // The rail moves its own focus on UP/DOWN (see ownedDpadSteps): a big provider has hundreds of
+    // categories, and Compose's own search could lay out every one of them inside one key press.
+    val railDpad = remember { LazyListDpadFocus() }
+    val railScope = rememberCoroutineScope()
     var railHasFocus by remember { mutableStateOf(false) }
     // Set when LEFT reopens the rail. It remains true until the rail confirms that one of its
     // entries owns focus, so another LEFT cannot escape to the app-wide navigation rail while the
@@ -556,10 +564,17 @@ fun HomeScreen(
             Spacer(Modifier.height(12.dp))
             // The top "Search channels" bar was removed — Search now lives in the global nav rail.
 
+            // Item indices, for the rail's own d-pad steps. With more than one provider the list
+            // opens with a header (0), "All" (1), one entry per provider and a spacer; the header
+            // and spacer never take focus. Then Favourites, All channels, and the categories.
+            val providerPrefix = if (sources.size > 1) sources.size + 3 else 0
             LazyColumn(
                 state = railListState,
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.ownedDpadSteps(railListState, railDpad, railScope) { index ->
+                    providerPrefix == 0 || (index != 0 && index != providerPrefix - 1)
+                },
             ) {
                 // Provider switch — only when there's more than one source. Lets the user keep
                 // several playlists and flip between them (cardiodoc's request); "All" folds them.
@@ -577,14 +592,17 @@ fun HomeScreen(
                             label = stringResource(R.string.channels_manager_all_sources),
                             selected = selectedSource == null,
                             onClick = { viewModel.selectSource(null) },
-                            modifier = Modifier.containRailVerticalFocus(blockUp = true),
+                            modifier = Modifier
+                                .containRailVerticalFocus(blockUp = true)
+                                .ownedDpadItem(railDpad, 1),
                         )
                     }
-                    items(sources, key = { "src-${it.id}" }) { source ->
+                    itemsIndexed(sources, key = { _, source -> "src-${source.id}" }) { index, source ->
                         RailEntry(
                             label = source.name,
                             selected = selectedSource == source.id,
                             onClick = { viewModel.selectSource(source.id) },
+                            modifier = Modifier.ownedDpadItem(railDpad, 2 + index),
                         )
                     }
                     item(key = "provider-divider") { Spacer(Modifier.height(10.dp)) }
@@ -598,6 +616,7 @@ fun HomeScreen(
                         onClick = viewModel::selectFavourites,
                         modifier = Modifier
                             .containRailVerticalFocus(blockUp = sources.size <= 1)
+                            .ownedDpadItem(railDpad, providerPrefix)
                             .then(
                                 if (favouritesOnly) Modifier.focusRequester(railFocusRequester)
                                 else Modifier,
@@ -613,13 +632,14 @@ fun HomeScreen(
                         onClick = { viewModel.selectCategory(null) },
                         modifier = Modifier
                             .containRailVerticalFocus(blockDown = categories.isEmpty())
+                            .ownedDpadItem(railDpad, providerPrefix + 1)
                             .then(
                                 if (allReceivesFocus) Modifier.focusRequester(railFocusRequester)
                                 else Modifier,
                             ),
                     )
                 }
-                items(categories, key = { it.key }) { group ->
+                itemsIndexed(categories, key = { _, group -> group.key }) { index, group ->
                     val groupSelected = !favouritesOnly && selectedCategory == group.key
                     RailEntry(
                         label = group.label,
@@ -639,6 +659,7 @@ fun HomeScreen(
                         },
                         modifier = Modifier
                             .containRailVerticalFocus(blockDown = group.key == categories.lastOrNull()?.key)
+                            .ownedDpadItem(railDpad, providerPrefix + 2 + index)
                             .then(
                                 if (!favouritesOnly && group.key == railFocusCategoryKey) {
                                     Modifier.focusRequester(railFocusRequester)
