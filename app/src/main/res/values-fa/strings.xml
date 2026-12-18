@@ -638,6 +638,14 @@
     <string name="settings_size_larger">بزرگ‌تر</string>
     <string name="settings_size_reset">بازنشانی</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">صفحه‌نمایش شما: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">صفحه‌نمایش شما: %1$d × %2$d (روی نمایشگر 4K)</string>
+    <string name="settings_size_preview_fit">کانال‌هایی که در صفحه جا می‌شوند: %1$d</string>
+    <string name="settings_size_preview_channel">کانال %1$d</string>
+    <string name="settings_size_preview_news">اخبار ساعت نه</string>
+    <string name="settings_size_preview_film">فیلم شنبه</string>
+    <string name="settings_size_preview_sport">فوتبال زنده</string>
+    <string name="settings_size_preview_rotate">صفحه را افقی بچرخانید تا پیش‌نمایش راهنما را در این اندازه‌ها ببینید.</string>
     <string name="settings_playlist_mode_title">حالت نمایش کانال‌ها</string>
     <string name="settings_playlist_mode_original">پلی‌لیست اصلی (کانال‌ها، نام‌ها و دسته‌ها بدون تغییر)</string>
     <string name="settings_playlist_mode_merged">ادغام‌شده و مرتب (ادغام نسخه‌های کیفیت، مرتب کردن نام‌ها)</string>

@@ -350,6 +350,14 @@
     <string name="settings_size_larger">Maior</string>
     <string name="settings_size_reset">Restaurar</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Sua tela: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Sua tela: %1$d × %2$d (em uma tela 4K)</string>
+    <string name="settings_size_preview_fit">Canais que cabem na tela: %1$d</string>
+    <string name="settings_size_preview_channel">Canal %1$d</string>
+    <string name="settings_size_preview_news">Jornal das nove</string>
+    <string name="settings_size_preview_film">Filme de sábado</string>
+    <string name="settings_size_preview_sport">Futebol ao vivo</string>
+    <string name="settings_size_preview_rotate">Gire a tela na horizontal para ver uma prévia do guia nesses tamanhos.</string>
     <string name="settings_section_content">Conteúdo</string>
     <string name="settings_content_note">Oculte o que você não assiste. Seções ocultas não são sincronizadas, então as atualizações ficam mais rápidas.</string>
     <string name="settings_content_hide_title">Ocultar %1$s?</string>

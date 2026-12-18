@@ -638,6 +638,14 @@
     <string name="settings_size_larger">Groter</string>
     <string name="settings_size_reset">Herstellen</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Je scherm: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Je scherm: %1$d × %2$d (op een 4K-scherm)</string>
+    <string name="settings_size_preview_fit">Zenders die op het scherm passen: %1$d</string>
+    <string name="settings_size_preview_channel">Zender %1$d</string>
+    <string name="settings_size_preview_news">Het Negenuurjournaal</string>
+    <string name="settings_size_preview_film">Zaterdagfilm</string>
+    <string name="settings_size_preview_sport">Voetbal live</string>
+    <string name="settings_size_preview_rotate">Draai het scherm liggend om een voorbeeld van de gids op deze formaten te zien.</string>
     <string name="settings_playlist_mode_title">Weergavemodus zenders</string>
     <string name="settings_playlist_mode_original">Originele playlist (zenders, namen &amp; categorieën ongewijzigd)</string>
     <string name="settings_playlist_mode_merged">Samengevoegd &amp; opgeschoond (kwaliteitsvarianten samenvoegen, namen opschonen)</string>

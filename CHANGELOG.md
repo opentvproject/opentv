@@ -26,6 +26,7 @@
 - **Fewer freezes on big playlists on slower TV sticks.** Each guide update compared the whole channel
   list on the thread that handles the remote; with thousands of channels that could freeze OpenTV long
   enough for Android to close it. That work now happens in the background.
+- Settings → Display & playback now shows a small preview of the Live TV screen under Interface size and Guide size, shaped like your screen and drawn at the sizes you pick, with how many channels will fit. On a phone held upright it asks you to turn the phone sideways.
 
 ## 0.15.0
 

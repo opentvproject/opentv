@@ -638,6 +638,14 @@
     <string name="settings_size_larger">बड़ा</string>
     <string name="settings_size_reset">रीसेट करें</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">आपकी स्क्रीन: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">आपकी स्क्रीन: %1$d × %2$d (4K डिस्प्ले पर)</string>
+    <string name="settings_size_preview_fit">स्क्रीन पर आने वाले चैनल: %1$d</string>
+    <string name="settings_size_preview_channel">चैनल %1$d</string>
+    <string name="settings_size_preview_news">नौ बजे की खबरें</string>
+    <string name="settings_size_preview_film">शनिवार की फ़िल्म</string>
+    <string name="settings_size_preview_sport">लाइव फ़ुटबॉल</string>
+    <string name="settings_size_preview_rotate">इन आकारों में गाइड का पूर्वावलोकन देखने के लिए स्क्रीन को आड़ा घुमाएँ।</string>
     <string name="settings_playlist_mode_title">चैनल दिखाने का तरीका</string>
     <string name="settings_playlist_mode_original">मूल प्लेलिस्ट (चैनल, नाम &amp; श्रेणियां जैसी हैं वैसी रखें)</string>
     <string name="settings_playlist_mode_merged">मिलाया &amp; साफ़ किया गया (क्वालिटी वेरिएंट मिलाएं, नाम साफ़ करें)</string>

@@ -638,6 +638,14 @@
     <string name="settings_size_larger">Suurempi</string>
     <string name="settings_size_reset">Palauta</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Näyttösi: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Näyttösi: %1$d × %2$d (4K-näytöllä)</string>
+    <string name="settings_size_preview_fit">Näytölle mahtuvat kanavat: %1$d</string>
+    <string name="settings_size_preview_channel">Kanava %1$d</string>
+    <string name="settings_size_preview_news">Yhdeksän uutiset</string>
+    <string name="settings_size_preview_film">Lauantain elokuva</string>
+    <string name="settings_size_preview_sport">Jalkapalloa suorana</string>
+    <string name="settings_size_preview_rotate">Käännä näyttö vaakatasoon nähdäksesi esikatselun oppaasta näissä koissa.</string>
     <string name="settings_playlist_mode_title">Kanavien näyttötila</string>
     <string name="settings_playlist_mode_original">Alkuperäinen soittolista (kanavat, nimet &amp; kategoriat sellaisenaan)</string>
     <string name="settings_playlist_mode_merged">Yhdistetty &amp; siistitty (laatuversiot yhdistetään, nimet siistitään)</string>

@@ -638,6 +638,14 @@
     <string name="settings_size_larger">Größer</string>
     <string name="settings_size_reset">Zurücksetzen</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Dein Bildschirm: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Dein Bildschirm: %1$d × %2$d (auf einem 4K-Display)</string>
+    <string name="settings_size_preview_fit">Sender, die auf den Bildschirm passen: %1$d</string>
+    <string name="settings_size_preview_channel">Sender %1$d</string>
+    <string name="settings_size_preview_news">Nachrichten um neun</string>
+    <string name="settings_size_preview_film">Samstagsfilm</string>
+    <string name="settings_size_preview_sport">Fußball live</string>
+    <string name="settings_size_preview_rotate">Dreh den Bildschirm quer, um eine Vorschau des Guides in diesen Größen zu sehen.</string>
     <string name="settings_playlist_mode_title">Senderanzeige</string>
     <string name="settings_playlist_mode_original">Original-Playlist (Sender, Namen &amp; Kategorien unverändert)</string>
     <string name="settings_playlist_mode_merged">Zusammengeführt &amp; bereinigt (Qualitätsvarianten vereint, Namen bereinigt)</string>

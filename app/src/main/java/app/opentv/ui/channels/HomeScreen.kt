@@ -87,6 +87,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import app.opentv.core.AppSettings
+import app.opentv.core.GuideFit
 import app.opentv.core.ServiceLocator
 import app.opentv.core.SizePercent
 import app.opentv.core.findActivity
@@ -242,7 +243,7 @@ fun HomeScreen(
     // Only a remote can bring a collapsed rail back (LEFT from the guide). On a touch screen there's
     // nothing to tap, so there the rail always stays open.
     val railWidth by animateDpAsState(
-        targetValue = if (railExpanded || !isTelevision) 240.dp else 0.dp,
+        targetValue = if (railExpanded || !isTelevision) GuideFit.CATEGORY_RAIL_DP.dp else 0.dp,
         label = "railWidth",
     )
     val railFocusRequester = remember { FocusRequester() }

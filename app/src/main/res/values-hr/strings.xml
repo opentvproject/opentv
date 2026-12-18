@@ -645,6 +645,14 @@
     <string name="settings_size_larger">Veće</string>
     <string name="settings_size_reset">Vrati</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Vaš zaslon: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Vaš zaslon: %1$d × %2$d (na 4K zaslonu)</string>
+    <string name="settings_size_preview_fit">Kanali koji stanu na zaslon: %1$d</string>
+    <string name="settings_size_preview_channel">Kanal %1$d</string>
+    <string name="settings_size_preview_news">Vijesti u devet</string>
+    <string name="settings_size_preview_film">Subotnji film</string>
+    <string name="settings_size_preview_sport">Nogomet uživo</string>
+    <string name="settings_size_preview_rotate">Okrenite zaslon vodoravno da biste vidjeli pregled vodiča u ovim veličinama.</string>
     <string name="settings_playlist_mode_title">Način prikaza kanala</string>
     <string name="settings_playlist_mode_original">Izvorna playlista (kanali, nazivi i kategorije ostaju kakvi jesu)</string>
     <string name="settings_playlist_mode_merged">Spojeno i očišćeno (spajanje varijanti kvalitete, očišćeni nazivi)</string>

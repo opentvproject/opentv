@@ -638,6 +638,14 @@
     <string name="settings_size_larger">Più grande</string>
     <string name="settings_size_reset">Ripristina</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Il tuo schermo: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Il tuo schermo: %1$d × %2$d (su un display 4K)</string>
+    <string name="settings_size_preview_fit">Canali che entrano nello schermo: %1$d</string>
+    <string name="settings_size_preview_channel">Canale %1$d</string>
+    <string name="settings_size_preview_news">Il TG delle nove</string>
+    <string name="settings_size_preview_film">Il film del sabato</string>
+    <string name="settings_size_preview_sport">Calcio in diretta</string>
+    <string name="settings_size_preview_rotate">Ruota lo schermo in orizzontale per vedere un\'anteprima della guida a queste dimensioni.</string>
     <string name="settings_playlist_mode_title">Modalità di visualizzazione canali</string>
     <string name="settings_playlist_mode_original">Playlist originale (canali, nomi e categorie invariati)</string>
     <string name="settings_playlist_mode_merged">Uniti e ripuliti (unisce le varianti di qualità, ripulisce i nomi)</string>

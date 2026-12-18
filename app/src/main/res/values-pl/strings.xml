@@ -652,6 +652,14 @@
     <string name="settings_size_larger">Większy</string>
     <string name="settings_size_reset">Resetuj</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Twój ekran: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Twój ekran: %1$d × %2$d (na wyświetlaczu 4K)</string>
+    <string name="settings_size_preview_fit">Kanały mieszczące się na ekranie: %1$d</string>
+    <string name="settings_size_preview_channel">Kanał %1$d</string>
+    <string name="settings_size_preview_news">Wiadomości o dziewiątej</string>
+    <string name="settings_size_preview_film">Sobotni film</string>
+    <string name="settings_size_preview_sport">Piłka nożna na żywo</string>
+    <string name="settings_size_preview_rotate">Obróć ekran poziomo, aby zobaczyć podgląd przewodnika w tych rozmiarach.</string>
     <string name="settings_playlist_mode_title">Tryb wyświetlania kanałów</string>
     <string name="settings_playlist_mode_original">Oryginalna playlista (kanały, nazwy i kategorie bez zmian)</string>
     <string name="settings_playlist_mode_merged">Scalone i uporządkowane (scalanie wariantów jakości, czyste nazwy)</string>

@@ -638,6 +638,14 @@
     <string name="settings_size_larger">Daha büyük</string>
     <string name="settings_size_reset">Sıfırla</string>
     <string name="settings_size_percent">%%%1$d</string>
+    <string name="settings_size_preview_screen">Ekranınız: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Ekranınız: %1$d × %2$d (4K ekranda)</string>
+    <string name="settings_size_preview_fit">Ekrana sığan kanallar: %1$d</string>
+    <string name="settings_size_preview_channel">Kanal %1$d</string>
+    <string name="settings_size_preview_news">Dokuz Haberleri</string>
+    <string name="settings_size_preview_film">Cumartesi Filmi</string>
+    <string name="settings_size_preview_sport">Canlı Futbol</string>
+    <string name="settings_size_preview_rotate">Rehberin bu boyutlardaki önizlemesini görmek için ekranı yatay çevirin.</string>
     <string name="settings_playlist_mode_title">Kanal görüntüleme modu</string>
     <string name="settings_playlist_mode_original">Orijinal oynatma listesi (kanalları, adları ve kategorileri olduğu gibi tut)</string>
     <string name="settings_playlist_mode_merged">Birleştirilmiş ve temizlenmiş (kalite çeşitlerini birleştir, adları temizle)</string>

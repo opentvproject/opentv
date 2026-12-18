@@ -652,6 +652,14 @@
     <string name="settings_size_larger">Больше</string>
     <string name="settings_size_reset">Сбросить</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Ваш экран: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Ваш экран: %1$d × %2$d (на 4K-дисплее)</string>
+    <string name="settings_size_preview_fit">Каналов помещается на экране: %1$d</string>
+    <string name="settings_size_preview_channel">Канал %1$d</string>
+    <string name="settings_size_preview_news">Новости в девять</string>
+    <string name="settings_size_preview_film">Субботний фильм</string>
+    <string name="settings_size_preview_sport">Футбол в прямом эфире</string>
+    <string name="settings_size_preview_rotate">Поверните экран горизонтально, чтобы увидеть, как телегид выглядит в этих размерах.</string>
     <string name="settings_playlist_mode_title">Режим отображения каналов</string>
     <string name="settings_playlist_mode_original">Исходный плейлист (каналы, названия и категории как есть)</string>
     <string name="settings_playlist_mode_merged">Объединённый и очищенный (объединение вариантов качества, чистые названия)</string>

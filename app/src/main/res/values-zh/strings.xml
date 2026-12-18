@@ -631,6 +631,14 @@
     <string name="settings_size_larger">放大</string>
     <string name="settings_size_reset">重置</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">你的屏幕：%1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">你的屏幕：%1$d × %2$d（4K 显示器）</string>
+    <string name="settings_size_preview_fit">屏幕可容纳的频道数：%1$d</string>
+    <string name="settings_size_preview_channel">频道 %1$d</string>
+    <string name="settings_size_preview_news">九点新闻</string>
+    <string name="settings_size_preview_film">周六电影</string>
+    <string name="settings_size_preview_sport">足球直播</string>
+    <string name="settings_size_preview_rotate">将屏幕横过来，即可预览这些尺寸下的节目指南。</string>
     <string name="settings_playlist_mode_title">频道显示模式</string>
     <string name="settings_playlist_mode_original">原始播放列表（保留频道、名称和分类原样）</string>
     <string name="settings_playlist_mode_merged">合并并清理（合并不同画质版本，清理名称）</string>

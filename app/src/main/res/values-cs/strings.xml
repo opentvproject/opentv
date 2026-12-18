@@ -652,6 +652,14 @@
     <string name="settings_size_larger">Větší</string>
     <string name="settings_size_reset">Obnovit</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Vaše obrazovka: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Vaše obrazovka: %1$d × %2$d (na displeji 4K)</string>
+    <string name="settings_size_preview_fit">Kanály, které se vejdou na obrazovku: %1$d</string>
+    <string name="settings_size_preview_channel">Kanál %1$d</string>
+    <string name="settings_size_preview_news">Zprávy v devět</string>
+    <string name="settings_size_preview_film">Sobotní film</string>
+    <string name="settings_size_preview_sport">Fotbal živě</string>
+    <string name="settings_size_preview_rotate">Otočte obrazovku na šířku a uvidíte náhled průvodce v těchto velikostech.</string>
     <string name="settings_playlist_mode_title">Režim zobrazení kanálů</string>
     <string name="settings_playlist_mode_original">Původní playlist (kanály, názvy a kategorie beze změny)</string>
     <string name="settings_playlist_mode_merged">Sloučené a vyčištěné (sloučit varianty kvality, vyčistit názvy)</string>

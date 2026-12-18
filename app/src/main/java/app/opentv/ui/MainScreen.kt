@@ -118,7 +118,7 @@ internal fun visibleTabs(live: Boolean, movies: Boolean, series: Boolean): List<
     add(Tab.LIBRARY)
 }
 
-private val RAIL_COLLAPSED = 76.dp
+private val RAIL_COLLAPSED = app.opentv.core.GuideFit.NAV_RAIL_DP.dp
 private val RAIL_EXPANDED = 236.dp
 
 /** Below this height (a phone on its side) the rail packs its items closer together. */

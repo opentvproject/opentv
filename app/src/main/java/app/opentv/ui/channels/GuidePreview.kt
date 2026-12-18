@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.util.UnstableApi
 import app.opentv.R
+import app.opentv.core.GuideFit
 import app.opentv.data.model.shownName
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
@@ -101,11 +102,11 @@ fun GuidePreview(
     // Too narrow for the video card beside the details (a tablet held upright, split screen): the
     // card is left out and the details get the width, as on a phone. Tapping a channel still plays it.
     BoxWithConstraints(modifier.fillMaxWidth()) {
-    val narrow = maxWidth < 600.dp
+    val narrow = maxWidth < GuideFit.PREVIEW_PANE_NARROW_DP.dp
     Row(
         Modifier
             .fillMaxWidth()
-            .height(212.dp)
+            .height(GuideFit.PREVIEW_PANE_DP.dp)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         if (!narrow) {

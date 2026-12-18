@@ -638,6 +638,14 @@
     <string name="settings_size_larger">Μεγαλύτερο</string>
     <string name="settings_size_reset">Επαναφορά</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Η οθόνη σας: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Η οθόνη σας: %1$d × %2$d (σε οθόνη 4K)</string>
+    <string name="settings_size_preview_fit">Κανάλια που χωρούν στην οθόνη: %1$d</string>
+    <string name="settings_size_preview_channel">Κανάλι %1$d</string>
+    <string name="settings_size_preview_news">Ειδήσεις στις εννέα</string>
+    <string name="settings_size_preview_film">Ταινία του Σαββάτου</string>
+    <string name="settings_size_preview_sport">Ποδόσφαιρο ζωντανά</string>
+    <string name="settings_size_preview_rotate">Γυρίστε την οθόνη οριζόντια για να δείτε προεπισκόπηση του οδηγού σε αυτά τα μεγέθη.</string>
     <string name="settings_playlist_mode_title">Λειτουργία εμφάνισης καναλιών</string>
     <string name="settings_playlist_mode_original">Αρχική λίστα αναπαραγωγής (κανάλια, ονόματα &amp; κατηγορίες ως έχουν)</string>
     <string name="settings_playlist_mode_merged">Συγχωνευμένη &amp; καθαρή (συγχώνευση εκδόσεων ποιότητας, καθαρά ονόματα)</string>

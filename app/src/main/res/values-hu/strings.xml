@@ -638,6 +638,14 @@
     <string name="settings_size_larger">Nagyobb</string>
     <string name="settings_size_reset">Visszaállítás</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">A képernyőd: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">A képernyőd: %1$d × %2$d (4K kijelzőn)</string>
+    <string name="settings_size_preview_fit">A képernyőre férő csatornák: %1$d</string>
+    <string name="settings_size_preview_channel">%1$d. csatorna</string>
+    <string name="settings_size_preview_news">Kilenc órai híradó</string>
+    <string name="settings_size_preview_film">Szombati film</string>
+    <string name="settings_size_preview_sport">Élő foci</string>
+    <string name="settings_size_preview_rotate">Fordítsd fekvőbe a képernyőt, hogy lásd a műsorújság előnézetét ezekben a méretekben.</string>
     <string name="settings_playlist_mode_title">Csatornamegjelenítési mód</string>
     <string name="settings_playlist_mode_original">Eredeti lejátszási lista (csatornák, nevek &amp; kategóriák változatlanul)</string>
     <string name="settings_playlist_mode_merged">Összevont &amp; tisztított (minőségi változatok összevonása, nevek tisztítása)</string>

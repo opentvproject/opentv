@@ -350,6 +350,14 @@
     <string name="settings_size_larger">Larger</string>
     <string name="settings_size_reset">Reset</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Your screen: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Your screen: %1$d × %2$d (on a 4K display)</string>
+    <string name="settings_size_preview_fit">Channels that fit on screen: %1$d</string>
+    <string name="settings_size_preview_channel">Channel %1$d</string>
+    <string name="settings_size_preview_news">News at Nine</string>
+    <string name="settings_size_preview_film">Saturday Film</string>
+    <string name="settings_size_preview_sport">Live Football</string>
+    <string name="settings_size_preview_rotate">Turn the screen sideways to see a preview of the guide at these sizes.</string>
     <string name="settings_section_content">Content</string>
     <string name="settings_content_note">Hide what you don\'t watch. Hidden sections aren\'t synced, so updates are faster.</string>
     <string name="settings_content_hide_title">Hide %1$s?</string>

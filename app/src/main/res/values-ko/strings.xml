@@ -631,6 +631,14 @@
     <string name="settings_size_larger">크게</string>
     <string name="settings_size_reset">초기화</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">내 화면: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">내 화면: %1$d × %2$d (4K 디스플레이)</string>
+    <string name="settings_size_preview_fit">화면에 들어가는 채널 수: %1$d</string>
+    <string name="settings_size_preview_channel">채널 %1$d</string>
+    <string name="settings_size_preview_news">9시 뉴스</string>
+    <string name="settings_size_preview_film">토요 영화</string>
+    <string name="settings_size_preview_sport">축구 생중계</string>
+    <string name="settings_size_preview_rotate">화면을 가로로 돌리면 이 크기에서의 편성표 미리보기를 볼 수 있습니다.</string>
     <string name="settings_playlist_mode_title">채널 표시 모드</string>
     <string name="settings_playlist_mode_original">원본 재생 목록(채널, 이름 및 카테고리를 그대로 유지)</string>
     <string name="settings_playlist_mode_merged">병합 및 정리(화질별 채널 병합, 이름 정리)</string>

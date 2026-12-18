@@ -631,6 +631,14 @@
     <string name="settings_size_larger">Lớn hơn</string>
     <string name="settings_size_reset">Đặt lại</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Màn hình của bạn: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Màn hình của bạn: %1$d × %2$d (trên màn hình 4K)</string>
+    <string name="settings_size_preview_fit">Số kênh vừa trên màn hình: %1$d</string>
+    <string name="settings_size_preview_channel">Kênh %1$d</string>
+    <string name="settings_size_preview_news">Bản tin chín giờ</string>
+    <string name="settings_size_preview_film">Phim thứ Bảy</string>
+    <string name="settings_size_preview_sport">Bóng đá trực tiếp</string>
+    <string name="settings_size_preview_rotate">Xoay ngang màn hình để xem bản xem trước của lịch phát sóng ở các kích thước này.</string>
     <string name="settings_playlist_mode_title">Chế độ hiển thị kênh</string>
     <string name="settings_playlist_mode_original">Danh sách phát gốc (giữ nguyên kênh, tên &amp; danh mục)</string>
     <string name="settings_playlist_mode_merged">Gộp &amp; làm gọn (gộp các bản chất lượng khác nhau, làm gọn tên)</string>

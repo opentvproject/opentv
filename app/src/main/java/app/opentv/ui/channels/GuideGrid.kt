@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.opentv.R
+import app.opentv.core.GuideFit
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Programme
@@ -176,7 +177,7 @@ fun GuideGrid(
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(3.dp),
+            verticalArrangement = Arrangement.spacedBy(GuideFit.ROW_GAP_DP.dp),
         ) {
             itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
                 val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
@@ -483,7 +484,7 @@ private fun FavouriteMarker() {
 
 @Composable
 private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundation.ScrollState) {
-    Row(Modifier.fillMaxWidth().height(28.dp)) {
+    Row(Modifier.fillMaxWidth().height(GuideFit.TIME_HEADER_DP.dp)) {
         // Empty corner above the channel column.
         Box(Modifier.width(CHANNEL_COLUMN))
         Row(
@@ -500,7 +501,7 @@ private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundat
                 val fromPx = GuideStrip.px(i * HALF_HOUR_WIDTH.value, density)
                 val toPx = GuideStrip.px((i + 1) * HALF_HOUR_WIDTH.value, density)
                 Box(
-                    Modifier.widthPx(toPx - fromPx).height(28.dp).padding(start = 6.dp),
+                    Modifier.widthPx(toPx - fromPx).height(GuideFit.TIME_HEADER_DP.dp).padding(start = 6.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     Text(
@@ -797,7 +798,7 @@ private fun handleChannelKey(
 }
 
 // The whole strip is 24h * 60 * 4dp = 5760dp wide; only the part near the screen is composed.
-private const val MINUTE_DP = 4f
+private const val MINUTE_DP = GuideFit.MINUTE_DP
 /**
  * Lazy rows are not guaranteed to have a focus target in the same frame as a scroll. Try
  * again only while Compose rejects the request; once accepted, stop immediately so a fast user
@@ -921,8 +922,8 @@ private const val GUIDE_RETURN_RETRY_DELAY_MILLIS = 250L
 private const val GUIDE_RETURN_SETTLE_DELAY_MILLIS = 50L
 private const val HOURS_IN_WINDOW = 24
 private const val HALF_HOUR_MS = 30 * 60 * 1000L
-private val CHANNEL_COLUMN = 220.dp
-private val ROW_HEIGHT = 64.dp
+private val CHANNEL_COLUMN = GuideFit.CHANNEL_COLUMN_DP.dp
+private val ROW_HEIGHT = GuideFit.ROW_DP.dp
 // Floor for a programme block so a nearly-finished or very short show still shows its name.
 private val MIN_BLOCK_WIDTH = 72.dp
 private val BLOCK_SHAPE = RoundedCornerShape(6.dp)

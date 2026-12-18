@@ -638,6 +638,14 @@
     <string name="settings_size_larger">Større</string>
     <string name="settings_size_reset">Tilbakestill</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Skjermen din: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Skjermen din: %1$d × %2$d (på en 4K-skjerm)</string>
+    <string name="settings_size_preview_fit">Kanaler som får plass på skjermen: %1$d</string>
+    <string name="settings_size_preview_channel">Kanal %1$d</string>
+    <string name="settings_size_preview_news">Nyhetene klokka ni</string>
+    <string name="settings_size_preview_film">Lørdagsfilmen</string>
+    <string name="settings_size_preview_sport">Fotball direkte</string>
+    <string name="settings_size_preview_rotate">Snu skjermen på tvers for å se en forhåndsvisning av guiden i disse størrelsene.</string>
     <string name="settings_playlist_mode_title">Visningsmodus for kanaler</string>
     <string name="settings_playlist_mode_original">Original spilleliste (behold kanaler, navn og kategorier som de er)</string>
     <string name="settings_playlist_mode_merged">Slått sammen og ryddet (slå sammen kvalitetsvarianter, rydd navn)</string>

@@ -631,6 +631,14 @@
     <string name="settings_size_larger">ใหญ่ขึ้น</string>
     <string name="settings_size_reset">รีเซ็ต</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">หน้าจอของคุณ: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">หน้าจอของคุณ: %1$d × %2$d (บนจอ 4K)</string>
+    <string name="settings_size_preview_fit">ช่องที่แสดงได้บนหน้าจอ: %1$d</string>
+    <string name="settings_size_preview_channel">ช่อง %1$d</string>
+    <string name="settings_size_preview_news">ข่าวสามทุ่ม</string>
+    <string name="settings_size_preview_film">ภาพยนตร์วันเสาร์</string>
+    <string name="settings_size_preview_sport">ฟุตบอลสด</string>
+    <string name="settings_size_preview_rotate">หมุนหน้าจอเป็นแนวนอนเพื่อดูตัวอย่างผังรายการในขนาดเหล่านี้</string>
     <string name="settings_playlist_mode_title">โหมดการแสดงช่อง</string>
     <string name="settings_playlist_mode_original">เพลย์ลิสต์ต้นฉบับ (คงช่อง ชื่อ และหมวดหมู่ไว้ตามเดิม)</string>
     <string name="settings_playlist_mode_merged">รวมและจัดระเบียบ (รวมช่องที่ต่างกันแค่ความคมชัด จัดชื่อให้เรียบร้อย)</string>
