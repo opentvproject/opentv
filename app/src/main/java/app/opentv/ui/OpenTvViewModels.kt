@@ -5,6 +5,7 @@
  */
 package app.opentv.ui
 
+import androidx.annotation.VisibleForTesting
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -43,7 +44,7 @@ import app.opentv.pairing.ManagerServer
 import app.opentv.sync.NasSync
 import app.opentv.sync.SyncBundle
 import app.opentv.sync.SyncClient
-import app.opentv.sync.SyncPosition
+import app.opentv.sync.SyncEngine
 import app.opentv.sync.SyncServer
 import kotlinx.serialization.json.Json
 import kotlinx.coroutines.CancellationException
@@ -1771,6 +1772,7 @@ class SyncViewModel(app: Application) : AndroidViewModel(app) {
     private val graph = ServiceLocator.get(app)
     private val server = SyncServer(viewModelScope)
     private val client = SyncClient(graph.httpClient)
+    private val engine = SyncEngine(graph)
 
     val serverState: StateFlow<SyncServer.State> = server.state
 
@@ -1838,54 +1840,15 @@ class SyncViewModel(app: Application) : AndroidViewModel(app) {
 
     fun resetReceive() { _receiveState.value = ReceiveState.Idle }
 
-    private suspend fun buildBundleJson(): String {
-        val names = graph.profiles.all().associate { it.id to it.name }
-        val items = graph.playbackPositions.all().mapNotNull { pos ->
-            val profileName = names[pos.profileId] ?: return@mapNotNull null
-            val parts = pos.mediaKey.split(":", limit = 2)
-            if (parts.size != 2) return@mapNotNull null
-            val id = parts[1].toLongOrNull() ?: return@mapNotNull null
-            val streamUrl = when (parts[0]) {
-                "movie" -> graph.catalogRepository.movie(id)?.streamUrl
-                "ep" -> graph.catalogRepository.episode(id)?.streamUrl
-                else -> null
-            } ?: return@mapNotNull null
-            SyncPosition(profileName, streamUrl, parts[0], pos.positionMillis, pos.durationMillis, pos.updatedAtMillis)
-        }
-        return Json.encodeToString(SyncBundle.serializer(), SyncBundle(positions = items))
-    }
+    /**
+     * The wifi share uses the same [SyncEngine] as NAS sync: stream addresses travel only as
+     * [app.opentv.sync.SyncKeys] hashes, so a provider's username and password never cross the
+     * network, and favourites, hidden items and NAS recordings come along with resume points.
+     * Older devices that still send raw addresses are understood by [SyncEngine.apply].
+     */
+    @VisibleForTesting internal suspend fun buildBundleJson(): String = engine.encode(engine.gather())
 
-    private suspend fun merge(bundle: SyncBundle): Int {
-        var merged = 0
-        for (item in bundle.positions) {
-            val profileId = profileIdFor(item.profile) ?: continue
-            val localId = when (item.kind) {
-                "movie" -> graph.catalogRepository.movieByStreamUrl(item.streamUrl)?.id
-                "ep" -> graph.catalogRepository.episodeByStreamUrl(item.streamUrl)?.id
-                else -> null
-            } ?: continue
-            val mediaKey = "${item.kind}:$localId"
-            val existing = graph.playbackPositions.get(profileId, mediaKey)
-            if (existing == null || item.updatedAtMillis > existing.updatedAtMillis) {
-                graph.playbackPositions.upsert(
-                    PlaybackPosition(
-                        profileId = profileId,
-                        mediaKey = mediaKey,
-                        positionMillis = item.positionMillis,
-                        durationMillis = item.durationMillis,
-                        updatedAtMillis = item.updatedAtMillis,
-                    ),
-                )
-                merged++
-            }
-        }
-        return merged
-    }
-
-    private suspend fun profileIdFor(name: String): Long? {
-        graph.profiles.byName(name)?.let { return it.id }
-        return runCatching { graph.profiles.insert(Profile(name = name, createdAtMillis = 0)) }.getOrNull()
-    }
+    @VisibleForTesting internal suspend fun merge(bundle: SyncBundle): Int = engine.apply(bundle).total
 
     override fun onCleared() {
         server.stop()
