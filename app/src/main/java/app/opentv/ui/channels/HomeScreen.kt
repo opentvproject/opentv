@@ -54,12 +54,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
@@ -106,6 +108,7 @@ import app.opentv.ui.ChannelsViewModel
 import app.opentv.ui.RecordingBackgroundDialog
 import app.opentv.ui.RecordingBackgroundPrompt
 import app.opentv.ui.LazyListDpadFocus
+import app.opentv.ui.LocalNavRailExit
 import app.opentv.ui.ownedDpadItem
 import app.opentv.ui.ownedDpadSteps
 import coil.compose.AsyncImage
@@ -288,6 +291,33 @@ fun HomeScreen(
     }
 
     val directionRepeatGate = remember { GuideDirectionRepeatGate() }
+
+    // ---- Explicit d-pad routes into the guide ------------------------------------------------
+    // Left to Compose's spatial search, RIGHT from the category rail and DOWN from the preview
+    // pane's buttons went to whatever was nearest on screen: the day arrows (where OK then jumped
+    // the guide to Tomorrow), the Watch card, or the side rail's Movies. These routes send them to
+    // the highlighted channel's row instead, or the first row on screen (GuideEntryPolicy).
+    val guideEntry = remember { GuideEntryFocus() }
+    val previewTopBar = remember { FocusRequester() }
+    // On every category-rail entry. While the rail is shut (width 0) its entries are not
+    // focusable either, so LEFT from the preview pane reaches the side rail instead of an entry
+    // nobody can see; LEFT from the guide's channel column reopens the rail first, as before.
+    val railRightIntoGuide = Modifier.focusProperties {
+        right = guideEntry.target()
+        canFocus = railExpanded || !isTelevision
+    }
+    val previewDownIntoGuide = Modifier.focusProperties { down = guideEntry.target() }
+    // The app's side rail is beside the guide whenever the category rail is shut: RIGHT from it
+    // goes to the guide too. With the category rail open, RIGHT reaches the category rail as before.
+    val navRailExit = LocalNavRailExit.current
+    val categoryRailShowing by rememberUpdatedState(!compact && (railExpanded || !isTelevision))
+    DisposableEffect(navRailExit, guideEntry) {
+        val right: () -> FocusRequester = {
+            if (categoryRailShowing) FocusRequester.Default else guideEntry.target()
+        }
+        navRailExit.right = right
+        onDispose { if (navRailExit.right === right) navRailExit.right = null }
+    }
 
     // If the currently selected category gets hidden in settings, return to All Channels.
     LaunchedEffect(categories, selectedCategory) {
@@ -594,7 +624,8 @@ fun HomeScreen(
                             onClick = { viewModel.selectSource(null) },
                             modifier = Modifier
                                 .containRailVerticalFocus(blockUp = true)
-                                .ownedDpadItem(railDpad, 1),
+                                .ownedDpadItem(railDpad, 1)
+                                .then(railRightIntoGuide),
                         )
                     }
                     itemsIndexed(sources, key = { _, source -> "src-${source.id}" }) { index, source ->
@@ -602,7 +633,7 @@ fun HomeScreen(
                             label = source.name,
                             selected = selectedSource == source.id,
                             onClick = { viewModel.selectSource(source.id) },
-                            modifier = Modifier.ownedDpadItem(railDpad, 2 + index),
+                            modifier = Modifier.ownedDpadItem(railDpad, 2 + index).then(railRightIntoGuide),
                         )
                     }
                     item(key = "provider-divider") { Spacer(Modifier.height(10.dp)) }
@@ -617,6 +648,7 @@ fun HomeScreen(
                         modifier = Modifier
                             .containRailVerticalFocus(blockUp = sources.size <= 1)
                             .ownedDpadItem(railDpad, providerPrefix)
+                            .then(railRightIntoGuide)
                             .then(
                                 if (favouritesOnly) Modifier.focusRequester(railFocusRequester)
                                 else Modifier,
@@ -633,6 +665,7 @@ fun HomeScreen(
                         modifier = Modifier
                             .containRailVerticalFocus(blockDown = categories.isEmpty())
                             .ownedDpadItem(railDpad, providerPrefix + 1)
+                            .then(railRightIntoGuide)
                             .then(
                                 if (allReceivesFocus) Modifier.focusRequester(railFocusRequester)
                                 else Modifier,
@@ -660,6 +693,7 @@ fun HomeScreen(
                         modifier = Modifier
                             .containRailVerticalFocus(blockDown = group.key == categories.lastOrNull()?.key)
                             .ownedDpadItem(railDpad, providerPrefix + 2 + index)
+                            .then(railRightIntoGuide)
                             .then(
                                 if (!favouritesOnly && group.key == railFocusCategoryKey) {
                                     Modifier.focusRequester(railFocusRequester)
@@ -751,6 +785,8 @@ fun HomeScreen(
                     onPrevDay = { viewModel.nudgeGuideDay(-1) },
                     onNextDay = { viewModel.nudgeGuideDay(1) },
                     focusedProgramme = focusedProgramme,
+                    controlModifier = previewDownIntoGuide,
+                    topBarFocusRequester = previewTopBar,
                 )
                 // Shared by both layouts: focus follows the highlight and collapses the rail; LEFT
                 // from the leftmost element reopens the rail (consumed only when it was hidden).
@@ -815,6 +851,8 @@ fun HomeScreen(
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
+                            entryFocus = guideEntry,
+                            upExit = previewTopBar,
                         )
                     } else {
                         GuideGrid(
@@ -845,6 +883,8 @@ fun HomeScreen(
                             },
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
+                            entryFocus = guideEntry,
+                            upExit = previewTopBar,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                         )
                     }

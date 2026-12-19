@@ -146,6 +146,10 @@ fun GuideGrid(
     dayOffset: Int = 0,
     /** Progress bars and strength marks; off in Settings for a lighter guide (issue #72). */
     showIndicators: Boolean = true,
+    /** The way in from the rails and the preview pane: see [GuideEntryFocus]. */
+    entryFocus: GuideEntryFocus? = null,
+    /** Where UP from the first row goes (the preview pane's buttons). Null keeps UP closed there. */
+    upExit: FocusRequester? = null,
     modifier: Modifier = Modifier,
 ) {
     val scroll = rememberScrollState()
@@ -176,6 +180,7 @@ fun GuideGrid(
             requestGuideRowFocus(returnFocus) { focusedRowKey == focusRequestKey }
         }
     }
+    entryFocus?.let { ConnectGuideEntry(it, listState, selectedKey) }
 
     Column(modifier.fillMaxSize()) {
         // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
@@ -190,6 +195,7 @@ fun GuideGrid(
         ) {
             itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
                 val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
+                entryFocus?.let { HoldGuideEntryRow(it, index) }
                 GuideRow(
                     row = row,
                     isFirstRow = index == 0,
@@ -202,6 +208,8 @@ fun GuideGrid(
                     isSelected = row.key == selectedKey,
                     strength = rowStrength,
                     focusRequester = if (row.key == focusRequestKey) returnFocus else null,
+                    entryRequester = entryFocus?.requester(index),
+                    upExit = if (index == 0) upExit else null,
                     onSelect = { onSelectRow(row) },
                     onOpenOptions = { onOpenRowOptions(row) },
                     onOptionsRelease = onRowOptionsRelease,
@@ -244,6 +252,10 @@ fun ChannelList(
     modifier: Modifier = Modifier,
     /** Touch only: what a long press does (a remote has no long press — OK is [onSelectRow]). */
     onLongPressRow: ((ChannelsViewModel.Row) -> Unit)? = null,
+    /** The way in from the rails and the preview pane: see [GuideEntryFocus]. */
+    entryFocus: GuideEntryFocus? = null,
+    /** Where UP from the first row goes (the preview pane's buttons). Null keeps UP closed there. */
+    upExit: FocusRequester? = null,
 ) {
     val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     val listState = rememberLazyListState()
@@ -259,6 +271,7 @@ fun ChannelList(
             requestGuideRowFocus(returnFocus) { focusedRowKey == focusRequestKey }
         }
     }
+    entryFocus?.let { ConnectGuideEntry(it, listState, selectedKey) }
     LazyColumn(
         modifier = modifier.fillMaxSize().boundedDpadSteps(listState, dpad, dpadScope, focusManager),
         state = listState,
@@ -267,6 +280,7 @@ fun ChannelList(
     ) {
         itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
             val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
+            entryFocus?.let { HoldGuideEntryRow(it, index) }
             ChannelListRow(
                 row = row,
                 isFirstRow = index == 0,
@@ -276,6 +290,8 @@ fun ChannelList(
                 isSelected = row.key == selectedKey,
                 strength = rowStrength,
                 focusRequester = if (row.key == focusRequestKey) returnFocus else null,
+                entryRequester = entryFocus?.requester(index),
+                upExit = if (index == 0) upExit else null,
                 onSelect = { onSelectRow(row) },
                 onOpenOptions = { onOpenRowOptions(row) },
                 onOptionsRelease = onRowOptionsRelease,
@@ -362,6 +378,8 @@ private fun ChannelListRow(
     isSelected: Boolean,
     strength: StreamStrength?,
     focusRequester: FocusRequester?,
+    entryRequester: FocusRequester? = null,
+    upExit: FocusRequester? = null,
     onSelect: () -> Unit,
     onOpenOptions: () -> Unit,
     onOptionsRelease: () -> Unit,
@@ -385,11 +403,15 @@ private fun ChannelListRow(
                 else Modifier,
             )
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+            .then(if (entryRequester != null) Modifier.focusRequester(entryRequester) else Modifier)
             // LEFT from a row reopens the collapsed rail, exactly like the grid's channel column.
             .onPreviewKeyEvent { e ->
                 when {
                     e.type != KeyEventType.KeyDown -> false
-                    isFirstRow && e.key == Key.DirectionUp -> true
+                    isFirstRow && e.key == Key.DirectionUp -> {
+                        upExit?.let { runCatching { it.requestFocus() } }
+                        true
+                    }
                     isLastRow && e.key == Key.DirectionDown -> true
                     e.key == Key.DirectionLeft -> onExitLeft()
                     else -> false
@@ -543,6 +565,8 @@ private fun GuideRow(
     isSelected: Boolean,
     strength: StreamStrength? = null,
     focusRequester: FocusRequester?,
+    entryRequester: FocusRequester? = null,
+    upExit: FocusRequester? = null,
     onSelect: () -> Unit,
     onOpenOptions: () -> Unit,
     onOptionsRelease: () -> Unit,
@@ -564,12 +588,18 @@ private fun GuideRow(
             // Without this boundary Compose's spatial search can choose MainScreen's global rail.
             .onPreviewKeyEvent { event ->
                 val direction = event.key.guideVerticalDirection()
-                event.type == KeyEventType.KeyDown && direction != null &&
+                val consume = event.type == KeyEventType.KeyDown && direction != null &&
                     GuideVerticalFocusBoundary.shouldConsume(
                         blockUp = isFirstRow,
                         blockDown = isLastRow,
                         direction = direction,
                     )
+                // UP from the first row still never searches (that search could pick the side
+                // rail), but it may go straight to the preview pane's buttons above the guide.
+                if (consume && direction == GuideDirectionRepeatGate.Direction.UP && upExit != null) {
+                    runCatching { upExit.requestFocus() }
+                }
+                consume
             },
     ) {
 
@@ -590,6 +620,7 @@ private fun GuideRow(
                     ) else Modifier,
                 )
                 .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                .then(if (entryRequester != null) Modifier.focusRequester(entryRequester) else Modifier)
                 // LEFT from this leftmost column asks the host to reopen the collapsed category
                 // rail; onExitLeft consumes the key only when it handled it (rail was hidden), so
                 // moving left onto programme blocks and into an already-visible rail still works.

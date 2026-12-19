@@ -41,6 +41,13 @@
   Android to report OpenTV as not responding. The category list now moves to the next entry itself,
   and the guide first scrolls the next row onto the screen, so a press never builds more than a
   screenful.
+- **Right and down on the remote now take you into the Live TV guide.** With the category list
+  open, pressing right could land on the Watch picture or the buttons above the guide (the day
+  arrows, record, refresh, add) instead of the channels, and pressing OK there then jumped the
+  guide to tomorrow. Down from those buttons could land in the side menu. Now right from the
+  category list, right from the side menu when the guide is next to it, and down from any of those
+  buttons all go to the channel shown at the top (or the first channel on screen). Up from the first
+  channel now reaches those buttons, and left from the guide still opens the category list.
 
 ## 0.15.0
 

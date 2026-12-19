@@ -59,7 +59,10 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -76,6 +79,8 @@ import androidx.compose.ui.res.stringResource
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -110,6 +115,18 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
  * The tabs to show, in order, for which content types are on screen. Recordings (Library) is
  * always there, so the shell is never empty.
  */
+/**
+ * Where d-pad RIGHT from the side rail goes, set by the screen beside it. Null (the default) leaves
+ * it to Compose's spatial search. Live TV sets it while its category rail is shut, so RIGHT lands
+ * on a guide row rather than on whatever the search finds nearest (a preview-pane button).
+ */
+@Stable
+internal class NavRailExit {
+    var right: (() -> FocusRequester)? = null
+}
+
+internal val LocalNavRailExit = staticCompositionLocalOf { NavRailExit() }
+
 internal fun visibleTabs(live: Boolean, movies: Boolean, series: Boolean): List<Tab> = buildList {
     if (live) add(Tab.LIVE)
     if (movies || series) add(Tab.MY_VIEW)
@@ -270,6 +287,8 @@ fun MainScreen(
     // Phones in landscape and tablets draw edge to edge: keep clear of the navigation bar and any
     // camera cutout at the sides and bottom here, and of the status bar above the content below.
     // A TV reports no insets, so nothing moves there.
+    val navRailExit = remember { NavRailExit() }
+    CompositionLocalProvider(LocalNavRailExit provides navRailExit) {
     Column(Modifier.fillMaxSize().then(searchKeys).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
       Row(Modifier.weight(1f).fillMaxWidth()) {
         NavRail(
@@ -285,6 +304,7 @@ fun MainScreen(
         Box(Modifier.weight(1f).fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))) { tabContent() }
       }
       StatusBar()
+    }
     }
 }
 
@@ -515,6 +535,9 @@ private fun RailItem(
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val exit = LocalNavRailExit.current
+    // Read when RIGHT is pressed, so it follows whatever the screen beside the rail says then.
+    val exitRight = Modifier.focusProperties { exit.right?.let { right = it() } }
     val bg = when {
         focused -> MaterialTheme.colorScheme.primary
         selected -> MaterialTheme.colorScheme.surfaceVariant
@@ -534,7 +557,10 @@ private fun RailItem(
             // Focusable, or the rail is decoration on a television: a clickable row is not a
             // focus target, so the arrows walked past every tab and Search and Settings could
             // not be reached at all.
+            // On both focus targets: clickable's own, and the explicit focusable below it.
+            .then(exitRight)
             .clickable(onClick = onClick)
+            .then(exitRight)
             .focusable()
             .padding(horizontal = 14.dp, vertical = verticalPadding),
         verticalAlignment = Alignment.CenterVertically,
