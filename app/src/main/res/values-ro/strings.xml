@@ -1061,6 +1061,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV repornește acum pentru a folosi setările restaurate.</string>
     <string name="backup_restart">Repornește</string>
+    <string name="backup_fallback_saved_title">Backup salvat</string>
+    <string name="backup_fallback_saved_downloads">Acest dispozitiv nu are selector de fișiere, așa că OpenTV a salvat backupul în folderul Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Acest dispozitiv nu are selector de fișiere, așa că OpenTV a salvat backupul în propriul folder:\n\n%1$s\n\nFolderul se șterge dacă dezinstalezi OpenTV, așa că copiază fișierul într-un loc sigur, de exemplu pe un stick USB.</string>
+    <string name="backup_fallback_saved_private">Acest dispozitiv nu are selector de fișiere și nici spațiu de stocare partajat, așa că OpenTV a păstrat backupul în aplicație, unde Restaurarea îl găsește.</string>
+    <string name="backup_fallback_logins_note">Fișierul conține datele tale de autentificare în text simplu, iar alte aplicații cu acces la stocare îl pot deschide. După ce ai o copie privată, șterge-l de aici: Restaurează, apoi Șterge.</string>
+    <string name="backup_share">Distribuie…</string>
+    <string name="backup_share_failed">Backupul nu a putut fi distribuit.</string>
+    <string name="backup_fallback_list_title">Alege un backup</string>
+    <string name="backup_fallback_list_note">Acest dispozitiv nu are selector de fișiere. Acestea sunt backupurile salvate aici de OpenTV și orice backup copiat în:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nu s-a găsit niciun backup.</string>
+    <string name="backup_delete_confirm">Ștergi %1$s? Acțiunea nu poate fi anulată.</string>
+    <string name="backup_deleted">Backup șters.</string>
+    <string name="backup_delete_failed">Backupul nu a putut fi șters.</string>
+    <string name="backup_fallback_where_title">Unde salvăm backupul?</string>
+    <string name="backup_fallback_where_device">Pe acest dispozitiv</string>
+    <string name="backup_fallback_where_usb">Stick USB: %1$s</string>
+    <string name="backup_usb_default_label">Stocare USB</string>
+    <string name="backup_fallback_saved_usb">Acest dispozitiv nu are selector de fișiere, așa că OpenTV a salvat backupul pe %1$s, în folderul Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid poate șterge acest folder dacă dezinstalezi OpenTV, așa că copiază fișierul de pe stick ca să-l păstrezi.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

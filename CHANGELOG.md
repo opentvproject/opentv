@@ -2,6 +2,13 @@
 
 ## 0.15.1
 
+- **Back up & restore works on TVs with no file picker.** Many Android TVs (Philips and others)
+  leave out Android's file picker, so "Save backup" only showed "No application can handle this
+  action". OpenTV now saves the backup itself and tells you exactly where: in Download/OpenTV on
+  Android 10 and later, in OpenTV's own folder on older Android, or on a USB stick if one is
+  plugged in. Share is offered where the TV has an app that can take the file. "Choose a backup"
+  then lists the backups it can find, newest first, to pick with the remote (or delete). TVs that
+  do have the picker keep using it. (#120)
 - **Settings → Content switches now mean "show this section".** Switching off Live TV, Movies or
   Shows hides its tab, leaves it out of Search (programmes from the guide too, for Live TV) and My
   Views, and stops it syncing, guide included for Live TV. Switching it off asks first, so a stray

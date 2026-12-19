@@ -1045,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV startet jetzt neu, um die wiederhergestellten Einstellungen zu verwenden.</string>
     <string name="backup_restart">Neu starten</string>
+    <string name="backup_fallback_saved_title">Sicherung gespeichert</string>
+    <string name="backup_fallback_saved_downloads">Dieses Gerät hat keine Dateiauswahl, daher hat OpenTV die Sicherung in deinem Download-Ordner gespeichert:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Dieses Gerät hat keine Dateiauswahl, daher hat OpenTV die Sicherung in seinem eigenen Ordner gespeichert:\n\n%1$s\n\nDieser Ordner wird gelöscht, wenn du OpenTV deinstallierst. Kopiere die Datei also an einen sicheren Ort, z. B. auf einen USB-Stick.</string>
+    <string name="backup_fallback_saved_private">Dieses Gerät hat weder Dateiauswahl noch gemeinsamen Speicher, daher hat OpenTV die Sicherung in der App behalten, wo Wiederherstellen sie findet.</string>
+    <string name="backup_fallback_logins_note">Die Datei enthält deine Zugangsdaten als Klartext, und andere Apps mit Speicherzugriff können sie öffnen. Sobald du eine private Kopie hast, lösche sie hier: Wiederherstellen, dann Löschen.</string>
+    <string name="backup_share">Teilen…</string>
+    <string name="backup_share_failed">Die Sicherung konnte nicht geteilt werden.</string>
+    <string name="backup_fallback_list_title">Sicherung auswählen</string>
+    <string name="backup_fallback_list_note">Dieses Gerät hat keine Dateiauswahl. Hier stehen die Sicherungen, die OpenTV auf diesem Gerät gespeichert hat, und jede Sicherung, die hierhin kopiert wurde:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Keine Sicherungen gefunden.</string>
+    <string name="backup_delete_confirm">%1$s löschen? Das kann nicht rückgängig gemacht werden.</string>
+    <string name="backup_deleted">Sicherung gelöscht.</string>
+    <string name="backup_delete_failed">Die Sicherung konnte nicht gelöscht werden.</string>
+    <string name="backup_fallback_where_title">Wohin soll die Sicherung?</string>
+    <string name="backup_fallback_where_device">Auf diesem Gerät</string>
+    <string name="backup_fallback_where_usb">USB-Stick: %1$s</string>
+    <string name="backup_usb_default_label">USB-Speicher</string>
+    <string name="backup_fallback_saved_usb">Dieses Gerät hat keine Dateiauswahl, daher hat OpenTV die Sicherung auf %1$s gespeichert, im Ordner Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid kann diesen Ordner beim Deinstallieren von OpenTV löschen. Kopiere die Datei also vom Stick, um sie zu behalten.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

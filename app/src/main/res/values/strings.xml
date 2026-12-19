@@ -1107,6 +1107,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV restarts now to use the restored settings.</string>
     <string name="backup_restart">Restart</string>
+    <string name="backup_fallback_saved_title">Backup saved</string>
+    <string name="backup_fallback_saved_downloads">This device has no file picker, so OpenTV saved the backup in your Download folder:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">This device has no file picker, so OpenTV saved the backup in its own folder:\n\n%1$s\n\nThat folder is removed if you uninstall OpenTV, so copy the file somewhere safe, such as a USB stick.</string>
+    <string name="backup_fallback_saved_private">This device has no file picker or shared storage, so OpenTV kept the backup inside the app, where Restore can find it.</string>
+    <string name="backup_fallback_logins_note">The file holds your logins in plain text, and other apps allowed to read your storage can open it. Once you have a private copy, delete it here: Restore, then Delete.</string>
+    <string name="backup_share">Share…</string>
+    <string name="backup_share_failed">Could not share the backup.</string>
+    <string name="backup_fallback_list_title">Choose a backup</string>
+    <string name="backup_fallback_list_note">This device has no file picker. These are the backups OpenTV saved here, and any backup copied into:\n%1$s</string>
+    <string name="backup_fallback_list_empty">No backups found.</string>
+    <string name="backup_delete_confirm">Delete %1$s? This can’t be undone.</string>
+    <string name="backup_deleted">Backup deleted.</string>
+    <string name="backup_delete_failed">Could not delete the backup.</string>
+    <string name="backup_fallback_where_title">Where should the backup go?</string>
+    <string name="backup_fallback_where_device">On this device</string>
+    <string name="backup_fallback_where_usb">USB stick: %1$s</string>
+    <string name="backup_usb_default_label">USB storage</string>
+    <string name="backup_fallback_saved_usb">This device has no file picker, so OpenTV saved the backup on %1$s, in the folder Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid may delete that folder if you uninstall OpenTV, so copy the file off the stick to keep it.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

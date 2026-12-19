@@ -1046,6 +1046,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV käynnistyy nyt uudelleen ottaakseen palautetut asetukset käyttöön.</string>
     <string name="backup_restart">Käynnistä uudelleen</string>
+    <string name="backup_fallback_saved_title">Varmuuskopio tallennettu</string>
+    <string name="backup_fallback_saved_downloads">Tässä laitteessa ei ole tiedostovalitsinta, joten OpenTV tallensi varmuuskopion Download-kansioon:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Tässä laitteessa ei ole tiedostovalitsinta, joten OpenTV tallensi varmuuskopion omaan kansioonsa:\n\n%1$s\n\nKansio poistetaan, jos poistat OpenTV:n, joten kopioi tiedosto turvaan, esimerkiksi USB-tikulle.</string>
+    <string name="backup_fallback_saved_private">Tässä laitteessa ei ole tiedostovalitsinta eikä jaettua tallennustilaa, joten OpenTV säilytti varmuuskopion sovelluksessa, josta Palauta löytää sen.</string>
+    <string name="backup_fallback_logins_note">Tiedosto sisältää kirjautumistietosi selväkielisinä, ja muut sovellukset, joilla on lupa lukea tallennustilaa, voivat avata sen. Kun sinulla on yksityinen kopio, poista se täältä: Palauta ja sitten Poista.</string>
+    <string name="backup_share">Jaa…</string>
+    <string name="backup_share_failed">Varmuuskopion jakaminen epäonnistui.</string>
+    <string name="backup_fallback_list_title">Valitse varmuuskopio</string>
+    <string name="backup_fallback_list_note">Tässä laitteessa ei ole tiedostovalitsinta. Tässä ovat OpenTV:n tänne tallentamat varmuuskopiot ja kaikki tänne kopioidut:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Varmuuskopioita ei löytynyt.</string>
+    <string name="backup_delete_confirm">Poistetaanko %1$s? Tätä ei voi kumota.</string>
+    <string name="backup_deleted">Varmuuskopio poistettu.</string>
+    <string name="backup_delete_failed">Varmuuskopion poistaminen epäonnistui.</string>
+    <string name="backup_fallback_where_title">Minne varmuuskopio tallennetaan?</string>
+    <string name="backup_fallback_where_device">Tähän laitteeseen</string>
+    <string name="backup_fallback_where_usb">USB-tikku: %1$s</string>
+    <string name="backup_usb_default_label">USB-tallennustila</string>
+    <string name="backup_fallback_saved_usb">Tässä laitteessa ei ole tiedostovalitsinta, joten OpenTV tallensi varmuuskopion kohteeseen %1$s, kansioon Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid voi poistaa kansion, jos poistat OpenTV:n, joten kopioi tiedosto tikulta talteen.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

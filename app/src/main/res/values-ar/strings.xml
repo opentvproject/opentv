@@ -1106,6 +1106,24 @@
     </plurals>
     <string name="backup_restored_restart">سيُعاد تشغيل OpenTV الآن لاستخدام الإعدادات المستعادة.</string>
     <string name="backup_restart">إعادة التشغيل</string>
+    <string name="backup_fallback_saved_title">تم حفظ النسخة الاحتياطية</string>
+    <string name="backup_fallback_saved_downloads">لا يحتوي هذا الجهاز على أداة لاختيار الملفات، لذلك حفظ OpenTV النسخة الاحتياطية في مجلد Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">لا يحتوي هذا الجهاز على أداة لاختيار الملفات، لذلك حفظ OpenTV النسخة الاحتياطية في مجلده الخاص:\n\n%1$s\n\nيُحذف هذا المجلد إذا ألغيت تثبيت OpenTV، لذا انسخ الملف إلى مكان آمن مثل ذاكرة USB.</string>
+    <string name="backup_fallback_saved_private">لا يحتوي هذا الجهاز على أداة لاختيار الملفات ولا على مساحة تخزين مشتركة، لذلك احتفظ OpenTV بالنسخة داخل التطبيق حيث يجدها الاستعادة.</string>
+    <string name="backup_fallback_logins_note">يحتوي الملف على بيانات تسجيل الدخول كنص عادي، ويمكن للتطبيقات الأخرى المسموح لها بقراءة التخزين فتحه. بعد أن تحصل على نسخة خاصة، احذفه من هنا: استعادة ثم حذف.</string>
+    <string name="backup_share">مشاركة…</string>
+    <string name="backup_share_failed">تعذّرت مشاركة النسخة الاحتياطية.</string>
+    <string name="backup_fallback_list_title">اختر نسخة احتياطية</string>
+    <string name="backup_fallback_list_note">لا يحتوي هذا الجهاز على أداة لاختيار الملفات. هذه هي النسخ التي حفظها OpenTV هنا، وأي نسخة منسوخة إلى:\n%1$s</string>
+    <string name="backup_fallback_list_empty">لم يتم العثور على نسخ احتياطية.</string>
+    <string name="backup_delete_confirm">حذف %1$s؟ لا يمكن التراجع عن ذلك.</string>
+    <string name="backup_deleted">تم حذف النسخة الاحتياطية.</string>
+    <string name="backup_delete_failed">تعذّر حذف النسخة الاحتياطية.</string>
+    <string name="backup_fallback_where_title">أين تريد حفظ النسخة الاحتياطية؟</string>
+    <string name="backup_fallback_where_device">على هذا الجهاز</string>
+    <string name="backup_fallback_where_usb">ذاكرة USB: %1$s</string>
+    <string name="backup_usb_default_label">وحدة تخزين USB</string>
+    <string name="backup_fallback_saved_usb">لا يحتوي هذا الجهاز على أداة لاختيار الملفات، لذلك حفظ OpenTV النسخة الاحتياطية على %1$s، في المجلد Android/data/%2$s/files/Backups:\n\n%3$s\n\nقد يحذف Android هذا المجلد إذا ألغيت تثبيت OpenTV، لذا انسخ الملف من الذاكرة للاحتفاظ به.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">العرض المتعدد</string>

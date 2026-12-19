@@ -1046,6 +1046,24 @@
     </plurals>
     <string name="backup_restored_restart">Az OpenTV most újraindul, hogy a visszaállított beállításokat használja.</string>
     <string name="backup_restart">Újraindítás</string>
+    <string name="backup_fallback_saved_title">Biztonsági mentés elmentve</string>
+    <string name="backup_fallback_saved_downloads">Ezen az eszközön nincs fájlválasztó, ezért az OpenTV a Download mappába mentette a biztonsági mentést:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Ezen az eszközön nincs fájlválasztó, ezért az OpenTV a saját mappájába mentette a biztonsági mentést:\n\n%1$s\n\nEz a mappa törlődik, ha eltávolítod az OpenTV-t, ezért másold a fájlt biztonságos helyre, például pendrive-ra.</string>
+    <string name="backup_fallback_saved_private">Ezen az eszközön nincs fájlválasztó és megosztott tárhely sem, ezért az OpenTV az alkalmazásban tartotta meg a mentést, ahol a Visszaállítás megtalálja.</string>
+    <string name="backup_fallback_logins_note">A fájl egyszerű szövegként tartalmazza a belépési adataidat, és a tárhely olvasására jogosult más alkalmazások megnyithatják. Ha már van privát másolatod, töröld itt: Visszaállítás, majd Törlés.</string>
+    <string name="backup_share">Megosztás…</string>
+    <string name="backup_share_failed">Nem sikerült megosztani a mentést.</string>
+    <string name="backup_fallback_list_title">Válassz biztonsági mentést</string>
+    <string name="backup_fallback_list_note">Ezen az eszközön nincs fájlválasztó. Itt vannak az OpenTV által ide mentett mentések, és minden mentés, amelyet ide másoltak:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nem található biztonsági mentés.</string>
+    <string name="backup_delete_confirm">Törlöd: %1$s? Ez nem vonható vissza.</string>
+    <string name="backup_deleted">Mentés törölve.</string>
+    <string name="backup_delete_failed">Nem sikerült törölni a mentést.</string>
+    <string name="backup_fallback_where_title">Hová kerüljön a mentés?</string>
+    <string name="backup_fallback_where_device">Erre az eszközre</string>
+    <string name="backup_fallback_where_usb">Pendrive: %1$s</string>
+    <string name="backup_usb_default_label">USB-tár</string>
+    <string name="backup_fallback_saved_usb">Ezen az eszközön nincs fájlválasztó, ezért az OpenTV ide mentette a biztonsági mentést: %1$s, az Android/data/%2$s/files/Backups mappába:\n\n%3$s\n\nAz Android törölheti ezt a mappát az OpenTV eltávolításakor, ezért másold le a fájlt a pendrive-ról.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

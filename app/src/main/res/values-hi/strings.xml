@@ -1046,6 +1046,24 @@
     </plurals>
     <string name="backup_restored_restart">रीस्टोर की गई सेटिंग्स इस्तेमाल करने के लिए OpenTV अब रीस्टार्ट होगा।</string>
     <string name="backup_restart">रीस्टार्ट करें</string>
+    <string name="backup_fallback_saved_title">बैकअप सहेजा गया</string>
+    <string name="backup_fallback_saved_downloads">इस डिवाइस में फ़ाइल पिकर नहीं है, इसलिए OpenTV ने बैकअप आपके Download फ़ोल्डर में सहेजा:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">इस डिवाइस में फ़ाइल पिकर नहीं है, इसलिए OpenTV ने बैकअप अपने फ़ोल्डर में सहेजा:\n\n%1$s\n\nOpenTV अनइंस्टॉल करने पर यह फ़ोल्डर हट जाता है, इसलिए फ़ाइल को किसी सुरक्षित जगह, जैसे USB स्टिक, पर कॉपी कर लें।</string>
+    <string name="backup_fallback_saved_private">इस डिवाइस में न फ़ाइल पिकर है न साझा स्टोरेज, इसलिए OpenTV ने बैकअप ऐप के अंदर रखा, जहाँ रिस्टोर उसे ढूँढ लेगा।</string>
+    <string name="backup_fallback_logins_note">इस फ़ाइल में आपके लॉगिन सादे टेक्स्ट में हैं, और स्टोरेज पढ़ने की अनुमति वाले दूसरे ऐप इसे खोल सकते हैं। निजी कॉपी बन जाने पर इसे यहाँ से हटाएँ: रिस्टोर, फिर हटाएँ।</string>
+    <string name="backup_share">शेयर करें…</string>
+    <string name="backup_share_failed">बैकअप शेयर नहीं हो सका।</string>
+    <string name="backup_fallback_list_title">बैकअप चुनें</string>
+    <string name="backup_fallback_list_note">इस डिवाइस में फ़ाइल पिकर नहीं है। ये वे बैकअप हैं जो OpenTV ने यहाँ सहेजे, और इस फ़ोल्डर में कॉपी किया गया कोई भी बैकअप:\n%1$s</string>
+    <string name="backup_fallback_list_empty">कोई बैकअप नहीं मिला।</string>
+    <string name="backup_delete_confirm">%1$s हटाएँ? इसे वापस नहीं किया जा सकता।</string>
+    <string name="backup_deleted">बैकअप हटाया गया।</string>
+    <string name="backup_delete_failed">बैकअप हटाया नहीं जा सका।</string>
+    <string name="backup_fallback_where_title">बैकअप कहाँ सहेजें?</string>
+    <string name="backup_fallback_where_device">इस डिवाइस पर</string>
+    <string name="backup_fallback_where_usb">USB स्टिक: %1$s</string>
+    <string name="backup_usb_default_label">USB स्टोरेज</string>
+    <string name="backup_fallback_saved_usb">इस डिवाइस में फ़ाइल पिकर नहीं है, इसलिए OpenTV ने बैकअप %1$s पर, Android/data/%2$s/files/Backups फ़ोल्डर में सहेजा:\n\n%3$s\n\nOpenTV अनइंस्टॉल करने पर Android यह फ़ोल्डर हटा सकता है, इसलिए फ़ाइल को स्टिक से कहीं और कॉपी कर लें।</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">मल्टीव्यू</string>

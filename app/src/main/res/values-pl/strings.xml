@@ -1075,6 +1075,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV uruchomi się teraz ponownie, aby użyć przywróconych ustawień.</string>
     <string name="backup_restart">Uruchom ponownie</string>
+    <string name="backup_fallback_saved_title">Kopia zapasowa zapisana</string>
+    <string name="backup_fallback_saved_downloads">To urządzenie nie ma selektora plików, więc OpenTV zapisał kopię w folderze Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">To urządzenie nie ma selektora plików, więc OpenTV zapisał kopię we własnym folderze:\n\n%1$s\n\nTen folder zostanie usunięty po odinstalowaniu OpenTV, więc skopiuj plik w bezpieczne miejsce, np. na pendrive.</string>
+    <string name="backup_fallback_saved_private">To urządzenie nie ma selektora plików ani pamięci współdzielonej, więc OpenTV zachował kopię w aplikacji, gdzie znajdzie ją Przywracanie.</string>
+    <string name="backup_fallback_logins_note">Plik zawiera Twoje dane logowania zwykłym tekstem, a inne aplikacje z dostępem do pamięci mogą go otworzyć. Gdy będziesz mieć prywatną kopię, usuń go tutaj: Przywróć, potem Usuń.</string>
+    <string name="backup_share">Udostępnij…</string>
+    <string name="backup_share_failed">Nie udało się udostępnić kopii.</string>
+    <string name="backup_fallback_list_title">Wybierz kopię zapasową</string>
+    <string name="backup_fallback_list_note">To urządzenie nie ma selektora plików. Oto kopie zapisane tu przez OpenTV oraz każda kopia skopiowana do:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nie znaleziono kopii zapasowych.</string>
+    <string name="backup_delete_confirm">Usunąć %1$s? Tego nie można cofnąć.</string>
+    <string name="backup_deleted">Kopia usunięta.</string>
+    <string name="backup_delete_failed">Nie udało się usunąć kopii.</string>
+    <string name="backup_fallback_where_title">Gdzie zapisać kopię?</string>
+    <string name="backup_fallback_where_device">Na tym urządzeniu</string>
+    <string name="backup_fallback_where_usb">Pendrive: %1$s</string>
+    <string name="backup_usb_default_label">Pamięć USB</string>
+    <string name="backup_fallback_saved_usb">To urządzenie nie ma selektora plików, więc OpenTV zapisał kopię na %1$s, w folderze Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid może usunąć ten folder po odinstalowaniu OpenTV, więc skopiuj plik z pendrive’a, aby go zachować.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

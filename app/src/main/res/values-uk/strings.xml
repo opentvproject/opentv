@@ -1075,6 +1075,24 @@
     </plurals>
     <string name="backup_restored_restart">Зараз OpenTV перезапуститься, щоб застосувати відновлені налаштування.</string>
     <string name="backup_restart">Перезапустити</string>
+    <string name="backup_fallback_saved_title">Резервну копію збережено</string>
+    <string name="backup_fallback_saved_downloads">На цьому пристрої немає вибору файлів, тому OpenTV зберіг копію в папку Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">На цьому пристрої немає вибору файлів, тому OpenTV зберіг копію у власну папку:\n\n%1$s\n\nЦя папка видаляється разом з OpenTV, тож скопіюйте файл у надійне місце, наприклад на USB-флешку.</string>
+    <string name="backup_fallback_saved_private">На цьому пристрої немає ні вибору файлів, ні спільного сховища, тому OpenTV залишив копію в застосунку, де її знайде Відновлення.</string>
+    <string name="backup_fallback_logins_note">У файлі ваші логіни відкритим текстом, і інші застосунки з доступом до сховища можуть його відкрити. Коли матимете особисту копію, видаліть його тут: Відновити, потім Видалити.</string>
+    <string name="backup_share">Поділитися…</string>
+    <string name="backup_share_failed">Не вдалося поділитися копією.</string>
+    <string name="backup_fallback_list_title">Виберіть резервну копію</string>
+    <string name="backup_fallback_list_note">На цьому пристрої немає вибору файлів. Тут копії, які OpenTV зберіг на пристрої, і будь-які копії, поміщені в:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Резервних копій не знайдено.</string>
+    <string name="backup_delete_confirm">Видалити %1$s? Цю дію не можна скасувати.</string>
+    <string name="backup_deleted">Копію видалено.</string>
+    <string name="backup_delete_failed">Не вдалося видалити копію.</string>
+    <string name="backup_fallback_where_title">Куди зберегти копію?</string>
+    <string name="backup_fallback_where_device">На цей пристрій</string>
+    <string name="backup_fallback_where_usb">USB-флешка: %1$s</string>
+    <string name="backup_usb_default_label">USB-накопичувач</string>
+    <string name="backup_fallback_saved_usb">На цьому пристрої немає вибору файлів, тому OpenTV зберіг копію на %1$s, у папку Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid може видалити цю папку під час видалення OpenTV, тож скопіюйте файл із флешки, щоб зберегти його.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Мультиекран</string>

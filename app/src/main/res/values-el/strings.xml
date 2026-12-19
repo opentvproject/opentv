@@ -1046,6 +1046,24 @@
     </plurals>
     <string name="backup_restored_restart">Το OpenTV επανεκκινείται τώρα για να χρησιμοποιήσει τις ρυθμίσεις που επανήλθαν.</string>
     <string name="backup_restart">Επανεκκίνηση</string>
+    <string name="backup_fallback_saved_title">Το αντίγραφο ασφαλείας αποθηκεύτηκε</string>
+    <string name="backup_fallback_saved_downloads">Αυτή η συσκευή δεν έχει επιλογέα αρχείων, οπότε το OpenTV αποθήκευσε το αντίγραφο στον φάκελο Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Αυτή η συσκευή δεν έχει επιλογέα αρχείων, οπότε το OpenTV αποθήκευσε το αντίγραφο στον δικό του φάκελο:\n\n%1$s\n\nΟ φάκελος διαγράφεται αν απεγκαταστήσετε το OpenTV, οπότε αντιγράψτε το αρχείο κάπου ασφαλές, π.χ. σε USB stick.</string>
+    <string name="backup_fallback_saved_private">Αυτή η συσκευή δεν έχει ούτε επιλογέα αρχείων ούτε κοινόχρηστο χώρο, οπότε το OpenTV κράτησε το αντίγραφο μέσα στην εφαρμογή, όπου θα το βρει η Επαναφορά.</string>
+    <string name="backup_fallback_logins_note">Το αρχείο περιέχει τα στοιχεία σύνδεσής σας σε απλό κείμενο και άλλες εφαρμογές με πρόσβαση στον χώρο αποθήκευσης μπορούν να το ανοίξουν. Μόλις έχετε ιδιωτικό αντίγραφο, διαγράψτε το εδώ: Επαναφορά και μετά Διαγραφή.</string>
+    <string name="backup_share">Κοινοποίηση…</string>
+    <string name="backup_share_failed">Δεν ήταν δυνατή η κοινοποίηση του αντιγράφου.</string>
+    <string name="backup_fallback_list_title">Επιλέξτε αντίγραφο ασφαλείας</string>
+    <string name="backup_fallback_list_note">Αυτή η συσκευή δεν έχει επιλογέα αρχείων. Αυτά είναι τα αντίγραφα που αποθήκευσε εδώ το OpenTV και όσα αντιγράφηκαν στο:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Δεν βρέθηκαν αντίγραφα ασφαλείας.</string>
+    <string name="backup_delete_confirm">Διαγραφή του %1$s; Δεν αναιρείται.</string>
+    <string name="backup_deleted">Το αντίγραφο διαγράφηκε.</string>
+    <string name="backup_delete_failed">Δεν ήταν δυνατή η διαγραφή του αντιγράφου.</string>
+    <string name="backup_fallback_where_title">Πού να αποθηκευτεί το αντίγραφο;</string>
+    <string name="backup_fallback_where_device">Σε αυτή τη συσκευή</string>
+    <string name="backup_fallback_where_usb">USB stick: %1$s</string>
+    <string name="backup_usb_default_label">Αποθήκευση USB</string>
+    <string name="backup_fallback_saved_usb">Αυτή η συσκευή δεν έχει επιλογέα αρχείων, οπότε το OpenTV αποθήκευσε το αντίγραφο στο %1$s, στον φάκελο Android/data/%2$s/files/Backups:\n\n%3$s\n\nΤο Android μπορεί να διαγράψει τον φάκελο αν απεγκαταστήσετε το OpenTV, οπότε αντιγράψτε το αρχείο από το stick για να το κρατήσετε.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Πολλαπλή προβολή</string>

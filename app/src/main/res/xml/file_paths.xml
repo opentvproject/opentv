@@ -13,4 +13,8 @@
     <cache-path
         name="subtitles"
         path="subtitles/" />
+    <!-- A backup saved without a picker, copied here for one Share (BackupStorage). -->
+    <cache-path
+        name="backup_share"
+        path="backup-share/" />
 </paths>

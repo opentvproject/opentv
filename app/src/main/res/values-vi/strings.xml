@@ -1030,6 +1030,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV sẽ khởi động lại ngay để dùng cài đặt đã khôi phục.</string>
     <string name="backup_restart">Khởi động lại</string>
+    <string name="backup_fallback_saved_title">Đã lưu bản sao lưu</string>
+    <string name="backup_fallback_saved_downloads">Thiết bị này không có trình chọn tệp, nên OpenTV đã lưu bản sao lưu vào thư mục Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Thiết bị này không có trình chọn tệp, nên OpenTV đã lưu bản sao lưu vào thư mục riêng:\n\n%1$s\n\nThư mục này bị xóa khi bạn gỡ OpenTV, vì vậy hãy sao chép tệp đến nơi an toàn, như USB.</string>
+    <string name="backup_fallback_saved_private">Thiết bị này không có trình chọn tệp lẫn bộ nhớ dùng chung, nên OpenTV giữ bản sao lưu trong ứng dụng, nơi Khôi phục có thể tìm thấy.</string>
+    <string name="backup_fallback_logins_note">Tệp chứa thông tin đăng nhập của bạn dưới dạng văn bản thường, và các ứng dụng khác được phép đọc bộ nhớ có thể mở nó. Khi đã có bản sao riêng, hãy xóa nó tại đây: Khôi phục, rồi Xóa.</string>
+    <string name="backup_share">Chia sẻ…</string>
+    <string name="backup_share_failed">Không thể chia sẻ bản sao lưu.</string>
+    <string name="backup_fallback_list_title">Chọn bản sao lưu</string>
+    <string name="backup_fallback_list_note">Thiết bị này không có trình chọn tệp. Đây là các bản sao lưu OpenTV đã lưu tại đây, và mọi bản được sao chép vào:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Không tìm thấy bản sao lưu nào.</string>
+    <string name="backup_delete_confirm">Xóa %1$s? Không thể hoàn tác.</string>
+    <string name="backup_deleted">Đã xóa bản sao lưu.</string>
+    <string name="backup_delete_failed">Không thể xóa bản sao lưu.</string>
+    <string name="backup_fallback_where_title">Lưu bản sao lưu ở đâu?</string>
+    <string name="backup_fallback_where_device">Trên thiết bị này</string>
+    <string name="backup_fallback_where_usb">USB: %1$s</string>
+    <string name="backup_usb_default_label">Bộ nhớ USB</string>
+    <string name="backup_fallback_saved_usb">Thiết bị này không có trình chọn tệp, nên OpenTV đã lưu bản sao lưu vào %1$s, trong thư mục Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid có thể xóa thư mục này khi bạn gỡ OpenTV, vì vậy hãy sao chép tệp ra khỏi USB để giữ lại.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Đa màn hình</string>

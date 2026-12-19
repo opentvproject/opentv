@@ -1031,6 +1031,24 @@
     </plurals>
     <string name="backup_restored_restart">복원된 설정을 적용하기 위해 지금 OpenTV를 다시 시작합니다.</string>
     <string name="backup_restart">다시 시작</string>
+    <string name="backup_fallback_saved_title">백업을 저장했습니다</string>
+    <string name="backup_fallback_saved_downloads">이 기기에는 파일 선택기가 없어 OpenTV가 백업을 Download 폴더에 저장했습니다:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">이 기기에는 파일 선택기가 없어 OpenTV가 백업을 자체 폴더에 저장했습니다:\n\n%1$s\n\nOpenTV를 제거하면 이 폴더도 삭제되므로 USB 메모리 같은 안전한 곳에 파일을 복사하세요.</string>
+    <string name="backup_fallback_saved_private">이 기기에는 파일 선택기도 공유 저장소도 없어 OpenTV가 백업을 앱 안에 보관했습니다. 복원에서 찾을 수 있습니다.</string>
+    <string name="backup_fallback_logins_note">이 파일에는 로그인 정보가 일반 텍스트로 들어 있으며, 저장소 읽기 권한이 있는 다른 앱이 열 수 있습니다. 개인 사본을 만든 뒤 여기서 삭제하세요: 복원 → 삭제.</string>
+    <string name="backup_share">공유…</string>
+    <string name="backup_share_failed">백업을 공유할 수 없습니다.</string>
+    <string name="backup_fallback_list_title">백업 선택</string>
+    <string name="backup_fallback_list_note">이 기기에는 파일 선택기가 없습니다. OpenTV가 여기에 저장한 백업과 다음 위치에 복사된 백업입니다:\n%1$s</string>
+    <string name="backup_fallback_list_empty">백업을 찾을 수 없습니다.</string>
+    <string name="backup_delete_confirm">%1$s을(를) 삭제할까요? 되돌릴 수 없습니다.</string>
+    <string name="backup_deleted">백업을 삭제했습니다.</string>
+    <string name="backup_delete_failed">백업을 삭제할 수 없습니다.</string>
+    <string name="backup_fallback_where_title">백업을 어디에 저장할까요?</string>
+    <string name="backup_fallback_where_device">이 기기</string>
+    <string name="backup_fallback_where_usb">USB 메모리: %1$s</string>
+    <string name="backup_usb_default_label">USB 저장소</string>
+    <string name="backup_fallback_saved_usb">이 기기에는 파일 선택기가 없어 OpenTV가 백업을 %1$s의 Android/data/%2$s/files/Backups 폴더에 저장했습니다:\n\n%3$s\n\nOpenTV를 제거하면 Android가 이 폴더를 삭제할 수 있으니, 보관하려면 파일을 USB 메모리 밖으로 복사하세요.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">멀티뷰</string>

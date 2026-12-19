@@ -1031,6 +1031,24 @@
     </plurals>
     <string name="backup_restored_restart">復元した設定を使うため、OpenTVを再起動します。</string>
     <string name="backup_restart">再起動</string>
+    <string name="backup_fallback_saved_title">バックアップを保存しました</string>
+    <string name="backup_fallback_saved_downloads">この端末にはファイル選択画面がないため、OpenTV はバックアップを Download フォルダに保存しました:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">この端末にはファイル選択画面がないため、OpenTV はバックアップを専用フォルダに保存しました:\n\n%1$s\n\nこのフォルダは OpenTV をアンインストールすると削除されます。USB メモリなど安全な場所にコピーしてください。</string>
+    <string name="backup_fallback_saved_private">この端末にはファイル選択画面も共有ストレージもないため、OpenTV はバックアップをアプリ内に保存しました。復元から見つけられます。</string>
+    <string name="backup_fallback_logins_note">このファイルにはログイン情報が平文で含まれ、ストレージの読み取りを許可された他のアプリが開けます。安全な場所にコピーしたら、ここで削除してください:復元 → 削除。</string>
+    <string name="backup_share">共有…</string>
+    <string name="backup_share_failed">バックアップを共有できませんでした。</string>
+    <string name="backup_fallback_list_title">バックアップを選択</string>
+    <string name="backup_fallback_list_note">この端末にはファイル選択画面がありません。OpenTV がここに保存したバックアップと、次の場所にコピーされたバックアップです:\n%1$s</string>
+    <string name="backup_fallback_list_empty">バックアップが見つかりません。</string>
+    <string name="backup_delete_confirm">%1$s を削除しますか?元に戻せません。</string>
+    <string name="backup_deleted">バックアップを削除しました。</string>
+    <string name="backup_delete_failed">バックアップを削除できませんでした。</string>
+    <string name="backup_fallback_where_title">バックアップの保存先</string>
+    <string name="backup_fallback_where_device">この端末</string>
+    <string name="backup_fallback_where_usb">USB メモリ: %1$s</string>
+    <string name="backup_usb_default_label">USB ストレージ</string>
+    <string name="backup_fallback_saved_usb">この端末にはファイル選択画面がないため、OpenTV はバックアップを %1$s の Android/data/%2$s/files/Backups フォルダに保存しました:\n\n%3$s\n\nOpenTV をアンインストールすると Android がこのフォルダを削除することがあります。残すにはファイルを USB メモリから別の場所にコピーしてください。</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">マルチビュー</string>

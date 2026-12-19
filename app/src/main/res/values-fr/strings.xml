@@ -1045,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV redémarre maintenant pour appliquer les paramètres restaurés.</string>
     <string name="backup_restart">Redémarrer</string>
+    <string name="backup_fallback_saved_title">Sauvegarde enregistrée</string>
+    <string name="backup_fallback_saved_downloads">Cet appareil n’a pas de sélecteur de fichiers : OpenTV a donc enregistré la sauvegarde dans votre dossier Download :\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Cet appareil n’a pas de sélecteur de fichiers : OpenTV a donc enregistré la sauvegarde dans son propre dossier :\n\n%1$s\n\nCe dossier est supprimé si vous désinstallez OpenTV : copiez le fichier en lieu sûr, par exemple sur une clé USB.</string>
+    <string name="backup_fallback_saved_private">Cet appareil n’a ni sélecteur de fichiers ni stockage partagé : OpenTV a donc gardé la sauvegarde dans l’application, où Restaurer la retrouvera.</string>
+    <string name="backup_fallback_logins_note">Le fichier contient vos identifiants en clair, et les autres applis autorisées à lire votre stockage peuvent l’ouvrir. Une fois que vous en avez une copie privée, supprimez-le ici : Restaurer, puis Supprimer.</string>
+    <string name="backup_share">Partager…</string>
+    <string name="backup_share_failed">Impossible de partager la sauvegarde.</string>
+    <string name="backup_fallback_list_title">Choisir une sauvegarde</string>
+    <string name="backup_fallback_list_note">Cet appareil n’a pas de sélecteur de fichiers. Voici les sauvegardes qu’OpenTV a enregistrées ici, et toute sauvegarde copiée dans :\n%1$s</string>
+    <string name="backup_fallback_list_empty">Aucune sauvegarde trouvée.</string>
+    <string name="backup_delete_confirm">Supprimer %1$s ? Cette action est irréversible.</string>
+    <string name="backup_deleted">Sauvegarde supprimée.</string>
+    <string name="backup_delete_failed">Impossible de supprimer la sauvegarde.</string>
+    <string name="backup_fallback_where_title">Où enregistrer la sauvegarde ?</string>
+    <string name="backup_fallback_where_device">Sur cet appareil</string>
+    <string name="backup_fallback_where_usb">Clé USB : %1$s</string>
+    <string name="backup_usb_default_label">Stockage USB</string>
+    <string name="backup_fallback_saved_usb">Cet appareil n’a pas de sélecteur de fichiers : OpenTV a donc enregistré la sauvegarde sur %1$s, dans le dossier Android/data/%2$s/files/Backups :\n\n%3$s\n\nAndroid peut supprimer ce dossier si vous désinstallez OpenTV : copiez le fichier ailleurs pour le garder.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

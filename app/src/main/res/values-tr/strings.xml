@@ -1045,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV, geri yüklenen ayarları kullanmak için şimdi yeniden başlıyor.</string>
     <string name="backup_restart">Yeniden başlat</string>
+    <string name="backup_fallback_saved_title">Yedek kaydedildi</string>
+    <string name="backup_fallback_saved_downloads">Bu cihazda dosya seçici yok, bu yüzden OpenTV yedeği Download klasörüne kaydetti:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Bu cihazda dosya seçici yok, bu yüzden OpenTV yedeği kendi klasörüne kaydetti:\n\n%1$s\n\nOpenTV’yi kaldırırsanız bu klasör silinir; dosyayı USB bellek gibi güvenli bir yere kopyalayın.</string>
+    <string name="backup_fallback_saved_private">Bu cihazda ne dosya seçici ne de paylaşılan depolama var, bu yüzden OpenTV yedeği uygulamanın içinde tuttu; Geri yükle onu orada bulur.</string>
+    <string name="backup_fallback_logins_note">Dosya giriş bilgilerinizi düz metin olarak içerir ve depolamayı okuma izni olan diğer uygulamalar onu açabilir. Özel bir kopyanız olduğunda burada silin: Geri yükle, sonra Sil.</string>
+    <string name="backup_share">Paylaş…</string>
+    <string name="backup_share_failed">Yedek paylaşılamadı.</string>
+    <string name="backup_fallback_list_title">Bir yedek seçin</string>
+    <string name="backup_fallback_list_note">Bu cihazda dosya seçici yok. OpenTV’nin buraya kaydettiği yedekler ve şuraya kopyalanan yedekler:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Yedek bulunamadı.</string>
+    <string name="backup_delete_confirm">%1$s silinsin mi? Bu geri alınamaz.</string>
+    <string name="backup_deleted">Yedek silindi.</string>
+    <string name="backup_delete_failed">Yedek silinemedi.</string>
+    <string name="backup_fallback_where_title">Yedek nereye kaydedilsin?</string>
+    <string name="backup_fallback_where_device">Bu cihaza</string>
+    <string name="backup_fallback_where_usb">USB bellek: %1$s</string>
+    <string name="backup_usb_default_label">USB depolama</string>
+    <string name="backup_fallback_saved_usb">Bu cihazda dosya seçici yok, bu yüzden OpenTV yedeği %1$s üzerine, Android/data/%2$s/files/Backups klasörüne kaydetti:\n\n%3$s\n\nOpenTV’yi kaldırırsanız Android bu klasörü silebilir; saklamak için dosyayı bellekten başka bir yere kopyalayın.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Çoklu izleme</string>

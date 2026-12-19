@@ -1031,6 +1031,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV 将立即重启以使用恢复的设置。</string>
     <string name="backup_restart">重启</string>
+    <string name="backup_fallback_saved_title">备份已保存</string>
+    <string name="backup_fallback_saved_downloads">此设备没有文件选择器,所以 OpenTV 把备份保存到了 Download 文件夹:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">此设备没有文件选择器,所以 OpenTV 把备份保存到了自己的文件夹:\n\n%1$s\n\n卸载 OpenTV 时该文件夹会被删除,请把文件复制到安全的地方,例如 U 盘。</string>
+    <string name="backup_fallback_saved_private">此设备既没有文件选择器也没有共享存储,所以 OpenTV 把备份保存在应用内,恢复时可以找到。</string>
+    <string name="backup_fallback_logins_note">该文件以明文包含你的登录信息,其他有存储读取权限的应用可以打开它。有了私人副本后,请在这里删除:恢复 → 删除。</string>
+    <string name="backup_share">分享…</string>
+    <string name="backup_share_failed">无法分享备份。</string>
+    <string name="backup_fallback_list_title">选择备份</string>
+    <string name="backup_fallback_list_note">此设备没有文件选择器。以下是 OpenTV 保存在这里的备份,以及复制到以下位置的备份:\n%1$s</string>
+    <string name="backup_fallback_list_empty">未找到备份。</string>
+    <string name="backup_delete_confirm">删除 %1$s?此操作无法撤销。</string>
+    <string name="backup_deleted">备份已删除。</string>
+    <string name="backup_delete_failed">无法删除备份。</string>
+    <string name="backup_fallback_where_title">备份保存到哪里?</string>
+    <string name="backup_fallback_where_device">此设备</string>
+    <string name="backup_fallback_where_usb">U 盘:%1$s</string>
+    <string name="backup_usb_default_label">USB 存储</string>
+    <string name="backup_fallback_saved_usb">此设备没有文件选择器,所以 OpenTV 把备份保存到了 %1$s 的 Android/data/%2$s/files/Backups 文件夹:\n\n%3$s\n\n卸载 OpenTV 时 Android 可能会删除该文件夹,请把文件从 U 盘复制到别处保存。</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">多画面</string>

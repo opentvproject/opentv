@@ -1031,6 +1031,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV จะรีสตาร์ทเดี๋ยวนี้เพื่อใช้การตั้งค่าที่กู้คืน</string>
     <string name="backup_restart">รีสตาร์ท</string>
+    <string name="backup_fallback_saved_title">บันทึกข้อมูลสำรองแล้ว</string>
+    <string name="backup_fallback_saved_downloads">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์ OpenTV จึงบันทึกข้อมูลสำรองไว้ในโฟลเดอร์ Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์ OpenTV จึงบันทึกข้อมูลสำรองไว้ในโฟลเดอร์ของตัวเอง:\n\n%1$s\n\nโฟลเดอร์นี้จะถูกลบเมื่อถอนการติดตั้ง OpenTV จึงควรคัดลอกไฟล์ไปไว้ที่ปลอดภัย เช่น แฟลชไดรฟ์ USB</string>
+    <string name="backup_fallback_saved_private">อุปกรณ์นี้ไม่มีทั้งตัวเลือกไฟล์และพื้นที่จัดเก็บที่ใช้ร่วมกัน OpenTV จึงเก็บข้อมูลสำรองไว้ในแอป ซึ่งการกู้คืนจะหาเจอ</string>
+    <string name="backup_fallback_logins_note">ไฟล์นี้มีข้อมูลเข้าสู่ระบบของคุณเป็นข้อความธรรมดา และแอปอื่นที่อ่านพื้นที่จัดเก็บได้สามารถเปิดได้ เมื่อมีสำเนาส่วนตัวแล้ว ให้ลบที่นี่: กู้คืน แล้วลบ</string>
+    <string name="backup_share">แชร์…</string>
+    <string name="backup_share_failed">แชร์ข้อมูลสำรองไม่ได้</string>
+    <string name="backup_fallback_list_title">เลือกข้อมูลสำรอง</string>
+    <string name="backup_fallback_list_note">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์ นี่คือข้อมูลสำรองที่ OpenTV บันทึกไว้ที่นี่ และข้อมูลสำรองที่คัดลอกไปไว้ใน:\n%1$s</string>
+    <string name="backup_fallback_list_empty">ไม่พบข้อมูลสำรอง</string>
+    <string name="backup_delete_confirm">ลบ %1$s ไหม ย้อนกลับไม่ได้</string>
+    <string name="backup_deleted">ลบข้อมูลสำรองแล้ว</string>
+    <string name="backup_delete_failed">ลบข้อมูลสำรองไม่ได้</string>
+    <string name="backup_fallback_where_title">จะบันทึกข้อมูลสำรองไว้ที่ไหน</string>
+    <string name="backup_fallback_where_device">ในอุปกรณ์นี้</string>
+    <string name="backup_fallback_where_usb">แฟลชไดรฟ์ USB: %1$s</string>
+    <string name="backup_usb_default_label">ที่เก็บข้อมูล USB</string>
+    <string name="backup_fallback_saved_usb">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์ OpenTV จึงบันทึกข้อมูลสำรองไว้ใน %1$s ในโฟลเดอร์ Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid อาจลบโฟลเดอร์นี้เมื่อถอนการติดตั้ง OpenTV จึงควรคัดลอกไฟล์ออกจากแฟลชไดรฟ์เก็บไว้</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">มัลติวิว</string>

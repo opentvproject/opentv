@@ -1061,6 +1061,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV se sada ponovno pokreće kako bi primijenio vraćene postavke.</string>
     <string name="backup_restart">Ponovno pokreni</string>
+    <string name="backup_fallback_saved_title">Sigurnosna kopija spremljena</string>
+    <string name="backup_fallback_saved_downloads">Ovaj uređaj nema birač datoteka pa je OpenTV spremio kopiju u mapu Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Ovaj uređaj nema birač datoteka pa je OpenTV spremio kopiju u vlastitu mapu:\n\n%1$s\n\nTa se mapa briše ako deinstalirate OpenTV, zato kopirajte datoteku na sigurno mjesto, npr. na USB stick.</string>
+    <string name="backup_fallback_saved_private">Ovaj uređaj nema ni birač datoteka ni zajedničku pohranu pa je OpenTV zadržao kopiju u aplikaciji, gdje je Vraćanje može pronaći.</string>
+    <string name="backup_fallback_logins_note">Datoteka sadrži vaše prijave kao običan tekst, a druge aplikacije s pristupom pohrani mogu je otvoriti. Kad imate privatnu kopiju, izbrišite je ovdje: Vrati, zatim Izbriši.</string>
+    <string name="backup_share">Podijeli…</string>
+    <string name="backup_share_failed">Kopiju nije moguće podijeliti.</string>
+    <string name="backup_fallback_list_title">Odaberite sigurnosnu kopiju</string>
+    <string name="backup_fallback_list_note">Ovaj uređaj nema birač datoteka. Ovo su kopije koje je OpenTV ovdje spremio i svaka kopija kopirana u:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nema sigurnosnih kopija.</string>
+    <string name="backup_delete_confirm">Izbrisati %1$s? To se ne može poništiti.</string>
+    <string name="backup_deleted">Kopija izbrisana.</string>
+    <string name="backup_delete_failed">Kopiju nije moguće izbrisati.</string>
+    <string name="backup_fallback_where_title">Kamo spremiti kopiju?</string>
+    <string name="backup_fallback_where_device">Na ovaj uređaj</string>
+    <string name="backup_fallback_where_usb">USB stick: %1$s</string>
+    <string name="backup_usb_default_label">USB pohrana</string>
+    <string name="backup_fallback_saved_usb">Ovaj uređaj nema birač datoteka pa je OpenTV spremio kopiju na %1$s, u mapu Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid može izbrisati tu mapu ako deinstalirate OpenTV, zato kopirajte datoteku sa sticka da je sačuvate.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

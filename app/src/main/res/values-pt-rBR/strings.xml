@@ -1103,6 +1103,24 @@
     </plurals>
     <string name="backup_restored_restart">O OpenTV vai reiniciar agora para usar as configurações restauradas.</string>
     <string name="backup_restart">Reiniciar</string>
+    <string name="backup_fallback_saved_title">Backup salvo</string>
+    <string name="backup_fallback_saved_downloads">Este dispositivo não tem seletor de arquivos, então o OpenTV salvou o backup na pasta Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Este dispositivo não tem seletor de arquivos, então o OpenTV salvou o backup na própria pasta:\n\n%1$s\n\nEssa pasta é apagada se você desinstalar o OpenTV, então copie o arquivo para um lugar seguro, como um pen drive.</string>
+    <string name="backup_fallback_saved_private">Este dispositivo não tem seletor de arquivos nem armazenamento compartilhado, então o OpenTV guardou o backup dentro do app, onde Restaurar consegue encontrá-lo.</string>
+    <string name="backup_fallback_logins_note">O arquivo contém seus logins em texto simples, e outros apps com permissão para ler o armazenamento podem abri-lo. Quando tiver uma cópia privada, apague-o aqui: Restaurar e depois Excluir.</string>
+    <string name="backup_share">Compartilhar…</string>
+    <string name="backup_share_failed">Não foi possível compartilhar o backup.</string>
+    <string name="backup_fallback_list_title">Escolha um backup</string>
+    <string name="backup_fallback_list_note">Este dispositivo não tem seletor de arquivos. Estes são os backups que o OpenTV salvou aqui e qualquer backup copiado para:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nenhum backup encontrado.</string>
+    <string name="backup_delete_confirm">Excluir %1$s? Não é possível desfazer.</string>
+    <string name="backup_deleted">Backup excluído.</string>
+    <string name="backup_delete_failed">Não foi possível excluir o backup.</string>
+    <string name="backup_fallback_where_title">Onde salvar o backup?</string>
+    <string name="backup_fallback_where_device">Neste dispositivo</string>
+    <string name="backup_fallback_where_usb">Pen drive: %1$s</string>
+    <string name="backup_usb_default_label">Armazenamento USB</string>
+    <string name="backup_fallback_saved_usb">Este dispositivo não tem seletor de arquivos, então o OpenTV salvou o backup em %1$s, na pasta Android/data/%2$s/files/Backups:\n\n%3$s\n\nO Android pode apagar essa pasta se você desinstalar o OpenTV, então copie o arquivo para fora do pen drive para guardá-lo.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multitela</string>

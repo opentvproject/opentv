@@ -1076,6 +1076,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV sa teraz reštartuje, aby použilo obnovené nastavenia.</string>
     <string name="backup_restart">Reštartovať</string>
+    <string name="backup_fallback_saved_title">Záloha uložená</string>
+    <string name="backup_fallback_saved_downloads">Toto zariadenie nemá výber súborov, preto OpenTV uložil zálohu do priečinka Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Toto zariadenie nemá výber súborov, preto OpenTV uložil zálohu do vlastného priečinka:\n\n%1$s\n\nTento priečinok sa po odinštalovaní OpenTV vymaže, preto súbor skopírujte na bezpečné miesto, napríklad na USB kľúč.</string>
+    <string name="backup_fallback_saved_private">Toto zariadenie nemá výber súborov ani zdieľané úložisko, preto OpenTV ponechal zálohu v aplikácii, kde ju Obnovenie nájde.</string>
+    <string name="backup_fallback_logins_note">Súbor obsahuje vaše prihlasovacie údaje ako obyčajný text a iné aplikácie s prístupom k úložisku ho môžu otvoriť. Keď budete mať súkromnú kópiu, vymažte ho tu: Obnoviť, potom Vymazať.</string>
+    <string name="backup_share">Zdieľať…</string>
+    <string name="backup_share_failed">Zálohu sa nepodarilo zdieľať.</string>
+    <string name="backup_fallback_list_title">Vyberte zálohu</string>
+    <string name="backup_fallback_list_note">Toto zariadenie nemá výber súborov. Tu sú zálohy, ktoré sem uložil OpenTV, a každá záloha skopírovaná do:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nenašli sa žiadne zálohy.</string>
+    <string name="backup_delete_confirm">Vymazať %1$s? Túto akciu nemožno vrátiť.</string>
+    <string name="backup_deleted">Záloha vymazaná.</string>
+    <string name="backup_delete_failed">Zálohu sa nepodarilo vymazať.</string>
+    <string name="backup_fallback_where_title">Kam uložiť zálohu?</string>
+    <string name="backup_fallback_where_device">Do tohto zariadenia</string>
+    <string name="backup_fallback_where_usb">USB kľúč: %1$s</string>
+    <string name="backup_usb_default_label">Úložisko USB</string>
+    <string name="backup_fallback_saved_usb">Toto zariadenie nemá výber súborov, preto OpenTV uložil zálohu na %1$s, do priečinka Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid môže tento priečinok pri odinštalovaní OpenTV vymazať, preto si súbor z kľúča skopírujte inam.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

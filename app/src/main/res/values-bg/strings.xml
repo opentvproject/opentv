@@ -1046,6 +1046,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV се рестартира сега, за да използва възстановените настройки.</string>
     <string name="backup_restart">Рестартирай</string>
+    <string name="backup_fallback_saved_title">Резервното копие е запазено</string>
+    <string name="backup_fallback_saved_downloads">Това устройство няма инструмент за избор на файлове, затова OpenTV запази копието в папка Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Това устройство няма инструмент за избор на файлове, затова OpenTV запази копието в собствената си папка:\n\n%1$s\n\nТази папка се изтрива, ако деинсталирате OpenTV, затова копирайте файла на сигурно място, например USB флашка.</string>
+    <string name="backup_fallback_saved_private">Това устройство няма нито инструмент за избор на файлове, нито споделено хранилище, затова OpenTV запази копието в приложението, където Възстановяването ще го намери.</string>
+    <string name="backup_fallback_logins_note">Файлът съдържа данните ви за вход като обикновен текст и други приложения с достъп до хранилището могат да го отворят. Щом имате лично копие, изтрийте го тук: Възстановяване, после Изтриване.</string>
+    <string name="backup_share">Споделяне…</string>
+    <string name="backup_share_failed">Копието не можа да бъде споделено.</string>
+    <string name="backup_fallback_list_title">Изберете резервно копие</string>
+    <string name="backup_fallback_list_note">Това устройство няма инструмент за избор на файлове. Това са копията, които OpenTV е запазил тук, и всяко копие, поставено в:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Няма намерени резервни копия.</string>
+    <string name="backup_delete_confirm">Да се изтрие ли %1$s? Действието е необратимо.</string>
+    <string name="backup_deleted">Копието е изтрито.</string>
+    <string name="backup_delete_failed">Копието не можа да бъде изтрито.</string>
+    <string name="backup_fallback_where_title">Къде да се запази копието?</string>
+    <string name="backup_fallback_where_device">На това устройство</string>
+    <string name="backup_fallback_where_usb">USB флашка: %1$s</string>
+    <string name="backup_usb_default_label">USB хранилище</string>
+    <string name="backup_fallback_saved_usb">Това устройство няма инструмент за избор на файлове, затова OpenTV запази копието на %1$s, в папка Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid може да изтрие тази папка, ако деинсталирате OpenTV, затова копирайте файла от флашката, за да го запазите.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Мултиекран</string>

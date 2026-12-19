@@ -1045,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV genstarter nu for at bruge de gendannede indstillinger.</string>
     <string name="backup_restart">Genstart</string>
+    <string name="backup_fallback_saved_title">Sikkerhedskopi gemt</string>
+    <string name="backup_fallback_saved_downloads">Denne enhed har ingen filvælger, så OpenTV gemte sikkerhedskopien i mappen Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Denne enhed har ingen filvælger, så OpenTV gemte sikkerhedskopien i sin egen mappe:\n\n%1$s\n\nMappen slettes, hvis du afinstallerer OpenTV, så kopiér filen til et sikkert sted, fx et USB-stik.</string>
+    <string name="backup_fallback_saved_private">Denne enhed har hverken filvælger eller delt lager, så OpenTV beholdt sikkerhedskopien i appen, hvor Gendan kan finde den.</string>
+    <string name="backup_fallback_logins_note">Filen indeholder dine login i klartekst, og andre apps med adgang til dit lager kan åbne den. Når du har en privat kopi, så slet den her: Gendan og derefter Slet.</string>
+    <string name="backup_share">Del…</string>
+    <string name="backup_share_failed">Sikkerhedskopien kunne ikke deles.</string>
+    <string name="backup_fallback_list_title">Vælg en sikkerhedskopi</string>
+    <string name="backup_fallback_list_note">Denne enhed har ingen filvælger. Her er de sikkerhedskopier, OpenTV har gemt her, og enhver sikkerhedskopi kopieret til:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Ingen sikkerhedskopier fundet.</string>
+    <string name="backup_delete_confirm">Slet %1$s? Det kan ikke fortrydes.</string>
+    <string name="backup_deleted">Sikkerhedskopi slettet.</string>
+    <string name="backup_delete_failed">Sikkerhedskopien kunne ikke slettes.</string>
+    <string name="backup_fallback_where_title">Hvor skal sikkerhedskopien gemmes?</string>
+    <string name="backup_fallback_where_device">På denne enhed</string>
+    <string name="backup_fallback_where_usb">USB-stik: %1$s</string>
+    <string name="backup_usb_default_label">USB-lager</string>
+    <string name="backup_fallback_saved_usb">Denne enhed har ingen filvælger, så OpenTV gemte sikkerhedskopien på %1$s, i mappen Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid kan slette mappen, hvis du afinstallerer OpenTV, så kopiér filen væk fra stikket for at beholde den.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

@@ -8,7 +8,6 @@ package app.opentv.ui.vod
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.SystemClock
 import android.provider.OpenableColumns
@@ -120,6 +119,7 @@ import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.core.SleepTimer
 import app.opentv.core.findActivity
+import app.opentv.core.hasRealActivityHandler
 import app.opentv.pairing.SubtitleUploadServer
 import app.opentv.player.PlayerController
 import java.io.File
@@ -1300,18 +1300,8 @@ private fun ExternalSubtitleDialog(
     }
 }
 
-private fun hasRealActivityHandler(context: Context, intent: Intent): Boolean {
-    val matches = context.packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
-    return matches.any { info ->
-        val pkg = info.activityInfo?.packageName?.lowercase(Locale.ROOT).orEmpty()
-        val name = info.activityInfo?.name?.lowercase(Locale.ROOT).orEmpty()
-        pkg.isNotEmpty() &&
-            !pkg.contains("frameworkpackagestubs") &&
-            !pkg.contains("packagestubs") &&
-            !name.endsWith(".stubactivity") &&
-            !name.contains("unsupported")
-    }
-}
+private fun hasRealActivityHandler(context: Context, intent: Intent): Boolean =
+    context.hasRealActivityHandler(intent)
 
 private fun copySubtitleToCache(context: Context, uri: Uri, displayName: String?): Uri? {
     if (uri.scheme != "content") return null
