@@ -1043,6 +1043,34 @@ class AppSettings private constructor(context: Context) {
         _tmdbApiKey.value = trimmed
     }
 
+    /**
+     * The user's own OpenSubtitles API key, stored on-device only exactly like the TMDB one.
+     * Blank = automatic subtitles are off, and nothing is ever requested.
+     */
+    private val _openSubtitlesApiKey =
+        MutableStateFlow(prefs.getString(KEY_OPENSUBTITLES_KEY, "").orEmpty())
+    val openSubtitlesApiKey: StateFlow<String> = _openSubtitlesApiKey.asStateFlow()
+
+    fun setOpenSubtitlesApiKey(key: String) {
+        val trimmed = key.trim()
+        prefs.edit().putString(KEY_OPENSUBTITLES_KEY, trimmed).apply()
+        _openSubtitlesApiKey.value = trimmed
+    }
+
+    /**
+     * Look a subtitle up online when a film or episode arrives without one. Off by default: it
+     * is an outbound request to a third party about what is being watched, which should always
+     * be the user's choice rather than something that quietly starts happening after an update.
+     */
+    private val _autoFetchSubtitles =
+        MutableStateFlow(prefs.getBoolean(KEY_AUTO_SUBTITLES, false))
+    val autoFetchSubtitles: StateFlow<Boolean> = _autoFetchSubtitles.asStateFlow()
+
+    fun setAutoFetchSubtitles(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AUTO_SUBTITLES, enabled).apply()
+        _autoFetchSubtitles.value = enabled
+    }
+
     // ---- Stremio add-ons ---------------------------------------------------------------------
 
     /**
@@ -1173,6 +1201,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_NAS_AUTO_SYNC = "nas_auto_sync"
         private const val KEY_VOD_SYNCED_AT = "vod_synced_at"
         private const val KEY_TMDB_KEY = "tmdb_api_key"
+        private const val KEY_OPENSUBTITLES_KEY = "opensubtitles_api_key"
+        private const val KEY_AUTO_SUBTITLES = "auto_fetch_subtitles"
         private const val KEY_STREMIO_ADDONS = "stremio_addons"
         private const val KEY_EPG_SUGGESTION = "epg_suggestion"
         private const val KEY_PAD_START = "rec_pad_start_min"
@@ -1211,7 +1241,8 @@ class AppSettings private constructor(context: Context) {
         val DEVICE_ONLY_PREFIXES: Set<String> = setOf("$KEY_VOD_SYNCED_AT:")
 
         /** Keys that are secrets: carried only when the viewer asks for credentials in the file. */
-        val SECRET_KEYS: Set<String> = setOf(KEY_SMB_PASS, KEY_TMDB_KEY, KEY_PIN_HASH)
+        val SECRET_KEYS: Set<String> =
+            setOf(KEY_SMB_PASS, KEY_TMDB_KEY, KEY_OPENSUBTITLES_KEY, KEY_PIN_HASH)
 
         /** String-set keys whose entries begin `sourceId|`, which a restore has to renumber. */
         val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS)

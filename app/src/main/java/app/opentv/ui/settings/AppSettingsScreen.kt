@@ -456,6 +456,10 @@ fun AppSettingsScreen(
 
         Spacer(Modifier.height(16.dp))
 
+        OpenSubtitlesSection(settings)
+
+        Spacer(Modifier.height(16.dp))
+
         SleepTimerSection()
     }
 }
@@ -547,6 +551,62 @@ private fun TmdbKeySection(settings: AppSettings) {
                 )
             }
         }
+    }
+}
+
+/**
+ * Optional automatic subtitles. Plenty of providers re-encode their VOD and drop every subtitle
+ * track, leaving the captions toggle with nothing to select; with a key and this switch on,
+ * OpenTV looks one up for films that arrive without any.
+ *
+ * Off by default even once a key is saved. It is an outbound request to a third party about what
+ * is being watched, so it should be something the user turns on, never something that quietly
+ * starts happening after an update.
+ */
+@Composable
+private fun OpenSubtitlesSection(settings: AppSettings) {
+    val context = LocalContext.current
+    val savedKey by settings.openSubtitlesApiKey.collectAsState()
+    val autoFetch by settings.autoFetchSubtitles.collectAsState()
+    var field by remember(savedKey) { mutableStateOf(savedKey) }
+    val savedMessage = stringResource(R.string.settings_opensubtitles_saved)
+
+    SettingsSection(stringResource(R.string.settings_section_subtitles)) {
+        Text(
+            stringResource(R.string.settings_opensubtitles_note),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(8.dp))
+        RemoteTextField(
+            value = field,
+            onValueChange = { field = it.trim() },
+            singleLine = true,
+            label = { Text(stringResource(R.string.settings_opensubtitles_key_label)) },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedButton(onClick = {
+                settings.setOpenSubtitlesApiKey(field)
+                Toast.makeText(context, savedMessage, Toast.LENGTH_SHORT).show()
+            }) { Text(stringResource(R.string.settings_opensubtitles_save)) }
+            if (savedKey.isNotBlank()) {
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    stringResource(R.string.settings_opensubtitles_active),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        ToggleRow(
+            title = stringResource(R.string.settings_auto_subtitles),
+            subtitle = stringResource(R.string.settings_auto_subtitles_desc),
+            checked = autoFetch,
+            onToggle = settings::setAutoFetchSubtitles,
+        )
     }
 }
 

@@ -765,6 +765,14 @@
     <string name="settings_tmdb_save">Save key</string>
     <string name="settings_tmdb_saved">TMDB key saved</string>
     <string name="settings_tmdb_active">Active</string>
+    <string name="settings_section_subtitles">Subtitles</string>
+    <string name="settings_opensubtitles_note">Paste your own free OpenSubtitles API key to look up subtitles for films that arrive without any. It stays on this device, and the free tier allows a few downloads a day.</string>
+    <string name="settings_opensubtitles_key_label">OpenSubtitles API key</string>
+    <string name="settings_opensubtitles_save">Save key</string>
+    <string name="settings_opensubtitles_saved">OpenSubtitles key saved</string>
+    <string name="settings_opensubtitles_active">Active</string>
+    <string name="settings_auto_subtitles">Find subtitles automatically</string>
+    <string name="settings_auto_subtitles_desc">When a film has no subtitles of its own, look one up and load it. Needs a key above.</string>
 
     <!-- Playback diagnostics -->
     <string name="player_stats">Stats</string>
