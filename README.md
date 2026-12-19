@@ -50,6 +50,8 @@ OpenTV has no marketing budget. A few minutes of your time makes a real differen
 - **Test the new version and report what breaks.** Try 0.15 on your TV box or phone and
   [open an issue](https://github.com/opentvproject/opentv/issues/new/choose) with your device and
   what happened. Every bug fixed in 0.15 came from a report like that.
+- **Join the community** on Reddit at **[r/OpenTVProject](https://www.reddit.com/r/OpenTVProject/)**
+  for help, ideas and beta news.
 - **Star this repository** and mention OpenTV wherever people ask for an IPTV player.
 - **Translate.** OpenTV speaks 31 languages; corrections from native speakers are very welcome.
 
