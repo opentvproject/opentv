@@ -21,9 +21,10 @@ No account. No subscription. No server of ours between you and your provider.
 | Device | Where | Status |
 | --- | --- | --- |
 | Android TV, Google TV, phones and tablets | **Google Play** | Coming very soon: version 0.15 is in Google's review now |
-| Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.github.io/opentv/)) | Available now: v0.15.0 |
+| Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.github.io/opentv/)) | Available now: v0.15.1 |
 | Apple TV | **[App Store](https://apps.apple.com/app/id6841135471)** | Available now |
 | iPhone, iPad and Mac | **[App Store](https://apps.apple.com/app/id6841135471)** | In Apple's review |
+| iPhone, iPad, Apple TV and Mac (beta) | **[TestFlight](https://testflight.apple.com/join/cA4pm1Ad)** | Open beta: first 50 testers, free |
 
 The Android app in this repository is free, open source under the GPL, and never paywalled,
 whichever way you install it. The Play Store and GitHub builds are signed differently, so to
@@ -41,6 +42,11 @@ OpenTV has no marketing budget. A few minutes of your time makes a real differen
   [the App Store](https://apps.apple.com/app/id6841135471) (and Google Play once it's live) is the
   single biggest thing that helps other people find it. Bugs get fixed fastest when they're
   reported here as an issue, as well.
+- **Join the Apple beta.** OpenTV for iPhone, iPad, Apple TV and Mac is on TestFlight, open to
+  the first 50 people: **[join here](https://testflight.apple.com/join/cA4pm1Ad)**. Install Apple's
+  TestFlight app, open the link on your device, and add your own provider. Report what you find
+  [here](https://github.com/opentvproject/opentv/issues/new/choose) or with TestFlight's
+  "Send Beta Feedback".
 - **Test the new version and report what breaks.** Try 0.15 on your TV box or phone and
   [open an issue](https://github.com/opentvproject/opentv/issues/new/choose) with your device and
   what happened. Every bug fixed in 0.15 came from a report like that.
