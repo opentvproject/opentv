@@ -40,6 +40,7 @@ import app.opentv.data.repo.MovieVariantGroup
 import app.opentv.data.repo.PersonTitle
 import app.opentv.data.repo.distinctByQuality
 import app.opentv.R
+import app.opentv.ui.channels.GuideLoadWindow
 import app.opentv.pairing.ManagerServer
 import app.opentv.sync.NasSync
 import app.opentv.sync.SyncBundle
@@ -59,7 +60,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onEach
@@ -547,6 +550,22 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
     @Volatile
     private var guideBuilt = false
 
+    /** The guide rows on screen, first..last, as the grid or list last reported them. */
+    private val guideViewport = MutableStateFlow(0 to 0)
+
+    /** The highlighted row's [Row.key]: always loaded, wherever the list has scrolled. */
+    private val guidePinnedKey = MutableStateFlow<Any?>(null)
+
+    /** The grid/list reports which rows are on screen; a long list loads only those (see [GuideLoadWindow]). */
+    fun setGuideViewport(firstVisible: Int, lastVisible: Int) {
+        guideViewport.value = firstVisible to lastVisible
+    }
+
+    /** The row the info pane and channel menu describe, so its programmes stay loaded. */
+    fun setGuidePinnedRow(key: Any?) {
+        guidePinnedKey.value = key
+    }
+
     /**
      * The guide's rows for whatever's selected.
      *
@@ -555,6 +574,13 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      * The old pipeline read and grouped the whole catalogue's programme window — hundreds of
      * thousands of rows on a big provider — before anything could show, and again whenever an EPG
      * sync touched the table. A category is a few hundred channels, so a tap is now a small query.
+     *
+     * Memory is bounded the same way (0.15.2). The rows themselves are built once per channel list;
+     * programmes are read and attached only for the rows [GuideLoadWindow] picks — all of them for a
+     * category-sized list, the rows on screen plus a margin for "All channels" on a big provider —
+     * so a guide sync re-reads a few hundred channels' programmes, never the whole day's guide.
+     * Rows outside the loaded pages carry no programmes; they are off screen, and scrolling to them
+     * loads them.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     val rows: StateFlow<List<Row>> =
@@ -595,31 +621,29 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                     }
                     // A favourite toggle elsewhere re-emits the channel table; skip identical lists.
                     .distinctUntilChanged()
-                    .flatMapLatest { visible ->
-                        val guideIds = HashSet<String>()
-                        visible.forEach { guideIds.addAll(it.epgCandidates) }
-                        // Not combined with the minute tick: "now" is captured per build, and the
-                        // guide's live progress bars advance off the screen's own clock. The window
-                        // only moves on the half-hour, which re-reads this category's programmes.
-                        windowStartMillis.flatMapLatest { windowStart ->
-                            graph.epgRepository.observeWindowFor(
-                                guideIds, windowStart, windowStart + GUIDE_LOOKAHEAD_MILLIS,
-                            )
-                        }.map { programmes ->
-                            // Show the size-aware loading bar for the FIRST guide build only.
-                            val firstBuild = !guideBuilt
-                            if (firstBuild) StatusBus.set(sizeMessage(visible.size), 0f)
-                            buildRows(
-                                channels = visible,
-                                byEpgChannel = programmes.groupBy { it.epgChannelId },
-                                now = System.currentTimeMillis(),
-                                reportProgress = firstBuild,
-                                mergeChannels = (key.playlistMode == AppSettings.PlaylistMode.MERGED),
-                                rawNames = (key.playlistMode == AppSettings.PlaylistMode.ORIGINAL),
-                            )
-                        }
+                    // A sync rewrites the channel table in bursts; only the latest list matters.
+                    .conflate()
+                    .map { visible ->
+                        // Show the size-aware loading bar for the FIRST guide build only.
+                        val firstBuild = !guideBuilt
+                        if (firstBuild) StatusBus.set(sizeMessage(visible.size), 0f)
+                        // The rows without programmes: grouped and ordered once per channel list,
+                        // not again on every guide-table change.
+                        buildRows(
+                            channels = visible,
+                            byEpgChannel = emptyMap(),
+                            now = System.currentTimeMillis(),
+                            reportProgress = firstBuild,
+                            mergeChannels = (key.playlistMode == AppSettings.PlaylistMode.MERGED),
+                            rawNames = (key.playlistMode == AppSettings.PlaylistMode.ORIGINAL),
+                        )
                     }
+                    .flatMapLatest { bare -> withGuide(bare) }
             }
+            // Only the newest rows matter. Without this, flowOn's hand-off buffer queued up to 64
+            // finished row lists behind a slow collector while a guide sync kept producing them;
+            // conflate() fuses with flowOn into a one-slot hand-off.
+            .conflate()
             // Building rows is list work; keep it off the main thread so the UI never stalls.
             .flowOn(Dispatchers.Default)
             // Once the first guide is on screen, clear the start-up bar — and never show it for a
@@ -636,6 +660,64 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                 emptyList(),
             )
 
+    /**
+     * [bare] (rows with no programmes) with the guide window attached to the rows [GuideLoadWindow]
+     * picks. Re-reads when the window moves on the half-hour, when the viewport crosses a page, when
+     * the highlighted row leaves the loaded pages, and when the guide table changes.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun withGuide(bare: List<Row>): Flow<List<Row>> {
+        if (bare.isEmpty()) return flowOf(bare)
+        val load = combine(guideViewport, guidePinnedKey) { (first, last), pinnedKey ->
+            val pinned = if (pinnedKey == null) -1 else bare.indexOfFirst { it.key == pinnedKey }
+            GuideLoadWindow.load(first, last, bare.size, pinned)
+        }.distinctUntilChanged()
+        // Not combined with the minute tick: "now" is captured per build, and the guide's live
+        // progress bars advance off the screen's own clock. The window only moves on the half-hour,
+        // which re-reads these rows' programmes.
+        return combine(windowStartMillis, load) { windowStart, rowsToLoad -> windowStart to rowsToLoad }
+            .flatMapLatest { (windowStart, rowsToLoad) ->
+                val indices = rowsToLoad.indices()
+                val guideIds = LinkedHashSet<String>()
+                indices.forEach { i -> bare[i].variants.forEach { guideIds.addAll(it.epgCandidates) } }
+                graph.epgRepository.observeWindowFor(guideIds, windowStart, windowStart + GUIDE_LOOKAHEAD_MILLIS)
+                    // An EPG sync invalidates the table once per batch it writes; a slow build only
+                    // ever needs the newest read, never a queue of them.
+                    .conflate()
+                    .map { programmes ->
+                        val byEpgChannel = programmes.groupBy { it.epgChannelId }
+                        val now = System.currentTimeMillis()
+                        // Rows outside the loaded pages stay as they are (no programmes): only the
+                        // loaded ones are rebuilt, and the list itself is one array of references.
+                        val out = ArrayList<Row>(bare)
+                        for (i in indices) out[i] = withProgrammes(bare[i], byEpgChannel, now)
+                        out
+                    }
+            }
+    }
+
+    /**
+     * [row] with its guide: the programmes of the first of its variants' guide ids that has any.
+     *
+     * Walks every variant's guide-id candidates (override → provider → matched) and uses the first
+     * that actually has programmes. An id that never lights up must not shadow a sibling variant
+     * whose id does.
+     */
+    private fun withProgrammes(row: Row, byEpgChannel: Map<String, List<Programme>>, now: Long): Row {
+        if (byEpgChannel.isEmpty()) return row
+        val list = row.variants
+            .flatMap { it.epgCandidates }
+            .firstNotNullOfOrNull { id -> byEpgChannel[id] }
+            ?.sortedBy { it.startUtcMillis }
+            .orEmpty()
+        if (list.isEmpty()) return row
+        return row.copy(
+            now = list.firstOrNull { it.isLiveAt(now) },
+            next = list.firstOrNull { it.startUtcMillis > now },
+            programmes = list,
+        )
+    }
+
     private fun buildRows(
         channels: List<Channel>,
         byEpgChannel: Map<String, List<Programme>>,
@@ -644,8 +726,8 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         mergeChannels: Boolean = true,
         rawNames: Boolean = false,
     ): List<Row> {
-        // The programmes arrive already read for just these channels and grouped by guide id (see
-        // [rows]); quality-variant folding is pure list work.
+        // Quality-variant folding is pure list work; the programmes, when given, arrive already read
+        // for just these channels and grouped by guide id.
         val groups = LinkedHashMap<Any, MutableList<Channel>>()
         for (channel in channels) {
             val key: Any = if (mergeChannels) {
@@ -678,15 +760,6 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             val primary = if (picks.isEmpty() || !mergeChannels) variants.first()
             else app.opentv.diagnostics.DiagnosticsRepository.preferredAmong(variants.first(), variants, picks)
 
-            // Walk every variant's guide-id candidates (override → provider → matched)
-            // and use the first that actually has programmes. An id that never lights up
-            // must not shadow a sibling variant whose id does.
-            val list = variants
-                .flatMap { it.epgCandidates }
-                .firstNotNullOfOrNull { id -> byEpgChannel[id] }
-                ?.sortedBy { it.startUtcMillis }
-                .orEmpty()
-
             // Feed the progress bar as rows come together — this is the slow part on a big
             // provider, so it's what the percentage should actually track.
             if (reportProgress) {
@@ -696,13 +769,10 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
 
-            Row(
-                primary = primary,
-                variants = variants,
-                now = list.firstOrNull { it.isLiveAt(now) },
-                next = list.firstOrNull { it.startUtcMillis > now },
-                programmes = list,
-                rawName = rawNames,
+            withProgrammes(
+                Row(primary = primary, variants = variants, now = null, next = null, programmes = emptyList(), rawName = rawNames),
+                byEpgChannel,
+                now,
             )
         }
     }

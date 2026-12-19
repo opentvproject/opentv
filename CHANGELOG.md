@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.15.2
+
+- **No more crash on Refresh with a very big provider.** With thousands of channels, "All channels"
+  kept every programme of the day for every channel in memory, and a Refresh briefly held a second
+  copy while it rebuilt the guide. On a TV stick that ran out of memory and the app closed. The
+  guide now only reads the programmes for the channels on screen and a few pages either side, and
+  fetches more as you scroll, so it uses about the same memory whether your provider has 500
+  channels or 20,000. Categories, favourites and search look and behave exactly as before. A guide
+  update also tells the channel list about newly matched channels in a few steps instead of one
+  per channel, which makes the first load after adding a big provider smoother.
+
 ## 0.15.1
 
 - **Back up & restore works on TVs with no file picker.** Many Android TVs (Philips and others)

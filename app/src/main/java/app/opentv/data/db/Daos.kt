@@ -300,6 +300,16 @@ interface ChannelDao {
     suspend fun setMatchedEpgId(id: Long, epgId: String?)
 
     /**
+     * Many [setMatchedEpgId]s in one transaction: the guide's channel list is told once that the
+     * table changed, not once per channel (a first match on a big provider is thousands of updates,
+     * and each one re-read and rebuilt the guide).
+     */
+    @Transaction
+    suspend fun setMatchedEpgIds(updates: List<Pair<Long, String?>>) {
+        for ((id, epgId) in updates) setMatchedEpgId(id, epgId)
+    }
+
+    /**
      * Visible channels fed by any of these guide channel ids, by whichever route — a manual
      * choice, the provider's tvg-id or the name match. Guide search turns programmes back into
      * channels with it; callers chunk [epgIds] under the bound-variable cap.

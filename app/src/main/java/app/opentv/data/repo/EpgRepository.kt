@@ -497,17 +497,20 @@ class EpgRepository(
 
         val channels = channelDao.allForMatching()
         var matched = 0
+        val changed = ArrayList<Pair<Long, String?>>()
 
         for (channel in channels) {
             // By name, not the stored groupKey: see EpgMatcher.Index.matchName.
             val newMatch = index.matchName(channel.name)
             if (newMatch != channel.matchedEpgId) {
-                channelDao.setMatchedEpgId(channel.id, newMatch)
+                changed += channel.id to newMatch
             }
             val works = channel.epgCandidates.any { it in populated } ||
                 (newMatch != null && newMatch in populated)
             if (works) matched++
         }
+        // Batched, so the guide hears about the new matches a few times rather than per channel.
+        changed.chunked(BATCH_SIZE).forEach { channelDao.setMatchedEpgIds(it) }
 
         Log.i(
             TAG,
