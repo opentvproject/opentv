@@ -153,7 +153,11 @@
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_note">تبقى أجهزة التلفاز داكنة عند اختيار «اتباع النظام». اختر داكن أو فاتح لفرض أحدهما.</string>
     <string name="settings_section_content">المحتوى</string>
-    <string name="settings_content_note">أوقف تشغيل ما لا تستخدمه لتسريع المزامنة. يمكنك إعادة تشغيله في أي وقت.</string>
+    <string name="settings_content_note">أخفِ ما لا تشاهده. الأقسام المخفية لا تتم مزامنتها، لذا تصبح التحديثات أسرع.</string>
+    <string name="settings_content_hide_title">إخفاء %1$s؟</string>
+    <string name="settings_content_hide_body">سيتم إخفاء علامة التبويب الخاصة به ونتائجه في البحث، ولن تتم مزامنته. يمكنك إعادة تشغيله من الإعدادات ← المحتوى.</string>
+    <string name="settings_content_hide_confirm">إخفاء</string>
+    <string name="settings_content_last_one">يجب أن يبقى قسم واحد على الأقل مفعّلًا.</string>
     <string name="settings_content_live_subtitle">القنوات ودليل البرامج.</string>
     <string name="settings_content_movies_subtitle">مكتبة الأفلام.</string>
     <string name="settings_content_series_subtitle">مكتبة المسلسلات.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">جارٍ تحميل الحلقات…</string>
     <string name="vod_all">الكل</string>
     <string name="vod_search_hint">البحث عن الأفلام والمسلسلات</string>
+    <string name="vod_category_button">الفئة: %1$s</string>
+    <string name="vod_category_picker_title">اختر فئة</string>
+    <string name="vod_category_filter_hint">ابحث عن فئة</string>
+    <string name="vod_category_none_match">لا توجد فئات مطابقة.</string>
+    <string name="common_close">إغلاق</string>
     <string name="vod_continue_watching">متابعة المشاهدة</string>
     <string name="vod_large_provider_note">قد يستغرق ذلك بضع دقائق في المرة الأولى مع مزوّد كبير.</string>
     <string name="vod_recommended">موصى به لك</string>
@@ -657,6 +666,14 @@
     <string name="settings_size_larger">أكبر</string>
     <string name="settings_size_reset">إعادة ضبط</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">شاشتك: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">شاشتك: %1$d × %2$d (على شاشة 4K)</string>
+    <string name="settings_size_preview_fit">القنوات التي تتسع لها الشاشة: %1$d</string>
+    <string name="settings_size_preview_channel">القناة %1$d</string>
+    <string name="settings_size_preview_news">أخبار التاسعة</string>
+    <string name="settings_size_preview_film">فيلم السبت</string>
+    <string name="settings_size_preview_sport">كرة قدم مباشرة</string>
+    <string name="settings_size_preview_rotate">أدر الشاشة أفقيًا لترى معاينة للدليل بهذه الأحجام.</string>
     <string name="settings_playlist_mode_title">وضع عرض القنوات</string>
     <string name="settings_playlist_mode_original">قائمة التشغيل الأصلية (إبقاء القنوات والأسماء والفئات كما هي)</string>
     <string name="settings_playlist_mode_merged">مدمجة ومنظّفة (دمج نسخ الجودة وتنظيف الأسماء)</string>
@@ -1089,6 +1106,24 @@
     </plurals>
     <string name="backup_restored_restart">سيُعاد تشغيل OpenTV الآن لاستخدام الإعدادات المستعادة.</string>
     <string name="backup_restart">إعادة التشغيل</string>
+    <string name="backup_fallback_saved_title">تم حفظ النسخة الاحتياطية</string>
+    <string name="backup_fallback_saved_downloads">لا يحتوي هذا الجهاز على أداة لاختيار الملفات، لذلك حفظ OpenTV النسخة الاحتياطية في مجلد Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">لا يحتوي هذا الجهاز على أداة لاختيار الملفات، لذلك حفظ OpenTV النسخة الاحتياطية في مجلده الخاص:\n\n%1$s\n\nيُحذف هذا المجلد إذا ألغيت تثبيت OpenTV، لذا انسخ الملف إلى مكان آمن مثل ذاكرة USB.</string>
+    <string name="backup_fallback_saved_private">لا يحتوي هذا الجهاز على أداة لاختيار الملفات ولا على مساحة تخزين مشتركة، لذلك احتفظ OpenTV بالنسخة داخل التطبيق حيث يجدها الاستعادة.</string>
+    <string name="backup_fallback_logins_note">يحتوي الملف على بيانات تسجيل الدخول كنص عادي، ويمكن للتطبيقات الأخرى المسموح لها بقراءة التخزين فتحه. بعد أن تحصل على نسخة خاصة، احذفه من هنا: استعادة ثم حذف.</string>
+    <string name="backup_share">مشاركة…</string>
+    <string name="backup_share_failed">تعذّرت مشاركة النسخة الاحتياطية.</string>
+    <string name="backup_fallback_list_title">اختر نسخة احتياطية</string>
+    <string name="backup_fallback_list_note">لا يحتوي هذا الجهاز على أداة لاختيار الملفات. هذه هي النسخ التي حفظها OpenTV هنا، وأي نسخة منسوخة إلى:\n%1$s</string>
+    <string name="backup_fallback_list_empty">لم يتم العثور على نسخ احتياطية.</string>
+    <string name="backup_delete_confirm">حذف %1$s؟ لا يمكن التراجع عن ذلك.</string>
+    <string name="backup_deleted">تم حذف النسخة الاحتياطية.</string>
+    <string name="backup_delete_failed">تعذّر حذف النسخة الاحتياطية.</string>
+    <string name="backup_fallback_where_title">أين تريد حفظ النسخة الاحتياطية؟</string>
+    <string name="backup_fallback_where_device">على هذا الجهاز</string>
+    <string name="backup_fallback_where_usb">ذاكرة USB: %1$s</string>
+    <string name="backup_usb_default_label">وحدة تخزين USB</string>
+    <string name="backup_fallback_saved_usb">لا يحتوي هذا الجهاز على أداة لاختيار الملفات، لذلك حفظ OpenTV النسخة الاحتياطية على %1$s، في المجلد Android/data/%2$s/files/Backups:\n\n%3$s\n\nقد يحذف Android هذا المجلد إذا ألغيت تثبيت OpenTV، لذا انسخ الملف من الذاكرة للاحتفاظ به.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">العرض المتعدد</string>

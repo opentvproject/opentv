@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Açık</string>
     <string name="settings_theme_note">TV kutuları \"Sistemi izle\" seçeneğinde koyu kalır. Zorlamak için Koyu veya Açık\'ı seçin.</string>
     <string name="settings_section_content">İçerik</string>
-    <string name="settings_content_note">Kullanmadıklarınızı kapatarak senkronizasyonu hızlandırın. İstediğiniz zaman tekrar açabilirsiniz.</string>
+    <string name="settings_content_note">İzlemediklerinizi gizleyin. Gizli bölümler eşitlenmez, bu yüzden güncellemeler daha hızlı olur.</string>
+    <string name="settings_content_hide_title">%1$s gizlensin mi?</string>
+    <string name="settings_content_hide_body">Sekmesi ve Arama\'daki sonuçları gizlenir ve eşitlenmez. Ayarlar → İçerik bölümünden yeniden açabilirsiniz.</string>
+    <string name="settings_content_hide_confirm">Gizle</string>
+    <string name="settings_content_last_one">En az bir bölüm açık kalmalıdır.</string>
     <string name="settings_content_live_subtitle">Kanallar ve TV rehberi.</string>
     <string name="settings_content_movies_subtitle">Film kitaplığı.</string>
     <string name="settings_content_series_subtitle">Dizi kitaplığı.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Bölümler yükleniyor…</string>
     <string name="vod_all">Tümü</string>
     <string name="vod_search_hint">Film ve dizilerde ara</string>
+    <string name="vod_category_button">Kategori: %1$s</string>
+    <string name="vod_category_picker_title">Bir kategori seçin</string>
+    <string name="vod_category_filter_hint">Kategori bul</string>
+    <string name="vod_category_none_match">Eşleşen kategori yok.</string>
+    <string name="common_close">Kapat</string>
     <string name="vod_continue_watching">İzlemeye devam et</string>
     <string name="vod_large_provider_note">Büyük bir sağlayıcıda ilk seferde bu birkaç dakika sürebilir.</string>
     <string name="vod_recommended">Size özel öneriler</string>
@@ -629,6 +638,14 @@
     <string name="settings_size_larger">Daha büyük</string>
     <string name="settings_size_reset">Sıfırla</string>
     <string name="settings_size_percent">%%%1$d</string>
+    <string name="settings_size_preview_screen">Ekranınız: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Ekranınız: %1$d × %2$d (4K ekranda)</string>
+    <string name="settings_size_preview_fit">Ekrana sığan kanallar: %1$d</string>
+    <string name="settings_size_preview_channel">Kanal %1$d</string>
+    <string name="settings_size_preview_news">Dokuz Haberleri</string>
+    <string name="settings_size_preview_film">Cumartesi Filmi</string>
+    <string name="settings_size_preview_sport">Canlı Futbol</string>
+    <string name="settings_size_preview_rotate">Rehberin bu boyutlardaki önizlemesini görmek için ekranı yatay çevirin.</string>
     <string name="settings_playlist_mode_title">Kanal görüntüleme modu</string>
     <string name="settings_playlist_mode_original">Orijinal oynatma listesi (kanalları, adları ve kategorileri olduğu gibi tut)</string>
     <string name="settings_playlist_mode_merged">Birleştirilmiş ve temizlenmiş (kalite çeşitlerini birleştir, adları temizle)</string>
@@ -1028,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV, geri yüklenen ayarları kullanmak için şimdi yeniden başlıyor.</string>
     <string name="backup_restart">Yeniden başlat</string>
+    <string name="backup_fallback_saved_title">Yedek kaydedildi</string>
+    <string name="backup_fallback_saved_downloads">Bu cihazda dosya seçici yok, bu yüzden OpenTV yedeği Download klasörüne kaydetti:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Bu cihazda dosya seçici yok, bu yüzden OpenTV yedeği kendi klasörüne kaydetti:\n\n%1$s\n\nOpenTV’yi kaldırırsanız bu klasör silinir; dosyayı USB bellek gibi güvenli bir yere kopyalayın.</string>
+    <string name="backup_fallback_saved_private">Bu cihazda ne dosya seçici ne de paylaşılan depolama var, bu yüzden OpenTV yedeği uygulamanın içinde tuttu; Geri yükle onu orada bulur.</string>
+    <string name="backup_fallback_logins_note">Dosya giriş bilgilerinizi düz metin olarak içerir ve depolamayı okuma izni olan diğer uygulamalar onu açabilir. Özel bir kopyanız olduğunda burada silin: Geri yükle, sonra Sil.</string>
+    <string name="backup_share">Paylaş…</string>
+    <string name="backup_share_failed">Yedek paylaşılamadı.</string>
+    <string name="backup_fallback_list_title">Bir yedek seçin</string>
+    <string name="backup_fallback_list_note">Bu cihazda dosya seçici yok. OpenTV’nin buraya kaydettiği yedekler ve şuraya kopyalanan yedekler:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Yedek bulunamadı.</string>
+    <string name="backup_delete_confirm">%1$s silinsin mi? Bu geri alınamaz.</string>
+    <string name="backup_deleted">Yedek silindi.</string>
+    <string name="backup_delete_failed">Yedek silinemedi.</string>
+    <string name="backup_fallback_where_title">Yedek nereye kaydedilsin?</string>
+    <string name="backup_fallback_where_device">Bu cihaza</string>
+    <string name="backup_fallback_where_usb">USB bellek: %1$s</string>
+    <string name="backup_usb_default_label">USB depolama</string>
+    <string name="backup_fallback_saved_usb">Bu cihazda dosya seçici yok, bu yüzden OpenTV yedeği %1$s üzerine, Android/data/%2$s/files/Backups klasörüne kaydetti:\n\n%3$s\n\nOpenTV’yi kaldırırsanız Android bu klasörü silebilir; saklamak için dosyayı bellekten başka bir yere kopyalayın.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Çoklu izleme</string>

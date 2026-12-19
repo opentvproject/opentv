@@ -59,7 +59,10 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -75,8 +78,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
-import kotlinx.coroutines.flow.distinctUntilChanged
 import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -111,6 +115,18 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
  * The tabs to show, in order, for which content types are on screen. Recordings (Library) is
  * always there, so the shell is never empty.
  */
+/**
+ * Where d-pad RIGHT from the side rail goes, set by the screen beside it. Null (the default) leaves
+ * it to Compose's spatial search. Live TV sets it while its category rail is shut, so RIGHT lands
+ * on a guide row rather than on whatever the search finds nearest (a preview-pane button).
+ */
+@Stable
+internal class NavRailExit {
+    var right: (() -> FocusRequester)? = null
+}
+
+internal val LocalNavRailExit = staticCompositionLocalOf { NavRailExit() }
+
 internal fun visibleTabs(live: Boolean, movies: Boolean, series: Boolean): List<Tab> = buildList {
     if (live) add(Tab.LIVE)
     if (movies || series) add(Tab.MY_VIEW)
@@ -119,7 +135,7 @@ internal fun visibleTabs(live: Boolean, movies: Boolean, series: Boolean): List<
     add(Tab.LIBRARY)
 }
 
-private val RAIL_COLLAPSED = 76.dp
+private val RAIL_COLLAPSED = app.opentv.core.GuideFit.NAV_RAIL_DP.dp
 private val RAIL_EXPANDED = 236.dp
 
 /** Below this height (a phone on its side) the rail packs its items closer together. */
@@ -146,28 +162,17 @@ fun MainScreen(
     activeProfileName: String,
     onOpenVoiceSearch: () -> Unit = onOpenSearch,
 ) {
-    // Content-type toggles: switching a type off skips its sync (CatalogRepository). Its tab goes
-    // only when there is also nothing of that type on the device — a type switched off to sync
-    // faster, with its channels or films still there and still found by Search, used to lose its
-    // tab and leave no way to them (#106). Recordings is never a content type, so it always stays,
-    // which also means there is always at least one tab and never a blank shell.
+    // Sections (Settings → Content): a tab shows exactly when its section is on. A section that is
+    // off is also left out of Search and sync, so there is nothing of it to reach (#106). The last
+    // section can't be switched off, and Recordings (Library) is always there, so the shell is
+    // never empty.
     val context = LocalContext.current
     val settings = remember { AppSettings.get(context) }
     val liveEnabled by settings.liveEnabled.collectAsState()
     val moviesEnabled by settings.moviesEnabled.collectAsState()
     val seriesEnabled by settings.seriesEnabled.collectAsState()
-    val database = remember { ServiceLocator.get(context).database }
-    val hasLive by remember { database.channels().observeAny().distinctUntilChanged() }.collectAsState(null as Boolean?)
-    val hasMovies by remember { database.movies().observeAny().distinctUntilChanged() }.collectAsState(null as Boolean?)
-    val hasSeries by remember { database.series().observeAny().distinctUntilChanged() }.collectAsState(null as Boolean?)
-    val visibleTabs = remember(liveEnabled, moviesEnabled, seriesEnabled, hasLive, hasMovies, hasSeries) {
-        visibleTabs(
-            // Until the database has answered, a tab is assumed to have something: hiding it for
-            // that moment would bounce a viewer coming back to it onto another tab.
-            live = liveEnabled || hasLive != false,
-            movies = moviesEnabled || hasMovies != false,
-            series = seriesEnabled || hasSeries != false,
-        )
+    val visibleTabs = remember(liveEnabled, moviesEnabled, seriesEnabled) {
+        visibleTabs(live = liveEnabled, movies = moviesEnabled, series = seriesEnabled)
     }
     // The default/home tab is the first visible one — Live TV.
     val homeTab = visibleTabs.first()
@@ -234,6 +239,7 @@ fun MainScreen(
                     onOpenSearch = onOpenSearch,
                     hasSources = hasSources,
                     isSyncing = isSyncing,
+                    isTelevision = isTelevision,
                 )
                 Tab.SHOWS -> SeriesScreen(
                     onOpenSeries = onOpenSeries,
@@ -241,6 +247,7 @@ fun MainScreen(
                     onOpenSearch = onOpenSearch,
                     hasSources = hasSources,
                     isSyncing = isSyncing,
+                    isTelevision = isTelevision,
                 )
                 Tab.LIBRARY -> LibraryScreen(onPlay = onPlayDownload, onPlayRecording = onPlayRecording)
             }
@@ -280,6 +287,8 @@ fun MainScreen(
     // Phones in landscape and tablets draw edge to edge: keep clear of the navigation bar and any
     // camera cutout at the sides and bottom here, and of the status bar above the content below.
     // A TV reports no insets, so nothing moves there.
+    val navRailExit = remember { NavRailExit() }
+    CompositionLocalProvider(LocalNavRailExit provides navRailExit) {
     Column(Modifier.fillMaxSize().then(searchKeys).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
       Row(Modifier.weight(1f).fillMaxWidth()) {
         NavRail(
@@ -295,6 +304,7 @@ fun MainScreen(
         Box(Modifier.weight(1f).fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))) { tabContent() }
       }
       StatusBar()
+    }
     }
 }
 
@@ -525,6 +535,9 @@ private fun RailItem(
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val exit = LocalNavRailExit.current
+    // Read when RIGHT is pressed, so it follows whatever the screen beside the rail says then.
+    val exitRight = Modifier.focusProperties { exit.right?.let { right = it() } }
     val bg = when {
         focused -> MaterialTheme.colorScheme.primary
         selected -> MaterialTheme.colorScheme.surfaceVariant
@@ -544,7 +557,10 @@ private fun RailItem(
             // Focusable, or the rail is decoration on a television: a clickable row is not a
             // focus target, so the arrows walked past every tab and Search and Settings could
             // not be reached at all.
+            // On both focus targets: clickable's own, and the explicit focusable below it.
+            .then(exitRight)
             .clickable(onClick = onClick)
+            .then(exitRight)
             .focusable()
             .padding(horizontal = 14.dp, vertical = verticalPadding),
         verticalAlignment = Alignment.CenterVertically,

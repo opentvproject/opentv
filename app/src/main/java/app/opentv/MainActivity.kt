@@ -56,6 +56,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -422,7 +423,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 AddSourceScreen(
                     viewModel = sourcesViewModel,
                     editingSourceId = sourceId,
-                    onFinished = { navController.popBackStack() },
+                    onFinished = { navController.popScreen() },
                 )
             }
 
@@ -500,7 +501,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
             composable(Routes.PROFILES) {
                 ProfilesScreen(
                     viewModel = profilesViewModel,
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
 
@@ -514,7 +515,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onPlayChannel = { channel -> navController.navigate(Routes.player(channel.id)) },
                     onOpenMovie = { movie -> navController.navigate(Routes.movieDetail(movie.id)) },
                     onOpenSeries = { series -> navController.navigate(Routes.seriesDetail(series.id)) },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
 
@@ -534,47 +535,47 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onOpenBackup = { navController.navigate(Routes.BACKUP) },
                     onOpenDiagnostics = { navController.navigate(Routes.DIAGNOSTICS) },
                     onOpenAbout = { navController.navigate(Routes.ABOUT) },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
 
             composable(Routes.SYNC) {
-                SyncScreen(onBack = { navController.popBackStack() })
+                SyncScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.REC_SETTINGS) {
-                RecordingSettingsScreen(onBack = { navController.popBackStack() })
+                RecordingSettingsScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.BACKUP) {
-                app.opentv.ui.settings.BackupScreen(onBack = { navController.popBackStack() })
+                app.opentv.ui.settings.BackupScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.LIVE_TV_SETTINGS) {
-                app.opentv.ui.settings.LiveTvSettingsScreen(onBack = { navController.popBackStack() })
+                app.opentv.ui.settings.LiveTvSettingsScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.CHANNELS) {
                 ChannelManagerScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                     onOpenPrefixFilter = { navController.navigate(Routes.PREFIX_FILTER) },
                 )
             }
 
             composable(Routes.CATEGORIES) {
-                CategorySettingsScreen(onBack = { navController.popBackStack() })
+                CategorySettingsScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.PREFIX_FILTER) {
-                PrefixFilterScreen(onBack = { navController.popBackStack() })
+                PrefixFilterScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.WEB_MANAGER) {
-                WebManagerScreen(onBack = { navController.popBackStack() })
+                WebManagerScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.PARENTAL) {
-                ParentalControlsScreen(onBack = { navController.popBackStack() })
+                ParentalControlsScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.PROVIDERS) {
@@ -582,35 +583,35 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     viewModel = sourcesViewModel,
                     onAddSource = { navController.navigate(Routes.ADD_SOURCE) },
                     onEditSource = { src -> navController.navigate(Routes.editSource(src.id)) },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
 
             composable(Routes.ADDONS) {
-                StremioAddonsScreen(onBack = { navController.popBackStack() })
+                StremioAddonsScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.DIAGNOSTICS) {
                 DiagnosticsScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                     onOpenOptimise = { navController.navigate(Routes.OPTIMISE) },
                 )
             }
             composable(Routes.OPTIMISE) {
-                app.opentv.ui.settings.OptimiseScreen(onBack = { navController.popBackStack() })
+                app.opentv.ui.settings.OptimiseScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.ABOUT) {
-                AboutScreen(onBack = { navController.popBackStack() })
+                AboutScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.EPG_SETTINGS) {
-                EpgSettingsScreen(onBack = { navController.popBackStack() })
+                EpgSettingsScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.APP_SETTINGS) {
                 AppSettingsScreen(
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                     onOpenCategories = { navController.navigate(Routes.CATEGORIES) },
                 )
             }
@@ -619,7 +620,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 val channelId = entry.arguments?.getString("channelId")?.toLongOrNull()
                 PlayerScreen(
                     channelId = channelId,
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
 
@@ -630,7 +631,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                             popUpTo(Routes.MULTIVIEW) { inclusive = true }
                         }
                     },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
 
@@ -647,7 +648,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onStorageSettings = { navController.navigate(Routes.REC_SETTINGS) },
                     onOpenSeries = { series -> navController.navigate(Routes.seriesDetail(series.id)) },
                     onOpenPerson = { name -> navController.navigate(Routes.person(name)) },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
 
@@ -675,7 +676,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onStorageSettings = { navController.navigate(Routes.REC_SETTINGS) },
                     onOpenMovie = { movie -> navController.navigate(Routes.movieDetail(movie.id)) },
                     onOpenPerson = { name -> navController.navigate(Routes.person(name)) },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
 
@@ -687,7 +688,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     viewModel = vodViewModel,
                     onOpenMovie = { movie -> navController.navigate(Routes.movieDetail(movie.id)) },
                     onOpenSeries = { series -> navController.navigate(Routes.seriesDetail(series.id)) },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
 
@@ -707,7 +708,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                             launchSingleTop = true
                         }
                     },
-                    onBack = { navController.popBackStack() },
+                    onBack = { navController.popScreen() },
                 )
             }
         }
@@ -790,3 +791,14 @@ private fun RecordingSwitchBanner() {
  * mode, not this.
  */
 fun isRunningOnTelevision(context: Context): Boolean = context.isTelevisionDevice()
+
+/**
+ * Leave the screen on top, but never the home screen under it. Back on a TV remote can arrive twice
+ * in quick succession (a key handler and the system back callback, or a double press during the
+ * exit animation); a second plain popBackStack() then removed home as well, leaving a blank app, or
+ * closing it without the "Leave OpenTV?" question. Home is the root, so it is never popped here.
+ */
+internal fun NavController.popScreen() {
+    if (previousBackStackEntry == null) return
+    popBackStack()
+}

@@ -350,8 +350,20 @@
     <string name="settings_size_larger">Maior</string>
     <string name="settings_size_reset">Restaurar</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Sua tela: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Sua tela: %1$d × %2$d (em uma tela 4K)</string>
+    <string name="settings_size_preview_fit">Canais que cabem na tela: %1$d</string>
+    <string name="settings_size_preview_channel">Canal %1$d</string>
+    <string name="settings_size_preview_news">Jornal das nove</string>
+    <string name="settings_size_preview_film">Filme de sábado</string>
+    <string name="settings_size_preview_sport">Futebol ao vivo</string>
+    <string name="settings_size_preview_rotate">Gire a tela na horizontal para ver uma prévia do guia nesses tamanhos.</string>
     <string name="settings_section_content">Conteúdo</string>
-    <string name="settings_content_note">Desative o que você não utiliza para acelerar a sincronização. Reative a qualquer momento.</string>
+    <string name="settings_content_note">Oculte o que você não assiste. Seções ocultas não são sincronizadas, então as atualizações ficam mais rápidas.</string>
+    <string name="settings_content_hide_title">Ocultar %1$s?</string>
+    <string name="settings_content_hide_body">A aba e os resultados na Busca serão ocultados, e ela não será sincronizada. Você pode ativá-la de novo em Configurações → Conteúdo.</string>
+    <string name="settings_content_hide_confirm">Ocultar</string>
+    <string name="settings_content_last_one">Pelo menos uma seção precisa ficar ativada.</string>
     <string name="settings_content_live_subtitle">Canais e guia de TV.</string>
     <string name="settings_content_movies_subtitle">Biblioteca de filmes.</string>
     <string name="settings_content_series_subtitle">Biblioteca de séries.</string>
@@ -691,6 +703,11 @@
     <string name="vod_loading_episodes">Carregando episódios…</string>
     <string name="vod_all">Todos</string>
     <string name="vod_search_hint">Buscar filmes e séries</string>
+    <string name="vod_category_button">Categoria: %1$s</string>
+    <string name="vod_category_picker_title">Escolha uma categoria</string>
+    <string name="vod_category_filter_hint">Buscar categoria</string>
+    <string name="vod_category_none_match">Nenhuma categoria corresponde.</string>
+    <string name="common_close">Fechar</string>
     <string name="vod_continue_watching">Continuar assistindo</string>
     <string name="vod_large_provider_note">Provedores com muito conteúdo podem levar alguns minutos no primeiro carregamento.</string>
     <string name="vod_recommended">Recomendados para você</string>
@@ -1086,6 +1103,24 @@
     </plurals>
     <string name="backup_restored_restart">O OpenTV vai reiniciar agora para usar as configurações restauradas.</string>
     <string name="backup_restart">Reiniciar</string>
+    <string name="backup_fallback_saved_title">Backup salvo</string>
+    <string name="backup_fallback_saved_downloads">Este dispositivo não tem seletor de arquivos, então o OpenTV salvou o backup na pasta Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Este dispositivo não tem seletor de arquivos, então o OpenTV salvou o backup na própria pasta:\n\n%1$s\n\nEssa pasta é apagada se você desinstalar o OpenTV, então copie o arquivo para um lugar seguro, como um pen drive.</string>
+    <string name="backup_fallback_saved_private">Este dispositivo não tem seletor de arquivos nem armazenamento compartilhado, então o OpenTV guardou o backup dentro do app, onde Restaurar consegue encontrá-lo.</string>
+    <string name="backup_fallback_logins_note">O arquivo contém seus logins em texto simples, e outros apps com permissão para ler o armazenamento podem abri-lo. Quando tiver uma cópia privada, apague-o aqui: Restaurar e depois Excluir.</string>
+    <string name="backup_share">Compartilhar…</string>
+    <string name="backup_share_failed">Não foi possível compartilhar o backup.</string>
+    <string name="backup_fallback_list_title">Escolha um backup</string>
+    <string name="backup_fallback_list_note">Este dispositivo não tem seletor de arquivos. Estes são os backups que o OpenTV salvou aqui e qualquer backup copiado para:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nenhum backup encontrado.</string>
+    <string name="backup_delete_confirm">Excluir %1$s? Não é possível desfazer.</string>
+    <string name="backup_deleted">Backup excluído.</string>
+    <string name="backup_delete_failed">Não foi possível excluir o backup.</string>
+    <string name="backup_fallback_where_title">Onde salvar o backup?</string>
+    <string name="backup_fallback_where_device">Neste dispositivo</string>
+    <string name="backup_fallback_where_usb">Pen drive: %1$s</string>
+    <string name="backup_usb_default_label">Armazenamento USB</string>
+    <string name="backup_fallback_saved_usb">Este dispositivo não tem seletor de arquivos, então o OpenTV salvou o backup em %1$s, na pasta Android/data/%2$s/files/Backups:\n\n%3$s\n\nO Android pode apagar essa pasta se você desinstalar o OpenTV, então copie o arquivo para fora do pen drive para guardá-lo.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multitela</string>

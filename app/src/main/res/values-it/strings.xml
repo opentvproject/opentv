@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Chiaro</string>
     <string name="settings_theme_note">Con “Segui sistema” i box TV restano scuri. Scegli Scuro o Chiaro per forzarlo.</string>
     <string name="settings_section_content">Contenuti</string>
-    <string name="settings_content_note">Disattiva ciò che non usi per sincronizzare più velocemente. Puoi riattivarlo in qualsiasi momento.</string>
+    <string name="settings_content_note">Nascondi ciò che non guardi. Le sezioni nascoste non vengono sincronizzate, quindi gli aggiornamenti sono più veloci.</string>
+    <string name="settings_content_hide_title">Nascondere %1$s?</string>
+    <string name="settings_content_hide_body">La scheda e i suoi risultati in Cerca verranno nascosti e non sarà più sincronizzata. Puoi riattivarla in Impostazioni → Contenuti.</string>
+    <string name="settings_content_hide_confirm">Nascondi</string>
+    <string name="settings_content_last_one">Almeno una sezione deve restare attiva.</string>
     <string name="settings_content_live_subtitle">Canali e guida TV.</string>
     <string name="settings_content_movies_subtitle">La libreria dei film.</string>
     <string name="settings_content_series_subtitle">La libreria delle serie.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Caricamento episodi…</string>
     <string name="vod_all">Tutti</string>
     <string name="vod_search_hint">Cerca film e serie</string>
+    <string name="vod_category_button">Categoria: %1$s</string>
+    <string name="vod_category_picker_title">Scegli una categoria</string>
+    <string name="vod_category_filter_hint">Trova una categoria</string>
+    <string name="vod_category_none_match">Nessuna categoria corrisponde.</string>
+    <string name="common_close">Chiudi</string>
     <string name="vod_continue_watching">Continua a guardare</string>
     <string name="vod_large_provider_note">Con un provider di grandi dimensioni la prima volta può richiedere qualche minuto.</string>
     <string name="vod_recommended">Consigliati per te</string>
@@ -629,6 +638,14 @@
     <string name="settings_size_larger">Più grande</string>
     <string name="settings_size_reset">Ripristina</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Il tuo schermo: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Il tuo schermo: %1$d × %2$d (su un display 4K)</string>
+    <string name="settings_size_preview_fit">Canali che entrano nello schermo: %1$d</string>
+    <string name="settings_size_preview_channel">Canale %1$d</string>
+    <string name="settings_size_preview_news">Il TG delle nove</string>
+    <string name="settings_size_preview_film">Il film del sabato</string>
+    <string name="settings_size_preview_sport">Calcio in diretta</string>
+    <string name="settings_size_preview_rotate">Ruota lo schermo in orizzontale per vedere un\'anteprima della guida a queste dimensioni.</string>
     <string name="settings_playlist_mode_title">Modalità di visualizzazione canali</string>
     <string name="settings_playlist_mode_original">Playlist originale (canali, nomi e categorie invariati)</string>
     <string name="settings_playlist_mode_merged">Uniti e ripuliti (unisce le varianti di qualità, ripulisce i nomi)</string>
@@ -1028,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV ora si riavvia per usare le impostazioni ripristinate.</string>
     <string name="backup_restart">Riavvia</string>
+    <string name="backup_fallback_saved_title">Backup salvato</string>
+    <string name="backup_fallback_saved_downloads">Questo dispositivo non ha un selettore di file, quindi OpenTV ha salvato il backup nella cartella Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Questo dispositivo non ha un selettore di file, quindi OpenTV ha salvato il backup nella propria cartella:\n\n%1$s\n\nLa cartella viene eliminata se disinstalli OpenTV, quindi copia il file in un posto sicuro, ad esempio una chiavetta USB.</string>
+    <string name="backup_fallback_saved_private">Questo dispositivo non ha né un selettore di file né una memoria condivisa, quindi OpenTV ha tenuto il backup nell’app, dove Ripristina lo troverà.</string>
+    <string name="backup_fallback_logins_note">Il file contiene le tue credenziali in chiaro e altre app autorizzate a leggere la memoria possono aprirlo. Quando ne hai una copia privata, eliminalo qui: Ripristina, poi Elimina.</string>
+    <string name="backup_share">Condividi…</string>
+    <string name="backup_share_failed">Impossibile condividere il backup.</string>
+    <string name="backup_fallback_list_title">Scegli un backup</string>
+    <string name="backup_fallback_list_note">Questo dispositivo non ha un selettore di file. Ecco i backup che OpenTV ha salvato qui e quelli copiati in:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nessun backup trovato.</string>
+    <string name="backup_delete_confirm">Eliminare %1$s? Non si può annullare.</string>
+    <string name="backup_deleted">Backup eliminato.</string>
+    <string name="backup_delete_failed">Impossibile eliminare il backup.</string>
+    <string name="backup_fallback_where_title">Dove salvare il backup?</string>
+    <string name="backup_fallback_where_device">Su questo dispositivo</string>
+    <string name="backup_fallback_where_usb">Chiavetta USB: %1$s</string>
+    <string name="backup_usb_default_label">Memoria USB</string>
+    <string name="backup_fallback_saved_usb">Questo dispositivo non ha un selettore di file, quindi OpenTV ha salvato il backup su %1$s, nella cartella Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid può eliminare la cartella se disinstalli OpenTV, quindi copia il file altrove per conservarlo.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

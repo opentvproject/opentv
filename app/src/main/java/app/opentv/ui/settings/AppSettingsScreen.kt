@@ -5,12 +5,16 @@
  */
 package app.opentv.ui.settings
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,6 +24,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
@@ -27,6 +33,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -40,6 +47,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -47,18 +55,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import android.content.Context
 import android.widget.Toast
+import kotlinx.coroutines.delay
 import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
+import app.opentv.core.ContentSection
+import app.opentv.core.ContentSections
 import app.opentv.core.DecoderPreference
 import app.opentv.core.SizePercent
 import app.opentv.core.SleepTimer
@@ -118,10 +135,55 @@ fun AppSettingsScreen(
         Toast.makeText(context, refreshingMessage, Toast.LENGTH_SHORT).show()
     }
 
+    // Section switches (#106). On needs no asking and syncs the section straight away. Off asks
+    // first — a stray tap on the row hid a whole tab — and the last section on can't go at all.
+    val sections = ContentSections.State(liveEnabled, moviesEnabled, seriesEnabled)
+    var confirmHide by remember { mutableStateOf<ContentSection?>(null) }
+    val lastOneMessage = stringResource(R.string.settings_content_last_one)
+    val onSectionToggle: (ContentSection, Boolean) -> Unit = { section, on ->
+        when {
+            on -> if (settings.setSectionEnabled(section, true)) onRefreshContent()
+            !ContentSections.canTurnOff(section, sections) ->
+                Toast.makeText(context, lastOneMessage, Toast.LENGTH_SHORT).show()
+            else -> confirmHide = section
+        }
+    }
+    confirmHide?.let { section ->
+        val name = stringResource(section.labelRes())
+        AlertDialog(
+            onDismissRequest = { confirmHide = null },
+            title = { Text(stringResource(R.string.settings_content_hide_title, name)) },
+            text = { Text(stringResource(R.string.settings_content_hide_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    settings.setSectionEnabled(section, false)
+                    confirmHide = null
+                }) { Text(stringResource(R.string.settings_content_hide_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmHide = null }) { Text(stringResource(R.string.common_cancel)) }
+            },
+        )
+    }
+
+    // Keeps the size preview on screen while a size stepper has focus (see keepSizePreviewInView).
+    val scroll = rememberScrollState()
+    val sizeSpots = remember { SizeSpots() }
+    // A navigation bar the screen scrolls under (phones) hides the bottom of the viewport.
+    sizeSpots.bottomInset = WindowInsets.safeDrawing.getBottom(LocalDensity.current).toFloat()
+    var focusedStepper by remember { mutableStateOf(0) }
+    LaunchedEffect(focusedStepper, uiScalePercent, guideScalePercent) {
+        if (focusedStepper == 0) return@LaunchedEffect
+        // Let a size change lay the screen out again first.
+        delay(SIZE_RELAYOUT_DELAY_MILLIS)
+        keepSizePreviewInView(scroll, sizeSpots, focusedStepper)
+    }
+
     Column(
         Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .onGloballyPositioned { sizeSpots.viewport = it.boundsInRoot() }
+            .verticalScroll(scroll)
             .padding(horizontal = 32.dp, vertical = 24.dp),
     ) {
         ScreenHeader(stringResource(R.string.settings_display_title)) {
@@ -186,20 +248,43 @@ fun AppSettingsScreen(
                 colorTheme == AppSettings.ColorTheme.ROSE,
             ) { settings.setColorTheme(AppSettings.ColorTheme.ROSE) }
             Spacer(Modifier.height(12.dp))
-            Text(stringResource(R.string.settings_ui_size_title), style = MaterialTheme.typography.titleMedium)
-            SizeStepper(uiScalePercent, settings::setUiScalePercent)
+            Text(
+                stringResource(R.string.settings_ui_size_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.onGloballyPositioned { sizeSpots.uiTop = it.positionInRoot().y },
+            )
+            SizeStepper(
+                uiScalePercent,
+                settings::setUiScalePercent,
+                Modifier.onFocusChanged { if (it.hasFocus) focusedStepper = 1 else if (focusedStepper == 1) focusedStepper = 0 },
+            )
             Text(
                 stringResource(R.string.settings_ui_size_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(12.dp))
-            Text(stringResource(R.string.settings_guide_size_title), style = MaterialTheme.typography.titleMedium)
-            SizeStepper(guideScalePercent, settings::setGuideScalePercent)
+            Text(
+                stringResource(R.string.settings_guide_size_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.onGloballyPositioned { sizeSpots.guideTop = it.positionInRoot().y },
+            )
+            SizeStepper(
+                guideScalePercent,
+                settings::setGuideScalePercent,
+                Modifier.onFocusChanged { if (it.hasFocus) focusedStepper = 2 else if (focusedStepper == 2) focusedStepper = 0 },
+            )
             Text(
                 stringResource(R.string.settings_guide_size_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(6.dp))
+            SizePreview(
+                uiPercent = uiScalePercent,
+                guidePercent = guideScalePercent,
+                isTelevision = appMode == AppSettings.AppMode.TV,
+                modifier = Modifier.onGloballyPositioned { sizeSpots.previewBottom = it.positionInRoot().y + it.size.height },
             )
         }
 
@@ -223,27 +308,20 @@ fun AppSettingsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(4.dp))
-            ContentToggleRow(
-                title = stringResource(R.string.nav_live_tv),
-                subtitle = stringResource(R.string.settings_content_live_subtitle),
-                checked = liveEnabled,
-                onToggle = settings::setLiveEnabled,
-                onRefresh = onRefreshContent,
-            )
-            ContentToggleRow(
-                title = stringResource(R.string.nav_movies),
-                subtitle = stringResource(R.string.settings_content_movies_subtitle),
-                checked = moviesEnabled,
-                onToggle = settings::setMoviesEnabled,
-                onRefresh = onRefreshContent,
-            )
-            ContentToggleRow(
-                title = stringResource(R.string.nav_shows),
-                subtitle = stringResource(R.string.settings_content_series_subtitle),
-                checked = seriesEnabled,
-                onToggle = settings::setSeriesEnabled,
-                onRefresh = onRefreshContent,
-            )
+            listOf(
+                ContentSection.LIVE to R.string.settings_content_live_subtitle,
+                ContentSection.MOVIES to R.string.settings_content_movies_subtitle,
+                ContentSection.SERIES to R.string.settings_content_series_subtitle,
+            ).forEach { (section, subtitle) ->
+                ContentToggleRow(
+                    title = stringResource(section.labelRes()),
+                    subtitle = stringResource(subtitle),
+                    checked = sections.isOn(section),
+                    canTurnOff = ContentSections.canTurnOff(section, sections),
+                    onToggle = { onSectionToggle(section, it) },
+                    onRefresh = onRefreshContent,
+                )
+            }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = onOpenCategories,
@@ -686,9 +764,9 @@ private fun ThemeOption(label: String, selected: Boolean, onSelect: () -> Unit) 
  * awkward on a remote, and two buttons work the same with a d-pad and a finger.
  */
 @Composable
-private fun SizeStepper(percent: Int, onChange: (Int) -> Unit) {
+private fun SizeStepper(percent: Int, onChange: (Int) -> Unit, modifier: Modifier = Modifier) {
     Row(
-        Modifier.padding(vertical = 4.dp),
+        modifier.padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         OutlinedButton(
@@ -713,6 +791,38 @@ private fun SizeStepper(percent: Int, onChange: (Int) -> Unit) {
         }
     }
 }
+
+/**
+ * Where the size settings sit, in root coordinates, as last laid out (unclipped: the preview is
+ * usually below the fold when this matters). Plain fields, not state:
+ * they are read when a stepper takes focus, and writing them must not cause another layout.
+ */
+private class SizeSpots {
+    var viewport: Rect = Rect.Zero
+    var uiTop = 0f
+    var guideTop = 0f
+    var previewBottom = 0f
+    var bottomInset = 0f
+}
+
+/**
+ * Scrolls just far enough that the size preview's bottom is on screen while a stepper
+ * ([stepper]: 1 interface, 2 guide) has focus, but never so far that the focused stepper's own
+ * title goes off the top. On a TV the preview would otherwise sit below the fold, out of sight of
+ * the very button changing it. Only ever scrolls down; a preview already in view stays put.
+ */
+private suspend fun keepSizePreviewInView(scroll: ScrollState, spots: SizeSpots, stepper: Int) {
+    val viewport = spots.viewport
+    if (viewport.height <= 0f) return
+    val margin = 12f * (viewport.height / 540f).coerceAtLeast(1f)
+    val top = if (stepper == 1) spots.uiTop else spots.guideTop
+    val overflow = spots.previewBottom + margin - (viewport.bottom - spots.bottomInset)
+    val room = top - margin - viewport.top
+    val by = minOf(overflow, room)
+    if (by > 0f) scroll.animateScrollBy(by)
+}
+
+private const val SIZE_RELAYOUT_DELAY_MILLIS = 120L
 
 @Composable
 private fun ColorThemeOption(label: String, swatch: Color, selected: Boolean, onSelect: () -> Unit) {
@@ -743,19 +853,20 @@ private fun ToggleRow(
     checked: Boolean,
     onToggle: (Boolean) -> Unit,
 ) {
+    var focused by remember { mutableStateOf(false) }
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable { onToggle(!checked) },
+            .onFocusChanged { focused = it.isFocused }
+            .settingsRowFocus(focused)
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                onToggle(!checked)
+            }
+            .padding(ROW_FOCUS_PADDING),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).widthIn(max = 640.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            RowLabel(title, subtitle, focused)
         }
         Spacer(Modifier.width(16.dp))
         Switch(checked = checked, onCheckedChange = onToggle)
@@ -763,18 +874,21 @@ private fun ToggleRow(
 }
 
 /**
- * A [ToggleRow] with a refresh button in front of the switch: toggle the content type on/off, or
- * tap refresh to re-sync it now. Only the label column toggles on tap, so the refresh button and
- * switch stay independently focusable for d-pad users.
+ * A [ToggleRow] with a refresh button in front of the switch: toggle the section on/off, or tap
+ * refresh to re-sync it now. Only the label column toggles on tap, so the refresh button and
+ * switch stay independently focusable for d-pad users. Every tap goes through [onToggle], which
+ * asks before hiding anything; the last section on draws its switch greyed out.
  */
 @Composable
 private fun ContentToggleRow(
     title: String,
     subtitle: String,
     checked: Boolean,
+    canTurnOff: Boolean,
     onToggle: (Boolean) -> Unit,
     onRefresh: () -> Unit,
 ) {
+    var focused by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -783,23 +897,62 @@ private fun ContentToggleRow(
             Modifier
                 .weight(1f)
                 .widthIn(max = 640.dp)
-                .clickable { onToggle(!checked) },
+                .onFocusChanged { focused = it.isFocused }
+                .settingsRowFocus(focused)
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                    onToggle(!checked)
+                }
+                .padding(ROW_FOCUS_PADDING),
         ) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            RowLabel(title, subtitle, focused)
         }
         Spacer(Modifier.width(8.dp))
-        IconButton(onClick = onRefresh) {
+        // Nothing to refresh for a hidden section: it isn't synced.
+        IconButton(onClick = onRefresh, enabled = checked) {
             Icon(
                 Icons.Filled.Refresh,
                 contentDescription = stringResource(R.string.settings_content_refresh),
             )
         }
         Spacer(Modifier.width(8.dp))
-        Switch(checked = checked, onCheckedChange = onToggle)
+        Switch(checked = checked, onCheckedChange = onToggle, enabled = !checked || canTurnOff)
     }
+}
+
+/** Title and subtitle of a settings row, in the focused colours when the d-pad is on it. */
+@Composable
+private fun RowLabel(title: String, subtitle: String, focused: Boolean) {
+    Text(
+        title,
+        style = MaterialTheme.typography.titleMedium,
+        color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer else Color.Unspecified,
+    )
+    Text(
+        subtitle,
+        style = MaterialTheme.typography.bodyMedium,
+        color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer
+        else MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/**
+ * The d-pad highlight the Settings hub's rows use: a rounded, primary-tinted card with a primary
+ * edge. The rows turn off the default indication, which drew a flat grey box hugging the text.
+ */
+@Composable
+private fun Modifier.settingsRowFocus(focused: Boolean): Modifier = this
+    .clip(ROW_FOCUS_SHAPE)
+    .background(if (focused) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+    .then(
+        if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, ROW_FOCUS_SHAPE)
+        else Modifier,
+    )
+
+private val ROW_FOCUS_SHAPE = RoundedCornerShape(14.dp)
+private val ROW_FOCUS_PADDING = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
+
+private fun ContentSection.labelRes(): Int = when (this) {
+    ContentSection.LIVE -> R.string.nav_live_tv
+    ContentSection.MOVIES -> R.string.nav_movies
+    ContentSection.SERIES -> R.string.nav_shows
 }

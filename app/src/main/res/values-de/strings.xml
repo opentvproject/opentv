@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_note">TV-Boxen bleiben bei „Systemeinstellung folgen” dunkel. Wähle Dunkel oder Hell, um es zu erzwingen.</string>
     <string name="settings_section_content">Inhalt</string>
-    <string name="settings_content_note">Schalte aus, was du nicht brauchst, um schneller zu synchronisieren. Du kannst es jederzeit wieder einschalten.</string>
+    <string name="settings_content_note">Blende aus, was du nicht schaust. Ausgeblendete Bereiche werden nicht synchronisiert, so geht die Aktualisierung schneller.</string>
+    <string name="settings_content_hide_title">%1$s ausblenden?</string>
+    <string name="settings_content_hide_body">Der Tab und seine Ergebnisse in der Suche werden ausgeblendet und nicht mehr synchronisiert. Du kannst ihn unter Einstellungen → Inhalt wieder einschalten.</string>
+    <string name="settings_content_hide_confirm">Ausblenden</string>
+    <string name="settings_content_last_one">Mindestens ein Bereich muss eingeschaltet bleiben.</string>
     <string name="settings_content_live_subtitle">Sender und TV-Guide.</string>
     <string name="settings_content_movies_subtitle">Die Filmbibliothek.</string>
     <string name="settings_content_series_subtitle">Die Serienbibliothek.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Episoden werden geladen…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Filme &amp; Serien suchen</string>
+    <string name="vod_category_button">Kategorie: %1$s</string>
+    <string name="vod_category_picker_title">Kategorie wählen</string>
+    <string name="vod_category_filter_hint">Kategorie suchen</string>
+    <string name="vod_category_none_match">Keine passende Kategorie.</string>
+    <string name="common_close">Schließen</string>
     <string name="vod_continue_watching">Weiterschauen</string>
     <string name="vod_large_provider_note">Bei einem großen Anbieter kann es beim ersten Mal ein paar Minuten dauern.</string>
     <string name="vod_recommended">Für dich empfohlen</string>
@@ -629,6 +638,14 @@
     <string name="settings_size_larger">Größer</string>
     <string name="settings_size_reset">Zurücksetzen</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Dein Bildschirm: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Dein Bildschirm: %1$d × %2$d (auf einem 4K-Display)</string>
+    <string name="settings_size_preview_fit">Sender, die auf den Bildschirm passen: %1$d</string>
+    <string name="settings_size_preview_channel">Sender %1$d</string>
+    <string name="settings_size_preview_news">Nachrichten um neun</string>
+    <string name="settings_size_preview_film">Samstagsfilm</string>
+    <string name="settings_size_preview_sport">Fußball live</string>
+    <string name="settings_size_preview_rotate">Dreh den Bildschirm quer, um eine Vorschau des Guides in diesen Größen zu sehen.</string>
     <string name="settings_playlist_mode_title">Senderanzeige</string>
     <string name="settings_playlist_mode_original">Original-Playlist (Sender, Namen &amp; Kategorien unverändert)</string>
     <string name="settings_playlist_mode_merged">Zusammengeführt &amp; bereinigt (Qualitätsvarianten vereint, Namen bereinigt)</string>
@@ -1028,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV startet jetzt neu, um die wiederhergestellten Einstellungen zu verwenden.</string>
     <string name="backup_restart">Neu starten</string>
+    <string name="backup_fallback_saved_title">Sicherung gespeichert</string>
+    <string name="backup_fallback_saved_downloads">Dieses Gerät hat keine Dateiauswahl, daher hat OpenTV die Sicherung in deinem Download-Ordner gespeichert:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Dieses Gerät hat keine Dateiauswahl, daher hat OpenTV die Sicherung in seinem eigenen Ordner gespeichert:\n\n%1$s\n\nDieser Ordner wird gelöscht, wenn du OpenTV deinstallierst. Kopiere die Datei also an einen sicheren Ort, z. B. auf einen USB-Stick.</string>
+    <string name="backup_fallback_saved_private">Dieses Gerät hat weder Dateiauswahl noch gemeinsamen Speicher, daher hat OpenTV die Sicherung in der App behalten, wo Wiederherstellen sie findet.</string>
+    <string name="backup_fallback_logins_note">Die Datei enthält deine Zugangsdaten als Klartext, und andere Apps mit Speicherzugriff können sie öffnen. Sobald du eine private Kopie hast, lösche sie hier: Wiederherstellen, dann Löschen.</string>
+    <string name="backup_share">Teilen…</string>
+    <string name="backup_share_failed">Die Sicherung konnte nicht geteilt werden.</string>
+    <string name="backup_fallback_list_title">Sicherung auswählen</string>
+    <string name="backup_fallback_list_note">Dieses Gerät hat keine Dateiauswahl. Hier stehen die Sicherungen, die OpenTV auf diesem Gerät gespeichert hat, und jede Sicherung, die hierhin kopiert wurde:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Keine Sicherungen gefunden.</string>
+    <string name="backup_delete_confirm">%1$s löschen? Das kann nicht rückgängig gemacht werden.</string>
+    <string name="backup_deleted">Sicherung gelöscht.</string>
+    <string name="backup_delete_failed">Die Sicherung konnte nicht gelöscht werden.</string>
+    <string name="backup_fallback_where_title">Wohin soll die Sicherung?</string>
+    <string name="backup_fallback_where_device">Auf diesem Gerät</string>
+    <string name="backup_fallback_where_usb">USB-Stick: %1$s</string>
+    <string name="backup_usb_default_label">USB-Speicher</string>
+    <string name="backup_fallback_saved_usb">Dieses Gerät hat keine Dateiauswahl, daher hat OpenTV die Sicherung auf %1$s gespeichert, im Ordner Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid kann diesen Ordner beim Deinstallieren von OpenTV löschen. Kopiere die Datei also vom Stick, um sie zu behalten.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

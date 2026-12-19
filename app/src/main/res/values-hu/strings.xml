@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Világos</string>
     <string name="settings_theme_note">A TV-eszközök sötét témában maradnak a „Rendszer követése” beállításnál. Válassza a Sötét vagy Világos lehetőséget a kényszerítéséhez.</string>
     <string name="settings_section_content">Tartalom</string>
-    <string name="settings_content_note">Kapcsolja ki, amit nem használ, a gyorsabb szinkronizálásért. Bármikor visszakapcsolhatja.</string>
+    <string name="settings_content_note">Rejtsd el, amit nem nézel. A rejtett részek nem szinkronizálódnak, így gyorsabb a frissítés.</string>
+    <string name="settings_content_hide_title">Elrejted: %1$s?</string>
+    <string name="settings_content_hide_body">A lapja és a keresési találatai elrejtődnek, és nem szinkronizálódik. A Beállítások → Tartalom alatt bármikor visszakapcsolhatod.</string>
+    <string name="settings_content_hide_confirm">Elrejtés</string>
+    <string name="settings_content_last_one">Legalább egy résznek bekapcsolva kell maradnia.</string>
     <string name="settings_content_live_subtitle">Csatornák és a műsorújság.</string>
     <string name="settings_content_movies_subtitle">A filmkönyvtár.</string>
     <string name="settings_content_series_subtitle">A sorozatkönyvtár.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Epizódok betöltése…</string>
     <string name="vod_all">Összes</string>
     <string name="vod_search_hint">Filmek &amp; sorozatok keresése</string>
+    <string name="vod_category_button">Kategória: %1$s</string>
+    <string name="vod_category_picker_title">Válassz kategóriát</string>
+    <string name="vod_category_filter_hint">Kategória keresése</string>
+    <string name="vod_category_none_match">Nincs egyező kategória.</string>
+    <string name="common_close">Bezárás</string>
     <string name="vod_continue_watching">Nézés folytatása</string>
     <string name="vod_large_provider_note">Nagyobb szolgáltató esetén ez első alkalommal néhány percet is igénybe vehet.</string>
     <string name="vod_recommended">Ajánlott Önnek</string>
@@ -629,6 +638,14 @@
     <string name="settings_size_larger">Nagyobb</string>
     <string name="settings_size_reset">Visszaállítás</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">A képernyőd: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">A képernyőd: %1$d × %2$d (4K kijelzőn)</string>
+    <string name="settings_size_preview_fit">A képernyőre férő csatornák: %1$d</string>
+    <string name="settings_size_preview_channel">%1$d. csatorna</string>
+    <string name="settings_size_preview_news">Kilenc órai híradó</string>
+    <string name="settings_size_preview_film">Szombati film</string>
+    <string name="settings_size_preview_sport">Élő foci</string>
+    <string name="settings_size_preview_rotate">Fordítsd fekvőbe a képernyőt, hogy lásd a műsorújság előnézetét ezekben a méretekben.</string>
     <string name="settings_playlist_mode_title">Csatornamegjelenítési mód</string>
     <string name="settings_playlist_mode_original">Eredeti lejátszási lista (csatornák, nevek &amp; kategóriák változatlanul)</string>
     <string name="settings_playlist_mode_merged">Összevont &amp; tisztított (minőségi változatok összevonása, nevek tisztítása)</string>
@@ -1029,6 +1046,24 @@
     </plurals>
     <string name="backup_restored_restart">Az OpenTV most újraindul, hogy a visszaállított beállításokat használja.</string>
     <string name="backup_restart">Újraindítás</string>
+    <string name="backup_fallback_saved_title">Biztonsági mentés elmentve</string>
+    <string name="backup_fallback_saved_downloads">Ezen az eszközön nincs fájlválasztó, ezért az OpenTV a Download mappába mentette a biztonsági mentést:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Ezen az eszközön nincs fájlválasztó, ezért az OpenTV a saját mappájába mentette a biztonsági mentést:\n\n%1$s\n\nEz a mappa törlődik, ha eltávolítod az OpenTV-t, ezért másold a fájlt biztonságos helyre, például pendrive-ra.</string>
+    <string name="backup_fallback_saved_private">Ezen az eszközön nincs fájlválasztó és megosztott tárhely sem, ezért az OpenTV az alkalmazásban tartotta meg a mentést, ahol a Visszaállítás megtalálja.</string>
+    <string name="backup_fallback_logins_note">A fájl egyszerű szövegként tartalmazza a belépési adataidat, és a tárhely olvasására jogosult más alkalmazások megnyithatják. Ha már van privát másolatod, töröld itt: Visszaállítás, majd Törlés.</string>
+    <string name="backup_share">Megosztás…</string>
+    <string name="backup_share_failed">Nem sikerült megosztani a mentést.</string>
+    <string name="backup_fallback_list_title">Válassz biztonsági mentést</string>
+    <string name="backup_fallback_list_note">Ezen az eszközön nincs fájlválasztó. Itt vannak az OpenTV által ide mentett mentések, és minden mentés, amelyet ide másoltak:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nem található biztonsági mentés.</string>
+    <string name="backup_delete_confirm">Törlöd: %1$s? Ez nem vonható vissza.</string>
+    <string name="backup_deleted">Mentés törölve.</string>
+    <string name="backup_delete_failed">Nem sikerült törölni a mentést.</string>
+    <string name="backup_fallback_where_title">Hová kerüljön a mentés?</string>
+    <string name="backup_fallback_where_device">Erre az eszközre</string>
+    <string name="backup_fallback_where_usb">Pendrive: %1$s</string>
+    <string name="backup_usb_default_label">USB-tár</string>
+    <string name="backup_fallback_saved_usb">Ezen az eszközön nincs fájlválasztó, ezért az OpenTV ide mentette a biztonsági mentést: %1$s, az Android/data/%2$s/files/Backups mappába:\n\n%3$s\n\nAz Android törölheti ezt a mappát az OpenTV eltávolításakor, ezért másold le a fájlt a pendrive-ról.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

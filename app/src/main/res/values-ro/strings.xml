@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Luminos</string>
     <string name="settings_theme_note">Dispozitivele TV rămân în temă întunecată la „Urmează sistemul”. Alege Întunecat sau Luminos pentru a forța tema.</string>
     <string name="settings_section_content">Conținut</string>
-    <string name="settings_content_note">Dezactivează ce nu folosești pentru o sincronizare mai rapidă. Poți reactiva oricând.</string>
+    <string name="settings_content_note">Ascunde ce nu urmărești. Secțiunile ascunse nu se sincronizează, așa că actualizările sunt mai rapide.</string>
+    <string name="settings_content_hide_title">Ascunzi %1$s?</string>
+    <string name="settings_content_hide_body">Fila și rezultatele ei din Căutare vor fi ascunse și nu se va mai sincroniza. O poți reactiva din Setări → Conținut.</string>
+    <string name="settings_content_hide_confirm">Ascunde</string>
+    <string name="settings_content_last_one">Cel puțin o secțiune trebuie să rămână activă.</string>
     <string name="settings_content_live_subtitle">Canale și ghidul TV.</string>
     <string name="settings_content_movies_subtitle">Biblioteca de filme.</string>
     <string name="settings_content_series_subtitle">Biblioteca de seriale.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Se încarcă episoadele…</string>
     <string name="vod_all">Toate</string>
     <string name="vod_search_hint">Caută filme &amp; seriale</string>
+    <string name="vod_category_button">Categorie: %1$s</string>
+    <string name="vod_category_picker_title">Alege o categorie</string>
+    <string name="vod_category_filter_hint">Caută o categorie</string>
+    <string name="vod_category_none_match">Nicio categorie nu se potrivește.</string>
+    <string name="common_close">Închide</string>
     <string name="vod_continue_watching">Continuă vizionarea</string>
     <string name="vod_large_provider_note">Un furnizor mare poate dura câteva minute prima dată.</string>
     <string name="vod_recommended">Recomandate pentru tine</string>
@@ -636,6 +645,14 @@
     <string name="settings_size_larger">Mai mare</string>
     <string name="settings_size_reset">Resetează</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Ecranul tău: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Ecranul tău: %1$d × %2$d (pe un ecran 4K)</string>
+    <string name="settings_size_preview_fit">Canale care încap pe ecran: %1$d</string>
+    <string name="settings_size_preview_channel">Canalul %1$d</string>
+    <string name="settings_size_preview_news">Știrile de la ora nouă</string>
+    <string name="settings_size_preview_film">Filmul de sâmbătă</string>
+    <string name="settings_size_preview_sport">Fotbal în direct</string>
+    <string name="settings_size_preview_rotate">Rotește ecranul orizontal ca să vezi o previzualizare a ghidului la aceste dimensiuni.</string>
     <string name="settings_playlist_mode_title">Mod de afișare a canalelor</string>
     <string name="settings_playlist_mode_original">Playlist original (păstrează canalele, numele &amp; categoriile neschimbate)</string>
     <string name="settings_playlist_mode_merged">Combinat &amp; curățat (combină variantele de calitate, curăță numele)</string>
@@ -1044,6 +1061,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV repornește acum pentru a folosi setările restaurate.</string>
     <string name="backup_restart">Repornește</string>
+    <string name="backup_fallback_saved_title">Backup salvat</string>
+    <string name="backup_fallback_saved_downloads">Acest dispozitiv nu are selector de fișiere, așa că OpenTV a salvat backupul în folderul Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Acest dispozitiv nu are selector de fișiere, așa că OpenTV a salvat backupul în propriul folder:\n\n%1$s\n\nFolderul se șterge dacă dezinstalezi OpenTV, așa că copiază fișierul într-un loc sigur, de exemplu pe un stick USB.</string>
+    <string name="backup_fallback_saved_private">Acest dispozitiv nu are selector de fișiere și nici spațiu de stocare partajat, așa că OpenTV a păstrat backupul în aplicație, unde Restaurarea îl găsește.</string>
+    <string name="backup_fallback_logins_note">Fișierul conține datele tale de autentificare în text simplu, iar alte aplicații cu acces la stocare îl pot deschide. După ce ai o copie privată, șterge-l de aici: Restaurează, apoi Șterge.</string>
+    <string name="backup_share">Distribuie…</string>
+    <string name="backup_share_failed">Backupul nu a putut fi distribuit.</string>
+    <string name="backup_fallback_list_title">Alege un backup</string>
+    <string name="backup_fallback_list_note">Acest dispozitiv nu are selector de fișiere. Acestea sunt backupurile salvate aici de OpenTV și orice backup copiat în:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nu s-a găsit niciun backup.</string>
+    <string name="backup_delete_confirm">Ștergi %1$s? Acțiunea nu poate fi anulată.</string>
+    <string name="backup_deleted">Backup șters.</string>
+    <string name="backup_delete_failed">Backupul nu a putut fi șters.</string>
+    <string name="backup_fallback_where_title">Unde salvăm backupul?</string>
+    <string name="backup_fallback_where_device">Pe acest dispozitiv</string>
+    <string name="backup_fallback_where_usb">Stick USB: %1$s</string>
+    <string name="backup_usb_default_label">Stocare USB</string>
+    <string name="backup_fallback_saved_usb">Acest dispozitiv nu are selector de fișiere, așa că OpenTV a salvat backupul pe %1$s, în folderul Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid poate șterge acest folder dacă dezinstalezi OpenTV, așa că copiază fișierul de pe stick ca să-l păstrezi.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

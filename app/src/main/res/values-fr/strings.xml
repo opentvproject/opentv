@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_note">Les boîtiers TV restent en mode sombre avec « Suivre le système ». Choisissez Sombre ou Clair pour forcer un mode.</string>
     <string name="settings_section_content">Contenu</string>
-    <string name="settings_content_note">Désactivez ce que vous n\'utilisez pas pour synchroniser plus vite. Réactivez à tout moment.</string>
+    <string name="settings_content_note">Masquez ce que vous ne regardez pas. Les sections masquées ne sont pas synchronisées, les mises à jour sont donc plus rapides.</string>
+    <string name="settings_content_hide_title">Masquer %1$s ?</string>
+    <string name="settings_content_hide_body">Son onglet et ses résultats dans Recherche seront masqués, et la section ne sera plus synchronisée. Vous pourrez la réactiver dans Paramètres → Contenu.</string>
+    <string name="settings_content_hide_confirm">Masquer</string>
+    <string name="settings_content_last_one">Au moins une section doit rester activée.</string>
     <string name="settings_content_live_subtitle">Chaînes et guide TV.</string>
     <string name="settings_content_movies_subtitle">La bibliothèque de films.</string>
     <string name="settings_content_series_subtitle">La bibliothèque de séries.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Chargement des épisodes…</string>
     <string name="vod_all">Tout</string>
     <string name="vod_search_hint">Rechercher des films et séries</string>
+    <string name="vod_category_button">Catégorie : %1$s</string>
+    <string name="vod_category_picker_title">Choisir une catégorie</string>
+    <string name="vod_category_filter_hint">Trouver une catégorie</string>
+    <string name="vod_category_none_match">Aucune catégorie ne correspond.</string>
+    <string name="common_close">Fermer</string>
     <string name="vod_continue_watching">Continuer à regarder</string>
     <string name="vod_large_provider_note">Un fournisseur avec beaucoup de contenu peut prendre quelques minutes la première fois.</string>
     <string name="vod_recommended">Recommandé pour vous</string>
@@ -629,6 +638,14 @@
     <string name="settings_size_larger">Plus grand</string>
     <string name="settings_size_reset">Réinitialiser</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Votre écran : %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Votre écran : %1$d × %2$d (sur un écran 4K)</string>
+    <string name="settings_size_preview_fit">Chaînes visibles à l\'écran : %1$d</string>
+    <string name="settings_size_preview_channel">Chaîne %1$d</string>
+    <string name="settings_size_preview_news">Le journal de 21 h</string>
+    <string name="settings_size_preview_film">Le film du samedi</string>
+    <string name="settings_size_preview_sport">Football en direct</string>
+    <string name="settings_size_preview_rotate">Tournez l\'écran à l\'horizontale pour voir un aperçu du guide à ces tailles.</string>
     <string name="settings_playlist_mode_title">Mode d\'affichage des chaînes</string>
     <string name="settings_playlist_mode_original">Playlist d\'origine (chaînes, noms &amp; catégories inchangés)</string>
     <string name="settings_playlist_mode_merged">Fusionnée &amp; nettoyée (variantes de qualité fusionnées, noms nettoyés)</string>
@@ -1028,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV redémarre maintenant pour appliquer les paramètres restaurés.</string>
     <string name="backup_restart">Redémarrer</string>
+    <string name="backup_fallback_saved_title">Sauvegarde enregistrée</string>
+    <string name="backup_fallback_saved_downloads">Cet appareil n’a pas de sélecteur de fichiers : OpenTV a donc enregistré la sauvegarde dans votre dossier Download :\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Cet appareil n’a pas de sélecteur de fichiers : OpenTV a donc enregistré la sauvegarde dans son propre dossier :\n\n%1$s\n\nCe dossier est supprimé si vous désinstallez OpenTV : copiez le fichier en lieu sûr, par exemple sur une clé USB.</string>
+    <string name="backup_fallback_saved_private">Cet appareil n’a ni sélecteur de fichiers ni stockage partagé : OpenTV a donc gardé la sauvegarde dans l’application, où Restaurer la retrouvera.</string>
+    <string name="backup_fallback_logins_note">Le fichier contient vos identifiants en clair, et les autres applis autorisées à lire votre stockage peuvent l’ouvrir. Une fois que vous en avez une copie privée, supprimez-le ici : Restaurer, puis Supprimer.</string>
+    <string name="backup_share">Partager…</string>
+    <string name="backup_share_failed">Impossible de partager la sauvegarde.</string>
+    <string name="backup_fallback_list_title">Choisir une sauvegarde</string>
+    <string name="backup_fallback_list_note">Cet appareil n’a pas de sélecteur de fichiers. Voici les sauvegardes qu’OpenTV a enregistrées ici, et toute sauvegarde copiée dans :\n%1$s</string>
+    <string name="backup_fallback_list_empty">Aucune sauvegarde trouvée.</string>
+    <string name="backup_delete_confirm">Supprimer %1$s ? Cette action est irréversible.</string>
+    <string name="backup_deleted">Sauvegarde supprimée.</string>
+    <string name="backup_delete_failed">Impossible de supprimer la sauvegarde.</string>
+    <string name="backup_fallback_where_title">Où enregistrer la sauvegarde ?</string>
+    <string name="backup_fallback_where_device">Sur cet appareil</string>
+    <string name="backup_fallback_where_usb">Clé USB : %1$s</string>
+    <string name="backup_usb_default_label">Stockage USB</string>
+    <string name="backup_fallback_saved_usb">Cet appareil n’a pas de sélecteur de fichiers : OpenTV a donc enregistré la sauvegarde sur %1$s, dans le dossier Android/data/%2$s/files/Backups :\n\n%3$s\n\nAndroid peut supprimer ce dossier si vous désinstallez OpenTV : copiez le fichier ailleurs pour le garder.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

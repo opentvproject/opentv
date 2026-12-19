@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.15.1
+
+- **Back up & restore works on TVs with no file picker.** Many Android TVs (Philips and others)
+  leave out Android's file picker, so "Save backup" only showed "No application can handle this
+  action". OpenTV now saves the backup itself and tells you exactly where: in Download/OpenTV on
+  Android 10 and later, in OpenTV's own folder on older Android, or on a USB stick if one is
+  plugged in. Share is offered where the TV has an app that can take the file. "Choose a backup"
+  then lists the backups it can find, newest first, to pick with the remote (or delete). TVs that
+  do have the picker keep using it. (#120)
+- **Settings → Content switches now mean "show this section".** Switching off Live TV, Movies or
+  Shows hides its tab, leaves it out of Search (programmes from the guide too, for Live TV) and My
+  Views, and stops it syncing, guide included for Live TV. Switching it off asks first, so a stray
+  tap on the row can no longer hide a tab; switching it back on brings the tab straight back and
+  syncs it. The last section on can't be switched off. This replaces 0.15.0's stopgap of keeping a
+  switched-off tab while it still had content (#106).
+- **Categories no longer take over Movies and Shows on a phone.** The side list of categories took
+  more than half of an upright phone. On phones it is now one button above the posters, "Category:
+  All", which opens the full list (with a box to narrow it when there are many) and closes once you
+  pick one. With more than one provider, provider chips sit above it, as on Live TV. TVs, tablets
+  and other wide screens keep the side list. (#114)
+- XMLTV guides compressed with xz (`.xz`) now load, as do guides in a `.zip`; gzip keeps working. The format is recognised from the file itself, whatever the address or server says. (#115)
+- Protected channels written with Kodi's newer DRM lines, `#KODIPROP:inputstream.adaptive.drm_legacy` and `#KODIPROP:inputstream.adaptive.drm` (ClearKey keys or a Widevine licence server, with its headers), now play. A DRM line OpenTV can't read is skipped for that channel instead of failing the playlist. (#116)
+- `#EXTVLCOPT` header values in quotes (`http-user-agent="Mozilla/5.0 …"`) are now sent without the quotes, and the channel's User-Agent, Origin and Referer go with licence requests as well as the stream. (#116)
+- **Sync over wifi no longer sends your provider login.** Sharing watch history to another device
+  sent each film's full stream address, which for Xtream Codes includes the username and password.
+  It now sends the same scrambled keys as NAS sync, and favourites, hidden channels and NAS
+  recordings now come across too. It also lets the iPhone, iPad and Apple TV app sync with Android.
+- **Back can no longer leave a blank screen.** Pressing Back twice quickly when leaving the player
+  or a settings page could remove the main screen too, leaving an empty app or closing it without
+  asking "Leave OpenTV?". Back now only ever leaves the screen you are on.
+- **Fewer freezes on big playlists on slower TV sticks.** Each guide update compared the whole channel
+  list on the thread that handles the remote; with thousands of channels that could freeze OpenTV long
+  enough for Android to close it. That work now happens in the background.
+- Settings → Display & playback now shows a small preview of the Live TV screen under Interface size and Guide size, shaped like your screen and drawn at the sizes you pick, with how many channels will fit. On a phone held upright it asks you to turn the phone sideways.
+- **Moving through Live TV with the remote can no longer freeze the app.** When a press of up or
+  down found nothing to move to on screen, the category list (and in some cases the guide) went
+  looking through every remaining entry for one, building each as it went. With hundreds of
+  categories or thousands of channels on a slow TV stick, a single press could take long enough for
+  Android to report OpenTV as not responding. The category list now moves to the next entry itself,
+  and the guide first scrolls the next row onto the screen, so a press never builds more than a
+  screenful.
+- **Right and down on the remote now take you into the Live TV guide.** With the category list
+  open, pressing right could land on the Watch picture or the buttons above the guide (the day
+  arrows, record, refresh, add) instead of the channels, and pressing OK there then jumped the
+  guide to tomorrow. Down from those buttons could land in the side menu. Now right from the
+  category list, right from the side menu when the guide is next to it, and down from any of those
+  buttons all go to the channel shown at the top (or the first channel on screen). Up from the first
+  channel now reaches those buttons, and left from the guide still opens the category list.
+
 ## 0.15.0
 
 - **Watch up to four channels at once.** Multiview puts two, three or four channels on screen side

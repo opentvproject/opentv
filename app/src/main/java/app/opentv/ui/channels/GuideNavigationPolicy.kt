@@ -50,3 +50,27 @@ internal object GuideVerticalFocusBoundary {
         (blockUp && direction == GuideDirectionRepeatGate.Direction.UP) ||
             (blockDown && direction == GuideDirectionRepeatGate.Direction.DOWN)
 }
+
+/**
+ * Where the d-pad lands when it enters the guide from outside it: RIGHT from the category rail or
+ * the app's side rail, DOWN from the preview pane's buttons. Left to Compose's own spatial search,
+ * those presses went to whatever was nearest on screen (the day arrows, the Watch card, the side
+ * rail's Movies) rather than into the channel list.
+ *
+ * The row in the preview heading (the highlighted channel) when it is on screen, otherwise the
+ * first row whose top is inside the viewport, otherwise the first row showing at all. Only rows the
+ * list has on screen are considered, so entering never makes the lazy list lay out anything new.
+ */
+internal object GuideEntryPolicy {
+
+    /** One row the lazy list has laid out: its index, its key, and whether its top edge is showing. */
+    data class Row(val index: Int, val key: Any?, val topVisible: Boolean)
+
+    /** The index to focus, or null to leave the press to Compose's own search. */
+    fun target(onScreen: List<Row>, highlightedKey: Any?, canFocus: (Int) -> Boolean): Int? {
+        val usable = onScreen.filter { canFocus(it.index) }
+        if (usable.isEmpty()) return null
+        highlightedKey?.let { key -> usable.firstOrNull { it.key == key }?.let { return it.index } }
+        return (usable.filter { it.topVisible }.minByOrNull { it.index } ?: usable.minBy { it.index }).index
+    }
+}

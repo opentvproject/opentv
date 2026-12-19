@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Svetlý</string>
     <string name="settings_theme_note">TV zariadenia zostávajú pri nastavení „Podľa systému“ tmavé. Ak to chcete vynútiť, vyberte Tmavý alebo Svetlý.</string>
     <string name="settings_section_content">Obsah</string>
-    <string name="settings_content_note">Vypnite to, čo nepoužívate, a synchronizácia bude rýchlejšia. Kedykoľvek to môžete znova zapnúť.</string>
+    <string name="settings_content_note">Skryte, čo nepozeráte. Skryté sekcie sa nesynchronizujú, takže aktualizácie sú rýchlejšie.</string>
+    <string name="settings_content_hide_title">Skryť %1$s?</string>
+    <string name="settings_content_hide_body">Jeho karta aj výsledky vo Vyhľadávaní budú skryté a nebude sa synchronizovať. Znova ho zapnete v Nastavenia → Obsah.</string>
+    <string name="settings_content_hide_confirm">Skryť</string>
+    <string name="settings_content_last_one">Aspoň jedna sekcia musí zostať zapnutá.</string>
     <string name="settings_content_live_subtitle">Kanály a TV program.</string>
     <string name="settings_content_movies_subtitle">Knižnica filmov.</string>
     <string name="settings_content_series_subtitle">Knižnica seriálov.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Načítavajú sa epizódy…</string>
     <string name="vod_all">Všetko</string>
     <string name="vod_search_hint">Hľadať filmy &amp; seriály</string>
+    <string name="vod_category_button">Kategória: %1$s</string>
+    <string name="vod_category_picker_title">Vyberte kategóriu</string>
+    <string name="vod_category_filter_hint">Nájsť kategóriu</string>
+    <string name="vod_category_none_match">Žiadna kategória nezodpovedá.</string>
+    <string name="common_close">Zavrieť</string>
     <string name="vod_continue_watching">Pokračovať v sledovaní</string>
     <string name="vod_large_provider_note">Pri veľkom poskytovateľovi to prvýkrát môže trvať niekoľko minút.</string>
     <string name="vod_recommended">Odporúčané pre vás</string>
@@ -643,6 +652,14 @@
     <string name="settings_size_larger">Väčšie</string>
     <string name="settings_size_reset">Obnoviť</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Vaša obrazovka: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Vaša obrazovka: %1$d × %2$d (na displeji 4K)</string>
+    <string name="settings_size_preview_fit">Kanály, ktoré sa zmestia na obrazovku: %1$d</string>
+    <string name="settings_size_preview_channel">Kanál %1$d</string>
+    <string name="settings_size_preview_news">Správy o deviatej</string>
+    <string name="settings_size_preview_film">Sobotný film</string>
+    <string name="settings_size_preview_sport">Futbal naživo</string>
+    <string name="settings_size_preview_rotate">Otočte obrazovku na šírku a uvidíte náhľad sprievodcu v týchto veľkostiach.</string>
     <string name="settings_playlist_mode_title">Režim zobrazenia kanálov</string>
     <string name="settings_playlist_mode_original">Pôvodný playlist (kanály, názvy &amp; kategórie bez zmeny)</string>
     <string name="settings_playlist_mode_merged">Zlúčené &amp; vyčistené (zlúčiť varianty kvality, vyčistiť názvy)</string>
@@ -1059,6 +1076,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV sa teraz reštartuje, aby použilo obnovené nastavenia.</string>
     <string name="backup_restart">Reštartovať</string>
+    <string name="backup_fallback_saved_title">Záloha uložená</string>
+    <string name="backup_fallback_saved_downloads">Toto zariadenie nemá výber súborov, preto OpenTV uložil zálohu do priečinka Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Toto zariadenie nemá výber súborov, preto OpenTV uložil zálohu do vlastného priečinka:\n\n%1$s\n\nTento priečinok sa po odinštalovaní OpenTV vymaže, preto súbor skopírujte na bezpečné miesto, napríklad na USB kľúč.</string>
+    <string name="backup_fallback_saved_private">Toto zariadenie nemá výber súborov ani zdieľané úložisko, preto OpenTV ponechal zálohu v aplikácii, kde ju Obnovenie nájde.</string>
+    <string name="backup_fallback_logins_note">Súbor obsahuje vaše prihlasovacie údaje ako obyčajný text a iné aplikácie s prístupom k úložisku ho môžu otvoriť. Keď budete mať súkromnú kópiu, vymažte ho tu: Obnoviť, potom Vymazať.</string>
+    <string name="backup_share">Zdieľať…</string>
+    <string name="backup_share_failed">Zálohu sa nepodarilo zdieľať.</string>
+    <string name="backup_fallback_list_title">Vyberte zálohu</string>
+    <string name="backup_fallback_list_note">Toto zariadenie nemá výber súborov. Tu sú zálohy, ktoré sem uložil OpenTV, a každá záloha skopírovaná do:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nenašli sa žiadne zálohy.</string>
+    <string name="backup_delete_confirm">Vymazať %1$s? Túto akciu nemožno vrátiť.</string>
+    <string name="backup_deleted">Záloha vymazaná.</string>
+    <string name="backup_delete_failed">Zálohu sa nepodarilo vymazať.</string>
+    <string name="backup_fallback_where_title">Kam uložiť zálohu?</string>
+    <string name="backup_fallback_where_device">Do tohto zariadenia</string>
+    <string name="backup_fallback_where_usb">USB kľúč: %1$s</string>
+    <string name="backup_usb_default_label">Úložisko USB</string>
+    <string name="backup_fallback_saved_usb">Toto zariadenie nemá výber súborov, preto OpenTV uložil zálohu na %1$s, do priečinka Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid môže tento priečinok pri odinštalovaní OpenTV vymazať, preto si súbor z kľúča skopírujte inam.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

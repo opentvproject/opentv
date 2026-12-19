@@ -350,8 +350,20 @@
     <string name="settings_size_larger">Larger</string>
     <string name="settings_size_reset">Reset</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Your screen: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Your screen: %1$d × %2$d (on a 4K display)</string>
+    <string name="settings_size_preview_fit">Channels that fit on screen: %1$d</string>
+    <string name="settings_size_preview_channel">Channel %1$d</string>
+    <string name="settings_size_preview_news">News at Nine</string>
+    <string name="settings_size_preview_film">Saturday Film</string>
+    <string name="settings_size_preview_sport">Live Football</string>
+    <string name="settings_size_preview_rotate">Turn the screen sideways to see a preview of the guide at these sizes.</string>
     <string name="settings_section_content">Content</string>
-    <string name="settings_content_note">Turn off what you don\'t use to sync faster. Turn back on anytime.</string>
+    <string name="settings_content_note">Hide what you don\'t watch. Hidden sections aren\'t synced, so updates are faster.</string>
+    <string name="settings_content_hide_title">Hide %1$s?</string>
+    <string name="settings_content_hide_body">Its tab and its results in Search will be hidden, and it won\'t sync. You can turn it back on in Settings → Content.</string>
+    <string name="settings_content_hide_confirm">Hide</string>
+    <string name="settings_content_last_one">At least one section has to stay on.</string>
     <string name="settings_content_live_subtitle">Channels and the TV guide.</string>
     <string name="settings_content_movies_subtitle">The movie library.</string>
     <string name="settings_content_series_subtitle">The series library.</string>
@@ -695,6 +707,11 @@
     <string name="vod_loading_episodes">Loading episodes…</string>
     <string name="vod_all">All</string>
     <string name="vod_search_hint">Search movies &amp; shows</string>
+    <string name="vod_category_button">Category: %1$s</string>
+    <string name="vod_category_picker_title">Choose a category</string>
+    <string name="vod_category_filter_hint">Find a category</string>
+    <string name="vod_category_none_match">No categories match.</string>
+    <string name="common_close">Close</string>
     <string name="vod_continue_watching">Continue watching</string>
     <string name="vod_large_provider_note">A large provider can take a couple of minutes the first time.</string>
     <string name="vod_recommended">Recommended for you</string>
@@ -1090,6 +1107,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV restarts now to use the restored settings.</string>
     <string name="backup_restart">Restart</string>
+    <string name="backup_fallback_saved_title">Backup saved</string>
+    <string name="backup_fallback_saved_downloads">This device has no file picker, so OpenTV saved the backup in your Download folder:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">This device has no file picker, so OpenTV saved the backup in its own folder:\n\n%1$s\n\nThat folder is removed if you uninstall OpenTV, so copy the file somewhere safe, such as a USB stick.</string>
+    <string name="backup_fallback_saved_private">This device has no file picker or shared storage, so OpenTV kept the backup inside the app, where Restore can find it.</string>
+    <string name="backup_fallback_logins_note">The file holds your logins in plain text, and other apps allowed to read your storage can open it. Once you have a private copy, delete it here: Restore, then Delete.</string>
+    <string name="backup_share">Share…</string>
+    <string name="backup_share_failed">Could not share the backup.</string>
+    <string name="backup_fallback_list_title">Choose a backup</string>
+    <string name="backup_fallback_list_note">This device has no file picker. These are the backups OpenTV saved here, and any backup copied into:\n%1$s</string>
+    <string name="backup_fallback_list_empty">No backups found.</string>
+    <string name="backup_delete_confirm">Delete %1$s? This can’t be undone.</string>
+    <string name="backup_deleted">Backup deleted.</string>
+    <string name="backup_delete_failed">Could not delete the backup.</string>
+    <string name="backup_fallback_where_title">Where should the backup go?</string>
+    <string name="backup_fallback_where_device">On this device</string>
+    <string name="backup_fallback_where_usb">USB stick: %1$s</string>
+    <string name="backup_usb_default_label">USB storage</string>
+    <string name="backup_fallback_saved_usb">This device has no file picker, so OpenTV saved the backup on %1$s, in the folder Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid may delete that folder if you uninstall OpenTV, so copy the file off the stick to keep it.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

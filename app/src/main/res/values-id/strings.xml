@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Terang</string>
     <string name="settings_theme_note">Perangkat TV tetap gelap pada \"Ikuti sistem\". Pilih Gelap atau Terang untuk memaksanya.</string>
     <string name="settings_section_content">Konten</string>
-    <string name="settings_content_note">Matikan yang tidak Anda pakai agar sinkronisasi lebih cepat. Bisa dinyalakan lagi kapan saja.</string>
+    <string name="settings_content_note">Sembunyikan yang tidak Anda tonton. Bagian yang disembunyikan tidak disinkronkan, jadi pembaruan lebih cepat.</string>
+    <string name="settings_content_hide_title">Sembunyikan %1$s?</string>
+    <string name="settings_content_hide_body">Tab dan hasilnya di Cari akan disembunyikan, dan tidak akan disinkronkan. Anda bisa menyalakannya lagi di Pengaturan → Konten.</string>
+    <string name="settings_content_hide_confirm">Sembunyikan</string>
+    <string name="settings_content_last_one">Setidaknya satu bagian harus tetap aktif.</string>
     <string name="settings_content_live_subtitle">Saluran dan panduan TV.</string>
     <string name="settings_content_movies_subtitle">Pustaka film.</string>
     <string name="settings_content_series_subtitle">Pustaka series.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Memuat episode…</string>
     <string name="vod_all">Semua</string>
     <string name="vod_search_hint">Cari film &amp; acara TV</string>
+    <string name="vod_category_button">Kategori: %1$s</string>
+    <string name="vod_category_picker_title">Pilih kategori</string>
+    <string name="vod_category_filter_hint">Cari kategori</string>
+    <string name="vod_category_none_match">Tidak ada kategori yang cocok.</string>
+    <string name="common_close">Tutup</string>
     <string name="vod_continue_watching">Lanjutkan menonton</string>
     <string name="vod_large_provider_note">Penyedia besar bisa memakan waktu beberapa menit pada percobaan pertama.</string>
     <string name="vod_recommended">Direkomendasikan untuk Anda</string>
@@ -622,6 +631,14 @@
     <string name="settings_size_larger">Lebih besar</string>
     <string name="settings_size_reset">Atur ulang</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Layar Anda: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Layar Anda: %1$d × %2$d (pada layar 4K)</string>
+    <string name="settings_size_preview_fit">Saluran yang muat di layar: %1$d</string>
+    <string name="settings_size_preview_channel">Saluran %1$d</string>
+    <string name="settings_size_preview_news">Berita Jam Sembilan</string>
+    <string name="settings_size_preview_film">Film Sabtu</string>
+    <string name="settings_size_preview_sport">Sepak Bola Langsung</string>
+    <string name="settings_size_preview_rotate">Putar layar ke posisi mendatar untuk melihat pratinjau panduan dalam ukuran ini.</string>
     <string name="settings_playlist_mode_title">Mode tampilan saluran</string>
     <string name="settings_playlist_mode_original">Playlist asli (saluran, nama &amp; kategori apa adanya)</string>
     <string name="settings_playlist_mode_merged">Digabung &amp; dirapikan (gabungkan varian kualitas, rapikan nama)</string>
@@ -1013,6 +1030,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV dimulai ulang sekarang untuk memakai pengaturan yang dipulihkan.</string>
     <string name="backup_restart">Mulai ulang</string>
+    <string name="backup_fallback_saved_title">Cadangan disimpan</string>
+    <string name="backup_fallback_saved_downloads">Perangkat ini tidak punya pemilih file, jadi OpenTV menyimpan cadangan di folder Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Perangkat ini tidak punya pemilih file, jadi OpenTV menyimpan cadangan di foldernya sendiri:\n\n%1$s\n\nFolder ini terhapus jika Anda mencopot OpenTV, jadi salin file ke tempat aman, misalnya flashdisk USB.</string>
+    <string name="backup_fallback_saved_private">Perangkat ini tidak punya pemilih file maupun penyimpanan bersama, jadi OpenTV menyimpan cadangan di dalam aplikasi, tempat Pulihkan bisa menemukannya.</string>
+    <string name="backup_fallback_logins_note">File ini berisi info login Anda dalam teks biasa, dan aplikasi lain yang boleh membaca penyimpanan dapat membukanya. Setelah Anda punya salinan pribadi, hapus di sini: Pulihkan, lalu Hapus.</string>
+    <string name="backup_share">Bagikan…</string>
+    <string name="backup_share_failed">Tidak dapat membagikan cadangan.</string>
+    <string name="backup_fallback_list_title">Pilih cadangan</string>
+    <string name="backup_fallback_list_note">Perangkat ini tidak punya pemilih file. Berikut cadangan yang disimpan OpenTV di sini, dan cadangan apa pun yang disalin ke:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Tidak ada cadangan.</string>
+    <string name="backup_delete_confirm">Hapus %1$s? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="backup_deleted">Cadangan dihapus.</string>
+    <string name="backup_delete_failed">Tidak dapat menghapus cadangan.</string>
+    <string name="backup_fallback_where_title">Simpan cadangan di mana?</string>
+    <string name="backup_fallback_where_device">Di perangkat ini</string>
+    <string name="backup_fallback_where_usb">Flashdisk USB: %1$s</string>
+    <string name="backup_usb_default_label">Penyimpanan USB</string>
+    <string name="backup_fallback_saved_usb">Perangkat ini tidak punya pemilih file, jadi OpenTV menyimpan cadangan di %1$s, dalam folder Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid bisa menghapus folder itu jika Anda mencopot OpenTV, jadi salin file dari flashdisk untuk menyimpannya.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

@@ -153,7 +153,11 @@
     <string name="settings_theme_light">라이트</string>
     <string name="settings_theme_note">TV 셋톱박스는 \'시스템 설정 따르기\'를 선택해도 다크 모드로 유지됩니다. 강제로 지정하려면 다크 또는 라이트를 선택하세요.</string>
     <string name="settings_section_content">콘텐츠</string>
-    <string name="settings_content_note">사용하지 않는 항목을 꺼두면 동기화 속도가 빨라집니다. 언제든지 다시 켤 수 있습니다.</string>
+    <string name="settings_content_note">보지 않는 항목은 숨기세요. 숨긴 섹션은 동기화되지 않아 업데이트가 더 빠릅니다.</string>
+    <string name="settings_content_hide_title">%1$s을(를) 숨길까요?</string>
+    <string name="settings_content_hide_body">해당 탭과 검색 결과가 숨겨지고 동기화되지 않습니다. 설정 → 콘텐츠에서 다시 켤 수 있습니다.</string>
+    <string name="settings_content_hide_confirm">숨기기</string>
+    <string name="settings_content_last_one">최소 하나의 섹션은 켜져 있어야 합니다.</string>
     <string name="settings_content_live_subtitle">채널 및 편성표.</string>
     <string name="settings_content_movies_subtitle">영화 라이브러리.</string>
     <string name="settings_content_series_subtitle">시리즈 라이브러리.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">에피소드를 불러오는 중…</string>
     <string name="vod_all">전체</string>
     <string name="vod_search_hint">영화 및 시리즈 검색</string>
+    <string name="vod_category_button">카테고리: %1$s</string>
+    <string name="vod_category_picker_title">카테고리 선택</string>
+    <string name="vod_category_filter_hint">카테고리 찾기</string>
+    <string name="vod_category_none_match">일치하는 카테고리가 없습니다.</string>
+    <string name="common_close">닫기</string>
     <string name="vod_continue_watching">이어보기</string>
     <string name="vod_large_provider_note">콘텐츠가 많은 공급자는 처음 로드할 때 몇 분 정도 걸릴 수 있습니다.</string>
     <string name="vod_recommended">회원님을 위한 추천</string>
@@ -622,6 +631,14 @@
     <string name="settings_size_larger">크게</string>
     <string name="settings_size_reset">초기화</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">내 화면: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">내 화면: %1$d × %2$d (4K 디스플레이)</string>
+    <string name="settings_size_preview_fit">화면에 들어가는 채널 수: %1$d</string>
+    <string name="settings_size_preview_channel">채널 %1$d</string>
+    <string name="settings_size_preview_news">9시 뉴스</string>
+    <string name="settings_size_preview_film">토요 영화</string>
+    <string name="settings_size_preview_sport">축구 생중계</string>
+    <string name="settings_size_preview_rotate">화면을 가로로 돌리면 이 크기에서의 편성표 미리보기를 볼 수 있습니다.</string>
     <string name="settings_playlist_mode_title">채널 표시 모드</string>
     <string name="settings_playlist_mode_original">원본 재생 목록(채널, 이름 및 카테고리를 그대로 유지)</string>
     <string name="settings_playlist_mode_merged">병합 및 정리(화질별 채널 병합, 이름 정리)</string>
@@ -1014,6 +1031,24 @@
     </plurals>
     <string name="backup_restored_restart">복원된 설정을 적용하기 위해 지금 OpenTV를 다시 시작합니다.</string>
     <string name="backup_restart">다시 시작</string>
+    <string name="backup_fallback_saved_title">백업을 저장했습니다</string>
+    <string name="backup_fallback_saved_downloads">이 기기에는 파일 선택기가 없어 OpenTV가 백업을 Download 폴더에 저장했습니다:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">이 기기에는 파일 선택기가 없어 OpenTV가 백업을 자체 폴더에 저장했습니다:\n\n%1$s\n\nOpenTV를 제거하면 이 폴더도 삭제되므로 USB 메모리 같은 안전한 곳에 파일을 복사하세요.</string>
+    <string name="backup_fallback_saved_private">이 기기에는 파일 선택기도 공유 저장소도 없어 OpenTV가 백업을 앱 안에 보관했습니다. 복원에서 찾을 수 있습니다.</string>
+    <string name="backup_fallback_logins_note">이 파일에는 로그인 정보가 일반 텍스트로 들어 있으며, 저장소 읽기 권한이 있는 다른 앱이 열 수 있습니다. 개인 사본을 만든 뒤 여기서 삭제하세요: 복원 → 삭제.</string>
+    <string name="backup_share">공유…</string>
+    <string name="backup_share_failed">백업을 공유할 수 없습니다.</string>
+    <string name="backup_fallback_list_title">백업 선택</string>
+    <string name="backup_fallback_list_note">이 기기에는 파일 선택기가 없습니다. OpenTV가 여기에 저장한 백업과 다음 위치에 복사된 백업입니다:\n%1$s</string>
+    <string name="backup_fallback_list_empty">백업을 찾을 수 없습니다.</string>
+    <string name="backup_delete_confirm">%1$s을(를) 삭제할까요? 되돌릴 수 없습니다.</string>
+    <string name="backup_deleted">백업을 삭제했습니다.</string>
+    <string name="backup_delete_failed">백업을 삭제할 수 없습니다.</string>
+    <string name="backup_fallback_where_title">백업을 어디에 저장할까요?</string>
+    <string name="backup_fallback_where_device">이 기기</string>
+    <string name="backup_fallback_where_usb">USB 메모리: %1$s</string>
+    <string name="backup_usb_default_label">USB 저장소</string>
+    <string name="backup_fallback_saved_usb">이 기기에는 파일 선택기가 없어 OpenTV가 백업을 %1$s의 Android/data/%2$s/files/Backups 폴더에 저장했습니다:\n\n%3$s\n\nOpenTV를 제거하면 Android가 이 폴더를 삭제할 수 있으니, 보관하려면 파일을 USB 메모리 밖으로 복사하세요.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">멀티뷰</string>

@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Licht</string>
     <string name="settings_theme_note">Tv-boxen blijven donker bij \"Systeem volgen\". Kies Donker of Licht om het te forceren.</string>
     <string name="settings_section_content">Inhoud</string>
-    <string name="settings_content_note">Schakel uit wat je niet gebruikt om sneller te synchroniseren. Zet het altijd weer aan.</string>
+    <string name="settings_content_note">Verberg wat je niet kijkt. Verborgen onderdelen worden niet gesynchroniseerd, dus bijwerken gaat sneller.</string>
+    <string name="settings_content_hide_title">%1$s verbergen?</string>
+    <string name="settings_content_hide_body">Het tabblad en de resultaten in Zoeken worden verborgen en het wordt niet meer gesynchroniseerd. Je kunt het weer aanzetten via Instellingen → Inhoud.</string>
+    <string name="settings_content_hide_confirm">Verbergen</string>
+    <string name="settings_content_last_one">Minstens één onderdeel moet aan blijven.</string>
     <string name="settings_content_live_subtitle">Zenders en de tv-gids.</string>
     <string name="settings_content_movies_subtitle">De filmbibliotheek.</string>
     <string name="settings_content_series_subtitle">De seriebibliotheek.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Afleveringen laden…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Films en series zoeken</string>
+    <string name="vod_category_button">Categorie: %1$s</string>
+    <string name="vod_category_picker_title">Kies een categorie</string>
+    <string name="vod_category_filter_hint">Categorie zoeken</string>
+    <string name="vod_category_none_match">Geen categorieën gevonden.</string>
+    <string name="common_close">Sluiten</string>
     <string name="vod_continue_watching">Verdergaan met kijken</string>
     <string name="vod_large_provider_note">Bij een grote provider kan dit de eerste keer een paar minuten duren.</string>
     <string name="vod_recommended">Aanbevolen voor jou</string>
@@ -629,6 +638,14 @@
     <string name="settings_size_larger">Groter</string>
     <string name="settings_size_reset">Herstellen</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Je scherm: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Je scherm: %1$d × %2$d (op een 4K-scherm)</string>
+    <string name="settings_size_preview_fit">Zenders die op het scherm passen: %1$d</string>
+    <string name="settings_size_preview_channel">Zender %1$d</string>
+    <string name="settings_size_preview_news">Het Negenuurjournaal</string>
+    <string name="settings_size_preview_film">Zaterdagfilm</string>
+    <string name="settings_size_preview_sport">Voetbal live</string>
+    <string name="settings_size_preview_rotate">Draai het scherm liggend om een voorbeeld van de gids op deze formaten te zien.</string>
     <string name="settings_playlist_mode_title">Weergavemodus zenders</string>
     <string name="settings_playlist_mode_original">Originele playlist (zenders, namen &amp; categorieën ongewijzigd)</string>
     <string name="settings_playlist_mode_merged">Samengevoegd &amp; opgeschoond (kwaliteitsvarianten samenvoegen, namen opschonen)</string>
@@ -1028,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV start nu opnieuw om de herstelde instellingen te gebruiken.</string>
     <string name="backup_restart">Opnieuw starten</string>
+    <string name="backup_fallback_saved_title">Back-up opgeslagen</string>
+    <string name="backup_fallback_saved_downloads">Dit apparaat heeft geen bestandskiezer, dus OpenTV heeft de back-up in je map Download opgeslagen:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Dit apparaat heeft geen bestandskiezer, dus OpenTV heeft de back-up in zijn eigen map opgeslagen:\n\n%1$s\n\nDie map wordt verwijderd als je OpenTV verwijdert, dus kopieer het bestand naar een veilige plek, zoals een USB-stick.</string>
+    <string name="backup_fallback_saved_private">Dit apparaat heeft geen bestandskiezer en geen gedeelde opslag, dus OpenTV heeft de back-up in de app bewaard, waar Herstellen hem kan vinden.</string>
+    <string name="backup_fallback_logins_note">Het bestand bevat je inloggegevens als leesbare tekst, en andere apps die je opslag mogen lezen kunnen het openen. Verwijder het hier zodra je een privékopie hebt: Herstellen, dan Verwijderen.</string>
+    <string name="backup_share">Delen…</string>
+    <string name="backup_share_failed">Kan de back-up niet delen.</string>
+    <string name="backup_fallback_list_title">Kies een back-up</string>
+    <string name="backup_fallback_list_note">Dit apparaat heeft geen bestandskiezer. Dit zijn de back-ups die OpenTV hier heeft opgeslagen, plus elke back-up die is gekopieerd naar:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Geen back-ups gevonden.</string>
+    <string name="backup_delete_confirm">%1$s verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="backup_deleted">Back-up verwijderd.</string>
+    <string name="backup_delete_failed">Kan de back-up niet verwijderen.</string>
+    <string name="backup_fallback_where_title">Waar moet de back-up heen?</string>
+    <string name="backup_fallback_where_device">Op dit apparaat</string>
+    <string name="backup_fallback_where_usb">USB-stick: %1$s</string>
+    <string name="backup_usb_default_label">USB-opslag</string>
+    <string name="backup_fallback_saved_usb">Dit apparaat heeft geen bestandskiezer, dus OpenTV heeft de back-up op %1$s opgeslagen, in de map Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid kan die map verwijderen als je OpenTV verwijdert, dus kopieer het bestand van de stick om het te bewaren.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

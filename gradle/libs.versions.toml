@@ -17,6 +17,7 @@ datastore = "1.1.1"
 documentfile = "1.0.1"
 coil = "2.7.0"
 zxing = "3.5.3"
+xz = "1.10"
 navigation = "2.8.4"
 junit = "4.13.2"
 truth = "1.4.4"
@@ -73,6 +74,9 @@ coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coi
 # QR encoding for phone pairing. The core artifact is pure Java with no Android
 # dependency, so the bitmap rendering stays under our control.
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
+
+# XZ for Java: decodes .xz XMLTV guides. Pure Java, 0BSD (public domain before 1.10).
+xz = { group = "org.tukaani", name = "xz", version.ref = "xz" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }

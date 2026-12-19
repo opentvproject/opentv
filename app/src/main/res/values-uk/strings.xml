@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Світла</string>
     <string name="settings_theme_note">На ТВ-приставках тема залишається темною при виборі «Як у системі». Виберіть «Темна» або «Світла», щоб задати примусово.</string>
     <string name="settings_section_content">Вміст</string>
-    <string name="settings_content_note">Вимкніть те, чим не користуєтеся, щоб синхронізація йшла швидше. Увімкнути можна будь-коли.</string>
+    <string name="settings_content_note">Сховайте те, що не дивитеся. Приховані розділи не синхронізуються, тож оновлення швидше.</string>
+    <string name="settings_content_hide_title">Сховати розділ «%1$s»?</string>
+    <string name="settings_content_hide_body">Його вкладку та результати в Пошуку буде приховано, і він не синхронізуватиметься. Увімкнути його знову можна в Налаштування → Вміст.</string>
+    <string name="settings_content_hide_confirm">Сховати</string>
+    <string name="settings_content_last_one">Принаймні один розділ має залишатися ввімкненим.</string>
     <string name="settings_content_live_subtitle">Канали та програма передач.</string>
     <string name="settings_content_movies_subtitle">Бібліотека фільмів.</string>
     <string name="settings_content_series_subtitle">Бібліотека серіалів.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Завантаження епізодів…</string>
     <string name="vod_all">Усі</string>
     <string name="vod_search_hint">Пошук фільмів і серіалів</string>
+    <string name="vod_category_button">Категорія: %1$s</string>
+    <string name="vod_category_picker_title">Виберіть категорію</string>
+    <string name="vod_category_filter_hint">Знайти категорію</string>
+    <string name="vod_category_none_match">Немає відповідних категорій.</string>
+    <string name="common_close">Закрити</string>
     <string name="vod_continue_watching">Продовжити перегляд</string>
     <string name="vod_large_provider_note">У великого провайдера це може зайняти кілька хвилин першого разу.</string>
     <string name="vod_recommended">Рекомендовано для вас</string>
@@ -643,6 +652,14 @@
     <string name="settings_size_larger">Більше</string>
     <string name="settings_size_reset">Скинути</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Ваш екран: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Ваш екран: %1$d × %2$d (на 4K-дисплеї)</string>
+    <string name="settings_size_preview_fit">Каналів уміщується на екрані: %1$d</string>
+    <string name="settings_size_preview_channel">Канал %1$d</string>
+    <string name="settings_size_preview_news">Новини о дев’ятій</string>
+    <string name="settings_size_preview_film">Суботній фільм</string>
+    <string name="settings_size_preview_sport">Футбол наживо</string>
+    <string name="settings_size_preview_rotate">Поверніть екран горизонтально, щоб побачити, як телегід виглядає в цих розмірах.</string>
     <string name="settings_playlist_mode_title">Режим показу каналів</string>
     <string name="settings_playlist_mode_original">Оригінальний плейлист (канали, назви й категорії як є)</string>
     <string name="settings_playlist_mode_merged">Об\'єднаний і очищений (об\'єднати варіанти якості, очистити назви)</string>
@@ -1058,6 +1075,24 @@
     </plurals>
     <string name="backup_restored_restart">Зараз OpenTV перезапуститься, щоб застосувати відновлені налаштування.</string>
     <string name="backup_restart">Перезапустити</string>
+    <string name="backup_fallback_saved_title">Резервну копію збережено</string>
+    <string name="backup_fallback_saved_downloads">На цьому пристрої немає вибору файлів, тому OpenTV зберіг копію в папку Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">На цьому пристрої немає вибору файлів, тому OpenTV зберіг копію у власну папку:\n\n%1$s\n\nЦя папка видаляється разом з OpenTV, тож скопіюйте файл у надійне місце, наприклад на USB-флешку.</string>
+    <string name="backup_fallback_saved_private">На цьому пристрої немає ні вибору файлів, ні спільного сховища, тому OpenTV залишив копію в застосунку, де її знайде Відновлення.</string>
+    <string name="backup_fallback_logins_note">У файлі ваші логіни відкритим текстом, і інші застосунки з доступом до сховища можуть його відкрити. Коли матимете особисту копію, видаліть його тут: Відновити, потім Видалити.</string>
+    <string name="backup_share">Поділитися…</string>
+    <string name="backup_share_failed">Не вдалося поділитися копією.</string>
+    <string name="backup_fallback_list_title">Виберіть резервну копію</string>
+    <string name="backup_fallback_list_note">На цьому пристрої немає вибору файлів. Тут копії, які OpenTV зберіг на пристрої, і будь-які копії, поміщені в:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Резервних копій не знайдено.</string>
+    <string name="backup_delete_confirm">Видалити %1$s? Цю дію не можна скасувати.</string>
+    <string name="backup_deleted">Копію видалено.</string>
+    <string name="backup_delete_failed">Не вдалося видалити копію.</string>
+    <string name="backup_fallback_where_title">Куди зберегти копію?</string>
+    <string name="backup_fallback_where_device">На цей пристрій</string>
+    <string name="backup_fallback_where_usb">USB-флешка: %1$s</string>
+    <string name="backup_usb_default_label">USB-накопичувач</string>
+    <string name="backup_fallback_saved_usb">На цьому пристрої немає вибору файлів, тому OpenTV зберіг копію на %1$s, у папку Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid може видалити цю папку під час видалення OpenTV, тож скопіюйте файл із флешки, щоб зберегти його.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Мультиекран</string>

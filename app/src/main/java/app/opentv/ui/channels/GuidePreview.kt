@@ -40,6 +40,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -48,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.util.UnstableApi
 import app.opentv.R
+import app.opentv.core.GuideFit
 import app.opentv.data.model.shownName
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
@@ -96,16 +99,23 @@ fun GuidePreview(
     onNextDay: () -> Unit = {},
     /** The programme block the d-pad is on, if any: the pane then describes it (issue #105). */
     focusedProgramme: GuideInfoPolicy.FocusedProgramme? = null,
+    /**
+     * Added to every focusable control in the pane (the Watch card and the top-bar buttons). The
+     * guide passes an explicit d-pad route here, so DOWN goes into the channel rows.
+     */
+    controlModifier: Modifier = Modifier,
+    /** Attached to the top-bar row: requesting it focuses its first enabled button. */
+    topBarFocusRequester: FocusRequester? = null,
     modifier: Modifier = Modifier,
 ) {
     // Too narrow for the video card beside the details (a tablet held upright, split screen): the
     // card is left out and the details get the width, as on a phone. Tapping a channel still plays it.
     BoxWithConstraints(modifier.fillMaxWidth()) {
-    val narrow = maxWidth < 600.dp
+    val narrow = maxWidth < GuideFit.PREVIEW_PANE_NARROW_DP.dp
     Row(
         Modifier
             .fillMaxWidth()
-            .height(212.dp)
+            .height(GuideFit.PREVIEW_PANE_DP.dp)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         if (!narrow) {
@@ -116,6 +126,7 @@ fun GuidePreview(
                 .aspectRatio(16f / 9f)
                 .clip(RoundedCornerShape(12.dp))
                 .background(Color.Black)
+                .then(controlModifier)
                 .clickable(onClick = onWatch),
             contentAlignment = Alignment.Center,
         ) {
@@ -179,11 +190,16 @@ fun GuidePreview(
 
         // ---- Now / next detail ------------------------------------------------------------
         Column(Modifier.weight(1f).fillMaxHeight()) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .then(if (topBarFocusRequester != null) Modifier.focusRequester(topBarFocusRequester) else Modifier),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 // ---- Day navigation (Sky Q-style): ‹ Today › ----------------------------
                 // Only shown once the caller wires a label in; keeps older callers unchanged.
                 if (dayLabel.isNotEmpty()) {
-                    IconButton(onClick = onPrevDay, enabled = canGoPrevDay) {
+                    IconButton(onClick = onPrevDay, enabled = canGoPrevDay, modifier = controlModifier) {
                         Icon(
                             Icons.Default.KeyboardArrowLeft,
                             contentDescription = stringResource(R.string.guide_prev_day),
@@ -197,7 +213,7 @@ fun GuidePreview(
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                     )
-                    IconButton(onClick = onNextDay) {
+                    IconButton(onClick = onNextDay, modifier = controlModifier) {
                         Icon(
                             Icons.Default.KeyboardArrowRight,
                             contentDescription = stringResource(R.string.guide_next_day),
@@ -206,7 +222,7 @@ fun GuidePreview(
                 }
                 Spacer(Modifier.weight(1f))
                 if (row != null && RecordActionPolicy.showsRecordButton(recordingEnabled, isRecording)) {
-                    IconButton(onClick = onRecord) {
+                    IconButton(onClick = onRecord, modifier = controlModifier) {
                         // Red throughout — the record convention — but the glyph switches to a
                         // stop square while a recording is running, so a press visibly does
                         // something (● start → ■ stop) rather than looking inert.
@@ -217,10 +233,10 @@ fun GuidePreview(
                         )
                     }
                 }
-                IconButton(onClick = onRefresh) {
+                IconButton(onClick = onRefresh, modifier = controlModifier) {
                     Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.guide_cd_refresh))
                 }
-                IconButton(onClick = onAddSource) {
+                IconButton(onClick = onAddSource, modifier = controlModifier) {
                     Icon(Icons.Default.Add, contentDescription = stringResource(R.string.guide_cd_add_source))
                 }
             }

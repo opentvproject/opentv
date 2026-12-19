@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Svijetla</string>
     <string name="settings_theme_note">TV uređaji ostaju u tamnoj temi kod postavke \"Prati sustav\". Odaberite Tamna ili Svijetla da to prisilite.</string>
     <string name="settings_section_content">Sadržaj</string>
-    <string name="settings_content_note">Isključite ono što ne koristite za bržu sinkronizaciju. Uključite ponovno u bilo kojem trenutku.</string>
+    <string name="settings_content_note">Sakrijte ono što ne gledate. Skriveni odjeljci se ne sinkroniziraju, pa je ažuriranje brže.</string>
+    <string name="settings_content_hide_title">Sakriti %1$s?</string>
+    <string name="settings_content_hide_body">Njegova kartica i rezultati u Pretraživanju bit će skriveni i neće se sinkronizirati. Možete ga ponovno uključiti u Postavke → Sadržaj.</string>
+    <string name="settings_content_hide_confirm">Sakrij</string>
+    <string name="settings_content_last_one">Barem jedan odjeljak mora ostati uključen.</string>
     <string name="settings_content_live_subtitle">Kanali i TV vodič.</string>
     <string name="settings_content_movies_subtitle">Biblioteka filmova.</string>
     <string name="settings_content_series_subtitle">Biblioteka serija.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Učitavanje epizoda…</string>
     <string name="vod_all">Sve</string>
     <string name="vod_search_hint">Pretraži filmove i serije</string>
+    <string name="vod_category_button">Kategorija: %1$s</string>
+    <string name="vod_category_picker_title">Odaberite kategoriju</string>
+    <string name="vod_category_filter_hint">Pronađi kategoriju</string>
+    <string name="vod_category_none_match">Nijedna kategorija ne odgovara.</string>
+    <string name="common_close">Zatvori</string>
     <string name="vod_continue_watching">Nastavi gledati</string>
     <string name="vod_large_provider_note">Kod velikog pružatelja usluge prvi put može potrajati nekoliko minuta.</string>
     <string name="vod_recommended">Preporučeno za vas</string>
@@ -636,6 +645,14 @@
     <string name="settings_size_larger">Veće</string>
     <string name="settings_size_reset">Vrati</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Vaš zaslon: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Vaš zaslon: %1$d × %2$d (na 4K zaslonu)</string>
+    <string name="settings_size_preview_fit">Kanali koji stanu na zaslon: %1$d</string>
+    <string name="settings_size_preview_channel">Kanal %1$d</string>
+    <string name="settings_size_preview_news">Vijesti u devet</string>
+    <string name="settings_size_preview_film">Subotnji film</string>
+    <string name="settings_size_preview_sport">Nogomet uživo</string>
+    <string name="settings_size_preview_rotate">Okrenite zaslon vodoravno da biste vidjeli pregled vodiča u ovim veličinama.</string>
     <string name="settings_playlist_mode_title">Način prikaza kanala</string>
     <string name="settings_playlist_mode_original">Izvorna playlista (kanali, nazivi i kategorije ostaju kakvi jesu)</string>
     <string name="settings_playlist_mode_merged">Spojeno i očišćeno (spajanje varijanti kvalitete, očišćeni nazivi)</string>
@@ -1044,6 +1061,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV se sada ponovno pokreće kako bi primijenio vraćene postavke.</string>
     <string name="backup_restart">Ponovno pokreni</string>
+    <string name="backup_fallback_saved_title">Sigurnosna kopija spremljena</string>
+    <string name="backup_fallback_saved_downloads">Ovaj uređaj nema birač datoteka pa je OpenTV spremio kopiju u mapu Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Ovaj uređaj nema birač datoteka pa je OpenTV spremio kopiju u vlastitu mapu:\n\n%1$s\n\nTa se mapa briše ako deinstalirate OpenTV, zato kopirajte datoteku na sigurno mjesto, npr. na USB stick.</string>
+    <string name="backup_fallback_saved_private">Ovaj uređaj nema ni birač datoteka ni zajedničku pohranu pa je OpenTV zadržao kopiju u aplikaciji, gdje je Vraćanje može pronaći.</string>
+    <string name="backup_fallback_logins_note">Datoteka sadrži vaše prijave kao običan tekst, a druge aplikacije s pristupom pohrani mogu je otvoriti. Kad imate privatnu kopiju, izbrišite je ovdje: Vrati, zatim Izbriši.</string>
+    <string name="backup_share">Podijeli…</string>
+    <string name="backup_share_failed">Kopiju nije moguće podijeliti.</string>
+    <string name="backup_fallback_list_title">Odaberite sigurnosnu kopiju</string>
+    <string name="backup_fallback_list_note">Ovaj uređaj nema birač datoteka. Ovo su kopije koje je OpenTV ovdje spremio i svaka kopija kopirana u:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nema sigurnosnih kopija.</string>
+    <string name="backup_delete_confirm">Izbrisati %1$s? To se ne može poništiti.</string>
+    <string name="backup_deleted">Kopija izbrisana.</string>
+    <string name="backup_delete_failed">Kopiju nije moguće izbrisati.</string>
+    <string name="backup_fallback_where_title">Kamo spremiti kopiju?</string>
+    <string name="backup_fallback_where_device">Na ovaj uređaj</string>
+    <string name="backup_fallback_where_usb">USB stick: %1$s</string>
+    <string name="backup_usb_default_label">USB pohrana</string>
+    <string name="backup_fallback_saved_usb">Ovaj uređaj nema birač datoteka pa je OpenTV spremio kopiju na %1$s, u mapu Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid može izbrisati tu mapu ako deinstalirate OpenTV, zato kopirajte datoteku sa sticka da je sačuvate.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

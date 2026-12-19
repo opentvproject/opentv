@@ -153,7 +153,11 @@
     <string name="settings_theme_light">สว่าง</string>
     <string name="settings_theme_note">กล่องทีวีจะยังคงเป็นธีมมืดเมื่อเลือก \"ตามระบบ\" เลือกมืดหรือสว่างเพื่อบังคับใช้ธีมนั้น</string>
     <string name="settings_section_content">เนื้อหา</string>
-    <string name="settings_content_note">ปิดสิ่งที่คุณไม่ได้ใช้เพื่อให้ซิงค์เร็วขึ้น เปิดกลับมาได้ทุกเมื่อ</string>
+    <string name="settings_content_note">ซ่อนสิ่งที่คุณไม่ได้ดู ส่วนที่ซ่อนจะไม่ถูกซิงค์ การอัปเดตจึงเร็วขึ้น</string>
+    <string name="settings_content_hide_title">ซ่อน%1$sไหม</string>
+    <string name="settings_content_hide_body">แท็บและผลลัพธ์ในการค้นหาจะถูกซ่อน และจะไม่ถูกซิงค์ คุณเปิดกลับได้ที่ การตั้งค่า → เนื้อหา</string>
+    <string name="settings_content_hide_confirm">ซ่อน</string>
+    <string name="settings_content_last_one">ต้องเปิดไว้อย่างน้อยหนึ่งส่วน</string>
     <string name="settings_content_live_subtitle">ช่องต่าง ๆ และผังรายการทีวี</string>
     <string name="settings_content_movies_subtitle">คลังภาพยนตร์</string>
     <string name="settings_content_series_subtitle">คลังซีรีส์</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">กำลังโหลดตอน…</string>
     <string name="vod_all">ทั้งหมด</string>
     <string name="vod_search_hint">ค้นหาภาพยนตร์และซีรีส์</string>
+    <string name="vod_category_button">หมวดหมู่: %1$s</string>
+    <string name="vod_category_picker_title">เลือกหมวดหมู่</string>
+    <string name="vod_category_filter_hint">ค้นหาหมวดหมู่</string>
+    <string name="vod_category_none_match">ไม่มีหมวดหมู่ที่ตรงกัน</string>
+    <string name="common_close">ปิด</string>
     <string name="vod_continue_watching">ดูต่อ</string>
     <string name="vod_large_provider_note">ผู้ให้บริการรายใหญ่อาจใช้เวลาสองสามนาทีในครั้งแรก</string>
     <string name="vod_recommended">แนะนำสำหรับคุณ</string>
@@ -622,6 +631,14 @@
     <string name="settings_size_larger">ใหญ่ขึ้น</string>
     <string name="settings_size_reset">รีเซ็ต</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">หน้าจอของคุณ: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">หน้าจอของคุณ: %1$d × %2$d (บนจอ 4K)</string>
+    <string name="settings_size_preview_fit">ช่องที่แสดงได้บนหน้าจอ: %1$d</string>
+    <string name="settings_size_preview_channel">ช่อง %1$d</string>
+    <string name="settings_size_preview_news">ข่าวสามทุ่ม</string>
+    <string name="settings_size_preview_film">ภาพยนตร์วันเสาร์</string>
+    <string name="settings_size_preview_sport">ฟุตบอลสด</string>
+    <string name="settings_size_preview_rotate">หมุนหน้าจอเป็นแนวนอนเพื่อดูตัวอย่างผังรายการในขนาดเหล่านี้</string>
     <string name="settings_playlist_mode_title">โหมดการแสดงช่อง</string>
     <string name="settings_playlist_mode_original">เพลย์ลิสต์ต้นฉบับ (คงช่อง ชื่อ และหมวดหมู่ไว้ตามเดิม)</string>
     <string name="settings_playlist_mode_merged">รวมและจัดระเบียบ (รวมช่องที่ต่างกันแค่ความคมชัด จัดชื่อให้เรียบร้อย)</string>
@@ -1014,6 +1031,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV จะรีสตาร์ทเดี๋ยวนี้เพื่อใช้การตั้งค่าที่กู้คืน</string>
     <string name="backup_restart">รีสตาร์ท</string>
+    <string name="backup_fallback_saved_title">บันทึกข้อมูลสำรองแล้ว</string>
+    <string name="backup_fallback_saved_downloads">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์ OpenTV จึงบันทึกข้อมูลสำรองไว้ในโฟลเดอร์ Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์ OpenTV จึงบันทึกข้อมูลสำรองไว้ในโฟลเดอร์ของตัวเอง:\n\n%1$s\n\nโฟลเดอร์นี้จะถูกลบเมื่อถอนการติดตั้ง OpenTV จึงควรคัดลอกไฟล์ไปไว้ที่ปลอดภัย เช่น แฟลชไดรฟ์ USB</string>
+    <string name="backup_fallback_saved_private">อุปกรณ์นี้ไม่มีทั้งตัวเลือกไฟล์และพื้นที่จัดเก็บที่ใช้ร่วมกัน OpenTV จึงเก็บข้อมูลสำรองไว้ในแอป ซึ่งการกู้คืนจะหาเจอ</string>
+    <string name="backup_fallback_logins_note">ไฟล์นี้มีข้อมูลเข้าสู่ระบบของคุณเป็นข้อความธรรมดา และแอปอื่นที่อ่านพื้นที่จัดเก็บได้สามารถเปิดได้ เมื่อมีสำเนาส่วนตัวแล้ว ให้ลบที่นี่: กู้คืน แล้วลบ</string>
+    <string name="backup_share">แชร์…</string>
+    <string name="backup_share_failed">แชร์ข้อมูลสำรองไม่ได้</string>
+    <string name="backup_fallback_list_title">เลือกข้อมูลสำรอง</string>
+    <string name="backup_fallback_list_note">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์ นี่คือข้อมูลสำรองที่ OpenTV บันทึกไว้ที่นี่ และข้อมูลสำรองที่คัดลอกไปไว้ใน:\n%1$s</string>
+    <string name="backup_fallback_list_empty">ไม่พบข้อมูลสำรอง</string>
+    <string name="backup_delete_confirm">ลบ %1$s ไหม ย้อนกลับไม่ได้</string>
+    <string name="backup_deleted">ลบข้อมูลสำรองแล้ว</string>
+    <string name="backup_delete_failed">ลบข้อมูลสำรองไม่ได้</string>
+    <string name="backup_fallback_where_title">จะบันทึกข้อมูลสำรองไว้ที่ไหน</string>
+    <string name="backup_fallback_where_device">ในอุปกรณ์นี้</string>
+    <string name="backup_fallback_where_usb">แฟลชไดรฟ์ USB: %1$s</string>
+    <string name="backup_usb_default_label">ที่เก็บข้อมูล USB</string>
+    <string name="backup_fallback_saved_usb">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์ OpenTV จึงบันทึกข้อมูลสำรองไว้ใน %1$s ในโฟลเดอร์ Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid อาจลบโฟลเดอร์นี้เมื่อถอนการติดตั้ง OpenTV จึงควรคัดลอกไฟล์ออกจากแฟลชไดรฟ์เก็บไว้</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">มัลติวิว</string>

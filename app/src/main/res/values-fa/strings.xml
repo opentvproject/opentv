@@ -153,7 +153,11 @@
     <string name="settings_theme_light">روشن</string>
     <string name="settings_theme_note">در حالت \"پیروی از سیستم\"، دستگاه‌های تلویزیون تیره باقی می‌مانند. برای اعمال اجباری، تیره یا روشن را انتخاب کنید.</string>
     <string name="settings_section_content">محتوا</string>
-    <string name="settings_content_note">برای همگام‌سازی سریع‌تر، مواردی را که استفاده نمی‌کنید خاموش کنید. هر زمان می‌توانید دوباره روشن کنید.</string>
+    <string name="settings_content_note">آنچه را تماشا نمی‌کنید پنهان کنید. بخش‌های پنهان همگام‌سازی نمی‌شوند، پس به‌روزرسانی سریع‌تر است.</string>
+    <string name="settings_content_hide_title">%1$s پنهان شود؟</string>
+    <string name="settings_content_hide_body">زبانه و نتایج آن در جستجو پنهان می‌شوند و همگام‌سازی نمی‌شود. می‌توانید دوباره آن را از تنظیمات ← محتوا روشن کنید.</string>
+    <string name="settings_content_hide_confirm">پنهان کردن</string>
+    <string name="settings_content_last_one">دست‌کم یک بخش باید روشن بماند.</string>
     <string name="settings_content_live_subtitle">کانال‌ها و راهنمای تلویزیون.</string>
     <string name="settings_content_movies_subtitle">کتابخانه فیلم‌ها.</string>
     <string name="settings_content_series_subtitle">کتابخانه سریال‌ها.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">در حال بارگذاری قسمت‌ها…</string>
     <string name="vod_all">همه</string>
     <string name="vod_search_hint">جستجوی فیلم‌ها و سریال‌ها</string>
+    <string name="vod_category_button">دسته: %1$s</string>
+    <string name="vod_category_picker_title">یک دسته انتخاب کنید</string>
+    <string name="vod_category_filter_hint">یافتن دسته</string>
+    <string name="vod_category_none_match">هیچ دسته‌ای مطابقت ندارد.</string>
+    <string name="common_close">بستن</string>
     <string name="vod_continue_watching">ادامه تماشا</string>
     <string name="vod_large_provider_note">برای ارائه‌دهنده‌های بزرگ، بار اول ممکن است چند دقیقه طول بکشد.</string>
     <string name="vod_recommended">پیشنهادشده برای شما</string>
@@ -629,6 +638,14 @@
     <string name="settings_size_larger">بزرگ‌تر</string>
     <string name="settings_size_reset">بازنشانی</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">صفحه‌نمایش شما: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">صفحه‌نمایش شما: %1$d × %2$d (روی نمایشگر 4K)</string>
+    <string name="settings_size_preview_fit">کانال‌هایی که در صفحه جا می‌شوند: %1$d</string>
+    <string name="settings_size_preview_channel">کانال %1$d</string>
+    <string name="settings_size_preview_news">اخبار ساعت نه</string>
+    <string name="settings_size_preview_film">فیلم شنبه</string>
+    <string name="settings_size_preview_sport">فوتبال زنده</string>
+    <string name="settings_size_preview_rotate">صفحه را افقی بچرخانید تا پیش‌نمایش راهنما را در این اندازه‌ها ببینید.</string>
     <string name="settings_playlist_mode_title">حالت نمایش کانال‌ها</string>
     <string name="settings_playlist_mode_original">پلی‌لیست اصلی (کانال‌ها، نام‌ها و دسته‌ها بدون تغییر)</string>
     <string name="settings_playlist_mode_merged">ادغام‌شده و مرتب (ادغام نسخه‌های کیفیت، مرتب کردن نام‌ها)</string>
@@ -1029,6 +1046,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV اکنون برای استفاده از تنظیمات بازیابی‌شده دوباره راه‌اندازی می‌شود.</string>
     <string name="backup_restart">راه‌اندازی دوباره</string>
+    <string name="backup_fallback_saved_title">پشتیبان ذخیره شد</string>
+    <string name="backup_fallback_saved_downloads">این دستگاه انتخابگر فایل ندارد، برای همین OpenTV پشتیبان را در پوشهٔ Download ذخیره کرد:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">این دستگاه انتخابگر فایل ندارد، برای همین OpenTV پشتیبان را در پوشهٔ خودش ذخیره کرد:\n\n%1$s\n\nاگر OpenTV را حذف کنید این پوشه پاک می‌شود، پس فایل را به جای امنی مثل فلش USB کپی کنید.</string>
+    <string name="backup_fallback_saved_private">این دستگاه نه انتخابگر فایل دارد و نه فضای ذخیره‌سازی مشترک، برای همین OpenTV پشتیبان را داخل برنامه نگه داشت تا بازیابی آن را پیدا کند.</string>
+    <string name="backup_fallback_logins_note">این فایل اطلاعات ورود شما را به‌صورت متن ساده دارد و برنامه‌های دیگری که اجازهٔ خواندن حافظه دارند می‌توانند آن را باز کنند. وقتی نسخهٔ خصوصی دارید، آن را اینجا حذف کنید: بازیابی، سپس حذف.</string>
+    <string name="backup_share">اشتراک‌گذاری…</string>
+    <string name="backup_share_failed">اشتراک‌گذاری پشتیبان ممکن نشد.</string>
+    <string name="backup_fallback_list_title">یک پشتیبان انتخاب کنید</string>
+    <string name="backup_fallback_list_note">این دستگاه انتخابگر فایل ندارد. این‌ها پشتیبان‌هایی است که OpenTV اینجا ذخیره کرده و هر پشتیبانی که در این مسیر کپی شده باشد:\n%1$s</string>
+    <string name="backup_fallback_list_empty">هیچ پشتیبانی پیدا نشد.</string>
+    <string name="backup_delete_confirm">%1$s حذف شود؟ این کار برگشت‌پذیر نیست.</string>
+    <string name="backup_deleted">پشتیبان حذف شد.</string>
+    <string name="backup_delete_failed">حذف پشتیبان ممکن نشد.</string>
+    <string name="backup_fallback_where_title">پشتیبان کجا ذخیره شود؟</string>
+    <string name="backup_fallback_where_device">روی این دستگاه</string>
+    <string name="backup_fallback_where_usb">فلش USB: %1$s</string>
+    <string name="backup_usb_default_label">حافظهٔ USB</string>
+    <string name="backup_fallback_saved_usb">این دستگاه انتخابگر فایل ندارد، برای همین OpenTV پشتیبان را روی %1$s، در پوشهٔ Android/data/%2$s/files/Backups ذخیره کرد:\n\n%3$s\n\nاگر OpenTV را حذف کنید ممکن است Android این پوشه را پاک کند، پس فایل را از فلش کپی کنید تا بماند.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">نمای چندگانه</string>

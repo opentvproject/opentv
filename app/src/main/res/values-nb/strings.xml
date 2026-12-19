@@ -153,7 +153,11 @@
     <string name="settings_theme_light">Lys</string>
     <string name="settings_theme_note">TV-bokser forblir mørke ved \"Følg systemet\". Velg Mørk eller Lys for å tvinge det.</string>
     <string name="settings_section_content">Innhold</string>
-    <string name="settings_content_note">Slå av det du ikke bruker for raskere synkronisering. Slå det på igjen når som helst.</string>
+    <string name="settings_content_note">Skjul det du ikke ser på. Skjulte seksjoner synkroniseres ikke, så oppdateringer går raskere.</string>
+    <string name="settings_content_hide_title">Skjule %1$s?</string>
+    <string name="settings_content_hide_body">Fanen og resultatene i Søk blir skjult, og den synkroniseres ikke. Du kan slå den på igjen under Innstillinger → Innhold.</string>
+    <string name="settings_content_hide_confirm">Skjul</string>
+    <string name="settings_content_last_one">Minst én seksjon må være slått på.</string>
     <string name="settings_content_live_subtitle">Kanaler og TV-guiden.</string>
     <string name="settings_content_movies_subtitle">Filmbiblioteket.</string>
     <string name="settings_content_series_subtitle">Seriebiblioteket.</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">Laster episoder…</string>
     <string name="vod_all">Alle</string>
     <string name="vod_search_hint">Søk i filmer og serier</string>
+    <string name="vod_category_button">Kategori: %1$s</string>
+    <string name="vod_category_picker_title">Velg en kategori</string>
+    <string name="vod_category_filter_hint">Finn en kategori</string>
+    <string name="vod_category_none_match">Ingen kategorier passer.</string>
+    <string name="common_close">Lukk</string>
     <string name="vod_continue_watching">Fortsett å se</string>
     <string name="vod_large_provider_note">Hos en stor leverandør kan dette ta et par minutter første gang.</string>
     <string name="vod_recommended">Anbefalt for deg</string>
@@ -629,6 +638,14 @@
     <string name="settings_size_larger">Større</string>
     <string name="settings_size_reset">Tilbakestill</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">Skjermen din: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">Skjermen din: %1$d × %2$d (på en 4K-skjerm)</string>
+    <string name="settings_size_preview_fit">Kanaler som får plass på skjermen: %1$d</string>
+    <string name="settings_size_preview_channel">Kanal %1$d</string>
+    <string name="settings_size_preview_news">Nyhetene klokka ni</string>
+    <string name="settings_size_preview_film">Lørdagsfilmen</string>
+    <string name="settings_size_preview_sport">Fotball direkte</string>
+    <string name="settings_size_preview_rotate">Snu skjermen på tvers for å se en forhåndsvisning av guiden i disse størrelsene.</string>
     <string name="settings_playlist_mode_title">Visningsmodus for kanaler</string>
     <string name="settings_playlist_mode_original">Original spilleliste (behold kanaler, navn og kategorier som de er)</string>
     <string name="settings_playlist_mode_merged">Slått sammen og ryddet (slå sammen kvalitetsvarianter, rydd navn)</string>
@@ -1028,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV starter på nytt nå for å bruke de gjenopprettede innstillingene.</string>
     <string name="backup_restart">Start på nytt</string>
+    <string name="backup_fallback_saved_title">Sikkerhetskopi lagret</string>
+    <string name="backup_fallback_saved_downloads">Denne enheten har ingen filvelger, så OpenTV lagret sikkerhetskopien i mappen Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Denne enheten har ingen filvelger, så OpenTV lagret sikkerhetskopien i sin egen mappe:\n\n%1$s\n\nMappen slettes hvis du avinstallerer OpenTV, så kopier filen til et trygt sted, for eksempel en USB-pinne.</string>
+    <string name="backup_fallback_saved_private">Denne enheten har verken filvelger eller delt lagring, så OpenTV beholdt sikkerhetskopien i appen, der Gjenopprett finner den.</string>
+    <string name="backup_fallback_logins_note">Filen inneholder påloggingene dine i klartekst, og andre apper som får lese lagringen kan åpne den. Når du har en privat kopi, slett den her: Gjenopprett og deretter Slett.</string>
+    <string name="backup_share">Del…</string>
+    <string name="backup_share_failed">Kunne ikke dele sikkerhetskopien.</string>
+    <string name="backup_fallback_list_title">Velg en sikkerhetskopi</string>
+    <string name="backup_fallback_list_note">Denne enheten har ingen filvelger. Her er sikkerhetskopiene OpenTV har lagret her, og alle som er kopiert til:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Fant ingen sikkerhetskopier.</string>
+    <string name="backup_delete_confirm">Slette %1$s? Dette kan ikke angres.</string>
+    <string name="backup_deleted">Sikkerhetskopi slettet.</string>
+    <string name="backup_delete_failed">Kunne ikke slette sikkerhetskopien.</string>
+    <string name="backup_fallback_where_title">Hvor skal sikkerhetskopien lagres?</string>
+    <string name="backup_fallback_where_device">På denne enheten</string>
+    <string name="backup_fallback_where_usb">USB-pinne: %1$s</string>
+    <string name="backup_usb_default_label">USB-lagring</string>
+    <string name="backup_fallback_saved_usb">Denne enheten har ingen filvelger, så OpenTV lagret sikkerhetskopien på %1$s, i mappen Android/data/%2$s/files/Backups:\n\n%3$s\n\nAndroid kan slette mappen hvis du avinstallerer OpenTV, så kopier filen fra pinnen for å beholde den.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

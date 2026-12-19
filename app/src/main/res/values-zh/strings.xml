@@ -153,7 +153,11 @@
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_note">电视盒子在“跟随系统”下会保持深色。选择“深色”或“浅色”可强制指定。</string>
     <string name="settings_section_content">内容</string>
-    <string name="settings_content_note">关闭不需要的内容可加快同步速度，随时可以重新开启。</string>
+    <string name="settings_content_note">隐藏你不看的内容。隐藏的部分不会同步，因此更新更快。</string>
+    <string name="settings_content_hide_title">隐藏%1$s？</string>
+    <string name="settings_content_hide_body">它的标签页和搜索结果将被隐藏，并且不再同步。你可以在 设置 → 内容 中重新打开。</string>
+    <string name="settings_content_hide_confirm">隐藏</string>
+    <string name="settings_content_last_one">至少要保留一个部分处于开启状态。</string>
     <string name="settings_content_live_subtitle">频道与节目单。</string>
     <string name="settings_content_movies_subtitle">电影库。</string>
     <string name="settings_content_series_subtitle">剧集库。</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">正在加载分集…</string>
     <string name="vod_all">全部</string>
     <string name="vod_search_hint">搜索电影和剧集</string>
+    <string name="vod_category_button">分类：%1$s</string>
+    <string name="vod_category_picker_title">选择分类</string>
+    <string name="vod_category_filter_hint">查找分类</string>
+    <string name="vod_category_none_match">没有匹配的分类。</string>
+    <string name="common_close">关闭</string>
     <string name="vod_continue_watching">继续观看</string>
     <string name="vod_large_provider_note">若提供商内容较多，首次加载可能需要几分钟。</string>
     <string name="vod_recommended">为你推荐</string>
@@ -622,6 +631,14 @@
     <string name="settings_size_larger">放大</string>
     <string name="settings_size_reset">重置</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">你的屏幕：%1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">你的屏幕：%1$d × %2$d（4K 显示器）</string>
+    <string name="settings_size_preview_fit">屏幕可容纳的频道数：%1$d</string>
+    <string name="settings_size_preview_channel">频道 %1$d</string>
+    <string name="settings_size_preview_news">九点新闻</string>
+    <string name="settings_size_preview_film">周六电影</string>
+    <string name="settings_size_preview_sport">足球直播</string>
+    <string name="settings_size_preview_rotate">将屏幕横过来，即可预览这些尺寸下的节目指南。</string>
     <string name="settings_playlist_mode_title">频道显示模式</string>
     <string name="settings_playlist_mode_original">原始播放列表（保留频道、名称和分类原样）</string>
     <string name="settings_playlist_mode_merged">合并并清理（合并不同画质版本，清理名称）</string>
@@ -1014,6 +1031,24 @@
     </plurals>
     <string name="backup_restored_restart">OpenTV 将立即重启以使用恢复的设置。</string>
     <string name="backup_restart">重启</string>
+    <string name="backup_fallback_saved_title">备份已保存</string>
+    <string name="backup_fallback_saved_downloads">此设备没有文件选择器,所以 OpenTV 把备份保存到了 Download 文件夹:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">此设备没有文件选择器,所以 OpenTV 把备份保存到了自己的文件夹:\n\n%1$s\n\n卸载 OpenTV 时该文件夹会被删除,请把文件复制到安全的地方,例如 U 盘。</string>
+    <string name="backup_fallback_saved_private">此设备既没有文件选择器也没有共享存储,所以 OpenTV 把备份保存在应用内,恢复时可以找到。</string>
+    <string name="backup_fallback_logins_note">该文件以明文包含你的登录信息,其他有存储读取权限的应用可以打开它。有了私人副本后,请在这里删除:恢复 → 删除。</string>
+    <string name="backup_share">分享…</string>
+    <string name="backup_share_failed">无法分享备份。</string>
+    <string name="backup_fallback_list_title">选择备份</string>
+    <string name="backup_fallback_list_note">此设备没有文件选择器。以下是 OpenTV 保存在这里的备份,以及复制到以下位置的备份:\n%1$s</string>
+    <string name="backup_fallback_list_empty">未找到备份。</string>
+    <string name="backup_delete_confirm">删除 %1$s?此操作无法撤销。</string>
+    <string name="backup_deleted">备份已删除。</string>
+    <string name="backup_delete_failed">无法删除备份。</string>
+    <string name="backup_fallback_where_title">备份保存到哪里?</string>
+    <string name="backup_fallback_where_device">此设备</string>
+    <string name="backup_fallback_where_usb">U 盘:%1$s</string>
+    <string name="backup_usb_default_label">USB 存储</string>
+    <string name="backup_fallback_saved_usb">此设备没有文件选择器,所以 OpenTV 把备份保存到了 %1$s 的 Android/data/%2$s/files/Backups 文件夹:\n\n%3$s\n\n卸载 OpenTV 时 Android 可能会删除该文件夹,请把文件从 U 盘复制到别处保存。</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">多画面</string>

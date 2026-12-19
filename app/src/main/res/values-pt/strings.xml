@@ -154,7 +154,11 @@
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_note">As TV boxes mantêm-se escuras em \"Seguir o sistema\". Escolha Escuro ou Claro para forçar.</string>
     <string name="settings_section_content">Conteúdo</string>
-    <string name="settings_content_note">Desative o que não usa para sincronizar mais depressa. Reative sempre que quiser.</string>
+    <string name="settings_content_note">Oculte o que não vê. As secções ocultas não são sincronizadas, por isso as atualizações são mais rápidas.</string>
+    <string name="settings_content_hide_title">Ocultar %1$s?</string>
+    <string name="settings_content_hide_body">O separador e os resultados na Pesquisa ficam ocultos e deixa de sincronizar. Pode voltar a ativá-lo em Definições → Conteúdo.</string>
+    <string name="settings_content_hide_confirm">Ocultar</string>
+    <string name="settings_content_last_one">Pelo menos uma secção tem de ficar ativa.</string>
     <string name="settings_content_live_subtitle">Canais e o guia de TV.</string>
     <string name="settings_content_movies_subtitle">A biblioteca de filmes.</string>
     <string name="settings_content_series_subtitle">A biblioteca de séries.</string>
@@ -398,6 +402,11 @@
     <string name="vod_loading_episodes">A carregar episódios…</string>
     <string name="vod_all">Todos</string>
     <string name="vod_search_hint">Pesquisar filmes e séries</string>
+    <string name="vod_category_button">Categoria: %1$s</string>
+    <string name="vod_category_picker_title">Escolha uma categoria</string>
+    <string name="vod_category_filter_hint">Procurar categoria</string>
+    <string name="vod_category_none_match">Nenhuma categoria corresponde.</string>
+    <string name="common_close">Fechar</string>
     <string name="vod_continue_watching">Continuar a ver</string>
     <string name="vod_large_provider_note">Um fornecedor com muito conteúdo pode demorar alguns minutos na primeira vez.</string>
     <string name="vod_recommended">Recomendado para si</string>
@@ -632,6 +641,14 @@
     <string name="settings_size_larger">Maior</string>
     <string name="settings_size_reset">Repor</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">O seu ecrã: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">O seu ecrã: %1$d × %2$d (num ecrã 4K)</string>
+    <string name="settings_size_preview_fit">Canais que cabem no ecrã: %1$d</string>
+    <string name="settings_size_preview_channel">Canal %1$d</string>
+    <string name="settings_size_preview_news">Notícias das nove</string>
+    <string name="settings_size_preview_film">Filme de sábado</string>
+    <string name="settings_size_preview_sport">Futebol em direto</string>
+    <string name="settings_size_preview_rotate">Rode o ecrã para a horizontal para ver uma pré-visualização do guia nestes tamanhos.</string>
     <string name="settings_playlist_mode_title">Modo de apresentação dos canais</string>
     <string name="settings_playlist_mode_original">Lista original (manter canais, nomes &amp; categorias tal como estão)</string>
     <string name="settings_playlist_mode_merged">Agrupada &amp; limpa (agrupar variantes de qualidade, limpar nomes)</string>
@@ -1028,6 +1045,24 @@
     </plurals>
     <string name="backup_restored_restart">O OpenTV vai reiniciar agora para usar as definições restauradas.</string>
     <string name="backup_restart">Reiniciar</string>
+    <string name="backup_fallback_saved_title">Cópia de segurança guardada</string>
+    <string name="backup_fallback_saved_downloads">Este dispositivo não tem seletor de ficheiros, por isso o OpenTV guardou a cópia na pasta Download:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">Este dispositivo não tem seletor de ficheiros, por isso o OpenTV guardou a cópia na sua própria pasta:\n\n%1$s\n\nEssa pasta é apagada se desinstalar o OpenTV, por isso copie o ficheiro para um local seguro, como uma pen USB.</string>
+    <string name="backup_fallback_saved_private">Este dispositivo não tem seletor de ficheiros nem armazenamento partilhado, por isso o OpenTV guardou a cópia dentro da app, onde Restaurar a encontra.</string>
+    <string name="backup_fallback_logins_note">O ficheiro contém os seus dados de acesso em texto simples, e outras apps com permissão para ler o armazenamento podem abri-lo. Quando tiver uma cópia privada, apague-o aqui: Restaurar e depois Eliminar.</string>
+    <string name="backup_share">Partilhar…</string>
+    <string name="backup_share_failed">Não foi possível partilhar a cópia.</string>
+    <string name="backup_fallback_list_title">Escolha uma cópia</string>
+    <string name="backup_fallback_list_note">Este dispositivo não tem seletor de ficheiros. Estas são as cópias que o OpenTV guardou aqui e qualquer cópia colocada em:\n%1$s</string>
+    <string name="backup_fallback_list_empty">Nenhuma cópia encontrada.</string>
+    <string name="backup_delete_confirm">Eliminar %1$s? Não é possível anular.</string>
+    <string name="backup_deleted">Cópia eliminada.</string>
+    <string name="backup_delete_failed">Não foi possível eliminar a cópia.</string>
+    <string name="backup_fallback_where_title">Onde guardar a cópia?</string>
+    <string name="backup_fallback_where_device">Neste dispositivo</string>
+    <string name="backup_fallback_where_usb">Pen USB: %1$s</string>
+    <string name="backup_usb_default_label">Armazenamento USB</string>
+    <string name="backup_fallback_saved_usb">Este dispositivo não tem seletor de ficheiros, por isso o OpenTV guardou a cópia em %1$s, na pasta Android/data/%2$s/files/Backups:\n\n%3$s\n\nO Android pode apagar essa pasta se desinstalar o OpenTV, por isso copie o ficheiro para fora da pen para o manter.</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">Multiview</string>

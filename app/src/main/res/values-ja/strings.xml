@@ -153,7 +153,11 @@
     <string name="settings_theme_light">ライト</string>
     <string name="settings_theme_note">テレビ機器では「システムに従う」を選んでもダークのままです。強制するには「ダーク」または「ライト」を選んでください。</string>
     <string name="settings_section_content">コンテンツ</string>
-    <string name="settings_content_note">使わない項目をオフにすると同期が速くなります。いつでも再度オンにできます。</string>
+    <string name="settings_content_note">見ないものは非表示にできます。非表示のセクションは同期されないため、更新が速くなります。</string>
+    <string name="settings_content_hide_title">%1$sを非表示にしますか？</string>
+    <string name="settings_content_hide_body">タブと検索結果が非表示になり、同期もされなくなります。設定 → コンテンツからいつでも再表示できます。</string>
+    <string name="settings_content_hide_confirm">非表示</string>
+    <string name="settings_content_last_one">少なくとも1つのセクションはオンのままにする必要があります。</string>
     <string name="settings_content_live_subtitle">チャンネルと番組表。</string>
     <string name="settings_content_movies_subtitle">映画ライブラリ。</string>
     <string name="settings_content_series_subtitle">TV番組ライブラリ。</string>
@@ -394,6 +398,11 @@
     <string name="vod_loading_episodes">エピソードを読み込み中…</string>
     <string name="vod_all">すべて</string>
     <string name="vod_search_hint">映画・TV番組を検索</string>
+    <string name="vod_category_button">カテゴリ: %1$s</string>
+    <string name="vod_category_picker_title">カテゴリを選択</string>
+    <string name="vod_category_filter_hint">カテゴリを検索</string>
+    <string name="vod_category_none_match">一致するカテゴリはありません。</string>
+    <string name="common_close">閉じる</string>
     <string name="vod_continue_watching">続きから再生</string>
     <string name="vod_large_provider_note">プロバイダーの規模が大きい場合、初回は数分かかることがあります。</string>
     <string name="vod_recommended">あなたへのおすすめ</string>
@@ -622,6 +631,14 @@
     <string name="settings_size_larger">大きく</string>
     <string name="settings_size_reset">リセット</string>
     <string name="settings_size_percent">%1$d%%</string>
+    <string name="settings_size_preview_screen">お使いの画面: %1$d × %2$d</string>
+    <string name="settings_size_preview_screen_4k">お使いの画面: %1$d × %2$d（4K ディスプレイ）</string>
+    <string name="settings_size_preview_fit">画面に収まるチャンネル数: %1$d</string>
+    <string name="settings_size_preview_channel">チャンネル %1$d</string>
+    <string name="settings_size_preview_news">9時のニュース</string>
+    <string name="settings_size_preview_film">土曜映画</string>
+    <string name="settings_size_preview_sport">サッカー生中継</string>
+    <string name="settings_size_preview_rotate">画面を横向きにすると、このサイズでの番組表のプレビューが表示されます。</string>
     <string name="settings_playlist_mode_title">チャンネル表示モード</string>
     <string name="settings_playlist_mode_original">元のプレイリスト（チャンネル、名前、カテゴリをそのまま保持）</string>
     <string name="settings_playlist_mode_merged">統合・整理（画質違いを統合し、名前を整理）</string>
@@ -1014,6 +1031,24 @@
     </plurals>
     <string name="backup_restored_restart">復元した設定を使うため、OpenTVを再起動します。</string>
     <string name="backup_restart">再起動</string>
+    <string name="backup_fallback_saved_title">バックアップを保存しました</string>
+    <string name="backup_fallback_saved_downloads">この端末にはファイル選択画面がないため、OpenTV はバックアップを Download フォルダに保存しました:\n\n%1$s</string>
+    <string name="backup_fallback_saved_app_folder">この端末にはファイル選択画面がないため、OpenTV はバックアップを専用フォルダに保存しました:\n\n%1$s\n\nこのフォルダは OpenTV をアンインストールすると削除されます。USB メモリなど安全な場所にコピーしてください。</string>
+    <string name="backup_fallback_saved_private">この端末にはファイル選択画面も共有ストレージもないため、OpenTV はバックアップをアプリ内に保存しました。復元から見つけられます。</string>
+    <string name="backup_fallback_logins_note">このファイルにはログイン情報が平文で含まれ、ストレージの読み取りを許可された他のアプリが開けます。安全な場所にコピーしたら、ここで削除してください:復元 → 削除。</string>
+    <string name="backup_share">共有…</string>
+    <string name="backup_share_failed">バックアップを共有できませんでした。</string>
+    <string name="backup_fallback_list_title">バックアップを選択</string>
+    <string name="backup_fallback_list_note">この端末にはファイル選択画面がありません。OpenTV がここに保存したバックアップと、次の場所にコピーされたバックアップです:\n%1$s</string>
+    <string name="backup_fallback_list_empty">バックアップが見つかりません。</string>
+    <string name="backup_delete_confirm">%1$s を削除しますか?元に戻せません。</string>
+    <string name="backup_deleted">バックアップを削除しました。</string>
+    <string name="backup_delete_failed">バックアップを削除できませんでした。</string>
+    <string name="backup_fallback_where_title">バックアップの保存先</string>
+    <string name="backup_fallback_where_device">この端末</string>
+    <string name="backup_fallback_where_usb">USB メモリ: %1$s</string>
+    <string name="backup_usb_default_label">USB ストレージ</string>
+    <string name="backup_fallback_saved_usb">この端末にはファイル選択画面がないため、OpenTV はバックアップを %1$s の Android/data/%2$s/files/Backups フォルダに保存しました:\n\n%3$s\n\nOpenTV をアンインストールすると Android がこのフォルダを削除することがあります。残すにはファイルを USB メモリから別の場所にコピーしてください。</string>
 
     <!-- ============================ Multiview ============================ -->
     <string name="mv_title">マルチビュー</string>

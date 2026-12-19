@@ -65,6 +65,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -75,6 +76,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.opentv.R
+import app.opentv.core.GuideFit
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Programme
@@ -84,6 +86,9 @@ import app.opentv.diagnostics.StreamStrength
 import app.opentv.diagnostics.StrengthGrade
 import app.opentv.diagnostics.score
 import app.opentv.ui.ChannelsViewModel
+import app.opentv.ui.LazyListDpadFocus
+import app.opentv.ui.boundedDpadSteps
+import app.opentv.ui.trackDpadItem
 import coil.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -141,12 +146,20 @@ fun GuideGrid(
     dayOffset: Int = 0,
     /** Progress bars and strength marks; off in Settings for a lighter guide (issue #72). */
     showIndicators: Boolean = true,
+    /** The way in from the rails and the preview pane: see [GuideEntryFocus]. */
+    entryFocus: GuideEntryFocus? = null,
+    /** Where UP from the first row goes (the preview pane's buttons). Null keeps UP closed there. */
+    upExit: FocusRequester? = null,
     modifier: Modifier = Modifier,
 ) {
     val scroll = rememberScrollState()
     val listState = rememberLazyListState()
     val returnFocus = remember { FocusRequester() }
     var focusedRowKey by remember { mutableStateOf<Any?>(null) }
+    // Keeps UP/DOWN to rows that are on screen (see boundedDpadSteps) on a guide of thousands.
+    val dpad = remember { LazyListDpadFocus() }
+    val dpadScope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
     val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     // Which part of the strip to compose. derivedStateOf only signals when the snapped span
     // changes, and it is read inside each row's item scope, not here, so scrolling never
@@ -167,6 +180,7 @@ fun GuideGrid(
             requestGuideRowFocus(returnFocus) { focusedRowKey == focusRequestKey }
         }
     }
+    entryFocus?.let { ConnectGuideEntry(it, listState, selectedKey) }
 
     Column(modifier.fillMaxSize()) {
         // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
@@ -176,10 +190,12 @@ fun GuideGrid(
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(3.dp),
+            verticalArrangement = Arrangement.spacedBy(GuideFit.ROW_GAP_DP.dp),
+            modifier = Modifier.boundedDpadSteps(listState, dpad, dpadScope, focusManager),
         ) {
             itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
                 val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
+                entryFocus?.let { HoldGuideEntryRow(it, index) }
                 GuideRow(
                     row = row,
                     isFirstRow = index == 0,
@@ -192,6 +208,8 @@ fun GuideGrid(
                     isSelected = row.key == selectedKey,
                     strength = rowStrength,
                     focusRequester = if (row.key == focusRequestKey) returnFocus else null,
+                    entryRequester = entryFocus?.requester(index),
+                    upExit = if (index == 0) upExit else null,
                     onSelect = { onSelectRow(row) },
                     onOpenOptions = { onOpenRowOptions(row) },
                     onOptionsRelease = onRowOptionsRelease,
@@ -202,6 +220,7 @@ fun GuideGrid(
                     onProgramme = { programme -> onProgramme(row, programme) },
                     onProgrammeFocus = { programme -> onFocusProgramme(row, programme) },
                     onExitLeft = onExitLeftFromChannel,
+                    modifier = Modifier.trackDpadItem(dpad, index),
                 )
             }
         }
@@ -233,11 +252,18 @@ fun ChannelList(
     modifier: Modifier = Modifier,
     /** Touch only: what a long press does (a remote has no long press — OK is [onSelectRow]). */
     onLongPressRow: ((ChannelsViewModel.Row) -> Unit)? = null,
+    /** The way in from the rails and the preview pane: see [GuideEntryFocus]. */
+    entryFocus: GuideEntryFocus? = null,
+    /** Where UP from the first row goes (the preview pane's buttons). Null keeps UP closed there. */
+    upExit: FocusRequester? = null,
 ) {
     val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     val listState = rememberLazyListState()
     val returnFocus = remember { FocusRequester() }
     var focusedRowKey by remember { mutableStateOf<Any?>(null) }
+    val dpad = remember { LazyListDpadFocus() }
+    val dpadScope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
     androidx.compose.runtime.LaunchedEffect(focusRequestId, focusRequestKey) {
         val index = rows.indexOfFirst { it.key == focusRequestKey }
         if (focusRequestId > 0 && index >= 0) {
@@ -245,14 +271,16 @@ fun ChannelList(
             requestGuideRowFocus(returnFocus) { focusedRowKey == focusRequestKey }
         }
     }
+    entryFocus?.let { ConnectGuideEntry(it, listState, selectedKey) }
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().boundedDpadSteps(listState, dpad, dpadScope, focusManager),
         state = listState,
         contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
             val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
+            entryFocus?.let { HoldGuideEntryRow(it, index) }
             ChannelListRow(
                 row = row,
                 isFirstRow = index == 0,
@@ -262,6 +290,8 @@ fun ChannelList(
                 isSelected = row.key == selectedKey,
                 strength = rowStrength,
                 focusRequester = if (row.key == focusRequestKey) returnFocus else null,
+                entryRequester = entryFocus?.requester(index),
+                upExit = if (index == 0) upExit else null,
                 onSelect = { onSelectRow(row) },
                 onOpenOptions = { onOpenRowOptions(row) },
                 onOptionsRelease = onRowOptionsRelease,
@@ -271,6 +301,7 @@ fun ChannelList(
                 },
                 onExitLeft = onExitLeftFromChannel,
                 onLongPress = onLongPressRow?.let { { it(row) } },
+                modifier = Modifier.trackDpadItem(dpad, index),
             )
         }
     }
@@ -347,16 +378,19 @@ private fun ChannelListRow(
     isSelected: Boolean,
     strength: StreamStrength?,
     focusRequester: FocusRequester?,
+    entryRequester: FocusRequester? = null,
+    upExit: FocusRequester? = null,
     onSelect: () -> Unit,
     onOpenOptions: () -> Unit,
     onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
     onExitLeft: () -> Boolean,
     onLongPress: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .background(
@@ -369,11 +403,15 @@ private fun ChannelListRow(
                 else Modifier,
             )
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+            .then(if (entryRequester != null) Modifier.focusRequester(entryRequester) else Modifier)
             // LEFT from a row reopens the collapsed rail, exactly like the grid's channel column.
             .onPreviewKeyEvent { e ->
                 when {
                     e.type != KeyEventType.KeyDown -> false
-                    isFirstRow && e.key == Key.DirectionUp -> true
+                    isFirstRow && e.key == Key.DirectionUp -> {
+                        upExit?.let { runCatching { it.requestFocus() } }
+                        true
+                    }
                     isLastRow && e.key == Key.DirectionDown -> true
                     e.key == Key.DirectionLeft -> onExitLeft()
                     else -> false
@@ -483,7 +521,7 @@ private fun FavouriteMarker() {
 
 @Composable
 private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundation.ScrollState) {
-    Row(Modifier.fillMaxWidth().height(28.dp)) {
+    Row(Modifier.fillMaxWidth().height(GuideFit.TIME_HEADER_DP.dp)) {
         // Empty corner above the channel column.
         Box(Modifier.width(CHANNEL_COLUMN))
         Row(
@@ -500,7 +538,7 @@ private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundat
                 val fromPx = GuideStrip.px(i * HALF_HOUR_WIDTH.value, density)
                 val toPx = GuideStrip.px((i + 1) * HALF_HOUR_WIDTH.value, density)
                 Box(
-                    Modifier.widthPx(toPx - fromPx).height(28.dp).padding(start = 6.dp),
+                    Modifier.widthPx(toPx - fromPx).height(GuideFit.TIME_HEADER_DP.dp).padding(start = 6.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     Text(
@@ -527,6 +565,8 @@ private fun GuideRow(
     isSelected: Boolean,
     strength: StreamStrength? = null,
     focusRequester: FocusRequester?,
+    entryRequester: FocusRequester? = null,
+    upExit: FocusRequester? = null,
     onSelect: () -> Unit,
     onOpenOptions: () -> Unit,
     onOptionsRelease: () -> Unit,
@@ -534,25 +574,32 @@ private fun GuideRow(
     onProgramme: (Programme) -> Unit,
     onProgrammeFocus: (Programme) -> Unit = {},
     onExitLeft: () -> Boolean = { false },
+    modifier: Modifier = Modifier,
 ) {
     // Focus (the d-pad border) just moves the highlight. Selection (the filled cell) is the
     // channel the preview is playing — it only changes when you press OK.
     var focused by remember { mutableStateOf(false) }
 
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .height(ROW_HEIGHT)
             // Never let a held vertical direction fall out of the lazy guide at either edge.
             // Without this boundary Compose's spatial search can choose MainScreen's global rail.
             .onPreviewKeyEvent { event ->
                 val direction = event.key.guideVerticalDirection()
-                event.type == KeyEventType.KeyDown && direction != null &&
+                val consume = event.type == KeyEventType.KeyDown && direction != null &&
                     GuideVerticalFocusBoundary.shouldConsume(
                         blockUp = isFirstRow,
                         blockDown = isLastRow,
                         direction = direction,
                     )
+                // UP from the first row still never searches (that search could pick the side
+                // rail), but it may go straight to the preview pane's buttons above the guide.
+                if (consume && direction == GuideDirectionRepeatGate.Direction.UP && upExit != null) {
+                    runCatching { upExit.requestFocus() }
+                }
+                consume
             },
     ) {
 
@@ -573,6 +620,7 @@ private fun GuideRow(
                     ) else Modifier,
                 )
                 .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                .then(if (entryRequester != null) Modifier.focusRequester(entryRequester) else Modifier)
                 // LEFT from this leftmost column asks the host to reopen the collapsed category
                 // rail; onExitLeft consumes the key only when it handled it (rail was hidden), so
                 // moving left onto programme blocks and into an already-visible rail still works.
@@ -797,7 +845,7 @@ private fun handleChannelKey(
 }
 
 // The whole strip is 24h * 60 * 4dp = 5760dp wide; only the part near the screen is composed.
-private const val MINUTE_DP = 4f
+private const val MINUTE_DP = GuideFit.MINUTE_DP
 /**
  * Lazy rows are not guaranteed to have a focus target in the same frame as a scroll. Try
  * again only while Compose rejects the request; once accepted, stop immediately so a fast user
@@ -921,8 +969,8 @@ private const val GUIDE_RETURN_RETRY_DELAY_MILLIS = 250L
 private const val GUIDE_RETURN_SETTLE_DELAY_MILLIS = 50L
 private const val HOURS_IN_WINDOW = 24
 private const val HALF_HOUR_MS = 30 * 60 * 1000L
-private val CHANNEL_COLUMN = 220.dp
-private val ROW_HEIGHT = 64.dp
+private val CHANNEL_COLUMN = GuideFit.CHANNEL_COLUMN_DP.dp
+private val ROW_HEIGHT = GuideFit.ROW_DP.dp
 // Floor for a programme block so a nearly-finished or very short show still shows its name.
 private val MIN_BLOCK_WIDTH = 72.dp
 private val BLOCK_SHAPE = RoundedCornerShape(6.dp)
