@@ -245,6 +245,25 @@ fun VodPlayerScreen(
         nextEpisode = episodeId?.let { graph.catalogRepository.nextEpisode(it) }
     }
 
+    // Look a subtitle up online when this item turns out to have none of its own.
+    //
+    // Deliberately keyed on `tracks` rather than fired when the screen opens: the free
+    // OpenSubtitles tier allows only a handful of downloads a day, so spending one on a film
+    // that already carries subtitles would be waste that the user feels later. `tracks` is
+    // empty until the item is prepared, so an empty set means "not known yet", not "none".
+    var autoSubtitleTried by remember(mediaKey) { mutableStateOf(false) }
+    LaunchedEffect(mediaKey, tracks) {
+        if (autoSubtitleTried || tracks.groups.isEmpty()) return@LaunchedEffect
+        autoSubtitleTried = true
+        if (tracks.groups.any { it.type == C.TRACK_TYPE_TEXT }) return@LaunchedEffect
+        val fetched = graph.catalogRepository.autoSubtitle(
+            cacheDir = context.cacheDir,
+            mediaKey = mediaKey,
+            language = Locale.getDefault().language.ifBlank { "en" },
+        ) ?: return@LaunchedEffect
+        controller.setExternalSubtitle(fetched.uri, fetched.mimeType, fetched.label)
+    }
+
     fun playNextEpisode() {
         val next = nextEpisode ?: return
         val nextTitle = next.title.ifBlank { "S${next.season} E${next.episodeNumber}" }

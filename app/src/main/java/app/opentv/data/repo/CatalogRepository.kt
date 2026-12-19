@@ -5,6 +5,7 @@
  */
 package app.opentv.data.repo
 
+import android.net.Uri
 import android.util.Log
 import app.opentv.core.AppSettings
 import app.opentv.core.SearchFold
@@ -27,9 +28,11 @@ import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.parser.M3uParser
 import app.opentv.data.parser.VodTitleCleaner
+import app.opentv.data.remote.OpenSubtitlesClient
 import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.TmdbClient
 import app.opentv.data.remote.XtreamApi
+import app.opentv.pairing.SubtitleUploadServer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -68,6 +71,9 @@ sealed interface PersonTitle {
     data class MovieItem(val movie: Movie) : PersonTitle
     data class SeriesItem(val series: Series) : PersonTitle
 }
+
+/** A subtitle fetched for the item being played: on disk, and ready for the player. */
+data class FetchedSubtitle(val uri: Uri, val mimeType: String, val label: String?)
 
 /** One quality variant of a film, with the quality parsed from its name by [ChannelNameNormalizer]. */
 data class MovieVariant(val movie: Movie, val qualityLabel: String, val qualityRank: Int)
@@ -144,6 +150,9 @@ class CatalogRepository(
     /** TMDB back-fill for VOD detail pages, gated on a user-supplied key. See [TmdbClient]. */
     private val tmdb = TmdbClient(http, settings)
 
+    /** Subtitle lookup for VOD that arrived without one. See [OpenSubtitlesClient]. */
+    private val openSubtitles = OpenSubtitlesClient(http, settings)
+
     sealed interface SyncResult {
         data class Success(
             val channelCount: Int,
@@ -219,6 +228,64 @@ class CatalogRepository(
     suspend fun channel(id: Long): Channel? = channelDao.byId(id)
 
     suspend fun movie(id: Long): Movie? = movieDao.byId(id)
+
+    /**
+     * Finds a subtitle online for a film the provider shipped without one, downloads it to the
+     * cache and returns it ready for [app.opentv.player.PlayerController.setExternalSubtitle].
+     * Null whenever anything is missing - no key, no IMDb match, no subtitle, quota spent - and
+     * that is not a failure: playback simply carries on as it did before, silent.
+     *
+     * Films only for now. An episode would have to resolve its series first to get a title and
+     * year worth searching on, and OpenSubtitles wants season and episode numbers alongside the
+     * parent id; worth doing, but not in the same change as the plumbing.
+     *
+     * The result is cached on disk per IMDb id and language. That is not about speed: the free
+     * API tier allows only a handful of downloads a day, so re-watching a film, or just coming
+     * back to it after a restart, must not spend another one.
+     */
+    suspend fun autoSubtitle(
+        cacheDir: File,
+        mediaKey: String,
+        language: String,
+    ): FetchedSubtitle? = withContext(Dispatchers.IO) {
+        if (!settings.autoFetchSubtitles.value) return@withContext null
+        if (!openSubtitles.isConfigured() || !tmdb.isConfigured()) return@withContext null
+
+        val movieId = mediaKey.removePrefix("movie:").takeIf { it != mediaKey }?.toLongOrNull()
+            ?: return@withContext null
+        val film = movie(movieId) ?: return@withContext null
+        val imdbId = tmdb.imdbId(film.name, film.year, isMovie = true, tmdbId = film.tmdbId)
+            ?: return@withContext null
+
+        val dir = File(cacheDir, "subtitles").apply { mkdirs() }
+        val cached = dir.listFiles { f -> f.name.startsWith("auto_${imdbId}_$language.") }
+            ?.firstOrNull()
+        if (cached != null && cached.length() > 0L) {
+            val mime = SubtitleUploadServer.subtitleMimeTypeForName(cached.name)
+            if (mime != null) {
+                return@withContext FetchedSubtitle(Uri.fromFile(cached), mime, film.name)
+            }
+        }
+
+        val remote = openSubtitles.find(imdbId, language) ?: return@withContext null
+        val mime = SubtitleUploadServer.subtitleMimeTypeForName(remote.fileName)
+            ?: return@withContext null
+        val ext = remote.fileName.substringAfterLast('.', "srt")
+        val target = File(dir, "auto_${imdbId}_$language.$ext")
+        val ok = runCatching {
+            val request = Request.Builder().url(remote.link)
+                .header("User-Agent", "OpenTV").build()
+            http.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) return@runCatching false
+                val bytes = response.body?.bytes() ?: return@runCatching false
+                if (bytes.isEmpty()) return@runCatching false
+                target.writeBytes(bytes)
+                true
+            }
+        }.getOrDefault(false)
+        if (!ok) return@withContext null
+        FetchedSubtitle(Uri.fromFile(target), mime, film.name)
+    }
 
     suspend fun moviesByIds(ids: List<Long>): Map<Long, Movie> {
         if (ids.isEmpty()) return emptyMap()
