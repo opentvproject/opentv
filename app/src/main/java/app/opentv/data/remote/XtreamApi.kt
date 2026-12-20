@@ -5,6 +5,7 @@
  */
 package app.opentv.data.remote
 
+import app.opentv.data.parser.GuideAddresses
 import android.util.Log
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -336,8 +337,11 @@ class XtreamApi(
         source: Source,
         prevDays: Int? = null,
         nextDays: Int? = null,
+        /** One of the provider's guide addresses (see [GuideAddresses]); null for the first. */
+        address: String? = null,
     ): InputStream = withContext(Dispatchers.IO) {
-        val url = source.epgUrl?.toHttpUrlOrNull() ?: xmltvUrl(source, prevDays, nextDays)
+        val url = (address ?: GuideAddresses.split(source.epgUrl).firstOrNull())?.toHttpUrlOrNull()
+            ?: xmltvUrl(source, prevDays, nextDays)
         val response = http.newCall(request(source, url)).execute()
         if (!response.isSuccessful) {
             response.close()

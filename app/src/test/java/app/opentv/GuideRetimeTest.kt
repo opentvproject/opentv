@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.EpgFeed
+import app.opentv.data.parser.GuideAddresses
 import app.opentv.data.model.Programme
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.EpgRepository
@@ -55,6 +56,9 @@ class GuideRetimeTest {
     /** What the provider serves on the next download. */
     @Volatile private var guide = ""
 
+    /** Per-path answers, for a feed that names several guides; anything else gets [guide]. */
+    private val byPath = java.util.concurrent.ConcurrentHashMap<String, String>()
+
     private val xmltvTime = SimpleDateFormat("yyyyMMddHHmmss Z", Locale.US).apply {
         timeZone = TimeZone.getTimeZone("UTC")
     }
@@ -82,7 +86,8 @@ class GuideRetimeTest {
                         .protocol(Protocol.HTTP_1_1)
                         .code(200)
                         .message("OK")
-                        .body(guide.toResponseBody("application/xml".toMediaType()))
+                        .code(if (byPath.isEmpty() || byPath.containsKey(chain.request().url.encodedPath)) 200 else 404)
+                        .body((byPath[chain.request().url.encodedPath] ?: guide).toResponseBody("application/xml".toMediaType()))
                         .build()
                 },
             )
@@ -186,5 +191,33 @@ class GuideRetimeTest {
         repo.syncAll(now + min, force = true)
 
         assertThat(rows("one").map { it.title }).containsAtLeast("News", "Film")
+    }
+
+    @Test
+    fun `a feed naming two guides reads both (#115)`() = runBlocking<Unit> {
+        db.epgFeeds().insert(
+            EpgFeed(name = "Two", url = "http://lab/epg-a.xml,http://lab/epg-b.xml", enabled = true),
+        )
+        db.epgFeeds().all().filter { it.name == "Lab" }.forEach { db.epgFeeds().setEnabled(it.id, false) }
+        byPath["/epg-a.xml"] = guideOf(programme("one", now, now + hour, "From A"))
+        byPath["/epg-b.xml"] = guideOf(programme("two", now, now + hour, "From B"))
+
+        val summary = repo.syncAll(now, force = true)
+
+        assertThat(summary.feedsFailed).isEqualTo(0)
+        assertThat(rows("one").map { it.title }).containsExactly("From A")
+        assertThat(rows("two").map { it.title }).containsExactly("From B")
+    }
+
+    @Test
+    fun `guide address lists are split only where a new link starts`() {
+        assertThat(GuideAddresses.split("https://a.invalid/e1.xml.xz,https://b.invalid/e2.xml.xz"))
+            .containsExactly("https://a.invalid/e1.xml.xz", "https://b.invalid/e2.xml.xz").inOrder()
+        assertThat(GuideAddresses.split(" http://a.invalid/x.xml , http://b.invalid/y.xml "))
+            .containsExactly("http://a.invalid/x.xml", "http://b.invalid/y.xml").inOrder()
+        assertThat(GuideAddresses.split("http://a.invalid/x.php?ids=1,2,3"))
+            .containsExactly("http://a.invalid/x.php?ids=1,2,3")
+        assertThat(GuideAddresses.split("")).isEmpty()
+        assertThat(GuideAddresses.split(null)).isEmpty()
     }
 }

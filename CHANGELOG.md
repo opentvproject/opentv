@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.15.3
+
+- **Playlists that name more than one guide now load all of them.** A playlist header like
+  `url-tvg="https://…/epg1.xml.xz,https://…/epg2.xml.xz"` was read as one address, which doesn't
+  exist, so the guide failed with "HTTP 404" and nothing matched. Each address is now downloaded
+  and they make one guide together. The same works when you type several addresses, separated by
+  commas, into a provider's guide field or an extra guide. (#115)
+- **ClearKey videos whose manifest only names Widevine or PlayReady now play.** Some services
+  (on-demand videos from Kaltura, for one) put the key id only under their Widevine and PlayReady
+  entries. With the ClearKey keys from the playlist, Kodi plays them, but OpenTV found nothing it
+  could use and the video never started. It now uses the playlist's keys for these too. Live
+  channels that already worked are unchanged. (#116)
+
 ## 0.15.2
 
 - **No more crash on Refresh with a very big provider.** With thousands of channels, "All channels"
