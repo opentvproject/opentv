@@ -369,6 +369,10 @@ fun HomeScreen(
         }
     }
 
+    // The highlighted row is what the info pane, the channel menu and "Record what's on now" read:
+    // keep its programmes loaded even when a long guide has scrolled it out of the loaded pages.
+    LaunchedEffect(highlightedRow?.key) { viewModel.setGuidePinnedRow(highlightedRow?.key) }
+
     // ---- Live preview player -----------------------------------------------------------------
     // The guide and full-screen destination share this controller. Only the PlayerView changes,
     // so returning to the current channel can retain its decoder, media item and buffered data.
@@ -831,6 +835,7 @@ fun HomeScreen(
                             nowMillis = nowMillis,
                             showIndicators = guideIndicators,
                             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                            onViewport = viewModel::setGuideViewport,
                         )
                     } else if (channelLayout == AppSettings.ChannelLayout.LIST) {
                         ChannelList(
@@ -853,6 +858,7 @@ fun HomeScreen(
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                             entryFocus = guideEntry,
                             upExit = previewTopBar,
+                            onViewport = viewModel::setGuideViewport,
                         )
                     } else {
                         GuideGrid(
@@ -886,6 +892,7 @@ fun HomeScreen(
                             entryFocus = guideEntry,
                             upExit = previewTopBar,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
+                            onViewport = viewModel::setGuideViewport,
                         )
                     }
                 }

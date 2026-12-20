@@ -312,6 +312,40 @@ class BackupRoundTripTest {
     }
 
     @Test
+    fun `a public playlist keeps its whole address without logins`() {
+        // The #120 case: a GitHub-hosted list and a free guide came back as bare servers.
+        val m3u = Source(
+            name = "SK CZ", kind = SourceKind.M3U,
+            url = "https://raw.githubusercontent.com/someone/sk-cz-iptv/main/sk_cz_iptv.m3u",
+            epgUrl = "https://epg.example.invalid/free/centraleurope.xml.gz",
+        )
+        val out = BackupCodec.exportSource(m3u, includeCredentials = false)
+        assertThat(out.url).isEqualTo(m3u.url)
+        assertThat(out.epgUrl).isEqualTo(m3u.epgUrl)
+        assertThat(out.credentialsOmitted).isFalse()
+        val back = BackupCodec.restoreSource(out)
+        assertThat(back.enabled).isTrue()
+        assertThat(back.url).isEqualTo(m3u.url)
+    }
+
+    @Test
+    fun `provider playlist addresses are still cut to the server`() {
+        listOf(
+            "http://host.invalid:8080/get.php?username=u&password=p&type=m3u_plus",
+            "http://host.invalid/playlist/alice/secret/m3u_plus",
+            "http://host.invalid/a8F3kq0Zx91mB7/tv.m3u",
+            "http://host.invalid/tv.m3u?t=9f8e7d6c5b4a3210",
+            "http://u:p@host.invalid/tv.m3u",
+        ).forEach { url ->
+            assertThat(BackupCodec.isPublicAddress(url)).isFalse()
+            val out = BackupCodec.exportSource(Source(name = "P", kind = SourceKind.M3U, url = url), includeCredentials = false)
+            assertThat(out.url).isEqualTo(BackupCodec.serverOnly(url))
+            assertThat(out.credentialsOmitted).isTrue()
+        }
+        assertThat(BackupCodec.isPublicAddress("https://iptv-org.github.io/iptv/countries/uk.m3u")).isTrue()
+    }
+
+    @Test
     fun `guide addresses carrying a login are spotted`() {
         assertThat(BackupCodec.looksLikeItHasLogin("http://h.invalid/xmltv.php?username=u&password=p")).isTrue()
         assertThat(BackupCodec.looksLikeItHasLogin("http://u:p@h.invalid/epg.xml")).isTrue()

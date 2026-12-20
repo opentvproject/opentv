@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -44,6 +45,9 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -151,9 +155,12 @@ fun GuideGrid(
     /** Where UP from the first row goes (the preview pane's buttons). Null keeps UP closed there. */
     upExit: FocusRequester? = null,
     modifier: Modifier = Modifier,
+    /** The rows on screen (first, last index), so a long guide loads only their programmes. */
+    onViewport: (Int, Int) -> Unit = { _, _ -> },
 ) {
     val scroll = rememberScrollState()
     val listState = rememberLazyListState()
+    ReportViewport(listState, onViewport)
     val returnFocus = remember { FocusRequester() }
     var focusedRowKey by remember { mutableStateOf<Any?>(null) }
     // Keeps UP/DOWN to rows that are on screen (see boundedDpadSteps) on a guide of thousands.
@@ -256,9 +263,12 @@ fun ChannelList(
     entryFocus: GuideEntryFocus? = null,
     /** Where UP from the first row goes (the preview pane's buttons). Null keeps UP closed there. */
     upExit: FocusRequester? = null,
+    /** The rows on screen (first, last index), so a long guide loads only their programmes. */
+    onViewport: (Int, Int) -> Unit = { _, _ -> },
 ) {
     val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     val listState = rememberLazyListState()
+    ReportViewport(listState, onViewport)
     val returnFocus = remember { FocusRequester() }
     var focusedRowKey by remember { mutableStateOf<Any?>(null) }
     val dpad = remember { LazyListDpadFocus() }
@@ -304,6 +314,24 @@ fun ChannelList(
                 modifier = Modifier.trackDpadItem(dpad, index),
             )
         }
+    }
+}
+
+/**
+ * Tells [onViewport] which rows are on screen whenever that changes. The guide loads programmes
+ * for those rows and a margin (see [GuideLoadWindow]); scrolling within a page reports but loads
+ * nothing new.
+ */
+@Composable
+private fun ReportViewport(listState: LazyListState, onViewport: (Int, Int) -> Unit) {
+    val report by rememberUpdatedState(onViewport)
+    androidx.compose.runtime.LaunchedEffect(listState) {
+        snapshotFlow {
+            val first = listState.firstVisibleItemIndex
+            first to first + (listState.layoutInfo.visibleItemsInfo.size - 1).coerceAtLeast(0)
+        }
+            .distinctUntilChanged()
+            .collect { (first, last) -> report(first, last) }
     }
 }
 

@@ -287,6 +287,7 @@ data class EpgChannelAlias(
         Index(value = ["feedId", "epgChannelId", "startUtcMillis"], unique = true),
         Index(value = ["endUtcMillis"]),
         Index(value = ["epgChannelId"]),
+        Index(value = ["feedId", "syncStamp"]),
     ],
 )
 data class Programme(
@@ -302,6 +303,13 @@ data class Programme(
     val season: Int? = null,
     val episode: Int? = null,
     val iconUrl: String? = null,
+    /**
+     * Which refresh of its feed last wrote this row: a number that goes up by one per refresh.
+     * After a refresh lands, rows from an older refresh that sit inside the new guide's span
+     * are leftovers — a programme the provider moved or dropped — and are removed (see
+     * [app.opentv.data.db.ProgrammeDao.deleteSuperseded]).
+     */
+    val syncStamp: Long = 0,
 ) {
     val durationMillis: Long get() = endUtcMillis - startUtcMillis
 

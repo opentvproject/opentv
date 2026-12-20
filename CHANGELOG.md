@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.15.2
+
+- **No more crash on Refresh with a very big provider.** With thousands of channels, "All channels"
+  kept every programme of the day for every channel in memory, and a Refresh briefly held a second
+  copy while it rebuilt the guide. On a TV stick that ran out of memory and the app closed. The
+  guide now only reads the programmes for the channels on screen and a few pages either side, and
+  fetches more as you scroll, so it uses about the same memory whether your provider has 500
+  channels or 20,000. Categories, favourites and search look and behave exactly as before. A guide
+  update also tells the channel list about newly matched channels in a few steps instead of one
+  per channel, which makes the first load after adding a big provider smoother.
+
+- **No more doubled-up programmes after the guide changes.** When a provider moved a programme
+  (8:00 to 8:05, say) or dropped one, the old entry stayed in the guide next to the new one, so
+  rows showed two overlapping programmes until they expired. A corrected title or end time was
+  also ignored on refresh. Each refresh now replaces what it covers: moved, renamed and dropped
+  programmes are updated, while earlier programmes kept for catch-up stay. Overlaps already on
+  your device clear at the next guide refresh.
+- **Backups keep public playlist addresses.** A backup made without provider logins cut every
+  playlist and guide address down to the server (`https://raw.githubusercontent.com`), so a
+  playlist restored on another TV loaded no channels. Addresses with nothing private in them, such
+  as a list on GitHub or a free guide, are now kept whole and come back switched on. Provider
+  links that carry a login or a personal token are still cut to the server, as before. (#120)
+
 ## 0.15.1
 
 - **Back up & restore works on TVs with no file picker.** Many Android TVs (Philips and others)

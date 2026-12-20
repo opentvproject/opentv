@@ -300,6 +300,16 @@ interface ChannelDao {
     suspend fun setMatchedEpgId(id: Long, epgId: String?)
 
     /**
+     * Many [setMatchedEpgId]s in one transaction: the guide's channel list is told once that the
+     * table changed, not once per channel (a first match on a big provider is thousands of updates,
+     * and each one re-read and rebuilt the guide).
+     */
+    @Transaction
+    suspend fun setMatchedEpgIds(updates: List<Pair<Long, String?>>) {
+        for ((id, epgId) in updates) setMatchedEpgId(id, epgId)
+    }
+
+    /**
      * Visible channels fed by any of these guide channel ids, by whichever route — a manual
      * choice, the provider's tvg-id or the name match. Guide search turns programmes back into
      * channels with it; callers chunk [epgIds] under the bound-variable cap.
@@ -638,8 +648,42 @@ interface ProgrammeDao {
     @Query("SELECT DISTINCT epgChannelId FROM programmes")
     suspend fun channelIdsWithProgrammes(): List<String>
 
-    @Upsert
+    /**
+     * Writes programmes, replacing any row with the same feed, channel and start time.
+     *
+     * REPLACE rather than `@Upsert`: a parsed programme has no row id, and Room's upsert falls
+     * back to `UPDATE … WHERE id = ?`, which with id 0 changes nothing — so a programme whose
+     * title or end time the provider corrected kept the old one.
+     */
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(programmes: List<Programme>)
+
+    /** The newest refresh number this feed has written, 0 if none. */
+    @Query("SELECT COALESCE(MAX(syncStamp), 0) FROM programmes WHERE feedId = :feedId")
+    suspend fun latestStamp(feedId: Long): Long
+
+    /**
+     * After refresh [stamp] of a feed landed: removes that feed's older rows that the new guide
+     * replaces. A row is replaced when its channel came in the new refresh and it ends after the
+     * new refresh's first programme on that channel starts. That catches a programme the
+     * provider moved (8:00 → 8:05 left both rows, overlapping) and one it dropped, while
+     * keeping history from before the new guide's span — the catch-up list — and channels the
+     * new refresh did not include.
+     */
+    @Query(
+        """
+        DELETE FROM programmes
+        WHERE feedId = :feedId
+          AND syncStamp < :stamp
+          AND endUtcMillis > (
+            SELECT MIN(n.startUtcMillis) FROM programmes AS n
+            WHERE n.feedId = :feedId
+              AND n.epgChannelId = programmes.epgChannelId
+              AND n.syncStamp = :stamp
+          )
+        """
+    )
+    suspend fun deleteSuperseded(feedId: Long, stamp: Long): Int
 
     /** Housekeeping: drop anything that finished before the retention cut-off. */
     @Query("DELETE FROM programmes WHERE endUtcMillis < :beforeUtcMillis")
