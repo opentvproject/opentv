@@ -223,9 +223,12 @@ class PlayerController(
         override fun get(mediaItem: MediaItem): DrmSessionManager {
             val localKeys = mediaItem.localConfiguration?.tag as? ClearKeySet
                 ?: return remote.get(mediaItem)
-            return DefaultDrmSessionManager.Builder()
+            val clearKey = DefaultDrmSessionManager.Builder()
                 .setUuidAndExoMediaDrmProvider(C.CLEARKEY_UUID, FrameworkMediaDrm.DEFAULT_PROVIDER)
                 .build(LocalMediaDrmCallback(localKeys.json.toByteArray(Charsets.UTF_8)))
+            // A stream whose manifest names its key only under Widevine or PlayReady still
+            // plays with the playlist's ClearKey keys, as it does in Kodi (#116).
+            return ClearKeyAnyScheme(clearKey, ClearKeyAnyScheme.keyIdsOf(localKeys.json))
         }
     }
 

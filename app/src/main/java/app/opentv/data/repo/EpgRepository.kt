@@ -17,6 +17,7 @@ import app.opentv.data.model.EpgFeed
 import app.opentv.data.model.Programme
 import app.opentv.data.model.Source
 import app.opentv.data.parser.ChannelNameNormalizer
+import app.opentv.data.parser.GuideAddresses
 import app.opentv.data.parser.GuideCompression
 import app.opentv.data.parser.XmltvParser
 import app.opentv.data.remote.XtreamApi
@@ -400,48 +401,58 @@ class EpgRepository(
         var written = 0
 
         try {
-            openFeedStream(feed, window).use { stream ->
-                val stats = XmltvParser.parse(
-                    input = stream,
-                    feedId = feed.id,
-                    onChannelAlias = { id, displayName ->
-                        aliases += EpgChannelAlias(
-                            feedId = feed.id,
-                            epgId = id,
-                            displayName = displayName ?: id,
-                            normalizedKey = ChannelNameNormalizer.normalize(displayName ?: id).groupKey,
-                        )
-                    },
-                    onProgramme = { programme ->
-                        // Skip anything that finished before the retention cut-off; no point
-                        // writing rows we are about to prune.
-                        if (programme.endUtcMillis >= nowUtcMillis - retentionMillis) {
-                            batch += programme.copy(syncStamp = stamp)
-                            if (batch.size >= BATCH_SIZE) {
-                                programmeDao.upsertAll(batch)
-                                written += batch.size
-                                batch.clear()
+            var programmeCount = 0
+            var channelCount = 0
+            // Usually one file; a playlist that names several guides gets each in turn, all
+            // under the same refresh number, so together they replace the last refresh.
+            for (part in feedParts(feed)) {
+                openFeedStream(feed, window, part).use { stream ->
+                    val stats = XmltvParser.parse(
+                        input = stream,
+                        feedId = feed.id,
+                        onChannelAlias = { id, displayName ->
+                            aliases += EpgChannelAlias(
+                                feedId = feed.id,
+                                epgId = id,
+                                displayName = displayName ?: id,
+                                normalizedKey = ChannelNameNormalizer.normalize(displayName ?: id).groupKey,
+                            )
+                        },
+                        onProgramme = { programme ->
+                            // Skip anything that finished before the retention cut-off; no point
+                            // writing rows we are about to prune.
+                            if (programme.endUtcMillis >= nowUtcMillis - retentionMillis) {
+                                batch += programme.copy(syncStamp = stamp)
+                                if (batch.size >= BATCH_SIZE) {
+                                    programmeDao.upsertAll(batch)
+                                    written += batch.size
+                                    batch.clear()
+                                }
                             }
-                        }
-                    },
-                )
-                if (batch.isNotEmpty()) {
-                    programmeDao.upsertAll(batch)
-                    written += batch.size
+                        },
+                    )
+                    if (batch.isNotEmpty()) {
+                        programmeDao.upsertAll(batch)
+                        written += batch.size
+                        batch.clear()
+                    }
+                    if (aliases.isNotEmpty()) {
+                        aliases.chunked(BATCH_SIZE).forEach { aliasDao.upsertAll(it) }
+                        aliases.clear()
+                    }
+                    programmeCount += stats.programmeCount
+                    channelCount += stats.channelCount
                 }
-                if (aliases.isNotEmpty()) {
-                    aliases.chunked(BATCH_SIZE).forEach { aliasDao.upsertAll(it) }
-                }
-
-                if (written == 0 && stats.programmeCount == 0) {
-                    return FeedResult.Empty("Downloaded, but contained no programmes.")
-                }
-                // Only now, with the whole guide read: a programme the provider moved or
-                // dropped leaves its old row behind, overlapping the new one in the grid.
-                // A download that failed part-way never gets here, so it removes nothing.
-                if (written > 0) programmeDao.deleteSuperseded(feed.id, stamp)
-                return FeedResult.Success(written, stats.channelCount)
             }
+
+            if (written == 0 && programmeCount == 0) {
+                return FeedResult.Empty("Downloaded, but contained no programmes.")
+            }
+            // Only now, with the whole guide read: a programme the provider moved or
+            // dropped leaves its old row behind, overlapping the new one in the grid.
+            // A download that failed part-way never gets here, so it removes nothing.
+            if (written > 0) programmeDao.deleteSuperseded(feed.id, stamp)
+            return FeedResult.Success(written, channelCount)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -459,10 +470,23 @@ class EpgRepository(
      * [GuideCompression] sniffs the magic bytes, so all of these work regardless of what the
      * URL or the headers claim.
      */
-    private suspend fun openFeedStream(feed: EpgFeed, window: GuideWindow): InputStream {
+    /**
+     * The addresses one feed downloads, in order. A null entry means "the provider's own guide,
+     * as the panel serves it". Several when the address field names more than one guide (#115).
+     */
+    private suspend fun feedParts(feed: EpgFeed): List<String?> {
+        val listed = when {
+            feed.url != null -> GuideAddresses.split(feed.url)
+            feed.providerSourceId != null -> GuideAddresses.split(sourceDao.byId(feed.providerSourceId)?.epgUrl)
+            else -> emptyList()
+        }
+        return listed.ifEmpty { listOf(feed.url) }
+    }
+
+    private suspend fun openFeedStream(feed: EpgFeed, window: GuideWindow, address: String?): InputStream {
         val raw: InputStream = when {
             // A URL wins: an extra guide filed under a provider is still a plain download.
-            feed.url != null -> openUrl(feed.url)
+            feed.url != null -> openUrl(address ?: feed.url)
             feed.providerSourceId != null -> {
                 val source: Source = sourceDao.byId(feed.providerSourceId)
                     ?: throw IllegalStateException("Provider for this guide no longer exists.")
@@ -472,6 +496,7 @@ class EpgRepository(
                     source,
                     prevDays = window.prevDays,
                     nextDays = window.nextDays,
+                    address = address,
                 )
             }
             else -> throw IllegalStateException("Feed has no URL and no provider.")
