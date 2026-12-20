@@ -65,7 +65,7 @@ class Converters {
  * The schema version, in one place: the annotation below uses it, and the migration tests
  * migrate *to* it, so a version bump that forgets the tests cannot pass quietly.
  */
-const val DATABASE_VERSION = 16
+const val DATABASE_VERSION = 17
 
 @Database(
     entities = [
@@ -368,6 +368,21 @@ abstract class OpenTvDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * v16 → v17: which refresh wrote each programme, so a refresh can remove the rows it
+         * replaced. Existing rows get 0, older than any refresh, so the first refresh after the
+         * update also clears overlaps that were already there.
+         */
+        internal val MIGRATION_16_17 = object : Migration(16, 17) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `programmes` ADD COLUMN `syncStamp` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_programmes_feedId_syncStamp` " +
+                        "ON `programmes` (`feedId`, `syncStamp`)",
+                )
+            }
+        }
+
         fun build(context: Context): OpenTvDatabase =
             Room.databaseBuilder(context, OpenTvDatabase::class.java, "opentv.db")
                 // WAL keeps guide writes from blocking guide reads, so a background EPG
@@ -377,6 +392,7 @@ abstract class OpenTvDatabase : RoomDatabase() {
                     MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7,
                     MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12,
                     MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16,
+                    MIGRATION_16_17,
                 )
                 /*
                  * Pre-1.0 policy: schema changes drop and rebuild the database. Everything

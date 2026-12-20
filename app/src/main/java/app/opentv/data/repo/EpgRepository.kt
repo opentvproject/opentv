@@ -349,9 +349,12 @@ class EpgRepository(
 
     private suspend fun syncFeed(feed: EpgFeed, nowUtcMillis: Long): FeedResult {
         val windows = guideWindows(feed)
+        // Every row this refresh writes carries the next stamp, so once it lands the rows it
+        // replaced can be told apart from the rows it wrote.
+        val stamp = programmeDao.latestStamp(feed.id) + 1
         var empty: FeedResult.Empty? = null
         for (window in windows) {
-            when (val result = syncFeedWindow(feed, nowUtcMillis, window)) {
+            when (val result = syncFeedWindow(feed, nowUtcMillis, window, stamp)) {
                 is FeedResult.Success -> return result
                 is FeedResult.Empty -> {
                     // An empty answer costs nothing to ask for — it is a zero-byte file —
@@ -390,6 +393,7 @@ class EpgRepository(
         feed: EpgFeed,
         nowUtcMillis: Long,
         window: GuideWindow,
+        stamp: Long,
     ): FeedResult {
         val batch = ArrayList<Programme>(BATCH_SIZE)
         val aliases = ArrayList<EpgChannelAlias>(256)
@@ -412,7 +416,7 @@ class EpgRepository(
                         // Skip anything that finished before the retention cut-off; no point
                         // writing rows we are about to prune.
                         if (programme.endUtcMillis >= nowUtcMillis - retentionMillis) {
-                            batch += programme
+                            batch += programme.copy(syncStamp = stamp)
                             if (batch.size >= BATCH_SIZE) {
                                 programmeDao.upsertAll(batch)
                                 written += batch.size
@@ -432,6 +436,10 @@ class EpgRepository(
                 if (written == 0 && stats.programmeCount == 0) {
                     return FeedResult.Empty("Downloaded, but contained no programmes.")
                 }
+                // Only now, with the whole guide read: a programme the provider moved or
+                // dropped leaves its old row behind, overlapping the new one in the grid.
+                // A download that failed part-way never gets here, so it removes nothing.
+                if (written > 0) programmeDao.deleteSuperseded(feed.id, stamp)
                 return FeedResult.Success(written, stats.channelCount)
             }
         } catch (e: CancellationException) {

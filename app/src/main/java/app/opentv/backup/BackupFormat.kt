@@ -272,18 +272,68 @@ object BackupCodec {
             syncSeries = source.syncSeries,
         )
         if (includeCredentials) return base
+        // A playlist on a public page (a GitHub list, say) has no login anywhere in it: kept
+        // whole, it comes back working on the other device. Without this the address was cut to
+        // `https://raw.githubusercontent.com` and the restored playlist loaded nothing (#120).
+        if (source.kind == SourceKind.M3U && isPublicAddress(source.url) &&
+            source.username.isNullOrEmpty() && source.password.isNullOrEmpty() && source.macAddress.isNullOrEmpty()
+        ) {
+            return base.copy(epgUrl = source.epgUrl?.let(::guideAddressWithoutLogin))
+        }
         return base.copy(
             username = null,
             password = null,
             macAddress = null,
-            // An Xtream or Stalker address is just the server; a playlist address very often has
-            // the login in its path or query (`get.php?username=…&password=…`), so only the
-            // server part of it is kept — enough to recognise, not enough to sign in.
+            // An Xtream or Stalker address is just the server; a provider's playlist address very
+            // often has the login in its path or query (`get.php?username=…&password=…`), so only
+            // the server part of it is kept — enough to recognise, not enough to sign in.
             url = if (source.kind == SourceKind.M3U) serverOnly(source.url) else stripUserInfo(source.url),
-            epgUrl = source.epgUrl?.let(::serverOnly),
+            epgUrl = source.epgUrl?.let(::guideAddressWithoutLogin),
             credentialsOmitted = true,
         )
     }
+
+    /** A guide address kept whole when nothing in it looks like a login, otherwise its server. */
+    private fun guideAddressWithoutLogin(url: String): String =
+        if (isPublicAddress(url)) url else serverOnly(url)
+
+    /**
+     * Whether nothing in [url] looks like a login, so a backup made without logins can keep it
+     * whole: no `user:pass@`, no login in the query, no provider-style path
+     * (`get.php`, `/playlist/…`, `/live/…`) and no path part that looks like a token — a long run
+     * of letters mixed with digits, the shape providers use for per-subscriber links. When in
+     * doubt it says no: a public address typed again costs a minute, a leaked one a subscription.
+     */
+    fun isPublicAddress(url: String): Boolean {
+        val schemeEnd = url.indexOf("://")
+        if (schemeEnd < 0) return false
+        if (looksLikeItHasLogin(url)) return false
+        val rest = url.substring(schemeEnd + 3)
+        val path = rest.substringBefore('#').substringBefore('?').substringAfter('/', "")
+        val segments = path.split('/').filter { it.isNotEmpty() }
+        if (segments.any { it.lowercase() in PROVIDER_PATH_PARTS }) return false
+        if (segments.any(::looksLikeToken)) return false
+        // A query that is not a recognised login is still a query: only allow plain ones.
+        val query = url.substringAfter('?', "")
+        if (query.isNotEmpty() && query.split('&').any { looksLikeToken(it.substringAfter('=', "")) }) return false
+        return true
+    }
+
+    private fun looksLikeToken(part: String): Boolean {
+        val core = part.substringBeforeLast('.')
+        if (core.length < 12) return false
+        if (!core.all { it.isLetterOrDigit() || it == '-' || it == '_' || it == '=' }) return false
+        val digits = core.count { it.isDigit() }
+        val letters = core.count { it.isLetter() }
+        // `sk_cz_iptv` or `centraleurope` are words; `a8F3kq0Zx91m` is a key. Long hex or
+        // base64 runs carry digits all through them, words rarely carry more than a couple.
+        return digits >= 3 && letters >= 3
+    }
+
+    private val PROVIDER_PATH_PARTS = setOf(
+        "get.php", "player_api.php", "xmltv.php", "playlist", "live", "movie", "series",
+        "portal.php", "c", "stalker_portal", "m3u_plus",
+    )
 
     /**
      * The provider as it comes back. Without its login it comes back switched off: a provider that

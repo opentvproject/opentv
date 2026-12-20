@@ -85,6 +85,7 @@ class DatabaseMigrationTest {
         OpenTvDatabase.MIGRATION_13_14,
         OpenTvDatabase.MIGRATION_14_15,
         OpenTvDatabase.MIGRATION_15_16,
+        OpenTvDatabase.MIGRATION_16_17,
     )
 
     /** A v2 database with the things a user would miss if the upgrade wiped them. */
@@ -214,6 +215,24 @@ class DatabaseMigrationTest {
             assertThat(it.getInt(1)).isEqualTo(0)
             assertThat(it.getInt(2)).isEqualTo(0)
             assertThat(it.getString(3)).isEqualTo("Countryfile")
+        }
+        db.close()
+    }
+
+    @Test
+    fun `programmes from before refresh stamps are older than any refresh`() {
+        helper.createDatabase(databaseName, 16).apply {
+            execSQL(
+                "INSERT INTO programmes (id, feedId, epgChannelId, startUtcMillis, endUtcMillis, title) " +
+                    "VALUES (1, 2, 'bbc1', 1000, 2000, 'News')",
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(databaseName, 17, true, OpenTvDatabase.MIGRATION_16_17)
+        db.query("SELECT syncStamp, title FROM programmes WHERE id = 1").use {
+            assertThat(it.moveToFirst()).isTrue()
+            assertThat(it.getLong(0)).isEqualTo(0L)
+            assertThat(it.getString(1)).isEqualTo("News")
         }
         db.close()
     }
