@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Hide channels, movies and shows by language.** Settings → Categories → Hide by language lists the
+  languages found in your library (from provider tags like `EN -`, `[FR]`, category names and, for
+  scripts such as Korean or Thai, the writing itself). Switching one off hides it everywhere, including
+  content that syncs in later. Anything whose language cannot be told is always kept.
+
 ## 0.19.2
 
 ### Fixed

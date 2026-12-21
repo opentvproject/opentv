@@ -305,6 +305,21 @@ The general rule: a row that holds the focus must not change its modifier chain.
 to change something about the row, change the *values* of modifiers that are always there, not
 the set of them.
 
+## Hiding by language
+
+`LanguageFilter` is applied where `CatalogRepository` hands out channels, movies and shows, driven by
+`AppSettings.hiddenLanguages`. It is a query-time rule, not a stored flag: nothing is written to the
+items, so a re-sync cannot undo it and switching a language back on is instant. With nothing hidden the
+upstream list is returned untouched.
+
+`LanguageDetector` answers only on positive evidence (a title or category tag, a language word in the
+category name, or an unambiguous script) and otherwise returns null, which is never hidden. Tags that
+are also countries or words (`AR`, `IN`, `IT:`) are not trusted, conflicting evidence gives null, and
+shared scripts (Cyrillic, Arabic) are groups rather than guesses. Language names come from `Locale`;
+`strings.xml` was rejected as a source because it holds the app's own UI text, not provider vocabulary.
+It is deliberately separate from `ChannelNameNormalizer`, whose country-prefix rule feeds EPG matching.
+Favourites, downloads and the EPG matcher are not filtered.
+
 ## Dependency injection
 
 `ServiceLocator` is a hand-rolled container. Hilt is the conventional choice and is

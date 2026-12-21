@@ -500,6 +500,25 @@ class AppSettings private constructor(context: Context) {
         _offCategories.value = next
     }
 
+    // ---- Hidden languages -------------------------------------------------------------------
+
+    /**
+     * Languages the user does not want to see: ISO 639-1 codes (`fr`) or script groups (`und-Cyrl`), as
+     * produced by `LanguageDetector`. A standing rule applied when channels, movies and shows are read, so
+     * it covers content synced later too. Nothing is stored on the items themselves.
+     */
+    private val _hiddenLanguages =
+        MutableStateFlow(prefs.getStringSet(KEY_HIDDEN_LANGS, emptySet())!!.toSet())
+    val hiddenLanguages: StateFlow<Set<String>> = _hiddenLanguages.asStateFlow()
+
+    @Synchronized
+    fun setLanguageHidden(language: String, hidden: Boolean) {
+        val next = if (hidden) _hiddenLanguages.value + language else _hiddenLanguages.value - language
+        if (next == _hiddenLanguages.value) return
+        prefs.edit().putStringSet(KEY_HIDDEN_LANGS, next).apply()
+        _hiddenLanguages.value = next
+    }
+
     // ---- User category visibility and ordering (TV channels, shows, VOD) ---------------------
 
     /** User-hidden Live TV category group keys (independent of parental lock). */
@@ -1579,6 +1598,7 @@ class AppSettings private constructor(context: Context) {
 
         /** The [lockedChannels] key for one channel copy. */
         fun channelLockKey(sourceId: Long, streamId: String): String = "$sourceId|$streamId"
+        private const val KEY_HIDDEN_LANGS = "hidden_languages"
 
         /** The [offCategories] key for one provider category. */
         fun categoryKey(sourceId: Long, categoryId: String?): String = "$sourceId|$categoryId"

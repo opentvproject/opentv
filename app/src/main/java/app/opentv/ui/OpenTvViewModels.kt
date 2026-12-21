@@ -86,6 +86,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
@@ -1641,6 +1642,13 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
         // And when a category is hidden, or shown again, while the pages are there.
         viewModelScope.launch {
             closedTitles.distinctUntilChanged().drop(1).collect { loadHomeFeeds() }
+        }
+        // The rows are guarded by catalogue size, which a language change does not move.
+        viewModelScope.launch {
+            settings.hiddenLanguages.drop(1).collect {
+                loadedHomeFeeds = null
+                loadHomeFeeds()
+            }
         }
         // A filter on a provider that has been removed since would leave both pages empty.
         viewModelScope.launch {

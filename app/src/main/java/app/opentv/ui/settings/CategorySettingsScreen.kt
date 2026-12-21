@@ -76,6 +76,7 @@ import app.opentv.ui.ScreenHeader
 @Composable
 fun CategorySettingsScreen(
     onBack: () -> Unit,
+    onOpenLanguages: () -> Unit = {},
     viewModel: CategoriesViewModel = viewModel(),
 ) {
     val selectedKind by viewModel.selectedKind.collectAsState()
@@ -97,6 +98,10 @@ fun CategorySettingsScreen(
             icon = Icons.Filled.Folder,
             subtitle = stringResource(R.string.settings_categories_subtitle),
         ) {
+            OutlinedButton(onClick = onOpenLanguages) {
+                Text(stringResource(R.string.language_filter_title))
+            }
+            Spacer(Modifier.width(8.dp))
             OutlinedButton(onClick = onBack) {
                 Text(stringResource(R.string.common_done))
             }
