@@ -1138,4 +1138,10 @@
     <string name="rec_slot_next">următoarea: %1$s</string>
     <string name="recset_saf_network_hint">Aici merge orice folder afișat de selectorul sistemului, nu doar unitățile USB: o aplicație de stocare care adaugă partajări de rețea (SMB) sau foldere cloud în selector îți permite să înregistrezi direct în ele. Înregistrarea într-un folder de rețea necesită o conexiune stabilă.</string>
     <string name="recset_saf_unreachable">Acest folder nu poate fi accesat acum. Reconectează unitatea, verifică aplicația de stocare sau alege din nou folderul.</string>
+    <string name="channels_lock">Blochează</string>
+    <string name="channels_locked">Blocat</string>
+    <string name="channel_lock_set_pin">Alegeți un PIN parental din 4 cifre. Canalele blocate îl cer înainte de redare.</string>
+    <string name="channel_locked_title">%1$s este blocat</string>
+    <string name="channel_locked_hint">Apăsați OK sau atingeți ecranul pentru a introduce PIN-ul.</string>
+    <string name="channel_locked_elsewhere">Acest canal este blocat. Redați-l în OpenTV și introduceți mai întâi PIN-ul.</string>
 </resources>

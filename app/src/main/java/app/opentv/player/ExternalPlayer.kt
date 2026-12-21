@@ -14,6 +14,8 @@ import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Source
 import app.opentv.data.model.shownName
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Hands a live channel, film or episode to another installed player (VLC, MX Player, Just Player…).
@@ -30,6 +32,13 @@ object ExternalPlayer {
      */
     suspend fun play(context: Context, channel: Channel, chooser: Boolean) {
         val graph = ServiceLocator.get(context)
+        // Another app can't ask for the parental PIN, so a locked channel (issue #126) stays here.
+        if (graph.settings.needsPin(channel)) {
+            withContext(Dispatchers.Main) {
+                Toast.makeText(context, R.string.channel_locked_elsewhere, Toast.LENGTH_LONG).show()
+            }
+            return
+        }
         val source = graph.sourceRepository.byId(channel.sourceId)
         launch(
             context,

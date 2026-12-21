@@ -1123,4 +1123,10 @@
     <string name="rec_slot_next">következő: %1$s</string>
     <string name="recset_saf_network_hint">Bármely mappa működik, amelyet a rendszer fájlválasztója mutat, nem csak az USB-meghajtók: egy tárhelyalkalmazás, amely hálózati megosztásokat (SMB) vagy felhőmappákat ad a választóhoz, lehetővé teszi, hogy közvetlenül oda rögzítsen. A hálózati mappába való rögzítéshez stabil kapcsolat kell.</string>
     <string name="recset_saf_unreachable">Ez a mappa jelenleg nem érhető el. Csatlakoztassa újra a meghajtót, ellenőrizze a tárhelyalkalmazást, vagy válassza ki újra a mappát.</string>
+    <string name="channels_lock">Zárolás</string>
+    <string name="channels_locked">Zárolva</string>
+    <string name="channel_lock_set_pin">Válasszon egy négyjegyű szülői PIN-kódot. A zárolt csatornák lejátszás előtt elkérik.</string>
+    <string name="channel_locked_title">%1$s zárolva van</string>
+    <string name="channel_locked_hint">Nyomja meg az OK gombot, vagy koppintson a képernyőre a PIN megadásához.</string>
+    <string name="channel_locked_elsewhere">Ez a csatorna zárolva van. Indítsa el az OpenTV-ben, és először adja meg a PIN-kódot.</string>
 </resources>

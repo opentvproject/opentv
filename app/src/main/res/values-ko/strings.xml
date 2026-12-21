@@ -1108,4 +1108,10 @@
     <string name="rec_slot_next">다음: %1$s</string>
     <string name="recset_saf_network_hint">USB 드라이브뿐 아니라 시스템 폴더 선택기에 보이는 폴더라면 어디든 사용할 수 있습니다. 네트워크 공유(SMB)나 클라우드 폴더를 선택기에 추가하는 저장소 앱을 사용하면 그곳에 바로 녹화할 수 있습니다. 네트워크 폴더에 녹화하려면 안정적인 연결이 필요합니다.</string>
     <string name="recset_saf_unreachable">지금은 이 폴더에 접근할 수 없습니다. 드라이브를 다시 연결하거나, 저장소 앱을 확인하거나, 폴더를 다시 선택하세요.</string>
+    <string name="channels_lock">잠금</string>
+    <string name="channels_locked">잠김</string>
+    <string name="channel_lock_set_pin">4자리 자녀 보호 PIN을 정하세요. 잠긴 채널은 재생 전에 PIN을 묻습니다.</string>
+    <string name="channel_locked_title">%1$s 잠김</string>
+    <string name="channel_locked_hint">PIN을 입력하려면 OK를 누르거나 화면을 탭하세요.</string>
+    <string name="channel_locked_elsewhere">이 채널은 잠겨 있습니다. OpenTV에서 재생하고 먼저 PIN을 입력하세요.</string>
 </resources>

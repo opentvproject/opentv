@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.15.4
+
+- **Sound on channels with Dolby Digital, DTS or TrueHD audio.** Some HD and 4K channels carry their
+  sound as Dolby Digital (AC-3), Dolby Digital Plus (E-AC-3), DTS or TrueHD. A TV box that has no
+  decoder for that format, and no amplifier to pass it on to, played the picture in silence. OpenTV
+  now carries FFmpeg's audio decoders and uses them when the device can't decode a format itself.
+  The device's own decoders, and passthrough to a soundbar or amplifier, still come first. The
+  download is about 3 MB bigger. (#125)
+- **Lock single channels behind the parental PIN.** Settings → Channels now has a Lock switch next to
+  Show. A locked channel stays in the guide, but shows "locked" instead of playing until the PIN is
+  entered, by remote number keys, the d-pad or touch. Switching to another channel locks it again.
+  If no PIN is set yet, locking the first channel asks you to choose one. A locked channel is not
+  previewed in the guide, and its catch-up, recordings, multiview tiles and external players wait
+  for the PIN too. Locks are kept in backups. (#126)
+
 ## 0.15.3
 
 - **Playlists that name more than one guide now load all of them.** A playlist header like

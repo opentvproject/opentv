@@ -1108,4 +1108,10 @@
     <string name="rec_slot_next">下次：%1$s</string>
     <string name="recset_saf_network_hint">不只是 USB 存储设备，系统文件选择器中显示的任何文件夹都可以使用：如果某个存储应用将网络共享（SMB）或云端文件夹添加到选择器中，就能直接录制到那里。录制到网络文件夹需要稳定的连接。</string>
     <string name="recset_saf_unreachable">目前无法访问此文件夹。请重新插入存储设备、检查存储应用，或重新选择文件夹。</string>
+    <string name="channels_lock">锁定</string>
+    <string name="channels_locked">已锁定</string>
+    <string name="channel_lock_set_pin">请设置 4 位家长 PIN 码。已锁定的频道在播放前会要求输入。</string>
+    <string name="channel_locked_title">%1$s 已锁定</string>
+    <string name="channel_locked_hint">按 OK 或点按屏幕以输入 PIN 码。</string>
+    <string name="channel_locked_elsewhere">此频道已锁定。请在 OpenTV 中播放并先输入 PIN 码。</string>
 </resources>

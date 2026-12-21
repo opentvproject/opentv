@@ -1184,4 +1184,10 @@
     <string name="rec_slot_next">next %1$s</string>
     <string name="recset_saf_network_hint">Any folder the system picker shows works here, not only USB drives: a storage app that adds network shares (SMB) or cloud folders to the picker lets you record straight to them. Recording to a network folder needs a steady connection.</string>
     <string name="recset_saf_unreachable">This folder can\'t be reached right now. Plug the drive back in, check the storage app, or choose the folder again.</string>
+    <string name="channels_lock">Lock</string>
+    <string name="channels_locked">Locked</string>
+    <string name="channel_lock_set_pin">Choose a 4-digit parental PIN. Locked channels ask for it before they play.</string>
+    <string name="channel_locked_title">%1$s is locked</string>
+    <string name="channel_locked_hint">Press OK or tap the screen to enter the PIN.</string>
+    <string name="channel_locked_elsewhere">This channel is locked. Play it in OpenTV and enter the PIN first.</string>
 </resources>

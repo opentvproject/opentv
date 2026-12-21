@@ -1107,4 +1107,10 @@
     <string name="rec_slot_next">%1$s tới</string>
     <string name="recset_saf_network_hint">Mọi thư mục mà bộ chọn hệ thống hiển thị đều dùng được ở đây, không chỉ ổ USB: một ứng dụng lưu trữ có thêm thư mục mạng chia sẻ (SMB) hoặc thư mục đám mây vào bộ chọn sẽ cho phép bạn ghi thẳng vào đó. Ghi vào thư mục mạng cần kết nối ổn định.</string>
     <string name="recset_saf_unreachable">Hiện không thể truy cập thư mục này. Hãy cắm lại ổ, kiểm tra ứng dụng lưu trữ hoặc chọn lại thư mục.</string>
+    <string name="channels_lock">Khóa</string>
+    <string name="channels_locked">Đã khóa</string>
+    <string name="channel_lock_set_pin">Chọn mã PIN phụ huynh 4 chữ số. Kênh bị khóa sẽ hỏi mã này trước khi phát.</string>
+    <string name="channel_locked_title">%1$s đã bị khóa</string>
+    <string name="channel_locked_hint">Nhấn OK hoặc chạm vào màn hình để nhập mã PIN.</string>
+    <string name="channel_locked_elsewhere">Kênh này đã bị khóa. Hãy phát trong OpenTV và nhập mã PIN trước.</string>
 </resources>

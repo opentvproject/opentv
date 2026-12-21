@@ -45,7 +45,8 @@ publishes builds should use its own name and icon.
 ## Third-party components
 
 The build depends on third-party libraries, each under its own licence. None of them is
-copyleft, so none of them changes what this project owes — but their notices are theirs to keep.
+copyleft except FFmpeg (LGPL, below), and none of them changes what this project owes — but their
+notices are theirs to keep.
 
 | Component | Licence |
 |---|---|
@@ -58,9 +59,13 @@ copyleft, so none of them changes what this project owes — but their notices a
 | Coil | Apache-2.0 |
 | SMBJ (`com.hierynomus:smbj`) | Apache-2.0 |
 | XZ for Java (`org.tukaani:xz`) | 0BSD |
+| Media3 FFmpeg decoder glue (`ffmpeg-audio/java`, from androidx/media 1.11.0) | Apache-2.0 |
+| FFmpeg audio decoders (`ffmpeg-audio/jniLibs`, release/6.0, built without `--enable-gpl`) | LGPL-2.1-or-later |
 | JUnit, Truth, Robolectric (test only) | Apache-2.0 / MIT |
 
-Apache-2.0 and 0BSD are compatible with GPL-3.0 (0BSD places no conditions at all). Their copyright notices are reproduced in the jars
+Apache-2.0, 0BSD and LGPL-2.1-or-later are compatible with GPL-3.0 (0BSD places no conditions at
+all). The FFmpeg binaries are rebuilt from source by `ffmpeg-audio/build-natives.sh`, which names the
+exact FFmpeg commit and configuration. Their copyright notices are reproduced in the jars
 themselves and are preserved by the build; nothing in this repository removes them.
 
 The XMLTV guides linked from the app (`docs`/the in-app guide settings) are third-party data,
