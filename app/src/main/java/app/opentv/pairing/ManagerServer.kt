@@ -52,10 +52,14 @@ import kotlinx.serialization.json.Json
  * - Binds to the LAN on a **random high port**, and only while the manage screen is open.
  * - The URL carries a **random token**; every route checks it. Knowing the IP and port is not
  *   enough. The token is only ever shown on the TV (QR + link), so only someone who can see the
- *   telly can connect — which is the whole security model. It is kept short enough to type, because
- *   the TV shows the full URL (with the token) as a fallback for when the QR won't scan; a LAN-only,
- *   private-IP-only, idle-closing server on a random port doesn't need more. Unlike pairing there is
- *   no six-digit code, because this handles no credentials and the point is to be frictionless.
+ *   telly can connect — which is the whole security model. It is 128 bits of [SecureRandom]
+ *   as hex: long, but the TV shows the full URL (with the token) as a fallback for when the QR
+ *   won't scan, and the pairing server's longer token shows that is still typeable.
+ * - This server *does* handle credentials — a provider's username and password are entered
+ *   through it, and so is the NAS password for recordings — which is why the token is sized
+ *   as a real secret and why wrong tokens are counted: the attempt that reaches
+ *   [AttemptLimiter.MAX_ATTEMPTS] closes the server, the same rule SyncServer applies to its
+ *   sharing code.
  * - Requests from non-private addresses are refused outright.
  * - Request bodies are capped ([MAX_BODY_BYTES]).
  * - Unlike pairing (which closes after the first submit) this keeps serving while the screen is
@@ -91,6 +95,7 @@ class ManagerServer(
     private var token: String = ""
     @Volatile private var running = false
     @Volatile private var lastActivityMillis = 0L
+    private val attempts = AttemptLimiter()
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
@@ -104,13 +109,9 @@ class ManagerServer(
             return
         }
 
-        val random = SecureRandom()
-        // A short token, not a long one, so the "camera won't scan the QR?" fallback URL the TV
-        // shows is actually typeable into a laptop browser. It only gates a LAN-only, private-IP-only
-        // server on a random high port that closes on idle and is shown solely on this TV screen, so
-        // ~40 bits is ample — brute-forcing it on the local network inside the session window isn't
-        // realistic.
-        token = ByteArray(5).also(random::nextBytes).joinToString("") { "%02x".format(it) }
+        // A fresh token and a fresh allowance of wrong attempts for every session.
+        attempts.reset()
+        token = generateToken(SecureRandom())
 
         val socket = try {
             // Port 0 asks the OS for a free one. A fixed port would be predictable and would
@@ -199,9 +200,18 @@ class ManagerServer(
 
         val output = client.getOutputStream()
 
-        // Every route checks the token. Without it, none of this exists.
+        // Every route checks the token. Without it, none of this exists. Wrong tokens are
+        // counted, and the one that reaches the limit closes the server — the same rule
+        // SyncServer runs for its sharing code — so a neighbour script-guessing the token
+        // gets a handful of tries per session, not the whole idle window.
         val supplied = query["t"] ?: ""
         if (token.isEmpty() || !PairingHttp.secretsMatch(supplied, token)) {
+            if (attempts.recordWrongAttempt()) {
+                output.write(PairingHttp.httpResponse("403 Forbidden", "text/plain", "Too many attempts."))
+                stop()
+                _state.value = State.Failed("Too many incorrect attempts. The channel manager closed.")
+                return
+            }
             output.write(PairingHttp.httpResponse("404 Not Found", "text/plain", "Not found."))
             return
         }
@@ -505,10 +515,23 @@ class ManagerServer(
             ?.hostAddress
     }
 
-    private companion object {
+    internal companion object {
         const val TAG = "ManagerServer"
         const val SOCKET_TIMEOUT_MILLIS = 15_000
         const val IDLE_TIMEOUT_MINUTES = 30L
+
+        /** Bytes of [SecureRandom] entropy in the session token: 16 bytes, 128 bits. */
+        const val TOKEN_BYTES = 16
+
+        /**
+         * A fresh session token: [TOKEN_BYTES] of [SecureRandom] as lower-case hex, carried in
+         * the URL's `t` query parameter exactly as before — only longer than the 5 bytes this
+         * used to be. This server accepts provider and NAS passwords, so the token is a real
+         * credential and is sized like one; the pairing server's 24-byte token shows a URL of
+         * this length is still fine to display on the TV and to type.
+         */
+        fun generateToken(random: SecureRandom): String =
+            ByteArray(TOKEN_BYTES).also(random::nextBytes).joinToString("") { "%02x".format(it) }
 
         // Generous next to pairing's 16 KB: a /reorder body carries every channel id in a
         // category, which can be a few thousand on a big provider.

@@ -263,7 +263,7 @@ class AppSettings private constructor(context: Context) {
 
     // ---- Parental controls -------------------------------------------------------------------
 
-    /** Whether a parental PIN is set. The PIN itself is only ever stored as a salted hash. */
+    /** Whether a parental PIN is set. The PIN itself is only ever stored as a [PinHasher] hash. */
     private val _pinIsSet = MutableStateFlow(prefs.getString(KEY_PIN_HASH, null) != null)
     val pinIsSet: StateFlow<Boolean> = _pinIsSet.asStateFlow()
 
@@ -280,7 +280,7 @@ class AppSettings private constructor(context: Context) {
     val hiddenUnlocked: StateFlow<Boolean> = _hiddenUnlocked.asStateFlow()
 
     fun setPin(pin: String) {
-        prefs.edit().putString(KEY_PIN_HASH, hashPin(pin)).apply()
+        prefs.edit().putString(KEY_PIN_HASH, PinHasher.hash(pin)).apply()
         _pinIsSet.value = true
     }
 
@@ -290,10 +290,33 @@ class AppSettings private constructor(context: Context) {
         _hiddenUnlocked.value = true
     }
 
-    fun verifyPin(pin: String): Boolean {
-        val stored = prefs.getString(KEY_PIN_HASH, null) ?: return true
-        return stored == hashPin(pin)
-    }
+    /**
+     * True only if [pin] matches the stored hash. Fails closed: no stored hash, an unreadable
+     * one or a malformed one are all simply "no". The one caller (the parental controls
+     * screen) only asks when [pinIsSet] says a PIN exists, so a missing hash here means the
+     * stored value went wrong, not that there is nothing to check against.
+     *
+     * A hash written by an older version (single-round SHA-256, see [PinHasher]) that matches
+     * is replaced with the current PBKDF2 format before returning, so an install upgrades its
+     * stored PIN the first time the PIN is used after the update.
+     */
+    fun verifyPin(pin: String): Boolean = runCatching {
+        val stored = prefs.getString(KEY_PIN_HASH, null)
+        if (stored.isNullOrBlank()) {
+            false
+        } else {
+            when (PinHasher.verify(pin, stored)) {
+                PinHasher.Result.Match -> true
+                PinHasher.Result.MatchLegacy -> {
+                    runCatching {
+                        prefs.edit().putString(KEY_PIN_HASH, PinHasher.hash(pin)).apply()
+                    }
+                    true
+                }
+                PinHasher.Result.NoMatch, PinHasher.Result.Invalid -> false
+            }
+        }
+    }.getOrDefault(false)
 
     fun setHiddenCategories(keys: Set<String>) {
         prefs.edit().putStringSet(KEY_HIDDEN_CATS, keys).apply()
@@ -454,12 +477,6 @@ class AppSettings private constructor(context: Context) {
             StreamKind.MOVIE -> setUserHiddenMovieCategories(_userHiddenMovieCategories.value + keys)
             StreamKind.SERIES -> setUserHiddenSeriesCategories(_userHiddenSeriesCategories.value + keys)
         }
-    }
-
-    private fun hashPin(pin: String): String {
-        val digest = java.security.MessageDigest.getInstance("SHA-256")
-        val bytes = digest.digest("opentv-pin::$pin".toByteArray())
-        return bytes.joinToString("") { "%02x".format(it) }
     }
 
     fun setThemeMode(mode: ThemeMode) {
