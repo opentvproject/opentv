@@ -1113,4 +1113,5 @@
     <string name="channel_locked_title">%1$s đã bị khóa</string>
     <string name="channel_locked_hint">Nhấn OK hoặc chạm vào màn hình để nhập mã PIN.</string>
     <string name="channel_locked_elsewhere">Kênh này đã bị khóa. Hãy phát trong OpenTV và nhập mã PIN trước.</string>
+    <string name="backup_restored_from_copy">Không thể kết nối %1$s nên các kênh được lấy từ bản sao lưu. Chúng sẽ được cập nhật khi danh sách phát trực tuyến trở lại.</string>
 </resources>

@@ -13,6 +13,7 @@ import app.opentv.core.ServiceLocator
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.Reminder
 import app.opentv.data.model.SeriesRule
+import app.opentv.data.model.Channel
 import app.opentv.data.model.Source
 import app.opentv.data.repo.EpgRepository
 import app.opentv.multiview.MultiviewSnapshot
@@ -54,6 +55,11 @@ class BackupManager(
     private val pendingFile: File,
     /** Downloads one provider's channel list. */
     private val syncCatalogue: suspend (Source) -> Unit,
+    /**
+     * Stores a playlist's channels from the backup's copy, as if they had just been downloaded. Used
+     * for a restored playlist whose own download failed (#129).
+     */
+    private val restoreChannels: suspend (Source, List<Channel>) -> Unit = { _, _ -> },
     /** Arms a restored reminder's alarm. */
     private val armReminder: (Reminder) -> Unit,
     /** Film/episode favourites and history, via the device-sync bundle. Null leaves them out. */
@@ -82,6 +88,8 @@ class BackupManager(
         val multiviewsRestored: Int,
         /** Channel choices waiting for a provider's channel list (applied by a later sync). */
         val waiting: Int,
+        /** Playlists whose download failed here, so their channels came from the backup's copy. */
+        val providersFromCopy: List<String> = emptyList(),
     )
 
     // ---- Export --------------------------------------------------------------------------------
@@ -139,7 +147,15 @@ class BackupManager(
                 createdAtMillis = nowMillis,
                 appVersion = appVersion,
                 includesCredentials = includeCredentials,
-                sources = sources.map { BackupCodec.exportSource(it, includeCredentials) },
+                sources = sources.map { source ->
+                    val exported = BackupCodec.exportSource(source, includeCredentials)
+                    if (!BackupCodec.mayCopyChannels(source, includeCredentials)) exported
+                    else exported.copy(
+                        streams = db.channels().forSource(source.id)
+                            .sortedBy { it.sortIndex }
+                            .map(BackupCodec::exportStream),
+                    )
+                },
                 feeds = feeds,
                 preferences = BackupCodec.exportPreferences(settings.rawPreferences(), includeCredentials),
                 channels = channels.map {
@@ -163,13 +179,16 @@ class BackupManager(
             var added = 0
             var reused = 0
             val needLogin = ArrayList<String>()
+            val copies = HashMap<Long, List<BackupStream>>()
             for (backup in file.sources) {
                 val match = existing.firstOrNull { BackupCodec.sameProvider(it, backup) }
                 if (match != null) {
                     idMap[backup.ref] = match.id
                     reused++
                 } else {
-                    idMap[backup.ref] = db.sources().insert(BackupCodec.restoreSource(backup))
+                    val id = db.sources().insert(BackupCodec.restoreSource(backup))
+                    idMap[backup.ref] = id
+                    if (backup.streams.isNotEmpty()) copies[id] = backup.streams
                     added++
                     if (backup.credentialsOmitted) needLogin += backup.name
                 }
@@ -193,11 +212,20 @@ class BackupManager(
             settings.writeRawPreferences(prefs)
 
             // 4. Channel lists for every provider that can sign in, then everything keyed to them.
+            //    A playlist that can't be downloaded here gets its channels from the backup's copy.
+            val fromCopy = ArrayList<String>()
             for ((old, new) in idMap) {
                 val source = db.sources().byId(new) ?: continue
                 if (!source.enabled || source.lastCatalogSyncMillis > 0) continue
                 runCatching { syncCatalogue(source) }
                     .onFailure { Log.w(TAG, "Channel list for restored provider ${source.name} failed: ${it.message}") }
+                val copy = copies[new]
+                if (copy != null && (db.sources().byId(new)?.lastCatalogSyncMillis ?: 1L) == 0L) {
+                    runCatching {
+                        restoreChannels(source, copy.mapIndexed { i, s -> BackupCodec.restoreStream(s, new, i) })
+                        fromCopy += source.name
+                    }.onFailure { Log.w(TAG, "Backup copy of ${source.name}'s channels failed: ${it.message}") }
+                }
                 Log.i(TAG, "Restored provider $old -> $new")
             }
             val pending = Pending(
@@ -221,6 +249,7 @@ class BackupManager(
                 providersAdded = added,
                 providersReused = reused,
                 providersNeedingLogin = needLogin,
+                providersFromCopy = fromCopy,
                 settingsRestored = prefs.size,
                 channelChoicesApplied = outcome.channelsApplied,
                 remindersRestored = outcome.remindersApplied,
@@ -406,6 +435,9 @@ class BackupManager(
                 epg = graph.epgRepository,
                 pendingFile = File(app.noBackupFilesDir, "backup_pending.json"),
                 syncCatalogue = { source -> graph.catalogRepository.sync(source, System.currentTimeMillis()) },
+                restoreChannels = { source, channels ->
+                    graph.catalogRepository.storePlaylistCopy(source, channels, System.currentTimeMillis())
+                },
                 armReminder = { reminder -> Reminders.arm(app, reminder) },
                 vodState = object : VodState {
                     private val engine = SyncEngine(graph)

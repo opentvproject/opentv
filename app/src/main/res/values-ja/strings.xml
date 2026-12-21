@@ -1114,4 +1114,5 @@
     <string name="channel_locked_title">%1$s はロックされています</string>
     <string name="channel_locked_hint">OKを押すか画面をタップしてPINを入力してください。</string>
     <string name="channel_locked_elsewhere">このチャンネルはロックされています。OpenTVで再生し、先にPINを入力してください。</string>
+    <string name="backup_restored_from_copy">%1$s に接続できなかったため、チャンネルはバックアップから復元しました。プレイリストがオンラインに戻ると更新されます。</string>
 </resources>

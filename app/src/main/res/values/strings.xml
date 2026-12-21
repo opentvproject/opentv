@@ -1190,4 +1190,5 @@
     <string name="channel_locked_title">%1$s is locked</string>
     <string name="channel_locked_hint">Press OK or tap the screen to enter the PIN.</string>
     <string name="channel_locked_elsewhere">This channel is locked. Play it in OpenTV and enter the PIN first.</string>
+    <string name="backup_restored_from_copy">Couldn\'t reach %1$s, so its channels came from the backup. They\'ll update when the playlist is online again.</string>
 </resources>

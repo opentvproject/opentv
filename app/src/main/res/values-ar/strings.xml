@@ -1189,4 +1189,5 @@
     <string name="channel_locked_title">%1$s مقفلة</string>
     <string name="channel_locked_hint">اضغط OK أو انقر على الشاشة لإدخال رمز PIN.</string>
     <string name="channel_locked_elsewhere">هذه القناة مقفلة. شغّلها في OpenTV وأدخل رمز PIN أولًا.</string>
+    <string name="backup_restored_from_copy">تعذّر الوصول إلى %1$s، لذلك أُخذت قنواته من النسخة الاحتياطية. ستُحدَّث عندما تعود قائمة التشغيل متاحة.</string>
 </resources>

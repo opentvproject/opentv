@@ -1129,4 +1129,5 @@
     <string name="channel_locked_title">%1$s लॉक है</string>
     <string name="channel_locked_hint">PIN डालने के लिए OK दबाएँ या स्क्रीन पर टैप करें।</string>
     <string name="channel_locked_elsewhere">यह चैनल लॉक है। इसे OpenTV में चलाएँ और पहले PIN डालें।</string>
+    <string name="backup_restored_from_copy">%1$s तक नहीं पहुँच पाए, इसलिए इसके चैनल बैकअप से लिए गए। प्लेलिस्ट दोबारा ऑनलाइन होने पर ये अपडेट हो जाएँगे।</string>
 </resources>

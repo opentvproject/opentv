@@ -1158,4 +1158,5 @@
     <string name="channel_locked_title">%1$s je zamčený</string>
     <string name="channel_locked_hint">Stiskněte OK nebo klepněte na obrazovku a zadejte PIN.</string>
     <string name="channel_locked_elsewhere">Tento kanál je zamčený. Pusťte ho v OpenTV a nejdřív zadejte PIN.</string>
+    <string name="backup_restored_from_copy">%1$s není dostupný, a tak se jeho kanály vzaly ze zálohy. Aktualizují se, až bude playlist zase online.</string>
 </resources>

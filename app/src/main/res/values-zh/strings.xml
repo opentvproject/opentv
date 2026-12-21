@@ -1114,4 +1114,5 @@
     <string name="channel_locked_title">%1$s 已锁定</string>
     <string name="channel_locked_hint">按 OK 或点按屏幕以输入 PIN 码。</string>
     <string name="channel_locked_elsewhere">此频道已锁定。请在 OpenTV 中播放并先输入 PIN 码。</string>
+    <string name="backup_restored_from_copy">无法连接 %1$s，因此其频道来自备份。播放列表恢复在线后会自动更新。</string>
 </resources>

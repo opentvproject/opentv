@@ -1114,4 +1114,5 @@
     <string name="channel_locked_title">%1$s 잠김</string>
     <string name="channel_locked_hint">PIN을 입력하려면 OK를 누르거나 화면을 탭하세요.</string>
     <string name="channel_locked_elsewhere">이 채널은 잠겨 있습니다. OpenTV에서 재생하고 먼저 PIN을 입력하세요.</string>
+    <string name="backup_restored_from_copy">%1$s에 연결할 수 없어 채널을 백업에서 가져왔습니다. 재생목록이 다시 온라인이 되면 업데이트됩니다.</string>
 </resources>

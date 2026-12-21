@@ -1129,4 +1129,5 @@
     <string name="channel_locked_title">%1$s е заключен</string>
     <string name="channel_locked_hint">Натиснете OK или докоснете екрана, за да въведете ПИН.</string>
     <string name="channel_locked_elsewhere">Този канал е заключен. Пуснете го в OpenTV и първо въведете ПИН.</string>
+    <string name="backup_restored_from_copy">%1$s не е достъпен, затова каналите му са взети от резервното копие. Ще се обновят, когато плейлистът отново е онлайн.</string>
 </resources>

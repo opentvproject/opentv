@@ -1158,4 +1158,5 @@
     <string name="channel_locked_title">%1$s jest zablokowany</string>
     <string name="channel_locked_hint">Naciśnij OK lub dotknij ekranu, aby wpisać PIN.</string>
     <string name="channel_locked_elsewhere">Ten kanał jest zablokowany. Odtwórz go w OpenTV i najpierw wpisz PIN.</string>
+    <string name="backup_restored_from_copy">Nie udało się połączyć z %1$s, więc kanały pochodzą z kopii zapasowej. Zaktualizują się, gdy playlista znów będzie dostępna.</string>
 </resources>

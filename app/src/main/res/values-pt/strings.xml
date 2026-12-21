@@ -1128,4 +1128,5 @@
     <string name="channel_locked_title">%1$s está bloqueado</string>
     <string name="channel_locked_hint">Prima OK ou toque no ecrã para introduzir o PIN.</string>
     <string name="channel_locked_elsewhere">Este canal está bloqueado. Reproduza-o no OpenTV e introduza primeiro o PIN.</string>
+    <string name="backup_restored_from_copy">Não foi possível aceder a %1$s, por isso os canais vieram da cópia de segurança. Serão atualizados quando a lista voltar a estar online.</string>
 </resources>

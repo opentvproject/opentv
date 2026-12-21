@@ -93,12 +93,17 @@ class BackupRoundTripTest {
         )
     }
 
-    private fun manager(db: OpenTvDatabase, sync: suspend (Source) -> Unit = {}) = BackupManager(
+    private fun manager(
+        db: OpenTvDatabase,
+        copy: suspend (Source, List<Channel>) -> Unit = { _, _ -> },
+        sync: suspend (Source) -> Unit = {},
+    ) = BackupManager(
         db = db,
         settings = settings,
         epg = epg(db),
         pendingFile = File(pendingDir, "pending-${opened.size}.json"),
         syncCatalogue = sync,
+        restoreChannels = copy,
         armReminder = { armed += it },
         multiviews = multiviews,
         onRulesRestored = { rescans++ },
@@ -326,6 +331,61 @@ class BackupRoundTripTest {
         val back = BackupCodec.restoreSource(out)
         assertThat(back.enabled).isTrue()
         assertThat(back.url).isEqualTo(m3u.url)
+    }
+
+    @Test
+    fun `a public playlist's channels come back from the backup when its site is down`() = runBlocking<Unit> {
+        // #129: the playlist's own address is offline on the new device.
+        val a = newDb()
+        val free = a.sources().insert(
+            Source(name = "Free list", kind = SourceKind.M3U, url = "https://lists.example.invalid/free/uk.m3u"),
+        )
+        val paid = a.sources().insert(
+            Source(name = "Paid", kind = SourceKind.M3U, url = "http://host.invalid:8080/get.php?username=u&password=p"),
+        )
+        loadChannels(a, free, "f1", "f2")
+        loadChannels(a, paid, "p1")
+        a.channels().setFavourite(a.channels().bySourceStream(free, "f2")!!.id, true)
+
+        val file = BackupCodec.decode(BackupCodec.encode(manager(a).export(includeCredentials = false, nowMillis = now)))
+        assertThat(file.sources.first { it.name == "Free list" }.streams.map { it.streamId }).containsExactly("f1", "f2").inOrder()
+        // A provider's channel addresses carry the account: not without logins.
+        assertThat(file.sources.first { it.name == "Paid" }.streams).isEmpty()
+        assertThat(BackupCodec.encode(file)).doesNotContain("/live/p1")
+
+        forgetDevice()
+        val b = newDeviceB()
+        val copied = ArrayList<String>()
+        // The download fails (does nothing); the copy is stored the way a download would be.
+        val report = manager(b, copy = { source, channels ->
+            copied += source.name
+            assertThat(channels.all { it.sourceId == source.id }).isTrue()
+            b.channels().upsertAll(channels)
+            b.sources().markCatalogSynced(source.id, now)
+        }).restore(file, now)
+
+        assertThat(copied).containsExactly("Free list")
+        assertThat(report.providersFromCopy).containsExactly("Free list")
+        val restored = b.sources().observeAll().first().first { it.name == "Free list" }
+        val f2 = b.channels().bySourceStream(restored.id, "f2")!!
+        assertThat(f2.streamUrl).isEqualTo("http://example.invalid/live/f2")
+        assertThat(f2.favourite).isTrue()
+    }
+
+    @Test
+    fun `a playlist that downloads fine ignores the backup's copy`() = runBlocking<Unit> {
+        val a = newDb()
+        val free = a.sources().insert(
+            Source(name = "Free list", kind = SourceKind.M3U, url = "https://lists.example.invalid/free/uk.m3u"),
+        )
+        loadChannels(a, free, "f1")
+        val file = manager(a).export(includeCredentials = false, nowMillis = now)
+        forgetDevice()
+        val b = newDeviceB()
+        var copies = 0
+        val report = manager(b, copy = { _, _ -> copies++ }, sync = { s -> loadChannels(b, s.id, "f1") }).restore(file, now)
+        assertThat(copies).isEqualTo(0)
+        assertThat(report.providersFromCopy).isEmpty()
     }
 
     @Test
