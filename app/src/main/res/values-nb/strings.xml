@@ -1128,4 +1128,5 @@
     <string name="channel_locked_title">%1$s er låst</string>
     <string name="channel_locked_hint">Trykk OK eller trykk på skjermen for å skrive inn PIN.</string>
     <string name="channel_locked_elsewhere">Denne kanalen er låst. Spill den av i OpenTV og skriv inn PIN først.</string>
+    <string name="backup_restored_from_copy">%1$s kunne ikke nås, så kanalene kom fra sikkerhetskopien. De oppdateres når spillelisten er tilgjengelig igjen.</string>
 </resources>

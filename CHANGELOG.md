@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.5
+
+- **Backups keep a copy of your playlists' channels.** If a playlist's website is offline when you
+  restore a backup on another device, its channels now come from the copy in the backup and play
+  straight away. They update as usual once the playlist is back online. A backup without logins
+  only keeps copies of public playlists, because a provider's channel addresses usually contain
+  your account. (#129)
+
 ## 0.15.4
 
 - **Sound on channels with Dolby Digital, DTS or TrueHD audio.** Some HD and 4K channels carry their

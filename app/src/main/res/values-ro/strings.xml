@@ -1144,4 +1144,5 @@
     <string name="channel_locked_title">%1$s este blocat</string>
     <string name="channel_locked_hint">Apăsați OK sau atingeți ecranul pentru a introduce PIN-ul.</string>
     <string name="channel_locked_elsewhere">Acest canal este blocat. Redați-l în OpenTV și introduceți mai întâi PIN-ul.</string>
+    <string name="backup_restored_from_copy">%1$s nu a putut fi accesat, așa că programele sale provin din copia de rezervă. Se vor actualiza când lista de redare va fi din nou online.</string>
 </resources>

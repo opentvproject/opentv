@@ -1113,4 +1113,5 @@
     <string name="channel_locked_title">%1$s terkunci</string>
     <string name="channel_locked_hint">Tekan OK atau ketuk layar untuk memasukkan PIN.</string>
     <string name="channel_locked_elsewhere">Saluran ini terkunci. Putar di OpenTV dan masukkan PIN terlebih dahulu.</string>
+    <string name="backup_restored_from_copy">%1$s tidak dapat dijangkau, jadi salurannya diambil dari cadangan. Saluran akan diperbarui saat playlist online lagi.</string>
 </resources>

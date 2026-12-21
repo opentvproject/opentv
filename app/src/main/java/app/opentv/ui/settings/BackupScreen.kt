@@ -419,6 +419,9 @@ fun BackupScreen(onBack: () -> Unit) {
                             color = MaterialTheme.colorScheme.error,
                         )
                     }
+                    if (r.providersFromCopy.isNotEmpty()) {
+                        Text(stringResource(R.string.backup_restored_from_copy, r.providersFromCopy.joinToString(", ")))
+                    }
                     if (r.waiting > 0) Text(pluralStringResource(R.plurals.backup_restored_waiting, r.waiting, r.waiting))
                     Text(stringResource(R.string.backup_restored_restart))
                 }

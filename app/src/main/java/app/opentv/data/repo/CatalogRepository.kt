@@ -962,8 +962,24 @@ class CatalogRepository(
             )
         }
 
+        val stored = storePlaylist(source, parsed.channels, parsed.declaredEpgUrl, nowUtcMillis)
+        return SyncResult.Success(stored, 0, 0)
+    }
+
+    /**
+     * Stores a playlist's channels kept in a backup, as if the playlist had just been downloaded: for a
+     * restored playlist whose own address can't be reached on this device (#129). A later refresh that
+     * does reach it replaces them as usual; one that doesn't leaves them alone.
+     */
+    suspend fun storePlaylistCopy(source: Source, channels: List<Channel>, nowUtcMillis: Long) =
+        withContext(Dispatchers.IO) {
+            if (channels.isNotEmpty()) storePlaylist(source, channels, null, nowUtcMillis)
+        }
+
+    /** Stores a playlist's channels and returns how many were kept (switched-off categories aside). */
+    private suspend fun storePlaylist(source: Source, channels: List<Channel>, declaredEpgUrl: String?, nowUtcMillis: Long): Int {
         // Synthesise categories from group-title so the UI has something to group by.
-        val categories = parsed.channels
+        val categories = channels
             .mapNotNull { it.categoryId }
             .distinct()
             .sorted()
@@ -981,17 +997,17 @@ class CatalogRepository(
         categoryDao.upsertAll(categories)
         applyPendingLiveHides()
         val categoryNames = categories.associate { it.id to it.name }
-        val (stored, skipped) = parsed.channels.splitOffCategories(source.id)
+        val (stored, skipped) = channels.splitOffCategories(source.id)
         val rows = normalized(stored, categoryNames)
         channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
 
         // If the playlist declared its own guide URL and the user did not set one, adopt it.
-        if (source.epgUrl.isNullOrBlank() && !parsed.declaredEpgUrl.isNullOrBlank()) {
-            sourceDao.update(source.copy(epgUrl = parsed.declaredEpgUrl))
+        if (source.epgUrl.isNullOrBlank() && !declaredEpgUrl.isNullOrBlank()) {
+            sourceDao.update(source.copy(epgUrl = declaredEpgUrl))
         }
 
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return SyncResult.Success(stored.size, 0, 0)
+        return stored.size
     }
 
     /**

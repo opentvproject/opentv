@@ -1129,4 +1129,5 @@
     <string name="channel_locked_title">Το %1$s είναι κλειδωμένο</string>
     <string name="channel_locked_hint">Πατήστε OK ή αγγίξτε την οθόνη για να εισαγάγετε το PIN.</string>
     <string name="channel_locked_elsewhere">Αυτό το κανάλι είναι κλειδωμένο. Παίξτε το στο OpenTV και εισαγάγετε πρώτα το PIN.</string>
+    <string name="backup_restored_from_copy">Δεν ήταν δυνατή η πρόσβαση στο %1$s, οπότε τα κανάλια του ήρθαν από το αντίγραφο ασφαλείας. Θα ενημερωθούν όταν η λίστα είναι ξανά online.</string>
 </resources>

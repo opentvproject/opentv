@@ -1129,4 +1129,5 @@
     <string name="channel_locked_title">%1$s zárolva van</string>
     <string name="channel_locked_hint">Nyomja meg az OK gombot, vagy koppintson a képernyőre a PIN megadásához.</string>
     <string name="channel_locked_elsewhere">Ez a csatorna zárolva van. Indítsa el az OpenTV-ben, és először adja meg a PIN-kódot.</string>
+    <string name="backup_restored_from_copy">A(z) %1$s nem érhető el, ezért a csatornái a biztonsági mentésből származnak. Frissülnek, amikor a lejátszási lista újra elérhető.</string>
 </resources>

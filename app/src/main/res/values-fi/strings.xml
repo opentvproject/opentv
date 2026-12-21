@@ -1129,4 +1129,5 @@
     <string name="channel_locked_title">%1$s on lukittu</string>
     <string name="channel_locked_hint">Paina OK tai napauta näyttöä syöttääksesi PIN-koodin.</string>
     <string name="channel_locked_elsewhere">Tämä kanava on lukittu. Toista se OpenTV:ssä ja syötä ensin PIN.</string>
+    <string name="backup_restored_from_copy">%1$s ei ollut tavoitettavissa, joten sen kanavat haettiin varmuuskopiosta. Ne päivittyvät, kun soittolista on taas verkossa.</string>
 </resources>
