@@ -132,7 +132,7 @@ ksp {
 }
 
 dependencies {
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.3")
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -148,7 +148,6 @@ dependencies {
     implementation(libs.androidx.compose.material.icons)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
-    implementation(libs.androidx.tv.material)
     implementation(libs.androidx.navigation.compose)
 
     implementation(libs.media3.exoplayer)
@@ -168,7 +167,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.work.runtime)
-    implementation(libs.androidx.datastore.preferences)
     // Storage Access Framework helpers - write recordings to a plugged-in USB / external
     // drive via a user-granted tree URI, with no storage permission.
     implementation(libs.androidx.documentfile)
@@ -179,7 +177,7 @@ dependencies {
 
     // SMB/CIFS client for recording to a NAS (Synology etc.) and playing those recordings
     // back in-app over the network. Pure-Java SMB2/3, no native bits.
-    implementation("com.hierynomus:smbj:0.12.2")
+    implementation(libs.smbj)
 
     testImplementation(libs.junit)
     testImplementation(libs.truth)
