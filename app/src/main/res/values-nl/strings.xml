@@ -1122,4 +1122,10 @@
     <string name="rec_slot_next">volgende %1$s</string>
     <string name="recset_saf_network_hint">Elke map die de systeemkiezer toont werkt hier, niet alleen USB-drives: met een opslag-app die netwerkshares (SMB) of cloudmappen aan de kiezer toevoegt, kun je er rechtstreeks naartoe opnemen. Opnemen naar een netwerkmap vraagt een stabiele verbinding.</string>
     <string name="recset_saf_unreachable">Deze map is nu niet bereikbaar. Sluit de drive opnieuw aan, controleer de opslag-app of kies de map opnieuw.</string>
+    <string name="channels_lock">Vergrendelen</string>
+    <string name="channels_locked">Vergrendeld</string>
+    <string name="channel_lock_set_pin">Kies een ouderlijke pincode van 4 cijfers. Vergrendelde zenders vragen erom voordat ze afspelen.</string>
+    <string name="channel_locked_title">%1$s is vergrendeld</string>
+    <string name="channel_locked_hint">Druk op OK of tik op het scherm om de pincode in te voeren.</string>
+    <string name="channel_locked_elsewhere">Deze zender is vergrendeld. Speel hem af in OpenTV en voer eerst de pincode in.</string>
 </resources>

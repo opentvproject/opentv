@@ -5,6 +5,11 @@
  */
 package app.opentv.ui.channels
 
+import app.opentv.core.AppSettings
+import app.opentv.ui.player.EnterPinDialog
+import app.opentv.ui.player.SetPinDialog
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -75,6 +80,17 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 
 /**
+ * What a manager row needs to show and change a channel's PIN lock (issue #126), handed down
+ * without threading it through every pane.
+ */
+private class ChannelLockActions(
+    val isLocked: (ChannelsViewModel.Row) -> Boolean,
+    val toggle: (ChannelsViewModel.Row) -> Unit,
+)
+
+private val LocalChannelLock = staticCompositionLocalOf<ChannelLockActions?> { null }
+
+/**
  * Channel manager: browse your channels by category and, for each, favourite it or hide it from
  * the guide.
  *
@@ -87,12 +103,74 @@ import kotlinx.coroutines.delay
  * The right pane is always scoped to one category (and optionally one source): a flat list of a
  * 20,000-channel provider is unscrollable on a remote, so browsing is by category by design.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChannelManagerScreen(
     onBack: () -> Unit,
     onOpenPrefixFilter: () -> Unit = {},
     viewModel: ChannelsViewModel = viewModel(),
+) {
+    val lockedKeys by viewModel.lockedChannels.collectAsState()
+    val pinIsSet by viewModel.pinIsSet.collectAsState()
+    // Taking a lock off asks for the PIN once per visit; putting one on needs only that a PIN exists.
+    var pinEntered by remember { mutableStateOf(false) }
+    var pendingLock by remember { mutableStateOf<ChannelsViewModel.Row?>(null) }
+    var pendingUnlock by remember { mutableStateOf<ChannelsViewModel.Row?>(null) }
+
+    fun isLocked(row: ChannelsViewModel.Row) = (row.variants + row.primary)
+        .any { AppSettings.channelLockKey(it.sourceId, it.streamId) in lockedKeys }
+
+    val actions = ChannelLockActions(
+        isLocked = ::isLocked,
+        toggle = { row ->
+            when {
+                isLocked(row) && (pinEntered || !pinIsSet) -> viewModel.setRowLocked(row, false)
+                isLocked(row) -> pendingUnlock = row
+                pinIsSet -> viewModel.setRowLocked(row, true)
+                else -> pendingLock = row
+            }
+        },
+    )
+
+    CompositionLocalProvider(LocalChannelLock provides actions) {
+        ChannelManagerContent(onBack, onOpenPrefixFilter, viewModel)
+    }
+
+    pendingLock?.let { row ->
+        SetPinDialog(
+            intro = stringResource(R.string.channel_lock_set_pin),
+            onSet = { pin ->
+                viewModel.setPin(pin)
+                pinEntered = true
+                viewModel.setRowLocked(row, true)
+                pendingLock = null
+            },
+            onCancel = { pendingLock = null },
+        )
+    }
+    pendingUnlock?.let { row ->
+        EnterPinDialog(
+            title = stringResource(R.string.parental_enter_pin),
+            subtitle = row.shownName,
+            onSubmit = { pin ->
+                viewModel.verifyPin(pin).also { ok ->
+                    if (ok) {
+                        pinEntered = true
+                        viewModel.setRowLocked(row, false)
+                        pendingUnlock = null
+                    }
+                }
+            },
+            onCancel = { pendingUnlock = null },
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ChannelManagerContent(
+    onBack: () -> Unit,
+    onOpenPrefixFilter: () -> Unit,
+    viewModel: ChannelsViewModel,
 ) {
     val sources by viewModel.sources.collectAsState()
     val categoryGroups by viewModel.managerCategoryGroups.collectAsState()
@@ -663,6 +741,8 @@ private fun ManagerRow(
     leftEdgeModifier: Modifier = Modifier,
 ) {
     val alpha = if (hidden) 0.5f else 1f
+    val lock = LocalChannelLock.current
+    val locked = lock?.isLocked?.invoke(row) == true
     Row(
         Modifier
             .fillMaxWidth()
@@ -686,7 +766,11 @@ private fun ManagerRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                if (hidden) stringResource(R.string.channels_hidden) else stringResource(R.string.channels_showing),
+                when {
+                    hidden -> stringResource(R.string.channels_hidden)
+                    locked -> stringResource(R.string.channels_locked)
+                    else -> stringResource(R.string.channels_showing)
+                },
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (hidden) MaterialTheme.colorScheme.onSurfaceVariant
                 else MaterialTheme.colorScheme.primary,
@@ -705,6 +789,14 @@ private fun ManagerRow(
             Text(stringResource(R.string.channels_show), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
             // Checked = visible; off = hidden. Reads the natural way: switch it off to hide.
             Switch(checked = !hidden, onCheckedChange = { onToggleHidden() })
+        }
+        if (lock != null) {
+            Spacer(Modifier.width(12.dp))
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(R.string.channels_lock), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                // Checked = plays only after the parental PIN.
+                Switch(checked = locked, onCheckedChange = { lock.toggle(row) })
+            }
         }
     }
 }

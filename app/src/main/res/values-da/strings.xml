@@ -1122,4 +1122,10 @@
     <string name="rec_slot_next">næste %1$s</string>
     <string name="recset_saf_network_hint">Alle mapper, som systemets vælger viser, virker her, ikke kun USB-drev: en lagringsapp, der føjer netværksdrev (SMB) eller cloudmapper til vælgeren, lader dig optage direkte til dem. Optagelse til en netværksmappe kræver en stabil forbindelse.</string>
     <string name="recset_saf_unreachable">Denne mappe kan ikke nås lige nu. Sæt drevet i igen, tjek lagringsappen, eller vælg mappen igen.</string>
+    <string name="channels_lock">Lås</string>
+    <string name="channels_locked">Låst</string>
+    <string name="channel_lock_set_pin">Vælg en firecifret forældre-PIN. Låste kanaler beder om den, før de spiller.</string>
+    <string name="channel_locked_title">%1$s er låst</string>
+    <string name="channel_locked_hint">Tryk på OK eller tryk på skærmen for at indtaste PIN.</string>
+    <string name="channel_locked_elsewhere">Denne kanal er låst. Afspil den i OpenTV, og indtast PIN først.</string>
 </resources>

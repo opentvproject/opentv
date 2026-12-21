@@ -337,6 +337,10 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The switched-off categories, for the channel managers to show and toggle. */
     val offCategories: StateFlow<Set<String>> = settings.offCategories
+    val lockedChannels: StateFlow<Set<String>> = settings.lockedChannels
+    val pinIsSet: StateFlow<Boolean> = settings.pinIsSet
+    fun verifyPin(pin: String): Boolean = settings.verifyPin(pin)
+    fun setPin(pin: String) = settings.setPin(pin)
 
     /** Switch a whole (logical) category off — its channels vanish from the guide — or back on. */
     fun setCategoryOff(group: CategoryGroup, off: Boolean) {
@@ -998,6 +1002,9 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             row.variants.forEach { graph.catalogRepository.setChannelHidden(it.id, hidden) }
         }
     }
+
+    /** Lock or unlock a whole logical channel behind the parental PIN — every copy follows (#126). */
+    fun setRowLocked(row: Row, locked: Boolean) = settings.setChannelsLocked(row.variants + row.primary, locked)
 
     fun toggleFavourite(row: Row) {
         viewModelScope.launch {

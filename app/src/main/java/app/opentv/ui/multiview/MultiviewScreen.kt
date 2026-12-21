@@ -198,6 +198,8 @@ fun MultiviewScreen(
     }
 
     suspend fun tune(controller: PlayerController, channel: Channel) {
+        // A PIN-locked channel (issue #126) stays dark in a tile: there is no PIN pad per tile.
+        if (graph.settings.needsPin(channel)) return
         val source = graph.sourceRepository.byId(channel.sourceId)
         val url = graph.catalogRepository.resolvePlaybackUrl(channel, source)
         controller.play(

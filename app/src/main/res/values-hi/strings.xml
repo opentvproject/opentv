@@ -1123,4 +1123,10 @@
     <string name="rec_slot_next">अगला %1$s</string>
     <string name="recset_saf_network_hint">सिस्टम पिकर में दिखने वाला कोई भी फ़ोल्डर यहां काम करता है, सिर्फ़ USB ड्राइव नहीं: जो स्टोरेज ऐप पिकर में नेटवर्क शेयर (SMB) या क्लाउड फ़ोल्डर जोड़ता है, उससे आप सीधे उनमें रिकॉर्ड कर सकते हैं। नेटवर्क फ़ोल्डर में रिकॉर्ड करने के लिए स्थिर कनेक्शन चाहिए।</string>
     <string name="recset_saf_unreachable">इस फ़ोल्डर तक अभी नहीं पहुंचा जा सकता। ड्राइव फिर से लगाएं, स्टोरेज ऐप जांचें, या फ़ोल्डर फिर से चुनें।</string>
+    <string name="channels_lock">लॉक करें</string>
+    <string name="channels_locked">लॉक है</string>
+    <string name="channel_lock_set_pin">4 अंकों का पैरेंटल PIN चुनें। लॉक चैनल चलने से पहले इसे माँगते हैं।</string>
+    <string name="channel_locked_title">%1$s लॉक है</string>
+    <string name="channel_locked_hint">PIN डालने के लिए OK दबाएँ या स्क्रीन पर टैप करें।</string>
+    <string name="channel_locked_elsewhere">यह चैनल लॉक है। इसे OpenTV में चलाएँ और पहले PIN डालें।</string>
 </resources>

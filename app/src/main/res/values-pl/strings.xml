@@ -1152,4 +1152,10 @@
     <string name="rec_slot_next">następne: %1$s</string>
     <string name="recset_saf_network_hint">Działa tu każdy folder, który pokazuje systemowy selektor, nie tylko dyski USB: aplikacja do przechowywania, która dodaje do selektora udziały sieciowe (SMB) lub foldery w chmurze, pozwala nagrywać bezpośrednio do nich. Nagrywanie do folderu sieciowego wymaga stabilnego połączenia.</string>
     <string name="recset_saf_unreachable">Ten folder jest teraz niedostępny. Podłącz dysk ponownie, sprawdź aplikację do przechowywania lub wybierz folder ponownie.</string>
+    <string name="channels_lock">Zablokuj</string>
+    <string name="channels_locked">Zablokowany</string>
+    <string name="channel_lock_set_pin">Wybierz 4-cyfrowy PIN rodzicielski. Zablokowane kanały poproszą o niego przed odtworzeniem.</string>
+    <string name="channel_locked_title">%1$s jest zablokowany</string>
+    <string name="channel_locked_hint">Naciśnij OK lub dotknij ekranu, aby wpisać PIN.</string>
+    <string name="channel_locked_elsewhere">Ten kanał jest zablokowany. Odtwórz go w OpenTV i najpierw wpisz PIN.</string>
 </resources>

@@ -1122,4 +1122,10 @@
     <string name="rec_slot_next">próxima: %1$s</string>
     <string name="recset_saf_network_hint">Aquí funciona cualquier carpeta que muestre el selector del sistema, no solo las unidades USB: una app de almacenamiento que añada al selector recursos compartidos de red (SMB) o carpetas en la nube te permite grabar directamente en ellos. Grabar en una carpeta de red requiere una conexión estable.</string>
     <string name="recset_saf_unreachable">No se puede acceder a esta carpeta en este momento. Vuelve a conectar la unidad, revisa la app de almacenamiento o elige la carpeta otra vez.</string>
+    <string name="channels_lock">Bloquear</string>
+    <string name="channels_locked">Bloqueado</string>
+    <string name="channel_lock_set_pin">Elige un PIN parental de 4 dígitos. Los canales bloqueados lo piden antes de reproducirse.</string>
+    <string name="channel_locked_title">%1$s está bloqueado</string>
+    <string name="channel_locked_hint">Pulsa OK o toca la pantalla para introducir el PIN.</string>
+    <string name="channel_locked_elsewhere">Este canal está bloqueado. Reprodúcelo en OpenTV e introduce primero el PIN.</string>
 </resources>

@@ -1123,4 +1123,10 @@
     <string name="rec_slot_next">seuraava %1$s</string>
     <string name="recset_saf_network_hint">Mikä tahansa järjestelmän valitsimessa näkyvä kansio toimii, ei vain USB-asemat: tallennustilasovellus, joka lisää valitsimeen verkkojakoja (SMB) tai pilvikansioita, antaa tallentaa suoraan niihin. Verkkokansioon tallentaminen vaatii vakaan yhteyden.</string>
     <string name="recset_saf_unreachable">Tähän kansioon ei saada juuri nyt yhteyttä. Kytke asema takaisin, tarkista tallennustilasovellus tai valitse kansio uudelleen.</string>
+    <string name="channels_lock">Lukitse</string>
+    <string name="channels_locked">Lukittu</string>
+    <string name="channel_lock_set_pin">Valitse nelinumeroinen lapsilukon PIN. Lukitut kanavat kysyvät sitä ennen toistoa.</string>
+    <string name="channel_locked_title">%1$s on lukittu</string>
+    <string name="channel_locked_hint">Paina OK tai napauta näyttöä syöttääksesi PIN-koodin.</string>
+    <string name="channel_locked_elsewhere">Tämä kanava on lukittu. Toista se OpenTV:ssä ja syötä ensin PIN.</string>
 </resources>

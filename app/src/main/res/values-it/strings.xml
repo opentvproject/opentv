@@ -1122,4 +1122,10 @@
     <string name="rec_slot_next">prossima: %1$s</string>
     <string name="recset_saf_network_hint">Qui funziona qualsiasi cartella mostrata dal selettore di sistema, non solo le unità USB: un\'app di archiviazione che aggiunge al selettore condivisioni di rete (SMB) o cartelle cloud ti permette di registrare direttamente lì. Registrare su una cartella di rete richiede una connessione stabile.</string>
     <string name="recset_saf_unreachable">Questa cartella non è raggiungibile al momento. Ricollega l\'unità, controlla l\'app di archiviazione o scegli di nuovo la cartella.</string>
+    <string name="channels_lock">Blocca</string>
+    <string name="channels_locked">Bloccato</string>
+    <string name="channel_lock_set_pin">Scegli un PIN parentale di 4 cifre. I canali bloccati lo chiedono prima di partire.</string>
+    <string name="channel_locked_title">%1$s è bloccato</string>
+    <string name="channel_locked_hint">Premi OK o tocca lo schermo per inserire il PIN.</string>
+    <string name="channel_locked_elsewhere">Questo canale è bloccato. Riproducilo in OpenTV e inserisci prima il PIN.</string>
 </resources>
