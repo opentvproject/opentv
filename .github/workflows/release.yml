@@ -34,12 +34,12 @@ jobs:
       - name: Require signing keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-      run: |
+        run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "::error::KEYSTORE_BASE64 secret is not set - refusing to publish a debug-signed release."
             exit 1
-        fi
-        
+          fi
+
       # The secrets context is not usable directly in an `if:`, so it is lifted into env first.
       - name: Decode signing keystore
         env:

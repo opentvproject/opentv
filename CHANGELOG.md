@@ -9,7 +9,7 @@
   and the CI build now also assembles the release APK so release-only breakage shows up early.
 - **Update downloads are size-checked:** an in-app update whose downloaded file does not match
   the size the release advertises is rejected instead of being handed to the installer.
-  
+
 ## 0.15.3
 
 - **Playlists that name more than one guide now load all of them.** A playlist header like
