@@ -77,7 +77,7 @@ zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" 
 xz = { group = "org.tukaani", name = "xz", version.ref = "xz" }
 
 smbj = { group = "com.hierynomus", name = "smbj", version.ref = "smbj" }
-desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLib" }
+desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
