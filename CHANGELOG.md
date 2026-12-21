@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.15.5
 
 - **Backups keep a copy of your playlists' channels.** If a playlist's website is offline when you
   restore a backup on another device, its channels now come from the copy in the backup and play
