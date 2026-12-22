@@ -1129,4 +1129,7 @@
     <string name="channel_locked_hint">Appuyez sur OK ou touchez l\'écran pour saisir le code PIN.</string>
     <string name="channel_locked_elsewhere">Cette chaîne est verrouillée. Lancez-la dans OpenTV et saisissez d\'abord le code PIN.</string>
     <string name="backup_restored_from_copy">%1$s est injoignable, ses chaînes viennent donc de la sauvegarde. Elles seront mises à jour quand la playlist sera de nouveau en ligne.</string>
+    <string name="mv_phone_notice_title">Plus de chaînes, plus de travail</string>
+    <string name="mv_phone_notice_body">Chaque image est un flux distinct. À trois ou quatre, la lecture peut saccader, votre téléphone peut chauffer et vous consommerez plus de données. Votre fournisseur peut aussi limiter le nombre de flux simultanés. Si les images se figent, revenez à deux.</string>
+    <string name="mv_phone_notice_ok">Compris</string>
 </resources>

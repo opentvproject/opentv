@@ -1129,4 +1129,7 @@
     <string name="channel_locked_hint">Prima OK ou toque no ecrã para introduzir o PIN.</string>
     <string name="channel_locked_elsewhere">Este canal está bloqueado. Reproduza-o no OpenTV e introduza primeiro o PIN.</string>
     <string name="backup_restored_from_copy">Não foi possível aceder a %1$s, por isso os canais vieram da cópia de segurança. Serão atualizados quando a lista voltar a estar online.</string>
+    <string name="mv_phone_notice_title">Mais canais, mais esforço</string>
+    <string name="mv_phone_notice_body">Cada imagem é uma transmissão própria. Com três ou quatro, a reprodução pode falhar, o telemóvel pode aquecer e vai gastar mais dados. O seu fornecedor também pode limitar quantas transmissões passam ao mesmo tempo. Se as imagens congelarem, volte a duas.</string>
+    <string name="mv_phone_notice_ok">Entendi</string>
 </resources>

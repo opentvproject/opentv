@@ -1129,4 +1129,7 @@
     <string name="channel_locked_hint">Druk op OK of tik op het scherm om de pincode in te voeren.</string>
     <string name="channel_locked_elsewhere">Deze zender is vergrendeld. Speel hem af in OpenTV en voer eerst de pincode in.</string>
     <string name="backup_restored_from_copy">%1$s was niet bereikbaar, dus de zenders komen uit de back-up. Ze worden bijgewerkt zodra de afspeellijst weer online is.</string>
+    <string name="mv_phone_notice_title">Meer zenders, meer werk</string>
+    <string name="mv_phone_notice_body">Elk beeld is een eigen stream. Met drie of vier kan het afspelen haperen, kan je telefoon warm worden en gebruik je meer data. Je provider kan ook beperken hoeveel streams tegelijk spelen. Bevriezen de beelden, ga dan terug naar twee.</string>
+    <string name="mv_phone_notice_ok">Begrepen</string>
 </resources>

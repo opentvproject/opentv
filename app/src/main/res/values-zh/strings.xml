@@ -1115,4 +1115,7 @@
     <string name="channel_locked_hint">按 OK 或点按屏幕以输入 PIN 码。</string>
     <string name="channel_locked_elsewhere">此频道已锁定。请在 OpenTV 中播放并先输入 PIN 码。</string>
     <string name="backup_restored_from_copy">无法连接 %1$s，因此其频道来自备份。播放列表恢复在线后会自动更新。</string>
+    <string name="mv_phone_notice_title">频道越多，负担越重</string>
+    <string name="mv_phone_notice_body">每个画面都是单独的流。同时看三到四个时，播放可能卡顿，手机可能发热，流量也会增加。你的服务商也可能限制同时播放的流数量。如果画面卡住，请改回两个。</string>
+    <string name="mv_phone_notice_ok">知道了</string>
 </resources>

@@ -38,12 +38,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -135,7 +137,8 @@ fun MultiviewScreen(
     val graph = remember { ServiceLocator.get(context) }
     val settings = remember { graph.settings }
     val store = remember { MultiviewStore.get(context) }
-    val maxTiles = remember { MultiviewCapability.maxTiles(context) }
+    val device = remember { MultiviewCapability.probe(context) }
+    val maxTiles = remember { MultiviewCapability.maxTiles(device) }
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
     val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient) }
     val playlistMode by settings.playlistMode.collectAsState()
@@ -146,6 +149,27 @@ fun MultiviewScreen(
     var zoomed by remember { mutableStateOf(false) }
     var swapFrom by remember { mutableStateOf<Int?>(null) }
     var dialog by remember { mutableStateOf<MvDialog>(MvDialog.None) }
+    // The first time a phone goes past two tiles, however they got there (the picker here, or
+    // "add to multiview" from a channel), say once what more streams cost.
+    var phoneNotice by remember { mutableStateOf(false) }
+    LaunchedEffect(state.count) {
+        if (device.isPhone && state.count > MultiviewCapability.PHONE_COMFORT_TILES &&
+            !settings.multiviewPhoneNoticeSeen
+        ) {
+            settings.markMultiviewPhoneNoticeSeen()
+            phoneNotice = true
+        }
+    }
+    if (phoneNotice) {
+        AlertDialog(
+            onDismissRequest = { phoneNotice = false },
+            title = { Text(stringResource(R.string.mv_phone_notice_title)) },
+            text = { Text(stringResource(R.string.mv_phone_notice_body)) },
+            confirmButton = {
+                TextButton(onClick = { phoneNotice = false }) { Text(stringResource(R.string.mv_phone_notice_ok)) }
+            },
+        )
+    }
     val channels = remember { mutableStateMapOf<Long, Channel>() }
     // Each tile's player state, reported up from the tiles so one tile's failure can be explained
     // by what the others from the same provider are doing.

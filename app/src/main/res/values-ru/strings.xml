@@ -1159,4 +1159,7 @@
     <string name="channel_locked_hint">Нажмите OK или коснитесь экрана, чтобы ввести PIN.</string>
     <string name="channel_locked_elsewhere">Этот канал заблокирован. Включите его в OpenTV и сначала введите PIN.</string>
     <string name="backup_restored_from_copy">%1$s недоступен, поэтому каналы взяты из резервной копии. Они обновятся, когда плейлист снова будет доступен.</string>
+    <string name="mv_phone_notice_title">Больше каналов — больше нагрузка</string>
+    <string name="mv_phone_notice_body">Каждая картинка — отдельный поток. При трёх или четырёх воспроизведение может прерываться, телефон — нагреваться, а трафика уйдёт больше. Провайдер также может ограничивать число одновременных потоков. Если картинки зависают, вернитесь к двум.</string>
+    <string name="mv_phone_notice_ok">Понятно</string>
 </resources>

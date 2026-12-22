@@ -1130,4 +1130,7 @@
     <string name="channel_locked_hint">برای وارد کردن پین، OK را بزنید یا روی صفحه ضربه بزنید.</string>
     <string name="channel_locked_elsewhere">این کانال قفل است. آن را در OpenTV پخش کنید و ابتدا پین را وارد کنید.</string>
     <string name="backup_restored_from_copy">دسترسی به %1$s ممکن نبود، بنابراین کانال‌هایش از نسخهٔ پشتیبان آمد. وقتی فهرست پخش دوباره آنلاین شود به‌روز می‌شوند.</string>
+    <string name="mv_phone_notice_title">کانال‌های بیشتر، بار بیشتر</string>
+    <string name="mv_phone_notice_body">هر تصویر یک پخش جداگانه است. با سه یا چهار تصویر ممکن است پخش تکه‌تکه شود، گوشی گرم شود و داده بیشتری مصرف کنید. ارائه‌دهنده شما هم ممکن است تعداد پخش‌های هم‌زمان را محدود کند. اگر تصاویر ثابت ماندند، به دو برگردید.</string>
+    <string name="mv_phone_notice_ok">متوجه شدم</string>
 </resources>

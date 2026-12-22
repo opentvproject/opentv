@@ -1114,4 +1114,7 @@
     <string name="channel_locked_hint">Nhấn OK hoặc chạm vào màn hình để nhập mã PIN.</string>
     <string name="channel_locked_elsewhere">Kênh này đã bị khóa. Hãy phát trong OpenTV và nhập mã PIN trước.</string>
     <string name="backup_restored_from_copy">Không thể kết nối %1$s nên các kênh được lấy từ bản sao lưu. Chúng sẽ được cập nhật khi danh sách phát trực tuyến trở lại.</string>
+    <string name="mv_phone_notice_title">Nhiều kênh hơn, tải nặng hơn</string>
+    <string name="mv_phone_notice_body">Mỗi hình là một luồng riêng. Với ba hoặc bốn hình, phát có thể bị giật, điện thoại có thể nóng và tốn nhiều dữ liệu hơn. Nhà cung cấp của bạn cũng có thể giới hạn số luồng phát cùng lúc. Nếu hình bị đứng, hãy quay lại hai hình.</string>
+    <string name="mv_phone_notice_ok">Đã hiểu</string>
 </resources>

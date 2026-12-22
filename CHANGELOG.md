@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.15.7
 
+- **Up to four channels in Multiview on phones.** Phones were limited to two. A phone can now show
+  up to four, still within what its memory and video decoders can handle. The first time you go
+  past two, a short note explains that more streams can stutter, warm the phone, use more data and
+  run into your provider's limit on streams at once. (#132)
+- **Tidier external player button in the film and episode player.** It's now just the ↗ icon, the
+  same size as the other buttons; on a phone the full label wrapped onto four lines. On a TV the
+  label appears when the button is highlighted. (#132)
 - **Database safety:** the wipe-and-rebuild fallback is now limited to databases from the very
   first builds (version 1), which have no upgrade step. A schema change without a matching
   migration from any later version now fails loudly instead of silently wiping favourites,
@@ -10,6 +17,7 @@
   and the CI build now also assembles the release APK so release-only breakage shows up early.
 - **Update downloads are size-checked:** an in-app update whose downloaded file does not match
   the size the release advertises is rejected instead of being handed to the installer.
+  (#127, thanks @chewablemonkey)
 
 ## 0.15.6
 

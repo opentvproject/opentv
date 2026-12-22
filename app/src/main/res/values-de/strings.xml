@@ -1129,4 +1129,7 @@
     <string name="channel_locked_hint">Drücke OK oder tippe auf den Bildschirm, um die PIN einzugeben.</string>
     <string name="channel_locked_elsewhere">Dieser Sender ist gesperrt. Spiele ihn in OpenTV ab und gib zuerst die PIN ein.</string>
     <string name="backup_restored_from_copy">%1$s war nicht erreichbar, daher stammen die Sender aus der Sicherung. Sie werden aktualisiert, sobald die Playlist wieder online ist.</string>
+    <string name="mv_phone_notice_title">Mehr Sender, mehr Last</string>
+    <string name="mv_phone_notice_body">Jedes Bild ist ein eigener Stream. Bei drei oder vier kann die Wiedergabe ruckeln, dein Handy warm werden und du verbrauchst mehr Daten. Dein Anbieter begrenzt eventuell auch, wie viele Streams gleichzeitig laufen. Wenn Bilder einfrieren, geh zurück auf zwei.</string>
+    <string name="mv_phone_notice_ok">Verstanden</string>
 </resources>

@@ -1190,4 +1190,7 @@
     <string name="channel_locked_hint">اضغط OK أو انقر على الشاشة لإدخال رمز PIN.</string>
     <string name="channel_locked_elsewhere">هذه القناة مقفلة. شغّلها في OpenTV وأدخل رمز PIN أولًا.</string>
     <string name="backup_restored_from_copy">تعذّر الوصول إلى %1$s، لذلك أُخذت قنواته من النسخة الاحتياطية. ستُحدَّث عندما تعود قائمة التشغيل متاحة.</string>
+    <string name="mv_phone_notice_title">قنوات أكثر، جهد أكبر</string>
+    <string name="mv_phone_notice_body">كل صورة بثّ مستقل. مع ثلاث أو أربع صور قد يتقطّع التشغيل، وقد يسخن هاتفك وتستهلك بيانات أكثر. وقد يحدّ مزوّدك أيضًا من عدد البثوث في الوقت نفسه. إذا تجمّدت الصور فارجع إلى صورتين.</string>
+    <string name="mv_phone_notice_ok">حسنًا</string>
 </resources>

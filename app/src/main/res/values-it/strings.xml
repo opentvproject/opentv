@@ -1129,4 +1129,7 @@
     <string name="channel_locked_hint">Premi OK o tocca lo schermo per inserire il PIN.</string>
     <string name="channel_locked_elsewhere">Questo canale è bloccato. Riproducilo in OpenTV e inserisci prima il PIN.</string>
     <string name="backup_restored_from_copy">%1$s non è raggiungibile, quindi i suoi canali vengono dal backup. Si aggiorneranno quando la playlist sarà di nuovo online.</string>
+    <string name="mv_phone_notice_title">Più canali, più lavoro</string>
+    <string name="mv_phone_notice_body">Ogni immagine è un flusso a sé. Con tre o quattro la riproduzione può scattare, il telefono può scaldarsi e userai più dati. Il tuo fornitore potrebbe anche limitare quanti flussi vanno in contemporanea. Se le immagini si bloccano, torna a due.</string>
+    <string name="mv_phone_notice_ok">Ho capito</string>
 </resources>

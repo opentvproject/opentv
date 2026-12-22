@@ -1145,4 +1145,7 @@
     <string name="channel_locked_hint">Apăsați OK sau atingeți ecranul pentru a introduce PIN-ul.</string>
     <string name="channel_locked_elsewhere">Acest canal este blocat. Redați-l în OpenTV și introduceți mai întâi PIN-ul.</string>
     <string name="backup_restored_from_copy">%1$s nu a putut fi accesat, așa că programele sale provin din copia de rezervă. Se vor actualiza când lista de redare va fi din nou online.</string>
+    <string name="mv_phone_notice_title">Mai multe canale, mai mult efort</string>
+    <string name="mv_phone_notice_body">Fiecare imagine este un flux separat. Cu trei sau patru, redarea poate sacada, telefonul se poate încălzi și vei folosi mai multe date. Furnizorul tău poate limita și câte fluxuri rulează simultan. Dacă imaginile îngheață, revino la două.</string>
+    <string name="mv_phone_notice_ok">Am înțeles</string>
 </resources>
