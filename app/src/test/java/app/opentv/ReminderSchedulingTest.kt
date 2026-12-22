@@ -47,6 +47,7 @@ class ReminderSchedulingTest {
 
     @Before
     fun setUp() {
+        ServiceLocator.resetForTests()
         graph.settings.setReminderLeadMinutes(0)
     }
 
@@ -54,6 +55,7 @@ class ReminderSchedulingTest {
     fun tearDown() {
         graph.settings.setReminderLeadMinutes(0)
         runBlocking { graph.reminderRepository.deleteEndedBefore(Long.MAX_VALUE) }
+        ServiceLocator.resetForTests()
     }
 
     @Test

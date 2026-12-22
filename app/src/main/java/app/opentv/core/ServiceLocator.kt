@@ -39,12 +39,28 @@ object ServiceLocator {
             instance ?: Graph(context.applicationContext).also { instance = it }
         }
 
+    /**
+     * Tests only. Robolectric gives every test a fresh sandbox, but this object outlives it, so
+     * without a reset the next test reuses a database whose SQLite connection belonged to the
+     * previous sandbox and fails with "Illegal connection pointer".
+     */
+    @androidx.annotation.VisibleForTesting
+    fun resetForTests() = synchronized(this) {
+        instance?.closeDatabase()
+        instance = null
+    }
+
     class Graph(context: Context) {
         private val appContext = context.applicationContext
 
         val settings: AppSettings by lazy { AppSettings.get(appContext) }
 
-        val database: OpenTvDatabase by lazy { OpenTvDatabase.build(context) }
+        private val databaseHolder = lazy { OpenTvDatabase.build(context) }
+        val database: OpenTvDatabase by databaseHolder
+
+        internal fun closeDatabase() {
+            if (databaseHolder.isInitialized()) database.close()
+        }
 
         val httpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
