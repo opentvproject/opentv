@@ -41,9 +41,9 @@ object MultiviewCapability {
     /** Tiles allowed on [device]. Below 2 means multiview isn't offered. */
     fun maxTiles(device: Device): Int {
         var cap = MultiviewState.MAX_TILES
-        // A phone's screen is too small for four, and a phone on mobile data shouldn't be pulling
-        // four streams anyway.
-        if (device.isPhone) cap = minOf(cap, PHONE_TILES)
+        // Phones used to stop at two. A recent phone plays four comfortably (#132), so a phone is
+        // held to the same memory and decoder limits as anything else, and is told once what
+        // more than [PHONE_COMFORT_TILES] costs (see the multiview screen).
         if (device.isLowRam || (device.totalRamMb in 1 until LOW_RAM_MB)) {
             cap = minOf(cap, 2)
         } else if (device.totalRamMb in 1 until MID_RAM_MB) {
@@ -68,6 +68,9 @@ object MultiviewCapability {
     }
 
     fun maxTiles(context: Context): Int = maxTiles(probe(context))
+
+    /** Tiles a phone plays without a word; past this it is told, once, what more will cost. */
+    const val PHONE_COMFORT_TILES = 2
 
     /**
      * The most instances any hardware AVC decoder will open, or the software one's when there is
@@ -94,7 +97,6 @@ object MultiviewCapability {
         }
 
     private const val AVC = "video/avc"
-    private const val PHONE_TILES = 2
     private const val LOW_RAM_MB = 1_600L
     private const val MID_RAM_MB = 2_600L
 }

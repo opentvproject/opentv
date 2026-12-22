@@ -1129,4 +1129,7 @@
     <string name="channel_locked_hint">Tryk på OK eller tryk på skærmen for at indtaste PIN.</string>
     <string name="channel_locked_elsewhere">Denne kanal er låst. Afspil den i OpenTV, og indtast PIN først.</string>
     <string name="backup_restored_from_copy">%1$s kunne ikke nås, så kanalerne kom fra sikkerhedskopien. De opdateres, når playlisten er online igen.</string>
+    <string name="mv_phone_notice_title">Flere kanaler, mere arbejde</string>
+    <string name="mv_phone_notice_body">Hvert billede er sin egen stream. Med tre eller fire kan afspilningen hakke, telefonen kan blive varm, og du bruger mere data. Din udbyder kan også begrænse, hvor mange streams der kan køre samtidig. Hvis billederne fryser, så gå tilbage til to.</string>
+    <string name="mv_phone_notice_ok">Forstået</string>
 </resources>

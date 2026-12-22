@@ -1159,4 +1159,7 @@
     <string name="channel_locked_hint">Stiskněte OK nebo klepněte na obrazovku a zadejte PIN.</string>
     <string name="channel_locked_elsewhere">Tento kanál je zamčený. Pusťte ho v OpenTV a nejdřív zadejte PIN.</string>
     <string name="backup_restored_from_copy">%1$s není dostupný, a tak se jeho kanály vzaly ze zálohy. Aktualizují se, až bude playlist zase online.</string>
+    <string name="mv_phone_notice_title">Více kanálů, více práce</string>
+    <string name="mv_phone_notice_body">Každý obraz je samostatný stream. Při třech nebo čtyřech se může přehrávání zasekávat, telefon se může zahřát a spotřebujete víc dat. Poskytovatel také může omezovat, kolik streamů běží najednou. Pokud obrazy zamrzají, vraťte se ke dvěma.</string>
+    <string name="mv_phone_notice_ok">Rozumím</string>
 </resources>

@@ -824,6 +824,13 @@ class AppSettings private constructor(context: Context) {
         _autoFrameRate.value = enabled
     }
 
+    /** Whether a phone has already been told what more than two multiview tiles cost. */
+    val multiviewPhoneNoticeSeen: Boolean get() = prefs.getBoolean(KEY_MV_PHONE_NOTICE, false)
+
+    fun markMultiviewPhoneNoticeSeen() {
+        prefs.edit().putBoolean(KEY_MV_PHONE_NOTICE, true).apply()
+    }
+
     // ---- Content types -----------------------------------------------------------------------
 
     /**
@@ -1290,6 +1297,7 @@ class AppSettings private constructor(context: Context) {
 
         private const val KEY_TIMESHIFT_MINUTES = "timeshift_minutes"
         private const val KEY_AUTO_FRAME_RATE = "auto_frame_rate"
+        private const val KEY_MV_PHONE_NOTICE = "mv_phone_notice_seen"
         const val DEFAULT_TIMESHIFT_MINUTES = 30
         const val MIN_TIMESHIFT_MINUTES = 5
         const val MAX_TIMESHIFT_MINUTES = 120

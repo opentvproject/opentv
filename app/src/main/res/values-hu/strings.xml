@@ -1130,4 +1130,7 @@
     <string name="channel_locked_hint">Nyomja meg az OK gombot, vagy koppintson a képernyőre a PIN megadásához.</string>
     <string name="channel_locked_elsewhere">Ez a csatorna zárolva van. Indítsa el az OpenTV-ben, és először adja meg a PIN-kódot.</string>
     <string name="backup_restored_from_copy">A(z) %1$s nem érhető el, ezért a csatornái a biztonsági mentésből származnak. Frissülnek, amikor a lejátszási lista újra elérhető.</string>
+    <string name="mv_phone_notice_title">Több csatorna, több munka</string>
+    <string name="mv_phone_notice_body">Minden kép külön adatfolyam. Három vagy négy képnél akadozhat a lejátszás, felmelegedhet a telefon, és több adatot használsz. A szolgáltatód is korlátozhatja, hány adatfolyam mehet egyszerre. Ha a képek lefagynak, térj vissza kettőre.</string>
+    <string name="mv_phone_notice_ok">Értem</string>
 </resources>

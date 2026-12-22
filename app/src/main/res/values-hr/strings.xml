@@ -1145,4 +1145,7 @@
     <string name="channel_locked_hint">Pritisnite OK ili dodirnite zaslon za unos PIN-a.</string>
     <string name="channel_locked_elsewhere">Ovaj je kanal zaključan. Pokrenite ga u OpenTV-u i najprije unesite PIN.</string>
     <string name="backup_restored_from_copy">%1$s nije dostupan pa su njegovi kanali preuzeti iz sigurnosne kopije. Ažurirat će se kad popis opet bude na mreži.</string>
+    <string name="mv_phone_notice_title">Više kanala, više posla</string>
+    <string name="mv_phone_notice_body">Svaka slika je zaseban stream. S tri ili četiri reprodukcija može zastajkivati, telefon se može zagrijati i trošit ćete više podataka. Vaš pružatelj može i ograničiti koliko streamova radi istodobno. Ako se slike zamrzavaju, vratite se na dvije.</string>
+    <string name="mv_phone_notice_ok">U redu</string>
 </resources>

@@ -1115,4 +1115,7 @@
     <string name="channel_locked_hint">OKを押すか画面をタップしてPINを入力してください。</string>
     <string name="channel_locked_elsewhere">このチャンネルはロックされています。OpenTVで再生し、先にPINを入力してください。</string>
     <string name="backup_restored_from_copy">%1$s に接続できなかったため、チャンネルはバックアップから復元しました。プレイリストがオンラインに戻ると更新されます。</string>
+    <string name="mv_phone_notice_title">チャンネルが増えると負荷も増えます</string>
+    <string name="mv_phone_notice_body">画面ごとに別々のストリームを再生します。3〜4画面では再生が途切れたり、スマートフォンが熱くなったり、データ使用量が増えたりすることがあります。プロバイダーが同時に再生できるストリーム数を制限している場合もあります。映像が止まる場合は2画面に戻してください。</string>
+    <string name="mv_phone_notice_ok">OK</string>
 </resources>

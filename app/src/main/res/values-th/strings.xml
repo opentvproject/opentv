@@ -1115,4 +1115,7 @@
     <string name="channel_locked_hint">กด OK หรือแตะหน้าจอเพื่อใส่ PIN</string>
     <string name="channel_locked_elsewhere">ช่องนี้ถูกล็อก เล่นใน OpenTV และใส่ PIN ก่อน</string>
     <string name="backup_restored_from_copy">เชื่อมต่อ %1$s ไม่ได้ จึงนำช่องมาจากข้อมูลสำรอง ช่องจะอัปเดตเมื่อเพลย์ลิสต์กลับมาออนไลน์</string>
+    <string name="mv_phone_notice_title">ช่องมากขึ้น ภาระก็มากขึ้น</string>
+    <string name="mv_phone_notice_body">แต่ละภาพคือสตรีมแยกกัน หากดูสามหรือสี่ภาพ การเล่นอาจกระตุก โทรศัพท์อาจร้อน และใช้อินเทอร์เน็ตมากขึ้น ผู้ให้บริการอาจจำกัดจำนวนสตรีมที่เล่นพร้อมกันด้วย หากภาพค้าง ให้กลับไปใช้สองภาพ</string>
+    <string name="mv_phone_notice_ok">เข้าใจแล้ว</string>
 </resources>

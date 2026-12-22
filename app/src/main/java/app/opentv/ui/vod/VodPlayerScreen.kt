@@ -768,7 +768,13 @@ fun VodPlayerScreen(
                     // OpenTV can read.
                     if (streamUrl.startsWith("http", ignoreCase = true)) {
                         Spacer(Modifier.width(10.dp))
-                        VodChip(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.guide_open_external)) {
+                        // Icon only, the size of its neighbours: the full label wrapped onto four
+                        // lines on a phone (#132). A remote's focus spells it out.
+                        VodChip(
+                            Icons.AutoMirrored.Filled.OpenInNew,
+                            stringResource(R.string.guide_open_external),
+                            labelOnlyWhenFocused = true,
+                        ) {
                             val at = controller.player.currentPosition
                             paused = true
                             controller.player.playWhenReady = false
@@ -939,6 +945,8 @@ private fun VodChip(
     label: String,
     focusRequester: FocusRequester? = null,
     modifier: Modifier = Modifier,
+    /** Show just the icon until the chip has the focus; the label still reaches TalkBack. */
+    labelOnlyWhenFocused: Boolean = false,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -973,8 +981,17 @@ private fun VodChip(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = label, tint = content)
-        Spacer(Modifier.width(6.dp))
-        Text(label, style = MaterialTheme.typography.labelLarge, color = content)
+        if (!labelOnlyWhenFocused || focused) {
+            Spacer(Modifier.width(6.dp))
+            // One line always: a chip that wraps grows taller than the rest of the bar.
+            Text(
+                label,
+                style = MaterialTheme.typography.labelLarge,
+                color = content,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
     }
 }
 

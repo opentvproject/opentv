@@ -1129,4 +1129,7 @@
     <string name="channel_locked_hint">PIN girmek için OK\'a basın veya ekrana dokunun.</string>
     <string name="channel_locked_elsewhere">Bu kanal kilitli. OpenTV\'de oynatın ve önce PIN\'i girin.</string>
     <string name="backup_restored_from_copy">%1$s adresine ulaşılamadı, bu yüzden kanalları yedekten alındı. Oynatma listesi yeniden çevrimiçi olduğunda güncellenecekler.</string>
+    <string name="mv_phone_notice_title">Daha çok kanal, daha çok yük</string>
+    <string name="mv_phone_notice_body">Her görüntü ayrı bir yayın akışıdır. Üç ya da dörtte oynatma takılabilir, telefonunuz ısınabilir ve daha fazla veri kullanırsınız. Sağlayıcınız aynı anda oynatılabilecek akış sayısını da sınırlayabilir. Görüntüler donarsa ikiye geri dönün.</string>
+    <string name="mv_phone_notice_ok">Anladım</string>
 </resources>

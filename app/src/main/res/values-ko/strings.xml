@@ -1115,4 +1115,7 @@
     <string name="channel_locked_hint">PIN을 입력하려면 OK를 누르거나 화면을 탭하세요.</string>
     <string name="channel_locked_elsewhere">이 채널은 잠겨 있습니다. OpenTV에서 재생하고 먼저 PIN을 입력하세요.</string>
     <string name="backup_restored_from_copy">%1$s에 연결할 수 없어 채널을 백업에서 가져왔습니다. 재생목록이 다시 온라인이 되면 업데이트됩니다.</string>
+    <string name="mv_phone_notice_title">채널이 많을수록 부담도 커집니다</string>
+    <string name="mv_phone_notice_body">화면마다 별도의 스트림입니다. 3~4개를 보면 재생이 끊기거나 휴대폰이 뜨거워지고 데이터를 더 많이 쓸 수 있습니다. 제공업체가 동시에 재생할 수 있는 스트림 수를 제한할 수도 있습니다. 화면이 멈추면 2개로 돌아가세요.</string>
+    <string name="mv_phone_notice_ok">확인</string>
 </resources>

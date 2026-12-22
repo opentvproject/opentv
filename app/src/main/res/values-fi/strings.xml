@@ -1130,4 +1130,7 @@
     <string name="channel_locked_hint">Paina OK tai napauta näyttöä syöttääksesi PIN-koodin.</string>
     <string name="channel_locked_elsewhere">Tämä kanava on lukittu. Toista se OpenTV:ssä ja syötä ensin PIN.</string>
     <string name="backup_restored_from_copy">%1$s ei ollut tavoitettavissa, joten sen kanavat haettiin varmuuskopiosta. Ne päivittyvät, kun soittolista on taas verkossa.</string>
+    <string name="mv_phone_notice_title">Enemmän kanavia, enemmän työtä</string>
+    <string name="mv_phone_notice_body">Jokainen kuva on oma lähetyksensä. Kolmella tai neljällä toisto voi nykiä, puhelin voi lämmetä ja dataa kuluu enemmän. Palveluntarjoajasi voi myös rajoittaa, montako lähetystä toistuu kerralla. Jos kuvat jäätyvät, palaa kahteen.</string>
+    <string name="mv_phone_notice_ok">Selvä</string>
 </resources>
