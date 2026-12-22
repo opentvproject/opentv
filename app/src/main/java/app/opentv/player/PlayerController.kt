@@ -305,15 +305,22 @@ class PlayerController(
      * fallback on, so a codec that refuses to start is not the end of the road. Otherwise this
      * is ExoPlayer's default factory. Either way the emulator's decoders lose seamless
      * resolution switching, which they get wrong (see [EmulatorDecoderWorkaround]).
+     *
+     * Both carry the bundled FFmpeg audio decoder behind the device's own ones (issue #125): a box
+     * with no decoder for a channel's Dolby Digital, DTS or TrueHD sound, and no amplifier to pass it
+     * through to, would otherwise play the picture in silence. The device's decoders, and passthrough,
+     * still come first.
      */
     private val renderersFactory: DefaultRenderersFactory =
         if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
             DefaultRenderersFactory(context)
                 .setMediaCodecSelector(EmulatorDecoderWorkaround(SoftwareFirstCodecSelector()))
                 .setEnableDecoderFallback(true)
+                .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
         } else {
             DefaultRenderersFactory(context)
                 .setMediaCodecSelector(EmulatorDecoderWorkaround(MediaCodecSelector.DEFAULT))
+                .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
         }
 
     val player: ExoPlayer = ExoPlayer.Builder(context)

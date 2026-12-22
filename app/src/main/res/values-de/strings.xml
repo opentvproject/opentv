@@ -1122,4 +1122,11 @@
     <string name="rec_slot_next">nächste: %1$s</string>
     <string name="recset_saf_network_hint">Hier funktioniert jeder Ordner, den die Systemauswahl anzeigt, nicht nur USB-Laufwerke: Eine Speicher-App, die Netzwerkfreigaben (SMB) oder Cloud-Ordner zur Auswahl hinzufügt, ermöglicht direkte Aufnahmen dorthin. Aufnahmen in einen Netzwerkordner brauchen eine stabile Verbindung.</string>
     <string name="recset_saf_unreachable">Dieser Ordner ist gerade nicht erreichbar. Schließe das Laufwerk wieder an, überprüfe die Speicher-App oder wähle den Ordner erneut.</string>
+    <string name="channels_lock">Sperren</string>
+    <string name="channels_locked">Gesperrt</string>
+    <string name="channel_lock_set_pin">Wähle eine vierstellige Jugendschutz-PIN. Gesperrte Sender fragen danach, bevor sie abspielen.</string>
+    <string name="channel_locked_title">%1$s ist gesperrt</string>
+    <string name="channel_locked_hint">Drücke OK oder tippe auf den Bildschirm, um die PIN einzugeben.</string>
+    <string name="channel_locked_elsewhere">Dieser Sender ist gesperrt. Spiele ihn in OpenTV ab und gib zuerst die PIN ein.</string>
+    <string name="backup_restored_from_copy">%1$s war nicht erreichbar, daher stammen die Sender aus der Sicherung. Sie werden aktualisiert, sobald die Playlist wieder online ist.</string>
 </resources>

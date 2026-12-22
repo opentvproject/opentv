@@ -2,13 +2,44 @@
 
 ## Unreleased
 
-- **Database safety:** the destructive-migration fallback has been removed. A schema change
-  without a matching migration now fails loudly instead of silently wiping favourites,
+- **Database safety:** the wipe-and-rebuild fallback is now limited to databases from the very
+  first builds (version 1), which have no upgrade step. A schema change without a matching
+  migration from any later version now fails loudly instead of silently wiping favourites,
   overrides and recordings.
 - **Release safety:** the release workflow now refuses to publish without a signing keystore,
   and the CI build now also assembles the release APK so release-only breakage shows up early.
 - **Update downloads are size-checked:** an in-app update whose downloaded file does not match
   the size the release advertises is rejected instead of being handed to the installer.
+
+## 0.15.6
+
+- **External player easier to find for films and shows.** Every episode now has an "Open in external
+  player" button next to its download button, instead of only a long press that was easy to miss.
+  The film and episode player has the same button: it pauses OpenTV and hands the video to your
+  chosen app (VLC, MX Player…). VLC carries on from where you were. (#132)
+
+## 0.15.5
+
+- **Backups keep a copy of your playlists' channels.** If a playlist's website is offline when you
+  restore a backup on another device, its channels now come from the copy in the backup and play
+  straight away. They update as usual once the playlist is back online. A backup without logins
+  only keeps copies of public playlists, because a provider's channel addresses usually contain
+  your account. (#129)
+
+## 0.15.4
+
+- **Sound on channels with Dolby Digital, DTS or TrueHD audio.** Some HD and 4K channels carry their
+  sound as Dolby Digital (AC-3), Dolby Digital Plus (E-AC-3), DTS or TrueHD. A TV box that has no
+  decoder for that format, and no amplifier to pass it on to, played the picture in silence. OpenTV
+  now carries FFmpeg's audio decoders and uses them when the device can't decode a format itself.
+  The device's own decoders, and passthrough to a soundbar or amplifier, still come first. The
+  download is about 3 MB bigger. (#125)
+- **Lock single channels behind the parental PIN.** Settings → Channels now has a Lock switch next to
+  Show. A locked channel stays in the guide, but shows "locked" instead of playing until the PIN is
+  entered, by remote number keys, the d-pad or touch. Switching to another channel locks it again.
+  If no PIN is set yet, locking the first channel asks you to choose one. A locked channel is not
+  previewed in the guide, and its catch-up, recordings, multiview tiles and external players wait
+  for the PIN too. Locks are kept in backups. (#126)
 
 ## 0.15.3
 

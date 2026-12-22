@@ -127,7 +127,7 @@ internal fun ZapNumberPad(
 }
 
 @Composable
-private fun PadKey(
+internal fun PadKey(
     label: String,
     modifier: Modifier = Modifier,
     accent: Boolean = false,

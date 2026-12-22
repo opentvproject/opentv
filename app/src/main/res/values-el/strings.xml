@@ -1123,4 +1123,11 @@
     <string name="rec_slot_next">επόμενη: %1$s</string>
     <string name="recset_saf_network_hint">Εδώ λειτουργεί κάθε φάκελος που εμφανίζει το εργαλείο επιλογής του συστήματος, όχι μόνο οι μονάδες USB: μια εφαρμογή αποθήκευσης που προσθέτει κοινόχρηστους φακέλους δικτύου (SMB) ή φακέλους cloud στο εργαλείο επιλογής σάς επιτρέπει να εγγράφετε απευθείας σε αυτούς. Η εγγραφή σε φάκελο δικτύου χρειάζεται σταθερή σύνδεση.</string>
     <string name="recset_saf_unreachable">Αυτός ο φάκελος δεν είναι προσβάσιμος αυτή τη στιγμή. Συνδέστε ξανά τη μονάδα, ελέγξτε την εφαρμογή αποθήκευσης ή επιλέξτε ξανά τον φάκελο.</string>
+    <string name="channels_lock">Κλείδωμα</string>
+    <string name="channels_locked">Κλειδωμένο</string>
+    <string name="channel_lock_set_pin">Επιλέξτε 4ψήφιο γονικό PIN. Τα κλειδωμένα κανάλια το ζητούν πριν παίξουν.</string>
+    <string name="channel_locked_title">Το %1$s είναι κλειδωμένο</string>
+    <string name="channel_locked_hint">Πατήστε OK ή αγγίξτε την οθόνη για να εισαγάγετε το PIN.</string>
+    <string name="channel_locked_elsewhere">Αυτό το κανάλι είναι κλειδωμένο. Παίξτε το στο OpenTV και εισαγάγετε πρώτα το PIN.</string>
+    <string name="backup_restored_from_copy">Δεν ήταν δυνατή η πρόσβαση στο %1$s, οπότε τα κανάλια του ήρθαν από το αντίγραφο ασφαλείας. Θα ενημερωθούν όταν η λίστα είναι ξανά online.</string>
 </resources>

@@ -1122,4 +1122,11 @@
     <string name="rec_slot_next">próxima: %1$s</string>
     <string name="recset_saf_network_hint">Qualquer pasta que o seletor do sistema mostre funciona aqui, não só unidades USB: uma app de armazenamento que adicione ao seletor partilhas de rede (SMB) ou pastas na nuvem permite gravar diretamente nelas. Gravar numa pasta de rede requer uma ligação estável.</string>
     <string name="recset_saf_unreachable">Não é possível aceder a esta pasta neste momento. Volte a ligar a unidade, verifique a app de armazenamento ou escolha a pasta novamente.</string>
+    <string name="channels_lock">Bloquear</string>
+    <string name="channels_locked">Bloqueado</string>
+    <string name="channel_lock_set_pin">Escolha um PIN parental de 4 dígitos. Os canais bloqueados pedem-no antes de reproduzir.</string>
+    <string name="channel_locked_title">%1$s está bloqueado</string>
+    <string name="channel_locked_hint">Prima OK ou toque no ecrã para introduzir o PIN.</string>
+    <string name="channel_locked_elsewhere">Este canal está bloqueado. Reproduza-o no OpenTV e introduza primeiro o PIN.</string>
+    <string name="backup_restored_from_copy">Não foi possível aceder a %1$s, por isso os canais vieram da cópia de segurança. Serão atualizados quando a lista voltar a estar online.</string>
 </resources>

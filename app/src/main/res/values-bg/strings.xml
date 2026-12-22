@@ -1123,4 +1123,11 @@
     <string name="rec_slot_next">следващ: %1$s</string>
     <string name="recset_saf_network_hint">Тук работи всяка папка, която системният избор на файлове показва, не само USB устройства: приложение за съхранение, което добавя мрежови споделяния (SMB) или облачни папки към избора, ви позволява да записвате направо в тях. Записът в мрежова папка изисква стабилна връзка.</string>
     <string name="recset_saf_unreachable">Тази папка не е достъпна в момента. Свържете отново устройството, проверете приложението за съхранение или изберете папката отново.</string>
+    <string name="channels_lock">Заключване</string>
+    <string name="channels_locked">Заключен</string>
+    <string name="channel_lock_set_pin">Изберете 4-цифрен родителски ПИН. Заключените канали го искат, преди да започнат.</string>
+    <string name="channel_locked_title">%1$s е заключен</string>
+    <string name="channel_locked_hint">Натиснете OK или докоснете екрана, за да въведете ПИН.</string>
+    <string name="channel_locked_elsewhere">Този канал е заключен. Пуснете го в OpenTV и първо въведете ПИН.</string>
+    <string name="backup_restored_from_copy">%1$s не е достъпен, затова каналите му са взети от резервното копие. Ще се обновят, когато плейлистът отново е онлайн.</string>
 </resources>

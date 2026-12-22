@@ -1153,4 +1153,11 @@
     <string name="rec_slot_next">ďalšie: %1$s</string>
     <string name="recset_saf_network_hint">Funguje tu akýkoľvek priečinok, ktorý ukáže systémový výber, nielen USB disky: aplikácia úložiska, ktorá do výberu pridá sieťové zdieľania (SMB) alebo cloudové priečinky, vám umožní nahrávať priamo do nich. Nahrávanie do sieťového priečinka vyžaduje stabilné pripojenie.</string>
     <string name="recset_saf_unreachable">Tento priečinok je momentálne nedostupný. Znova pripojte disk, skontrolujte aplikáciu úložiska alebo priečinok vyberte znova.</string>
+    <string name="channels_lock">Zamknúť</string>
+    <string name="channels_locked">Zamknuté</string>
+    <string name="channel_lock_set_pin">Zvoľte štvormiestny rodičovský PIN. Zamknuté kanály si oň pred prehrávaním vypýtajú.</string>
+    <string name="channel_locked_title">%1$s je zamknutý</string>
+    <string name="channel_locked_hint">Stlačte OK alebo ťuknite na obrazovku a zadajte PIN.</string>
+    <string name="channel_locked_elsewhere">Tento kanál je zamknutý. Pustite ho v OpenTV a najprv zadajte PIN.</string>
+    <string name="backup_restored_from_copy">%1$s nie je dostupný, a tak sa jeho kanály vzali zo zálohy. Aktualizujú sa, keď bude playlist znova online.</string>
 </resources>

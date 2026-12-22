@@ -1122,4 +1122,11 @@
     <string name="rec_slot_next">prochain : %1$s</string>
     <string name="recset_saf_network_hint">Tout dossier proposé par le sélecteur du système fonctionne ici, pas seulement les clés USB : une application de stockage qui ajoute des partages réseau (SMB) ou des dossiers cloud au sélecteur vous permet d\'y enregistrer directement. L\'enregistrement vers un dossier réseau nécessite une connexion stable.</string>
     <string name="recset_saf_unreachable">Ce dossier est inaccessible pour le moment. Rebranchez le disque, vérifiez l\'application de stockage ou choisissez à nouveau le dossier.</string>
+    <string name="channels_lock">Verrouiller</string>
+    <string name="channels_locked">Verrouillée</string>
+    <string name="channel_lock_set_pin">Choisissez un code PIN parental à 4 chiffres. Les chaînes verrouillées le demandent avant de se lancer.</string>
+    <string name="channel_locked_title">%1$s est verrouillée</string>
+    <string name="channel_locked_hint">Appuyez sur OK ou touchez l\'écran pour saisir le code PIN.</string>
+    <string name="channel_locked_elsewhere">Cette chaîne est verrouillée. Lancez-la dans OpenTV et saisissez d\'abord le code PIN.</string>
+    <string name="backup_restored_from_copy">%1$s est injoignable, ses chaînes viennent donc de la sauvegarde. Elles seront mises à jour quand la playlist sera de nouveau en ligne.</string>
 </resources>

@@ -7,6 +7,7 @@ package app.opentv.core
 
 import android.content.Context
 import android.content.SharedPreferences
+import app.opentv.data.model.Channel
 import app.opentv.data.model.StreamKind
 import app.opentv.data.model.StremioAddon
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -302,6 +303,52 @@ class AppSettings private constructor(context: Context) {
 
     fun setHiddenUnlocked(unlocked: Boolean) {
         _hiddenUnlocked.value = unlocked
+    }
+
+    // ---- PIN-locked channels (issue #126) ----------------------------------------------------
+
+    /**
+     * Live channels that play only after the parental PIN, as [channelLockKey]s (`sourceId|streamId`:
+     * the provider's stream id is stable across refreshes, unlike the row id). Unlike a hidden
+     * category a locked channel stays in the guide; it is the picture and sound that wait for the PIN.
+     * A lock only bites while a PIN is set (see [needsPin]).
+     */
+    private val _lockedChannels =
+        MutableStateFlow(prefs.getStringSet(KEY_LOCKED_CHANNELS, emptySet())!!.toSet())
+    val lockedChannels: StateFlow<Set<String>> = _lockedChannels.asStateFlow()
+
+    /** Lock (or unlock) every copy in [channels]. Thread-safe. */
+    @Synchronized
+    fun setChannelsLocked(channels: Collection<Channel>, locked: Boolean) {
+        val keys = channels.map { channelLockKey(it.sourceId, it.streamId) }
+        val next = if (locked) _lockedChannels.value + keys else _lockedChannels.value - keys.toSet()
+        if (next == _lockedChannels.value) return
+        prefs.edit().putStringSet(KEY_LOCKED_CHANNELS, next).apply()
+        _lockedChannels.value = next
+    }
+
+    /** Whether [channel] is marked locked, whether or not a PIN is set. */
+    fun isChannelLocked(channel: Channel): Boolean =
+        channelLockKey(channel.sourceId, channel.streamId) in _lockedChannels.value
+
+    /**
+     * The channel unlocked by the last correct PIN, every copy of it. Never saved: it lasts only until
+     * something else is tuned (see [noteTuned]), so leaving the channel locks it again.
+     */
+    @Volatile private var unlockedChannelIds: Set<Long> = emptySet()
+
+    /** Whether playing [channel] has to ask for the PIN first. */
+    fun needsPin(channel: Channel): Boolean =
+        _pinIsSet.value && channel.id !in unlockedChannelIds && isChannelLocked(channel)
+
+    /** After a correct PIN: [ids] (the channel and its other copies) play until something else is tuned. */
+    fun unlockChannel(ids: Collection<Long>) {
+        unlockedChannelIds = ids.toSet()
+    }
+
+    /** Something is being tuned: anything but the unlocked channel locks that channel again. */
+    fun noteTuned(channelId: Long) {
+        if (channelId !in unlockedChannelIds) unlockedChannelIds = emptySet()
     }
 
     // ---- Decluttered (switched-off) categories -----------------------------------------------
@@ -1152,6 +1199,10 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_PIN_HASH = "parental_pin_hash"
         private const val KEY_HIDDEN_CATS = "hidden_categories"
         private const val KEY_OFF_CATS = "off_categories"
+        private const val KEY_LOCKED_CHANNELS = "locked_channels"
+
+        /** The [lockedChannels] key for one channel copy. */
+        fun channelLockKey(sourceId: Long, streamId: String): String = "$sourceId|$streamId"
 
         /** The [offCategories] key for one provider category. */
         fun categoryKey(sourceId: Long, categoryId: String?): String = "$sourceId|$categoryId"
@@ -1235,7 +1286,7 @@ class AppSettings private constructor(context: Context) {
         val SECRET_KEYS: Set<String> = setOf(KEY_SMB_PASS, KEY_TMDB_KEY, KEY_PIN_HASH)
 
         /** String-set keys whose entries begin `sourceId|`, which a restore has to renumber. */
-        val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS)
+        val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS, KEY_LOCKED_CHANNELS)
 
         private const val KEY_TIMESHIFT_MINUTES = "timeshift_minutes"
         private const val KEY_AUTO_FRAME_RATE = "auto_frame_rate"

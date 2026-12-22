@@ -1108,4 +1108,11 @@
     <string name="rec_slot_next">ครั้งถัดไป %1$s</string>
     <string name="recset_saf_network_hint">ใช้โฟลเดอร์ใดก็ได้ที่ตัวเลือกไฟล์ของระบบแสดง ไม่ใช่แค่ไดรฟ์ USB: แอปจัดเก็บข้อมูลที่เพิ่มการแชร์เครือข่าย (SMB) หรือโฟลเดอร์คลาวด์ลงในตัวเลือก จะให้คุณบันทึกลงในโฟลเดอร์เหล่านั้นได้โดยตรง การบันทึกลงโฟลเดอร์เครือข่ายต้องใช้การเชื่อมต่อที่เสถียร</string>
     <string name="recset_saf_unreachable">เข้าถึงโฟลเดอร์นี้ไม่ได้ในขณะนี้ เสียบไดรฟ์กลับเข้าไป ตรวจสอบแอปจัดเก็บข้อมูล หรือเลือกโฟลเดอร์อีกครั้ง</string>
+    <string name="channels_lock">ล็อก</string>
+    <string name="channels_locked">ล็อกอยู่</string>
+    <string name="channel_lock_set_pin">เลือก PIN ผู้ปกครอง 4 หลัก ช่องที่ล็อกจะขอ PIN ก่อนเล่น</string>
+    <string name="channel_locked_title">%1$s ถูกล็อก</string>
+    <string name="channel_locked_hint">กด OK หรือแตะหน้าจอเพื่อใส่ PIN</string>
+    <string name="channel_locked_elsewhere">ช่องนี้ถูกล็อก เล่นใน OpenTV และใส่ PIN ก่อน</string>
+    <string name="backup_restored_from_copy">เชื่อมต่อ %1$s ไม่ได้ จึงนำช่องมาจากข้อมูลสำรอง ช่องจะอัปเดตเมื่อเพลย์ลิสต์กลับมาออนไลน์</string>
 </resources>

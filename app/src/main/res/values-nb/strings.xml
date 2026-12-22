@@ -1122,4 +1122,11 @@
     <string name="rec_slot_next">neste %1$s</string>
     <string name="recset_saf_network_hint">Alle mapper som systemvelgeren viser, virker her, ikke bare USB-stasjoner: en lagringsapp som legger nettverksdelinger (SMB) eller skymapper til i velgeren, lar deg ta opp rett til dem. Opptak til en nettverksmappe krever en stabil tilkobling.</string>
     <string name="recset_saf_unreachable">Denne mappen kan ikke nås akkurat nå. Koble til stasjonen igjen, sjekk lagringsappen, eller velg mappen på nytt.</string>
+    <string name="channels_lock">Lås</string>
+    <string name="channels_locked">Låst</string>
+    <string name="channel_lock_set_pin">Velg en firesifret foreldre-PIN. Låste kanaler ber om den før de spiller.</string>
+    <string name="channel_locked_title">%1$s er låst</string>
+    <string name="channel_locked_hint">Trykk OK eller trykk på skjermen for å skrive inn PIN.</string>
+    <string name="channel_locked_elsewhere">Denne kanalen er låst. Spill den av i OpenTV og skriv inn PIN først.</string>
+    <string name="backup_restored_from_copy">%1$s kunne ikke nås, så kanalene kom fra sikkerhetskopien. De oppdateres når spillelisten er tilgjengelig igjen.</string>
 </resources>

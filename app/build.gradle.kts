@@ -14,8 +14,8 @@ android {
         applicationId = "app.opentv"
         minSdk = 23
         targetSdk = 36
-        versionCode = 40
-        versionName = "0.15.3"
+        versionCode = 43
+        versionName = "0.15.6"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -105,6 +105,12 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+        jniLibs {
+            // Compress native libraries in the APK. The FFmpeg audio decoder is ~1.6 MB per ABI;
+            // stored, it would add 6.6 MB to the download, compressed about half that. Android
+            // unpacks only the device's own ABI on install.
+            useLegacyPackaging = true
+        }
     }
 
     testOptions {
@@ -115,6 +121,13 @@ android {
     }
 
     sourceSets {
+        getByName("main") {
+            // FFmpeg's audio decoders, for sound formats a box has no decoder of its own for
+            // (Dolby Digital, DTS, TrueHD...; issue #125). Media3's FFmpeg glue plus prebuilt
+            // native libraries; ffmpeg-audio/build-natives.sh rebuilds those from source.
+            java.srcDir("$rootDir/ffmpeg-audio/java")
+            jniLibs.srcDir("$rootDir/ffmpeg-audio/jniLibs")
+        }
         getByName("debug") {
             // The exported Room schemas, so the migration tests can read the same files
             // the instrumented ones do. Without this, a migration that does not produce
@@ -174,6 +187,8 @@ dependencies {
     implementation(libs.zxing.core)
     // .xz XMLTV guides (gzip and zip come with the platform).
     implementation(libs.xz)
+    // Annotations only, for the bundled Media3 FFmpeg decoder source (ffmpeg-audio/java).
+    compileOnly(libs.checker.qual)
 
     // SMB/CIFS client for recording to a NAS (Synology etc.) and playing those recordings
     // back in-app over the network. Pure-Java SMB2/3, no native bits.

@@ -1122,4 +1122,11 @@
     <string name="rec_slot_next">sonraki: %1$s</string>
     <string name="recset_saf_network_hint">Sistem seçicisinin gösterdiği her klasör burada çalışır, yalnızca USB sürücüler değil: seçiciye ağ paylaşımları (SMB) veya bulut klasörleri ekleyen bir depolama uygulaması, doğrudan bunlara kayıt yapmanızı sağlar. Bir ağ klasörüne kayıt için kararlı bir bağlantı gerekir.</string>
     <string name="recset_saf_unreachable">Bu klasöre şu anda ulaşılamıyor. Sürücüyü yeniden takın, depolama uygulamasını kontrol edin veya klasörü yeniden seçin.</string>
+    <string name="channels_lock">Kilitle</string>
+    <string name="channels_locked">Kilitli</string>
+    <string name="channel_lock_set_pin">4 haneli bir ebeveyn PIN\'i seçin. Kilitli kanallar oynatmadan önce bunu sorar.</string>
+    <string name="channel_locked_title">%1$s kilitli</string>
+    <string name="channel_locked_hint">PIN girmek için OK\'a basın veya ekrana dokunun.</string>
+    <string name="channel_locked_elsewhere">Bu kanal kilitli. OpenTV\'de oynatın ve önce PIN\'i girin.</string>
+    <string name="backup_restored_from_copy">%1$s adresine ulaşılamadı, bu yüzden kanalları yedekten alındı. Oynatma listesi yeniden çevrimiçi olduğunda güncellenecekler.</string>
 </resources>

@@ -47,6 +47,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Dialpad
@@ -246,6 +247,9 @@ fun PlayerScreen(
     // The on-screen number pad, for touch screens and remotes with no digit keys.
     var numberPadVisible by remember { mutableStateOf(false) }
     var paused by remember { mutableStateOf(false) }
+    // The PIN-locked channel waiting for its PIN, and whether the PIN pad is up for it (#126).
+    var lockedChannel by remember { mutableStateOf<Channel?>(null) }
+    var pinPromptVisible by remember { mutableStateOf(false) }
     var resizeMode by remember { mutableIntStateOf(settings.playerResizeMode.value) }
 
     var controlsVisible by remember { mutableStateOf(true) }
@@ -300,6 +304,8 @@ fun PlayerScreen(
     var queue by remember { mutableStateOf(PlaybackQueue.items) }
 
     fun reveal() {
+        // A PIN-locked channel has nothing to control, and its bar would offer Record (#126).
+        if (lockedChannel != null) return
         controlsVisible = true
         // One thing at the bottom of the screen at a time. The control bar already names the
         // channel, so a banner behind it would just be the same text twice.
@@ -335,6 +341,19 @@ fun PlayerScreen(
         currentId = channel.id
         paused = false
         settings.lastChannelId = channel.id
+        // A PIN-locked channel (issue #126) shows nothing until the PIN is given. Tuning anything
+        // else locks the last unlocked channel again.
+        settings.noteTuned(channel.id)
+        if (settings.needsPin(channel)) {
+            if (timeshiftStatus.timeshifted) timeshift.release()
+            liveSession.stop()
+            lockedChannel = channel
+            pinPromptVisible = true
+            controlsVisible = false
+            return
+        }
+        lockedChannel = null
+        pinPromptVisible = false
         scope.launch {
             val source = graph.sourceRepository.byId(channel.sourceId)
             // Xtream/M3U carry a ready URL; a Stalker channel's URL is minted here from its cmd.
@@ -776,6 +795,10 @@ fun PlayerScreen(
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 val digit = keyToDigit(event.key)
                 when {
+                    // A locked channel: OK or a number key brings the PIN pad back.
+                    lockedChannel != null && (digit != null || isSelectKey(event.key)) -> {
+                        pinPromptVisible = true; true
+                    }
                     // Typing a channel number jumps to it, TiviMate-style.
                     digit != null -> {
                         numberEntry = (numberEntry + digit).take(ZapPolicy.MAX_DIGITS)
@@ -834,7 +857,13 @@ fun PlayerScreen(
             .focusRequester(rootFocus)
             .focusable()
             .pointerInput(Unit) {
-                detectTapGestures { if (controlsVisible) controlsVisible = false else reveal() }
+                detectTapGestures {
+                    when {
+                        lockedChannel != null -> pinPromptVisible = true
+                        controlsVisible -> controlsVisible = false
+                        else -> reveal()
+                    }
+                }
             },
     ) {
         AndroidView(
@@ -853,6 +882,37 @@ fun PlayerScreen(
             },
             update = { it.resizeMode = resizeMode },
         )
+
+        lockedChannel?.let { locked ->
+            val name = locked.shownName(settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL)
+            Column(
+                Modifier.align(Alignment.Center).padding(32.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Icon(Icons.Filled.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(48.dp))
+                Spacer(Modifier.height(12.dp))
+                Text(stringResource(R.string.channel_locked_title, name), color = Color.White, style = MaterialTheme.typography.headlineSmall)
+                if (!inPip) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(stringResource(R.string.channel_locked_hint), color = Color.White.copy(alpha = 0.75f))
+                }
+            }
+            if (pinPromptVisible && !inPip) {
+                EnterPinDialog(
+                    title = stringResource(R.string.channel_locked_title, name),
+                    subtitle = stringResource(R.string.parental_enter_pin),
+                    onSubmit = { pin ->
+                        settings.verifyPin(pin).also { ok ->
+                            if (ok) {
+                                settings.unlockChannel(variants.map { it.id } + locked.id)
+                                tuneTo(locked)
+                            }
+                        }
+                    },
+                    onCancel = { pinPromptVisible = false },
+                )
+            }
+        }
 
         if (numberPadVisible && !inPip) {
             ZapNumberPad(
@@ -977,7 +1037,8 @@ fun PlayerScreen(
         }
 
         AnimatedVisibility(
-            visible = controlsVisible && !inPip,
+            // No control bar on a PIN-locked channel: Record or Multiview would get round the lock.
+            visible = controlsVisible && !inPip && lockedChannel == null,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter),

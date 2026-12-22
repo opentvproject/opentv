@@ -1107,4 +1107,11 @@
     <string name="rec_slot_next">%1$s berikutnya</string>
     <string name="recset_saf_network_hint">Folder apa pun yang ditampilkan pemilih sistem bisa dipakai di sini, bukan hanya drive USB: aplikasi penyimpanan yang menambahkan folder jaringan (SMB) atau folder cloud ke pemilih memungkinkan Anda merekam langsung ke sana. Merekam ke folder jaringan memerlukan koneksi yang stabil.</string>
     <string name="recset_saf_unreachable">Folder ini tidak dapat dijangkau saat ini. Colokkan kembali drive-nya, periksa aplikasi penyimpanan, atau pilih ulang folder.</string>
+    <string name="channels_lock">Kunci</string>
+    <string name="channels_locked">Terkunci</string>
+    <string name="channel_lock_set_pin">Pilih PIN orang tua 4 digit. Saluran terkunci memintanya sebelum diputar.</string>
+    <string name="channel_locked_title">%1$s terkunci</string>
+    <string name="channel_locked_hint">Tekan OK atau ketuk layar untuk memasukkan PIN.</string>
+    <string name="channel_locked_elsewhere">Saluran ini terkunci. Putar di OpenTV dan masukkan PIN terlebih dahulu.</string>
+    <string name="backup_restored_from_copy">%1$s tidak dapat dijangkau, jadi salurannya diambil dari cadangan. Saluran akan diperbarui saat playlist online lagi.</string>
 </resources>

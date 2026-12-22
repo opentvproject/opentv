@@ -1138,4 +1138,11 @@
     <string name="rec_slot_next">sljedeće: %1$s</string>
     <string name="recset_saf_network_hint">Ovdje radi svaka mapa koju prikazuje sistemski birač, ne samo USB diskovi: aplikacija za pohranu koja biraču dodaje mrežne mape (SMB) ili mape u oblaku omogućuje vam snimanje izravno u njih. Snimanje u mrežnu mapu zahtijeva stabilnu vezu.</string>
     <string name="recset_saf_unreachable">Ova mapa trenutačno nije dostupna. Ponovno priključite disk, provjerite aplikaciju za pohranu ili ponovno odaberite mapu.</string>
+    <string name="channels_lock">Zaključaj</string>
+    <string name="channels_locked">Zaključano</string>
+    <string name="channel_lock_set_pin">Odaberite četveroznamenkasti roditeljski PIN. Zaključani kanali traže ga prije reprodukcije.</string>
+    <string name="channel_locked_title">%1$s je zaključan</string>
+    <string name="channel_locked_hint">Pritisnite OK ili dodirnite zaslon za unos PIN-a.</string>
+    <string name="channel_locked_elsewhere">Ovaj je kanal zaključan. Pokrenite ga u OpenTV-u i najprije unesite PIN.</string>
+    <string name="backup_restored_from_copy">%1$s nije dostupan pa su njegovi kanali preuzeti iz sigurnosne kopije. Ažurirat će se kad popis opet bude na mreži.</string>
 </resources>

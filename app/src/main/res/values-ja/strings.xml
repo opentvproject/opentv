@@ -1108,4 +1108,11 @@
     <string name="rec_slot_next">次回 %1$s</string>
     <string name="recset_saf_network_hint">USBドライブに限らず、システムのフォルダ選択画面に表示されるフォルダならどれでも使えます。ネットワーク共有（SMB）やクラウドフォルダを選択画面に追加するストレージアプリを使えば、そこへ直接録画できます。ネットワークフォルダへの録画には安定した接続が必要です。</string>
     <string name="recset_saf_unreachable">現在このフォルダにアクセスできません。ドライブを挿し直すか、ストレージアプリを確認するか、フォルダを選び直してください。</string>
+    <string name="channels_lock">ロック</string>
+    <string name="channels_locked">ロック中</string>
+    <string name="channel_lock_set_pin">4桁のペアレンタルPINを設定してください。ロックしたチャンネルは再生前にPINを求めます。</string>
+    <string name="channel_locked_title">%1$s はロックされています</string>
+    <string name="channel_locked_hint">OKを押すか画面をタップしてPINを入力してください。</string>
+    <string name="channel_locked_elsewhere">このチャンネルはロックされています。OpenTVで再生し、先にPINを入力してください。</string>
+    <string name="backup_restored_from_copy">%1$s に接続できなかったため、チャンネルはバックアップから復元しました。プレイリストがオンラインに戻ると更新されます。</string>
 </resources>

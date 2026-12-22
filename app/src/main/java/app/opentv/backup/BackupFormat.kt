@@ -7,6 +7,7 @@ package app.opentv.backup
 
 import app.opentv.core.AppSettings
 import app.opentv.data.model.LiveStreamFormat
+import app.opentv.data.model.Channel
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import kotlinx.serialization.Serializable
@@ -39,6 +40,8 @@ import kotlinx.serialization.json.longOrNull
  * - **Recurring recordings** (series links and daily or weekly time slots) and **saved
  *   multiviews**, keyed by provider and stream id like the channel choices.
  * - Film and episode favourites and watch history, in the device-sync bundle's own format.
+ * - A **copy of each playlist's channels**, for a playlist the file can carry (any, with logins; a
+ *   public one, without), used only when that playlist can't be downloaded on the restoring device.
  *
  * Never in it: anything describing this box rather than the viewer (a storage grant, a sync
  * identity, the last channel's local id), the guide itself (re-downloaded), and recordings (files).
@@ -93,6 +96,30 @@ data class BackupSource(
     val syncSeries: Boolean = true,
     /** True when the login was left out: the provider comes back switched off until it is typed. */
     val credentialsOmitted: Boolean = false,
+    /**
+     * A copy of a playlist provider's channels, used when its playlist can't be downloaded on the
+     * restoring device (the site is offline, say), so the channels still play there (#129). Only
+     * for M3U playlists, and only when the backup may carry what's in them (see
+     * [BackupCodec.mayCopyChannels]); empty otherwise.
+     */
+    val streams: List<BackupStream> = emptyList(),
+)
+
+/** One channel of a playlist, as the playlist described it. */
+@Serializable
+data class BackupStream(
+    val streamId: String,
+    val name: String,
+    val url: String,
+    val categoryId: String? = null,
+    val logoUrl: String? = null,
+    val epgChannelId: String? = null,
+    val number: Int? = null,
+    val tvArchiveDays: Int = 0,
+    val catchupSource: String? = null,
+    val catchupMode: String? = null,
+    val catchupCorrectionSecs: Int = 0,
+    val hidden: Boolean = false,
 )
 
 @Serializable
@@ -292,6 +319,53 @@ object BackupCodec {
             credentialsOmitted = true,
         )
     }
+
+    /**
+     * Whether a backup may carry a copy of [source]'s channels (#129). Only a playlist's: an Xtream or
+     * Stalker list is fetched with the login anyway. With logins included, any playlist; without them,
+     * only one the backup keeps whole because nothing in it looks like a login (a public list), since a
+     * paid provider's channel addresses usually carry the account in their path.
+     */
+    fun mayCopyChannels(source: Source, includeCredentials: Boolean): Boolean {
+        if (source.kind != SourceKind.M3U) return false
+        if (includeCredentials) return true
+        return isPublicAddress(source.url) &&
+            source.username.isNullOrEmpty() && source.password.isNullOrEmpty() && source.macAddress.isNullOrEmpty()
+    }
+
+    fun exportStream(channel: Channel) = BackupStream(
+        streamId = channel.streamId,
+        name = channel.name,
+        url = channel.streamUrl,
+        categoryId = channel.categoryId,
+        logoUrl = channel.logoUrl,
+        epgChannelId = channel.epgChannelId,
+        number = channel.number,
+        tvArchiveDays = if (channel.tvArchive) channel.tvArchiveDays else 0,
+        catchupSource = channel.catchupSource,
+        catchupMode = channel.catchupMode,
+        catchupCorrectionSecs = channel.catchupCorrectionSecs,
+        hidden = channel.hidden,
+    )
+
+    /** The channel as a fresh playlist download would have produced it, for [sourceId]. */
+    fun restoreStream(stream: BackupStream, sourceId: Long, sortIndex: Int) = Channel(
+        sourceId = sourceId,
+        streamId = stream.streamId,
+        name = stream.name,
+        categoryId = stream.categoryId,
+        logoUrl = stream.logoUrl,
+        epgChannelId = stream.epgChannelId,
+        tvArchive = stream.catchupSource != null,
+        tvArchiveDays = stream.tvArchiveDays,
+        catchupSource = stream.catchupSource,
+        catchupMode = stream.catchupMode,
+        catchupCorrectionSecs = stream.catchupCorrectionSecs,
+        number = stream.number,
+        streamUrl = stream.url,
+        hidden = stream.hidden,
+        sortIndex = sortIndex,
+    )
 
     /** A guide address kept whole when nothing in it looks like a login, otherwise its server. */
     private fun guideAddressWithoutLogin(url: String): String =

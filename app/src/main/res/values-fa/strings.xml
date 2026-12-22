@@ -1123,4 +1123,11 @@
     <string name="rec_slot_next">بعدی: %1$s</string>
     <string name="recset_saf_network_hint">هر پوشه‌ای که انتخابگر سیستم نشان می‌دهد اینجا کار می‌کند، نه فقط درایوهای USB: برنامه ذخیره‌سازی‌ای که اشتراک‌های شبکه (SMB) یا پوشه‌های ابری را به انتخابگر اضافه کند، امکان ضبط مستقیم در آن‌ها را می‌دهد. ضبط در پوشه شبکه به اتصال پایدار نیاز دارد.</string>
     <string name="recset_saf_unreachable">اکنون نمی‌توان به این پوشه دسترسی داشت. درایو را دوباره وصل کنید، برنامه ذخیره‌سازی را بررسی کنید، یا پوشه را دوباره انتخاب کنید.</string>
+    <string name="channels_lock">قفل</string>
+    <string name="channels_locked">قفل‌شده</string>
+    <string name="channel_lock_set_pin">یک پین والدین ۴ رقمی انتخاب کنید. کانال‌های قفل‌شده پیش از پخش آن را می‌خواهند.</string>
+    <string name="channel_locked_title">%1$s قفل است</string>
+    <string name="channel_locked_hint">برای وارد کردن پین، OK را بزنید یا روی صفحه ضربه بزنید.</string>
+    <string name="channel_locked_elsewhere">این کانال قفل است. آن را در OpenTV پخش کنید و ابتدا پین را وارد کنید.</string>
+    <string name="backup_restored_from_copy">دسترسی به %1$s ممکن نبود، بنابراین کانال‌هایش از نسخهٔ پشتیبان آمد. وقتی فهرست پخش دوباره آنلاین شود به‌روز می‌شوند.</string>
 </resources>

@@ -1152,4 +1152,11 @@
     <string name="rec_slot_next">příště %1$s</string>
     <string name="recset_saf_network_hint">Funguje tu každá složka, kterou ukáže systémový výběr, nejen USB disky: aplikace úložiště, která do výběru přidá síťová sdílení (SMB) nebo cloudové složky, vám umožní nahrávat přímo do nich. Nahrávání do síťové složky vyžaduje stabilní připojení.</string>
     <string name="recset_saf_unreachable">Tato složka je teď nedostupná. Znovu připojte disk, zkontrolujte aplikaci úložiště nebo složku vyberte znovu.</string>
+    <string name="channels_lock">Zamknout</string>
+    <string name="channels_locked">Zamčeno</string>
+    <string name="channel_lock_set_pin">Zvolte čtyřmístný rodičovský PIN. Zamčené kanály si o něj řeknou, než začnou hrát.</string>
+    <string name="channel_locked_title">%1$s je zamčený</string>
+    <string name="channel_locked_hint">Stiskněte OK nebo klepněte na obrazovku a zadejte PIN.</string>
+    <string name="channel_locked_elsewhere">Tento kanál je zamčený. Pusťte ho v OpenTV a nejdřív zadejte PIN.</string>
+    <string name="backup_restored_from_copy">%1$s není dostupný, a tak se jeho kanály vzaly ze zálohy. Aktualizují se, až bude playlist zase online.</string>
 </resources>

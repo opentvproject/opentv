@@ -50,6 +50,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ClosedCaption
@@ -118,6 +119,7 @@ import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.core.SleepTimer
+import app.opentv.player.ExternalPlayer
 import app.opentv.core.findActivity
 import app.opentv.core.hasRealActivityHandler
 import app.opentv.pairing.SubtitleUploadServer
@@ -760,6 +762,18 @@ fun VodPlayerScreen(
                     ) {
                         vodPanel = if (vodPanel == VodPanel.SPEED) VodPanel.NONE else VodPanel.SPEED
                         interaction++
+                    }
+                    // Hand the film or episode to another app (#132), from where it is now. Only for
+                    // the provider's own address: a recording plays from a file or share that only
+                    // OpenTV can read.
+                    if (streamUrl.startsWith("http", ignoreCase = true)) {
+                        Spacer(Modifier.width(10.dp))
+                        VodChip(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.guide_open_external)) {
+                            val at = controller.player.currentPosition
+                            paused = true
+                            controller.player.playWhenReady = false
+                            ExternalPlayer.playVod(context, streamUrl, title, userAgent, startMs = at)
+                        }
                     }
                     if (showNextEpisodePrompt) {
                         Spacer(Modifier.weight(1f))

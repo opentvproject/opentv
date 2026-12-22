@@ -501,6 +501,13 @@ fun HomeScreen(
             liveSession.stop()
             return@LaunchedEffect
         }
+        // A PIN-locked channel (issue #126) is not previewed; previewing another locks the last
+        // unlocked one again, as tuning it in the player would.
+        settings.noteTuned(channel.id)
+        if (settings.needsPin(channel)) {
+            liveSession.stop()
+            return@LaunchedEffect
+        }
         val source = graph.sourceRepository.byId(channel.sourceId)
         // Following the highlight waits for it to rest — the viewer's own preview delay — so
         // scrolling past twenty channels opens one stream, not twenty.
@@ -1009,6 +1016,11 @@ fun HomeScreen(
                     // A finished programme on a catch-up channel plays back from the archive.
                     RecordActionPolicy.ProgrammeAction.WATCH_FROM_START -> RecordActionRow(stringResource(R.string.guide_watch_from_start), primary = true) {
                         recordScope.launch {
+                            // The archive of a PIN-locked channel is as locked as the channel (#126).
+                            if (settings.needsPin(channel)) {
+                                Toast.makeText(context, context.getString(R.string.channel_locked_elsewhere), Toast.LENGTH_LONG).show()
+                                return@launch
+                            }
                             val source = graph.sourceRepository.byId(channel.sourceId)
                             // Xtream builds the timeshift path from the login; an M3U playlist that
                             // describes its own catch-up supplies a template (see M3uCatchup).

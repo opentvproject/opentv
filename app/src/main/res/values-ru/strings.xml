@@ -1152,4 +1152,11 @@
     <string name="rec_slot_next">следующая: %1$s</string>
     <string name="recset_saf_network_hint">Подойдёт любая папка, которую показывает системный выбор файлов, а не только USB-накопители: приложение-хранилище, добавляющее в выбор сетевые папки (SMB) или облачные папки, позволяет записывать прямо в них. Для записи в сетевую папку нужно стабильное подключение.</string>
     <string name="recset_saf_unreachable">Эта папка сейчас недоступна. Подключите накопитель снова, проверьте приложение-хранилище или выберите папку заново.</string>
+    <string name="channels_lock">Блокировать</string>
+    <string name="channels_locked">Заблокирован</string>
+    <string name="channel_lock_set_pin">Выберите четырёхзначный родительский PIN. Заблокированные каналы спросят его перед воспроизведением.</string>
+    <string name="channel_locked_title">%1$s заблокирован</string>
+    <string name="channel_locked_hint">Нажмите OK или коснитесь экрана, чтобы ввести PIN.</string>
+    <string name="channel_locked_elsewhere">Этот канал заблокирован. Включите его в OpenTV и сначала введите PIN.</string>
+    <string name="backup_restored_from_copy">%1$s недоступен, поэтому каналы взяты из резервной копии. Они обновятся, когда плейлист снова будет доступен.</string>
 </resources>

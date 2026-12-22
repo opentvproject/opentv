@@ -16,6 +16,7 @@ documentfile = "1.0.1"
 coil = "2.7.0"
 zxing = "3.5.3"
 xz = "1.10"
+checkerQual = "3.13.0"
 navigation = "2.8.4"
 junit = "4.13.2"
 truth = "1.4.4"
@@ -75,6 +76,7 @@ zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" 
 
 # XZ for Java: decodes .xz XMLTV guides. Pure Java, 0BSD (public domain before 1.10).
 xz = { group = "org.tukaani", name = "xz", version.ref = "xz" }
+checker-qual = { group = "org.checkerframework", name = "checker-qual", version.ref = "checkerQual" }
 
 smbj = { group = "com.hierynomus", name = "smbj", version.ref = "smbj" }
 desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }

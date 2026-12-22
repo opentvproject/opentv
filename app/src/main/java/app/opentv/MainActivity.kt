@@ -6,6 +6,7 @@
 package app.opentv
 
 import android.app.PictureInPictureParams
+import kotlinx.coroutines.launch
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -323,6 +324,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
     // a set-top box does, rather than dropping the viewer on the guide.
     val bootContext = androidx.compose.ui.platform.LocalContext.current
     val bootSettings = remember { ServiceLocator.get(bootContext).settings }
+    val appScope = androidx.compose.runtime.rememberCoroutineScope()
     LaunchedEffect(start) {
         if (start != Routes.HOME || bootSettings.lastChannelId == 0L) return@LaunchedEffect
         val bookmarked = bootSettings.resumeOnNextLaunch
@@ -481,14 +483,25 @@ private fun OpenTvApp(isTelevision: Boolean) {
                             app.opentv.recording.RecordingStorage.isContent(rec.filePath) -> rec.filePath
                             else -> android.net.Uri.fromFile(java.io.File(rec.filePath)).toString()
                         }
-                        navController.navigate(
-                            Routes.vodPlayer(
-                                key = "rec:${rec.id}",
-                                url = url,
-                                title = rec.title,
-                                ua = rec.userAgent,
-                            ),
-                        )
+                        // A recording of a PIN-locked channel is as locked as the channel (#126):
+                        // it plays once the channel itself has been unlocked with the PIN.
+                        appScope.launch {
+                            val channel = ServiceLocator.get(bootContext).catalogRepository.channel(rec.channelId)
+                            if (channel != null && bootSettings.needsPin(channel)) {
+                                android.widget.Toast.makeText(
+                                    bootContext, R.string.channel_locked_elsewhere, android.widget.Toast.LENGTH_LONG,
+                                ).show()
+                                return@launch
+                            }
+                            navController.navigate(
+                                Routes.vodPlayer(
+                                    key = "rec:${rec.id}",
+                                    url = url,
+                                    title = rec.title,
+                                    ua = rec.userAgent,
+                                ),
+                            )
+                        }
                     },
                     onPlayCatchup = { key, url, title, ua ->
                         // Catch-up is a seekable archive stream — plays through the VOD player.

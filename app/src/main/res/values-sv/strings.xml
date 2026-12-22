@@ -1122,4 +1122,11 @@
     <string name="rec_slot_next">nästa %1$s</string>
     <string name="recset_saf_network_hint">Alla mappar som systemets väljare visar fungerar här, inte bara USB-enheter: en lagringsapp som lägger till nätverksresurser (SMB) eller molnmappar i väljaren låter dig spela in direkt till dem. Inspelning till en nätverksmapp kräver en stabil anslutning.</string>
     <string name="recset_saf_unreachable">Den här mappen går inte att nå just nu. Anslut enheten igen, kontrollera lagringsappen eller välj mappen igen.</string>
+    <string name="channels_lock">Lås</string>
+    <string name="channels_locked">Låst</string>
+    <string name="channel_lock_set_pin">Välj en fyrsiffrig föräldra-PIN. Låsta kanaler frågar efter den innan de spelas.</string>
+    <string name="channel_locked_title">%1$s är låst</string>
+    <string name="channel_locked_hint">Tryck på OK eller tryck på skärmen för att ange PIN.</string>
+    <string name="channel_locked_elsewhere">Den här kanalen är låst. Spela den i OpenTV och ange PIN först.</string>
+    <string name="backup_restored_from_copy">%1$s gick inte att nå, så kanalerna kom från säkerhetskopian. De uppdateras när spellistan är online igen.</string>
 </resources>

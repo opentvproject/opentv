@@ -14,6 +14,8 @@ import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Source
 import app.opentv.data.model.shownName
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Hands a live channel, film or episode to another installed player (VLC, MX Player, Just Player…).
@@ -30,6 +32,13 @@ object ExternalPlayer {
      */
     suspend fun play(context: Context, channel: Channel, chooser: Boolean) {
         val graph = ServiceLocator.get(context)
+        // Another app can't ask for the parental PIN, so a locked channel (issue #126) stays here.
+        if (graph.settings.needsPin(channel)) {
+            withContext(Dispatchers.Main) {
+                Toast.makeText(context, R.string.channel_locked_elsewhere, Toast.LENGTH_LONG).show()
+            }
+            return
+        }
         val source = graph.sourceRepository.byId(channel.sourceId)
         launch(
             context,
@@ -44,11 +53,23 @@ object ExternalPlayer {
      * Hands a film or an episode to another player. Their stored URL is already playable, so
      * there's nothing to resolve. Always asks which app, like the channel menu entry.
      */
-    fun playVod(context: Context, url: String, title: String, userAgent: String) {
-        launch(context, url, title, userAgent, context.getString(R.string.vod_play_with))
+    /**
+     * Opens a film or episode in another app. [startMs] (when above 0) asks it to start there, so a
+     * film handed over from OpenTV's own player carries on where it was in players that read the
+     * `position` extra (VLC); others start from the beginning.
+     */
+    fun playVod(context: Context, url: String, title: String, userAgent: String, startMs: Long = 0L) {
+        launch(context, url, title, userAgent, context.getString(R.string.vod_play_with), startMs)
     }
 
-    private fun launch(context: Context, raw: String, title: String, defaultUserAgent: String, chooserTitle: String?) {
+    private fun launch(
+        context: Context,
+        raw: String,
+        title: String,
+        defaultUserAgent: String,
+        chooserTitle: String?,
+        startMs: Long = 0L,
+    ) {
         val spec = StreamSpec.parse(raw)
         val intent = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(Uri.parse(spec.url), "video/*")
@@ -56,6 +77,8 @@ object ExternalPlayer {
             // MX Player / VLC read headers from this extra as name, value, name, value…
             val headers = spec.requestHeaders(defaultUserAgent)
             putExtra("headers", headers.flatMap { (k, v) -> listOf(k, v) }.toTypedArray())
+            // VLC's documented start position, in milliseconds. Apps that don't know it ignore it.
+            if (startMs > 0) putExtra("position", startMs)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         val launch = if (chooserTitle != null) {
