@@ -825,7 +825,29 @@ private fun EpisodeRow(
             modifier = Modifier.weight(1f),
         )
         Spacer(Modifier.width(8.dp))
+        // In sight, not only on a long press, which nobody found (#132).
+        EpisodeIconButton(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.guide_open_external)) {
+            ExternalPlayer.playVod(context, ep.streamUrl, title, VOD_USER_AGENT)
+        }
         EpisodeDownloadButton(downloadStatus) { onDownload(ep) }
+    }
+}
+
+/** A small icon button on an episode row, styled like its download button. */
+@Composable
+private fun EpisodeIconButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val bg = if (focused) MaterialTheme.colorScheme.primary else Color.Transparent
+    val fg = if (focused) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(bg)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable(onClick = onClick)
+            .padding(8.dp),
+    ) {
+        Icon(icon, contentDescription = label, tint = fg)
     }
 }
 

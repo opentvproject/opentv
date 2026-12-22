@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.6
+
+- **External player easier to find for films and shows.** Every episode now has an "Open in external
+  player" button next to its download button, instead of only a long press that was easy to miss.
+  The film and episode player has the same button: it pauses OpenTV and hands the video to your
+  chosen app (VLC, MX Player…). VLC carries on from where you were. (#132)
+
 ## 0.15.5
 
 - **Backups keep a copy of your playlists' channels.** If a playlist's website is offline when you
