@@ -205,20 +205,14 @@ fun PlayerScreen(
         }
     }
 
-    // Hold the screen awake while the player is on screen. A view-level keepScreenOn flag isn't
-    // reliable on every TV box, so we set the window flag on the Activity directly — that's what
-    // actually stops the system screensaver from firing mid-programme. keepScreenOn stays on too,
-    // as a belt-and-braces backstop.
+    // Hold the screen awake while the player is on screen: shared with the guide's preview, films
+    // and Multiview, so one screen leaving never lets go of it for the one arriving (#136).
+    app.opentv.core.KeepScreenAwake()
     AutoFrameRate(controller.player)
 
     DisposableEffect(Unit) {
         liveSession.attach(LivePlaybackSession.Surface.PLAYER)
-        val window = context.findActivity()?.window
-        window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        view.keepScreenOn = true
         onDispose {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            view.keepScreenOn = false
             timeshift.release()
             liveSession.detach(LivePlaybackSession.Surface.PLAYER)
             scope.cancel()

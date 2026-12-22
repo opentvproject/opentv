@@ -199,17 +199,13 @@ fun MultiviewScreen(
         if (next.count < 2) zoomed = false
     }
 
+    app.opentv.core.KeepScreenAwake()
     DisposableEffect(Unit) {
         // The guide's preview and the full-screen player share one live player, and it would
         // otherwise keep its stream open until the screen below has finished animating away: one
         // stream more than the tiles, on a line that may allow only as many as there are tiles.
         graph.livePlaybackSession.stop()
-        val window = context.findActivity()?.window
-        window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        view.keepScreenOn = true
         onDispose {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            view.keepScreenOn = false
             pool.releaseAll()
             scope.cancel()
         }

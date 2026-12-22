@@ -358,19 +358,15 @@ fun VodPlayerScreen(
     }
 
     // Keep the screen awake during playback — see the note in PlayerScreen; a film is exactly when
-    // the screensaver must not fire. Window flag is the reliable path; keepScreenOn is a backstop.
+    // the screensaver must not fire.
     //
     // If the box sleeps anyway (standby), the film stops with the picture and picks up where it
     // was when the viewer comes back; stopping it for good is the transport bar's "Turn off".
     val appMode by settings.appMode.collectAsState()
     val isTelevision = appMode == AppSettings.AppMode.TV
+    app.opentv.core.KeepScreenAwake()
     DisposableEffect(Unit) {
-        val window = context.findActivity()?.window
-        window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        view.keepScreenOn = true
         onDispose {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            view.keepScreenOn = false
             scope.launch { savePosition() }
             controller.release()
             scope.cancel()
