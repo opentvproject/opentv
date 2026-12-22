@@ -458,15 +458,7 @@ fun HomeScreen(
 
     // Hold the screen awake while the guide's live preview is playing — otherwise the box's
     // screensaver fires while you're browsing with a channel running in the preview pane.
-    DisposableEffect(previewEnabled, screenResumed) {
-        val window = context.findActivity()?.window
-        if (previewEnabled && screenResumed) {
-            window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        } else {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-        onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
-    }
+    app.opentv.core.KeepScreenAwake(enabled = previewEnabled && screenResumed)
 
     // By default the preview returns to the channel that was playing full-screen and stays there
     // while focus moves through the guide. The alternate setting follows the highlighted channel;

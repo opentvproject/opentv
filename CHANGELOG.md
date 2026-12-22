@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.8
+
+- **The screen stays awake while something is playing.** Each playing screen (live TV, films,
+  Multiview and the guide's preview) used to switch the keep-awake setting on and off for itself.
+  When one handed over to another, the screen being left could switch it off after the new one
+  had switched it on, so the phone dimmed or the box's screensaver came up mid-programme. Opening
+  Multiview from the player did this every time. They now share one count, and the screen is
+  released only when the last of them has gone. (#136)
+
 ## 0.15.7
 
 - **Up to four channels in Multiview on phones.** Phones were limited to two. A phone can now show
