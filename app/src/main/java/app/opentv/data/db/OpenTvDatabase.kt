@@ -395,11 +395,13 @@ abstract class OpenTvDatabase : RoomDatabase() {
                     MIGRATION_16_17,
                 )
                 /*
-                 * Migration policy: every schema change ships a Migration (see the chain
-                 * above). There is deliberately no destructive fallback — a missing
-                 * migration fails loudly in testing instead of silently wiping
-                 * favourites, overrides and recordings on a user's box.
-                 */
+                                  * Migration policy: every schema change ships a Migration (see the chain
+                 * above). The destructive fallback below is limited to version 1, for
+                 * which no migration exists; a missing migration from any later version
+                 * fails loudly in testing instead of silently wiping favourites,
+                 * overrides and recordings on a user's box.
+                */
+                .fallbackToDestructiveMigrationFrom(dropAllTables = true, 1)
                 .build()
     }
 }
