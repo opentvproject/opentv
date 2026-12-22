@@ -977,7 +977,20 @@
     <string name="livetv_section_zapping">Van zender wisselen</string>
     <string name="livetv_zap_delay_title">Wachten voor afstemmen</string>
     <string name="livetv_zap_delay_note">De zendernaam verandert meteen; het beeld wacht zo lang op een volgende druk, dus als je CH+ ingedrukt houdt over tien zenders, opent alleen de zender waar je stopt. Korter voelt vlotter; langer is vriendelijker voor een trage box.</string>
-    <string name="livetv_zap_keys_note">In volledig scherm: Omhoog/Omlaag of CH+/CH− wisselen van zender, cijfertoetsen typen een zendernummer en de Last-toets van de afstandsbediening (of de knop Vorige zender in de balk) gaat terug naar de vorige zender. De knop Nummer opent een cijferblok.</string>
+    <string name="livetv_zap_keys_note">In volledig scherm: Omhoog/Omlaag (tenzij ze een andere functie hebben) of CH+/CH− wisselen van zender, cijfertoetsen typen een zendernummer en de Last-toets van de afstandsbediening (of de knop Vorige zender in de balk) gaat terug naar de vorige zender. De knop Nummer opent een cijferblok.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Knoppen van de afstandsbediening</string>
+    <string name="buttons_entry_note">Omhoog, Omlaag, Links en Rechts kunnen een andere functie krijgen terwijl een zender in volledig scherm staat.</string>
+    <string name="buttons_note">Alleen voor livezenders in volledig scherm. Overal elders werken de knoppen zoals voorheen.</string>
+    <string name="buttons_controls_note">OK toont altijd de bediening en Terug gaat altijd terug. Zolang de bediening zichtbaar is, bewegen Links en Rechts erdoorheen.</string>
+    <string name="buttons_up">Omhoog</string>
+    <string name="buttons_down">Omlaag</string>
+    <string name="buttons_left">Links</string>
+    <string name="buttons_right">Rechts</string>
+    <string name="buttons_action_previous">Vorige in de lijst</string>
+    <string name="buttons_action_next">Volgende in de lijst</string>
+    <string name="buttons_action_controls">Bediening tonen</string>
+    <string name="buttons_action_nothing">Niets doen</string>
     <string name="livetv_section_preview">Gidsvoorbeeld</string>
     <string name="livetv_preview_default_note">Speelt de zender zonder geluid af in de gids. Standaard aan op een tv, uit op een telefoon.</string>
     <string name="livetv_preview_delay_title">Wachten voor voorbeeld</string>

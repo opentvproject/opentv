@@ -978,7 +978,20 @@
     <string name="livetv_section_zapping">Csatornaváltás</string>
     <string name="livetv_zap_delay_title">Várakozás hangolás előtt</string>
     <string name="livetv_zap_delay_note">A csatorna neve azonnal változik; a kép ennyit vár a következő gombnyomásra, így ha a CH+ gombot tíz csatornán át nyomva tartja, csak az nyílik meg, amelyiknél megáll. A rövidebb fürgébbnek érződik, a hosszabb kíméletesebb a lassú készülékkel.</string>
-    <string name="livetv_zap_keys_note">Teljes képernyőn: a Fel/Le vagy a CH+/CH− csatornát vált, a számgombokkal csatornaszámot írhat be, a távirányító Last gombja (vagy a sávon az Előző csatorna gomb) az előző csatornára vált vissza. A Szám gomb számbillentyűzetet nyit meg.</string>
+    <string name="livetv_zap_keys_note">Teljes képernyőn: a Fel/Le (hacsak nincs más művelet hozzájuk rendelve) vagy a CH+/CH− csatornát vált, a számgombokkal csatornaszámot írhat be, a távirányító Last gombja (vagy a sávon az Előző csatorna gomb) az előző csatornára vált vissza. A Szám gomb számbillentyűzetet nyit meg.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">A távirányító gombjai</string>
+    <string name="buttons_entry_note">A Fel, Le, Balra és Jobbra gombhoz más művelet is rendelhető, amíg egy csatorna teljes képernyőn van.</string>
+    <string name="buttons_note">Csak teljes képernyős élő csatornáknál. Minden más helyen a gombok a megszokott módon működnek.</string>
+    <string name="buttons_controls_note">Az OK mindig megjeleníti a vezérlőket, a Vissza pedig mindig visszalép. Amíg a vezérlők láthatók, a Balra és a Jobbra gomb közöttük mozog.</string>
+    <string name="buttons_up">Fel</string>
+    <string name="buttons_down">Le</string>
+    <string name="buttons_left">Balra</string>
+    <string name="buttons_right">Jobbra</string>
+    <string name="buttons_action_previous">Előző a listában</string>
+    <string name="buttons_action_next">Következő a listában</string>
+    <string name="buttons_action_controls">Vezérlők megjelenítése</string>
+    <string name="buttons_action_nothing">Ne történjen semmi</string>
     <string name="livetv_section_preview">Előnézet a műsorújságban</string>
     <string name="livetv_preview_default_note">A csatornát a műsorújságon belül, némítva játssza le. TV-n alapból be van kapcsolva, telefonon ki.</string>
     <string name="livetv_preview_delay_title">Várakozás előnézet előtt</string>

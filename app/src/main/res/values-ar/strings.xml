@@ -1026,7 +1026,20 @@
     <string name="livetv_section_zapping">تغيير القناة</string>
     <string name="livetv_zap_delay_title">الانتظار قبل الضبط</string>
     <string name="livetv_zap_delay_note">يتغيّر اسم القناة فورًا، أما الصورة فتنتظر هذه المدة تحسّبًا لضغطة أخرى، لذا فإن الاستمرار في الضغط على CH+ عبر عشر قنوات لا يفتح إلا القناة التي تتوقف عندها. المدة الأقصر أسرع استجابة، والأطول أرفق بالجهاز البطيء.</string>
-    <string name="livetv_zap_keys_note">في وضع ملء الشاشة: يغيّر زرّا أعلى/أسفل أو CH+/CH− القناة، وتُدخل أزرار الأرقام رقم قناة، ويعيدك زر Last في جهاز التحكم (أو زر «القناة السابقة» في الشريط) إلى القناة السابقة. يفتح زر «رقم» لوحة أرقام.</string>
+    <string name="livetv_zap_keys_note">في وضع ملء الشاشة: يغيّر زرّا أعلى/أسفل (ما لم تُغيَّر وظيفتهما) أو CH+/CH− القناة، وتُدخل أزرار الأرقام رقم قناة، ويعيدك زر Last في جهاز التحكم (أو زر «القناة السابقة» في الشريط) إلى القناة السابقة. يفتح زر «رقم» لوحة أرقام.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">أزرار جهاز التحكم</string>
+    <string name="buttons_entry_note">يمكن تخصيص وظائف أخرى لأزرار أعلى وأسفل ويسار ويمين أثناء عرض القناة بملء الشاشة.</string>
+    <string name="buttons_note">للقنوات المباشرة بملء الشاشة فقط. في كل مكان آخر تعمل الأزرار كالمعتاد.</string>
+    <string name="buttons_controls_note">يعرض زر OK عناصر التحكم دائمًا، ويعود زر الرجوع للخلف دائمًا. أثناء ظهور عناصر التحكم، يتنقل يسار ويمين بينها.</string>
+    <string name="buttons_up">أعلى</string>
+    <string name="buttons_down">أسفل</string>
+    <string name="buttons_left">يسار</string>
+    <string name="buttons_right">يمين</string>
+    <string name="buttons_action_previous">السابق في القائمة</string>
+    <string name="buttons_action_next">التالي في القائمة</string>
+    <string name="buttons_action_controls">إظهار عناصر التحكم</string>
+    <string name="buttons_action_nothing">بلا إجراء</string>
     <string name="livetv_section_preview">معاينة الدليل</string>
     <string name="livetv_preview_default_note">يشغّل القناة داخل الدليل بدون صوت. مفعّل افتراضيًا على التلفزيون، ومعطّل على الهاتف.</string>
     <string name="livetv_preview_delay_title">الانتظار قبل المعاينة</string>

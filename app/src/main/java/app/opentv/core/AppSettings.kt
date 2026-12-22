@@ -598,6 +598,24 @@ class AppSettings private constructor(context: Context) {
         _invertChannelKeys.value = inverted
     }
 
+    /** What up, down, left and right do in the full-screen live player. */
+    private val _playerButtons = MutableStateFlow(
+        PlayerButton.entries.associateWith { it.actionFromStoredValue(prefs.getString(it.storageKey, null)) },
+    )
+    val playerButtons: StateFlow<Map<PlayerButton, PlayerAction>> = _playerButtons.asStateFlow()
+
+    fun setPlayerButton(button: PlayerButton, action: PlayerAction) {
+        prefs.edit().putString(button.storageKey, action.name).apply()
+        _playerButtons.value = _playerButtons.value + (button to action)
+    }
+
+    fun resetPlayerButtons() {
+        val edit = prefs.edit()
+        PlayerButton.entries.forEach { edit.remove(it.storageKey) }
+        edit.apply()
+        _playerButtons.value = PlayerButton.entries.associateWith { it.defaultAction }
+    }
+
     /**
      * A one-shot bookmark: "open on the channel I was on next time".
      *

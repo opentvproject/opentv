@@ -978,7 +978,20 @@
     <string name="livetv_section_zapping">Kanavanvaihto</string>
     <string name="livetv_zap_delay_title">Odotus ennen viritystä</string>
     <string name="livetv_zap_delay_note">Kanavan nimi vaihtuu heti; kuva odottaa näin kauan seuraavaa painallusta, joten jos pidät CH+:aa pohjassa kymmenen kanavan yli, vain se kanava avautuu, johon pysähdyt. Lyhyempi tuntuu nopeammalta, pidempi säästää hidasta laitetta.</string>
-    <string name="livetv_zap_keys_note">Koko näytössä: Ylös/Alas tai CH+/CH− vaihtaa kanavaa, numeronäppäimillä kirjoitat kanavanumeron, ja kaukosäätimen Last-näppäin (tai palkin Edellinen kanava -painike) palaa edelliselle kanavalle. Numero-painike avaa numeronäppäimistön.</string>
+    <string name="livetv_zap_keys_note">Koko näytössä: Ylös/Alas (ellei niille ole annettu muuta toimintoa) tai CH+/CH− vaihtaa kanavaa, numeronäppäimillä kirjoitat kanavanumeron, ja kaukosäätimen Last-näppäin (tai palkin Edellinen kanava -painike) palaa edelliselle kanavalle. Numero-painike avaa numeronäppäimistön.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Kaukosäätimen painikkeet</string>
+    <string name="buttons_entry_note">Ylös-, Alas-, Vasen- ja Oikea-painikkeille voi antaa muita toimintoja, kun kanava on koko näytössä.</string>
+    <string name="buttons_note">Vain suorille kanaville koko näytössä. Kaikkialla muualla painikkeet toimivat kuten ennenkin.</string>
+    <string name="buttons_controls_note">OK näyttää aina säätimet ja Takaisin palaa aina takaisin. Kun säätimet ovat näkyvissä, Vasen ja Oikea liikkuvat niissä.</string>
+    <string name="buttons_up">Ylös</string>
+    <string name="buttons_down">Alas</string>
+    <string name="buttons_left">Vasen</string>
+    <string name="buttons_right">Oikea</string>
+    <string name="buttons_action_previous">Listan edellinen</string>
+    <string name="buttons_action_next">Listan seuraava</string>
+    <string name="buttons_action_controls">Näytä säätimet</string>
+    <string name="buttons_action_nothing">Älä tee mitään</string>
     <string name="livetv_section_preview">Oppaan esikatselu</string>
     <string name="livetv_preview_default_note">Toistaa kanavaa oppaan sisällä mykistettynä. Oletuksena päällä TV:ssä, pois puhelimessa.</string>
     <string name="livetv_preview_delay_title">Odotus ennen esikatselua</string>

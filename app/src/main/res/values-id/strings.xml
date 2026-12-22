@@ -965,7 +965,20 @@
     <string name="livetv_section_zapping">Ganti saluran</string>
     <string name="livetv_zap_delay_title">Jeda sebelum memutar</string>
     <string name="livetv_zap_delay_note">Nama saluran langsung berubah; gambar menunggu selama ini untuk tekanan berikutnya, jadi menahan CH+ melewati sepuluh saluran hanya membuka saluran tempat Anda berhenti. Lebih singkat terasa lebih gesit; lebih lama lebih ramah untuk perangkat yang lambat.</string>
-    <string name="livetv_zap_keys_note">Dalam layar penuh: Atas/Bawah atau CH+/CH− mengganti saluran, tombol angka mengetik nomor saluran, dan tombol Last di remote (atau tombol Saluran sebelumnya di bilah) kembali ke saluran sebelumnya. Tombol Nomor membuka papan angka.</string>
+    <string name="livetv_zap_keys_note">Dalam layar penuh: Atas/Bawah (kecuali diberi fungsi lain) atau CH+/CH− mengganti saluran, tombol angka mengetik nomor saluran, dan tombol Last di remote (atau tombol Saluran sebelumnya di bilah) kembali ke saluran sebelumnya. Tombol Nomor membuka papan angka.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Tombol remote</string>
+    <string name="buttons_entry_note">Atas, Bawah, Kiri, dan Kanan bisa diberi fungsi lain saat saluran ditampilkan layar penuh.</string>
+    <string name="buttons_note">Hanya untuk saluran langsung dalam layar penuh. Di tempat lain tombol berfungsi seperti biasa.</string>
+    <string name="buttons_controls_note">OK selalu menampilkan kontrol dan Kembali selalu kembali. Saat kontrol tampil, Kiri dan Kanan berpindah di antaranya.</string>
+    <string name="buttons_up">Atas</string>
+    <string name="buttons_down">Bawah</string>
+    <string name="buttons_left">Kiri</string>
+    <string name="buttons_right">Kanan</string>
+    <string name="buttons_action_previous">Sebelumnya di daftar</string>
+    <string name="buttons_action_next">Berikutnya di daftar</string>
+    <string name="buttons_action_controls">Tampilkan kontrol</string>
+    <string name="buttons_action_nothing">Tidak melakukan apa-apa</string>
     <string name="livetv_section_preview">Pratinjau panduan</string>
     <string name="livetv_preview_default_note">Memutar saluran di dalam panduan tanpa suara. Aktif secara default di TV, nonaktif di ponsel.</string>
     <string name="livetv_preview_delay_title">Jeda sebelum pratinjau</string>

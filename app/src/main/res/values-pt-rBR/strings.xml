@@ -1035,7 +1035,20 @@
     <string name="livetv_section_zapping">Troca de canal</string>
     <string name="livetv_zap_delay_title">Espera antes de sintonizar</string>
     <string name="livetv_zap_delay_note">O nome do canal muda na hora; a imagem espera esse tempo por outro toque, então segurar CH+ por dez canais abre só aquele em que você parar. Mais curto parece mais ágil; mais longo poupa um aparelho lento.</string>
-    <string name="livetv_zap_keys_note">Em tela cheia: Cima/Baixo ou CH+/CH− trocam de canal, as teclas numéricas digitam o número de um canal e a tecla Último do controle remoto (ou o botão Último canal na barra) volta ao canal anterior. O botão Número abre um teclado numérico.</string>
+    <string name="livetv_zap_keys_note">Em tela cheia: Cima/Baixo (a menos que tenham outra função atribuída) ou CH+/CH− trocam de canal, as teclas numéricas digitam o número de um canal e a tecla Último do controle remoto (ou o botão Último canal na barra) volta ao canal anterior. O botão Número abre um teclado numérico.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Botões do controle remoto</string>
+    <string name="buttons_entry_note">É possível atribuir outras funções a Cima, Baixo, Esquerda e Direita enquanto um canal está em tela cheia.</string>
+    <string name="buttons_note">Somente para canais ao vivo em tela cheia. Em todos os outros lugares, os botões funcionam como antes.</string>
+    <string name="buttons_controls_note">OK sempre mostra os controles e Voltar sempre volta. Enquanto os controles estão visíveis, Esquerda e Direita se movem entre eles.</string>
+    <string name="buttons_up">Cima</string>
+    <string name="buttons_down">Baixo</string>
+    <string name="buttons_left">Esquerda</string>
+    <string name="buttons_right">Direita</string>
+    <string name="buttons_action_previous">Anterior na lista</string>
+    <string name="buttons_action_next">Próximo na lista</string>
+    <string name="buttons_action_controls">Mostrar controles</string>
+    <string name="buttons_action_nothing">Não fazer nada</string>
     <string name="livetv_section_preview">Prévia no guia</string>
     <string name="livetv_preview_default_note">Reproduz o canal dentro do guia, sem som. Ativada por padrão na TV, desativada no celular.</string>
     <string name="livetv_preview_delay_title">Espera antes da prévia</string>

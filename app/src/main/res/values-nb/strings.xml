@@ -977,7 +977,20 @@
     <string name="livetv_section_zapping">Kanalbytte</string>
     <string name="livetv_zap_delay_title">Vent før kanalen åpnes</string>
     <string name="livetv_zap_delay_note">Kanalnavnet endres med en gang; bildet venter så lenge på et nytt trykk, så holder du inne CH+ gjennom ti kanaler, åpnes bare den du stopper på. Kortere føles kvikkere; lengre er snillere mot en treg boks.</string>
-    <string name="livetv_zap_keys_note">I fullskjerm: Opp/Ned eller CH+/CH− bytter kanal, talltastene skriver et kanalnummer, og Last-tasten på fjernkontrollen (eller Forrige kanal-knappen på linjen) går tilbake til kanalen før. Nummer-knappen åpner et talltastatur.</string>
+    <string name="livetv_zap_keys_note">I fullskjerm: Opp/Ned (med mindre de har fått en annen funksjon) eller CH+/CH− bytter kanal, talltastene skriver et kanalnummer, og Last-tasten på fjernkontrollen (eller Forrige kanal-knappen på linjen) går tilbake til kanalen før. Nummer-knappen åpner et talltastatur.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Knapper på fjernkontrollen</string>
+    <string name="buttons_entry_note">Opp, Ned, Venstre og Høyre kan få andre funksjoner mens en kanal vises i fullskjerm.</string>
+    <string name="buttons_note">Bare for direktekanaler i fullskjerm. Alle andre steder virker knappene som før.</string>
+    <string name="buttons_controls_note">OK viser alltid kontrollene, og Tilbake går alltid tilbake. Mens kontrollene vises, flytter Venstre og Høyre mellom dem.</string>
+    <string name="buttons_up">Opp</string>
+    <string name="buttons_down">Ned</string>
+    <string name="buttons_left">Venstre</string>
+    <string name="buttons_right">Høyre</string>
+    <string name="buttons_action_previous">Forrige i listen</string>
+    <string name="buttons_action_next">Neste i listen</string>
+    <string name="buttons_action_controls">Vis kontroller</string>
+    <string name="buttons_action_nothing">Ikke gjør noe</string>
     <string name="livetv_section_preview">Forhåndsvisning i guiden</string>
     <string name="livetv_preview_default_note">Spiller kanalen inne i guiden, uten lyd. På som standard på TV, av på telefon.</string>
     <string name="livetv_preview_delay_title">Vent før forhåndsvisning</string>

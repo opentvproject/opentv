@@ -966,7 +966,20 @@
     <string name="livetv_section_zapping">การเปลี่ยนช่อง</string>
     <string name="livetv_zap_delay_title">รอก่อนจูนช่อง</string>
     <string name="livetv_zap_delay_note">ชื่อช่องจะเปลี่ยนทันที ส่วนภาพจะรอการกดครั้งถัดไปตามเวลานี้ ดังนั้นการกด CH+ ค้างผ่านสิบช่องจะเปิดเฉพาะช่องที่คุณหยุด ค่าสั้นจะตอบสนองไวกว่า ค่ายาวจะช่วยกล่องที่ทำงานช้า</string>
-    <string name="livetv_zap_keys_note">ในโหมดเต็มจอ: ขึ้น/ลง หรือ CH+/CH− ใช้เปลี่ยนช่อง ปุ่มตัวเลขใช้พิมพ์หมายเลขช่อง และปุ่ม Last บนรีโมต (หรือปุ่ม “ช่องก่อนหน้า” บนแถบ) จะกลับไปยังช่องก่อนหน้า ปุ่ม “หมายเลข” จะเปิดแป้นตัวเลข</string>
+    <string name="livetv_zap_keys_note">ในโหมดเต็มจอ: ขึ้น/ลง (หากไม่ได้กำหนดหน้าที่อื่น) หรือ CH+/CH− ใช้เปลี่ยนช่อง ปุ่มตัวเลขใช้พิมพ์หมายเลขช่อง และปุ่ม Last บนรีโมต (หรือปุ่ม “ช่องก่อนหน้า” บนแถบ) จะกลับไปยังช่องก่อนหน้า ปุ่ม “หมายเลข” จะเปิดแป้นตัวเลข</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">ปุ่มรีโมต</string>
+    <string name="buttons_entry_note">กำหนดหน้าที่อื่นให้ปุ่มขึ้น ลง ซ้าย และขวาได้ขณะดูช่องแบบเต็มจอ</string>
+    <string name="buttons_note">ใช้กับช่องสดแบบเต็มจอเท่านั้น ส่วนอื่นปุ่มยังทำงานเหมือนเดิม</string>
+    <string name="buttons_controls_note">ปุ่ม OK จะแสดงแถบควบคุมเสมอ และปุ่มย้อนกลับจะย้อนกลับเสมอ ขณะที่แถบควบคุมแสดงอยู่ ปุ่มซ้ายและขวาจะเลื่อนไปตามแถบ</string>
+    <string name="buttons_up">ขึ้น</string>
+    <string name="buttons_down">ลง</string>
+    <string name="buttons_left">ซ้าย</string>
+    <string name="buttons_right">ขวา</string>
+    <string name="buttons_action_previous">ก่อนหน้าในรายการ</string>
+    <string name="buttons_action_next">ถัดไปในรายการ</string>
+    <string name="buttons_action_controls">แสดงแถบควบคุม</string>
+    <string name="buttons_action_nothing">ไม่ทำอะไร</string>
     <string name="livetv_section_preview">ตัวอย่างในผังรายการ</string>
     <string name="livetv_preview_default_note">เล่นช่องภายในผังรายการแบบปิดเสียง เปิดเป็นค่าเริ่มต้นบนทีวี และปิดบนโทรศัพท์</string>
     <string name="livetv_preview_delay_title">รอก่อนแสดงตัวอย่าง</string>

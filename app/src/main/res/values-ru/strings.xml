@@ -1001,7 +1001,20 @@
     <string name="livetv_section_zapping">Переключение каналов</string>
     <string name="livetv_zap_delay_title">Задержка перед включением</string>
     <string name="livetv_zap_delay_note">Название канала меняется сразу, а изображение ждёт столько времени следующего нажатия — поэтому, если удерживать CH+ на десяти каналах, откроется только тот, на котором вы остановитесь. Короче — отзывчивее; дольше — бережнее к медленной приставке.</string>
-    <string name="livetv_zap_keys_note">В полноэкранном режиме: Вверх/Вниз или CH+/CH− переключают канал, цифровые кнопки вводят номер канала, а кнопка Last на пульте (или кнопка «Предыдущий канал» на панели) возвращает к предыдущему каналу. Кнопка «Номер» открывает цифровую панель.</string>
+    <string name="livetv_zap_keys_note">В полноэкранном режиме: Вверх/Вниз (если им не назначено другое действие) или CH+/CH− переключают канал, цифровые кнопки вводят номер канала, а кнопка Last на пульте (или кнопка «Предыдущий канал» на панели) возвращает к предыдущему каналу. Кнопка «Номер» открывает цифровую панель.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Кнопки пульта</string>
+    <string name="buttons_entry_note">Кнопкам Вверх, Вниз, Влево и Вправо можно назначить другие действия, пока канал открыт на весь экран.</string>
+    <string name="buttons_note">Только для прямого эфира на весь экран. В остальных местах кнопки работают как раньше.</string>
+    <string name="buttons_controls_note">OK всегда показывает панель управления, а Назад всегда возвращает назад. Пока панель видна, Влево и Вправо перемещают по ней.</string>
+    <string name="buttons_up">Вверх</string>
+    <string name="buttons_down">Вниз</string>
+    <string name="buttons_left">Влево</string>
+    <string name="buttons_right">Вправо</string>
+    <string name="buttons_action_previous">Предыдущий в списке</string>
+    <string name="buttons_action_next">Следующий в списке</string>
+    <string name="buttons_action_controls">Показать панель управления</string>
+    <string name="buttons_action_nothing">Ничего не делать</string>
     <string name="livetv_section_preview">Предпросмотр в телегиде</string>
     <string name="livetv_preview_default_note">Показывает канал прямо в телегиде, без звука. По умолчанию включено на телевизоре и выключено на телефоне.</string>
     <string name="livetv_preview_delay_title">Задержка перед предпросмотром</string>

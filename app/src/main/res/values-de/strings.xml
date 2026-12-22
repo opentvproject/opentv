@@ -977,7 +977,20 @@
     <string name="livetv_section_zapping">Sender wechseln</string>
     <string name="livetv_zap_delay_title">Warten vor dem Umschalten</string>
     <string name="livetv_zap_delay_note">Der Sendername wechselt sofort; das Bild wartet so lange auf einen weiteren Tastendruck. Hältst du CH+ über zehn Sender gedrückt, wird nur der geöffnet, bei dem du aufhörst. Kürzer fühlt sich flotter an; länger schont eine langsame Box.</string>
-    <string name="livetv_zap_keys_note">Im Vollbild: Hoch/Runter oder CH+/CH− wechseln den Sender, Zifferntasten geben eine Sendernummer ein, und die Taste „Last“ der Fernbedienung (oder die Schaltfläche „Letzter Sender“ in der Leiste) springt zum vorherigen Sender zurück. Die Schaltfläche „Nummer“ öffnet ein Ziffernfeld.</string>
+    <string name="livetv_zap_keys_note">Im Vollbild: Hoch/Runter (sofern nicht anders belegt) oder CH+/CH− wechseln den Sender, Zifferntasten geben eine Sendernummer ein, und die Taste „Last“ der Fernbedienung (oder die Schaltfläche „Letzter Sender“ in der Leiste) springt zum vorherigen Sender zurück. Die Schaltfläche „Nummer“ öffnet ein Ziffernfeld.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Tasten der Fernbedienung</string>
+    <string name="buttons_entry_note">Hoch, Runter, Links und Rechts können andere Aufgaben bekommen, während ein Sender im Vollbild läuft.</string>
+    <string name="buttons_note">Nur für Live-Sender im Vollbild. Überall sonst funktionieren die Tasten wie bisher.</string>
+    <string name="buttons_controls_note">OK zeigt immer die Steuerung und Zurück geht immer zurück. Solange die Steuerung sichtbar ist, bewegen Links und Rechts die Auswahl darin.</string>
+    <string name="buttons_up">Hoch</string>
+    <string name="buttons_down">Runter</string>
+    <string name="buttons_left">Links</string>
+    <string name="buttons_right">Rechts</string>
+    <string name="buttons_action_previous">Voriger in der Liste</string>
+    <string name="buttons_action_next">Nächster in der Liste</string>
+    <string name="buttons_action_controls">Steuerung anzeigen</string>
+    <string name="buttons_action_nothing">Nichts tun</string>
     <string name="livetv_section_preview">Guide-Vorschau</string>
     <string name="livetv_preview_default_note">Spielt den Sender stumm im Guide ab. Auf einem Fernseher standardmäßig an, auf einem Handy aus.</string>
     <string name="livetv_preview_delay_title">Warten vor der Vorschau</string>

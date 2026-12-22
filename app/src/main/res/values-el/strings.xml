@@ -102,9 +102,9 @@
     <string name="rec_background_prompt_body">Το Android ενδέχεται να διακόψει αυτή την εγγραφή όταν η οθόνη κλειδώνει ή όταν βγαίνετε από το OpenTV. Επιτρέψτε στο OpenTV να αγνοήσει τη βελτιστοποίηση μπαταρίας, ώστε οι εγγραφές να συνεχίζονται ακόμη και σε αναμονή — όπως ακριβώς κάνει ένα set-top box.</string>
     <string name="rec_background_prompt_allow">Αποδοχή</string>
     <string name="rec_background_prompt_not_now">Όχι τώρα</string>
-    <string name="player_rewind">Πίσω</string>
+    <string name="player_rewind">Γρήγορα πίσω</string>
     <string name="player_pause">Παύση</string>
-    <string name="player_forward">Εμπρός</string>
+    <string name="player_forward">Γρήγορα εμπρός</string>
     <string name="player_subtitles">Υπότιτλοι</string>
     <string name="player_audio">Ήχος</string>
     <string name="player_error_unsupported_container">Το OpenTV δεν αναγνωρίζει τη μορφή αυτής της ροής. Δοκιμάστε να ανοίξετε το κανάλι σε εξωτερική εφαρμογή αναπαραγωγής, όπως το VLC.</string>
@@ -978,7 +978,20 @@
     <string name="livetv_section_zapping">Αλλαγή καναλιού</string>
     <string name="livetv_zap_delay_title">Αναμονή πριν τον συντονισμό</string>
     <string name="livetv_zap_delay_note">Το όνομα του καναλιού αλλάζει αμέσως· η εικόνα περιμένει τόσο για επόμενο πάτημα, οπότε αν κρατήσετε πατημένο το CH+ για δέκα κανάλια ανοίγει μόνο αυτό στο οποίο σταματάτε. Μικρότερη τιμή δίνει πιο γρήγορη αίσθηση· μεγαλύτερη βοηθά μια αργή συσκευή.</string>
-    <string name="livetv_zap_keys_note">Σε πλήρη οθόνη: τα Πάνω/Κάτω ή CH+/CH− αλλάζουν κανάλι, τα αριθμητικά πλήκτρα πληκτρολογούν αριθμό καναλιού και το πλήκτρο Last του τηλεχειριστηρίου (ή το κουμπί Προηγούμενο κανάλι στη γραμμή) επιστρέφει στο προηγούμενο κανάλι. Το κουμπί Αριθμός ανοίγει αριθμητικό πληκτρολόγιο.</string>
+    <string name="livetv_zap_keys_note">Σε πλήρη οθόνη: τα Πάνω/Κάτω (εκτός αν τους έχει οριστεί άλλη λειτουργία) ή CH+/CH− αλλάζουν κανάλι, τα αριθμητικά πλήκτρα πληκτρολογούν αριθμό καναλιού και το πλήκτρο Last του τηλεχειριστηρίου (ή το κουμπί Προηγούμενο κανάλι στη γραμμή) επιστρέφει στο προηγούμενο κανάλι. Το κουμπί Αριθμός ανοίγει αριθμητικό πληκτρολόγιο.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Κουμπιά τηλεχειριστηρίου</string>
+    <string name="buttons_entry_note">Στα κουμπιά Πάνω, Κάτω, Αριστερά και Δεξιά μπορούν να οριστούν άλλες λειτουργίες όσο ένα κανάλι είναι σε πλήρη οθόνη.</string>
+    <string name="buttons_note">Μόνο για ζωντανά κανάλια σε πλήρη οθόνη. Παντού αλλού τα κουμπιά λειτουργούν όπως πριν.</string>
+    <string name="buttons_controls_note">Το OK εμφανίζει πάντα τα χειριστήρια και το Πίσω επιστρέφει πάντα πίσω. Όσο εμφανίζονται τα χειριστήρια, το Αριστερά και το Δεξιά μετακινούνται σε αυτά.</string>
+    <string name="buttons_up">Πάνω</string>
+    <string name="buttons_down">Κάτω</string>
+    <string name="buttons_left">Αριστερά</string>
+    <string name="buttons_right">Δεξιά</string>
+    <string name="buttons_action_previous">Προηγούμενο στη λίστα</string>
+    <string name="buttons_action_next">Επόμενο στη λίστα</string>
+    <string name="buttons_action_controls">Εμφάνιση χειριστηρίων</string>
+    <string name="buttons_action_nothing">Καμία ενέργεια</string>
     <string name="livetv_section_preview">Προεπισκόπηση οδηγού</string>
     <string name="livetv_preview_default_note">Αναπαράγει το κανάλι μέσα στον οδηγό, χωρίς ήχο. Ενεργή από προεπιλογή σε τηλεόραση, ανενεργή σε τηλέφωνο.</string>
     <string name="livetv_preview_delay_title">Αναμονή πριν την προεπισκόπηση</string>

@@ -260,6 +260,7 @@ object Routes {
     const val SYNC = "sync"
     const val REC_SETTINGS = "recording-settings"
     const val LIVE_TV_SETTINGS = "live-tv-settings"
+    const val REMOTE_BUTTONS = "remote-buttons"
     const val BACKUP = "backup"
     const val ABOUT = "about"
     const val DIAGNOSTICS = "diagnostics"
@@ -565,7 +566,14 @@ private fun OpenTvApp(isTelevision: Boolean) {
             }
 
             composable(Routes.LIVE_TV_SETTINGS) {
-                app.opentv.ui.settings.LiveTvSettingsScreen(onBack = { navController.popScreen() })
+                app.opentv.ui.settings.LiveTvSettingsScreen(
+                    onOpenRemoteButtons = { navController.navigate(Routes.REMOTE_BUTTONS) },
+                    onBack = { navController.popScreen() },
+                )
+            }
+
+            composable(Routes.REMOTE_BUTTONS) {
+                app.opentv.ui.settings.RemoteButtonsScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.CHANNELS) {

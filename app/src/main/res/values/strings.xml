@@ -1039,7 +1039,20 @@
     <string name="livetv_section_zapping">Changing channel</string>
     <string name="livetv_zap_delay_title">Wait before tuning</string>
     <string name="livetv_zap_delay_note">The channel name changes at once; the picture waits this long for another press, so holding CH+ through ten channels only opens the one you stop on. Shorter feels snappier; longer is kinder to a slow box.</string>
-    <string name="livetv_zap_keys_note">In full screen: Up/Down or CH+/CH− change channel, number keys type a channel number, and the remote\'s Last key (or the Last channel button on the bar) goes back to the channel before. The Number button opens a number pad.</string>
+    <string name="livetv_zap_keys_note">In full screen: Up/Down (unless remapped) or CH+/CH− change channel, number keys type a channel number, and the remote\'s Last key (or the Last channel button on the bar) goes back to the channel before. The Number button opens a number pad.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Remote buttons</string>
+    <string name="buttons_entry_note">Up, Down, Left and Right can be given other jobs while a channel is full screen.</string>
+    <string name="buttons_note">Only for live channels in full screen. Everywhere else the buttons work as before.</string>
+    <string name="buttons_controls_note">OK always shows the controls and Back always goes back. While the controls are showing, Left and Right move along them.</string>
+    <string name="buttons_up">Up</string>
+    <string name="buttons_down">Down</string>
+    <string name="buttons_left">Left</string>
+    <string name="buttons_right">Right</string>
+    <string name="buttons_action_previous">Previous in the list</string>
+    <string name="buttons_action_next">Next in the list</string>
+    <string name="buttons_action_controls">Show controls</string>
+    <string name="buttons_action_nothing">Do nothing</string>
     <string name="livetv_section_preview">Guide preview</string>
     <string name="livetv_preview_default_note">Plays the channel inside the guide, muted. On by default on a TV, off on a phone.</string>
     <string name="livetv_preview_delay_title">Wait before previewing</string>

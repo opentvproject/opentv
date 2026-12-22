@@ -1002,7 +1002,20 @@
     <string name="livetv_section_zapping">Prepínanie kanálov</string>
     <string name="livetv_zap_delay_title">Čakanie pred naladením</string>
     <string name="livetv_zap_delay_note">Názov kanála sa zmení hneď; obraz počká takto dlho na ďalšie stlačenie, takže keď podržíte CH+ cez desať kanálov, otvorí sa iba ten, na ktorom skončíte. Kratšie pôsobí svižnejšie, dlhšie je šetrnejšie k pomalému boxu.</string>
-    <string name="livetv_zap_keys_note">Na celej obrazovke: Hore/Dole alebo CH+/CH− prepínajú kanál, číselné tlačidlá zadávajú číslo kanála a tlačidlo Last na ovládači (alebo tlačidlo Posledný kanál na lište) vráti predchádzajúci kanál. Tlačidlo Číslo otvorí číselnú klávesnicu.</string>
+    <string name="livetv_zap_keys_note">Na celej obrazovke: Hore/Dole (ak nemajú inú funkciu) alebo CH+/CH− prepínajú kanál, číselné tlačidlá zadávajú číslo kanála a tlačidlo Last na ovládači (alebo tlačidlo Posledný kanál na lište) vráti predchádzajúci kanál. Tlačidlo Číslo otvorí číselnú klávesnicu.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Tlačidlá ovládača</string>
+    <string name="buttons_entry_note">Tlačidlám Hore, Dole, Doľava a Doprava možno priradiť iné funkcie, kým je kanál na celej obrazovke.</string>
+    <string name="buttons_note">Len pre živé kanály na celej obrazovke. Všade inde fungujú tlačidlá ako doteraz.</string>
+    <string name="buttons_controls_note">OK vždy zobrazí ovládacie prvky a Späť sa vždy vráti o krok. Kým sú ovládacie prvky zobrazené, Doľava a Doprava sa medzi nimi pohybujú.</string>
+    <string name="buttons_up">Hore</string>
+    <string name="buttons_down">Dole</string>
+    <string name="buttons_left">Doľava</string>
+    <string name="buttons_right">Doprava</string>
+    <string name="buttons_action_previous">Predchádzajúci v zozname</string>
+    <string name="buttons_action_next">Ďalší v zozname</string>
+    <string name="buttons_action_controls">Zobraziť ovládacie prvky</string>
+    <string name="buttons_action_nothing">Nerobiť nič</string>
     <string name="livetv_section_preview">Náhľad v programe</string>
     <string name="livetv_preview_default_note">Prehráva kanál priamo v programe, bez zvuku. Na TV je predvolene zapnutý, na telefóne vypnutý.</string>
     <string name="livetv_preview_delay_title">Čakanie pred náhľadom</string>
