@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Database safety:** the wipe-and-rebuild fallback is now limited to databases from the very
+  first builds (version 1), which have no upgrade step. A schema change without a matching
+  migration from any later version now fails loudly instead of silently wiping favourites,
+  overrides and recordings.
+- **Release safety:** the release workflow now refuses to publish without a signing keystore,
+  and the CI build now also assembles the release APK so release-only breakage shows up early.
+- **Update downloads are size-checked:** an in-app update whose downloaded file does not match
+  the size the release advertises is rejected instead of being handed to the installer.
+
 ## 0.15.6
 
 - **External player easier to find for films and shows.** Every episode now has an "Open in external

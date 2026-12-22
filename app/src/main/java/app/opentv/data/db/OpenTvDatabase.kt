@@ -395,13 +395,13 @@ abstract class OpenTvDatabase : RoomDatabase() {
                     MIGRATION_16_17,
                 )
                 /*
-                 * Pre-1.0 policy: schema changes drop and rebuild the database. Everything
-                 * in it is re-derivable from the provider (one sync away) except favourites
-                 * and overrides, which is a real but small loss for testers. The policy
-                 * flips to real migrations at the first tagged release — from then on,
-                 * every schema change ships a Migration and this line is deleted.
-                 */
-                .fallbackToDestructiveMigration()
+                                  * Migration policy: every schema change ships a Migration (see the chain
+                 * above). The destructive fallback below is limited to version 1, for
+                 * which no migration exists; a missing migration from any later version
+                 * fails loudly in testing instead of silently wiping favourites,
+                 * overrides and recordings on a user's box.
+                */
+                .fallbackToDestructiveMigrationFrom(dropAllTables = true, 1)
                 .build()
     }
 }

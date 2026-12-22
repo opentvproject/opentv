@@ -36,6 +36,9 @@ jobs:
       - name: Assemble debug APK
         run: ./gradlew assembleGithubDebug assemblePlayDebug --stacktrace
 
+      - name: Assemble release APK
+        run: ./gradlew assembleGithubRelease --stacktrace
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
