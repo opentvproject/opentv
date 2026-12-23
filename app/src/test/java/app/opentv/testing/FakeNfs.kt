@@ -66,9 +66,11 @@ class FakeNfs(private val exports: List<String> = listOf("/volume1/video"), want
     val calls: List<String> @Synchronized get() = asked.toList()
     private val asked = ArrayList<String>()
 
+    private var door: Thread
+
     init {
         for (e in exports) roots[e] = node(true)
-        answer(server)
+        door = answer(server)
     }
 
     private fun answer(on: ServerSocket) = thread(isDaemon = true) {
@@ -81,13 +83,19 @@ class FakeNfs(private val exports: List<String> = listOf("/volume1/video"), want
 
     /** Without power. Nobody answers until [switchOn]. */
     fun switchOff() {
-        server.close()
+        shut()
         restart()
     }
 
     fun switchOn() {
         server = listen(port)
-        answer(server)
+        door = answer(server)
+    }
+
+    /** See [Door.close]. */
+    private fun shut() {
+        server.close()
+        door.join(5_000)
     }
 
     @Synchronized private fun node(folder: Boolean) = Node(nodes.size + 1L, folder).also { nodes[it.id] = it }
@@ -116,7 +124,7 @@ class FakeNfs(private val exports: List<String> = listOf("/volume1/video"), want
     fun hangUp() = open.forEach { runCatching { it.close() } }
 
     override fun close() {
-        server.close()
+        shut()
         hangUp()
     }
 

@@ -6,6 +6,7 @@
 package app.opentv.radio
 
 import android.media.MediaFormat
+import app.opentv.testing.Door
 import java.io.Closeable
 import java.net.InetAddress
 import java.net.ServerSocket
@@ -25,14 +26,7 @@ internal class FakeStation : Closeable {
     private val socket = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
     val url = "http://127.0.0.1:${socket.localPort}"
 
-    init {
-        thread(isDaemon = true) {
-            while (!socket.isClosed) {
-                val listener = runCatching { socket.accept() }.getOrNull() ?: break
-                thread(isDaemon = true) { listener.use { runCatching { play(it) } } }
-            }
-        }
-    }
+    private val door = Door(socket, ::play)
 
     private fun play(listener: Socket) {
         val lines = listener.getInputStream().bufferedReader()
@@ -65,7 +59,7 @@ internal class FakeStation : Closeable {
         }
     }
 
-    override fun close() = socket.close()
+    override fun close() = door.close()
 
     companion object {
         /** Every device can play MP3. Robolectric's can play nothing until it is told. */
