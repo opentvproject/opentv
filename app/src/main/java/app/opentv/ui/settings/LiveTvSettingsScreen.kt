@@ -62,7 +62,7 @@ import kotlinx.coroutines.launch
  * ones waiting.
  */
 @Composable
-fun LiveTvSettingsScreen(onBack: () -> Unit) {
+fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val graph = remember { ServiceLocator.get(context) }
     val settings = graph.settings
@@ -111,6 +111,9 @@ fun LiveTvSettingsScreen(onBack: () -> Unit) {
                 )
                 Spacer(Modifier.height(4.dp))
                 Note(stringResource(R.string.livetv_zap_keys_note))
+                Spacer(Modifier.height(4.dp))
+                Note(stringResource(R.string.buttons_entry_note))
+                OutlinedButton(onClick = onOpenRemoteButtons) { Text(stringResource(R.string.buttons_title)) }
             }
 
             Section(stringResource(R.string.livetv_section_preview)) {

@@ -49,6 +49,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material.icons.filled.SwapHoriz
@@ -118,6 +119,8 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import app.opentv.R
 import app.opentv.core.AppSettings
+import app.opentv.core.PlayerAction
+import app.opentv.core.PlayerButton
 import app.opentv.core.ServiceLocator
 import app.opentv.core.SleepTimer
 import app.opentv.core.findActivity
@@ -264,6 +267,9 @@ fun PlayerScreen(
     var panel by remember { mutableStateOf(Panel.NONE) }
     var channelListVisible by remember { mutableStateOf(false) }
     var interaction by remember { mutableIntStateOf(0) }
+    // "2:35 behind live" on its own, after a skip with the bar closed. Each skip restarts its timer.
+    var skipLineVisible by remember { mutableStateOf(false) }
+    var skipCount by remember { mutableIntStateOf(0) }
     // Offered once per session the first time the user records here while OpenTV isn't exempt from
     // battery optimisation, so the capture survives the screen sleeping. Never blocks recording.
     var showBackgroundPrompt by remember { mutableStateOf(false) }
@@ -292,6 +298,7 @@ fun PlayerScreen(
     val listFocus = remember { FocusRequester() }
 
     val invertChannelKeys by settings.invertChannelKeys.collectAsState()
+    val playerButtons by settings.playerButtons.collectAsState()
 
     // The channel list you were browsing, for channel up/down and the in-player list.
     // Reactive so it updates if loaded asynchronously or restored on boot.
@@ -514,6 +521,8 @@ fun PlayerScreen(
     }
 
     fun togglePause() {
+        // Behind the PIN pad this would start the previous channel up again.
+        if (lockedChannel != null) return
         paused = !paused
         if (paused) timeshift.pause() else timeshift.resume()
     }
@@ -669,6 +678,13 @@ fun PlayerScreen(
         infoExpanded = false
     }
 
+    // The skip line leaves like the bar does, but stays while a rewind is still being prepared.
+    LaunchedEffect(skipLineVisible, skipCount, timeshiftStatus.preparing) {
+        if (!skipLineVisible || timeshiftStatus.preparing) return@LaunchedEffect
+        delay(CONTROLS_TIMEOUT_MILLIS)
+        skipLineVisible = false
+    }
+
     // Tick while the banner is up so the progress bar creeps forward instead of freezing at
     // whatever it was when the banner appeared.
     LaunchedEffect(bannerVisible) {
@@ -678,9 +694,14 @@ fun PlayerScreen(
         }
     }
 
-    // Auto-hide the bar after a few seconds — but never while paused or with a picker open.
-    LaunchedEffect(controlsVisible, interaction, state, paused, panel) {
-        if (controlsVisible && !paused && panel == Panel.NONE &&
+    // The bar scrolls when it is too long for the screen; it always opens at its start.
+    val barScroll = rememberScrollState()
+    LaunchedEffect(controlsVisible) { if (controlsVisible) barScroll.scrollTo(0) }
+
+    // Auto-hide the bar after a few seconds — but never while paused, with a picker open or while
+    // it is being swiped along.
+    LaunchedEffect(controlsVisible, interaction, state, paused, panel, barScroll.isScrollInProgress) {
+        if (controlsVisible && !paused && panel == Panel.NONE && !barScroll.isScrollInProgress &&
             state is PlayerController.State.Playing
         ) {
             delay(CONTROLS_TIMEOUT_MILLIS)
@@ -759,6 +780,58 @@ fun PlayerScreen(
         playChannelId(target)
     }
 
+    /** Opens the list of channels being browsed, in place of whatever is at the bottom. */
+    fun openChannelList() {
+        if (queue.isEmpty()) return
+        panel = Panel.NONE
+        controlsVisible = false
+        channelListVisible = true
+    }
+
+    /** The banner, and on a second press its full synopsis. */
+    fun toggleInfo() {
+        if (bannerVisible) {
+            infoExpanded = !infoExpanded
+            bannerInteraction++
+        } else {
+            showBanner(currentId, expand = true)
+        }
+    }
+
+    /**
+     * Rewind or forward from the remote. With the bar closed it stays closed, so the next press
+     * skips again instead of moving along the bar; a line says how far behind live that leaves you.
+     */
+    fun skip(deltaMillis: Long) {
+        if (lockedChannel != null) return
+        timeshift.seekBy(deltaMillis)
+        if (controlsVisible) {
+            interaction++
+        } else {
+            bannerVisible = false
+            infoExpanded = false
+            skipLineVisible = true
+            skipCount++
+        }
+    }
+
+    /** Does what the viewer has given a remappable button to do (Settings → Remote buttons). */
+    fun perform(action: PlayerAction) {
+        when (action) {
+            PlayerAction.PREVIOUS_CHANNEL -> zapDirection(up = true)
+            PlayerAction.NEXT_CHANNEL -> zapDirection(up = false)
+            PlayerAction.CHANNEL_LIST -> openChannelList()
+            PlayerAction.QUALITY -> if (variants.size > 1) { reveal(); panel = Panel.QUALITY }
+            PlayerAction.SHOW_CONTROLS -> reveal()
+            PlayerAction.REWIND -> skip(-TIMESHIFT_STEP_MILLIS)
+            PlayerAction.FORWARD -> skip(TIMESHIFT_STEP_MILLIS)
+            PlayerAction.LAST_CHANNEL -> jumpToLastChannel()
+            PlayerAction.PLAY_PAUSE -> { togglePause(); reveal() }
+            PlayerAction.INFO -> toggleInfo()
+            PlayerAction.NOTHING -> Unit
+        }
+    }
+
     // Focus the channel list when it opens; hand focus back to the video catcher when it closes.
     LaunchedEffect(Unit) {
         runCatching { rootFocus.requestFocus() }
@@ -788,6 +861,7 @@ fun PlayerScreen(
                 }
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 val digit = keyToDigit(event.key)
+                val button = playerButtonFor(event.key)
                 when {
                     // A locked channel: OK or a number key brings the PIN pad back.
                     lockedChannel != null && (digit != null || isSelectKey(event.key)) -> {
@@ -806,20 +880,12 @@ fun PlayerScreen(
                     event.key == Key.MediaPlayPause -> { togglePause(); reveal(); true }
                     event.key == Key.MediaPause -> { if (!paused) togglePause(); reveal(); true }
                     event.key == Key.MediaPlay -> { if (paused) togglePause(); reveal(); true }
-                    event.key == Key.MediaRewind -> { timeshift.seekBy(-TIMESHIFT_STEP_MILLIS); reveal(); true }
-                    event.key == Key.MediaFastForward -> { timeshift.seekBy(TIMESHIFT_STEP_MILLIS); reveal(); true }
+                    event.key == Key.MediaRewind -> { skip(-TIMESHIFT_STEP_MILLIS); true }
+                    event.key == Key.MediaFastForward -> { skip(TIMESHIFT_STEP_MILLIS); true }
                     // Info shows the banner, and a second press expands it to the full synopsis.
                     // Menu is accepted as an alias because plenty of remotes — Fire TV's included —
                     // have no Info key at all; those users also get the Info button on the bar.
-                    event.key == Key.Info || event.key == Key.Menu -> {
-                        if (bannerVisible) {
-                            infoExpanded = !infoExpanded
-                            bannerInteraction++
-                        } else {
-                            showBanner(currentId, expand = true)
-                        }
-                        true
-                    }
+                    event.key == Key.Info || event.key == Key.Menu -> { toggleInfo(); true }
                     // Dedicated remote channel keys (CH+, CH-, PageUp, PageDown) always change channels.
                     event.key == Key.ChannelUp || event.key == Key.PageUp -> { zapChannel(up = true); true }
                     event.key == Key.ChannelDown || event.key == Key.PageDown -> { zapChannel(up = false); true }
@@ -828,9 +894,14 @@ fun PlayerScreen(
                         interaction++
                         false
                     }
-                    // D-pad channel up/down works whether or not the bar is showing.
-                    event.key == Key.DirectionUp -> { zapDirection(up = true); true }
-                    event.key == Key.DirectionDown -> { zapDirection(up = false); true }
+                    // The d-pad does what the viewer chose for it: up/down whether or not the bar
+                    // is showing, left/right only without it.
+                    button != null && (!controlsVisible || button.worksWithControls) -> {
+                        val action = playerButtons[button] ?: button.defaultAction
+                        val isRepeat = event.nativeKeyEvent.repeatCount > 0
+                        if (action.allowed(isRepeat, locked = lockedChannel != null)) perform(action)
+                        true
+                    }
                     // With the bar up, left/right drive its buttons; let them through.
                     controlsVisible -> {
                         interaction++
@@ -840,11 +911,6 @@ fun PlayerScreen(
                     suggestion != null && isSelectKey(event.key) -> { suggestion?.let(::switchCopy); true }
                     // The app has just changed copy by itself: OK goes back to the old one.
                     switchedFrom != null && switchedTo != null && isSelectKey(event.key) -> { undoSwitch(); true }
-                    // Immersive: left opens the channel list, right the quality picker.
-                    event.key == Key.DirectionLeft -> { if (queue.isNotEmpty()) channelListVisible = true; true }
-                    event.key == Key.DirectionRight -> {
-                        if (variants.size > 1) { reveal(); panel = Panel.QUALITY }; true
-                    }
                     else -> { reveal(); true }
                 }
             }
@@ -853,6 +919,8 @@ fun PlayerScreen(
             .pointerInput(Unit) {
                 detectTapGestures {
                     when {
+                        // The bar's Channels button opens the list by touch too; a tap beside it closes it.
+                        channelListVisible -> channelListVisible = false
                         lockedChannel != null -> pinPromptVisible = true
                         controlsVisible -> controlsVisible = false
                         else -> reveal()
@@ -1077,7 +1145,10 @@ fun PlayerScreen(
                     )
                     Spacer(Modifier.height(12.dp))
                 }
-                TimeshiftLine(timeshiftStatus, paused)
+                if (timeshiftStatus.timeshifted) {
+                    TimeshiftLine(timeshiftStatus, paused)
+                    Spacer(Modifier.height(8.dp))
+                }
 
                 // One row, never wrapped. Every chip is measured at its natural size, then the whole
                 // row is scaled down by a single factor to fit the available width (see barScale).
@@ -1117,6 +1188,11 @@ fun PlayerScreen(
                     add(ChipSpec(Icons.Filled.Info, stringResource(R.string.player_info), false) {
                         showBanner(currentId, expand = true)
                     })
+                    if (queue.isNotEmpty()) {
+                        add(ChipSpec(Icons.AutoMirrored.Filled.List, stringResource(R.string.common_channels), false) {
+                            openChannelList()
+                        })
+                    }
                     if (ZapPolicy.lastChannelTarget(previousId, queueId ?: currentId) != null) {
                         add(ChipSpec(Icons.Filled.SwapHoriz, stringResource(R.string.zap_last_channel), false) {
                             jumpToLastChannel(); interaction++
@@ -1197,6 +1273,8 @@ fun PlayerScreen(
                 BoxWithConstraints {
                     val scale = barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
                     Row(
+                        // Only moves when the bar is too long even at its smallest readable size.
+                        modifier = Modifier.horizontalScroll(barScroll),
                         horizontalArrangement = Arrangement.spacedBy(BAR_GAP_BETWEEN * scale),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -1214,6 +1292,27 @@ fun PlayerScreen(
                     }
                 }
             }
+        }
+
+        // Where a skip landed, when the bar is closed and so not there to say it.
+        AnimatedVisibility(
+            visible = skipLineVisible && timeshiftStatus.timeshifted && !controlsVisible && !bannerVisible &&
+                !channelListVisible && !inPip && lockedChannel == null,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                )
+                .padding(horizontal = 28.dp, vertical = 20.dp),
+        ) {
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color.Black.copy(alpha = 0.82f))
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            ) { TimeshiftLine(timeshiftStatus, paused) }
         }
 
         // The channel banner. Mutually exclusive with the control bar: both live at the bottom,
@@ -1236,7 +1335,8 @@ fun PlayerScreen(
             }
         }
 
-        // Left-side transparent channel list — d-pad Left opens it, pick a channel to switch.
+        // Left-side transparent channel list, opened with d-pad Left (unless remapped) or from the
+        // bar. Pick a channel to switch.
         AnimatedVisibility(
             visible = channelListVisible && !inPip,
             enter = fadeIn(),
@@ -1249,8 +1349,12 @@ fun PlayerScreen(
             Column(
                 Modifier
                     .fillMaxHeight()
-                    .width(380.dp)
                     .background(Color.Black.copy(alpha = 0.72f))
+                    // Clear of a phone's camera cutout; nothing on a TV.
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical),
+                    )
+                    .width(380.dp)
                     .padding(vertical = 16.dp),
             ) {
                 Text(
@@ -1563,9 +1667,10 @@ private data class ChipSpec(
 /**
  * Uniform scale for the whole control bar: text widths are measured at the base style, fixed
  * overhead (icon, padding, icon/text gap, gap between buttons) is added, and the resulting natural
- * width is compared with what's available. Every button then uses the same factor, so nothing is
- * clipped and no single label gets a special font size. Measuring the longest possible label keeps
- * the factor stable across state changes (favourite, record).
+ * width is compared with what's available. Every button then uses the same factor, so no single
+ * label gets a special font size. It stops at half size, past which the bar scrolls instead.
+ * Measuring the longest possible label keeps the factor stable across state changes (favourite,
+ * record).
  */
 @Composable
 private fun barScale(labels: List<String>, maxWidth: Dp, style: TextStyle): Float {
@@ -1630,7 +1735,7 @@ private const val CONTROLS_TIMEOUT_MILLIS = 5_000L
 /** One press of rewind or forward while timeshifting. */
 private const val TIMESHIFT_STEP_MILLIS = 30_000L
 
-/** "Paused · 2:35 behind live · up to 30:00 back", above the transport while timeshifting. */
+/** "Paused · 2:35 behind live · up to 30:00 back": above the transport, or alone after a skip. */
 @Composable
 private fun TimeshiftLine(status: app.opentv.player.timeshift.TimeshiftController.Status, paused: Boolean) {
     if (!status.timeshifted) return
@@ -1643,7 +1748,6 @@ private fun TimeshiftLine(status: app.opentv.player.timeshift.TimeshiftControlle
         ).joinToString("  ·  ")
     }
     Text(text, style = MaterialTheme.typography.labelLarge, color = Color(0xFFFFC107))
-    Spacer(Modifier.height(8.dp))
 }
 
 private fun formatClock(millis: Long): String {
@@ -1657,6 +1761,14 @@ private fun formatClock(millis: Long): String {
 /** How long a "better copy available" offer waits for an answer before leaving. */
 private const val SUGGESTION_TIMEOUT_MILLIS = 15_000L
 private const val SWITCHED_NOTICE_MILLIS = 10_000L
+
+private fun playerButtonFor(key: Key): PlayerButton? = when (key) {
+    Key.DirectionUp -> PlayerButton.UP
+    Key.DirectionDown -> PlayerButton.DOWN
+    Key.DirectionLeft -> PlayerButton.LEFT
+    Key.DirectionRight -> PlayerButton.RIGHT
+    else -> null
+}
 
 private fun isSelectKey(key: Key): Boolean =
     key == Key.DirectionCenter || key == Key.Enter || key == Key.NumPadEnter

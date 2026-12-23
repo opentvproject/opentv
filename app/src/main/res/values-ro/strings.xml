@@ -990,7 +990,20 @@
     <string name="livetv_section_zapping">Schimbarea canalului</string>
     <string name="livetv_zap_delay_title">Așteptare înainte de comutare</string>
     <string name="livetv_zap_delay_note">Numele canalului se schimbă imediat; imaginea așteaptă atât pentru o nouă apăsare, așa că dacă ții apăsat CH+ peste zece canale se deschide doar cel la care te oprești. Mai scurt pare mai rapid; mai lung menajează un dispozitiv lent.</string>
-    <string name="livetv_zap_keys_note">Pe ecran complet: Sus/Jos sau CH+/CH− schimbă canalul, tastele numerice introduc un număr de canal, iar tasta Last a telecomenzii (sau butonul Ultimul canal din bară) revine la canalul anterior. Butonul Număr deschide o tastatură numerică.</string>
+    <string name="livetv_zap_keys_note">Pe ecran complet: Sus/Jos (dacă nu li s-a atribuit altă funcție) sau CH+/CH− schimbă canalul, tastele numerice introduc un număr de canal, iar tasta Last a telecomenzii (sau butonul Ultimul canal din bară) revine la canalul anterior. Butonul Număr deschide o tastatură numerică.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Butoanele telecomenzii</string>
+    <string name="buttons_entry_note">Butoanelor Sus, Jos, Stânga și Dreapta li se pot atribui alte funcții cât timp un canal este pe ecran complet.</string>
+    <string name="buttons_note">Doar pentru canalele live pe ecran complet. În rest, butoanele funcționează ca înainte.</string>
+    <string name="buttons_controls_note">OK afișează întotdeauna comenzile, iar Înapoi revine întotdeauna. Cât timp comenzile sunt afișate, Stânga și Dreapta se deplasează printre ele.</string>
+    <string name="buttons_up">Sus</string>
+    <string name="buttons_down">Jos</string>
+    <string name="buttons_left">Stânga</string>
+    <string name="buttons_right">Dreapta</string>
+    <string name="buttons_action_previous">Anteriorul din listă</string>
+    <string name="buttons_action_next">Următorul din listă</string>
+    <string name="buttons_action_controls">Afișează comenzile</string>
+    <string name="buttons_action_nothing">Nu face nimic</string>
     <string name="livetv_section_preview">Previzualizare în ghid</string>
     <string name="livetv_preview_default_note">Redă canalul în interiorul ghidului, fără sunet. Activată implicit pe TV, dezactivată pe telefon.</string>
     <string name="livetv_preview_delay_title">Așteptare înainte de previzualizare</string>

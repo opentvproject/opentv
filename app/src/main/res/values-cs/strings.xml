@@ -1001,7 +1001,20 @@
     <string name="livetv_section_zapping">Přepínání kanálů</string>
     <string name="livetv_zap_delay_title">Prodleva před naladěním</string>
     <string name="livetv_zap_delay_note">Název kanálu se změní hned; obraz počká tak dlouho na další stisk, takže když podržíte CH+ přes deset kanálů, otevře se jen ten, na kterém skončíte. Kratší je svižnější; delší šetří pomalý přijímač.</string>
-    <string name="livetv_zap_keys_note">Na celé obrazovce: Nahoru/Dolů nebo CH+/CH− přepínají kanál, číselná tlačítka zadávají číslo kanálu a tlačítko Last na ovladači (nebo tlačítko „Předchozí kanál“ na liště) vrátí předchozí kanál. Tlačítko „Číslo“ otevře číselnou klávesnici.</string>
+    <string name="livetv_zap_keys_note">Na celé obrazovce: Nahoru/Dolů (pokud nemají jinou funkci) nebo CH+/CH− přepínají kanál, číselná tlačítka zadávají číslo kanálu a tlačítko Last na ovladači (nebo tlačítko „Předchozí kanál“ na liště) vrátí předchozí kanál. Tlačítko „Číslo“ otevře číselnou klávesnici.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Tlačítka ovladače</string>
+    <string name="buttons_entry_note">Tlačítkům Nahoru, Dolů, Doleva a Doprava lze při sledování kanálu na celou obrazovku přiřadit jiné funkce.</string>
+    <string name="buttons_note">Pouze pro živé kanály na celé obrazovce. Všude jinde fungují tlačítka jako dosud.</string>
+    <string name="buttons_controls_note">OK vždy zobrazí ovládací prvky a Zpět se vždy vrátí o krok. Když jsou ovládací prvky zobrazené, Doleva a Doprava se mezi nimi pohybují.</string>
+    <string name="buttons_up">Nahoru</string>
+    <string name="buttons_down">Dolů</string>
+    <string name="buttons_left">Doleva</string>
+    <string name="buttons_right">Doprava</string>
+    <string name="buttons_action_previous">Předchozí v seznamu</string>
+    <string name="buttons_action_next">Další v seznamu</string>
+    <string name="buttons_action_controls">Zobrazit ovládací prvky</string>
+    <string name="buttons_action_nothing">Nedělat nic</string>
     <string name="livetv_section_preview">Náhled v průvodci</string>
     <string name="livetv_preview_default_note">Přehrává kanál přímo v průvodci, bez zvuku. Ve výchozím stavu zapnuto na televizi, vypnuto na telefonu.</string>
     <string name="livetv_preview_delay_title">Prodleva před náhledem</string>

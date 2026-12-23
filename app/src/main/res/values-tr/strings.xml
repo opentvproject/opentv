@@ -977,7 +977,20 @@
     <string name="livetv_section_zapping">Kanal değiştirme</string>
     <string name="livetv_zap_delay_title">Kanalı açmadan önce bekle</string>
     <string name="livetv_zap_delay_note">Kanal adı hemen değişir; görüntü başka bir basış için bu kadar bekler, böylece CH+ tuşunu on kanal boyunca basılı tutarsanız yalnızca durduğunuz kanal açılır. Kısa süre daha çevik hissettirir; uzun süre yavaş bir cihazı daha az zorlar.</string>
-    <string name="livetv_zap_keys_note">Tam ekranda: Yukarı/Aşağı veya CH+/CH− kanal değiştirir, sayı tuşları kanal numarası yazar, kumandanın Last tuşu (veya çubuktaki Önceki kanal düğmesi) bir önceki kanala döner. Numara düğmesi bir sayı tuş takımı açar.</string>
+    <string name="livetv_zap_keys_note">Tam ekranda: Yukarı/Aşağı (başka bir işlev atanmadıysa) veya CH+/CH− kanal değiştirir, sayı tuşları kanal numarası yazar, kumandanın Last tuşu (veya çubuktaki Önceki kanal düğmesi) bir önceki kanala döner. Numara düğmesi bir sayı tuş takımı açar.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Kumanda tuşları</string>
+    <string name="buttons_entry_note">Bir kanal tam ekrandayken Yukarı, Aşağı, Sol ve Sağ tuşlarına başka işlevler atanabilir.</string>
+    <string name="buttons_note">Yalnızca tam ekrandaki canlı kanallar için. Diğer her yerde tuşlar eskisi gibi çalışır.</string>
+    <string name="buttons_controls_note">OK her zaman denetimleri gösterir, Geri her zaman geri gider. Denetimler görünürken Sol ve Sağ bunlar arasında gezinir.</string>
+    <string name="buttons_up">Yukarı</string>
+    <string name="buttons_down">Aşağı</string>
+    <string name="buttons_left">Sol</string>
+    <string name="buttons_right">Sağ</string>
+    <string name="buttons_action_previous">Listede önceki</string>
+    <string name="buttons_action_next">Listede sonraki</string>
+    <string name="buttons_action_controls">Denetimleri göster</string>
+    <string name="buttons_action_nothing">Hiçbir şey yapma</string>
     <string name="livetv_section_preview">Rehber önizlemesi</string>
     <string name="livetv_preview_default_note">Kanalı rehberin içinde sessiz oynatır. TV\'de varsayılan olarak açık, telefonda kapalıdır.</string>
     <string name="livetv_preview_delay_title">Önizlemeden önce bekle</string>

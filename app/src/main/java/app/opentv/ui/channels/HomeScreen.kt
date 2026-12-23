@@ -1436,6 +1436,7 @@ private fun CompactCategoryBar(
 @Composable
 internal fun RecordActionRow(
     label: String,
+    modifier: Modifier = Modifier,
     primary: Boolean = false,
     blockActivation: Boolean = false,
     onClick: () -> Unit,
@@ -1456,7 +1457,7 @@ internal fun RecordActionRow(
         style = MaterialTheme.typography.titleMedium,
         fontWeight = if (primary) FontWeight.SemiBold else FontWeight.Normal,
         color = fg,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 3.dp)
             .onFocusChanged { focused = it.isFocused }

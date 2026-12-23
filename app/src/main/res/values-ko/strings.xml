@@ -966,7 +966,20 @@
     <string name="livetv_section_zapping">채널 전환</string>
     <string name="livetv_zap_delay_title">채널 전환 대기 시간</string>
     <string name="livetv_zap_delay_note">채널 이름은 바로 바뀌지만, 화면은 다음 입력을 이 시간만큼 기다린 뒤 전환됩니다. 그래서 CH+를 누른 채 채널 10개를 넘겨도 멈춘 채널만 열립니다. 짧을수록 빠릿하고, 길수록 느린 기기에 부담이 적습니다.</string>
-    <string name="livetv_zap_keys_note">전체 화면에서: 위/아래 또는 CH+/CH−로 채널을 바꾸고, 숫자 키로 채널 번호를 입력하며, 리모컨의 Last 키(또는 바의 ‘이전 채널’ 버튼)로 직전 채널로 돌아갑니다. ‘번호’ 버튼을 누르면 숫자 패드가 열립니다.</string>
+    <string name="livetv_zap_keys_note">전체 화면에서: 위/아래(다른 기능을 지정하지 않은 경우) 또는 CH+/CH−로 채널을 바꾸고, 숫자 키로 채널 번호를 입력하며, 리모컨의 Last 키(또는 바의 ‘이전 채널’ 버튼)로 직전 채널로 돌아갑니다. ‘번호’ 버튼을 누르면 숫자 패드가 열립니다.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">리모컨 버튼</string>
+    <string name="buttons_entry_note">채널을 전체 화면으로 볼 때 위, 아래, 왼쪽, 오른쪽 버튼에 다른 기능을 지정할 수 있습니다.</string>
+    <string name="buttons_note">전체 화면 실시간 채널에만 적용됩니다. 다른 화면에서는 버튼이 이전과 같이 작동합니다.</string>
+    <string name="buttons_controls_note">OK는 항상 컨트롤을 표시하고 뒤로는 항상 뒤로 이동합니다. 컨트롤이 표시되는 동안 왼쪽과 오른쪽은 컨트롤 사이를 이동합니다.</string>
+    <string name="buttons_up">위</string>
+    <string name="buttons_down">아래</string>
+    <string name="buttons_left">왼쪽</string>
+    <string name="buttons_right">오른쪽</string>
+    <string name="buttons_action_previous">목록의 이전 채널</string>
+    <string name="buttons_action_next">목록의 다음 채널</string>
+    <string name="buttons_action_controls">컨트롤 표시</string>
+    <string name="buttons_action_nothing">아무 작업 안 함</string>
     <string name="livetv_section_preview">편성표 미리보기</string>
     <string name="livetv_preview_default_note">편성표 안에서 채널을 음소거로 재생합니다. TV에서는 기본으로 켜져 있고, 휴대폰에서는 꺼져 있습니다.</string>
     <string name="livetv_preview_delay_title">미리보기 대기 시간</string>

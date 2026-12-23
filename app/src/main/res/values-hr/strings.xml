@@ -990,7 +990,20 @@
     <string name="livetv_section_zapping">Promjena kanala</string>
     <string name="livetv_zap_delay_title">Čekanje prije ugađanja</string>
     <string name="livetv_zap_delay_note">Naziv kanala mijenja se odmah; slika ovoliko čeka na sljedeći pritisak, pa ako držite CH+ kroz deset kanala, otvara se samo onaj na kojem stanete. Kraće djeluje brže, a duže je blaže prema sporom uređaju.</string>
-    <string name="livetv_zap_keys_note">Na cijelom zaslonu: Gore/Dolje ili CH+/CH− mijenjaju kanal, brojčane tipke upisuju broj kanala, a tipka Last na daljinskom (ili gumb Prethodni kanal na traci) vraća na prethodni kanal. Gumb Broj otvara brojčanu tipkovnicu.</string>
+    <string name="livetv_zap_keys_note">Na cijelom zaslonu: Gore/Dolje (osim ako im nije dodijeljena druga radnja) ili CH+/CH− mijenjaju kanal, brojčane tipke upisuju broj kanala, a tipka Last na daljinskom (ili gumb Prethodni kanal na traci) vraća na prethodni kanal. Gumb Broj otvara brojčanu tipkovnicu.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Tipke daljinskog</string>
+    <string name="buttons_entry_note">Tipkama Gore, Dolje, Lijevo i Desno mogu se dodijeliti druge radnje dok je kanal na cijelom zaslonu.</string>
+    <string name="buttons_note">Samo za kanale uživo na cijelom zaslonu. Svugdje drugdje tipke rade kao i prije.</string>
+    <string name="buttons_controls_note">OK uvijek prikazuje kontrole, a Natrag uvijek vraća natrag. Dok su kontrole prikazane, Lijevo i Desno kreću se po njima.</string>
+    <string name="buttons_up">Gore</string>
+    <string name="buttons_down">Dolje</string>
+    <string name="buttons_left">Lijevo</string>
+    <string name="buttons_right">Desno</string>
+    <string name="buttons_action_previous">Prethodni na popisu</string>
+    <string name="buttons_action_next">Sljedeći na popisu</string>
+    <string name="buttons_action_controls">Prikaži kontrole</string>
+    <string name="buttons_action_nothing">Ne radi ništa</string>
     <string name="livetv_section_preview">Pregled u vodiču</string>
     <string name="livetv_preview_default_note">Reproducira kanal unutar vodiča, bez zvuka. Na TV-u je zadano uključeno, na telefonu isključeno.</string>
     <string name="livetv_preview_delay_title">Čekanje prije pregleda</string>

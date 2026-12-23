@@ -966,7 +966,20 @@
     <string name="livetv_section_zapping">チャンネル切り替え</string>
     <string name="livetv_zap_delay_title">選局までの待ち時間</string>
     <string name="livetv_zap_delay_note">チャンネル名はすぐに変わりますが、映像は次のボタン操作をこの時間だけ待ってから切り替わります。そのためCH+を押し続けて10チャンネル進めても、止めたチャンネルだけが開きます。短いほど軽快に、長いほど処理の遅い機器にやさしくなります。</string>
-    <string name="livetv_zap_keys_note">全画面表示中：上下キーまたはCH+／CH−でチャンネル切り替え、数字キーでチャンネル番号を入力、リモコンの「Last」キー（またはバーの「前のチャンネル」ボタン）で直前のチャンネルに戻ります。「番号」ボタンでテンキーが開きます。</string>
+    <string name="livetv_zap_keys_note">全画面表示中：上下キー（別の操作を割り当てていない場合）またはCH+／CH−でチャンネル切り替え、数字キーでチャンネル番号を入力、リモコンの「Last」キー（またはバーの「前のチャンネル」ボタン）で直前のチャンネルに戻ります。「番号」ボタンでテンキーが開きます。</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">リモコンのボタン</string>
+    <string name="buttons_entry_note">チャンネルの全画面表示中に、上・下・左・右ボタンへ別の操作を割り当てられます。</string>
+    <string name="buttons_note">全画面のライブチャンネルでのみ有効です。それ以外の画面では、ボタンはこれまでどおり動作します。</string>
+    <string name="buttons_controls_note">OKは常に操作バーを表示し、戻るは常に前に戻ります。操作バーの表示中は、左・右でバーの中を移動します。</string>
+    <string name="buttons_up">上</string>
+    <string name="buttons_down">下</string>
+    <string name="buttons_left">左</string>
+    <string name="buttons_right">右</string>
+    <string name="buttons_action_previous">リストの前のチャンネル</string>
+    <string name="buttons_action_next">リストの次のチャンネル</string>
+    <string name="buttons_action_controls">操作バーを表示</string>
+    <string name="buttons_action_nothing">何もしない</string>
     <string name="livetv_section_preview">番組表プレビュー</string>
     <string name="livetv_preview_default_note">番組表の中でチャンネルを消音で再生します。テレビではオン、スマートフォンではオフが初期設定です。</string>
     <string name="livetv_preview_delay_title">プレビューまでの待ち時間</string>

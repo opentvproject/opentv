@@ -966,7 +966,20 @@
     <string name="livetv_section_zapping">换台</string>
     <string name="livetv_zap_delay_title">换台前等待</string>
     <string name="livetv_zap_delay_note">频道名称会立即变化；画面则等待这么久，看你是否继续按键。所以按住 CH+ 连跳十个频道，也只会打开你最后停下的那个。时间越短越灵敏，越长对性能较弱的盒子越友好。</string>
-    <string name="livetv_zap_keys_note">全屏时：上/下键或 CH+/CH− 换台，数字键输入频道号，遥控器的 Last 键（或操作栏上的“上一台”按钮）返回之前的频道。“数字”按钮会打开数字键盘。</string>
+    <string name="livetv_zap_keys_note">全屏时：上/下键（未指定其他功能时）或 CH+/CH− 换台，数字键输入频道号，遥控器的 Last 键（或操作栏上的“上一台”按钮）返回之前的频道。“数字”按钮会打开数字键盘。</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">遥控器按键</string>
+    <string name="buttons_entry_note">全屏观看频道时，可为上、下、左、右键指定其他功能。</string>
+    <string name="buttons_note">仅适用于全屏直播频道。在其他界面，按键的作用保持不变。</string>
+    <string name="buttons_controls_note">OK 键始终显示操作栏，返回键始终返回。操作栏显示时，左、右键用于在其中移动。</string>
+    <string name="buttons_up">上</string>
+    <string name="buttons_down">下</string>
+    <string name="buttons_left">左</string>
+    <string name="buttons_right">右</string>
+    <string name="buttons_action_previous">列表中的上一个</string>
+    <string name="buttons_action_next">列表中的下一个</string>
+    <string name="buttons_action_controls">显示操作栏</string>
+    <string name="buttons_action_nothing">无操作</string>
     <string name="livetv_section_preview">节目单预览</string>
     <string name="livetv_preview_default_note">在节目单内静音播放频道。电视上默认开启，手机上默认关闭。</string>
     <string name="livetv_preview_delay_title">预览前等待</string>

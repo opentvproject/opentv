@@ -965,7 +965,20 @@
     <string name="livetv_section_zapping">Chuyển kênh</string>
     <string name="livetv_zap_delay_title">Chờ trước khi mở kênh</string>
     <string name="livetv_zap_delay_note">Tên kênh đổi ngay; hình ảnh chờ khoảng thời gian này xem bạn có bấm tiếp không, nên giữ CH+ qua mười kênh chỉ mở kênh bạn dừng lại. Ngắn hơn thì nhanh nhạy hơn; dài hơn thì nhẹ nhàng hơn với thiết bị chậm.</string>
-    <string name="livetv_zap_keys_note">Ở chế độ toàn màn hình: Lên/Xuống hoặc CH+/CH− để chuyển kênh, phím số để nhập số kênh, và phím Last trên điều khiển (hoặc nút Kênh trước trên thanh) để quay lại kênh trước đó. Nút Số mở bàn phím số.</string>
+    <string name="livetv_zap_keys_note">Ở chế độ toàn màn hình: Lên/Xuống (trừ khi đã được gán chức năng khác) hoặc CH+/CH− để chuyển kênh, phím số để nhập số kênh, và phím Last trên điều khiển (hoặc nút Kênh trước trên thanh) để quay lại kênh trước đó. Nút Số mở bàn phím số.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Nút điều khiển từ xa</string>
+    <string name="buttons_entry_note">Có thể gán chức năng khác cho các nút Lên, Xuống, Trái và Phải khi kênh đang toàn màn hình.</string>
+    <string name="buttons_note">Chỉ dành cho kênh trực tiếp ở chế độ toàn màn hình. Ở mọi nơi khác, các nút hoạt động như trước.</string>
+    <string name="buttons_controls_note">OK luôn hiện thanh điều khiển và Quay lại luôn trở về. Khi thanh điều khiển đang hiện, Trái và Phải di chuyển trên thanh.</string>
+    <string name="buttons_up">Lên</string>
+    <string name="buttons_down">Xuống</string>
+    <string name="buttons_left">Trái</string>
+    <string name="buttons_right">Phải</string>
+    <string name="buttons_action_previous">Kênh trước trong danh sách</string>
+    <string name="buttons_action_next">Kênh sau trong danh sách</string>
+    <string name="buttons_action_controls">Hiện thanh điều khiển</string>
+    <string name="buttons_action_nothing">Không làm gì</string>
     <string name="livetv_section_preview">Xem trước trong lịch phát</string>
     <string name="livetv_preview_default_note">Phát kênh ngay trong lịch phát, ở chế độ tắt tiếng. Mặc định bật trên TV, tắt trên điện thoại.</string>
     <string name="livetv_preview_delay_title">Chờ trước khi xem trước</string>

@@ -1001,7 +1001,20 @@
     <string name="livetv_section_zapping">Przełączanie kanałów</string>
     <string name="livetv_zap_delay_title">Odczekaj przed włączeniem</string>
     <string name="livetv_zap_delay_note">Nazwa kanału zmienia się od razu, a obraz czeka tyle na kolejne naciśnięcie — dzięki temu przytrzymanie CH+ przez dziesięć kanałów otwiera tylko ten, na którym się zatrzymasz. Krócej to szybsza reakcja; dłużej to mniejsze obciążenie wolnego urządzenia.</string>
-    <string name="livetv_zap_keys_note">Na pełnym ekranie: Góra/Dół lub CH+/CH− zmieniają kanał, klawisze numeryczne wpisują numer kanału, a klawisz Last na pilocie (lub przycisk „Poprzedni kanał” na pasku) wraca do poprzedniego kanału. Przycisk „Numer” otwiera klawiaturę numeryczną.</string>
+    <string name="livetv_zap_keys_note">Na pełnym ekranie: Góra/Dół (o ile nie mają innego działania) lub CH+/CH− zmieniają kanał, klawisze numeryczne wpisują numer kanału, a klawisz Last na pilocie (lub przycisk „Poprzedni kanał” na pasku) wraca do poprzedniego kanału. Przycisk „Numer” otwiera klawiaturę numeryczną.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Przyciski pilota</string>
+    <string name="buttons_entry_note">Przyciskom Góra, Dół, Lewo i Prawo można przypisać inne działania, gdy kanał jest na pełnym ekranie.</string>
+    <string name="buttons_note">Tylko dla kanałów na żywo na pełnym ekranie. Wszędzie indziej przyciski działają jak dotąd.</string>
+    <string name="buttons_controls_note">OK zawsze pokazuje sterowanie, a Wstecz zawsze cofa. Gdy sterowanie jest widoczne, Lewo i Prawo przechodzą między jego przyciskami.</string>
+    <string name="buttons_up">Góra</string>
+    <string name="buttons_down">Dół</string>
+    <string name="buttons_left">Lewo</string>
+    <string name="buttons_right">Prawo</string>
+    <string name="buttons_action_previous">Poprzedni na liście</string>
+    <string name="buttons_action_next">Następny na liście</string>
+    <string name="buttons_action_controls">Pokaż sterowanie</string>
+    <string name="buttons_action_nothing">Nic nie rób</string>
     <string name="livetv_section_preview">Podgląd w przewodniku</string>
     <string name="livetv_preview_default_note">Odtwarza kanał w przewodniku, bez dźwięku. Domyślnie włączony na telewizorze, wyłączony na telefonie.</string>
     <string name="livetv_preview_delay_title">Odczekaj przed podglądem</string>

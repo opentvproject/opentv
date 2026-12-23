@@ -977,7 +977,20 @@
     <string name="livetv_section_zapping">Cambio canale</string>
     <string name="livetv_zap_delay_title">Attesa prima di sintonizzare</string>
     <string name="livetv_zap_delay_note">Il nome del canale cambia subito; l\'immagine aspetta questo tempo nel caso tu prema di nuovo, così tenendo premuto CH+ per dieci canali si apre solo quello su cui ti fermi. Più breve è più reattivo; più lungo aiuta un box lento.</string>
-    <string name="livetv_zap_keys_note">A schermo intero: Su/Giù o CH+/CH− cambiano canale, i tasti numerici digitano un numero di canale e il tasto “canale precedente” del telecomando (o il pulsante Canale precedente nella barra) torna al canale di prima. Il pulsante Numero apre un tastierino numerico.</string>
+    <string name="livetv_zap_keys_note">A schermo intero: Su/Giù (se non hanno un\'altra funzione assegnata) o CH+/CH− cambiano canale, i tasti numerici digitano un numero di canale e il tasto “canale precedente” del telecomando (o il pulsante Canale precedente nella barra) torna al canale di prima. Il pulsante Numero apre un tastierino numerico.</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">Tasti del telecomando</string>
+    <string name="buttons_entry_note">A Su, Giù, Sinistra e Destra si possono assegnare altre funzioni mentre un canale è a schermo intero.</string>
+    <string name="buttons_note">Solo per i canali in diretta a schermo intero. Altrove i tasti funzionano come prima.</string>
+    <string name="buttons_controls_note">OK mostra sempre i controlli e Indietro torna sempre indietro. Quando i controlli sono visibili, Sinistra e Destra si spostano tra di essi.</string>
+    <string name="buttons_up">Su</string>
+    <string name="buttons_down">Giù</string>
+    <string name="buttons_left">Sinistra</string>
+    <string name="buttons_right">Destra</string>
+    <string name="buttons_action_previous">Precedente nell\'elenco</string>
+    <string name="buttons_action_next">Successivo nell\'elenco</string>
+    <string name="buttons_action_controls">Mostra controlli</string>
+    <string name="buttons_action_nothing">Non fare nulla</string>
     <string name="livetv_section_preview">Anteprima nella guida</string>
     <string name="livetv_preview_default_note">Riproduce il canale dentro la guida, senza audio. Attiva di default su una TV, disattivata su un telefono.</string>
     <string name="livetv_preview_delay_title">Attesa prima dell\'anteprima</string>

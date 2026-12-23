@@ -978,7 +978,20 @@
     <string name="livetv_section_zapping">चैनल बदलना</string>
     <string name="livetv_zap_delay_title">ट्यून करने से पहले रुकें</string>
     <string name="livetv_zap_delay_note">चैनल का नाम तुरंत बदल जाता है; तस्वीर इतनी देर अगले बटन दबाने का इंतज़ार करती है, इसलिए CH+ दबाए रखकर दस चैनल पार करने पर सिर्फ़ वही चैनल खुलता है जिस पर आप रुकते हैं। कम समय तेज़ लगता है; ज़्यादा समय धीमे बॉक्स के लिए बेहतर है।</string>
-    <string name="livetv_zap_keys_note">फ़ुल स्क्रीन में: ऊपर/नीचे या CH+/CH− चैनल बदलते हैं, नंबर बटन चैनल नंबर टाइप करते हैं, और रिमोट का Last बटन (या बार पर “पिछला चैनल” बटन) पिछले चैनल पर ले जाता है। “नंबर” बटन नंबर पैड खोलता है।</string>
+    <string name="livetv_zap_keys_note">फ़ुल स्क्रीन में: ऊपर/नीचे (जब तक उन्हें कोई दूसरा काम न दिया गया हो) या CH+/CH− चैनल बदलते हैं, नंबर बटन चैनल नंबर टाइप करते हैं, और रिमोट का Last बटन (या बार पर “पिछला चैनल” बटन) पिछले चैनल पर ले जाता है। “नंबर” बटन नंबर पैड खोलता है।</string>
+    <!-- Settings → Live TV → Remote buttons -->
+    <string name="buttons_title">रिमोट के बटन</string>
+    <string name="buttons_entry_note">चैनल फ़ुल स्क्रीन पर होने पर ऊपर, नीचे, बाएं और दाएं बटन को दूसरे काम दिए जा सकते हैं।</string>
+    <string name="buttons_note">सिर्फ़ फ़ुल स्क्रीन पर लाइव चैनलों के लिए। बाकी हर जगह बटन पहले की तरह काम करते हैं।</string>
+    <string name="buttons_controls_note">OK हमेशा कंट्रोल दिखाता है और Back हमेशा पीछे ले जाता है। कंट्रोल दिखने के दौरान बाएं और दाएं बटन उन पर आगे-पीछे ले जाते हैं।</string>
+    <string name="buttons_up">ऊपर</string>
+    <string name="buttons_down">नीचे</string>
+    <string name="buttons_left">बाएं</string>
+    <string name="buttons_right">दाएं</string>
+    <string name="buttons_action_previous">सूची में पिछला</string>
+    <string name="buttons_action_next">सूची में अगला</string>
+    <string name="buttons_action_controls">कंट्रोल दिखाएं</string>
+    <string name="buttons_action_nothing">कुछ न करें</string>
     <string name="livetv_section_preview">गाइड पूर्वावलोकन</string>
     <string name="livetv_preview_default_note">गाइड के अंदर चैनल को बिना आवाज़ के चलाता है। टीवी पर डिफ़ॉल्ट रूप से चालू, फ़ोन पर बंद।</string>
     <string name="livetv_preview_delay_title">पूर्वावलोकन से पहले रुकें</string>
