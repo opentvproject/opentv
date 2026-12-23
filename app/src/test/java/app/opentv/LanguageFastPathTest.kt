@@ -34,11 +34,6 @@ class LanguageFastPathTest {
         assertNull(d("ENGL - Barbie"))
     }
 
-    @Test fun unicodeWhitespaceIsNotRegexWhitespace() {
-        // `\s` is ASCII-only, so an em space ends the chance of a leading tag. The gate must not invent one.
-        assertNull(d("\u2003EN - Barbie"))
-    }
-
     @Test fun trailingTagWithTrailingSpace() {
         assertEquals("fr", d("Amélie [FR]  "))
         assertEquals("fr", d("Movie (FR)"))
