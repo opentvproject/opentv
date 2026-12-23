@@ -5,6 +5,7 @@
  */
 package app.opentv.ui.cast
 
+import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -47,6 +48,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -100,6 +102,8 @@ fun CastPickerDialog(onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
         askNotifications()
         onPick(device)
     }
+    val growing = remember { GrowingList() }
+    SideEffect { growing.shows(devices.map { "${it.name} ${it.host}:${it.port}" }) }
 
     fun connectTyped() {
         val host = address.trim()
@@ -134,7 +138,7 @@ fun CastPickerDialog(onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .clickable { pick(device) }
+                            .clickable { if (growing.isSteady()) pick(device) }
                             .padding(vertical = 12.dp)
                             .testTag("cast-device"),
                         verticalAlignment = Alignment.CenterVertically,
@@ -171,6 +175,29 @@ fun CastPickerDialog(onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) } },
     )
+}
+
+/**
+ * A list that fills up while somebody looks at it. What turns up pushes the rest along, and a finger
+ * on its way to one television would land on another: a tap just after a change isn't meant for what
+ * is there now.
+ */
+internal class GrowingList(private val now: () -> Long = SystemClock::uptimeMillis) {
+    private var shown: List<String> = emptyList()
+    private var changedAt: Long? = null
+
+    fun shows(what: List<String>) {
+        if (what == shown) return
+        shown = what
+        changedAt = now()
+    }
+
+    fun isSteady(): Boolean = changedAt?.let { now() - it >= ON_ITS_WAY_MILLIS } ?: true
+
+    private companion object {
+        /** From seeing something to touching it takes a person about this long. */
+        const val ON_ITS_WAY_MILLIS = 600L
+    }
 }
 
 /** A typed address, if it is a plain IPv4 address on a home network. Names are not looked up. */

@@ -12,6 +12,11 @@
   or Dolby sound.
 - **The phone's volume buttons turn the TV up and down while you cast.** For Chromecast and DLNA alike.
 
+### Fixed
+
+- **A tap in the list of TVs goes to the TV you meant.** A TV that answered late could push the others
+  along just as you touched the list, and the picture came up on the wrong one.
+
 ## 0.16.2
 
 For Google Play. In use, nothing is different from 0.16.1.
