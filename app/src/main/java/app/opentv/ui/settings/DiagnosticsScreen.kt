@@ -5,6 +5,7 @@
  */
 package app.opentv.ui.settings
 
+import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.ScreenHeader
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
@@ -34,7 +35,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -84,6 +84,7 @@ import app.opentv.ui.player.gradeColor
 import app.opentv.ui.player.gradeLabel
 import app.opentv.ui.player.transportLabel
 import java.util.Locale
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -135,7 +136,8 @@ fun DiagnosticsScreen(onBack: () -> Unit, onOpenOptimise: () -> Unit = {}) {
     var reports by remember { mutableStateOf<List<ProviderReport>>(emptyList()) }
 
     LaunchedEffect(sessions.firstOrNull()?.id, allSources) {
-        val watched = repo.mostWatched(SUGGESTED_CHANNELS)
+        val visible = graph.catalogRepository.observeVisible().first()
+        val watched = repo.mostWatched(SUGGESTED_CHANNELS).filter(visible::lists)
         mostWatched = watched
         suggested = watched.firstOrNull { repo.copiesOf(it, Int.MAX_VALUE).size > 1 } ?: watched.firstOrNull()
         val now = System.currentTimeMillis()
@@ -825,7 +827,7 @@ internal fun ToggleCard(title: String, subtitle: String, checked: Boolean, onTog
             }
             Spacer(Modifier.width(16.dp))
             // Display only: the card is the control, so the remote has one stop, not two.
-            Switch(checked = checked, onCheckedChange = null)
+            OnOffSwitch(checked = checked, onCheckedChange = null)
         }
     }
 }

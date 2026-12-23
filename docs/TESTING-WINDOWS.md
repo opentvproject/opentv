@@ -139,12 +139,14 @@ details in places, so don't paste it into an issue.
 Run these before any device check. They need no emulator:
 
 ```powershell
-.\gradlew.bat :app:testGithubDebugUnitTest      # one variant, the quick check
-.\gradlew.bat test                              # all four variants, as CI runs them
+.\gradlew.bat :app:testGithubDebugUnitTest
 ```
 
-`.\gradlew.bat test` is the `./gradlew test` that [CONTRIBUTING.md](../CONTRIBUTING.md#pull-requests)
-asks you to run before pushing.
+That is one of the app's four variants, and what [CONTRIBUTING.md](../CONTRIBUTING.md#pull-requests)
+asks you to run before pushing. GitHub tests all four, each on a machine of its own. To do the same
+here, run them one after another: `testGithubReleaseUnitTest`, `testPlayDebugUnitTest` and
+`testPlayReleaseUnitTest`. All at once with `.\gradlew.bat test` needs more memory for the compiler
+than the project allows it (`kotlin.daemon.jvmargs` in `gradle.properties`).
 
 ## Which checks the emulator can answer
 

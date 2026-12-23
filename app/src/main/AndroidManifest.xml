@@ -10,6 +10,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Casting: finding Chromecasts on the Wi-Fi (multicast) and keeping the Wi-Fi awake meanwhile. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- Offline downloads: a finite file transfer runs as a foreground worker (dataSync type). -->
@@ -159,8 +162,10 @@
             </intent-filter>
         </activity>
 
+        <!-- Keeps the radio playing with the screen off or another app in front, and gives it the
+             system's media controls. Not exported: those reach it through its notification. -->
         <service
-            android:name="androidx.media3.session.MediaSessionService"
+            android:name=".radio.RadioService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
@@ -169,6 +174,12 @@
           Typed mediaPlayback (not dataSync) so long captures aren't cut off by Android 14's
           six-hour daily dataSync cap — recording live TV is a media task.
         -->
+        <!-- Keeps the phone and its Wi-Fi awake while it passes a stream on to a Chromecast. -->
+        <service
+            android:name=".cast.CastService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <service
             android:name=".recording.RecordingService"
             android:exported="false"

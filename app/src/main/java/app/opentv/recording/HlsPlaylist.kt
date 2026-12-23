@@ -41,6 +41,8 @@ sealed class HlsPlaylist {
         /** The fMP4 init section this segment needs first; null for MPEG-TS segments. */
         val init: Init? = null,
         val key: Key? = null,
+        /** It doesn't join on to the one before: an advert, another programme, an encoder that has started again. */
+        val afterBreak: Boolean = false,
     )
 
     data class Init(val url: String, val range: ByteRange? = null)
@@ -127,6 +129,7 @@ sealed class HlsPlaylist {
             var key: Key? = null
             var range: ByteRange? = null
             var previousRangeEnd = 0L
+            var broken = false
 
             for (line in lines) {
                 when {
@@ -135,6 +138,7 @@ sealed class HlsPlaylist {
                     line.startsWith("#EXT-X-TARGETDURATION:") ->
                         targetDuration = line.substringAfter(':').trim().toDoubleOrNull()?.toInt() ?: 0
                     line.startsWith("#EXT-X-ENDLIST") -> ended = true
+                    line == "#EXT-X-DISCONTINUITY" -> broken = true
                     line.startsWith("#EXT-X-MAP:") -> {
                         val attrs = attributes(line)
                         val url = attrs["URI"]?.let { resolve(baseUrl, it) }
@@ -158,9 +162,10 @@ sealed class HlsPlaylist {
                     line.startsWith("#") -> Unit
                     else -> {
                         val url = resolve(baseUrl, line)
-                        if (url != null) segments += Segment(sequence, url, range, init, key)
+                        if (url != null) segments += Segment(sequence, url, range, init, key, broken)
                         previousRangeEnd = range?.let { it.offset + it.length } ?: 0L
                         range = null
+                        broken = false
                         sequence++
                     }
                 }

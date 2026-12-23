@@ -23,8 +23,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.RemoteTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -61,9 +61,9 @@ fun ParentalControlsScreen(
     val context = LocalContext.current
     val settings = remember { ServiceLocator.get(context).settings }
     val pinIsSet by settings.pinIsSet.collectAsState()
-    val hidden by settings.hiddenCategories.collectAsState()
     val unlocked by settings.hiddenUnlocked.collectAsState()
     val categories by channelsViewModel.categoryGroups.collectAsState()
+    val locked by channelsViewModel.lockedCategories.collectAsState()
 
     var authed by remember { mutableStateOf(false) }
 
@@ -114,7 +114,7 @@ fun ParentalControlsScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Switch(checked = unlocked, onCheckedChange = settings::setHiddenUnlocked)
+                OnOffSwitch(checked = unlocked, onCheckedChange = settings::setHiddenUnlocked)
             }
         }
 
@@ -142,12 +142,9 @@ fun ParentalControlsScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(group.label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                            Switch(
-                                checked = group.key in hidden,
-                                onCheckedChange = { on ->
-                                    val next = hidden.toMutableSet().apply { if (on) add(group.key) else remove(group.key) }
-                                    settings.setHiddenCategories(next)
-                                },
+                            OnOffSwitch(
+                                checked = group.key in locked,
+                                onCheckedChange = { channelsViewModel.setCategoryLocked(group, it) },
                             )
                         }
                     }

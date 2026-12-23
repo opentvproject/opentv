@@ -1,5 +1,164 @@
 # Changelog
 
+## 0.16.0
+
+Cast to a TV. Films and shows from Stalker portals and Stremio add-ons. Add your own Plex, Jellyfin or
+Emby server, or an HDHomeRun tuner. Set up a second device in one go. Record to a NAS over NFS. Radio,
+sports, skip intro and new colours. Choose what the arrow buttons of your remote do. And a channel
+that breaks off comes back by itself, whether you are watching, pausing, recording or casting it.
+
+### New
+
+- **Cast to a TV.** On a phone or tablet, the Cast button in the player sends a channel, film or
+  episode to a Chromecast, a Google TV or another TV with Google Cast on the same Wi-Fi. The phone
+  fetches the stream and passes it on in a form the TV can play. Channels a Chromecast can't play by
+  itself work that way, and your provider's address and login stay on the phone. Keep the phone on
+  the Wi-Fi while you cast; its screen can be off. (#132)
+- **Films and shows from Stalker portals.** They are in Movies and Shows now, next to those of your
+  other providers, and can be searched, resumed, downloaded, cast and opened in another player like
+  any other. A big portal takes some minutes to read the first time. You can watch what is there
+  already, and after that only what is new is fetched. (#9)
+- **Browse your Stremio add-ons.** An add-on with lists of its own now stands beside your providers at
+  the top of Movies and Shows: a row for each list, its genres, a search, and a page for every title
+  with its seasons and episodes. Press Watch now and all your add-ons are asked what they have to play
+  it from. If there are several streams you choose one, and the next episode goes on with the same
+  kind. It needs no TMDB key. OpenTV plays links, not torrents. (#101)
+- **Set up another device in one go.** Settings → Sync with other devices → Copy everything gives
+  your providers with their logins, favourites, channel order, settings and watch history to another
+  OpenTV on the same Wi-Fi, encrypted and behind a code. A new installation offers it on its first
+  page. Backups can now be saved to your NAS too, and restored from there. (#10)
+- **Record to a NAS over NFS.** Recordings, downloads and backups can go to an NFS share as well as to
+  SMB. OpenTV lists the folders your NAS shares and, if it is turned away, tells you which setting to
+  change there. (#19)
+- **Your own server and TV tuner.** Add provider now takes Plex, Jellyfin and Emby servers and
+  HDHomeRun tuners next to IPTV providers, and looks for them on your network. Plex is linked with a
+  short code you type at plex.tv/link, Jellyfin takes a password or a Quick Connect code, and a tuner
+  needs nothing at all. Films and shows come with what you have already watched, and what you watch
+  here is ticked on the server too. Live TV from Jellyfin, Emby and the tuner joins the guide and
+  can be recorded and paused like any other channel.
+- **Radio has a tab of its own.** If your provider has radio stations, a Radio tab shows them:
+  favourites first, then by group, with what's on now. A station plays on a screen with its logo
+  and, if the station sends it, the song. It keeps playing with the screen off or another app in
+  front, with controls in the notification, on the lock screen and on a headset. It stops when a
+  channel or film starts, and gives its connection back after a minute on pause.
+- **Sports from your own guide.** When the guide has sport in it, Live TV has a Sports entry under
+  Favourites: on now, later today, tomorrow and day by day, each match once with its channels. Watch
+  what is on; be reminded of, switch to or record what is to come.
+- **Skip the intro.** A Skip button appears when an intro or a recap starts. In Settings → Display &
+  playback you can have them skipped by themselves instead, or never. The times come from the file
+  or from your media server. Where there are none, mark them once with Intro times on the player
+  bar and they count for the whole season, or let OpenTV ask IntroDB, which is off until you switch
+  it on. When it is known where the end credits start, the next episode is offered there.
+- **See what you have watched.** An episode has a tick, or a line that shows how far you got, and a
+  button to put the tick on or take it off. A show's page starts with the episode to carry on with:
+  "Resume · S1E3", or "Watch now · S1E4" once that one is finished.
+- **Subtitle timing and style, and a sound delay.** Show subtitles sooner or later, and choose their
+  size, colour, background, edge and height. If the words and the lips don't match, Sound delay in
+  the player puts it right.
+- **New colours.** Teal, violet, red, orange and graphite join the colour themes. From Android 12 a
+  phone can also take the colours of your wallpaper. "Pure black background" is for OLED screens.
+- **Choose what the arrow buttons do.** Settings → Live TV & reminders → Remote buttons gives Up, Down,
+  Left and Right another job while a channel is full screen, such as rewind and forward on a remote
+  that has no buttons for them. The bar of the live player also has a Channels button now, and can be
+  swiped along when it is too long for a phone. (#138, #139, thanks @KAH-Rhyme)
+- **Three switches you asked for.** In Settings → Display & playback, "Full screen" hides Android's own
+  bars in the whole app, which helps on tablets and car screens (#143), and the question "Leave OpenTV?"
+  can be switched off (#141). The one about recording in the background now has "Don't ask again", for
+  devices that don't offer that permission; Settings → Recording brings it back (#142).
+
+### When a channel breaks off
+
+- **Live TV comes back by itself.** Many providers end a channel by closing the connection, for
+  instance when they restart. The picture then froze for good, without a word. The channel is now
+  opened again, at once and then less and less often for about two minutes. If it takes longer, you
+  can read what is wrong and try again yourself.
+- **Paused live TV goes on exactly where you paused it.** It used to jump some seconds ahead, and it
+  stayed on the last picture for good when the channel broke off or an advert break began.
+- **Recordings get over a break.** On channels sent in pieces (HLS) the first longer break ended the
+  recording, booked or not. A booked recording now keeps trying until its programme ends, and one
+  you started yourself for about two minutes. If nothing came, the list says why.
+- **Recordings and downloads to a NAS get over a break too.** The shortest break in the connection to
+  the NAS ended a recording as failed, and what was there couldn't be played. OpenTV now waits up to
+  five minutes and goes on where it was. If the NAS or the storage is full, what was recorded can be
+  watched and the list says why it stopped.
+- **A recording can't fill the storage with an "off air" clip any more.** Some servers send a few
+  seconds of video in place of a channel and hang up. OpenTV asked again without a pause and saved
+  the same clip until there was no room left.
+- **Films and episodes carry on from where they stopped** after a lost connection or standby, not
+  from where you had started watching.
+- **Reasons you can read.** When a Stalker portal refuses a channel, its reason is shown, such as
+  too many devices on the account. A portal that can't be reached is no longer called a wrong MAC
+  address. A tuner says at once that there is no signal or that all its tuners are in use.
+
+### Fixed
+
+- **A crash when coming back from a channel to the guide.**
+- **A black screen when opening a channel on a phone held upright.** Turning the picture on its side
+  could stop the channel just as it started.
+- **Names in other alphabets.** OpenTV compared only the Latin letters and the digits of a name. In
+  Russian, Greek, Arabic, Hebrew, Hindi, Thai or Chinese lists it took different channels, categories
+  and films for copies of each other and showed one of them, and hardly any had a guide. Every
+  alphabet counts now.
+- **What is hidden behind the PIN stays hidden.** Channels of a category hidden in Parental controls
+  could still be found with Search and played, and turned up in the Multiview picker. The lock now
+  also holds after the provider is added again or the playlist mode is changed.
+- **Two providers' categories are kept apart.** Where both used the same number, each category showed
+  the other's channels as well, and in the "Original" playlist mode the app could close.
+- **A backup without logins** no longer holds the addresses of Stremio add-ons that you have set up for
+  yourself. Such an address can contain the key of a debrid account. If you gave an older backup to
+  anybody, change that key.
+- **Films with a % in their name** closed the app when you played them, and a + in the address of a film
+  was lost, so it didn't play.
+- **Recordings and downloads** keep their names in every alphabet, and never overwrite another file. Two
+  films of the same name used to end up as one.
+- **A new password or address reaches everything.** Films, shows and booked recordings that were
+  already stored kept the old login and stopped working. A refresh now updates them.
+- **Movies and Shows keep to the provider you choose.** Only the list of categories did; the rows
+  showed every provider, switched-off ones included. Each page now offers only the providers that
+  have something for it, and "Continue watching" no longer hides above the top of the page.
+- **Films and shows of a provider added later** appear without restarting the app.
+- **Stalker portals:** Live TV no longer opens on an empty "All" that loads for ever, and the guide
+  preview, "Try again" and recordings ask for a fresh link each time.
+- **Channel numbers like 5.1** are shown, and can be typed as 51.
+- **A guide you pick for a channel yourself** shows in the player too, and for every copy of that
+  channel. What you have picked already is taken over with the next refresh. (#140)
+- **Up and Down stop at each channel once** when the app opens on the channel you watched last. They
+  used to stop at every copy that your playlists have of it. (#140)
+- **The player names the right programme** when two providers have a channel of the same name.
+- **After adding a provider the app opens on it.** If nothing could be loaded, "Provider setup" opens
+  that provider, so a mistyped password can be put right, and trying again doesn't add it twice.
+- **Setting up from a phone:** the address under the QR code works when it is typed, and a wrong digit
+  in the TV's code no longer wipes what you filled in.
+- **With a remote:** after Back the highlight is on the film or show you had opened and no longer in the
+  menu. The buttons beside an episode can be reached. The choice of provider on Movies and Shows no
+  longer starts out of sight. The highlight stays where it was on the Providers page, one press of Back
+  closes a panel in the film player, and a box that calls itself a tablet gets the text boxes of a TV
+  when "TV — remote control" is chosen.
+- **Text boxes** start with the cursor behind what is in them, so it can be corrected right away.
+- **Easier to see:** switches that are off, text boxes, chosen buttons, and the words in highlighted
+  rows of the player's menus.
+- **Dark or Light:** choosing one no longer leaves the settings, and Android's own bars match it.
+- **The question about a running recording** only comes when watching would really cut it off, and
+  "Watch live" stops that one recording instead of all of them.
+- **Reminders** are no longer offered for a programme that is already on.
+- **An episode left at its credits counts as watched**, and the next one shows its number.
+- **Subtitle files you load yourself** are really shown when the film has subtitles in your language
+  too, and are still there after standby.
+- **A stopped channel gives its connection back at once**, which helps on accounts that allow only
+  one.
+- **A recording stopped in the moment before it began** no longer leaves the app "recording".
+- **My View** shows one card for several copies of a film, and Continue watching isn't pushed out by
+  titles that were only ticked.
+- **Device sync** with a long history is about ten times faster, and matches the channels of Stalker
+  portals too. With mobile data or a VPN on, it shows an address that the other device can reach, as do
+  the pages for a phone or computer.
+- **Restoring a backup** goes on when you leave the page, and works with files over 20 MB.
+- **The programme window scrolls**, so every button can be reached on a small screen.
+- **On a tablet** Android's own bars no longer lie over the lowest line of a page.
+- **The tabs of a phone** show their whole names, and two providers without a name of their own are
+  numbered.
+- **Every new screen is translated** into all 31 languages.
+
 ## 0.15.8
 
 - **The screen stays awake while something is playing.** Each playing screen (live TV, films,

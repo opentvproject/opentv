@@ -25,6 +25,7 @@ import app.opentv.R
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.DownloadStatus
 import app.opentv.data.model.SourceKind
+import app.opentv.data.remote.StalkerApi
 import app.opentv.recording.RecordingStorage
 import kotlinx.coroutines.delay
 import okhttp3.Request
@@ -58,33 +59,50 @@ class DownloadWorker(
         try {
             // This row was mid-transfer when the app was closed or updated: carry on from what is
             // already on the drive instead of fetching those gigabytes a second time.
-            val resumed = if (download.status == DownloadStatus.DOWNLOADING && download.downloadedBytes > 0) {
+            val begun = download.status == DownloadStatus.DOWNLOADING
+            val resumed = if (begun && download.downloadedBytes > 0) {
                 runCatching {
-                    RecordingStorage.openSinkToResume(applicationContext, graph.settings, download.filePath)
+                    RecordingStorage.openSinkToResume(applicationContext, graph.settings, download.filePath) { !isStopped }
                 }.onFailure { Log.w(TAG, "Download $id can't reopen its part-saved file, starting over", it) }
                     .getOrNull()
             } else {
                 null
             }
+            // The address was saved when the download was queued; if the provider's login has been
+            // edited since, fetch with the login as it is now rather than the one that was replaced.
+            val source = graph.sourceRepository.byId(download.sourceId)
+            suspend fun address(): String = when {
+                source?.kind == SourceKind.XTREAM ->
+                    DownloadSizes.withCurrentLogin(download.streamUrl, source.url, source.username, source.password)
+                source?.kind?.isMediaServer == true ->
+                    graph.mediaServers.api(source.kind).downloadUrl(source, download.streamUrl)
+                // Good for one connection, so a portal is asked again for each.
+                source?.kind == SourceKind.STALKER -> try {
+                    graph.catalogRepository.playable(download.streamUrl)
+                } catch (e: StalkerApi.StalkerException) {
+                    throw e.network?.let { java.io.IOException(e.message, it) } ?: e
+                }
+                else -> download.streamUrl
+            }
+
+            // A portal says what sort of file it is only with the link.
+            var link = if (resumed == null && source?.kind == SourceKind.STALKER) address() else null
+            val file = when {
+                link == null || RecordingStorage.isContent(download.filePath) -> download.filePath
+                else -> Downloads.withEndingOf(link, download.filePath)
+            }
+
             // Bytes carried over from an earlier run that the provider has yet to agree to continue.
             var unconfirmed = resumed?.existingBytes ?: 0L
             total = unconfirmed
             if (resumed != null) Log.i(TAG, "Download $id carrying on from $total bytes already saved")
             sink = resumed?.sink
-                ?: RecordingStorage.openSink(applicationContext, graph.settings, download.filePath)
-            // A USB (SAF) sink only learns its real content:// URI once the document is created —
-            // persist it so the finished download plays back and deletes correctly.
-            sink?.resolvedLocator?.let { actual ->
+                ?: RecordingStorage.openSink(applicationContext, graph.settings, file, replace = begun) { !isStopped }
+            // A USB (SAF) sink only learns its real content:// URI once the document is created, and
+            // the name may have been taken — persist it so the finished download plays back and deletes
+            // correctly.
+            (sink?.resolvedLocator ?: file).let { actual ->
                 if (actual != download.filePath) repo.setFilePath(id, actual)
-            }
-
-            // The address was saved when the download was queued; if the provider's login has been
-            // edited since, fetch with the login as it is now rather than the one that was replaced.
-            val source = graph.sourceRepository.byId(download.sourceId)
-            val streamUrl = if (source?.kind == SourceKind.XTREAM) {
-                DownloadSizes.withCurrentLogin(download.streamUrl, source.url, source.username, source.password)
-            } else {
-                download.streamUrl
             }
 
             val buffer = ByteArray(BUFFER_BYTES)
@@ -96,7 +114,8 @@ class DownloadWorker(
             // than bin gigabytes already on the drive, carry on from the byte we reached.
             while (true) {
                 try {
-                    val spec = app.opentv.player.StreamSpec.parse(streamUrl)
+                    val spec = app.opentv.player.StreamSpec.parse(link ?: address())
+                    link = null
                     val request = Request.Builder()
                         .url(spec.url)
                         .apply { spec.requestHeaders(download.userAgent).forEach { (k, v) -> header(k, v) } }
@@ -105,6 +124,9 @@ class DownloadWorker(
                     var startOver = false
                     var alreadyComplete = false
                     graph.streamingHttpClient.newCall(request).execute().use { response ->
+                        if (source?.kind?.isMediaServer == true && (response.code == 400 || response.code == 403)) {
+                            throw Unrecoverable("${source.name} doesn't let you download this.")
+                        }
                         val range = response.header("Content-Range")
                         if (total > 0 && !DownloadSizes.resumesAt(response.code, range, total)) {
                             when {
@@ -132,12 +154,7 @@ class DownloadWorker(
                         while (true) {
                             val read = input.read(buffer)
                             if (read < 0) break
-                            try {
-                                sink!!.output.write(buffer, 0, read)
-                            } catch (e: java.io.IOException) {
-                                // The drive or NAS went away — asking the provider again won't help.
-                                throw Unrecoverable(e.message ?: "Couldn't write to storage", e)
-                            }
+                            sink!!.write(buffer, 0, read)
                             total += read
                             if (total - lastReport >= REPORT_BYTES) {
                                 lastReport = total
@@ -153,7 +170,7 @@ class DownloadWorker(
                     if (startOver) {
                         Log.w(TAG, "Download $id can't be carried on from $total bytes, starting over")
                         runCatching { sink?.close() }
-                        sink = RecordingStorage.openSink(applicationContext, graph.settings, download.filePath)
+                        sink = RecordingStorage.openSink(applicationContext, graph.settings, repo.byId(id)?.filePath ?: file, replace = true) { !isStopped }
                         total = 0L
                         unconfirmed = 0L
                         lastReport = 0L
@@ -172,7 +189,7 @@ class DownloadWorker(
                     delay(RESUME_DELAY_MILLIS * failures)
                 }
             }
-            sink?.output?.flush()
+            sink?.flush()
         } catch (t: kotlinx.coroutines.CancellationException) {
             // Stopped by the system (network lost, app updated), not failed: keep what is saved so
             // the next run carries on from it.
@@ -180,6 +197,8 @@ class DownloadWorker(
             throw t
         } catch (t: Throwable) {
             runCatching { sink?.close() }
+            // The same, while it was waiting for the NAS.
+            if (isStopped) throw kotlinx.coroutines.CancellationException("Stopped", t)
             // Bin the partial file so a failed download doesn't leave junk on the drive.
             val locator = repo.byId(id)?.filePath ?: download.filePath
             runCatching { RecordingStorage.delete(applicationContext, graph.settings, locator) }
@@ -241,7 +260,7 @@ class DownloadWorker(
     }
 
     /** A failure that asking the provider again can't fix — a plain exception so the resume loop lets it through. */
-    private class Unrecoverable(message: String, cause: Throwable? = null) : Exception(message, cause)
+    private class Unrecoverable(message: String) : Exception(message)
 
     companion object {
         private const val TAG = "DownloadWorker"

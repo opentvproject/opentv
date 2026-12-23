@@ -5,6 +5,9 @@
  */
 package app.opentv.sync
 
+import app.opentv.data.model.Source
+import app.opentv.data.model.SourceKind
+import app.opentv.data.remote.PortalTitle
 import java.security.MessageDigest
 
 /**
@@ -51,5 +54,33 @@ object SyncKeys {
         return out.toString()
     }
 
+    /**
+     * The same for an address that may be on one of [servers]. A media server has one address at home
+     * and another away from it, and may have been typed in differently on each device. So the
+     * server's own id stands in for that part.
+     *
+     * What a Stalker portal has is stored under the number the portal has on this device, which on
+     * another one is another portal's. The portal's address and the box it knows us as stand in for that.
+     */
+    fun key(url: String, servers: List<Source>): String {
+        if (url.startsWith(PORTAL)) {
+            val portal = url.removePrefix(PORTAL).substringBefore('/').toLongOrNull()
+                ?.let { id -> servers.firstOrNull { it.id == id && it.kind == SourceKind.STALKER } }
+            if (portal != null) {
+                val title = PortalTitle.of(url)
+                val what = if (title != null) "vod/${title.id}/${title.seasonId.orEmpty()}/${title.episodeId.orEmpty()}/${title.number}"
+                else url.removePrefix(PORTAL).substringAfter('/')
+                return key("portal:${hostOf(portal.url)}|${portal.macAddress.orEmpty().trim().uppercase()}/$what")
+            }
+        }
+        val server = servers.firstOrNull { !it.serverId.isNullOrBlank() && url.startsWith("${it.url}/") } ?: return key(url)
+        return key("server:${server.serverId}/${url.removePrefix("${server.url}/")}")
+    }
+
+    /** The host and port of [url]: a portal is typed in with one of several paths, or with none. */
+    private fun hostOf(url: String): String =
+        url.trim().substringAfter("://").substringBefore('/').lowercase().removeSuffix(":80")
+
+    private const val PORTAL = "stalker://"
     private val HEX = "0123456789abcdef".toCharArray()
 }

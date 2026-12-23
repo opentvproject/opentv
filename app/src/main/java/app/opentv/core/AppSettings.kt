@@ -10,6 +10,7 @@ import android.content.SharedPreferences
 import app.opentv.data.model.Channel
 import app.opentv.data.model.StreamKind
 import app.opentv.data.model.StremioAddon
+import app.opentv.recording.NfsConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,8 +38,11 @@ class AppSettings private constructor(context: Context) {
     private val _themeMode = MutableStateFlow(readThemeMode())
     val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
 
-    /** Accent palette, independent of the light/dark appearance mode. */
-    enum class ColorTheme { BLUE, FOREST, AMBER, ROSE }
+    /**
+     * Accent palette, independent of the light/dark appearance mode. [WALLPAPER] takes the colours
+     * the phone makes of its wallpaper, where it does that (Android 12 and later).
+     */
+    enum class ColorTheme { BLUE, FOREST, AMBER, ROSE, TEAL, VIOLET, RED, ORANGE, GRAPHITE, WALLPAPER }
 
     private val _colorTheme = MutableStateFlow(readColorTheme())
     val colorTheme: StateFlow<ColorTheme> = _colorTheme.asStateFlow()
@@ -46,6 +50,45 @@ class AppSettings private constructor(context: Context) {
     fun setColorTheme(theme: ColorTheme) {
         prefs.edit().putString(KEY_COLOR_THEME, theme.name).apply()
         _colorTheme.value = theme
+    }
+
+    /** True black instead of nearly black, wherever the theme is dark: on an OLED screen those pixels are off. */
+    private val _pureBlack = MutableStateFlow(prefs.getBoolean(KEY_PURE_BLACK, false))
+    val pureBlack: StateFlow<Boolean> = _pureBlack.asStateFlow()
+
+    fun setPureBlack(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_PURE_BLACK, enabled).apply()
+        _pureBlack.value = enabled
+    }
+
+    /** Hides Android's own bars everywhere, for a device that keeps them on screen. A player always does. */
+    private val _fullScreen = MutableStateFlow(prefs.getBoolean(KEY_FULL_SCREEN, false))
+    val fullScreen: StateFlow<Boolean> = _fullScreen.asStateFlow()
+
+    fun setFullScreen(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_FULL_SCREEN, enabled).apply()
+        _fullScreen.value = enabled
+    }
+
+    /** Whether Back on the first page asks before it closes the app. */
+    private val _askBeforeLeaving = MutableStateFlow(prefs.getBoolean(KEY_ASK_BEFORE_LEAVING, true))
+    val askBeforeLeaving: StateFlow<Boolean> = _askBeforeLeaving.asStateFlow()
+
+    fun setAskBeforeLeaving(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_ASK_BEFORE_LEAVING, enabled).apply()
+        _askBeforeLeaving.value = enabled
+    }
+
+    /**
+     * Whether recording something asks for the permission to go on in the background, once each time the
+     * app runs. Some devices have the page for it but never give it, and would be asked for ever.
+     */
+    private val _askAboutBackground = MutableStateFlow(prefs.getBoolean(KEY_ASK_ABOUT_BACKGROUND, true))
+    val askAboutBackground: StateFlow<Boolean> = _askAboutBackground.asStateFlow()
+
+    fun setAskAboutBackground(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_ASK_ABOUT_BACKGROUND, enabled).apply()
+        _askAboutBackground.value = enabled
     }
 
     /** Overall interface size, as a percentage. 100 preserves the app's own sizing. */
@@ -169,7 +212,7 @@ class AppSettings private constructor(context: Context) {
         _optimiseScope.value = scope
     }
 
-    /** Category ids chosen for the `categories` scope. */
+    /** The categories chosen for the `categories` scope, as [categoryKey]s, or from before 0.16 as their ids alone. */
     private val _optimiseCategories =
         MutableStateFlow(prefs.getStringSet(KEY_OPTIMISE_CATS, emptySet())!!.toSet())
     val optimiseCategories: StateFlow<Set<String>> = _optimiseCategories.asStateFlow()
@@ -629,6 +672,23 @@ class AppSettings private constructor(context: Context) {
         get() = prefs.getBoolean(KEY_RESUME_NEXT, false)
         set(value) { prefs.edit().putBoolean(KEY_RESUME_NEXT, value).apply() }
 
+    /** Whether the notification permission has been asked for on the radio's account: once is enough. */
+    var radioNotificationAsked: Boolean
+        get() = prefs.getBoolean(KEY_RADIO_NOTIFICATION_ASKED, false)
+        set(value) { prefs.edit().putBoolean(KEY_RADIO_NOTIFICATION_ASKED, value).apply() }
+
+    /**
+     * Which guide was last looked through for sport, and until when it has any (0 for none). With it the
+     * Sports entry is there from the start, and a guide that hasn't changed isn't read again to tell.
+     */
+    var sportsGuideMark: String
+        get() = prefs.getString(KEY_SPORTS_MARK, null).orEmpty()
+        set(value) { prefs.edit().putString(KEY_SPORTS_MARK, value).apply() }
+
+    var sportsUntilMillis: Long
+        get() = prefs.getLong(KEY_SPORTS_UNTIL, 0)
+        set(value) { prefs.edit().putLong(KEY_SPORTS_UNTIL, value).apply() }
+
     // ---- Zapping, preview timing, start-up --------------------------------------------------
 
     /**
@@ -842,6 +902,87 @@ class AppSettings private constructor(context: Context) {
         _autoFrameRate.value = enabled
     }
 
+    /**
+     * How much later the sound plays than the picture, in milliseconds; below zero is sooner.
+     *
+     * One value for everything on this device: what it makes up for is a soundbar, a Bluetooth
+     * speaker or a television's own processing, which put every channel out by the same amount.
+     */
+    private val _audioDelayMillis = MutableStateFlow(prefs.getInt(KEY_AUDIO_DELAY, 0))
+    val audioDelayMillis: StateFlow<Int> = _audioDelayMillis.asStateFlow()
+
+    fun setAudioDelayMillis(millis: Int) {
+        prefs.edit().putInt(KEY_AUDIO_DELAY, millis).apply()
+        _audioDelayMillis.value = millis
+    }
+
+    /** How subtitles are drawn: the device's own caption style, or the viewer's here. */
+    private val _subtitleLook = MutableStateFlow(SubtitleLook.decoded(prefs.getString(KEY_SUBTITLE_LOOK, null)))
+    val subtitleLook: StateFlow<SubtitleLook> = _subtitleLook.asStateFlow()
+
+    fun setSubtitleLook(look: SubtitleLook) {
+        prefs.edit().putString(KEY_SUBTITLE_LOOK, look.encoded()).apply()
+        _subtitleLook.value = look
+    }
+
+    /**
+     * The language to look for subtitles in, in OpenSubtitles' own code (see
+     * [app.opentv.subtitles.SubtitleLanguages]). Blank for the one the app is in.
+     */
+    private val _subtitleLanguage = MutableStateFlow(prefs.getString(KEY_SUBTITLE_LANGUAGE, "").orEmpty())
+    val subtitleLanguage: StateFlow<String> = _subtitleLanguage.asStateFlow()
+
+    fun setSubtitleLanguage(code: String) {
+        prefs.edit().putString(KEY_SUBTITLE_LANGUAGE, code).apply()
+        _subtitleLanguage.value = code
+    }
+
+    /**
+     * Look for subtitles online when a film or episode comes without any. Off until asked for, like
+     * [skipLookup]: it tells someone else what is being watched.
+     */
+    private val _subtitlesByItself = MutableStateFlow(prefs.getBoolean(KEY_AUTO_SUBTITLES, false))
+    val subtitlesByItself: StateFlow<Boolean> = _subtitlesByItself.asStateFlow()
+
+    fun setSubtitlesByItself(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_AUTO_SUBTITLES, enabled).apply()
+        _subtitlesByItself.value = enabled
+    }
+
+    /** Rather have subtitles that describe sounds as well, for somebody who can't hear them. */
+    private val _subtitlesForHardOfHearing = MutableStateFlow(prefs.getBoolean(KEY_SUBTITLES_HARD_OF_HEARING, false))
+    val subtitlesForHardOfHearing: StateFlow<Boolean> = _subtitlesForHardOfHearing.asStateFlow()
+
+    fun setSubtitlesForHardOfHearing(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SUBTITLES_HARD_OF_HEARING, enabled).apply()
+        _subtitlesForHardOfHearing.value = enabled
+    }
+
+    /** What to do when an episode reaches its recap or intro. */
+    enum class SkipMode { ASK, AUTOMATIC, OFF }
+
+    private val _skipMode = MutableStateFlow(
+        SkipMode.entries.firstOrNull { it.name == prefs.getString(KEY_SKIP_MODE, null) } ?: SkipMode.ASK,
+    )
+    val skipMode: StateFlow<SkipMode> = _skipMode.asStateFlow()
+
+    fun setSkipMode(mode: SkipMode) {
+        prefs.edit().putString(KEY_SKIP_MODE, mode.name).apply()
+        _skipMode.value = mode
+    }
+
+    /**
+     * Ask an online database where intros are. Off until asked for: every question tells someone
+     * else what is being watched. Set through [app.opentv.data.repo.SkipRepository.setLookup].
+     */
+    private val _skipLookup = MutableStateFlow(prefs.getBoolean(KEY_SKIP_LOOKUP, false))
+    val skipLookup: StateFlow<Boolean> = _skipLookup.asStateFlow()
+
+    fun setSkipLookup(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SKIP_LOOKUP, enabled).apply()
+        _skipLookup.value = enabled
+    }
+
     /** Whether a phone has already been told what more than two multiview tiles cost. */
     val multiviewPhoneNoticeSeen: Boolean get() = prefs.getBoolean(KEY_MV_PHONE_NOTICE, false)
 
@@ -1007,11 +1148,11 @@ class AppSettings private constructor(context: Context) {
     // ---- Recording ---------------------------------------------------------------------------
 
     /**
-     * Where recordings are written: this box's internal storage, a NAS over SMB, or a plugged-in
+     * Where recordings are written: this box's internal storage, a NAS over SMB or NFS, or a plugged-in
      * USB / external drive addressed through the Storage Access Framework (a granted tree URI —
      * the only way to write removable storage on modern Android without a raw filesystem path).
      */
-    enum class RecordingTarget { INTERNAL, SMB, USB }
+    enum class RecordingTarget { INTERNAL, SMB, USB, NFS }
 
     private val _recordingTarget = MutableStateFlow(readRecordingTarget())
     val recordingTarget: StateFlow<RecordingTarget> = _recordingTarget.asStateFlow()
@@ -1054,6 +1195,27 @@ class AppSettings private constructor(context: Context) {
 
     private val _smbPassword = MutableStateFlow(prefs.getString(KEY_SMB_PASS, "").orEmpty())
     val smbPassword: StateFlow<String> = _smbPassword.asStateFlow()
+
+    /** The folder that a NAS shares over NFS. Apart from the SMB one, so that recordings on either can be played. */
+    private val _nfs = MutableStateFlow(
+        NfsConfig(
+            host = prefs.getString(KEY_NFS_HOST, "").orEmpty(),
+            export = prefs.getString(KEY_NFS_EXPORT, "").orEmpty(),
+            folder = prefs.getString(KEY_NFS_FOLDER, "OpenTV").orEmpty(),
+            ids = prefs.getString(KEY_NFS_IDS, "").orEmpty(),
+        ),
+    )
+    val nfs: StateFlow<NfsConfig> = _nfs.asStateFlow()
+
+    fun setNfs(config: NfsConfig) {
+        prefs.edit()
+            .putString(KEY_NFS_HOST, config.host)
+            .putString(KEY_NFS_EXPORT, config.export)
+            .putString(KEY_NFS_FOLDER, config.folder)
+            .putString(KEY_NFS_IDS, config.ids)
+            .apply()
+        _nfs.value = config
+    }
 
     fun setRecordingTarget(target: RecordingTarget) {
         prefs.edit().putString(KEY_REC_TARGET, target.name).apply()
@@ -1107,7 +1269,7 @@ class AppSettings private constructor(context: Context) {
      * [app.opentv.ui.VodViewModel.ensureVodLoaded] uses this to skip the sync on a warm launch and
      * show the already-stored rows instantly — the fetch only runs on first load or once this goes
      * stale. Kept per source so one provider that keeps failing does not make the others re-sync
-     * on every launch. Not a flow: it is read once when Movies/Shows is first opened.
+     * on every launch. Not a flow: it is read when Movies/Shows opens.
      */
     fun vodSyncedAtMillis(sourceId: Long): Long = prefs.getLong("$KEY_VOD_SYNCED_AT:$sourceId", 0L)
 
@@ -1200,6 +1362,10 @@ class AppSettings private constructor(context: Context) {
     companion object {
         private const val KEY_THEME = "theme_mode"
         private const val KEY_COLOR_THEME = "color_theme"
+        private const val KEY_PURE_BLACK = "pure_black"
+        private const val KEY_FULL_SCREEN = "full_screen"
+        private const val KEY_ASK_BEFORE_LEAVING = "ask_before_leaving"
+        private const val KEY_ASK_ABOUT_BACKGROUND = "ask_about_background"
         private const val KEY_UI_SCALE = "ui_scale"
         private const val KEY_UI_SCALE_PERCENT = "ui_scale_percent"
         private const val KEY_GUIDE_SCALE_PERCENT = "guide_scale_percent"
@@ -1264,6 +1430,10 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_SMB_FOLDER = "smb_folder"
         private const val KEY_SMB_USER = "smb_user"
         private const val KEY_SMB_PASS = "smb_password"
+        private const val KEY_NFS_HOST = "nfs_host"
+        private const val KEY_NFS_EXPORT = "nfs_export"
+        private const val KEY_NFS_FOLDER = "nfs_folder"
+        private const val KEY_NFS_IDS = "nfs_ids"
         private const val KEY_USB_TREE = "usb_tree_uri"
         private const val KEY_USB_LABEL = "usb_folder_label"
         private const val KEY_SYNC_DEVICE_ID = "sync_device_id"
@@ -1302,6 +1472,13 @@ class AppSettings private constructor(context: Context) {
             KEY_FAVOURITE_ORDER, KEY_EPG_SUGGESTION, KEY_UI_SCALE, KEY_OPTIMISE_CATS,
             // TV or phone is a fact about the device: a phone's backup must not turn a TV box into a phone.
             KEY_APP_MODE,
+            // So are the bars Android shows on it, and what it allows.
+            KEY_FULL_SCREEN, KEY_ASK_ABOUT_BACKGROUND,
+            // It corrects this room's speakers.
+            KEY_AUDIO_DELAY,
+            KEY_RADIO_NOTIFICATION_ASKED,
+            // About the guide on this device's own disk.
+            KEY_SPORTS_MARK, KEY_SPORTS_UNTIL,
         )
 
         /** Prefix-matched device-only keys (one entry per provider). */
@@ -1310,12 +1487,39 @@ class AppSettings private constructor(context: Context) {
         /** Keys that are secrets: carried only when the viewer asks for credentials in the file. */
         val SECRET_KEYS: Set<String> = setOf(KEY_SMB_PASS, KEY_TMDB_KEY, KEY_PIN_HASH)
 
+        /**
+         * [value] as it goes into a file that is to hold no logins; null if it stays out altogether.
+         *
+         * An add-on keeps what its user set up in its address, and that can be the key of a paid
+         * account. Only an address that has nothing besides the server is free of that.
+         */
+        fun withoutSecrets(key: String, value: Any?): Any? = when (key) {
+            in SECRET_KEYS -> null
+            KEY_STREMIO_ADDONS -> runCatching {
+                val json = Json { ignoreUnknownKeys = true }
+                json.decodeFromString<List<StremioAddon>>(value as String)
+                    .filter { Regex("https?://[^/@?#]+/manifest\\.json", RegexOption.IGNORE_CASE).matches(it.manifestUrl) }
+                    .ifEmpty { null }?.let { json.encodeToString(it) }
+            }.getOrNull()
+            else -> value
+        }
+
         /** String-set keys whose entries begin `sourceId|`, which a restore has to renumber. */
         val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS, KEY_LOCKED_CHANNELS)
 
         private const val KEY_TIMESHIFT_MINUTES = "timeshift_minutes"
         private const val KEY_AUTO_FRAME_RATE = "auto_frame_rate"
         private const val KEY_MV_PHONE_NOTICE = "mv_phone_notice_seen"
+        private const val KEY_AUDIO_DELAY = "audio_delay_millis"
+        private const val KEY_RADIO_NOTIFICATION_ASKED = "radio_notification_asked"
+        private const val KEY_SPORTS_MARK = "sports_guide_mark"
+        private const val KEY_SPORTS_UNTIL = "sports_until_millis"
+        private const val KEY_SUBTITLE_LOOK = "subtitle_look"
+        private const val KEY_SUBTITLE_LANGUAGE = "subtitle_language"
+        private const val KEY_AUTO_SUBTITLES = "auto_fetch_subtitles"
+        private const val KEY_SUBTITLES_HARD_OF_HEARING = "subtitles_hard_of_hearing"
+        private const val KEY_SKIP_MODE = "skip_mode"
+        private const val KEY_SKIP_LOOKUP = "skip_lookup"
         const val DEFAULT_TIMESHIFT_MINUTES = 30
         const val MIN_TIMESHIFT_MINUTES = 5
         const val MAX_TIMESHIFT_MINUTES = 120

@@ -18,20 +18,17 @@
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" tools:node="remove" />
 
     <!--
       Recording writes a live stream to storage: a data transfer, not playback. Play checks that a
-      foreground service's declared type matches what it does, and asks for a demo of each type,
-      so the unused media-session service (nothing starts it) is left out too.
+      foreground service's declared type matches what it does, and asks for a demo of each type.
+      The two that do play (the radio, and passing a stream on to a Chromecast) keep mediaPlayback,
+      which has to be declared in the Play Console.
     -->
     <application>
         <service
             android:name=".recording.RecordingService"
             android:foregroundServiceType="dataSync"
             tools:replace="android:foregroundServiceType" />
-        <service
-            android:name="androidx.media3.session.MediaSessionService"
-            tools:node="remove" />
     </application>
 </manifest>

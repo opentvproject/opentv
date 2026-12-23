@@ -44,7 +44,7 @@ credentials for a service you pay for, and issues are public forever.
 ```bash
 git clone https://github.com/OWNER/opentv.git
 cd opentv
-./gradlew test          # fast, no device needed
+./gradlew :app:testGithubDebugUnitTest    # a few minutes, no device needed
 ./gradlew assembleDebug
 ```
 
@@ -60,7 +60,8 @@ synthetic data — and those are where most of the interesting bugs are.
   hard to revert.
 - Add a test if the change is testable. Parsers, URL handling, time arithmetic and database
   merge logic all are.
-- Run `./gradlew test` before pushing.
+- Run `./gradlew :app:testGithubDebugUnitTest` before pushing. GitHub then runs the tests for all four
+  variants of the app, each on a machine of its own.
 - Explain the *why* in the description. The code says what it does.
 - **New files carry the licence header.** Every source file starts with:
 

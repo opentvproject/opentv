@@ -124,12 +124,15 @@ object ManagerPage {
             <details class="rec" id="provCard">
               <summary>Add a provider</summary>
               <div class="body">
-                <p class="hint">Add an Xtream, M3U or Stalker portal from here — a real keyboard beats the TV remote. Your login stays on the TV.</p>
+                <p class="hint">Add a provider or your own media server from here — a real keyboard beats the TV remote. Your login stays on the TV. For Plex, use Add provider on the TV itself.</p>
                 <label class="field"><span>Type</span>
                   <select id="provKind">
                     <option value="xtream">Xtream Codes login</option>
                     <option value="m3u">M3U playlist URL</option>
                     <option value="stalker">Stalker portal</option>
+                    <option value="jellyfin">Jellyfin</option>
+                    <option value="emby">Emby</option>
+                    <option value="hdhomerun">HDHomeRun tuner</option>
                   </select></label>
                 <label class="field"><span>Name (optional)</span>
                   <input id="provName" placeholder="My provider" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
@@ -509,12 +512,17 @@ object ManagerPage {
           function provType(){ return el('provKind').value; }
           function syncProvFields(){
             var k = provType();
-            el('provUserField').hidden = (k !== 'xtream');
-            el('provPassField').hidden = (k !== 'xtream');
+            var server = (k === 'jellyfin' || k === 'emby');
+            el('provUserField').hidden = (k !== 'xtream' && !server);
+            el('provPassField').hidden = (k !== 'xtream' && !server);
             el('provMacField').hidden = (k !== 'stalker');
-            el('provUrlLabel').textContent = (k === 'm3u') ? 'Playlist URL' : (k === 'stalker' ? 'Portal URL' : 'Server address');
-            el('provUrl').placeholder = (k === 'm3u') ? 'http://example.com/playlist.m3u'
-              : (k === 'stalker' ? 'http://portal.example.com:80/c' : 'http://example.com:8080');
+            var address = {
+              m3u: ['Playlist URL', 'http://example.com/playlist.m3u'],
+              stalker: ['Portal URL', 'http://portal.example.com:80/c'],
+              hdhomerun: ['Tuner address', '192.168.1.20']
+            }[k] || ['Server address', server ? '192.168.1.5:8096' : 'http://example.com:8080'];
+            el('provUrlLabel').textContent = address[0];
+            el('provUrl').placeholder = address[1];
           }
           el('provKind').addEventListener('change', syncProvFields);
           syncProvFields();
@@ -526,6 +534,7 @@ object ManagerPage {
           function provInvalid(b){
             if (!b.url) return 'Enter the URL.';
             if (b.kind === 'xtream' && (!b.username || !b.password)) return 'Username and password are required.';
+            if ((b.kind === 'jellyfin' || b.kind === 'emby') && !b.username) return 'A username is required.';
             if (b.kind === 'stalker' && !b.mac) return 'A MAC address is required.';
             return null;
           }
@@ -542,7 +551,8 @@ object ManagerPage {
             post('/source', b)
               .then(function(r){
                 if (r && r.ok){
-                  setStatus('Added — ' + (r.channels || 0) + ' channels loaded.', 'ok');
+                  setStatus(r.channels ? 'Added — ' + r.channels + ' channels loaded.'
+                    : 'Added. Films and shows load when you open them on the TV.', 'ok');
                   el('provUrl').value = ''; el('provUser').value = ''; el('provPass').value = '';
                   el('provMac').value = ''; el('provName').value = '';
                   loadMeta();

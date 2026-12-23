@@ -6,6 +6,7 @@
 package app.opentv
 
 import androidx.compose.ui.input.key.Key
+import app.opentv.data.model.ChannelNumber
 import app.opentv.player.PlaybackQueue
 import app.opentv.ui.player.ZapPolicy
 import com.google.common.truth.Truth.assertThat
@@ -15,14 +16,14 @@ class ZapPolicyTest {
 
     @Test
     fun `a numbered line-up is taken at its word`() {
-        assertThat(ZapPolicy.indexForNumber(listOf(101, 102, 105), 105)).isEqualTo(2)
+        assertThat(ZapPolicy.indexForNumber(numbered("101", "102", "105"), 105)).isEqualTo(2)
         // 3 is not a channel number here, even though there is a third channel.
-        assertThat(ZapPolicy.indexForNumber(listOf(101, 102, 105), 3)).isNull()
+        assertThat(ZapPolicy.indexForNumber(numbered("101", "102", "105"), 3)).isNull()
     }
 
     @Test
     fun `an unnumbered line-up is numbered by position`() {
-        val numbers = listOf<Int?>(null, null, null)
+        val numbers = numbered(null, null, null)
         assertThat(ZapPolicy.indexForNumber(numbers, 1)).isEqualTo(0)
         assertThat(ZapPolicy.indexForNumber(numbers, 3)).isEqualTo(2)
         assertThat(ZapPolicy.indexForNumber(numbers, 4)).isNull()
@@ -31,13 +32,30 @@ class ZapPolicyTest {
 
     @Test
     fun `a partly numbered line-up only matches real numbers`() {
-        assertThat(ZapPolicy.indexForNumber(listOf(null, 7, null), 2)).isNull()
-        assertThat(ZapPolicy.indexForNumber(listOf(null, 7, null), 7)).isEqualTo(1)
+        assertThat(ZapPolicy.indexForNumber(numbered(null, "7", null), 2)).isNull()
+        assertThat(ZapPolicy.indexForNumber(numbered(null, "7", null), 7)).isEqualTo(1)
     }
 
     @Test
+    fun `numbers with a point can be typed without one`() {
+        val aerial = numbered("5.1", "5.2", "11.3", "13", "13.1", "51.1")
+        fun typed(number: Int) = ZapPolicy.indexForNumber(aerial, number)?.let { aerial[it].toString() }
+        assertThat(typed(5)).isEqualTo("5.1")
+        assertThat(typed(52)).isEqualTo("5.2")
+        assertThat(typed(113)).isEqualTo("11.3")
+        // A channel that has just this number comes before one that merely starts with it.
+        assertThat(typed(13)).isEqualTo("13")
+        assertThat(typed(131)).isEqualTo("13.1")
+        // And 51 is its own channel here.
+        assertThat(typed(51)).isEqualTo("51.1")
+        assertThat(typed(6)).isNull()
+    }
+
+    private fun numbered(vararg numbers: String?) = numbers.map(ChannelNumber::parse)
+
+    @Test
     fun `the queue form reads the item numbers`() {
-        val queue = listOf(PlaybackQueue.Item(10, "A", null, 1), PlaybackQueue.Item(11, "B", null, 2))
+        val queue = listOf(PlaybackQueue.Item(10, "A", null, ChannelNumber(1)), PlaybackQueue.Item(11, "B", null, ChannelNumber(2)))
         assertThat(ZapPolicy.indexInQueue(queue, 2)).isEqualTo(1)
     }
 

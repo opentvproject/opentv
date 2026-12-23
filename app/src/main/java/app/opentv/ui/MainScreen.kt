@@ -7,23 +7,15 @@ package app.opentv.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
-import app.opentv.R
-import app.opentv.core.findActivity
-import app.opentv.core.StatusBus
-import app.opentv.core.VoiceSearch
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -39,60 +31,79 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FiberManualRecord
-import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import app.opentv.core.AppSettings
-import app.opentv.core.ServiceLocator
-import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import app.opentv.R
+import app.opentv.core.AppSettings
+import app.opentv.core.ServiceLocator
+import app.opentv.core.StatusBus
+import app.opentv.core.VoiceSearch
+import app.opentv.core.findActivity
+import app.opentv.data.model.AddonTitle
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Movie
 import app.opentv.data.model.Recording
 import app.opentv.data.model.Series
 import app.opentv.ui.channels.HomeScreen
 import app.opentv.ui.downloads.LibraryScreen
+import app.opentv.ui.radio.RadioBar
+import app.opentv.ui.radio.RadioPage
 import app.opentv.ui.vod.MoviesScreen
 import app.opentv.ui.vod.MyViewScreen
 import app.opentv.ui.vod.SeriesScreen
@@ -108,13 +119,10 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
     MY_VIEW(R.string.nav_my_view, Icons.Filled.History),
     MOVIES(R.string.nav_movies, Icons.Filled.Movie),
     SHOWS(R.string.nav_shows, Icons.Filled.Tv),
+    RADIO(R.string.radio_title, Icons.Filled.Radio),
     LIBRARY(R.string.nav_library, Icons.Filled.VideoLibrary),
 }
 
-/**
- * The tabs to show, in order, for which content types are on screen. Recordings (Library) is
- * always there, so the shell is never empty.
- */
 /**
  * Where d-pad RIGHT from the side rail goes, set by the screen beside it. Null (the default) leaves
  * it to Compose's spatial search. Live TV sets it while its category rail is shut, so RIGHT lands
@@ -127,12 +135,34 @@ internal class NavRailExit {
 
 internal val LocalNavRailExit = staticCompositionLocalOf { NavRailExit() }
 
-internal fun visibleTabs(live: Boolean, movies: Boolean, series: Boolean): List<Tab> = buildList {
+/**
+ * The tabs to show, in order, for which content types are on screen. Recordings (Library) is
+ * always there, so the shell is never empty.
+ */
+internal fun visibleTabs(live: Boolean, movies: Boolean, series: Boolean, radio: Boolean = false): List<Tab> = buildList {
     if (live) add(Tab.LIVE)
     if (movies || series) add(Tab.MY_VIEW)
     if (movies) add(Tab.MOVIES)
     if (series) add(Tab.SHOWS)
+    if (radio) add(Tab.RADIO)
     add(Tab.LIBRARY)
+}
+
+/**
+ * How wide each tab along the bottom of a phone gets. All the same if every name fits; if not, short names
+ * give way to long ones ("TV en direct" beside "Films"). When there isn't room for all, the longest are cut.
+ */
+internal fun tabWidths(names: List<Int>, available: Int, gap: Int): List<Int> {
+    if (names.isEmpty()) return emptyList()
+    val even = available / names.size
+    if (names.max() + gap <= even) return names.map { even }
+    var left = (available - gap * names.size).coerceAtLeast(0)
+    val widths = IntArray(names.size)
+    names.indices.sortedBy { names[it] }.forEachIndexed { done, i ->
+        widths[i] = minOf(names[i], left / (names.size - done))
+        left -= widths[i]
+    }
+    return widths.map { it + gap + left / names.size }
 }
 
 private val RAIL_COLLAPSED = app.opentv.core.GuideFit.NAV_RAIL_DP.dp
@@ -141,17 +171,28 @@ private val RAIL_EXPANDED = 236.dp
 /** Below this height (a phone on its side) the rail packs its items closer together. */
 private const val SHORT_HEIGHT_DP = 480
 
+/** What the rail needs to show six tabs at the usual spacing. */
+private const val SIX_TABS_HEIGHT_DP = 610
+
 @Composable
 fun MainScreen(
     isCurrentDestination: Boolean,
     isTelevision: Boolean,
     hasSources: Boolean,
+    /** False when no provider has channels at all, as with a media server: Live TV has no tab then. */
+    hasLiveTv: Boolean,
+    /** A provider that has just been added, to show now. [onAddedShown] is called once it is. */
+    added: SourcesViewModel.Added?,
+    onAddedShown: () -> Unit,
     isSyncing: Boolean,
     onPlayChannel: (Channel) -> Unit,
     onOpenMovie: (Movie) -> Unit,
     onOpenSeries: (Series) -> Unit,
     onResume: (mediaKey: String, url: String, title: String) -> Unit,
+    onOpenAddonTitle: (address: String, title: AddonTitle) -> Unit,
     onAddSource: () -> Unit,
+    /** To what is there already, when nothing could be loaded from it. */
+    onProviderSetup: () -> Unit,
     onRefresh: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -161,8 +202,10 @@ fun MainScreen(
     onPlayCatchup: (mediaKey: String, url: String, title: String, ua: String) -> Unit,
     activeProfileName: String,
     onOpenVoiceSearch: () -> Unit = onOpenSearch,
+    /** Puts a station on and shows the radio, or shows it as it is for null. */
+    onOpenRadio: (channelId: Long?) -> Unit = {},
 ) {
-    // Sections (Settings → Content): a tab shows exactly when its section is on. A section that is
+    // Sections (Settings → Content): a tab shows when its section is on. A section that is
     // off is also left out of Search and sync, so there is nothing of it to reach (#106). The last
     // section can't be switched off, and Recordings (Library) is always there, so the shell is
     // never empty.
@@ -171,15 +214,44 @@ fun MainScreen(
     val liveEnabled by settings.liveEnabled.collectAsState()
     val moviesEnabled by settings.moviesEnabled.collectAsState()
     val seriesEnabled by settings.seriesEnabled.collectAsState()
-    val visibleTabs = remember(liveEnabled, moviesEnabled, seriesEnabled) {
-        visibleTabs(live = liveEnabled, movies = moviesEnabled, series = seriesEnabled)
-    }
     // The default/home tab is the first visible one — Live TV.
-    val homeTab = visibleTabs.first()
+    val homeTab = remember(liveEnabled, hasLiveTv, moviesEnabled, seriesEnabled) {
+        visibleTabs(live = liveEnabled && hasLiveTv, movies = moviesEnabled, series = seriesEnabled).first()
+    }
 
     // Saveable: this screen is rebuilt when you come back from the player or a detail page, and a plain
     // remember dropped you on the home tab instead of the one you left from.
-    var tab by rememberSaveable { mutableStateOf(homeTab) }
+    var tab by rememberSaveable { mutableStateOf(if (added?.films == true && moviesEnabled) Tab.MOVIES else homeTab) }
+
+    // Radio has a tab only when there are stations to put on it. Until they have been read once, an
+    // open Radio tab stays: "not known yet" is not "none".
+    val graph = remember { ServiceLocator.get(context) }
+    val stations by graph.radioStations.list.collectAsState()
+    val hasRadio = stations?.let { !it.isEmpty } ?: (tab == Tab.RADIO)
+    val visibleTabs = remember(liveEnabled, hasLiveTv, moviesEnabled, seriesEnabled, hasRadio) {
+        visibleTabs(live = liveEnabled && hasLiveTv, movies = moviesEnabled, series = seriesEnabled, radio = hasRadio)
+    }
+    val currentTab = remember { FocusRequester() }
+
+    if (added != null) {
+        val live: ChannelsViewModel = viewModel()
+        val vod: VodViewModel = viewModel()
+        LaunchedEffect(added) {
+            if (!added.films && Tab.LIVE in visibleTabs) {
+                live.selectSource(added.sourceId)
+                tab = Tab.LIVE
+            } else if (added.films && Tab.MOVIES in visibleTabs) {
+                vod.selectVodSource(added.sourceId)
+                tab = Tab.MOVIES
+                // Live TV takes the remote's highlight itself. Here it would go to the first tab.
+                if (isTelevision) {
+                    withFrameNanos { }
+                    runCatching { currentTab.requestFocus() }
+                }
+            }
+            onAddedShown()
+        }
+    }
 
     // If the selected tab gets hidden (its type toggled off while it's open), drop back to the
     // home tab so the content area never tries to show a tab that's no longer there.
@@ -194,19 +266,24 @@ fun MainScreen(
     // and you've closed the app. Ask first. (A dialog or panel open in a child screen swallows Back
     // before this, so this only fires at the true root.)
     var showExit by remember { mutableStateOf(false) }
-    BackHandler(enabled = isCurrentDestination && tab == homeTab) { showExit = true }
+    val askBeforeLeaving by graph.settings.askBeforeLeaving.collectAsState()
+    fun leave() {
+        // Stop the stream first so no sound outlives the window, then close every
+        // screen of the app, not just this one.
+        graph.livePlaybackSession.stop()
+        graph.radio.stop()
+        context.findActivity()?.finishAffinity()
+    }
+    BackHandler(enabled = isCurrentDestination && tab == homeTab) { if (askBeforeLeaving) showExit = true else leave() }
     if (showExit) {
         AlertDialog(
             onDismissRequest = { showExit = false },
             title = { Text(stringResource(R.string.exit_title)) },
-            text = { Text(stringResource(R.string.exit_body)) },
+            text = { Text(stringResource(if (isTelevision) R.string.exit_body else R.string.exit_body_phone)) },
             confirmButton = {
                 TextButton(onClick = {
                     showExit = false
-                    // Stop the stream first so no sound outlives the window, then close every
-                    // screen of the app, not just this one.
-                    ServiceLocator.get(context).livePlaybackSession.stop()
-                    context.findActivity()?.finishAffinity()
+                    leave()
                 }) {
                     Text(stringResource(R.string.exit_confirm))
                 }
@@ -230,10 +307,12 @@ fun MainScreen(
                     isSyncing = isSyncing,
                     onPlayChannel = onPlayChannel,
                     onAddSource = onAddSource,
+                    onProviderSetup = onProviderSetup,
                     onRefresh = onRefresh,
                     onPlayCatchup = onPlayCatchup,
                 )
                 Tab.MOVIES -> MoviesScreen(
+                    onOpenAddonTitle = onOpenAddonTitle,
                     onOpenMovie = onOpenMovie,
                     onResume = onResume,
                     onOpenSearch = onOpenSearch,
@@ -242,6 +321,7 @@ fun MainScreen(
                     isTelevision = isTelevision,
                 )
                 Tab.SHOWS -> SeriesScreen(
+                    onOpenAddonTitle = onOpenAddonTitle,
                     onOpenSeries = onOpenSeries,
                     onResume = onResume,
                     onOpenSearch = onOpenSearch,
@@ -249,8 +329,14 @@ fun MainScreen(
                     isSyncing = isSyncing,
                     isTelevision = isTelevision,
                 )
+                Tab.RADIO -> RadioPage(onOpenStation = onOpenRadio, onOpenSearch = onOpenSearch)
                 Tab.LIBRARY -> LibraryScreen(onPlay = onPlayDownload, onPlayRecording = onPlayRecording)
             }
+    }
+
+    val radioBarFocus = remember { FocusRequester() }
+    val radioBar: @Composable () -> Unit = {
+        RadioBar(isTelevision = isTelevision, focus = radioBarFocus, onOpen = { onOpenRadio(null) })
     }
 
     // A phone held upright: no room for a side rail next to the content, so the tabs move to a
@@ -275,6 +361,7 @@ fun MainScreen(
                 onOpenSettings = onOpenSettings,
             )
             Box(Modifier.weight(1f).fillMaxWidth()) { tabContent() }
+            radioBar()
             StatusBar()
             CompactTabBar(tabs = visibleTabs, current = tab, onSelect = { tab = it })
         }
@@ -299,9 +386,17 @@ fun MainScreen(
             onOpenSettings = onOpenSettings,
             onOpenProfiles = onOpenProfiles,
             activeProfileName = activeProfileName,
+            // The way to the radio's bar from anywhere: a long guide or category list never lets go
+            // of DOWN. Asked when DOWN is pressed, as the bar comes and goes.
+            belowRail = { if (graph.radio.state.value != null) radioBarFocus else FocusRequester.Default },
+            currentTab = currentTab,
         )
 
-        Box(Modifier.weight(1f).fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))) { tabContent() }
+        Column(Modifier.weight(1f).fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))) {
+            Box(Modifier.weight(1f).fillMaxWidth()) { tabContent() }
+            // Not under the rail, which needs all the height there is for its tabs.
+            radioBar()
+        }
       }
       StatusBar()
     }
@@ -402,39 +497,51 @@ private fun CompactTopBar(
 /** The portrait tab bar: the same tabs as the rail, as icon-over-label buttons along the bottom. */
 @Composable
 private fun CompactTabBar(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit) {
-    Row(
+    val names = tabs.map { stringResource(it.labelRes) }
+    val style = MaterialTheme.typography.labelMedium
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(
         Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surface)
             .padding(horizontal = 4.dp, vertical = 4.dp),
     ) {
-        tabs.forEach { t ->
-            val selected = t == current
-            val tint = if (selected) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.onSurfaceVariant
-            Column(
-                Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(10.dp))
-                    .clickable { onSelect(t) }
-                    .padding(vertical = 6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Icon(t.icon, contentDescription = null, tint = tint)
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    stringResource(t.labelRes),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = tint,
-                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+        val gap = with(LocalDensity.current) { 6.dp.roundToPx() }
+        val widths = remember(names, style, measurer, gap, constraints.maxWidth) {
+            // Measured as the open tab's name is written, so that nothing moves when another is opened.
+            val bold = style.copy(fontWeight = FontWeight.SemiBold)
+            tabWidths(names.map { measurer.measure(it, bold, softWrap = false, maxLines = 1).size.width }, constraints.maxWidth, gap)
+        }
+        Row(Modifier.fillMaxWidth()) {
+            tabs.forEachIndexed { i, t ->
+                val selected = t == current
+                val tint = if (selected) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.onSurfaceVariant
+                Column(
+                    Modifier
+                        .weight(widths[i].coerceAtLeast(1).toFloat())
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { onSelect(t) }
+                        .padding(vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Icon(t.icon, contentDescription = null, tint = tint)
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        names[i],
+                        style = style,
+                        color = tint,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun NavRail(
     tabs: List<Tab>,
@@ -444,6 +551,9 @@ private fun NavRail(
     onOpenSettings: () -> Unit,
     onOpenProfiles: () -> Unit,
     activeProfileName: String,
+    belowRail: () -> FocusRequester,
+    /** Gives the highlight to the tab that is open. */
+    currentTab: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
     // Expand whenever focus is anywhere inside the rail; collapse back to icons when it leaves.
@@ -456,8 +566,14 @@ private fun NavRail(
     // A phone on its side is only about 360dp tall. At the usual spacing the logo and the three
     // items pinned to the bottom use nearly all of that and the tabs are left a sliver, so on a
     // short screen everything is packed tighter to give the tabs room.
-    val short = LocalConfiguration.current.screenHeightDp < SHORT_HEIGHT_DP
-    val itemPadding = if (short) 8.dp else 12.dp
+    val height = LocalConfiguration.current.screenHeightDp
+    val short = height < SHORT_HEIGHT_DP
+    // A television (540dp) has room for five tabs at the usual spacing, and Radio can be a sixth.
+    val itemPadding = when {
+        short && tabs.size > 5 -> 5.dp
+        short || (tabs.size > 5 && height < SIX_TABS_HEIGHT_DP) -> 8.dp
+        else -> 12.dp
+    }
 
     Column(
         modifier
@@ -510,8 +626,17 @@ private fun NavRail(
             Modifier.weight(1f).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
+            val openTab = remember { BringIntoViewRequester() }
+            // Where they don't all fit, the open one is at least there to be seen.
+            LaunchedEffect(current, tabs.size, height) {
+                withFrameNanos {}
+                openTab.bringIntoView()
+            }
             tabs.forEach { t ->
-                RailItem(t.icon, stringResource(t.labelRes), expanded, current == t, itemPadding) { onSelect(t) }
+                RailItem(
+                    t.icon, stringResource(t.labelRes), expanded, current == t, itemPadding, { onSelect(t) },
+                    if (current == t) Modifier.focusRequester(currentTab).bringIntoViewRequester(openTab) else Modifier,
+                )
             }
         }
 
@@ -519,9 +644,12 @@ private fun NavRail(
         // vertical scroll, and it was the mechanism that let Settings overflow off-screen.
         Spacer(Modifier.height(if (short) 4.dp else 24.dp))
 
-        RailItem(Icons.Filled.Search, stringResource(R.string.nav_search), expanded, false, itemPadding, onOpenSearch)
-        RailItem(Icons.Filled.Person, activeProfileName, expanded, false, itemPadding, onOpenProfiles)
-        RailItem(Icons.Filled.Settings, stringResource(R.string.nav_settings), expanded, false, itemPadding, onOpenSettings)
+        RailItem(Icons.Filled.Search, stringResource(R.string.nav_search), expanded, false, itemPadding, onClick = onOpenSearch)
+        RailItem(Icons.Filled.Person, activeProfileName, expanded, false, itemPadding, onClick = onOpenProfiles)
+        RailItem(
+            Icons.Filled.Settings, stringResource(R.string.nav_settings), expanded, false, itemPadding,
+            below = belowRail, onClick = onOpenSettings,
+        )
     }
 }
 
@@ -533,11 +661,16 @@ private fun RailItem(
     selected: Boolean,
     verticalPadding: Dp,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    below: (() -> FocusRequester)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     val exit = LocalNavRailExit.current
-    // Read when RIGHT is pressed, so it follows whatever the screen beside the rail says then.
-    val exitRight = Modifier.focusProperties { exit.right?.let { right = it() } }
+    // Read when the key is pressed, so it follows whatever the screen beside the rail says then.
+    val exits = Modifier.focusProperties {
+        exit.right?.let { right = it() }
+        below?.let { down = it() }
+    }
     val bg = when {
         focused -> MaterialTheme.colorScheme.primary
         selected -> MaterialTheme.colorScheme.surfaceVariant
@@ -548,7 +681,7 @@ private fun RailItem(
     else MaterialTheme.colorScheme.onSurfaceVariant
 
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp)
             .clip(RoundedCornerShape(10.dp))
@@ -558,9 +691,9 @@ private fun RailItem(
             // focus target, so the arrows walked past every tab and Search and Settings could
             // not be reached at all.
             // On both focus targets: clickable's own, and the explicit focusable below it.
-            .then(exitRight)
+            .then(exits)
             .clickable(onClick = onClick)
-            .then(exitRight)
+            .then(exits)
             .focusable()
             .padding(horizontal = 14.dp, vertical = verticalPadding),
         verticalAlignment = Alignment.CenterVertically,

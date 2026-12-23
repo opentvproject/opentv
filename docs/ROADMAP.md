@@ -148,8 +148,9 @@ cheapest possible justification.
    from the provider and nobody has ever asked the device: probe `MediaCodecInfo` for the exact
    profile and frame-rate, check `isLowRamDevice()`, and remember the highest rendition that
    holds — then fall *down* the ladder on failure rather than trying a different decoder, which
-   is what the platform evidence says to do. With it, audio normalisation/night mode and an
-   audio-sync offset with a useful range (the two most-liked audio complaints in the study).
+   is what the platform evidence says to do. With it, audio normalisation/night mode, one of the
+   two most-liked audio complaints in the study. (The other, an audio-sync offset with a useful
+   range, is in 0.16.0.)
 5. **The remaining risky paths** — see the end of `docs/ARCHITECTURE.md`. The Room migrations
    are covered end to end (`DatabaseMigrationTest`, from the oldest shipped schema to the
    current one); what is left is `EpgRepository.sync` against a mid-stream failure,
@@ -158,8 +159,9 @@ cheapest possible justification.
 
 Behind those, and bigger: **the system guide** (publish our channels and EPG into `TvProvider`
 through a `TvInputService`, so they appear in Google TV's Live tab beside Pluto and Tubi — the
-one integration with real distribution value left in 2026), and **casting** (Media3 `media3-cast`
-is the only first-party path, and Play's TV criteria ask for it).
+one integration with real distribution value left in 2026). **Casting** is in 0.16.0, with a sender of
+our own instead of Google's library: it works on devices without Google services, and the phone
+passes the stream on, so that the provider's login isn't given to the TV.
 
 **Deferred on purpose:** full N-up multiview and *server-backed* cross-device sync are both
 Hard (concurrent decoders / a backend we deliberately don't run) and shouldn't jump the queue.

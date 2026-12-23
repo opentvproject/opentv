@@ -10,18 +10,32 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.XtreamApi
+import app.opentv.data.repo.server.HomeDevices
 import java.io.File
 import java.net.URI
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 class SourceRepository(
     private val dao: SourceDao,
     private val api: XtreamApi,
     private val stalkerApi: StalkerApi,
+    /** Runs after a provider's details were changed, with what they were and what they are now. */
+    private val onEdited: suspend (before: Source, after: Source) -> Unit = { _, _ -> },
+    private val homeDevices: HomeDevices? = null,
+    /** What a provider is called that was given no name. */
+    private val defaultName: (SourceKind) -> String = { if (it == SourceKind.M3U) "My playlist" else "My provider" },
 ) {
     fun observeAll(): Flow<List<Source>> = dao.observeAll()
+
+    /** See [SourceDao.observeHasLiveTv]. */
+    fun observeHasLiveTv(): Flow<Boolean> = dao.observeHasLiveTv().distinctUntilChanged()
+
+    /** See [SourceDao.observeWithLiveTv]. */
+    fun observeWithLiveTv(): Flow<List<Source>> = dao.observeWithLiveTv().distinctUntilChanged()
 
     suspend fun enabled(): List<Source> = dao.enabled()
 
@@ -31,9 +45,27 @@ class SourceRepository(
         val normalised = source.copy(url = normaliseUrl(source.url, source.kind))
         if (source.id == 0L) dao.insert(normalised)
         else {
+            val before = dao.byId(source.id)
             dao.update(normalised)
+            if (before != null) onEdited(before, normalised)
             source.id
         }
+    }
+
+    /**
+     * [draft] ready to [save]. Most providers are what was typed. For a media server or a tuner that
+     * was only an address and a login, and this is where the app signs in. Throws when it can't,
+     * with a message fit to show. One without a name gets one here.
+     */
+    suspend fun prepared(draft: Source): Source = withContext(Dispatchers.IO) {
+        val ready = homeDevices?.complete(draft) ?: draft
+        if (ready.name.isBlank()) ready.copy(name = freeName(defaultName(ready.kind), ready.id)) else ready
+    }
+
+    /** [name], or "[name] 2" and so on if a provider other than [id] is called that already. */
+    private suspend fun freeName(name: String, id: Long): String {
+        val taken = dao.observeAll().first().filter { it.id != id }.mapTo(HashSet()) { it.name.trim().lowercase() }
+        return generateSequence(1) { it + 1 }.map { if (it == 1) name else "$name $it" }.first { it.lowercase() !in taken }
     }
 
     /** Checks the details work before the user is committed to them. */
@@ -75,6 +107,8 @@ class SourceRepository(
                     stalkerApi.handshakeTest(source.copy(url = normaliseUrl(source.url, source.kind)))
                     "Portal accepted the MAC address. Loading channels…"
                 }
+                SourceKind.HDHOMERUN, SourceKind.JELLYFIN, SourceKind.EMBY, SourceKind.PLEX ->
+                    homeDevices?.check(source) ?: "Connected to ${source.name}."
             }
         }
     }
@@ -106,6 +140,11 @@ class SourceRepository(
             // A Stalker portal URL is the portal path itself (e.g. .../stalker_portal or .../c) —
             // stripping Xtream API paths would be wrong; just tidy the trailing slash.
             if (kind == SourceKind.STALKER) return url.trimEnd('/')
+            // A media server can live under a path too (`http://nas/jellyfin`); only what a browser
+            // adds after it goes.
+            if (kind.isMediaServer || kind == SourceKind.HDHOMERUN) {
+                return url.substringBefore('#').substringBefore('?').trimEnd('/').removeSuffix("/web").trimEnd('/')
+            }
 
             // Only the API script and what follows it go. A path *before* it is part of the
             // server address — a panel behind a reverse proxy lives at http://host/iptv, and

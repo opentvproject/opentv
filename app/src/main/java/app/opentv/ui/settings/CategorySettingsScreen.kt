@@ -43,7 +43,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -67,6 +66,7 @@ import app.opentv.R
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
 import app.opentv.ui.CategoriesViewModel
+import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.ScreenHeader
 
 /**
@@ -80,7 +80,8 @@ fun CategorySettingsScreen(
 ) {
     val selectedKind by viewModel.selectedKind.collectAsState()
     val selectedSource by viewModel.selectedSource.collectAsState()
-    val sources by viewModel.sources.collectAsState()
+    val allSources by viewModel.sources.collectAsState()
+    val sources = remember(allSources, selectedKind) { allSources.filter { it.offers(selectedKind) } }
     val categories by viewModel.categories.collectAsState()
 
     BackHandler { onBack() }
@@ -431,7 +432,7 @@ private fun CategoryRow(
             Spacer(Modifier.width(12.dp))
 
             // Visibility switch
-            Switch(
+            OnOffSwitch(
                 checked = !item.isHidden,
                 onCheckedChange = { onToggleHidden() },
             )

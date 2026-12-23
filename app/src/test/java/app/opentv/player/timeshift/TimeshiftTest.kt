@@ -5,6 +5,7 @@
  */
 package app.opentv.player.timeshift
 
+import app.opentv.player.TsClock
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import java.io.ByteArrayOutputStream
@@ -57,6 +58,32 @@ class TimeshiftWindowTest {
         assertThat(playlist).doesNotContain("chunk_000000.ts")
         // Live: never ends.
         assertThat(playlist).doesNotContain("ENDLIST")
+        assertThat(playlist).doesNotContain("DISCONTINUITY")
+        // Unless there is nothing more to come.
+        assertThat(window.playlist(over = true)).isEqualTo(playlist + "#EXT-X-ENDLIST\n")
+    }
+
+    /** Without the mark the player waits for ever for the picture that would have followed. */
+    @Test
+    fun `a break is marked, and still counted when it has left the window`() {
+        val window = TimeshiftWindow(maxDurationMillis = 12_000, maxBytes = Long.MAX_VALUE, maxChunkMillis = 8_000)
+        // Nothing was there to break off.
+        window.interrupted()
+        window.add(4_000, 1)
+        window.interrupted()
+        window.interrupted()
+        window.add(4_000, 1)
+        window.add(4_000, 1)
+        assertThat(window.playlist()).endsWith(
+            "#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:4.000,\nchunk_000000.ts\n" +
+                "#EXT-X-DISCONTINUITY\n#EXTINF:4.000,\nchunk_000001.ts\n#EXTINF:4.000,\nchunk_000002.ts\n",
+        )
+
+        // The break is right in front now. It is still in the list, so it hasn't been left behind.
+        window.add(4_000, 1)
+        assertThat(window.playlist()).contains("#EXT-X-MEDIA-SEQUENCE:1\n#EXT-X-DISCONTINUITY-SEQUENCE:0\n#EXT-X-DISCONTINUITY\n#EXTINF")
+        window.add(4_000, 1)
+        assertThat(window.playlist()).contains("#EXT-X-MEDIA-SEQUENCE:2\n#EXT-X-DISCONTINUITY-SEQUENCE:1\n#EXTINF")
     }
 }
 
@@ -73,6 +100,8 @@ class TimeshiftMathTest {
         assertThat(mode(dynamic = true, seekable = true, window = 6 * 60_000L)).isEqualTo(TimeshiftMath.Mode.NATIVE)
         // The usual IPTV HLS window of a minute or so is not worth pausing in.
         assertThat(mode(dynamic = true, seekable = true, window = 60_000L)).isEqualTo(TimeshiftMath.Mode.LOCAL)
+        // A file in the list of channels has all of itself to go back in, and nothing in it is live.
+        assertThat(mode(dynamic = false, seekable = true, window = 30_000L)).isEqualTo(TimeshiftMath.Mode.OFF)
         // A raw .ts feed can't be seeked at all.
         assertThat(mode(dynamic = false, seekable = false, window = 0)).isEqualTo(TimeshiftMath.Mode.LOCAL)
         assertThat(mode(dynamic = true, seekable = true, window = 60 * 60_000L, enabled = false)).isEqualTo(TimeshiftMath.Mode.OFF)
@@ -114,11 +143,11 @@ class TimeshiftMathTest {
 class TsChunkerTest {
 
     /** A TS packet; with [pcrMillis] it carries a PCR, with [randomAccess] it starts a picture. */
-    private fun packet(pcrMillis: Long? = null, randomAccess: Boolean = false): ByteArray {
+    private fun packet(pcrMillis: Long? = null, randomAccess: Boolean = false, pid: Int = 0x100): ByteArray {
         val p = ByteArray(TsChunker.PACKET) { 0xff.toByte() }
         p[0] = 0x47
-        p[1] = (if (randomAccess) 0x40 else 0x00).toByte()
-        p[2] = 0x100.toByte()
+        p[1] = ((if (randomAccess) 0x40 else 0x00) or (pid shr 8)).toByte()
+        p[2] = pid.toByte()
         if (pcrMillis == null && !randomAccess) {
             p[3] = 0x10 // payload only
             return p
@@ -143,20 +172,30 @@ class TsChunkerTest {
     private class Recorder : TsChunker.Sink {
         val cuts = mutableListOf<Long>()
         val chunks = mutableListOf<ByteArrayOutputStream>(ByteArrayOutputStream())
+
+        /** Which chunks have a clock of their own. */
+        val jumps = mutableListOf<Int>()
         override fun write(bytes: ByteArray, offset: Int, length: Int) = chunks.last().write(bytes, offset, length)
         override fun cut(durationMillis: Long) {
             cuts += durationMillis
             chunks += ByteArrayOutputStream()
         }
+        override fun jumped() {
+            jumps += chunks.lastIndex
+        }
+
+        /** What kinds of packets a chunk has, in order. */
+        fun pids(chunk: Int): List<Int> = chunks[chunk].toByteArray().toList().chunked(TsChunker.PACKET)
+            .map { ((it[1].toInt() and 0x1f) shl 8) or (it[2].toInt() and 0xff) }
     }
 
     @Test
     fun `reads the PCR and the random-access flag`() {
-        assertThat(TsChunker.readPcr(packet(pcrMillis = 12_345))).isEqualTo(12_345L * 90)
-        assertThat(TsChunker.readPcr(packet())).isNull()
+        assertThat(TsClock.timeIn(packet(pcrMillis = 12_345))).isEqualTo(12_345L * 90)
+        assertThat(TsClock.timeIn(packet())).isNull()
         assertThat(TsChunker.isRandomAccess(packet(randomAccess = true))).isTrue()
         assertThat(TsChunker.isRandomAccess(packet(pcrMillis = 1))).isFalse()
-        assertThat(TsChunker.pcrDeltaMillis(from = (1L shl 33) - 90, to = 90)).isEqualTo(2)
+        assertThat(TsClock.millis(from = (1L shl 33) - 90, to = 90)).isEqualTo(2)
     }
 
     @Test
@@ -205,16 +244,93 @@ class TsChunkerTest {
     }
 
     @Test
-    fun `a jump in the stream's clock doesn't make a chunk look hours long`() {
+    fun `a jump in the stream's clock starts a chunk, and doesn't make one look hours long`() {
+        for (elsewhere in listOf(3_600_000L, 500L)) {
+            val sink = Recorder()
+            val chunker = TsChunker(targetMillis = 4_000, sink = sink, clock = { 0L })
+            chunker.feed(packet(pcrMillis = 10_000, randomAccess = true))
+            chunker.feed(packet(pcrMillis = 12_000))
+            // The provider's encoder starts again, and the connection stays.
+            chunker.feed(packet(pcrMillis = elsewhere, randomAccess = true))
+            chunker.feed(packet(pcrMillis = elsewhere + 3_000))
+            chunker.feed(packet(pcrMillis = elsewhere + 4_500, randomAccess = true))
+            assertThat(sink.cuts).containsExactly(2_000L, 4_500L).inOrder()
+            assertThat(sink.jumps).containsExactly(1)
+        }
+    }
+
+    @Test
+    fun `what comes over a new connection starts a chunk of its own`() {
         val sink = Recorder()
         val chunker = TsChunker(targetMillis = 4_000, sink = sink, clock = { 0L })
         chunker.feed(packet(pcrMillis = 0, randomAccess = true))
-        chunker.feed(packet(pcrMillis = 2_000))
-        // A reconnect: the clock restarts far away.
-        chunker.feed(packet(pcrMillis = 3_600_000))
-        chunker.feed(packet(pcrMillis = 3_601_000))
-        chunker.feed(packet(pcrMillis = 3_602_500, randomAccess = true))
-        assertThat(sink.cuts).containsExactly(4_500L)
+        chunker.feed(packet(pcrMillis = 2_500))
+        // Broken off in the middle of a packet, which nobody will ever see the rest of.
+        chunker.feed(packet(), 0, 100)
+        chunker.interrupted()
+        assertThat(sink.cuts).containsExactly(2_500L)
+        chunker.feed(packet(pcrMillis = 2_600, randomAccess = true))
+        chunker.feed(packet(pcrMillis = 6_600, randomAccess = true))
+        assertThat(sink.cuts).containsExactly(2_500L, 4_000L).inOrder()
+        assertThat(sink.jumps).containsExactly(1)
+        assertThat(sink.chunks.map { it.size() / TsChunker.PACKET }).containsExactly(2, 1, 1).inOrder()
+        // Twice in a row leaves no empty chunk behind.
+        chunker.interrupted()
+        chunker.interrupted()
+        assertThat(sink.cuts).hasSize(3)
+    }
+
+    /** A player that starts at a chunk without them throws its first picture away. */
+    @Test
+    fun `the tables go into the chunk of the picture that they are sent for`() {
+        val sink = Recorder()
+        val chunker = TsChunker(targetMillis = 4_000, sink = sink, clock = { 0L })
+        val tables = listOf(packet(pid = 0), packet(pid = 0x1000), packet(pid = 0x101))
+        for (ms in listOf(0L, 2_000L, 4_000L)) {
+            tables.forEach { chunker.feed(it) }
+            chunker.feed(packet(pcrMillis = ms, randomAccess = true))
+            chunker.feed(packet())
+        }
+        // The encoder starts again, which only shows once its first clock is there.
+        tables.forEach { chunker.feed(it) }
+        chunker.feed(packet(pcrMillis = 100, randomAccess = true))
+        chunker.interrupted()
+
+        val each = listOf(0, 0x1000, 0x101, 0x100, 0x100)
+        assertThat(sink.pids(0)).isEqualTo(each + each)
+        assertThat(sink.pids(1)).isEqualTo(each)
+        assertThat(sink.pids(2)).isEqualTo(each.dropLast(1))
+        assertThat(sink.jumps).containsExactly(2, 3).inOrder()
+    }
+
+    @Test
+    fun `tables that no picture follows are kept in their place`() {
+        val sink = Recorder()
+        val chunker = TsChunker(targetMillis = 4_000, sink = sink, clock = { 0L })
+        chunker.feed(packet(pcrMillis = 0, randomAccess = true))
+        chunker.feed(packet(pid = 0))
+        repeat(2_000) { chunker.feed(packet(pid = 0x101)) }
+        assertThat(sink.pids(0)).hasSize(2_002)
+        assertThat(sink.pids(0).indexOf(0)).isEqualTo(1)
+    }
+
+    @Test
+    fun `several programmes in one stream have a clock each, and one of them is followed`() {
+        val sink = Recorder()
+        val chunker = TsChunker(targetMillis = 4_000, sink = sink, clock = { 0L })
+        for (ms in 0L..8_000L step 100) {
+            chunker.feed(packet(pcrMillis = ms, randomAccess = true))
+            chunker.feed(packet(pcrMillis = 9_000_000 - ms, pid = 0x200))
+        }
+        assertThat(sink.cuts).containsExactly(4_000L, 4_000L).inOrder()
+        assertThat(sink.jumps).isEmpty()
+
+        // Another source, and the first clock doesn't come any more.
+        repeat(60) {
+            chunker.feed(packet(pcrMillis = 100L * it, randomAccess = true, pid = 0x200))
+            repeat(99) { chunker.feed(packet(pid = 0x201)) }
+        }
+        assertThat(sink.jumps).hasSize(1)
     }
 
     @Test

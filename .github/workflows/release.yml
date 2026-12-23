@@ -9,8 +9,13 @@ permissions:
   contents: write
 
 jobs:
+  tests:
+    name: Tests
+    uses: ./.github/workflows/tests.yml
+
   release:
     name: Build and publish APK
+    needs: tests
     runs-on: ubuntu-latest
 
     steps:
@@ -24,9 +29,6 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Unit tests
-        run: ./gradlew test
 
       # A release must never ship debug-signed: fail fast if the keystore secret is
       # missing instead of letting the build fall back to the debug key — see
@@ -54,6 +56,9 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          # The app's own ids at Trakt and OpenSubtitles.com. Without one, that feature is left out.
+          TRAKT_CLIENT_ID: ${{ vars.TRAKT_CLIENT_ID }}
+          OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
         run: ./gradlew assembleGithubRelease bundlePlayRelease
 
       # A stable asset name matters: the install page and the /apk short link both look for

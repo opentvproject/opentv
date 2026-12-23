@@ -15,19 +15,18 @@ import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.TransferListener
 import app.opentv.core.AppSettings
-import app.opentv.recording.RecordingStorage
-import app.opentv.recording.SmbClient
-import app.opentv.recording.SmbReadHandle
+import app.opentv.recording.Nas
+import app.opentv.recording.NasReader
 
 /**
- * A Media3 data source that reads a recording or a downloaded film straight off a NAS over SMB, at
+ * A Media3 data source that reads a recording or a downloaded film straight off a NAS, at
  * arbitrary offsets — which is what makes a NAS file seekable in the app's own player rather than
- * needing a copy pulled down first. Only `smb://` URIs come here; everything else routes to the
+ * needing a copy pulled down first. Only `smb://` and `nfs://` URIs come here; everything else routes to the
  * default source.
  *
  * ## Read-ahead
  *
- * Every SMB read is a network round-trip. An extractor opening an mp4/mkv walks the file's header
+ * Every read is a network round-trip. An extractor opening an mp4/mkv walks the file's header
  * and seek index with *hundreds* of tiny reads (box/EBML headers are a handful of bytes each), and
  * one round-trip per tiny read is what made a NAS film take an age to start and then buffer. So this
  * source never hands ExoPlayer's small reads straight to the wire: it fills a [BLOCK_SIZE] buffer in
@@ -36,10 +35,10 @@ import app.opentv.recording.SmbReadHandle
  * a storm of small ones; a seek outside the buffer just refills it at the new offset.
  */
 @OptIn(UnstableApi::class)
-class SmbDataSource(private val settings: AppSettings) : BaseDataSource(true) {
+class NasDataSource(private val settings: AppSettings) : BaseDataSource(true) {
 
     private var uri: Uri? = null
-    private var handle: SmbReadHandle? = null
+    private var handle: NasReader? = null
     private var position: Long = 0
     private var bytesRemaining: Long = 0
     private var opened: Boolean = false
@@ -53,7 +52,7 @@ class SmbDataSource(private val settings: AppSettings) : BaseDataSource(true) {
     override fun open(dataSpec: DataSpec): Long {
         transferInitializing(dataSpec)
         uri = dataSpec.uri
-        val handle = SmbClient.openForRead(RecordingStorage.smbConfig(settings), dataSpec.uri.toString())
+        val handle = Nas.openForRead(settings, dataSpec.uri.toString())
         this.handle = handle
         position = dataSpec.position
         bytesRemaining =
@@ -63,7 +62,7 @@ class SmbDataSource(private val settings: AppSettings) : BaseDataSource(true) {
         blockStart = -1
         blockLen = 0
         opened = true
-        Log.d(TAG, "open pos=${dataSpec.position} len=$bytesRemaining size=${handle.length} uri=${dataSpec.uri}")
+        Log.d(TAG, "open pos=${dataSpec.position} len=$bytesRemaining size=${handle.length}")
         transferStarted(dataSpec)
         return bytesRemaining
     }
@@ -87,7 +86,7 @@ class SmbDataSource(private val settings: AppSettings) : BaseDataSource(true) {
         return toCopy
     }
 
-    /** Fills [block] with up to [BLOCK_SIZE] bytes starting at [position], looping SMB reads to fill. */
+    /** Fills [block] with up to [BLOCK_SIZE] bytes starting at [position], looping reads to fill. */
     private fun fillBlock(): Boolean {
         if (handle == null) return false
         val want = minOf(BLOCK_SIZE.toLong(), bytesRemaining).toInt()
@@ -105,7 +104,7 @@ class SmbDataSource(private val settings: AppSettings) : BaseDataSource(true) {
     }
 
     /**
-     * One SMB read that heals a dropped connection in place.
+     * One read that heals a dropped connection in place.
      *
      * A consumer NAS routinely closes the SMB session mid-film — an idle-session timeout, the disk
      * spinning back up, a Wi-Fi blip — and the first read after that throws "DiskShare has already
@@ -122,11 +121,8 @@ class SmbDataSource(private val settings: AppSettings) : BaseDataSource(true) {
         } catch (t: Throwable) {
             Log.w(TAG, "read failed at $fileOffset — reconnecting once", t)
             runCatching { h.close() }
-            SmbClient.releaseReadCache()
-            val fresh = SmbClient.openForRead(
-                RecordingStorage.smbConfig(settings),
-                uri?.toString() ?: throw t,
-            )
+            Nas.releaseReadCache()
+            val fresh = Nas.openForRead(settings, uri?.toString() ?: throw t)
             handle = fresh
             fresh.readAt(block, fileOffset, bufferOffset, len)
         }
@@ -147,14 +143,14 @@ class SmbDataSource(private val settings: AppSettings) : BaseDataSource(true) {
     }
 
     class Factory(private val settings: AppSettings) : DataSource.Factory {
-        override fun createDataSource(): DataSource = SmbDataSource(settings)
+        override fun createDataSource(): DataSource = NasDataSource(settings)
     }
 
     private companion object {
-        const val TAG = "SmbDataSource"
+        const val TAG = "NasDataSource"
 
         /**
-         * One SMB fetch serves this many bytes of ExoPlayer's reads. Big enough that an mp4/mkv
+         * One fetch serves this many bytes of ExoPlayer's reads. Big enough that an mp4/mkv
          * header-and-index parse is a few round-trips instead of hundreds; small enough that a seek
          * that lands mid-buffer wastes little. 1 MiB is a good fit for a 2-hour film over a LAN.
          */
@@ -195,10 +191,6 @@ private class RoutingDataSource(
     override fun open(dataSpec: DataSpec): Long {
         val scheme = dataSpec.uri.scheme?.lowercase().orEmpty()
         val source = byScheme[scheme] ?: default
-        android.util.Log.d(
-            "SmbRoute",
-            "scheme='$scheme' -> ${if (byScheme.containsKey(scheme)) "custom" else "DEFAULT(http)"} uri=${dataSpec.uri}",
-        )
         active = source
         return source.open(dataSpec)
     }

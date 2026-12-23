@@ -6,13 +6,15 @@
 package app.opentv.sync
 
 import app.opentv.core.ServiceLocator
-import app.opentv.data.repo.migrateLiveHiddenCategories
-import app.opentv.data.repo.offLiveGroupKeys
 import app.opentv.data.model.PlaybackPosition
 import app.opentv.data.model.Profile
 import app.opentv.data.model.Recording
 import app.opentv.data.model.RecordingStatus
-import app.opentv.recording.SmbClient
+import app.opentv.data.model.SourceKind
+import app.opentv.data.repo.migrateLiveHiddenCategories
+import app.opentv.data.repo.offLiveGroupKeys
+import app.opentv.recording.Nas
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.Json
 
 /**
@@ -50,6 +52,7 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
     suspend fun gather(): SyncBundle {
         val profiles = graph.profiles.all()
         val names = profiles.associate { it.id to it.name }
+        val servers = mediaServers()
         val positions = graph.playbackPositions.all().mapNotNull { pos ->
             val profileName = names[pos.profileId] ?: return@mapNotNull null
             val parts = pos.mediaKey.split(":", limit = 2)
@@ -63,7 +66,7 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
             SyncPosition(
                 profile = profileName,
                 // Hashed, never raw: an Xtream URL carries the account's user and password.
-                streamUrl = SyncKeys.key(streamUrl),
+                streamUrl = SyncKeys.key(streamUrl, servers),
                 kind = parts[0],
                 positionMillis = pos.positionMillis,
                 durationMillis = pos.durationMillis,
@@ -74,7 +77,7 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
         // capture can't be opened from another box, so sharing its metadata would just create a
         // library row that fails to play everywhere but here.
         val recordings = graph.recordingRepository.all()
-            .filter { it.status == RecordingStatus.COMPLETED && SmbClient.isSmb(it.filePath) }
+            .filter { it.status == RecordingStatus.COMPLETED && Nas.holds(it.filePath) }
             .map { r ->
                 SyncRecording(
                     channelName = r.channelName,
@@ -82,7 +85,7 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
                     title = r.title,
                     description = r.description,
                     filePath = r.filePath,
-                    streamUrl = SyncKeys.key(r.streamUrl),
+                    streamUrl = SyncKeys.key(r.streamUrl, servers),
                     userAgent = r.userAgent,
                     scheduledStartMillis = r.scheduledStartMillis,
                     scheduledEndMillis = r.scheduledEndMillis,
@@ -97,9 +100,9 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
             positions = positions,
             // Curation is keyed by URL on both sides, so it is keyed by [SyncKeys.key] on the wire
             // for the same reason as the positions above.
-            favouriteChannels = graph.catalogRepository.favouriteChannelUrls().map(SyncKeys::key),
-            hiddenChannels = graph.catalogRepository.hiddenChannelUrls().map(SyncKeys::key),
-            favouriteMovies = graph.catalogRepository.favouriteMovieUrls().map(SyncKeys::key),
+            favouriteChannels = graph.catalogRepository.favouriteChannelUrls().map { SyncKeys.key(it, servers) },
+            hiddenChannels = graph.catalogRepository.hiddenChannelUrls().map { SyncKeys.key(it, servers) },
+            favouriteMovies = graph.catalogRepository.favouriteMovieUrls().map { SyncKeys.key(it, servers) },
             favouriteSeries = graph.catalogRepository.favouriteSeriesIds(),
             hiddenCategories = graph.settings.hiddenCategories.value.toList(),
             // Live TV hides travel as group keys of the groups switched off, because a source id means nothing
@@ -200,11 +203,11 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
             graph.settings.setSeriesCategoryOrder(merged)
         }
 
-        // NAS recordings — insert any smb:// recording we don't already have, keyed by its locator.
+        // NAS recordings — insert any of them we don't already have, keyed by its locator.
         // Never touch an existing row; a peer's copy and ours are the same file on the same NAS.
         var recordings = 0
         for (rec in bundle.recordings) {
-            if (!SmbClient.isSmb(rec.filePath)) continue
+            if (!Nas.holds(rec.filePath)) continue
             if (graph.recordingRepository.byFilePath(rec.filePath) != null) continue
             // Playback comes from filePath; the stream URL only names the original line, so an
             // unresolvable key is fine to store empty rather than refusing the whole recording.
@@ -234,14 +237,19 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
             if (inserted) recordings++
         }
 
-        // Watch positions — two-way, newest wins.
+        // Watch positions — two-way, newest wins. There can be thousands, once a history has come in
+        // from Trakt, and an address has no index: so the ids behind them are read all at once.
+        val filmIds = if (bundle.positions.none { it.kind == "movie" }) emptyMap()
+        else graph.database.movies().addresses().associate { it.streamUrl to it.id }
+        val episodeIds = if (bundle.positions.none { it.kind == "ep" }) emptyMap()
+        else graph.database.episodes().addresses().associate { it.streamUrl to it.id }
         var positions = 0
         for (item in bundle.positions) {
             val profileId = profileIdFor(item.profile) ?: continue
             val url = resolveUrl(item.streamUrl, urlIndex, bundle.version) ?: continue
             val localId = when (item.kind) {
-                "movie" -> graph.catalogRepository.movieByStreamUrl(url)?.id
-                "ep" -> graph.catalogRepository.episodeByStreamUrl(url)?.id
+                "movie" -> filmIds[url]
+                "ep" -> episodeIds[url]
                 else -> null
             } ?: continue
             val mediaKey = "${item.kind}:$localId"
@@ -296,24 +304,29 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
         val needEpisodes = bundle.positions.any { it.kind == "ep" }
         if (!needChannels && !needMovies && !needEpisodes) return emptyMap()
 
+        val servers = mediaServers()
         val index = HashMap<String, String>()
         if (needChannels) {
             for (c in graph.database.channels().allForMatching()) {
-                index[SyncKeys.key(c.streamUrl)] = c.streamUrl
+                index[SyncKeys.key(c.streamUrl, servers)] = c.streamUrl
             }
         }
         if (needMovies) {
             for (m in graph.database.movies().all()) {
-                index[SyncKeys.key(m.streamUrl)] = m.streamUrl
+                index[SyncKeys.key(m.streamUrl, servers)] = m.streamUrl
             }
         }
         if (needEpisodes) {
             for (e in graph.database.episodes().all()) {
-                index[SyncKeys.key(e.streamUrl)] = e.streamUrl
+                index[SyncKeys.key(e.streamUrl, servers)] = e.streamUrl
             }
         }
         return index
     }
+
+    /** The providers whose addresses differ from device to device, see [SyncKeys.key]. */
+    private suspend fun mediaServers() =
+        graph.sourceRepository.observeAll().first().filter { it.kind.isMediaServer || it.kind == SourceKind.STALKER }
 
     private suspend fun profileIdFor(name: String): Long? {
         graph.profiles.byName(name)?.let { return it.id }

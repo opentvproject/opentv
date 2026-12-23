@@ -27,22 +27,15 @@ object PlaybackErrors {
 
     fun describe(context: Context, error: PlaybackException): String {
         (error.cause as? HttpDataSource.InvalidResponseCodeException)?.let {
-            return describeHttpStatus(it.responseCode)
+            return describeTuner(tunerReason(it)) ?: describeHttpStatus(it.responseCode)
         }
-        if (error.cause is UnknownHostException) {
-            return "Can't reach the server. Check this device is online and the address is right."
-        }
-        if (error.cause is SocketTimeoutException) {
-            return "The server stopped responding. It may be overloaded — try again in a moment."
-        }
+        describeNetwork(error.cause)?.let { return it }
 
         return when (error.errorCode) {
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
-            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
-                "Lost connection to the server."
+            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> LOST_CONNECTION
 
-            PlaybackException.ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE ->
-                "The server sent a web page instead of a stream. The link may have expired."
+            PlaybackException.ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE -> WEB_PAGE
 
             PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED -> unsupportedContainer(context)
 
@@ -78,12 +71,63 @@ object PlaybackErrors {
         }
     }
 
+    const val LOST_CONNECTION = "Lost connection to the server."
+
+    const val WEB_PAGE = "The server sent a web page instead of a stream. The link may have expired."
+
+    /** How much of an answer [isWebPage] should see: at least one packet of a transport stream. */
+    const val TELLING_BYTES = 256L
+
+    /**
+     * For whatever copies a stream without looking into it: whether the answer is a web page instead, or
+     * a line of text. What the server calls it doesn't settle that. Scripts that pass a channel on often
+     * leave it at "text/html", so it also has to begin like text.
+     */
+    fun isWebPage(contentType: String?, beginning: ByteArray): Boolean =
+        contentType?.trimStart()?.startsWith("text/html", ignoreCase = true) == true &&
+            beginning.none { it in 0..31 && !it.toInt().toChar().isWhitespace() }
+
+    /** What went wrong on the way to the server, or null if [error] doesn't tell. */
+    fun describeNetwork(error: Throwable?): String? = when (error) {
+        is UnknownHostException -> "Can't reach the server. Check this device is online and the address is right."
+        is SocketTimeoutException -> "The server stopped responding. It may be overloaded — try again in a moment."
+        else -> null
+    }
+
+    /** A server was asked for a stream and gave neither an address nor a reason. */
+    fun notOpened(): String = "The server couldn't open this. Try again in a moment."
+
     /**
      * Nothing recognised the stream, as a file or as HLS (#43). Said plainly, because VLC playing
      * the same address otherwise looks like an OpenTV bug with no way forward.
      */
     fun unsupportedContainer(context: Context): String =
         context.getString(R.string.player_error_unsupported_container)
+
+    /** The header in which an HDHomeRun tuner says why it won't play a channel. */
+    const val TUNER_ERROR = "X-HDHomeRun-Error"
+
+    /** The reason a tuner gave for not playing a channel (`805 All Tuners In Use`), or null. */
+    fun tunerReason(error: Throwable?): String? = (error as? HttpDataSource.InvalidResponseCodeException)
+        ?.headerFields?.entries?.firstOrNull { (name, _) -> name.equals(TUNER_ERROR, ignoreCase = true) }
+        ?.value?.firstOrNull()
+
+    /** All of its tuners are taken. One may be ours, by the channel that was on until a moment ago. */
+    fun isTunerTaken(reason: String?): Boolean = reasonNumber(reason) in TUNERS_TAKEN
+
+    private val TUNERS_TAKEN = setOf(804, 805, 809)
+
+    private fun reasonNumber(reason: String?) = reason?.trim()?.take(3)?.toIntOrNull()
+
+    /** What the tuner's own reason means, or null if it didn't give one. */
+    fun describeTuner(reason: String?): String? = when (reasonNumber(reason)) {
+        801 -> "The tuner doesn't have this channel any more. Refresh the channel list."
+        803 -> "The tuner is busy, most likely looking for channels. Try again in a few minutes."
+        in TUNERS_TAKEN -> "All tuners are in use. Stop a channel, here or on another device, and try again."
+        806, 807 -> "The tuner isn't getting a picture for this channel. Check the aerial, or try later: some channels don't broadcast all day."
+        811 -> "This channel is copy protected. The tuner only passes it on to its maker's own app."
+        else -> null
+    }
 
     fun describeHttpStatus(code: Int): String = when (code) {
         401 -> "The server rejected these credentials. Check the username and password."

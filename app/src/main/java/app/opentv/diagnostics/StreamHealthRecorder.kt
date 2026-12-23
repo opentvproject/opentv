@@ -104,8 +104,8 @@ class StreamHealthRecorder(
 
     private class Session(
         val request: PlayerController.Request,
-        val host: String,
-        val container: String,
+        var host: String,
+        var container: String,
         val net: NetworkState,
         val startedAtWall: Long,
         val requestedAt: Long,
@@ -181,6 +181,14 @@ class StreamHealthRecorder(
         )
         networkBytes.set(0)
         startTicker()
+    }
+
+    /** Where the stream that was asked for turned out to be. Not always what the request says. */
+    fun onOpened(address: String) {
+        val s = session ?: return
+        val uri = runCatching { Uri.parse(address) }.getOrNull() ?: return
+        s.host = uri.host.orEmpty()
+        s.container = containerOf(uri.path.orEmpty())
     }
 
     /** The player was stopped or is going away: close out whatever was on. */
@@ -383,11 +391,11 @@ class StreamHealthRecorder(
                 }
             }
             Player.STATE_ENDED -> {
-                // A live channel has no end. The server closed the stream and nothing will bring
-                // it back without a re-tune.
+                // A live channel has no end: the server closed the stream. The player opens it again,
+                // and if that takes long, the time without a picture says so. A file is over.
                 s.fatalErrors++
-                s.failed = true
                 s.lastError = "The server ended the stream"
+                if (player?.isCurrentMediaItemLive == true) pictureGone(s) else s.failed = true
             }
             else -> Unit
         }
@@ -398,7 +406,11 @@ class StreamHealthRecorder(
         s.fatalErrors++
         s.failed = true
         s.lastError = PlaybackErrors.describe(context, error)
-        // The picture is gone from here until the next READY: that is stalled time.
+        pictureGone(s)
+    }
+
+    /** From here until the next READY is stalled time. */
+    private fun pictureGone(s: Session) {
         if (s.firstReadyAt != 0L && s.stallStartedAt == 0L) s.stallStartedAt = SystemClock.elapsedRealtime()
     }
 

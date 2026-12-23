@@ -61,7 +61,7 @@ import app.opentv.data.model.Reminder
 import app.opentv.data.model.SeriesRule
 import app.opentv.recording.RecordingStorage
 import app.opentv.reminders.ReminderScheduler
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -149,7 +149,8 @@ fun RecordingsScreen(onPlay: (Recording) -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 20.dp)) {
+    // The library around it leaves the room at the sides.
+    Column(Modifier.fillMaxSize()) {
         Text(stringResource(R.string.rec_screen_title), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(4.dp))
         Text(
@@ -399,9 +400,14 @@ private fun RecordingRow(
                 statusLine(recording),
                 style = MaterialTheme.typography.bodySmall,
                 color = statusColor(recording.status),
-                maxLines = 2,
+                // What went wrong stands at the end of it.
+                maxLines = if (recording.status == RecordingStatus.FAILED) 5 else 2,
                 overflow = TextOverflow.Ellipsis,
             )
+            if (recording.status == RecordingStatus.COMPLETED) recording.error?.let {
+                Spacer(Modifier.height(2.dp))
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            }
             if (showProfiles && profileName != null) {
                 Spacer(Modifier.height(2.dp))
                 Text(
@@ -473,7 +479,7 @@ private fun statusLine(rec: Recording): String {
         RecordingStatus.RECORDING ->
             stringResource(R.string.rec_status_recording, rec.channelName, formatSize(rec.sizeBytes))
         RecordingStatus.COMPLETED ->
-            listOf(whenStr, rec.channelName, formatDuration(rec.durationMillis), formatSize(rec.sizeBytes))
+            listOfNotNull(whenStr, rec.channelName, formatDuration(rec.durationMillis), formatSize(rec.sizeBytes))
                 .filter { it.isNotBlank() }.joinToString(" · ")
         RecordingStatus.FAILED ->
             stringResource(R.string.rec_status_failed_at, whenStr, rec.error ?: stringResource(R.string.rec_error_unknown))

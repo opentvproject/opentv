@@ -17,6 +17,13 @@ fun liveGroupKey(category: Category): String =
     ChannelNameNormalizer.normalize(category.name).groupKey.ifEmpty { category.id }
 
 /**
+ * What [liveGroupKey] was up to 0.15.8, when it knew the letters a to z and no others: `ru` for
+ * "RU| НОВОСТИ", the provider's number for "НОВОСТИ". The viewer's stored choices can still go by it.
+ */
+fun formerLiveGroupKey(category: Category): String =
+    ChannelNameNormalizer.normalize(category.name).formerKey.ifEmpty { category.id }
+
+/**
  * The Live TV groups the user has switched off, as group keys. A group counts only when every provider
  * category folded into it is off. This is the form a sync bundle carries, because a source id means
  * nothing on another device but a group name does.
@@ -39,8 +46,11 @@ fun offLiveGroupKeys(off: Set<String>, live: List<Category>): List<String> =
 fun migrateLiveHiddenCategories(settings: AppSettings, live: List<Category>) {
     val hidden = settings.userHiddenLiveCategories.value
     if (hidden.isEmpty() || live.isEmpty()) return
-    val matched = live.filter { liveGroupKey(it) in hidden }
+    val groups = live.groupBy(::liveGroupKey)
+    // Only for a key that no category goes by today: "RU" switched off elsewhere isn't "RU| НОВОСТИ".
+    val former = live.groupBy(::formerLiveGroupKey)
+    val matched = hidden.mapNotNull { key -> (groups[key] ?: former[key])?.let { key to it } }.toMap()
     if (matched.isEmpty()) return
-    settings.setCategoriesOff(matched.map { AppSettings.categoryKey(it.sourceId, it.id) }, true)
-    settings.setUserHiddenLiveCategories(hidden - matched.map { liveGroupKey(it) }.toSet())
+    settings.setCategoriesOff(matched.values.flatten().map { AppSettings.categoryKey(it.sourceId, it.id) }, true)
+    settings.setUserHiddenLiveCategories(hidden - matched.keys)
 }

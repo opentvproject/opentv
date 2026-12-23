@@ -5,6 +5,8 @@
  */
 package app.opentv.player
 
+import app.opentv.data.model.ChannelNumber
+
 /**
  * The ordered channel list the full-screen player can zap through.
  *
@@ -14,7 +16,7 @@ package app.opentv.player
  * and it only needs to survive the hop from the guide to the player.
  */
 object PlaybackQueue {
-    data class Item(val id: Long, val name: String, val logoUrl: String?, val number: Int? = null)
+    data class Item(val id: Long, val name: String, val logoUrl: String?, val number: ChannelNumber? = null)
 
     @Volatile
     var items: List<Item> = emptyList()

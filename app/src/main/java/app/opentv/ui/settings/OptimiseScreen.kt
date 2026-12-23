@@ -51,10 +51,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.opentv.R
+import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Channel
 import app.opentv.data.model.StreamKind
-import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.work.OptimiseWorker
 import app.opentv.diagnostics.OptimiseOverview
 import app.opentv.diagnostics.OptimiseProgress
@@ -62,11 +62,10 @@ import app.opentv.diagnostics.OptimiseReport
 import app.opentv.diagnostics.OptimisedChannel
 import app.opentv.diagnostics.StreamOptimizer
 import app.opentv.diagnostics.StrengthGrade
+import app.opentv.ui.ChannelsViewModel
+import app.opentv.ui.foldLiveCategories
 import java.util.Locale
 import kotlinx.coroutines.launch
-
-/** Categories that are really one ("UK Sports", "UK SPORTS HD"), offered as a single choice. */
-private data class PickGroup(val key: String, val label: String, val ids: List<String>)
 
 /**
  * Settings → Playback diagnostics → Optimise streams.
@@ -89,19 +88,12 @@ fun OptimiseScreen(onBack: () -> Unit) {
     val chosenCategories by settings.optimiseCategories.collectAsState()
     val nightly by settings.optimiseNightly.collectAsState()
     val useResults by settings.useOptimisedCopies.collectAsState()
-    val hidden by settings.hiddenCategories.collectAsState()
-    val hiddenUnlocked by settings.hiddenUnlocked.collectAsState()
     val rawCategories by graph.catalogRepository.observeCategories(StreamKind.LIVE).collectAsState(initial = emptyList())
+    val visible by remember { graph.catalogRepository.observeVisible() }.collectAsState(initial = null)
 
-    val groups = remember(rawCategories, hidden, hiddenUnlocked) {
-        val folded = LinkedHashMap<String, Pair<String, MutableList<String>>>()
-        for (category in rawCategories) {
-            val n = ChannelNameNormalizer.normalize(category.name)
-            val key = n.groupKey.ifEmpty { category.id }
-            folded.getOrPut(key) { n.baseName.ifBlank { category.name } to mutableListOf() }.second += category.id
-        }
-        folded.map { (key, value) -> PickGroup(key, value.first, value.second) }
-            .filter { hiddenUnlocked || it.key !in hidden }
+    val groups = remember(rawCategories, visible) {
+        val closed = visible?.closedCategories ?: return@remember emptyList()
+        foldLiveCategories(rawCategories.filter { AppSettings.categoryKey(it.sourceId, it.id) !in closed })
     }
 
     var picking by remember { mutableStateOf(false) }
@@ -168,10 +160,11 @@ fun OptimiseScreen(onBack: () -> Unit) {
         ) {
             if (picking) {
                 itemsIndexed(groups, key = { _, it -> it.key }) { index, group ->
-                    val on = group.ids.any { it in chosenCategories }
+                    val on = group.isChosenIn(chosenCategories)
                     FocusCard(modifier = if (index == 0) Modifier.focusRequester(firstPick) else Modifier, onClick = {
                         settings.setOptimiseCategories(
-                            if (on) chosenCategories - group.ids.toSet() else chosenCategories + group.ids,
+                            if (on) chosenCategories - group.categoryKeys.toSet() - group.ids.toSet()
+                            else chosenCategories + group.categoryKeys,
                         )
                     }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -211,7 +204,7 @@ fun OptimiseScreen(onBack: () -> Unit) {
                 ) { settings.setOptimiseScope(StreamOptimizer.SCOPE_FAVOURITES) }
             }
             item {
-                val count = groups.count { g -> g.ids.any { it in chosenCategories } }
+                val count = groups.count { it.isChosenIn(chosenCategories) }
                 ScopeCard(
                     title = stringResource(R.string.optimise_scope_categories),
                     subtitle = if (count == 0) stringResource(R.string.optimise_scope_categories_none)
@@ -377,6 +370,10 @@ private fun lastRunLine(report: OptimiseReport): String {
         OptimiseReport.Outcome.NOTHING_TO_TEST -> stringResource(R.string.optimise_last_nothing, whenText)
     }
 }
+
+/** Up to 0.15.8 a category was chosen by the provider's number for it alone. */
+private fun ChannelsViewModel.CategoryGroup.isChosenIn(chosen: Set<String>): Boolean =
+    categoryKeys.any { it in chosen } || ids.any { it in chosen }
 
 private fun qualityOf(channel: Channel): String = channel.qualityLabel.ifBlank { "SD" }
 

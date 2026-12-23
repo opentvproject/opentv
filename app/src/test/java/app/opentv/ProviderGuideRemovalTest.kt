@@ -15,11 +15,11 @@ import app.opentv.data.model.EpgFeed
 import app.opentv.data.model.Programme
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
-import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.EpgRepository
 import app.opentv.ui.settings.isRemovableFeed
+import app.opentv.testing.TestCatalog
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -62,20 +62,7 @@ class ProviderGuideRemovalTest {
             http = http,
             settings = settings,
         )
-        catalog = CatalogRepository(
-            sourceDao = db.sources(),
-            channelDao = db.channels(),
-            categoryDao = db.categories(),
-            movieDao = db.movies(),
-            seriesDao = db.series(),
-            episodeDao = db.episodes(),
-            positionDao = db.positions(),
-            api = XtreamApi(http),
-            stalkerApi = StalkerApi(http),
-            http = http,
-            settings = settings,
-            onSourceDeleted = { epg.removeFeedsForProvider(it) },
-        )
+        catalog = TestCatalog(db, settings, http, onSourceDeleted = { epg.removeFeedsForProvider(it) }).repository
     }
 
     @After

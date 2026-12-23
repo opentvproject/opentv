@@ -5,10 +5,12 @@
  */
 package app.opentv
 
+import app.opentv.core.AppSettings
 import app.opentv.data.model.Category
 import app.opentv.data.model.StreamKind
 import app.opentv.ui.foldLiveCategories
 import app.opentv.ui.isVodCategoryHidden
+import app.opentv.ui.liveCategoryGroups
 import app.opentv.ui.reorderVisibleCategories
 import app.opentv.ui.sortLiveCategories
 import app.opentv.ui.sortVodCategories
@@ -36,6 +38,22 @@ class CategoryCustomizationTest {
     }
 
     @Test
+    fun `an order saved when other alphabets were left out still counts`() {
+        val folded = foldLiveCategories(
+            listOf("RU| НОВОСТИ", "СПОРТ", "КИНО", "Kids").mapIndexed { i, name ->
+                Category(id = "${10 + i}", sourceId = 1L, name = name, kind = StreamKind.LIVE)
+            },
+        )
+        // As 0.15.8 stored it: a leftover of the name, or else the provider's number.
+        val sorted = sortLiveCategories(folded, listOf("12", "kids", "ru"))
+        assertThat(sorted.map { it.label }).containsExactly("КИНО", "Kids", "НОВОСТИ", "СПОРТ").inOrder()
+        // The first move stores today's names, and with them the order just seen.
+        val moved = reorderVisibleCategories(sorted.map { it.orderKey }, listOf("12", "kids", "ru"), "новости", -1)!!
+        assertThat(sortLiveCategories(folded, moved).map { it.label })
+            .containsExactly("КИНО", "НОВОСТИ", "Kids", "СПОРТ").inOrder()
+    }
+
+    @Test
     fun `hiding live category filters it and gathers underlying ids`() {
         val raw = listOf(
             Category(id = "10", sourceId = 1L, name = "UK| General SD", kind = StreamKind.LIVE),
@@ -58,6 +76,29 @@ class CategoryCustomizationTest {
             .flatMap { it.ids }
             .toSet()
         assertThat(hiddenIds).containsExactly("10", "11", "30")
+    }
+
+    /** One provider's 1 is News, the other's is Kids. */
+    @Test
+    fun `categories of two providers that share a number stay apart`() {
+        val raw = listOf(
+            Category(id = "1", sourceId = 1L, name = "UK| News", kind = StreamKind.LIVE),
+            Category(id = "2", sourceId = 1L, name = "UK| Sports", kind = StreamKind.LIVE),
+            Category(id = "1", sourceId = 2L, name = "Kids", kind = StreamKind.LIVE),
+            Category(id = "2", sourceId = 2L, name = "News HD", kind = StreamKind.LIVE),
+        )
+        val merged = liveCategoryGroups(raw, AppSettings.PlaylistMode.MERGED)
+        assertThat(merged.map { it.key }).containsExactly("news", "sports", "kids").inOrder()
+        assertThat(merged.first().categoryKeys).containsExactly("1|1", "2|2")
+
+        val original = liveCategoryGroups(raw, AppSettings.PlaylistMode.ORIGINAL)
+        assertThat(original.map { it.label }).containsExactly("UK| News", "UK| Sports", "Kids", "News HD").inOrder()
+        // A list on screen can't have two rows with one key.
+        assertThat(original.map { it.key }).containsNoDuplicates()
+
+        // The order saved by earlier versions goes by the number.
+        assertThat(sortLiveCategories(original, listOf("2", "1")).map { it.label })
+            .containsExactly("UK| Sports", "News HD", "UK| News", "Kids").inOrder()
     }
 
     @Test

@@ -12,6 +12,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -72,6 +74,13 @@ private class Holders {
 
 private val landscapeHolders = Holders()
 private val hiddenBarsHolders = Holders()
+
+/** Whether Android has bars of its own on this device, be they hidden right now or not. A TV has none. */
+@Composable
+fun hasSystemBars(): Boolean {
+    val insets = ViewCompat.getRootWindowInsets(LocalView.current) ?: return true
+    return insets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.systemBars()) != Insets.NONE
+}
 
 /**
  * Hides the status bar and the navigation bar for as long as a full-screen player is on screen,

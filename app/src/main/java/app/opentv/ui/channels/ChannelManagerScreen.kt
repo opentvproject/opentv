@@ -6,6 +6,7 @@
 package app.opentv.ui.channels
 
 import app.opentv.core.AppSettings
+import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.player.EnterPinDialog
 import app.opentv.ui.player.SetPinDialog
 import androidx.compose.runtime.CompositionLocalProvider
@@ -43,7 +44,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -76,7 +76,7 @@ import app.opentv.data.model.shownName
 import app.opentv.ui.ChannelsViewModel
 import app.opentv.ui.RemoteTextField
 import app.opentv.ui.isCompactWidth
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 
 /**
@@ -172,7 +172,7 @@ private fun ChannelManagerContent(
     onOpenPrefixFilter: () -> Unit,
     viewModel: ChannelsViewModel,
 ) {
-    val sources by viewModel.sources.collectAsState()
+    val sources by viewModel.liveSources.collectAsState()
     val categoryGroups by viewModel.managerCategoryGroups.collectAsState()
     val selectedSource by viewModel.managerSelectedSource.collectAsState()
     val selectedCategory by viewModel.managerSelectedCategory.collectAsState()
@@ -711,7 +711,7 @@ private fun CategorySwitch(label: String, off: Boolean, onToggle: () -> Unit) {
             )
         }
         Spacer(Modifier.width(12.dp))
-        Switch(checked = !off, onCheckedChange = { onToggle() })
+        OnOffSwitch(checked = !off, onCheckedChange = { onToggle() })
     }
 }
 
@@ -788,14 +788,14 @@ private fun ManagerRow(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.channels_show), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
             // Checked = visible; off = hidden. Reads the natural way: switch it off to hide.
-            Switch(checked = !hidden, onCheckedChange = { onToggleHidden() })
+            OnOffSwitch(checked = !hidden, onCheckedChange = { onToggleHidden() })
         }
         if (lock != null) {
             Spacer(Modifier.width(12.dp))
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(stringResource(R.string.channels_lock), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                 // Checked = plays only after the parental PIN.
-                Switch(checked = locked, onCheckedChange = { lock.toggle(row) })
+                OnOffSwitch(checked = locked, onCheckedChange = { lock.toggle(row) })
             }
         }
     }

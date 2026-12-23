@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.LazyListState
@@ -93,7 +94,7 @@ import app.opentv.ui.ChannelsViewModel
 import app.opentv.ui.LazyListDpadFocus
 import app.opentv.ui.boundedDpadSteps
 import app.opentv.ui.trackDpadItem
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -458,13 +459,13 @@ private fun ChannelListRow(
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        row.primary.number?.let { num ->
+        row.primary.channelNumber?.let { num ->
             Text(
                 "$num",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
-                modifier = Modifier.width(30.dp),
+                modifier = Modifier.widthIn(min = 30.dp).padding(end = 2.dp),
             )
         }
         AsyncImage(
@@ -668,13 +669,13 @@ private fun GuideRow(
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            row.primary.number?.let { num ->
+            row.primary.channelNumber?.let { num ->
                 Text(
                     "$num",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
-                    modifier = Modifier.width(28.dp),
+                    modifier = Modifier.widthIn(min = 28.dp).padding(end = 2.dp),
                 )
             }
             AsyncImage(
@@ -906,7 +907,7 @@ private fun Key.guideVerticalDirection(): GuideDirectionRepeatGate.Direction? = 
  */
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
-private fun Modifier.guideChannelActivation(
+internal fun Modifier.guideChannelActivation(
     enabled: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,

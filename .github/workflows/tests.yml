@@ -1,0 +1,41 @@
+name: Tests
+
+# Every unit and screen test, for each of the four variants of the app. Build and Release both use it.
+# One machine per variant: compiling all four at once needs more memory than a single one has.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  variant:
+    name: ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [GithubDebug, GithubRelease, PlayDebug, PlayRelease]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests
+        run: ./gradlew :app:test${{ matrix.variant }}UnitTest --stacktrace
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ matrix.variant }}
+          path: app/build/reports/tests/
+          if-no-files-found: ignore

@@ -47,7 +47,7 @@ import app.opentv.data.model.shownName
 import app.opentv.data.repo.GuideSearch
 import app.opentv.reminders.Reminders
 import app.opentv.ui.reminders.rememberNotificationPermissionAsker
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
@@ -57,6 +57,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flatMapLatest
@@ -80,11 +81,12 @@ class GuideSearchViewModel(app: Application) : AndroidViewModel(app) {
             // A little longer than the channel search: this one scans the guide.
             .debounce(300)
             .distinctUntilChanged()
-            .flatMapLatest { q ->
+            .combine(graph.catalogRepository.observeVisible(), ::Pair)
+            .flatMapLatest { (q, visible) ->
                 flow {
                     emit(
                         if (q.length < 2) emptyList()
-                        else runCatching { graph.epgRepository.searchProgrammes(q, System.currentTimeMillis()) }
+                        else runCatching { graph.epgRepository.searchProgrammes(q, System.currentTimeMillis(), visible) }
                             .getOrDefault(emptyList()),
                     )
                 }

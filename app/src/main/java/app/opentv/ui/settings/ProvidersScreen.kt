@@ -20,19 +20,24 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -43,6 +48,7 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.ui.ScreenHeader
 import app.opentv.ui.SourcesViewModel
+import app.opentv.ui.onboarding.productName
 
 /**
  * The provider list: what's connected, with the plumbing to add another or remove one. Removing
@@ -57,7 +63,10 @@ fun ProvidersScreen(
     viewModel: SourcesViewModel = viewModel(),
 ) {
     val ui by viewModel.ui.collectAsState()
+    val signedOut by viewModel.signedOutServers.collectAsState()
     var pendingRemove by remember { mutableStateOf<Source?>(null) }
+    // The provider whose own page was opened, to put the remote's highlight back where it was.
+    var opened by rememberSaveable { mutableStateOf<Long?>(null) }
 
     Column(
         Modifier
@@ -87,8 +96,14 @@ fun ProvidersScreen(
             items(ui.sources, key = { it.id }) { source ->
                 ProviderRow(
                     source = source,
+                    signedOut = source.id in signedOut,
                     confirming = pendingRemove?.id == source.id,
-                    onEdit = { onEditSource(source) },
+                    returnedTo = opened == source.id,
+                    onReturned = { opened = null },
+                    onEdit = {
+                        opened = source.id
+                        onEditSource(source)
+                    },
                     onAskRemove = { pendingRemove = source },
                     onCancelRemove = { pendingRemove = null },
                     onConfirmRemove = {
@@ -108,7 +123,10 @@ fun ProvidersScreen(
 @Composable
 private fun ProviderRow(
     source: Source,
+    signedOut: Boolean,
     confirming: Boolean,
+    returnedTo: Boolean,
+    onReturned: () -> Unit,
     onEdit: () -> Unit,
     onAskRemove: () -> Unit,
     onCancelRemove: () -> Unit,
@@ -117,6 +135,25 @@ private fun ProviderRow(
     onSetEnabled: (Boolean) -> Unit,
     onSetContent: (live: Boolean, movies: Boolean, series: Boolean) -> Unit,
 ) {
+    // The question takes the place of the button that asked it. The remote's highlight has to be
+    // led there and back, or the next press lands on something else: on Cancel, so that pressing
+    // twice removes nothing.
+    val editButton = remember { FocusRequester() }
+    val removeButton = remember { FocusRequester() }
+    val cancelButton = remember { FocusRequester() }
+    var cancelled by remember { mutableStateOf(false) }
+    LaunchedEffect(confirming) {
+        if (confirming) runCatching { cancelButton.requestFocus() }
+        else if (cancelled) runCatching { removeButton.requestFocus() }
+        cancelled = false
+    }
+    LaunchedEffect(Unit) {
+        if (returnedTo) {
+            runCatching { editButton.requestFocus() }
+            onReturned()
+        }
+    }
+
     Card {
         Column(
             Modifier
@@ -129,11 +166,18 @@ private fun ProviderRow(
                 Column(Modifier.align(Alignment.CenterVertically)) {
                     Text(source.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(
-                        if (source.enabled) "${source.kind.name} · ${hostOf(source.url)}"
-                        else stringResource(R.string.provider_off_line, source.kind.name, hostOf(source.url)),
+                        if (source.enabled) "${source.kind.productName} · ${whereIs(source)}"
+                        else stringResource(R.string.provider_off_line, source.kind.productName, whereIs(source)),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (signedOut) {
+                        Text(
+                            stringResource(R.string.server_signed_out),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
                 }
 
                 FlowRow(Modifier.align(Alignment.CenterVertically)) {
@@ -145,10 +189,20 @@ private fun ProviderRow(
                             modifier = Modifier.align(Alignment.CenterVertically).padding(end = 8.dp),
                         )
                         TextButton(onClick = onConfirmRemove) { Text(stringResource(R.string.providers_yes_remove)) }
-                        TextButton(onClick = onCancelRemove) { Text(stringResource(R.string.common_cancel)) }
+                        TextButton(
+                            onClick = {
+                                cancelled = true
+                                onCancelRemove()
+                            },
+                            modifier = Modifier.focusRequester(cancelButton),
+                        ) { Text(stringResource(R.string.common_cancel)) }
                     } else {
-                        TextButton(onClick = onEdit) { Text(stringResource(R.string.common_edit)) }
-                        TextButton(onClick = onAskRemove) { Text(stringResource(R.string.common_remove)) }
+                        TextButton(onClick = onEdit, modifier = Modifier.focusRequester(editButton)) {
+                            Text(stringResource(if (signedOut) R.string.server_sign_in_again else R.string.common_edit))
+                        }
+                        TextButton(onClick = onAskRemove, modifier = Modifier.focusRequester(removeButton)) {
+                            Text(stringResource(R.string.common_remove))
+                        }
                     }
                 }
             }
@@ -167,9 +221,9 @@ private fun ProviderRow(
                     onClick = { onSetEnabled(!source.enabled) },
                 )
                 if (source.enabled) {
-                    // Only Xtream panels carry movies and series; elsewhere there's nothing to pick.
-                    val vod = source.kind == SourceKind.XTREAM
-                    ContentToggle(R.string.provider_show_channels, source.syncLive, vod) {
+                    // A playlist and a tuner only have channels, so there's nothing to pick. Plex has none.
+                    val vod = source.kind.hasVod
+                    ContentToggle(R.string.provider_show_channels, source.syncLive, vod && source.kind.hasLive) {
                         onSetContent(it, source.syncMovies, source.syncSeries)
                     }
                     if (vod) {
@@ -246,14 +300,20 @@ private fun ContentToggle(label: Int, on: Boolean, canToggle: Boolean, onChange:
 }
 
 /** One option of the stream-format control: filled when chosen, outlined otherwise. */
+/** One button that changes its looks. Were it two that take turns, a press would lose the remote's highlight. */
 @Composable
 private fun FormatSegment(label: String, selected: Boolean, onClick: () -> Unit) {
-    if (selected) {
-        Button(onClick = onClick) { Text(label) }
-    } else {
-        OutlinedButton(onClick = onClick) { Text(label) }
-    }
+    Button(
+        onClick = onClick,
+        colors = if (selected) ButtonDefaults.buttonColors() else ButtonDefaults.outlinedButtonColors(),
+        border = if (selected) null else ButtonDefaults.outlinedButtonBorder(enabled = true),
+        elevation = null,
+    ) { Text(label) }
 }
+
+/** A Plex address is a string of numbers and letters that means nothing to anyone, so there it's whose login it is. */
+private fun whereIs(source: Source): String =
+    source.username?.ifBlank { null }?.takeIf { source.kind == SourceKind.PLEX } ?: hostOf(source.url)
 
 /** Host only — the full URL carries the login and has no place on a settings list. */
 private fun hostOf(url: String): String =

@@ -36,6 +36,7 @@ import app.opentv.data.model.Movie
 import app.opentv.data.model.Series
 import app.opentv.data.parser.displayTitle
 import app.opentv.data.repo.PersonTitle
+import app.opentv.ui.ComesBack
 import app.opentv.ui.VodViewModel
 
 /**
@@ -52,7 +53,7 @@ fun PersonScreen(
     onOpenSeries: (Series) -> Unit,
     onBack: () -> Unit,
     viewModel: VodViewModel = viewModel(),
-) {
+) = ComesBack {
     // null = still loading; empty = nothing matched. Keyed on name so a hop to another person reloads.
     var titles by remember(name) { mutableStateOf<List<PersonTitle>?>(null) }
     LaunchedEffect(name) { titles = viewModel.titlesWithPerson(name) }

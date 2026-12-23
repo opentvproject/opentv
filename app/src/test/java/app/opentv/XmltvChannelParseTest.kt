@@ -132,4 +132,26 @@ class XmltvChannelParseTest {
 
         assertThat(result.aliases).containsExactly("bare.uk" to null, "empty.uk" to null)
     }
+
+    @Test
+    fun `a channel's number is passed on just before its name`() = runTest {
+        val order = mutableListOf<String>()
+        XmltvParser.parse(
+            input = """
+                <tv>
+                  <channel id="US28055"><display-name>WNYW-HD</display-name><display-name>5.1</display-name><icon src="x"/></channel>
+                  <channel id="GB1"><display-name>BBC One</display-name><lcn>101</lcn></channel>
+                  <channel id="GB2"><display-name>E4</display-name><display-name>4seven</display-name></channel>
+                  <channel id="GB3"><display-name>7</display-name></channel>
+                </tv>
+            """.trimIndent().byteInputStream(),
+            feedId = 1L,
+            onChannelNumbers = { id, numbers -> order += "$id $numbers" },
+            onChannelAlias = { id, name -> order += "$id $name" },
+            onProgramme = { },
+        )
+        assertThat(order).containsExactly(
+            "US28055 [5.1]", "US28055 WNYW-HD", "GB1 [101]", "GB1 BBC One", "GB2 E4", "GB3 [7]", "GB3 7",
+        ).inOrder()
+    }
 }

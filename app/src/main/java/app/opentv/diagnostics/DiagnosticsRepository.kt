@@ -13,6 +13,8 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.shownName
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.SourceRepository
+import app.opentv.player.StreamsInUse
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -134,30 +136,33 @@ class DiagnosticsRepository(
     suspend fun testProvider(source: Source): ProbeResult =
         probe.portal(source.id, source.name, source.url, source.userAgent).also { save(it) }
 
-    suspend fun testStream(channel: Channel, source: Source?): ProbeResult {
-        val url = runCatching { catalog.resolvePlaybackUrl(channel, source) }.getOrDefault(channel.streamUrl)
-        return probe.stream(
-            sourceId = channel.sourceId,
-            channelId = channel.id,
-            label = labelOf(channel),
-            url = url,
-            userAgent = source?.userAgent ?: Source.DEFAULT_USER_AGENT,
-        ).also { save(it) }
-    }
+    suspend fun testStream(channel: Channel, source: Source?): ProbeResult = measure(channel, source).also { save(it) }
 
     /**
      * The same measurement as [testStream], but kept out of the test history: an overnight run
      * makes hundreds of these and would bury the handful of tests the viewer ran by hand.
      */
     suspend fun measure(channel: Channel, source: Source?): ProbeResult {
-        val url = runCatching { catalog.resolvePlaybackUrl(channel, source) }.getOrDefault(channel.streamUrl)
-        return probe.stream(
-            sourceId = channel.sourceId,
-            channelId = channel.id,
-            label = labelOf(channel),
-            url = url,
-            userAgent = source?.userAgent ?: Source.DEFAULT_USER_AGENT,
-        )
+        val url = try {
+            catalog.resolvePlaybackUrl(channel, source)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // A media server that won't open the channel. It has said why.
+            return ProbeResult(
+                kind = ProbeResult.KIND_STREAM, sourceId = channel.sourceId, channelId = channel.id, label = labelOf(channel),
+                atMillis = System.currentTimeMillis(), ok = false, error = e.message,
+            )
+        }
+        return StreamsInUse.during(url) {
+            probe.stream(
+                sourceId = channel.sourceId,
+                channelId = channel.id,
+                label = labelOf(channel),
+                url = url,
+                userAgent = source?.userAgent ?: Source.DEFAULT_USER_AGENT,
+            )
+        }
     }
 
     // ---- Strength --------------------------------------------------------------------------

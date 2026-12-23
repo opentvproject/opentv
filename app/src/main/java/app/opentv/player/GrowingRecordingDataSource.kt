@@ -15,9 +15,8 @@ import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import app.opentv.core.ServiceLocator
 import app.opentv.recording.RecordingLiveState
-import app.opentv.recording.RecordingStorage
-import app.opentv.recording.SmbClient
-import app.opentv.recording.SmbReadHandle
+import app.opentv.recording.Nas
+import app.opentv.recording.NasReader
 import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.io.IOException
@@ -38,7 +37,7 @@ import java.io.RandomAccessFile
  * account, where a second live stream would get the first one cut off.
  *
  * Addressed by `optvrec://<recordingId>`. Internal recordings tail a local file; NAS recordings tail
- * the SMB file (re-reading past the last size, and reopening the handle if the server's cached
+ * the file there (re-reading past the last size, and reopening the handle if the server's cached
  * end-of-file hasn't caught up to what the recorder has appended).
  */
 @OptIn(UnstableApi::class)
@@ -54,8 +53,8 @@ class GrowingRecordingDataSource(private val context: Context) : BaseDataSource(
 
     // Exactly one of these is used, decided at open() by the recording's locator.
     private var file: RandomAccessFile? = null
-    private var smb: SmbReadHandle? = null
-    private var smbLocator: String = ""
+    private var nas: NasReader? = null
+    private var nasLocator: String = ""
 
     override fun open(dataSpec: DataSpec): Long {
         transferInitializing(dataSpec)
@@ -73,9 +72,9 @@ class GrowingRecordingDataSource(private val context: Context) : BaseDataSource(
 
         position = dataSpec.position
 
-        if (locator.startsWith("smb://", ignoreCase = true)) {
-            smbLocator = locator
-            smb = openSmbWithGrace()
+        if (Nas.holds(locator)) {
+            nasLocator = locator
+            nas = openNasWithGrace()
         } else {
             // Internal: the auto-switch can open this the instant capture starts, a moment before
             // the recorder has created the file. Give it a short grace to appear.
@@ -98,23 +97,23 @@ class GrowingRecordingDataSource(private val context: Context) : BaseDataSource(
         return C.LENGTH_UNSET.toLong()
     }
 
-    /** Open the SMB file for reading, tolerating the brief window before the recorder has created it. */
-    private fun openSmbWithGrace(): SmbReadHandle {
-        val cfg = RecordingStorage.smbConfig(ServiceLocator.get(context).settings)
+    /** Open the file on the NAS for reading, tolerating the brief window before the recorder has created it. */
+    private fun openNasWithGrace(): NasReader {
+        val settings = ServiceLocator.get(context).settings
         var waited = 0L
         while (waited < OPEN_WAIT_MILLIS) {
-            if (closed) throw IOException("closed while opening $smbLocator")
-            val handle = runCatching { SmbClient.openForRead(cfg, smbLocator) }.getOrNull()
+            if (closed) throw IOException("closed while opening $nasLocator")
+            val handle = runCatching { Nas.openForRead(settings, nasLocator) }.getOrNull()
             if (handle != null) return handle
             Thread.sleep(POLL_MILLIS)
             waited += POLL_MILLIS
         }
-        throw IOException("NAS recording $recordingId not ready: $smbLocator")
+        throw IOException("NAS recording $recordingId not ready: $nasLocator")
     }
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
         if (length == 0) return 0
-        return if (smb != null) readSmb(buffer, offset, length) else readLocal(buffer, offset, length)
+        return if (nas != null) readNas(buffer, offset, length) else readLocal(buffer, offset, length)
     }
 
     private fun readLocal(buffer: ByteArray, offset: Int, length: Int): Int {
@@ -139,10 +138,10 @@ class GrowingRecordingDataSource(private val context: Context) : BaseDataSource(
         return C.RESULT_END_OF_INPUT
     }
 
-    private fun readSmb(buffer: ByteArray, offset: Int, length: Int): Int {
+    private fun readNas(buffer: ByteArray, offset: Int, length: Int): Int {
         var stallPolls = 0
         while (!closed) {
-            val handle = smb ?: return C.RESULT_END_OF_INPUT
+            val handle = nas ?: return C.RESULT_END_OF_INPUT
             val read = runCatching { handle.readAt(buffer, position, offset, length) }.getOrDefault(-1)
             if (read > 0) {
                 position += read
@@ -164,11 +163,9 @@ class GrowingRecordingDataSource(private val context: Context) : BaseDataSource(
             // freshly-appended bytes. After a short stall, reopen the handle to refresh it.
             if (++stallPolls >= REOPEN_AFTER_POLLS) {
                 stallPolls = 0
-                runCatching { smb?.close() }
-                smb = runCatching {
-                    SmbClient.openForRead(RecordingStorage.smbConfig(ServiceLocator.get(context).settings), smbLocator)
-                }.getOrNull()
-                if (smb == null) return C.RESULT_END_OF_INPUT
+                runCatching { nas?.close() }
+                nas = runCatching { Nas.openForRead(ServiceLocator.get(context).settings, nasLocator) }.getOrNull()
+                if (nas == null) return C.RESULT_END_OF_INPUT
             }
         }
         return C.RESULT_END_OF_INPUT
@@ -188,9 +185,9 @@ class GrowingRecordingDataSource(private val context: Context) : BaseDataSource(
     override fun close() {
         closed = true
         runCatching { file?.close() }
-        runCatching { smb?.close() }
+        runCatching { nas?.close() }
         file = null
-        smb = null
+        nas = null
         if (opened) {
             opened = false
             transferEnded()

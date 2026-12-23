@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.opentv.R
 import app.opentv.core.AppSettings
+import app.opentv.ui.ChoiceChip
 
 /**
  * The interface mode, asked at the start: a television, or a phone/tablet.
@@ -29,7 +29,7 @@ import app.opentv.core.AppSettings
  * wants a category folder to open as a plain list and wants a way to blank the picture with
  * the programme still playing; a phone is driven by a finger and wants neither.
  *
- * The chips are ordinary [FilterChip]s, so they are focusable and a remote can reach them.
+ * The chips are ordinary [ChoiceChip]s, so they are focusable and a remote can reach them.
  */
 @Composable
 fun ModeSelector(
@@ -44,15 +44,15 @@ fun ModeSelector(
         )
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            FilterChip(
+            ChoiceChip(
                 selected = mode == AppSettings.AppMode.TV,
                 onClick = { onSelect(AppSettings.AppMode.TV) },
-                label = { Text(stringResource(R.string.settings_mode_tv)) },
+                label = stringResource(R.string.settings_mode_tv),
             )
-            FilterChip(
+            ChoiceChip(
                 selected = mode == AppSettings.AppMode.PHONE,
                 onClick = { onSelect(AppSettings.AppMode.PHONE) },
-                label = { Text(stringResource(R.string.settings_mode_phone)) },
+                label = stringResource(R.string.settings_mode_phone),
             )
         }
         Spacer(Modifier.height(6.dp))

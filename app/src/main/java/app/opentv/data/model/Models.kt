@@ -33,6 +33,30 @@ enum class SourceKind {
      * carry a [Channel.cmd] resolved to a real URL on demand at play time.
      */
     STALKER,
+
+    /** An HDHomeRun tuner on the home network: free-to-air channels, found by its address. */
+    HDHOMERUN,
+
+    /** A Jellyfin server: the user's own films, shows and (if set up there) live TV. */
+    JELLYFIN,
+
+    /** An Emby server. Jellyfin's older relative: same shapes, a few different names. */
+    EMBY,
+
+    /** A Plex Media Server, reached with the user's own Plex account. */
+    PLEX;
+
+    /** The user's own library on their own machine, rather than a provider's catalogue. */
+    val isMediaServer: Boolean get() = this == JELLYFIN || this == EMBY || this == PLEX
+
+    /** Something the user has at home, a server or a tuner, rather than an account with a provider. */
+    val isOwn: Boolean get() = isMediaServer || this == HDHOMERUN
+
+    /** Whether this kind can hold films and shows at all (as opposed to live channels only). */
+    val hasVod: Boolean get() = this == XTREAM || this == STALKER || isMediaServer
+
+    /** Whether this kind can have channels. Live TV on a Plex server isn't supported. */
+    val hasLive: Boolean get() = this != PLEX
 }
 
 /** Live-stream container the panel is asked for. Xtream panels serve one or both. */
@@ -98,7 +122,26 @@ data class Source(
     @ColumnInfo(defaultValue = "1") val syncLive: Boolean = true,
     @ColumnInfo(defaultValue = "1") val syncMovies: Boolean = true,
     @ColumnInfo(defaultValue = "1") val syncSeries: Boolean = true,
+    /**
+     * Media servers only: the token the server gave this device when the user signed in. The
+     * password itself is never stored. It goes out as a header to this server and nowhere else
+     * (see [app.opentv.data.remote.server.ServerAuth]), so stream addresses never carry it.
+     */
+    val authToken: String? = null,
+    /** Plex only: the account's token, used to find the server again when its address changes. */
+    val accountToken: String? = null,
+    /** Media servers only: the signed-in user's id on that server. */
+    val serverUserId: String? = null,
+    /** The server's or tuner's own id, which stays the same when its address changes. */
+    val serverId: String? = null,
 ) {
+    /** Whether the provider is on and may have something of this [type] to show. */
+    fun offers(type: StreamKind): Boolean = enabled && when (type) {
+        StreamKind.LIVE -> syncLive && kind.hasLive
+        StreamKind.MOVIE -> syncMovies && kind.hasVod
+        StreamKind.SERIES -> syncSeries && kind.hasVod
+    }
+
     companion object {
         const val DEFAULT_USER_AGENT: String = "OpenTV/0.1 (Android)"
     }
@@ -197,7 +240,14 @@ data class Channel(
      * has 40,000 channels. A stamp comparison has no such limit.
      */
     val lastSeenMillis: Long = 0,
+    /** A radio station: sound only. Set from the provider's own marking, or its category's name. */
+    @ColumnInfo(defaultValue = "0") val radio: Boolean = false,
+    /** The part behind the point where [number] is only the 5 of a 5.1. See [ChannelNumber]. */
+    val numberMinor: Int? = null,
 ) {
+    /** The whole number as it is shown. */
+    val channelNumber: ChannelNumber? get() = number?.let { ChannelNumber(it, numberMinor) }
+
     /**
      * The guide ids worth trying for this channel, most trustworthy first. The UI walks
      * them in order and uses the first that actually has programmes — a provider-supplied
@@ -205,6 +255,22 @@ data class Channel(
      */
     val epgCandidates: List<String>
         get() = listOfNotNull(epgOverrideId, epgChannelId, matchedEpgId)
+}
+
+/** A channel's number: 101, or 5.1, as the channels of an aerial are numbered in America. */
+data class ChannelNumber(val major: Int, val minor: Int? = null) {
+    override fun toString() = if (minor == null) "$major" else "$major.$minor"
+
+    companion object {
+        private val WRITTEN = Regex("""(\d{1,9})(?:[.-](\d{1,9}))?""")
+
+        /** From a playlist or a box: "101", "5.1" or "5-1". Null for anything else. */
+        fun parse(text: String?): ChannelNumber? {
+            val (major, minor) = WRITTEN.matchEntire(text?.trim() ?: return null)?.destructured ?: return null
+            // Some lists write every number with a point: 101.0 is just 101.
+            return ChannelNumber(major.toInt(), minor.toIntOrNull()?.takeIf { it > 0 })
+        }
+    }
 }
 
 /** What the UI should show for a channel: the user's rename if set, else the cleaned display name (or verbatim name if rawName = true). */
@@ -359,6 +425,8 @@ data class Movie(
     val tmdbId: String? = null,
     /** Director(s), provider-formatted. Movies only. */
     val director: String? = null,
+    /** IMDb id (`tt0111161`), when the source gives one. Media servers do; panels rarely. */
+    val imdbId: String? = null,
 )
 
 @Entity(
@@ -393,6 +461,8 @@ data class Series(
     val genre: String? = null,
     /** TMDB id, stored only — resolved/used by a later agent. Coerced to String (panels vary). */
     val tmdbId: String? = null,
+    /** IMDb id of the show, when the source gives one. See [Movie.imdbId]. */
+    val imdbId: String? = null,
 )
 
 @Entity(
@@ -414,7 +484,11 @@ data class Episode(
     val durationSeconds: Int?,
     val stillUrl: String?,
     val streamUrl: String,
-)
+) {
+    /** "S1E3 · Fog Warning", which is what the player and the downloads call it. */
+    val numberedTitle: String
+        get() = listOfNotNull("S${season}E$episodeNumber", title.ifBlank { null }).joinToString(" · ")
+}
 
 /**
  * Resume position for a movie or episode, per profile. Live TV is never resumed.
@@ -433,7 +507,42 @@ data class PlaybackPosition(
     /** Treat the last 5% as "finished" so we do not resume two seconds before the credits. */
     val isFinished: Boolean
         get() = durationMillis > 0 && positionMillis.toDouble() / durationMillis > 0.95
+
+    /** How far through, 0 to 1. */
+    val fraction: Float
+        get() = if (durationMillis > 0) (positionMillis.toDouble() / durationMillis).toFloat().coerceIn(0f, 1f) else 0f
+
+    companion object {
+        /**
+         * A record that says "watched" for something marked by hand, whose real length may not be
+         * known. A length of one with a position of one reads as finished everywhere.
+         */
+        fun watched(profileId: Long, mediaKey: String, now: Long) =
+            PlaybackPosition(profileId, mediaKey, positionMillis = 1, durationMillis = 1, updatedAtMillis = now)
+    }
 }
+
+/** A stretch of an episode or film a viewer may want to jump over. */
+enum class SkipKind { INTRO, RECAP, CREDITS }
+
+/**
+ * Where an intro, recap or end credits sit, kept so the player can offer to skip them.
+ *
+ * [scope] says what the times are for: `ep:<episode id>` or `movie:<film id>` for one title, or a
+ * whole season (see [app.opentv.player.skip.SkipScopes]) when the viewer marked them by hand — a
+ * season's episodes nearly always share theirs. [origin] is where they came from; `none` records
+ * that an online lookup found nothing, so it is not asked again every time. End credits marked by
+ * hand have a [startMillis] below zero: that far back from the end.
+ */
+@Entity(tableName = "skip_markers", primaryKeys = ["scope", "kind"])
+data class SkipMarker(
+    val scope: String,
+    val kind: SkipKind,
+    val startMillis: Long,
+    val endMillis: Long,
+    val origin: String,
+    val updatedAtMillis: Long,
+)
 
 /** A local viewing profile — just a name. No account, no password; it lives on this device. */
 @Entity(tableName = "profiles")
