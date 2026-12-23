@@ -19,7 +19,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.After
@@ -173,7 +172,7 @@ class TraktTest {
     }
 
     @Test
-    fun `opening the app syncs when it has been half an hour`() = runTest {
+    fun `opening the app syncs when it has been half an hour`() = runBlocking<Unit> {
         rig.signIn()
         trakt.appOpened()
         assertThat(lists).isEqualTo(1)
@@ -194,7 +193,7 @@ class TraktTest {
     }
 
     @Test
-    fun `opening the app does nothing for those who aren't signed in`() = runTest {
+    fun `opening the app does nothing for those who aren't signed in`() = runBlocking<Unit> {
         trakt.appOpened()
         assertThat(rig.trakt.requests).isEmpty()
     }

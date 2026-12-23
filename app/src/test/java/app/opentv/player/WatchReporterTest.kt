@@ -11,9 +11,10 @@ import java.io.IOException
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -26,8 +27,14 @@ class WatchReporterTest {
     private val heard = CopyOnWriteArrayList<WatchEvent>()
     private val kinds get() = heard.map { it.kind }
 
+    /** Without runTest, which fails as well for what an earlier test has left running in the background. */
     private fun test(vararg listeners: WatchListener = arrayOf(WatchListener { heard += it }), body: suspend TestScope.(WatchReporter) -> Unit) =
-        runTest(UnconfinedTestDispatcher()) { body(WatchReporter(backgroundScope, listeners.toList())) }
+        runBlocking<Unit> {
+            with(TestScope(UnconfinedTestDispatcher())) {
+                body(WatchReporter(backgroundScope, listeners.toList()))
+                backgroundScope.cancel()
+            }
+        }
 
     @Test
     fun `an ordinary viewing`() = test {

@@ -8,7 +8,7 @@ package app.opentv
 import app.opentv.data.model.Programme
 import app.opentv.data.parser.XmltvParser
 import com.google.common.truth.Truth.assertThat
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -48,7 +48,7 @@ class XmltvChannelParseTest {
     }
 
     @Test
-    fun `reads display names from a plain guide`() = runTest {
+    fun `reads display names from a plain guide`() = runBlocking<Unit> {
         val result = parse(
             """
             <tv>
@@ -69,7 +69,7 @@ class XmltvChannelParseTest {
      * `<display-name>` variants, and attributes on the lot.
      */
     @Test
-    fun `reads channels that carry icons and multiple display names`() = runTest {
+    fun `reads channels that carry icons and multiple display names`() = runBlocking<Unit> {
         val result = parse(
             """
             <tv>
@@ -95,7 +95,7 @@ class XmltvChannelParseTest {
 
     /** Channels and programmes in one document — the normal case end to end. */
     @Test
-    fun `reads channels followed by programmes`() = runTest {
+    fun `reads channels followed by programmes`() = runBlocking<Unit> {
         val result = parse(
             """
             <tv>
@@ -120,7 +120,7 @@ class XmltvChannelParseTest {
 
     /** A self-closing channel with no display-name still has to produce an alias. */
     @Test
-    fun `falls back to the id when there is no display name`() = runTest {
+    fun `falls back to the id when there is no display name`() = runBlocking<Unit> {
         val result = parse(
             """
             <tv>
@@ -134,7 +134,7 @@ class XmltvChannelParseTest {
     }
 
     @Test
-    fun `a channel's number is passed on just before its name`() = runTest {
+    fun `a channel's number is passed on just before its name`() = runBlocking<Unit> {
         val order = mutableListOf<String>()
         XmltvParser.parse(
             input = """

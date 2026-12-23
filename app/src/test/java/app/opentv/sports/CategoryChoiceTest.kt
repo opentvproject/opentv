@@ -9,7 +9,7 @@ import app.opentv.data.model.Programme
 import app.opentv.data.parser.XmltvParser
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -63,7 +63,7 @@ class CategoryChoiceTest {
     }
 
     @Test
-    fun `a guide's programmes are filed that way`() = runTest {
+    fun `a guide's programmes are filed that way`() = runBlocking<Unit> {
         val programmes = mutableListOf<Programme>()
         fun programme(title: String, vararg categories: String) =
             """<programme channel="c" start="20261223120000 +0000" stop="20261223130000 +0000"><title>$title</title>

@@ -15,15 +15,10 @@ internal fun isVodCategoryHidden(category: Category, hidden: Set<String>): Boole
     "${category.sourceId}:${category.id}" in hidden || category.id in hidden || category.name in hidden
 
 /**
- * The hidden categories among [categories], as [vodCategoryKey]s. A title carries only its category's
- * id, so a hide by name has to be turned into ids against the categories there are.
+ * The hidden ones among [categories], a line for each with its provider and its number: the way every
+ * query that lists films or shows takes them. A title carries only its category's number, so a hide by
+ * name is looked up here. Empty when nothing is hidden.
  */
-internal fun closedVodKeys(categories: List<Category>, hidden: Set<String>): Set<String> {
-    if (hidden.isEmpty()) return emptySet()
-    return categories.asSequence()
-        .filter { isVodCategoryHidden(it, hidden) }
-        .mapTo(HashSet()) { vodCategoryKey(it.sourceId, it.id) }
-}
-
-/** A Movies or Shows category, told apart from another provider's with the same id. */
-internal fun vodCategoryKey(sourceId: Long, categoryId: String?): String = "$sourceId:$categoryId"
+internal fun closedTitles(categories: List<Category>, hidden: Set<String>): String =
+    categories.filter { isVodCategoryHidden(it, hidden) }.takeIf { it.isNotEmpty() }
+        ?.joinToString("\n", "\n", "\n") { "${it.sourceId}:${it.id}" }.orEmpty()

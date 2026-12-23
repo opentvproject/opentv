@@ -13,7 +13,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +28,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Backspace
@@ -48,6 +48,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import app.opentv.core.ServiceLocator
 import app.opentv.player.ExternalPlayer
@@ -64,6 +65,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -232,7 +234,6 @@ fun SearchScreen(
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f),
                 )
-                includeHiddenToggle()
                 micButton()
                 OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
             }
@@ -252,12 +253,17 @@ fun SearchScreen(
                 placeholder = { Text(stringResource(R.string.search_type_name)) },
                 modifier = Modifier.fillMaxWidth().focusRequester(fieldFocus),
             )
-            Spacer(Modifier.height(12.dp))
+            // On a line of its own: beside the title it leaves no room for Done in many languages.
+            Spacer(Modifier.height(4.dp))
+            includeHiddenToggle()
+            Spacer(Modifier.height(4.dp))
             Box(Modifier.weight(1f).fillMaxWidth()) { results() }
         }
         return
     }
 
+    // A television has it. A small tablet, or a phone on its side, may not.
+    val roomInHeader = LocalConfiguration.current.screenWidthDp >= ROOMY_HEADER_DP
     Column(
         Modifier
             .fillMaxSize()
@@ -277,7 +283,10 @@ fun SearchScreen(
             )
             Spacer(Modifier.width(12.dp))
             // Beside the mic and Done, in the row above the keyboard: Up from the keyboard reaches them all.
-            includeHiddenToggle()
+            if (roomInHeader) {
+                includeHiddenToggle()
+                Spacer(Modifier.width(8.dp))
+            }
             micButton()
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
@@ -295,15 +304,23 @@ fun SearchScreen(
 
             Spacer(Modifier.width(28.dp))
 
-            Column(Modifier.weight(1f).fillMaxSize()) { results() }
+            Column(Modifier.weight(1f).fillMaxSize()) {
+                // Not under the header: a phone on its side has no height to spare for the keyboard.
+                if (!roomInHeader) {
+                    includeHiddenToggle()
+                    Spacer(Modifier.height(8.dp))
+                }
+                results()
+            }
         }
     }
 }
 
 /**
  * "Include hidden": search what the viewer hid as well (#145). Remembered, off by default. A row of
- * its own rather than the Checkbox's own click, so the remote focuses one thing with a label. Focus
- * changes only colours: the modifier chain keeps its shape while focused.
+ * its own rather than the Checkbox's own click, so the remote focuses one thing with a label, and a
+ * screen reader says label and tick together. Focus changes only colours: the modifier chain keeps its
+ * shape while focused.
  */
 @Composable
 private fun IncludeHiddenToggle(checked: Boolean, onToggle: () -> Unit) {
@@ -314,16 +331,17 @@ private fun IncludeHiddenToggle(checked: Boolean, onToggle: () -> Unit) {
             .clip(RoundedCornerShape(8.dp))
             .background(if (focused) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
             .border(2.dp, if (focused) MaterialTheme.colorScheme.primary else Color.Transparent, RoundedCornerShape(8.dp))
-            .clickable(onClick = onToggle)
-            .focusable()
+            .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() })
             .padding(end = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(6.dp))
         Text(stringResource(R.string.search_include_hidden), style = MaterialTheme.typography.bodyLarge)
     }
-    Spacer(Modifier.width(8.dp))
 }
+
+/** From this width on, the header has room for "Include hidden" beside what is typed and Done. */
+private const val ROOMY_HEADER_DP = 840
 
 @Composable
 private fun Hint(text: String) {

@@ -14,7 +14,6 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.net.URLDecoder
 import java.util.concurrent.CopyOnWriteArrayList
-import kotlin.concurrent.thread
 
 /**
  * A small HTTP/1.1 server on this machine, for tests that talk to a web API: it answers with
@@ -50,15 +49,7 @@ class FakeHttpServer(private val answer: (Request) -> Response) : Closeable {
     private val socket = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
     val port: Int get() = socket.localPort
     val url: String get() = "http://127.0.0.1:$port"
-
-    init {
-        thread(isDaemon = true, name = "fake-http-$port") {
-            while (!socket.isClosed) {
-                val client = runCatching { socket.accept() }.getOrNull() ?: break
-                thread(isDaemon = true) { client.use { runCatching { handle(it) } } }
-            }
-        }
-    }
+    private val door = Door(socket, ::handle)
 
     private fun handle(client: Socket) {
         val input = BufferedInputStream(client.getInputStream())
@@ -108,5 +99,5 @@ class FakeHttpServer(private val answer: (Request) -> Response) : Closeable {
         return out.toString()
     }
 
-    override fun close() = socket.close()
+    override fun close() = door.close()
 }

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.16.1
+
+### New
+
+- **"Include hidden" in Search.** Off by default. With it on, Search also finds channels that you have
+  hidden one by one, and films and shows in hidden categories. What is behind the parental PIN stays
+  out, and so do Live TV categories that are switched off. Thanks to @elsimer-flvs. (#145, #147)
+
+### Fixed
+
+- **A hidden category of Movies or Shows is hidden everywhere.** What is in it no longer turns up in
+  Search, in the rows at the top of Movies and Shows, under "More like this" or on an actor's page. For
+  the channels of Live TV that is so since 0.16.0. Favourites, and what you have begun to watch, stay in
+  My Views. Thanks to @elsimer-flvs for the part in Search. (#145, #146)
+- **The end of a film you cast isn't missed.** Now and then the phone went on as if the film were still
+  on the TV.
+- **Bahasa Indonesia.** The app stayed in English on a device set to Indonesian, and for anyone who chose
+  it in Settings.
+
 ## 0.16.0
 
 Cast to a TV. Films and shows from Stalker portals and Stremio add-ons. Add your own Plex, Jellyfin or

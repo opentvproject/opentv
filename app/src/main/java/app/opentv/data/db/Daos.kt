@@ -47,6 +47,17 @@ private const val UPSERT_CHUNK = 500
 private const val LIVE_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncLive = 1)"
 private const val MOVIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncMovies = 1)"
 private const val SERIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncSeries = 1)"
+
+/**
+ * Not in a category the viewer has hidden either: `:closed` holds those, as
+ * [app.opentv.data.repo.closedTitles] writes them. SQLite works the list out once per query, so hiding
+ * hundreds costs nothing per film. (A query can't have that many parameters on older Androids.)
+ */
+private const val MOVIES_OPEN = "$MOVIES_ON AND (:closed = '' OR sourceId || ':' || IFNULL(categoryId, '') NOT IN " +
+    "(SELECT sourceId || ':' || id FROM categories WHERE kind = 'MOVIE' AND instr(:closed, char(10) || sourceId || ':' || id || char(10)) > 0))"
+private const val SERIES_OPEN = "$SERIES_ON AND (:closed = '' OR sourceId || ':' || IFNULL(categoryId, '') NOT IN " +
+    "(SELECT sourceId || ':' || id FROM categories WHERE kind = 'SERIES' AND instr(:closed, char(10) || sourceId || ':' || id || char(10)) > 0))"
+
 private const val CATEGORY_ON =
     "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND " +
         "CASE categories.kind WHEN 'LIVE' THEN syncLive WHEN 'MOVIE' THEN syncMovies ELSE syncSeries END = 1)"
@@ -951,34 +962,21 @@ interface MovieDao {
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_ON
+        SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_OPEN
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """
     )
-    fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Movie>>
-
-    /**
-     * Rows after the first [limit] of [searchLoose], in the same order. Search reads on when the titles
-     * of hidden categories took up the first page, so a big hidden catalogue can't crowd out the rest.
-     */
-    @Query(
-        """
-        SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_ON
-        ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
-        LIMIT :limit OFFSET :offset
-        """
-    )
-    suspend fun searchLoosePage(pattern: String, typed: String, limit: Int, offset: Int): List<Movie>
+    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<Movie>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query(
         """
-        SELECT * FROM movies WHERE $MOVIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)
+        SELECT * FROM movies WHERE $MOVIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
         ORDER BY addedMillis DESC LIMIT :limit
         """
     )
-    fun observeRecentlyAdded(limit: Int, sourceId: Long? = null): Flow<List<Movie>>
+    fun observeRecentlyAdded(limit: Int, sourceId: Long?, closed: String): Flow<List<Movie>>
 
     /** Every movie on disk, newest first, those of switched-off providers too: for sync, not to show. */
     @Query("SELECT * FROM movies ORDER BY addedMillis DESC")
@@ -989,23 +987,23 @@ interface MovieDao {
     suspend fun count(): Int
 
     /**
-     * Every movie of the providers that are switched on, or of one of them, newest first — the
-     * working set for the Kotlin-side feeds (by-genre grouping, genre-affinity recommendations,
+     * Every movie of the providers that are switched on, or of one of them, newest first, without
+     * the categories that are hidden — the working set for the Kotlin-side feeds (by-genre grouping, genre-affinity recommendations,
      * more-like-this). One pass over a few thousand rows is cheap; per-genre `LIKE` queries would
      * multiply round-trips and risk substring false positives.
      */
     @Query(
         """
-        SELECT * FROM movies WHERE $MOVIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)
+        SELECT * FROM movies WHERE $MOVIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
         ORDER BY addedMillis DESC
         """
     )
-    suspend fun shown(sourceId: Long? = null): List<Movie>
+    suspend fun shown(sourceId: Long?, closed: String): List<Movie>
 
     /** How many movies [shown] would give. A cheap COUNT the home feeds use to tell "the library
      *  grew" from "same as last time" without loading every row (see VodViewModel.loadHomeFeeds). */
-    @Query("SELECT COUNT(*) FROM movies WHERE $MOVIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)")
-    suspend fun shownCount(sourceId: Long? = null): Int
+    @Query("SELECT COUNT(*) FROM movies WHERE $MOVIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)")
+    suspend fun shownCount(sourceId: Long?, closed: String): Int
 
     /**
      * Fallback for More-Like-This when a movie has no genre to match on: other titles from the same
@@ -1015,12 +1013,12 @@ interface MovieDao {
         """
         SELECT * FROM movies
         WHERE sourceId = :sourceId AND id != :excludeId
-          AND (:categoryId IS NULL OR categoryId = :categoryId)
+          AND (:categoryId IS NULL OR categoryId = :categoryId) AND $MOVIES_OPEN
         ORDER BY rating DESC, addedMillis DESC
         LIMIT :limit
         """
     )
-    suspend fun similarByCategory(sourceId: Long, categoryId: String?, excludeId: Long, limit: Int): List<Movie>
+    suspend fun similarByCategory(sourceId: Long, categoryId: String?, excludeId: Long, closed: String, limit: Int): List<Movie>
 
     /**
      * Movies a person is billed in — the Plex-style "click an actor, see everything with them".
@@ -1031,23 +1029,23 @@ interface MovieDao {
     @Query(
         """
         SELECT * FROM movies
-        WHERE $MOVIES_ON AND `cast` IS NOT NULL AND `cast` != '' AND `cast` LIKE '%' || :name || '%'
+        WHERE $MOVIES_OPEN AND `cast` IS NOT NULL AND `cast` != '' AND `cast` LIKE '%' || :name || '%'
         ORDER BY rating DESC, addedMillis DESC
         LIMIT :limit
         """
     )
-    suspend fun moviesWithActor(name: String, limit: Int): List<Movie>
+    suspend fun moviesWithActor(name: String, closed: String, limit: Int): List<Movie>
 
     /** Movies a person directed. See [moviesWithActor]; same shape over the `director` field. */
     @Query(
         """
         SELECT * FROM movies
-        WHERE $MOVIES_ON AND director IS NOT NULL AND director != '' AND director LIKE '%' || :name || '%'
+        WHERE $MOVIES_OPEN AND director IS NOT NULL AND director != '' AND director LIKE '%' || :name || '%'
         ORDER BY rating DESC, addedMillis DESC
         LIMIT :limit
         """
     )
-    suspend fun moviesByDirector(name: String, limit: Int): List<Movie>
+    suspend fun moviesByDirector(name: String, closed: String, limit: Int): List<Movie>
 
     /** Every film on show, with only what it takes to recognise one: for comparing the lot with a list from elsewhere. */
     @Query("SELECT id, name, year, imdbId, tmdbId FROM movies WHERE $MOVIES_ON")
@@ -1155,34 +1153,21 @@ interface SeriesDao {
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT * FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_ON
+        SELECT * FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_OPEN
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """
     )
-    fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Series>>
-
-    /**
-     * Rows after the first [limit] of [searchLoose], in the same order. Search reads on when the titles
-     * of hidden categories took up the first page, so a big hidden catalogue can't crowd out the rest.
-     */
-    @Query(
-        """
-        SELECT * FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_ON
-        ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
-        LIMIT :limit OFFSET :offset
-        """
-    )
-    suspend fun searchLoosePage(pattern: String, typed: String, limit: Int, offset: Int): List<Series>
+    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<Series>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query(
         """
-        SELECT * FROM series WHERE $SERIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)
+        SELECT * FROM series WHERE $SERIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
         ORDER BY addedMillis DESC LIMIT :limit
         """
     )
-    fun observeRecentlyAdded(limit: Int, sourceId: Long? = null): Flow<List<Series>>
+    fun observeRecentlyAdded(limit: Int, sourceId: Long?, closed: String): Flow<List<Series>>
 
     /** Every series on disk, newest first, those of switched-off providers too. */
     @Query("SELECT * FROM series ORDER BY addedMillis DESC")
@@ -1196,39 +1181,39 @@ interface SeriesDao {
      *  working set for the Kotlin-side by-genre / more-like-this feeds. */
     @Query(
         """
-        SELECT * FROM series WHERE $SERIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)
+        SELECT * FROM series WHERE $SERIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
         ORDER BY addedMillis DESC
         """
     )
-    suspend fun shown(sourceId: Long? = null): List<Series>
+    suspend fun shown(sourceId: Long?, closed: String): List<Series>
 
     /** How many series [shown] would give — the cheap "did the library grow" check for the home feeds. */
-    @Query("SELECT COUNT(*) FROM series WHERE $SERIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)")
-    suspend fun shownCount(sourceId: Long? = null): Int
+    @Query("SELECT COUNT(*) FROM series WHERE $SERIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)")
+    suspend fun shownCount(sourceId: Long?, closed: String): Int
 
     /** Fallback for More-Like-This when a series has no genre: same source/category, best-rated first. */
     @Query(
         """
         SELECT * FROM series
         WHERE sourceId = :sourceId AND id != :excludeId
-          AND (:categoryId IS NULL OR categoryId = :categoryId)
+          AND (:categoryId IS NULL OR categoryId = :categoryId) AND $SERIES_OPEN
         ORDER BY rating DESC, addedMillis DESC
         LIMIT :limit
         """
     )
-    suspend fun similarByCategory(sourceId: Long, categoryId: String?, excludeId: Long, limit: Int): List<Series>
+    suspend fun similarByCategory(sourceId: Long, categoryId: String?, excludeId: Long, closed: String, limit: Int): List<Series>
 
     /** Series a person is billed in — the show half of "click an actor, see everything". See
      *  [MovieDao.moviesWithActor]. */
     @Query(
         """
         SELECT * FROM series
-        WHERE $SERIES_ON AND `cast` IS NOT NULL AND `cast` != '' AND `cast` LIKE '%' || :name || '%'
+        WHERE $SERIES_OPEN AND `cast` IS NOT NULL AND `cast` != '' AND `cast` LIKE '%' || :name || '%'
         ORDER BY rating DESC, addedMillis DESC
         LIMIT :limit
         """
     )
-    suspend fun seriesWithActor(name: String, limit: Int): List<Series>
+    suspend fun seriesWithActor(name: String, closed: String, limit: Int): List<Series>
 
     @Query("SELECT * FROM series WHERE favourite = 1 ORDER BY name")
     fun observeFavourites(): Flow<List<Series>>

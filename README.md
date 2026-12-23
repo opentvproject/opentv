@@ -1,6 +1,6 @@
 # OpenTV
 
-**A free, open-source IPTV player for Android TV, Fire TV, phones and tablets** — coming to Google Play, with a companion app for Apple TV, iPhone, iPad and Mac.
+**A free, open-source IPTV player for Android TV, Fire TV, phones and tablets** — now on Google Play, with a companion app for Apple TV, iPhone, iPad and Mac.
 
 No account. No subscription. No server of ours between you and your provider.
 
@@ -20,7 +20,7 @@ No account. No subscription. No server of ours between you and your provider.
 
 | Device | Where | Status |
 | --- | --- | --- |
-| Android TV, Google TV, phones and tablets | **Google Play** | Coming very soon: version 0.15 is in Google's review now |
+| Android TV, Google TV, phones and tablets | **[Google Play](https://play.google.com/store/apps/details?id=app.opentv)** | Available now; new versions arrive there a little later |
 | Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.github.io/opentv/)) | Available now |
 | Apple TV | **[App Store](https://apps.apple.com/app/id6841135471)** | Available now |
 | iPhone, iPad and Mac | **[App Store](https://apps.apple.com/app/id6841135471)** | In Apple's review |
@@ -39,9 +39,9 @@ building and supporting a second app. It is not open source.
 OpenTV has no marketing budget. A few minutes of your time makes a real difference:
 
 - **Leave an honest review.** A rating and a sentence on
-  [the App Store](https://apps.apple.com/app/id6841135471) (and Google Play once it's live) is the
-  single biggest thing that helps other people find it. Bugs get fixed fastest when they're
-  reported here as an issue, as well.
+  [Google Play](https://play.google.com/store/apps/details?id=app.opentv) or
+  [the App Store](https://apps.apple.com/app/id6841135471) is the single biggest thing that helps
+  other people find it. Bugs get fixed fastest when they're reported here as an issue, as well.
 - **Join the Apple beta.** OpenTV for iPhone, iPad, Apple TV and Mac is on TestFlight, open to
   the first 50 people: **[join here](https://testflight.apple.com/join/cA4pm1Ad)**. Install Apple's
   TestFlight app, open the link on your device, and add your own provider. Report what you find
