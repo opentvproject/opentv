@@ -1174,7 +1174,8 @@
     <string name="cast_title">Трансляция</string>
     <string name="cast_to_tv">Трансляция на ТВ</string>
     <string name="cast_searching">Поиск телевизоров в вашей сети Wi-Fi…</string>
-    <string name="cast_same_wifi">Телефон и телевизор должны быть в одной сети Wi-Fi. Работает с Chromecast и Google TV.</string>
+    <string name="cast_same_wifi">Телефон и телевизор должны быть в одной сети Wi-Fi. Работает с Chromecast, Google TV и телевизорами Smart TV с DLNA.</string>
+    <string name="cast_tv_may_ask">Если телевизор спросит, разрешите этот телефон.</string>
     <string name="cast_address_label">Или введите адрес телевизора</string>
     <string name="cast_address_bad">Укажите адрес из домашней сети, например 192.168.1.20</string>
     <string name="cast_connect">Подключить</string>
@@ -1191,6 +1192,7 @@
     <string name="cast_fail_protected">Защищённые потоки воспроизводятся только на этом устройстве.</string>
     <string name="cast_fail_lost">Соединение с %1$s потеряно.</string>
     <string name="cast_fail_taken_over">На %1$s началось воспроизведение чего-то другого.</string>
+    <string name="cast_fail_stopped_there">Воспроизведение остановлено на %1$s.</string>
     <string name="exit_body_phone">Вы вернётесь на главный экран.</string>
     <string name="rec_failed_now">Не удалось записать «%1$s».</string>
     <string name="tune_subtitles_title">Задержка и стиль субтитров</string>

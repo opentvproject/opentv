@@ -43,6 +43,8 @@ sealed class HlsPlaylist {
         val key: Key? = null,
         /** It doesn't join on to the one before: an advert, another programme, an encoder that has started again. */
         val afterBreak: Boolean = false,
+        /** How long it lasts, as far as the playlist says so. */
+        val seconds: Double = 0.0,
     )
 
     data class Init(val url: String, val range: ByteRange? = null)
@@ -130,6 +132,7 @@ sealed class HlsPlaylist {
             var range: ByteRange? = null
             var previousRangeEnd = 0L
             var broken = false
+            var seconds = 0.0
 
             for (line in lines) {
                 when {
@@ -137,6 +140,7 @@ sealed class HlsPlaylist {
                         sequence = line.substringAfter(':').trim().toLongOrNull() ?: 0L
                     line.startsWith("#EXT-X-TARGETDURATION:") ->
                         targetDuration = line.substringAfter(':').trim().toDoubleOrNull()?.toInt() ?: 0
+                    line.startsWith("#EXTINF:") -> seconds = line.substringAfter(':').substringBefore(',').trim().toDoubleOrNull() ?: 0.0
                     line.startsWith("#EXT-X-ENDLIST") -> ended = true
                     line == "#EXT-X-DISCONTINUITY" -> broken = true
                     line.startsWith("#EXT-X-MAP:") -> {
@@ -162,10 +166,11 @@ sealed class HlsPlaylist {
                     line.startsWith("#") -> Unit
                     else -> {
                         val url = resolve(baseUrl, line)
-                        if (url != null) segments += Segment(sequence, url, range, init, key, broken)
+                        if (url != null) segments += Segment(sequence, url, range, init, key, broken, seconds)
                         previousRangeEnd = range?.let { it.offset + it.length } ?: 0L
                         range = null
                         broken = false
+                        seconds = 0.0
                         sequence++
                     }
                 }

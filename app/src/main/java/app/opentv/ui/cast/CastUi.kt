@@ -134,7 +134,8 @@ fun CastPickerDialog(onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
                         Spacer(Modifier.width(14.dp))
                         Column {
                             Text(device.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            device.model?.let {
+                            // One that has no more to say for itself is at least of that kind.
+                            (device.model ?: device.dlna?.let { "DLNA" })?.let {
                                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                             }
                         }
@@ -204,6 +205,11 @@ fun CastOverlay(state: CastState) {
                     Text(stringResource(R.string.cast_connecting_to, state.device.name), color = Color.White, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(6.dp))
                     Text(state.title, color = Color.White.copy(alpha = 0.7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (state.device.dlna != null) {
+                        // Many ask their viewers the first time a phone wants to show something.
+                        Spacer(Modifier.height(14.dp))
+                        Text(stringResource(R.string.cast_tv_may_ask), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.testTag("cast-may-ask"))
+                    }
                     Spacer(Modifier.height(20.dp))
                     OutlinedButton(onClick = { manager.stop() }) { Text(stringResource(android.R.string.cancel)) }
                 }
@@ -288,6 +294,7 @@ private fun failureText(state: CastState.Failed): String = state.message ?: when
     CastState.Reason.PROTECTED -> stringResource(R.string.cast_fail_protected)
     CastState.Reason.LOST -> stringResource(R.string.cast_fail_lost, state.device.name)
     CastState.Reason.TAKEN_OVER -> stringResource(R.string.cast_fail_taken_over, state.device.name)
+    CastState.Reason.STOPPED_THERE -> stringResource(R.string.cast_fail_stopped_there, state.device.name)
 }
 
 private fun clock(seconds: Double): String {

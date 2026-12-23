@@ -1312,7 +1312,8 @@
     <string name="cast_title">Cast</string>
     <string name="cast_to_tv">Cast to TV</string>
     <string name="cast_searching">Looking for TVs on your Wi-Fi…</string>
-    <string name="cast_same_wifi">Your phone and TV need to be on the same Wi-Fi. Works with Chromecast and Google TV.</string>
+    <string name="cast_same_wifi">Your phone and TV need to be on the same Wi-Fi. Works with Chromecast, Google TV and smart TVs that have DLNA.</string>
+    <string name="cast_tv_may_ask">If your TV asks, allow this phone.</string>
     <string name="cast_address_label">Or enter the TV\'s address</string>
     <string name="cast_address_bad">Use a home network address, like 192.168.1.20</string>
     <string name="cast_connect">Connect</string>
@@ -1329,6 +1330,7 @@
     <string name="cast_fail_protected">Protected streams can only play on this device.</string>
     <string name="cast_fail_lost">The connection to %1$s was lost.</string>
     <string name="cast_fail_taken_over">Something else started playing on %1$s.</string>
+    <string name="cast_fail_stopped_there">Playback was stopped on %1$s.</string>
     <!-- Adding the user's own media server (Plex, Jellyfin, Emby) or HDHomeRun tuner -->
     <string name="onboarding_kind_iptv">IPTV provider</string>
     <string name="onboarding_kind_own">Your own server or TV tuner</string>

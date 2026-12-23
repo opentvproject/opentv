@@ -1160,7 +1160,8 @@
     <string name="cast_title">Proiectează</string>
     <string name="cast_to_tv">Proiectează pe TV</string>
     <string name="cast_searching">Se caută televizoare în rețeaua Wi-Fi…</string>
-    <string name="cast_same_wifi">Telefonul și televizorul trebuie să fie în aceeași rețea Wi-Fi. Funcționează cu Chromecast și Google TV.</string>
+    <string name="cast_same_wifi">Telefonul și televizorul trebuie să fie în aceeași rețea Wi-Fi. Funcționează cu Chromecast, Google TV și televizoare smart cu DLNA.</string>
+    <string name="cast_tv_may_ask">Dacă televizorul întreabă, permite acest telefon.</string>
     <string name="cast_address_label">Sau introdu adresa televizorului</string>
     <string name="cast_address_bad">Folosește o adresă din rețeaua de acasă, de ex. 192.168.1.20</string>
     <string name="cast_connect">Conectează</string>
@@ -1177,6 +1178,7 @@
     <string name="cast_fail_protected">Fluxurile protejate pot fi redate doar pe acest dispozitiv.</string>
     <string name="cast_fail_lost">Conexiunea cu %1$s s-a pierdut.</string>
     <string name="cast_fail_taken_over">Altceva a început să fie redat pe %1$s.</string>
+    <string name="cast_fail_stopped_there">Redarea a fost oprită pe %1$s.</string>
     <string name="exit_body_phone">Te vei întoarce la ecranul de pornire.</string>
     <string name="rec_failed_now">Nu s-a putut înregistra %1$s.</string>
     <string name="tune_subtitles_title">Decalajul și stilul subtitrărilor</string>

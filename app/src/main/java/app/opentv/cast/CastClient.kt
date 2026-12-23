@@ -42,6 +42,8 @@ data class CastDevice(
     val port: Int = DEFAULT_PORT,
     /** "Chromecast", "Google Nest Hub Max"…; shown under the name when known. */
     val model: String? = null,
+    /** Where one that has no Google Cast, but does have DLNA, takes its orders. */
+    val dlna: DlnaControls? = null,
 ) {
     companion object {
         const val DEFAULT_PORT = 8009
@@ -58,6 +60,11 @@ data class CastMedia(
     val subtitle: String? = null,
     val imageUrl: String? = null,
     val startSeconds: Double = 0.0,
+    /** Any part of it can be asked for. */
+    val seekable: Boolean = !live,
+    /** How far into the film the stream begins, and how long the film is, where only the phone knows. */
+    val fromSeconds: Double = 0.0,
+    val lengthSeconds: Double? = null,
 )
 
 enum class CastPlayerState { IDLE, BUFFERING, PLAYING, PAUSED }
@@ -87,24 +94,22 @@ data class CastStatus(
  * A sender's end of one Cast connection: open it, start Google's default media player on the
  * device, hand it something to play, and steer it.
  *
- * All the suspending calls are safe to make from the main thread. State arrives on [status].
- * A client is used once: after it has ended, make a new one.
+ * Which calls may be made when, see [CastLink].
  */
 class CastClient(
-    val device: CastDevice,
+    override val device: CastDevice,
     private val openSocket: (CastDevice) -> Socket = CastSockets::open,
     private val heartbeatMillis: Long = 5_000,
     private val silenceTimeoutMillis: Long = 20_000,
     private val pollMillis: Long = 1_500,
-) {
+) : CastLink {
     private val senderId = "sender-" + java.util.UUID.randomUUID().toString().take(8)
     private val requestIds = AtomicInteger(0)
     private val pending = ConcurrentHashMap<Int, CompletableDeferred<JsonObject>>()
     private val _status = MutableStateFlow(CastStatus())
-    val status: StateFlow<CastStatus> = _status.asStateFlow()
+    override val status: StateFlow<CastStatus> = _status.asStateFlow()
 
-    /** Whether the device took the call, whatever came of it. */
-    val answered: Boolean get() = socket != null
+    override val answered: Boolean get() = socket != null
 
     private val writeLock = Any()
     @Volatile private var socket: Socket? = null
@@ -117,11 +122,13 @@ class CastClient(
     private var appSeen = false
     @Volatile private var launched = CompletableDeferred<Unit>()
 
+    override suspend fun connect() = connect(LAUNCH_TIMEOUT_MILLIS)
+
     /**
      * Connects and starts the media player on the device. Throws [IOException] if the device
      * can't be reached or the player doesn't come up within [launchTimeoutMillis].
      */
-    suspend fun connect(launchTimeoutMillis: Long = 25_000) {
+    suspend fun connect(launchTimeoutMillis: Long) {
         withContext(Dispatchers.IO) {
             val s = openSocket(device)
             socket = s
@@ -156,8 +163,7 @@ class CastClient(
 
     private class LaunchRefused(message: String) : IOException(message)
 
-    /** Hands [media] to the device. Returns false if the device refused it. */
-    suspend fun load(media: CastMedia, timeoutMillis: Long = 30_000): Boolean {
+    override suspend fun load(media: CastMedia): Boolean {
         val transport = transportId ?: return false
         mediaSessionId = null
         _status.update { it.copy(loadFailed = false, idleReason = null, playerState = CastPlayerState.BUFFERING, positionSeconds = media.startSeconds, durationSeconds = null) }
@@ -180,7 +186,7 @@ class CastClient(
                     }
                 }
             } }.getOrNull() ?: return@withContext null
-            withTimeoutOrNull(timeoutMillis) { runCatching { waiting.await() }.getOrNull() }
+            withTimeoutOrNull(LOAD_TIMEOUT_MILLIS) { runCatching { waiting.await() }.getOrNull() }
         }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         val ok = reply != null && reply.string("type") == "MEDIA_STATUS"
@@ -188,16 +194,16 @@ class CastClient(
         return ok
     }
 
-    suspend fun play() = mediaCommand("PLAY")
-    suspend fun pause() = mediaCommand("PAUSE")
-    suspend fun stopMedia() = mediaCommand("STOP")
+    override suspend fun play() = mediaCommand("PLAY")
+    override suspend fun pause() = mediaCommand("PAUSE")
+    override suspend fun stopMedia() = mediaCommand("STOP")
 
-    suspend fun seek(seconds: Double) = mediaCommand("SEEK") {
+    override suspend fun seek(seconds: Double) = mediaCommand("SEEK") {
         put("currentTime", seconds.coerceAtLeast(0.0))
         put("resumeState", "PLAYBACK_START")
     }
 
-    suspend fun setVolume(level: Double) = receiverCommand {
+    override suspend fun setVolume(level: Double) = receiverCommand {
         put("type", "SET_VOLUME")
         putJsonObject("volume") { put("level", level.coerceIn(0.0, 1.0)) }
     }
@@ -208,7 +214,7 @@ class CastClient(
     }
 
     /** Ends the connection. With [stopPlayer] the television also stops playing and goes back to its home screen. */
-    suspend fun close(stopPlayer: Boolean = true) {
+    override suspend fun close(stopPlayer: Boolean) {
         withContext(Dispatchers.IO) {
             if (stopPlayer) {
                 val session = sessionId
@@ -400,6 +406,8 @@ class CastClient(
         /** Google's Default Media Receiver: the stock player every Cast device has. */
         const val DEFAULT_MEDIA_RECEIVER = "CC1AD845"
         private const val RECEIVER = "receiver-0"
+        private const val LAUNCH_TIMEOUT_MILLIS = 25_000L
+        private const val LOAD_TIMEOUT_MILLIS = 30_000L
         private const val LAUNCH_ATTEMPTS = 4
         private const val LAUNCH_RETRY_MILLIS = 1_500L
         private const val STOP_WAIT_MILLIS = 3_000L

@@ -1130,7 +1130,8 @@
     <string name="cast_title">投屏</string>
     <string name="cast_to_tv">投屏到电视</string>
     <string name="cast_searching">正在查找 Wi-Fi 上的电视…</string>
-    <string name="cast_same_wifi">手机和电视需要连接同一个 Wi-Fi。支持 Chromecast 和 Google TV。</string>
+    <string name="cast_same_wifi">手机和电视需要连接同一个 Wi-Fi。支持 Chromecast、Google TV 和带 DLNA 的智能电视。</string>
+    <string name="cast_tv_may_ask">如果电视询问，请允许这部手机。</string>
     <string name="cast_address_label">或输入电视的地址</string>
     <string name="cast_address_bad">请使用家庭网络中的地址，例如 192.168.1.20</string>
     <string name="cast_connect">连接</string>
@@ -1147,6 +1148,7 @@
     <string name="cast_fail_protected">受保护的视频流只能在本设备上播放。</string>
     <string name="cast_fail_lost">与 %1$s 的连接已断开。</string>
     <string name="cast_fail_taken_over">%1$s 上开始播放其他内容。</string>
+    <string name="cast_fail_stopped_there">%1$s 上的播放已停止。</string>
     <string name="exit_body_phone">将返回主屏幕。</string>
     <string name="rec_failed_now">%1$s 录制失败。</string>
     <string name="tune_subtitles_title">字幕时间与样式</string>

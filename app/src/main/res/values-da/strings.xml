@@ -1144,7 +1144,8 @@
     <string name="cast_title">Cast</string>
     <string name="cast_to_tv">Cast til tv</string>
     <string name="cast_searching">Leder efter tv\'er på dit Wi-Fi…</string>
-    <string name="cast_same_wifi">Din telefon og dit tv skal være på samme Wi-Fi. Virker med Chromecast og Google TV.</string>
+    <string name="cast_same_wifi">Din telefon og dit tv skal være på samme Wi-Fi. Virker med Chromecast, Google TV og smart-tv med DLNA.</string>
+    <string name="cast_tv_may_ask">Hvis dit tv spørger, skal du tillade denne telefon.</string>
     <string name="cast_address_label">Eller indtast tv\'ets adresse</string>
     <string name="cast_address_bad">Brug en adresse på dit hjemmenetværk, f.eks. 192.168.1.20</string>
     <string name="cast_connect">Forbind</string>
@@ -1161,6 +1162,7 @@
     <string name="cast_fail_protected">Beskyttede streams kan kun afspilles på denne enhed.</string>
     <string name="cast_fail_lost">Forbindelsen til %1$s blev afbrudt.</string>
     <string name="cast_fail_taken_over">Noget andet begyndte at spille på %1$s.</string>
+    <string name="cast_fail_stopped_there">Afspilningen blev stoppet på %1$s.</string>
     <string name="exit_body_phone">Du kommer tilbage til din startskærm.</string>
     <string name="rec_failed_now">%1$s kunne ikke optages.</string>
     <string name="tune_subtitles_title">Undertekster: timing &amp; stil</string>

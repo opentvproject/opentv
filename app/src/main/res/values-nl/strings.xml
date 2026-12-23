@@ -1144,7 +1144,8 @@
     <string name="cast_title">Casten</string>
     <string name="cast_to_tv">Casten naar tv</string>
     <string name="cast_searching">Zoeken naar tv\'s op je wifi…</string>
-    <string name="cast_same_wifi">Je telefoon en tv moeten op dezelfde wifi zitten. Werkt met Chromecast en Google TV.</string>
+    <string name="cast_same_wifi">Je telefoon en tv moeten op dezelfde wifi zitten. Werkt met Chromecast, Google TV en smart-tv\'s met DLNA.</string>
+    <string name="cast_tv_may_ask">Sta deze telefoon toe als je tv erom vraagt.</string>
     <string name="cast_address_label">Of voer het adres van de tv in</string>
     <string name="cast_address_bad">Gebruik een adres van je thuisnetwerk, bijv. 192.168.1.20</string>
     <string name="cast_connect">Verbinden</string>
@@ -1161,6 +1162,7 @@
     <string name="cast_fail_protected">Beveiligde streams kunnen alleen op dit apparaat worden afgespeeld.</string>
     <string name="cast_fail_lost">De verbinding met %1$s is verbroken.</string>
     <string name="cast_fail_taken_over">Er is iets anders gestart op %1$s.</string>
+    <string name="cast_fail_stopped_there">Het afspelen is gestopt op %1$s.</string>
     <string name="exit_body_phone">Je gaat terug naar je startscherm.</string>
     <string name="rec_failed_now">%1$s kon niet worden opgenomen.</string>
     <string name="tune_subtitles_title">Ondertitels: timing en stijl</string>

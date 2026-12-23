@@ -1144,7 +1144,8 @@
     <string name="cast_title">Streamen</string>
     <string name="cast_to_tv">Auf TV streamen</string>
     <string name="cast_searching">Suche nach Fernsehern in deinem WLAN…</string>
-    <string name="cast_same_wifi">Handy und Fernseher müssen im selben WLAN sein. Funktioniert mit Chromecast und Google TV.</string>
+    <string name="cast_same_wifi">Handy und Fernseher müssen im selben WLAN sein. Funktioniert mit Chromecast, Google TV und Smart-TVs mit DLNA.</string>
+    <string name="cast_tv_may_ask">Falls dein Fernseher fragt, erlaube dieses Handy.</string>
     <string name="cast_address_label">Oder Adresse des Fernsehers eingeben</string>
     <string name="cast_address_bad">Adresse aus dem Heimnetz verwenden, z. B. 192.168.1.20</string>
     <string name="cast_connect">Verbinden</string>
@@ -1161,6 +1162,7 @@
     <string name="cast_fail_protected">Geschützte Streams laufen nur auf diesem Gerät.</string>
     <string name="cast_fail_lost">Die Verbindung zu %1$s wurde getrennt.</string>
     <string name="cast_fail_taken_over">Auf %1$s wurde etwas anderes gestartet.</string>
+    <string name="cast_fail_stopped_there">Die Wiedergabe wurde auf %1$s gestoppt.</string>
     <string name="exit_body_phone">Du kehrst zum Startbildschirm zurück.</string>
     <string name="rec_failed_now">%1$s konnte nicht aufgenommen werden.</string>
     <string name="tune_subtitles_title">Untertitel: Timing &amp; Stil</string>

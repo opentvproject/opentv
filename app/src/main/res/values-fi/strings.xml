@@ -1145,7 +1145,8 @@
     <string name="cast_title">Suoratoista</string>
     <string name="cast_to_tv">Suoratoista televisioon</string>
     <string name="cast_searching">Etsitään televisioita Wi-Fi-verkostasi…</string>
-    <string name="cast_same_wifi">Puhelimen ja television on oltava samassa Wi-Fi-verkossa. Toimii Chromecastin ja Google TV:n kanssa.</string>
+    <string name="cast_same_wifi">Puhelimen ja television on oltava samassa Wi-Fi-verkossa. Toimii Chromecastin, Google TV:n ja DLNA:ta tukevien älytelevisioiden kanssa.</string>
+    <string name="cast_tv_may_ask">Jos televisio kysyy, salli tämä puhelin.</string>
     <string name="cast_address_label">Tai anna television osoite</string>
     <string name="cast_address_bad">Käytä kotiverkon osoitetta, esim. 192.168.1.20</string>
     <string name="cast_connect">Yhdistä</string>
@@ -1162,6 +1163,7 @@
     <string name="cast_fail_protected">Suojatut lähetykset toimivat vain tällä laitteella.</string>
     <string name="cast_fail_lost">Yhteys laitteeseen %1$s katkesi.</string>
     <string name="cast_fail_taken_over">Laitteessa %1$s alkoi jokin muu toisto.</string>
+    <string name="cast_fail_stopped_there">Toisto pysäytettiin laitteessa %1$s.</string>
     <string name="exit_body_phone">Palaat aloitusnäyttöön.</string>
     <string name="rec_failed_now">Kanavan %1$s tallennus epäonnistui.</string>
     <string name="tune_subtitles_title">Tekstityksen ajoitus ja tyyli</string>

@@ -1174,7 +1174,8 @@
     <string name="cast_title">Odeslat</string>
     <string name="cast_to_tv">Odeslat do TV</string>
     <string name="cast_searching">Hledání televizorů ve vaší Wi-Fi…</string>
-    <string name="cast_same_wifi">Telefon a televizor musí být ve stejné Wi-Fi. Funguje s Chromecastem a Google TV.</string>
+    <string name="cast_same_wifi">Telefon a televizor musí být ve stejné Wi-Fi. Funguje s Chromecastem, Google TV a chytrými televizory s DLNA.</string>
+    <string name="cast_tv_may_ask">Pokud se televizor zeptá, povolte tento telefon.</string>
     <string name="cast_address_label">Nebo zadejte adresu televizoru</string>
     <string name="cast_address_bad">Použijte adresu z domácí sítě, např. 192.168.1.20</string>
     <string name="cast_connect">Připojit</string>
@@ -1191,6 +1192,7 @@
     <string name="cast_fail_protected">Chráněné streamy lze přehrát jen na tomto zařízení.</string>
     <string name="cast_fail_lost">Spojení s %1$s bylo ztraceno.</string>
     <string name="cast_fail_taken_over">Na %1$s se začalo přehrávat něco jiného.</string>
+    <string name="cast_fail_stopped_there">Přehrávání bylo na %1$s zastaveno.</string>
     <string name="exit_body_phone">Vrátíte se na domovskou obrazovku.</string>
     <string name="rec_failed_now">Kanál %1$s se nepodařilo nahrát.</string>
     <string name="tune_subtitles_title">Časování a vzhled titulků</string>

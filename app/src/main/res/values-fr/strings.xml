@@ -1144,7 +1144,8 @@
     <string name="cast_title">Caster</string>
     <string name="cast_to_tv">Caster sur la TV</string>
     <string name="cast_searching">Recherche de téléviseurs sur votre Wi-Fi…</string>
-    <string name="cast_same_wifi">Votre téléphone et votre TV doivent être sur le même Wi-Fi. Compatible Chromecast et Google TV.</string>
+    <string name="cast_same_wifi">Votre téléphone et votre TV doivent être sur le même Wi-Fi. Compatible Chromecast, Google TV et téléviseurs connectés avec DLNA.</string>
+    <string name="cast_tv_may_ask">Si votre TV le demande, autorisez ce téléphone.</string>
     <string name="cast_address_label">Ou saisissez l\'adresse de la TV</string>
     <string name="cast_address_bad">Utilisez une adresse de votre réseau domestique, par ex. 192.168.1.20</string>
     <string name="cast_connect">Connecter</string>
@@ -1161,6 +1162,7 @@
     <string name="cast_fail_protected">Les flux protégés ne peuvent être lus que sur cet appareil.</string>
     <string name="cast_fail_lost">La connexion à %1$s a été perdue.</string>
     <string name="cast_fail_taken_over">Autre chose a commencé à être lu sur %1$s.</string>
+    <string name="cast_fail_stopped_there">La lecture a été arrêtée sur %1$s.</string>
     <string name="exit_body_phone">Vous reviendrez à votre écran d\'accueil.</string>
     <string name="rec_failed_now">Impossible d\'enregistrer %1$s.</string>
     <string name="tune_subtitles_title">Décalage et style des sous-titres</string>

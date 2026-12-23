@@ -1130,7 +1130,8 @@
     <string name="cast_title">แคสต์</string>
     <string name="cast_to_tv">แคสต์ไปยังทีวี</string>
     <string name="cast_searching">กำลังค้นหาทีวีใน Wi-Fi ของคุณ…</string>
-    <string name="cast_same_wifi">โทรศัพท์และทีวีต้องอยู่ใน Wi-Fi เดียวกัน ใช้ได้กับ Chromecast และ Google TV</string>
+    <string name="cast_same_wifi">โทรศัพท์และทีวีต้องอยู่ใน Wi-Fi เดียวกัน ใช้ได้กับ Chromecast, Google TV และสมาร์ททีวีที่มี DLNA</string>
+    <string name="cast_tv_may_ask">หากทีวีถาม ให้อนุญาตโทรศัพท์เครื่องนี้</string>
     <string name="cast_address_label">หรือป้อนที่อยู่ของทีวี</string>
     <string name="cast_address_bad">ใช้ที่อยู่ในเครือข่ายบ้าน เช่น 192.168.1.20</string>
     <string name="cast_connect">เชื่อมต่อ</string>
@@ -1147,6 +1148,7 @@
     <string name="cast_fail_protected">สตรีมที่มีการป้องกันเล่นได้บนอุปกรณ์นี้เท่านั้น</string>
     <string name="cast_fail_lost">การเชื่อมต่อกับ %1$s ขาดหาย</string>
     <string name="cast_fail_taken_over">มีรายการอื่นเริ่มเล่นบน %1$s</string>
+    <string name="cast_fail_stopped_there">การเล่นถูกหยุดบน %1$s</string>
     <string name="exit_body_phone">คุณจะกลับไปที่หน้าจอหลัก</string>
     <string name="rec_failed_now">บันทึก %1$s ไม่สำเร็จ</string>
     <string name="tune_subtitles_title">จังหวะเวลาและรูปแบบคำบรรยาย</string>

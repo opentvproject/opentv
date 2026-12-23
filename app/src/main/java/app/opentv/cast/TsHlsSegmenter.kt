@@ -334,6 +334,24 @@ class TsHlsSegmenter(
         }
     }
 
+    /** The segment to begin with for a television that is to have so many [seconds] in hand, or all that there are. */
+    fun startWith(seconds: Double): Long? = synchronized(lock) {
+        var inHand = 0.0
+        segments.lastOrNull { inHand += it.seconds; inHand >= seconds }?.sequence ?: segments.firstOrNull()?.sequence
+    }
+
+    /** How many seconds there are altogether. */
+    val keptSeconds: Double get() = synchronized(lock) { segments.sumOf { it.seconds } }
+
+    /** Nothing is to go before the television has had it, although it hasn't asked for anything yet. */
+    fun holdAll() = synchronized(lock) { if (wanted == null) wanted = nextSequence }
+
+    /** Whether there are so many [seconds] that the television hasn't had yet, or as much as there is room for. */
+    fun isAhead(seconds: Double): Boolean = synchronized(lock) {
+        val waiting = segments.filter { it.sequence >= (wanted ?: 0) }
+        waiting.sumOf { it.seconds } > seconds || waiting.sumOf { it.bytes.size.toLong() } > maxHeldBytes / 2
+    }
+
     fun segment(sequence: Long): Segment? = synchronized(lock) { segments.firstOrNull { it.sequence == sequence } }
 
     /** The television asks for a segment. The one after it is what it will want next. */

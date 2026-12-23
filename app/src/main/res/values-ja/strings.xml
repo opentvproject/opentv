@@ -1130,7 +1130,8 @@
     <string name="cast_title">キャスト</string>
     <string name="cast_to_tv">テレビにキャスト</string>
     <string name="cast_searching">Wi-Fi 上のテレビを探しています…</string>
-    <string name="cast_same_wifi">スマートフォンとテレビを同じ Wi-Fi に接続してください。Chromecast と Google TV に対応しています。</string>
+    <string name="cast_same_wifi">スマートフォンとテレビを同じ Wi-Fi に接続してください。Chromecast、Google TV、DLNA 対応のスマートテレビで使えます。</string>
+    <string name="cast_tv_may_ask">テレビに確認が表示されたら、このスマートフォンを許可してください。</string>
     <string name="cast_address_label">またはテレビのアドレスを入力</string>
     <string name="cast_address_bad">ホームネットワークのアドレスを入力してください（例: 192.168.1.20）</string>
     <string name="cast_connect">接続</string>
@@ -1147,6 +1148,7 @@
     <string name="cast_fail_protected">保護されたストリームはこのデバイスでのみ再生できます。</string>
     <string name="cast_fail_lost">%1$s との接続が切れました。</string>
     <string name="cast_fail_taken_over">%1$s で別のコンテンツの再生が始まりました。</string>
+    <string name="cast_fail_stopped_there">%1$s で再生が停止されました。</string>
     <string name="exit_body_phone">ホーム画面に戻ります。</string>
     <string name="rec_failed_now">%1$sを録画できませんでした。</string>
     <string name="tune_subtitles_title">字幕のタイミングとスタイル</string>

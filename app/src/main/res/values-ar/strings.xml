@@ -1205,7 +1205,8 @@
     <string name="cast_title">إرسال</string>
     <string name="cast_to_tv">الإرسال إلى التلفزيون</string>
     <string name="cast_searching">جارٍ البحث عن أجهزة تلفزيون على شبكة Wi-Fi…</string>
-    <string name="cast_same_wifi">يجب أن يكون هاتفك والتلفزيون على شبكة Wi-Fi نفسها. يعمل مع Chromecast و Google TV.</string>
+    <string name="cast_same_wifi">يجب أن يكون هاتفك والتلفزيون على شبكة Wi-Fi نفسها. يعمل مع Chromecast و Google TV وأجهزة التلفزيون الذكية التي تدعم DLNA.</string>
+    <string name="cast_tv_may_ask">إذا سألك التلفزيون، فاسمح لهذا الهاتف.</string>
     <string name="cast_address_label">أو أدخل عنوان التلفزيون</string>
     <string name="cast_address_bad">استخدم عنوانًا من شبكتك المنزلية، مثل 192.168.1.20</string>
     <string name="cast_connect">اتصال</string>
@@ -1222,6 +1223,7 @@
     <string name="cast_fail_protected">البث المحمي يُشغَّل على هذا الجهاز فقط.</string>
     <string name="cast_fail_lost">انقطع الاتصال بـ %1$s.</string>
     <string name="cast_fail_taken_over">بدأ تشغيل شيء آخر على %1$s.</string>
+    <string name="cast_fail_stopped_there">تم إيقاف التشغيل على %1$s.</string>
     <string name="exit_body_phone">ستعود إلى الشاشة الرئيسية لجهازك.</string>
     <string name="rec_failed_now">تعذّر تسجيل %1$s.</string>
     <string name="tune_subtitles_title">توقيت الترجمة ومظهرها</string>

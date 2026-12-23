@@ -11,6 +11,7 @@ import app.opentv.player.Restarts
 import app.opentv.player.ServedStream
 import app.opentv.player.StreamSpec
 import app.opentv.player.StreamsInUse
+import app.opentv.recording.HlsPlaylist
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -79,14 +80,16 @@ sealed interface CastState {
         LOST,
         /** Something else started playing on the television. */
         TAKEN_OVER,
+        /** Somebody stopped it on the television itself. */
+        STOPPED_THERE,
     }
 }
 
 /**
  * Casting, for the screens: one cast at a time, started with [cast] and ended with [stop].
  *
- * Underneath it joins the two halves: [CastClient] talks to the television, and [CastRelay] makes
- * the stream something the television can fetch.
+ * Underneath it joins the two halves: a [CastLink] talks to the television, by Google Cast or by
+ * DLNA, and [CastRelay] makes the stream something the television can fetch.
  *
  * Everything goes through the phone, which has to stay on the Wi-Fi for as long as it plays. Most
  * films a television could fetch from the provider by itself, but it tells everything on the network
@@ -96,7 +99,7 @@ class CastManager(
     private val context: Context,
     private val http: OkHttpClient,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
-    private val newClient: (CastDevice) -> CastClient = { CastClient(it) },
+    private val newClient: (CastDevice) -> CastLink = { if (it.dlna != null) DlnaClient(it, http) else CastClient(it) },
     /** How long a television may go on loading a channel that is coming in. It wants ten seconds of it before it starts. */
     private val stuckMillis: Long = 25_000L,
     /** A television that plays may still tell the same position twice or three times. */
@@ -107,10 +110,10 @@ class CastManager(
     private val _state = MutableStateFlow<CastState>(CastState.Idle)
     val state: StateFlow<CastState> = _state.asStateFlow()
 
-    val discovery = CastDiscovery(context)
+    val discovery = TvDiscovery(context, http, scope)
 
     private var job: Job? = null
-    private var client: CastClient? = null
+    private var client: CastLink? = null
     private var relay: CastRelay? = null
     private var request: CastRequest? = null
 
@@ -181,15 +184,26 @@ class CastManager(
         if (c.status.value.playerState == CastPlayerState.PAUSED) c.play() else c.pause()
     }
 
-    fun seekTo(seconds: Double) = withClient { it.seek(seconds) }
+    fun seekTo(seconds: Double) {
+        val from = request
+        val on = activeDevice
+        // One that gets a film as a single stream can't move about in it: it is given the film from there instead.
+        if (startsAnew && from != null && on != null) cast(on, from.copy(startMillis = (seconds * 1000).toLong()))
+        else withClient { it.seek(seconds) }
+    }
+
+    /** What is on can only be watched from where it was begun. */
+    private var startsAnew = false
+
     fun setVolume(level: Double) = withClient { it.setVolume(level) }
 
-    private fun withClient(body: suspend (CastClient) -> Unit) {
+    private fun withClient(body: suspend (CastLink) -> Unit) {
         val c = client ?: return
         scope.launch { body(c) }
     }
 
-    private suspend fun run(mine: Int, device: CastDevice, request: CastRequest, reuse: CastClient? = null) {
+    private suspend fun run(mine: Int, wanted: CastDevice, request: CastRequest, reuse: CastLink? = null) {
+        var device = wanted
         this.request = request
         if (StreamSpec.parse(request.rawUrl).licenseType != null) return fail(mine, device, request, CastState.Reason.PROTECTED)
 
@@ -200,20 +214,39 @@ class CastManager(
         val port = override?.second ?: 0
         // The provider is opened while the television is being reached, not after: the two
         // waits overlap, and a live channel has its first seconds ready by the time it is asked for.
-        val opening = CoroutineScope(currentCoroutineContext()).async { runCatching { open(request, converted = false, self, port) } }
+        val opening = CoroutineScope(currentCoroutineContext()).async { runCatching { open(device, request, converted = false, self, port) } }
 
-        val c = reuse ?: reach(device)
-        if (c == null) {
+        var c = reuse ?: reach(device)
+        if (c == null && device.dlna == null) {
+            // Nothing there has Google Cast. An address may have been typed that belongs to a television with DLNA.
+            discovery.dlnaAt(device.host)?.let { found ->
+                device = found
+                publish(mine, CastState.Connecting(found, request.title))
+                c = reach(found)
+            }
+        }
+        val link = c
+        if (link == null) {
             opening.cancel()
             return fail(mine, device, request, CastState.Reason.UNREACHABLE)
         }
-        var stream = opening.await().getOrElse { return fail(mine, device, request, CastState.Reason.PROVIDER, (it as? Refused)?.message) }
+        val opened = opening.await().let { if (device == wanted) it else runCatching { open(device, request, converted = false, self, port) } }
+        var stream = opened.getOrElse {
+            val reason = if (it is HlsPlaylist.Unsupported) CastState.Reason.NOT_PLAYABLE else CastState.Reason.PROVIDER
+            return fail(mine, device, request, reason, (it as? Refused)?.message)
+        }
+        follow(mine, device, request, link, stream, self, port)
+    }
+
+    /** Puts [first] on the television, and follows that until the cast ends, one way or another. */
+    private suspend fun follow(mine: Int, device: CastDevice, request: CastRequest, c: CastLink, first: Stream, self: String, port: Int) {
+        var stream = first
         var shown = show(c, request, stream)
         var converted = false
         if (!shown && request.served?.converts == true && c.status.value.ended == null && !stream.relay.upstreamFailed) {
             // A television plays fewer kinds of video than a phone. The server may turn this into one of them.
             converted = true
-            shown = runCatching { open(request, converted = true, self, port) }.getOrNull()?.let { stream = it; show(c, request, it) } == true
+            shown = runCatching { open(device, request, converted = true, self, port) }.getOrNull()?.let { stream = it; show(c, request, it) } == true
         }
         if (!shown) {
             return fail(
@@ -226,7 +259,6 @@ class CastManager(
             )
         }
 
-        // Follow the television until the cast ends, one way or another.
         val endless = request.live && stream.started.endless
         val restarts = Restarts()
         val pace = Pace(stillMillis)
@@ -237,11 +269,15 @@ class CastManager(
         val looks = if (endless) flow { while (true) { emit(Unit); delay(stillMillis / 3) } } else flowOf(Unit)
         combine(c.status, looks) { _, _ -> }.collect {
             val now = System.nanoTime() / 1_000_000
-            val status = c.status.value.let { if (endless && pace.standsStill(it, now)) it.copy(playerState = CastPlayerState.BUFFERING) else it }
+            // One with DLNA may not know where it is in a channel. What it takes of it tells as much.
+            val place = if (device.dlna != null) relay?.bytesServed?.toDouble() ?: 0.0 else c.status.value.positionSeconds
+            val status = c.status.value.let { if (endless && pace.standsStill(it, place, now)) it.copy(playerState = CastPlayerState.BUFFERING) else it }
             loading = if (status.playerState == CastPlayerState.BUFFERING) loading ?: pace.movedAt else null
             if (status.playerState == CastPlayerState.PLAYING) playing = playing ?: now
             else playing?.let { played += now - it; playing = null }
             val finished = status.playerState == CastPlayerState.IDLE && status.idleReason == "FINISHED"
+            // By somebody with the television's own remote control, if there was nothing wrong with the channel.
+            val stoppedThere = status.playerState == CastPlayerState.IDLE && status.idleReason == "CANCELLED" && relay?.comingMillis.let { it == null || it >= STEADY_MILLIS }
             // Not while it has reason to: what doesn't come in is for the relay to wait for.
             val leftBehind = relay?.leftBehind == true && status.playerState != CastPlayerState.PAUSED
             val stuck = loading.let { it != null && now - it >= stuckMillis } && relay?.comingMillis.let { it == null || it >= stuckMillis }
@@ -249,10 +285,11 @@ class CastManager(
                 status.ended == CastStatus.EndReason.TAKEN_OVER -> return@collect endWith(mine, device, request, CastState.Reason.TAKEN_OVER)
                 status.ended != null -> return@collect endWith(mine, device, request, CastState.Reason.LOST)
                 relay?.upstreamFailed == true -> return@collect endWith(mine, device, request, CastState.Reason.PROVIDER)
-                endless && (stuck || finished || status.loadFailed || leftBehind) -> {
+                stoppedThere -> return@collect endWith(mine, device, request, CastState.Reason.STOPPED_THERE)
+                endless && (stuck || finished || status.loadFailed || leftBehind || status.idleReason == "CANCELLED") -> {
                     val waiting = status.copy(playerState = CastPlayerState.BUFFERING, idleReason = null, loadFailed = false)
                     publish(mine, CastState.Casting(device, request.title, request.live, waiting))
-                    revive(c, request, converted, self, port, restarts, played)?.let {
+                    revive(device, c, request, converted, self, port, restarts, played)?.let {
                         return@collect endWith(mine, device, request, it.reason, it.message)
                     }
                     pace.begin()
@@ -271,7 +308,7 @@ class CastManager(
      * A television that hasn't been used for a while may sleep through the first knock on the door.
      * One that opens and then says nothing is awake, and isn't asked to do so all over again.
      */
-    private suspend fun reach(device: CastDevice): CastClient? {
+    private suspend fun reach(device: CastDevice): CastLink? {
         repeat(KNOCKS) { time ->
             if (time > 0) delay(KNOCK_AGAIN_MILLIS)
             val c = newClient(device)
@@ -307,11 +344,11 @@ class CastManager(
             movedAt = System.nanoTime() / 1_000_000
         }
 
-        fun standsStill(status: CastStatus, now: Long): Boolean {
-            if (status.playerState == CastPlayerState.PAUSED || status.positionSeconds != position) {
+        fun standsStill(status: CastStatus, place: Double, now: Long): Boolean {
+            if (status.playerState == CastPlayerState.PAUSED || place != position) {
                 moved = !position.isNaN()
                 movedAt = now
-                position = status.positionSeconds
+                position = place
             }
             return status.playerState == CastPlayerState.PLAYING && (!moved || now - movedAt >= stillMillis)
         }
@@ -326,7 +363,7 @@ class CastManager(
      * if the television itself has gone, which is for the caller to look at next.
      */
     private suspend fun revive(
-        c: CastClient, request: CastRequest, converted: Boolean, self: String, port: Int, restarts: Restarts, playedMillis: Long,
+        device: CastDevice, c: CastLink, request: CastRequest, converted: Boolean, self: String, port: Int, restarts: Restarts, playedMillis: Long,
     ): GivenUp? {
         var refusals = 0
         var wait = restarts.waitMillis(playedMillis, patient = true)
@@ -335,7 +372,7 @@ class CastManager(
             withTimeoutOrNull(wait) { c.status.first { it.ended != null } }
             if (c.status.value.ended != null) return null
             why = try {
-                val stream = open(request, converted, self, port, afresh = true)
+                val stream = open(device, request, converted, self, port, afresh = true)
                 if (show(c, request, stream) || c.status.value.ended != null) return null
                 GivenUp(whoFailed(stream.relay))
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -360,7 +397,7 @@ class CastManager(
     /** A stream that is open at its source, and the relay the television can fetch it from. */
     private class Stream(val relay: CastRelay, val started: CastRelay.Started)
 
-    private suspend fun open(request: CastRequest, converted: Boolean, self: String, port: Int, afresh: Boolean = false): Stream {
+    private suspend fun open(device: CastDevice, request: CastRequest, converted: Boolean, self: String, port: Int, afresh: Boolean = false): Stream {
         relay?.stop()
         relay = null
         // Lets go of what was on before asking for this: they may have to share one tuner.
@@ -381,6 +418,8 @@ class CastManager(
             advertisedHost = self,
             port = port,
             renew = request.served?.let { served -> { asking -> runBlocking { renewed(asking, served, converted, request.defaultUserAgent) } } },
+            tv = device.dlna,
+            startSeconds = if (request.live) 0.0 else request.startMillis / 1000.0,
         )
         relay = r
         return Stream(r, withContext(Dispatchers.IO) { r.start() })
@@ -398,13 +437,21 @@ class CastManager(
     }
 
     /** Puts [stream] on the television. False if it won't play there. */
-    private suspend fun show(c: CastClient, request: CastRequest, stream: Stream): Boolean {
-        val from = if (request.live) 0.0 else request.startMillis / 1000.0
-        return c.load(CastMedia(stream.started.url, stream.started.contentType, request.title, request.live, startSeconds = from)) && settles(c)
+    private suspend fun show(c: CastLink, request: CastRequest, stream: Stream): Boolean {
+        val started = stream.started
+        startsAnew = !request.live && started.lengthSeconds != null
+        val media = CastMedia(
+            started.url, started.contentType, request.title, request.live,
+            startSeconds = if (request.live || startsAnew) 0.0 else request.startMillis / 1000.0,
+            seekable = started.seekable,
+            fromSeconds = started.fromSeconds,
+            lengthSeconds = started.lengthSeconds,
+        )
+        return c.load(media) && settles(c)
     }
 
     /** Waits for the television to actually show a picture, or give up. */
-    private suspend fun settles(c: CastClient): Boolean {
+    private suspend fun settles(c: CastLink): Boolean {
         val status = withTimeoutOrNull(SETTLE_MILLIS) {
             c.status.first { it.playerState == CastPlayerState.PLAYING || it.playerState == CastPlayerState.PAUSED || it.loadFailed || it.ended != null }
         } ?: return false
@@ -426,7 +473,7 @@ class CastManager(
         publish(mine, CastState.Failed(device, request.title, reason, message))
     }
 
-    private suspend fun teardown(stopPlayer: Boolean, report: Boolean, keep: CastClient? = null) {
+    private suspend fun teardown(stopPlayer: Boolean, report: Boolean, keep: CastLink? = null) {
         val c = client
         val req = request
         client = null
@@ -466,6 +513,9 @@ class CastManager(
         private const val MOST_REFUSALS = 3
         private const val KNOCKS = 2
         private const val KNOCK_AGAIN_MILLIS = 1_000L
+
+        /** A channel that has come in for so long wasn't what stopped the television. */
+        private const val STEADY_MILLIS = 15_000L
 
         /**
          * This phone's address on the network that reaches [host]. Connecting a datagram socket
