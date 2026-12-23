@@ -168,8 +168,9 @@ interface SourceDao {
 
 @Dao
 interface ChannelDao {
-    @Query("SELECT sourceId, categoryId, name FROM channels WHERE $LIVE_ON")
-    suspend fun languageRows(): List<LanguageRow>
+    /** One page of what the language picker needs, after id [after]. Paged so the census holds a page, not the table. */
+    @Query("SELECT id, sourceId, categoryId, name FROM channels WHERE $LIVE_ON AND id > :after ORDER BY id LIMIT :limit")
+    suspend fun languageRows(after: Long, limit: Int): List<LanguageRow>
 
     @Query(
         """
@@ -656,7 +657,7 @@ data class CategoryRef(val sourceId: Long, val categoryId: String)
 data class CategoryName(val id: String, val name: String)
 
 /** Just enough of a channel, movie or show to work out its language. */
-data class LanguageRow(val sourceId: Long, val categoryId: String?, val name: String)
+data class LanguageRow(val id: Long, val sourceId: Long, val categoryId: String?, val name: String)
 
 /** Projection for [MovieDao.names]. */
 data class MovieName(val id: Long, val name: String, val year: Int?, val imdbId: String?, val tmdbId: String?)
@@ -1140,8 +1141,8 @@ interface ProgrammeDao {
 
 @Dao
 interface MovieDao {
-    @Query("SELECT sourceId, categoryId, name FROM movies")
-    suspend fun languageRows(): List<LanguageRow>
+    @Query("SELECT id, sourceId, categoryId, name FROM movies WHERE id > :after ORDER BY id LIMIT :limit")
+    suspend fun languageRows(after: Long, limit: Int): List<LanguageRow>
 
     @Query(
         """SELECT id, genre, rating FROM movies
@@ -1357,8 +1358,8 @@ interface MovieDao {
 
 @Dao
 interface SeriesDao {
-    @Query("SELECT sourceId, categoryId, name FROM series")
-    suspend fun languageRows(): List<LanguageRow>
+    @Query("SELECT id, sourceId, categoryId, name FROM series WHERE id > :after ORDER BY id LIMIT :limit")
+    suspend fun languageRows(after: Long, limit: Int): List<LanguageRow>
 
     @Query(
         """SELECT id, genre FROM series

@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -128,9 +129,12 @@ private fun languageLabel(code: String): String = when (code) {
     LanguageDetector.SCRIPT_CYRILLIC -> stringResource(R.string.language_filter_script_cyrillic)
     LanguageDetector.SCRIPT_ARABIC -> stringResource(R.string.language_filter_script_arabic)
     LanguageDetector.SCRIPT_HAN -> stringResource(R.string.language_filter_script_han)
-    else -> Locale(code).getDisplayLanguage(Locale.getDefault())
-        .replaceFirstChar { it.titlecase(Locale.getDefault()) }
-        .ifBlank { code }
+    // Locale lookups are not free and a recomposition happens on every focus move; the name cannot change.
+    else -> remember(code) {
+        Locale(code).getDisplayLanguage(Locale.getDefault())
+            .replaceFirstChar { it.titlecase(Locale.getDefault()) }
+            .ifBlank { code }
+    }
 }
 
 @Composable
@@ -140,9 +144,12 @@ private fun LanguageRow(stat: LanguageFilter.Stat, hidden: Boolean, onHiddenChan
         modifier = Modifier
             .fillMaxWidth()
             .onFocusChanged { focused = it.hasFocus }
-            .then(
-                if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
-                else Modifier,
+            // Always present, only its colour changes: a modifier chain that changes shape on focus
+            // re-lays out the row on every D-pad move (docs/ARCHITECTURE.md, focus rules).
+            .border(
+                2.dp,
+                if (focused) MaterialTheme.colorScheme.primary else Color.Transparent,
+                RoundedCornerShape(12.dp),
             ),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -155,8 +162,9 @@ private fun LanguageRow(stat: LanguageFilter.Stat, hidden: Boolean, onHiddenChan
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                val samples = remember(stat.samples) { stat.samples.joinToString(" · ") }
                 Text(
-                    stat.samples.joinToString(" · "),
+                    samples,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

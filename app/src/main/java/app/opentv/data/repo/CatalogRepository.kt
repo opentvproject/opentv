@@ -194,20 +194,31 @@ class CatalogRepository(
 
     /**
      * Applies the user's hidden languages. With none hidden the upstream flow is returned as is, so the
-     * default costs nothing. Category languages are recomputed only when the category list changes.
+     * default costs nothing: no category subscription, no thread hop. Switching on the choice and not
+     * [combine]-ing it in is deliberate: a combine over the settings flow keeps the category query and the
+     * per-category regexes running for every observer even when the set is empty, which is nearly always.
+     * The category-to-language map is compared before it triggers a re-filter, because a sync rewrites the
+     * category table without usually changing any category's language, and re-filtering a 50,000-row list
+     * on a Fire Stick is not free.
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun <T> Flow<List<T>>.withoutHiddenLanguages(
         kind: StreamKind,
         sourceId: (T) -> Long,
         categoryId: (T) -> String?,
         title: (T) -> String,
-    ): Flow<List<T>> = combine(
-        this,
-        settings.hiddenLanguages,
-        categoryDao.observe(kind).map { LanguageFilter.categoryLanguages(it) },
-    ) { items, hidden, catLangs ->
-        LanguageFilter.filter(items, hidden, catLangs, sourceId, categoryId, title)
-    }.flowOn(Dispatchers.Default)
+    ): Flow<List<T>> {
+        val upstream = this
+        return settings.hiddenLanguages.flatMapLatest { hidden ->
+            if (hidden.isEmpty()) upstream
+            else combine(
+                upstream,
+                categoryDao.observe(kind).map { LanguageFilter.categoryLanguages(it) }.distinctUntilChanged(),
+            ) { items, catLangs ->
+                LanguageFilter.filter(items, hidden, catLangs, sourceId, categoryId, title)
+            }.flowOn(Dispatchers.Default)
+        }
+    }
 
     private fun Flow<List<Channel>>.langFilteredChannels() =
         withoutHiddenLanguages(StreamKind.LIVE, { it.sourceId }, { it.categoryId }, { it.name })
@@ -220,13 +231,26 @@ class CatalogRepository(
 
     /** What each detectable language holds, for the "Hide by language" picker. Reads unfiltered rows. */
     suspend fun languageCensus(): List<LanguageFilter.Stat> = withContext(Dispatchers.Default) {
-        fun cats(list: List<Category>) = LanguageFilter.categoryLanguages(list)
-        LanguageFilter.census(
-            channelDao.languageRows(), movieDao.languageRows(), seriesDao.languageRows(),
-            cats(categoryDao.allByKind(StreamKind.LIVE)),
-            cats(categoryDao.allByKind(StreamKind.MOVIE)),
-            cats(categoryDao.allByKind(StreamKind.SERIES)),
-        )
+        val census = LanguageFilter.Census()
+        suspend fun scan(
+            kind: LanguageFilter.Kind,
+            categories: StreamKind,
+            page: suspend (after: Long, limit: Int) -> List<app.opentv.data.db.LanguageRow>,
+        ) {
+            val cats = LanguageFilter.categoryLanguages(categoryDao.allByKind(categories))
+            var after = 0L
+            while (true) {
+                val rows = page(after, CENSUS_PAGE)
+                if (rows.isEmpty()) break
+                census.add(kind, rows, cats)
+                after = rows.last().id
+                if (rows.size < CENSUS_PAGE) break
+            }
+        }
+        scan(LanguageFilter.Kind.CHANNEL, StreamKind.LIVE, channelDao::languageRows)
+        scan(LanguageFilter.Kind.MOVIE, StreamKind.MOVIE, movieDao::languageRows)
+        scan(LanguageFilter.Kind.SHOW, StreamKind.SERIES, seriesDao::languageRows)
+        census.result()
     }
 
     fun observeChannels(sourceId: Long? = null, categoryId: String? = null): Flow<List<Channel>> =
@@ -1795,6 +1819,9 @@ class CatalogRepository(
 
         /** Most search results shown per kind. */
         private const val SEARCH_LIMIT = 200
+
+        /** Rows the language census reads at a time: a page of names, not the whole table, is in memory. */
+        private const val CENSUS_PAGE = 5000
 
         /** Rows fetched for the accent-blind check to pick [SEARCH_LIMIT] from. */
         private const val SEARCH_LOOSE_LIMIT = 2_000

@@ -40,10 +40,35 @@ object LanguageFilter {
         val total: Int get() = channels + movies + shows
     }
 
+    /** Which table a census page came from. */
+    enum class Kind { CHANNEL, MOVIE, SHOW }
+
     /**
-     * Counts what each detectable language holds. Undetectable items are not listed: they are never hidden,
-     * so there is nothing to choose about them.
+     * Counts what each detectable language holds, a page of rows at a time so the whole catalogue never has
+     * to sit in memory at once (a large library is 100,000+ titles, and a Fire Stick has about 1.8 GB).
+     * Undetectable items are not listed: they are never hidden, so there is nothing to choose about them.
      */
+    class Census {
+        private class Acc { var c = 0; var m = 0; var s = 0; val samples = LinkedHashSet<String>() }
+        private val acc = LinkedHashMap<String, Acc>()
+
+        fun add(kind: Kind, rows: List<app.opentv.data.db.LanguageRow>, categoryLanguages: Map<String, String>) {
+            val noCategories = categoryLanguages.isEmpty()
+            for (r in rows) {
+                val inCategory = if (noCategories) null else categoryLanguages[AppSettings.categoryKey(r.sourceId, r.categoryId)]
+                val lang = LanguageDetector.detect(r.name, inCategory) ?: continue
+                val a = acc.getOrPut(lang) { Acc() }
+                when (kind) { Kind.CHANNEL -> a.c++; Kind.MOVIE -> a.m++; Kind.SHOW -> a.s++ }
+                if (a.samples.size < SAMPLE_COUNT) a.samples += r.name
+            }
+        }
+
+        fun result(): List<Stat> =
+            acc.map { (l, a) -> Stat(l, a.c, a.m, a.s, a.samples.toList()) }
+                .sortedWith(compareByDescending<Stat> { it.total }.thenBy { it.language })
+    }
+
+    /** [Census] over lists already in memory: for tests and small inputs. */
     fun census(
         channels: List<app.opentv.data.db.LanguageRow>,
         movies: List<app.opentv.data.db.LanguageRow>,
@@ -51,23 +76,11 @@ object LanguageFilter {
         live: Map<String, String>,
         movieCats: Map<String, String>,
         showCats: Map<String, String>,
-    ): List<Stat> {
-        class Acc { var c = 0; var m = 0; var s = 0; val samples = LinkedHashSet<String>() }
-        val acc = LinkedHashMap<String, Acc>()
-        fun add(rows: List<app.opentv.data.db.LanguageRow>, cats: Map<String, String>, bump: (Acc) -> Unit) {
-            for (r in rows) {
-                val lang = LanguageDetector.detect(r.name, cats[AppSettings.categoryKey(r.sourceId, r.categoryId)]) ?: continue
-                val a = acc.getOrPut(lang) { Acc() }
-                bump(a)
-                if (a.samples.size < SAMPLE_COUNT) a.samples += r.name
-            }
-        }
-        add(channels, live) { it.c++ }
-        add(movies, movieCats) { it.m++ }
-        add(shows, showCats) { it.s++ }
-        return acc.map { (l, a) -> Stat(l, a.c, a.m, a.s, a.samples.toList()) }
-            .sortedWith(compareByDescending<Stat> { it.total }.thenBy { it.language })
-    }
+    ): List<Stat> = Census().apply {
+        add(Kind.CHANNEL, channels, live)
+        add(Kind.MOVIE, movies, movieCats)
+        add(Kind.SHOW, shows, showCats)
+    }.result()
 
     const val SAMPLE_COUNT = 3
 
@@ -84,9 +97,13 @@ object LanguageFilter {
         title: (T) -> String,
     ): List<T> {
         if (hidden.isEmpty() || items.isEmpty()) return items
-        return items.filterNot {
-            val inCategory = categoryLanguages[AppSettings.categoryKey(sourceId(it), categoryId(it))]
-            LanguageDetector.isHidden(LanguageDetector.detect(title(it), inCategory), hidden)
+        // No category names a language: skip building a "source|category" key string for every item.
+        val noCategories = categoryLanguages.isEmpty()
+        val kept = ArrayList<T>(items.size)
+        for (item in items) {
+            val inCategory = if (noCategories) null else categoryLanguages[AppSettings.categoryKey(sourceId(item), categoryId(item))]
+            if (!LanguageDetector.isHidden(LanguageDetector.detect(title(item), inCategory), hidden)) kept += item
         }
+        return kept
     }
 }

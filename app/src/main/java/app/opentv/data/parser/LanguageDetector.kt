@@ -198,14 +198,36 @@ object LanguageDetector {
 
     /** A tag at the front of [text] (or, failing that, at the end), mapped to a language. */
     private fun tagOf(text: String): String? {
-        LEADING_BRACKET.find(text)?.let { return lookup(it.groupValues[1], trusted = true) }
-        LEADING_BARE.find(text)?.let { m ->
-            lookup(m.groupValues[1], trusted = m.groupValues[2] == "|" || m.groupValues[1].uppercase() !in WORD_TAGS)
-                ?.let { return it }
+        // The regexes below are the rule; these checks only skip a regex that cannot match. Most titles
+        // ("Barbie", "The Matrix (1999)") fail them, and on a 32-bit Fire Stick three regex runs per title
+        // across a 50,000-row list is the difference between instant and a visible pause.
+        var start = 0
+        while (start < text.length && text[start].isWhitespace()) start++
+        if (start < text.length) {
+            val first = text[start]
+            if (first == '[' || first == '(') {
+                LEADING_BRACKET.find(text)?.let { return lookup(it.groupValues[1], trusted = true) }
+            } else if (asciiLetter(first)) {
+                // The tag is exactly two or three letters, so a longer word cannot be one.
+                var end = start
+                while (end < text.length && asciiLetter(text[end])) end++
+                if (end - start in 2..3) {
+                    LEADING_BARE.find(text)?.let { m ->
+                        lookup(m.groupValues[1], trusted = m.groupValues[2] == "|" || m.groupValues[1].uppercase() !in WORD_TAGS)
+                            ?.let { return it }
+                    }
+                }
+            }
         }
-        TRAILING_BRACKET.find(text)?.let { return lookup(it.groupValues[1], trusted = true) }
+        var end = text.length - 1
+        while (end >= 0 && text[end].isWhitespace()) end--
+        if (end >= 0 && (text[end] == ']' || text[end] == ')')) {
+            TRAILING_BRACKET.find(text)?.let { return lookup(it.groupValues[1], trusted = true) }
+        }
         return null
     }
+
+    private fun asciiLetter(c: Char) = c in 'A'..'Z' || c in 'a'..'z'
 
     private fun lookup(tag: String, trusted: Boolean): String? {
         val upper = tag.uppercase(Locale.ROOT)
@@ -229,6 +251,11 @@ object LanguageDetector {
             val cp = text.codePointAt(i)
             i += Character.charCount(cp)
             if (!Character.isLetter(cp)) continue
+            // ASCII is Latin by definition; skipping the script lookup for it is most of this loop's cost.
+            if (cp < 0x80) {
+                latin++
+                continue
+            }
             val script = Character.UnicodeScript.of(cp)
             if (script == Character.UnicodeScript.LATIN) {
                 latin++
