@@ -165,7 +165,7 @@ APK lands in `app/build/outputs/apk/github/debug/`. (`./gradlew assemblePlayDebu
 Run the tests:
 
 ```bash
-./gradlew test
+./gradlew :app:testGithubDebugUnitTest
 ```
 
 ## How it was built

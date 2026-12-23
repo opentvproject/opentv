@@ -29,7 +29,7 @@ bash test-run.sh        # reinstalls, launches, records to testrun.log, shows a 
 Run the automated unit tests before device checks:
 
 ```bash
-./gradlew testDebugUnitTest
+./gradlew :app:testGithubDebugUnitTest
 ```
 
 | Area | Check | Pass looks like |
@@ -49,7 +49,7 @@ Run the automated unit tests before device checks:
 ## The automated suite
 
 ```bash
-./gradlew test          # unit tests: parsers, matching, repositories, the Room migrations
+./gradlew :app:testGithubDebugUnitTest    # parsers, matching, repositories, screens, the Room migrations
 ```
 
 Everything runs on the JVM — no device, no emulator. The Room migrations are tested against
