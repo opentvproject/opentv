@@ -44,6 +44,7 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 
@@ -85,6 +86,9 @@ object ServiceLocator {
         val database: OpenTvDatabase by databaseHolder
 
         internal fun closeDatabase() {
+            // Stop the long-lived work first: it queries the database, and a query that lands
+            // after close() is the "Illegal connection pointer" this reset exists to prevent.
+            scope.cancel()
             if (databaseHolder.isInitialized()) database.close()
         }
 
