@@ -12,6 +12,7 @@ import android.content.IntentFilter
 import android.provider.Settings
 import android.view.KeyEvent.KEYCODE_BACK
 import androidx.test.core.app.ApplicationProvider
+import app.opentv.BuildConfig
 import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
@@ -26,6 +27,7 @@ import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assume.assumeFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -88,6 +90,8 @@ class QuestionsTest {
 
     @Test
     fun `the question about the background can be answered once and for all`() {
+        // Google's store doesn't let an app ask, so that build never does.
+        assumeFalse(BuildConfig.PLAY_STORE)
         val packages = shadowOf(context.packageManager)
         val page = ComponentName("com.android.settings", "com.android.settings.Allow")
         packages.addActivityIfNotPresent(page)

@@ -214,7 +214,9 @@ class AddonPagesTest {
     fun `an add-on that fails can be asked again`() {
         val harbour = harbour().also { it.failing = 503 }
         screen.show { Movies() }
-        see("Harbour answered with an error (503).", "Try again")
+        // Not at the first of its two lists to fail: the other one's answer would still be on its way.
+        screen.until("both lists have failed") { "Try again" in screen.texts() && "New" !in screen.texts() }
+        see("Harbour answered with an error (503).")
         harbour.failing = 0
         screen.press("Try again")
         see("Nosferatu", "The General")

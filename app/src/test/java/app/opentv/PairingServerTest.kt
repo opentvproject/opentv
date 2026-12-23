@@ -13,6 +13,10 @@ import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -63,10 +67,16 @@ class PairingServerTest {
 
     private fun received(): Source? = (server.state.value as? PairingServer.State.Received)?.draft
 
+    /** Waits for the television to hear of it: the phone gets its page a moment before that. */
+    private inline fun <reified S : PairingServer.State> comes(): S =
+        runBlocking { withTimeout(5_000) { server.state.filterIsInstance<S>().first() } }
+
+    private fun arrived(): Source = comes<PairingServer.State.Received>().draft
+
     @Test
     fun `a media server arrives with an address and a login, and no name`() {
         send("kind" to "jellyfin", "name" to "", "url" to " 192.168.1.5:8096 ", "username" to "alex", "password" to "p&ss word")
-        assertThat(received()).isEqualTo(
+        assertThat(arrived()).isEqualTo(
             Source(name = "", kind = SourceKind.JELLYFIN, url = "192.168.1.5:8096", username = "alex", password = "p&ss word"),
         )
     }
@@ -76,20 +86,20 @@ class PairingServerTest {
         assertThat(send("kind" to "emby", "url" to "192.168.1.5", "username" to "", "password" to "")).contains("fill in the username")
         assertThat(received()).isNull()
         send("kind" to "emby", "url" to "192.168.1.5", "username" to "alex", "password" to "")
-        assertThat(received()).isEqualTo(Source(name = "", kind = SourceKind.EMBY, url = "192.168.1.5", username = "alex"))
+        assertThat(arrived()).isEqualTo(Source(name = "", kind = SourceKind.EMBY, url = "192.168.1.5", username = "alex"))
     }
 
     @Test
     fun `a tuner is only an address`() {
         assertThat(send("kind" to "hdhomerun", "url" to "")).contains("fill in the server address")
         send("kind" to "hdhomerun", "name" to "Loft", "url" to "192.168.1.20")
-        assertThat(received()).isEqualTo(Source(name = "Loft", kind = SourceKind.HDHOMERUN, url = "192.168.1.20"))
+        assertThat(arrived()).isEqualTo(Source(name = "Loft", kind = SourceKind.HDHOMERUN, url = "192.168.1.20"))
     }
 
     @Test
     fun `providers arrive as they always have`() {
         send("kind" to "xtream", "name" to "", "url" to "http://panel.example:8080", "username" to "u", "password" to "p", "epg" to "")
-        assertThat(received()).isEqualTo(
+        assertThat(arrived()).isEqualTo(
             Source(name = "", kind = SourceKind.XTREAM, url = "http://panel.example:8080", username = "u", password = "p"),
         )
     }
@@ -115,7 +125,7 @@ class PairingServerTest {
             assertThat(server.state.value).isInstanceOf(PairingServer.State.Listening::class.java)
         }
         assertThat(send("kind" to "m3u", "url" to "http://x/list.m3u", code = wrong)).contains("Too many attempts")
-        assertThat(server.state.value).isInstanceOf(PairingServer.State.Failed::class.java)
+        comes<PairingServer.State.Failed>()
         assertThat(received()).isNull()
     }
 
@@ -145,6 +155,6 @@ class PairingServerTest {
     fun `a playlist address of any length arrives whole`() {
         val long = "http://panel.example/get.php?token=" + "abc%20d+".repeat(700)
         send("kind" to "m3u", "name" to "", "url" to long)
-        assertThat(received()?.url).isEqualTo(long)
+        assertThat(arrived().url).isEqualTo(long)
     }
 }
