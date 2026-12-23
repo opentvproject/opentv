@@ -139,6 +139,7 @@ import app.opentv.player.LivePlaybackSession
 import app.opentv.player.liveRequest
 import app.opentv.ui.RecordingBackgroundDialog
 import app.opentv.ui.RecordingBackgroundPrompt
+import app.opentv.ui.isVolumeKey
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -914,7 +915,7 @@ fun PlayerScreen(
                     if (event.type == KeyEventType.KeyUp) handleBack()
                     return@onPreviewKeyEvent true
                 }
-                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                if (event.type != KeyEventType.KeyDown || isVolumeKey(event.key)) return@onPreviewKeyEvent false
                 val digit = keyToDigit(event.key)
                 val button = playerButtonFor(event.key)
                 when {

@@ -344,7 +344,7 @@ private fun Casting(state: CastState.Casting, onStop: () -> Unit) {
  * has no use for goes on to the phone.
  */
 @Composable
-private fun VolumeKeys(onPress: (louder: Boolean) -> Boolean) {
+internal fun VolumeKeys(onPress: (louder: Boolean) -> Boolean) {
     val view = LocalView.current
     val latest by rememberUpdatedState(onPress)
     DisposableEffect(view) {

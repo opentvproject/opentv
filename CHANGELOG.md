@@ -14,6 +14,8 @@
 
 ### Fixed
 
+- **A phone's volume buttons work at the first press in the player.** With the player's buttons hidden,
+  the first press only brought those up, and nothing got louder or quieter.
 - **A tap in the list of TVs goes to the TV you meant.** A TV that answered late could push the others
   along just as you touched the list, and the picture came up on the wrong one.
 

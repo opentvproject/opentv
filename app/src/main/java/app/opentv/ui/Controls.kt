@@ -13,6 +13,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
 
 /**
  * A switch that can be seen when it is off as well. Material draws it in the colour of a hairline then,
@@ -34,6 +35,12 @@ fun OnOffSwitch(
         colors = SwitchDefaults.colors(uncheckedThumbColor = off, uncheckedBorderColor = off),
     )
 }
+
+/**
+ * A key for how loud the device is. The system sees to that, as long as no screen takes the press:
+ * a player whose buttons are hidden would only bring them up with it.
+ */
+internal fun isVolumeKey(key: Key): Boolean = key == Key.VolumeUp || key == Key.VolumeDown || key == Key.VolumeMute
 
 /** One of a few to choose from. The chosen one is coloured like the chosen row of a list. */
 @Composable

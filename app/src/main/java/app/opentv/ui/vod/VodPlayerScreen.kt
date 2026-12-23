@@ -144,6 +144,7 @@ import app.opentv.ui.player.TuningPage
 import app.opentv.ui.player.TuningSheet
 import java.util.Locale
 import app.opentv.ui.formatDuration
+import app.opentv.ui.isVolumeKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -744,7 +745,7 @@ fun VodPlayerScreen(
                         if (event.type == KeyEventType.KeyUp) handleBack()
                         true
                     }
-                    sheetOpen -> false
+                    sheetOpen || isVolumeKey(event.key) -> false
                     // "Skip intro" is on an otherwise clear screen: OK presses it.
                     event.type == KeyEventType.KeyDown && !controlsVisible && !showResume &&
                         isVodSelectKey(event.key) && skip.showing(withControls = false) && skip.press() -> true
