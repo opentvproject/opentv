@@ -765,6 +765,7 @@
     <string name="search_start_hint">Start typing to search channels, movies and shows.</string>
     <string name="search_voice">Search by voice</string>
     <string name="search_no_results">No results for “%1$s”.</string>
+    <string name="search_include_hidden">Include hidden</string>
 
     <!-- ============================ On-screen keyboard ============================ -->
     <string name="kbd_space">Space</string>

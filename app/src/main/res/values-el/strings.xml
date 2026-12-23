@@ -370,6 +370,7 @@
     <string name="search_start_hint">Ξεκινήστε να πληκτρολογείτε για αναζήτηση καναλιών, ταινιών και σειρών.</string>
     <string name="search_voice">Φωνητική αναζήτηση</string>
     <string name="search_no_results">Δεν βρέθηκαν αποτελέσματα για «%1$s».</string>
+    <string name="search_include_hidden">Συμπερίληψη κρυφών</string>
     <string name="kbd_space">Διάστημα</string>
     <string name="kbd_del">Διαγραφή</string>
     <string name="kbd_clear">Καθαρισμός</string>

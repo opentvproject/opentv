@@ -661,12 +661,14 @@ class EpgRepository(
     /**
      * Programmes whose title or description mentions [query], not yet finished, each paired with
      * the channels it airs on, as far as [visible] has them. See [GuideSearch] for the ranking.
+     * [includeHidden] also pairs them with channels hidden one by one, for Search's "Include hidden".
      */
     suspend fun searchProgrammes(
         query: String,
         nowUtcMillis: Long,
         visible: VisibleChannels,
         limit: Int = GuideSearch.RESULT_LIMIT,
+        includeHidden: Boolean = false,
     ): List<GuideSearch.Hit> = withContext(Dispatchers.IO) {
         // The guide belongs to Live TV: with that section switched off, Search finds no programmes.
         if (!settings.liveEnabled.value) return@withContext emptyList()
@@ -678,7 +680,7 @@ class EpgRepository(
             .filter { it.endUtcMillis > nowUtcMillis }
         if (found.isEmpty()) return@withContext emptyList()
         val ids = found.map { it.epgChannelId }.distinct()
-        val channels = ids.chunked(ID_CHUNK / 3).flatMap { channelDao.byEpgIds(it) }.filter(visible::lists)
+        val channels = ids.chunked(ID_CHUNK / 3).flatMap { channelDao.byEpgIds(it, includeHidden) }.filter(visible::lists)
         GuideSearch.rank(query, found, channels, nowUtcMillis, limit)
     }
 

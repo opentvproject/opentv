@@ -178,6 +178,14 @@ class AppSettings private constructor(context: Context) {
     private val _systemKeyboard = MutableStateFlow(prefs.getBoolean(KEY_SYSTEM_KEYBOARD, false))
     val systemKeyboard: StateFlow<Boolean> = _systemKeyboard.asStateFlow()
 
+    /**
+     * Search also finds what the viewer hid: channels hidden one by one and Movies or Shows
+     * categories hidden from their tabs. Off by default, so hiding means hidden (#145). Categories
+     * behind the PIN and switched-off Live categories stay out either way.
+     */
+    private val _searchIncludeHidden = MutableStateFlow(prefs.getBoolean(KEY_SEARCH_INCLUDE_HIDDEN, false))
+    val searchIncludeHidden: StateFlow<Boolean> = _searchIncludeHidden.asStateFlow()
+
     /** The live stream-health readout over the picture. Off until asked for. */
     private val _statsOverlayEnabled = MutableStateFlow(prefs.getBoolean(KEY_STATS_OVERLAY, false))
     val statsOverlayEnabled: StateFlow<Boolean> = _statsOverlayEnabled.asStateFlow()
@@ -233,6 +241,11 @@ class AppSettings private constructor(context: Context) {
     fun setSystemKeyboard(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_SYSTEM_KEYBOARD, enabled).apply()
         _systemKeyboard.value = enabled
+    }
+
+    fun setSearchIncludeHidden(include: Boolean) {
+        prefs.edit().putBoolean(KEY_SEARCH_INCLUDE_HIDDEN, include).apply()
+        _searchIncludeHidden.value = include
     }
 
     fun setStatsOverlayEnabled(enabled: Boolean) {
@@ -1375,6 +1388,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_SUBTITLES = "subtitles_enabled"
         private const val KEY_STATS_OVERLAY = "stats_overlay_enabled"
         private const val KEY_SYSTEM_KEYBOARD = "system_keyboard"
+        private const val KEY_SEARCH_INCLUDE_HIDDEN = "search_include_hidden"
         private const val KEY_AUTO_SWITCH = "auto_switch_on_buffering"
         private const val KEY_USE_OPTIMISED = "use_optimised_copies"
         private const val KEY_OPTIMISE_SCOPE = "optimise_scope"

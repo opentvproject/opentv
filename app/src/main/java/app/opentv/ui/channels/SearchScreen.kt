@@ -13,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.filled.Backspace
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.IconButton
 import android.widget.Toast
 import androidx.compose.material3.Icon
@@ -57,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -106,6 +109,8 @@ fun SearchScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val externalDefault by remember { ServiceLocator.get(context).settings.externalPlayerDefault }.collectAsState()
+    val settings = remember { ServiceLocator.get(context).settings }
+    val includeHidden by settings.searchIncludeHidden.collectAsState()
     val channelResults by viewModel.searchResults.collectAsState()
     val movieResults by vodViewModel.movieResults.collectAsState()
     val seriesResults by vodViewModel.seriesResults.collectAsState()
@@ -141,6 +146,9 @@ fun SearchScreen(
             voiceStarted = true
             listen()
         }
+    }
+    val includeHiddenToggle: @Composable () -> Unit = {
+        IncludeHiddenToggle(checked = includeHidden, onToggle = { settings.setSearchIncludeHidden(!includeHidden) })
     }
     val micButton: @Composable () -> Unit = {
         if (voiceAvailable) {
@@ -224,6 +232,7 @@ fun SearchScreen(
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f),
                 )
+                includeHiddenToggle()
                 micButton()
                 OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
             }
@@ -267,7 +276,8 @@ fun SearchScreen(
                 modifier = Modifier.weight(1f),
             )
             Spacer(Modifier.width(12.dp))
-            // Beside Done, in the row above the keyboard: Up from the keyboard reaches both.
+            // Beside the mic and Done, in the row above the keyboard: Up from the keyboard reaches them all.
+            includeHiddenToggle()
             micButton()
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
@@ -288,6 +298,31 @@ fun SearchScreen(
             Column(Modifier.weight(1f).fillMaxSize()) { results() }
         }
     }
+}
+
+/**
+ * "Include hidden": search what the viewer hid as well (#145). Remembered, off by default. A row of
+ * its own rather than the Checkbox's own click, so the remote focuses one thing with a label. Focus
+ * changes only colours: the modifier chain keeps its shape while focused.
+ */
+@Composable
+private fun IncludeHiddenToggle(checked: Boolean, onToggle: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Row(
+        Modifier
+            .onFocusChanged { focused = it.isFocused }
+            .clip(RoundedCornerShape(8.dp))
+            .background(if (focused) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+            .border(2.dp, if (focused) MaterialTheme.colorScheme.primary else Color.Transparent, RoundedCornerShape(8.dp))
+            .clickable(onClick = onToggle)
+            .focusable()
+            .padding(end = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(6.dp))
+        Text(stringResource(R.string.search_include_hidden), style = MaterialTheme.typography.bodyLarge)
+    }
+    Spacer(Modifier.width(8.dp))
 }
 
 @Composable

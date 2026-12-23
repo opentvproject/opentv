@@ -370,6 +370,7 @@
     <string name="search_start_hint">Начните вводить, чтобы найти каналы, фильмы и сериалы.</string>
     <string name="search_voice">Голосовой поиск</string>
     <string name="search_no_results">Нет результатов по запросу «%1$s».</string>
+    <string name="search_include_hidden">Включая скрытые</string>
     <string name="kbd_space">Пробел</string>
     <string name="kbd_del">Удал.</string>
     <string name="kbd_clear">Очистить</string>

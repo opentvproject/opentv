@@ -366,13 +366,13 @@ interface ChannelDao {
     @Query(
         """
         SELECT * FROM channels
-        WHERE hidden = 0 AND $LIVE_ON
+        WHERE (:includeHidden = 1 OR hidden = 0) AND $LIVE_ON
           AND (epgOverrideId IN (:epgIds) OR epgChannelId IN (:epgIds) OR matchedEpgId IN (:epgIds))
         ORDER BY sortIndex, displayName
         LIMIT 2000
         """
     )
-    suspend fun byEpgIds(epgIds: List<String>): List<Channel>
+    suspend fun byEpgIds(epgIds: List<String>, includeHidden: Boolean = false): List<Channel>
 
     /** Channels carrying a choice a backup has to keep: starred, hidden, renamed or a picked guide. */
     @Query(

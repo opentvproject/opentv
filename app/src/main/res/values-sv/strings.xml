@@ -370,6 +370,7 @@
     <string name="search_start_hint">Börja skriva för att söka bland kanaler, filmer och serier.</string>
     <string name="search_voice">Sök med rösten</string>
     <string name="search_no_results">Inga resultat för ”%1$s”.</string>
+    <string name="search_include_hidden">Ta med dolda</string>
     <string name="kbd_space">Mellanslag</string>
     <string name="kbd_del">Radera</string>
     <string name="kbd_clear">Rensa</string>

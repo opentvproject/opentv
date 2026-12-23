@@ -370,6 +370,7 @@
     <string name="search_start_hint">Begin met typen om zenders, films en series te zoeken.</string>
     <string name="search_voice">Zoeken met je stem</string>
     <string name="search_no_results">Geen resultaten voor “%1$s”.</string>
+    <string name="search_include_hidden">Verborgen meenemen</string>
     <string name="kbd_space">Spatie</string>
     <string name="kbd_del">Wis</string>
     <string name="kbd_clear">Wissen</string>

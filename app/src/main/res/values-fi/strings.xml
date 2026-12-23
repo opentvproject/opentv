@@ -370,6 +370,7 @@
     <string name="search_start_hint">Ala kirjoittaa etsiäksesi kanavia, elokuvia ja sarjoja.</string>
     <string name="search_voice">Puhehaku</string>
     <string name="search_no_results">Ei tuloksia haulle ”%1$s”.</string>
+    <string name="search_include_hidden">Sisällytä piilotetut</string>
     <string name="kbd_space">Väli</string>
     <string name="kbd_del">Poista</string>
     <string name="kbd_clear">Tyhjennä</string>

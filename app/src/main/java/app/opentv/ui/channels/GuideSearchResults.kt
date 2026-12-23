@@ -82,11 +82,13 @@ class GuideSearchViewModel(app: Application) : AndroidViewModel(app) {
             .debounce(300)
             .distinctUntilChanged()
             .combine(graph.catalogRepository.observeVisible(), ::Pair)
-            .flatMapLatest { (q, visible) ->
+            .combine(graph.settings.searchIncludeHidden, ::Pair)
+            .flatMapLatest { (search, includeHidden) ->
+                val (q, visible) = search
                 flow {
                     emit(
                         if (q.length < 2) emptyList()
-                        else runCatching { graph.epgRepository.searchProgrammes(q, System.currentTimeMillis(), visible) }
+                        else runCatching { graph.epgRepository.searchProgrammes(q, System.currentTimeMillis(), visible, includeHidden = includeHidden) }
                             .getOrDefault(emptyList()),
                     )
                 }

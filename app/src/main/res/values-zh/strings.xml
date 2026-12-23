@@ -370,6 +370,7 @@
     <string name="search_start_hint">开始输入以搜索频道、电影和剧集。</string>
     <string name="search_voice">语音搜索</string>
     <string name="search_no_results">没有找到与“%1$s”相关的结果。</string>
+    <string name="search_include_hidden">包括已隐藏的</string>
     <string name="kbd_space">空格</string>
     <string name="kbd_del">删除</string>
     <string name="kbd_clear">清空</string>
