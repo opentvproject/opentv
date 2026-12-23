@@ -60,6 +60,11 @@
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
+    <!-- The Wi-Fi permissions above would otherwise count as "needs Wi-Fi", and Google Play would keep
+         the app from boxes that only have a network cable. -->
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
 
     <!-- So the app can tell whether the device has a real battery-optimisation screen. -->
     <queries>
