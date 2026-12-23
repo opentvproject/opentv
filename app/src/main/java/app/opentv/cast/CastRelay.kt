@@ -303,6 +303,8 @@ class CastRelay(
         gapNanos = PIECES_GAP_NANOS
         val list = mediaList(listIn(response))
         val media = HlsPlaylist.parse(list.text, list.url) as? HlsPlaylist.Media ?: throw IOException("The playlist lists no pieces")
+        // Pieces of another kind (fMP4) have a beginning of their own, and don't make one stream.
+        if (media.segments.any { it.init != null }) throw HlsPlaylist.Unsupported("The pieces are of another kind")
         isFilm = media.ended
         if (isFilm) segmenter.holdAll()
         // A film can be begun anywhere, but only at the beginning of a piece.
@@ -317,6 +319,8 @@ class CastRelay(
             if (upstreamFailed || (System.nanoTime() - asked) / 1_000_000 > FIRST_PLAYLIST_WAIT_MILLIS) throw IOException("Nothing came in")
             Thread.sleep(20)
         }
+        // A film none of whose pieces could be had is over before it began.
+        if (segmenter.producedCount == 0L) throw IOException("Nothing came in")
         kind = Kind.TS_LIVE
         workers.execute { acceptLoop(socket) }
         return Started(
