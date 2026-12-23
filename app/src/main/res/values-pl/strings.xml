@@ -688,6 +688,14 @@
     <string name="prefix_done_message">Ukryto: %1$s. Wyłączono: %2$s.</string>
     <string name="prefix_replaces_undo">Cofnąć można tylko ostatni filtr. Ten filtr zastąpi cofnięcie poprzedniego filtra (%1$s).</string>
     <string name="prefix_save_failed">Nic nie zostało ukryte: nie udało się zapisać danych do cofnięcia. Zwolnij trochę miejsca i spróbuj ponownie.</string>
+    <string name="language_filter_title">Ukryj według języka</string>
+    <string name="language_filter_subtitle">Ukryj kanały, filmy i seriale w językach, których nie oglądasz</string>
+    <string name="language_filter_loading">Odczytywanie biblioteki…</string>
+    <string name="language_filter_empty">Nie rozpoznano żadnego języka. Pozycje bez tagu języka nigdy nie są ukrywane.</string>
+    <string name="language_filter_counts">Kanały: %1$d · Filmy: %2$d · Seriale: %3$d</string>
+    <string name="language_filter_script_cyrillic">Cyrylica (rosyjski, ukraiński, bułgarski…)</string>
+    <string name="language_filter_script_arabic">Pismo arabskie (arabski, perski, urdu…)</string>
+    <string name="language_filter_script_han">Tylko znaki chińskie</string>
     <string name="settings_manage_categories_button">Zarządzaj kategoriami (kolejność lub ukrywanie)</string>
     <string name="categories_count_summary">Kategorie: %1$d (ukryte: %2$d)</string>
     <string name="categories_show_all">Pokaż wszystkie</string>

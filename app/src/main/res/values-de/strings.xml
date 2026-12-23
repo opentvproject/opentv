@@ -666,6 +666,14 @@
     <string name="prefix_done_message">%1$s ausgeblendet und %2$s ausgeschaltet.</string>
     <string name="prefix_replaces_undo">Nur der letzte Filter kann rückgängig gemacht werden. Dieser ersetzt das Rückgängigmachen deines vorherigen Filters (%1$s).</string>
     <string name="prefix_save_failed">Nichts wurde ausgeblendet: Die Daten zum Rückgängigmachen konnten nicht gespeichert werden. Gib etwas Speicher frei und versuche es erneut.</string>
+    <string name="language_filter_title">Nach Sprache ausblenden</string>
+    <string name="language_filter_subtitle">Sender, Filme und Serien in Sprachen ausblenden, die du nicht schaust</string>
+    <string name="language_filter_loading">Deine Bibliothek wird gelesen…</string>
+    <string name="language_filter_empty">Es konnte keine Sprache erkannt werden. Einträge ohne Sprachkürzel werden nie ausgeblendet.</string>
+    <string name="language_filter_counts">%1$d Sender · %2$d Filme · %3$d Serien</string>
+    <string name="language_filter_script_cyrillic">Kyrillische Schrift (Russisch, Ukrainisch, Bulgarisch…)</string>
+    <string name="language_filter_script_arabic">Arabische Schrift (Arabisch, Persisch, Urdu…)</string>
+    <string name="language_filter_script_han">Nur chinesische Schriftzeichen</string>
     <string name="settings_manage_categories_button">Kategorien verwalten (sortieren oder ausblenden)</string>
     <string name="categories_count_summary">%1$d Kategorien (%2$d ausgeblendet)</string>
     <string name="categories_show_all">Alle anzeigen</string>

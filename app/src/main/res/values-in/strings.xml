@@ -655,6 +655,14 @@
     <string name="prefix_done_message">%1$s disembunyikan dan %2$s dimatikan.</string>
     <string name="prefix_replaces_undo">Hanya filter terakhir yang dapat diurungkan. Filter ini menggantikan urungan untuk filter Anda sebelumnya (%1$s).</string>
     <string name="prefix_save_failed">Tidak ada yang disembunyikan: catatan urungan tidak dapat disimpan. Kosongkan sebagian penyimpanan dan coba lagi.</string>
+    <string name="language_filter_title">Sembunyikan menurut bahasa</string>
+    <string name="language_filter_subtitle">Sembunyikan saluran, film, dan acara TV dalam bahasa yang tidak Anda tonton</string>
+    <string name="language_filter_loading">Membaca pustaka Anda…</string>
+    <string name="language_filter_empty">Tidak ada bahasa yang dapat dikenali. Item tanpa tag bahasa tidak pernah disembunyikan.</string>
+    <string name="language_filter_counts">%1$d saluran · %2$d film · %3$d acara TV</string>
+    <string name="language_filter_script_cyrillic">Aksara Sirilik (Rusia, Ukraina, Bulgaria…)</string>
+    <string name="language_filter_script_arabic">Aksara Arab (Arab, Persia, Urdu…)</string>
+    <string name="language_filter_script_han">Hanya karakter Tionghoa</string>
     <string name="settings_manage_categories_button">Kelola kategori (susun ulang atau sembunyikan)</string>
     <string name="categories_count_summary">%1$d kategori (%2$d tersembunyi)</string>
     <string name="categories_show_all">Tampilkan semua</string>

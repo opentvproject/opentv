@@ -655,6 +655,14 @@
     <string name="prefix_done_message">Đã ẩn %1$s và tắt %2$s.</string>
     <string name="prefix_replaces_undo">Chỉ có thể hoàn tác bộ lọc gần nhất. Bộ lọc này sẽ thay thế thao tác hoàn tác của bộ lọc trước đó của bạn (%1$s).</string>
     <string name="prefix_save_failed">Chưa ẩn gì cả: không thể lưu dữ liệu hoàn tác. Hãy giải phóng bớt dung lượng và thử lại.</string>
+    <string name="language_filter_title">Ẩn theo ngôn ngữ</string>
+    <string name="language_filter_subtitle">Ẩn kênh, phim và phim bộ bằng những ngôn ngữ bạn không xem</string>
+    <string name="language_filter_loading">Đang đọc thư viện của bạn…</string>
+    <string name="language_filter_empty">Không nhận diện được ngôn ngữ nào. Các mục không có thẻ ngôn ngữ sẽ không bao giờ bị ẩn.</string>
+    <string name="language_filter_counts">%1$d kênh · %2$d phim · %3$d phim bộ</string>
+    <string name="language_filter_script_cyrillic">Chữ Kirin (tiếng Nga, tiếng Ukraina, tiếng Bulgaria…)</string>
+    <string name="language_filter_script_arabic">Chữ Ả Rập (tiếng Ả Rập, tiếng Ba Tư, tiếng Urdu…)</string>
+    <string name="language_filter_script_han">Chỉ chữ Hán</string>
     <string name="settings_manage_categories_button">Quản lý danh mục (sắp xếp hoặc ẩn)</string>
     <string name="categories_count_summary">%1$d danh mục (%2$d đã ẩn)</string>
     <string name="categories_show_all">Hiện tất cả</string>

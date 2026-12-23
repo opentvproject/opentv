@@ -669,6 +669,14 @@
     <string name="prefix_done_message">Ocultou %1$s e desativou %2$s.</string>
     <string name="prefix_replaces_undo">Só é possível anular o último filtro. Este substitui a anulação do seu filtro anterior (%1$s).</string>
     <string name="prefix_save_failed">Nada foi ocultado: não foi possível guardar o registo para anular. Liberte algum espaço de armazenamento e tente novamente.</string>
+    <string name="language_filter_title">Ocultar por idioma</string>
+    <string name="language_filter_subtitle">Oculte canais, filmes e séries em idiomas que não vê</string>
+    <string name="language_filter_loading">A ler a sua biblioteca…</string>
+    <string name="language_filter_empty">Não foi possível identificar nenhum idioma. Os itens sem etiqueta de idioma nunca são ocultados.</string>
+    <string name="language_filter_counts">%1$d canais · %2$d filmes · %3$d séries</string>
+    <string name="language_filter_script_cyrillic">Alfabeto cirílico (russo, ucraniano, búlgaro…)</string>
+    <string name="language_filter_script_arabic">Alfabeto árabe (árabe, persa, urdu…)</string>
+    <string name="language_filter_script_han">Apenas caracteres chineses</string>
     <string name="settings_manage_categories_button">Gerir categorias (reordenar ou ocultar)</string>
     <string name="categories_count_summary">%1$d categorias (%2$d ocultas)</string>
     <string name="categories_show_all">Mostrar todas</string>

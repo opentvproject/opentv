@@ -666,6 +666,14 @@
     <string name="prefix_done_message">Dolde %1$s och stängde av %2$s.</string>
     <string name="prefix_replaces_undo">Bara det senaste filtret kan ångras. Det här ersätter ångra för ditt förra filter (%1$s).</string>
     <string name="prefix_save_failed">Inget doldes: informationen för att ångra kunde inte sparas. Frigör lite lagringsutrymme och försök igen.</string>
+    <string name="language_filter_title">Dölj efter språk</string>
+    <string name="language_filter_subtitle">Dölj kanaler, filmer och serier på språk du inte tittar på</string>
+    <string name="language_filter_loading">Läser ditt bibliotek…</string>
+    <string name="language_filter_empty">Inget språk kunde identifieras. Objekt utan språkmärkning döljs aldrig.</string>
+    <string name="language_filter_counts">%1$d kanaler · %2$d filmer · %3$d serier</string>
+    <string name="language_filter_script_cyrillic">Kyrillisk skrift (ryska, ukrainska, bulgariska…)</string>
+    <string name="language_filter_script_arabic">Arabisk skrift (arabiska, persiska, urdu…)</string>
+    <string name="language_filter_script_han">Endast kinesiska tecken</string>
     <string name="settings_manage_categories_button">Hantera kategorier (ordna om eller dölj)</string>
     <string name="categories_count_summary">%1$d kategorier (%2$d dolda)</string>
     <string name="categories_show_all">Visa alla</string>

@@ -666,6 +666,14 @@
     <string name="prefix_done_message">Skjulte %1$s og slo av %2$s.</string>
     <string name="prefix_replaces_undo">Bare det siste filteret kan angres. Dette erstatter angremuligheten for det forrige filteret ditt (%1$s).</string>
     <string name="prefix_save_failed">Ingenting ble skjult: angreinformasjonen kunne ikke lagres. Frigjør litt lagringsplass og prøv igjen.</string>
+    <string name="language_filter_title">Skjul etter språk</string>
+    <string name="language_filter_subtitle">Skjul kanaler, filmer og serier på språk du ikke ser på</string>
+    <string name="language_filter_loading">Leser biblioteket ditt…</string>
+    <string name="language_filter_empty">Ingen språk kunne gjenkjennes. Elementer uten språkmerke skjules aldri.</string>
+    <string name="language_filter_counts">%1$d kanaler · %2$d filmer · %3$d serier</string>
+    <string name="language_filter_script_cyrillic">Kyrillisk skrift (russisk, ukrainsk, bulgarsk…)</string>
+    <string name="language_filter_script_arabic">Arabisk skrift (arabisk, persisk, urdu…)</string>
+    <string name="language_filter_script_han">Bare kinesiske tegn</string>
     <string name="settings_manage_categories_button">Administrer kategorier (rekkefølge eller skjul)</string>
     <string name="categories_count_summary">%1$d kategorier (%2$d skjult)</string>
     <string name="categories_show_all">Vis alle</string>

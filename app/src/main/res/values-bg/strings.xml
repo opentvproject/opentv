@@ -666,6 +666,14 @@
     <string name="prefix_done_message">Скрити: %1$s. Изключени: %2$s.</string>
     <string name="prefix_replaces_undo">Само последният филтър може да бъде отменен. Този заменя отмяната на предишния ви филтър (%1$s).</string>
     <string name="prefix_save_failed">Нищо не беше скрито: данните за отмяна не можаха да бъдат запазени. Освободете място в хранилището и опитайте отново.</string>
+    <string name="language_filter_title">Скриване по език</string>
+    <string name="language_filter_subtitle">Скрийте канали, филми и сериали на езици, които не гледате</string>
+    <string name="language_filter_loading">Четене на библиотеката ви…</string>
+    <string name="language_filter_empty">Не беше разпознат нито един език. Елементи без езиков етикет никога не се скриват.</string>
+    <string name="language_filter_counts">Канали: %1$d · Филми: %2$d · Сериали: %3$d</string>
+    <string name="language_filter_script_cyrillic">Кирилица (руски, украински, български…)</string>
+    <string name="language_filter_script_arabic">Арабска писменост (арабски, персийски, урду…)</string>
+    <string name="language_filter_script_han">Само китайски йероглифи</string>
     <string name="settings_manage_categories_button">Управление на категориите (пренареждане или скриване)</string>
     <string name="categories_count_summary">%1$d категории (%2$d скрити)</string>
     <string name="categories_show_all">Покажи всички</string>

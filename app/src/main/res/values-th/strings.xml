@@ -655,6 +655,14 @@
     <string name="prefix_done_message">ซ่อน %1$s และปิด %2$s แล้ว</string>
     <string name="prefix_replaces_undo">เลิกทำได้เฉพาะตัวกรองล่าสุดเท่านั้น ตัวกรองนี้จะแทนที่การเลิกทำของตัวกรองก่อนหน้า (%1$s)</string>
     <string name="prefix_save_failed">ไม่มีสิ่งใดถูกซ่อน: บันทึกข้อมูลสำหรับเลิกทำไม่ได้ ลองเพิ่มพื้นที่เก็บข้อมูลแล้วลองอีกครั้ง</string>
+    <string name="language_filter_title">ซ่อนตามภาษา</string>
+    <string name="language_filter_subtitle">ซ่อนช่อง ภาพยนตร์ และซีรีส์ในภาษาที่คุณไม่ได้ดู</string>
+    <string name="language_filter_loading">กำลังอ่านคลังของคุณ…</string>
+    <string name="language_filter_empty">ไม่สามารถระบุภาษาใดได้ รายการที่ไม่มีแท็กภาษาจะไม่ถูกซ่อน</string>
+    <string name="language_filter_counts">ช่อง %1$d · ภาพยนตร์ %2$d · ซีรีส์ %3$d</string>
+    <string name="language_filter_script_cyrillic">อักษรซีริลลิก (รัสเซีย ยูเครน บัลแกเรีย…)</string>
+    <string name="language_filter_script_arabic">อักษรอาหรับ (อาหรับ เปอร์เซีย อูรดู…)</string>
+    <string name="language_filter_script_han">อักษรจีนเท่านั้น</string>
     <string name="settings_manage_categories_button">จัดการหมวดหมู่ (จัดเรียงหรือซ่อน)</string>
     <string name="categories_count_summary">%1$d หมวดหมู่ (ซ่อน %2$d)</string>
     <string name="categories_show_all">แสดงทั้งหมด</string>

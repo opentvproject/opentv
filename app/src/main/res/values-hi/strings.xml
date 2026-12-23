@@ -666,6 +666,14 @@
     <string name="prefix_done_message">छिपाया गया: %1$s। बंद किया गया: %2$s।</string>
     <string name="prefix_replaces_undo">केवल अंतिम फ़िल्टर पूर्ववत किया जा सकता है। यह आपके पिछले फ़िल्टर (%1$s) को पूर्ववत करने के विकल्प की जगह ले लेगा।</string>
     <string name="prefix_save_failed">कुछ भी नहीं छिपाया गया: पूर्ववत करने का रिकॉर्ड सहेजा नहीं जा सका। थोड़ी स्टोरेज खाली करें और फिर से कोशिश करें।</string>
+    <string name="language_filter_title">भाषा के अनुसार छिपाएं</string>
+    <string name="language_filter_subtitle">उन भाषाओं के चैनल, फ़िल्में और शोज़ छिपाएं जो आप नहीं देखते</string>
+    <string name="language_filter_loading">आपकी लाइब्रेरी पढ़ी जा रही है…</string>
+    <string name="language_filter_empty">कोई भाषा पहचानी नहीं जा सकी। बिना भाषा टैग वाले आइटम कभी नहीं छिपाए जाते।</string>
+    <string name="language_filter_counts">%1$d चैनल · %2$d फ़िल्में · %3$d शोज़</string>
+    <string name="language_filter_script_cyrillic">सिरिलिक लिपि (रूसी, यूक्रेनी, बल्गेरियाई…)</string>
+    <string name="language_filter_script_arabic">अरबी लिपि (अरबी, फ़ारसी, उर्दू…)</string>
+    <string name="language_filter_script_han">केवल चीनी अक्षर</string>
     <string name="settings_manage_categories_button">श्रेणियां प्रबंधित करें (क्रम बदलें या छिपाएं)</string>
     <string name="categories_count_summary">%1$d श्रेणियां (%2$d छिपी हुई)</string>
     <string name="categories_show_all">सभी दिखाएं</string>

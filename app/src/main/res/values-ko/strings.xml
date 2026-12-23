@@ -655,6 +655,14 @@
     <string name="prefix_done_message">%1$s 숨김, %2$s 끔.</string>
     <string name="prefix_replaces_undo">마지막 필터만 실행 취소할 수 있습니다. 이 필터를 적용하면 이전 필터(%1$s)는 실행 취소할 수 없게 됩니다.</string>
     <string name="prefix_save_failed">아무것도 숨기지 않았습니다. 실행 취소 기록을 저장할 수 없습니다. 저장 공간을 확보한 후 다시 시도하세요.</string>
+    <string name="language_filter_title">언어별 숨기기</string>
+    <string name="language_filter_subtitle">시청하지 않는 언어의 채널, 영화, 시리즈를 숨깁니다</string>
+    <string name="language_filter_loading">라이브러리를 읽는 중…</string>
+    <string name="language_filter_empty">언어를 식별할 수 없습니다. 언어 태그가 없는 항목은 숨겨지지 않습니다.</string>
+    <string name="language_filter_counts">채널 %1$d개 · 영화 %2$d편 · 시리즈 %3$d편</string>
+    <string name="language_filter_script_cyrillic">키릴 문자 (러시아어, 우크라이나어, 불가리아어…)</string>
+    <string name="language_filter_script_arabic">아랍 문자 (아랍어, 페르시아어, 우르두어…)</string>
+    <string name="language_filter_script_han">한자만 사용</string>
     <string name="settings_manage_categories_button">카테고리 관리(순서 변경 또는 숨기기)</string>
     <string name="categories_count_summary">카테고리 %1$d개(%2$d개 숨김)</string>
     <string name="categories_show_all">모두 표시</string>

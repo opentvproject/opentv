@@ -655,6 +655,14 @@
     <string name="prefix_done_message">%1$sを非表示にし、%2$sをオフにしました。</string>
     <string name="prefix_replaces_undo">元に戻せるのは最後のフィルターだけです。このフィルターを適用すると、前回のフィルター（%1$s）は元に戻せなくなります。</string>
     <string name="prefix_save_failed">何も非表示にしていません。元に戻すための記録を保存できませんでした。空き容量を確保してもう一度お試しください。</string>
+    <string name="language_filter_title">言語で非表示</string>
+    <string name="language_filter_subtitle">視聴しない言語のチャンネル、映画、TV番組を非表示にします</string>
+    <string name="language_filter_loading">ライブラリを読み込んでいます…</string>
+    <string name="language_filter_empty">言語を特定できませんでした。言語タグのない項目は非表示になりません。</string>
+    <string name="language_filter_counts">チャンネル %1$d · 映画 %2$d · TV番組 %3$d</string>
+    <string name="language_filter_script_cyrillic">キリル文字（ロシア語、ウクライナ語、ブルガリア語…）</string>
+    <string name="language_filter_script_arabic">アラビア文字（アラビア語、ペルシア語、ウルドゥー語…）</string>
+    <string name="language_filter_script_han">漢字のみ</string>
     <string name="settings_manage_categories_button">カテゴリを管理（並べ替え・非表示）</string>
     <string name="categories_count_summary">%1$d件のカテゴリ（%2$d件非表示）</string>
     <string name="categories_show_all">すべて表示</string>

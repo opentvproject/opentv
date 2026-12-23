@@ -710,6 +710,14 @@
     <string name="prefix_done_message">تم إخفاء %1$s وإيقاف %2$s.</string>
     <string name="prefix_replaces_undo">يمكن التراجع عن آخر فلتر فقط. هذا الفلتر يحل محل التراجع عن فلترك السابق (%1$s).</string>
     <string name="prefix_save_failed">لم يتم إخفاء أي شيء: تعذّر حفظ سجل التراجع. أفرغ بعض مساحة التخزين وحاول مرة أخرى.</string>
+    <string name="language_filter_title">الإخفاء حسب اللغة</string>
+    <string name="language_filter_subtitle">أخفِ القنوات والأفلام والمسلسلات باللغات التي لا تشاهدها</string>
+    <string name="language_filter_loading">جارٍ قراءة مكتبتك…</string>
+    <string name="language_filter_empty">تعذّر التعرف على أي لغة. العناصر التي لا تحمل وسم لغة لا تُخفى أبدًا.</string>
+    <string name="language_filter_counts">القنوات: %1$d · الأفلام: %2$d · المسلسلات: %3$d</string>
+    <string name="language_filter_script_cyrillic">الكتابة السيريلية (الروسية، الأوكرانية، البلغارية…)</string>
+    <string name="language_filter_script_arabic">الكتابة العربية (العربية، الفارسية، الأردية…)</string>
+    <string name="language_filter_script_han">الحروف الصينية فقط</string>
     <string name="settings_manage_categories_button">إدارة الفئات (إعادة الترتيب أو الإخفاء)</string>
     <string name="categories_count_summary">%1$d فئة (%2$d مخفية)</string>
     <string name="categories_show_all">إظهار الكل</string>

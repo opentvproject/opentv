@@ -677,6 +677,14 @@
     <string name="prefix_done_message">Sakriveno: %1$s. Isključeno: %2$s.</string>
     <string name="prefix_replaces_undo">Može se poništiti samo zadnji filtar. Ovaj zamjenjuje poništavanje vašeg prethodnog filtra (%1$s).</string>
     <string name="prefix_save_failed">Ništa nije sakriveno: podaci za poništavanje nisu se mogli spremiti. Oslobodite malo prostora za pohranu i pokušajte ponovno.</string>
+    <string name="language_filter_title">Sakrij prema jeziku</string>
+    <string name="language_filter_subtitle">Sakrijte kanale, filmove i serije na jezicima koje ne gledate</string>
+    <string name="language_filter_loading">Čitanje vaše biblioteke…</string>
+    <string name="language_filter_empty">Nijedan jezik nije prepoznat. Stavke bez jezične oznake nikada se ne skrivaju.</string>
+    <string name="language_filter_counts">Kanali: %1$d · Filmovi: %2$d · Serije: %3$d</string>
+    <string name="language_filter_script_cyrillic">Ćirilica (ruski, ukrajinski, bugarski…)</string>
+    <string name="language_filter_script_arabic">Arapsko pismo (arapski, perzijski, urdu…)</string>
+    <string name="language_filter_script_han">Samo kineski znakovi</string>
     <string name="settings_manage_categories_button">Upravljaj kategorijama (redoslijed ili skrivanje)</string>
     <string name="categories_count_summary">Kategorija: %1$d (skriveno: %2$d)</string>
     <string name="categories_show_all">Prikaži sve</string>

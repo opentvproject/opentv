@@ -666,6 +666,14 @@
     <string name="prefix_done_message">Vous avez masqué %1$s et désactivé %2$s.</string>
     <string name="prefix_replaces_undo">Seul le dernier filtre peut être annulé. Celui-ci remplace l\'annulation de votre filtre précédent (%1$s).</string>
     <string name="prefix_save_failed">Rien n\'a été masqué : les données d\'annulation n\'ont pas pu être enregistrées. Libérez de l\'espace de stockage et réessayez.</string>
+    <string name="language_filter_title">Masquer par langue</string>
+    <string name="language_filter_subtitle">Masquez les chaînes, films et séries dans les langues que vous ne regardez pas</string>
+    <string name="language_filter_loading">Lecture de votre bibliothèque…</string>
+    <string name="language_filter_empty">Aucune langue n\'a pu être identifiée. Les éléments sans étiquette de langue ne sont jamais masqués.</string>
+    <string name="language_filter_counts">%1$d chaînes · %2$d films · %3$d séries</string>
+    <string name="language_filter_script_cyrillic">Alphabet cyrillique (russe, ukrainien, bulgare…)</string>
+    <string name="language_filter_script_arabic">Alphabet arabe (arabe, persan, ourdou…)</string>
+    <string name="language_filter_script_han">Caractères chinois uniquement</string>
     <string name="settings_manage_categories_button">Gérer les catégories (réorganiser ou masquer)</string>
     <string name="categories_count_summary">%1$d catégories (%2$d masquées)</string>
     <string name="categories_show_all">Tout afficher</string>
