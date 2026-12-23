@@ -12,8 +12,11 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.work.SyncWorker
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -37,6 +40,10 @@ class RefreshRetryTest {
             ),
         )
     }
+
+    /** The database outlives a test, and a provider that another one left in it would count here. */
+    @Before
+    fun setUp() = runBlocking<Unit> { withContext(Dispatchers.IO) { ServiceLocator.get(app).database.clearAllTables() } }
 
     @After
     fun tidyUp() = runBlocking<Unit> { added.forEach { sources.delete(it) } }

@@ -14,8 +14,8 @@ android {
         applicationId = "app.opentv"
         minSdk = 23
         targetSdk = 36
-        versionCode = 47
-        versionName = "0.16.1"
+        versionCode = 48
+        versionName = "0.16.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // What this app is known by at Trakt and at OpenSubtitles: -PTRAKT_CLIENT_ID=… or an
@@ -114,6 +114,9 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            // 1.2 MB of tables for ciphers that nothing here uses: of BouncyCastle, the app only takes
+            // the arithmetic of one curve.
+            excludes += "/org/bouncycastle/pqc/**"
         }
         jniLibs {
             // Compress native libraries in the APK. The FFmpeg audio decoder is ~1.6 MB per ABI;

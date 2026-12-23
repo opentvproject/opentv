@@ -26,7 +26,9 @@ import app.opentv.player.StreamsInUse
 import app.opentv.testing.FakeHttpServer
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -69,6 +71,7 @@ class RadioServiceTest {
         radio.stop()
         server.close()
         SleepTimer.clear()
+        runBlocking { withContext(Dispatchers.IO) { graph.database.clearAllTables() } }
     }
 
     private fun waitUntil(what: String, met: () -> Boolean) {
