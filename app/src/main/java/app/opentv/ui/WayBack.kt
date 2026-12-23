@@ -1,0 +1,62 @@
+/*
+ * This file is part of OpenTV.
+ * Copyright (C) 2026 The OpenTV Contributors
+ * Licensed under the GNU General Public License v3.0 or later.
+ */
+package app.opentv.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.currentCompositeKeyHash
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.focus.FocusRequester
+import kotlinx.coroutines.delay
+
+/** Which of the page's cards led away from it. */
+private val LocalLeftFrom = compositionLocalOf<MutableState<Int?>?> { null }
+
+/**
+ * A page that a remote's highlight comes back to. Going back to a page builds it anew, and the
+ * highlight would start again in the menu, a long way from the film that was looked at. Whatever was
+ * opened by way of [rememberWayBack] has it again instead.
+ */
+@Composable
+fun ComesBack(patienceMillis: Long = 1_500, content: @Composable () -> Unit) {
+    val left = rememberSaveable { mutableStateOf<Int?>(null) }
+    LaunchedEffect(Unit) {
+        // What isn't there again by now has gone, and later on nobody wants the highlight taken from them.
+        delay(patienceMillis)
+        left.value = null
+    }
+    CompositionLocalProvider(LocalLeftFrom provides left, content = content)
+}
+
+class WayBack internal constructor(
+    /** For the card: it takes the highlight by this. */
+    val focus: FocusRequester,
+    /** To be called as the card opens something. */
+    val leave: () -> Unit,
+)
+
+/** See [ComesBack]. Works in the items of lazy lists too, as long as they can be told apart by their keys. */
+@Composable
+fun rememberWayBack(): WayBack {
+    val left = LocalLeftFrom.current
+    // Stands for this place on the page, the same each time the page is built. Saved state goes by it too.
+    val here = currentCompositeKeyHash
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        if (left == null || left.value != here) return@LaunchedEffect
+        left.value = null
+        // It has to be laid out first.
+        withFrameNanos { }
+        runCatching { focus.requestFocus() }
+    }
+    return remember(left, here) { WayBack(focus) { left?.value = here } }
+}

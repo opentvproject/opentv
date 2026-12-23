@@ -19,6 +19,7 @@ import app.opentv.data.model.Reminder
 import app.opentv.data.model.SeriesRule
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.model.StremioAddon
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.EpgRepository
 import app.opentv.multiview.MultiviewSnapshot
@@ -280,6 +281,28 @@ class BackupRoundTripTest {
         ).inOrder()
         assertThat(b.channels().bySourceStream(source.id, "s1")!!.favourite).isTrue()
         assertThat(b.channels().bySourceStream(source.id, "s3")!!.customName).isEqualTo("My channel")
+    }
+
+    /** The address of an add-on that was set up for a paid account holds the key of that account. */
+    @Test
+    fun `without logins, add-ons only come along if their address says nothing about their user`() = runBlocking<Unit> {
+        val plain = StremioAddon("https://plain.example/manifest.json", "Plain")
+        val others = listOf(
+            StremioAddon("https://debrid.example/key-in-the-path/manifest.json", "Debrid"),
+            StremioAddon("https://token.example/manifest.json?token=key-in-the-query", "Token"),
+            StremioAddon("https://user:key-of-the-user@login.example/manifest.json", "Login"),
+        )
+        try {
+            (others + plain).forEach(settings::addStremioAddon)
+            val without = BackupCodec.encode(manager(newDb()).export(includeCredentials = false, nowMillis = now))
+            assertThat(without).contains("plain.example")
+            for (word in listOf("debrid.example", "token.example", "login.example", "key-")) assertThat(without).doesNotContain(word)
+
+            val with = BackupCodec.encode(manager(newDb()).export(includeCredentials = true, nowMillis = now))
+            for (word in listOf("plain.example", "key-in-the-path", "key-in-the-query", "key-of-the-user")) assertThat(with).contains(word)
+        } finally {
+            (others + plain).forEach { settings.removeStremioAddon(it.manifestUrl) }
+        }
     }
 
     @Test

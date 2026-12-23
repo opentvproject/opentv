@@ -120,4 +120,30 @@ class PairingHttpTest {
         assertThat(text).contains("Content-Length: ${"café ☕".toByteArray(Charsets.UTF_8).size}")
         assertThat(text).contains("no-store")
     }
+
+    /** Hands over [step] characters at a time, as a network does, and says so if asked for more than there is. */
+    private class InPieces(text: String, private val step: Int) : java.io.Reader() {
+        private val text = java.io.StringReader(text)
+        override fun read(into: CharArray, at: Int, count: Int): Int {
+            val read = text.read(into, at, minOf(count, step))
+            check(read >= 0) { "waited for more than was sent" }
+            return read
+        }
+        override fun close() = Unit
+    }
+
+    @Test
+    fun `a body that arrives in pieces is read whole, and no further`() {
+        for (body in listOf("a=b", "é", "{\"name\":\"Télé – 日本 😀 TV\"}", "1,".repeat(9_000))) {
+            for (step in listOf(2, 1_400, 100_000)) {
+                assertThat(PairingHttp.readBody(InPieces(body, step), body.toByteArray().size)).isEqualTo(body)
+            }
+        }
+        assertThat(PairingHttp.readBody(InPieces("unasked for", 5), 0)).isEmpty()
+    }
+
+    @Test
+    fun `a sender that hangs up early is no reason to wait`() {
+        assertThat(PairingHttp.readBody(java.io.StringReader("half"), 100)).isEqualTo("half")
+    }
 }

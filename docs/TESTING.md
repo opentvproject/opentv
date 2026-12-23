@@ -29,7 +29,7 @@ bash test-run.sh        # reinstalls, launches, records to testrun.log, shows a 
 Run the automated unit tests before device checks:
 
 ```bash
-./gradlew testDebugUnitTest
+./gradlew :app:testGithubDebugUnitTest
 ```
 
 | Area | Check | Pass looks like |
@@ -39,6 +39,8 @@ Run the automated unit tests before device checks:
 | Movies/Shows navigation | Switch provider, All, and individual categories from the left rail | The selected category grid belongs to the selected provider; returning to All restores home shelves |
 | My Views | Play a movie/episode, change profiles, use only the remote to focus and clear one card, clear a show, then clear all | Remove buttons have a clear d-pad focus state; history is profile-specific; >95% is Watched; clearing a show removes its episode entries; clearing all is confirmed |
 | Next episode | Play an episode with a following episode, then one at the end of a series | Prompt appears in the final minute only when a next episode exists; Play Next advances immediately; Dismiss prevents auto-advance |
+| Remote buttons | Settings → Live TV & reminders → Remote buttons: set Left to Rewind and Right to Forward, play a channel full screen with "Pause & rewind live TV" on, press each several times, then open the bar; reset afterwards | Each press skips without opening the bar, and a "behind live" line shows for about five seconds; with the bar open Left/Right move along it and every button on it can be reached; the channel list opens from the bar; reset brings back the channel list on Left and quality on Right |
+| Live player by touch | On a phone, play a channel full screen: open the channel list with Channels on the control bar, tap the picture beside it, open it again and tap a channel; then swipe slowly along the control bar for more than five seconds and let go | A tap beside the list closes it without bringing up the bar, and a tap on a channel plays it; names stay clear of the camera cutout; the bar stays up during the swipe, hides about five seconds after it, and reopens at its start |
 | Seeking | Drag the VOD timeline and use d-pad left/right/down while it has focus | Drag seeks to the selected position; d-pad directions move focus off the timeline to the transport buttons (Rewind/Forward seek in 15s steps) |
 | External subtitles | Choose SRT, VTT, SSA/ASS or TTML for a movie and an episode | Subtitle loads and playback resumes near the current position; unsupported formats show a message; a device without a file-picker app does not crash |
 | Display | Change language, size and color palette; test both Light and Dark | Language reloads correctly; size applies across screens; each palette remains readable in both modes and preferences survive restart |
@@ -47,7 +49,7 @@ Run the automated unit tests before device checks:
 ## The automated suite
 
 ```bash
-./gradlew test          # unit tests: parsers, matching, repositories, the Room migrations
+./gradlew :app:testGithubDebugUnitTest    # parsers, matching, repositories, screens, the Room migrations
 ```
 
 Everything runs on the JVM — no device, no emulator. The Room migrations are tested against

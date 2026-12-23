@@ -30,6 +30,8 @@ import app.opentv.data.model.RecordingStatus
 import app.opentv.data.model.Reminder
 import app.opentv.data.model.Series
 import app.opentv.data.model.SeriesRule
+import app.opentv.data.model.SkipKind
+import app.opentv.data.model.SkipMarker
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
@@ -59,13 +61,18 @@ class Converters {
 
     @TypeConverter fun stringToDownloadStatus(value: String): DownloadStatus =
         runCatching { DownloadStatus.valueOf(value) }.getOrDefault(DownloadStatus.FAILED)
+
+    @TypeConverter fun skipKindToString(value: SkipKind): String = value.name
+
+    @TypeConverter fun stringToSkipKind(value: String): SkipKind =
+        runCatching { SkipKind.valueOf(value) }.getOrDefault(SkipKind.INTRO)
 }
 
 /**
  * The schema version, in one place: the annotation below uses it, and the migration tests
  * migrate *to* it, so a version bump that forgets the tests cannot pass quietly.
  */
-const val DATABASE_VERSION = 17
+const val DATABASE_VERSION = 19
 
 @Database(
     entities = [
@@ -84,6 +91,7 @@ const val DATABASE_VERSION = 17
         Recording::class,
         SeriesRule::class,
         Reminder::class,
+        SkipMarker::class,
     ],
     version = DATABASE_VERSION,
     exportSchema = true,
@@ -105,6 +113,7 @@ abstract class OpenTvDatabase : RoomDatabase() {
     abstract fun seriesRules(): SeriesRuleDao
     abstract fun reminders(): ReminderDao
     abstract fun downloads(): DownloadDao
+    abstract fun skipMarkers(): SkipMarkerDao
 
     companion object {
         /**
@@ -383,6 +392,37 @@ abstract class OpenTvDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * v17 → v18: media servers (Plex, Jellyfin, Emby) and HDHomeRun as providers, radio stations,
+         * and skip-intro times. New nullable columns, one flag with the entity's own DEFAULT 0, and one
+         * new table; nothing existing is rewritten.
+         */
+        internal val MIGRATION_17_18 = object : Migration(17, 18) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `sources` ADD COLUMN `authToken` TEXT")
+                db.execSQL("ALTER TABLE `sources` ADD COLUMN `accountToken` TEXT")
+                db.execSQL("ALTER TABLE `sources` ADD COLUMN `serverUserId` TEXT")
+                db.execSQL("ALTER TABLE `sources` ADD COLUMN `serverId` TEXT")
+                db.execSQL("ALTER TABLE `channels` ADD COLUMN `radio` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `movies` ADD COLUMN `imdbId` TEXT")
+                db.execSQL("ALTER TABLE `series` ADD COLUMN `imdbId` TEXT")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `skip_markers` (" +
+                        "`scope` TEXT NOT NULL, `kind` TEXT NOT NULL, " +
+                        "`startMillis` INTEGER NOT NULL, `endMillis` INTEGER NOT NULL, " +
+                        "`origin` TEXT NOT NULL, `updatedAtMillis` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`scope`, `kind`))",
+                )
+            }
+        }
+
+        /** v18 → v19: channel numbers with a point in them, like 5.1. One new nullable column. */
+        internal val MIGRATION_18_19 = object : Migration(18, 19) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `channels` ADD COLUMN `numberMinor` INTEGER")
+            }
+        }
+
         fun build(context: Context): OpenTvDatabase =
             Room.databaseBuilder(context, OpenTvDatabase::class.java, "opentv.db")
                 // WAL keeps guide writes from blocking guide reads, so a background EPG
@@ -392,16 +432,16 @@ abstract class OpenTvDatabase : RoomDatabase() {
                     MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7,
                     MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12,
                     MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16,
-                    MIGRATION_16_17,
+                    MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19,
                 )
                 /*
-                 * Pre-1.0 policy: schema changes drop and rebuild the database. Everything
-                 * in it is re-derivable from the provider (one sync away) except favourites
-                 * and overrides, which is a real but small loss for testers. The policy
-                 * flips to real migrations at the first tagged release — from then on,
-                 * every schema change ships a Migration and this line is deleted.
-                 */
-                .fallbackToDestructiveMigration()
+                                  * Migration policy: every schema change ships a Migration (see the chain
+                 * above). The destructive fallback below is limited to version 1, for
+                 * which no migration exists; a missing migration from any later version
+                 * fails loudly in testing instead of silently wiping favourites,
+                 * overrides and recordings on a user's box.
+                */
+                .fallbackToDestructiveMigrationFrom(dropAllTables = true, 1)
                 .build()
     }
 }

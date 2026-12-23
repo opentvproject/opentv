@@ -73,6 +73,11 @@ class ApkInstaller(private val http: OkHttpClient) {
                 }
             }
         }
+        // A truncated download must never reach the installer: if the caller told us the
+        // size, the file on disk has to match it exactly.
+        if (expectedBytes > 0 && out.length() != expectedBytes) {
+            error("Download incomplete: expected $expectedBytes bytes, got ${out.length()}")
+        }
         out
     }
 

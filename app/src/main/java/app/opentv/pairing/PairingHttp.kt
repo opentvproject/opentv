@@ -5,6 +5,7 @@
  */
 package app.opentv.pairing
 
+import java.io.Reader
 import java.net.URLDecoder
 
 /**
@@ -68,6 +69,34 @@ object PairingHttp {
     }
 
     /**
+     * Reads a body of [bytes] bytes, as the request's Content-Length has it.
+     *
+     * Two traps. A longer body arrives in pieces, and a single read hands over only those that are
+     * there already. And a [Reader] counts characters, of which an é is two bytes: waiting for as
+     * many characters as there are bytes would wait for ever.
+     */
+    fun readBody(reader: Reader, bytes: Int): String {
+        val body = StringBuilder()
+        val buffer = CharArray(4096)
+        var left = bytes
+        while (left > 0) {
+            val read = reader.read(buffer, 0, minOf(buffer.size, left))
+            if (read < 0) break
+            body.append(buffer, 0, read)
+            for (i in 0 until read) {
+                val c = buffer[i]
+                left -= when {
+                    c.code < 0x80 -> 1
+                    // Half of a pair that takes four.
+                    c.code < 0x800 || c.isSurrogate() -> 2
+                    else -> 3
+                }
+            }
+        }
+        return body.toString()
+    }
+
+    /**
      * Constant-time-ish comparison for the pairing token.
      *
      * The token is only valid for a few minutes on a local network, so this is not load
@@ -117,11 +146,12 @@ object PairingHttp {
         status: String,
         contentType: String,
         body: String,
-    ): ByteArray {
-        val bytes = body.toByteArray(Charsets.UTF_8)
+    ): ByteArray = httpResponse(status, "$contentType; charset=utf-8", body.toByteArray(Charsets.UTF_8))
+
+    fun httpResponse(status: String, contentType: String, bytes: ByteArray): ByteArray {
         val head = buildString {
             append("HTTP/1.1 ").append(status).append("\r\n")
-            append("Content-Type: ").append(contentType).append("; charset=utf-8\r\n")
+            append("Content-Type: ").append(contentType).append("\r\n")
             append("Content-Length: ").append(bytes.size).append("\r\n")
             append("Connection: close\r\n")
             // This page exists for a few minutes on a private network and handles

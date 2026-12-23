@@ -21,11 +21,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import app.opentv.ui.ChoiceChip
+import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.RemoteTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -269,7 +269,7 @@ private fun FeedRow(
                 TextButton(onClick = onRemove) { Text(stringResource(R.string.common_remove)) }
                 Spacer(Modifier.width(4.dp))
             }
-            Switch(checked = feed.enabled, onCheckedChange = onToggle)
+            OnOffSwitch(checked = feed.enabled, onCheckedChange = onToggle)
         }
     }
 }
@@ -296,10 +296,10 @@ private val EPG_REFRESH_CHOICES = listOf(3, 6, 12, 24)
 internal fun <T> ChoiceChips(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         for ((value, label) in options) {
-            FilterChip(
+            ChoiceChip(
                 selected = value == selected,
                 onClick = { onSelect(value) },
-                label = { Text(label) },
+                label = label,
             )
         }
     }

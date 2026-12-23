@@ -16,9 +16,10 @@ import app.opentv.data.model.Download
 import app.opentv.data.model.DownloadStatus
 import app.opentv.data.model.Source
 import app.opentv.recording.RecordingStorage
-import app.opentv.recording.SmbClient
+import app.opentv.recording.Nas
 import java.io.File
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.Request
@@ -62,7 +63,7 @@ object Downloads {
         val ua = graph.sourceRepository.byId(sourceId)?.userAgent ?: Source.DEFAULT_USER_AGENT
         val ext = (containerExtension?.takeIf { it.isNotBlank() } ?: extFromUrl(streamUrl) ?: "mp4")
             .trimStart('.').lowercase()
-        val filename = "${safeName(title)}.$ext"
+        val filename = "${RecordingStorage.safeName(title).ifEmpty { "Download" }}.$ext"
         val locator = RecordingStorage.plannedLocator(context.applicationContext, graph.settings, filename)
 
         val id = repo.insert(
@@ -100,7 +101,14 @@ object Downloads {
             val client = graph.streamingHttpClient.newBuilder()
                 .callTimeout(PROBE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .build()
-            val spec = app.opentv.player.StreamSpec.parse(streamUrl)
+            val address = try {
+                graph.catalogRepository.playable(streamUrl)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                return@withContext null
+            }
+            val spec = app.opentv.player.StreamSpec.parse(address)
             fun request() = Request.Builder().url(spec.url)
                 .apply { spec.requestHeaders(ua).forEach { (k, v) -> header(k, v) } }
             val viaHead = runCatching {
@@ -128,6 +136,9 @@ object Downloads {
         return when (val target = settings.recordingTarget.value) {
             AppSettings.RecordingTarget.SMB ->
                 Destination(target, listOf(settings.smbHost.value, settings.smbShare.value).filter { it.isNotBlank() }.joinToString("/"))
+            AppSettings.RecordingTarget.NFS -> settings.nfs.value.let {
+                Destination(target, Nas.joined(it.host, it.export))
+            }
             AppSettings.RecordingTarget.USB -> Destination(
                 target,
                 runCatching {
@@ -148,7 +159,8 @@ object Downloads {
         runCatching {
             when (settings.recordingTarget.value) {
                 AppSettings.RecordingTarget.INTERNAL -> RecordingStorage.internalDir(app).usableSpace
-                AppSettings.RecordingTarget.SMB -> SmbClient.freeSpace(RecordingStorage.smbConfig(settings))
+                AppSettings.RecordingTarget.SMB -> Nas.freeSpace(RecordingStorage.smbConfig(settings))
+                AppSettings.RecordingTarget.NFS -> Nas.freeSpace(RecordingStorage.nfsConfig(settings))
                 AppSettings.RecordingTarget.USB -> {
                     val tree = Uri.parse(settings.usbTreeUri.value ?: return@runCatching null)
                     val dir = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
@@ -165,14 +177,22 @@ object Downloads {
 
     /** The URL to play a finished download from: as-is for NAS/USB, a file:// URI for internal. */
     fun playbackUrl(locator: String): String = when {
-        SmbClient.isSmb(locator) -> locator
+        Nas.holds(locator) -> locator
         RecordingStorage.isContent(locator) -> locator
         else -> Uri.fromFile(File(locator)).toString()
     }
 
-    private fun safeName(s: String): String =
-        s.replace(Regex("[^A-Za-z0-9 _.-]"), "_").take(80).trim().ifBlank { "Download" }
-
     private fun extFromUrl(url: String): String? =
         url.substringBefore('?').substringAfterLast('.', "").takeIf { it.isNotBlank() && it.length in 2..4 }
+
+    /**
+     * [locator] with the ending of the file that [link] leads to, if that can be told: portals have it
+     * at the end of the path or among what follows ("…/movie.php?stream=2301.mkv&play_token=…").
+     */
+    internal fun withEndingOf(link: String, locator: String): String {
+        val ending = VIDEO_FILE.findAll(link).lastOrNull()?.groupValues?.get(1)?.lowercase() ?: return locator
+        return locator.substringBeforeLast('.') + "." + ending
+    }
+
+    private val VIDEO_FILE = Regex("""\.(mkv|mp4|m4v|avi|mov|webm|wmv|flv|mpg|mpeg|ts|m2ts)(?![A-Za-z0-9])""", RegexOption.IGNORE_CASE)
 }

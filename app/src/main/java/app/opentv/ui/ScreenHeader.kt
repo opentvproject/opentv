@@ -11,9 +11,15 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -40,7 +46,11 @@ fun ScreenHeader(
     actions: @Composable () -> Unit,
 ) {
     FlowRow(
-        modifier = modifier.fillMaxWidth(),
+        // On a phone on its side the system's own buttons, or the camera, are at this edge. The pages leave
+        // some room there themselves, only not enough for that.
+        modifier = modifier.fillMaxWidth().windowInsetsPadding(
+            WindowInsets.safeDrawing.only(WindowInsetsSides.End).exclude(WindowInsets(left = HAS_ALREADY, right = HAS_ALREADY)),
+        ),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -69,3 +79,6 @@ fun ScreenHeader(
         }
     }
 }
+
+/** Of the 32 dp that the settings pages leave free at their sides. The rest stays a gap. */
+private val HAS_ALREADY = 20.dp

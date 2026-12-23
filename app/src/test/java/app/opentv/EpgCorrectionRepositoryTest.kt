@@ -17,6 +17,7 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.EpgRepository
+import app.opentv.data.repo.ViewerRules
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -174,7 +175,7 @@ class EpgCorrectionRepositoryTest {
                 programme("orphan", now + hour, "Columbo on a channel nobody has"),
             ),
         )
-        val hits = repo.searchProgrammes("columbo", now)
+        val hits = repo.searchProgrammes("columbo", now, ViewerRules().over(emptyList()))
         assertThat(hits.map { it.programme.title }).containsExactly("Columbo", "Taskmaster").inOrder()
         assertThat(hits.first().channel.name).isEqualTo("Film4")
     }
@@ -188,6 +189,6 @@ class EpgCorrectionRepositoryTest {
                 programme("hits", now + 2 * hour, "1000 Greatest"),
             ),
         )
-        assertThat(repo.searchProgrammes("100%", now).map { it.programme.title }).containsExactly("100% Hits")
+        assertThat(repo.searchProgrammes("100%", now, ViewerRules().over(emptyList())).map { it.programme.title }).containsExactly("100% Hits")
     }
 }

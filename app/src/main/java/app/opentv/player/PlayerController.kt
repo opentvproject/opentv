@@ -7,7 +7,9 @@ package app.opentv.player
 
 import android.content.Context
 import android.net.Uri
+import android.os.SystemClock
 import androidx.annotation.OptIn
+import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
@@ -29,6 +31,7 @@ import androidx.media3.exoplayer.drm.DrmSessionManager
 import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.LocalMediaDrmCallback
+import androidx.media3.exoplayer.hls.playlist.HlsPlaylistTracker
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
@@ -39,6 +42,7 @@ import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
 import app.opentv.core.DecoderPreference
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -83,10 +87,10 @@ class PlayerController(
      */
     private val dvr: Boolean = false,
     /**
-     * When set, `smb://` media (a recording on a NAS) is read through this source so it plays and
-     * seeks in-app. Null for the live/VOD players, which never see an smb URI.
+     * When set, `smb://` and `nfs://` media (a recording on a NAS) is read through this source so it plays
+     * and seeks in-app. Null for the live player, which never sees any.
      */
-    smbDataSourceFactory: androidx.media3.datasource.DataSource.Factory? = null,
+    nasDataSourceFactory: androidx.media3.datasource.DataSource.Factory? = null,
     /**
      * When set, `optvrec://<id>` media (a recording still being written) is read through this
      * tail-following source so it can be watched while it records. Null everywhere except the
@@ -107,6 +111,12 @@ class PlayerController(
      */
     private val diagnostics: app.opentv.diagnostics.StreamHealthRecorder? = null,
     /**
+     * Sound alone, for the radio. No picture or subtitles are decoded, playback pauses when the
+     * headphones are pulled out, and the device can't fall asleep over it. A stream that breaks off is
+     * reported and left at that: [app.opentv.radio.RadioSession] decides whether to open it again.
+     */
+    private val audioOnly: Boolean = false,
+    /**
      * How much video to keep buffered. Read once per playback session, so changing the
      * setting never tears down a player that is running; it applies the next time a
      * playback session opens.
@@ -125,11 +135,20 @@ class PlayerController(
         data class Buffering(val title: String) : State
         data class Playing(val title: String) : State
         data object Ended : State
-        /** Playback stopped and retries are exhausted. [message] is written for humans. */
-        data class Error(val title: String, val message: String, val canRetry: Boolean) : State
+        /**
+         * Playback stopped and retries are exhausted. [message] is written for humans.
+         * [refused] when a server was asked for the stream and wouldn't give it; the message is its reason.
+         */
+        data class Error(
+            val title: String,
+            val message: String,
+            val canRetry: Boolean,
+            val refused: Boolean = false,
+        ) : State
     }
 
     data class Request(
+        /** The stream as stored: an address, possibly with `|headers` after it (see [StreamSpec]). */
         val url: String,
         val title: String,
         val userAgent: String,
@@ -140,16 +159,21 @@ class PlayerController(
         val channelId: Long = 0,
         val sourceId: Long = 0,
         val groupKey: String = "",
-        val externalSubtitleUri: Uri? = null,
-        val externalSubtitleMimeType: String? = null,
-        val externalSubtitleLabel: String? = null,
+        val externalSubtitle: ExternalSubtitle? = null,
         /**
          * A fixed distance to hold from the live edge, instead of the adaptive one learned per
          * channel. Set for the local timeshift buffer, whose "live" is a file on this device that
          * never stalls, so the cushion an IPTV feed needs would only put the picture further back.
          */
         val liveTargetOffsetMillis: Long? = null,
-    )
+        /** Where to ask for the address, for a stream that has none until it is asked for. */
+        val served: ServedStream? = null,
+        /** For the local timeshift buffer: the [url] of the channel that is in it. */
+        val bufferOf: String? = null,
+    ) {
+        /** What the viewer has chosen. A channel's buffer is still that channel. */
+        internal val chosen: String get() = bufferOf ?: url
+    }
 
     private val _state = MutableStateFlow<State>(State.Idle)
     val state: StateFlow<State> = _state.asStateFlow()
@@ -165,9 +189,61 @@ class PlayerController(
     private val _lastErrorHttpCode = MutableStateFlow<Int?>(null)
     val lastErrorHttpCode: StateFlow<Int?> = _lastErrorHttpCode.asStateFlow()
 
+    /** A subtitle file was added and is to be shown, as soon as the player has it among its tracks. */
+    private var showExternalSubtitle = false
+
+    /** The viewer's sound and subtitle timing, read by the renderers as they go. */
+    private val tuning = PlayerTuning()
+
+    /** Subtitle timing for what is on now, in milliseconds; back to zero with each new stream. */
+    private val _subtitleDelayMillis = MutableStateFlow(0)
+    val subtitleDelayMillis: StateFlow<Int> = _subtitleDelayMillis.asStateFlow()
+
+    fun setSubtitleDelay(millis: Int) {
+        tuning.subtitleDelayMillis = millis
+        _subtitleDelayMillis.value = millis
+    }
+
     private var switchJob: Job? = null
     private var current: Request? = null
-    private var consecutiveFailures = 0
+
+    /** What the player was last given: which [Request.url] it was for, and the address to play it from. */
+    private class Loaded(val url: String, val address: String)
+
+    private var loaded: Loaded? = null
+        set(value) {
+            field = value
+            StreamsInUse.set(this, value?.address)
+        }
+
+    /** Where the current stream is playing from, once that is known. */
+    val address: String? get() = loaded?.address
+
+    /** The address of [current] is being asked for at this moment. */
+    private var asking = false
+
+    /** This device can't play [current] as it is, so its server is asked to convert it. */
+    private var converted = false
+
+    /**
+     * Why it can't, when it can't play it at all: what to say if the server won't convert it
+     * either. Null when something of it does play, a picture without sound for instance.
+     */
+    private var unplayable: String? = null
+
+    /** The server was asked to convert [current], and won't. */
+    private var conversionRefused = false
+    private val restarts = Restarts()
+
+    /** [current] has played since the viewer chose it, over this connection or one before it. */
+    private var hasPlayed = false
+
+    /** This connection has been playing, and from an address that had to be asked for. Read while loading. */
+    @Volatile
+    private var linkWorked = false
+
+    /** Since when this connection has been playing, once [currentReachedReady]. */
+    private var playingSince = 0L
     private var currentLiveTargetMillis = AdaptiveLivePolicy.DEFAULT_TARGET_MILLIS
     private var currentReachedReady = false
 
@@ -190,6 +266,8 @@ class PlayerController(
         .setTargetLiveOffsetIncrementOnRebufferMs(AdaptiveLivePolicy.REBUFFER_STEP_MILLIS)
         .build()
 
+    private val streamCalls = StreamCalls()
+
     /**
      * Held so the User-Agent can be swapped per source before each tune.
      *
@@ -198,7 +276,9 @@ class PlayerController(
      * player's HTTP layer. Setting it on the factory applies it to data sources created for
      * subsequent loads, which is exactly the granularity we need.
      */
-    private val httpFactory = OkHttpDataSource.Factory(httpClient).apply {
+    private val httpFactory = OkHttpDataSource.Factory(
+        httpClient.newBuilder().eventListener(streamCalls).build(),
+    ).apply {
         setDefaultRequestProperties(mapOf("User-Agent" to DEFAULT_USER_AGENT))
         if (diagnostics != null) setTransferListener(diagnostics)
     }
@@ -206,7 +286,7 @@ class PlayerController(
     private val dataSourceFactory: androidx.media3.datasource.DataSource.Factory =
         DefaultDataSource.Factory(context, httpFactory).let { default ->
             val custom = buildMap<String, androidx.media3.datasource.DataSource.Factory> {
-                if (smbDataSourceFactory != null) put("smb", smbDataSourceFactory)
+                if (nasDataSourceFactory != null) for (scheme in listOf("smb", "nfs")) put(scheme, nasDataSourceFactory)
                 if (growingDataSourceFactory != null) put("optvrec", growingDataSourceFactory)
             }
             if (custom.isEmpty()) default else RoutingDataSourceFactory(default, custom)
@@ -249,7 +329,7 @@ class PlayerController(
         override fun getRetryDelayMsFor(info: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
             val statusCode =
                 (info.exception as? HttpDataSource.InvalidResponseCodeException)?.responseCode
-            return StreamFormat.loadRetryDelayMillis(info.exception, statusCode, info.errorCount)
+            return StreamFormat.loadRetryDelayMillis(info.exception, statusCode, info.errorCount, linkWorked)
                 ?: super.getRetryDelayMsFor(info)
         }
 
@@ -278,7 +358,8 @@ class PlayerController(
         parameters = buildUponParameters()
             .setPreferredTextLanguage(java.util.Locale.getDefault().language)
             .setSelectUndeterminedTextLanguage(true)
-            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !subtitlesEnabled)
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !subtitlesEnabled || audioOnly)
+            .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, audioOnly)
             .build()
     }
 
@@ -313,12 +394,12 @@ class PlayerController(
      */
     private val renderersFactory: DefaultRenderersFactory =
         if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
-            DefaultRenderersFactory(context)
+            TunableRenderersFactory(context, tuning)
                 .setMediaCodecSelector(EmulatorDecoderWorkaround(SoftwareFirstCodecSelector()))
                 .setEnableDecoderFallback(true)
                 .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
         } else {
-            DefaultRenderersFactory(context)
+            TunableRenderersFactory(context, tuning)
                 .setMediaCodecSelector(EmulatorDecoderWorkaround(MediaCodecSelector.DEFAULT))
                 .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
         }
@@ -361,9 +442,21 @@ class PlayerController(
         )
         .build()
         .apply {
+            if (audioOnly) {
+                val music = AudioAttributes.Builder()
+                    .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
+                setAudioAttributes(music, /* handleAudioFocus = */ false)
+                setHandleAudioBecomingNoisy(true)
+                setWakeMode(C.WAKE_MODE_NETWORK)
+            }
             addListener(object : Player.Listener {
                 override fun onTracksChanged(tracks: Tracks) {
                     _tracks.value = tracks
+                    if (showExternalSubtitle) {
+                        tracks.groups.firstOrNull { it.isExternalSubtitle() && it.isSupported }?.let { selectTrack(it, 0) }
+                    }
+                    val request = current ?: return
+                    if (mayConvert(request) && StreamFormat.lacksDecoder(tracks)) playConverted(request, null)
                 }
 
                 override fun onPlaybackStateChanged(playbackState: Int) {
@@ -388,12 +481,25 @@ class PlayerController(
                     _state.value = when (playbackState) {
                         Player.STATE_BUFFERING -> State.Buffering(title)
                         Player.STATE_READY -> {
-                            consecutiveFailures = 0
+                            if (!currentReachedReady) playingSince = SystemClock.elapsedRealtime()
                             currentReachedReady = true
+                            if (loaded?.url == current?.url) hasPlayed = true
+                            linkWorked = current?.served != null
                             State.Playing(title)
                         }
                         Player.STATE_IDLE -> _state.value
-                        Player.STATE_ENDED -> State.Ended
+                        Player.STATE_ENDED -> {
+                            // A broadcast has no end: its server has closed the connection. A file has one,
+                            // in a list of channels as well.
+                            val request = current?.takeIf {
+                                it.isLive && it.bufferOf == null && !audioOnly && player.isCurrentMediaItemLive
+                            }
+                            when {
+                                request == null -> State.Ended
+                                restart(request, PlaybackErrors.LOST_CONNECTION) -> return
+                                else -> State.Error(title, PlaybackErrors.LOST_CONNECTION, canRetry = false)
+                            }
+                        }
                         else -> _state.value
                     }
                 }
@@ -402,48 +508,86 @@ class PlayerController(
                     _lastErrorHttpCode.value =
                         (error.cause as? HttpDataSource.InvalidResponseCodeException)?.responseCode
                     val request = current
+                    // Nothing has been added to it for a while.
+                    if (request?.bufferOf != null && error.cause is HlsPlaylistTracker.PlaylistStuckException) {
+                        _state.value = State.Ended
+                        return
+                    }
+                    val wasOn = request?.let(::isBroadcastThatWasOn) == true
+                    if (request != null && mayConvert(request) &&
+                        StreamFormat.isBeyondDevice(error.errorCode, error.cause, started = currentReachedReady || wasOn)
+                    ) {
+                        playConverted(request, PlaybackErrors.describe(appContext, error))
+                        return
+                    }
                     val asHlsFallback = request != null && hlsFallbackUrl == request.url
                     val recovery = StreamFormat.recoveryFor(
                         errorCode = error.errorCode,
                         cause = error.cause,
                         declaredMimeType = player.currentMediaItem?.localConfiguration?.mimeType,
                         isHlsFallback = asHlsFallback,
+                        wasOn = wasOn,
                     )
                     if (recovery == StreamFormat.Recovery.RETRY_AS_HLS && request != null) {
                         // Not a failure the viewer needs to see yet: the same address, read as
                         // what it most likely is. The spinner stays up.
                         hlsFallbackUrl = request.url
-                        this@PlayerController.play(request, false, null, true)
+                        this@PlayerController.play(request, debounce = false, null, restart = true, afresh = false)
                         return
                     }
-                    consecutiveFailures++
-                    val restart = recovery == StreamFormat.Recovery.RESTART &&
-                        consecutiveFailures < MAX_AUTO_RESTARTS
-                    _state.value = State.Error(
-                        title = request?.title.orEmpty(),
+                    val message = when {
+                        // What came in the place of the stream isn't one: its server isn't back yet.
+                        wasOn && StreamFormat.isParsingError(error.errorCode, error.cause) -> PlaybackErrors.LOST_CONNECTION
                         // Read as HLS it failed too: what the viewer needs to know is that the
                         // stream's format isn't one we can play, not why the HLS reading failed.
-                        message = if (asHlsFallback && recovery == StreamFormat.Recovery.GIVE_UP) {
-                            PlaybackErrors.unsupportedContainer(appContext)
-                        } else {
-                            PlaybackErrors.describe(appContext, error)
-                        },
-                        canRetry = restart,
-                    )
-                    // One silent restart covers the common case of a provider dropping the
-                    // connection when another device on the account starts streaming.
-                    if (restart && request != null) {
-                        scope.launch {
-                            delay(AUTO_RESTART_DELAY_MILLIS)
-                            if (current == request) this@PlayerController.play(request, false, null, true)
-                        }
+                        asHlsFallback && recovery == StreamFormat.Recovery.GIVE_UP -> PlaybackErrors.unsupportedContainer(appContext)
+                        else -> PlaybackErrors.describe(appContext, error)
                     }
+                    if (request != null && recovery == StreamFormat.Recovery.RESTART && restart(request, message)) return
+                    _state.value = State.Error(request?.title.orEmpty(), message, canRetry = false)
                 }
             })
         }
 
     init {
         diagnostics?.attach(player)
+    }
+
+    // The sound delay belongs to the room (a soundbar, a Bluetooth speaker), not to the stream, so
+    // every player follows the one setting, including while it is being changed.
+    private val audioDelayJob = scope.launch {
+        AppSettings.get(appContext).audioDelayMillis.collect { tuning.audioDelayMillis = it }
+    }
+
+    /** Something is wrong with [request], which was on until now, so it can be expected to come back. */
+    private fun isBroadcastThatWasOn(request: Request): Boolean = request.isLive && hasPlayed && request.bufferOf == null
+
+    /**
+     * Opens [request] again after a while, by itself. False once that has been tried enough.
+     *
+     * @param why what the viewer reads if the wait is a long one, next to the button for trying at once.
+     */
+    private fun restart(request: Request, why: String): Boolean {
+        // The radio has rules of its own.
+        if (audioOnly) return false
+        val wait = restarts.waitMillis(
+            playedMillis = when {
+                !currentReachedReady -> 0L
+                request.isLive -> SystemClock.elapsedRealtime() - playingSince
+                // A film carries on where it broke off, so every try gets further.
+                else -> Long.MAX_VALUE
+            },
+            // One picture among four isn't worth taking the line from the others again and again.
+            patient = isBroadcastThatWasOn(request) && !preview,
+        ) ?: return false
+        _state.value = if (wait < Restarts.NOTICEABLE_MILLIS) State.Buffering(request.title)
+        else State.Error(request.title, why, canRetry = true)
+        switchJob?.cancel()
+        switchJob = scope.launch {
+            delay(wait)
+            play(request.fromHere(), debounce = false, debounceMillis = null, restart = true)
+        }
+        return true
     }
 
     /**
@@ -456,29 +600,59 @@ class PlayerController(
         request: Request,
         debounce: Boolean = true,
         debounceMillis: Long? = null,
-    ) = play(request, debounce, debounceMillis, restart = false)
+    ) {
+        play(request, debounce, debounceMillis, restart = false)
+    }
 
-    /** @param restart true only for the silent recovery after an error: same viewing, new connection. */
-    private fun play(request: Request, debounce: Boolean, debounceMillis: Long?, restart: Boolean) {
+    /**
+     * @param restart true only for the silent recovery after an error: same viewing, new connection.
+     * @param afresh the address the stream was playing from is no good any more; ask for another.
+     */
+    private fun play(
+        request: Request,
+        debounce: Boolean,
+        debounceMillis: Long?,
+        restart: Boolean,
+        afresh: Boolean = restart,
+    ) {
+        if (!audioOnly && !restart) VideoStarting.announce()
         // Cancelling here is what makes fast channel-changing safe: the previous switch never
         // reaches the player, so we never stack prepares.
         switchJob?.cancel()
-        // Audio "Off" is a per-stream choice: a channel that came up silent with no hint why
-        // would look broken, so tuning to a different stream brings audio back.
-        if (current?.url != request.url && isAudioDisabled) enableAudio()
+        asking = false
+        if (current?.chosen != request.chosen) {
+            // Audio "Off" is a per-stream choice: a channel that came up silent with no hint why
+            // would look broken, so tuning to a different stream brings audio back.
+            if (isAudioDisabled) enableAudio()
+            setSubtitleDelay(0)
+            converted = false
+            conversionRefused = false
+            hasPlayed = false
+        }
+        val added = request.externalSubtitle
+        if (added != null && added.uri != current?.externalSubtitle?.uri) {
+            // Picked by name once its track is there. Left to itself the player would rather have
+            // one from the film that is in the viewer's language.
+            showExternalSubtitle = added.shown
+            if (added.shown) setTextAllowed(true)
+        }
         current = request
         app.opentv.diagnostics.PlaybackBusy.set(this, true)
 
         switchJob = scope.launch {
             if (debounce) delay(debounceMillis ?: switchDebounceMillis)
             // A silent restart keeps counting, so a stream that never starts stops being retried.
-            if (!restart) consecutiveFailures = 0
+            if (!restart) restarts.reset()
             _lastErrorHttpCode.value = null
-            if (hlsFallbackUrl != request.url) hlsFallbackUrl = null
             diagnostics?.onPlayRequested(request, restart)
             currentReachedReady = false
+            linkWorked = false
+            if (hlsFallbackUrl != request.url) hlsFallbackUrl = null
+            val opened = open(request, afresh) ?: return@launch
+            diagnostics?.onOpened(opened.url)
+            loaded = Loaded(request.url, opened.url)
             // A playlist can give a channel its own headers and licence, after a `|` on the URL.
-            val spec = StreamSpec.parse(request.url)
+            val spec = StreamSpec.parse(opened.url)
             httpFactory.setDefaultRequestProperties(spec.requestHeaders(request.userAgent))
             _state.value = State.Buffering(request.title)
 
@@ -513,17 +687,23 @@ class PlayerController(
                                 .build(),
                         )
                     }
-                    val subtitleUri = request.externalSubtitleUri
-                    val subtitleMimeType = request.externalSubtitleMimeType
-                    if (subtitleUri != null && subtitleMimeType != null) {
-                        val subtitle = MediaItem.SubtitleConfiguration.Builder(subtitleUri)
-                            .setMimeType(subtitleMimeType)
-                            .setLanguage("und")
-                            .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
-                            .apply { request.externalSubtitleLabel?.let(::setLabel) }
+                    val subtitles = opened.subtitles.mapTo(mutableListOf()) { file ->
+                        MediaItem.SubtitleConfiguration.Builder(Uri.parse(file.url))
+                            .setMimeType(file.mimeType)
+                            .setLanguage(file.language)
+                            .setLabel(file.label)
                             .build()
-                        setSubtitleConfigurations(listOf(subtitle))
                     }
+                    request.externalSubtitle?.let { file ->
+                        subtitles += MediaItem.SubtitleConfiguration.Builder(file.uri)
+                            .setId(EXTERNAL_SUBTITLE_ID)
+                            .setMimeType(file.mimeType)
+                            .setLanguage(file.language ?: "und")
+                            .setSelectionFlags(if (file.shown) C.SELECTION_FLAG_DEFAULT else 0)
+                            .setLabel(file.label)
+                            .build()
+                    }
+                    if (subtitles.isNotEmpty()) setSubtitleConfigurations(subtitles)
                 }
                 .build()
 
@@ -545,6 +725,7 @@ class PlayerController(
             delay(STARTUP_TIMEOUT_MILLIS)
             if (current == request && !currentReachedReady && _state.value is State.Buffering) {
                 player.stop()
+                if (isBroadcastThatWasOn(request) && restart(request, PlaybackErrors.LOST_CONNECTION)) return@launch
                 _state.value = State.Error(
                     title = request.title,
                     message = "This channel didn't start. It may be offline, or protected in a way " +
@@ -555,34 +736,103 @@ class PlayerController(
         }
     }
 
-    fun retry() {
-        current?.let { play(it, debounce = false) }
+    /**
+     * Where to play [request] from, asking for that if need be. Null if there is no way to play it;
+     * the viewer has been told why.
+     */
+    private suspend fun open(request: Request, afresh: Boolean): ServedStream.Opened? {
+        val served = request.served ?: return ServedStream.Opened(request.url)
+        _state.value = State.Buffering(request.title)
+        // What was on has to go first: it may be holding the only tuner its server has.
+        player.stop()
+        player.clearMediaItems()
+        loaded = null
+        asking = true
+        var refusal: String? = null
+        val opened = try {
+            served.open(converted, afresh)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            refusal = e.message
+            null
+        }
+        asking = false
+        if (opened != null) return opened
+        if (converted) {
+            converted = false
+            conversionRefused = true
+            // Whatever this device does play of it is better than nothing.
+            if (unplayable == null) return open(request, afresh = false)
+            refusal = unplayable
+        }
+        val why = refusal ?: PlaybackErrors.notOpened()
+        if (!isBroadcastThatWasOn(request) || !restart(request, why)) {
+            _state.value = State.Error(request.title, why, canRetry = false, refused = true)
+        }
+        return null
     }
 
-    /** Whether [request] is already the media item prepared by this player. */
-    fun canReuse(request: Request): Boolean {
-        val preparedUri = player.currentMediaItem?.localConfiguration?.uri?.toString()
-        return current?.url == request.url &&
-            preparedUri == StreamSpec.parse(request.url).url &&
-            (_state.value is State.Buffering || _state.value is State.Playing)
+    /**
+     * How to ask for [request] once more, for a copy of it to be made while it is not playing here.
+     * Null if it always has the same address.
+     */
+    fun asking(request: Request): (suspend () -> String?)? {
+        val served = request.served ?: return null
+        val converted = converted
+        return { served.open(converted, afresh = true)?.url }
     }
+
+    private fun mayConvert(request: Request): Boolean =
+        request.served?.converts == true && !converted && !conversionRefused
+
+    /** Goes on with [request] in a version its server converts. [why] is as for [unplayable]. */
+    private fun playConverted(request: Request, why: String?) {
+        converted = true
+        unplayable = why
+        play(request.fromHere(), debounce = false, debounceMillis = null, restart = true, afresh = false)
+    }
+
+    /** The same request from where the player has got to, so a film that breaks off carries on there. */
+    private fun Request.fromHere(): Request =
+        if (isLive || player.mediaItemCount == 0) this else copy(startPositionMillis = player.currentPosition.coerceAtLeast(0L))
+
+    fun retry() {
+        current?.let { play(it.fromHere(), debounce = false, debounceMillis = null, restart = false, afresh = true) }
+    }
+
+    /** Whether [request] is what this player is playing, or about to. */
+    fun canReuse(request: Request): Boolean =
+        current?.url == request.url &&
+            // Asking for the address a second time would only start that over.
+            (asking || loaded?.url == request.url) &&
+            (_state.value is State.Buffering || _state.value is State.Playing)
 
     /** Adds an external subtitle and resumes the current VOD item from its current position. */
-    fun setExternalSubtitle(uri: Uri, mimeType: String, label: String?) {
+    fun setExternalSubtitle(file: ExternalSubtitle) {
         val request = current ?: return
-        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
-            .clearOverridesOfType(C.TRACK_TYPE_TEXT)
-            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-            .build()
+        if (request.externalSubtitle?.uri == file.uri) {
+            // It is there already, only switched off or passed over for another.
+            val track = _tracks.value.groups.firstOrNull { it.isExternalSubtitle() && it.isSupported }
+            if (track != null) {
+                selectTrack(track, 0)
+            } else {
+                showExternalSubtitle = true
+                setTextAllowed(true)
+            }
+            return
+        }
         play(
-            request.copy(
-                startPositionMillis = player.currentPosition.coerceAtLeast(0L),
-                externalSubtitleUri = uri,
-                externalSubtitleMimeType = mimeType,
-                externalSubtitleLabel = label,
-            ),
+            request.copy(startPositionMillis = player.currentPosition.coerceAtLeast(0L), externalSubtitle = file),
             debounce = false,
         )
+    }
+
+    private fun setTextAllowed(allowed: Boolean) {
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .clearOverridesOfType(C.TRACK_TYPE_TEXT)
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !allowed)
+            .build()
     }
 
     /**
@@ -602,15 +852,13 @@ class PlayerController(
         } else {
             // Nothing to select yet — allow the renderer so a track that arrives later can be
             // picked up, and re-assert once tracks change.
-            player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
-                .clearOverridesOfType(C.TRACK_TYPE_TEXT)
-                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
-                .build()
+            setTextAllowed(true)
         }
     }
 
     /** Force a specific audio or text track on (used by the in-player pickers). */
     fun selectTrack(group: Tracks.Group, trackIndex: Int) {
+        if (group.type == C.TRACK_TYPE_TEXT) showExternalSubtitle = false
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
             .setOverrideForType(TrackSelectionOverride(group.mediaTrackGroup, trackIndex))
             .setTrackTypeDisabled(group.type, false)
@@ -619,10 +867,8 @@ class PlayerController(
 
     /** Turn subtitles off entirely. */
     fun disableText() {
-        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
-            .clearOverridesOfType(C.TRACK_TYPE_TEXT)
-            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
-            .build()
+        showExternalSubtitle = false
+        setTextAllowed(false)
     }
 
     /**
@@ -700,21 +946,27 @@ class PlayerController(
 
     fun stop() {
         switchJob?.cancel()
+        asking = false
         current = null
+        loaded = null
         app.opentv.diagnostics.PlaybackBusy.set(this, false)
         diagnostics?.onStopped()
         player.stop()
         player.clearMediaItems()
+        streamCalls.hangUp()
         _state.value = State.Idle
     }
 
     fun release() {
         switchJob?.cancel()
+        loaded = null
+        audioDelayJob.cancel()
         app.opentv.diagnostics.PlaybackBusy.set(this, false)
         diagnostics?.onStopped()
         player.release()
+        streamCalls.hangUp()
         // Drop the shared NAS playback connection when the player goes away.
-        runCatching { app.opentv.recording.SmbClient.releaseReadCache() }
+        runCatching { app.opentv.recording.Nas.releaseReadCache() }
     }
 
     private companion object {
@@ -722,9 +974,7 @@ class PlayerController(
 
         const val SWITCH_DEBOUNCE_MILLIS = 350L
         const val SEEK_INCREMENT_MILLIS = 15_000L
-        const val MAX_AUTO_RESTARTS = 3
         const val STARTUP_TIMEOUT_MILLIS = 30_000L
-        const val AUTO_RESTART_DELAY_MILLIS = 1_500L
         const val LIVE_TARGET_PREFERENCES = "adaptive_live_targets_v1"
 
         /**
@@ -767,7 +1017,7 @@ class PlayerController(
     private fun liveTargetKey(channelId: Long): String = "channel_$channelId"
 
     private fun usesAdaptiveHlsPolicy(request: Request): Boolean =
-        AdaptiveLivePolicy.appliesTo(request.isLive, StreamSpec.parse(request.url).url) ||
+        AdaptiveLivePolicy.appliesTo(request.isLive, StreamSpec.parse(address ?: request.url).url) ||
             (request.isLive && hlsFallbackUrl == request.url)
 
     /**
@@ -790,3 +1040,20 @@ class PlayerController(
             .build()
     }
 }
+
+/** A subtitle file that isn't part of the film or episode it is shown with. */
+data class ExternalSubtitle(
+    val uri: Uri,
+    val mimeType: String,
+    val label: String?,
+    /** A language tag, if known. */
+    val language: String? = null,
+    /** False to have it among the tracks but not on. */
+    val shown: Boolean = true,
+)
+
+/** Whether this is the [ExternalSubtitle], rather than a track of the film's own. */
+internal fun Tracks.Group.isExternalSubtitle(): Boolean =
+    type == C.TRACK_TYPE_TEXT && getTrackFormat(0).id?.substringAfterLast(':') == EXTERNAL_SUBTITLE_ID
+
+private const val EXTERNAL_SUBTITLE_ID = "opentv-external"

@@ -21,7 +21,7 @@ No account. No subscription. No server of ours between you and your provider.
 | Device | Where | Status |
 | --- | --- | --- |
 | Android TV, Google TV, phones and tablets | **Google Play** | Coming very soon: version 0.15 is in Google's review now |
-| Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.github.io/opentv/)) | Available now: v0.15.1 |
+| Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.github.io/opentv/)) | Available now |
 | Apple TV | **[App Store](https://apps.apple.com/app/id6841135471)** | Available now |
 | iPhone, iPad and Mac | **[App Store](https://apps.apple.com/app/id6841135471)** | In Apple's review |
 | iPhone, iPad, Apple TV and Mac (beta) | **[TestFlight](https://testflight.apple.com/join/cA4pm1Ad)** | Open beta: first 50 testers, free |
@@ -73,21 +73,31 @@ keep it alive. That is the entire point.
 
 ## What it does
 
-- **Live TV** from Xtream Codes logins and plain M3U/M3U8 playlists, several providers at once
+- **Live TV** from Xtream Codes logins, Stalker portals and plain M3U/M3U8 playlists, several
+  providers at once
+- **Your own server and tuner too** — films, shows and live TV from Plex, Jellyfin and Emby, and the
+  channels of an HDHomeRun tuner, found on your network
+- **Cast to a Chromecast or Google TV** from your phone, channels included
 - **A guide that stays put** — XMLTV EPG that survives restarts and refreshes incrementally, with
   a live preview of the highlighted channel, guide search, extra XMLTV guides and time offsets
 - **Multiview** — watch up to 4 channels at once, and save your layouts
 - **Pause and rewind live TV** (timeshift), plus **catch-up / archive** where your provider offers it
-- **Zapping made for a remote** — type a channel number, jump back to the last channel, zap delay
-- **Recording (DVR)** — record to the box, a USB drive or your NAS (SMB); schedule from the
+- **Zapping made for a remote** — type a channel number, jump back to the last channel, zap delay,
+  and choose what the arrow buttons do in full screen (rewind and forward included)
+- **Recording (DVR)** — record to the box, a USB drive or your NAS (SMB or NFS); schedule from the
   guide; repeating time slots; series-link a whole show; play back in-app with full seeking
 - **Programme reminders**, auto frame rate and playback speed
-- **Movies and series** with resume, up next and per-profile watch history
+- **Movies and series** with resume, up next, skip intro and per-profile watch history; the timing and
+  style of subtitles up to you, and a sound delay for lip sync
+- **Stremio add-ons** you bring yourself — browse their lists, and play what they give links for
+- **Radio** in a tab of its own, playing on with the screen off, and **Sports**: every match in your
+  guide, day by day
 - **Favourites, categories, hide channels, search**, picture-in-picture, aspect control, and
   hand-off to an external player
 - **Free sync between your own devices** — favourites, watch history and NAS recordings, over
-  your wifi or Tailscale, with no server of ours; **backup and restore** of your settings
-- **31 languages**, a parental PIN, profiles, and self-updates (GitHub build)
+  your wifi or Tailscale, with no server of ours; or copy everything to a new device, logins
+  included, encrypted and behind a code; **backup and restore** to a file or your NAS
+- **31 languages**, colour themes, a parental PIN, profiles, and self-updates (GitHub build)
 - **D-pad first** — designed for a remote, works with a touchscreen
 - **One APK** for Android TV, Fire TV, phones and tablets
 
@@ -155,7 +165,7 @@ APK lands in `app/build/outputs/apk/github/debug/`. (`./gradlew assemblePlayDebu
 Run the tests:
 
 ```bash
-./gradlew test
+./gradlew :app:testGithubDebugUnitTest
 ```
 
 ## How it was built

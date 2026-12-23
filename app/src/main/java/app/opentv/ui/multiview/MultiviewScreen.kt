@@ -38,12 +38,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -88,7 +90,6 @@ import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.core.findActivity
 import app.opentv.data.model.Channel
-import app.opentv.data.model.Source
 import app.opentv.data.model.shownName
 import app.opentv.multiview.MoveDirection
 import app.opentv.multiview.MultiviewCapability
@@ -100,6 +101,7 @@ import app.opentv.multiview.TileRect
 import app.opentv.multiview.VideoCap
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
+import app.opentv.player.liveRequest
 import app.opentv.ui.RemoteTextField
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -135,7 +137,8 @@ fun MultiviewScreen(
     val graph = remember { ServiceLocator.get(context) }
     val settings = remember { graph.settings }
     val store = remember { MultiviewStore.get(context) }
-    val maxTiles = remember { MultiviewCapability.maxTiles(context) }
+    val device = remember { MultiviewCapability.probe(context) }
+    val maxTiles = remember { MultiviewCapability.maxTiles(device) }
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
     val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient) }
     val playlistMode by settings.playlistMode.collectAsState()
@@ -146,6 +149,27 @@ fun MultiviewScreen(
     var zoomed by remember { mutableStateOf(false) }
     var swapFrom by remember { mutableStateOf<Int?>(null) }
     var dialog by remember { mutableStateOf<MvDialog>(MvDialog.None) }
+    // The first time a phone goes past two tiles, however they got there (the picker here, or
+    // "add to multiview" from a channel), say once what more streams cost.
+    var phoneNotice by remember { mutableStateOf(false) }
+    LaunchedEffect(state.count) {
+        if (device.isPhone && state.count > MultiviewCapability.PHONE_COMFORT_TILES &&
+            !settings.multiviewPhoneNoticeSeen
+        ) {
+            settings.markMultiviewPhoneNoticeSeen()
+            phoneNotice = true
+        }
+    }
+    if (phoneNotice) {
+        AlertDialog(
+            onDismissRequest = { phoneNotice = false },
+            title = { Text(stringResource(R.string.mv_phone_notice_title)) },
+            text = { Text(stringResource(R.string.mv_phone_notice_body)) },
+            confirmButton = {
+                TextButton(onClick = { phoneNotice = false }) { Text(stringResource(R.string.mv_phone_notice_ok)) }
+            },
+        )
+    }
     val channels = remember { mutableStateMapOf<Long, Channel>() }
     // Each tile's player state, reported up from the tiles so one tile's failure can be explained
     // by what the others from the same provider are doing.
@@ -175,17 +199,13 @@ fun MultiviewScreen(
         if (next.count < 2) zoomed = false
     }
 
+    app.opentv.core.KeepScreenAwake()
     DisposableEffect(Unit) {
         // The guide's preview and the full-screen player share one live player, and it would
         // otherwise keep its stream open until the screen below has finished animating away: one
         // stream more than the tiles, on a line that may allow only as many as there are tiles.
         graph.livePlaybackSession.stop()
-        val window = context.findActivity()?.window
-        window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        view.keepScreenOn = true
         onDispose {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            view.keepScreenOn = false
             pool.releaseAll()
             scope.cancel()
         }
@@ -201,17 +221,8 @@ fun MultiviewScreen(
         // A PIN-locked channel (issue #126) stays dark in a tile: there is no PIN pad per tile.
         if (graph.settings.needsPin(channel)) return
         val source = graph.sourceRepository.byId(channel.sourceId)
-        val url = graph.catalogRepository.resolvePlaybackUrl(channel, source)
         controller.play(
-            PlayerController.Request(
-                url = url,
-                title = channel.shownName(rawNames),
-                userAgent = source?.userAgent ?: Source.DEFAULT_USER_AGENT,
-                isLive = true,
-                channelId = channel.id,
-                sourceId = channel.sourceId,
-                groupKey = channel.groupKey,
-            ),
+            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName(rawNames)),
             debounce = false,
         )
     }
@@ -568,7 +579,8 @@ private fun Tile(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        stringResource(if (connectionLimit) R.string.mv_tile_limit else R.string.mv_tile_failed),
+                        if (tileState.refused) tileState.message
+                        else stringResource(if (connectionLimit) R.string.mv_tile_limit else R.string.mv_tile_failed),
                         color = Color.White,
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
@@ -713,11 +725,11 @@ private fun ChannelPickerDialog(
     LaunchedEffect(Unit) {
         // The list being browsed in the guide, when there is one, otherwise favourites — the same
         // lists the player zaps through, so the order is familiar — then every other channel.
-        val all = graph.catalogRepository.observeChannels(null).firstOrNull().orEmpty()
-            .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number) }
+        val all = graph.catalogRepository.listedChannels()
+            .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber) }
         val first = PlaybackQueue.items.ifEmpty {
-            graph.catalogRepository.observeFavouriteChannels().firstOrNull().orEmpty()
-                .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number) }
+            graph.catalogRepository.listedFavourites()
+                .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber) }
         }
         val firstIds = first.mapTo(HashSet()) { it.id }
         items = (first + all.filter { it.id !in firstIds }).take(PICKER_LIMIT)

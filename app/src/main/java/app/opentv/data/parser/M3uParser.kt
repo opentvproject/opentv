@@ -6,6 +6,7 @@
 package app.opentv.data.parser
 
 import app.opentv.data.model.Channel
+import app.opentv.data.model.ChannelNumber
 import app.opentv.player.StreamSpec
 import java.io.BufferedReader
 import java.io.InputStream
@@ -46,7 +47,7 @@ object M3uParser {
 
         var pendingName: String? = null
         var pendingAttributes: Map<String, String> = emptyMap()
-        var pendingNumber: Int? = null
+        var pendingNumber: ChannelNumber? = null
         var pendingCatchup: CatchupTags? = null
         // Playlist-wide catch-up defaults, from the #EXTM3U header (Kodi reads them there too).
         var catchupDefaults = CatchupDefaults()
@@ -73,7 +74,7 @@ object M3uParser {
                 line.startsWith("#EXTINF", ignoreCase = true) -> {
                     pendingAttributes = parseAttributes(line)
                     pendingName = displayNameOf(line, pendingAttributes)
-                    pendingNumber = pendingAttributes["tvg-chno"]?.toIntOrNull()
+                    pendingNumber = ChannelNumber.parse(pendingAttributes["tvg-chno"])
                     pendingCatchup = catchupTagsOf(pendingAttributes, catchupDefaults)
                 }
 
@@ -146,14 +147,17 @@ object M3uParser {
                                 // on the id alone threw those away — the user's list came out
                                 // shorter than everyone else's, and the quality switch had
                                 // nothing to switch between.
-                                val identity = identityOf(tvgId, name, categoryId)
+                                val normalized = ChannelNameNormalizer.normalize(name)
+                                val identity = identityOf(tvgId, normalized, normalized.groupKey, categoryId)
                                 if (seenIdentities.add(identity)) {
                                     // The first entry with a given id keeps the plain id, so the
                                     // favourites, renames and guide matches a user already has
-                                    // survive the change.
+                                    // survive the change. For the same reason the next one goes by
+                                    // the key of up to 0.15.8, until two channels share that.
                                     val plain = "tvg:$tvgId"
-                                    if (seenStreamIds.add(plain)) plain
-                                    else "tvg:$tvgId:${stableHash(identity)}"
+                                    val former = identityOf(tvgId, normalized, normalized.formerKey, categoryId)
+                                    sequenceOf(plain, "$plain:${stableHash(former)}", "$plain:${stableHash(identity)}")
+                                        .firstOrNull { seenStreamIds.add(it) }
                                 } else {
                                     // The same channel, at the same quality, listed twice.
                                     null
@@ -179,9 +183,11 @@ object M3uParser {
                                 catchupSource = catchupSource,
                                 catchupMode = tags?.mode?.tag?.takeIf { catchupSource != null },
                                 catchupCorrectionSecs = tags?.correctionSecs ?: 0,
-                                number = pendingNumber,
+                                number = pendingNumber?.major,
+                                numberMinor = pendingNumber?.minor,
                                 streamUrl = withPlaybackExtras(line, pendingHeaders, pendingLicenseType, pendingLicenseKey),
                                 sortIndex = index++,
+                                radio = RadioMarks.isRadioAttribute(attributes["radio"]),
                             )
                         }
                     }
@@ -253,10 +259,12 @@ object M3uParser {
      * channel: the normalised name and the quality label. A stable hash of the result goes
      * into the stream id, so a user's favourites and renames survive a refresh.
      */
-    private fun identityOf(tvgId: String, name: String, categoryId: String?): String {
-        val normalized = ChannelNameNormalizer.normalize(name)
-        return "$tvgId|${normalized.groupKey}|${normalized.qualityLabel.lowercase()}|${categoryId.orEmpty()}"
-    }
+    private fun identityOf(
+        tvgId: String,
+        name: ChannelNameNormalizer.Normalized,
+        key: String,
+        categoryId: String?,
+    ): String = "$tvgId|$key|${name.qualityLabel.lowercase()}|${categoryId.orEmpty()}"
 
     /**
      * The display name is whatever follows the last comma on the #EXTINF line. Falling back

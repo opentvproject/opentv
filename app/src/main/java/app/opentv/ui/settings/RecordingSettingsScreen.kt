@@ -5,6 +5,7 @@
  */
 package app.opentv.ui.settings
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -20,6 +21,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -37,8 +40,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.RemoteTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -50,6 +53,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,7 +88,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Where recordings are written: this box's internal storage, a NAS over SMB (Synology and the
+ * Where recordings are written: this box's internal storage, a NAS over SMB or NFS (Synology and the
  * like), or a plugged-in USB / external drive. The NAS credentials live only on this device,
  * exactly like a provider's login; the USB drive is addressed through a folder the user grants
  * with the system picker (Storage Access Framework), which needs no storage permission.
@@ -102,10 +106,14 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
     var folder by remember { mutableStateOf(settings.smbFolder.value) }
     var user by remember { mutableStateOf(settings.smbUser.value) }
     var password by remember { mutableStateOf(settings.smbPassword.value) }
+    var nfs by remember { mutableStateOf(settings.nfs.value) }
     var usbTree by remember { mutableStateOf(settings.usbTreeUri.value) }
     var usbLabel by remember { mutableStateOf(settings.usbFolderLabel.value) }
     var status by remember { mutableStateOf<String?>(null) }
+    var failed by remember { mutableStateOf(false) }
     var testing by remember { mutableStateOf(false) }
+    // Until something is changed again.
+    var saved by remember(target, host, share, folder, user, password, nfs, usbTree) { mutableStateOf(false) }
 
     // Recording behaviour. These apply the moment they're changed so they hold whether the user
     // leaves via Done or Save.
@@ -130,12 +138,12 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
             usbTree = uri.toString()
             usbLabel = label
             target = AppSettings.RecordingTarget.USB
-            status = context.getString(R.string.recset_usb_saving_to, label)
         }
     }
 
     fun persist() {
         settings.setSmbConfig(host, share, folder, user, password)
+        settings.setNfs(nfs)
         // Don't commit USB as the destination unless a folder has actually been granted, so
         // leaving the screen without picking one can never strand recordings with nowhere to go.
         val safeTarget =
@@ -168,7 +176,7 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(20.dp))
         SectionCard(stringResource(R.string.recset_behaviour_title)) {
-            ToggleRow(
+            LabelledSwitch(
                 label = stringResource(R.string.recset_enabled),
                 subtitle = stringResource(R.string.recset_enabled_desc),
                 checked = recordingEnabled,
@@ -194,13 +202,13 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
                     unit = stringResource(R.string.recset_minutes_short),
                     min = 0, max = 60,
                 ) { padEnd = it; settings.setRecordPadding(padStart, padEnd) }
-                ToggleRow(
+                LabelledSwitch(
                     label = stringResource(R.string.recset_autoswitch),
                     subtitle = stringResource(R.string.recset_autoswitch_desc),
                     checked = autoSwitch,
                 ) { autoSwitch = it; settings.setRecordAutoSwitch(it) }
             }
-            ToggleRow(
+            LabelledSwitch(
                 label = stringResource(R.string.recset_livepause),
                 subtitle = stringResource(R.string.ts_setting_desc),
                 checked = livePause,
@@ -239,6 +247,12 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
             ) { target = AppSettings.RecordingTarget.SMB }
             Spacer(Modifier.height(8.dp))
             TargetRow(
+                label = stringResource(R.string.recset_nfs_label),
+                subtitle = stringResource(R.string.recset_nfs_subtitle),
+                selected = target == AppSettings.RecordingTarget.NFS,
+            ) { target = AppSettings.RecordingTarget.NFS }
+            Spacer(Modifier.height(8.dp))
+            TargetRow(
                 label = stringResource(R.string.recset_usb_label),
                 subtitle = stringResource(R.string.recset_usb_subtitle),
                 selected = target == AppSettings.RecordingTarget.USB,
@@ -257,16 +271,19 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
                 Spacer(Modifier.height(12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Button(
-                        enabled = !testing && host.isNotBlank() && share.isNotBlank(),
+                        // Not switched off while it tests: a remote's highlight would leave it.
+                        enabled = host.isNotBlank() && share.isNotBlank(),
                         onClick = {
+                            if (testing) return@Button
                             testing = true
-                            status = context.getString(R.string.recset_status_testing)
+                            status = null
                             val cfg = SmbConfig(host.trim(), share.trim(), folder.trim(), user, password)
                             scope.launch {
                                 val result = withContext(Dispatchers.IO) {
                                     runCatching { SmbClient.test(cfg) }
                                 }
                                 testing = false
+                                failed = result.isFailure
                                 status = result.fold(
                                     onSuccess = { context.getString(R.string.recset_status_connected) },
                                     onFailure = { context.getString(R.string.recset_status_failed, it.message ?: it.javaClass.simpleName) },
@@ -275,11 +292,13 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
                         },
                     ) { Text(if (testing) stringResource(R.string.recset_status_testing) else stringResource(R.string.recset_test_connection)) }
                 }
-                status?.let {
-                    Spacer(Modifier.height(10.dp))
-                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-                }
+                status?.let { Answer(it, failed) }
             }
+        }
+
+        if (target == AppSettings.RecordingTarget.NFS) {
+            Spacer(Modifier.height(16.dp))
+            SectionCard(stringResource(R.string.recset_nas_connection)) { NfsSettings(nfs) { nfs = it } }
         }
 
         if (target == AppSettings.RecordingTarget.USB) {
@@ -363,9 +382,31 @@ fun RecordingSettingsScreen(onBack: () -> Unit) {
         Spacer(Modifier.height(20.dp))
         Button(
             enabled = target != AppSettings.RecordingTarget.USB || usbTree != null,
-            onClick = { persist(); status = context.getString(R.string.recset_status_saved) },
+            onClick = { persist(); saved = true },
         ) { Text(stringResource(R.string.common_save)) }
+        if (saved) Answer(stringResource(R.string.recset_status_saved))
     }
+}
+
+/**
+ * What came of a button, below it. It scrolls into sight by itself: on a television the button is as
+ * a rule the last thing on the screen.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun Answer(text: String, failed: Boolean = false) {
+    val here = remember { BringIntoViewRequester() }
+    LaunchedEffect(text) {
+        // It has its place from the next frame on.
+        withFrameNanos { }
+        here.bringIntoView()
+    }
+    Text(
+        text,
+        Modifier.padding(top = 10.dp).bringIntoViewRequester(here),
+        style = MaterialTheme.typography.bodyMedium,
+        color = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+    )
 }
 
 /** Used-by-recordings and free-space readout for the box's internal storage. */
@@ -410,7 +451,7 @@ private fun formatBytes(bytes: Long): String {
 
 /** A label + subtitle with a Material switch on the right. */
 @Composable
-private fun ToggleRow(label: String, subtitle: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+private fun LabelledSwitch(label: String, subtitle: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -420,7 +461,7 @@ private fun ToggleRow(label: String, subtitle: String, checked: Boolean, onCheck
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        OnOffSwitch(checked = checked, onCheckedChange = onCheckedChange)
     }
 }
 
@@ -577,6 +618,18 @@ private fun BackgroundStatus() {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // Google's store doesn't let an app ask, so that build never does.
+            if (!app.opentv.BuildConfig.PLAY_STORE) {
+                val settings = AppSettings.get(context)
+                val asks by settings.askAboutBackground.collectAsState()
+                Spacer(Modifier.height(8.dp))
+                ToggleRow(
+                    title = stringResource(R.string.recset_background_remind_title),
+                    subtitle = stringResource(R.string.recset_background_remind_subtitle),
+                    checked = asks,
+                    onToggle = settings::setAskAboutBackground,
+                )
+            }
         }
     }
 }

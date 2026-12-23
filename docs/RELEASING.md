@@ -49,6 +49,21 @@ Share it among at least two maintainers, and back it up somewhere that is not on
 
 Losing the keystore is unrecoverable. There is no reset.
 
+## The app's ids at Trakt and OpenSubtitles.com
+
+Both services know the app by an id of its own. The release workflow puts them into the build; a
+build without one has no sign of that feature, and neither has a copy built by somebody else.
+
+- **Trakt**: register the app at <https://app.trakt.tv/settings/apps/api/new> with the redirect URI
+  `urn:ietf:wg:oauth:2.0:oob`, and store its *Client ID* as the repository **variable**
+  `TRAKT_CLIENT_ID`. It isn't a secret, and the client secret isn't needed.
+- **OpenSubtitles.com**: make a consumer for the app at
+  <https://www.opensubtitles.com/en/consumers> and store its key as the repository **secret**
+  `OPENSUBTITLES_API_KEY`. One key serves everybody. An app that asks its users to bring a key
+  of their own is shut out there.
+
+Both belong to an account, so like the keystore they should not hang on one person alone.
+
 ## Version numbers
 
 Bump `versionCode` and `versionName` in `app/build.gradle.kts`. `versionCode` must increase on

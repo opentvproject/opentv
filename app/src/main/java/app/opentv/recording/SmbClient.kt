@@ -6,15 +6,19 @@
 package app.opentv.recording
 
 import android.util.Log
+import com.hierynomus.mserref.NtStatus
 import com.hierynomus.msdtyp.AccessMask
 import com.hierynomus.mssmb2.SMB2CreateDisposition
 import com.hierynomus.mssmb2.SMB2ShareAccess
+import com.hierynomus.mssmb2.SMBApiException
 import com.hierynomus.smbj.SMBClient
 import com.hierynomus.smbj.auth.AuthenticationContext
+import com.hierynomus.smbj.common.SMBRuntimeException
 import com.hierynomus.smbj.connection.Connection
 import com.hierynomus.smbj.session.Session
 import com.hierynomus.smbj.share.DiskShare
 import java.io.Closeable
+import java.io.IOException
 import java.io.OutputStream
 import java.util.EnumSet
 
@@ -26,34 +30,88 @@ data class SmbConfig(
     val host: String,
     val share: String,
     /** Sub-folder within the share, e.g. `OpenTV`. Blank = the share root. */
-    val folder: String,
+    override val folder: String,
     val username: String,
     val password: String,
-) {
-    val isConfigured: Boolean get() = host.isNotBlank() && share.isNotBlank()
+) : NasConfig {
+    override val isConfigured: Boolean get() = host.isNotBlank() && share.isNotBlank()
+
+    /** `smb://host/share/folder/path` */
+    override fun locator(path: String): String = "smb://$host/$share/" + Nas.joined(folder, path)
 }
 
-/** An open SMB file being written to. Closing tears the whole SMB stack down cleanly. */
-class SmbWriteHandle(
-    private val client: SMBClient,
-    private val connection: Connection,
-    private val session: Session,
-    private val share: DiskShare,
-    private val file: com.hierynomus.smbj.share.File,
-    val output: OutputStream,
-    /** The `smb://host/share/path` locator stored on the recording row. */
-    val locator: String,
-    /** Bytes the file already held when it was opened to be carried on; 0 for a fresh file. */
-    val existingBytes: Long = 0,
-) : Closeable {
+/** A file that can be written to in any place, for as long as the connection lasts. */
+internal interface RemoteFile : Closeable {
+    fun write(at: Long, data: ByteArray, length: Int)
+}
+
+/**
+ * Writes a file from [at] on, a good piece at a time. A NAS closes connections, starts again, or is out of
+ * reach for a moment. The piece that was under way then goes to the same place once more, in the file as it
+ * is after [again].
+ */
+internal class LastingOutput(
+    first: RemoteFile,
+    private var at: Long,
+    private val patience: Patience,
+    private val isFinal: (Exception) -> Boolean,
+    private val again: () -> RemoteFile,
+) : OutputStream() {
+    private var file: RemoteFile? = first
+    private val piece = ByteArray(PIECE_BYTES)
+    private var filled = 0
+
+    /** After the end, or after something that can't be mended. */
+    private var over = false
+
+    override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
+
+    override fun write(b: ByteArray, off: Int, len: Int) {
+        var from = off
+        while (from < off + len) {
+            if (filled == piece.size) flush()
+            val some = minOf(piece.size - filled, off + len - from)
+            System.arraycopy(b, from, piece, filled, some)
+            filled += some
+            from += some
+        }
+    }
+
+    override fun flush() {
+        if (over) throw IOException("closed")
+        if (filled == 0) return
+        try {
+            patience.insist({ !isFinal(it) }) {
+                val open = file ?: again().also { file = it }
+                try {
+                    open.write(at, piece, filled)
+                } catch (e: Exception) {
+                    file = null
+                    runCatching { open.close() }
+                    throw e
+                }
+            }
+        } catch (e: Exception) {
+            over = true
+            throw e as? IOException ?: IOException(e.message, e)
+        }
+        patience.renew()
+        at += filled
+        filled = 0
+    }
+
     override fun close() {
-        runCatching { output.flush() }
-        runCatching { output.close() }
-        runCatching { file.close() }
-        runCatching { share.close() }
-        runCatching { session.close() }
-        runCatching { connection.close() }
-        runCatching { client.close() }
+        try {
+            if (!over) flush()
+        } finally {
+            over = true
+            runCatching { file?.close() }
+            file = null
+        }
+    }
+
+    private companion object {
+        const val PIECE_BYTES = 256 * 1024
     }
 }
 
@@ -63,10 +121,9 @@ class SmbWriteHandle(
  */
 class SmbReadHandle(
     private val file: com.hierynomus.smbj.share.File,
-    val length: Long,
-) : Closeable {
-    /** Reads up to [length] bytes at [fileOffset]; returns bytes read or -1 at EOF. */
-    fun readAt(buffer: ByteArray, fileOffset: Long, bufferOffset: Int, length: Int): Int =
+    override val length: Long,
+) : NasReader {
+    override fun readAt(buffer: ByteArray, fileOffset: Long, bufferOffset: Int, length: Int): Int =
         file.read(buffer, fileOffset, bufferOffset, length)
 
     // Closes only the per-open file handle; the underlying connection is kept in [SmbClient]'s
@@ -91,8 +148,8 @@ object SmbClient {
 
     // Bound every SMB operation. Without this a write to a NAS that has gone quiet (a Wi-Fi blip, a
     // drive spinning up, the session dropping) blocks forever — which silently freezes a recording
-    // mid-capture with no error. A timeout turns that hang into a normal dropped-connection the
-    // capture loop can retry.
+    // mid-capture with no error. A timeout turns that hang into an error, after which [LastingOutput]
+    // tries again.
     private val smbjConfig by lazy {
         com.hierynomus.smbj.SmbConfig.builder()
             .withSoTimeout(35, java.util.concurrent.TimeUnit.SECONDS)
@@ -102,11 +159,17 @@ object SmbClient {
 
     private fun connect(config: SmbConfig): Quad {
         val client = SMBClient(smbjConfig)
-        val connection = client.connect(config.host)
-        val auth = AuthenticationContext(config.username, config.password.toCharArray(), null)
-        val session = connection.authenticate(auth)
-        val share = session.connectShare(config.share) as DiskShare
-        return Quad(client, connection, session, share)
+        try {
+            val connection = client.connect(config.host)
+            val auth = AuthenticationContext(config.username, config.password.toCharArray(), null)
+            val session = connection.authenticate(auth)
+            val share = session.connectShare(config.share) as DiskShare
+            return Quad(client, connection, session, share)
+        } catch (e: Throwable) {
+            // With its connections.
+            runCatching { client.close() }
+            throw e
+        }
     }
 
     private class Quad(
@@ -127,21 +190,51 @@ object SmbClient {
         }
     }
 
-    /** Build the `smb://host/share/folder/filename` locator a recording will be stored at. */
-    fun locator(config: SmbConfig, filename: String): String {
-        val f = config.folder.split('/', '\\').filter { it.isNotBlank() }.joinToString("/")
-        val path = if (f.isEmpty()) filename else "$f/$filename"
-        return "smb://${config.host}/${config.share}/$path"
+    /** An open file, and everything that has to be open for it. */
+    private class SmbFile(private val q: Quad, private val file: com.hierynomus.smbj.share.File) : RemoteFile {
+        val size: Long get() = file.fileInformation.standardInformation.endOfFile
+
+        override fun write(at: Long, data: ByteArray, length: Int) {
+            file.write(data, at, 0, length)
+        }
+
+        override fun close() {
+            runCatching { file.close() }
+            closeQuad(q)
+        }
     }
 
-    /** Open the file named by [locator] for writing. Caller writes to [SmbWriteHandle.output]. */
-    fun openForWrite(config: SmbConfig, locator: String): SmbWriteHandle = openForWrite(config, locator, append = false)
+    /** Whether the NAS itself has said no, rather than not answered. */
+    private fun isAnswer(e: Exception) = e is SMBApiException
 
-    /**
-     * Like [openForWrite], but with [append] the file is kept and written on from its end —
-     * [SmbWriteHandle.existingBytes] says how much was already there.
-     */
-    fun openForWrite(config: SmbConfig, locator: String, append: Boolean): SmbWriteHandle {
+    /** Whether it said so for a reason that doesn't pass. */
+    private fun isFinal(e: Exception) =
+        e is SMBApiException && (e.status == NtStatus.STATUS_DISK_FULL || e.status == NtStatus.STATUS_ACCESS_DENIED)
+
+    /** See [Nas.openForWrite]. */
+    fun openForWrite(config: SmbConfig, locator: String, how: Opening, goOn: (() -> Boolean)? = null): NasWriter {
+        val file = try {
+            Patience.toBegin(goOn).insist({ !isAnswer(it) && (it is IOException || it is SMBRuntimeException) }) {
+                openToWrite(config, locator, how)
+            }
+        } catch (e: SMBApiException) {
+            throw if (how == Opening.NEW && e.status == NtStatus.STATUS_OBJECT_NAME_COLLISION) AlreadyThere(locator) else e
+        }
+        val existing = try {
+            if (how == Opening.AT_END) file.size else 0L
+        } catch (e: Exception) {
+            file.close()
+            throw e
+        }
+        return object : NasWriter {
+            override val output = LastingOutput(file, existing, Patience.toGoOn(goOn), ::isFinal) { openToWrite(config, locator, Opening.AT_END) }
+            override val locator = locator
+            override val existingBytes = existing
+            override fun close() = output.close()
+        }
+    }
+
+    private fun openToWrite(config: SmbConfig, locator: String, how: Opening): SmbFile {
         val parsed = parse(locator)
         val cfg = config.copy(host = parsed.host, share = parsed.share)
         val q = connect(cfg)
@@ -151,23 +244,20 @@ object SmbClient {
             val file = q.share.openFile(
                 parsed.path.replace('/', '\\'),
                 // Reading the size back needs the attribute right as well as write.
-                if (append) EnumSet.of(AccessMask.GENERIC_WRITE, AccessMask.FILE_READ_ATTRIBUTES)
+                if (how == Opening.AT_END) EnumSet.of(AccessMask.GENERIC_WRITE, AccessMask.FILE_READ_ATTRIBUTES)
                 else EnumSet.of(AccessMask.GENERIC_WRITE),
                 null,
                 SMB2ShareAccess.ALL,
-                if (append) SMB2CreateDisposition.FILE_OPEN_IF else SMB2CreateDisposition.FILE_OVERWRITE_IF,
+                when (how) {
+                    Opening.NEW -> SMB2CreateDisposition.FILE_CREATE
+                    Opening.AFRESH -> SMB2CreateDisposition.FILE_OVERWRITE_IF
+                    Opening.AT_END -> SMB2CreateDisposition.FILE_OPEN_IF
+                },
                 null,
             )
-            val existing = if (append) file.fileInformation.standardInformation.endOfFile else 0L
-            return SmbWriteHandle(
-                q.client, q.connection, q.session, q.share, file,
-                file.getOutputStream(append), locator, existing,
-            )
+            return SmbFile(q, file)
         } catch (t: Throwable) {
-            runCatching { q.share.close() }
-            runCatching { q.session.close() }
-            runCatching { q.connection.close() }
-            runCatching { q.client.close() }
+            closeQuad(q)
             throw t
         }
     }
@@ -304,36 +394,6 @@ object SmbClient {
             runCatching { q.session.close() }
             runCatching { q.connection.close() }
             runCatching { q.client.close() }
-        }
-    }
-
-    /** Overwrite the file at [locator] with [text] (UTF-8). Creates the parent folder if missing. */
-    fun writeText(config: SmbConfig, locator: String, text: String) {
-        val handle = openForWrite(config, locator)
-        try {
-            handle.output.write(text.toByteArray(Charsets.UTF_8))
-            handle.output.flush()
-        } finally {
-            handle.close()
-        }
-    }
-
-    /** Read the whole file at [locator] as a UTF-8 string. */
-    fun readText(config: SmbConfig, locator: String): String {
-        val handle = openForRead(config, locator)
-        try {
-            val size = handle.length.toInt()
-            if (size <= 0) return ""
-            val buffer = ByteArray(size)
-            var offset = 0
-            while (offset < size) {
-                val read = handle.readAt(buffer, offset.toLong(), offset, size - offset)
-                if (read <= 0) break
-                offset += read
-            }
-            return String(buffer, 0, offset, Charsets.UTF_8)
-        } finally {
-            handle.close()
         }
     }
 

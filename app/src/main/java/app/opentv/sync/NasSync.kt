@@ -6,9 +6,7 @@
 package app.opentv.sync
 
 import app.opentv.core.ServiceLocator
-import app.opentv.recording.RecordingStorage
-import app.opentv.recording.SmbClient
-import app.opentv.recording.SmbConfig
+import app.opentv.recording.Nas
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -16,7 +14,7 @@ import kotlinx.coroutines.withContext
  * Free, server-less "cloud" sync through the user's own NAS.
  *
  * There is no server of ours and no account: every device drops its own [SyncBundle] as a small
- * JSON file into one shared folder on the SMB share the user already set up for recordings, and
+ * JSON file into one shared folder on the NAS the user already set up for recordings, and
  * reads back every other device's file. The folder is a plain rendezvous — the merge logic lives
  * in [SyncEngine], exactly the one used by LAN sync, so favourites, watch history and NAS
  * recordings converge the same way whether they arrive over wifi or via the NAS.
@@ -33,7 +31,7 @@ class NasSync(private val graph: ServiceLocator.Graph) {
         /** [merged] items pulled in from [peers] other devices' files (this device's own excluded). */
         data class Success(val merged: Int, val peers: Int) : Result
 
-        /** No SMB/NAS is configured yet — the user needs to set one up under Recording settings. */
+        /** No NAS is configured yet — the user needs to set one up under Recording settings. */
         data object NotConfigured : Result
 
         /** Anything went wrong reaching or reading the NAS. [message] is best-effort, may be null. */
@@ -46,8 +44,8 @@ class NasSync(private val graph: ServiceLocator.Graph) {
      * throwing, and a single unreadable peer file is skipped rather than failing the whole run.
      */
     suspend fun sync(): Result = withContext(Dispatchers.IO) {
-        val config = RecordingStorage.smbConfig(graph.settings)
-        if (!config.isConfigured) return@withContext Result.NotConfigured
+        val settings = graph.settings
+        val config = Nas.config(settings) ?: return@withContext Result.NotConfigured
 
         runCatching {
             val deviceId = graph.settings.syncDeviceId
@@ -55,16 +53,16 @@ class NasSync(private val graph: ServiceLocator.Graph) {
 
             // 1. Write this device's bundle. openForWrite creates the sync folder if missing.
             val bundleJson = engine.encode(engine.gather())
-            SmbClient.writeText(config, locatorFor(config, ownFile), bundleJson)
+            Nas.writeText(settings, config.locator("$FOLDER/$ownFile"), bundleJson)
 
             // 2. Read and merge every OTHER device's bundle.
-            val peerFiles = SmbClient.list(config, syncFolderPath(config))
+            val peerFiles = Nas.list(config, FOLDER)
                 .filter { it.endsWith(".json", ignoreCase = true) && it != ownFile }
 
             var merged = SyncEngine.MergeResult()
             var peers = 0
             for (name in peerFiles) {
-                val text = runCatching { SmbClient.readText(config, locatorFor(config, name)) }
+                val text = runCatching { Nas.readText(settings, config.locator("$FOLDER/$name")) }
                     .getOrNull() ?: continue
                 val bundle = runCatching { engine.decode(text) }.getOrNull() ?: continue
                 merged += engine.apply(bundle)
@@ -74,16 +72,8 @@ class NasSync(private val graph: ServiceLocator.Graph) {
         }.getOrElse { Result.Failed(it.message) }
     }
 
-    /** `<folder>/OpenTV/sync` within the share — the shared rendezvous every device agrees on. */
-    private fun syncFolderPath(config: SmbConfig): String {
-        val base = config.folder.split('/', '\\').filter { it.isNotBlank() }
-        return (base + listOf(SYNC_DIR, "sync")).joinToString("/")
-    }
-
-    private fun locatorFor(config: SmbConfig, fileName: String): String =
-        "smb://${config.host}/${config.share}/${syncFolderPath(config)}/$fileName"
-
     private companion object {
-        const val SYNC_DIR = "OpenTV"
+        /** Within the folder that is set up — the shared rendezvous every device agrees on. */
+        const val FOLDER = "OpenTV/sync"
     }
 }

@@ -193,8 +193,14 @@ class MultiviewCapabilityTest {
     }
 
     @Test
-    fun `a phone gets two`() {
-        assertThat(MultiviewCapability.maxTiles(device(tv = false, phone = true, ramMb = 12_000))).isEqualTo(2)
+    fun `a capable phone gets four`() {
+        assertThat(MultiviewCapability.maxTiles(device(tv = false, phone = true, ramMb = 12_000))).isEqualTo(4)
+    }
+
+    @Test
+    fun `a phone is still held to its memory and decoders`() {
+        assertThat(MultiviewCapability.maxTiles(device(tv = false, phone = true, ramMb = 2_048))).isEqualTo(3)
+        assertThat(MultiviewCapability.maxTiles(device(tv = false, phone = true, decoders = 2))).isEqualTo(2)
     }
 
     @Test

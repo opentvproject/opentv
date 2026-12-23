@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import app.opentv.R
 import app.opentv.data.model.Programme
 import app.opentv.player.PlaybackQueue
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -94,7 +95,7 @@ internal fun InfoBanner(
                     style = MaterialTheme.typography.displaySmall,
                     color = Color.White,
                     maxLines = 1,
-                    modifier = Modifier.width(96.dp),
+                    modifier = Modifier.widthIn(min = 96.dp).padding(end = 12.dp),
                 )
             }
             if (item.logoUrl != null) {

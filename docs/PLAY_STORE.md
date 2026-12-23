@@ -65,18 +65,34 @@ otherwise.
 - **Say what it is**: "A player for your own IPTV subscription. OpenTV includes no channels,
   films or other content; you need an Xtream Codes, M3U or Stalker service of your own."
 - **Link the source and the licence** (GPL-3.0-or-later) in the description.
+- **Two credits have to be in the description**, word for word, as the services ask for them. They
+  are the exception to "no brands":
+  - `Subtitles provided by OpenSubtitles.com`
+  - `OpenTV uses Trakt but is not endorsed or certified by Trakt.`
+- What the app connects to can be named once, as a plain fact: "Works with your own Plex, Jellyfin
+  or Emby server, an HDHomeRun tuner and a Chromecast." Never in the title.
 
 ## Play Console forms
 
 - **Privacy policy URL**: the published `docs/PRIVACY.md` (it covers the Play build).
 - **Data safety**: no data is collected by the developer and nothing is shared with the developer.
-  Provider and NAS logins stay on the device and go only to the user's own provider and NAS at
-  the user's request; the guide and TMDB lookups are user-enabled requests to those services.
+  Provider, media server and NAS logins stay on the device and go only to the user's own provider,
+  server and NAS at the user's request; the guide, TMDB, IntroDB and subtitle lookups are
+  user-enabled requests to those services. What is watched goes to Trakt only after the user has
+  signed in there, and to the user's own media server. `docs/PRIVACY.md` lists every destination.
   Encryption in transit: say "yes, where the user's provider supports HTTPS" — many IPTV panels
   are plain HTTP, which is why cleartext traffic is allowed.
 - **Foreground services** (asked because the app targets Android 14+):
-  - *Media playback* — live TV and films keep playing with the screen off or in
-    picture-in-picture. Include a short video of exactly that.
+  - *Media playback* — the radio and casting. Nothing else uses it: films and channels stop with
+    the screen, and picture-in-picture needs no service.
+    - Description: "Radio stations from the user's own provider keep playing with the screen off or
+      another app in front, controlled from the notification and lock screen. While casting, the
+      phone passes the stream on to the Chromecast."
+    - Impact: "If deferred, there is no sound when the user presses play. If interrupted, the
+      station, or the picture on the television, stops."
+    - Video: open Radio, tap a station, switch the screen off with the sound going on, use the
+      controls on the lock screen, then "Switch off". And a short one of casting a channel, with the
+      phone's screen off while the television plays on.
   - *Data sync* — downloading a film or episode for offline viewing, and recording a programme
     to storage. Include a short video of each.
 - **Content rating (IARC)**: answer that users can reach unmoderated content from their own

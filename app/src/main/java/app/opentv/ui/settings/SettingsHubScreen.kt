@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.DoneAll
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Tv
@@ -73,6 +74,8 @@ fun SettingsHubScreen(
     onOpenDisplay: () -> Unit,
     onOpenParental: () -> Unit,
     onOpenSync: () -> Unit,
+    /** Null in a build that can't use Trakt. */
+    onOpenTrakt: (() -> Unit)?,
     onOpenRecordings: () -> Unit,
     onOpenLiveTv: () -> Unit,
     onOpenBackup: () -> Unit,
@@ -80,7 +83,7 @@ fun SettingsHubScreen(
     onOpenAbout: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val entries = listOf(
+    val entries = listOfNotNull(
         HubEntry(Icons.Filled.Dns, stringResource(R.string.settings_providers_title), stringResource(R.string.settings_providers_subtitle), onOpenProviders),
         HubEntry(Icons.Filled.Extension, stringResource(R.string.settings_addons_title), stringResource(R.string.settings_addons_subtitle), onOpenAddons),
         HubEntry(Icons.Filled.LiveTv, stringResource(R.string.settings_guide_title), stringResource(R.string.settings_guide_subtitle), onOpenGuide),
@@ -93,6 +96,7 @@ fun SettingsHubScreen(
         HubEntry(Icons.Filled.Storage, stringResource(R.string.settings_recording_title), stringResource(R.string.settings_recording_subtitle), onOpenRecordings),
         HubEntry(Icons.Filled.Lock, stringResource(R.string.settings_parental_title), stringResource(R.string.settings_parental_subtitle), onOpenParental),
         HubEntry(Icons.Filled.Sync, stringResource(R.string.settings_sync_title), stringResource(R.string.settings_sync_subtitle), onOpenSync),
+        onOpenTrakt?.let { HubEntry(Icons.Filled.DoneAll, stringResource(R.string.trakt_title), stringResource(R.string.trakt_subtitle), it) },
         HubEntry(Icons.Filled.Speed, stringResource(R.string.settings_diagnostics_title), stringResource(R.string.settings_diagnostics_subtitle), onOpenDiagnostics),
         HubEntry(Icons.Filled.Info, stringResource(R.string.settings_about_title), stringResource(R.string.settings_about_subtitle), onOpenAbout),
     )

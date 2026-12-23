@@ -5,6 +5,7 @@
  */
 package app.opentv.recording
 
+import android.app.ActivityManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -15,14 +16,22 @@ import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import android.util.Log
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import app.opentv.R
 import app.opentv.core.ServiceLocator
+import app.opentv.player.PlaybackErrors
+import app.opentv.player.Reopening
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import okhttp3.Call
 import okhttp3.Request
 import java.util.concurrent.ConcurrentHashMap
@@ -70,10 +79,13 @@ class RecordingService : Service() {
         return START_NOT_STICKY
     }
 
+    @OptIn(DelicateCoroutinesApi::class)
     private fun startCapture(id: Long) {
         RecordingLiveState.claim(id)
         acquireWakeLock()
-        val job = scope.launch { runCapture(id) }
+        // It begins even if it is stopped before that. Otherwise nobody would tidy up after it, and the
+        // app would go on as if it were recording.
+        val job = scope.launch(start = CoroutineStart.ATOMIC) { runCapture(id) }
         captures[id] = Capture(null, job)
         updateNotification()
     }
@@ -81,7 +93,7 @@ class RecordingService : Service() {
     private suspend fun runCapture(id: Long) {
         val graph = ServiceLocator.get(applicationContext)
         val repo = graph.recordingRepository
-        val recording = repo.byId(id)
+        val recording = withContext(NonCancellable) { repo.byId(id) }
         if (recording == null) {
             finish(id)
             return
@@ -89,14 +101,23 @@ class RecordingService : Service() {
 
         var total = 0L
         var error: String? = null
+        /** Why there is no more of it, if there is a part. */
+        var cutShort: String? = null
+        var stopped = false
         var sink: RecordingStorage.Sink? = null
+        val user = Any()
+        val job = checkNotNull(kotlin.coroutines.coroutineContext[Job])
+        val scheduledEnd = recording.scheduledEndMillis
         try {
             repo.markStarted(id, System.currentTimeMillis())
             // Announce the live capture so the player can watch this file while it grows.
             RecordingLiveState.markActive(id, recording.filePath)
-            sink = RecordingStorage.openSink(applicationContext, graph.settings, recording.filePath)
-            // A USB (SAF) sink only learns its real content:// URI when the document is created —
-            // persist it onto the row so the finished recording plays back and deletes correctly.
+            sink = RecordingStorage.openSink(applicationContext, graph.settings, recording.filePath) {
+                job.isActive && (scheduledEnd <= 0 || System.currentTimeMillis() < scheduledEnd)
+            }
+            // A USB (SAF) sink only learns its real content:// URI when the document is created, and
+            // the name may have been taken — persist it onto the row so the finished recording plays
+            // back and deletes correctly.
             sink.resolvedLocator?.let { actual ->
                 if (actual != recording.filePath) {
                     repo.setFilePath(id, actual)
@@ -106,7 +127,6 @@ class RecordingService : Service() {
 
             val buffer = ByteArray(BUFFER_BYTES)
             var lastReport = 0L
-            var deadReconnects = 0
             val counted: suspend (Int) -> Unit = { bytes ->
                 total += bytes
                 if (total - lastReport >= SIZE_REPORT_BYTES) {
@@ -119,15 +139,52 @@ class RecordingService : Service() {
             // then close the socket, expecting the client to re-request (ExoPlayer does this on its own
             // during playback). A single read-to-EOF therefore captures only ~30s — the exact bug. So
             // when the connection drops we reopen it and keep appending to the same file, until the
-            // scheduled end, a user stop, or the stream is genuinely gone (several empty reconnects).
-            val scheduledEnd = recording.scheduledEndMillis
-            val job = checkNotNull(kotlin.coroutines.coroutineContext[Job])
-            val spec = app.opentv.player.StreamSpec.parse(recording.streamUrl)
-            val headers = spec.requestHeaders(recording.userAgent)
+            // scheduled end, a user stop, or the stream is genuinely gone (see [ReconnectPolicy]).
+            var spec = app.opentv.player.StreamSpec.parse(recording.streamUrl)
+            var headers = spec.requestHeaders(recording.userAgent)
             var url = spec.url
-            var triedPlaylist = false
+            // Some channels have no address until their server or portal is asked for one, and that
+            // one may stop working before the recording ends.
+            val served = graph.catalogRepository.served(recording)
+            var asks = served != null
+            /** Why the channel didn't come the last time, in words for the user. */
+            var refusal: String? = null
+
+            /** For a channel in pieces: the last one that has been saved. */
+            var lastPiece: Long? = null
+            fun patience(tries: Int) = ReconnectPolicy.waitMillis(tries, ends = scheduledEnd > 0, begun = total > 0L)
+            val reopening = Reopening(::patience)
+
+            /** Waits for as long as [reopening] says, but not past the end. False if that says to give up. */
+            suspend fun pause(wait: Long?): Boolean {
+                if (wait == null) return false
+                kotlinx.coroutines.delay(if (scheduledEnd > 0) wait.coerceIn(0, (scheduledEnd - System.currentTimeMillis()).coerceAtLeast(0)) else wait)
+                return true
+            }
             while (job.isActive) {
                 if (scheduledEnd > 0 && System.currentTimeMillis() >= scheduledEnd) break
+
+                if (served != null && asks) {
+                    app.opentv.player.StreamsInUse.set(user, null)
+                    val opened = try {
+                        served.open(converted = false, afresh = reopening.failures > 0)
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        // All its tuners may be in use, by someone who is about to stop.
+                        Log.i(TAG, "Recording $id: the channel wasn't opened (${e.javaClass.simpleName})")
+                        refusal = e.message
+                        null
+                    }
+                    if (opened == null) {
+                        if (pause(reopening.failed())) continue else break
+                    }
+                    asks = false
+                    app.opentv.player.StreamsInUse.set(user, opened.url)
+                    spec = app.opentv.player.StreamSpec.parse(opened.url)
+                    headers = spec.requestHeaders(recording.userAgent)
+                    url = spec.url
+                }
 
                 val request = Request.Builder()
                     .url(url)
@@ -136,42 +193,50 @@ class RecordingService : Service() {
                 val call = graph.streamingHttpClient.newCall(request)
                 captures[id]?.call = call
 
+                val before = total
+                val began = android.os.SystemClock.elapsedRealtime()
                 var playlist: HlsFetcher.Fetched? = null
                 var refused = false
-                val bytesThisLeg = try {
+                try {
                     call.execute().use { response ->
                         if (!response.isSuccessful) {
                             refused = true
+                            refusal = PlaybackErrors.describeTuner(response.header(PlaybackErrors.TUNER_ERROR))
+                                ?: PlaybackErrors.describeHttpStatus(response.code)
                             throw java.io.IOException("HTTP ${response.code}")
                         }
-                        if (HlsPlaylist.looksLikePlaylist(response.peekBody(PLAYLIST_SNIFF_BYTES).bytes())) {
+                        val beginning = response.peekBody(PlaybackErrors.TELLING_BYTES).bytes()
+                        if (HlsPlaylist.looksLikePlaylist(beginning)) {
                             // Not video but a playlist pointing at it: this stream is HLS.
                             playlist = HlsFetcher.Fetched(
                                 response.peekBody(MAX_PLAYLIST_BYTES).string(),
                                 response.request.url.toString(),
                             )
-                            return@use 0L
+                            return@use
+                        }
+                        if (PlaybackErrors.isWebPage(response.header("Content-Type"), beginning)) {
+                            refused = true
+                            refusal = PlaybackErrors.WEB_PAGE
+                            throw java.io.IOException("A web page")
                         }
                         val input = response.body?.byteStream() ?: throw java.io.IOException("Empty response")
-                        var leg = 0L
                         while (job.isActive) {
                             val read = input.read(buffer)
                             if (read < 0) break
-                            sink.output.write(buffer, 0, read)
-                            leg += read
+                            sink.write(buffer, 0, read)
                             counted(read)
                             if (scheduledEnd > 0 && System.currentTimeMillis() >= scheduledEnd) break
                         }
-                        leg
                     }
                 } catch (t: kotlinx.coroutines.CancellationException) {
                     throw t
                 } catch (t: java.io.IOException) {
                     // A dropped connection isn't a failure — reconnect and carry on.
+                    if (!refused) refusal = PlaybackErrors.describeNetwork(t) ?: PlaybackErrors.LOST_CONNECTION
                     Log.i(TAG, "Recording $id connection dropped (${t.message}); reconnecting")
-                    0L
                 }
 
+                var goesOn = false
                 playlist?.let { first ->
                     // HLS has no single body to copy; follow the playlist until the stream ends.
                     val control = object : HlsControl {
@@ -182,18 +247,26 @@ class RecordingService : Service() {
                             val until = System.currentTimeMillis() + millis
                             while (!shouldStop() && System.currentTimeMillis() < until) Thread.sleep(SLEEP_STEP_MILLIS)
                         }
+
+                        // One that has to be asked for is asked for again instead: its address may have stopped working.
+                        override fun waitMillis(tries: Int) =
+                            if (served != null) super.waitMillis(tries) else patience(tries)
+
+                        override val outlastsEnd get() = served == null
                     }
                     val output = object : java.io.OutputStream() {
                         override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
                         override fun write(b: ByteArray, off: Int, len: Int) {
-                            sink.output.write(b, off, len)
+                            sink.write(b, off, len)
                             kotlinx.coroutines.runBlocking { counted(len) }
                         }
-                        override fun flush() = sink.output.flush()
+                        override fun flush() = sink.flush()
                     }
+                    val capture = HlsCapture(
+                        OkHttpHlsFetcher(graph.streamingHttpClient, headers) { captures[id]?.call = it }, output, control, lastPiece,
+                    )
                     try {
-                        HlsCapture(OkHttpHlsFetcher(graph.streamingHttpClient, headers) { captures[id]?.call = it }, output, control)
-                            .run(first)
+                        capture.run(first)
                     } catch (t: HlsPlaylist.Unsupported) {
                         Log.w(TAG, "Recording $id: stream can't be recorded (${t.message})")
                         if (total == 0L) error = getString(R.string.rec_error_unsupported)
@@ -203,36 +276,38 @@ class RecordingService : Service() {
                     } catch (t: androidx.media3.muxer.MuxerException) {
                         Log.w(TAG, "Recording $id: could not write the file", t)
                     }
+                    lastPiece = capture.lastSequence
+                    goesOn = served != null && capture.canBeContinued
                 }
-                if (playlist != null) break
+                // A playlist has been waited for already, as long as there was any sense in it.
+                if (playlist != null && !goesOn && (total > 0L || error != null || scheduledEnd <= 0)) break
 
                 // A `.ts` address the server refuses outright is often an HLS-only stream whose
-                // `.m3u8` address was swapped for the raw one; go back to the playlist once.
-                if (refused && total == 0L && !triedPlaylist && url.endsWith(".ts")) {
-                    triedPlaylist = true
-                    url = url.removeSuffix(".ts") + ".m3u8"
-                    continue
+                // `.m3u8` address was swapped for the raw one; go back to the playlist. If that is
+                // refused as well, it may be the server that isn't up yet, so the next try has both.
+                if (refused && total == 0L) {
+                    val swapped = url != spec.url
+                    url = if (!swapped && url.endsWith(".ts")) url.removeSuffix(".ts") + ".m3u8" else spec.url
+                    if (url != spec.url) continue
                 }
 
-                // Nothing arrived this leg: count it, and give up only after several in a row so a
-                // truly dead stream can't spin forever. A leg that delivered bytes resets the counter.
-                if (bytesThisLeg <= 0L) {
-                    if (++deadReconnects >= MAX_DEAD_RECONNECTS) {
-                        if (total == 0L) error = getString(R.string.rec_error_nothing)
-                        break
-                    }
-                    kotlinx.coroutines.delay(RECONNECT_BACKOFF_MILLIS)
-                } else {
-                    deadReconnects = 0
-                }
+                // The address may have been good for one connection only.
+                asks = served != null
+                // However it ended: a connection that is cut off after an hour has brought an hour.
+                if (!pause(reopening.waitMillis(total - before, android.os.SystemClock.elapsedRealtime() - began))) break
             }
+            sink.flush()
+            if (total == 0L && error == null) error = refusal
         } catch (t: Throwable) {
             // A cancelled stop is a clean finish, not an error.
-            if (t is kotlinx.coroutines.CancellationException) {
+            if (t is kotlinx.coroutines.CancellationException || !job.isActive) {
+                stopped = true
                 Log.i(TAG, "Recording $id stopped by user")
             } else {
-                error = t.message ?: t.javaClass.simpleName
-                Log.w(TAG, "Recording $id failed", t)
+                val reason = t.message ?: t.javaClass.simpleName
+                // What was saved before the storage gave out is still a recording. The last bit never got there.
+                if (t is RecordingStorage.Failure && total >= WORTH_KEEPING_BYTES) cutShort = reason else error = reason
+                Log.w(TAG, "Recording $id failed after $total bytes", t)
             }
         } finally {
             // A user stop cancels this coroutine. Cleanup must outlive that cancellation or Room's
@@ -240,6 +315,7 @@ class RecordingService : Service() {
             RecordingFinalizer.run {
                 // The file is now at its final size — anyone watching it should see the true end.
                 RecordingLiveState.markInactive(id)
+                app.opentv.player.StreamsInUse.set(user, null)
                 runCatching { sink?.close() }
                 val ok = total > 0 && error == null
                 runCatching {
@@ -248,14 +324,31 @@ class RecordingService : Service() {
                         ok = ok,
                         atMillis = System.currentTimeMillis(),
                         bytes = total,
-                        error = if (ok) null else (error ?: getString(R.string.rec_error_nothing)),
+                        error = if (ok) cutShort else (error ?: getString(R.string.rec_error_nothing)),
                     )
                 }.onFailure { throwable ->
                     Log.e(TAG, "Recording $id could not persist final status", throwable)
                 }
+                if (!stopped) {
+                    if (!ok) say(R.string.rec_failed_now, recording.channelName, error)
+                    else if (cutShort != null) say(R.string.rec_ended_early, recording.channelName, cutShort)
+                }
                 finish(id)
             }
         }
+    }
+
+    /**
+     * Tells whoever is using the app that a recording came to nothing, or to less than it should. They
+     * pressed Record a moment ago and see the button jump back, or have booked it and would only find out
+     * in the list afterwards.
+     */
+    private fun say(what: Int, channelName: String, reason: String?) {
+        val app = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
+        if (app.importance != ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) return
+        // There is room for two lines. The list of recordings has the whole reason.
+        val text = withReason(getString(what, channelName), reason)
+        ContextCompat.getMainExecutor(this).execute { Toast.makeText(applicationContext, text, Toast.LENGTH_LONG).show() }
     }
 
     /** Cancels the capture for [id]. False when there is no such capture to cancel. */
@@ -381,12 +474,8 @@ class RecordingService : Service() {
         private const val NOTIFICATION_ID = 4210
         private const val BUFFER_BYTES = 64 * 1024
         private const val SIZE_REPORT_BYTES = 4L * 1024 * 1024
+        private const val WORTH_KEEPING_BYTES = 1024L * 1024
         private const val MAX_WAKE_MILLIS = 6L * 60 * 60 * 1000 // 6h safety cap
-        // Providers close a live .ts socket every ~30s; reconnect and keep appending. Give up only
-        // after this many consecutive reconnects deliver nothing (the stream is genuinely gone).
-        private const val MAX_DEAD_RECONNECTS = 5
-        private const val RECONNECT_BACKOFF_MILLIS = 1500L
-        private const val PLAYLIST_SNIFF_BYTES = 16L
         private const val MAX_PLAYLIST_BYTES = 2L * 1024 * 1024
         private const val SLEEP_STEP_MILLIS = 200L
 
@@ -434,3 +523,17 @@ class RecordingService : Service() {
         }
     }
 }
+
+/**
+ * [what] happened, and the first sentence of [why]. Reasons come with a full stop or without; one without gets
+ * the one [what] ends with, which is not a dot in every language, and in some there is none.
+ */
+internal fun withReason(what: String, why: String?): String {
+    val first = why.orEmpty().trim().split(SENTENCE_END, limit = 2).first()
+    if (first.isEmpty()) return what
+    val stop = what.takeLast(1).filter { it in FULL_STOPS }
+    return what + (if (stop == "。") "" else " ") + first + (if (first.last() in FULL_STOPS) "" else stop)
+}
+
+private const val FULL_STOPS = ".।。"
+private val SENTENCE_END = Regex("(?<=[.।])\\s+|(?<=。)")

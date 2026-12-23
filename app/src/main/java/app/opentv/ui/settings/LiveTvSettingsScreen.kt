@@ -22,7 +22,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -49,6 +48,7 @@ import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.core.isTelevisionDevice
 import app.opentv.reminders.Reminders
+import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.ScreenHeader
 import app.opentv.ui.reminders.ReminderPermissions
 import app.opentv.ui.reminders.rememberNotificationPermissionAsker
@@ -62,7 +62,7 @@ import kotlinx.coroutines.launch
  * ones waiting.
  */
 @Composable
-fun LiveTvSettingsScreen(onBack: () -> Unit) {
+fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val graph = remember { ServiceLocator.get(context) }
     val settings = graph.settings
@@ -111,6 +111,9 @@ fun LiveTvSettingsScreen(onBack: () -> Unit) {
                 )
                 Spacer(Modifier.height(4.dp))
                 Note(stringResource(R.string.livetv_zap_keys_note))
+                Spacer(Modifier.height(4.dp))
+                Note(stringResource(R.string.buttons_entry_note))
+                OutlinedButton(onClick = onOpenRemoteButtons) { Text(stringResource(R.string.buttons_title)) }
             }
 
             Section(stringResource(R.string.livetv_section_preview)) {
@@ -252,7 +255,7 @@ private fun ToggleLine(title: String, subtitle: String, checked: Boolean, onTogg
             Note(subtitle)
         }
         Spacer(Modifier.width(16.dp))
-        Switch(checked = checked, onCheckedChange = onToggle)
+        OnOffSwitch(checked = checked, onCheckedChange = onToggle)
     }
 }
 

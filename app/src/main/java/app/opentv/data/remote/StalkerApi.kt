@@ -8,10 +8,13 @@ package app.opentv.data.remote
 import android.util.Log
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
+import app.opentv.data.model.Episode
+import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -22,7 +25,12 @@ import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import java.io.IOException
+import java.net.ConnectException
+import java.net.NoRouteToHostException
+import java.net.SocketTimeoutException
 import java.net.URLEncoder
+import java.net.UnknownHostException
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -34,6 +42,12 @@ import java.util.concurrent.ConcurrentHashMap
  * real stream URL is not stable — the catalogue gives a `cmd` string, and the playable URL is minted
  * on demand by [createLink] at tune time. So [liveChannels] stores each channel's `cmd`; the playback
  * path resolves it just-in-time (see [app.opentv.data.repo.CatalogRepository.resolvePlaybackUrl]).
+ *
+ * ## Films and shows
+ * They come a page at a time ([titles]), 10 or 14 to a page, and only by asking for every page is the
+ * whole list to be had: [app.opentv.data.repo.portal.PortalLibrary] sees to that. Portals keep shows in
+ * three different ways, which [episodes] tells apart. A film or an episode is stored under a
+ * [PortalTitle], and [titleLink] asks for the address when it is about to play.
  *
  * ## Portal-path and MAC quirks
  * Portals expose the API under different paths (`/portal.php`, `/server/load.php`, `/stalker_portal/...`);
@@ -47,12 +61,18 @@ class StalkerApi(
     private val json: Json = Json { ignoreUnknownKeys = true; isLenient = true },
 ) {
 
-    class StalkerException(message: String, cause: Throwable? = null) : Exception(message, cause)
+    class StalkerException(message: String, cause: Throwable? = null) : Exception(message, cause) {
+        /** What kept the portal from being asked at all, if that was it. */
+        val network: IOException? get() = generateSequence(cause) { it.cause }.filterIsInstance<IOException>().firstOrNull()
+    }
 
     private data class Session(val token: String, val endpoint: HttpUrl, val expiresAt: Long)
 
-    /** One live token per source, so zapping doesn't re-handshake on every channel. */
-    private val sessions = ConcurrentHashMap<Long, Session>()
+    /** One live token per portal and box, so zapping doesn't re-handshake on every channel. */
+    private val sessions = ConcurrentHashMap<List<Any?>, Session>()
+
+    /** Changes with the address and the MAC, so that a portal that was edited isn't asked at its old address. */
+    private val Source.box: List<Any?> get() = listOf(id, url, macAddress)
 
     /** Add-source test: proves the portal + MAC produce a token. Throws [StalkerException] if not. */
     suspend fun handshakeTest(source: Source) = withContext(Dispatchers.IO) {
@@ -60,12 +80,15 @@ class StalkerApi(
         Unit
     }
 
-    /** Live categories ("genres") for the guide's rail. */
+    /**
+     * Live categories ("genres") for the guide's rail, without the portal's own entry for all of them:
+     * no channel is ever filed under it, and the rail has one too.
+     */
     suspend fun liveCategories(source: Source): List<Category> = withContext(Dispatchers.IO) {
         val arr = callRetrying(source, type = "itv", action = "get_genres") as? JsonArray ?: return@withContext emptyList()
         arr.mapIndexedNotNull { index, element ->
             val o = element as? JsonObject ?: return@mapIndexedNotNull null
-            val id = o.str("id") ?: return@mapIndexedNotNull null
+            val id = o.str("id")?.takeUnless { it == EVERYTHING } ?: return@mapIndexedNotNull null
             Category(
                 id = id,
                 sourceId = source.id,
@@ -108,41 +131,215 @@ class StalkerApi(
         }
     }
 
-    /** Mint the real, short-lived stream URL for a channel's [cmd]. Null if the portal declines. */
-    suspend fun createLink(source: Source, cmd: String): String? = withContext(Dispatchers.IO) {
+    /**
+     * Mints the real, short-lived stream URL for a channel's [cmd].
+     * @throws StalkerException with a message fit to show when the portal gives none.
+     */
+    suspend fun createLink(source: Source, cmd: String): String = withContext(Dispatchers.IO) {
         val js = callRetrying(source, type = "itv", action = "create_link") { b ->
             b.addQueryParameter("cmd", cmd)
             b.addQueryParameter("forced_storage", "0")
             b.addQueryParameter("disable_ad", "0")
+        } as? JsonObject
+        js?.str("cmd")?.let(::stripCmdPrefix)?.takeIf { "://" in it } ?: throw StalkerException(whyNoLink(js?.str("error")))
+    }
+
+    /** The words of a portal's own player for these are "Access denied", "File missing" and "Server error". */
+    private fun whyNoLink(error: String?, what: String = "channel"): String = when (error) {
+        "limit" -> "This account is already playing on as many devices as it allows. Stop one of them and try again."
+        "access_denied" -> "This account doesn't include this $what."
+        else -> "The portal has no stream for this $what right now. Try again in a moment."
+    }
+
+    // ---- Films and shows ---------------------------------------------------------------------
+
+    /**
+     * The categories of [shelf], without the portal's own entries for everything and for what is
+     * still to come. Null if it has no such list.
+     */
+    suspend fun titleCategories(source: Source, shelf: PortalShelf): List<Category>? = withContext(Dispatchers.IO) {
+        val listed = callRetrying(source, shelf.type, "get_categories") as? JsonArray
+        listed?.filterIsInstance<JsonObject>()?.takeIf { it.isNotEmpty() }?.mapIndexedNotNull { index, o ->
+            val id = o.text("id")?.takeUnless { it == EVERYTHING || it == TO_COME } ?: return@mapIndexedNotNull null
+            Category(
+                id = id,
+                sourceId = source.id,
+                name = o.text("title") ?: id,
+                kind = if (shelf == PortalShelf.SHOWS) StreamKind.SERIES else StreamKind.MOVIE,
+                sortIndex = index,
+            )
         }
-        val linkCmd = (js as? JsonObject)?.str("cmd") ?: return@withContext null
-        stripCmdPrefix(linkCmd)
+    }
+
+    /**
+     * One [page] of [shelf], newest first; the first is 1. Null if the portal gives none.
+     * [category] is an id from [titleCategories].
+     */
+    suspend fun titles(source: Source, shelf: PortalShelf, page: Int, category: String = EVERYTHING): PortalPage? = withContext(Dispatchers.IO) {
+        val list = list(source, shelf, page) { it.addQueryParameter("category", category) } ?: return@withContext null
+        val rows = rows(source)
+        PortalPage(list.total, list.perPage, list.entries.mapNotNull { rows.item(it, shelf) })
+    }
+
+    /**
+     * The episodes of [show]. Empty if the portal has none.
+     * @param shelves where to look for them, the likeliest first.
+     */
+    suspend fun episodes(source: Source, show: Series, shelves: List<PortalShelf>): List<Episode> = withContext(Dispatchers.IO) {
+        for (shelf in shelves) seasons(source, show, shelf).ifEmpty { null }?.let { return@withContext it }
+        // The oldest portals can't be asked about one show, only for all that have its name.
+        val name = show.name.substringBefore(" / ")
+        for (page in 1..MOST_RESULTS) {
+            val list = list(source, PortalShelf.FILMS, page) { it.addQueryParameter("category", EVERYTHING).addQueryParameter("search", name) } ?: break
+            list.entries.firstOrNull { it.text("id") == show.seriesId }
+                ?.let { return@withContext rows(source).item(it, PortalShelf.FILMS)?.episodes.orEmpty() }
+            if (page * list.perPage >= list.total) break
+        }
+        emptyList()
+    }
+
+    private fun seasons(source: Source, show: Series, shelf: PortalShelf): List<Episode> {
+        val rows = rows(source)
+        val showId = show.seriesId
+        val found = within(source, shelf, showId) { it.yes("is_season") || it.yes("is_episode") || rows.numberedSeason(it, show, 0) != null }
+        return found.orEmpty().flatMapIndexed { place, o ->
+            rows.numberedSeason(o, show, place) ?: run {
+                val id = o.text("id") ?: return@run emptyList()
+                if (o.yes("is_episode")) return@run listOfNotNull(rows.episode(o, showId, seasonId = null, season = 1, place))
+                val season = rows.seasonNumber(o, place)
+                val listed = within(source, shelf, showId, id) { it.yes("is_episode") }
+                    ?: throw StalkerException("The portal didn't list season $season.")
+                listed.mapIndexedNotNull { i, e -> rows.episode(e, showId, id, season, i) }
+            }
+        }.distinctBy { it.episodeId }
+    }
+
+    /**
+     * An address for one viewing of [title].
+     * @throws StalkerException with a message fit to show when the portal gives none.
+     */
+    suspend fun titleLink(source: Source, title: PortalTitle): PortalLink = withContext(Dispatchers.IO) {
+        val file = if (title.inFiles) file(source, title) else null
+        val stored = if (file != null) file.text("cmd") else title.cmd
+        val own = if (file != null) "/media/file_${file.text("id")}.mpg" else "/media/${title.id}.mpg"
+        // Some films are on another server, whose address stands in the list. The portal may still
+        // have to let the viewer in there, so it is asked first all the same.
+        val elsewhere = stored?.let(::stripCmdPrefix)?.takeIf { "://" in it }
+        val answer = when (val js = callRetrying(source, PortalShelf.FILMS.type, "create_link") { b ->
+            b.addQueryParameter("cmd", if (stored == null || elsewhere != null) own else stored)
+            b.addQueryParameter("series", title.number.toString())
+            b.addQueryParameter("forced_storage", "")
+            b.addQueryParameter("disable_ad", "0")
+            b.addQueryParameter("download", "0")
+        }) {
+            // With an advertisement to play before it.
+            is JsonArray -> js.filterIsInstance<JsonObject>().lastOrNull { it.text("type") != "ad" }
+            else -> js as? JsonObject
+        }
+        val error = answer?.text("error")
+        val link = answer?.text("cmd")?.let(::stripCmdPrefix)?.takeIf { error == null && "://" in it }
+            ?: elsewhere?.takeUnless { error in REFUSALS }?.let { episodeAt(it, title.number) }
+            ?: throw StalkerException(whyNoLink(error, if (title.number > 0) "episode" else "film"))
+        val subtitles = (answer?.get("subtitles") as? JsonArray).orEmpty().filterIsInstance<JsonObject>()
+        PortalLink(link, subtitles.mapNotNull { o -> o.text("file")?.takeIf { "://" in it }?.let { PortalLink.Subtitle(it, o.text("lang")) } })
+    }
+
+    /** The file to play of those the portal has for [title]: the sharpest that every device can cope with. */
+    private fun file(source: Source, title: PortalTitle): JsonObject? {
+        val files = within(source, PortalShelf.FILMS, title.id, title.seasonId, title.episodeId) { it.yes("is_file") }.orEmpty()
+        fun lines(o: JsonObject) = o.text("name")?.let { LINES.findAll(it).lastOrNull()?.value?.toIntOrNull() } ?: 0
+        return files.filter { lines(it) <= FULL_HD }.maxByOrNull(::lines) ?: files.minByOrNull(::lines)
+    }
+
+    /** The episodes of a show on another server have the same address but for their number: "…/S02E01.mp4". */
+    private fun episodeAt(url: String, number: Int): String? {
+        if (number == 0) return url
+        val place = EPISODE_IN_ADDRESS.find(url)?.groups?.get(1)?.range ?: return url.takeIf { number == 1 }
+        return url.replaceRange(place, number.toString().padStart(2, '0'))
+    }
+
+    private class Listed(val total: Int, val perPage: Int, val entries: List<JsonObject>)
+
+    private fun list(source: Source, shelf: PortalShelf, page: Int, what: (HttpUrl.Builder) -> Unit): Listed? {
+        val js = callRetrying(source, shelf.type, "get_ordered_list") { b ->
+            what(b)
+            b.addQueryParameter("sortby", "added")
+            b.addQueryParameter("p", page.toString())
+        } as? JsonObject ?: return null
+        val entries = (js["data"] as? JsonArray ?: return null).filterIsInstance<JsonObject>()
+        val total = js.text("total_items")?.toIntOrNull() ?: entries.size
+        // A first page with more to come is a full one, whatever the portal says fits on it.
+        val full = entries.size.takeIf { page == 1 && it in 1 until total }
+        return Listed(total, perPage = full ?: js.text("max_page_items")?.toIntOrNull() ?: entries.size, entries)
+    }
+
+    /**
+     * What there is within a film, a show, a season or an episode: all pages of it. Null if the
+     * portal gave no list, or one of something else: some don't know the question and answer with
+     * all they have.
+     */
+    private fun within(
+        source: Source,
+        shelf: PortalShelf,
+        titleId: String,
+        seasonId: String? = null,
+        episodeId: String? = null,
+        belongs: (JsonObject) -> Boolean,
+    ): List<JsonObject>? {
+        val all = LinkedHashMap<String, JsonObject>()
+        for (page in 1..MOST_PAGES) {
+            val list = list(source, shelf, page) {
+                it.addQueryParameter("movie_id", titleId)
+                it.addQueryParameter("season_id", seasonId ?: "0")
+                it.addQueryParameter("episode_id", episodeId ?: "0")
+            }
+            if (list == null || !list.entries.all(belongs)) return null
+            val before = all.size
+            list.entries.forEach { all.putIfAbsent(it.text("id") + "/" + it.text("name"), it) }
+            // Some have the same page for every number.
+            if (all.size == before || page * list.perPage >= list.total) break
+        }
+        return all.values.toList()
+    }
+
+    private fun rows(source: Source): PortalRows {
+        val endpoint = session(source).endpoint
+        return PortalRows(source) { absoluteLogo(endpoint, it) }
     }
 
     // ---- Session / handshake -----------------------------------------------------------------
 
     private fun session(source: Source, force: Boolean = false): Session {
         val now = System.currentTimeMillis()
-        if (!force) sessions[source.id]?.let { if (it.expiresAt > now) return it }
+        if (!force) sessions[source.box]?.let { if (it.expiresAt > now) return it }
         val mac = source.macAddress?.trim().orEmpty()
         if (mac.isEmpty()) throw StalkerException("This portal needs a MAC address (e.g. 00:1A:79:xx:xx:xx).")
-        var lastError: Throwable? = null
         for (endpoint in endpoints(source)) {
-            val hs = runCatching { handshake(source, endpoint) }
-                .onFailure { lastError = it }
-                .getOrNull()
+            val hs = try {
+                handshake(source, endpoint)
+            } catch (e: IOException) {
+                // Nobody there, so nobody at its other addresses either: those are on the same server.
+                if (e is UnknownHostException || e is ConnectException || e is SocketTimeoutException || e is NoRouteToHostException) {
+                    throw StalkerException(OUT_OF_REACH, e)
+                }
+                null
+            }
             if (hs != null) {
                 // Many portals won't serve itv data until get_profile is called with a full MAG
                 // identity (device_id/signature) — that's what unlocks the ones that authenticate the
                 // box rather than just accepting any MAC.
                 runCatching { getProfile(source, endpoint, hs.token, hs.random) }
-                return Session(hs.token, endpoint, now + TOKEN_TTL_MILLIS).also { sessions[source.id] = it }
+                return Session(hs.token, endpoint, now + TOKEN_TTL_MILLIS).also { sessions[source.box] = it }
             }
         }
-        throw StalkerException(
-            "The portal didn't accept this MAC address, or the URL is wrong.",
-            lastError,
-        )
+        throw StalkerException("The portal didn't accept this MAC address, or the URL is wrong.")
+    }
+
+    private val renewing = ConcurrentHashMap<List<Any?>, Any>()
+
+    /** A session in place of [spent]: a new one, unless another request that ran into the same has got one meanwhile. */
+    private fun renewed(source: Source, spent: Session): Session = synchronized(renewing.getOrPut(source.box) { Any() }) {
+        sessions[source.box]?.takeIf { it !== spent } ?: session(source, force = true)
     }
 
     private data class Handshake(val token: String, val random: String)
@@ -247,10 +444,24 @@ class StalkerApi(
         action: String,
         extra: (HttpUrl.Builder) -> Unit = {},
     ): JsonElement? {
-        call(session(source), source, type, action, extra)?.let { return it }
-        return call(session(source, force = true), source, type, action, extra)
+        val present = session(source)
+        try {
+            call(present, source, type, action, extra)?.let { return it }
+        } catch (e: IOException) {
+            Log.w(TAG, "Stalker request failed", e)
+        }
+        val renewed = renewed(source, present)
+        return try {
+            call(renewed, source, type, action, extra)
+        } catch (e: IOException) {
+            throw StalkerException(OUT_OF_REACH, e)
+        }
     }
 
+    /**
+     * The portal's answer, or null if it wouldn't, or said something that isn't one.
+     * @throws IOException if it couldn't be asked.
+     */
     private fun execute(source: Source, url: HttpUrl, token: String?): JsonElement? {
         val mac = source.macAddress?.trim().orEmpty()
         // adid (the lower-case device id) rides in the cookie the way a real box sends it; some
@@ -271,14 +482,14 @@ class StalkerApi(
             .header("Cookie", cookie)
             .apply { if (token != null) header("Authorization", "Bearer $token") }
             .build()
-        return runCatching {
-            http.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return null
-                val text = response.body?.string().orEmpty()
-                if (text.isBlank()) return null
-                json.parseToJsonElement(text)
-            }
-        }.onFailure { Log.w(TAG, "Stalker request failed", it) }.getOrNull()
+        val text = http.newCall(request).execute().use { if (it.isSuccessful) it.body?.string().orEmpty() else "" }
+        if (text.isBlank()) return null
+        return try {
+            json.parseToJsonElement(text)
+        } catch (e: SerializationException) {
+            Log.w(TAG, "The portal's answer to ${url.queryParameter("action")} makes no sense")
+            null
+        }
     }
 
     /** Candidate API endpoints for a portal URL, most common first. First that handshakes wins. */
@@ -313,15 +524,39 @@ class StalkerApi(
         return if (httpIdx > 0) trimmed.substring(httpIdx).trim() else trimmed
     }
 
-    private companion object {
-        const val TAG = "StalkerApi"
-        const val TOKEN_TTL_MILLIS = 4 * 60 * 1000L // handshake tokens are short-lived; re-mint often
-        const val DEFAULT_STB_UA =
+    companion object {
+        /** The id every portal gives its entry for all channels or films at once. */
+        internal const val EVERYTHING = "*"
+
+        /** Its category of films that aren't there yet. */
+        private const val TO_COME = "coming_soon"
+
+        /** More than any show has seasons, or any season episodes, at ten a page. */
+        private const val MOST_PAGES = 60
+
+        /** How many pages of titles that go by the same name are looked through for one. */
+        private const val MOST_RESULTS = 8
+
+        /** What a portal says when it knows the title and won't play it for this viewer. */
+        private val REFUSALS = setOf("limit", "access_denied")
+
+        private const val FULL_HD = 1080
+
+        /** How many lines a file's picture has, as in "English / Full HD (1080)". */
+        private val LINES = Regex("""\d{3,4}""")
+
+        private val EPISODE_IN_ADDRESS = Regex("""s\d+e(\d+)""", RegexOption.IGNORE_CASE)
+
+        private const val OUT_OF_REACH = "Can't reach the portal. Check that the address is right and this device is online."
+
+        private const val TAG = "StalkerApi"
+        private const val TOKEN_TTL_MILLIS = 4 * 60 * 1000L // handshake tokens are short-lived; re-mint often
+        private const val DEFAULT_STB_UA =
             "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) " +
                 "MAG200 stbapp ver: 2 rev: 250 Safari/533.3"
 
         /** A realistic MAG firmware version string, sent in get_profile like a real box would. */
-        const val STB_VER =
+        private const val STB_VER =
             "ImageDescription: 0.2.18-r23-250; ImageDate: Wed Aug 29 10:49:53 EEST 2018; " +
                 "PORTAL version: 5.6.9; API Version: JS API version: 343; STB API version: 146; " +
                 "Player Engine version: 0x58c"

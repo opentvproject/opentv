@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,9 +39,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,6 +50,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
@@ -63,7 +62,6 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -71,17 +69,22 @@ import androidx.compose.ui.unit.dp
 import android.content.Context
 import android.widget.Toast
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
 import app.opentv.core.ContentSection
 import app.opentv.core.ContentSections
 import app.opentv.core.DecoderPreference
+import app.opentv.core.ServiceLocator
 import app.opentv.core.SizePercent
 import app.opentv.core.SleepTimer
 import app.opentv.core.findActivity
 import app.opentv.data.work.SyncWorker
 import app.opentv.ui.ScreenHeader
+import app.opentv.ui.hasSystemBars
+import app.opentv.ui.player.SoundDelayRow
+import app.opentv.ui.player.SubtitleLookRows
 
 /**
  * Display & playback preferences: the app-behaviour settings, kept apart from the guide/data
@@ -98,6 +101,9 @@ fun AppSettingsScreen(
     val themeMode by settings.themeMode.collectAsState()
     val playlistMode by settings.playlistMode.collectAsState()
     val colorTheme by settings.colorTheme.collectAsState()
+    val pureBlack by settings.pureBlack.collectAsState()
+    val fullScreen by settings.fullScreen.collectAsState()
+    val askBeforeLeaving by settings.askBeforeLeaving.collectAsState()
     val appMode by settings.appMode.collectAsState()
     val channelLayout by settings.channelLayout.collectAsState()
     val previewMode by settings.guidePreviewMode.collectAsState()
@@ -169,8 +175,6 @@ fun AppSettingsScreen(
     // Keeps the size preview on screen while a size stepper has focus (see keepSizePreviewInView).
     val scroll = rememberScrollState()
     val sizeSpots = remember { SizeSpots() }
-    // A navigation bar the screen scrolls under (phones) hides the bottom of the viewport.
-    sizeSpots.bottomInset = WindowInsets.safeDrawing.getBottom(LocalDensity.current).toFloat()
     var focusedStepper by remember { mutableStateOf(0) }
     LaunchedEffect(focusedStepper, uiScalePercent, guideScalePercent) {
         if (focusedStepper == 0) return@LaunchedEffect
@@ -230,23 +234,22 @@ fun AppSettingsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(12.dp))
-            Text(stringResource(R.string.settings_color_theme_title), style = MaterialTheme.typography.titleMedium)
-            ColorThemeOption(
-                stringResource(R.string.settings_color_theme_blue), Color(0xFF7C93FF),
-                colorTheme == AppSettings.ColorTheme.BLUE,
-            ) { settings.setColorTheme(AppSettings.ColorTheme.BLUE) }
-            ColorThemeOption(
-                stringResource(R.string.settings_color_theme_forest), Color(0xFF5F9870),
-                colorTheme == AppSettings.ColorTheme.FOREST,
-            ) { settings.setColorTheme(AppSettings.ColorTheme.FOREST) }
-            ColorThemeOption(
-                stringResource(R.string.settings_color_theme_amber), Color(0xFFC39134),
-                colorTheme == AppSettings.ColorTheme.AMBER,
-            ) { settings.setColorTheme(AppSettings.ColorTheme.AMBER) }
-            ColorThemeOption(
-                stringResource(R.string.settings_color_theme_rose), Color(0xFFB96873),
-                colorTheme == AppSettings.ColorTheme.ROSE,
-            ) { settings.setColorTheme(AppSettings.ColorTheme.ROSE) }
+            ColorThemePicker(colorTheme, settings::setColorTheme)
+            Spacer(Modifier.height(8.dp))
+            ToggleRow(
+                title = stringResource(R.string.settings_pure_black_title),
+                subtitle = stringResource(R.string.settings_pure_black_note),
+                checked = pureBlack,
+                onToggle = settings::setPureBlack,
+            )
+            if (fullScreen || hasSystemBars()) {
+                ToggleRow(
+                    title = stringResource(R.string.settings_full_screen_title),
+                    subtitle = stringResource(R.string.settings_full_screen_subtitle),
+                    checked = fullScreen,
+                    onToggle = settings::setFullScreen,
+                )
+            }
             Spacer(Modifier.height(12.dp))
             Text(
                 stringResource(R.string.settings_ui_size_title),
@@ -473,13 +476,25 @@ fun AppSettingsScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        SettingsSection(stringResource(R.string.settings_section_playback)) {
+        SettingsSection(stringResource(R.string.player_subtitles)) {
             ToggleRow(
                 title = stringResource(R.string.settings_subtitles_title),
                 subtitle = stringResource(R.string.settings_subtitles_subtitle),
                 checked = captions,
                 onToggle = settings::setSubtitlesEnabled,
             )
+            SubtitleLookRows(settings, onDark = false)
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        OnlineSubtitlesSection(settings)
+
+        SkipSection(settings)
+
+        Spacer(Modifier.height(16.dp))
+
+        SettingsSection(stringResource(R.string.settings_section_playback)) {
             ToggleRow(
                 title = stringResource(R.string.settings_resume_title),
                 subtitle = stringResource(R.string.settings_resume_subtitle),
@@ -491,6 +506,12 @@ fun AppSettingsScreen(
                 subtitle = stringResource(R.string.settings_start_favourites_subtitle),
                 checked = startOnFavourites,
                 onToggle = settings::setStartOnFavourites,
+            )
+            ToggleRow(
+                title = stringResource(R.string.settings_ask_leaving_title),
+                subtitle = stringResource(R.string.settings_ask_leaving_subtitle),
+                checked = askBeforeLeaving,
+                onToggle = settings::setAskBeforeLeaving,
             )
             ToggleRow(
                 title = stringResource(R.string.settings_external_player_title),
@@ -514,6 +535,13 @@ fun AppSettingsScreen(
                 )
             }
             Spacer(Modifier.height(8.dp))
+            SoundDelayRow(settings, onDark = false)
+            Text(
+                stringResource(R.string.tune_sound_delay_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(8.dp))
             BufferPresetSection(settings)
             Spacer(Modifier.height(8.dp))
             ToggleRow(
@@ -535,6 +563,38 @@ fun AppSettingsScreen(
         Spacer(Modifier.height(16.dp))
 
         SleepTimerSection()
+    }
+}
+
+/** What happens at an intro or recap, and whether to ask an online database where they are. */
+@Composable
+private fun SkipSection(settings: AppSettings) {
+    val context = LocalContext.current
+    val repository = remember { ServiceLocator.get(context).skipRepository }
+    val scope = rememberCoroutineScope()
+    val mode by settings.skipMode.collectAsState()
+    val lookup by settings.skipLookup.collectAsState()
+    SettingsSection(stringResource(R.string.skip_section_title)) {
+        AppSettings.SkipMode.entries.forEach { option ->
+            val label = when (option) {
+                AppSettings.SkipMode.ASK -> R.string.skip_mode_ask
+                AppSettings.SkipMode.AUTOMATIC -> R.string.skip_mode_automatic
+                AppSettings.SkipMode.OFF -> R.string.skip_mode_off
+            }
+            ThemeOption(stringResource(label), mode == option) { settings.setSkipMode(option) }
+        }
+        Text(
+            stringResource(R.string.skip_section_note),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(4.dp))
+        ToggleRow(
+            title = stringResource(R.string.skip_lookup_title),
+            subtitle = stringResource(R.string.skip_lookup_note),
+            checked = lookup,
+            onToggle = { enabled -> scope.launch { repository.setLookup(enabled) } },
+        )
     }
 }
 
@@ -727,7 +787,7 @@ private fun SleepOption(label: String, selected: Boolean, onSelect: () -> Unit) 
 }
 
 @Composable
-private fun SettingsSection(title: String, content: @Composable () -> Unit) {
+internal fun SettingsSection(title: String, content: @Composable () -> Unit) {
     Text(
         title,
         style = MaterialTheme.typography.titleMedium,
@@ -802,7 +862,6 @@ private class SizeSpots {
     var uiTop = 0f
     var guideTop = 0f
     var previewBottom = 0f
-    var bottomInset = 0f
 }
 
 /**
@@ -816,7 +875,7 @@ private suspend fun keepSizePreviewInView(scroll: ScrollState, spots: SizeSpots,
     if (viewport.height <= 0f) return
     val margin = 12f * (viewport.height / 540f).coerceAtLeast(1f)
     val top = if (stepper == 1) spots.uiTop else spots.guideTop
-    val overflow = spots.previewBottom + margin - (viewport.bottom - spots.bottomInset)
+    val overflow = spots.previewBottom + margin - viewport.bottom
     val room = top - margin - viewport.top
     val by = minOf(overflow, room)
     if (by > 0f) scroll.animateScrollBy(by)
@@ -825,29 +884,7 @@ private suspend fun keepSizePreviewInView(scroll: ScrollState, spots: SizeSpots,
 private const val SIZE_RELAYOUT_DELAY_MILLIS = 120L
 
 @Composable
-private fun ColorThemeOption(label: String, swatch: Color, selected: Boolean, onSelect: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .selectable(selected = selected, onClick = onSelect)
-            .padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = selected, onClick = onSelect)
-        Spacer(Modifier.width(8.dp))
-        Box(
-            Modifier
-                .size(20.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(swatch),
-        )
-        Spacer(Modifier.width(10.dp))
-        Text(label, style = MaterialTheme.typography.titleMedium)
-    }
-}
-
-@Composable
-private fun ToggleRow(
+internal fun ToggleRow(
     title: String,
     subtitle: String,
     checked: Boolean,
@@ -869,7 +906,7 @@ private fun ToggleRow(
             RowLabel(title, subtitle, focused)
         }
         Spacer(Modifier.width(16.dp))
-        Switch(checked = checked, onCheckedChange = onToggle)
+        OnOffSwitch(checked = checked, onCheckedChange = onToggle)
     }
 }
 
@@ -915,7 +952,7 @@ private fun ContentToggleRow(
             )
         }
         Spacer(Modifier.width(8.dp))
-        Switch(checked = checked, onCheckedChange = onToggle, enabled = !checked || canTurnOff)
+        OnOffSwitch(checked = checked, onCheckedChange = onToggle, enabled = !checked || canTurnOff)
     }
 }
 

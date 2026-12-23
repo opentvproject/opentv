@@ -193,9 +193,9 @@ don't see a list of the commands anywhere. Specifically how do I begin recording
 And the hardware cost: Sparkle's timeshift **overheats a Fire Stick until it shuts down** — the
 developer's own answer is that timeshift is resource-intensive.
 
-**We already do:** recording to local storage, USB or SMB, series rules, padding, reminders,
-playback in-app, and a "from now" start. **Still open:** recording to NFS (issue #19), and the
-scheduled-recording discoverability problem — where does the user even find "record this show"?
+**We already do:** recording to local storage, USB, SMB or (from 0.16.0) NFS, series rules, padding,
+reminders, playback in-app, and a "from now" start. **Still open:** the scheduled-recording
+discoverability problem — where does the user even find "record this show"?
 
 ### 4. Updates break playback, and support is a wall
 
@@ -233,8 +233,8 @@ network that other devices could open manually?"*
 
 **We already do:** local device-to-device sync over the LAN (positions, favourites, hidden
 channels and categories, recordings) with no backend, plus NAS sync, plus per-profile history.
-**Still open:** the *source definitions* and an actual **settings file** to export and import —
-the thing TiviMate's 206 people are asking for.
+**Settings files** can be exported and imported, also on a NAS, and from 0.16.0 a device can hand
+everything to another one, the provider logins included, encrypted and behind a code.
 
 ### 7. Decoding and audio
 
@@ -324,13 +324,14 @@ The most valuable evidence in the whole sweep is our own issue tracker — 11 is
 |---|---|---|
 | **#2** | *"very slow"* — 4 comments | The guide grid is laggy to move with the remote, reported independently on a **Xiaomi TV Stick 2nd gen** and a **Shield TV**. The most-reported thing our users say. PRs #5, #15 and #17 all chase it. |
 | **#11** | *Fewer channels when multiple M3U entries share the same `tvg-id`* | A real data bug, and it is ours: the parser dropped every entry after the first with a given `tvg-id`, so a playlist that loads fine in TiviMate or Lumora showed fewer channels here — **and quality variants were lost the same way**, because the variant ladder is grouped by name, not by `tvg-id`. **Fixed in 0.12.2** — the identity of a stream is now the channel, the quality and the category. |
-| **#10** | *Sync settings across local network* | Asked for specifically: "sync providers, playlist, recording folder… or save a settings config on the network that other devices could open manually". We shipped the LAN sync; the **source definitions and a settings file** are the missing part. |
+| **#10** | *Sync settings across local network* | Asked for specifically: "sync providers, playlist, recording folder… or save a settings config on the network that other devices could open manually". We shipped the LAN sync first, then a settings file. **From 0.16.0 one device copies everything to another, and backups can go to a NAS.** |
 | **#12** | *Interest in phone UI improvements?* | A contributor built a phone-focused fork with a `LayoutClass (TV / PHONE / TABLET)` `CompositionLocal`, a touch shell, portrait browsing and category filters, and asked whether it would be taken upstream. **We just shipped a TV/PHONE mode of our own** — the designs overlap but differ, and this is a live contribution to reconcile. |
 | **#18** | *Add a provider from a local file* | Motivated by a real constraint: an old Huawei tablet that cannot reach modern TLS hosts, so a playlist on the device is the only way. |
-| **#9** | *Problemas con series* | The series section does not appear for a Stalker provider. |
+| **#9** | *Problemas con series* | The series section does not appear for a Stalker provider. **Films and shows of Stalker portals come with 0.16.0.** |
 | **#13** | *Parsing error* | A JioTV M3U loads channels and EPG, but playing a channel gives a parse error. |
 | **#3** | *unable to stream* | And a question we cannot answer: "do u have a discord server for this project?" |
-| **#19** | *nfs recording* | A small, well-scoped request: record to an NFS share. |
+| **#19** | *nfs recording* | A small, well-scoped request: record to an NFS share. **Comes with 0.16.0.** |
+| **#101** | *Stremio add-ons show no catalogue* | Added an add-on and looked for its lists. Add-ons only added sources to films a provider had, and only with a TMDB key. **From 0.16.0 their own lists can be browsed on Movies and Shows.** |
 | **#1** | *can u add dark mode?* | Closed — shipped. |
 
 Note what is **not** here: nobody has asked for a multiview, a skin, or a chat feature. The
@@ -355,13 +356,12 @@ are the cheapest to justify.
    cheap sticks, so this is silicon, not code — but "laggy when the d-pad moves" is also what
    a Compose recomposition on every arrow press looks like. Profile the scroll path before
    touching the grid.
-3. **A settings file you can export and import (issue #10, TiviMate's 206-helpful complaint).**
-   Sources, favourites, hidden channels, preferences, recording target — a file, and a second
-   device that can open it. The LAN sync already moves the *state*; this moves the
-   *configuration*.
+3. ~~**A settings file you can export and import (issue #10, TiviMate's 206-helpful complaint).**~~
+   **Done:** a file since 0.15, straight from device to device from 0.16.0. Sources, favourites, hidden
+   channels, preferences, recording target.
 4. **A provider from a local file (issue #18).** Small, and it is the only way out for a device
    that cannot fetch a playlist over modern TLS.
-5. **Recording to NFS (issue #19).** We have SMB and USB; NFS is the same shape.
+5. ~~**Recording to NFS (issue #19).**~~ **Done in 0.16.0.**
 6. **Do not swallow the keys you do not know.** The worst remote bug in this category is an app
    that consumes a key it does not recognise, so the button the viewer is pointing at never
    fires. Our guide and home screen return `false` for unhandled keys; the player's immersive

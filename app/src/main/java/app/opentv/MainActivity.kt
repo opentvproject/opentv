@@ -15,6 +15,7 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Rational
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
@@ -55,17 +56,26 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import app.opentv.backup.Restores
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.core.isTelevisionDevice
+import app.opentv.data.model.AddonTitle
+import app.opentv.data.model.Channel
 import app.opentv.data.parser.displayTitle
+import app.opentv.data.repo.Addons
 import app.opentv.ui.MainScreen
 import app.opentv.ui.ProfilesViewModel
 import app.opentv.ui.SourcesViewModel
@@ -74,6 +84,7 @@ import app.opentv.ui.channels.SearchScreen
 import app.opentv.ui.VodViewModel
 import app.opentv.ui.onboarding.AddSourceScreen
 import app.opentv.ui.player.PlayerScreen
+import app.opentv.ui.radio.RadioScreen
 import app.opentv.ui.settings.AboutScreen
 import app.opentv.ui.settings.AppSettingsScreen
 import app.opentv.ui.settings.CategorySettingsScreen
@@ -85,16 +96,19 @@ import app.opentv.ui.settings.ProfilesScreen
 import app.opentv.ui.settings.ProvidersScreen
 import app.opentv.ui.settings.StremioAddonsScreen
 import app.opentv.ui.settings.RecordingSettingsScreen
+import app.opentv.ui.settings.RestoreDialogs
 import app.opentv.ui.settings.SyncScreen
 import app.opentv.ui.settings.SettingsHubScreen
 import app.opentv.ui.settings.WebManagerScreen
 import app.opentv.ui.theme.OpenTvTheme
+import app.opentv.ui.vod.AddonTitleScreen
 import app.opentv.ui.vod.MovieDetailScreen
 import app.opentv.ui.vod.PersonScreen
 import app.opentv.ui.vod.SeriesDetailScreen
 import app.opentv.ui.vod.VodPlayerScreen
 import app.opentv.update.UpdateGate
 import app.opentv.BuildConfig
+import app.opentv.player.ExternalPlayer
 
 class MainActivity : ComponentActivity() {
 
@@ -113,19 +127,33 @@ class MainActivity : ComponentActivity() {
             val settings = remember { ServiceLocator.get(this).settings }
             val themeMode by settings.themeMode.collectAsState()
             val colorTheme by settings.colorTheme.collectAsState()
+            val pureBlack by settings.pureBlack.collectAsState()
             val uiScale = app.opentv.core.SizePercent.factor(settings.uiScalePercent.collectAsState().value)
             val baseDensity = LocalDensity.current
             // The mode the user chose — television or phone — decides the whole layout. It
             // starts as the device's own opinion and can be changed in Settings, live.
             val appMode by settings.appMode.collectAsState()
             val isTelevision = appMode == AppSettings.AppMode.TV
+            // Asked every time, not only where it counts. Inside the choice below, going to or from
+            // "Follow system" made Compose build everything after it anew, and whoever had just
+            // chosen found themselves back on the first page.
+            val systemIsDark = isSystemInDarkTheme()
             val darkTheme = when (themeMode) {
                 AppSettings.ThemeMode.DARK -> true
                 AppSettings.ThemeMode.LIGHT -> false
                 // A living-room screen defaults to dark; a phone/tablet follows the system.
-                AppSettings.ThemeMode.SYSTEM -> isTelevision || isSystemInDarkTheme()
+                AppSettings.ThemeMode.SYSTEM -> isTelevision || systemIsDark
             }
-            OpenTvTheme(darkTheme = darkTheme, colorTheme = colorTheme) {
+            // The system's bars go by the app's theme, not by the phone's: otherwise a dark app on a
+            // phone in light mode has a white strip under it, and a light one white icons on white.
+            LaunchedEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(TRANSPARENT, TRANSPARENT) { darkTheme },
+                    navigationBarStyle = SystemBarStyle.auto(LIGHT_SCRIM, DARK_SCRIM) { darkTheme },
+                )
+            }
+            if (settings.fullScreen.collectAsState().value) app.opentv.ui.HideSystemBars()
+            OpenTvTheme(darkTheme = darkTheme, colorTheme = colorTheme, pureBlack = pureBlack) {
                 CompositionLocalProvider(
                     LocalDensity provides Density(
                         density = baseDensity.density * uiScale,
@@ -160,7 +188,10 @@ class MainActivity : ComponentActivity() {
     // notification; the alarm receiver reads this to decide which.
     override fun onStart() {
         super.onStart()
+        ExternalPlayer.returned()
         app.opentv.reminders.ReminderAlerts.appInForeground = true
+        val graph = ServiceLocator.get(this)
+        graph.scope.launch { graph.trakt?.appOpened() }
     }
 
     override fun onStop() {
@@ -184,6 +215,7 @@ class MainActivity : ComponentActivity() {
             app.opentv.core.DeepLinks.searchQuery(intent.dataString)
                 ?.let { app.opentv.core.SearchRequests.request(it) }
         }
+        if (intent?.action == ACTION_OPEN_RADIO) app.opentv.radio.RadioRequests.open()
         val recId = intent?.getLongExtra(EXTRA_WATCH_RECORDING, 0L) ?: 0L
         if (recId != 0L) {
             app.opentv.core.RecordingSignals.requestWatch(recId, System.currentTimeMillis())
@@ -235,6 +267,14 @@ class MainActivity : ComponentActivity() {
 
         /** A recording auto-switch notification carries the recording to watch in this extra. */
         const val EXTRA_WATCH_RECORDING = "opentv.watch_recording"
+
+        /** The radio's notification opens the radio's screen with this. */
+        const val ACTION_OPEN_RADIO = "app.opentv.action.OPEN_RADIO"
+
+        // What the system itself puts behind the buttons of an app that draws under them.
+        private const val TRANSPARENT = android.graphics.Color.TRANSPARENT
+        private const val LIGHT_SCRIM = 0xE6FFFFFF.toInt()
+        private const val DARK_SCRIM = 0x801B1B1B.toInt()
     }
 }
 
@@ -242,6 +282,8 @@ object Routes {
     const val HOME = "home"
     const val ADD_SOURCE = "add-source"
     const val PLAYER = "player/{channelId}"
+    // Where a radio station plays, there being no picture. Without an id it shows the station that is on.
+    const val RADIO = "radio?id={id}"
     const val MULTIVIEW = "multiview"
     // The optional text is what a deep link (opentv://search?q=…) asked to search for; voice=1 is
     // the remote's search key, which opens Search listening.
@@ -258,8 +300,13 @@ object Routes {
     const val PROFILES = "profiles"
     const val PARENTAL = "parental"
     const val SYNC = "sync"
+
+    /** A new device getting everything from another one. */
+    const val COPY = "copy"
+    const val TRAKT = "trakt"
     const val REC_SETTINGS = "recording-settings"
     const val LIVE_TV_SETTINGS = "live-tv-settings"
+    const val REMOTE_BUTTONS = "remote-buttons"
     const val BACKUP = "backup"
     const val ABOUT = "about"
     const val DIAGNOSTICS = "diagnostics"
@@ -268,8 +315,10 @@ object Routes {
     const val MOVIE_DETAIL = "movie/{movieId}"
     const val EDIT_SOURCE = "edit-source/{sourceId}"
 
-    // A person's name goes in a query arg, URL-encoded, so spaces and punctuation survive the round
-    // trip — the same inline-encode/decode approach as the VOD player below.
+    // A title of a Stremio add-on, with what the list it is from says of it.
+    const val ADDON_TITLE =
+        "addon-title?from={from}&type={type}&id={id}&name={name}&poster={poster}&whole={whole}&years={years}"
+
     const val PERSON = "person?name={name}"
 
     // VOD plays carry the stream inline; a movie/episode is a one-off URL, not a stored id
@@ -277,17 +326,28 @@ object Routes {
     const val VOD_PLAYER = "vod?key={key}&url={url}&title={title}&ua={ua}"
 
     fun player(channelId: Long) = "player/$channelId"
+    fun radio(channelId: Long? = null) = if (channelId == null) "radio" else "radio?id=$channelId"
     fun search(query: String = "", voice: Boolean = false) =
-        "search?q=${java.net.URLEncoder.encode(query, "UTF-8")}&voice=${if (voice) 1 else 0}"
+        "search?q=${part(query)}&voice=${if (voice) 1 else 0}"
     fun seriesDetail(seriesId: Long) = "series/$seriesId"
     fun movieDetail(movieId: Long) = "movie/$movieId"
     fun editSource(sourceId: Long) = "edit-source/$sourceId"
-    fun person(name: String) = "person?name=${java.net.URLEncoder.encode(name, "UTF-8")}"
-    fun vodPlayer(key: String, url: String, title: String, ua: String): String {
-        fun e(v: String) = java.net.URLEncoder.encode(v, "UTF-8")
-        return "vod?key=${e(key)}&url=${e(url)}&title=${e(title)}&ua=${e(ua)}"
-    }
+    fun addonTitle(from: String, title: AddonTitle) =
+        "addon-title?from=${part(from)}&type=${part(title.type)}&id=${part(title.id)}&name=${part(title.name)}" +
+            "&poster=${part(title.poster.orEmpty())}&whole=${title.posterIsWhole}&years=${part(title.years.orEmpty())}"
+    fun person(name: String) = "person?name=${part(name)}"
+    fun vodPlayer(key: String, url: String, title: String, ua: String) =
+        "vod?key=${part(key)}&url=${part(url)}&title=${part(title)}&ua=${part(ua)}"
+
+    /** [text] as it has to stand in a route. [text] of the entry that the route leads to is the way back. */
+    private fun part(text: String): String = android.net.Uri.encode(text)
 }
+
+/**
+ * What [Routes] put into the route under [name]. The nav graph has decoded it. It must not be done again: up
+ * to 0.15.8 it was, which spoilt every address with a "+" or a "%" in it, and "100% Wolf" ended the app.
+ */
+internal fun NavBackStackEntry.text(name: String): String = arguments?.getString(name).orEmpty()
 
 @Composable
 private fun OpenTvApp(isTelevision: Boolean) {
@@ -297,6 +357,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
     val vodViewModel: VodViewModel = viewModel()
     val profilesViewModel: ProfilesViewModel = viewModel()
     val sourcesUi by sourcesViewModel.ui.collectAsState()
+    val added by sourcesViewModel.added.collectAsState()
     val profiles by profilesViewModel.profiles.collectAsState()
     val activeProfileId by profilesViewModel.activeProfileId.collectAsState()
     val activeProfileName = profiles.firstOrNull { it.id == activeProfileId }?.name ?: "Me"
@@ -312,9 +373,19 @@ private fun OpenTvApp(isTelevision: Boolean) {
         return
     }
 
+    val bootContext = androidx.compose.ui.platform.LocalContext.current
+    val graph = remember { ServiceLocator.get(bootContext) }
+
     // First run goes straight to setup — an empty channel list with no explanation is the
     // worst possible first impression.
-    val start = if (sourcesUi.sources.isEmpty()) Routes.ADD_SOURCE else Routes.HOME
+    //
+    // It stays as it is while a backup is put back. That adds the providers one after another, and at its
+    // end the app starts again with all of them.
+    val restore by graph.restores.state.collectAsState()
+    val settled = restore !is Restores.State.Running && restore !is Restores.State.Done
+    val start = remember(if (settled) sourcesUi.sources.isEmpty() else null) {
+        if (sourcesUi.sources.isEmpty()) Routes.ADD_SOURCE else Routes.HOME
+    }
 
     // Boot to last channel: if enabled and we have one, jump straight into the player on launch.
     // Runs once; backing out returns to the guide and doesn't re-trigger.
@@ -322,17 +393,45 @@ private fun OpenTvApp(isTelevision: Boolean) {
     // The player's "Turn off" button leaves a one-shot bookmark behind: the television was
     // switched off on a channel, so switching it on again should find that channel — the way
     // a set-top box does, rather than dropping the viewer on the guide.
-    val bootContext = androidx.compose.ui.platform.LocalContext.current
-    val bootSettings = remember { ServiceLocator.get(bootContext).settings }
+    val bootSettings = graph.settings
     val appScope = androidx.compose.runtime.rememberCoroutineScope()
+
+    /**
+     * Whether a station is to be heard here, on the radio's screen. While casting it plays on the
+     * television instead, like every channel: both at once would take two of the provider's connections.
+     */
+    fun radioPlaysHere() = graph.castManager.activeDevice == null
+
+    /** The radio's screen, in place of one that is open already: with a station put on, or as it is for null. */
+    fun openRadio(channelId: Long? = null) {
+        if (channelId != null && !radioPlaysHere()) return navController.navigate(Routes.player(channelId))
+        navController.navigate(Routes.radio(channelId)) { popUpTo(Routes.RADIO) { inclusive = true } }
+    }
+
+    /**
+     * A channel picked in Live TV or Search, or stepped to from another. The player hands over a station
+     * it is opened with, for the ways in that only know a channel's id. [replacing] names the screen this
+     * one takes the place of.
+     */
+    fun openChannel(channel: Channel, replacing: String? = null) {
+        val listen = channel.radio && radioPlaysHere()
+        // Where Live TV comes back to. The player notes it itself.
+        if (listen) bootSettings.lastChannelId = channel.id
+        navController.navigate(if (listen) Routes.radio(channel.id) else Routes.player(channel.id)) {
+            if (replacing != null) popUpTo(replacing) { inclusive = true }
+        }
+    }
+
     LaunchedEffect(start) {
         if (start != Routes.HOME || bootSettings.lastChannelId == 0L) return@LaunchedEffect
         val bookmarked = bootSettings.resumeOnNextLaunch
-        if (bootSettings.resumeLastChannel.value || bookmarked) {
-            navController.navigate(Routes.player(bootSettings.lastChannelId))
-        }
         // The bookmark is for this one launch; the standing preference is the user's own.
         if (bookmarked) bootSettings.resumeOnNextLaunch = false
+        if (!bookmarked && !bootSettings.resumeLastChannel.value) return@LaunchedEffect
+        // Not one from a category behind the PIN, watched while those were being shown.
+        if (graph.catalogRepository.mayList(bootSettings.lastChannelId)) {
+            navController.navigate(Routes.player(bootSettings.lastChannelId))
+        }
     }
 
     // A tapped reminder notification asks for a specific channel. Consume it so it fires once and
@@ -344,6 +443,14 @@ private fun OpenTvApp(isTelevision: Boolean) {
             app.opentv.core.PlayRequests.consume()
             navController.navigate(Routes.player(id))
         }
+    }
+
+    // The radio's notification was tapped. It may have gone off since.
+    val radioWanted by app.opentv.radio.RadioRequests.wanted.collectAsState()
+    LaunchedEffect(radioWanted) {
+        if (!radioWanted) return@LaunchedEffect
+        app.opentv.radio.RadioRequests.consume()
+        if (start == Routes.HOME && graph.radio.state.value != null) openRadio()
     }
 
     // "Add to multiview" from the guide or the player: the channel is already in the stored
@@ -407,21 +514,30 @@ private fun OpenTvApp(isTelevision: Boolean) {
         }
     }
 
+    RestoreDialogs(graph.restores)
+
     Box(Modifier.fillMaxSize()) {
         NavHost(navController = navController, startDestination = start) {
-            composable(Routes.ADD_SOURCE) {
+            page(Routes.ADD_SOURCE) {
                 AddSourceScreen(
                     viewModel = sourcesViewModel,
+                    onCopy = if (sourcesUi.sources.isEmpty()) ({ navController.navigate(Routes.COPY) }) else null,
                     onFinished = {
-                        navController.navigate(Routes.HOME) {
-                            popUpTo(Routes.ADD_SOURCE) { inclusive = true }
+                        // The first provider of all has opened Home already: [start] changed when it
+                        // was saved. For another one go there now, unless the user went elsewhere
+                        // while it was loading.
+                        if (start == Routes.HOME && navController.currentDestination?.route == Routes.ADD_SOURCE) {
+                            navController.navigate(Routes.HOME) {
+                                // Not on top of the Home that led here and the settings pages after it.
+                                popUpTo(navController.graph.id) { inclusive = true }
+                            }
                         }
                     },
                 )
             }
 
-            composable(Routes.EDIT_SOURCE) { entry ->
-                val sourceId = entry.arguments?.getString("sourceId")?.toLongOrNull() ?: return@composable
+            page(Routes.EDIT_SOURCE) { entry ->
+                val sourceId = entry.arguments?.getString("sourceId")?.toLongOrNull() ?: return@page
                 AddSourceScreen(
                     viewModel = sourcesViewModel,
                     editingSourceId = sourceId,
@@ -436,8 +552,12 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     isCurrentDestination = currentBackStackEntry?.destination?.route == Routes.HOME,
                     isTelevision = isTelevision,
                     hasSources = sourcesUi.sources.isNotEmpty(),
+                    hasLiveTv = sourcesUi.hasLiveTv,
+                    added = added,
+                    onAddedShown = sourcesViewModel::addedIsShown,
                     isSyncing = sourcesUi.syncing,
-                    onPlayChannel = { channel -> navController.navigate(Routes.player(channel.id)) },
+                    onPlayChannel = { channel -> openChannel(channel) },
+                    onOpenRadio = { id -> openRadio(id) },
                     onOpenMovie = { movie ->
                         navController.navigate(Routes.movieDetail(movie.id)) {
                             launchSingleTop = true
@@ -449,9 +569,19 @@ private fun OpenTvApp(isTelevision: Boolean) {
                         }
                     },
                     onResume = { key, url, title ->
-                        navController.navigate(
-                            Routes.vodPlayer(key, url, title, "OpenTV/0.1 (Android)"),
-                        )
+                        if (Addons.isKey(key)) {
+                            // By way of its page, which finds out what it can be played from today.
+                            appScope.launch {
+                                ServiceLocator.get(bootContext).addons.watched(key)?.let {
+                                    navController.navigate(Routes.addonTitle(it.address, it.title)) { launchSingleTop = true }
+                                }
+                            }
+                        } else {
+                            navController.navigate(Routes.vodPlayer(key, url, title, "OpenTV/0.1 (Android)"))
+                        }
+                    },
+                    onOpenAddonTitle = { from, title ->
+                        navController.navigate(Routes.addonTitle(from, title)) { launchSingleTop = true }
                     },
                     onPlayDownload = { key, url, title ->
                         navController.navigate(
@@ -459,6 +589,12 @@ private fun OpenTvApp(isTelevision: Boolean) {
                         )
                     },
                     onAddSource = { navController.navigate(Routes.ADD_SOURCE) },
+                    onProviderSetup = {
+                        // Mostly to put right something that was mistyped, so with one provider
+                        // that is where it goes.
+                        val only = sourcesUi.sources.singleOrNull()?.takeIf { it.enabled }
+                        navController.navigate(if (only != null) Routes.editSource(only.id) else Routes.PROVIDERS)
+                    },
                     onRefresh = sourcesViewModel::refreshAll,
                     onOpenSearch = { navController.navigate(Routes.search()) },
                     onOpenVoiceSearch = {
@@ -467,7 +603,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onOpenSettings = { navController.navigate(Routes.SETTINGS_HUB) },
                     onOpenProfiles = { navController.navigate(Routes.PROFILES) },
                     onPlayRecording = { rec ->
-                        // A NAS recording plays straight off its smb:// locator and a USB one off
+                        // A NAS recording plays straight off its locator and a USB one off
                         // its content:// document URI (Media3 reads both); an internal one through
                         // a file:// uri. An internal recording that's still capturing plays through
                         // the tail-following optvrec:// source, so it can be watched as it records
@@ -479,7 +615,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                             !app.opentv.recording.RecordingStorage.isUsbPlaceholder(rec.filePath)
                         val url = when {
                             stillRecording && growable -> "optvrec://${rec.id}"
-                            app.opentv.recording.SmbClient.isSmb(rec.filePath) -> rec.filePath
+                            app.opentv.recording.Nas.holds(rec.filePath) -> rec.filePath
                             app.opentv.recording.RecordingStorage.isContent(rec.filePath) -> rec.filePath
                             else -> android.net.Uri.fromFile(java.io.File(rec.filePath)).toString()
                         }
@@ -511,28 +647,25 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 )
             }
 
-            composable(Routes.PROFILES) {
+            page(Routes.PROFILES) {
                 ProfilesScreen(
                     viewModel = profilesViewModel,
                     onBack = { navController.popScreen() },
                 )
             }
 
-            composable(Routes.SEARCH) { entry ->
-                val initialQuery = entry.arguments?.getString("q")
-                    ?.let { runCatching { java.net.URLDecoder.decode(it, "UTF-8") }.getOrDefault(it) }
-                    .orEmpty()
+            page(Routes.SEARCH) { entry ->
                 SearchScreen(
-                    initialQuery = initialQuery,
-                    startWithVoice = entry.arguments?.getString("voice") == "1",
-                    onPlayChannel = { channel -> navController.navigate(Routes.player(channel.id)) },
+                    initialQuery = entry.text("q"),
+                    startWithVoice = entry.text("voice") == "1",
+                    onPlayChannel = { channel -> openChannel(channel) },
                     onOpenMovie = { movie -> navController.navigate(Routes.movieDetail(movie.id)) },
                     onOpenSeries = { series -> navController.navigate(Routes.seriesDetail(series.id)) },
                     onBack = { navController.popScreen() },
                 )
             }
 
-            composable(Routes.SETTINGS_HUB) {
+            page(Routes.SETTINGS_HUB) {
                 SettingsHubScreen(
                     onOpenProviders = { navController.navigate(Routes.PROVIDERS) },
                     onOpenAddons = { navController.navigate(Routes.ADDONS) },
@@ -543,6 +676,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     onOpenDisplay = { navController.navigate(Routes.APP_SETTINGS) },
                     onOpenParental = { navController.navigate(Routes.PARENTAL) },
                     onOpenSync = { navController.navigate(Routes.SYNC) },
+                    onOpenTrakt = { navController.navigate(Routes.TRAKT) }.takeIf { ServiceLocator.get(bootContext).trakt != null },
                     onOpenRecordings = { navController.navigate(Routes.REC_SETTINGS) },
                     onOpenLiveTv = { navController.navigate(Routes.LIVE_TV_SETTINGS) },
                     onOpenBackup = { navController.navigate(Routes.BACKUP) },
@@ -552,46 +686,61 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 )
             }
 
-            composable(Routes.SYNC) {
+            page(Routes.SYNC) {
                 SyncScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.REC_SETTINGS) {
+            page(Routes.COPY) {
+                SyncScreen(onBack = { navController.popScreen() }, setUp = true)
+            }
+
+            page(Routes.TRAKT) {
+                app.opentv.ui.settings.TraktScreen(onBack = { navController.popScreen() })
+            }
+
+            page(Routes.REC_SETTINGS) {
                 RecordingSettingsScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.BACKUP) {
+            page(Routes.BACKUP) {
                 app.opentv.ui.settings.BackupScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.LIVE_TV_SETTINGS) {
-                app.opentv.ui.settings.LiveTvSettingsScreen(onBack = { navController.popScreen() })
+            page(Routes.LIVE_TV_SETTINGS) {
+                app.opentv.ui.settings.LiveTvSettingsScreen(
+                    onOpenRemoteButtons = { navController.navigate(Routes.REMOTE_BUTTONS) },
+                    onBack = { navController.popScreen() },
+                )
             }
 
-            composable(Routes.CHANNELS) {
+            page(Routes.REMOTE_BUTTONS) {
+                app.opentv.ui.settings.RemoteButtonsScreen(onBack = { navController.popScreen() })
+            }
+
+            page(Routes.CHANNELS) {
                 ChannelManagerScreen(
                     onBack = { navController.popScreen() },
                     onOpenPrefixFilter = { navController.navigate(Routes.PREFIX_FILTER) },
                 )
             }
 
-            composable(Routes.CATEGORIES) {
+            page(Routes.CATEGORIES) {
                 CategorySettingsScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.PREFIX_FILTER) {
+            page(Routes.PREFIX_FILTER) {
                 PrefixFilterScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.WEB_MANAGER) {
+            page(Routes.WEB_MANAGER) {
                 WebManagerScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.PARENTAL) {
+            page(Routes.PARENTAL) {
                 ParentalControlsScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.PROVIDERS) {
+            page(Routes.PROVIDERS) {
                 ProvidersScreen(
                     viewModel = sourcesViewModel,
                     onAddSource = { navController.navigate(Routes.ADD_SOURCE) },
@@ -600,29 +749,29 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 )
             }
 
-            composable(Routes.ADDONS) {
+            page(Routes.ADDONS) {
                 StremioAddonsScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.DIAGNOSTICS) {
+            page(Routes.DIAGNOSTICS) {
                 DiagnosticsScreen(
                     onBack = { navController.popScreen() },
                     onOpenOptimise = { navController.navigate(Routes.OPTIMISE) },
                 )
             }
-            composable(Routes.OPTIMISE) {
+            page(Routes.OPTIMISE) {
                 app.opentv.ui.settings.OptimiseScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.ABOUT) {
+            page(Routes.ABOUT) {
                 AboutScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.EPG_SETTINGS) {
+            page(Routes.EPG_SETTINGS) {
                 EpgSettingsScreen(onBack = { navController.popScreen() })
             }
 
-            composable(Routes.APP_SETTINGS) {
+            page(Routes.APP_SETTINGS) {
                 AppSettingsScreen(
                     onBack = { navController.popScreen() },
                     onOpenCategories = { navController.navigate(Routes.CATEGORIES) },
@@ -633,7 +782,21 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 val channelId = entry.arguments?.getString("channelId")?.toLongOrNull()
                 PlayerScreen(
                     channelId = channelId,
+                    onOpenStation = { channel ->
+                        if (navController.currentBackStackEntry == entry) openChannel(channel, replacing = Routes.PLAYER)
+                    },
                     onBack = { navController.popScreen() },
+                )
+            }
+
+            composable(Routes.RADIO) { entry ->
+                RadioScreen(
+                    channelId = entry.arguments?.getString("id")?.toLongOrNull(),
+                    onOpenChannel = { channel ->
+                        if (navController.currentBackStackEntry == entry) openChannel(channel, replacing = Routes.RADIO)
+                    },
+                    // It leaves by itself when the radio goes off, which another screen's picture causes too.
+                    onBack = { if (navController.currentBackStackEntry == entry) navController.popScreen() },
                 )
             }
 
@@ -648,8 +811,8 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 )
             }
 
-            composable(Routes.SERIES_DETAIL) { entry ->
-                val seriesId = entry.arguments?.getString("seriesId")?.toLongOrNull() ?: return@composable
+            page(Routes.SERIES_DETAIL, WindowInsetsSides.Bottom) { entry ->
+                val seriesId = entry.arguments?.getString("seriesId")?.toLongOrNull() ?: return@page
                 SeriesDetailScreen(
                     seriesId = seriesId,
                     viewModel = vodViewModel,
@@ -665,8 +828,8 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 )
             }
 
-            composable(Routes.MOVIE_DETAIL) { entry ->
-                val movieId = entry.arguments?.getString("movieId")?.toLongOrNull() ?: return@composable
+            page(Routes.MOVIE_DETAIL, WindowInsetsSides.Bottom) { entry ->
+                val movieId = entry.arguments?.getString("movieId")?.toLongOrNull() ?: return@page
                 MovieDetailScreen(
                     movieId = movieId,
                     viewModel = vodViewModel,
@@ -693,11 +856,27 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 )
             }
 
-            composable(Routes.PERSON) { entry ->
-                val name = entry.arguments?.getString("name")
-                    ?.let { java.net.URLDecoder.decode(it, "UTF-8") }.orEmpty()
+            page(Routes.ADDON_TITLE, WindowInsetsSides.Bottom) { entry ->
+                AddonTitleScreen(
+                    address = entry.text("from"),
+                    listed = AddonTitle(
+                        type = entry.text("type"),
+                        id = entry.text("id"),
+                        name = entry.text("name"),
+                        poster = entry.text("poster").ifEmpty { null },
+                        posterIsWhole = entry.text("whole") == "true",
+                        years = entry.text("years").ifEmpty { null },
+                    ),
+                    onPlay = { key, url, title ->
+                        navController.navigate(Routes.vodPlayer(key, url, title, "OpenTV/0.1 (Android)"))
+                    },
+                    onBack = { navController.popScreen() },
+                )
+            }
+
+            page(Routes.PERSON, WindowInsetsSides.Bottom) { entry ->
                 PersonScreen(
-                    name = name,
+                    name = entry.text("name"),
                     viewModel = vodViewModel,
                     onOpenMovie = { movie -> navController.navigate(Routes.movieDetail(movie.id)) },
                     onOpenSeries = { series -> navController.navigate(Routes.seriesDetail(series.id)) },
@@ -706,16 +885,15 @@ private fun OpenTvApp(isTelevision: Boolean) {
             }
 
             composable(Routes.VOD_PLAYER) { entry ->
-                fun arg(name: String) = entry.arguments?.getString(name)
-                    ?.let { java.net.URLDecoder.decode(it, "UTF-8") }.orEmpty()
+                val userAgent = entry.text("ua").ifEmpty { "OpenTV/0.1 (Android)" }
                 VodPlayerScreen(
-                    mediaKey = arg("key"),
-                    streamUrl = arg("url"),
-                    title = arg("title"),
-                    userAgent = arg("ua").ifEmpty { "OpenTV/0.1 (Android)" },
+                    mediaKey = entry.text("key"),
+                    streamUrl = entry.text("url"),
+                    title = entry.text("title"),
+                    userAgent = userAgent,
                     onPlayNext = { key, url, nextTitle ->
                         navController.navigate(
-                            Routes.vodPlayer(key, url, nextTitle, arg("ua").ifEmpty { "OpenTV/0.1 (Android)" }),
+                            Routes.vodPlayer(key, url, nextTitle, userAgent),
                         ) {
                             popUpTo(Routes.VOD_PLAYER) { inclusive = true }
                             launchSingleTop = true
@@ -734,6 +912,19 @@ private fun OpenTvApp(isTelevision: Boolean) {
         // all with recording switched off in Settings → Recordings.
         if (bootSettings.recordingEnabled.collectAsState().value) RecordingSwitchBanner()
     }
+}
+
+/**
+ * A page that Android's own bars must not lie over: its last line would be behind them, and in the end
+ * whatever a remote is on. Only the wide layout needs it, and only on a device that shows such bars.
+ * Players, and the pages behind the tabs, see to it themselves.
+ */
+private fun NavGraphBuilder.page(
+    route: String,
+    sides: WindowInsetsSides = WindowInsetsSides.Vertical,
+    content: @Composable (NavBackStackEntry) -> Unit,
+) = composable(route) { entry ->
+    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars.only(sides))) { content(entry) }
 }
 
 /**

@@ -33,57 +33,66 @@ class SyncWorker(
     params: WorkerParameters,
 ) : CoroutineWorker(context, params) {
 
-    override suspend fun doWork(): Result {
-        val graph = ServiceLocator.get(applicationContext)
-        val now = System.currentTimeMillis()
-        val sources = graph.sourceRepository.enabled()
-        if (sources.isEmpty()) return Result.success()
-
-        var anyFailed = false
-
-        for (source in sources) {
-            when (val result = graph.catalogRepository.sync(source, now)) {
-                is CatalogRepository.SyncResult.Success ->
-                    Log.i(TAG, "Catalogue for ${source.name}: ${result.channelCount} channels")
-                is CatalogRepository.SyncResult.Failed -> {
-                    anyFailed = true
-                    Log.w(TAG, "Catalogue for ${source.name} failed: ${result.reason}")
-                }
-            }
-
-        }
-
-        // Live TV hides from a received sync bundle wait here for categories to exist; apply them now.
-        migrateLiveHiddenCategories(graph.settings, graph.catalogRepository.liveCategories())
-
-        // Guides sync as one pass across every enabled feed — provider guides, built-in
-        // free sources and user URLs merge into a single guide, then the matcher runs.
-        // The guide is part of Live TV: with that section switched off it isn't downloaded.
-        if (graph.settings.liveEnabled.value) {
-            val summary = graph.epgRepository.syncAll(now)
-            if (summary.feedsFailed > 0) anyFailed = true
-            Log.i(
-                TAG,
-                "Guide: ${summary.programmesWritten} programmes from ${summary.feedsSucceeded} " +
-                    "feed(s), ${summary.channelsMatched}/${summary.channelsTotal} channels matched",
-            )
-        }
-
-        // A restored backup's channel choices wait for their provider's channels; apply what can be.
-        runCatching { app.opentv.backup.BackupManager.from(applicationContext).applyPending(now) }
-            .onFailure { Log.w(TAG, "Applying restored choices failed: ${it.message}") }
-
-        // Book any newly-revealed series-link airings from this fresh guide.
-        runCatching { graph.recordingEngine.rescanSeriesRules() }
-
-        // A partial failure is still a retry — but the user keeps everything already on disk.
-        return if (anyFailed) Result.retry() else Result.success()
-    }
+    // A partial failure is still a retry — but the user keeps everything already on disk.
+    override suspend fun doWork(): Result =
+        if (refreshAll(applicationContext)) Result.success() else Result.retry()
 
     companion object {
         private const val TAG = "SyncWorker"
         private const val WORK_NAME = "opentv-periodic-sync"
         private const val ONE_SHOT_WORK_NAME = "opentv-manual-sync"
+
+        /**
+         * Refreshes everything there is. False when it is worth another go before the next one is due:
+         * a provider or a guide couldn't be had.
+         *
+         * The user's own server or tuner doesn't count for that. It is out of reach whenever a phone is
+         * away from home, and every new go downloads everything else again as well.
+         */
+        internal suspend fun refreshAll(context: Context, now: Long = System.currentTimeMillis()): Boolean {
+            val graph = ServiceLocator.get(context)
+            val sources = graph.sourceRepository.enabled()
+            if (sources.isEmpty()) return true
+
+            var anyFailed = false
+
+            for (source in sources) {
+                when (val result = graph.catalogRepository.sync(source, now)) {
+                    is CatalogRepository.SyncResult.Success ->
+                        Log.i(TAG, "Catalogue for ${source.name}: ${result.channelCount} channels")
+                    is CatalogRepository.SyncResult.Failed -> {
+                        if (!source.kind.isOwn) anyFailed = true
+                        Log.w(TAG, "Catalogue for ${source.name} failed: ${result.reason}")
+                    }
+                }
+
+            }
+
+            // Live TV hides from a received sync bundle wait here for categories to exist; apply them now.
+            migrateLiveHiddenCategories(graph.settings, graph.catalogRepository.liveCategories())
+
+            // Guides sync as one pass across every enabled feed — provider guides, built-in
+            // free sources and user URLs merge into a single guide, then the matcher runs.
+            // The guide is part of Live TV: with that section switched off it isn't downloaded.
+            if (graph.settings.liveEnabled.value) {
+                val summary = graph.epgRepository.syncAll(now)
+                if (summary.feedsFailed > summary.ownFeedsFailed) anyFailed = true
+                Log.i(
+                    TAG,
+                    "Guide: ${summary.programmesWritten} programmes from ${summary.feedsSucceeded} " +
+                        "feed(s), ${summary.channelsMatched}/${summary.channelsTotal} channels matched",
+                )
+            }
+
+            // A restored backup's channel choices wait for their provider's channels; apply what can be.
+            runCatching { app.opentv.backup.BackupManager.from(context).applyPending(now) }
+                .onFailure { Log.w(TAG, "Applying restored choices failed: ${it.message}") }
+
+            // Book any newly-revealed series-link airings from this fresh guide.
+            runCatching { graph.recordingEngine.rescanSeriesRules() }
+
+            return !anyFailed
+        }
 
         /**
          * Kick a single catalogue + guide refresh now, off the UI. Runs the same [doWork] as the

@@ -10,8 +10,6 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import java.io.BufferedReader
 import java.io.InputStreamReader
-import java.net.InetAddress
-import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
 import java.security.SecureRandom
@@ -45,18 +43,16 @@ import kotlinx.coroutines.launch
  * ## What stops the neighbours using it
  *
  * - It binds to the LAN on a **random high port**, and only while the pairing screen is open.
- * - The URL carries a **192-bit random token**. Knowing the IP and port is not enough.
- * - The phone must also enter a **six-digit code shown on the TV**. That is the part the user
- *   sees, and it is what defends against someone who somehow obtained the link.
- * - Requests from non-private addresses are refused outright.
- * - After [SESSION_TIMEOUT_MINUTES], or on success, the socket closes and the token is void.
+ * - The phone must enter a **six-digit code shown on the TV**. Whoever finds the address without
+ *   it sees an empty form, and can't send anything. The address itself has to be short, because
+ *   it is typed by hand when the camera won't read the QR code.
  * - Five wrong codes and the session is burned.
+ * - Requests from non-private addresses are refused outright.
+ * - After [SESSION_TIMEOUT_MINUTES], or on success, the socket closes and the code is void.
  */
 class PairingServer(private val scope: CoroutineScope) {
 
     data class Session(
-        /** What the QR code encodes, e.g. `http://192.168.0.14:41234/?t=…` */
-        val url: String,
         /** Shown on the TV, typed on the phone. */
         val confirmCode: String,
         val host: String,
@@ -64,6 +60,9 @@ class PairingServer(private val scope: CoroutineScope) {
     ) {
         /** The address to read out if the QR will not scan. */
         val shortUrl: String get() = "$host:$port"
+
+        /** What the QR code encodes. */
+        val url: String get() = "http://$shortUrl/"
     }
 
     sealed interface State {
@@ -78,14 +77,13 @@ class PairingServer(private val scope: CoroutineScope) {
     val state: StateFlow<State> = _state.asStateFlow()
 
     private var serverSocket: ServerSocket? = null
-    private var token: String = ""
     private var confirmCode: String = ""
     private var wrongCodeAttempts = 0
     @Volatile private var running = false
 
     fun start() {
         if (running) return
-        val host = lanAddress()
+        val host = LanAddress.find()
         if (host == null) {
             _state.value = State.Failed(
                 "This device doesn't appear to be on a network, so it can't talk to your phone.",
@@ -94,7 +92,6 @@ class PairingServer(private val scope: CoroutineScope) {
         }
 
         val random = SecureRandom()
-        token = ByteArray(24).also(random::nextBytes).joinToString("") { "%02x".format(it) }
         confirmCode = "%06d".format(random.nextInt(1_000_000))
         wrongCodeAttempts = 0
 
@@ -112,7 +109,6 @@ class PairingServer(private val scope: CoroutineScope) {
         running = true
 
         val session = Session(
-            url = "http://$host:${socket.localPort}/?t=$token",
             confirmCode = confirmCode,
             host = host,
             port = socket.localPort,
@@ -147,7 +143,6 @@ class PairingServer(private val scope: CoroutineScope) {
         running = false
         runCatching { serverSocket?.close() }
         serverSocket = null
-        token = ""
         confirmCode = ""
         if (_state.value is State.Listening) _state.value = State.Idle
     }
@@ -166,7 +161,7 @@ class PairingServer(private val scope: CoroutineScope) {
 
         val reader = BufferedReader(InputStreamReader(client.getInputStream(), Charsets.UTF_8))
         val requestLine = reader.readLine() ?: return
-        val (method, path, query) = PairingHttp.parseRequestLine(requestLine) ?: return
+        val (method, path) = PairingHttp.parseRequestLine(requestLine) ?: return
 
         val headers = HashMap<String, String>()
         while (true) {
@@ -177,26 +172,18 @@ class PairingServer(private val scope: CoroutineScope) {
 
         val contentLength = (headers["content-length"]?.toIntOrNull() ?: 0)
             .coerceAtMost(MAX_BODY_BYTES)
-        val body = if (contentLength > 0) {
-            val buffer = CharArray(contentLength)
-            val read = reader.read(buffer, 0, contentLength)
-            if (read > 0) String(buffer, 0, read) else ""
-        } else {
-            ""
-        }
+        val body = PairingHttp.readBody(reader, contentLength)
 
         val output = client.getOutputStream()
 
-        // Every route checks the token. Without it the page does not exist.
-        val supplied = query["t"] ?: PairingHttp.parseFormEncoded(body)["t"] ?: ""
-        if (token.isEmpty() || !PairingHttp.secretsMatch(supplied, token)) {
-            output.write(PairingHttp.httpResponse("404 Not Found", "text/plain", "Not found."))
-            return
-        }
-
         when {
+            // Browsers also ask for an icon.
+            method == "GET" && path != "/" -> output.write(
+                PairingHttp.httpResponse("404 Not Found", "text/plain", "Not found."),
+            )
+
             method == "GET" -> output.write(
-                PairingHttp.httpResponse("200 OK", "text/html", PairingPage.form(token, null)),
+                PairingHttp.httpResponse("200 OK", "text/html", PairingPage.form()),
             )
 
             method == "POST" && path.startsWith("/submit") -> handleSubmit(output, body)
@@ -211,9 +198,12 @@ class PairingServer(private val scope: CoroutineScope) {
         val form = PairingHttp.parseFormEncoded(body)
 
         val code = form["code"].orEmpty().filter { it.isDigit() }
-        if (!PairingHttp.secretsMatch(code, confirmCode)) {
+        // There is no code once the session is over, and no code is not the right one.
+        if (confirmCode.isEmpty() || !PairingHttp.secretsMatch(code, confirmCode)) {
             wrongCodeAttempts++
             if (wrongCodeAttempts >= MAX_CODE_ATTEMPTS) {
+                stop()
+                _state.value = State.Failed("Too many incorrect codes. Pairing cancelled.")
                 output.write(
                     PairingHttp.httpResponse(
                         "403 Forbidden",
@@ -224,8 +214,6 @@ class PairingServer(private val scope: CoroutineScope) {
                         ),
                     ),
                 )
-                stop()
-                _state.value = State.Failed("Too many incorrect codes. Pairing cancelled.")
                 return
             }
             output.write(
@@ -233,32 +221,36 @@ class PairingServer(private val scope: CoroutineScope) {
                     "200 OK",
                     "text/html",
                     PairingPage.form(
-                        token,
                         "That code doesn't match the one on the TV. " +
                             "${MAX_CODE_ATTEMPTS - wrongCodeAttempts} attempts left.",
+                        form,
                     ),
                 ),
             )
             return
         }
 
-        val kind = if (form["kind"] == "m3u") SourceKind.M3U else SourceKind.XTREAM
+        val kind = when (form["kind"]) {
+            "m3u" -> SourceKind.M3U
+            "jellyfin" -> SourceKind.JELLYFIN
+            "emby" -> SourceKind.EMBY
+            "hdhomerun" -> SourceKind.HDHOMERUN
+            else -> SourceKind.XTREAM
+        }
         val url = form["url"].orEmpty().trim()
-        if (url.isEmpty()) {
-            output.write(
-                PairingHttp.httpResponse(
-                    "200 OK",
-                    "text/html",
-                    PairingPage.form(token, "Please fill in the server address."),
-                ),
-            )
+        val missing = when {
+            url.isEmpty() -> "Please fill in the server address."
+            kind.isMediaServer && form["username"].isNullOrBlank() -> "Please fill in the username you sign in to the server with."
+            else -> null
+        }
+        if (missing != null) {
+            output.write(PairingHttp.httpResponse("200 OK", "text/html", PairingPage.form(missing, form)))
             return
         }
 
         val draft = Source(
-            name = form["name"].orEmpty().trim().ifBlank {
-                if (kind == SourceKind.XTREAM) "My provider" else "My playlist"
-            },
+            // Without one, the TV thinks of something: a server and a tuner have a name of their own.
+            name = form["name"].orEmpty().trim(),
             kind = kind,
             url = url,
             username = form["username"]?.trim()?.takeIf { it.isNotEmpty() },
@@ -284,37 +276,7 @@ class PairingServer(private val scope: CoroutineScope) {
         running = false
         runCatching { serverSocket?.close() }
         serverSocket = null
-        token = ""
-    }
-
-    // ---- Finding our own address -----------------------------------------------------------
-
-    /**
-     * The device's address on the LAN.
-     *
-     * Enumerating interfaces rather than asking ConnectivityManager, because TV boxes are
-     * frequently on ethernet, sometimes on both, and the wifi-shaped API returns nothing
-     * useful when the box is wired.
-     */
-    private fun lanAddress(): String? {
-        val candidates = mutableListOf<InetAddress>()
-        runCatching {
-            for (nic in NetworkInterface.getNetworkInterfaces()) {
-                if (!nic.isUp || nic.isLoopback) continue
-                for (address in nic.inetAddresses) {
-                    if (address.isLoopbackAddress) continue
-                    if (address.hostAddress?.contains(':') == true) continue // IPv4 only
-                    if (PairingHttp.isPrivateAddress(address.hostAddress)) candidates += address
-                }
-            }
-        }.onFailure { Log.w(TAG, "Could not enumerate interfaces", it) }
-
-        // Prefer a real private range over a 169.254 self-assigned address, which means
-        // DHCP failed and nothing will be able to reach us anyway.
-        return candidates
-            .sortedBy { it.hostAddress?.startsWith("169.254") == true }
-            .firstOrNull()
-            ?.hostAddress
+        confirmCode = ""
     }
 
     private companion object {

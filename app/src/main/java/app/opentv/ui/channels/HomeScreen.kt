@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import app.opentv.ui.isCompactWidth
@@ -37,6 +38,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarOutline
@@ -55,6 +57,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,6 +67,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -84,6 +89,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import android.content.Intent
 import android.view.WindowManager
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.ui.window.Dialog
 import app.opentv.R
 import androidx.compose.runtime.CompositionLocalProvider
@@ -100,23 +106,30 @@ import app.opentv.data.model.Programme
 import app.opentv.data.model.shownName
 import app.opentv.player.ExternalPlayer
 import app.opentv.reminders.Reminders
+import app.opentv.sports.SportEvent
+import app.opentv.sports.SportShowing
 import app.opentv.ui.reminders.rememberNotificationPermissionAsker
 import app.opentv.player.PlaybackQueue
-import app.opentv.player.PlayerController
+import app.opentv.recording.RecordingGuard
 import app.opentv.player.LivePlaybackSession
+import app.opentv.player.liveRequest
 import app.opentv.ui.ChannelsViewModel
 import app.opentv.ui.RecordingBackgroundDialog
 import app.opentv.ui.RecordingBackgroundPrompt
+import app.opentv.ui.KeepInView
 import app.opentv.ui.LazyListDpadFocus
 import app.opentv.ui.LocalNavRailExit
 import app.opentv.ui.ownedDpadItem
 import app.opentv.ui.ownedDpadSteps
-import coil.compose.AsyncImage
+import app.opentv.ui.sports.SportsPage
+import app.opentv.ui.sports.playerQueue
+import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
@@ -137,6 +150,7 @@ fun HomeScreen(
     isSyncing: Boolean,
     onPlayChannel: (Channel) -> Unit,
     onAddSource: () -> Unit,
+    onProviderSetup: () -> Unit,
     onRefresh: () -> Unit,
     onPlayCatchup: (mediaKey: String, url: String, title: String, ua: String) -> Unit = { _, _, _, _ -> },
     viewModel: ChannelsViewModel = viewModel(),
@@ -163,8 +177,8 @@ fun HomeScreen(
     val selectedCategory by viewModel.selectedCategory.collectAsState()
     val favouritesOnly by viewModel.favouritesOnly.collectAsState()
     val allSources by viewModel.sources.collectAsState()
-    // A provider switched off in Settings → Providers has no channels here, so it gets no chip.
-    val sources = remember(allSources) { allSources.filter { it.enabled } }
+    // A provider without a place here gets no chip: one that is switched off, or a server without channels.
+    val sources by viewModel.liveSources.collectAsState()
     val selectedSource by viewModel.selectedSource.collectAsState()
     val windowStart by viewModel.windowStartMillis.collectAsState()
     // How many days ahead the guide is scrolled (0 = live now). Drives the ‹ Today › nav.
@@ -172,6 +186,7 @@ fun HomeScreen(
     // Tri-state: null = still checking the catalogue, true = channels on disk, false = confirmed
     // empty. Drives the choice between the loading spinner and a recoverable error below.
     val channelsPresent by viewModel.channelsPresent.collectAsState()
+    val nothingHere by viewModel.nothingHere.collectAsState()
 
     // The highlight is where the d-pad is in the grid. The preview stream is selected separately:
     // by default it remains on the last full-screen channel, with focus-following available as a
@@ -232,6 +247,17 @@ fun HomeScreen(
         guardChannelMenuSelectUntilRelease = false
     }
 
+    // The Sports page is an entry of the category rail that takes the guide's place. It is there as long
+    // as the guide has any sport.
+    val sportsOffered by graph.sports.offered.collectAsState()
+    var sportsOpen by rememberSaveable { mutableStateOf(false) }
+    // Back from the player, the remote goes straight to the page. Opened from the rail, the page waits
+    // for RIGHT, as the guide does.
+    var sportsTakesFocus by remember { mutableStateOf(sportsOpen) }
+    // The event the programme dialog is open for, and what the page had on now when something was opened.
+    var sportsEvent by remember { mutableStateOf<SportEvent?>(null) }
+    var sportsOnNow by remember { mutableStateOf<List<SportEvent>>(emptyList()) }
+
     // First time the user records or schedules while OpenTV isn't exempt from battery optimisation,
     // offer the exemption so the capture survives standby. Once per session; never blocks recording.
     var showBackgroundPrompt by remember { mutableStateOf(false) }
@@ -246,7 +272,7 @@ fun HomeScreen(
     // The rail is full-width while focus is on it, then slides shut once focus moves into the
     // guide (onFocusRow) so the grid gets the whole width. Pressing d-pad LEFT from the guide's
     // leftmost (channel) column slides it back and drops focus on the selected category.
-    var railExpanded by remember { mutableStateOf(true) }
+    var railExpanded by remember { mutableStateOf(!sportsOpen) }
     // Only a remote can bring a collapsed rail back (LEFT from the guide). On a touch screen there's
     // nothing to tap, so there the rail always stays open.
     val railWidth by animateDpAsState(
@@ -267,14 +293,16 @@ fun HomeScreen(
     val railFocusCategoryKey = remember(selectedCategory, categories) {
         selectedCategory?.takeIf { selected -> categories.any { it.key == selected } }
     }
-    val selectedRailIndex = remember(sources, favouritesOnly, railFocusCategoryKey, categories) {
+    val selectedRailIndex = remember(sources, favouritesOnly, railFocusCategoryKey, categories, sportsOpen, sportsOffered) {
         val providerPrefix = if (sources.size > 1) sources.size + 3 else 0
+        val allChannels = providerPrefix + if (sportsOffered) 2 else 1
         when {
+            sportsOpen -> providerPrefix + 1
             favouritesOnly -> providerPrefix
-            railFocusCategoryKey == null -> providerPrefix + 1
+            railFocusCategoryKey == null -> allChannels
             else -> {
                 val categoryIndex = categories.indexOfFirst { it.key == railFocusCategoryKey }
-                providerPrefix + 2 + categoryIndex
+                allChannels + 1 + categoryIndex
             }
         }
     }
@@ -336,8 +364,9 @@ fun HomeScreen(
         selectedSource,
         selectedCategory,
         favouritesOnly,
+        sportsOpen,
     ) {
-        if (rows.isEmpty()) return@LaunchedEffect
+        if (rows.isEmpty() || sportsOpen) return@LaunchedEffect
         if (pendingGuideReturnSelection) {
             val currentIndex = GuidePreviewPolicy.returningRowIndex(
                 currentChannelId = currentChannelId,
@@ -369,6 +398,17 @@ fun HomeScreen(
         }
     }
 
+    /** Back to the guide as it was left: with the remote [intoGuide], or where it is in the rail. */
+    fun closeSports(intoGuide: Boolean) {
+        if (!sportsOpen) return
+        sportsOpen = false
+        // The guide keeps its category, even if the channel watched last isn't in it.
+        returnFilterResetAttempted = true
+        pendingGuideReturnSelection = intoGuide
+    }
+    LaunchedEffect(sportsOffered) { if (!sportsOffered) closeSports(intoGuide = true) }
+    BackHandler(enabled = sportsOpen) { closeSports(intoGuide = true) }
+
     // The highlighted row is what the info pane, the channel menu and "Record what's on now" read:
     // keep its programmes loaded even when a long guide has scrolled it out of the loaded pages.
     LaunchedEffect(highlightedRow?.key) { viewModel.setGuidePinnedRow(highlightedRow?.key) }
@@ -377,17 +417,28 @@ fun HomeScreen(
     // The guide and full-screen destination share this controller. Only the PlayerView changes,
     // so returning to the current channel can retain its decoder, media item and buffered data.
     val previewController = liveSession.controller
+    // Turning a phone on its side rebuilds this screen in its wide layout, and opening a channel
+    // turns the phone: the guide is then rebuilt behind the player. Where nobody can see it, it has
+    // to leave the shared player alone, or it stops the channel that has just been opened.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var screenResumed by remember {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
+    }
     DisposableEffect(Unit) {
-        liveSession.attach(LivePlaybackSession.Surface.GUIDE)
-        previewController.disableText()
+        if (screenResumed) {
+            liveSession.attach(LivePlaybackSession.Surface.GUIDE)
+            previewController.disableText()
+        }
         onDispose {
             liveSession.detach(LivePlaybackSession.Surface.GUIDE)
         }
     }
 
-    // Watching a live channel while a recording runs opens a second stream on the same line — which
-    // cuts the recording and can get a single-connection account banned. So every jump to full-screen
-    // live is funnelled through [requestLive]: with a recording active it asks first.
+    // Watching a live channel while a recording runs on the same line opens a second stream on it,
+    // which cuts the recording and can get a single-connection account banned. So every jump to
+    // full-screen live is funnelled through [requestLive]: where that would happen it asks first.
+    val recordedSources = remember(activeRecordings) { activeRecordings.mapTo(HashSet()) { it.sourceId } }
+    val recordingGuard = remember(recordedSources, allSources) { RecordingGuard(recordedSources, allSources) }
     var pendingLiveChannel by remember { mutableStateOf<Channel?>(null) }
     val externalDefault by settings.externalPlayerDefault.collectAsState()
     // inApp = true forces OpenTV's own player even when the "external player" setting is on (the
@@ -398,20 +449,40 @@ fun HomeScreen(
             recordScope.launch { ExternalPlayer.play(context, channel, chooser = false) }
             return
         }
-        PlaybackQueue.items = rows.map {
-            PlaybackQueue.Item(it.primary.id, it.shownName, it.primary.logoUrl, it.primary.number)
+        PlaybackQueue.items = if (sportsOpen) {
+            playerQueue(sportsOnNow, channel, System.currentTimeMillis())
+        } else {
+            rows.map { PlaybackQueue.Item(it.primary.id, it.shownName, it.primary.logoUrl, it.primary.channelNumber) }
         }
-        liveSession.prepareHandoff(LivePlaybackSession.Surface.PLAYER)
+        // A station opens on the radio's screen, with a stream of its own.
+        if (!channel.radio) liveSession.prepareHandoff(LivePlaybackSession.Surface.PLAYER)
         onPlayChannel(channel)
     }
     var pendingInApp by remember { mutableStateOf(false) }
     fun requestLive(channel: Channel, inApp: Boolean = false) {
         pendingInApp = inApp
-        if (activeRecordings.isNotEmpty()) pendingLiveChannel = channel else startLive(channel, inApp)
+        if (recordingGuard.cutShortBy(channel.sourceId).isNotEmpty()) pendingLiveChannel = channel else startLive(channel, inApp)
     }
 
-    val lifecycleOwner = LocalLifecycleOwner.current
-    var screenResumed by remember { mutableStateOf(true) }
+    /** The programme dialog for [event] as [showing] has it, which the Sports page opens where the guide would. */
+    fun askAboutEvent(event: SportEvent, showing: SportShowing) {
+        recordScope.launch {
+            val programmes = graph.epgRepository.upcoming(showing.guideId, System.currentTimeMillis(), limit = 500)
+            val programme = programmes.firstOrNull { it.startUtcMillis == showing.startMillis }
+                // The guide may have been replaced since the page was read, or the event may be weeks away.
+                ?: Programme(
+                    feedId = 0,
+                    epgChannelId = showing.guideId,
+                    startUtcMillis = showing.startMillis,
+                    endUtcMillis = showing.endMillis,
+                    title = event.title,
+                    description = event.about,
+                )
+            sportsEvent = event
+            recordTarget = ChannelsViewModel.Row(showing.channel, showing.copies, null, null, programmes) to programme
+        }
+    }
+
     // Bumped on every resume. A pause and resume can land in the same frame (another app's window
     // flashing over the guide), which leaves screenResumed looking unchanged — but the pause has
     // already stopped the shared player, so the preview must be started again.
@@ -456,40 +527,45 @@ fun HomeScreen(
         }
     }
 
+    // The radio plays on behind the guide, and a preview would be a second stream and end it.
+    val radioOn by remember { graph.radio.state.map { it != null } }
+        .collectAsState(initial = graph.radio.state.value != null)
+
     // Hold the screen awake while the guide's live preview is playing — otherwise the box's
     // screensaver fires while you're browsing with a channel running in the preview pane.
-    DisposableEffect(previewEnabled, screenResumed) {
-        val window = context.findActivity()?.window
-        if (previewEnabled && screenResumed) {
-            window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        } else {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-        onDispose { window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
-    }
+    app.opentv.core.KeepScreenAwake(enabled = previewEnabled && screenResumed && !radioOn && !sportsOpen)
 
     // By default the preview returns to the channel that was playing full-screen and stays there
     // while focus moves through the guide. The alternate setting follows the highlighted channel;
     // only that mode is debounced so holding a direction doesn't re-tune every step.
-    // While a recording is running the preview is silenced entirely: on a single-connection line a
-    // muted preview is still a second stream, which fights the recording and risks a provider ban.
-    val recordingActive = activeRecordings.isNotEmpty()
+    // While a recording runs on the channel's own line there is no preview: even muted it is a
+    // second stream, which fights the recording and risks a provider ban.
+    var previewGivesWay by remember { mutableStateOf(false) }
     val highlightedChannel = highlightedRow?.primary
+    // The channel last on was a radio station. With no picture to come back to, the preview follows
+    // the highlight until something has been watched again.
+    var currentIsStation by remember(currentChannelId) { mutableStateOf(false) }
+    val previewFollows = if (currentIsStation) AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL else previewMode
     val previewChannelId = GuidePreviewPolicy.channelId(
-        mode = previewMode,
+        mode = previewFollows,
         currentChannelId = currentChannelId,
         highlightedChannelId = highlightedChannel?.id,
     )
-    val previewVisible = previewEnabled && !recordingActive
+    // A radio station has no picture to preview: the pane shows its logo.
+    var stationInPreview by remember { mutableStateOf(false) }
+    val previewVisible = previewEnabled && !previewGivesWay && !radioOn && !stationInPreview
     LaunchedEffect(
         previewChannelId,
         previewEnabled,
         screenResumed,
         resumeCount,
-        recordingActive,
+        recordedSources,
+        radioOn,
+        sportsOpen,
     ) {
         if (!screenResumed) return@LaunchedEffect
-        if (!previewEnabled || recordingActive || previewChannelId == null) {
+        // The Sports page has no preview pane.
+        if (!previewEnabled || radioOn || sportsOpen || previewChannelId == null) {
             liveSession.stop()
             return@LaunchedEffect
         }
@@ -498,6 +574,13 @@ fun HomeScreen(
         } else {
             graph.catalogRepository.channel(previewChannelId)
         } ?: highlightedChannel ?: run {
+            liveSession.stop()
+            return@LaunchedEffect
+        }
+        previewGivesWay = recordingGuard.sharedWith(channel.sourceId).isNotEmpty()
+        stationInPreview = channel.radio
+        if (channel.radio && previewChannelId == currentChannelId) currentIsStation = true
+        if (previewGivesWay || channel.radio) {
             liveSession.stop()
             return@LaunchedEffect
         }
@@ -511,21 +594,16 @@ fun HomeScreen(
         val source = graph.sourceRepository.byId(channel.sourceId)
         // Following the highlight waits for it to rest — the viewer's own preview delay — so
         // scrolling past twenty channels opens one stream, not twenty.
-        val followHighlight = previewMode == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL
+        val followHighlight = previewFollows == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL
         liveSession.play(
-            PlayerController.Request(
-                url = channel.streamUrl,
-                title = channel.shownName,
-                userAgent = source?.userAgent ?: "OpenTV/0.1 (Android)",
-                isLive = true,
-                channelId = channel.id,
-            ),
+            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName),
             debounce = followHighlight,
             debounceMillis = if (followHighlight) settings.previewDelayMillis.value.toLong() else null,
         )
     }
 
-    val guideBackEnabled = GuideBackPolicy.resumesChannel(
+    // Not while the radio is on: Back would put it off for a picture nobody asked for.
+    val guideBackEnabled = !radioOn && GuideBackPolicy.resumesChannel(
         currentChannelId = currentChannelId,
         overlayOpen = channelMenu != null ||
             recordTarget != null ||
@@ -563,6 +641,10 @@ fun HomeScreen(
                     // the containment boundary that prevents fallback focus search from reaching
                     // MainScreen's OpenTV / Live TV / Recordings rail.
                     pendingRailFocus && event.key == Key.DirectionLeft -> true
+                    sportsOpen && (event.key == Key.Back || event.key == Key.Escape) -> {
+                        if (event.type == KeyEventType.KeyUp) closeSports(intoGuide = true)
+                        true
+                    }
                     guideBackEnabled && (event.key == Key.Back || event.key == Key.Escape) -> {
                         if (event.type == KeyEventType.KeyUp) returnToCurrentChannel()
                         true
@@ -607,8 +689,10 @@ fun HomeScreen(
 
             // Item indices, for the rail's own d-pad steps. With more than one provider the list
             // opens with a header (0), "All" (1), one entry per provider and a spacer; the header
-            // and spacer never take focus. Then Favourites, All channels, and the categories.
+            // and spacer never take focus. Then Favourites, Sports if there is any, All channels, and
+            // the categories.
             val providerPrefix = if (sources.size > 1) sources.size + 3 else 0
+            val allChannelsIndex = providerPrefix + if (sportsOffered) 2 else 1
             LazyColumn(
                 state = railListState,
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
@@ -632,7 +716,10 @@ fun HomeScreen(
                         RailEntry(
                             label = stringResource(R.string.channels_manager_all_sources),
                             selected = selectedSource == null,
-                            onClick = { viewModel.selectSource(null) },
+                            onClick = {
+                                closeSports(intoGuide = false)
+                                viewModel.selectSource(null)
+                            },
                             modifier = Modifier
                                 .containRailVerticalFocus(blockUp = true)
                                 .ownedDpadItem(railDpad, 1)
@@ -643,7 +730,10 @@ fun HomeScreen(
                         RailEntry(
                             label = source.name,
                             selected = selectedSource == source.id,
-                            onClick = { viewModel.selectSource(source.id) },
+                            onClick = {
+                                closeSports(intoGuide = false)
+                                viewModel.selectSource(source.id)
+                            },
                             modifier = Modifier.ownedDpadItem(railDpad, 2 + index).then(railRightIntoGuide),
                         )
                     }
@@ -651,31 +741,53 @@ fun HomeScreen(
                 }
                 // The currently-selected entry carries the rail's FocusRequester, so reopening the
                 // rail (d-pad LEFT in the guide) lands focus straight back on the current category.
-                item {
+                item(key = FAVOURITES_KEY) {
+                    val favouritesSelected = favouritesOnly && !sportsOpen
                     RailEntry(
                         label = stringResource(R.string.guide_favourites),
-                        selected = favouritesOnly,
-                        onClick = viewModel::selectFavourites,
+                        selected = favouritesSelected,
+                        onClick = {
+                            closeSports(intoGuide = false)
+                            viewModel.selectFavourites()
+                        },
                         modifier = Modifier
                             .containRailVerticalFocus(blockUp = sources.size <= 1)
                             .ownedDpadItem(railDpad, providerPrefix)
                             .then(railRightIntoGuide)
                             .then(
-                                if (favouritesOnly) Modifier.focusRequester(railFocusRequester)
+                                if (favouritesSelected) Modifier.focusRequester(railFocusRequester)
                                 else Modifier,
                             ),
                     )
                 }
-                item {
-                    val allSelected = !favouritesOnly && selectedCategory == null
-                    val allReceivesFocus = !favouritesOnly && railFocusCategoryKey == null
+                if (sportsOffered) item(key = SPORTS_KEY) {
+                    RailEntry(
+                        label = stringResource(R.string.sports_title),
+                        selected = sportsOpen,
+                        icon = Icons.Filled.EmojiEvents,
+                        onClick = { sportsOpen = true },
+                        modifier = Modifier
+                            .ownedDpadItem(railDpad, providerPrefix + 1)
+                            .then(railRightIntoGuide)
+                            .then(
+                                if (sportsOpen) Modifier.focusRequester(railFocusRequester)
+                                else Modifier,
+                            ),
+                    )
+                }
+                item(key = ALL_CHANNELS_KEY) {
+                    val allSelected = !favouritesOnly && !sportsOpen && selectedCategory == null
+                    val allReceivesFocus = !favouritesOnly && !sportsOpen && railFocusCategoryKey == null
                     RailEntry(
                         label = stringResource(R.string.guide_all_channels),
                         selected = allSelected,
-                        onClick = { viewModel.selectCategory(null) },
+                        onClick = {
+                            closeSports(intoGuide = false)
+                            viewModel.selectCategory(null)
+                        },
                         modifier = Modifier
                             .containRailVerticalFocus(blockDown = categories.isEmpty())
-                            .ownedDpadItem(railDpad, providerPrefix + 1)
+                            .ownedDpadItem(railDpad, allChannelsIndex)
                             .then(railRightIntoGuide)
                             .then(
                                 if (allReceivesFocus) Modifier.focusRequester(railFocusRequester)
@@ -684,11 +796,14 @@ fun HomeScreen(
                     )
                 }
                 itemsIndexed(categories, key = { _, group -> group.key }) { index, group ->
-                    val groupSelected = !favouritesOnly && selectedCategory == group.key
+                    val groupSelected = !favouritesOnly && !sportsOpen && selectedCategory == group.key
                     RailEntry(
                         label = group.label,
                         selected = groupSelected,
-                        onClick = { viewModel.selectCategory(group.key) },
+                        onClick = {
+                            closeSports(intoGuide = false)
+                            viewModel.selectCategory(group.key)
+                        },
                         // Long-press (hold OK on a remote) switches the whole category off, to
                         // declutter ones you never watch. Back on via Channel manager or the phone.
                         onLongClick = {
@@ -703,10 +818,10 @@ fun HomeScreen(
                         },
                         modifier = Modifier
                             .containRailVerticalFocus(blockDown = group.key == categories.lastOrNull()?.key)
-                            .ownedDpadItem(railDpad, providerPrefix + 2 + index)
+                            .ownedDpadItem(railDpad, allChannelsIndex + 1 + index)
                             .then(railRightIntoGuide)
                             .then(
-                                if (!favouritesOnly && group.key == railFocusCategoryKey) {
+                                if (!favouritesOnly && !sportsOpen && group.key == railFocusCategoryKey) {
                                     Modifier.focusRequester(railFocusRequester)
                                 } else {
                                     Modifier
@@ -717,23 +832,72 @@ fun HomeScreen(
             }
         }
 
+        // LEFT from the leftmost element of the guide or the Sports page reopens the rail (consumed
+        // only when it was hidden).
+        val onExitLeftChannel: () -> Boolean = {
+            if (!railHasFocus) {
+                railExpanded = true
+                pendingRailFocus = true
+                true
+            } else {
+                false
+            }
+        }
+
         // ---- Preview + guide ---------------------------------------------------------------
         Column(Modifier.weight(1f)) {
             if (compact) {
                 CompactCategoryBar(
                     sources = sources,
                     selectedSource = selectedSource,
-                    onSelectSource = viewModel::selectSource,
+                    onSelectSource = {
+                        closeSports(intoGuide = false)
+                        viewModel.selectSource(it)
+                    },
                     categories = categories,
                     favouritesOnly = favouritesOnly,
                     selectedCategory = selectedCategory,
-                    onFavourites = viewModel::selectFavourites,
-                    onCategory = viewModel::selectCategory,
+                    onFavourites = {
+                        closeSports(intoGuide = false)
+                        viewModel.selectFavourites()
+                    },
+                    onCategory = {
+                        closeSports(intoGuide = false)
+                        viewModel.selectCategory(it)
+                    },
+                    sportsOffered = sportsOffered,
+                    sportsOpen = sportsOpen,
+                    onSports = { sportsOpen = true },
                 )
             }
-            if (rows.isEmpty()) {
+            if (sportsOpen) {
+                SportsPage(
+                    sourceId = selectedSource,
+                    nowMillis = nowMillis,
+                    compact = compact,
+                    isTelevision = isTelevision,
+                    takesFocus = sportsTakesFocus,
+                    entryFocus = guideEntry,
+                    onFocus = {
+                        railExpanded = false
+                        pendingRailFocus = false
+                        sportsTakesFocus = false
+                    },
+                    onExitLeft = onExitLeftChannel,
+                    onWatch = { channel, onNow ->
+                        sportsOnNow = onNow
+                        requestLive(channel)
+                    },
+                    onAsk = { event, showing, onNow ->
+                        sportsOnNow = onNow
+                        askAboutEvent(event, showing)
+                    },
+                )
+            } else if (rows.isEmpty()) {
                 when {
                     favouritesOnly -> NoFavouritesState()
+                    // There are channels, only none in what is selected.
+                    nothingHere && channelsPresent == true && !isSyncing -> NoChannelsHere()
                     // Work genuinely in progress: a sync is running, the catalogue check hasn't
                     // returned yet, or channels ARE on disk and the guide is still building. A
                     // large provider takes a while, and showing "No channels" during it reads as
@@ -745,12 +909,12 @@ fun HomeScreen(
                     // with Retry and a way back to setup instead of spinning forever.
                     // Every provider has been switched off in Settings → Providers: say so, rather than
                     // reporting a failed load.
-                    hasSources && allSources.isNotEmpty() && sources.isEmpty() -> ChannelsErrorState(
+                    hasSources && allSources.isNotEmpty() && allSources.none { it.enabled } -> ChannelsErrorState(
                         onRetry = onRefresh,
-                        onEditProvider = onAddSource,
+                        onEditProvider = onProviderSetup,
                         allSwitchedOff = true,
                     )
-                    hasSources -> ChannelsErrorState(onRetry = onRefresh, onEditProvider = onAddSource)
+                    hasSources -> ChannelsErrorState(onRetry = onRefresh, onEditProvider = onProviderSetup)
                     else -> EmptyState(onAddSource)
                 }
             } else {
@@ -799,22 +963,12 @@ fun HomeScreen(
                     controlModifier = previewDownIntoGuide,
                     topBarFocusRequester = previewTopBar,
                 )
-                // Shared by both layouts: focus follows the highlight and collapses the rail; LEFT
-                // from the leftmost element reopens the rail (consumed only when it was hidden).
+                // Shared by both layouts: focus follows the highlight and collapses the rail.
                 val onFocusChannel: (ChannelsViewModel.Row) -> Unit = {
                     highlightedRow = it
                     focusedProgramme = null
                     railExpanded = false
                     pendingRailFocus = false
-                }
-                val onExitLeftChannel: () -> Boolean = {
-                    if (!railHasFocus) {
-                        railExpanded = true
-                        pendingRailFocus = true
-                        true
-                    } else {
-                        false
-                    }
                 }
                 // The guide has its own size on top of the interface size. Applied as density so
                 // rows, cells and text all move together.
@@ -937,6 +1091,8 @@ fun HomeScreen(
                     .widthIn(max = 440.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(MaterialTheme.colorScheme.surface)
+                    // With the chips above them the actions can be taller than a television.
+                    .verticalScroll(rememberScrollState())
                     .padding(24.dp),
             ) {
                 Text(
@@ -953,6 +1109,30 @@ fun HomeScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(16.dp))
+
+                // From the Sports page: one event can be on several channels.
+                val showings = if (sportsOpen) sportsEvent?.showings.orEmpty() else emptyList()
+                if (showings.size > 1) {
+                    Text(
+                        stringResource(R.string.sports_channel),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Row(
+                        Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        showings.forEach { showing ->
+                            QualityChip(
+                                label = showing.name,
+                                selected = showing.channel.id == channel.id,
+                                onClick = { sportsEvent?.let { askAboutEvent(it, showing) } },
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(16.dp))
+                }
 
                 // The provider and quality pickers only steer a recording, so they go with it.
                 if (recordingEnabled && multiSource) {
@@ -1050,7 +1230,7 @@ fun HomeScreen(
                 }
 
                 // Reminders — only for something that hasn't started yet.
-                if (!isPast) {
+                if (decisionNow < programme.startUtcMillis) {
                     var reminderSet by remember(channel.id, programme.startUtcMillis) {
                         mutableStateOf<Boolean?>(null)
                     }
@@ -1119,7 +1299,8 @@ fun HomeScreen(
 
     // Single-connection guard: confirm before opening a live stream that would fight a recording.
     pendingLiveChannel?.let { liveChannel ->
-        val recTitle = activeRecordings.firstOrNull()?.title.orEmpty()
+        val cutShort = recordingGuard.cutShortBy(liveChannel.sourceId)
+        val recTitle = activeRecordings.firstOrNull { it.sourceId in cutShort }?.title.orEmpty()
         Dialog(onDismissRequest = { pendingLiveChannel = null }) {
             Column(
                 Modifier
@@ -1143,7 +1324,7 @@ fun HomeScreen(
                 Spacer(Modifier.height(16.dp))
                 RecordActionRow(stringResource(R.string.rec_live_warn_watch)) {
                     pendingLiveChannel = null
-                    activeRecordings.forEach { graph.recordingEngine.stop(it.id) }
+                    activeRecordings.filter { it.sourceId in cutShort }.forEach { graph.recordingEngine.stop(it.id) }
                     startLive(liveChannel, pendingInApp)
                 }
                 RecordActionRow(stringResource(R.string.rec_live_warn_keep)) { pendingLiveChannel = null }
@@ -1405,10 +1586,16 @@ private fun CompactCategoryBar(
     selectedCategory: String?,
     onFavourites: () -> Unit,
     onCategory: (String?) -> Unit,
+    sportsOffered: Boolean,
+    sportsOpen: Boolean,
+    onSports: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
         if (sources.size > 1) {
+            val providers = rememberLazyListState()
+            KeepInView(providers, if (selectedSource == null) 0 else sources.indexOfFirst { it.id == selectedSource } + 1)
             LazyRow(
+                state = providers,
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -1422,20 +1609,35 @@ private fun CompactCategoryBar(
                 }
             }
         }
+        val groups = rememberLazyListState()
+        val allChannels = if (sportsOffered) 2 else 1
+        KeepInView(
+            groups,
+            when {
+                sportsOpen -> 1
+                favouritesOnly -> 0
+                selectedCategory == null -> allChannels
+                else -> categories.indexOfFirst { it.key == selectedCategory }.let { if (it < 0) it else allChannels + 1 + it }
+            },
+        )
         LazyRow(
+            state = groups,
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            item(key = "fav") {
-                QualityChip(stringResource(R.string.guide_favourites), favouritesOnly, onFavourites)
+            item(key = FAVOURITES_KEY) {
+                QualityChip(stringResource(R.string.guide_favourites), favouritesOnly && !sportsOpen, onClick = onFavourites)
             }
-            item(key = "all") {
-                QualityChip(stringResource(R.string.guide_all_channels), !favouritesOnly && selectedCategory == null) {
-                    onCategory(null)
-                }
+            if (sportsOffered) item(key = SPORTS_KEY) {
+                QualityChip(stringResource(R.string.sports_title), sportsOpen, icon = Icons.Filled.EmojiEvents, onClick = onSports)
+            }
+            item(key = ALL_CHANNELS_KEY) {
+                val selected = !favouritesOnly && !sportsOpen && selectedCategory == null
+                QualityChip(stringResource(R.string.guide_all_channels), selected) { onCategory(null) }
             }
             items(categories, key = { it.key }) { group ->
-                QualityChip(group.label, !favouritesOnly && selectedCategory == group.key) { onCategory(group.key) }
+                val selected = !favouritesOnly && !sportsOpen && selectedCategory == group.key
+                QualityChip(group.label, selected) { onCategory(group.key) }
             }
         }
     }
@@ -1444,6 +1646,7 @@ private fun CompactCategoryBar(
 @Composable
 internal fun RecordActionRow(
     label: String,
+    modifier: Modifier = Modifier,
     primary: Boolean = false,
     blockActivation: Boolean = false,
     onClick: () -> Unit,
@@ -1464,7 +1667,7 @@ internal fun RecordActionRow(
         style = MaterialTheme.typography.titleMedium,
         fontWeight = if (primary) FontWeight.SemiBold else FontWeight.Normal,
         color = fg,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 3.dp)
             .onFocusChanged { focused = it.isFocused }
@@ -1480,7 +1683,13 @@ internal fun RecordActionRow(
 
 /** A small focusable quality pill (FHD / HD / SD…) for the record dialog's "record HD or SD" choice. */
 @Composable
-private fun QualityChip(label: String, selected: Boolean, onClick: () -> Unit) {
+internal fun QualityChip(
+    label: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    onClick: () -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
     val bg = when {
         focused -> MaterialTheme.colorScheme.primary
@@ -1492,18 +1701,29 @@ private fun QualityChip(label: String, selected: Boolean, onClick: () -> Unit) {
         selected -> MaterialTheme.colorScheme.onPrimaryContainer
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
-    Text(
-        label,
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-        color = fg,
-        modifier = Modifier
+    Row(
+        modifier
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(8.dp))
             .background(bg)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
-    )
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) EntryIcon(icon, fg)
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            color = fg,
+        )
+    }
+}
+
+/** Tells an entry of the app's own from a provider's category of the same name. */
+@Composable
+private fun EntryIcon(icon: ImageVector, colour: Color) {
+    Icon(icon, contentDescription = null, tint = colour, modifier = Modifier.padding(end = 6.dp).size(18.dp))
 }
 
 @Composable
@@ -1514,16 +1734,12 @@ private fun RailEntry(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
+    icon: ImageVector? = null,
 ) {
-    Text(
-        text = label,
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-        color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
-        else MaterialTheme.colorScheme.onSurfaceVariant,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = modifier
+    val colour = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
+    else MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
             .background(
@@ -1532,7 +1748,18 @@ private fun RailEntry(
             )
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
-    )
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) EntryIcon(icon, colour)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            color = colour,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 @Composable
@@ -1676,6 +1903,17 @@ private fun NoFavouritesState() {
     }
 }
 
+@Composable
+private fun NoChannelsHere() {
+    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Text(
+            stringResource(R.string.channels_manager_empty_category),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
 /**
  * Shown when a provider is configured but there are no channels to display and nothing is
  * syncing — i.e. the last catalogue load failed or came back empty. Replaces the endless
@@ -1731,6 +1969,12 @@ private fun EmptyState(onAddSource: () -> Unit) {
 /** UTC in the database, device zone on screen. Converted here and nowhere else. */
 private const val CHANNEL_MENU_RELEASE_TAIL_MILLIS = 300L
 private const val RAIL_FOCUS_RETRY_MILLIS = 16L
+
+// The fixed entries' places in the category list. A category's own key can be any word, "all" included.
+private const val FAVOURITES_KEY = "opentv:favourites"
+private const val SPORTS_KEY = "opentv:sports"
+private const val ALL_CHANNELS_KEY = "opentv:all"
+
 private val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
 
 private fun formatTime(utcMillis: Long): String = timeFormat.format(Date(utcMillis))

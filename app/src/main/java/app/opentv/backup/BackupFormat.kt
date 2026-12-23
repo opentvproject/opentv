@@ -103,6 +103,12 @@ data class BackupSource(
      * [BackupCodec.mayCopyChannels]); empty otherwise.
      */
     val streams: List<BackupStream> = emptyList(),
+    /** Media servers (Plex, Jellyfin, Emby): this device's sign-in. Only in a backup with logins. */
+    val authToken: String? = null,
+    val accountToken: String? = null,
+    val serverUserId: String? = null,
+    /** The server's or tuner's own id: not a login, so it is always kept. */
+    val serverId: String? = null,
 )
 
 /** One channel of a playlist, as the playlist described it. */
@@ -115,11 +121,13 @@ data class BackupStream(
     val logoUrl: String? = null,
     val epgChannelId: String? = null,
     val number: Int? = null,
+    val numberMinor: Int? = null,
     val tvArchiveDays: Int = 0,
     val catchupSource: String? = null,
     val catchupMode: String? = null,
     val catchupCorrectionSecs: Int = 0,
     val hidden: Boolean = false,
+    val radio: Boolean = false,
 )
 
 @Serializable
@@ -192,24 +200,21 @@ object BackupCodec {
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
-        prettyPrint = true
         explicitNulls = false
     }
+
+    private val FORMAT_ENTRY = Regex("\"format\"\\s*:\\s*\"${BackupFile.FORMAT}\"")
 
     fun encode(file: BackupFile): String = json.encodeToString(BackupFile.serializer(), file)
 
     /** Reads a backup, or explains in [BackupException] why it is not one this app can restore. */
     fun decode(text: String): BackupFile {
+        // The format name has a default for writing, so check the file really carries it: any JSON
+        // object would otherwise read as an empty backup. Looked for in the text, as taking all of
+        // it apart twice is too much for a television once a big playlist's channels are in it.
+        if (!FORMAT_ENTRY.containsMatchIn(text)) throw BackupException(BackupException.Reason.NOT_A_BACKUP)
         val file = try {
-            // The format name has a default for writing, so check the file really carries it:
-            // any JSON object would otherwise read as an empty backup.
-            val tree = json.parseToJsonElement(text) as? JsonObject
-            if (tree?.get("format")?.jsonPrimitive?.contentOrNull != BackupFile.FORMAT) {
-                throw BackupException(BackupException.Reason.NOT_A_BACKUP)
-            }
-            json.decodeFromJsonElement(BackupFile.serializer(), tree)
-        } catch (e: BackupException) {
-            throw e
+            json.decodeFromString(BackupFile.serializer(), text)
         } catch (e: Exception) {
             throw BackupException(BackupException.Reason.NOT_A_BACKUP, e)
         }
@@ -222,8 +227,8 @@ object BackupCodec {
     /** Which stored preferences go into a file. */
     fun exportPreferences(raw: Map<String, Any?>, includeSecrets: Boolean): Map<String, BackupPref> =
         raw.entries
-            .filter { (key, _) -> isPortable(key) && (includeSecrets || key !in AppSettings.SECRET_KEYS) }
-            .mapNotNull { (key, value) -> toPref(value)?.let { key to it } }
+            .filter { (key, _) -> isPortable(key) }
+            .mapNotNull { (key, value) -> toPref(if (includeSecrets) value else AppSettings.withoutSecrets(key, value))?.let { key to it } }
             .toMap(sortedMapOf())
 
     /**
@@ -297,8 +302,14 @@ object BackupCodec {
             syncLive = source.syncLive,
             syncMovies = source.syncMovies,
             syncSeries = source.syncSeries,
+            authToken = source.authToken,
+            accountToken = source.accountToken,
+            serverUserId = source.serverUserId,
+            serverId = source.serverId,
         )
         if (includeCredentials) return base
+        // A tuner on the home network has no login to leave out.
+        if (source.kind == SourceKind.HDHOMERUN) return base
         // A playlist on a public page (a GitHub list, say) has no login anywhere in it: kept
         // whole, it comes back working on the other device. Without this the address was cut to
         // `https://raw.githubusercontent.com` and the restored playlist loaded nothing (#120).
@@ -311,6 +322,9 @@ object BackupCodec {
             username = null,
             password = null,
             macAddress = null,
+            authToken = null,
+            accountToken = null,
+            serverUserId = null,
             // An Xtream or Stalker address is just the server; a provider's playlist address very
             // often has the login in its path or query (`get.php?username=…&password=…`), so only
             // the server part of it is kept — enough to recognise, not enough to sign in.
@@ -341,11 +355,13 @@ object BackupCodec {
         logoUrl = channel.logoUrl,
         epgChannelId = channel.epgChannelId,
         number = channel.number,
+        numberMinor = channel.numberMinor,
         tvArchiveDays = if (channel.tvArchive) channel.tvArchiveDays else 0,
         catchupSource = channel.catchupSource,
         catchupMode = channel.catchupMode,
         catchupCorrectionSecs = channel.catchupCorrectionSecs,
         hidden = channel.hidden,
+        radio = channel.radio,
     )
 
     /** The channel as a fresh playlist download would have produced it, for [sourceId]. */
@@ -362,9 +378,11 @@ object BackupCodec {
         catchupMode = stream.catchupMode,
         catchupCorrectionSecs = stream.catchupCorrectionSecs,
         number = stream.number,
+        numberMinor = stream.numberMinor,
         streamUrl = stream.url,
         hidden = stream.hidden,
         sortIndex = sortIndex,
+        radio = stream.radio,
     )
 
     /** A guide address kept whole when nothing in it looks like a login, otherwise its server. */
@@ -429,11 +447,20 @@ object BackupCodec {
         syncLive = backup.syncLive,
         syncMovies = backup.syncMovies,
         syncSeries = backup.syncSeries,
+        authToken = backup.authToken,
+        accountToken = backup.accountToken,
+        serverUserId = backup.serverUserId,
+        serverId = backup.serverId,
     )
 
     /** Whether [existing] on this device is the provider [backup] describes, so it is reused. */
     fun sameProvider(existing: Source, backup: BackupSource): Boolean {
         if (existing.kind != backup.kind) return false
+        // A server or tuner is itself wherever its address has moved to.
+        if (!backup.serverId.isNullOrEmpty() && !existing.serverId.isNullOrEmpty()) {
+            return existing.serverId == backup.serverId &&
+                (backup.serverUserId == null || existing.serverUserId.orEmpty() == backup.serverUserId)
+        }
         if (backup.credentialsOmitted) {
             return existing.name == backup.name && serverOnly(existing.url) == serverOnly(backup.url)
         }

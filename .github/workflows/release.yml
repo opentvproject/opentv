@@ -9,8 +9,13 @@ permissions:
   contents: write
 
 jobs:
+  tests:
+    name: Tests
+    uses: ./.github/workflows/tests.yml
+
   release:
     name: Build and publish APK
+    needs: tests
     runs-on: ubuntu-latest
 
     steps:
@@ -25,12 +30,18 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Unit tests
-        run: ./gradlew test
+      # A release must never ship debug-signed: fail fast if the keystore secret is
+      # missing instead of letting the build fall back to the debug key — see
+      # docs/RELEASING.md.
+      - name: Require signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::KEYSTORE_BASE64 secret is not set - refusing to publish a debug-signed release."
+            exit 1
+          fi
 
-      # Only runs if a keystore has been added to repository secrets. Without one the
-      # release build falls back to the debug key, which still produces an installable
-      # APK — see docs/RELEASING.md.
       # The secrets context is not usable directly in an `if:`, so it is lifted into env first.
       - name: Decode signing keystore
         env:
@@ -45,6 +56,9 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          # The app's own ids at Trakt and OpenSubtitles.com. Without one, that feature is left out.
+          TRAKT_CLIENT_ID: ${{ vars.TRAKT_CLIENT_ID }}
+          OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
         run: ./gradlew assembleGithubRelease bundlePlayRelease
 
       # A stable asset name matters: the install page and the /apk short link both look for
