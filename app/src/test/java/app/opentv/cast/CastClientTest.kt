@@ -156,6 +156,24 @@ class CastClientTest {
     }
 
     @Test
+    fun `a device that says why it stopped only once is taken at its word`() = runBlocking<Unit> {
+        val receiver = FakeReceiver()
+        val client = pair(receiver)
+        client.connect()
+        client.load(film)
+        receiver.say("IDLE", "FINISHED")
+        // The answer to a question asked in the same moment: idle, and no word about the reason.
+        receiver.position = 120.0
+        receiver.mediaStatus(0)
+        assertThat(client.await { it.positionSeconds == 120.0 }.idleReason).isEqualTo("FINISHED")
+
+        // It was the reason for that film, not for the next one.
+        client.load(film)
+        assertThat(client.await { it.playerState == CastPlayerState.PLAYING }.idleReason).isNull()
+        client.close()
+    }
+
+    @Test
     fun `closing stops the player on the television`() = runBlocking {
         val receiver = FakeReceiver()
         val client = pair(receiver)

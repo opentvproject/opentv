@@ -337,7 +337,8 @@ class CastClient(
         _status.update {
             it.copy(
                 playerState = state,
-                idleReason = if (state == CastPlayerState.IDLE) entry.string("idleReason") else null,
+                // Said once. An answer that crossed with it may only say that the device is idle.
+                idleReason = if (state == CastPlayerState.IDLE) entry.string("idleReason") ?: it.idleReason else null,
                 positionSeconds = entry["currentTime"]?.jsonPrimitive?.doubleOrNull ?: it.positionSeconds,
                 durationSeconds = duration ?: it.durationSeconds,
                 loadFailed = it.loadFailed || (state == CastPlayerState.IDLE && entry.string("idleReason") == "ERROR"),
