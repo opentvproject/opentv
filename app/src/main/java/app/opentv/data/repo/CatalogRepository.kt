@@ -54,6 +54,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
@@ -291,15 +292,71 @@ class CatalogRepository(
                     .take(SEARCH_LIMIT).toList()
             }
 
-    fun searchMovies(query: String): Flow<List<Movie>> = whenSectionOn(settings.moviesEnabled) {
-        movieDao.searchLoose(SearchFold.likePattern(query), query.trim(), SEARCH_LOOSE_LIMIT)
-            .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
-    }
+    // A Movies or Shows category hidden from its tab is left out of Search too (#145), unless the
+    // caller asks for it back.
+    fun searchMovies(query: String, includeHiddenCategories: Boolean = false): Flow<List<Movie>> =
+        whenSectionOn(settings.moviesEnabled) {
+            val pattern = SearchFold.likePattern(query)
+            val typed = query.trim()
+            searchVod(
+                query = query,
+                closed = closedVodCategories(StreamKind.MOVIE, settings.userHiddenMovieCategories, includeHiddenCategories),
+                firstPage = movieDao.searchLoose(pattern, typed, SEARCH_LOOSE_LIMIT),
+                nextPage = { offset -> movieDao.searchLoosePage(pattern, typed, SEARCH_LOOSE_LIMIT, offset) },
+                name = Movie::name,
+                categoryKey = { vodCategoryKey(it.sourceId, it.categoryId) },
+            )
+        }
 
-    fun searchSeries(query: String): Flow<List<Series>> = whenSectionOn(settings.seriesEnabled) {
-        seriesDao.searchLoose(SearchFold.likePattern(query), query.trim(), SEARCH_LOOSE_LIMIT)
-            .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
-    }
+    fun searchSeries(query: String, includeHiddenCategories: Boolean = false): Flow<List<Series>> =
+        whenSectionOn(settings.seriesEnabled) {
+            val pattern = SearchFold.likePattern(query)
+            val typed = query.trim()
+            searchVod(
+                query = query,
+                closed = closedVodCategories(StreamKind.SERIES, settings.userHiddenSeriesCategories, includeHiddenCategories),
+                firstPage = seriesDao.searchLoose(pattern, typed, SEARCH_LOOSE_LIMIT),
+                nextPage = { offset -> seriesDao.searchLoosePage(pattern, typed, SEARCH_LOOSE_LIMIT, offset) },
+                name = Series::name,
+                categoryKey = { vodCategoryKey(it.sourceId, it.categoryId) },
+            )
+        }
+
+    /** The hidden categories of [kind] as [vodCategoryKey]s, or none when the caller wants them included. */
+    private fun closedVodCategories(kind: StreamKind, hidden: Flow<Set<String>>, include: Boolean): Flow<Set<String>> =
+        if (include) flowOf(emptySet())
+        else combine(observeCategories(kind), hidden, ::closedVodKeys).distinctUntilChanged()
+
+    /**
+     * Titles matching [query], without those in [closed] categories. The hidden-category filter runs
+     * here, not in SQL: the hidden set can be any size, and SQLite caps the variables a query may bind.
+     * So when hidden titles fill the first page, later pages are read until there are enough to show,
+     * or [SEARCH_SCAN_LIMIT] rows have been looked at.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun <T> searchVod(
+        query: String,
+        closed: Flow<Set<String>>,
+        firstPage: Flow<List<T>>,
+        nextPage: suspend (offset: Int) -> List<T>,
+        name: (T) -> String,
+        categoryKey: (T) -> String,
+    ): Flow<List<T>> =
+        firstPage.combine(closed, ::Pair).mapLatest { (rows, closedKeys) ->
+            fun shown(page: List<T>) = page.asSequence()
+                .filter { closedKeys.isEmpty() || categoryKey(it) !in closedKeys }
+                .filter { SearchFold.matches(name(it), query) }
+            val found = shown(rows).take(SEARCH_LIMIT).toMutableList()
+            var offset = rows.size
+            var full = rows.size == SEARCH_LOOSE_LIMIT
+            while (closedKeys.isNotEmpty() && full && found.size < SEARCH_LIMIT && offset < SEARCH_SCAN_LIMIT) {
+                val page = nextPage(offset)
+                found += shown(page).take(SEARCH_LIMIT - found.size)
+                offset += page.size
+                full = page.size == SEARCH_LOOSE_LIMIT
+            }
+            found
+        }
 
     /** [results] while the section is on, nothing while it is off; follows the switch live. */
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -1519,6 +1576,9 @@ class CatalogRepository(
 
         /** Rows fetched for the accent-blind check to pick [SEARCH_LIMIT] from. */
         private const val SEARCH_LOOSE_LIMIT = 2_000
+
+        /** Most rows a VOD search reads when hidden categories crowd the first pages. */
+        private const val SEARCH_SCAN_LIMIT = 10_000
 
         /**
          * Bump this whenever the normaliser changes in a way that should re-process
