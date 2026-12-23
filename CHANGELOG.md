@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.16.2
+
+For Google Play. In use, nothing is different from 0.16.1.
+
+### Fixed
+
+- **New phones with large memory pages.** Some new Android phones have memory pages of 16 KB instead of 4.
+  The decoder for Dolby and DTS sound wasn't laid out for them. Android can then warn about the app when it
+  is opened, and such sound may stay silent.
+- **Boxes that only have a network cable.** Google Play would have kept the app from them, because casting
+  asks about Wi-Fi.
+- The app is 1.2 MB smaller. It carried tables of a library that it never used.
+
 ## 0.16.1
 
 ### New

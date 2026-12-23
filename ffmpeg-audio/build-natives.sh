@@ -43,10 +43,13 @@ ln -sfn "$WORK/ffmpeg" "$MODULE/jni/ffmpeg"
 CMAKE="${CMAKE:-cmake}"
 for ABI in armeabi-v7a arm64-v8a x86 x86_64; do
   OUT="$WORK/jni-build/$ABI"
+  # New 64-bit phones have memory pages of 16 KB instead of 4, and only load a library that is laid
+  # out for them. NDK r27 has a switch for that; up to r26 the linker has to be told.
+  case "$ABI" in arm64-v8a|x86_64) PAGES="-Wl,-z,max-page-size=16384" ;; *) PAGES="" ;; esac
   "$CMAKE" -S "$MODULE/jni" -B "$OUT" \
     -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
     -DANDROID_ABI="$ABI" -DANDROID_PLATFORM="android-$ANDROID_API" \
-    -DCMAKE_BUILD_TYPE=Release
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_SHARED_LINKER_FLAGS="$PAGES"
   "$CMAKE" --build "$OUT" --target ffmpegJNI -j "$(sysctl -n hw.ncpu 2>/dev/null || nproc)"
   mkdir -p "$HERE/jniLibs/$ABI"
   "$NDK/toolchains/llvm/prebuilt/$HOST/bin/llvm-strip" --strip-unneeded \
