@@ -14,8 +14,8 @@ android {
         applicationId = "app.opentv"
         minSdk = 23
         targetSdk = 36
-        versionCode = 46
-        versionName = "0.16.0"
+        versionCode = 47
+        versionName = "0.16.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // What this app is known by at Trakt and at OpenSubtitles: -PTRAKT_CLIENT_ID=… or an

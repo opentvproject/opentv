@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.1
+
+### Fixed
+
+- **A hidden category of Movies or Shows is hidden everywhere.** What is in it no longer turns up in
+  Search, in the rows at the top of Movies and Shows, under "More like this" or on an actor's page. For
+  the channels of Live TV that is so since 0.16.0. Favourites, and what you have begun to watch, stay in
+  My Views. (#145)
+
 ## 0.16.0
 
 Cast to a TV. Films and shows from Stalker portals and Stremio add-ons. Add your own Plex, Jellyfin or

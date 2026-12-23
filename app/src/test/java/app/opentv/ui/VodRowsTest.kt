@@ -12,11 +12,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.ServiceLocator
+import app.opentv.data.model.Category
 import app.opentv.data.model.Movie
 import app.opentv.data.model.PlaybackPosition
 import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.model.StreamKind
 import app.opentv.testing.ComposeScreen
 import app.opentv.ui.vod.MoviesScreen
 import app.opentv.ui.vod.SeriesScreen
@@ -76,8 +78,10 @@ class VodRowsTest {
         for (id in added) {
             graph.database.movies().deleteForSource(id)
             graph.database.series().deleteForSource(id)
+            graph.database.categories().deleteForSource(id)
             graph.database.sources().delete(id)
         }
+        graph.settings.showAllCategories(StreamKind.MOVIE)
         graph.playbackPositions.deleteForProfile(graph.settings.activeProfileId.value)
     }
 
@@ -118,6 +122,22 @@ class VodRowsTest {
         vm.loadHomeFeeds()
         screen.until("the genre rows leave it out") { genres() == setOf("s1", "s2") }
         screen.until("the newest leave it out") { vm.recentlyAddedMovies.value.map { it.streamId }.toSet() == setOf("s1", "s2") }
+    }
+
+    @Test
+    fun `hiding a category takes its films off the page that is open, and showing it brings them back`() {
+        runBlocking { graph.database.categories().upsertAll(listOf(Category("1", provider, "Films", StreamKind.MOVIE))) }
+        shows("p1", "p2", "s1", "s2")
+
+        graph.settings.toggleCategoryHidden(StreamKind.MOVIE, "$provider:1")
+        screen.until("the genre rows leave it out") { genres() == setOf("s1", "s2") }
+        screen.until("the newest leave it out") { vm.recentlyAddedMovies.value.map { it.streamId }.toSet() == setOf("s1", "s2") }
+        screen.until("nothing from it is recommended") { vm.recommendedMovies.value.map { it.streamId } == listOf("s1") }
+        // Somebody is in the middle of this one.
+        assertThat(vm.continueWatchingMovies.value.map { it.title.takeLast(2) }).containsExactly("p2", "s2")
+
+        graph.settings.toggleCategoryHidden(StreamKind.MOVIE, "$provider:1")
+        shows("p1", "p2", "s1", "s2")
     }
 
     @Test
