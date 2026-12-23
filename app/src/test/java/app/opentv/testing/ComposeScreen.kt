@@ -13,12 +13,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.AnnotatedString
 import androidx.core.view.children
 import java.time.Duration
@@ -87,6 +89,15 @@ class ComposeScreen : ExternalResource() {
 
     /** The words on screen, from top to bottom, without what is out of sight. With a dialog open, those in it. */
     fun texts(): List<String> = nodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
+
+    /** Where the first thing on screen that says [text] is. */
+    fun bounds(text: String): Rect = saying(text).boundsInWindow
+
+    /** Whether the box that says [text] is ticked, as a screen reader is told. */
+    fun ticked(text: String): Boolean = saying(text).config[SemanticsProperties.ToggleableState] == ToggleableState.On
+
+    private fun saying(text: String): SemanticsNode =
+        nodes().first { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text } }
 
     /** Presses the first thing on screen that says [text]. */
     fun press(text: String) {
