@@ -106,11 +106,12 @@ class CastManager(
     private val stillMillis: Long = 7_000L,
     /** What is shown for this long has started. */
     private val confirmMillis: Long = 2_500L,
+    /** A channel that has come in for so long wasn't what stopped the television. */
+    private val steadyMillis: Long = 15_000L,
+    val discovery: TvDiscovery = TvDiscovery(context, http, scope),
 ) {
     private val _state = MutableStateFlow<CastState>(CastState.Idle)
     val state: StateFlow<CastState> = _state.asStateFlow()
-
-    val discovery = TvDiscovery(context, http, scope)
 
     private var job: Job? = null
     private var client: CastLink? = null
@@ -277,7 +278,7 @@ class CastManager(
             else playing?.let { played += now - it; playing = null }
             val finished = status.playerState == CastPlayerState.IDLE && status.idleReason == "FINISHED"
             // By somebody with the television's own remote control, if there was nothing wrong with the channel.
-            val stoppedThere = status.playerState == CastPlayerState.IDLE && status.idleReason == "CANCELLED" && relay?.comingMillis.let { it == null || it >= STEADY_MILLIS }
+            val stoppedThere = status.playerState == CastPlayerState.IDLE && status.idleReason == "CANCELLED" && relay?.comingMillis.let { it == null || it >= steadyMillis }
             // Not while it has reason to: what doesn't come in is for the relay to wait for.
             val leftBehind = relay?.leftBehind == true && status.playerState != CastPlayerState.PAUSED
             val stuck = loading.let { it != null && now - it >= stuckMillis } && relay?.comingMillis.let { it == null || it >= stuckMillis }
@@ -513,9 +514,6 @@ class CastManager(
         private const val MOST_REFUSALS = 3
         private const val KNOCKS = 2
         private const val KNOCK_AGAIN_MILLIS = 1_000L
-
-        /** A channel that has come in for so long wasn't what stopped the television. */
-        private const val STEADY_MILLIS = 15_000L
 
         /**
          * This phone's address on the network that reaches [host]. Connecting a datagram socket

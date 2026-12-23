@@ -108,7 +108,7 @@ class CastRelay(
     @Volatile private var fileRanges = false
 
     // The pieces are as short as they can be where they are only made to be put together again.
-    private val segmenter = if (tv == null) TsHlsSegmenter() else TsHlsSegmenter(targetSeconds = 1.0, keepSegments = 12)
+    private val segmenter = if (tv == null) TsHlsSegmenter() else TsHlsSegmenter(targetSeconds = 1.0, keepSegments = 30)
 
     /** The television's connections, some of which may be waiting for it to read on. */
     private val clients: MutableSet<Socket> = ConcurrentHashMap.newKeySet()
@@ -531,7 +531,7 @@ class CastRelay(
             val inHand = segmenter.keptSeconds
             if (inHand >= START_SECONDS || (inHand > 0 && (isOver || waited > NEWS_WAIT_MILLIS))) {
                 // A film isn't joined halfway.
-                return segmenter.startWith(if (isFilm) Double.MAX_VALUE else IN_HAND_SECONDS)
+                return segmenter.startWith(if (isFilm) Double.MAX_VALUE else if (gapNanos > GAP_NANOS) IN_HAND_PIECES_SECONDS else IN_HAND_SECONDS)
             }
             if (waited > FIRST_PLAYLIST_WAIT_MILLIS) return null
             Thread.sleep(20)
@@ -672,6 +672,9 @@ class CastRelay(
 
         /** What a television that has DLNA gets at once, and what there has to be before it gets anything. */
         private const val IN_HAND_SECONDS = 10.0
+
+        /** More of a channel that comes in pieces: the next one may be ten seconds away. */
+        private const val IN_HAND_PIECES_SECONDS = 24.0
         private const val START_SECONDS = 4.0
 
         /** As much of a film as is fetched before it is wanted. */

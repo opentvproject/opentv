@@ -38,9 +38,10 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 
 /** Everything on the Wi-Fi that a picture can be sent to: what has Google Cast, and what only has DLNA. */
-class TvDiscovery(context: Context, http: OkHttpClient, scope: CoroutineScope) {
+class TvDiscovery internal constructor(context: Context, private val dlna: DlnaDiscovery, scope: CoroutineScope) {
+    constructor(context: Context, http: OkHttpClient, scope: CoroutineScope) : this(context, DlnaDiscovery(http, scope), scope)
+
     private val cast = CastDiscovery(context)
-    private val dlna = DlnaDiscovery(http, scope)
 
     val devices: StateFlow<List<CastDevice>> =
         combine(cast.devices, dlna.devices, ::together).stateIn(scope, SharingStarted.WhileSubscribed(), emptyList())
