@@ -44,6 +44,7 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 
@@ -65,15 +66,34 @@ object ServiceLocator {
             instance ?: Graph(context.applicationContext).also { instance = it }
         }
 
+    /**
+     * Tests only. Robolectric gives every test a fresh sandbox, but this object outlives it, so
+     * without a reset the next test reuses a database whose SQLite connection belonged to the
+     * previous sandbox and fails with "Illegal connection pointer".
+     */
+    @androidx.annotation.VisibleForTesting
+    fun resetForTests() = synchronized(this) {
+        instance?.closeDatabase()
+        instance = null
+    }
+
     class Graph(context: Context) {
         private val appContext = context.applicationContext
 
         val settings: AppSettings by lazy { AppSettings.get(appContext) }
 
+        private val databaseHolder = lazy { OpenTvDatabase.build(context) }
+        val database: OpenTvDatabase by databaseHolder
+
+        internal fun closeDatabase() {
+            // Stop the long-lived work first: it queries the database, and a query that lands
+            // after close() is the "Illegal connection pointer" this reset exists to prevent.
+            scope.cancel()
+            if (databaseHolder.isInitialized()) database.close()
+        }
+
         /** For what has to be finished after the screen that asked for it has gone. */
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-
-        val database: OpenTvDatabase by lazy { OpenTvDatabase.build(context) }
 
         val httpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()

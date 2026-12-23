@@ -18,6 +18,7 @@ import app.opentv.sync.SyncKeys
 import app.opentv.ui.SyncViewModel
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -34,6 +35,9 @@ class WifiSyncPrivacyTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
     private val graph get() = ServiceLocator.get(app)
     private val url = "http://provider.invalid:8080/movie/alice/s3cretPass/4242.mp4"
+
+    @After
+    fun tearDown() = ServiceLocator.resetForTests()
 
     @Test
     fun `wifi share hashes stream addresses and round-trips resume points`() = runBlocking<Unit> {
