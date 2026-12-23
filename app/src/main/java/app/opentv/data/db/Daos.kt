@@ -952,11 +952,24 @@ interface MovieDao {
     @Query(
         """
         SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_ON
-        ORDER BY (name LIKE '%' || :typed || '%') DESC, name
+        ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """
     )
     fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Movie>>
+
+    /**
+     * Rows after the first [limit] of [searchLoose], in the same order. Search reads on when the titles
+     * of hidden categories took up the first page, so a big hidden catalogue can't crowd out the rest.
+     */
+    @Query(
+        """
+        SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_ON
+        ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
+        LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun searchLoosePage(pattern: String, typed: String, limit: Int, offset: Int): List<Movie>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query(
@@ -1143,11 +1156,24 @@ interface SeriesDao {
     @Query(
         """
         SELECT * FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_ON
-        ORDER BY (name LIKE '%' || :typed || '%') DESC, name
+        ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """
     )
     fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Series>>
+
+    /**
+     * Rows after the first [limit] of [searchLoose], in the same order. Search reads on when the titles
+     * of hidden categories took up the first page, so a big hidden catalogue can't crowd out the rest.
+     */
+    @Query(
+        """
+        SELECT * FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_ON
+        ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
+        LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun searchLoosePage(pattern: String, typed: String, limit: Int, offset: Int): List<Series>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query(

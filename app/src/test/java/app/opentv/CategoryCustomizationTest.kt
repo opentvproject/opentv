@@ -9,7 +9,7 @@ import app.opentv.core.AppSettings
 import app.opentv.data.model.Category
 import app.opentv.data.model.StreamKind
 import app.opentv.ui.foldLiveCategories
-import app.opentv.ui.isVodCategoryHidden
+import app.opentv.data.repo.isVodCategoryHidden
 import app.opentv.ui.liveCategoryGroups
 import app.opentv.ui.reorderVisibleCategories
 import app.opentv.ui.sortLiveCategories

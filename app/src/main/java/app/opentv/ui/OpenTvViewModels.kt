@@ -13,6 +13,7 @@ import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.repo.VodFailure
 import app.opentv.data.repo.describeVodFailure
+import app.opentv.data.repo.isVodCategoryHidden
 import app.opentv.data.repo.CategoryLocks
 import app.opentv.data.model.Addon
 import app.opentv.data.model.AddonKind

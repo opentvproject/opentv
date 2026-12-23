@@ -64,9 +64,6 @@ internal fun sortVodCategories(categories: List<Category>, order: List<String>):
     )
 }
 
-internal fun isVodCategoryHidden(category: Category, hidden: Set<String>): Boolean =
-    "${category.sourceId}:${category.id}" in hidden || category.id in hidden || category.name in hidden
-
 /** Reorders the visible subset without dropping saved entries hidden by the current source filter. */
 internal fun reorderVisibleCategories(
     visibleKeys: List<String>,
