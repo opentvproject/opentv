@@ -936,10 +936,11 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         combine(
             searchInput.map { it.trim() }.debounce(200).distinctUntilChanged(),
             settings.playlistMode,
-        ) { q, mode -> q to mode }
-            .flatMapLatest { (q, mode) ->
+            settings.searchIncludeHidden,
+        ) { q, mode, includeHidden -> Triple(q, mode, includeHidden) }
+            .flatMapLatest { (q, mode, includeHidden) ->
                 if (q.length < 2) flowOf(emptyList())
-                else graph.catalogRepository.searchChannels(q)
+                else graph.catalogRepository.searchChannels(q, includeHidden)
                     // No EPG here — group channels into rows with no now/next. Finding and
                     // playing the channel is the job; guide detail would cost the slow query.
                     .map { channels ->
@@ -1758,16 +1759,18 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     val movieResults: StateFlow<List<Movie>> =
         vodSearchInput.map { it.trim() }.debounce(200).distinctUntilChanged()
-            .flatMapLatest { q ->
-                if (q.length < 2) flowOf(emptyList()) else graph.catalogRepository.searchMovies(q)
+            .combine(settings.searchIncludeHidden, ::Pair)
+            .flatMapLatest { (q, includeHidden) ->
+                if (q.length < 2) flowOf(emptyList()) else graph.catalogRepository.searchMovies(q, includeHidden)
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     val seriesResults: StateFlow<List<Series>> =
         vodSearchInput.map { it.trim() }.debounce(200).distinctUntilChanged()
-            .flatMapLatest { q ->
-                if (q.length < 2) flowOf(emptyList()) else graph.catalogRepository.searchSeries(q)
+            .combine(settings.searchIncludeHidden, ::Pair)
+            .flatMapLatest { (q, includeHidden) ->
+                if (q.length < 2) flowOf(emptyList()) else graph.catalogRepository.searchSeries(q, includeHidden)
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 

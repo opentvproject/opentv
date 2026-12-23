@@ -374,6 +374,7 @@
     <string name="search_start_hint">Comece a escrever para pesquisar canais, filmes e séries.</string>
     <string name="search_voice">Pesquisar por voz</string>
     <string name="search_no_results">Sem resultados para “%1$s”.</string>
+    <string name="search_include_hidden">Incluir ocultos</string>
     <string name="kbd_space">Espaço</string>
     <string name="kbd_del">Apagar</string>
     <string name="kbd_clear">Limpar</string>

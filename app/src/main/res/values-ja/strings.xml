@@ -370,6 +370,7 @@
     <string name="search_start_hint">入力を始めると、チャンネル、映画、TV番組を検索できます。</string>
     <string name="search_voice">音声で検索</string>
     <string name="search_no_results">「%1$s」の検索結果はありません。</string>
+    <string name="search_include_hidden">非表示も含める</string>
     <string name="kbd_space">スペース</string>
     <string name="kbd_del">削除</string>
     <string name="kbd_clear">クリア</string>

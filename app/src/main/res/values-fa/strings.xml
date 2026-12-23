@@ -370,6 +370,7 @@
     <string name="search_start_hint">برای جستجوی کانال‌ها، فیلم‌ها و سریال‌ها، تایپ را شروع کنید.</string>
     <string name="search_voice">جستجوی صوتی</string>
     <string name="search_no_results">نتیجه‌ای برای «%1$s» یافت نشد.</string>
+    <string name="search_include_hidden">شامل موارد پنهان</string>
     <string name="kbd_space">فاصله</string>
     <string name="kbd_del">حذف</string>
     <string name="kbd_clear">پاک کردن</string>

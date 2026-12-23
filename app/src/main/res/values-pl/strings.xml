@@ -370,6 +370,7 @@
     <string name="search_start_hint">Zacznij pisać, aby wyszukać kanały, filmy i seriale.</string>
     <string name="search_voice">Szukaj głosowo</string>
     <string name="search_no_results">Brak wyników dla „%1$s”.</string>
+    <string name="search_include_hidden">Uwzględnij ukryte</string>
     <string name="kbd_space">Spacja</string>
     <string name="kbd_del">Usuń</string>
     <string name="kbd_clear">Wyczyść</string>

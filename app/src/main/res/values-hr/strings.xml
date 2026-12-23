@@ -370,6 +370,7 @@
     <string name="search_start_hint">Počnite tipkati za pretraživanje kanala, filmova i serija.</string>
     <string name="search_voice">Glasovno pretraživanje</string>
     <string name="search_no_results">Nema rezultata za „%1$s”.</string>
+    <string name="search_include_hidden">Uključi skrivene</string>
     <string name="kbd_space">Razmak</string>
     <string name="kbd_del">Izbriši</string>
     <string name="kbd_clear">Očisti</string>

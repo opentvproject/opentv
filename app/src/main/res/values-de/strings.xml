@@ -370,6 +370,7 @@
     <string name="search_start_hint">Beginne zu tippen, um nach Sendern, Filmen und Serien zu suchen.</string>
     <string name="search_voice">Sprachsuche</string>
     <string name="search_no_results">Keine Ergebnisse für „%1$s“.</string>
+    <string name="search_include_hidden">Ausgeblendete einbeziehen</string>
     <string name="kbd_space">Leertaste</string>
     <string name="kbd_del">Entf</string>
     <string name="kbd_clear">Alles löschen</string>

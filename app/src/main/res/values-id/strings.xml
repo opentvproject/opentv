@@ -370,6 +370,7 @@
     <string name="search_start_hint">Mulai mengetik untuk mencari saluran, film, dan acara TV.</string>
     <string name="search_voice">Cari dengan suara</string>
     <string name="search_no_results">Tidak ada hasil untuk \"%1$s\".</string>
+    <string name="search_include_hidden">Sertakan yang disembunyikan</string>
     <string name="kbd_space">Spasi</string>
     <string name="kbd_del">Del</string>
     <string name="kbd_clear">Hapus</string>

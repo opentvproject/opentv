@@ -370,6 +370,7 @@
     <string name="search_start_hint">Začněte psát a vyhledávejte kanály, filmy a seriály.</string>
     <string name="search_voice">Hledat hlasem</string>
     <string name="search_no_results">Žádné výsledky pro „%1$s“.</string>
+    <string name="search_include_hidden">Zahrnout skryté</string>
     <string name="kbd_space">Mezerník</string>
     <string name="kbd_del">Smazat</string>
     <string name="kbd_clear">Vymazat</string>

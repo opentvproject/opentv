@@ -370,6 +370,7 @@
     <string name="search_start_hint">Kezdjen el gépelni a csatornák, filmek és sorozatok kereséséhez.</string>
     <string name="search_voice">Hangalapú keresés</string>
     <string name="search_no_results">Nincs találat erre: „%1$s”.</string>
+    <string name="search_include_hidden">Rejtettek is</string>
     <string name="kbd_space">Szóköz</string>
     <string name="kbd_del">Törlés</string>
     <string name="kbd_clear">Összes törlése</string>

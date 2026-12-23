@@ -370,6 +370,7 @@
     <string name="search_start_hint">Започнете да пишете, за да търсите канали, филми и сериали.</string>
     <string name="search_voice">Търсене с глас</string>
     <string name="search_no_results">Няма резултати за „%1$s“.</string>
+    <string name="search_include_hidden">Включи скритите</string>
     <string name="kbd_space">Интервал</string>
     <string name="kbd_del">Изтр.</string>
     <string name="kbd_clear">Изчистване</string>

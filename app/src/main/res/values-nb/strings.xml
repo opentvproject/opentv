@@ -370,6 +370,7 @@
     <string name="search_start_hint">Begynn å skrive for å søke i kanaler, filmer og serier.</string>
     <string name="search_voice">Søk med stemmen</string>
     <string name="search_no_results">Ingen resultater for «%1$s».</string>
+    <string name="search_include_hidden">Ta med skjulte</string>
     <string name="kbd_space">Mellomrom</string>
     <string name="kbd_del">Slett</string>
     <string name="kbd_clear">Tøm</string>

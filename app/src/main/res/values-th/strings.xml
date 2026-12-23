@@ -370,6 +370,7 @@
     <string name="search_start_hint">เริ่มพิมพ์เพื่อค้นหาช่อง ภาพยนตร์ และซีรีส์</string>
     <string name="search_voice">ค้นหาด้วยเสียง</string>
     <string name="search_no_results">ไม่มีผลลัพธ์สำหรับ \"%1$s\"</string>
+    <string name="search_include_hidden">รวมรายการที่ซ่อน</string>
     <string name="kbd_space">เว้นวรรค</string>
     <string name="kbd_del">ลบ</string>
     <string name="kbd_clear">ล้าง</string>

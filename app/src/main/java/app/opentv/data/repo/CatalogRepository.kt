@@ -276,8 +276,10 @@ class CatalogRepository(
     // Searches ignore case and accents (see SearchFold): the database over-matches, and the rows
     // are checked properly here before the usual cap is applied. A section switched off in
     // Settings → Content finds nothing: its tab is hidden, so Search must not lead back into it.
-    fun searchChannels(query: String): Flow<List<Channel>> =
-        whenSectionOn(settings.liveEnabled) { searchChannels(query, includeHidden = false, observeVisible()) }
+    // [includeHidden] brings back channels hidden one by one; switched-off and PIN-locked categories
+    // stay out regardless, as their channels may not even be stored.
+    fun searchChannels(query: String, includeHidden: Boolean = false): Flow<List<Channel>> =
+        whenSectionOn(settings.liveEnabled) { searchChannels(query, includeHidden, observeVisible()) }
 
     /** The channel manager's search (Settings): a tool for tidying channels, so not gated. */
     fun searchChannelsIncludingHidden(query: String): Flow<List<Channel>> =

@@ -370,6 +370,7 @@
     <string name="search_start_hint">चैनल, फ़िल्में और शोज़ खोजने के लिए टाइप करना शुरू करें।</string>
     <string name="search_voice">आवाज़ से खोजें</string>
     <string name="search_no_results">“%1$s” के लिए कोई परिणाम नहीं।</string>
+    <string name="search_include_hidden">छिपे हुए भी शामिल करें</string>
     <string name="kbd_space">स्पेस</string>
     <string name="kbd_del">डिलीट</string>
     <string name="kbd_clear">साफ़ करें</string>
