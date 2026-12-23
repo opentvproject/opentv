@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.17.0
+
+### New
+
+- **Cast to a TV that has DLNA.** That is most smart TVs, older ones and those without Google Cast as
+  well. They are in the same list, under the Cast button in the player, and take channels, films and
+  episodes. A TV like that can't open a channel the way most providers send it, so your phone turns it
+  into one steady stream, and goes on with it when the provider breaks off. The TV may ask whether your
+  phone is allowed to show something. What it can play is up to the TV: some old ones have no HEVC (4K)
+  or Dolby sound.
+- **The phone's volume buttons turn the TV up and down while you cast.** For Chromecast and DLNA alike.
+
 ## 0.16.2
 
 For Google Play. In use, nothing is different from 0.16.1.

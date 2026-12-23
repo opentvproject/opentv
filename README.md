@@ -77,7 +77,7 @@ keep it alive. That is the entire point.
   providers at once
 - **Your own server and tuner too** — films, shows and live TV from Plex, Jellyfin and Emby, and the
   channels of an HDHomeRun tuner, found on your network
-- **Cast to a Chromecast or Google TV** from your phone, channels included
+- **Cast to a Chromecast, a Google TV or a TV with DLNA** from your phone, channels included
 - **A guide that stays put** — XMLTV EPG that survives restarts and refreshes incrementally, with
   a live preview of the highlighted channel, guide search, extra XMLTV guides and time offsets
 - **Multiview** — watch up to 4 channels at once, and save your layouts

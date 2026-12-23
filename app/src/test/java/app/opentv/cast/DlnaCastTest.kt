@@ -215,6 +215,31 @@ class DlnaCastTest {
     }
 
     @Test
+    fun `the phone's volume keys are the television's while it plays`() {
+        assertThat(onMain { manager.turnVolume(louder = true) }).isNull()
+        cast("/live/1.ts")
+        until("it has said how loud it is") { casting?.status?.volume == 0.19 }
+        onMain { repeat(5) { manager.turnVolume(louder = true) } }
+        until("louder") { television.volume == 29 }
+        // A key that is held down: not every press has to arrive.
+        assertThat(television.names().count { it == "SetVolume" }).isLessThan(5)
+        assertThat(onMain { manager.turnVolume(louder = false) }).isWithin(1e-6).of(0.27)
+        until("quieter") { television.volume == 27 }
+        onMain { repeat(40) { manager.turnVolume(louder = false) } }
+        until("silent") { television.volume == 0 }
+        onMain { manager.stop() }
+        assertThat(onMain { manager.turnVolume(louder = true) }).isNull()
+    }
+
+    @Test
+    fun `a television that keeps its volume to itself leaves the keys to the phone`() {
+        give("/live/1.ts", to = television.device.let { it.copy(dlna = it.dlna!!.copy(rendering = null)) })
+        until("on the television") { player() == CastPlayerState.PLAYING }
+        assertThat(onMain { manager.turnVolume(louder = true) }).isNull()
+        assertThat(television.names()).doesNotContain("SetVolume")
+    }
+
+    @Test
     fun `a film goes on where it was left, and it is known where it stopped`() {
         television.length = 5_400.0
         television.inHandMillis = 60_000

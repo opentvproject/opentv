@@ -68,7 +68,7 @@ GitHub Sponsors), and it cannot install APKs. Everything else on this page appli
 | **`plex.tv`, `clients.plex.tv`** | Only if you add a Plex server: while you link it, and later when it can't be found where it was or this device has changed networks | The code for linking, then the token Plex gave for your account; also this device's name, the app's version and the random id. You type your password on Plex's own website, never in OpenTV. A server that can't be reached directly is reached through Plex's relay |
 | **Your HDHomeRun tuner** | Only if you add one | Which channel to send |
 | **`api.hdhomerun.com`** | Only if you add a tuner, about once a day, for its guide | The key your tuner gives out for this, by which its maker knows the tuner |
-| **Everything on your home network** | While the page for adding a server or tuner is open, while the list of TVs to cast to is open, while you look for a device to copy from, and when a tuner is no longer where it was | The question whether there is a Jellyfin or Emby server, an HDHomeRun tuner, a TV with Google Cast or an OpenTV that is sharing. While this device shares, it says so with its name |
+| **Everything on your home network** | While the page for adding a server or tuner is open, while the list of TVs to cast to is open, while you look for a device to copy from, and when a tuner is no longer where it was | The question whether there is a Jellyfin or Emby server, an HDHomeRun tuner, a TV with Google Cast or DLNA, or an OpenTV that is sharing. While this device shares, it says so with its name |
 | **The TV you cast to** | Only while you cast | The title, and an address on your phone where it gets the picture. See *Casting* below |
 | **`auth.trakt.tv`, `api.trakt.tv`** | Only when a profile signs in under Settings → Trakt, and while it is signed in: as a film or episode plays, after a tick is put on or taken off, on opening the app if the last sync is over 30 minutes old, and on *Sync now* | Title, year, IMDb/TMDB number, season and episode, how far it was watched, when it was finished, the app's id and version, and the account's token. Not the provider's name, address or login, nor live TV or recordings |
 | **`api.opensubtitles.com`** (`vip-api.opensubtitles.com` for their VIP members), **`www.opensubtitles.com`** | When you look for subtitles online or sign in; and as a film or episode starts without subtitles in your language, only if *Always show subtitles with films and episodes* is on | The title or its IMDb/TMDB number, year, season and episode, the language and the app's version. Your OpenSubtitles user name and password only when you sign in there |
@@ -98,8 +98,9 @@ no request.
 
 The TV never gets your provider's address, because it would tell any device on the network that asks
 what it is playing, and your login is part of that address. Your phone fetches the stream and serves
-it on your own network, at an address with a random key in it, for as long as the cast lasts. The TV
-shows it with Google's standard media player, which it loads from Google by itself.
+it on your own network, at an address with a random key in it, for as long as the cast lasts. A TV with
+Google Cast shows it with Google's standard media player, which it loads from Google by itself. A TV
+with DLNA uses a player of its own.
 
 ### Trakt
 

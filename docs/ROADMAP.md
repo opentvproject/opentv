@@ -159,9 +159,9 @@ cheapest possible justification.
 
 Behind those, and bigger: **the system guide** (publish our channels and EPG into `TvProvider`
 through a `TvInputService`, so they appear in Google TV's Live tab beside Pluto and Tubi — the
-one integration with real distribution value left in 2026). **Casting** is in 0.16.0, with a sender of
-our own instead of Google's library: it works on devices without Google services, and the phone
-passes the stream on, so that the provider's login isn't given to the TV.
+one integration with real distribution value left in 2026). **Casting** is in 0.16.0, and to TVs with
+DLNA in 0.17.0, with a sender of our own instead of Google's library: it works on devices without
+Google services, and the phone passes the stream on, so that the provider's login isn't given to the TV.
 
 **Deferred on purpose:** full N-up multiview and *server-backed* cross-device sync are both
 Hard (concurrent decoders / a backend we deliberately don't run) and shouldn't jump the queue.

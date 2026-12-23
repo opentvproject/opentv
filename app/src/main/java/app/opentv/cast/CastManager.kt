@@ -146,6 +146,7 @@ class CastManager(
         app.opentv.player.VideoStarting.announce()
         val mine = ++generation
         val previous = job
+        turnedAt = null
         dropOpening()
         // Straight away, not when the coroutine gets going: callers look at the state next.
         _state.value = CastState.Connecting(device, request.title)
@@ -196,7 +197,34 @@ class CastManager(
     /** What is on can only be watched from where it was begun. */
     private var startsAnew = false
 
-    fun setVolume(level: Double) = withClient { it.setVolume(level) }
+    /** Where the volume keys have got to, and when. The television itself only tells a moment later. */
+    @Volatile private var turnedTo = 0.0
+    private var turnedAt: Long? = null
+    private var turning: Job? = null
+
+    /**
+     * A press of one of the phone's volume keys: a little louder or quieter on the television. Gives
+     * how loud that is, from 0 to 1, or null if there is nothing to turn: the key is the phone's own then.
+     */
+    fun turnVolume(louder: Boolean): Double? {
+        val on = _state.value as? CastState.Casting ?: return null
+        val told = on.status.volume?.takeIf { !on.status.volumeFixed } ?: return null
+        val now = System.nanoTime()
+        val from = if (turnedAt?.let { now - it < TOLD_BY_NOW_NANOS } == true) turnedTo else told
+        // A television with DLNA counts to a hundred, and few are ever watched at more than thirty.
+        val step = if (on.device.dlna != null) 0.02 else 0.05
+        turnedTo = (from + if (louder) step else -step).coerceIn(0.0, 1.0)
+        turnedAt = now
+        // A key held down presses faster than a television answers. Only the last one has to arrive.
+        if (turning?.isActive != true) turning = scope.launch {
+            do {
+                val to = turnedTo
+                client?.setVolume(to)
+                delay(BETWEEN_TURNS_MILLIS)
+            } while (to != turnedTo)
+        }
+        return turnedTo
+    }
 
     private fun withClient(body: suspend (CastLink) -> Unit) {
         val c = client ?: return
@@ -514,6 +542,10 @@ class CastManager(
         private const val MOST_REFUSALS = 3
         private const val KNOCKS = 2
         private const val KNOCK_AGAIN_MILLIS = 1_000L
+        private const val BETWEEN_TURNS_MILLIS = 100L
+
+        /** After so long a television has told how loud it is after a turn, or somebody turned it over there. */
+        private const val TOLD_BY_NOW_NANOS = 3_000_000_000L
 
         /**
          * This phone's address on the network that reaches [host]. Connecting a datagram socket
