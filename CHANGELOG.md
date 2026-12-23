@@ -16,6 +16,8 @@
   My Views. Thanks to @elsimer-flvs for the part in Search. (#145, #146)
 - **The end of a film you cast isn't missed.** Now and then the phone went on as if the film were still
   on the TV.
+- **Bahasa Indonesia.** The app stayed in English on a device set to Indonesian, and for anyone who chose
+  it in Settings.
 
 ## 0.16.0
 
