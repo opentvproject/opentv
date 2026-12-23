@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -60,8 +59,9 @@ import app.opentv.data.model.DownloadStatus
 import app.opentv.data.model.Recording
 import app.opentv.data.work.Downloads
 import app.opentv.recording.RecordingStorage
+import app.opentv.ui.ChoiceChip
 import app.opentv.ui.recordings.RecordingsScreen
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -123,21 +123,21 @@ fun LibraryScreen(
         Spacer(Modifier.height(12.dp))
 
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            FilterChip(
+            ChoiceChip(
                 selected = shown == Section.FILMS,
                 onClick = { section = Section.FILMS },
-                label = { Text(stringResource(R.string.library_films)) },
+                label = stringResource(R.string.library_films),
             )
-            FilterChip(
+            ChoiceChip(
                 selected = shown == Section.SHOWS,
                 onClick = { section = Section.SHOWS },
-                label = { Text(stringResource(R.string.library_shows)) },
+                label = stringResource(R.string.library_shows),
             )
             if (recordingEnabled) {
-                FilterChip(
+                ChoiceChip(
                     selected = shown == Section.RECORDINGS,
                     onClick = { section = Section.RECORDINGS },
-                    label = { Text(stringResource(R.string.library_recordings)) },
+                    label = stringResource(R.string.library_recordings),
                 )
             }
         }

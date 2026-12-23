@@ -10,8 +10,6 @@ import androidx.media3.common.MimeTypes
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.InputStream
-import java.net.InetAddress
-import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
 import java.security.SecureRandom
@@ -58,7 +56,7 @@ class SubtitleUploadServer(
 
     fun start() {
         if (running) return
-        val host = lanAddress()
+        val host = LanAddress.find()
         if (host == null) {
             _state.value = State.Failed("No local network interface found.")
             return
@@ -191,24 +189,6 @@ class SubtitleUploadServer(
                 output.write(PairingHttp.httpResponse("405 Method Not Allowed", "text/plain", "No."))
             }
         }
-    }
-
-    private fun lanAddress(): String? {
-        val candidates = mutableListOf<InetAddress>()
-        runCatching {
-            for (nic in NetworkInterface.getNetworkInterfaces()) {
-                if (!nic.isUp || nic.isLoopback) continue
-                for (address in nic.inetAddresses) {
-                    if (address.isLoopbackAddress) continue
-                    if (address.hostAddress?.contains(':') == true) continue
-                    if (PairingHttp.isPrivateAddress(address.hostAddress)) candidates += address
-                }
-            }
-        }
-        return candidates
-            .sortedBy { it.hostAddress?.startsWith("169.254") == true }
-            .firstOrNull()
-            ?.hostAddress
     }
 
     companion object {

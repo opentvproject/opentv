@@ -52,8 +52,7 @@ object RecordingLiveState {
         active[id] = filePath
     }
 
-    /** The USB SAF sink learned its real locator after creation — but only a plain file path is
-     *  tail-followable, so a `content://` update simply drops it from the live set. */
+    /** The file has got another name than planned. */
     fun updatePath(id: Long, filePath: String) {
         if (active.containsKey(id)) active[id] = filePath
     }

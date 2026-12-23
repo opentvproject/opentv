@@ -14,6 +14,7 @@ import app.opentv.data.model.Movie
 import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
+import app.opentv.data.parser.RadioMarks
 import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -136,6 +137,7 @@ class XtreamApi(
                 number = obj["num"].asIntOrNull,
                 streamUrl = liveStreamUrl(source, streamId),
                 sortIndex = obj["num"].asIntOrNull ?: index,
+                radio = RadioMarks.isRadioStream(obj["stream_type"].asStringOrNull),
             )
         }
     }
@@ -361,6 +363,13 @@ class XtreamApi(
 
     fun seriesStreamUrl(source: Source, episodeId: String, extension: String?): String =
         "${root(source)}/series/${source.username}/${source.password}/$episodeId.${extension ?: "mp4"}"
+
+    /**
+     * How the addresses of this provider's channels, films, episodes and archive begin, always in
+     * the same order. What follows is the part that belongs to one title.
+     */
+    fun addressPrefixes(source: Source): List<String> = listOf("live", "movie", "series", "timeshift")
+        .map { "${root(source)}/$it/${source.username}/${source.password}/" }
 
     /**
      * Catch-up / archive stream for a past programme. Uses the widely-supported path form

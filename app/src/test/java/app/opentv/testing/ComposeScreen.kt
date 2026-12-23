@@ -1,0 +1,120 @@
+/*
+ * This file is part of OpenTV.
+ * Copyright (C) 2026 The OpenTV Contributors
+ * Licensed under the GNU General Public License v3.0 or later.
+ */
+package app.opentv.testing
+
+import android.os.Looper
+import android.os.SystemClock
+import android.view.View
+import android.view.ViewGroup
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getAllSemanticsNodes
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.text.AnnotatedString
+import androidx.core.view.children
+import java.time.Duration
+import org.junit.rules.ExternalResource
+import org.robolectric.Robolectric
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
+import org.robolectric.shadows.ShadowDialog
+import org.robolectric.shadows.ShadowSystemClock
+
+/** An empty activity to put a real screen in, for a Robolectric test. */
+class ComposeScreen : ExternalResource() {
+
+    private lateinit var controller: ActivityController<ComponentActivity>
+
+    val activity: ComponentActivity get() = controller.get()
+
+    override fun before() {
+        startComposeAfresh()
+        controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+    }
+
+    /**
+     * Compose draws through one dispatcher for the whole process. Robolectric throws away what is
+     * still waiting on the main thread after a test, and a dispatcher that loses its turn that way
+     * never asks for another: no screen in a later test would do anything. So nothing is left waiting.
+     */
+    override fun after() {
+        controller.close()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
+    }
+
+    /** Shows [content] and lets it finish what it does on opening. */
+    fun show(content: @Composable () -> Unit) {
+        activity.setContent(content = content)
+        settle()
+    }
+
+    /**
+     * Lets the screen finish what it is doing. Compose gives what has come in since the first frame
+     * its place while drawing, and nothing is drawn here, so that is asked for.
+     *
+     * The clock is moved on by hand. Asked to idle, the looper goes on for as long as something turns on
+     * screen, and before the database has answered, half a minute has gone by on that clock.
+     */
+    @OptIn(ExperimentalComposeUiApi::class)
+    fun settle() = repeat(3) {
+        val looper = shadowOf(Looper.getMainLooper())
+        val until = SystemClock.uptimeMillis() + 100
+        while (looper.nextScheduledTaskTime.toMillis() in 1..until) looper.runOneTask()
+        ShadowSystemClock.advanceBy(Duration.ofMillis((until - SystemClock.uptimeMillis()).coerceAtLeast(0)))
+        for (window in listOfNotNull(activity.window.decorView, dialog())) {
+            window.takeIf { it.isAttachedToWindow }?.let(::root)?.measureAndLayoutForTest()
+        }
+    }
+
+    /** Waits for something that comes from the database or a server: at most five seconds, [what] in words. */
+    fun until(what: String, met: () -> Boolean) {
+        val end = System.currentTimeMillis() + 5_000
+        while (!met()) {
+            if (System.currentTimeMillis() > end) throw AssertionError("Waited in vain: $what. On screen: ${texts()}")
+            settle()
+            Thread.sleep(5)
+        }
+    }
+
+    /** The words on screen, from top to bottom, without what is out of sight. With a dialog open, those in it. */
+    fun texts(): List<String> = nodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
+
+    /** Presses the first thing on screen that says [text]. */
+    fun press(text: String) {
+        val node = nodes().first { node ->
+            SemanticsActions.OnClick in node.config && node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text }
+        }
+        node.config[SemanticsActions.OnClick].action!!.invoke()
+        settle()
+    }
+
+    /** Types [text] where the cursor is, in the first box on screen that is open for typing. */
+    fun type(text: String) {
+        val box = nodes().first { SemanticsActions.InsertTextAtCursor in it.config }
+        box.config[SemanticsActions.InsertTextAtCursor].action!!.invoke(AnnotatedString(text))
+        settle()
+    }
+
+    /** What is in front of the screen, if there is something. */
+    private fun dialog(): View? = ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.window?.decorView
+
+    private fun nodes(): List<SemanticsNode> {
+        val root = root(dialog() ?: activity.window.decorView) ?: return emptyList()
+        val window = root.semanticsOwner.rootSemanticsNode.boundsInWindow
+        return root.semanticsOwner.getAllSemanticsNodes(mergingEnabled = true)
+            .filter { it.boundsInWindow.run { width > 0 && height > 0 && overlaps(window) } }
+            .sortedWith(compareBy({ it.boundsInWindow.top }, { it.boundsInWindow.left }))
+    }
+
+    private fun root(view: View): RootForTest? =
+        view as? RootForTest ?: (view as? ViewGroup)?.children?.firstNotNullOfOrNull { root(it) }
+}

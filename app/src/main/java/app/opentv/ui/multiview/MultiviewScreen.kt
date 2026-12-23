@@ -90,7 +90,6 @@ import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.core.findActivity
 import app.opentv.data.model.Channel
-import app.opentv.data.model.Source
 import app.opentv.data.model.shownName
 import app.opentv.multiview.MoveDirection
 import app.opentv.multiview.MultiviewCapability
@@ -102,6 +101,7 @@ import app.opentv.multiview.TileRect
 import app.opentv.multiview.VideoCap
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
+import app.opentv.player.liveRequest
 import app.opentv.ui.RemoteTextField
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -221,17 +221,8 @@ fun MultiviewScreen(
         // A PIN-locked channel (issue #126) stays dark in a tile: there is no PIN pad per tile.
         if (graph.settings.needsPin(channel)) return
         val source = graph.sourceRepository.byId(channel.sourceId)
-        val url = graph.catalogRepository.resolvePlaybackUrl(channel, source)
         controller.play(
-            PlayerController.Request(
-                url = url,
-                title = channel.shownName(rawNames),
-                userAgent = source?.userAgent ?: Source.DEFAULT_USER_AGENT,
-                isLive = true,
-                channelId = channel.id,
-                sourceId = channel.sourceId,
-                groupKey = channel.groupKey,
-            ),
+            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName(rawNames)),
             debounce = false,
         )
     }
@@ -588,7 +579,8 @@ private fun Tile(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        stringResource(if (connectionLimit) R.string.mv_tile_limit else R.string.mv_tile_failed),
+                        if (tileState.refused) tileState.message
+                        else stringResource(if (connectionLimit) R.string.mv_tile_limit else R.string.mv_tile_failed),
                         color = Color.White,
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
@@ -733,11 +725,11 @@ private fun ChannelPickerDialog(
     LaunchedEffect(Unit) {
         // The list being browsed in the guide, when there is one, otherwise favourites — the same
         // lists the player zaps through, so the order is familiar — then every other channel.
-        val all = graph.catalogRepository.observeChannels(null).firstOrNull().orEmpty()
-            .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number) }
+        val all = graph.catalogRepository.listedChannels()
+            .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber) }
         val first = PlaybackQueue.items.ifEmpty {
-            graph.catalogRepository.observeFavouriteChannels().firstOrNull().orEmpty()
-                .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.number) }
+            graph.catalogRepository.listedFavourites()
+                .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber) }
         }
         val firstIds = first.mapTo(HashSet()) { it.id }
         items = (first + all.filter { it.id !in firstIds }).take(PICKER_LIMIT)

@@ -18,6 +18,11 @@ import javax.crypto.spec.SecretKeySpec
 
 class HlsRecordingTest {
 
+    private companion object {
+        /** In a list of playlists: the server has nothing at the moment. */
+        const val GONE = "gone"
+    }
+
     // ---- Playlists -----------------------------------------------------------------------------
 
     @Test
@@ -127,9 +132,17 @@ class HlsRecordingTest {
         val files = HashMap<String, ByteArray>()
         val redirects = HashMap<String, String>()
         val opened = ArrayList<String>()
+
+        /** Addresses that work from the second time on. */
+        val flaky = HashSet<String>()
         var slept = 0L
         var stopAfterSleeps = Int.MAX_VALUE
         private var sleeps = 0
+
+        /** Waits for one that has stopped, and for how many tries. */
+        var patience = 0
+        override fun waitMillis(tries: Int): Long? = if (patience == 0) super.waitMillis(tries) else 10_000L.takeIf { tries <= patience }
+        override val outlastsEnd get() = patience > 0
 
         fun playlist(url: String, vararg texts: String) {
             playlists[url] = ArrayDeque(texts.map { it.trimIndent() })
@@ -139,11 +152,13 @@ class HlsRecordingTest {
             val finalUrl = redirects[url] ?: url
             val queue = playlists[finalUrl] ?: throw IOException("HTTP 404")
             val text = if (queue.size > 1) queue.removeFirst() else queue.first()
+            if (text == GONE) throw IOException("HTTP 503")
             return HlsFetcher.Fetched(text, finalUrl)
         }
 
         override fun open(url: String, range: HlsPlaylist.ByteRange?): InputStream {
             opened += url
+            if (flaky.remove(url)) throw IOException("Connection reset")
             val bytes = files[url] ?: throw IOException("HTTP 404")
             val slice = range?.let { bytes.copyOfRange(it.offset.toInt(), (it.offset + it.length).toInt()) } ?: bytes
             return ByteArrayInputStream(slice)
@@ -157,10 +172,93 @@ class HlsRecordingTest {
         }
     }
 
-    private fun record(server: FakeServer, url: String): String {
+    private fun record(server: FakeServer, url: String, after: Long? = null, known: HlsSegmentFeed.Known? = null): String {
         val out = ByteArrayOutputStream()
-        HlsCapture(server, out, server, remux = { _, _ -> error("not a split stream") }).run(server.playlist(url))
+        capture = HlsCapture(
+            server, out, server, after,
+            onBreak = { out.write("|".toByteArray()) },
+            known = known,
+            remux = { _, _ -> error("not a split stream") },
+        )
+        capture.run(server.playlist(url))
         return out.toString(Charsets.ISO_8859_1.name())
+    }
+
+    private lateinit var capture: HlsCapture
+
+    /** A playlist of the segments [from]..[to], and one file for each on [server]. */
+    private fun live(server: FakeServer, from: Int, to: Int, last: Boolean = false, extra: Map<Int, String> = emptyMap()): String = buildString {
+        append("#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXT-X-MEDIA-SEQUENCE:$from\n")
+        for (n in from..to) {
+            extra[n]?.let { append(it).append('\n') }
+            append("#EXTINF:4,\ns$n.ts\n")
+            server.files["http://host/live/s$n.ts"] = "[$n]".toByteArray()
+        }
+        if (last) append("#EXT-X-ENDLIST")
+    }
+
+    private val channel = "http://host/live/ch.m3u8"
+
+    /** Up to 0.15.8 a recording of a channel in pieces ended with the first break of more than some seconds. */
+    @Test
+    fun `a channel that comes back is carried on with where it was`() {
+        val server = FakeServer()
+        server.patience = 6
+        server.playlist(channel, live(server, 10, 12), GONE, GONE, GONE, GONE, GONE, live(server, 11, 15), live(server, 13, 16, last = true))
+        // Nothing twice, and what was broadcast meanwhile is still there to be had.
+        assertThat(record(server, channel)).isEqualTo("[10][11][12][13][14][15][16]")
+        assertThat(server.slept).isAtLeast(50_000L)
+
+        // One nobody has booked is given up, as nothing says when that would end.
+        val brief = FakeServer()
+        brief.playlist(channel, live(brief, 10, 12), GONE, GONE, GONE, GONE, GONE, live(brief, 11, 15))
+        assertThat(record(brief, channel)).isEqualTo("[10][11][12]")
+    }
+
+    @Test
+    fun `a channel marked as over may only be starting again`() {
+        val server = FakeServer()
+        server.patience = 3
+        server.playlist(channel, live(server, 10, 12, last = false), live(server, 11, 13, last = true), live(server, 0, 1), live(server, 0, 3), live(server, 0, 3, last = true))
+        assertThat(record(server, channel)).isEqualTo("[10][11][12][13]|[0][1][2][3]")
+
+        // A file is over when it is.
+        val file = FakeServer()
+        file.patience = 3
+        file.playlist(channel, live(file, 0, 4, last = true))
+        assertThat(record(file, channel)).isEqualTo("[0][1][2][3][4]")
+        assertThat(file.slept).isEqualTo(0)
+    }
+
+    @Test
+    fun `breaks are told where the broadcaster marks them and where something is missing`() {
+        val server = FakeServer()
+        val marked = mapOf(12 to "#EXT-X-DISCONTINUITY", 10 to "#EXT-X-DISCONTINUITY-SEQUENCE:4")
+        server.playlist(channel, live(server, 10, 12, extra = marked), live(server, 14, 16, last = true))
+        server.files.remove("http://host/live/s15.ts")
+        assertThat(record(server, channel)).isEqualTo("[10][11]|[12]|[14]|[16]")
+    }
+
+    @Test
+    fun `another capture carries on after the last`() {
+        val server = FakeServer()
+        server.playlist(channel, live(server, 10, 15, last = true))
+        assertThat(record(server, channel, after = 12)).isEqualTo("[13][14][15]")
+        assertThat(capture.lastSequence).isEqualTo(15)
+        assertThat(capture.canBeContinued).isTrue()
+        // It is still marked as over, and there is nothing new in it.
+        assertThat(record(server, channel, after = 15)).isEmpty()
+        assertThat(capture.lastSequence).isEqualTo(15)
+        // The list doesn't go back that far any more: all that is left of it is wanted.
+        server.playlist(channel, live(server, 40, 45), live(server, 40, 45, last = true))
+        assertThat(record(server, channel, after = 12)).isEqualTo("|[40][41][42][43][44][45]")
+        server.playlist(channel, live(server, 40, 80), live(server, 40, 80, last = true))
+        assertThat(record(server, channel, after = 12)).startsWith("|[71][72]")
+        // Where the numbers are others altogether, or have started again, it is joined like any other.
+        server.playlist(channel, live(server, 5_040, 5_045), live(server, 5_040, 5_045, last = true))
+        assertThat(record(server, channel, after = 12)).isEqualTo("|[5043][5044][5045]")
+        server.playlist(channel, live(server, 40, 45, last = true))
+        assertThat(record(server, channel, after = 900)).isEqualTo("|[40][41][42][43][44][45]")
     }
 
     @Test
@@ -255,6 +353,8 @@ class HlsRecordingTest {
 
         // A finished playlist is taken from the top, and the init section is written once.
         assertThat(record(server, "http://panel/live/u/p/1.m3u8")).isEqualTo("<init>AB")
+        // Such a file has a beginning, so another can't be put behind it.
+        assertThat(capture.canBeContinued).isFalse()
     }
 
     @Test
@@ -294,7 +394,55 @@ class HlsRecordingTest {
         server.files["http://host/a.ts"] = "A".toByteArray()
         server.files["http://host/c.ts"] = "C".toByteArray()
 
-        assertThat(record(server, url)).isEqualTo("AC")
+        assertThat(record(server, url)).isEqualTo("A|C")
+
+        // Four in a row are, and five are the end of it.
+        fun missing(count: Int) = "#EXTM3U\n#EXTINF:2,\na.ts\n" + (1..count).joinToString("") { "#EXTINF:2,\ngone$it.ts\n" } + "#EXTINF:2,\nc.ts\n#EXT-X-ENDLIST"
+        server.playlist(url, missing(4))
+        assertThat(record(server, url)).isEqualTo("A|C")
+        server.playlist(url, missing(5))
+        assertThat(record(server, url)).isEqualTo("A")
+    }
+
+    /** Up to 0.15.8 any hiccup of the line left a gap of one segment, though it could still be had. */
+    @Test
+    fun `segment that failed once is there the second time`() {
+        val server = FakeServer()
+        server.playlist(channel, live(server, 10, 12), live(server, 11, 13), live(server, 11, 14, last = true))
+        server.flaky += listOf("http://host/live/s11.ts", "http://host/live/s14.ts")
+        assertThat(record(server, channel)).isEqualTo("[10][11][12][13][14]")
+    }
+
+    @Test
+    fun `segments that have gone from the playlist meanwhile are not waited for one by one`() {
+        val server = FakeServer()
+        server.playlist(channel, live(server, 10, 15), live(server, 14, 18), live(server, 14, 18, last = true))
+        for (n in 10..13) server.files.remove("http://host/live/s$n.ts")
+        assertThat(record(server, channel, after = 9)).isEqualTo("|[14][15][16][17][18]")
+        assertThat(server.opened.first()).endsWith("s10.ts")
+        assertThat(server.opened.none { it.endsWith("s11.ts") || it.endsWith("s12.ts") || it.endsWith("s13.ts") }).isTrue()
+
+        // The channel has been started again, and nothing it had before is there any more.
+        val again = FakeServer()
+        again.playlist(channel, live(again, 10, 15), live(again, 0, 2), live(again, 0, 3, last = true))
+        for (n in 10..15) again.files.remove("http://host/live/s$n.ts")
+        assertThat(record(again, channel, after = 9)).isEqualTo("|[0][1][2][3]")
+        assertThat(again.opened.map { it.substringAfterLast('/') }).containsExactly("s10.ts", "s0.ts", "s1.ts", "s2.ts", "s3.ts").inOrder()
+    }
+
+    @Test
+    fun `segments known from elsewhere come first, if they are of the same quality`() {
+        val server = FakeServer()
+        val master = "http://host/live/all.m3u8"
+        server.playlist(channel, live(server, 10, 12, last = true))
+        server.playlist(master, "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=100\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900\nch.m3u8\n")
+        val pieces = (8L..10L).map { HlsPlaylist.Segment(it, "http://host/live/s$it.ts") }
+        for (n in 8..9) server.files["http://host/live/s$n.ts"] = "[$n]".toByteArray()
+
+        assertThat(record(server, master, after = 7, HlsSegmentFeed.Known(channel, pieces))).isEqualTo("[8][9][10][11][12]")
+        assertThat(record(server, master, after = 7, HlsSegmentFeed.Known("http://host/live/low.m3u8", pieces))).isEqualTo("|[10][11][12]")
+        // There is only one quality, whatever its address was the last time.
+        assertThat(record(server, channel, after = 7, HlsSegmentFeed.Known("http://other/ch.m3u8", pieces))).isEqualTo("[8][9][10][11][12]")
     }
 
     @Test

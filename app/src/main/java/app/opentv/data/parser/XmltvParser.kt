@@ -7,6 +7,7 @@ package app.opentv.data.parser
 
 import android.util.Xml
 import app.opentv.data.model.Programme
+import app.opentv.sports.CategoryChoice
 import java.io.InputStream
 import java.util.Calendar
 import java.util.TimeZone
@@ -39,6 +40,8 @@ object XmltvParser {
     )
 
     /**
+     * @param onChannelNumbers called with (channelId, numbers) just before [onChannelAlias] for a
+     *   channel that comes with its number, as an `<lcn>` or as one of its display names (`5.1`).
      * @param onChannelAlias called with (channelId, displayName) for each `<channel>` element.
      * @param onProgramme called for each successfully parsed `<programme>`.
      *
@@ -54,6 +57,7 @@ object XmltvParser {
     suspend fun parse(
         input: InputStream,
         feedId: Long,
+        onChannelNumbers: (id: String, numbers: List<String>) -> Unit = { _, _ -> },
         onChannelAlias: (id: String, displayName: String?) -> Unit = { _, _ -> },
         onProgramme: suspend (Programme) -> Unit,
     ): Stats {
@@ -61,6 +65,7 @@ object XmltvParser {
         var programmeCount = 0
         var skipped = 0
 
+        val categories = CategoryChoice()
         val parser = Xml.newPullParser()
         parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
         parser.setInput(input, null)
@@ -71,15 +76,16 @@ object XmltvParser {
                 when (parser.name) {
                     "channel" -> {
                         val id = parser.getAttributeValue(null, "id")
-                        val displayName = readChannelDisplayName(parser)
+                        val (displayName, numbers) = readChannelNames(parser)
                         if (!id.isNullOrBlank()) {
                             channelCount++
+                            if (numbers.isNotEmpty()) onChannelNumbers(id, numbers)
                             onChannelAlias(id, displayName)
                         }
                     }
 
                     "programme" -> {
-                        val programme = readProgramme(parser, feedId)
+                        val programme = readProgramme(parser, feedId, categories)
                         if (programme != null) {
                             programmeCount++
                             onProgramme(programme)
@@ -95,33 +101,38 @@ object XmltvParser {
         return Stats(channelCount, programmeCount, skipped)
     }
 
-    private fun readChannelDisplayName(parser: XmlPullParser): String? {
+    /** A channel's first display name, and whatever it gives as its number. */
+    private fun readChannelNames(parser: XmlPullParser): Pair<String?, List<String>> {
         var displayName: String? = null
+        var numbers = emptyList<String>()
         var depth = 1
         while (depth > 0) {
             when (parser.next()) {
                 XmlPullParser.START_TAG -> {
                     depth++
-                    if (parser.name == "display-name" && displayName == null) {
-                        displayName = parser.nextText().trim().takeIf { it.isNotEmpty() }
+                    if (parser.name == "display-name" || parser.name == "lcn") {
+                        val isName = parser.name == "display-name"
+                        val text = parser.nextText().trim()
                         depth--
+                        if (isName && displayName == null) displayName = text.takeIf { it.isNotEmpty() }
+                        if (CHANNEL_NUMBER.matches(text)) numbers = numbers + text
                     }
                 }
                 XmlPullParser.END_TAG -> depth--
-                XmlPullParser.END_DOCUMENT -> return displayName
+                XmlPullParser.END_DOCUMENT -> depth = 0
             }
         }
-        return displayName
+        return displayName to numbers
     }
 
-    private fun readProgramme(parser: XmlPullParser, feedId: Long): Programme? {
+    private fun readProgramme(parser: XmlPullParser, feedId: Long, choice: CategoryChoice): Programme? {
         val channelId = parser.getAttributeValue(null, "channel")
         val start = parseXmltvTime(parser.getAttributeValue(null, "start"))
         val stop = parseXmltvTime(parser.getAttributeValue(null, "stop"))
 
         var title: String? = null
         var description: String? = null
-        var category: String? = null
+        var categories = emptyList<String>()
         var iconUrl: String? = null
         var season: Int? = null
         var episode: Int? = null
@@ -139,7 +150,9 @@ object XmltvParser {
                             if (description == null) { description = parser.nextText().trim(); depth-- }
                         }
                         "category" -> {
-                            if (category == null) { category = parser.nextText().trim(); depth-- }
+                            val category = parser.nextText().trim()
+                            depth--
+                            if (category.isNotEmpty()) categories = categories + category
                         }
                         "icon" -> {
                             if (iconUrl == null) iconUrl = parser.getAttributeValue(null, "src")
@@ -176,7 +189,7 @@ object XmltvParser {
             endUtcMillis = end,
             title = title?.takeIf { it.isNotEmpty() } ?: UNTITLED,
             description = description?.takeIf { it.isNotEmpty() },
-            category = category?.takeIf { it.isNotEmpty() },
+            category = choice.of(categories),
             season = season,
             episode = episode,
             iconUrl = iconUrl?.takeIf { it.isNotEmpty() },
@@ -240,5 +253,9 @@ object XmltvParser {
     }
 
     private const val DEFAULT_DURATION_MILLIS = 30 * 60 * 1000L
-    private const val UNTITLED = "No information"
+    /** `101`, or `5.1` as they are written in America. */
+    private val CHANNEL_NUMBER = Regex("""\d{1,5}([.-]\d{1,3})?""")
+
+    /** The title of a programme that the guide has no title for. */
+    internal const val UNTITLED = "No information"
 }

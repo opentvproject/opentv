@@ -7,6 +7,7 @@ package app.opentv
 
 import app.opentv.data.parser.ChannelNameNormalizer
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import org.junit.Test
 
 /**
@@ -157,6 +158,92 @@ class ChannelNameNormalizerTest {
         // marker errs loud. Locked in so it stays deliberate; the guide matcher carries its own
         // one-name exception so the channel keeps its guide (see EpgMatcherTest).
         assertThat(ChannelNameNormalizer.isAdultName("Adult Swim")).isTrue()
+    }
+
+    private fun key(name: String) = ChannelNameNormalizer.normalize(name).groupKey
+
+    @Test
+    fun `names in other alphabets have keys of their own`() {
+        // Up to 0.15.8 a key was made of the letters a to z and digits, so of each line here all were one
+        // channel: `RU| НТВ` and `RU| ТНТ` both just "ru", `Россия 1` and `Матч! Футбол 1` both "1".
+        val lists = listOf(
+            listOf("RU| НТВ", "RU| ТНТ", "RU| ЗВЕЗДА", "RU| Первый канал"),
+            listOf("НТВ HD", "ТНТ HD", "Матч ТВ HD", "Матч! Арена HD"),
+            listOf("Россия 1", "Матч! Футбол 1", "Матч! Боец 1", "Канал +1"),
+            listOf("GR| ΕΡΤ1", "GR| ΑΝΤ1", "GR| Βουλή 1"),
+            listOf("AR| الجزيرة", "AR| العربية", "AR| روتانا سينما", "AR| روتانا خليجية"),
+            listOf("ערוץ 12", "קשת 12", "חדשות 12"),
+            listOf("IN| आज तक", "IN| ज़ी न्यूज़", "IN| दूरदर्शन"),
+            listOf("湖南卫视 HD", "东方卫视 HD", "浙江卫视 HD"),
+            listOf("テレビ東京 HD", "フジテレビ HD", "KBS1 한국 HD", "KBS1 부산 HD"),
+            // Part of the name in Latin letters.
+            listOf("MBC HD", "MBC مصر HD", "MBC دراما HD"),
+            listOf("TV1000", "TV1000 Русское кино"),
+        )
+        for (names in lists) {
+            assertWithMessage("$names").that(names.map(::key).distinct()).hasSize(names.size)
+            for (name in names) assertWithMessage(name).that(ChannelNameNormalizer.normalize(name).keyFromName).isTrue()
+        }
+        // й counts as и with an accent.
+        assertThat(key("RU| Первый канал HD")).isEqualTo("первыиканал")
+        assertThat(ChannelNameNormalizer.wordEndsOf("Матч! Футбол 1")).containsExactly(4, 10, 11)
+    }
+
+    @Test
+    fun `copies meet in every alphabet, however they are spelled`() {
+        val copies = listOf(
+            listOf("RU| ЗВЁЗДЫ HD", "Звезды FHD", "звёзды", "Звёзды 4K"),
+            // The same letters, with й as one character and as two.
+            listOf("Первый канал", "RU: Первый канал HD"),
+            listOf("GR| ΣΚΑΪ HD", "Σκάι", "ΣΚΑΙ"),
+            listOf("العربية", "العَرَبِيَّة HD", "الـعـربـيـة", "AR| العربية ᴴᴰ"),
+            listOf("أخبار", "اخبار"),
+            listOf("قناة 2", "قناة ٢"),
+            listOf("शबनम", "IN| शबनम HD"),
+        )
+        for (names in copies) assertWithMessage("$names").that(names.map(::key).distinct()).hasSize(1)
+        // A vowel sign isn't an accent: these are different words.
+        assertThat(key("रेडियो मिर्ची")).isNotEqualTo(key("रेडियो मरची"))
+        assertThat(key("ช่อง 3")).isNotEqualTo(key("ชอง 3"))
+    }
+
+    @Test
+    fun `vowel signs stay in the name on screen`() {
+        fun shown(name: String) = ChannelNameNormalizer.normalize(name).baseName
+        assertThat(shown("IN| हिन्दी समाचार HD")).isEqualTo("हिन्दी समाचार")
+        assertThat(shown("TH| ช่องวัน 31 ᴴᴰ")).isEqualTo("ช่องวัน 31")
+        assertThat(shown("তারা মিউজিক")).isEqualTo("তারা মিউজিক")
+        assertThat(shown("AR| قُرآن")).isEqualTo("قُرآن")
+        assertThat(shown("RU| Первый")).isEqualTo("Первый")
+        // What only decorates still goes, also what comes with an emoji.
+        assertThat(shown("❤️ Love TV")).isEqualTo("Love TV")
+        assertThat(shown("1️⃣ Harbour One")).isEqualTo("1 Harbour One")
+        assertThat(shown("Х҉И҉Т")).isEqualTo("Х И Т")
+        // Two Arabic vowel points with no letter to sit on, as seen in a real list.
+        assertThat(shown("AR| \u0650\u0650Harbour One")).isEqualTo("Harbour One")
+    }
+
+    @Test
+    fun `the former key is what 0_15_8 made of a name`() {
+        val former = mapOf(
+            "RU| ЗВЕЗДА" to "ru", "Первый канал HD" to "hd", "RU| Россия 24 FHD" to "24", "НОВОСТИ" to "",
+            "Взрослые 18+" to "18", "MBC مصر" to "mbc", "CCTV-5+ 体育赛事" to "cctv5", "Канал One" to "1",
+            // The same as the key itself in the Latin alphabet, accents and all.
+            "UK| BBC ONE FHD" to "bbc1", "FR| Planète+ HD" to "plante", "TR| Show Türk" to "showtrk",
+        )
+        for ((name, key) in former) {
+            assertWithMessage(name).that(ChannelNameNormalizer.normalize(name).formerKey).isEqualTo(key)
+        }
+        assertThat(key("FR| Planète+ HD")).isEqualTo("plante")
+        assertThat(key("TR| Show Türk")).isEqualTo("showtrk")
+    }
+
+    @Test
+    fun `the Latin part of a name`() {
+        assertThat(ChannelNameNormalizer.latinPartOf("CCTV-1 综合")).isEqualTo("CCTV-1")
+        assertThat(ChannelNameNormalizer.latinPartOf("Канал Disney HD")).isEqualTo("Disney HD")
+        assertThat(ChannelNameNormalizer.latinPartOf("ЗВЕЗДА")).isEmpty()
+        assertThat(ChannelNameNormalizer.latinPartOf("Planète+")).isEqualTo("Planète+")
     }
 
     @Test

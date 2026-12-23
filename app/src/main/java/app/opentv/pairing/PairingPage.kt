@@ -15,7 +15,11 @@ package app.opentv.pairing
  */
 object PairingPage {
 
-    fun form(token: String, error: String?): String = page(
+    /**
+     * @param sent what was filled in when it came back with an [error]. Nobody should have to type
+     *   an address and a password twice because of one wrong digit in the code.
+     */
+    fun form(error: String? = null, sent: Map<String, String> = emptyMap()): String = page(
         """
         <h1>Set up OpenTV</h1>
         <p class="sub">Filling this in here beats using the remote.</p>
@@ -23,25 +27,15 @@ object PairingPage {
         ${if (error != null) "<div class=\"error\">${escape(error)}</div>" else ""}
 
         <form method="post" action="/submit" autocomplete="off">
-          <input type="hidden" name="t" value="${escape(token)}">
-
-          <div class="seg">
-            <label class="segbtn">
-              <input type="radio" name="kind" value="xtream" checked onchange="toggle()">
-              <span>Xtream login</span>
-            </label>
-            <label class="segbtn">
-              <input type="radio" name="kind" value="m3u" onchange="toggle()">
-              <span>M3U playlist</span>
-            </label>
-          </div>
+          <div class="seg">${kinds(sent["kind"])}</div>
+          <p class="hint">For Plex, choose “Plex, Jellyfin or a TV tuner” on the TV instead.</p>
 
           <label for="name">Name <span class="opt">optional</span></label>
-          <input id="name" name="name" type="text" placeholder="Living room provider">
+          <input id="name" name="name" type="text" placeholder="Living room provider"${value(sent["name"])}>
 
           <label for="url" id="url-label">Server address</label>
-          <input id="url" name="url" type="url" inputmode="url" required
-                 placeholder="http://example.com:8080"
+          <input id="url" name="url" type="text" inputmode="url" required
+                 placeholder="http://example.com:8080"${value(sent["url"])}
                  autocapitalize="off" autocorrect="off" spellcheck="false">
           <p class="hint" id="url-hint">
             Paste the whole line from your provider if that's easier — extra bits get trimmed.
@@ -49,17 +43,19 @@ object PairingPage {
 
           <div id="creds">
             <label for="username">Username</label>
-            <input id="username" name="username" type="text"
+            <input id="username" name="username" type="text"${value(sent["username"])}
                    autocapitalize="off" autocorrect="off" spellcheck="false">
 
             <label for="password">Password</label>
-            <input id="password" name="password" type="password">
+            <input id="password" name="password" type="password"${value(sent["password"])}>
           </div>
 
-          <label for="epg">Guide (XMLTV) URL <span class="opt">optional</span></label>
-          <input id="epg" name="epg" type="url" inputmode="url"
-                 autocapitalize="off" autocorrect="off" spellcheck="false">
-          <p class="hint">Leave blank to use your provider's guide automatically.</p>
+          <div id="guide">
+            <label for="epg">Guide (XMLTV) URL <span class="opt">optional</span></label>
+            <input id="epg" name="epg" type="url" inputmode="url"${value(sent["epg"])}
+                   autocapitalize="off" autocorrect="off" spellcheck="false">
+            <p class="hint">Leave blank to use your provider's guide automatically.</p>
+          </div>
 
           <hr>
 
@@ -79,19 +75,46 @@ object PairingPage {
 
         <script>
           function toggle() {
-            var isM3u = document.querySelector('input[name=kind]:checked').value === 'm3u';
-            document.getElementById('creds').style.display = isM3u ? 'none' : 'block';
+            var kind = document.querySelector('input[name=kind]:checked').value;
+            var isM3u = kind === 'm3u', isTuner = kind === 'hdhomerun';
+            var isServer = kind === 'jellyfin' || kind === 'emby';
+            var login = !isM3u && !isTuner;
+            document.getElementById('creds').style.display = login ? 'block' : 'none';
+            document.getElementById('guide').style.display = isTuner || isServer ? 'none' : 'block';
             document.getElementById('url-label').textContent =
-              isM3u ? 'Playlist URL' : 'Server address';
+              isM3u ? 'Playlist URL' : (isTuner ? 'Tuner address' : 'Server address');
+            document.getElementById('url').placeholder =
+              isServer ? '192.168.1.5:8096' : (isTuner ? '192.168.1.20' : 'http://example.com:8080');
             document.getElementById('url-hint').textContent = isM3u
               ? 'The full http link to your .m3u or .m3u8 file.'
+              : isServer ? 'The address you open it at in a browser.'
+              : isTuner ? "The tuner's address on your own network."
               : "Paste the whole line from your provider if that's easier.";
-            document.getElementById('username').required = !isM3u;
-            document.getElementById('password').required = !isM3u;
+            document.getElementById('username').required = login;
+            document.getElementById('password').required = kind === 'xtream';
           }
           toggle();
         </script>
         """.trimIndent(),
+    )
+
+    private fun kinds(chosen: String?): String {
+        val known = KINDS.any { (kind, _) -> kind == chosen }
+        return KINDS.joinToString("") { (kind, label) ->
+            val checked = if (kind == (if (known) chosen else KINDS.first().first)) " checked" else ""
+            """<label class="segbtn"><input type="radio" name="kind" value="$kind"$checked onchange="toggle()"><span>$label</span></label>"""
+        }
+    }
+
+    private fun value(text: String?): String =
+        if (text.isNullOrEmpty()) "" else " value=\"${escape(text)}\""
+
+    private val KINDS = listOf(
+        "xtream" to "Xtream login",
+        "m3u" to "M3U playlist",
+        "jellyfin" to "Jellyfin",
+        "emby" to "Emby",
+        "hdhomerun" to "HDHomeRun",
     )
 
     fun message(title: String, body: String): String = page(
@@ -127,8 +150,8 @@ object PairingPage {
           input:focus { outline:none; border-color:var(--accent); }
           .code { font-size:26px; letter-spacing:.34em; text-align:center; font-weight:600; }
           .hint { color:var(--muted); font-size:.85rem; margin:6px 0 0; }
-          .seg { display:flex; gap:8px; margin-bottom:6px; }
-          .segbtn { flex:1; margin:0; }
+          .seg { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+          .segbtn { flex:1 1 40%; margin:0; }
           .segbtn input { position:absolute; opacity:0; pointer-events:none; }
           .segbtn span { display:block; text-align:center; padding:12px;
             background:var(--surface); border:1px solid var(--line); border-radius:10px;

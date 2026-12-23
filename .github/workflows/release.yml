@@ -54,6 +54,9 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          # The app's own ids at Trakt and OpenSubtitles.com. Without one, that feature is left out.
+          TRAKT_CLIENT_ID: ${{ vars.TRAKT_CLIENT_ID }}
+          OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
         run: ./gradlew assembleGithubRelease bundlePlayRelease
 
       # A stable asset name matters: the install page and the /apk short link both look for

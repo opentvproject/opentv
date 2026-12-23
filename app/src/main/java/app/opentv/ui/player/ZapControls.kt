@@ -36,6 +36,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.opentv.R
+import app.opentv.data.model.ChannelNumber
 import app.opentv.player.PlaybackQueue
 
 /**
@@ -54,13 +55,17 @@ internal object ZapPolicy {
      * — most M3U playlists without `tvg-chno` — is numbered by position, the way a TV numbers a
      * line-up it tuned itself, so number entry still works there. A numbered list where the typed
      * number is missing finds nothing rather than guessing a position.
+     *
+     * There is no key for the point in 5.1, so there 5 means the first of the fives, and 51 the
+     * 5.1 itself unless there is a channel 51 as well.
      */
-    fun indexForNumber(numbers: List<Int?>, typed: Int): Int? {
+    fun indexForNumber(numbers: List<ChannelNumber?>, typed: Int): Int? {
         if (typed <= 0) return null
-        val byNumber = numbers.indexOfFirst { it == typed }
-        if (byNumber >= 0) return byNumber
-        if (numbers.all { it == null } && typed <= numbers.size) return typed - 1
-        return null
+        fun first(meant: (ChannelNumber) -> Boolean) = numbers.indexOfFirst { it != null && meant(it) }.takeIf { it >= 0 }
+        return first { it == ChannelNumber(typed) }
+            ?: first { it.major == typed }
+            ?: first { it.minor != null && "${it.major}${it.minor}" == "$typed" }
+            ?: (typed - 1).takeIf { typed <= numbers.size && numbers.all { it == null } }
     }
 
     fun indexInQueue(queue: List<PlaybackQueue.Item>, typed: Int): Int? =

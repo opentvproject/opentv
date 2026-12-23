@@ -7,20 +7,34 @@ package app.opentv
 
 import android.app.Application
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import app.opentv.core.LocaleUtils
 import app.opentv.core.ServiceLocator
 import app.opentv.data.repo.CatalogRepository
+import app.opentv.data.repo.CategoryLocks
 import app.opentv.data.work.SyncWorker
-import coil.ImageLoader
-import coil.ImageLoaderFactory
-import coil.disk.DiskCache
-import coil.memory.MemoryCache
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import coil3.disk.DiskCache
+import coil3.memory.MemoryCache
+import coil3.network.ConnectivityChecker
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.allowRgb565
+import coil3.request.crossfade
+import coil3.serviceLoaderEnabled
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import okio.Path.Companion.toOkioPath
 
-class OpenTvApp : Application(), ImageLoaderFactory {
+class OpenTvApp : Application(), SingletonImageLoader.Factory {
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /**
@@ -32,18 +46,28 @@ class OpenTvApp : Application(), ImageLoaderFactory {
      *  - no crossfade — an immediate swap reads as snappier on a d-pad grid than a fade, and skips
      *    a frame of blending per image;
      *  - RGB_565 for opaque art (posters/backdrops) halves the memory per bitmap, so more fits in
-     *    cache; Coil keeps ARGB_8888 for anything with transparency, so channel logos are untouched.
+     *    cache; Coil keeps ARGB_8888 for anything with transparency, so channel logos are untouched;
+     *  - always worth a try: a box can have a working network that Android calls offline.
      */
-    override fun newImageLoader(): ImageLoader =
+    override fun newImageLoader(context: PlatformContext): ImageLoader =
         ImageLoader.Builder(this)
+            .serviceLoaderEnabled(false)
+            .components {
+                add(
+                    OkHttpNetworkFetcherFactory(
+                        callFactory = { ServiceLocator.get(this@OpenTvApp).imageHttpClient },
+                        connectivityChecker = { ConnectivityChecker.ONLINE },
+                    ),
+                )
+            }
             .memoryCache {
-                MemoryCache.Builder(this)
-                    .maxSizePercent(0.25)
+                MemoryCache.Builder()
+                    .maxSizePercent(this, 0.25)
                     .build()
             }
             .diskCache {
                 DiskCache.Builder()
-                    .directory(cacheDir.resolve("image_cache"))
+                    .directory(cacheDir.resolve("pictures").toOkioPath())
                     .maxSizeBytes(256L * 1024 * 1024)
                     .build()
             }
@@ -56,11 +80,34 @@ class OpenTvApp : Application(), ImageLoaderFactory {
         super.attachBaseContext(LocaleUtils.wrap(base))
     }
 
+    /** Runs [block] now, if there is a network, and whenever this device joins another one. */
+    private fun whenNetworkChanges(block: suspend () -> Unit) {
+        val manager = getSystemService(ConnectivityManager::class.java) ?: return
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            private var pending: Job? = null
+
+            override fun onAvailable(network: Network) {
+                // Wi-Fi and the mobile network can come up together. Once is enough.
+                pending?.cancel()
+                pending = appScope.launch {
+                    delay(1_000)
+                    runCatching { block() }
+                }
+            }
+        }
+        val request = NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build()
+        // Android allows an app only so many of these, and answers one too many with an exception.
+        runCatching { manager.registerNetworkCallback(request, callback) }
+    }
+
     override fun onCreate() {
         super.onCreate()
         val graph = ServiceLocator.get(this)
         SyncWorker.schedule(this)
         runCatching { app.opentv.data.work.OptimiseWorker.syncNightly(this) }
+
+        // Pictures saved by Coil 2 (up to 0.15.8). Coil 3 can't read them, so they are only taking up space.
+        appScope.launch(Dispatchers.IO) { runCatching { cacheDir.resolve("image_cache").deleteRecursively() } }
 
         // Live TV categories hidden from Settings → Categories used to live in their own list. Move them
         // into the one switched-off set the rail, the channel managers and the sync share. Runs once: the
@@ -81,6 +128,8 @@ class OpenTvApp : Application(), ImageLoaderFactory {
         // process start — NOT when the Recordings screen opens. A capture that a due alarm starts
         // in this same process is claimed by the service first, so it is never mistaken for one.
         appScope.launch { runCatching { graph.recordingEngine.reconcileOrphans() } }
+        appScope.launch { runCatching { graph.mediaServers.closeLeftOpen() } }
+        whenNetworkChanges { graph.mediaServers.networkChanged() }
 
         // Re-arm scheduled recordings on every launch, for the same reason as the reminders below:
         // a force-stop or app update drops their exact alarms and only a reboot is covered by the
@@ -111,6 +160,8 @@ class OpenTvApp : Application(), ImageLoaderFactory {
             val seen = prefs.getInt("normalizer_version", 0)
             if (seen < CatalogRepository.NORMALIZER_VERSION) {
                 graph.catalogRepository.renormalizeAll()
+                // Up to 0.15.8, which had 4.
+                if (seen < 5) CategoryLocks.nameTheNumbered(graph.settings, graph.catalogRepository.everyLiveCategory())
                 prefs.edit().putInt("normalizer_version", CatalogRepository.NORMALIZER_VERSION).apply()
             }
             // Runs on every launch. It is cheap when nothing is stale (feeds within their

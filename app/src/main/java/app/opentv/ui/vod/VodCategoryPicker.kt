@@ -57,6 +57,7 @@ import app.opentv.core.SearchFold
 import app.opentv.data.model.Category
 import app.opentv.data.model.Source
 import app.opentv.ui.COMPACT_WIDTH_DP
+import app.opentv.ui.KeepInView
 import app.opentv.ui.RemoteTextField
 import app.opentv.ui.isCompactWidth
 
@@ -102,22 +103,22 @@ internal const val CATEGORY_FILTER_THRESHOLD = 12
 
 /**
  * Movies or Shows on a phone: above the posters ([content]) sit provider chips (only with more
- * than one provider, as on Live TV) and the category button, instead of the rail. Search is in the
- * bar above. The button opens the category list over the whole tab; choosing closes it again.
+ * than one of them, or an add-on, as on Live TV) and the category button, instead of the rail. Search
+ * is in the bar above. The button opens the category list over the whole tab; choosing closes it again.
  */
 @Composable
 internal fun VodCategoryPickerLayout(
     allLabel: String,
     categories: List<Category>,
     selectedCategory: String?,
-    sources: List<Source>,
-    selectedSource: Long?,
+    choices: VodChoices,
     onSelectAll: () -> Unit,
     onSelectCategory: (Category) -> Unit,
-    onSelectAllSources: () -> Unit,
-    onSelectSource: (Long) -> Unit,
+    onChoose: (Long?) -> Unit,
     content: @Composable (Modifier) -> Unit,
 ) {
+    val sources = choices.providers
+    val selectedSource = choices.provider
     var pickerOpen by rememberSaveable { mutableStateOf(false) }
     val current = categories.firstOrNull { it.browseKey() == selectedCategory }
     val currentLabel = current?.let { categoryLabel(it, sources, selectedSource) } ?: allLabel
@@ -125,25 +126,29 @@ internal fun VodCategoryPickerLayout(
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
-                if (sources.size > 1) {
+                val entries = choices.entries(stringResource(R.string.channels_manager_all_sources))
+                if (entries.isNotEmpty()) {
+                    val chips = rememberLazyListState()
+                    KeepInView(chips, entries.indexOfFirst { choices.isShown(it.first) }.coerceAtLeast(0))
                     LazyRow(
+                        state = chips,
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        item(key = "src-all") {
-                            VodChip(stringResource(R.string.channels_manager_all_sources), selectedSource == null, onSelectAllSources)
-                        }
-                        items(sources, key = { "src-${it.id}" }) { source ->
-                            VodChip(source.name, selectedSource == source.id) { onSelectSource(source.id) }
+                        items(entries, key = { "src-${it.first}" }) { (id, name) ->
+                            VodChip(name, choices.isShown(id)) { onChoose(id) }
                         }
                     }
                 }
-                CategoryButton(
-                    label = stringResource(R.string.vod_category_button, currentLabel),
-                    selected = current != null,
-                    onClick = { pickerOpen = true },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
-                )
+                // An add-on with a single list has nothing to choose there.
+                if (choices.addon == null || categories.isNotEmpty()) {
+                    CategoryButton(
+                        label = stringResource(R.string.vod_category_button, currentLabel),
+                        selected = current != null,
+                        onClick = { pickerOpen = true },
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                }
             }
             content(Modifier.weight(1f).fillMaxWidth())
         }
@@ -204,9 +209,9 @@ private fun CategoryButton(label: String, selected: Boolean, onClick: () -> Unit
     }
 }
 
-/** A provider pill, matching the Live TV chip strip on a phone. */
+/** A pill for a provider or a genre, matching the Live TV chip strip on a phone. */
 @Composable
-private fun VodChip(label: String, selected: Boolean, onClick: () -> Unit) {
+internal fun VodChip(label: String, selected: Boolean, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val bg = when {
         focused -> MaterialTheme.colorScheme.primary

@@ -8,6 +8,7 @@ package app.opentv
 import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.repo.EpgMatcher
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import org.junit.Test
 
 /**
@@ -172,9 +173,8 @@ class EpgMatcherTest {
     }
 
     @Test
-    fun `a name with no letters of its own never matches on its country code`() {
-        // `RU| ЗВЕЗДА` has nothing the key can be built from, so the normaliser falls back to
-        // the raw string and the key becomes `ru`. That must not claim `RU TV` (tag word `tv`)
+    fun `a name in another alphabet never matches on its country code`() {
+        // Up to 0.15.8 the key of `RU| ЗВЕЗДА` was `ru`. That must not claim `RU TV` (tag word `tv`)
         // or any other `RU| …` guide entry.
         val idx = index(
             "rutv.ru" to "RU| RU TV",
@@ -189,7 +189,59 @@ class EpgMatcherTest {
     }
 
     @Test
-    fun `a guide name with no letters of its own is not indexed under its country code`() {
+    fun `a name with nothing of its own never matches on its tags`() {
+        val idx = index("rutv.id" to "RU HD", "hd.id" to "HD")
+        assertThat(idx.matchName("RU| HD")).isNull()
+        assertThat(idx.matchName("HD")).isNull()
+    }
+
+    @Test
+    fun `names in other alphabets find their guide`() {
+        val idx = index(
+            "a.id" to "Первый канал", "b.id" to "НТВ", "c.id" to "Матч ТВ HD", "d.id" to "Россия 1", "e.id" to "Россия 24",
+            "f.id" to "Σκάι", "g.id" to "العربية", "h.id" to "आज तक",
+        )
+        assertThat(idx.find("RU| ПЕРВЫЙ КАНАЛ FHD")).isEqualTo("a.id")
+        assertThat(idx.find("НТВ HD")).isEqualTo("b.id")
+        assertThat(idx.find("Матч! ТВ")).isEqualTo("c.id")
+        assertThat(idx.find("РОССИЯ-24 HD")).isEqualTo("e.id")
+        assertThat(idx.find("GR| ΣΚΑΪ")).isEqualTo("f.id")
+        assertThat(idx.find("AR| العَرَبِيَّة HD")).isEqualTo("g.id")
+        assertThat(idx.find("IN| आज तक HD")).isEqualTo("h.id")
+        // The rules are those for every name: another number or another word is another channel.
+        for (other in listOf("ТНТ", "Россия 2", "Россия", "Первый", "Матч! Футбол 1", "24", "1", "العربية الحدث")) {
+            assertWithMessage(other).that(idx.find(other)).isNull()
+        }
+    }
+
+    @Test
+    fun `words in a second alphabet may be left out by one side`() {
+        // By the guide, or by the provider.
+        assertThat(index("a.id" to "CCTV1").find("CN| CCTV-1 综合 HD")).isEqualTo("a.id")
+        assertThat(index("a.id" to "CCTV-1 综合").find("CCTV1")).isEqualTo("a.id")
+        assertThat(index("a.id" to "Discovery Channel").find("Discovery Россия HD")).isEqualTo("a.id")
+        // The whole name goes first, in whichever guide it is.
+        val plain = index("a.id" to "MBC")
+        val both = index("b.id" to "MBC", "c.id" to "MBC مصر")
+        assertThat(both.find("AR| MBC مصر HD")).isEqualTo("c.id")
+        assertThat(both.find("AR| MBC HD")).isEqualTo("b.id")
+        assertThat(EpgMatcher.matchName("AR| MBC مصر HD", listOf(plain, both))).isEqualTo("c.id")
+        // Where the list has an MBC as well, the other one isn't it.
+        assertThat(EpgMatcher.matchName("AR| MBC مصر HD", listOf(plain))).isEqualTo("a.id")
+        assertThat(EpgMatcher.matchName("AR| MBC مصر HD", listOf(plain), listed = setOf("mbc"))).isNull()
+        assertThat(EpgMatcher.matchName("AR| MBC HD", listOf(plain), listed = setOf("mbc"))).isEqualTo("a.id")
+        // Two that both have such words are only the same if the words are.
+        assertThat(index("a.id" to "MBC دراما").find("MBC مصر")).isNull()
+        // Which of the two it is, the Latin part doesn't say.
+        assertThat(index("a.id" to "CCTV-5 体育", "b.id" to "CCTV-5+ 体育赛事").find("CCTV5")).isNull()
+        // A number or a country alone is no name.
+        assertThat(index("a.id" to "24").find("Россия 24")).isNull()
+        assertThat(index("a.id" to "RU").find("Матч ТВ (RU)")).isNull()
+        assertThat(index("a.id" to "Матч ТВ (RU)").find("RU")).isNull()
+    }
+
+    @Test
+    fun `a guide name in another alphabet is not indexed under its country code`() {
         // Guide side of the same bug: `RU| КИНО ТВ` must not become the key `ru` and then be
         // found by an unrelated provider channel called just `RU`.
         val idx = index("kino.ru" to "RU| КИНО ТВ")

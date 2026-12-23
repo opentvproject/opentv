@@ -29,6 +29,12 @@ internal interface HlsControl {
     fun shouldStop(): Boolean
 
     fun sleep(millis: Long)
+
+    /** How long to wait after so many [tries] in a row that brought nothing, or null to leave it at what there is. */
+    fun waitMillis(tries: Int): Long? = if (tries < 5) 1_500L else null
+
+    /** Whether to go on when the server marks a broadcast as over. It also does so when it only starts it again. */
+    val outlastsEnd: Boolean get() = false
 }
 
 /**
@@ -42,9 +48,16 @@ internal class HlsSegmentFeed(
     private val control: HlsControl,
     /** A copy of the playlist that has already been fetched, to save asking twice. */
     private val first: HlsPlaylist.Media? = null,
+    /** The last segment that an earlier feed of the same channel handed out: this one carries on after it. */
+    private val after: Long? = null,
+    /** Segments known from elsewhere. A server keeps them for a while after the playlist has dropped them. */
+    private val known: List<HlsPlaylist.Segment> = emptyList(),
 ) {
     /** Start from this segment if the playlist still has it (keeps picture and sound in step). */
     var preferredStart: Long? = null
+
+    /** Some [segments] of the playlist at [url]. */
+    class Known(val url: String, val segments: List<HlsPlaylist.Segment>)
 
     /** A downloaded segment. [init] is set when the fMP4 init section before it is new. */
     class Loaded(val segment: HlsPlaylist.Segment, val bytes: ByteArray, val init: ByteArray?)
@@ -54,7 +67,17 @@ internal class HlsSegmentFeed(
     private var lastInit: HlsPlaylist.Init? = null
     private var nextSequence = -1L
     private var ended = false
+
+    /** Where the playlist began when it was first read. */
+    private var listedFrom = -1L
+
+    /** It was a broadcast when it was opened, and not a file. */
+    private var wasLive = false
+
+    /** It has been away, marked as over or without one of its segments, since the last new one was listed. */
+    private var interrupted = false
     private var idlePolls = 0
+    private var idleTries = 0
     private var pollMillis = DEFAULT_POLL_MILLIS
     private val keys = HashMap<String, ByteArray>()
 
@@ -67,7 +90,7 @@ internal class HlsSegmentFeed(
         while (true) {
             if (control.shouldStop()) return null
             queue.removeFirstOrNull()?.let { return it }
-            if (ended) return null
+            if (isOver()) return null
 
             val media = prefetched ?: refresh() ?: return null
             val hadPrefetched = prefetched != null
@@ -75,21 +98,31 @@ internal class HlsSegmentFeed(
             accept(media)
             if (queue.isNotEmpty()) {
                 idlePolls = 0
+                idleTries = 0
+                interrupted = false
                 continue
             }
-            if (ended) return null
+            if (isOver()) return null
             // Nothing new yet. A playlist that never moves on is a stream that has stopped.
-            if (++idlePolls > MAX_IDLE_POLLS) return null
-            if (!hadPrefetched || idlePolls > 1) control.sleep(pollMillis)
+            if (ended || ++idlePolls > MAX_IDLE_POLLS) {
+                interrupted = true
+                control.sleep(control.waitMillis(++idleTries) ?: return null)
+            } else if (!hadPrefetched || idlePolls > 1) {
+                control.sleep(pollMillis)
+            }
         }
     }
 
+    private fun isOver() = ended && !(wasLive && control.outlastsEnd)
+
     /**
-     * The next segment, downloaded whole. A segment that won't download is skipped — a short gap
-     * in a recording beats losing the rest of it — until several in a row fail, which ends the feed.
+     * The next segment, downloaded whole. One that won't download is tried once more, if it is still
+     * listed by then, and skipped after that — a short gap in a recording beats losing the rest of
+     * it — until several in a row fail, which ends the feed.
      */
     fun nextLoaded(): Loaded? {
         var failures = 0
+        var triedAgain = -1L
         while (true) {
             val segment = next() ?: return null
             try {
@@ -99,8 +132,19 @@ internal class HlsSegmentFeed(
                 if (init != null) lastInit = init
                 return Loaded(segment, bytes, initBytes)
             } catch (e: IOException) {
-                if (control.shouldStop() || ++failures >= MAX_SEGMENT_FAILURES) return null
-                control.sleep(RETRY_MILLIS)
+                if (control.shouldStop()) return null
+                // It was only worth a try, or has had its second.
+                if (segment.sequence < listedFrom || segment.sequence == triedAgain) continue
+                control.sleep(control.waitMillis(++failures) ?: return null)
+                triedAgain = segment.sequence
+                queue.addFirst(segment)
+                if (ended) continue
+                interrupted = true
+                try {
+                    accept(read())
+                } catch (e: IOException) {
+                    // There may be more in the queue. After that it is waited for.
+                }
             }
         }
     }
@@ -124,6 +168,7 @@ internal class HlsSegmentFeed(
 
     private fun accept(media: HlsPlaylist.Media) {
         ended = media.ended
+        if (!ended) wasLive = true
         if (media.targetDurationSeconds > 0) {
             pollMillis = (media.targetDurationSeconds * 500L).coerceIn(MIN_POLL_MILLIS, MAX_POLL_MILLIS)
         }
@@ -131,8 +176,16 @@ internal class HlsSegmentFeed(
         if (segments.isEmpty()) return
 
         if (nextSequence < 0) {
+            listedFrom = segments.first().sequence
+            val dropped = if (after == null) emptyList() else known.filter { it.sequence in after + 1 until listedFrom }
+            queue.addAll(dropped)
             nextSequence = when {
                 preferredStart?.let { wanted -> segments.any { it.sequence == wanted } } == true -> preferredStart!!
+                dropped.isNotEmpty() -> dropped.first().sequence
+                after != null && after in segments.first().sequence - 1..segments.last().sequence -> after + 1
+                // The playlist no longer goes back that far, so there is nothing in it that isn't wanted.
+                after != null && segments.first().sequence - after in 1..MOST_MISSED_SEGMENTS ->
+                    segments[(segments.size - CATCH_UP_SEGMENTS).coerceAtLeast(0)].sequence
                 // A finished playlist (or a recording of one) is taken from the top.
                 media.ended -> segments.first().sequence
                 // A live one is joined a few segments back from the edge, the way a player does,
@@ -140,9 +193,13 @@ internal class HlsSegmentFeed(
                 else -> segments[(segments.size - LIVE_START_SEGMENTS).coerceAtLeast(0)].sequence
             }
             startSequence = nextSequence
-        } else if (segments.last().sequence + RESTART_GAP < nextSequence) {
+        } else if (segments.last().sequence + (if (interrupted) RESTART_GAP_AFTER_BREAK else RESTART_GAP) < nextSequence) {
             // The numbering went backwards a long way: the server restarted the stream.
             nextSequence = segments.first().sequence
+            queue.clear()
+        } else {
+            // What it no longer lists is as good as gone.
+            queue.removeAll { it.sequence < segments.first().sequence }
         }
         for (segment in segments) {
             if (segment.sequence >= nextSequence) {
@@ -157,29 +214,33 @@ internal class HlsSegmentFeed(
         var failures = 0
         while (!control.shouldStop()) {
             try {
-                val fetched = fetcher.playlist(playlistUrl)
-                val parsed = HlsPlaylist.parse(fetched.text, fetched.url)
-                if (parsed is HlsPlaylist.Media) return parsed
-                throw IOException("Not a media playlist")
+                return read()
             } catch (e: HlsPlaylist.Unsupported) {
                 throw e
             } catch (e: IOException) {
-                if (++failures >= MAX_REFRESH_FAILURES) return null
-                control.sleep(RETRY_MILLIS)
+                interrupted = true
+                control.sleep(control.waitMillis(++failures) ?: return null)
             }
         }
         return null
     }
 
+    private fun read(): HlsPlaylist.Media {
+        val fetched = fetcher.playlist(playlistUrl)
+        return HlsPlaylist.parse(fetched.text, fetched.url) as? HlsPlaylist.Media ?: throw IOException("Not a media playlist")
+    }
+
     companion object {
         private const val LIVE_START_SEGMENTS = 3
+        private const val CATCH_UP_SEGMENTS = 10
+        // Further on than that it is another count, and not the same one later.
+        private const val MOST_MISSED_SEGMENTS = 1_000L
+        // One of several servers behind the same address may lag behind the others.
         private const val RESTART_GAP = 30
+        private const val RESTART_GAP_AFTER_BREAK = 3
         private const val DEFAULT_POLL_MILLIS = 2_000L
         private const val MIN_POLL_MILLIS = 500L
         private const val MAX_POLL_MILLIS = 5_000L
-        private const val RETRY_MILLIS = 1_500L
-        private const val MAX_REFRESH_FAILURES = 5
-        private const val MAX_SEGMENT_FAILURES = 5
         // With the longest poll this is a little over a minute and a half of a frozen playlist.
         private const val MAX_IDLE_POLLS = 20
     }

@@ -7,7 +7,6 @@ package app.opentv.ui.settings
 
 import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -48,7 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.opentv.R
@@ -58,12 +56,15 @@ import app.opentv.backup.BackupFallback
 import app.opentv.backup.BackupFile
 import app.opentv.backup.BackupManager
 import app.opentv.backup.BackupStorage
+import app.opentv.backup.NasBackups
 import app.opentv.backup.SavedBackup
 import app.opentv.backup.StoredBackup
 import app.opentv.backup.UsbVolume
+import app.opentv.core.ServiceLocator
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -84,8 +85,10 @@ fun BackupScreen(onBack: () -> Unit) {
     var confirmCredentials by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
-    var toRestore by remember { mutableStateOf<BackupFile?>(null) }
-    var report by remember { mutableStateOf<BackupManager.RestoreReport?>(null) }
+    val graph = remember { ServiceLocator.get(context) }
+    val nas = remember { NasBackups(graph.settings) }
+    // The names of the backups on the share, while one is being chosen; null otherwise.
+    var onNas by remember { mutableStateOf<List<String>?>(null) }
     val storage = remember { BackupStorage(context) }
     // A picker-less save that just landed, with whether it holds logins.
     var savedHere by remember { mutableStateOf<Pair<SavedBackup, Boolean>?>(null) }
@@ -97,17 +100,55 @@ fun BackupScreen(onBack: () -> Unit) {
 
     LaunchedEffect(Unit) { withContext(Dispatchers.IO) { runCatching { storage.clearShareCopies() } } }
 
-    fun loadForRestore(uri: Uri) {
+    /** Reads a backup and asks about it; the rest is up to [app.opentv.backup.Restores]. */
+    fun loadForRestore(unreadable: Int, read: suspend () -> BackupFile) {
+        message = null
+        busy = true
         scope.launch {
             try {
-                toRestore = readBackup(context, uri)
+                graph.restores.offer(read())
             } catch (e: BackupException) {
                 message = context.getString(
                     if (e.reason == BackupException.Reason.TOO_NEW) R.string.backup_too_new else R.string.backup_not_a_backup,
                 )
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                message = context.getString(R.string.backup_not_a_backup)
+                message = context.getString(unreadable)
             }
+            busy = false
+        }
+    }
+
+    fun saveOnNas() {
+        message = null
+        busy = true
+        val withLogins = includeCredentials
+        scope.launch {
+            message = try {
+                val text = BackupCodec.encode(BackupManager.from(context).export(withLogins))
+                context.getString(R.string.backup_nas_saved, nas.save(text, graph.serverDevice.name, System.currentTimeMillis()))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                context.getString(R.string.sync_nas_failed)
+            }
+            busy = false
+        }
+    }
+
+    fun showBackupsOnNas() {
+        message = null
+        busy = true
+        scope.launch {
+            try {
+                onNas = nas.list()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                message = context.getString(R.string.sync_nas_failed)
+            }
+            busy = false
         }
     }
 
@@ -144,7 +185,7 @@ fun BackupScreen(onBack: () -> Unit) {
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        loadForRestore(uri)
+        loadForRestore(R.string.backup_not_a_backup) { readBackup(context, uri) }
     }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 24.dp)) {
@@ -184,6 +225,9 @@ fun BackupScreen(onBack: () -> Unit) {
                             if (usb.isEmpty()) saveWithoutPicker(name, null) else chooseWhere = name to usb
                         }
                     }) { Text(stringResource(R.string.backup_export_button)) }
+                    if (nas.isSetUp) {
+                        OutlinedButton(enabled = !busy, onClick = ::saveOnNas) { Text(stringResource(R.string.backup_nas_save)) }
+                    }
                 }
             }
             Card {
@@ -199,6 +243,9 @@ fun BackupScreen(onBack: () -> Unit) {
                         if (!launched) showSavedBackups()
                     }) {
                         Text(stringResource(R.string.backup_import_button))
+                    }
+                    if (nas.isSetUp) {
+                        OutlinedButton(enabled = !busy, onClick = ::showBackupsOnNas) { Text(stringResource(R.string.backup_nas_choose)) }
                     }
                 }
             }
@@ -296,7 +343,7 @@ fun BackupScreen(onBack: () -> Unit) {
                             itemsIndexed(list, key = { _, b -> b.uri.toString() }) { index, backup ->
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     TextButton(
-                                        onClick = { found = null; loadForRestore(backup.uri) },
+                                        onClick = { found = null; loadForRestore(R.string.backup_not_a_backup) { readBackup(context, backup.uri) } },
                                         modifier = Modifier.weight(1f).let { if (index == 0) it.focusRequester(first) else it },
                                     ) {
                                         Column(Modifier.fillMaxWidth()) {
@@ -326,6 +373,34 @@ fun BackupScreen(onBack: () -> Unit) {
             },
             confirmButton = {
                 TextButton(onClick = { found = null }) { Text(stringResource(R.string.common_cancel)) }
+            },
+        )
+    }
+
+    onNas?.let { names ->
+        val first = remember { FocusRequester() }
+        AlertDialog(
+            onDismissRequest = { onNas = null },
+            title = { Text(stringResource(R.string.backup_fallback_list_title)) },
+            text = {
+                if (names.isEmpty()) {
+                    Text(stringResource(R.string.backup_fallback_list_empty), style = MaterialTheme.typography.bodyLarge)
+                } else {
+                    LazyColumn(Modifier.heightIn(max = 320.dp)) {
+                        itemsIndexed(names) { index, name ->
+                            TextButton(
+                                onClick = { onNas = null; loadForRestore(R.string.sync_nas_failed) { nas.read(name) } },
+                                modifier = Modifier.fillMaxWidth().let { if (index == 0) it.focusRequester(first) else it },
+                            ) {
+                                Text(name.removePrefix("opentv-backup-").removeSuffix(".json"), Modifier.fillMaxWidth())
+                            }
+                        }
+                    }
+                    LaunchedEffect(names) { runCatching { first.requestFocus() } }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { onNas = null }) { Text(stringResource(R.string.common_cancel)) }
             },
         )
     }
@@ -366,70 +441,6 @@ fun BackupScreen(onBack: () -> Unit) {
             },
         )
     }
-
-    toRestore?.let { file ->
-        AlertDialog(
-            onDismissRequest = { toRestore = null },
-            title = { Text(stringResource(R.string.backup_restore_confirm_title)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(
-                        stringResource(
-                            R.string.backup_restore_summary,
-                            SimpleDateFormat("d MMM yyyy, HH:mm", Locale.getDefault()).format(Date(file.createdAtMillis)),
-                        ),
-                    )
-                    Text(pluralStringResource(R.plurals.backup_restore_providers, file.sources.size, file.sources.size))
-                    Text(pluralStringResource(R.plurals.backup_restore_channels, file.channels.size, file.channels.size))
-                    if (!file.includesCredentials && file.sources.isNotEmpty()) {
-                        Text(stringResource(R.string.backup_restore_no_logins), color = MaterialTheme.colorScheme.error)
-                    }
-                    Text(stringResource(R.string.backup_restore_merge_note))
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    toRestore = null
-                    busy = true
-                    message = null
-                    scope.launch {
-                        val result = runCatching { BackupManager.from(context).restore(file) }
-                        busy = false
-                        result.onSuccess { report = it }
-                            .onFailure { message = context.getString(R.string.backup_restore_failed) }
-                    }
-                }) { Text(stringResource(R.string.backup_restore_button)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { toRestore = null }) { Text(stringResource(R.string.common_cancel)) }
-            },
-        )
-    }
-
-    report?.let { r ->
-        AlertDialog(
-            onDismissRequest = {},
-            title = { Text(stringResource(R.string.backup_restored_title)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(R.string.backup_restored_summary, r.providersAdded, r.providersReused, r.channelChoicesApplied, r.remindersRestored))
-                    if (r.providersNeedingLogin.isNotEmpty()) {
-                        Text(
-                            stringResource(R.string.backup_restored_need_login, r.providersNeedingLogin.joinToString(", ")),
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                    }
-                    if (r.providersFromCopy.isNotEmpty()) {
-                        Text(stringResource(R.string.backup_restored_from_copy, r.providersFromCopy.joinToString(", ")))
-                    }
-                    if (r.waiting > 0) Text(pluralStringResource(R.plurals.backup_restored_waiting, r.waiting, r.waiting))
-                    Text(stringResource(R.string.backup_restored_restart))
-                }
-            },
-            // Settings are read into memory at start-up; a restart is the honest way to pick them all up.
-            confirmButton = { TextButton(onClick = { restartApp(context) }) { Text(stringResource(R.string.backup_restart)) } },
-        )
-    }
 }
 
 private suspend fun writeBackup(context: Context, uri: Uri, includeCredentials: Boolean) {
@@ -440,8 +451,8 @@ private suspend fun writeBackup(context: Context, uri: Uri, includeCredentials: 
     }
 }
 
-/** A backup is a few hundred kilobytes; anything far larger is not one. */
-private const val MAX_BACKUP_BYTES = 20L * 1024 * 1024
+/** With the channels of a very big playlist in it a backup has some ten megabytes; anything far larger is not one. */
+private const val MAX_BACKUP_BYTES = 64L * 1024 * 1024
 
 private suspend fun readBackup(context: Context, uri: Uri): BackupFile = withContext(Dispatchers.IO) {
     val bytes = context.contentResolver.openInputStream(uri)!!.use { input ->
@@ -456,10 +467,4 @@ private suspend fun readBackup(context: Context, uri: Uri): BackupFile = withCon
         buffer.toByteArray()
     }
     BackupCodec.decode(bytes.toString(Charsets.UTF_8))
-}
-
-private fun restartApp(context: Context) {
-    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
-    context.startActivity(Intent.makeRestartActivityTask(launch.component))
-    Runtime.getRuntime().exit(0)
 }

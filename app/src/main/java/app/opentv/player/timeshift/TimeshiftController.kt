@@ -11,7 +11,11 @@ import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.Timeline
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.common.util.UriUtil
+import androidx.media3.exoplayer.hls.HlsManifest
 import app.opentv.player.PlayerController
+import app.opentv.recording.HlsPlaylist
+import app.opentv.recording.HlsSegmentFeed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -73,6 +77,7 @@ class TimeshiftController(
     private var baseline: Long? = null
     private var playWhenLocalReady = false
     private val ticker: Job
+    private val end: Job
 
     init {
         if (STALE_CLEANED.compareAndSet(false, true)) LocalTimeshiftBuffer.cleanUpStale(context)
@@ -80,6 +85,13 @@ class TimeshiftController(
             while (isActive) {
                 tick()
                 delay(TICK_MILLIS)
+            }
+        }
+        end = scope.launch {
+            controller.state.collect {
+                // Nothing more comes of the buffer: the channel broke off for good, or for longer than
+                // there was video for. It may be back, and waiting for it is the player's business.
+                if (onLocal && (it is PlayerController.State.Ended || it is PlayerController.State.Error && !it.canRetry)) backToChannel()
             }
         }
     }
@@ -154,8 +166,18 @@ class TimeshiftController(
         tick()
     }
 
+    /** The player is about to show something else, or nothing. */
+    fun leave() {
+        stopBuffer()
+        live = null
+        onLocal = false
+        baseline = null
+        _status.value = Status()
+    }
+
     fun release() {
         ticker.cancel()
+        end.cancel()
         stopBuffer()
     }
 
@@ -178,11 +200,19 @@ class TimeshiftController(
 
     private fun startLocal(playWhenReady: Boolean) {
         val request = live ?: return
+        // Where it is playing from now, which for some channels is more than the request says.
+        val address = (controller.address ?: request.url).takeUnless { request.served?.singleUse == true }
+        val paused = placeOnScreen()
+        captureBaseline()
+        // Closer to live than the player was, it would be ahead of the channel it had been playing.
+        val fromLive = maxOf(baselineMillis(), LocalTimeshiftBuffer.LIVE_OFFSET_MILLIS)
         // Let go of the provider before the buffer connects: a one-connection account would
         // otherwise see the second connection refused, or the first one cut. The paused picture
         // stays on screen while the buffer fills.
         controller.player.stop()
-        val local = LocalTimeshiftBuffer(context, httpClient, request.url, request.userAgent, bufferMillis())
+        val local = LocalTimeshiftBuffer(
+            context, httpClient, address, request.userAgent, bufferMillis(), controller.asking(request), paused,
+        )
         buffer = local
         playWhenLocalReady = playWhenReady
         local.start()
@@ -191,7 +221,7 @@ class TimeshiftController(
             local.ready.first { it }
             if (buffer !== local) return@launch
             onLocal = true
-            baseline = LocalTimeshiftBuffer.LIVE_OFFSET_MILLIS
+            baseline = fromLive
             controller.play(
                 PlayerController.Request(
                     url = Uri.fromFile(local.playlistFile).toString(),
@@ -200,24 +230,56 @@ class TimeshiftController(
                     isLive = true,
                     sourceId = request.sourceId,
                     liveTargetOffsetMillis = LocalTimeshiftBuffer.LIVE_OFFSET_MILLIS,
+                    bufferOf = request.url,
                 ),
                 debounce = false,
             )
-            // From the start of the buffer, which is the moment of the pause.
-            controller.player.seekTo(0L)
+            // From where it was paused, or else the start of the buffer: that is the moment of the pause.
+            controller.player.seekTo(local.startMillis)
             controller.player.playWhenReady = playWhenLocalReady
             tick()
         }
         scope.launch {
             local.failed.first { it }
             if (buffer !== local) return@launch
-            // Couldn't buffer this one: back to the channel itself, live, and say so.
-            stopBuffer()
-            onLocal = false
-            controller.play(request, debounce = false)
+            // Couldn't buffer this one, so say so.
+            backToChannel()
             _failures.value++
-            _status.value = Status(mode = TimeshiftMath.Mode.LOCAL)
         }
+    }
+
+    /** Which piece of a channel in pieces is on the screen. Null for a channel that is a single stream. */
+    private fun placeOnScreen(): LocalTimeshiftBuffer.Place? {
+        val player = controller.player
+        val list = (player.currentManifest as? HlsManifest)?.mediaPlaylist ?: return null
+        val position = player.currentPosition.coerceAtLeast(0L) * 1_000L
+        val index = list.segments.indexOfLast { it.relativeStartTimeUs <= position }
+        if (index < 0) return null
+        // Only plain ones: for the rest it takes what else the playlist says about them.
+        val pieces = list.segments.withIndex().drop(index).filter { (_, piece) ->
+            piece.fullSegmentEncryptionKeyUri == null && piece.initializationSegment == null && piece.byteRangeLength == C.LENGTH_UNSET.toLong()
+        }.map { (i, piece) ->
+            HlsPlaylist.Segment(
+                sequence = list.mediaSequence + i,
+                url = UriUtil.resolve(list.baseUri, piece.url),
+                afterBreak = i > 0 && list.segments[i - 1].relativeDiscontinuitySequence != piece.relativeDiscontinuitySequence,
+            )
+        }
+        return LocalTimeshiftBuffer.Place(
+            number = list.mediaSequence + index,
+            millis = (position - list.segments[index].relativeStartTimeUs) / 1_000L,
+            pieces = HlsSegmentFeed.Known(list.baseUri, pieces),
+        )
+    }
+
+    /** Gives the buffer up for the channel itself, live. */
+    private fun backToChannel() {
+        val request = live ?: return
+        stopBuffer()
+        onLocal = false
+        baseline = null
+        controller.play(request, debounce = false)
+        _status.value = Status(mode = TimeshiftMath.Mode.LOCAL)
     }
 
     private fun stopBuffer() {
@@ -251,8 +313,12 @@ class TimeshiftController(
 
     private fun baselineMillis(): Long = baseline ?: 0L
 
-    private fun safetyMillis(): Long =
-        if (onLocal) LocalTimeshiftBuffer.CHUNK_MILLIS * 2 else NATIVE_SAFETY_MILLIS
+    /** How close to the start of the window is too close, as it moves on. */
+    private fun safetyMillis(): Long = when {
+        !onLocal -> NATIVE_SAFETY_MILLIS
+        buffer?.isFull == true -> LocalTimeshiftBuffer.CHUNK_MILLIS * 2
+        else -> 0L
+    }
 
     private fun tick() {
         val mode = currentMode()

@@ -16,6 +16,7 @@ import app.opentv.data.model.EpgChannelAlias
 import app.opentv.data.model.EpgFeed
 import app.opentv.data.model.Programme
 import app.opentv.data.model.Source
+import app.opentv.data.model.SourceKind
 import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.parser.GuideAddresses
 import app.opentv.data.parser.GuideCompression
@@ -28,6 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -70,6 +72,11 @@ class EpgRepository(
     private val api: XtreamApi,
     private val http: OkHttpClient,
     private val settings: AppSettings,
+    /** Asks a media server for the guide of its own channels between two times. */
+    private val serverGuide: suspend (Source, feedId: Long, fromUtcMillis: Long, toUtcMillis: Long) -> List<Programme> =
+        { _, _, _, _ -> emptyList() },
+    /** Where the guide for a tuner's channels is. Asked every time, because the address holds a key that changes daily. */
+    private val tunerGuide: suspend (Source) -> String = { error("No guide for tuners here.") },
 ) {
 
     /**
@@ -88,6 +95,8 @@ class EpgRepository(
         val programmesWritten: Int,
         val channelsMatched: Int,
         val channelsTotal: Int,
+        /** How many of [feedsFailed] are guides of the user's own server or tuner. */
+        val ownFeedsFailed: Int = 0,
     )
 
     // ---- Reads -----------------------------------------------------------------------------
@@ -256,6 +265,8 @@ class EpgRepository(
     suspend fun ensureFeeds() {
         removeOrphanedFeeds()
         for (source in sourceDao.enabled()) {
+            // A media server only has a guide if it has a tuner, and most have none.
+            if (source.kind.isMediaServer && channelDao.countForSource(source.id) == 0) continue
             if (feedDao.forProvider(source.id) == null) {
                 feedDao.insert(
                     EpgFeed(
@@ -292,10 +303,17 @@ class EpgRepository(
 
             var succeeded = 0
             var failed = 0
+            var ownFailed = 0
             var written = 0
 
+            val interval = refreshIntervalMillis(settings.epgRefreshHours.value)
+            val own = sourceDao.enabled().filter { it.kind.isOwn }.associate { it.id to it.kind }
+
             for (feed in feedDao.enabled()) {
-                if (!force && nowUtcMillis - feed.lastSyncMillis < refreshIntervalMillis(settings.epgRefreshHours.value)) {
+                val from = own[feed.providerSourceId].takeIf { feed.url == null }
+                // The maker of the tuners asks not to be bothered more than about once a day.
+                val fresh = if (from == SourceKind.HDHOMERUN) maxOf(interval, TUNER_GUIDE_MILLIS) else interval
+                if (!force && nowUtcMillis - feed.lastSyncMillis < fresh) {
                     succeeded++
                     continue
                 }
@@ -313,11 +331,13 @@ class EpgRepository(
                         // Every window came back empty: the panel holds a guide for a
                         // window it was never asked for, or holds none at all.
                         failed++
+                        if (from != null) ownFailed++
                         feedDao.markSynced(feed.id, feed.lastSyncMillis, result.reason)
                         Log.w(TAG, "Feed '${feed.name}' is empty: ${result.reason}")
                     }
                     is FeedResult.Failed -> {
                         failed++
+                        if (from != null) ownFailed++
                         // The stamp is NOT advanced on failure, so the next sync retries
                         // rather than waiting out the interval on a feed that never landed.
                         feedDao.markSynced(feed.id, feed.lastSyncMillis, result.reason)
@@ -331,7 +351,7 @@ class EpgRepository(
             }
 
             val (matched, total) = runMatcher()
-            SyncSummary(succeeded, failed, written, matched, total)
+            SyncSummary(succeeded, failed, written, matched, total, ownFailed)
         }
 
     private sealed interface FeedResult {
@@ -349,7 +369,9 @@ class EpgRepository(
     }
 
     private suspend fun syncFeed(feed: EpgFeed, nowUtcMillis: Long): FeedResult {
-        val windows = guideWindows(feed)
+        val provider = if (feed.url == null) feed.providerSourceId?.let { sourceDao.byId(it) } else null
+        if (provider?.kind?.isMediaServer == true) return syncServerFeed(feed, provider, nowUtcMillis)
+        val windows = if (provider?.kind == SourceKind.HDHOMERUN) listOf(GuideWindow(null, null)) else guideWindows(feed)
         // Every row this refresh writes carries the next stamp, so once it lands the rows it
         // replaced can be told apart from the rows it wrote.
         val stamp = programmeDao.latestStamp(feed.id) + 1
@@ -366,6 +388,44 @@ class EpgRepository(
             }
         }
         return empty ?: FeedResult.Failed("Download failed.")
+    }
+
+    /**
+     * The guide of a media server's own channels. Asked for a day at a time, because a server with
+     * hundreds of them takes its time over a week.
+     */
+    private suspend fun syncServerFeed(feed: EpgFeed, server: Source, nowUtcMillis: Long): FeedResult {
+        val stamp = programmeDao.latestStamp(feed.id) + 1
+        val named = HashSet<String>()
+        var written = 0
+        try {
+            for (day in 0 until SERVER_GUIDE_DAYS) {
+                val from = nowUtcMillis - SERVER_GUIDE_PAST_MILLIS + day * DAY_MILLIS
+                val programmes = serverGuide(server, feed.id, from, from + DAY_MILLIS)
+                // The end of what the server knows. It may have nothing for today and still have tomorrow.
+                if (programmes.isEmpty() && written > 0) break
+                programmes.chunked(BATCH_SIZE).forEach { rows -> programmeDao.upsertAll(rows.map { it.copy(syncStamp = stamp) }) }
+                programmes.mapTo(named) { it.epgChannelId }
+                written += programmes.size
+            }
+            if (written == 0) return FeedResult.Empty("The server has no guide for its channels.")
+            // So that the same channel from another provider can use this guide too.
+            channelDao.forSource(server.id).mapNotNull { channel ->
+                val id = channel.epgChannelId?.takeIf { it in named } ?: return@mapNotNull null
+                EpgChannelAlias(
+                    feedId = feed.id,
+                    epgId = id,
+                    displayName = channel.name,
+                    normalizedKey = ChannelNameNormalizer.normalize(channel.name).groupKey,
+                )
+            }.chunked(BATCH_SIZE).forEach { aliasDao.upsertAll(it) }
+            programmeDao.deleteSuperseded(feed.id, stamp)
+            return FeedResult.Success(written, named.size)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return FeedResult.Failed(e.message ?: "Download failed.")
+        }
     }
 
     /**
@@ -399,6 +459,10 @@ class EpgRepository(
         val batch = ArrayList<Programme>(BATCH_SIZE)
         val aliases = ArrayList<EpgChannelAlias>(256)
         var written = 0
+        // A tuner and its guide agree on the numbers of the channels, but not always on the names.
+        val tuner = if (feed.url == null) feed.providerSourceId?.let { sourceDao.byId(it) }?.takeIf { it.kind == SourceKind.HDHOMERUN } else null
+        val byNumber = tuner?.let { source -> channelDao.forSource(source.id).associate { it.streamId to it.name } }.orEmpty()
+        var numbered: Pair<String, String>? = null
 
         try {
             var programmeCount = 0
@@ -410,12 +474,14 @@ class EpgRepository(
                     val stats = XmltvParser.parse(
                         input = stream,
                         feedId = feed.id,
+                        onChannelNumbers = { id, numbers -> numbered = numbers.firstNotNullOfOrNull { byNumber[it] }?.let { id to it } },
                         onChannelAlias = { id, displayName ->
+                            val name = numbered?.takeIf { it.first == id }?.second ?: displayName ?: id
                             aliases += EpgChannelAlias(
                                 feedId = feed.id,
                                 epgId = id,
-                                displayName = displayName ?: id,
-                                normalizedKey = ChannelNameNormalizer.normalize(displayName ?: id).groupKey,
+                                displayName = name,
+                                normalizedKey = ChannelNameNormalizer.normalize(name).groupKey,
                             )
                         },
                         onProgramme = { programme ->
@@ -490,6 +556,7 @@ class EpgRepository(
             feed.providerSourceId != null -> {
                 val source: Source = sourceDao.byId(feed.providerSourceId)
                     ?: throw IllegalStateException("Provider for this guide no longer exists.")
+                if (source.kind == SourceKind.HDHOMERUN) return GuideCompression.open(openUrl(tunerGuide(source)))
                 // The panel is asked for exactly as much guide as the app is going to keep:
                 // asking for more would only be thrown away by the next prune.
                 api.openEpgStream(
@@ -522,19 +589,30 @@ class EpgRepository(
      * Returns (channels with a working guide id, total channels).
      */
     suspend fun runMatcher(): Pair<Int, Int> {
+        if (copiesAreOne) channelDao.shareEpgOverrides()
         val aliases = aliasDao.all()
-        val index = EpgMatcher.buildIndex(aliases.map { it.epgId to it.displayName })
+        // The guide of a server or tuner at home names the same channels as a provider's does, and
+        // two answers to one name count as none. So each of those is asked by itself, and last.
+        val homes = sourceDao.observeAll().first().filter { it.kind.isOwn }.map { it.id }.toSet()
+        val homeOf = feedDao.all().filter { it.url == null && it.providerSourceId in homes }.associate { it.id to it.providerSourceId }
+        val (fromHome, others) = aliases.partition { it.feedId in homeOf }
+        val guides = (listOf(others) + fromHome.groupBy { it.feedId }.values)
+            .map { guide -> EpgMatcher.buildIndex(guide.map { it.epgId to it.displayName }) }
+        // What a tuner's guide has is filed under the tuner's own names, so those need no guessing.
+        val filed = fromHome.associate { (homeOf[it.feedId] to it.displayName) to it.epgId }
         // Only ids that actually have programmes count as "working" — a match against a
         // channel the guide lists but never fills is a guide that looks broken.
         val populated = programmeDao.channelIdsWithProgrammes().toHashSet()
 
         val channels = channelDao.allForMatching()
+        val listed = channels.mapTo(HashSet()) { it.groupKey }
         var matched = 0
         val changed = ArrayList<Pair<Long, String?>>()
 
         for (channel in channels) {
-            // By name, not the stored groupKey: see EpgMatcher.Index.matchName.
-            val newMatch = index.matchName(channel.name)
+            // By name, not the stored groupKey: see EpgMatcher.matchName.
+            val newMatch = filed[channel.sourceId to channel.name]?.takeIf { channel.epgChannelId == null && it in populated }
+                ?: EpgMatcher.matchName(channel.name, guides, listed)
             if (newMatch != channel.matchedEpgId) {
                 changed += channel.id to newMatch
             }
@@ -553,8 +631,14 @@ class EpgRepository(
         return matched to channels.size
     }
 
+    /**
+     * The viewer picks a guide for the channel, null for the automatic one. Which of its copies the
+     * list shows and which one is played are two questions, so all of them get it.
+     */
     suspend fun setManualOverride(channelId: Long, epgId: String?) =
-        channelDao.setEpgOverride(channelId, epgId)
+        if (copiesAreOne) channelDao.setEpgOverrideForCopies(channelId, epgId) else channelDao.setEpgOverride(channelId, epgId)
+
+    private val copiesAreOne: Boolean get() = settings.playlistMode.value == AppSettings.PlaylistMode.MERGED
 
     /** Guide channels to offer when the viewer picks a channel's guide by hand. */
     suspend fun searchGuideChannels(query: String, limit: Int = 60): List<EpgChannelAlias> =
@@ -576,11 +660,12 @@ class EpgRepository(
 
     /**
      * Programmes whose title or description mentions [query], not yet finished, each paired with
-     * the channels it airs on. See [GuideSearch] for the ranking.
+     * the channels it airs on, as far as [visible] has them. See [GuideSearch] for the ranking.
      */
     suspend fun searchProgrammes(
         query: String,
         nowUtcMillis: Long,
+        visible: VisibleChannels,
         limit: Int = GuideSearch.RESULT_LIMIT,
     ): List<GuideSearch.Hit> = withContext(Dispatchers.IO) {
         // The guide belongs to Live TV: with that section switched off, Search finds no programmes.
@@ -593,7 +678,7 @@ class EpgRepository(
             .filter { it.endUtcMillis > nowUtcMillis }
         if (found.isEmpty()) return@withContext emptyList()
         val ids = found.map { it.epgChannelId }.distinct()
-        val channels = ids.chunked(ID_CHUNK / 3).flatMap { channelDao.byEpgIds(it) }
+        val channels = ids.chunked(ID_CHUNK / 3).flatMap { channelDao.byEpgIds(it) }.filter(visible::lists)
         GuideSearch.rank(query, found, channels, nowUtcMillis, limit)
     }
 
@@ -656,6 +741,15 @@ class EpgRepository(
         const val BATCH_SIZE = 500
 
         private const val DAY_MILLIS = 86_400_000L
+
+        /** How much guide to ask a media server for: enough for a week's reminders and recordings. */
+        private const val SERVER_GUIDE_DAYS = 7
+
+        /** The maker of the tuners asks for 20 to 28 hours between two downloads. */
+        private val TUNER_GUIDE_MILLIS = TimeUnit.HOURS.toMillis(20)
+
+        /** What is on now began a while ago, and a server is asked for what ends after a time. */
+        private const val SERVER_GUIDE_PAST_MILLIS = 2 * 3_600_000L
 
         /** How far ahead the guide window reaches — a day and a bit of the next. */
         private const val GUIDE_LOOKAHEAD_DAYS = 2

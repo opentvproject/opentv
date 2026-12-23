@@ -6,9 +6,10 @@
 package app.opentv.ui.onboarding
 
 import android.widget.Toast
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -25,11 +25,15 @@ import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import app.opentv.ui.ChoiceChip
 import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -69,6 +73,8 @@ fun AddSourceScreen(
     viewModel: SourcesViewModel,
     onFinished: () -> Unit,
     editingSourceId: Long? = null,
+    /** Get everything from another device instead. Null where something is set up already. */
+    onCopy: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     // The QR "set it up from your phone" flow only makes sense on a TV — it serves a setup page
@@ -85,6 +91,11 @@ fun AddSourceScreen(
     // Editing an existing provider always uses the direct form (the fields are pre-filled, and there
     // is nothing to pair); only a fresh add on a TV offers the phone-pairing QR first.
     var usePhone by remember { mutableStateOf(isTelevision && editingSourceId == null) }
+    // What the form opens on when the pairing screen is left for it.
+    var startKind by remember { mutableStateOf(SourceKind.XTREAM) }
+    // A server that couldn't be signed in to with what the phone sent, and why.
+    var sent by remember { mutableStateOf<Source?>(null) }
+    var sentError by remember { mutableStateOf<String?>(null) }
     // Changing the mode here moves the screen with it: picking "phone" leaves the pairing
     // screen for the direct form, picking "TV" goes back to the QR. Only on a change — the
     // "type it here" button must not bounce the viewer back into the pairing screen.
@@ -101,8 +112,28 @@ fun AddSourceScreen(
             // Even on a failed sync, leave the pairing screen: the source is already saved, so the
             // home screen shows either the guide (success) or a recoverable error (failure) rather
             // than stranding the user on an endless "Got it — connecting…" spinner.
-            onReceived = { draft -> viewModel.saveAndSync(draft) { onFinished() } },
+            // A server of one's own isn't saved until it has let us in, so there the form takes over.
+            onReceived = { draft ->
+                var saved = false
+                viewModel.saveAndSync(draft, adding = true, onSaved = { saved = true }) {
+                    if (saved) {
+                        onFinished()
+                    } else {
+                        sent = draft
+                        sentError = viewModel.ui.value.syncMessage
+                        startKind = draft.kind
+                        usePhone = false
+                    }
+                }
+            },
             onCancel = { usePhone = false },
+            onOwnServer = {
+                sent = null
+                sentError = null
+                startKind = SourceKind.PLEX
+                usePhone = false
+            },
+            onCopy = onCopy,
         )
         return
     }
@@ -115,7 +146,14 @@ fun AddSourceScreen(
         editingSourceId?.let { id -> ui.sources.firstOrNull { it.id == id } }
     }
 
-    var kind by remember(existing?.id) { mutableStateOf(existing?.kind ?: SourceKind.XTREAM) }
+    var kind by remember(existing?.id) { mutableStateOf(existing?.kind ?: startKind) }
+    // The row a first attempt left behind when the provider couldn't be loaded, so that trying
+    // again with a corrected password changes that one instead of adding another.
+    var savedId by rememberSaveable { mutableLongStateOf(0L) }
+    fun save(draft: Source) {
+        val again = if (draft.id == 0L) draft.copy(id = savedId) else draft
+        viewModel.saveAndSync(again, adding = editingSourceId == null, onSaved = { savedId = it }) { ok -> if (ok) onFinished() }
+    }
     var name by remember(existing?.id) { mutableStateOf(existing?.name ?: "") }
     var url by remember(existing?.id) { mutableStateOf(existing?.url ?: "") }
     var username by remember(existing?.id) { mutableStateOf(existing?.username ?: "") }
@@ -129,10 +167,7 @@ fun AddSourceScreen(
     // Editing copies onto the existing row, so id, enabled state, live format and last-sync stamp
     // are preserved; a fresh add starts from a blank Source (id 0, so save() inserts).
     fun draft(): Source = (existing ?: Source(name = "", kind = kind, url = "")).copy(
-        name = name.ifBlank {
-            if (kind == SourceKind.M3U) context.getString(R.string.onboarding_default_playlist_name)
-            else context.getString(R.string.onboarding_default_provider_name)
-        },
+        name = name,
         kind = kind,
         url = url,
         username = username.takeIf { it.isNotBlank() },
@@ -147,6 +182,7 @@ fun AddSourceScreen(
         SourceKind.XTREAM -> username.isNotBlank() && password.isNotBlank()
         SourceKind.M3U -> true
         SourceKind.STALKER -> mac.isNotBlank()
+        else -> true
     }
 
     Column(
@@ -171,6 +207,11 @@ fun AddSourceScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
+            if (onCopy != null) {
+                Spacer(Modifier.height(16.dp))
+                OutlinedButton(onClick = onCopy) { Text(stringResource(R.string.copy_from_device)) }
+            }
+
             Spacer(Modifier.height(24.dp))
 
             // The mode, asked once and up front — it decides how the whole app behaves, so it
@@ -184,31 +225,59 @@ fun AddSourceScreen(
                 Spacer(Modifier.height(20.dp))
             }
 
-            // The three provider names are long, and a phone in portrait has not the width
-            // for all three: the last one used to be squeezed into a column of letters.
-            // Scrolling the row sideways is the same answer the player's transport row got.
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-            ) {
-                FilterChip(
-                    selected = kind == SourceKind.XTREAM,
-                    onClick = { kind = SourceKind.XTREAM },
-                    label = { Text(stringResource(R.string.onboarding_xtream_login)) },
+            // A server of one's own is another matter than a login from a provider, and changing
+            // one into the other would leave nothing of it: each only while it's being added, or
+            // to its own kind.
+            if (existing?.kind?.isOwn != true) {
+                KindChips(
+                    title = stringResource(R.string.onboarding_kind_iptv),
+                    kinds = listOf(
+                        SourceKind.XTREAM to stringResource(R.string.onboarding_xtream_login),
+                        SourceKind.M3U to stringResource(R.string.onboarding_m3u_url),
+                        SourceKind.STALKER to stringResource(R.string.onboarding_stalker_portal),
+                    ),
+                    selected = kind,
+                    takeFocus = isTelevision && existing == null,
+                    onSelect = { kind = it },
                 )
-                FilterChip(
-                    selected = kind == SourceKind.M3U,
-                    onClick = { kind = SourceKind.M3U },
-                    label = { Text(stringResource(R.string.onboarding_m3u_url)) },
-                )
-                FilterChip(
-                    selected = kind == SourceKind.STALKER,
-                    onClick = { kind = SourceKind.STALKER },
-                    label = { Text(stringResource(R.string.onboarding_stalker_portal)) },
-                )
+                if (editingSourceId == null) {
+                    Spacer(Modifier.height(12.dp))
+                    KindChips(
+                        title = stringResource(R.string.onboarding_kind_own),
+                        kinds = listOf(SourceKind.PLEX, SourceKind.JELLYFIN, SourceKind.EMBY, SourceKind.HDHOMERUN)
+                            .map { it to it.productName },
+                        selected = kind,
+                        takeFocus = isTelevision,
+                        onSelect = { kind = it },
+                    )
+                }
+                Spacer(Modifier.height(20.dp))
             }
 
-            Spacer(Modifier.height(20.dp))
+            if (kind.isOwn) {
+                sentError?.takeIf { sent?.kind == kind }?.let { error ->
+                    Card(Modifier.fillMaxWidth()) {
+                        Text(
+                            error,
+                            Modifier.padding(16.dp),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                    Spacer(Modifier.height(16.dp))
+                }
+                OwnServerForm(
+                    kind = kind,
+                    existing = existing,
+                    sent = sent?.takeIf { it.kind == kind },
+                    isTelevision = isTelevision,
+                    saving = ui.syncing,
+                    failed = ui.saveFailed,
+                    message = ui.syncMessage,
+                    onSave = ::save,
+                )
+                return@Column
+            }
 
             RemoteTextField(
                 value = name,
@@ -228,6 +297,7 @@ fun AddSourceScreen(
                             SourceKind.XTREAM -> stringResource(R.string.onboarding_server_address)
                             SourceKind.M3U -> stringResource(R.string.onboarding_playlist_url)
                             SourceKind.STALKER -> stringResource(R.string.onboarding_portal_url)
+                            else -> stringResource(R.string.onboarding_server_address)
                         },
                     )
                 },
@@ -237,6 +307,7 @@ fun AddSourceScreen(
                             SourceKind.XTREAM -> stringResource(R.string.onboarding_server_help)
                             SourceKind.M3U -> stringResource(R.string.onboarding_playlist_help)
                             SourceKind.STALKER -> stringResource(R.string.onboarding_portal_help)
+                            else -> ""
                         },
                     )
                 },
@@ -359,7 +430,7 @@ fun AddSourceScreen(
                     }
                 }
                 Button(
-                    onClick = { viewModel.saveAndSync(draft()) { ok -> if (ok) onFinished() } },
+                    onClick = { save(draft()) },
                     enabled = canSubmit && !ui.testing && !ui.syncing,
                 ) {
                     Text(if (ui.syncing) stringResource(R.string.onboarding_working) else stringResource(R.string.onboarding_save_load))
@@ -380,6 +451,34 @@ fun AddSourceScreen(
                 stringResource(R.string.onboarding_privacy_note),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** One group of the kinds of provider there are. They go on to a second line where they don't fit on one. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KindChips(
+    title: String,
+    kinds: List<Pair<SourceKind, String>>,
+    selected: SourceKind,
+    takeFocus: Boolean,
+    onSelect: (SourceKind) -> Unit,
+) {
+    val focus = remember { FocusRequester() }
+    // With a remote there has to be somewhere to start from.
+    LaunchedEffect(Unit) {
+        if (takeFocus && kinds.any { it.first == selected }) runCatching { focus.requestFocus() }
+    }
+    Text(title, style = MaterialTheme.typography.titleMedium)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        for ((kind, name) in kinds) {
+            ChoiceChip(
+                selected = kind == selected,
+                onClick = { onSelect(kind) },
+                label = name,
+                modifier = if (kind == selected) Modifier.focusRequester(focus) else Modifier,
             )
         }
     }

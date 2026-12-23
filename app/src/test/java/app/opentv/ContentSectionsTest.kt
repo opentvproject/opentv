@@ -19,10 +19,10 @@ import app.opentv.data.model.Programme
 import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
-import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.EpgRepository
+import app.opentv.testing.TestCatalog
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -55,19 +55,7 @@ class ContentSectionsTest {
         settings = AppSettings.get(context)
         allOn()
         val http = OkHttpClient()
-        catalog = CatalogRepository(
-            sourceDao = db.sources(),
-            channelDao = db.channels(),
-            categoryDao = db.categories(),
-            movieDao = db.movies(),
-            seriesDao = db.series(),
-            episodeDao = db.episodes(),
-            positionDao = db.positions(),
-            api = XtreamApi(http),
-            stalkerApi = StalkerApi(http),
-            http = http,
-            settings = settings,
-        )
+        catalog = TestCatalog(db, settings, http).repository
         epg = EpgRepository(
             programmeDao = db.programmes(),
             feedDao = db.epgFeeds(),
@@ -215,9 +203,10 @@ class ContentSectionsTest {
                 ),
             ),
         )
-        assertThat(epg.searchProgrammes("harbour", now)).isNotEmpty()
+        val visible = catalog.observeVisible().first()
+        assertThat(epg.searchProgrammes("harbour", now, visible)).isNotEmpty()
 
         settings.setLiveEnabled(false)
-        assertThat(epg.searchProgrammes("harbour", now)).isEmpty()
+        assertThat(epg.searchProgrammes("harbour", now, visible)).isEmpty()
     }
 }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -30,8 +31,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LinearProgressIndicator
+import kotlinx.coroutines.flow.map
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.CheckCircleOutline
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.Downloading
@@ -72,18 +77,19 @@ import app.opentv.R
 import app.opentv.data.model.DownloadStatus
 import app.opentv.data.model.Episode
 import app.opentv.data.model.Movie
+import app.opentv.data.model.PlaybackPosition
 import app.opentv.data.model.Series
-import app.opentv.data.model.StremioStream
 import app.opentv.data.parser.displayTitle
 import app.opentv.player.ExternalPlayer
 import androidx.compose.runtime.produceState
 import androidx.compose.material.icons.filled.Folder
 import app.opentv.core.AppSettings
+import app.opentv.core.ServiceLocator
 import app.opentv.data.work.DownloadSizes
 import app.opentv.data.work.Downloads
 import app.opentv.ui.isCompactWidth
 import app.opentv.ui.VodViewModel
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import androidx.compose.ui.window.Dialog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -114,9 +120,7 @@ fun MovieDetailScreen(
     val hasAddons by viewModel.hasAddons.collectAsState()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    // null = the add-on picker is closed; a (possibly empty) list = show it. Separate flag for the spinner.
-    var addonStreams by remember(movieId) { mutableStateOf<List<StremioStream>?>(null) }
-    var addonLoading by remember(movieId) { mutableStateOf(false) }
+    var choosingStream by remember(movieId) { mutableStateOf(false) }
     val downloadState by viewModel.downloadFlow("movie:$movieId").collectAsState(initial = null)
     var downloadPicker by remember(movieId) { mutableStateOf(false) }
 
@@ -196,13 +200,7 @@ fun MovieDetailScreen(
                     DetailButton(
                         icon = Icons.Filled.Extension,
                         label = stringResource(R.string.vod_addon_sources),
-                    ) {
-                        addonLoading = true
-                        scope.launch {
-                            addonStreams = viewModel.addonStreams(m)
-                            addonLoading = false
-                        }
-                    }
+                    ) { choosingStream = true }
                 }
             }
         }
@@ -223,95 +221,16 @@ fun MovieDetailScreen(
         }
     }
 
-    if (addonLoading || addonStreams != null) {
+    if (choosingStream) {
         AddonStreamPicker(
-            loading = addonLoading,
-            streams = addonStreams.orEmpty(),
+            find = { viewModel.addonStreams(m) },
             onPick = { stream ->
-                addonStreams = null
+                choosingStream = false
+                viewModel.remember(stream)
                 onPlayUrl("movie:${m.id}", stream.url, m.displayTitle)
             },
-            onDismiss = { addonStreams = null; addonLoading = false },
+            onDismiss = { choosingStream = false },
         )
-    }
-}
-
-/**
- * The picker shown when the user taps "Add-on sources" on a film: a spinner while streams are
- * fetched, then the list each add-on returned (already filtered to directly-playable URLs). Picking
- * one plays it through the normal VOD player.
- */
-@Composable
-private fun AddonStreamPicker(
-    loading: Boolean,
-    streams: List<StremioStream>,
-    onPick: (StremioStream) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    Dialog(onDismissRequest = onDismiss) {
-        Column(
-            Modifier
-                .fillMaxWidth().widthIn(max = 560.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.surface)
-                .padding(20.dp),
-        ) {
-            Text(
-                stringResource(R.string.vod_addon_pick_title),
-                style = MaterialTheme.typography.titleLarge,
-            )
-            Spacer(Modifier.height(12.dp))
-            when {
-                loading -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(modifier = Modifier.height(22.dp).width(22.dp), strokeWidth = 2.dp)
-                    Spacer(Modifier.width(12.dp))
-                    Text(stringResource(R.string.vod_addon_loading), style = MaterialTheme.typography.bodyMedium)
-                }
-                streams.isEmpty() -> Text(
-                    stringResource(R.string.vod_addon_none),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                else -> LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.height(360.dp),
-                ) {
-                    items(streams, key = { it.url }) { stream -> AddonStreamRow(stream, onPick) }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun AddonStreamRow(stream: StremioStream, onPick: (StremioStream) -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .onFocusChanged { focused = it.isFocused }
-            .clip(RoundedCornerShape(10.dp))
-            .background(if (focused) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant)
-            .clickable { onPick(stream) }
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                stream.title,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                stream.addonName,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-            )
-        }
     }
 }
 
@@ -334,6 +253,7 @@ fun SeriesDetailScreen(
     BackHandler { onBack() }
     var series by remember(seriesId) { mutableStateOf<Series?>(null) }
     var moreLike by remember(seriesId) { mutableStateOf<List<Series>>(emptyList()) }
+    val playFocus = remember { FocusRequester() }
     val favFocus = remember { FocusRequester() }
 
     LaunchedEffect(seriesId) {
@@ -351,11 +271,6 @@ fun SeriesDetailScreen(
 
     if (s == null) { LoadingDetail(); return }
 
-    LaunchedEffect(s.id) {
-        delay(60)
-        runCatching { favFocus.requestFocus() }
-    }
-
     // Group episodes by season (seasons ascending, episodes ordered within each) — the classic
     // "episode-by-season" list.
     val seasons = remember(episodes) {
@@ -366,6 +281,27 @@ fun SeriesDetailScreen(
 
     var seasonToDownload by remember(s.id) { mutableStateOf<Int?>(null) }
     val downloads by viewModel.downloadsByKey().collectAsState(initial = emptyMap())
+    // What has been watched, for the tick and the progress line on each episode.
+    val watchContext = LocalContext.current
+    val watchGraph = remember { app.opentv.core.ServiceLocator.get(watchContext) }
+    val watchProfile by watchGraph.settings.activeProfileId.collectAsState()
+    val watchScope = rememberCoroutineScope()
+    val positions by remember(watchProfile) {
+        watchGraph.playbackPositions.observeEpisodes(watchProfile).map { list -> list.associateBy { it.mediaKey } }
+    }.collectAsState(initial = emptyMap())
+
+    val next = remember(episodes, positions) { nextUp(episodes, positions) }
+    // The remote's highlight belongs on the button that carries on with the show. That one isn't
+    // there until the episodes are, so it waits on the next, unless the viewer has moved on by then.
+    var placed by remember(s.id) { mutableStateOf(false) }
+    var onFavourite by remember { mutableStateOf(false) }
+    LaunchedEffect(s.id, next == null) {
+        delay(60)
+        if (next == null) runCatching { favFocus.requestFocus() }
+        else if (!placed || onFavourite) runCatching { playFocus.requestFocus() }
+        placed = true
+    }
+
     seasonToDownload?.let { season ->
         // Only what isn't already in the Library (or on its way there) is counted and queued.
         val eps = seasons[season].orEmpty().filter { ep ->
@@ -384,11 +320,21 @@ fun SeriesDetailScreen(
     LazyColumn(Modifier.fillMaxSize()) {
         item(key = "header") {
             DetailBackdrop(title = s.displayTitle, backdropUrl = s.backdropUrl, posterUrl = s.posterUrl, meta = seriesMeta(s)) {
+                if (next != null) {
+                    val verb = stringResource(if (next.begun) R.string.vod_resume else R.string.vod_watch_now)
+                    val ep = next.episode
+                    DetailButton(
+                        icon = Icons.Filled.PlayArrow,
+                        label = "$verb · S${ep.season}E${ep.episodeNumber}",
+                        primary = true,
+                        modifier = Modifier.focusRequester(playFocus),
+                    ) { onPlayEpisode("ep:${ep.id}", ep.streamUrl, ep.numberedTitle) }
+                }
                 DetailButton(
                     icon = if (s.favourite) Icons.Filled.Star else Icons.Outlined.StarOutline,
                     label = stringResource(if (s.favourite) R.string.common_remove_favourite else R.string.common_favourite),
-                    primary = true,
-                    modifier = Modifier.focusRequester(favFocus),
+                    primary = next == null,
+                    modifier = Modifier.focusRequester(favFocus).onFocusChanged { onFavourite = it.isFocused },
                 ) {
                     viewModel.toggleSeriesFavourite(s)
                     series = s.copy(favourite = !s.favourite)
@@ -420,12 +366,27 @@ fun SeriesDetailScreen(
                     // Beside the heading rather than at the far edge: a remote's Up/Down only finds
                     // it when it sits in line with the episode rows and the chips above.
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        SectionHeader(stringResource(R.string.vod_season, season))
+                        SectionHeader(seasonName(season))
                         SeasonDownloadButton { seasonToDownload = season }
                     }
                 }
                 items(eps, key = { it.id }) { ep ->
-                    EpisodeRow(ep, downloads["ep:${ep.id}"]?.status, onPlayEpisode) { viewModel.downloadEpisode(ep, s) }
+                    val key = "ep:${ep.id}"
+                    val position = positions[key]
+                    val playElsewhere = { ExternalPlayer.playVod(watchContext, ep.streamUrl, ep.numberedTitle, VOD_USER_AGENT) }
+                    EpisodeRow(
+                        label = "S${ep.season}E${ep.episodeNumber}",
+                        // Some portals only have numbers for them.
+                        title = ep.title.ifBlank { stringResource(R.string.vod_episode, ep.episodeNumber) },
+                        position = position,
+                        onPlay = { onPlayEpisode(key, ep.streamUrl, ep.numberedTitle) },
+                        onLongPress = playElsewhere,
+                        onToggleWatched = { watchScope.launch { watchGraph.toggleWatched(key, watchProfile, position) } },
+                    ) {
+                        // In sight, not only on a long press, which nobody found (#132).
+                        EpisodeIconButton(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.guide_open_external), onClick = playElsewhere)
+                        EpisodeDownloadButton(downloads[key]?.status) { viewModel.downloadEpisode(ep, s) }
+                    }
                 }
             }
         }
@@ -454,11 +415,13 @@ fun SeriesDetailScreen(
  * beside an intentional-looking placeholder card, never an empty rectangle.
  */
 @Composable
-private fun DetailBackdrop(
+internal fun DetailBackdrop(
     title: String,
     backdropUrl: String?,
     posterUrl: String?,
     meta: String,
+    /** The picture is no poster, and is to be seen as a whole. */
+    wholePoster: Boolean = false,
     actions: @Composable RowScope.() -> Unit,
 ) {
     Box(
@@ -505,7 +468,7 @@ private fun DetailBackdrop(
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                     verticalAlignment = Alignment.Bottom,
                 ) {
-                    HeroPosterCard(posterUrl = posterUrl, title = title)
+                    HeroPosterCard(posterUrl = posterUrl, title = title, whole = wholePoster)
                     Column(Modifier.weight(1f)) {
                         Text(
                             title,
@@ -538,7 +501,7 @@ private fun DetailBackdrop(
             horizontalArrangement = Arrangement.spacedBy(20.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
-            HeroPosterCard(posterUrl = posterUrl, title = title)
+            HeroPosterCard(posterUrl = posterUrl, title = title, whole = wholePoster)
             Column(Modifier.weight(1f)) {
                 Text(
                     title,
@@ -570,7 +533,7 @@ private fun DetailBackdrop(
  * hero's d-pad targets.
  */
 @Composable
-private fun HeroPosterCard(posterUrl: String?, title: String) {
+private fun HeroPosterCard(posterUrl: String?, title: String, whole: Boolean) {
     var posterFailed by remember(posterUrl) { mutableStateOf(false) }
     Box(
         Modifier
@@ -584,7 +547,7 @@ private fun HeroPosterCard(posterUrl: String?, title: String) {
             AsyncImage(
                 model = posterUrl,
                 contentDescription = title,
-                contentScale = ContentScale.Crop,
+                contentScale = if (whole) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier.matchParentSize(),
                 onError = { posterFailed = true },
             )
@@ -615,14 +578,16 @@ private fun HeroPosterCard(posterUrl: String?, title: String) {
  *
  * Rows bleed to the screen edge (their own 24dp content padding) rather than sitting inside a padded
  * Column, so a long cast list scrolls cleanly to the edge on a d-pad instead of stopping short.
+ *
+ * Without [onOpenPerson] the people are plain text, for titles that aren't from the library.
  */
 @Composable
-private fun DetailInfo(
+internal fun DetailInfo(
     plot: String?,
     cast: String?,
     director: String?,
     genre: String?,
-    onOpenPerson: (String) -> Unit,
+    onOpenPerson: ((String) -> Unit)?,
 ) {
     val genres = remember(genre) { splitNames(genre, ',', '|', '/') }
     val castList = remember(cast) { splitNames(cast, ',') }
@@ -633,7 +598,12 @@ private fun DetailInfo(
             ChipRow(genres.size, key = { genres[it] }) { GenreChip(genres[it]) }
             Spacer(Modifier.height(16.dp))
         }
-        plot?.takeIf { it.isNotBlank() }?.let { LabeledBlock(stringResource(R.string.vod_synopsis), it) }
+        plot?.takeIf { it.isNotBlank() }?.let { LabeledBlock(stringResource(R.string.vod_synopsis), it, reachable = onOpenPerson == null) }
+        if (onOpenPerson == null) {
+            if (castList.isNotEmpty()) LabeledBlock(stringResource(R.string.vod_cast), castList.joinToString(", "), reachable = true)
+            if (directors.isNotEmpty()) LabeledBlock(stringResource(R.string.vod_director), directors.joinToString(", "), reachable = true)
+            return@Column
+        }
         if (castList.isNotEmpty()) {
             Spacer(Modifier.height(18.dp))
             SectionLabel(stringResource(R.string.vod_cast))
@@ -672,9 +642,20 @@ private fun SectionLabel(label: String) {
     )
 }
 
+/** @param reachable a remote can go there, where there is nothing else below to bring it into view. */
 @Composable
-private fun LabeledBlock(label: String, value: String) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
+private fun LabeledBlock(label: String, value: String, reachable: Boolean = false) {
+    var focused by remember { mutableStateOf(false) }
+    Column(
+        if (!reachable) Modifier.fillMaxWidth().padding(horizontal = 24.dp) else Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 2.dp)
+            .onFocusChanged { focused = it.isFocused }
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (focused) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent)
+            .focusable()
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    ) {
         Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.height(4.dp))
         Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -738,7 +719,7 @@ private fun PersonChip(name: String, onClick: () -> Unit) {
 
 /** A focusable pill button for the hero — Watch/Resume and the favourite toggle. */
 @Composable
-private fun DetailButton(
+internal fun DetailButton(
     icon: ImageVector,
     label: String,
     modifier: Modifier = Modifier,
@@ -775,70 +756,108 @@ private fun DetailButton(
     }
 }
 
+/** What a season is called. The first ones have the number 0 for what isn't part of the story. */
+@Composable
+internal fun seasonName(season: Int): String =
+    if (season == 0) stringResource(R.string.vod_specials) else stringResource(R.string.vod_season, season)
+
+/** Ticks an episode off as watched, or takes the tick away again, and tells whoever keeps track of that as well. */
+internal suspend fun ServiceLocator.Graph.toggleWatched(key: String, profileId: Long, position: PlaybackPosition?) {
+    val watched = position?.isFinished != true
+    if (watched) playbackPositions.upsert(PlaybackPosition.watched(profileId, key, System.currentTimeMillis()))
+    else playbackPositions.delete(profileId, key)
+    watchReporter.marked(key, profileId, watched)
+}
+
 /**
- * One episode row: season/episode marker, title, and a focus highlight; plays on click, and a long
- * press (or held OK on a remote) opens it in an external player.
+ * One episode row: season/episode marker, title, and a focus highlight; plays on click. A long
+ * press, or held OK on a remote, does the same as one of the [buttons].
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun EpisodeRow(
-    ep: Episode,
-    downloadStatus: DownloadStatus?,
-    onPlay: (mediaKey: String, url: String, title: String) -> Unit,
-    onDownload: (Episode) -> Unit,
+internal fun EpisodeRow(
+    label: String?,
+    title: String,
+    position: PlaybackPosition?,
+    onPlay: () -> Unit,
+    onLongPress: (() -> Unit)?,
+    onToggleWatched: () -> Unit,
+    modifier: Modifier = Modifier,
+    buttons: @Composable RowScope.() -> Unit = {},
 ) {
     var focused by remember { mutableStateOf(false) }
-    val context = LocalContext.current
-    val title = "S${ep.season}E${ep.episodeNumber} · ${ep.title}"
+    val watched = position?.isFinished == true
+    val shape = RoundedCornerShape(8.dp)
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp, vertical = 3.dp)
-            .onFocusChanged { focused = it.isFocused }
-            .clip(RoundedCornerShape(8.dp))
-            .background(
-                if (focused) MaterialTheme.colorScheme.primaryContainer
-                else MaterialTheme.colorScheme.surface,
-            )
-            .then(
-                if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp))
-                else Modifier,
-            )
-            .combinedClickable(
-                onClick = { onPlay("ep:${ep.id}", ep.streamUrl, title) },
-                onLongClick = { ExternalPlayer.playVod(context, ep.streamUrl, title, VOD_USER_AGENT) },
-            )
-            .padding(14.dp),
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surface),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            "S${ep.season}E${ep.episodeNumber}",
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.width(72.dp),
-        )
-        Text(
-            ep.title,
-            style = MaterialTheme.typography.bodyLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        Spacer(Modifier.width(8.dp))
-        // In sight, not only on a long press, which nobody found (#132).
-        EpisodeIconButton(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.guide_open_external)) {
-            ExternalPlayer.playVod(context, ep.streamUrl, title, VOD_USER_AGENT)
+        Row(
+            Modifier
+                .weight(1f)
+                .onFocusChanged { focused = it.isFocused }
+                .clip(shape)
+                .background(if (focused) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+                .then(if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, shape) else Modifier)
+                .combinedClickable(onClick = onPlay, onLongClick = onLongPress)
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (label != null) {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.width(72.dp),
+                )
+            }
+            Column(Modifier.weight(1f)) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    // A watched episode steps back, so the next one to watch is the one that stands out.
+                    color = if (watched && !focused) MaterialTheme.colorScheme.onSurfaceVariant else Color.Unspecified,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                // Part-way through: a thin line shows how far.
+                if (position != null && !watched && position.fraction > 0.01f) {
+                    Spacer(Modifier.height(6.dp))
+                    LinearProgressIndicator(
+                        progress = { position.fraction },
+                        modifier = Modifier.fillMaxWidth(0.6f).height(3.dp).clip(RoundedCornerShape(2.dp)),
+                    )
+                }
+            }
         }
-        EpisodeDownloadButton(downloadStatus) { onDownload(ep) }
+        // Beside the part that plays and not in it: a remote doesn't get at a button within another one.
+        Spacer(Modifier.width(6.dp))
+        EpisodeIconButton(
+            if (watched) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircleOutline,
+            stringResource(if (watched) R.string.vod_mark_unwatched else R.string.vod_mark_watched),
+            tint = if (watched) MaterialTheme.colorScheme.primary else null,
+            onClick = onToggleWatched,
+        )
+        buttons()
+        Spacer(Modifier.width(6.dp))
     }
 }
 
 /** A small icon button on an episode row, styled like its download button. */
 @Composable
-private fun EpisodeIconButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+private fun EpisodeIconButton(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    tint: Color? = null,
+    onClick: () -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
     val bg = if (focused) MaterialTheme.colorScheme.primary else Color.Transparent
-    val fg = if (focused) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+    val fg = if (focused) MaterialTheme.colorScheme.onPrimary else tint ?: MaterialTheme.colorScheme.onSurfaceVariant
     Box(
         Modifier
             .clip(RoundedCornerShape(8.dp))
@@ -998,7 +1017,7 @@ private fun DownloadStorageRow(viewModel: VodViewModel, freeBytes: Long?, onChan
     val destination = remember { viewModel.downloadDestination() }
     val place = when (destination.target) {
         AppSettings.RecordingTarget.INTERNAL -> stringResource(R.string.vod_download_to_device)
-        AppSettings.RecordingTarget.SMB -> stringResource(R.string.vod_download_to_nas, destination.name)
+        AppSettings.RecordingTarget.SMB, AppSettings.RecordingTarget.NFS -> stringResource(R.string.vod_download_to_nas, destination.name)
         AppSettings.RecordingTarget.USB -> stringResource(R.string.vod_download_to_usb, destination.name)
     }.trim()
     Spacer(Modifier.height(4.dp))

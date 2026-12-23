@@ -45,7 +45,7 @@ import app.opentv.data.model.Reminder
 import app.opentv.reminders.ReminderAlarmReceiver
 import app.opentv.reminders.ReminderAlerts
 import app.opentv.reminders.ReminderTiming
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 
 /**

@@ -9,6 +9,7 @@ import android.content.Context
 import app.opentv.core.AppSettings
 import app.opentv.data.db.ChannelDao
 import app.opentv.data.model.Channel
+import app.opentv.data.model.SourceKind
 import app.opentv.data.repo.SourceRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -123,14 +124,20 @@ class StreamOptimizer(
      * useful part, and the next one carries on from where it stopped.
      */
     suspend fun targets(): List<Channel> = withContext(Dispatchers.IO) {
-        val enabled = sources.enabled().mapTo(HashSet()) { it.id }
+        // Not those with a few tuners of their own: every test would take one from the household.
+        val enabled = sources.enabled()
+            .filterNot { it.kind.isMediaServer || it.kind == SourceKind.HDHOMERUN }
+            .mapTo(HashSet()) { it.id }
         val favourites = channelDao.observeFavourites().first()
         val seeds = when (settings.optimiseScope.value) {
             SCOPE_ALL -> favourites + enabled.flatMap { channelDao.forSource(it) }
             SCOPE_CATEGORIES -> {
-                val ids = settings.optimiseCategories.value.toList()
+                val picked = settings.optimiseCategories.value
+                // Behind the bar is the number. Up to 0.15.8 that was all there was, for any provider.
+                val ids = picked.flatMapTo(LinkedHashSet<String>()) { listOf(it, it.substringAfter('|')) }
                 // In slices: SQLite caps how many values one query may be handed.
                 ids.chunked(400).flatMap { channelDao.observeInCategories(it).first() }
+                    .filter { AppSettings.categoryKey(it.sourceId, it.categoryId) in picked || it.categoryId in picked }
             }
             else -> favourites
         }

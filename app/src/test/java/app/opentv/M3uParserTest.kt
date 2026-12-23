@@ -179,6 +179,42 @@ class M3uParserTest {
     }
 
     @Test
+    fun `an entry named in another alphabet keeps the stream id it had`() {
+        // The key of its name has changed since 0.15.8, which is where this id is from.
+        val playlist = """
+            #EXTM3U
+            #EXTINF:-1 tvg-id="perviy.ru",Первый канал HD
+            http://example.com/hd.m3u8
+            #EXTINF:-1 tvg-id="perviy.ru",Первый канал FHD
+            http://example.com/fhd.m3u8
+        """.trimIndent()
+
+        assertThat(M3uParser.parse(playlist, sourceId = 1).channels.map { it.streamId })
+            .containsExactly("tvg:perviy.ru", "tvg:perviy.ru:1add716bcbd79005").inOrder()
+    }
+
+    @Test
+    fun `two channels in another alphabet that share a tvg-id both stay`() {
+        // 0.15.8 took the second and third for the first one listed again, and dropped them.
+        val playlist = """
+            #EXTM3U
+            #EXTINF:-1 tvg-id="ru",Первый канал HD
+            http://example.com/1.m3u8
+            #EXTINF:-1 tvg-id="ru",НТВ HD
+            http://example.com/2.m3u8
+            #EXTINF:-1 tvg-id="ru",ТНТ HD
+            http://example.com/3.m3u8
+            #EXTINF:-1 tvg-id="ru",НТВ HD
+            http://example.com/2.m3u8
+        """.trimIndent()
+
+        val channels = M3uParser.parse(playlist, sourceId = 1).channels
+        assertThat(channels.map { it.name }).containsExactly("Первый канал HD", "НТВ HD", "ТНТ HD").inOrder()
+        assertThat(channels.map { it.streamId }.distinct()).hasSize(3)
+        assertThat(M3uParser.parse(playlist, sourceId = 1).channels.map { it.streamId }).isEqualTo(channels.map { it.streamId })
+    }
+
+    @Test
     fun `channels without a tvg-id still get a stable id derived from the url`() {
         val playlist = """
             #EXTM3U
@@ -223,6 +259,15 @@ class M3uParserTest {
         """.trimIndent()
 
         assertThat(M3uParser.parse(playlist, sourceId = 1).channels.single().number).isEqualTo(101)
+    }
+
+    @Test
+    fun `channel numbers may have a point in them`() {
+        val written = listOf("5.1", "5-2", " 7 ", "0101", "12.10", "101.0", "five", "", "5.1.2", "-3", "99999999999")
+        val playlist = "#EXTM3U\n" + written.mapIndexed { i, n -> "#EXTINF:-1 tvg-id=\"c$i\" tvg-chno=\"$n\",Channel $i\nhttp://example.com/$i.m3u8\n" }.joinToString("")
+
+        assertThat(M3uParser.parse(playlist, sourceId = 1).channels.map { it.channelNumber?.toString() })
+            .containsExactly("5.1", "5.2", "7", "101", "12.10", "101", null, null, null, null, null).inOrder()
     }
 
     @Test

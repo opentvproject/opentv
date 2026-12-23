@@ -61,6 +61,8 @@ class LivePlaybackSession(
     }
 
     fun attach(surface: Surface) {
+        // Said now because a stream carried over from the guide is never "played" again below.
+        if (surface == Surface.PLAYER) VideoStarting.announce()
         attachedSurfaces += surface
         applyVolume()
         if (pendingHandoff == surface) {
@@ -114,8 +116,14 @@ class LivePlaybackSession(
         return false
     }
 
+    /**
+     * True while the picture is being cast to a television. The guide's preview stays off then:
+     * it would be a second stream from a provider that may allow only one.
+     */
+    var previewSuppressed: () -> Boolean = { false }
+
     fun playPreview(request: PlayerController.Request, debounce: Boolean): Boolean =
-        play(
+        if (previewSuppressed()) false else play(
             request = request,
             debounce = debounce,
             debounceMillis = if (debounce) GUIDE_SWITCH_DEBOUNCE_MILLIS else null,

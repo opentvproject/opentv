@@ -13,6 +13,7 @@ import app.opentv.data.db.ChannelDao
 import app.opentv.data.db.EpisodeDao
 import app.opentv.data.db.MovieDao
 import app.opentv.data.db.PlaybackPositionDao
+import app.opentv.data.db.RecordingDao
 import app.opentv.data.db.SeriesDao
 import app.opentv.data.db.SourceDao
 import app.opentv.data.model.Category
@@ -20,16 +21,25 @@ import app.opentv.data.model.Channel
 import app.opentv.data.model.Episode
 import app.opentv.data.model.LiveStreamFormat
 import app.opentv.data.model.Movie
+import app.opentv.data.model.Recording
 import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.parser.M3uParser
+import app.opentv.data.parser.RadioMarks
 import app.opentv.data.parser.VodTitleCleaner
+import app.opentv.data.remote.HdHomeRunApi
+import app.opentv.data.remote.PortalTitle
 import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.TmdbClient
 import app.opentv.data.remote.XtreamApi
+import app.opentv.data.repo.portal.PortalLibrary
+import app.opentv.data.repo.server.MediaServers
+import app.opentv.data.repo.server.ServerLibrary
+import app.opentv.player.ServedStream
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -38,10 +48,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
@@ -98,7 +112,8 @@ private val VOD_YEAR = Regex("""\b(19|20)\d{2}\b""")
  *
  * It folds only genuine quality variants: edition tokens [ChannelNameNormalizer] does not know
  * (IMAX, EXTENDED, 3D) stay in the name and keep those cuts separate — intended. Two same-named
- * films that both lack any year will merge, an accepted edge for a best-effort collapse.
+ * films that both lack any year will merge, an accepted edge for a best-effort collapse. A name
+ * the normaliser can make nothing of is only the same as itself.
  */
 internal fun collapseMovieVariants(movies: List<Movie>): List<MovieVariantGroup> {
     val groups = LinkedHashMap<String, MutableList<MovieVariant>>()
@@ -107,7 +122,8 @@ internal fun collapseMovieVariants(movies: List<Movie>): List<MovieVariantGroup>
         val bareName = VOD_YEAR.replace(movie.name, " ")
         val normalized = ChannelNameNormalizer.normalize(bareName)
         val year = movie.year ?: embeddedYear
-        val key = normalized.groupKey + "|" + (year?.toString() ?: "")
+        val title = if (normalized.keyFromName) normalized.groupKey else "#" + bareName.trim()
+        val key = title + "|" + (year?.toString() ?: "")
         groups.getOrPut(key) { mutableListOf() }
             .add(MovieVariant(movie, normalized.qualityLabel, normalized.qualityRank))
     }
@@ -134,14 +150,26 @@ class CatalogRepository(
     private val seriesDao: SeriesDao,
     private val episodeDao: EpisodeDao,
     private val positionDao: PlaybackPositionDao,
+    private val recordingDao: RecordingDao,
     private val api: XtreamApi,
     private val stalkerApi: StalkerApi,
+    private val mediaServers: MediaServers,
+    private val serverLibrary: ServerLibrary,
+    private val portalLibrary: PortalLibrary,
+    private val tuners: HdHomeRunApi,
     private val http: OkHttpClient,
     private val settings: AppSettings,
+    /** What a title played from a Stremio add-on is, by its media key. Null for any other key. */
+    private val addonTitle: suspend (mediaKey: String) -> TitleIdentity? = { null },
     /** Runs after a category re-fetch stores channels, to join them to the cached guide. */
     private val onLiveResynced: suspend () -> Unit = {},
     /** Runs after a provider is deleted, so its guides go with it (issue #109). */
     private val onSourceDeleted: suspend (Long) -> Unit = {},
+    /**
+     * Runs after a show's episodes are stored, and again once more is known about the show itself
+     * (its year, its public number), given its source and the provider's id for it.
+     */
+    private val onEpisodesStored: suspend (sourceId: Long, seriesId: String) -> Unit = { _, _ -> },
 ) {
 
     /** TMDB back-fill for VOD detail pages, gated on a user-supplied key. See [TmdbClient]. */
@@ -177,15 +205,63 @@ class CatalogRepository(
             favourites.inFavouriteOrder(order)
         }
 
+    /** Every radio station that isn't hidden, whatever its category. */
+    fun observeRadioStations(): Flow<List<Channel>> = channelDao.observeRadio()
+
     fun observeFavouriteMovies(): Flow<List<Movie>> = movieDao.observeFavourites()
 
     fun observeFavouriteSeries(): Flow<List<Series>> = seriesDao.observeFavourites()
 
-    /** Reactive number of visible channels on disk — the UI uses this to tell "guide still
-     * building" (channels exist) apart from "nothing loaded" (a failed or empty sync). */
-    fun observeChannelCount(): Flow<Int> = channelDao.observeVisibleCount()
+    /** Whether there are visible channels on disk, of one provider or of any — the UI uses this to tell
+     * "guide still building" (channels exist) apart from "nothing loaded" (a failed or empty sync). */
+    fun observeHasChannels(sourceId: Long? = null): Flow<Boolean> = channelDao.observeAnyVisible(sourceId)
 
     fun observeCategories(kind: StreamKind): Flow<List<Category>> = categoryDao.observe(kind)
+
+    /** The live categories that have a channel to show, as [AppSettings.categoryKey]s. */
+    fun observeFilledCategories(): Flow<Set<String>> =
+        categoryDao.observeFilled()
+            .map { rows -> rows.mapTo(HashSet<String>()) { AppSettings.categoryKey(it.sourceId, it.categoryId) } }
+            .distinctUntilChanged()
+
+    /**
+     * Which channels the viewer may be shown now. Changes when a category is switched off or hidden
+     * behind the PIN, and when the hidden ones are shown for this session.
+     */
+    fun observeVisible(): Flow<VisibleChannels> =
+        combine(ViewerRules.observe(settings), observeCategories(StreamKind.LIVE)) { rules, live -> rules.over(live) }
+            .distinctUntilChanged()
+            // Going by names, with a provider's thousand categories, is work to keep off the main thread.
+            .flowOn(Dispatchers.Default)
+
+    /** The channels to list now, of one provider or of all, for a list that is read once. */
+    suspend fun listedChannels(sourceId: Long? = null): List<Channel> = listed(observeChannels(sourceId))
+
+    /** The favourites to list now, likewise. */
+    suspend fun listedFavourites(): List<Channel> = listed(observeFavouriteChannels())
+
+    /**
+     * [channels] the way a list shows them: once each, however many copies the provider has, unless the
+     * viewer wants the provider's own list. [onScreen] stands for its copies, the best quality for others.
+     */
+    fun onceEach(channels: List<Channel>, onScreen: Channel): List<Channel> {
+        if (settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL) return channels
+        return channels.groupBy<Channel, Any> { it.groupKey.ifEmpty { it.id } }.map { (key, copies) ->
+            if (key == onScreen.groupKey || key == onScreen.id) onScreen else copies.maxBy { it.qualityRank }
+        }
+    }
+
+    /** Whether the viewer would find this channel in a list. Reads nothing while no category is closed. */
+    suspend fun mayList(channelId: Long): Boolean {
+        val rules = ViewerRules.observe(settings).first()
+        if (rules.off.isEmpty() && rules.behindPin.isEmpty) return true
+        return channel(channelId)?.let(rules.over(everyLiveCategory())::lists) ?: false
+    }
+
+    private suspend fun listed(channels: Flow<List<Channel>>): List<Channel> {
+        val visible = observeVisible().first()
+        return channels.first().filter(visible::lists)
+    }
 
     fun observeMovies(categoryId: String? = null, sourceId: Long? = null): Flow<List<Movie>> =
         movieDao.observe(categoryId, sourceId)
@@ -200,16 +276,17 @@ class CatalogRepository(
     // are checked properly here before the usual cap is applied. A section switched off in
     // Settings → Content finds nothing: its tab is hidden, so Search must not lead back into it.
     fun searchChannels(query: String): Flow<List<Channel>> =
-        whenSectionOn(settings.liveEnabled) { searchChannels(query, includeHidden = false) }
+        whenSectionOn(settings.liveEnabled) { searchChannels(query, includeHidden = false, observeVisible()) }
 
     /** The channel manager's search (Settings): a tool for tidying channels, so not gated. */
     fun searchChannelsIncludingHidden(query: String): Flow<List<Channel>> =
-        searchChannels(query, includeHidden = true)
+        searchChannels(query, includeHidden = true, flowOf(null))
 
-    private fun searchChannels(query: String, includeHidden: Boolean): Flow<List<Channel>> =
+    private fun searchChannels(query: String, includeHidden: Boolean, rules: Flow<VisibleChannels?>): Flow<List<Channel>> =
         channelDao.searchLoose(SearchFold.likePattern(query), query.trim(), includeHidden, SEARCH_LOOSE_LIMIT)
-            .map { rows ->
+            .combine(rules) { rows, visible ->
                 rows.asSequence()
+                    .filter { visible == null || visible.lists(it) }
                     .filter { SearchFold.matches(it.displayName, query) || SearchFold.matches(it.name, query) }
                     .take(SEARCH_LIMIT).toList()
             }
@@ -239,12 +316,74 @@ class CatalogRepository(
     }
 
     /**
-     * The IMDb id for a film, for Stremio add-on stream lookups. Resolved through the user's TMDB
-     * key (using the provider's TMDB id when present, else a title+year search). Null without a key
-     * or a match — the add-on feature stays inert rather than guessing.
+     * The IMDb id for a film, for Stremio add-on stream lookups: the provider's own, or else resolved
+     * through the user's TMDB key (using the provider's TMDB id when present, else a title+year
+     * search). Null without a match — the add-on feature stays inert rather than guessing.
      */
     suspend fun imdbIdFor(movie: Movie): String? = withContext(Dispatchers.IO) {
-        tmdb.imdbId(title = movie.name, year = movie.year, isMovie = true, tmdbId = movie.tmdbId)
+        TitleIdentity.imdb(movie.imdbId)
+            ?: tmdb.imdbId(title = movie.name, year = movie.year, isMovie = true, tmdbId = movie.tmdbId)
+    }
+
+    /**
+     * The name, year and public numbers of the film or episode [mediaKey] stands for. Null for
+     * anything else the player shows (a recording, catch-up), which has none.
+     */
+    suspend fun identify(mediaKey: String): TitleIdentity? = withContext(Dispatchers.IO) {
+        addonTitle(mediaKey)?.let { return@withContext it }
+        val id = mediaKey.substringAfter(':', "").toLongOrNull() ?: return@withContext null
+        when {
+            mediaKey.startsWith("movie:") -> movieDetail(id)?.let {
+                TitleIdentity.of(isMovie = true, it.name, it.year, it.imdbId, it.tmdbId)
+            }
+            mediaKey.startsWith("ep:") -> episodeDao.byId(id)?.let { episode ->
+                val show = seriesDao.byProviderId(episode.sourceId, episode.seriesId)
+                    ?.let { seriesDetail(it.id) ?: it } ?: return@withContext null
+                TitleIdentity.of(
+                    isMovie = false, show.name, show.year, show.imdbId, show.tmdbId, episode.season, episode.episodeNumber,
+                )
+            }
+            else -> null
+        }
+    }
+
+    /**
+     * [identify] for a whole list, from what is stored alone: no provider is asked about any of
+     * them. Leaves out what isn't a film or an episode, and what is no longer there.
+     */
+    suspend fun identifyStored(mediaKeys: Collection<String>): Map<String, TitleIdentity> = withContext(Dispatchers.IO) {
+        fun ids(prefix: String) = mediaKeys.filter { it.startsWith(prefix) }.mapNotNull { it.removePrefix(prefix).toLongOrNull() }
+        val episodes = episodesByIds(ids("ep:"))
+        val shows = seriesForProviderIds(episodes.values.map { it.seriesId })
+        buildMap {
+            for (key in mediaKeys) addonTitle(key)?.let { put(key, it) }
+            for ((id, film) in moviesByIds(ids("movie:"))) {
+                put("movie:$id", TitleIdentity.of(isMovie = true, film.name, film.year, film.imdbId, film.tmdbId))
+            }
+            for ((id, episode) in episodes) {
+                val show = shows[episode.sourceId to episode.seriesId] ?: continue
+                val title = TitleIdentity.of(
+                    isMovie = false, show.name, show.year, show.imdbId, show.tmdbId, episode.season, episode.episodeNumber,
+                )
+                put("ep:$id", title)
+            }
+        }
+    }
+
+    /**
+     * The IMDb number of a film, or of an episode's show: the source's own, else through the
+     * viewer's TMDB key. One found that way is kept, so it is only ever looked up once.
+     */
+    suspend fun imdbIdFor(mediaKey: String, title: TitleIdentity): String? = withContext(Dispatchers.IO) {
+        title.imdbId ?: tmdb.imdbId(title.title, title.year, title.isMovie, title.tmdbId)?.also { found ->
+            val id = mediaKey.substringAfter(':', "").toLongOrNull() ?: return@also
+            if (title.isMovie) {
+                movieDao.byId(id)?.let { movieDao.upsertAll(listOf(it.copy(imdbId = found))) }
+            } else {
+                episodeDao.byId(id)?.let { seriesDao.byProviderId(it.sourceId, it.seriesId) }
+                    ?.let { seriesDao.upsertAll(listOf(it.copy(imdbId = found))) }
+            }
+        }
     }
 
     suspend fun episode(id: Long): Episode? = episodeDao.byId(id)
@@ -274,10 +413,6 @@ class CatalogRepository(
             .associateBy { it.sourceId to it.seriesId }
     }
 
-    suspend fun movieByStreamUrl(url: String): Movie? = movieDao.byStreamUrl(url)
-
-    suspend fun episodeByStreamUrl(url: String): Episode? = episodeDao.byStreamUrl(url)
-
     suspend fun series(id: Long): app.opentv.data.model.Series? = seriesDao.byId(id)
 
     // ---- Netflix-style home feeds ---------------------------------------------------------------
@@ -288,22 +423,25 @@ class CatalogRepository(
     // per-genre LIKE query would multiply round-trips and match substrings). A later UI agent wraps
     // these into home rows and detail screens.
 
-    /** "Recently Added" movies, newest first. Reactive. */
-    fun recentlyAddedMovies(limit: Int = 30): Flow<List<Movie>> = movieDao.observeRecentlyAdded(limit)
+    /** "Recently Added" movies, newest first, of one provider or (null) of all of them. Reactive. */
+    fun recentlyAddedMovies(sourceId: Long? = null, limit: Int = 30): Flow<List<Movie>> =
+        movieDao.observeRecentlyAdded(limit, sourceId)
 
-    /** "Recently Added" series, newest first. Reactive. */
-    fun recentlyAddedSeries(limit: Int = 30): Flow<List<Series>> = seriesDao.observeRecentlyAdded(limit)
+    /** "Recently Added" series, newest first. Reactive. See [recentlyAddedMovies]. */
+    fun recentlyAddedSeries(sourceId: Long? = null, limit: Int = 30): Flow<List<Series>> =
+        seriesDao.observeRecentlyAdded(limit, sourceId)
 
-    /** Every movie, newest first — for a caller that wants to build its own groupings. */
-    suspend fun allMovies(): List<Movie> = withContext(Dispatchers.IO) { movieDao.all() }
+    /** Every movie, newest first, of one provider or (null) of all that are switched on — for a
+     *  caller that wants to build its own groupings. */
+    suspend fun allMovies(sourceId: Long? = null): List<Movie> = withContext(Dispatchers.IO) { movieDao.shown(sourceId) }
 
-    /** Every series, newest first. */
-    suspend fun allSeries(): List<Series> = withContext(Dispatchers.IO) { seriesDao.all() }
+    /** Every series, newest first. See [allMovies]. */
+    suspend fun allSeries(sourceId: Long? = null): List<Series> = withContext(Dispatchers.IO) { seriesDao.shown(sourceId) }
 
-    /** How many movies / series are on disk — a cheap COUNT the home screen uses to tell "the
+    /** How many movies / series those are — a cheap COUNT the home screen uses to tell "the
      *  library grew" from "unchanged since last open" without loading every row. */
-    suspend fun movieCount(): Int = withContext(Dispatchers.IO) { movieDao.count() }
-    suspend fun seriesCount(): Int = withContext(Dispatchers.IO) { seriesDao.count() }
+    suspend fun movieCount(sourceId: Long? = null): Int = withContext(Dispatchers.IO) { movieDao.shownCount(sourceId) }
+    suspend fun seriesCount(sourceId: Long? = null): Int = withContext(Dispatchers.IO) { seriesDao.shownCount(sourceId) }
 
     /**
      * Movies grouped by genre for the by-genre home rows: the [maxGenres] biggest genres, each with
@@ -312,11 +450,11 @@ class CatalogRepository(
      * are split on comma and pipe (see [splitGenres]).
      */
     suspend fun moviesByGenre(maxGenres: Int = 12, perGenre: Int = 30): List<GenreGroup<Movie>> =
-        withContext(Dispatchers.IO) { groupByGenre(movieDao.all(), Movie::genre, maxGenres, perGenre) }
+        withContext(Dispatchers.IO) { groupByGenre(movieDao.shown(), Movie::genre, maxGenres, perGenre) }
 
     /** Series grouped by genre for the by-genre home rows. See [moviesByGenre]. */
     suspend fun seriesByGenre(maxGenres: Int = 12, perGenre: Int = 30): List<GenreGroup<Series>> =
-        withContext(Dispatchers.IO) { groupByGenre(seriesDao.all(), Series::genre, maxGenres, perGenre) }
+        withContext(Dispatchers.IO) { groupByGenre(seriesDao.shown(), Series::genre, maxGenres, perGenre) }
 
     /**
      * Movies grouped by genre from an ALREADY-LOADED list — the single-scan path the home screen
@@ -340,7 +478,7 @@ class CatalogRepository(
      * only watched movies that carry no genre — it falls back to top-rated, then recently-added.
      */
     suspend fun recommendedMovies(profileId: Long, limit: Int = 30): List<Movie> =
-        withContext(Dispatchers.IO) { recommendFrom(movieDao.all(), watchedMovieIds(profileId), limit) }
+        withContext(Dispatchers.IO) { recommendFrom(movieDao.shown(), watchedMovieIds(profileId), limit) }
 
     /**
      * "Recommended for you" from an ALREADY-LOADED movie list — the single-scan path (see
@@ -397,7 +535,7 @@ class CatalogRepository(
         if (genres.isEmpty()) {
             return@withContext movieDao.similarByCategory(movie.sourceId, movie.categoryId, movie.id, limit)
         }
-        movieDao.all().asSequence()
+        movieDao.shown().asSequence()
             .filter { it.id != movie.id }
             .map { it to sharedGenreCount(it.genre, genres) }
             .filter { it.second > 0 }
@@ -459,7 +597,7 @@ class CatalogRepository(
         if (genres.isEmpty()) {
             return@withContext seriesDao.similarByCategory(series.sourceId, series.categoryId, series.id, limit)
         }
-        seriesDao.all().asSequence()
+        seriesDao.shown().asSequence()
             .filter { it.id != series.id }
             .map { it to sharedGenreCount(it.genre, genres) }
             .filter { it.second > 0 }
@@ -570,7 +708,10 @@ class CatalogRepository(
             }
         }
 
-        if (result != series) seriesDao.upsertAll(listOf(result))
+        if (result != series) {
+            seriesDao.upsertAll(listOf(result))
+            onEpisodesStored(result.sourceId, result.seriesId)
+        }
         result
     }
 
@@ -707,6 +848,9 @@ class CatalogRepository(
     /** Every live category (raw, un-folded), for the manager's category list. */
     suspend fun liveCategories(): List<Category> = categoryDao.allByKind(StreamKind.LIVE)
 
+    /** The same with those of providers that are switched off, for the PIN locks: these outlast that. */
+    suspend fun everyLiveCategory(): List<Category> = categoryDao.everyLive()
+
     /** Channel counts per (source, category) — the number shown next to each category. */
     suspend fun categoryChannelCounts(): List<app.opentv.data.db.CategoryChannelCount> =
         channelDao.channelCountsByCategory()
@@ -731,10 +875,18 @@ class CatalogRepository(
 
     /** Series episodes are fetched lazily — panels are slow and most series are never opened. */
     suspend fun ensureEpisodes(source: Source, seriesId: String) {
-        if (source.kind != SourceKind.XTREAM) return
-        runCatching { api.episodes(source, seriesId) }
-            .onSuccess { if (it.isNotEmpty()) episodeDao.upsertAll(it) }
-            .onFailure { Log.w(TAG, "Episode fetch failed for series $seriesId", it) }
+        if (!source.kind.hasVod) return
+        runCatching {
+            when {
+                source.kind.isMediaServer -> serverLibrary.syncEpisodes(source, seriesId)
+                source.kind == SourceKind.STALKER -> portalLibrary.syncEpisodes(source, seriesId)
+                else -> episodeDao.store(source.id, seriesId, api.episodes(source, seriesId))
+            }
+            onEpisodesStored(source.id, seriesId)
+        }.onFailure {
+            if (it is CancellationException) throw it
+            Log.w(TAG, "Episode fetch failed for series $seriesId", it)
+        }
     }
 
     /**
@@ -750,10 +902,9 @@ class CatalogRepository(
         val live =
             if (settings.liveEnabled.value && source.syncLive) syncLive(source, nowUtcMillis)
             else SyncResult.Success(0, 0, 0)
-        if (live is SyncResult.Success && source.kind == SourceKind.XTREAM) {
-            runCatching { syncXtreamVod(source, nowUtcMillis) }
-                .onFailure { Log.w(TAG, "VOD sync failed for source ${source.id}", it) }
-        }
+        // A provider that turned the login down for live TV won't take it for films either. A media
+        // server's live TV is a part of its own, and films don't have to wait for it.
+        if (live is SyncResult.Success || source.kind.isMediaServer) syncVod(source, nowUtcMillis, forMillis = PORTAL_PART_MILLIS)
         live
     }
 
@@ -764,6 +915,8 @@ class CatalogRepository(
                 SourceKind.XTREAM -> syncXtreamLive(source, nowUtcMillis)
                 SourceKind.M3U -> syncM3u(source, nowUtcMillis)
                 SourceKind.STALKER -> syncStalkerLive(source, nowUtcMillis)
+                SourceKind.JELLYFIN, SourceKind.EMBY, SourceKind.PLEX -> syncServerLive(source, nowUtcMillis)
+                SourceKind.HDHOMERUN -> syncTunerLive(source, nowUtcMillis)
             }
         } catch (e: CancellationException) {
             throw e
@@ -777,12 +930,24 @@ class CatalogRepository(
      * Movies + series — best-effort, meant to run in the background so a huge VOD list never
      * blocks live TV. Never throws: what could not be loaded comes back in the report, so the
      * Movies and Shows screens can say so instead of claiming the provider has nothing. Null for
-     * a source kind that has no VOD here (M3U, Stalker).
+     * a source kind that has no VOD here (an M3U playlist, a tuner).
+     *
+     * A large portal's list takes minutes to read. It may take [forMillis] of them, and goes on
+     * from there the next time. [progress] is told how far it is, from 0 to 1.
      */
-    suspend fun syncVod(source: Source, nowUtcMillis: Long): VodSyncReport? = withContext(Dispatchers.IO) {
-        if (source.kind != SourceKind.XTREAM) return@withContext null
+    suspend fun syncVod(
+        source: Source,
+        nowUtcMillis: Long,
+        forMillis: Long = Long.MAX_VALUE,
+        progress: (Float) -> Unit = {},
+    ): VodSyncReport? = withContext(Dispatchers.IO) {
+        if (!source.kind.hasVod) return@withContext null
         try {
-            syncXtreamVod(source, nowUtcMillis)
+            when {
+                source.kind.isMediaServer -> serverLibrary.syncTitles(source)
+                source.kind == SourceKind.STALKER -> portalLibrary.syncTitles(source, forMillis, progress)
+                else -> syncXtreamVod(source, nowUtcMillis)
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (t: Throwable) {
@@ -818,14 +983,7 @@ class CatalogRepository(
             )
         }
 
-        categoryDao.upsertAll(liveCategories)
-        applyPendingLiveHides()
-        val categoryNames = liveCategories.associate { it.id to it.name }
-        val (stored, skipped) = channels.splitOffCategories(source.id)
-        val rows = normalized(stored, categoryNames)
-        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
-        sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return SyncResult.Success(stored.size, 0, 0)
+        return SyncResult.Success(storeLive(source, liveCategories, channels, nowUtcMillis), 0, 0)
     }
 
     /**
@@ -837,32 +995,142 @@ class CatalogRepository(
     private suspend fun syncStalkerLive(source: Source, nowUtcMillis: Long): SyncResult {
         val liveCategories = stalkerApi.liveCategories(source)
         val channels = stalkerApi.liveChannels(source)
+        // Stored up to 0.15.8. Never anything in it.
+        categoryDao.delete(source.id, StreamKind.LIVE, StalkerApi.EVERYTHING)
         if (channels.isEmpty()) {
             return SyncResult.Failed(
                 "The portal returned no channels. The MAC may not be authorised, or its package is empty.",
                 null,
             )
         }
-        categoryDao.upsertAll(liveCategories)
+        return SyncResult.Success(storeLive(source, liveCategories, channels, nowUtcMillis), 0, 0)
+    }
+
+    /**
+     * The channels of a media server with a tuner set up, in a category named after the server. Most
+     * servers have none, which is nothing out of the ordinary. When there are none any more, the
+     * ones stored here go: it is the user's own server, so it isn't a list that was cut short.
+     */
+    private suspend fun syncServerLive(source: Source, nowUtcMillis: Long): SyncResult {
+        val channels = mediaServers.ask(source) { liveChannels(it) }
+        if (channels.isEmpty()) {
+            channelDao.deleteForSource(source.id)
+            categoryDao.deleteAllBut(source.id, StreamKind.LIVE, emptyList())
+            sourceDao.markCatalogSynced(source.id, nowUtcMillis)
+            return SyncResult.Success(0, 0, 0)
+        }
+        return SyncResult.Success(storeOwn(source, channels, nowUtcMillis), 0, 0)
+    }
+
+    /** What an HDHomeRun tuner receives. */
+    private suspend fun syncTunerLive(source: Source, nowUtcMillis: Long): SyncResult {
+        val channels = try {
+            tuners.channels(source)
+        } catch (e: IOException) {
+            // The router may have given it another address since.
+            tunerElsewhere(source)
+                ?: return SyncResult.Failed("${source.name} didn't answer. Check that the tuner is on, and that this device is on the same network.", e)
+        } catch (e: HdHomeRunApi.HdHomeRunException) {
+            // And something else may have been given the old one.
+            tunerElsewhere(source) ?: throw e
+        }
+        if (channels.isEmpty()) {
+            return SyncResult.Failed("${source.name} has no channels yet. Open ${source.url} in a browser and let it scan for them.", null)
+        }
+        return SyncResult.Success(storeOwn(source, channels, nowUtcMillis), 0, 0)
+    }
+
+    /** The channels of a tuner that isn't where it was, or null when it's nowhere else either. */
+    private suspend fun tunerElsewhere(source: Source): List<Channel>? {
+        val found = tuners.findAgain(source)?.url?.takeIf { it != source.url } ?: return null
+        moveTuner(source, found)
+        return tuners.channels(source.copy(url = found))
+    }
+
+    private suspend fun moveTuner(source: Source, url: String) {
+        sourceDao.setConnection(source.id, url, source.authToken)
+        // The channels themselves are about to be stored afresh. What was booked is not.
+        val from = source.url.toHttpUrlOrNull()?.host ?: return
+        val to = url.toHttpUrlOrNull()?.host ?: return
+        if (from != to) recordingDao.moveAddresses(source.id, "http://$from:", "http://$to:")
+    }
+
+    /** Stores the channels of a server or a tuner of the user's own, all in the one category named after it. */
+    private suspend fun storeOwn(source: Source, channels: List<Channel>, nowUtcMillis: Long): Int {
+        val category = Category(id = OWN_CHANNELS, sourceId = source.id, name = source.name, kind = StreamKind.LIVE)
+        return storeLive(source, listOf(category), channels.map { it.copy(categoryId = category.id) }, nowUtcMillis)
+    }
+
+    /**
+     * Stores a provider's live channels and returns how many were kept, those in switched-off
+     * categories aside. The categories stay complete, so one that is switched off is still listed to
+     * switch back on.
+     */
+    private suspend fun storeLive(source: Source, categories: List<Category>, channels: List<Channel>, nowUtcMillis: Long): Int {
+        categoryDao.upsertAll(categories)
         applyPendingLiveHides()
-        val categoryNames = liveCategories.associate { it.id to it.name }
+        val categoryNames = categories.associate { it.id to it.name }
         val (stored, skipped) = channels.splitOffCategories(source.id)
         val rows = normalized(stored, categoryNames)
         channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return SyncResult.Success(stored.size, 0, 0)
+        return stored.size
     }
 
     /**
      * The URL to actually feed the player for [channel]. Xtream/M3U channels already carry a playable
      * [Channel.streamUrl]; a Stalker channel's real URL is short-lived, so it's minted now via
-     * create_link from the channel's [Channel.cmd]. Falls back to the stored streamUrl if resolution
-     * fails, so the player surfaces an error rather than silently doing nothing.
+     * create_link from the channel's [Channel.cmd]. A media server has to open the channel first,
+     * which takes one of its tuners.
+     *
+     * When either can't, this throws, with a message that says why: the stored address plays nothing.
      */
     suspend fun resolvePlaybackUrl(channel: Channel, source: Source?): String {
+        if (source?.kind?.isMediaServer == true) return mediaServers.openLive(source, channel)
         if (source?.kind != SourceKind.STALKER) return channel.streamUrl
-        val cmd = channel.cmd?.takeIf { it.isNotBlank() } ?: return channel.streamUrl
-        return runCatching { stalkerApi.createLink(source, cmd) }.getOrNull() ?: channel.streamUrl
+        return stalkerApi.createLink(source, channel.cmd.orEmpty())
+    }
+
+    /** [channel] for the player, for one viewing, if its address has to be asked for; null if the stored one plays. */
+    fun served(channel: Channel, source: Source?): ServedStream? = when {
+        source == null -> null
+        source.kind.isMediaServer -> mediaServers.stream(source, channel)
+        source.kind == SourceKind.STALKER -> object : ServedStream {
+            // A portal's links stop working after a while, and many after a single use.
+            override val singleUse get() = true
+
+            override suspend fun open(converted: Boolean, afresh: Boolean): ServedStream.Opened? =
+                if (converted) null else ServedStream.Opened(resolvePlaybackUrl(channel, source))
+        }
+        else -> null
+    }
+
+    /**
+     * The film or episode stored under [address] for the player, for one viewing, if a portal has to
+     * be asked for it; null if it isn't one of those.
+     */
+    suspend fun served(address: String): ServedStream? {
+        val title = PortalTitle.of(address) ?: return null
+        return sourceDao.byId(title.sourceId)?.let { portalLibrary.stream(it, title) }
+    }
+
+    /**
+     * An address that plays the film or episode stored under [address], for something that can't ask
+     * for one itself. It is only good for a while.
+     */
+    suspend fun playable(address: String): String = served(address)?.open(converted = false, afresh = true)?.url ?: address
+
+    /**
+     * The same for a [recording]. The channel is found by the address stored with it: the id there
+     * is of the channel the viewer picked, and a clash may have moved the recording to another
+     * provider's copy of that.
+     */
+    suspend fun served(recording: Recording): ServedStream? {
+        val source = sourceDao.byId(recording.sourceId) ?: return null
+        if (!source.kind.isMediaServer && source.kind != SourceKind.STALKER) return null
+        val channel = channelDao.byAddress(source.id, recording.streamUrl)
+            ?: throw IOException("${source.name} doesn't have this channel any more.")
+        return served(channel, source)
     }
 
     /**
@@ -918,8 +1186,8 @@ class CatalogRepository(
         if (movieCategories.isNotEmpty() || seriesCategories.isNotEmpty()) {
             categoryDao.upsertAll(movieCategories + seriesCategories)
         }
-        if (movies.items.isNotEmpty()) movieDao.upsertAll(movies.items)
-        if (series.items.isNotEmpty()) seriesDao.upsertAll(series.items)
+        movieDao.store(source.id, movies.items)
+        seriesDao.store(source.id, series.items)
         return VodSyncReport(movies.failure, series.failure)
     }
 
@@ -993,21 +1261,11 @@ class CatalogRepository(
                 )
             }
 
-        // Categories stay complete, so a switched-off one is still listed to switch back on.
-        categoryDao.upsertAll(categories)
-        applyPendingLiveHides()
-        val categoryNames = categories.associate { it.id to it.name }
-        val (stored, skipped) = channels.splitOffCategories(source.id)
-        val rows = normalized(stored, categoryNames)
-        channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
-
         // If the playlist declared its own guide URL and the user did not set one, adopt it.
         if (source.epgUrl.isNullOrBlank() && !declaredEpgUrl.isNullOrBlank()) {
             sourceDao.update(source.copy(epgUrl = declaredEpgUrl))
         }
-
-        sourceDao.markCatalogSynced(source.id, nowUtcMillis)
-        return stored.size
+        return storeLive(source, categories, channels, nowUtcMillis)
     }
 
     /**
@@ -1063,11 +1321,15 @@ class CatalogRepository(
      * This one pass powers both headline features: [Channel.groupKey] folds quality
      * variants of a channel into a single row and is the join key for EPG matching, and
      * [Channel.displayName] is the cleaned name the UI shows instead of `UK| BBC ONE FHD`.
+     *
+     * Radio stations the provider did not mark itself are marked here, by the name of their category.
      */
     private fun normalized(
         channels: List<Channel>,
         categoryNames: Map<String, String>,
     ): List<Channel> {
+        // The category of the user's own server or tuner is called whatever they call that.
+        val radioCategories = categoryNames.filter { (id, name) -> id != OWN_CHANNELS && RadioMarks.isRadioCategory(name) }.keys
         val stamped = channels.map { channel ->
             val n = ChannelNameNormalizer.normalize(channel.name)
             var rank = n.qualityRank
@@ -1084,14 +1346,16 @@ class CatalogRepository(
                     if (rank == 0) rank = c.qualityRank
                 }
             }
+            val radio = channel.radio || channel.categoryId in radioCategories
             channel.copy(
                 displayName = n.baseName,
-                groupKey = n.groupKey,
+                groupKey = if (radio) RadioMarks.groupKey(n) else n.groupKey,
                 qualityRank = rank,
                 qualityLabel = label,
                 // Providers ship decorative separator rows ('#### UK GENERAL ####') as
                 // channels. They are headings, not channels — hide them on import.
                 hidden = channel.hidden || ChannelNameNormalizer.isSeparatorRow(channel.name),
+                radio = radio,
             )
         }
 
@@ -1113,15 +1377,15 @@ class CatalogRepository(
 
         val bySource = existing.groupBy { it.sourceId }
         var changed = 0
-        for ((_, channels) in bySource) {
-            val names = channelCategoryNames(channels)
+        for ((sourceId, channels) in bySource) {
+            val names = categoryDao.liveNamesFor(sourceId).associate { it.id to it.name }
             val renamed = normalized(channels, names)
             // Only write rows that actually changed, to keep the write small.
             val diff = renamed.filterIndexed { i, c ->
                 val old = channels[i]
                 c.displayName != old.displayName || c.groupKey != old.groupKey ||
                     c.qualityLabel != old.qualityLabel || c.qualityRank != old.qualityRank ||
-                    c.hidden != old.hidden
+                    c.hidden != old.hidden || c.radio != old.radio
             }
             if (diff.isNotEmpty()) {
                 diff.chunked(500).forEach { channelDao.upsertAll(it) }
@@ -1130,13 +1394,6 @@ class CatalogRepository(
         }
         Log.i(TAG, "Re-normalised $changed channels with the current normaliser")
         changed
-    }
-
-    /** Best-effort category-id → name map for a set of channels. */
-    private suspend fun channelCategoryNames(channels: List<Channel>): Map<String, String> {
-        val ids = channels.mapNotNull { it.categoryId }.toSet()
-        if (ids.isEmpty()) return emptyMap()
-        return categoryDao.namesFor(ids).associate { it.id to it.name }
     }
 
     /**
@@ -1202,7 +1459,43 @@ class CatalogRepository(
         }
     }
 
+    /**
+     * To be called after a provider's details were changed. An Xtream provider's login is part of
+     * every address stored for it, so a new password, or the provider's new domain, has to go in
+     * there as well: until it does, no film or booked recording works.
+     */
+    suspend fun sourceEdited(before: Source, after: Source) = withContext(Dispatchers.IO) {
+        if (before.kind.isMediaServer && after.kind.isMediaServer) {
+            mediaServers.signedInAgain(before, after)
+            // Somebody else's libraries can hold other films.
+            if (before.serverUserId != after.serverUserId) settings.setVodSyncedAtMillis(after.id, 0L)
+            return@withContext
+        }
+        if (before.kind == SourceKind.HDHOMERUN && before.url != after.url) return@withContext moveTuner(before, after.url)
+        if (before.kind == SourceKind.STALKER && (before.url != after.url || before.macAddress != after.macAddress)) {
+            // Another portal, or another subscription there: how far the old one was read says nothing about it.
+            portalLibrary.forget(after.id)
+            settings.setVodSyncedAtMillis(after.id, 0L)
+            return@withContext
+        }
+        if (before.kind != SourceKind.XTREAM || after.kind != SourceKind.XTREAM) return@withContext
+        val moves = api.addressPrefixes(before).zip(api.addressPrefixes(after)).filter { (from, to) -> from != to }
+        if (moves.isEmpty()) return@withContext
+        for ((from, to) in moves) {
+            channelDao.moveAddresses(after.id, from, to)
+            movieDao.moveAddresses(after.id, from, to)
+            episodeDao.moveAddresses(after.id, from, to)
+            recordingDao.moveAddresses(after.id, from, to)
+        }
+        // Another login can have other films behind it, so look again when Movies is next opened.
+        settings.setVodSyncedAtMillis(after.id, 0L)
+    }
+
     suspend fun deleteSource(sourceId: Long) = withContext(Dispatchers.IO) {
+        sourceDao.byId(sourceId)?.let {
+            if (it.kind.isMediaServer) serverLibrary.forget(it)
+            if (it.kind == SourceKind.STALKER) portalLibrary.forget(sourceId)
+        }
         channelDao.deleteForSource(sourceId)
         categoryDao.deleteForSource(sourceId)
         movieDao.deleteForSource(sourceId)
@@ -1214,6 +1507,12 @@ class CatalogRepository(
 
     companion object {
         private const val TAG = "CatalogRepository"
+
+        /** How much of a refresh of everything a portal's list of films may take up: the guide is waiting. */
+        private const val PORTAL_PART_MILLIS = 90_000L
+
+        /** The one category for all the channels of a media server or a tuner. */
+        private const val OWN_CHANNELS = "live"
 
         /** Most search results shown per kind. */
         private const val SEARCH_LIMIT = 200
@@ -1230,7 +1529,9 @@ class CatalogRepository(
          * group key rebuilt or they keep folding into the mainstream channel until a full sync.
          * 4: divider rows use the one rule shared with guide matching, which also knows banners
          * made of other decoration (`★★★ UK ★★★`) and rows of decoration alone.
+         * 5: channels in a radio category are marked as stations.
+         * 6: names in other alphabets have a key of their own, and keep their vowel signs.
          */
-        const val NORMALIZER_VERSION = 4
+        const val NORMALIZER_VERSION = 6
     }
 }

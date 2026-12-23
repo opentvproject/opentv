@@ -57,6 +57,10 @@
 -dontwarn org.ietf.jgss.**
 -dontwarn javax.security.**
 
+# Coil calls Android's Context by a name of its own, and only the compiler ever sees that name.
+# Coil's next versions bring this rule with them (coil-kt/coil#2885).
+-dontwarn coil3.PlatformContext
+
 # Bundled FFmpeg audio decoder (ffmpeg-audio/, issue #125). DefaultRenderersFactory finds the
 # renderer by name, and the native code calls back into the decoder, so neither may be renamed.
 -keepclasseswithmembernames class androidx.media3.decoder.ffmpeg.** {

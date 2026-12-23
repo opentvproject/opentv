@@ -18,8 +18,6 @@ import app.opentv.recording.SmbConfig
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.io.OutputStream
-import java.net.InetAddress
-import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
 import java.security.SecureRandom
@@ -96,7 +94,7 @@ class ManagerServer(
 
     fun start() {
         if (running) return
-        val host = lanAddress()
+        val host = LanAddress.find()
         if (host == null) {
             _state.value = State.Failed(
                 "This device doesn't appear to be on a network, so a phone or laptop can't reach it.",
@@ -245,10 +243,7 @@ class ManagerServer(
     private fun readBody(reader: BufferedReader, headers: Map<String, String>): String {
         val contentLength = (headers["content-length"]?.toIntOrNull() ?: 0)
             .coerceAtMost(MAX_BODY_BYTES)
-        if (contentLength <= 0) return ""
-        val buffer = CharArray(contentLength)
-        val read = reader.read(buffer, 0, contentLength)
-        return if (read > 0) String(buffer, 0, read) else ""
+        return PairingHttp.readBody(reader, contentLength)
     }
 
     // ---- Routes --------------------------------------------------------------------------------
@@ -412,12 +407,22 @@ class ManagerServer(
             return
         }
         val result = runBlocking {
-            val id = sourceRepository.save(draft)
+            val ready = runCatching { sourceRepository.prepared(draft) }
+                .getOrElse { return@runBlocking AddResultDto(ok = false, error = it.message ?: "Could not save the source.") }
+            val id = sourceRepository.save(ready)
             val saved = sourceRepository.byId(id)
                 ?: return@runBlocking AddResultDto(ok = false, error = "Could not save the source.")
             when (val r = catalog.syncLive(saved, System.currentTimeMillis())) {
                 is CatalogRepository.SyncResult.Success -> AddResultDto(ok = true, channels = r.channelCount)
-                is CatalogRepository.SyncResult.Failed -> AddResultDto(ok = false, error = r.reason)
+                is CatalogRepository.SyncResult.Failed -> when {
+                    // It has let us in, and its films are what it's there for.
+                    saved.kind.isMediaServer -> AddResultDto(ok = true, channels = 0)
+                    else -> {
+                        // "Could not add" has to mean just that, or the next try adds it twice.
+                        if (ready.id == 0L) catalog.deleteSource(id)
+                        AddResultDto(ok = false, error = r.reason)
+                    }
+                }
             }
         }
         writeJson(output, AddResultDto.serializer(), result)
@@ -446,10 +451,13 @@ class ManagerServer(
         when (k) {
             SourceKind.XTREAM -> if (username.isNullOrBlank() || password.isNullOrBlank()) return null
             SourceKind.STALKER -> if (mac.isNullOrBlank()) return null
-            SourceKind.M3U -> Unit
+            SourceKind.JELLYFIN, SourceKind.EMBY -> if (username.isNullOrBlank()) return null
+            SourceKind.M3U, SourceKind.HDHOMERUN -> Unit
+            // Plex has no login to type: it gives out a code, on the device itself.
+            SourceKind.PLEX -> return null
         }
         return Source(
-            name = name.trim().ifBlank { if (k == SourceKind.M3U) "Playlist" else "Provider" },
+            name = name.trim(),
             kind = k,
             url = url.trim(),
             username = username?.takeIf { it.isNotBlank() },
@@ -471,39 +479,8 @@ class ManagerServer(
         favourite = favourite,
         sortIndex = sortIndex,
         logo = logoUrl,
-        number = number,
+        number = channelNumber?.toString(),
     )
-
-    // ---- Finding our own address ---------------------------------------------------------------
-
-    /**
-     * The device's address on the LAN.
-     *
-     * Deliberately the same enumeration as [PairingServer.lanAddress] and [app.opentv.sync.SyncServer]
-     * (duplicated, not shared, to keep the servers independent): asks the interfaces rather than
-     * ConnectivityManager, because TV boxes are frequently on ethernet and the wifi-shaped API
-     * returns nothing useful when the box is wired.
-     */
-    private fun lanAddress(): String? {
-        val candidates = mutableListOf<InetAddress>()
-        runCatching {
-            for (nic in NetworkInterface.getNetworkInterfaces()) {
-                if (!nic.isUp || nic.isLoopback) continue
-                for (address in nic.inetAddresses) {
-                    if (address.isLoopbackAddress) continue
-                    if (address.hostAddress?.contains(':') == true) continue // IPv4 only
-                    if (PairingHttp.isPrivateAddress(address.hostAddress)) candidates += address
-                }
-            }
-        }.onFailure { Log.w(TAG, "Could not enumerate interfaces", it) }
-
-        // Prefer a real private range over a 169.254 self-assigned address, which means DHCP
-        // failed and nothing will be able to reach us anyway.
-        return candidates
-            .sortedBy { it.hostAddress?.startsWith("169.254") == true }
-            .firstOrNull()
-            ?.hostAddress
-    }
 
     private companion object {
         const val TAG = "ManagerServer"
@@ -543,7 +520,7 @@ class ManagerServer(
     val favourite: Boolean,
     val sortIndex: Int,
     val logo: String?,
-    val number: Int?,
+    val number: String?,
 )
 
 @Serializable private data class OkDto(val ok: Boolean = true)

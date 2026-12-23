@@ -10,6 +10,7 @@ import androidx.media3.common.C
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.ParserException
 import androidx.media3.common.PlaybackException
+import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.source.UnrecognizedInputFormatException
 
@@ -72,13 +73,19 @@ internal object StreamFormat {
      * @param declaredMimeType the MIME type the failing item was prepared with; null when Media3
      *   was left to guess.
      * @param isHlsFallback the failing item was already the retry as HLS.
+     * @param wasOn a broadcast that has been playing from this address. Whatever comes in its place now
+     *   says nothing about its format: the server isn't back yet.
      */
     fun recoveryFor(
         errorCode: Int,
         cause: Throwable?,
         declaredMimeType: String?,
         isHlsFallback: Boolean = false,
+        wasOn: Boolean = false,
     ): Recovery {
+        // A tuner said what is wrong, and asking again would only get the same answer.
+        if (PlaybackErrors.describeTuner(PlaybackErrors.tunerReason(cause)) != null) return Recovery.GIVE_UP
+        if (wasOn) return Recovery.RESTART
         // Read as HLS it could not be parsed either: the stream is neither, and reading it again
         // either way gives the same bytes.
         if (isHlsFallback && isParsingError(errorCode, cause)) return Recovery.GIVE_UP
@@ -89,8 +96,30 @@ internal object StreamFormat {
         return if (declaredMimeType == null) Recovery.RETRY_AS_HLS else Recovery.GIVE_UP
     }
 
+    /**
+     * Whether this device has no way to play the stream, as opposed to something having gone wrong
+     * with it. A version in another format would play.
+     *
+     * @param started the stream had been playing. A decoder that gives up then has usually been fed
+     *   a damaged broadcast, and will do better on the next try. What no longer looks like a stream
+     *   at all is a server in trouble.
+     */
+    fun isBeyondDevice(errorCode: Int, cause: Throwable?, started: Boolean): Boolean = when (errorCode) {
+        PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
+        PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED,
+        PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
+        PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED -> true
+        PlaybackException.ERROR_CODE_DECODING_FAILED -> !started
+        else -> !started && isUnsupportedContainer(errorCode, cause)
+    }
+
+    /** There is a picture, or sound, and this device can't decode any version of it that is there. */
+    fun lacksDecoder(tracks: Tracks): Boolean = listOf(C.TRACK_TYPE_VIDEO, C.TRACK_TYPE_AUDIO).any { type ->
+        tracks.containsType(type) && !tracks.isTypeSupported(type, /* allowExceedsCapabilities = */ true)
+    }
+
     /** The stream arrived but could not be read: a container or playlist error. */
-    private fun isParsingError(errorCode: Int, cause: Throwable?): Boolean =
+    fun isParsingError(errorCode: Int, cause: Throwable?): Boolean =
         errorCode in PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED..
             PlaybackException.ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED ||
             cause is ParserException
@@ -106,19 +135,32 @@ internal object StreamFormat {
      * A stream that could not be parsed reads the same bytes on every retry, so those fail at
      * once instead of after five backed-off retries; the error handler then decides whether
      * another container is worth trying. Network errors (no HTTP status) back off and retry.
+     * A tuner that gives its reason has thought about it for some seconds already, and is only
+     * asked again while the channel that was on until now may still be letting go of it.
      * Returns null for HTTP statuses this policy has no opinion on, so Media3's default applies.
+     *
+     * @param linkWorked it was playing from a link that a portal or a server had given out for it. Those
+     *   run out, and then it takes another one, and no patience, to go on.
      */
-    fun loadRetryDelayMillis(exception: Throwable, httpStatus: Int?, errorCount: Int): Long? {
+    fun loadRetryDelayMillis(exception: Throwable, httpStatus: Int?, errorCount: Int, linkWorked: Boolean = false): Long? {
         if (exception is ParserException) return C.TIME_UNSET
+        val tunerReason = PlaybackErrors.tunerReason(exception)
+        if (PlaybackErrors.describeTuner(tunerReason) != null) {
+            return if (PlaybackErrors.isTunerTaken(tunerReason) && errorCount <= TUNER_RETRIES) backoffFor(errorCount) else C.TIME_UNSET
+        }
         return when (httpStatus) {
             401, 404, 410 -> C.TIME_UNSET
-            403, 405, 429, 500, 502, 503, 504 -> backoffFor(errorCount)
+            // The connection before this one may still count, for a second or so.
+            403 -> if (linkWorked && errorCount > LINK_RETRIES) C.TIME_UNSET else backoffFor(errorCount)
+            405, 429, 500, 502, 503, 504 -> backoffFor(errorCount)
             null -> backoffFor(errorCount) // network blips
             else -> null
         }
     }
 
     const val MAX_LOAD_RETRIES = 5
+    private const val TUNER_RETRIES = 2
+    private const val LINK_RETRIES = 2
     private const val INITIAL_BACKOFF_MILLIS = 500L
     private const val MAX_BACKOFF_MILLIS = 8_000L
 

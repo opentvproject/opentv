@@ -5,6 +5,8 @@
  */
 package app.opentv.data.parser
 
+import java.text.Normalizer
+
 /**
  * Turns the channel names IPTV providers actually ship into something usable.
  *
@@ -19,8 +21,8 @@ package app.opentv.data.parser
  * them. This normaliser produces, for any name:
  *
  *  - a **base name** with country prefixes, quality tags and decorations stripped
- *  - a **group key** (lowercased alphanumerics of the base) used to fold quality variants
- *    of one channel into a single row, and to match against guide data
+ *  - a **group key** (the base's letters and digits, in lower case) used to fold quality
+ *    variants of one channel into a single row, and to match against guide data
  *  - a **quality rank and label**, so the app can pick the best variant by default and
  *    offer the rest as a switch during playback
  *
@@ -33,7 +35,7 @@ object ChannelNameNormalizer {
     data class Normalized(
         /** Human-readable name with the junk removed: `BBC One`. */
         val baseName: String,
-        /** Join/group key: lowercase alphanumerics only: `bbcone`. */
+        /** Join/group key: letters and digits only, in lower case: `bbc1`. See [groupKeyOf]. */
         val groupKey: String,
         /** Higher is better. 0 when the name carries no quality information. */
         val qualityRank: Int,
@@ -42,12 +44,17 @@ object ChannelNameNormalizer {
         /** Country hint from a stripped prefix (`UK`, `US`…), or null. */
         val region: String?,
         /**
-         * False when nothing of the name itself survived cleaning (`RU| ЗВЕЗДА`: the Cyrillic is
-         * not alphanumeric to the key) and [groupKey] fell back to the raw string, so it is
-         * really just the country tag (`ru`). Grouping may use such a key; guide matching must
-         * not.
+         * False when nothing of the name itself survived cleaning (`RU| HD`) and [groupKey] fell
+         * back to the raw string, so it is really just the tags (`ruhd`). Grouping may use such a
+         * key; guide matching must not.
          */
         val keyFromName: Boolean = true,
+        /**
+         * The key as it was up to 0.15.8, when it knew the letters a to z and no others: `ru` for
+         * `RU| ЗВЕЗДА`. What was stored by then goes by it. For a name in the Latin alphabet it
+         * is [groupKey].
+         */
+        val formerKey: String = groupKey,
     )
 
     /** Quality/codec tokens, matched as whole words, case-insensitively. */
@@ -125,8 +132,16 @@ object ChannelNameNormalizer {
      * punctuation marks that appear inside real names (& - + . / : | ( )) is decoration.
      * The groupKey ignores all of it anyway, so matching is unaffected either way; this is
      * purely so the name on screen reads like a channel and not a ransom note.
+     *
+     * The signs Hindi, Thai and their neighbours write their vowels with are part of the name, where
+     * they follow a letter.
      */
-    private val DECORATION = Regex("""[^\p{L}\p{Nd} &+.\-/:|()']+""")
+    private val DECORATION =
+        Regex("""(?:[^\p{L}\p{M}\p{Nd} &+.\-/:|()']|(?<![\p{L}\p{M}])\p{M}+|[$LOOSE_MARKS])+""")
+
+    /** Marks that can sit on any character: accents that found no letter, strokes, the frames of emoji. */
+    private const val LOOSE_MARKS =
+        """\u0300-\u036F\u0483-\u0489\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE00-\uFE0F\uFE20-\uFE2F"""
 
     private val MULTI_SPACE = Regex("""\s+""")
 
@@ -185,8 +200,11 @@ object ChannelNameNormalizer {
     }
 
     fun normalize(raw: String): Normalized {
+        val otherAlphabet = raw.any(::isOfOtherAlphabet)
         // Fold superscript decorations (ᴴᴰ → HD) so the token pass can see them.
         var working = foldSuperscripts(raw.trim())
+        // `й` can come as one character or as `и` with an accent after it.
+        if (otherAlphabet) working = Normalizer.normalize(working, Normalizer.Form.NFC)
 
         // Country prefix BEFORE decoration stripping: the brackets in `[UK]` are the
         // delimiter, and the decoration pass would eat them and lose the tag.
@@ -220,15 +238,17 @@ object ChannelNameNormalizer {
         }
 
         val base = MULTI_SPACE.replace(keptTokens.joinToString(" "), " ").trim()
-        val key = groupKeyOf(base)
+        val ownKey = groupKeyOf(base)
+        val key = ownKey.ifEmpty { groupKeyOf(raw) }
 
         return Normalized(
             baseName = base.ifEmpty { raw.trim() },
-            groupKey = key.ifEmpty { groupKeyOf(raw) },
+            groupKey = key,
             qualityRank = bestRank,
             qualityLabel = labelParts.joinToString(" "),
             region = region,
-            keyFromName = key.isNotEmpty(),
+            keyFromName = ownKey.isNotEmpty(),
+            formerKey = if (otherAlphabet) groupKeyOf(latinPartOf(base)).ifEmpty { groupKeyOf(latinPartOf(raw)) } else key,
         )
     }
 
@@ -238,8 +258,19 @@ object ChannelNameNormalizer {
      * Aggressive on purpose. `BBC One`, `BBC1`, `bbc-one` and `B B C One` should all meet in
      * the middle — false negatives here mean channels with no guide, which is the failure
      * users actually notice. The word-number folding handles `BBC ONE` vs `BBC 1`.
+     *
+     * The letters of every other alphabet count as well. Without them all of a Russian or Arabic
+     * list would be copies of a few channels, told apart by nothing but their numbers. Accented
+     * Latin letters are left out, on both sides of any comparison.
      */
     fun groupKeyOf(name: String): String = keyWordsOf(name).joinToString("")
+
+    /**
+     * [name] without what is written in another alphabet: `CCTV-1 综合` gives `CCTV-1`, `ЗВЕЗДА` nothing.
+     */
+    fun latinPartOf(name: String): String =
+        if (name.none(::isOfOtherAlphabet)) name
+        else buildString(name.length) { for (c in name) append(if (isOfOtherAlphabet(c)) ' ' else c) }.trim()
 
     /**
      * Offsets inside [groupKeyOf]`(name)` at which a word ends (the full length included).
@@ -262,14 +293,51 @@ object ChannelNameNormalizer {
     // Split CamelCase first so `BbcOne` sees the same words as `BBC One`, then fold
     // number WORDS to digits — whole words only, never substrings, or `money` becomes
     // `m1y` on one side of a match and not the other.
-    private fun keyWordsOf(name: String): List<String> =
-        CAMEL_BOUNDARY.replace(name, "$1 $2").lowercase()
-            .split(NON_ALNUM)
+    private fun keyWordsOf(name: String): List<String> {
+        val text = CAMEL_BOUNDARY.replace(spelledOneWay(name), "$1 $2").lowercase()
+        return buildString(text.length) {
+            for (c in text) append(if (c in 'a'..'z' || c in '0'..'9' || isOfOtherAlphabet(c)) c else ' ')
+        }
+            .split(' ')
             .filter { it.isNotEmpty() }
             .map { word -> NUMBER_WORDS[word] ?: word }
+    }
+
+    /**
+     * One spelling for what another alphabet can write in several ways: `Σκάι` and `ΣΚΑΪ`, `Звёзды` and
+     * `Звезды`, Arabic with its short vowels or stretched, `٢` and `2`. Vowel signs that are a matter
+     * of spelling stay. A name in the Latin alphabet comes back as it is.
+     */
+    private fun spelledOneWay(name: String): String {
+        if (name.none(::isOfOtherAlphabet)) return name
+        val plain = OPTIONAL_MARKS.replace(Normalizer.normalize(name, Normalizer.Form.NFD), "")
+        return buildString(plain.length) {
+            for (c in Normalizer.normalize(plain, Normalizer.Form.NFC)) {
+                append(if (c.code > 127 && c.isDigit()) '0' + Character.digit(c, 10) else c)
+            }
+        }
+    }
+
+    /** Accents of Greek and Cyrillic, the vowel points of Hebrew and Arabic, and the stroke that stretches Arabic. */
+    private val OPTIONAL_MARKS = Regex(
+        """[\u0300-\u036F\u0483-\u0489\u0591-\u05C7\u0610-\u061A\u0640\u064B-\u065F\u0670\u06D6-\u06ED]"""
+    )
+
+    /** Whether [c] spells something in another alphabet than the Latin one: a letter, a vowel sign or a digit. */
+    private fun isOfOtherAlphabet(c: Char): Boolean =
+        c >= FIRST_OTHER_ALPHABET && LATIN_BEYOND.none { c in it } &&
+            (c.isLetterOrDigit() || c.category == CharCategory.NON_SPACING_MARK || c.category == CharCategory.COMBINING_SPACING_MARK)
+
+    /** Where Greek begins. Up to there Unicode is Latin letters and their accents. */
+    private const val FIRST_OTHER_ALPHABET = '\u0370'
+
+    /** More Latin letters, and the marks and symbols that belong to no alphabet. */
+    private val LATIN_BEYOND = listOf(
+        '\u1AB0'..'\u1AFF', '\u1D00'..'\u1EFF', '\u2000'..'\u2BFF', '\u2C60'..'\u2C7F', '\uA700'..'\uA7FF',
+        '\uAB30'..'\uAB6F', '\uFB00'..'\uFB06', '\uFE00'..'\uFE2F', '\uFF00'..'\uFF60',
+    )
 
     private val CAMEL_BOUNDARY = Regex("""([a-z])([A-Z])""")
-    private val NON_ALNUM = Regex("""[^a-zA-Z0-9]+""")
     private val NUMBER_WORDS = mapOf(
         "one" to "1", "two" to "2", "three" to "3", "four" to "4", "five" to "5",
         "six" to "6", "seven" to "7", "eight" to "8", "nine" to "9",

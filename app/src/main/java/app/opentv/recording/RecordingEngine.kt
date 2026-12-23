@@ -24,6 +24,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /**
  * Turns "record this" into a running capture: it creates the [Recording] row, works out where the
@@ -234,6 +235,10 @@ class RecordingEngine(
             nowMillis = System.currentTimeMillis(),
             leadMillis = LEAD_MILLIS,
         )
+        // What there was of it would be in the way, except on a USB drive, where it is written over.
+        if (decision != RearmPolicy.Retry.NONE && !RecordingStorage.isContent(recording.filePath)) {
+            withContext(Dispatchers.IO) { RecordingStorage.delete(appContext, settings, recording.filePath) }
+        }
         return when (decision) {
             RearmPolicy.Retry.REARM -> {
                 repo.setStatus(recording.id, RecordingStatus.SCHEDULED, null)

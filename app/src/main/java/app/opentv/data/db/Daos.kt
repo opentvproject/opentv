@@ -28,6 +28,8 @@ import app.opentv.data.model.RecordingStatus
 import app.opentv.data.model.Reminder
 import app.opentv.data.model.Series
 import app.opentv.data.model.SeriesRule
+import app.opentv.data.model.SkipKind
+import app.opentv.data.model.SkipMarker
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
 import app.opentv.data.repo.PrefixRow
@@ -53,6 +55,29 @@ private const val CATEGORY_ON =
 interface SourceDao {
     @Query("SELECT * FROM sources ORDER BY id")
     fun observeAll(): Flow<List<Source>>
+
+    /**
+     * Whether Live TV has anything to do here. Not when all there is to watch comes from media
+     * servers without a tuner. With no provider at all it does: that page says how to add one.
+     */
+    @Query(
+        """
+        SELECT NOT EXISTS (SELECT 1 FROM sources WHERE enabled = 1)
+            OR EXISTS (SELECT 1 FROM sources WHERE enabled = 1 AND kind NOT IN ('PLEX', 'JELLYFIN', 'EMBY'))
+            OR EXISTS (SELECT 1 FROM channels WHERE $LIVE_ON)
+        """,
+    )
+    fun observeHasLiveTv(): Flow<Boolean>
+
+    /** The providers with a place on Live TV. A media server has one only if there are channels on it. */
+    @Query(
+        """
+        SELECT * FROM sources WHERE enabled = 1 AND syncLive = 1
+            AND (kind NOT IN ('PLEX', 'JELLYFIN', 'EMBY') OR EXISTS (SELECT 1 FROM channels WHERE channels.sourceId = sources.id))
+        ORDER BY id
+        """,
+    )
+    fun observeWithLiveTv(): Flow<List<Source>>
 
     @Query("SELECT * FROM sources WHERE enabled = 1 ORDER BY id")
     suspend fun enabled(): List<Source>
@@ -86,6 +111,10 @@ interface SourceDao {
      */
     @Query("UPDATE sources SET timezone = :timezone WHERE id = :id")
     suspend fun setTimezone(id: Long, timezone: String)
+
+    /** Where a media server is now and what lets this device in. Targeted, for the same reason. */
+    @Query("UPDATE sources SET url = :url, authToken = :token WHERE id = :id")
+    suspend fun setConnection(id: Long, url: String, token: String?)
 }
 
 @Dao
@@ -101,8 +130,15 @@ interface ChannelDao {
     )
     fun observe(sourceId: Long?, categoryId: String?): Flow<List<Channel>>
 
+    @Query("SELECT * FROM channels WHERE sourceId = :sourceId AND streamUrl = :streamUrl LIMIT 1")
+    suspend fun byAddress(sourceId: Long, streamUrl: String): Channel?
+
     @Query("SELECT * FROM channels WHERE favourite = 1 AND hidden = 0 AND $LIVE_ON ORDER BY sortIndex, displayName")
     fun observeFavourites(): Flow<List<Channel>>
+
+    /** Every radio station that isn't hidden, in the providers' own order. */
+    @Query("SELECT * FROM channels WHERE radio = 1 AND hidden = 0 AND $LIVE_ON ORDER BY sortIndex, displayName")
+    fun observeRadio(): Flow<List<Channel>>
 
     /**
      * Channels across a SET of provider categories. Needed because one logical category
@@ -225,12 +261,12 @@ interface ChannelDao {
     suspend fun countForSource(sourceId: Long): Int
 
     /**
-     * Reactive count of channels the guide can actually show (hidden rows excluded). Lets the home
-     * screen tell "the guide is still building from channels on disk" apart from "nothing loaded",
-     * so a failed or empty sync surfaces an error instead of spinning forever.
+     * Whether there are channels the guide can actually show (hidden rows excluded), of one provider
+     * or of any. Lets the home screen tell "the guide is still building from channels on disk" apart
+     * from "nothing loaded", so a failed or empty sync surfaces an error instead of spinning forever.
      */
-    @Query("SELECT COUNT(*) FROM channels WHERE hidden = 0 AND $LIVE_ON")
-    fun observeVisibleCount(): Flow<Int>
+    @Query("SELECT EXISTS (SELECT 1 FROM channels WHERE hidden = 0 AND $LIVE_ON AND (:sourceId IS NULL OR sourceId = :sourceId))")
+    fun observeAnyVisible(sourceId: Long?): Flow<Boolean>
 
     @Query("UPDATE channels SET favourite = :favourite WHERE id = :id")
     suspend fun setFavourite(id: Long, favourite: Boolean)
@@ -282,6 +318,19 @@ interface ChannelDao {
     /** Rewrites one channel's resolved playback URL — used when a source's live stream format changes. */
     @Query("UPDATE channels SET streamUrl = :url WHERE id = :id")
     suspend fun updateStreamUrl(id: Long, url: String)
+
+    /** See [MovieDao.moveAddresses]. */
+    @Query(
+        """
+        UPDATE channels SET
+            streamUrl = CASE WHEN substr(streamUrl, 1, length(:from)) = :from
+                THEN :to || substr(streamUrl, length(:from) + 1) ELSE streamUrl END,
+            logoUrl = CASE WHEN substr(logoUrl, 1, length(:from)) = :from
+                THEN :to || substr(logoUrl, length(:from) + 1) ELSE logoUrl END
+        WHERE sourceId = :sourceId
+        """
+    )
+    suspend fun moveAddresses(sourceId: Long, from: String, to: String)
 
     // --- Sync: identify favourites/hidden by stream URL (stable across devices) ---
     @Query("SELECT streamUrl FROM channels WHERE favourite = 1")
@@ -337,11 +386,52 @@ interface ChannelDao {
     @Query("SELECT * FROM channels WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<Channel>
 
+    /** Which guide each visible television channel could go by; see [GuideLinkRow]. */
+    @Query(
+        """
+        SELECT id, sourceId, streamId, categoryId, groupKey, epgOverrideId, epgChannelId, matchedEpgId
+        FROM channels WHERE hidden = 0 AND radio = 0 AND $LIVE_ON
+        """
+    )
+    suspend fun guideLinks(): List<GuideLinkRow>
+
+    /** How many [guideLinks] there are, and a sign of life whenever anything about a channel changes. */
+    @Query(
+        """
+        SELECT COUNT(epgOverrideId) + COUNT(epgChannelId) + COUNT(matchedEpgId)
+        FROM channels WHERE hidden = 0 AND radio = 0 AND $LIVE_ON
+        """
+    )
+    fun observeGuideLinkCount(): Flow<Int>
+
     @Query("SELECT * FROM channels WHERE sourceId = :sourceId AND streamId = :streamId LIMIT 1")
     suspend fun bySourceStream(sourceId: Long, streamId: String): Channel?
 
     @Query("UPDATE channels SET epgOverrideId = :epgId WHERE id = :id")
     suspend fun setEpgOverride(id: Long, epgId: String?)
+
+    /** The same for every copy of the channel: other qualities, other categories, other providers. */
+    @Query(
+        """
+        UPDATE channels SET epgOverrideId = :epgId
+        WHERE id = :id OR (groupKey != '' AND groupKey = (SELECT groupKey FROM channels WHERE id = :id))
+        """
+    )
+    suspend fun setEpgOverrideForCopies(id: Long, epgId: String?)
+
+    /** Gives a guide picked by hand to the copies of its channel that have none, such as new ones. */
+    @Query(
+        """
+        UPDATE channels SET epgOverrideId = (
+            SELECT picked.epgOverrideId FROM channels AS picked
+            WHERE picked.groupKey = channels.groupKey AND picked.epgOverrideId IS NOT NULL
+            ORDER BY picked.qualityRank DESC, picked.id LIMIT 1
+        )
+        WHERE epgOverrideId IS NULL AND groupKey != ''
+          AND groupKey IN (SELECT groupKey FROM channels WHERE epgOverrideId IS NOT NULL)
+        """
+    )
+    suspend fun shareEpgOverrides()
 
     /** The matcher's working set: id, group key, and what is already known. */
     @Query("SELECT * FROM channels")
@@ -443,19 +533,67 @@ interface CategoryDao {
     @Query("SELECT * FROM categories WHERE kind = :kind AND $CATEGORY_ON ORDER BY sortIndex, name")
     suspend fun allByKind(kind: StreamKind): List<Category>
 
-    /** Minimal id+name rows for the re-normalise pass. */
-    @Query("SELECT id, name FROM categories WHERE id IN (:ids)")
-    suspend fun namesFor(ids: Set<String>): List<CategoryName>
+    /** The live categories of every provider, those switched off included. */
+    @Query("SELECT * FROM categories WHERE kind = 'LIVE'")
+    suspend fun everyLive(): List<Category>
+
+    /** The live categories with something in them: at least one channel that isn't hidden. */
+    @Query(
+        """
+        SELECT sourceId, id AS categoryId FROM categories
+        WHERE kind = 'LIVE' AND $CATEGORY_ON AND EXISTS (
+            SELECT 1 FROM channels
+            WHERE channels.sourceId = categories.sourceId AND channels.categoryId = categories.id AND channels.hidden = 0
+        )
+        """
+    )
+    fun observeFilled(): Flow<List<CategoryRef>>
+
+    /**
+     * Minimal id+name rows of one provider's live categories, for the re-normalise pass. Never by id
+     * alone: another provider, or this one's films, may use the same number for something else.
+     */
+    @Query("SELECT id, name FROM categories WHERE sourceId = :sourceId AND kind = 'LIVE'")
+    suspend fun liveNamesFor(sourceId: Long): List<CategoryName>
 
     @Upsert
     suspend fun upsertAll(categories: List<Category>)
+
+    /** Removes the categories of one kind that a provider no longer has. */
+    @Query("DELETE FROM categories WHERE sourceId = :sourceId AND kind = :kind AND id NOT IN (:keep)")
+    suspend fun deleteAllBut(sourceId: Long, kind: StreamKind, keep: List<String>)
+
+    @Query("DELETE FROM categories WHERE sourceId = :sourceId AND kind = :kind AND id = :id")
+    suspend fun delete(sourceId: Long, kind: StreamKind, id: String)
 
     @Query("DELETE FROM categories WHERE sourceId = :sourceId")
     suspend fun deleteForSource(sourceId: Long)
 }
 
-/** Projection for [CategoryDao.namesFor]. */
+/** Projection for [CategoryDao.observeFilled]: an id alone is only unique within its provider. */
+data class CategoryRef(val sourceId: Long, val categoryId: String)
+
+/** Projection for [CategoryDao.liveNamesFor]. */
 data class CategoryName(val id: String, val name: String)
+
+/** Projection for [MovieDao.names]. */
+data class MovieName(val id: Long, val name: String, val year: Int?, val imdbId: String?, val tmdbId: String?)
+
+/** Projection for [SeriesDao.names]. */
+data class SeriesName(
+    val sourceId: Long,
+    val seriesId: String,
+    val name: String,
+    val year: Int?,
+    val imdbId: String?,
+    val tmdbId: String?,
+)
+
+/** Projection for [MovieDao.addresses] and [EpisodeDao.addresses]. */
+data class StreamAddress(val id: Long, val streamUrl: String)
+
+/** Projection for [EpisodeDao.numbers]. */
+data class EpisodeNumber(val id: Long, val seriesId: String, val season: Int, val episodeNumber: Int)
 
 /** Projection for [ChannelDao.channelCountsByCategory]. */
 data class CategoryChannelCount(val sourceId: Long, val categoryId: String, val count: Int)
@@ -551,6 +689,37 @@ interface EpgChannelAliasDao {
     suspend fun search(pattern: String, limit: Int): List<EpgChannelAlias>
 }
 
+/**
+ * The few columns of a channel that say which guide it goes by. Whole rows of tens of thousands of
+ * channels would be tens of megabytes, to pick out the hundred that show sport.
+ */
+data class GuideLinkRow(
+    val id: Long,
+    val sourceId: Long,
+    val streamId: String,
+    val categoryId: String?,
+    val groupKey: String,
+    val epgOverrideId: String?,
+    val epgChannelId: String?,
+    val matchedEpgId: String?,
+) {
+    /** The same as [Channel.epgCandidates]. */
+    val epgCandidates: List<String> get() = listOfNotNull(epgOverrideId, epgChannelId, matchedEpgId)
+}
+
+data class TitleRow(val id: Long, val title: String)
+
+/** A programme with only the beginning of its description, which can run to pages. */
+data class AiringRow(
+    val id: Long,
+    val epgChannelId: String,
+    val startUtcMillis: Long,
+    val endUtcMillis: Long,
+    val title: String,
+    val category: String?,
+    val about: String?,
+)
+
 @Dao
 interface ProgrammeDao {
     /**
@@ -641,6 +810,74 @@ interface ProgrammeDao {
     )
     suspend fun search(pattern: String, afterUtcMillis: Long, limit: Int): List<Programme>
 
+    // ---- Reading through the whole guide (the Sports page) ----
+    //
+    // Half a million rows, and no index says which of them are sport. They are read in the order they are
+    // stored, a part at a time: one pass over the file, little of it in memory, and it can be broken off.
+    // The `+` keeps SQLite from going by the end-time index instead, which visits nearly all the same
+    // rows one by one, all over the file, and took five times as long.
+
+    /** The first row after [afterId], or null when there are no more. */
+    @Query("SELECT MIN(id) FROM programmes WHERE id > :afterId")
+    suspend fun nextId(afterId: Long): Long?
+
+    /**
+     * The programmes in one part of the table that are filed under anything but [categories]. Those are
+     * the ones the caller has no use for, as far as it knows them; at most 900, as SQLite on older
+     * Android takes no more values.
+     */
+    @Query(
+        """
+        SELECT id, epgChannelId, startUtcMillis, endUtcMillis, title, category, substr(description, 1, :aboutLength) AS about
+        FROM programmes
+        WHERE id >= :fromId AND id <= :upToId AND category NOT IN (:categories)
+          AND +endUtcMillis > :endsAfter AND startUtcMillis >= :startsFrom AND startUtcMillis < :startsBefore
+        """
+    )
+    suspend fun airingsNotFiledUnder(
+        categories: List<String>,
+        fromId: Long,
+        upToId: Long,
+        endsAfter: Long,
+        startsFrom: Long,
+        startsBefore: Long,
+        aboutLength: Int,
+    ): List<AiringRow>
+
+    /** The bare titles of those that are filed under nothing, or under one of [categories] that says as little. */
+    @Query(
+        """
+        SELECT id, title FROM programmes
+        WHERE id >= :fromId AND id <= :upToId AND (category IS NULL OR category IN (:categories))
+          AND +endUtcMillis > :endsAfter AND startUtcMillis >= :startsFrom AND startUtcMillis < :startsBefore
+        """
+    )
+    suspend fun unfiledTitles(
+        categories: List<String>,
+        fromId: Long,
+        upToId: Long,
+        endsAfter: Long,
+        startsFrom: Long,
+        startsBefore: Long,
+    ): List<TitleRow>
+
+    /** Callers chunk [ids]. */
+    @Query(
+        """
+        SELECT id, epgChannelId, startUtcMillis, endUtcMillis, title, category, substr(description, 1, :aboutLength) AS about
+        FROM programmes WHERE id IN (:ids)
+        """
+    )
+    suspend fun airings(ids: List<Long>, aboutLength: Int): List<AiringRow>
+
+    /** Which of these guide channels have anything that isn't over. Callers chunk [epgChannelIds]. */
+    @Query("SELECT DISTINCT epgChannelId FROM programmes WHERE epgChannelId IN (:epgChannelIds) AND endUtcMillis > :nowUtcMillis")
+    suspend fun withProgrammes(epgChannelIds: List<String>, nowUtcMillis: Long): List<String>
+
+    /** Goes up with everything that is written, and speaks up whenever the guide changes at all. */
+    @Query("SELECT MAX(id) FROM programmes")
+    fun observeNewestId(): Flow<Long?>
+
     @Query("SELECT COUNT(*) FROM programmes WHERE feedId = :feedId")
     suspend fun countForFeed(feedId: Long): Int
 
@@ -722,21 +959,40 @@ interface MovieDao {
     fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Movie>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
-    @Query("SELECT * FROM movies WHERE $MOVIES_ON ORDER BY addedMillis DESC LIMIT :limit")
-    fun observeRecentlyAdded(limit: Int): Flow<List<Movie>>
+    @Query(
+        """
+        SELECT * FROM movies WHERE $MOVIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)
+        ORDER BY addedMillis DESC LIMIT :limit
+        """
+    )
+    fun observeRecentlyAdded(limit: Int, sourceId: Long? = null): Flow<List<Movie>>
 
-    /**
-     * Every movie, newest first — the working set for the Kotlin-side feeds (by-genre grouping,
-     * genre-affinity recommendations, more-like-this). One pass over a few thousand rows is cheap;
-     * per-genre `LIKE` queries would multiply round-trips and risk substring false positives.
-     */
+    /** Every movie on disk, newest first, those of switched-off providers too: for sync, not to show. */
     @Query("SELECT * FROM movies ORDER BY addedMillis DESC")
     suspend fun all(): List<Movie>
 
-    /** How many movies are on disk. A cheap COUNT the home feeds use to tell "the library grew"
-     *  from "same as last time" without loading every row (see VodViewModel.loadHomeFeeds). */
+    /** How many movies are on disk. */
     @Query("SELECT COUNT(*) FROM movies")
     suspend fun count(): Int
+
+    /**
+     * Every movie of the providers that are switched on, or of one of them, newest first — the
+     * working set for the Kotlin-side feeds (by-genre grouping, genre-affinity recommendations,
+     * more-like-this). One pass over a few thousand rows is cheap; per-genre `LIKE` queries would
+     * multiply round-trips and risk substring false positives.
+     */
+    @Query(
+        """
+        SELECT * FROM movies WHERE $MOVIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)
+        ORDER BY addedMillis DESC
+        """
+    )
+    suspend fun shown(sourceId: Long? = null): List<Movie>
+
+    /** How many movies [shown] would give. A cheap COUNT the home feeds use to tell "the library
+     *  grew" from "same as last time" without loading every row (see VodViewModel.loadHomeFeeds). */
+    @Query("SELECT COUNT(*) FROM movies WHERE $MOVIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)")
+    suspend fun shownCount(sourceId: Long? = null): Int
 
     /**
      * Fallback for More-Like-This when a movie has no genre to match on: other titles from the same
@@ -780,6 +1036,14 @@ interface MovieDao {
     )
     suspend fun moviesByDirector(name: String, limit: Int): List<Movie>
 
+    /** Every film on show, with only what it takes to recognise one: for comparing the lot with a list from elsewhere. */
+    @Query("SELECT id, name, year, imdbId, tmdbId FROM movies WHERE $MOVIES_ON")
+    suspend fun names(): List<MovieName>
+
+    /** Where every film is. The oldest row comes last, so that it wins in a map if two have one address. */
+    @Query("SELECT id, streamUrl FROM movies ORDER BY id DESC")
+    suspend fun addresses(): List<StreamAddress>
+
     @Query("SELECT * FROM movies WHERE id = :id")
     suspend fun byId(id: Long): Movie?
 
@@ -802,6 +1066,59 @@ interface MovieDao {
 
     @Upsert
     suspend fun upsertAll(movies: List<Movie>)
+
+    @Query("SELECT * FROM movies WHERE sourceId = :sourceId AND streamId IN (:streamIds)")
+    suspend fun byStreamIds(sourceId: Long, streamIds: List<String>): List<Movie>
+
+    @Query("SELECT id, streamId AS itemId FROM movies WHERE sourceId = :sourceId")
+    suspend fun storedIds(sourceId: Long): List<StoredId>
+
+    /** The categories that a provider has films in. */
+    @Query("SELECT DISTINCT categoryId FROM movies WHERE sourceId = :sourceId AND categoryId IS NOT NULL")
+    suspend fun categoriesUsed(sourceId: Long): List<String>
+
+    @Query("DELETE FROM movies WHERE id IN (:ids)")
+    suspend fun deleteByIds(ids: List<Long>)
+
+    /**
+     * Stores a downloaded list over what is here already. A film keeps its row, because favourites
+     * and watch positions go by that, and keeps details that were looked up for it. Only what
+     * changed is written, so a refresh that brings nothing new costs little.
+     *
+     * With [complete] the list is all there is, and films it doesn't name are removed. That is for
+     * the user's own server: a provider's list can come back cut short.
+     */
+    @Transaction
+    suspend fun store(sourceId: Long, incoming: List<Movie>, complete: Boolean = false) {
+        val fresh = incoming.distinctBy { it.streamId }
+        fresh.chunked(UPSERT_CHUNK).forEach { part ->
+            val stored = byStreamIds(sourceId, part.map { it.streamId }).associateBy { it.streamId }
+            val changed = part.map { film -> stored[film.streamId]?.let(film::replacing) ?: film }
+                .filter { it != stored[it.streamId] }
+            if (changed.isNotEmpty()) upsertAll(changed)
+        }
+        if (complete) {
+            storedIds(sourceId).notAmong(fresh.map { it.streamId }).chunked(UPSERT_CHUNK).forEach { deleteByIds(it) }
+        }
+    }
+
+    /**
+     * Changes how every address kept for one provider begins, after its server moved or its login
+     * changed. [from] ends where the part that stays the same starts.
+     */
+    @Query(
+        """
+        UPDATE movies SET
+            streamUrl = CASE WHEN substr(streamUrl, 1, length(:from)) = :from
+                THEN :to || substr(streamUrl, length(:from) + 1) ELSE streamUrl END,
+            posterUrl = CASE WHEN substr(posterUrl, 1, length(:from)) = :from
+                THEN :to || substr(posterUrl, length(:from) + 1) ELSE posterUrl END,
+            backdropUrl = CASE WHEN substr(backdropUrl, 1, length(:from)) = :from
+                THEN :to || substr(backdropUrl, length(:from) + 1) ELSE backdropUrl END
+        WHERE sourceId = :sourceId
+        """
+    )
+    suspend fun moveAddresses(sourceId: Long, from: String, to: String)
 
     @Query("DELETE FROM movies WHERE sourceId = :sourceId")
     suspend fun deleteForSource(sourceId: Long)
@@ -833,16 +1150,35 @@ interface SeriesDao {
     fun searchLoose(pattern: String, typed: String, limit: Int): Flow<List<Series>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
-    @Query("SELECT * FROM series WHERE $SERIES_ON ORDER BY addedMillis DESC LIMIT :limit")
-    fun observeRecentlyAdded(limit: Int): Flow<List<Series>>
+    @Query(
+        """
+        SELECT * FROM series WHERE $SERIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)
+        ORDER BY addedMillis DESC LIMIT :limit
+        """
+    )
+    fun observeRecentlyAdded(limit: Int, sourceId: Long? = null): Flow<List<Series>>
 
-    /** Every series, newest first — working set for the Kotlin-side by-genre / more-like-this feeds. */
+    /** Every series on disk, newest first, those of switched-off providers too. */
     @Query("SELECT * FROM series ORDER BY addedMillis DESC")
     suspend fun all(): List<Series>
 
-    /** How many series are on disk — the cheap "did the library grow" check for the home feeds. */
+    /** How many series are on disk. */
     @Query("SELECT COUNT(*) FROM series")
     suspend fun count(): Int
+
+    /** Every series of the providers that are switched on, or of one of them, newest first —
+     *  working set for the Kotlin-side by-genre / more-like-this feeds. */
+    @Query(
+        """
+        SELECT * FROM series WHERE $SERIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)
+        ORDER BY addedMillis DESC
+        """
+    )
+    suspend fun shown(sourceId: Long? = null): List<Series>
+
+    /** How many series [shown] would give — the cheap "did the library grow" check for the home feeds. */
+    @Query("SELECT COUNT(*) FROM series WHERE $SERIES_ON AND (:sourceId IS NULL OR sourceId = :sourceId)")
+    suspend fun shownCount(sourceId: Long? = null): Int
 
     /** Fallback for More-Like-This when a series has no genre: same source/category, best-rated first. */
     @Query(
@@ -871,6 +1207,10 @@ interface SeriesDao {
     @Query("SELECT * FROM series WHERE favourite = 1 ORDER BY name")
     fun observeFavourites(): Flow<List<Series>>
 
+    /** Every show on show. See [MovieDao.names]. */
+    @Query("SELECT sourceId, seriesId, name, year, imdbId, tmdbId FROM series WHERE $SERIES_ON")
+    suspend fun names(): List<SeriesName>
+
     @Query("SELECT * FROM series WHERE id = :id")
     suspend fun byId(id: Long): Series?
 
@@ -892,6 +1232,46 @@ interface SeriesDao {
 
     @Upsert
     suspend fun upsertAll(items: List<Series>)
+
+    @Query("SELECT * FROM series WHERE sourceId = :sourceId AND seriesId IN (:seriesIds)")
+    suspend fun bySeriesIds(sourceId: Long, seriesIds: List<String>): List<Series>
+
+    @Query("SELECT id, seriesId AS itemId FROM series WHERE sourceId = :sourceId")
+    suspend fun storedIds(sourceId: Long): List<StoredId>
+
+    @Query("SELECT DISTINCT categoryId FROM series WHERE sourceId = :sourceId AND categoryId IS NOT NULL")
+    suspend fun categoriesUsed(sourceId: Long): List<String>
+
+    @Query("DELETE FROM series WHERE id IN (:ids)")
+    suspend fun deleteByIds(ids: List<Long>)
+
+    /** See [MovieDao.store]. */
+    @Transaction
+    suspend fun store(sourceId: Long, incoming: List<Series>, complete: Boolean = false) {
+        val fresh = incoming.distinctBy { it.seriesId }
+        fresh.chunked(UPSERT_CHUNK).forEach { part ->
+            val stored = bySeriesIds(sourceId, part.map { it.seriesId }).associateBy { it.seriesId }
+            val changed = part.map { show -> stored[show.seriesId]?.let(show::replacing) ?: show }
+                .filter { it != stored[it.seriesId] }
+            if (changed.isNotEmpty()) upsertAll(changed)
+        }
+        if (complete) {
+            storedIds(sourceId).notAmong(fresh.map { it.seriesId }).chunked(UPSERT_CHUNK).forEach { deleteByIds(it) }
+        }
+    }
+
+    /** See [MovieDao.moveAddresses]. A show has no stream of its own, only pictures. */
+    @Query(
+        """
+        UPDATE series SET
+            posterUrl = CASE WHEN substr(posterUrl, 1, length(:from)) = :from
+                THEN :to || substr(posterUrl, length(:from) + 1) ELSE posterUrl END,
+            backdropUrl = CASE WHEN substr(backdropUrl, 1, length(:from)) = :from
+                THEN :to || substr(backdropUrl, length(:from) + 1) ELSE backdropUrl END
+        WHERE sourceId = :sourceId
+        """
+    )
+    suspend fun moveAddresses(sourceId: Long, from: String, to: String)
 
     @Query("DELETE FROM series WHERE sourceId = :sourceId")
     suspend fun deleteForSource(sourceId: Long)
@@ -919,6 +1299,14 @@ interface EpisodeDao {
     )
     suspend fun nextForSeries(sourceId: Long, seriesId: String, season: Int, episodeNumber: Int): Episode?
 
+    /** Which episodes of these shows are stored, for no more shows than SQLite takes in one question (999). */
+    @Query("SELECT id, seriesId, season, episodeNumber FROM episodes WHERE sourceId = :sourceId AND seriesId IN (:seriesIds)")
+    suspend fun numbers(sourceId: Long, seriesIds: List<String>): List<EpisodeNumber>
+
+    /** See [MovieDao.addresses]. */
+    @Query("SELECT id, streamUrl FROM episodes ORDER BY id DESC")
+    suspend fun addresses(): List<StreamAddress>
+
     @Query("SELECT * FROM episodes WHERE streamUrl = :url LIMIT 1")
     suspend fun byStreamUrl(url: String): Episode?
 
@@ -933,6 +1321,44 @@ interface EpisodeDao {
     @Upsert
     suspend fun upsertAll(episodes: List<Episode>)
 
+    @Query("SELECT * FROM episodes WHERE sourceId = :sourceId AND episodeId IN (:episodeIds)")
+    suspend fun byEpisodeIds(sourceId: Long, episodeIds: List<String>): List<Episode>
+
+    @Query("SELECT id, episodeId AS itemId FROM episodes WHERE sourceId = :sourceId AND seriesId = :seriesId")
+    suspend fun storedIds(sourceId: Long, seriesId: String): List<StoredId>
+
+    @Query("DELETE FROM episodes WHERE id IN (:ids)")
+    suspend fun deleteByIds(ids: List<Long>)
+
+    /** Stores one show's episodes. See [MovieDao.store]. */
+    @Transaction
+    suspend fun store(sourceId: Long, seriesId: String, incoming: List<Episode>, complete: Boolean = false) {
+        val fresh = incoming.distinctBy { it.episodeId }
+        fresh.chunked(UPSERT_CHUNK).forEach { part ->
+            val stored = byEpisodeIds(sourceId, part.map { it.episodeId }).associateBy { it.episodeId }
+            val changed = part.map { episode -> stored[episode.episodeId]?.let(episode::replacing) ?: episode }
+                .filter { it != stored[it.episodeId] }
+            if (changed.isNotEmpty()) upsertAll(changed)
+        }
+        if (complete) {
+            storedIds(sourceId, seriesId).notAmong(fresh.map { it.episodeId })
+                .chunked(UPSERT_CHUNK).forEach { deleteByIds(it) }
+        }
+    }
+
+    /** See [MovieDao.moveAddresses]. */
+    @Query(
+        """
+        UPDATE episodes SET
+            streamUrl = CASE WHEN substr(streamUrl, 1, length(:from)) = :from
+                THEN :to || substr(streamUrl, length(:from) + 1) ELSE streamUrl END,
+            stillUrl = CASE WHEN substr(stillUrl, 1, length(:from)) = :from
+                THEN :to || substr(stillUrl, length(:from) + 1) ELSE stillUrl END
+        WHERE sourceId = :sourceId
+        """
+    )
+    suspend fun moveAddresses(sourceId: Long, from: String, to: String)
+
     @Query("DELETE FROM episodes WHERE sourceId = :sourceId")
     suspend fun deleteForSource(sourceId: Long)
 }
@@ -942,16 +1368,27 @@ interface PlaybackPositionDao {
     @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey = :key")
     suspend fun get(profileId: Long, key: String): PlaybackPosition?
 
+    /** What was played last. Leaves out plain ticks: hundreds can arrive at once from Trakt, and none can be resumed. */
     @Query(
-        "SELECT * FROM playback_positions WHERE profileId = :profileId " +
+        "SELECT * FROM playback_positions WHERE profileId = :profileId AND durationMillis != 1 " +
             "ORDER BY updatedAtMillis DESC LIMIT :limit",
     )
     fun observeRecent(profileId: Long, limit: Int = 30): Flow<List<PlaybackPosition>>
 
-    /** Recent profile history, newest activity first — bounded for My View. */
+    /**
+     * Recent profile history, newest activity first — bounded for My View. Plain ticks (a length of
+     * one) are counted apart, so that however many there are, nothing half-watched drops off the end.
+     */
     @Query(
-        "SELECT * FROM playback_positions WHERE profileId = :profileId " +
-            "ORDER BY updatedAtMillis DESC LIMIT :limit",
+        """
+        SELECT * FROM (
+            SELECT * FROM playback_positions WHERE profileId = :profileId AND durationMillis != 1
+            ORDER BY updatedAtMillis DESC LIMIT :limit
+        ) UNION ALL SELECT * FROM (
+            SELECT * FROM playback_positions WHERE profileId = :profileId AND durationMillis = 1
+            ORDER BY updatedAtMillis DESC LIMIT :limit
+        ) ORDER BY updatedAtMillis DESC
+        """
     )
     fun observeForProfile(profileId: Long, limit: Int = 200): Flow<List<PlaybackPosition>>
 
@@ -965,8 +1402,25 @@ interface PlaybackPositionDao {
     @Upsert
     suspend fun upsert(position: PlaybackPosition)
 
+    @Upsert
+    suspend fun upsertAll(positions: List<PlaybackPosition>)
+
     @Query("DELETE FROM playback_positions WHERE profileId = :profileId AND mediaKey = :key")
     suspend fun delete(profileId: Long, key: String)
+
+    @Query("DELETE FROM playback_positions WHERE profileId = :profileId AND mediaKey IN (:keys)")
+    suspend fun deleteAll(profileId: Long, keys: List<String>)
+
+    /** Every episode this profile has started or finished, for the ticks on a show's page. */
+    @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey LIKE 'ep:%'")
+    fun observeEpisodes(profileId: Long): Flow<List<PlaybackPosition>>
+
+    /** Of what plays from Stremio add-ons. */
+    @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey LIKE 'stremio:%'")
+    fun observeAddons(profileId: Long): Flow<List<PlaybackPosition>>
+
+    @Query("SELECT DISTINCT mediaKey FROM playback_positions WHERE mediaKey LIKE 'stremio:%'")
+    suspend fun addonKeys(): List<String>
 
         @Query(
                 """
@@ -982,6 +1436,26 @@ interface PlaybackPositionDao {
 
         @Query("DELETE FROM playback_positions WHERE profileId = :profileId")
         suspend fun deleteForProfile(profileId: Long)
+}
+
+/** Skip-intro times. See [SkipMarker] for what a scope is. */
+@Dao
+interface SkipMarkerDao {
+    @Query("SELECT * FROM skip_markers WHERE scope IN (:scopes)")
+    suspend fun forScopes(scopes: List<String>): List<SkipMarker>
+
+    @Query("SELECT * FROM skip_markers WHERE origin = :origin")
+    suspend fun byOrigin(origin: String): List<SkipMarker>
+
+    @Upsert
+    suspend fun upsertAll(markers: List<SkipMarker>)
+
+    @Query("DELETE FROM skip_markers WHERE scope = :scope AND kind = :kind")
+    suspend fun delete(scope: String, kind: SkipKind)
+
+    /** Forgets what an online lookup said, when the viewer switches it off. */
+    @Query("DELETE FROM skip_markers WHERE origin != :keepOrigin")
+    suspend fun deleteAllBut(keepOrigin: String)
 }
 
 @Dao
@@ -1060,6 +1534,15 @@ interface RecordingDao {
 
     @Update
     suspend fun update(recording: Recording)
+
+    /** See [MovieDao.moveAddresses]. For what is still to be recorded; the rest has been. */
+    @Query(
+        """
+        UPDATE recordings SET streamUrl = :to || substr(streamUrl, length(:from) + 1)
+        WHERE sourceId = :sourceId AND status = 'SCHEDULED' AND substr(streamUrl, 1, length(:from)) = :from
+        """
+    )
+    suspend fun moveAddresses(sourceId: Long, from: String, to: String)
 
     @Query("UPDATE recordings SET status = :status, error = :error WHERE id = :id")
     suspend fun setStatus(id: Long, status: RecordingStatus, error: String? = null)
@@ -1197,6 +1680,15 @@ interface DownloadDao {
 
     @Query("UPDATE downloads SET filePath = :path WHERE id = :id")
     suspend fun setFilePath(id: Long, path: String)
+
+    /** See [MovieDao.moveAddresses]. */
+    @Query(
+        """
+        UPDATE downloads SET streamUrl = :to || substr(streamUrl, length(:from) + 1)
+        WHERE sourceId = :sourceId AND substr(streamUrl, 1, length(:from)) = :from
+        """
+    )
+    suspend fun moveAddresses(sourceId: Long, from: String, to: String)
 
     @Query("UPDATE downloads SET posterPath = :path WHERE id = :id")
     suspend fun setPosterPath(id: Long, path: String)

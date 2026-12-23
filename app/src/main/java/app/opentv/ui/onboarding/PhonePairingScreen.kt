@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,7 +21,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +38,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -62,6 +68,8 @@ import kotlinx.coroutines.cancel
 fun PhonePairingScreen(
     onReceived: (Source) -> Unit,
     onCancel: () -> Unit,
+    onOwnServer: () -> Unit,
+    onCopy: (() -> Unit)?,
 ) {
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
     val server = remember { PairingServer(scope) }
@@ -83,7 +91,7 @@ fun PhonePairingScreen(
 
     Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
         when (val current = state) {
-            is PairingServer.State.Listening -> Listening(current.session, onCancel)
+            is PairingServer.State.Listening -> Listening(current.session, onCancel, onOwnServer, onCopy)
 
             is PairingServer.State.Failed -> Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -115,75 +123,85 @@ fun PhonePairingScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Listening(session: PairingServer.Session, onCancel: () -> Unit) {
+private fun Listening(session: PairingServer.Session, onCancel: () -> Unit, onOwnServer: () -> Unit, onCopy: (() -> Unit)?) {
     // Generated once per session rather than on every recomposition — encoding is not free
     // and the content does not change.
     val qr = remember(session.url) { QrCodes.render(session.url, QR_SIZE_PX) }
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(48.dp),
-    ) {
-        if (qr != null) {
-            Image(
-                bitmap = qr.asImageBitmap(),
-                contentDescription = stringResource(R.string.pairing_qr_desc),
-                modifier = Modifier
-                    .size(300.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Color.White)
-                    .padding(12.dp),
-            )
+    // There is no more room than this on a television. Longer texts can be scrolled to with the remote.
+    Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(48.dp),
+        ) {
+            if (qr != null) {
+                Image(
+                    bitmap = qr.asImageBitmap(),
+                    contentDescription = stringResource(R.string.pairing_qr_desc),
+                    modifier = Modifier
+                        .size(300.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color.White)
+                        .padding(12.dp),
+                )
+            }
+
+            Column(Modifier.widthIn(max = 520.dp)) {
+                // The mode, asked here as well: on a television this is the first screen of the
+                // app, and it is the moment to say whether this is a television or a phone. Picking
+                // "phone" here drops straight to the direct form; picking "TV" stays here.
+                val context = LocalContext.current
+                val settings = remember { AppSettings.get(context) }
+                val appMode by settings.appMode.collectAsState()
+                ModeSelector(
+                    mode = appMode,
+                    onSelect = { settings.setAppMode(it) },
+                )
+
+                Spacer(Modifier.height(20.dp))
+                Text(stringResource(R.string.pairing_setup_title), style = MaterialTheme.typography.displaySmall)
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    stringResource(R.string.pairing_setup_desc),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                Spacer(Modifier.height(28.dp))
+                Text(
+                    stringResource(R.string.pairing_enter_code),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    // Spaced out because it is being read across a room and typed into a phone.
+                    text = session.confirmCode.toCharArray().joinToString("  "),
+                    fontSize = 52.sp,
+                    style = MaterialTheme.typography.displaySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+
+                Spacer(Modifier.height(24.dp))
+                Text(
+                    stringResource(R.string.pairing_camera_fail),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(session.shortUrl, style = MaterialTheme.typography.titleLarge)
+            }
         }
 
-        Column(Modifier.widthIn(max = 520.dp)) {
-            // The mode, asked here as well: on a television this is the first screen of the
-            // app, and it is the moment to say whether this is a television or a phone. Picking
-            // "phone" here drops straight to the direct form; picking "TV" stays here.
-            val context = LocalContext.current
-            val settings = remember { AppSettings.get(context) }
-            val appMode by settings.appMode.collectAsState()
-            ModeSelector(
-                mode = appMode,
-                onSelect = { settings.setAppMode(it) },
-            )
-
-            Spacer(Modifier.height(20.dp))
-            Text(stringResource(R.string.pairing_setup_title), style = MaterialTheme.typography.displaySmall)
-            Spacer(Modifier.height(12.dp))
-            Text(
-                stringResource(R.string.pairing_setup_desc),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            Spacer(Modifier.height(28.dp))
-            Text(
-                stringResource(R.string.pairing_enter_code),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                // Spaced out because it is being read across a room and typed into a phone.
-                text = session.confirmCode.toCharArray().joinToString("  "),
-                fontSize = 52.sp,
-                style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.primary,
-            )
-
-            Spacer(Modifier.height(24.dp))
-            Text(
-                stringResource(R.string.pairing_camera_fail),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(session.shortUrl, style = MaterialTheme.typography.titleLarge)
-
-            Spacer(Modifier.height(32.dp))
-            OutlinedButton(onClick = onCancel) { Text(stringResource(R.string.pairing_type_on_tv)) }
+        Spacer(Modifier.height(24.dp))
+        val first = remember { FocusRequester() }
+        LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)) {
+            OutlinedButton(onClick = onCancel, modifier = Modifier.focusRequester(first)) { Text(stringResource(R.string.pairing_type_on_tv)) }
+            OutlinedButton(onClick = onOwnServer) { Text(stringResource(R.string.pairing_own_server)) }
+            if (onCopy != null) OutlinedButton(onClick = onCopy) { Text(stringResource(R.string.copy_from_device)) }
         }
     }
 }

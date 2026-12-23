@@ -37,6 +37,9 @@ object SearchFold {
         return out.toString().lowercase(Locale.ROOT)
     }
 
+    /** Letters and digits only, for telling whether two names are the same: "Fast & Furious", "FAST AND FURIOUS!". */
+    fun plain(name: String): String = fold(name.replace("&", " and ")).filter { it.isLetterOrDigit() }
+
     /** Whether [text] contains [query] once case and accents are set aside. */
     fun matches(text: String?, query: String): Boolean =
         text != null && fold(text).contains(fold(query.trim()))

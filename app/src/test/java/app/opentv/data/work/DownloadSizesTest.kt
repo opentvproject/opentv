@@ -65,4 +65,14 @@ class DownloadSizesTest {
             DownloadSizes.withCurrentLogin("http://h:8080/iptv/movie/alice/pw1/123.mkv", "http://h:8080/iptv", "bob", "pw2"),
         )
     }
+
+    @Test fun `the ending of a file from a portal is in its link`() {
+        for ((link, ending) in mapOf(
+            "http://h/movie/bob/pw/2301.mkv" to "mkv",
+            "http://h/play/movie.php?mac=00:1A:79:00:00:01&stream=2301.AVI&play_token=a1.b2&type=movie" to "avi",
+            "http://h/play/abc?ext=.ts" to "ts",
+            "http://my.tv.mp4host.com/play/abc" to "mp4",
+            "http://h/play/abc" to "mp4",
+        )) assertEquals("smb://nas/films/S1E3 _ Part 3." + ending, Downloads.withEndingOf(link, "smb://nas/films/S1E3 _ Part 3.mp4"))
+    }
 }

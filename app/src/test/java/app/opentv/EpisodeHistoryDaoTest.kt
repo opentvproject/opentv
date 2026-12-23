@@ -13,6 +13,7 @@ import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.Episode
 import app.opentv.data.model.PlaybackPosition
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -86,6 +87,22 @@ class EpisodeHistoryDaoTest {
 
             database.positions().deleteForProfile(1)
             assertThat(historyKeys()).containsExactly("2:ep:10")
+        }
+    }
+
+    /** Trakt can bring in a year's worth of ticks at once, all newer than what someone is halfway through. */
+    @Test
+    fun `however many ticks there are, what is half watched stays in sight`() {
+        runBlocking {
+            database.positions().upsertAll((1L..50).map { position(profileId = 1, key = "movie:$it").copy(updatedAtMillis = it) })
+            database.positions().upsertAll((51L..100).map { PlaybackPosition.watched(1, "movie:$it", now = it) })
+            database.positions().upsert(position(profileId = 2, key = "movie:1").copy(updatedAtMillis = 99))
+
+            val history = database.positions().observeForProfile(1, limit = 40).first().map { it.updatedAtMillis }
+            assertThat(history).isEqualTo((100L downTo 61).toList() + (50L downTo 11))
+            // None of them can be resumed, so here they aren't wanted at all.
+            val recent = database.positions().observeRecent(1, limit = 40).first().map { it.updatedAtMillis }
+            assertThat(recent).isEqualTo((50L downTo 11).toList())
         }
     }
 

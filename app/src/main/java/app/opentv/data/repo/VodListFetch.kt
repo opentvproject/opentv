@@ -6,7 +6,10 @@
 package app.opentv.data.repo
 
 import android.util.Log
+import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.XtreamApi
+import app.opentv.data.remote.server.JellyfinException
+import app.opentv.data.remote.server.ServerSignInException
 import java.io.IOException
 import java.io.InterruptedIOException
 import java.util.concurrent.ConcurrentLinkedQueue
@@ -192,5 +195,13 @@ internal fun describeVodFailure(t: Throwable): VodFailure = when (t) {
     is XtreamApi.XtreamException ->
         VodFailure(if (t.refused) VodFailure.Kind.REFUSED else VodFailure.Kind.SERVER, t.message)
     is IOException -> VodFailure(VodFailure.Kind.NETWORK)
+    is StalkerApi.StalkerException -> t.network?.let(::describeVodFailure) ?: VodFailure(VodFailure.Kind.SERVER, t.message)
+    is ServerSignInException -> VodFailure(VodFailure.Kind.REFUSED, t.message)
+    // Without a status the server never answered.
+    is JellyfinException -> when {
+        t.cause is InterruptedIOException -> VodFailure(VodFailure.Kind.TIMEOUT)
+        t.code == null && t.cause is IOException -> VodFailure(VodFailure.Kind.NETWORK, t.message)
+        else -> VodFailure(VodFailure.Kind.SERVER, t.message)
+    }
     else -> VodFailure(VodFailure.Kind.SERVER, t.message)
 }

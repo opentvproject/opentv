@@ -86,6 +86,8 @@ class DatabaseMigrationTest {
         OpenTvDatabase.MIGRATION_14_15,
         OpenTvDatabase.MIGRATION_15_16,
         OpenTvDatabase.MIGRATION_16_17,
+        OpenTvDatabase.MIGRATION_17_18,
+        OpenTvDatabase.MIGRATION_18_19,
     )
 
     /** A v2 database with the things a user would miss if the upgrade wiped them. */
@@ -233,6 +235,68 @@ class DatabaseMigrationTest {
             assertThat(it.moveToFirst()).isTrue()
             assertThat(it.getLong(0)).isEqualTo(0L)
             assertThat(it.getString(1)).isEqualTo("News")
+        }
+        db.close()
+    }
+
+    @Test
+    fun `providers and channels from before media servers and radio are unchanged`() {
+        helper.createDatabase(databaseName, 17).apply {
+            execSQL(
+                "INSERT INTO sources (id, name, kind, url, userAgent, liveFormat, enabled, lastCatalogSyncMillis) " +
+                    "VALUES (1, 'Panel', 'XTREAM', 'http://panel:8080', 'UA', 'HLS', 1, 0)",
+            )
+            execSQL(
+                "INSERT INTO channels (id, sourceId, streamId, name, displayName, groupKey, qualityRank, " +
+                    "qualityLabel, streamUrl, favourite, hidden, sortIndex, lastSeenMillis) " +
+                    "VALUES (7, 1, '42', 'BBC One', 'BBC One', 'bbcone', 0, '', 'http://panel/42.ts', 1, 0, 0, 0)",
+            )
+            execSQL(
+                "INSERT INTO movies (id, sourceId, streamId, name, streamUrl, favourite, addedMillis, tmdbId) " +
+                    "VALUES (3, 1, '9', 'A film', 'http://panel/9.mkv', 1, 0, '603')",
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(databaseName, 18, true, OpenTvDatabase.MIGRATION_17_18)
+        db.query("SELECT authToken, accountToken, serverUserId, serverId, name FROM sources WHERE id = 1").use {
+            assertThat(it.moveToFirst()).isTrue()
+            for (column in 0..3) assertThat(it.isNull(column)).isTrue()
+            assertThat(it.getString(4)).isEqualTo("Panel")
+        }
+        db.query("SELECT radio, favourite FROM channels WHERE id = 7").use {
+            assertThat(it.moveToFirst()).isTrue()
+            assertThat(it.getInt(0)).isEqualTo(0)
+            assertThat(it.getInt(1)).isEqualTo(1)
+        }
+        db.query("SELECT imdbId, tmdbId, favourite FROM movies WHERE id = 3").use {
+            assertThat(it.moveToFirst()).isTrue()
+            assertThat(it.isNull(0)).isTrue()
+            assertThat(it.getString(1)).isEqualTo("603")
+            assertThat(it.getInt(2)).isEqualTo(1)
+        }
+        db.query("SELECT COUNT(*) FROM skip_markers").use {
+            assertThat(it.moveToFirst()).isTrue()
+            assertThat(it.getInt(0)).isEqualTo(0)
+        }
+        db.close()
+    }
+
+    @Test
+    fun `channels keep their number when numbers with a point come in`() {
+        helper.createDatabase(databaseName, 18).apply {
+            execSQL(
+                "INSERT INTO channels (id, sourceId, streamId, name, displayName, groupKey, qualityRank, " +
+                    "qualityLabel, number, streamUrl, favourite, hidden, sortIndex, lastSeenMillis) " +
+                    "VALUES (7, 1, '42', 'BBC One', 'BBC One', 'bbcone', 0, '', 101, 'http://panel/42.ts', 1, 0, 0, 0)",
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(databaseName, 19, true, OpenTvDatabase.MIGRATION_18_19)
+        db.query("SELECT number, numberMinor, favourite FROM channels WHERE id = 7").use {
+            assertThat(it.moveToFirst()).isTrue()
+            assertThat(it.getInt(0)).isEqualTo(101)
+            assertThat(it.isNull(1)).isTrue()
+            assertThat(it.getInt(2)).isEqualTo(1)
         }
         db.close()
     }

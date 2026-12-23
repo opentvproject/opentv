@@ -9,7 +9,16 @@ import java.util.Locale
 import kotlin.math.ceil
 
 /** One finished chunk of the local buffer. */
-data class TimeshiftChunk(val sequence: Long, val fileName: String, val durationMillis: Long, val bytes: Long)
+data class TimeshiftChunk(
+    val sequence: Long,
+    val fileName: String,
+    val durationMillis: Long,
+    val bytes: Long,
+    /** The channel broke off right before this chunk, which has a clock of its own. */
+    val afterBreak: Boolean = false,
+    /** How often it has broken off by now. */
+    val breaks: Int = 0,
+)
 
 /**
  * The chunks the local timeshift buffer currently keeps, and the rule for letting old ones go.
@@ -29,11 +38,18 @@ class TimeshiftWindow(
 ) {
     private val chunks = ArrayDeque<TimeshiftChunk>()
     private var nextSequence = 0L
+    private var breaks = 0
+    private var broken = false
 
     val durationMillis: Long get() = chunks.sumOf { it.durationMillis }
     val bytes: Long get() = chunks.sumOf { it.bytes }
     val size: Int get() = chunks.size
     val all: List<TimeshiftChunk> get() = chunks.toList()
+
+    /** The channel broke off: the next chunk doesn't join on to the last. */
+    fun interrupted() {
+        if (nextSequence > 0) broken = true
+    }
 
     /** The name the next chunk should be written under. */
     fun nextFileName(): String = fileNameFor(nextSequence)
@@ -44,7 +60,9 @@ class TimeshiftWindow(
      * the buffer never empties while the channel is still arriving.
      */
     fun add(chunkMillis: Long, chunkBytes: Long): List<TimeshiftChunk> {
-        chunks.addLast(TimeshiftChunk(nextSequence, fileNameFor(nextSequence), chunkMillis, chunkBytes))
+        if (broken) breaks++
+        chunks.addLast(TimeshiftChunk(nextSequence, fileNameFor(nextSequence), chunkMillis, chunkBytes, broken, breaks))
+        broken = false
         nextSequence++
         val dropped = mutableListOf<TimeshiftChunk>()
         while (chunks.size > 1 && (durationMillis > maxDurationMillis || bytes > maxBytes)) {
@@ -56,18 +74,27 @@ class TimeshiftWindow(
     /**
      * The live HLS playlist for what is kept now: a sliding window with no end tag, so the player
      * treats it as live, reloads it, and follows the media sequence as old chunks drop off.
+     *
+     * @param over nothing will be added to it any more.
      */
-    fun playlist(): String = buildString {
+    fun playlist(over: Boolean = false): String = buildString {
         append("#EXTM3U\n")
         append("#EXT-X-VERSION:3\n")
         append("#EXT-X-TARGETDURATION:").append(ceil(maxChunkMillis / 1000.0).toLong().coerceAtLeast(1)).append('\n')
-        append("#EXT-X-MEDIA-SEQUENCE:").append(chunks.firstOrNull()?.sequence ?: nextSequence).append('\n')
+        val first = chunks.firstOrNull()
+        append("#EXT-X-MEDIA-SEQUENCE:").append(first?.sequence ?: nextSequence).append('\n')
+        // The breaks that have left the window: the one right before its first chunk is listed.
+        if (first != null && first.breaks > 0) {
+            append("#EXT-X-DISCONTINUITY-SEQUENCE:").append(first.breaks - if (first.afterBreak) 1 else 0).append('\n')
+        }
         for (chunk in chunks) {
+            if (chunk.afterBreak) append("#EXT-X-DISCONTINUITY\n")
             append("#EXTINF:")
             append(String.format(Locale.US, "%.3f", chunk.durationMillis / 1000.0))
             append(",\n")
             append(chunk.fileName).append('\n')
         }
+        if (over) append("#EXT-X-ENDLIST\n")
     }
 
     companion object {
@@ -109,6 +136,8 @@ object TimeshiftMath {
         requestedBufferMillis: Long,
     ): Mode = when {
         !enabled || !isLive -> Mode.OFF
+        // A file in a list of channels. All of it is there to go back and forth in, and it isn't live.
+        !isDynamic && isSeekable && windowMillis > 0 -> Mode.OFF
         isDynamic && isSeekable && windowMillis >= minOf(MIN_NATIVE_WINDOW_MILLIS, requestedBufferMillis) -> Mode.NATIVE
         else -> Mode.LOCAL
     }

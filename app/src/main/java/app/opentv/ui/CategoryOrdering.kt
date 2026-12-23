@@ -5,21 +5,42 @@
  */
 package app.opentv.ui
 
+import app.opentv.core.AppSettings
 import app.opentv.data.model.Category
 import app.opentv.data.parser.ChannelNameNormalizer
+import app.opentv.data.repo.formerLiveGroupKey
 import app.opentv.data.repo.liveGroupKey
 
-internal fun foldLiveCategories(raw: List<Category>): List<ChannelsViewModel.CategoryGroup> {
-    val groups = LinkedHashMap<String, Pair<String, MutableList<String>>>()
-    for (category in raw) {
-        val normalized = ChannelNameNormalizer.normalize(category.name)
-        val entry = groups.getOrPut(liveGroupKey(category)) { normalized.baseName to mutableListOf() }
-        entry.second += category.id
+/** The entries [raw] makes in a list of live categories: folded by name, or in original mode one each. */
+internal fun liveCategoryGroups(
+    raw: List<Category>,
+    mode: AppSettings.PlaylistMode,
+): List<ChannelsViewModel.CategoryGroup> =
+    if (mode == AppSettings.PlaylistMode.ORIGINAL) {
+        raw.map { category ->
+            // Two providers can use one number for different things, so only both together are the key.
+            // The viewer's order knows the number alone.
+            val own = AppSettings.categoryKey(category.sourceId, category.id)
+            ChannelsViewModel.CategoryGroup(own, category.name, listOf(category.id), listOf(own), orderKey = category.id)
+        }
+    } else {
+        foldLiveCategories(raw)
     }
-    return groups.map { (key, value) ->
-        ChannelsViewModel.CategoryGroup(key, value.first, value.second)
+
+/**
+ * Folds codec-split provider categories into one logical entry each — 'UK| GENERAL HD/RAW' and
+ * 'UK| GENERAL hevc' become a single "General" that filters across every category underneath at once.
+ */
+internal fun foldLiveCategories(raw: List<Category>): List<ChannelsViewModel.CategoryGroup> =
+    raw.groupBy(::liveGroupKey).map { (key, members) ->
+        ChannelsViewModel.CategoryGroup(
+            key = key,
+            label = ChannelNameNormalizer.normalize(members.first().name).baseName,
+            ids = members.map { it.id }.distinct(),
+            categoryKeys = members.map { AppSettings.categoryKey(it.sourceId, it.id) },
+            formerOrderKey = formerLiveGroupKey(members.first()),
+        )
     }
-}
 
 internal fun sortLiveCategories(
     groups: List<ChannelsViewModel.CategoryGroup>,
@@ -27,7 +48,7 @@ internal fun sortLiveCategories(
 ): List<ChannelsViewModel.CategoryGroup> {
     if (order.isEmpty()) return groups
     val orderMap = order.withIndex().associate { it.value to it.index }
-    return groups.sortedBy { orderMap[it.key] ?: Int.MAX_VALUE / 2 }
+    return groups.sortedBy { orderMap[it.orderKey] ?: orderMap[it.formerOrderKey] ?: (Int.MAX_VALUE / 2) }
 }
 
 internal fun sortVodCategories(categories: List<Category>, order: List<String>): List<Category> {

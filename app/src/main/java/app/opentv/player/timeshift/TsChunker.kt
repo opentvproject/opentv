@@ -5,6 +5,9 @@
  */
 package app.opentv.player.timeshift
 
+import app.opentv.player.TsClock
+import java.io.ByteArrayOutputStream
+
 /**
  * Cuts a live MPEG-TS byte stream into chunks of a few seconds each, for the local timeshift
  * buffer to list as an HLS playlist.
@@ -24,6 +27,10 @@ package app.opentv.player.timeshift
  * Durations come from the stream's own clock (PCR), not the wall clock: an HLS source arrives a
  * whole segment at a time, so wall-clock time between cuts says nothing about how much video a
  * chunk holds. The wall clock is only the fallback for a stream that carries no PCR at all.
+ *
+ * That clock starts again when the channel is opened again, and sometimes without that: when the
+ * provider's encoder restarts, or changes to another source. A player can't join the two up by
+ * itself and stands still, so what comes next gets a chunk of its own, and the [Sink] is told.
  */
 class TsChunker(
     private val targetMillis: Long,
@@ -36,6 +43,9 @@ class TsChunker(
 
         /** The chunk being written is complete and holds [durationMillis] of video; start the next. */
         fun cut(durationMillis: Long)
+
+        /** What comes next has a clock of its own. */
+        fun jumped()
     }
 
     private val packet = ByteArray(PACKET)
@@ -44,16 +54,28 @@ class TsChunker(
     private var bytesInChunk = 0L
     private var chunkStartClock = clock()
 
-    /** PCR (90 kHz ticks) the current chunk is measured from, once one has been seen. */
+    /** What the stream's own clock said when the current chunk began, once it has said something. */
+    private val streamClock = TsClock()
     private var basePcr: Long? = null
     private var lastPcr: Long? = null
 
-    /** Stream time banked across a PCR discontinuity within the current chunk. */
-    private var bankedMillis = 0L
+    /**
+     * The tables that say what is in the stream, and what has come since. They are usually sent
+     * right before a picture, and it takes both to start playing from there.
+     */
+    private val held = ByteArrayOutputStream()
 
     /** Bytes dropped while hunting for the 0x47 sync byte; exposed for tests. */
     var droppedBytes = 0L
         private set
+
+    /** The stream broke off. What comes next is from a new connection, and may start in the middle of a picture. */
+    fun interrupted() {
+        filled = 0
+        release()
+        startAgain()
+        streamClock.reset()
+    }
 
     fun feed(bytes: ByteArray, offset: Int = 0, length: Int = bytes.size) {
         var i = offset
@@ -82,41 +104,54 @@ class TsChunker(
     fun currentChunkMillis(): Long {
         val base = basePcr
         val last = lastPcr
-        return if (base != null && last != null) bankedMillis + pcrDeltaMillis(base, last)
-        else bankedMillis + (clock() - chunkStartClock)
+        return if (base != null && last != null) TsClock.millis(base, last) else clock() - chunkStartClock
     }
 
     private fun onPacket(p: ByteArray) {
-        val pcr = readPcr(p)
+        val pcr = streamClock.read(p)
         if (pcr != null) {
-            val last = lastPcr
-            if (last != null && basePcr != null) {
-                val step = pcrDeltaMillis(last, pcr)
-                // A jump backwards (the 33-bit counter wrapping reads as a small step) or forwards
-                // by more than a few seconds is a discontinuity: a new programme, a reconnect.
-                if (step > MAX_PCR_STEP_MILLIS) {
-                    bankedMillis += pcrDeltaMillis(basePcr!!, last)
-                    basePcr = pcr
-                }
-            }
+            if (lastPcr?.let { TsClock.jumps(it, pcr) } == true) startAgain()
             if (basePcr == null) basePcr = pcr
             lastPcr = pcr
         }
 
+        val randomAccess = isRandomAccess(p)
         if (bytesInChunk > 0) {
             val elapsed = currentChunkMillis()
-            val randomAccess = isRandomAccess(p)
-            if ((randomAccess && elapsed >= targetMillis) || elapsed >= targetMillis * FORCE_FACTOR) {
-                sink.cut(elapsed.coerceAtLeast(1L))
-                bytesInChunk = 0
-                bankedMillis = 0
-                chunkStartClock = clock()
-                // The next chunk starts where this one ended, so the durations add up to the stream.
-                basePcr = lastPcr
-            }
+            if ((randomAccess && elapsed >= targetMillis) || elapsed >= targetMillis * FORCE_FACTOR) cut(elapsed)
         }
-        sink.write(p, 0, PACKET)
-        bytesInChunk += PACKET
+
+        val table = pidOf(p) == TABLES_PID
+        if (table || pcr != null || randomAccess || held.size() >= MOST_HELD) release()
+        if (table || held.size() > 0) held.write(p, 0, PACKET) else write(p, PACKET)
+    }
+
+    /** Whatever was held back isn't followed by a picture, or the picture is here. */
+    private fun release() {
+        if (held.size() == 0) return
+        val bytes = held.toByteArray()
+        held.reset()
+        write(bytes, bytes.size)
+    }
+
+    private fun write(bytes: ByteArray, length: Int) {
+        if (bytesInChunk == 0L) chunkStartClock = clock()
+        sink.write(bytes, 0, length)
+        bytesInChunk += length
+    }
+
+    private fun startAgain() {
+        if (bytesInChunk > 0) cut(currentChunkMillis().coerceAtMost(targetMillis * FORCE_FACTOR))
+        sink.jumped()
+        basePcr = null
+        lastPcr = null
+    }
+
+    private fun cut(elapsedMillis: Long) {
+        sink.cut(elapsedMillis.coerceAtLeast(1L))
+        bytesInChunk = 0
+        // The next chunk starts where this one ended, so the durations add up to the stream.
+        basePcr = lastPcr
     }
 
     companion object {
@@ -126,23 +161,13 @@ class TsChunker(
         /** A chunk this many times the target is cut even without a random-access point. */
         const val FORCE_FACTOR = 2L
 
-        private const val MAX_PCR_STEP_MILLIS = 5_000L
-        private const val PCR_WRAP = 1L shl 33
+        /** Where the list of what is in the stream comes. */
+        private const val TABLES_PID = 0
 
-        /** The PCR base (90 kHz) in [p]'s adaptation field, or null when it carries none. */
-        fun readPcr(p: ByteArray): Long? {
-            val control = (p[3].toInt() shr 4) and 0x3
-            if (control != 2 && control != 3) return null
-            val length = p[4].toInt() and 0xff
-            if (length < 7) return null
-            val flags = p[5].toInt() and 0xff
-            if (flags and 0x10 == 0) return null
-            return ((p[6].toLong() and 0xff) shl 25) or
-                ((p[7].toLong() and 0xff) shl 17) or
-                ((p[8].toLong() and 0xff) shl 9) or
-                ((p[9].toLong() and 0xff) shl 1) or
-                ((p[10].toLong() and 0xff) shr 7)
-        }
+        /** Much more than there is between the tables and the picture that they are sent for. */
+        private const val MOST_HELD = 512 * PACKET
+
+        private fun pidOf(p: ByteArray): Int = ((p[1].toInt() and 0x1f) shl 8) or (p[2].toInt() and 0xff)
 
         /** The encoder marked this packet as where a decoder can start: a new picture begins here. */
         fun isRandomAccess(p: ByteArray): Boolean {
@@ -152,8 +177,5 @@ class TsChunker(
             val length = p[4].toInt() and 0xff
             return length > 0 && (p[5].toInt() and 0x40) != 0
         }
-
-        /** Milliseconds from PCR [from] to [to], allowing for the 33-bit counter wrapping. */
-        fun pcrDeltaMillis(from: Long, to: Long): Long = Math.floorMod(to - from, PCR_WRAP) / 90L
     }
 }

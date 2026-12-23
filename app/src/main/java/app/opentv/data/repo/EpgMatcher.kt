@@ -42,6 +42,13 @@ import app.opentv.data.parser.ChannelNameNormalizer
  * side of a prefix it is a country or a region, not a channel. One made only of the generic words
  * in [GENERIC_WORDS] (`TV`) never matches at all.
  *
+ * ## Words in a second alphabet may only describe
+ *
+ * `CCTV-1 综合`, `Discovery Россия`: such words are often left out, by the guide or by the provider.
+ * So when no guide has the whole name, and one of the two is in Latin letters alone, the Latin part
+ * decides. When both have such words and they differ, the channels do too. And where a list has an
+ * `MBC` of its own, `MBC مصر` isn't that one.
+ *
  * ## Why the index is sorted
  *
  * A big provider ships 20k+ channels and only a few hundred get an exact hit; the rest fall
@@ -69,24 +76,13 @@ object EpgMatcher {
         private val byKey: Map<String, Set<String>>,
         /** Ascending offsets in each prefix-matchable key where a word of its name ends. */
         private val wordEndsByKey: Map<String, IntArray>,
+        /** What is Latin of the names that also have words in another alphabet. */
+        internal val latinParts: Index? = null,
     ) {
-        /**
-         * Matches a provider channel by its raw name, not a stored group key: a name with no
-         * letters or digits of its own (`RU| ЗВЕЗДА`) has a fallback key that is only its country
-         * tag, and `ru` would claim `RU TV`. Such a channel gets no guide match.
-         */
-        fun matchName(providerName: String): String? {
-            // A divider row (`###### ROMANIA ######`) is a label, not a channel.
-            if (ChannelNameNormalizer.isSeparatorRow(providerName)) return null
-            val n = ChannelNameNormalizer.normalize(providerName)
-            if (!n.keyFromName) return null
-            // Adult channels never get a guessed guide: a wrong match here is the worst kind.
-            val key = n.groupKey
-            val ends = sortedEnds(n.baseName)
-            if (isAdult(providerName, key, ends)) return null
-            if (key.length < MIN_KEY_LENGTH) return null
-            if (allWordsIn(key, 0, ends, GENERIC_WORDS)) return null
+        /** See [EpgMatcher.matchName]. */
+        fun matchName(providerName: String): String? = matchName(providerName, listOf(this))
 
+        internal fun matchKey(key: String, ends: IntArray): String? {
             exact[key]?.let { return it }
 
             // `USA`, `BR` or `TV West` identify a channel only when the guide says exactly that;
@@ -152,6 +148,32 @@ object EpgMatcher {
     }
 
     /**
+     * Matches a provider channel by its raw name, not a stored group key: a name with no
+     * letters or digits of its own (`RU| HD`) has a fallback key that is only its tags. Such a
+     * channel gets no guide match.
+     *
+     * @param guides asked in turn, until one of them has the channel.
+     * @param listed the group keys of all channels there are.
+     */
+    fun matchName(providerName: String, guides: List<Index>, listed: Set<String> = emptySet()): String? {
+        // A divider row (`###### ROMANIA ######`) is a label, not a channel.
+        if (ChannelNameNormalizer.isSeparatorRow(providerName)) return null
+        val n = ChannelNameNormalizer.normalize(providerName)
+        if (!n.keyFromName) return null
+        // Adult channels never get a guessed guide: a wrong match here is the worst kind.
+        val key = n.groupKey
+        val ends = sortedEnds(n.baseName)
+        if (isAdult(providerName, key, ends)) return null
+        if (key.length < MIN_KEY_LENGTH) return null
+        if (allWordsIn(key, 0, ends, GENERIC_WORDS)) return null
+        guides.firstNotNullOfOrNull { it.matchKey(key, ends) }?.let { return it }
+
+        if (key == n.formerKey) return guides.firstNotNullOfOrNull { it.latinParts?.matchKey(key, ends) }
+        val latin = latinPartOf(n.baseName)?.takeIf { it.key !in listed } ?: return null
+        return guides.firstNotNullOfOrNull { it.matchKey(latin.key, latin.ends) }
+    }
+
+    /**
      * Builds the lookup from every `<channel>` element seen across every enabled guide.
      *
      * Both the display-name (`BBC One`) and the raw id (`bbc1.uk`) are indexed — providers
@@ -159,10 +181,8 @@ object EpgMatcher {
      * accept either.
      */
     fun buildIndex(aliases: Iterable<Pair<String, String>>): Index {
-        val exact = HashMap<String, String>()
-        val ambiguous = HashSet<String>()
-        val byKey = HashMap<String, MutableSet<String>>()
-        val wordEnds = HashMap<String, MutableSet<Int>>()
+        val whole = IndexBuilder()
+        val latinParts = IndexBuilder()
 
         for ((epgId, name) in aliases) {
             for (candidate in listOf(name, epgId)) {
@@ -171,34 +191,62 @@ object EpgMatcher {
                 // provider's 'BBC ONE EAST'. normalize() strips the quality token.
                 val normalized = ChannelNameNormalizer.normalize(candidate)
                 val key = normalized.groupKey
-                // Not just short: a fallback key is the country tag, shared by every
-                // non-Latin channel of that country (see Index.matchName).
+                // Not just short: a fallback key is only the tags of the name (see matchName).
                 if (!normalized.keyFromName || key.length < MIN_KEY_LENGTH) continue
                 val ends = sortedEnds(normalized.baseName)
                 if (isAdult(candidate, key, ends)) continue
                 // `BYU-TV` loses `BYU-` as a country prefix and is left as `TV`, which every
                 // provider name that strips down to `TV` (`US| TV HD`) would hit exactly.
                 if (allWordsIn(key, 0, ends, GENERIC_WORDS)) continue
-                val existing = exact.putIfAbsent(key, epgId)
-                if (existing != null && existing != epgId) {
-                    // Two different guide channels normalise to the same key. Neither can
-                    // be trusted for exact matching; drop the key rather than pick a side.
-                    ambiguous += key
-                }
-                // A name of tags alone (`USA`, `RU TV`) is matched exactly or not at all.
-                if (allWordsIn(key, 0, ends, TAG_WORDS)) continue
-                byKey.getOrPut(key) { HashSet() }.add(epgId)
-                wordEnds.getOrPut(key) { HashSet() }.addAll(ends.asList())
+                whole.add(epgId, key, ends)
+                latinPartOf(normalized.baseName)?.let { latinParts.add(epgId, it.key, it.ends) }
             }
         }
-        ambiguous.forEach(exact::remove)
+        return whole.build(latinParts.build())
+    }
 
-        return Index(
-            exact,
-            byKey.keys.sorted(),
-            byKey,
-            wordEnds.mapValues { (_, ends) -> ends.sorted().toIntArray() },
-        )
+    private class IndexBuilder {
+        private val exact = HashMap<String, String>()
+        private val ambiguous = HashSet<String>()
+        private val byKey = HashMap<String, MutableSet<String>>()
+        private val wordEnds = HashMap<String, MutableSet<Int>>()
+
+        fun add(epgId: String, key: String, ends: IntArray) {
+            val existing = exact.putIfAbsent(key, epgId)
+            if (existing != null && existing != epgId) {
+                // Two different guide channels normalise to the same key. Neither can
+                // be trusted for exact matching; drop the key rather than pick a side.
+                ambiguous += key
+            }
+            // A name of tags alone (`USA`, `RU TV`) is matched exactly or not at all.
+            if (allWordsIn(key, 0, ends, TAG_WORDS)) return
+            byKey.getOrPut(key) { HashSet() }.add(epgId)
+            wordEnds.getOrPut(key) { HashSet() }.addAll(ends.asList())
+        }
+
+        fun build(latinParts: Index? = null): Index {
+            ambiguous.forEach(exact::remove)
+            return Index(
+                exact,
+                byKey.keys.sorted(),
+                byKey,
+                wordEnds.mapValues { (_, ends) -> ends.sorted().toIntArray() },
+                latinParts,
+            )
+        }
+    }
+
+    /** What is compared of a name: its key, and the ascending offsets in it where a word ends. */
+    private class Name(val key: String, val ends: IntArray)
+
+    /** What is Latin of a cleaned name that has words in another alphabet too, if that makes a name. */
+    private fun latinPartOf(baseName: String): Name? {
+        val part = ChannelNameNormalizer.latinPartOf(baseName)
+        // `Россия 24` isn't 24.
+        if (part == baseName || part.none { it in 'a'..'z' || it in 'A'..'Z' }) return null
+        val name = Name(ChannelNameNormalizer.groupKeyOf(part), sortedEnds(part))
+        // Nor is `Матч ТВ (RU)` a channel called RU.
+        return name.takeIf { it.key.length >= MIN_KEY_LENGTH && !allWordsIn(it.key, 0, it.ends, TAG_WORDS) }
     }
 
     private fun sortedEnds(baseName: String): IntArray =

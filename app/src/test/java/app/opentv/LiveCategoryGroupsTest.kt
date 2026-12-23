@@ -66,6 +66,24 @@ class LiveCategoryGroupsTest {
     }
 
     @Test
+    fun `a group hidden when other alphabets were left out is found by its former key`() {
+        val headlines = Category(id = "20", sourceId = 1L, name = "RU| НОВОСТИ", kind = StreamKind.LIVE)
+        val films = Category(id = "21", sourceId = 1L, name = "КИНО", kind = StreamKind.LIVE)
+        settings.setUserHiddenLiveCategories(setOf("ru", "21"))
+        migrateLiveHiddenCategories(settings, listOf(headlines, films, news1))
+        assertThat(settings.offCategories.value)
+            .containsExactly(AppSettings.categoryKey(1L, "20"), AppSettings.categoryKey(1L, "21"))
+        assertThat(settings.userHiddenLiveCategories.value).isEmpty()
+
+        // But where a category is really called RU, that is the one.
+        settings.setCategoriesOff(settings.offCategories.value, false)
+        settings.setUserHiddenLiveCategories(setOf("ru"))
+        val russia = Category(id = "22", sourceId = 1L, name = "RU", kind = StreamKind.LIVE)
+        migrateLiveHiddenCategories(settings, listOf(headlines, films, russia))
+        assertThat(settings.offCategories.value).containsExactly(AppSettings.categoryKey(1L, "22"))
+    }
+
+    @Test
     fun `a hidden group waits while the catalogue has no categories`() {
         settings.setUserHiddenLiveCategories(setOf(liveGroupKey(sports1)))
 

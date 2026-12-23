@@ -14,9 +14,19 @@ android {
         applicationId = "app.opentv"
         minSdk = 23
         targetSdk = 36
-        versionCode = 45
-        versionName = "0.15.8"
+        versionCode = 46
+        versionName = "0.16.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // What this app is known by at Trakt and at OpenSubtitles: -PTRAKT_CLIENT_ID=… or an
+        // environment variable of the same name. Every copy of the app carries them, but they
+        // belong to whoever registered the app there, so they aren't in the source. Without one,
+        // there is no sign of that service in the app.
+        for (name in listOf("TRAKT_CLIENT_ID", "OPENSUBTITLES_API_KEY")) {
+            val value = listOf(providers.gradleProperty(name), providers.environmentVariable(name))
+                .firstNotNullOfOrNull { it.orNull?.trim()?.ifEmpty { null } }.orEmpty()
+            buildConfigField("String", name, "\"$value\"")
+        }
     }
 
     /*
@@ -184,6 +194,7 @@ dependencies {
     // drive via a user-granted tree URI, with no storage permission.
     implementation(libs.androidx.documentfile)
     implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.zxing.core)
     // .xz XMLTV guides (gzip and zip come with the platform).
     implementation(libs.xz)
@@ -193,6 +204,8 @@ dependencies {
     // SMB/CIFS client for recording to a NAS (Synology etc.) and playing those recordings
     // back in-app over the network. Pure-Java SMB2/3, no native bits.
     implementation(libs.smbj)
+    // smbj has it with it. Used directly for the arithmetic of the P-256 curve (CodeAgreement).
+    implementation(libs.bouncycastle)
 
     testImplementation(libs.junit)
     testImplementation(libs.truth)
