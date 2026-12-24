@@ -101,11 +101,14 @@ class ComposeScreen : ExternalResource() {
     private fun saying(text: String): SemanticsNode =
         nodes().first { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text } }
 
-    /** Presses the first thing on screen that says [text]. */
+    /**
+     * Presses the first thing on screen that says [text], or else the first that a screen reader calls so:
+     * on a phone, some of a player's buttons only have their word while the focus is on them.
+     */
     fun press(text: String) {
-        val node = nodes().first { node ->
-            SemanticsActions.OnClick in node.config && node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text }
-        }
+        val buttons = nodes().filter { SemanticsActions.OnClick in it.config }
+        val node = buttons.firstOrNull { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text } }
+            ?: buttons.first { text in it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }
         node.config[SemanticsActions.OnClick].action!!.invoke()
         settle()
     }
