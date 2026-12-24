@@ -13,10 +13,8 @@ import app.opentv.data.model.Series
 data class StoredId(val id: Long, val itemId: String)
 
 /** The rows whose title isn't in [listed] any more. */
-internal fun List<StoredId>.notAmong(listed: Collection<String>): List<Long> {
-    val still = listed.toHashSet()
-    return filter { it.itemId !in still }.map { it.id }
-}
+internal fun List<StoredId>.notAmong(listed: Set<String>): List<Long> =
+    mapNotNull { if (it.itemId in listed) null else it.id }
 
 /*
  * What a refresh makes of a title that is stored already. The provider's word goes, but a list says

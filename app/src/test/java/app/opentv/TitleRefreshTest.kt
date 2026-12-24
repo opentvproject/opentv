@@ -107,6 +107,15 @@ class TitleRefreshTest {
     }
 
     @Test
+    fun `a duplicate in a later batch cannot overwrite the first listing`() = runBlocking<Unit> {
+        val incoming = (1..1001).map { film(it.toString()) } + film("1").copy(name = "Duplicate")
+        db.movies().store(7, incoming, complete = true)
+        val saved = films()
+        assertThat(saved).hasSize(1001)
+        assertThat(saved.getValue("1").name).isEqualTo("Film 1")
+    }
+
+    @Test
     fun `a film listed twice is stored once`() = runBlocking<Unit> {
         db.movies().store(7, listOf(film("1"), film("1").copy(name = "Again")))
         assertThat(films().values.map { it.name }).containsExactly("Film 1")
