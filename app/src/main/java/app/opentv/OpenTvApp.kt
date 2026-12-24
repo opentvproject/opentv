@@ -118,6 +118,8 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
             }
         }
 
+        appScope.launch { runCatching { graph.catalogRepository.removeDoubledFavourites() } }
+
         // When the normaliser has moved on since the catalogue was last processed, re-clean
         // the stored channels and re-run the guide matcher — locally, no re-download. This
         // is why a name-cleanup fix shows up on the next launch rather than the next 6-hour

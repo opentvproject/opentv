@@ -20,6 +20,19 @@ fun List<Channel>.inFavouriteOrder(order: List<Long>): List<Channel> {
 }
 
 /**
+ * The favourites here that nobody chose. Up to 0.16.2, putting back a backup or syncing starred a channel at
+ * every provider that has its address, whatever it is called there (#155). Those have no place in the
+ * viewer's own [order], and the one that was meant does. Without that there is no telling them apart.
+ */
+fun List<Channel>.doubled(order: List<Long>): List<Channel> {
+    val placed = order.toSet()
+    val meant = filter { it.id in placed }.groupBy({ it.streamUrl }, { it.sourceId })
+    return filter { channel ->
+        channel.id !in placed && meant[channel.streamUrl].orEmpty().any { it != channel.sourceId }
+    }
+}
+
+/**
  * The favourite order after moving one guide row next to another.
  *
  * [all] is every favourite's id in the current order, including ones the guide isn't showing (a

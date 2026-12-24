@@ -636,6 +636,14 @@ class AppSettings private constructor(context: Context) {
         _favouriteOrder.value = ids
     }
 
+    /**
+     * Whether some favourites can be here twice, to be put right when the app starts. Up to 0.16.2 it made
+     * two of one, here or on the device that a backup is from (#155).
+     */
+    var favouritesMayBeDoubled: Boolean
+        get() = prefs.getBoolean(KEY_FAVOURITES_DOUBLED, true)
+        set(value) { prefs.edit().putBoolean(KEY_FAVOURITES_DOUBLED, value).apply() }
+
     /** Whether picking a live channel hands it to an external player instead of OpenTV's own. */
     private val _externalPlayerDefault = MutableStateFlow(prefs.getBoolean(KEY_EXTERNAL_PLAYER, false))
     val externalPlayerDefault: StateFlow<Boolean> = _externalPlayerDefault.asStateFlow()
@@ -1421,6 +1429,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_RESUME_LAST = "resume_last_channel"
         private const val KEY_START_ON_FAVOURITES = "start_on_favourites"
         private const val KEY_FAVOURITE_ORDER = "favourite_channel_order"
+        private const val KEY_FAVOURITES_DOUBLED = "favourites_may_be_doubled"
         private const val KEY_EXTERNAL_PLAYER = "external_player_default"
         private const val KEY_INVERT_CHANNELS = "invert_channel_keys"
         private const val KEY_RESUME_NEXT = "resume_on_next_launch"
@@ -1483,7 +1492,7 @@ class AppSettings private constructor(context: Context) {
          */
         val DEVICE_ONLY_KEYS: Set<String> = setOf(
             KEY_SYNC_DEVICE_ID, KEY_USB_TREE, KEY_USB_LABEL, KEY_LAST_CHANNEL, KEY_RESUME_NEXT,
-            KEY_FAVOURITE_ORDER, KEY_EPG_SUGGESTION, KEY_UI_SCALE, KEY_OPTIMISE_CATS,
+            KEY_FAVOURITE_ORDER, KEY_FAVOURITES_DOUBLED, KEY_EPG_SUGGESTION, KEY_UI_SCALE, KEY_OPTIMISE_CATS,
             // TV or phone is a fact about the device: a phone's backup must not turn a TV box into a phone.
             KEY_APP_MODE,
             // So are the bars Android shows on it, and what it allows.

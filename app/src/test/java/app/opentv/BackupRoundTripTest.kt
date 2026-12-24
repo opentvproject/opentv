@@ -412,6 +412,33 @@ class BackupRoundTripTest {
     }
 
     @Test
+    fun `two accounts at one provider stay apart when the same backup comes a second time`() = runBlocking<Unit> {
+        val a = newDb()
+        for ((user, stream) in listOf("ann" to "s1", "ben" to "s2")) {
+            val id = a.sources().insert(
+                Source(name = "My IPTV", kind = SourceKind.XTREAM, url = "http://panel.example.invalid", username = user, password = "x"),
+            )
+            loadChannels(a, id, "s1", "s2")
+            a.channels().setFavourite(a.channels().bySourceStream(id, stream)!!.id, true)
+        }
+        // Without the logins nothing tells one from the other.
+        val file = manager(a).export(includeCredentials = false, nowMillis = now)
+
+        val b = newDeviceB()
+        manager(b).restore(file, now)
+        val accounts = b.sources().observeAll().first().filter { it.name == "My IPTV" }.map { it.id }
+        assertThat(accounts).hasSize(2)
+        // Their logins are typed in, and their channels come.
+        accounts.forEach { loadChannels(b, it, "s1", "s2") }
+        manager(b).applyPending(now)
+        suspend fun favourites() = b.channels().allForMatching().filter { it.favourite }.map { it.sourceId to it.streamId }
+        assertThat(favourites()).containsExactly(accounts[0] to "s1", accounts[1] to "s2")
+
+        assertThat(manager(b).restore(file, now).providersReused).isEqualTo(2)
+        assertThat(favourites()).containsExactly(accounts[0] to "s1", accounts[1] to "s2")
+    }
+
+    @Test
     fun `provider playlist addresses are still cut to the server`() {
         listOf(
             "http://host.invalid:8080/get.php?username=u&password=p&type=m3u_plus",
