@@ -1447,4 +1447,7 @@
     <string name="rec_background_prompt_never">Fråga inte igen</string>
     <string name="recset_background_remind_title">Fråga om detta när jag spelar in</string>
     <string name="recset_background_remind_subtitle">Vissa enheter erbjuder inte den här behörigheten. Inspelningar körs i bakgrunden även utan den, men enheten kan stoppa dem när den går i vila.</string>
+    <string name="guide_tap_again">Tryck igen för att spela</string>
+    <string name="settings_description_first_title">Visa beskrivningen först</string>
+    <string name="settings_description_first_subtitle">När du trycker på en kanal i guiden, på skärmen eller med OK, ser du först vad som visas och vad det handlar om. Tryck en gång till för att spela kanalen.</string>
 </resources>

@@ -1447,4 +1447,7 @@
     <string name="rec_background_prompt_never">Ne plus demander</string>
     <string name="recset_background_remind_title">Me poser la question quand j\'enregistre</string>
     <string name="recset_background_remind_subtitle">Certains appareils ne proposent pas cette autorisation. Les enregistrements continuent en arrière-plan même sans elle, mais l\'appareil peut les arrêter lorsqu\'il se met en veille.</string>
+    <string name="guide_tap_again">Touchez à nouveau pour regarder</string>
+    <string name="settings_description_first_title">Afficher d\'abord la description</string>
+    <string name="settings_description_first_subtitle">Quand vous touchez une chaîne dans le guide ou appuyez sur OK, vous voyez d\'abord ce qui est diffusé et de quoi il s\'agit. Touchez-la ou appuyez sur OK une seconde fois pour la regarder.</string>
 </resources>

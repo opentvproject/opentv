@@ -1478,4 +1478,7 @@
     <string name="rec_background_prompt_never">Už sa nepýtať</string>
     <string name="recset_background_remind_title">Pýtať sa na to pri nahrávaní</string>
     <string name="recset_background_remind_subtitle">Niektoré zariadenia toto povolenie neponúkajú. Nahrávanie beží na pozadí aj bez neho, ale zariadenie ho môže zastaviť, keď zaspí.</string>
+    <string name="guide_tap_again">Ďalším ťuknutím prehráte</string>
+    <string name="settings_description_first_title">Najprv zobraziť popis</string>
+    <string name="settings_description_first_subtitle">Keď v programe ťuknete na kanál alebo na ňom stlačíte OK, najprv uvidíte, čo sa práve vysiela a o čom to je. Ďalším ťuknutím alebo stlačením OK ho prehráte.</string>
 </resources>

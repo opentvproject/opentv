@@ -1447,4 +1447,7 @@
     <string name="rec_background_prompt_never">Bir daha sorma</string>
     <string name="recset_background_remind_title">Kayıt yaparken bunu sor</string>
     <string name="recset_background_remind_subtitle">Bazı cihazlar bu izni sunmaz. Kayıtlar bu izin olmadan da arka planda devam eder, ancak cihaz uyku moduna geçtiğinde onları durdurabilir.</string>
+    <string name="guide_tap_again">Oynatmak için tekrar dokunun</string>
+    <string name="settings_description_first_title">Önce açıklamayı göster</string>
+    <string name="settings_description_first_subtitle">Rehberde bir kanala dokunduğunuzda veya kanalın üzerindeyken OK\'a bastığınızda önce ne oynadığını ve konusunu görürsünüz. Oynatmak için tekrar dokunun veya OK\'a basın.</string>
 </resources>

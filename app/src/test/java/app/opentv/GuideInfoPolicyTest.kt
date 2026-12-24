@@ -106,6 +106,24 @@ class GuideInfoPolicyTest {
         assertEquals("Updated.", info.shown?.description)
     }
 
+    /** The rows are read again on the half-hour, and a programme can end in between. */
+    @Test
+    fun byTheClockAProgrammeThatHasEndedIsNoLongerOn() {
+        val info = GuideInfoPolicy.atTheMoment(one, later.startUtcMillis)
+        assertEquals(later, info.shown)
+        assertEquals(latest, info.following)
+        assertTrue(info.airing)
+    }
+
+    @Test
+    fun byTheClockAChannelCanHaveNothingOnUntilLater() {
+        val info = GuideInfoPolicy.atTheMoment(row(1, listOf(later, latest)), now)
+        assertNull(info.shown)
+        assertEquals(later, info.following)
+        assertFalse(info.airing)
+        assertNull(GuideInfoPolicy.atTheMoment(row(1, emptyList()), now).following)
+    }
+
     @Test
     fun aBlockThatIsGoneFallsBackToOnNow() {
         val info = GuideInfoPolicy.info(one, FocusedProgramme(one.key, t0 + 9 * hour), now)

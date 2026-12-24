@@ -1463,4 +1463,7 @@
     <string name="rec_background_prompt_never">Ne pitaj ponovno</string>
     <string name="recset_background_remind_title">Pitaj me o tome kad snimam</string>
     <string name="recset_background_remind_subtitle">Neki uređaji ne nude ovo dopuštenje. Snimanja u pozadini rade i bez njega, ali ih uređaj može zaustaviti kad prijeđe u stanje mirovanja.</string>
+    <string name="guide_tap_again">Dodirnite ponovno za gledanje</string>
+    <string name="settings_description_first_title">Najprije prikaži opis</string>
+    <string name="settings_description_first_subtitle">Kad u vodiču dodirnete kanal ili na njemu pritisnete OK, najprije vidite što je na programu i o čemu je riječ. Dodirnite ga ili pritisnite OK još jednom za gledanje.</string>
 </resources>

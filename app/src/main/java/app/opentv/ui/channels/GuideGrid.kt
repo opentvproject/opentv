@@ -33,6 +33,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,6 +44,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -56,6 +59,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -135,6 +139,8 @@ fun GuideGrid(
     focusRequestKey: Any? = null,
     focusRequestId: Int = 0,
     onSelectRow: (ChannelsViewModel.Row) -> Unit,
+    /** A tap on a channel, where that isn't the same as a remote's OK. */
+    onTapRow: (ChannelsViewModel.Row) -> Unit = onSelectRow,
     onOpenRowOptions: (ChannelsViewModel.Row) -> Unit,
     onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
@@ -219,6 +225,7 @@ fun GuideGrid(
                     entryRequester = entryFocus?.requester(index),
                     upExit = if (index == 0) upExit else null,
                     onSelect = { onSelectRow(row) },
+                    onTap = { onTapRow(row) },
                     onOpenOptions = { onOpenRowOptions(row) },
                     onOptionsRelease = onRowOptionsRelease,
                     onFocus = {
@@ -249,6 +256,8 @@ fun ChannelList(
     focusRequestKey: Any? = null,
     focusRequestId: Int = 0,
     onSelectRow: (ChannelsViewModel.Row) -> Unit,
+    /** A tap on a channel, where that isn't the same as a remote's OK. */
+    onTapRow: (ChannelsViewModel.Row) -> Unit = onSelectRow,
     onOpenRowOptions: (ChannelsViewModel.Row) -> Unit,
     onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
@@ -266,6 +275,8 @@ fun ChannelList(
     upExit: FocusRequester? = null,
     /** The rows on screen (first, last index), so a long guide loads only their programmes. */
     onViewport: (Int, Int) -> Unit = { _, _ -> },
+    /** The row that is open, with the whole description of what is on. For where there is no pane for that. */
+    openKey: Any? = null,
 ) {
     val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     val listState = rememberLazyListState()
@@ -303,7 +314,9 @@ fun ChannelList(
                 focusRequester = if (row.key == focusRequestKey) returnFocus else null,
                 entryRequester = entryFocus?.requester(index),
                 upExit = if (index == 0) upExit else null,
+                isOpen = row.key == openKey,
                 onSelect = { onSelectRow(row) },
+                onTap = { onTapRow(row) },
                 onOpenOptions = { onOpenRowOptions(row) },
                 onOptionsRelease = onRowOptionsRelease,
                 onFocus = {
@@ -409,7 +422,9 @@ private fun ChannelListRow(
     focusRequester: FocusRequester?,
     entryRequester: FocusRequester? = null,
     upExit: FocusRequester? = null,
+    isOpen: Boolean = false,
     onSelect: () -> Unit,
+    onTap: () -> Unit,
     onOpenOptions: () -> Unit,
     onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
@@ -421,10 +436,14 @@ private fun ChannelListRow(
     Row(
         modifier
             .fillMaxWidth()
+            .then(if (isOpen) Modifier.scrollsIntoView() else Modifier)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .background(
-                if (isSelected) MaterialTheme.colorScheme.primaryContainer
-                else MaterialTheme.colorScheme.surface,
+                when {
+                    isSelected -> MaterialTheme.colorScheme.primaryContainer
+                    isOpen -> MaterialTheme.colorScheme.surfaceVariant
+                    else -> MaterialTheme.colorScheme.surface
+                },
                 CELL_SHAPE,
             )
             .then(
@@ -453,6 +472,7 @@ private fun ChannelListRow(
             .guideChannelActivation(
                 enabled = focused,
                 onClick = onSelect,
+                onTap = onTap,
                 onLongClick = { onLongPress?.invoke() ?: onOpenOptions() },
                 onLongClickRelease = onOptionsRelease,
             )
@@ -495,13 +515,25 @@ private fun ChannelListRow(
                 }
             }
             Spacer(Modifier.height(2.dp))
-            val nowProg = row.now
+            val info = if (isOpen) {
+                GuideInfoPolicy.atTheMoment(row, nowMillis)
+            } else {
+                GuideInfoPolicy.info(row, focused = null, nowMillis)
+            }
+            val nowProg = info.shown
+            // Nothing is cut in an open row, however long it gets: the list scrolls.
+            val lines = if (isOpen) Int.MAX_VALUE else 1
             Text(
-                text = nowProg?.let { "${clockFormat.format(Date(it.startUtcMillis))}  ${it.title}" }
-                    ?: stringResource(R.string.guide_no_info),
+                text = when {
+                    nowProg == null && isOpen && info.following == null -> stringResource(R.string.guide_no_info_channel)
+                    nowProg == null -> stringResource(R.string.guide_no_info)
+                    isOpen -> "${time(nowProg.startUtcMillis)}–${time(nowProg.endUtcMillis)}  ${nowProg.title}"
+                    else -> "${time(nowProg.startUtcMillis)}  ${nowProg.title}"
+                },
                 style = MaterialTheme.typography.bodyMedium,
+                fontWeight = if (isOpen) FontWeight.SemiBold else null,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = lines,
                 overflow = TextOverflow.Ellipsis,
             )
             if (nowProg != null && showProgress) {
@@ -511,7 +543,10 @@ private fun ChannelListRow(
                         .fillMaxWidth()
                         .height(3.dp)
                         .clip(RoundedCornerShape(2.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                        .background(
+                            if (isOpen) MaterialTheme.colorScheme.surface
+                            else MaterialTheme.colorScheme.surfaceVariant,
+                        ),
                 ) {
                     Box(
                         Modifier
@@ -521,20 +556,49 @@ private fun ChannelListRow(
                     )
                 }
             }
-            row.next?.let { next ->
+            if (isOpen) nowProg?.description?.takeIf { it.isNotBlank() }?.let { description ->
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(3.dp))
+            }
+            info.following?.let { next ->
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    stringResource(R.string.guide_next_prefix, clockFormat.format(Date(next.startUtcMillis)), next.title),
+                    stringResource(R.string.guide_next_prefix, time(next.startUtcMillis), next.title),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                    maxLines = 1,
+                    maxLines = lines,
                     overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (isOpen) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    stringResource(R.string.guide_tap_again),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
                 )
             }
         }
         // Favouriting lives in the long-press menu now; the row only shows a small marker.
         if (row.primary.favourite) FavouriteMarker()
     }
+}
+
+/** For something that has just come on screen, or grown: scrolls until the whole of it is in sight. */
+@Composable
+private fun Modifier.scrollsIntoView(): Modifier {
+    val here = remember { BringIntoViewRequester() }
+    LaunchedEffect(Unit) {
+        // It has its height from the next frame on.
+        withFrameNanos { }
+        here.bringIntoView()
+    }
+    return bringIntoViewRequester(here)
 }
 
 /** A small, non-focusable star on favourite channels — status only, not a button. */
@@ -597,6 +661,7 @@ private fun GuideRow(
     entryRequester: FocusRequester? = null,
     upExit: FocusRequester? = null,
     onSelect: () -> Unit,
+    onTap: () -> Unit,
     onOpenOptions: () -> Unit,
     onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
@@ -663,6 +728,7 @@ private fun GuideRow(
                 .guideChannelActivation(
                     enabled = focused,
                     onClick = onSelect,
+                    onTap = onTap,
                     onLongClick = onOpenOptions,
                     onLongClickRelease = onOptionsRelease,
                 )
@@ -902,7 +968,7 @@ private fun Key.guideVerticalDirection(): GuideDirectionRepeatGate.Direction? = 
  * consistently interpret Android TV key repeats. Start a timer on key-down so the menu opens as
  * soon as the threshold is reached, without waiting for release. Native long-press/repeat events
  * can trigger it earlier; key-up retains an elapsed-time fallback. Pointer/touch users still get
- * combinedClickable.
+ * combinedClickable, with [onTap] for the short click.
  * When the row's favourite child owns focus this handler is disabled, preserving the star action.
  */
 @Composable
@@ -910,6 +976,7 @@ private fun Key.guideVerticalDirection(): GuideDirectionRepeatGate.Direction? = 
 internal fun Modifier.guideChannelActivation(
     enabled: Boolean,
     onClick: () -> Unit,
+    onTap: () -> Unit = onClick,
     onLongClick: () -> Unit,
     onLongClickRelease: () -> Unit,
 ): Modifier {
@@ -980,7 +1047,7 @@ internal fun Modifier.guideChannelActivation(
             else -> true
         }
     }.combinedClickable(
-        onClick = onClick,
+        onClick = onTap,
         onLongClick = {
             // Pointer/touch long-clicks have no Select key-up for the dialog guard to observe.
             onLongClick()
@@ -1007,3 +1074,5 @@ private val CELL_SHAPE = RoundedCornerShape(8.dp)
 private val HALF_HOUR_WIDTH: Dp = (30 * MINUTE_DP).dp
 
 private val clockFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
+
+private fun time(utcMillis: Long): String = clockFormat.format(Date(utcMillis))

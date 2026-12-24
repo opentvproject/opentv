@@ -1477,4 +1477,7 @@
     <string name="rec_background_prompt_never">Už se neptat</string>
     <string name="recset_background_remind_title">Ptát se na to při nahrávání</string>
     <string name="recset_background_remind_subtitle">Některá zařízení toto oprávnění nenabízejí. Nahrávání běží na pozadí i bez něj, ale zařízení ho může zastavit, když přejde do režimu spánku.</string>
+    <string name="guide_tap_again">Dalším klepnutím přehrajete</string>
+    <string name="settings_description_first_title">Nejdřív zobrazit popis</string>
+    <string name="settings_description_first_subtitle">Když v průvodci klepnete na kanál nebo na něm stisknete OK, nejdřív uvidíte, co se právě vysílá a o čem to je. Dalším klepnutím nebo stisknutím OK ho přehrajete.</string>
 </resources>

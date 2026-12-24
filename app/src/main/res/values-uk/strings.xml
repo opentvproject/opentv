@@ -1477,4 +1477,7 @@
     <string name="rec_background_prompt_never">Більше не запитувати</string>
     <string name="recset_background_remind_title">Запитувати про це під час запису</string>
     <string name="recset_background_remind_subtitle">На деяких пристроях такого дозволу немає. Без нього записи теж тривають у фоновому режимі, але пристрій може зупинити їх, коли засинає.</string>
+    <string name="guide_tap_again">Торкніться ще раз, щоб дивитися</string>
+    <string name="settings_description_first_title">Спочатку показувати опис</string>
+    <string name="settings_description_first_subtitle">Якщо торкнутися каналу в програмі передач або натиснути на ньому OK, спочатку буде видно, що йде і про що це. Щоб дивитися, торкніться каналу або натисніть OK ще раз.</string>
 </resources>

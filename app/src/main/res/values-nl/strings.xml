@@ -1447,4 +1447,7 @@
     <string name="rec_background_prompt_never">Niet meer vragen</string>
     <string name="recset_background_remind_title">Hiernaar vragen bij het opnemen</string>
     <string name="recset_background_remind_subtitle">Sommige apparaten kennen deze toestemming niet. Opnames lopen ook zonder die toestemming op de achtergrond door, maar het apparaat kan ze stoppen als het in slaapstand gaat.</string>
+    <string name="guide_tap_again">Tik nog eens om te kijken</string>
+    <string name="settings_description_first_title">Eerst de beschrijving tonen</string>
+    <string name="settings_description_first_subtitle">Als je in de gids op een zender tikt of op OK drukt, zie je eerst wat erop is en waar het over gaat. Tik nog eens of druk nog eens op OK om te kijken.</string>
 </resources>

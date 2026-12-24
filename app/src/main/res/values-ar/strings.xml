@@ -1508,4 +1508,7 @@
     <string name="rec_background_prompt_never">عدم السؤال مرة أخرى</string>
     <string name="recset_background_remind_title">السؤال عن هذا الإذن عند التسجيل</string>
     <string name="recset_background_remind_subtitle">لا توفر بعض الأجهزة هذا الإذن. تعمل التسجيلات في الخلفية من دونه أيضًا، لكن الجهاز قد يوقفها عند دخوله في وضع السكون.</string>
+    <string name="guide_tap_again">انقر مرة أخرى للتشغيل</string>
+    <string name="settings_description_first_title">عرض الوصف أولًا</string>
+    <string name="settings_description_first_subtitle">عند النقر على قناة في الدليل أو الضغط على OK عليها، ترى أولًا ما يُعرض الآن وما موضوعه. انقر عليها أو اضغط OK مرة أخرى لتشغيلها.</string>
 </resources>

@@ -161,6 +161,7 @@
     <string name="guide_highlight_hint">Highlight a channel to see what\'s on</string>
     <string name="guide_qualities_count">%1$d qualities</string>
     <string name="guide_no_info_channel">No guide information for this channel</string>
+    <string name="guide_tap_again">Tap again to play</string>
     <string name="guide_pager_earlier">Earlier</string>
     <string name="guide_pager_now">Now</string>
     <string name="guide_pager_later">Later</string>
@@ -463,6 +464,8 @@
     <string name="settings_preview_sound_subtitle">Play the preview channel\'s audio too, not just the picture.</string>
     <string name="settings_guide_indicators_title">Progress bars and strength marks</string>
     <string name="settings_guide_indicators_subtitle">Show how far through each programme is, and how well each channel plays here. Turn this off for a lighter guide on an older box.</string>
+    <string name="settings_description_first_title">Show the description first</string>
+    <string name="settings_description_first_subtitle">When you tap a channel in the guide, or press OK on it, you first see what\'s on and what it\'s about. Tap it or press OK again to play it.</string>
     <string name="settings_guide_history_title">Guide history</string>
     <string name="settings_guide_history_one">One day</string>
     <string name="settings_guide_history_three">Three days</string>

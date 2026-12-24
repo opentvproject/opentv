@@ -1448,4 +1448,7 @@
     <string name="rec_background_prompt_never">Älä kysy uudelleen</string>
     <string name="recset_background_remind_title">Kysy tästä, kun tallennan</string>
     <string name="recset_background_remind_subtitle">Jotkin laitteet eivät tarjoa tätä lupaa. Tallennukset jatkuvat taustalla myös ilman sitä, mutta laite voi pysäyttää ne siirtyessään lepotilaan.</string>
+    <string name="guide_tap_again">Katso napauttamalla uudelleen</string>
+    <string name="settings_description_first_title">Näytä kuvaus ensin</string>
+    <string name="settings_description_first_subtitle">Kun napautat kanavaa oppaassa tai painat sen kohdalla OK, näet ensin, mitä siinä on käynnissä ja mistä ohjelma kertoo. Kun napautat tai painat OK toisen kerran, kanava käynnistyy.</string>
 </resources>

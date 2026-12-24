@@ -1477,4 +1477,7 @@
     <string name="rec_background_prompt_never">Nie pytaj ponownie</string>
     <string name="recset_background_remind_title">Pytaj o to przy nagrywaniu</string>
     <string name="recset_background_remind_subtitle">Niektóre urządzenia nie oferują tego uprawnienia. Nagrywanie działa w tle także bez niego, ale urządzenie może je zatrzymać, gdy przejdzie w tryb uśpienia.</string>
+    <string name="guide_tap_again">Dotknij ponownie, aby oglądać</string>
+    <string name="settings_description_first_title">Najpierw pokazuj opis</string>
+    <string name="settings_description_first_subtitle">Gdy dotkniesz kanału w przewodniku lub naciśniesz na nim OK, najpierw zobaczysz, co jest emitowane i o czym to jest. Dotknij go lub naciśnij OK jeszcze raz, aby oglądać.</string>
 </resources>

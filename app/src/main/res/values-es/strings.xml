@@ -1447,4 +1447,7 @@
     <string name="rec_background_prompt_never">No volver a preguntar</string>
     <string name="recset_background_remind_title">Preguntarme sobre esto cuando grabe</string>
     <string name="recset_background_remind_subtitle">Algunos dispositivos no ofrecen este permiso. Las grabaciones siguen en segundo plano incluso sin él, pero el dispositivo puede detenerlas cuando entra en reposo.</string>
+    <string name="guide_tap_again">Toca otra vez para ver</string>
+    <string name="settings_description_first_title">Mostrar primero la descripción</string>
+    <string name="settings_description_first_subtitle">Al tocar un canal en la guía, o pulsar OK sobre él, ves primero qué se está emitiendo y de qué trata. Tócalo o pulsa OK otra vez para verlo.</string>
 </resources>

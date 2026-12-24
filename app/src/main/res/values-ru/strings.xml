@@ -1477,4 +1477,7 @@
     <string name="rec_background_prompt_never">Больше не спрашивать</string>
     <string name="recset_background_remind_title">Спрашивать об этом при записи</string>
     <string name="recset_background_remind_subtitle">На некоторых устройствах такого разрешения нет. Без него записи тоже продолжаются в фоне, но в спящем режиме устройство может их остановить.</string>
+    <string name="guide_tap_again">Коснитесь ещё раз, чтобы смотреть</string>
+    <string name="settings_description_first_title">Сначала показывать описание</string>
+    <string name="settings_description_first_subtitle">Если коснуться канала в телегиде или нажать на нём OK, сначала будет видно, что идёт в эфире и о чём передача. Чтобы смотреть, коснитесь канала или нажмите OK ещё раз.</string>
 </resources>
