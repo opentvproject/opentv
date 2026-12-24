@@ -318,9 +318,8 @@ class CastRelay(
         workers.execute { joinLoop(list, before) }
         val asked = System.nanoTime()
         while (segmenter.producedCount == 0L && !isOver) {
-            hopeless?.let { throw it }
             if (stopped) throw IOException("Stopped")
-            if (upstreamFailed || (System.nanoTime() - asked) / 1_000_000 > FIRST_PLAYLIST_WAIT_MILLIS) throw IOException("Nothing came in")
+            if (upstreamFailed || (System.nanoTime() - asked) / 1_000_000 > FIRST_PLAYLIST_WAIT_MILLIS) throw hopeless ?: IOException("Nothing came in")
             Thread.sleep(20)
         }
         // A film none of whose pieces could be had is over before it began.
@@ -521,10 +520,12 @@ class CastRelay(
         while (!stopped) {
             // It has stopped because nothing came in. One wait for enough to go on with is better than stopping again and again.
             if (flow?.ranDry == true && awaitMore(next)) flow.startOver()
+            // Looked at before the piece is asked for. One that comes in between the two is still to be given.
+            val noMore = isOver || upstreamFailed
             val piece = segmenter.handOut(next)
             if (piece == null) {
                 // Dropped before the television came for it, or there won't be any more.
-                if (segmenter.producedCount > next || isOver || upstreamFailed) return
+                if (noMore || segmenter.isGone(next)) return
                 Thread.sleep(20)
                 continue
             }

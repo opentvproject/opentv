@@ -12,6 +12,8 @@ import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import java.io.InputStream
 import java.net.InetAddress
+import java.util.concurrent.Semaphore
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -27,7 +29,13 @@ class DlnaRelayTest {
     /** How many clips come on one connection before that breaks off. */
     @Volatile private var clips = Int.MAX_VALUE
 
-    /** How far a channel in pieces has got: moved on each time its list is read. */
+    /**
+     * A channel has five clips to begin with. The others come as the television watches, so that the phone
+     * never has to drop any that it hasn't had yet, however slow the computer is.
+     */
+    private val more = Semaphore(0)
+
+    /** How far a channel in pieces has got. */
     private val latest = AtomicInteger(10)
 
     /** The provider allows no parts of its films to be asked for, and doesn't say so either. */
@@ -36,11 +44,15 @@ class DlnaRelayTest {
     private val provider = FakeHttpServer { request ->
         when (val path = request.path) {
             "/live.ts" -> Response(headers = mapOf("Content-Type" to "video/mp2t"), stream = { out ->
-                for (i in 0 until clips) { out.write(clip); out.flush(); Thread.sleep(60) }
+                for (i in 0 until clips) {
+                    if (i >= 5 && !more.tryAcquire(5, TimeUnit.SECONDS)) break
+                    out.write(clip)
+                    out.flush()
+                }
             })
             "/lump.ts" -> Response(headers = mapOf("Content-Type" to "video/mp2t"), stream = { out -> out.write(clip); out.flush(); Thread.sleep(6_000) })
             "/news.m3u8" -> {
-                val last = latest.getAndIncrement()
+                val last = if (more.tryAcquire()) latest.incrementAndGet() else latest.get()
                 list("#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:${last - 4}\n" + (last - 4..last).joinToString("") { "#EXTINF:4.0,\npiece$it.ts\n" })
             }
             "/film.m3u8" -> list("#EXT-X-TARGETDURATION:4\n#EXT-X-MEDIA-SEQUENCE:0\n" + (0..5).joinToString("") { "#EXTINF:4.0,\npiece$it.ts\n" } + "#EXT-X-ENDLIST\n")
@@ -85,7 +97,13 @@ class DlnaRelayTest {
     private fun InputStream.take(bytes: Int): ByteArray {
         val out = ByteArray(bytes / 188 * 188)
         var n = 0
-        while (n < out.size) n += read(out, n, out.size - n).also { assertWithMessage("it ended after $n of $bytes").that(it).isAtLeast(1) }
+        more.release(5)
+        while (n < out.size) {
+            val got = read(out, n, out.size - n)
+            assertWithMessage("it ended after $n of $bytes").that(got).isAtLeast(1)
+            more.release((n + got) / clip.size - n / clip.size)
+            n += got
+        }
         return out
     }
 
@@ -127,8 +145,8 @@ class DlnaRelayTest {
                 last = now
             }
             assertWithMessage("the longest silence").that(silence / 1_000_000).isLessThan(1_000)
-            // Ten seconds at the most to begin with, and one and a half since.
-            assertWithMessage("what it was given").that(got).isIn(com.google.common.collect.Range.open(clip.size / 4, clip.size * 9 / 10))
+            // Ten seconds of the fourteen at the most to begin with, and since then as many as have passed.
+            assertWithMessage("what it was given").that(got).isIn(com.google.common.collect.Range.open(clip.size / 4, (clip.size * (11 + (last - began) / 1e9) / 14).toInt()))
         }
     }
 
@@ -261,6 +279,7 @@ class DlnaRelayTest {
         val relay = relay("/live.ts")
         val started = relay.start()
         val response = ask(started.url)
+        more.release(10)
         Thread.sleep(300)
         relay.stop()
         // What is on its way still comes, and then there is an end.

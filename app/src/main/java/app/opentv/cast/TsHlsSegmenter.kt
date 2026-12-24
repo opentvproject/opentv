@@ -334,10 +334,14 @@ class TsHlsSegmenter(
         }
     }
 
-    /** The segment to begin with for a television that is to have so many [seconds] in hand, or all that there are. */
+    /**
+     * The segment to begin with for a television that is to have so many [seconds] in hand, or all that there
+     * are. It is what it will want next, and is kept for it from now on.
+     */
     fun startWith(seconds: Double): Long? = synchronized(lock) {
         var inHand = 0.0
-        segments.lastOrNull { inHand += it.seconds; inHand >= seconds }?.sequence ?: segments.firstOrNull()?.sequence
+        val first = segments.lastOrNull { inHand += it.seconds; inHand >= seconds } ?: segments.firstOrNull()
+        first?.sequence?.also { wanted = it }
     }
 
     /** How many seconds there are from this segment on. */
@@ -366,8 +370,10 @@ class TsHlsSegmenter(
      * What the television would go on with isn't kept any more, after a long pause for example. It doesn't
      * ask for it then, nor for anything else.
      */
-    val leftBehind: Boolean
-        get() = synchronized(lock) { wanted.let { it != null && it < (segments.firstOrNull()?.sequence ?: 0) } }
+    val leftBehind: Boolean get() = synchronized(lock) { wanted?.let(::isGone) == true }
+
+    /** This segment was there once and isn't kept any more, unlike one that is still to come. */
+    fun isGone(sequence: Long): Boolean = synchronized(lock) { sequence < (segments.firstOrNull()?.sequence ?: 0) }
 
     private companion object {
         const val TS_PACKET = 188
