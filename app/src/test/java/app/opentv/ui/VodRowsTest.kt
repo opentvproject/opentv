@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
@@ -75,6 +76,7 @@ class VodRowsTest {
     @After
     fun tearDown() = runBlocking<Unit> {
         watching.cancel()
+        if (::vm.isInitialized) vm.viewModelScope.cancel()
         for (id in added) {
             graph.database.movies().deleteForSource(id)
             graph.database.series().deleteForSource(id)
@@ -83,10 +85,29 @@ class VodRowsTest {
         }
         graph.settings.showAllCategories(StreamKind.MOVIE)
         graph.playbackPositions.deleteForProfile(graph.settings.activeProfileId.value)
+        ServiceLocator.resetForTests()
     }
 
     private suspend fun add(name: String, kind: SourceKind): Long =
         graph.database.sources().insert(Source(name = name, kind = kind, url = "http://${name.replace(' ', '-')}.example")).also { added += it }
+
+    @Test
+    fun `cursor shelves match the full catalogue ranking and genre limits`() = runBlocking<Unit> {
+        graph.database.movies().upsertAll((1..150).map { i ->
+            film(provider, "extra$i").copy(
+                genre = if (i % 3 == 0) "Drama, Action" else "Comedy",
+                rating = (i % 11).toDouble(),
+                addedMillis = i.toLong(),
+            )
+        })
+        val catalog = graph.catalogRepository
+        val movies = catalog.allMovies(provider)
+        for (profile in listOf(graph.settings.activeProfileId.value, -1L)) {
+            val (recommended, genres) = catalog.movieHome(profile, provider)
+            assertThat(recommended).isEqualTo(catalog.recommendedMoviesFrom(movies, profile))
+            assertThat(genres).isEqualTo(catalog.moviesByGenreFrom(movies))
+        }
+    }
 
     @Test
     fun `without a choice every provider is shown`() {

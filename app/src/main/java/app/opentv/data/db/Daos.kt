@@ -500,7 +500,20 @@ interface ChannelDao {
         // channels skipped, empty means every channel was switched off, so the cleanup must still run.
         if (incoming.isEmpty() && skipped.isEmpty()) return
 
-        val existing = userStateForSource(sourceId).associateBy { it.streamId }
+        incoming.asSequence().chunked(UPSERT_CHUNK).forEach { mergeBatch(sourceId, it, syncStamp) }
+        skipped.entries.asSequence().chunked(UPSERT_CHUNK).forEach { batch ->
+            batch.groupBy({ it.value }, { it.key }).forEach { (categoryId, streamIds) ->
+                markSeen(sourceId, streamIds, categoryId, syncStamp)
+            }
+        }
+        deleteStale(sourceId, syncStamp)
+    }
+
+    @Query("SELECT * FROM channels WHERE sourceId = :sourceId AND streamId IN (:ids)")
+    suspend fun byStreamIds(sourceId: Long, ids: List<String>): List<Channel>
+
+    private suspend fun mergeBatch(sourceId: Long, incoming: List<Channel>, syncStamp: Long) {
+        val existing = byStreamIds(sourceId, incoming.map { it.streamId }).associateBy { it.streamId }
         val merged = incoming.map { channel ->
             val previous = existing[channel.streamId]
             if (previous == null) {
@@ -522,12 +535,7 @@ interface ChannelDao {
                 )
             }
         }
-        // Chunked so a 40,000-channel playlist does not build one enormous statement.
-        merged.chunked(UPSERT_CHUNK).forEach { upsertAll(it) }
-        skipped.entries.groupBy({ it.value }, { it.key }).forEach { (categoryId, streamIds) ->
-            streamIds.chunked(UPSERT_CHUNK).forEach { markSeen(sourceId, it, categoryId, syncStamp) }
-        }
-        deleteStale(sourceId, syncStamp)
+        upsertAll(merged)
     }
 
     @Query("SELECT * FROM channels WHERE sourceId = :sourceId")
@@ -944,6 +952,13 @@ interface ProgrammeDao {
 @Dao
 interface MovieDao {
     @Query(
+        """SELECT id, genre, rating FROM movies
+        WHERE $MOVIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
+        ORDER BY addedMillis DESC""",
+    )
+    fun homeTitles(sourceId: Long?, closed: String): android.database.Cursor
+
+    @Query(
         """
         SELECT * FROM movies
         WHERE (:sourceId IS NULL OR sourceId = :sourceId)
@@ -1101,15 +1116,15 @@ interface MovieDao {
      */
     @Transaction
     suspend fun store(sourceId: Long, incoming: List<Movie>, complete: Boolean = false) {
-        val fresh = incoming.distinctBy { it.streamId }
-        fresh.chunked(UPSERT_CHUNK).forEach { part ->
+        val seen = HashSet<String>()
+        incoming.asSequence().filter { seen.add(it.streamId) }.chunked(UPSERT_CHUNK).forEach { part ->
             val stored = byStreamIds(sourceId, part.map { it.streamId }).associateBy { it.streamId }
             val changed = part.map { film -> stored[film.streamId]?.let(film::replacing) ?: film }
                 .filter { it != stored[it.streamId] }
             if (changed.isNotEmpty()) upsertAll(changed)
         }
         if (complete) {
-            storedIds(sourceId).notAmong(fresh.map { it.streamId }).chunked(UPSERT_CHUNK).forEach { deleteByIds(it) }
+            storedIds(sourceId).notAmong(seen).chunked(UPSERT_CHUNK).forEach { deleteByIds(it) }
         }
     }
 
@@ -1137,6 +1152,16 @@ interface MovieDao {
 
 @Dao
 interface SeriesDao {
+    @Query(
+        """SELECT id, genre FROM series
+        WHERE $SERIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
+        ORDER BY addedMillis DESC""",
+    )
+    fun homeTitles(sourceId: Long?, closed: String): android.database.Cursor
+
+    @Query("SELECT * FROM series WHERE id IN (:ids)")
+    suspend fun byIds(ids: List<Long>): List<Series>
+
     @Query(
         """
         SELECT * FROM series
@@ -1259,15 +1284,15 @@ interface SeriesDao {
     /** See [MovieDao.store]. */
     @Transaction
     suspend fun store(sourceId: Long, incoming: List<Series>, complete: Boolean = false) {
-        val fresh = incoming.distinctBy { it.seriesId }
-        fresh.chunked(UPSERT_CHUNK).forEach { part ->
+        val seen = HashSet<String>()
+        incoming.asSequence().filter { seen.add(it.seriesId) }.chunked(UPSERT_CHUNK).forEach { part ->
             val stored = bySeriesIds(sourceId, part.map { it.seriesId }).associateBy { it.seriesId }
             val changed = part.map { show -> stored[show.seriesId]?.let(show::replacing) ?: show }
                 .filter { it != stored[it.seriesId] }
             if (changed.isNotEmpty()) upsertAll(changed)
         }
         if (complete) {
-            storedIds(sourceId).notAmong(fresh.map { it.seriesId }).chunked(UPSERT_CHUNK).forEach { deleteByIds(it) }
+            storedIds(sourceId).notAmong(seen).chunked(UPSERT_CHUNK).forEach { deleteByIds(it) }
         }
     }
 
@@ -1344,15 +1369,15 @@ interface EpisodeDao {
     /** Stores one show's episodes. See [MovieDao.store]. */
     @Transaction
     suspend fun store(sourceId: Long, seriesId: String, incoming: List<Episode>, complete: Boolean = false) {
-        val fresh = incoming.distinctBy { it.episodeId }
-        fresh.chunked(UPSERT_CHUNK).forEach { part ->
+        val seen = HashSet<String>()
+        incoming.asSequence().filter { seen.add(it.episodeId) }.chunked(UPSERT_CHUNK).forEach { part ->
             val stored = byEpisodeIds(sourceId, part.map { it.episodeId }).associateBy { it.episodeId }
             val changed = part.map { episode -> stored[episode.episodeId]?.let(episode::replacing) ?: episode }
                 .filter { it != stored[it.episodeId] }
             if (changed.isNotEmpty()) upsertAll(changed)
         }
         if (complete) {
-            storedIds(sourceId, seriesId).notAmong(fresh.map { it.episodeId })
+            storedIds(sourceId, seriesId).notAmong(seen)
                 .chunked(UPSERT_CHUNK).forEach { deleteByIds(it) }
         }
     }

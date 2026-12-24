@@ -12,6 +12,7 @@ import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
+import app.opentv.data.model.Programme
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
@@ -19,7 +20,10 @@ import app.opentv.diagnostics.StreamOptimizer
 import app.opentv.testing.ComposeScreen
 import app.opentv.ui.channels.HomeScreen
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -74,6 +78,7 @@ class LiveCategoriesTest {
             graph.database.categories().deleteAllBut(id, StreamKind.LIVE, emptyList())
             graph.database.sources().delete(id)
         }
+        ServiceLocator.resetForTests()
     }
 
     private fun category(source: Long, id: String, name: String, place: Int) =
@@ -97,6 +102,28 @@ class LiveCategoriesTest {
 
     private fun shows(vararg channels: String) {
         screen.until("${channels.toList()} listed") { live.rows.value.map { it.primary.name }.toSet() == channels.toSet() }
+    }
+
+    @Test
+    fun `channels are available before the first programme query returns`() {
+        screen.show { live = viewModel() }
+        val station = channel(1, "2", "News").copy(id = 42, epgChannelId = "news")
+        val row = ChannelsViewModel.Row(station, listOf(station), null, null, emptyList())
+        val now = System.currentTimeMillis()
+        runBlocking {
+            val programmes = graph.database.programmes()
+            programmes.upsertAll(listOf(Programme(
+                feedId = 7, epgChannelId = "news", startUtcMillis = now - 60_000,
+                endUtcMillis = now + 3_600_000, title = "Headlines",
+            )))
+            try {
+                val updates = withTimeout(5_000) { live.withGuide(listOf(row)).take(2).toList() }
+                assertThat(updates.first().single()).isSameInstanceAs(row)
+                assertThat(updates.last().single().now?.title).isEqualTo("Headlines")
+            } finally {
+                programmes.deleteForFeed(7)
+            }
+        }
     }
 
     @Test
