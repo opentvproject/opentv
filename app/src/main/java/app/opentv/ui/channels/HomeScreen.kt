@@ -1209,12 +1209,12 @@ fun HomeScreen(
                     hasCatchup = channel.tvArchive,
                 )
                 when (action) {
-                    RecordActionPolicy.ProgrammeAction.STOP_RECORDING -> RecordActionRow(stringResource(R.string.rec_stop_recording), primary = true) {
+                    RecordActionPolicy.ProgrammeAction.STOP_RECORDING -> RecordActionRow(stringResource(R.string.rec_stop_recording), primary = !watchFirst) {
                         recordingThis?.let { graph.recordingEngine.stop(it.id) }
                         Toast.makeText(context, context.getString(R.string.rec_recording_stopped), Toast.LENGTH_SHORT).show()
                         recordTarget = null
                     }
-                    RecordActionPolicy.ProgrammeAction.RECORD_NOW -> RecordActionRow(stringResource(R.string.rec_record_now), primary = true) {
+                    RecordActionPolicy.ProgrammeAction.RECORD_NOW -> RecordActionRow(stringResource(R.string.rec_record_now), primary = !watchFirst) {
                         recordScope.launch { graph.recordingEngine.startChannel(chosenVariant, programme) }
                         Toast.makeText(context, context.getString(R.string.rec_recording_channel, channel.shownName), Toast.LENGTH_LONG).show()
                         promptBackgroundIfNeeded()

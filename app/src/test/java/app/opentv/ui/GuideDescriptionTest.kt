@@ -51,7 +51,6 @@ class GuideDescriptionTest {
     fun setUp() = runBlocking<Unit> {
         FakeStation.addDecoder()
         settings.lastChannelId = 0
-        settings.setGuidePreviewVideo(false)
         val database = graph.database
         database.sources().insert(Source(id = 1, name = "Test", kind = SourceKind.M3U, url = server.url))
         database.categories().upsertAll(listOf(Category("b", 1, "Bulletins", StreamKind.LIVE)))
