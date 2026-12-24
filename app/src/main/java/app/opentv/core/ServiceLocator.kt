@@ -97,6 +97,8 @@ object ServiceLocator {
 
         val httpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
+                // Race IPv6/IPv4 connections instead of waiting for a broken route to time out.
+                .fastFallback(true)
                 .connectTimeout(15, TimeUnit.SECONDS)
                 // Generous: catalogue endpoints on a busy panel can take a long time to
                 // produce 40,000 rows, and timing out mid-list is worse than waiting.
