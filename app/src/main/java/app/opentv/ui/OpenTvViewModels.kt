@@ -213,6 +213,9 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
                     return@launch
                 }
                 is CatalogRepository.SyncResult.Success -> {
+                    // Its channels are what a restored backup may have been waiting for.
+                    runCatching { BackupManager.from(getApplication()).applyPending(now, films = false) }
+                        .onFailure { Log.w("OpenTV", "Applying restored choices failed", it) }
                     _ui.value = _ui.value.copy(
                         syncing = false,
                         syncMessage = "Loaded ${result.channelCount} channels. The guide is " +
@@ -1762,6 +1765,11 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         _vodLoading.value = false
+        // What a restored backup has about films has been waiting for them.
+        if (movieFailures.value.isEmpty() && seriesFailures.value.isEmpty()) {
+            runCatching { BackupManager.from(getApplication()).applyPending(now) }
+                .onFailure { Log.w("OpenTV", "Applying restored choices failed", it) }
+        }
         // The catalogue may have grown — recompute the computed home rows off the fresh data.
         loadHomeFeeds()
     }

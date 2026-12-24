@@ -117,6 +117,15 @@ class ComposeScreen : ExternalResource() {
         settle()
     }
 
+    /** Puts [text] into the box called [label], in place of what is in it. */
+    fun fill(label: String, text: String) {
+        val box = nodes().first { node ->
+            SemanticsActions.SetText in node.config && node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == label }
+        }
+        box.config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text))
+        settle()
+    }
+
     /** Whether a button called [name] is on screen, in words or as a picture that a screen reader calls so. */
     fun hasButton(name: String): Boolean = nodes().any { node ->
         SemanticsActions.OnClick in node.config && (
