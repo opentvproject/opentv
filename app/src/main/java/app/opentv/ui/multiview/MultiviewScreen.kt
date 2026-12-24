@@ -101,6 +101,7 @@ import app.opentv.multiview.TileRect
 import app.opentv.multiview.VideoCap
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
+import app.opentv.player.SoundKeeper
 import app.opentv.player.liveRequest
 import app.opentv.ui.RemoteTextField
 import kotlinx.coroutines.CoroutineScope
@@ -140,7 +141,7 @@ fun MultiviewScreen(
     val device = remember { MultiviewCapability.probe(context) }
     val maxTiles = remember { MultiviewCapability.maxTiles(device) }
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
-    val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient) }
+    val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient, graph.sound) }
     val playlistMode by settings.playlistMode.collectAsState()
     val savedLayouts by store.saved.collectAsState()
     val rawNames = playlistMode == AppSettings.PlaylistMode.ORIGINAL
@@ -212,9 +213,10 @@ fun MultiviewScreen(
     }
 
     fun applyAudio() {
-        state.channelIds.forEachIndexed { index, id ->
-            pool.get(id)?.player?.volume = if (index == state.focused) 1f else 0f
-        }
+        val heard = state.channelIds.getOrNull(state.focused)?.let(pool::get)
+        // First, so that the sound isn't let go of between two tiles.
+        heard?.audible = true
+        state.channelIds.mapNotNull(pool::get).forEach { if (it !== heard) it.audible = false }
     }
 
     suspend fun tune(controller: PlayerController, channel: Channel) {
@@ -262,7 +264,7 @@ fun MultiviewScreen(
             }
             if (!pool.has(id)) {
                 val controller = pool.acquire(id)
-                controller.player.volume = 0f
+                controller.audible = false
                 // The tile's limit goes on before the stream is opened, so the first rendition
                 // picked is already the tile's size rather than full HD switched down later.
                 applyCap(controller, state.channelIds.indexOf(id))
@@ -295,6 +297,8 @@ fun MultiviewScreen(
             update(state.copy(focused = index).swap(from, index))
             swapFrom = null
         } else if (index == state.focused) {
+            // Another app may have taken the sound in the meantime, and this tile has no pause button to get it back.
+            pool.get(state.channelIds[index])?.askForSound()
             dialog = MvDialog.TileMenu
         } else {
             state = state.copy(focused = index)
@@ -484,6 +488,7 @@ private class TilePlayers(
     private val context: android.content.Context,
     private val scope: CoroutineScope,
     private val httpClient: OkHttpClient,
+    private val sound: SoundKeeper,
 ) {
     private val byChannel = mutableStateMapOf<Long, PlayerController>()
     private val free = ArrayDeque<PlayerController>()
@@ -498,6 +503,7 @@ private class TilePlayers(
                 context = context,
                 scope = scope,
                 httpClient = httpClient,
+                sound = sound,
                 subtitlesEnabled = false,
                 // Short buffers: four deep live buffers is more memory than a TV box has to spare,
                 // and a tile is not where a viewer notices the odd stall.

@@ -30,6 +30,8 @@ internal class StreamRadioEngine(
         context = context,
         scope = scope,
         httpClient = httpClient,
+        // The session asks for it.
+        sound = null,
         subtitlesEnabled = false,
         audioOnly = true,
     )

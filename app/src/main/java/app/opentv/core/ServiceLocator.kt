@@ -8,6 +8,7 @@ package app.opentv.core
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import androidx.media3.common.C
 import app.opentv.BuildConfig
 import app.opentv.R
 import app.opentv.backup.BackupCodec
@@ -39,6 +40,8 @@ import app.opentv.data.repo.server.ServerNotes
 import app.opentv.data.repo.server.ServerWatchListener
 import app.opentv.player.LivePlaybackSession
 import app.opentv.player.MissingDecoders
+import app.opentv.player.SoundKeeper
+import app.opentv.player.SpeakerFocus
 import app.opentv.recording.RecordingEngine
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -157,9 +160,11 @@ object ServiceLocator {
                 .build()
         }
 
+        /** Everything with a picture asks for the sound here, so that other apps' music stops for it. */
+        val sound: SoundKeeper by lazy { SoundKeeper(SpeakerFocus(appContext, C.AUDIO_CONTENT_TYPE_MOVIE)) }
+
         private val lazyLivePlaybackSession = lazy {
-            LivePlaybackSession(appContext, streamingHttpClient, settings, onSessionFinished = { diagnostics.record(it) })
-                .also { it.previewSuppressed = { castManager.state.value !is app.opentv.cast.CastState.Idle } }
+            LivePlaybackSession(appContext, streamingHttpClient, settings, sound, onSessionFinished = { diagnostics.record(it) })
         }
 
         /** One live player shared by the guide preview and the full-screen live destination. */
@@ -186,7 +191,7 @@ object ServiceLocator {
             app.opentv.radio.RadioSession(
                 scope = main,
                 host = app.opentv.radio.AppRadioHost(appContext, this),
-                focus = app.opentv.radio.SpeakerFocus(appContext),
+                focus = SpeakerFocus(appContext, C.AUDIO_CONTENT_TYPE_MUSIC),
                 newEngine = { app.opentv.radio.StreamRadioEngine(appContext, main, streamingHttpClient) },
             ).also { app.opentv.player.VideoStarting.listener = it::stop }
         }

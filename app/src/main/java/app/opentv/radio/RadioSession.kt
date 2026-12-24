@@ -8,6 +8,7 @@ package app.opentv.radio
 import androidx.compose.runtime.Immutable
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Programme
+import app.opentv.player.SoundFocus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -70,7 +71,7 @@ data class RadioState(
 class RadioSession(
     private val scope: CoroutineScope,
     private val host: RadioHost,
-    private val focus: RadioFocus,
+    private val focus: SoundFocus,
     private val newEngine: () -> RadioEngine,
     private val clock: () -> Long = System::currentTimeMillis,
 ) : RadioEngine.Listener {
@@ -276,16 +277,16 @@ class RadioSession(
         _state.update { it?.copy(phase = phase, message = message) }
     }
 
-    private fun onFocus(change: RadioFocus.Change) {
+    private fun onFocus(change: SoundFocus.Change) {
         val state = _state.value ?: return
         when (change) {
-            RadioFocus.Change.GAINED -> {
+            SoundFocus.Change.GAINED -> {
                 engine?.setVolume(1f)
                 if (state.phase == RadioPhase.INTERRUPTED) resume()
             }
-            RadioFocus.Change.LOST -> pause()
-            RadioFocus.Change.INTERRUPTED -> if (state.wantsSound) rest(RadioPhase.INTERRUPTED)
-            RadioFocus.Change.QUIETER -> engine?.setVolume(QUIET_VOLUME)
+            SoundFocus.Change.LOST -> pause()
+            SoundFocus.Change.INTERRUPTED -> if (state.wantsSound) rest(RadioPhase.INTERRUPTED)
+            SoundFocus.Change.QUIETER -> engine?.setVolume(QUIET_VOLUME)
         }
     }
 

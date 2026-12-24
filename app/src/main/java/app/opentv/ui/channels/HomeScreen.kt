@@ -534,9 +534,14 @@ fun HomeScreen(
     val radioOn by remember { graph.radio.state.map { it != null } }
         .collectAsState(initial = graph.radio.state.value != null)
 
+    // While the picture is on a television, a preview would be a second stream from a provider that may
+    // allow only one, and with sound it would stop the music on this device.
+    val casting by remember { graph.castManager.state.map { graph.castManager.activeDevice != null } }
+        .collectAsState(initial = graph.castManager.activeDevice != null)
+
     // Hold the screen awake while the guide's live preview is playing — otherwise the box's
     // screensaver fires while you're browsing with a channel running in the preview pane.
-    app.opentv.core.KeepScreenAwake(enabled = previewEnabled && screenResumed && !radioOn && !sportsOpen)
+    app.opentv.core.KeepScreenAwake(enabled = previewEnabled && screenResumed && !radioOn && !casting && !sportsOpen)
 
     // By default the preview returns to the channel that was playing full-screen and stays there
     // while focus moves through the guide. The alternate setting follows the highlighted channel;
@@ -556,7 +561,7 @@ fun HomeScreen(
     )
     // A radio station has no picture to preview: the pane shows its logo.
     var stationInPreview by remember { mutableStateOf(false) }
-    val previewVisible = previewEnabled && !previewGivesWay && !radioOn && !stationInPreview
+    val previewVisible = previewEnabled && !previewGivesWay && !radioOn && !casting && !stationInPreview
     LaunchedEffect(
         previewChannelId,
         previewEnabled,
@@ -564,11 +569,12 @@ fun HomeScreen(
         resumeCount,
         recordedSources,
         radioOn,
+        casting,
         sportsOpen,
     ) {
         if (!screenResumed) return@LaunchedEffect
         // The Sports page has no preview pane.
-        if (!previewEnabled || radioOn || sportsOpen || previewChannelId == null) {
+        if (!previewEnabled || radioOn || casting || sportsOpen || previewChannelId == null) {
             liveSession.stop()
             return@LaunchedEffect
         }

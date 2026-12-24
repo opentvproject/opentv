@@ -10,7 +10,8 @@ import app.opentv.data.model.Programme
 import app.opentv.data.model.Recording
 import app.opentv.data.model.RecordingStatus
 import app.opentv.player.PlayerController
-import app.opentv.radio.RadioFocus.Change
+import app.opentv.player.SoundFocus
+import app.opentv.player.SoundFocus.Change
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,7 +44,7 @@ class RadioSessionTest {
         override fun release() { done += "release" }
     }
 
-    private val focus = object : RadioFocus {
+    private val focus = object : SoundFocus {
         override var onChange: (Change) -> Unit = {}
         var refusals = 0
         var held = false

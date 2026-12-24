@@ -190,7 +190,7 @@ fun VodPlayerScreen(
     // http/file URLs of ordinary VOD.
     val controller = remember {
         PlayerController(
-            context, scope, graph.streamingHttpClient, subtitlesEnabled = false,
+            context, scope, graph.streamingHttpClient, graph.sound, subtitlesEnabled = false,
             nasDataSourceFactory = app.opentv.player.NasDataSource.Factory(graph.settings),
             // Lets an `optvrec://<id>` recording play while it's still being written.
             growingDataSourceFactory =
@@ -265,6 +265,23 @@ fun VodPlayerScreen(
     val rootFocus = remember { FocusRequester() }
 
     fun reveal() { controlsVisible = true; interaction++ }
+
+    fun pause(now: Boolean) {
+        paused = now
+        controller.setPaused(now)
+    }
+
+    // Another app has the sound now, or has given it back.
+    DisposableEffect(controller) {
+        controller.onSoundTaken = { taken ->
+            if (taken != paused) {
+                pause(taken)
+                // They say why the picture stands still, and have the button to go on.
+                if (taken) reveal()
+            }
+        }
+        onDispose { controller.onSoundTaken = null }
+    }
 
     // The transport chips and the focused TV seek bar share the native skip behavior.
     // A hold accelerates the distance, not the rate of seek requests.
@@ -489,6 +506,7 @@ fun VodPlayerScreen(
 
     fun begin(fromMillis: Long) {
         if (started) served = served?.anew()
+        paused = false
         controller.play(
             PlayerController.Request(
                 url = streamUrl,
@@ -1015,8 +1033,7 @@ fun VodPlayerScreen(
                         focusRequester = barFocus,
                         labelOnlyWhenFocused = !isTelevision,
                     ) {
-                        paused = !paused
-                        controller.player.playWhenReady = !paused
+                        pause(!paused)
                         interaction++
                     }
                     if (!isChannel) {
@@ -1077,8 +1094,7 @@ fun VodPlayerScreen(
                             labelOnlyWhenFocused = true,
                         ) {
                             val at = controller.player.currentPosition
-                            paused = true
-                            controller.player.playWhenReady = false
+                            pause(true)
                             ExternalPlayer.playVod(context, streamUrl, title, userAgent, startMs = at)
                         }
                     }
