@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
 @Config(application = Application::class, sdk = [33])
 class DlnaClientTest {
     private val tv = FakeDlnaTv()
-    private val client = DlnaClient(tv.device, OkHttpClient(), pollMillis = 30, lostMillis = 400, startMillis = 500)
+    private val client = DlnaClient(tv.device, OkHttpClient(), pollMillis = 30, lostMillis = 400, startMillis = 500, silentMillis = 300)
 
     private val channel = CastMedia("http://127.0.0.1:1/0123456789abcdef/live.ts", "video/mpeg", "News & more", live = true)
     private val film = CastMedia("http://127.0.0.1:1/0123456789abcdef/film.mkv", "video/x-mkv", "A film", live = false)
@@ -160,6 +160,59 @@ class DlnaClientTest {
     }
 
     @Test
+    fun `where a film is on one that never says so is counted here`() {
+        tv.placeWords = "00:00:00"
+        playing(film.copy(startSeconds = 600.0, lengthSeconds = 5_400.0))
+        assertThat(tv.last("Seek")["Target"]).isEqualTo("00:10:00")
+        val status = until("counted") { it.positionSeconds > 600.5 }
+        assertThat(status.positionSeconds).isLessThan(610.0)
+        assertThat(status.durationSeconds).isEqualTo(5_400.0)
+
+        runBlocking { client.pause() }
+        until("paused") { it.playerState == CastPlayerState.PAUSED }
+        val at = client.status.value.positionSeconds
+        looks(6)
+        assertThat(client.status.value.positionSeconds).isEqualTo(at)
+
+        runBlocking { client.seek(5_390.0) }
+        assertThat(client.status.value.positionSeconds).isEqualTo(5_390.0)
+        runBlocking { client.play() }
+        until("counted on") { it.positionSeconds > 5_390.2 }
+        tv.become("STOPPED")
+        assertThat(until("over") { it.idleReason != null }.idleReason).isEqualTo("FINISHED")
+    }
+
+    @Test
+    fun `one that says so late is believed from then on`() {
+        tv.length = 5_400.0
+        tv.placeWords = "00:00:00"
+        playing(film)
+        until("counted") { it.positionSeconds > 0.2 }
+        tv.jumpTo(1_200.0)
+        tv.placeWords = null
+        assertThat(until("told") { it.positionSeconds >= 1_200.0 }.positionSeconds).isLessThan(1_210.0)
+        // Whatever it says then: somebody may have moved it with its own remote control.
+        tv.jumpTo(300.0)
+        assertThat(until("moved") { it.positionSeconds < 1_200.0 }.positionSeconds).isAtLeast(300.0)
+    }
+
+    @Test
+    fun `one that still says where it was before it was moved isn't believed`() {
+        tv.length = 5_400.0
+        playing(film)
+        tv.jumpTo(200.0)
+        until("there") { it.positionSeconds >= 200.0 }
+        tv.placeWords = "00:03:21"
+        runBlocking { client.seek(600.0) }
+        looks(5)
+        assertThat(client.status.value.positionSeconds).isAtLeast(600.0)
+        tv.placeWords = null
+        looks(3)
+        assertThat(client.status.value.positionSeconds).isAtLeast(600.0)
+        assertThat(client.status.value.positionSeconds).isLessThan(610.0)
+    }
+
+    @Test
     fun `a film that is sent from the middle counts from there`() {
         playing(film.copy(fromSeconds = 1_800.0, lengthSeconds = 5_400.0, seekable = false))
         val status = client.status.value
@@ -251,6 +304,19 @@ class DlnaClientTest {
         // Where it was last seen, and not where it says it is once it has forgotten.
         assertThat(status.positionSeconds).isAtLeast(97.0)
         assertThat(status.loadFailed).isFalse()
+    }
+
+    @Test
+    fun `one that forgets where it was a while before it stops has come to the end all the same`() {
+        tv.length = 100.0
+        playing(film)
+        tv.jumpTo(97.0)
+        until("near the end") { it.positionSeconds >= 97.0 }
+        tv.placeWords = "00:00:00"
+        looks(5)
+        assertThat(client.status.value.positionSeconds).isAtLeast(97.0)
+        tv.become("STOPPED")
+        assertThat(until("over") { it.idleReason != null }.idleReason).isEqualTo("FINISHED")
     }
 
     @Test

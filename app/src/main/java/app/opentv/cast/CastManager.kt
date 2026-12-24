@@ -44,6 +44,8 @@ data class CastRequest(
     val defaultUserAgent: String,
     val live: Boolean,
     val startMillis: Long = 0L,
+    /** How long the film is, as far as the phone knows; 0 if it doesn't. */
+    val lengthMillis: Long = 0L,
     /** Where to ask for the address, for a stream that has none until it is asked for. */
     val served: ServedStream? = null,
     /** Called with the position when a film stops casting, so it can be resumed on the phone. */
@@ -474,7 +476,7 @@ class CastManager(
             startSeconds = if (request.live || startsAnew) 0.0 else request.startMillis / 1000.0,
             seekable = started.seekable,
             fromSeconds = started.fromSeconds,
-            lengthSeconds = started.lengthSeconds,
+            lengthSeconds = started.lengthSeconds ?: (request.lengthMillis / 1000.0).takeIf { it > 0 && !request.live },
         )
         return c.load(media) && settles(c)
     }

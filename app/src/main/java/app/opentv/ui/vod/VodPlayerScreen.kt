@@ -547,6 +547,7 @@ fun VodPlayerScreen(
                 defaultUserAgent = userAgent,
                 live = isChannel,
                 startMillis = at,
+                lengthMillis = duration.coerceAtLeast(0L),
                 served = served?.anew(),
                 // Runs even if this screen has gone: the place reached on the television is kept.
                 onStopped = { positionMillis, durationMillis ->

@@ -7,6 +7,7 @@ package app.opentv.cast
 
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -50,6 +51,8 @@ class DlnaClient(
     private val lostMillis: Long = 20_000,
     /** How long one may take to begin with what it was given. */
     private val startMillis: Long = 12_000,
+    /** One that has played for this long and still says that it is at the beginning doesn't count. */
+    private val silentMillis: Long = 8_000,
 ) : CastLink {
     private val controls = requireNotNull(device.dlna) { "Not a DLNA television" }
     private val calls = DlnaCalls(http)
@@ -79,6 +82,43 @@ class DlnaClient(
 
         /** It has really played, and not only said so. */
         val began get() = playing >= ENOUGH_LOOKS
+
+        /** Whether the television says where it is; null until that is known. */
+        private var tells: Boolean? = null
+
+        /** How far it must be by now, and how long it has played without a word about it. */
+        private var count = 0.0
+        private var unsaid = 0.0
+        private var lastPlaying: Long? = null
+        private var movedAt: Long? = null
+
+        /**
+         * Where it is in what it was given, or null if that can't be told yet. Not every television says
+         * so, or not for every kind of film: a Hisense A6 counts for one and stays at nought for the
+         * next. Then it is as far as it has played since it was last moved.
+         */
+        @Synchronized
+        fun place(said: Double?, isPlaying: Boolean, silentMillis: Long): Double? {
+            val time = System.nanoTime()
+            val played = lastPlaying?.takeIf { isPlaying }?.let { (time - it) / 1e9 } ?: 0.0
+            lastPlaying = time.takeIf { isPlaying }
+            count += played
+            unsaid += played
+            if (said != null && said > 0) {
+                tells = true
+                // Just after it was moved it may still say where it was before.
+                val isOld = movedAt.let { it != null && time - it < MOVE_NANOS } && abs(said - count) > NEAR_SECONDS
+                if (!isOld) count = said
+            } else if (tells == null && unsaid * 1000 >= silentMillis) tells = false
+            // One that did say so forgets it as it comes to the end, some seconds before it stops.
+            return count.takeIf { tells != null }
+        }
+
+        @Synchronized
+        fun movedTo(seconds: Double) {
+            count = seconds
+            movedAt = System.nanoTime()
+        }
     }
 
     @Volatile private var showing: Showing? = null
@@ -153,6 +193,7 @@ class DlnaClient(
     override suspend fun seek(seconds: Double) = withContext(Dispatchers.IO) {
         try {
             seekTo(seconds)
+            showing?.movedTo(seconds.coerceAtLeast(0.0))
             _status.update { it.copy(positionSeconds = seconds.coerceAtLeast(0.0)) }
         } catch (_: Soap.Fault) {
             // It can't in this film, and plays on where it is.
@@ -252,16 +293,17 @@ class DlnaClient(
         if (state == CastPlayerState.IDLE) return stopped(now, wrong)
         now.stopped = 0
         if (state == CastPlayerState.BUFFERING) now.stirred = true
+        val at = now.place(Didl.seconds(place["RelTime"]), state == CastPlayerState.PLAYING, silentMillis)
+        val waiting = now.startAt != null
         if (state == CastPlayerState.PLAYING) {
             now.playing++
             now.startAt?.let { to -> takeTo(now, to) }
         }
-        val waiting = now.startAt != null
         _status.update {
             it.copy(
                 playerState = state,
                 idleReason = null,
-                positionSeconds = if (waiting) it.positionSeconds else Didl.seconds(place["RelTime"])?.plus(now.media.fromSeconds) ?: it.positionSeconds,
+                positionSeconds = if (waiting) it.positionSeconds else at?.plus(now.media.fromSeconds) ?: it.positionSeconds,
                 durationSeconds = now.media.lengthSeconds ?: Didl.seconds(place["TrackDuration"])?.takeIf { length -> length > 0 } ?: it.durationSeconds,
             )
         }
@@ -271,6 +313,7 @@ class DlnaClient(
     private suspend fun takeTo(now: Showing, seconds: Double) {
         try {
             seekTo(seconds)
+            now.movedTo(seconds)
             now.startAt = null
         } catch (_: Soap.Fault) {
             if (++now.seeks == MOST_SEEKS) now.startAt = null
@@ -338,6 +381,10 @@ class DlnaClient(
         const val ENOUGH_LOOKS = 3
         const val MOST_SEEKS = 5
         const val SHORTEST_MARK = 16
+
+        /** For how long a television may say an old place after it was moved, and how far off that is. */
+        const val MOVE_NANOS = 5_000_000_000L
+        const val NEAR_SECONDS = 10.0
 
         /** A film that stops this close to its end has come to it. */
         const val LAST_SECONDS = 15.0

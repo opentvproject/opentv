@@ -86,7 +86,7 @@ class DlnaCastTest {
     private val manager = CastManager(
         app, http, scope,
         newClient = {
-            if (it.dlna != null) DlnaClient(it, http, pollMillis = 40, lostMillis = 800, startMillis = 2_000)
+            if (it.dlna != null) DlnaClient(it, http, pollMillis = 40, lostMillis = 800, startMillis = 2_000, silentMillis = 300)
             else CastClient(it, openSocket = { throw ConnectException("nobody there") })
         },
         stuckMillis = 1_500, stillMillis = 700, confirmMillis = 200, steadyMillis = 1_000,
@@ -253,6 +253,22 @@ class DlnaCastTest {
         until("written down") { stoppedAt.isNotEmpty() }
         assertThat(stoppedAt.single().first).isAtLeast(900_000)
         assertThat(stoppedAt.single().second).isEqualTo(5_400_000)
+    }
+
+    @Test
+    fun `where a film stopped is known even if the television never says where it is`() {
+        television.placeWords = "00:00:00"
+        television.inHandMillis = 60_000
+        onMain {
+            manager.cast(television.device, CastRequest(provider.url + "/film.mkv", "A film", "OpenTVTest/1", live = false, startMillis = 600_000, lengthMillis = 3_600_000) { at, of -> stoppedAt += at to of })
+        }
+        until("counted") { (casting?.status?.positionSeconds ?: 0.0) > 600.5 }
+        assertThat(casting!!.status.durationSeconds).isEqualTo(3_600.0)
+        onMain { manager.stop() }
+        until("written down") { stoppedAt.isNotEmpty() }
+        assertThat(stoppedAt.single().first).isAtLeast(600_500)
+        assertThat(stoppedAt.single().first).isLessThan(620_000)
+        assertThat(stoppedAt.single().second).isEqualTo(3_600_000)
     }
 
     @Test

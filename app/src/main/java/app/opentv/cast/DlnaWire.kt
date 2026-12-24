@@ -199,12 +199,13 @@ internal object Didl {
 
     fun describe(media: CastMedia): String {
         val kind = if (media.contentType.startsWith("audio/")) "object.item.audioItem.musicTrack" else "object.item.videoItem"
+        val lasts = media.lengthSeconds?.takeIf { !media.live }?.let { " duration=\"${clock(it - media.fromSeconds)}\"" }.orEmpty()
         return "<DIDL-Lite xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"" +
             " xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\">" +
             "<item id=\"0\" parentID=\"-1\" restricted=\"1\">" +
             "<dc:title>${Soap.escape(media.title.ifBlank { "OpenTV" })}</dc:title>" +
             "<upnp:class>$kind</upnp:class>" +
-            "<res protocolInfo=\"http-get:*:${media.contentType}:${features(media.seekable)}\">${Soap.escape(media.url)}</res>" +
+            "<res protocolInfo=\"http-get:*:${media.contentType}:${features(media.seekable)}\"$lasts>${Soap.escape(media.url)}</res>" +
             "</item></DIDL-Lite>"
     }
 

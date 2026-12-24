@@ -125,6 +125,16 @@ class DlnaWireTest {
     }
 
     @Test
+    fun `a television is told how long a film lasts, if that is known`() {
+        val film = CastMedia("http://a/b", "video/mp4", "A film", live = false)
+        assertThat(Didl.describe(film)).doesNotContain("duration")
+        assertThat(Didl.describe(film.copy(lengthSeconds = 5_400.0))).contains(" duration=\"01:30:00\">http://a/b<")
+        // From where it begins.
+        assertThat(Didl.describe(film.copy(lengthSeconds = 5_400.0, fromSeconds = 1_800.0))).contains(" duration=\"01:00:00\"")
+        assertThat(Didl.describe(film.copy(live = true, lengthSeconds = 5_400.0))).doesNotContain("duration")
+    }
+
+    @Test
     fun `answers are read by name`() {
         val answer = "<?xml version=\"1.0\"?><SOAP-ENV:Envelope xmlns:SOAP-ENV=\"http://schemas.xmlsoap.org/soap/envelope/\"><SOAP-ENV:Body>" +
             "<m:GetTransportInfoResponse xmlns:m=\"${FakeDlnaTv.TRANSPORT}\"><CurrentTransportState> PLAYING </CurrentTransportState><CurrentSpeed>1</CurrentSpeed></m:GetTransportInfoResponse></SOAP-ENV:Body></SOAP-ENV:Envelope>"
