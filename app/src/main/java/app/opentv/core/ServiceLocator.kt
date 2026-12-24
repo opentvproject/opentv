@@ -10,6 +10,7 @@ import android.os.Build
 import android.provider.Settings
 import app.opentv.BuildConfig
 import app.opentv.R
+import app.opentv.backup.BackupCodec
 import app.opentv.backup.BackupManager
 import app.opentv.backup.Restores
 import app.opentv.data.db.OpenTvDatabase
@@ -249,7 +250,14 @@ object ServiceLocator {
         val sourceRepository: SourceRepository by lazy {
             SourceRepository(
                 database.sources(), xtreamApi, stalkerApi,
-                onEdited = { before, after -> catalogRepository.sourceEdited(before, after) },
+                onEdited = { before, after ->
+                    catalogRepository.sourceEdited(before, after)
+                    // A backup without logins has brought it back switched off, until its login is typed in.
+                    if (after.id in settings.providersWithoutLogin && BackupCodec.hasLogin(after)) {
+                        catalogRepository.setSourceEnabled(after.id, true)
+                        settings.providersWithoutLogin -= after.id
+                    }
+                },
                 homeDevices = homeDevices,
                 defaultName = {
                     appContext.getString(

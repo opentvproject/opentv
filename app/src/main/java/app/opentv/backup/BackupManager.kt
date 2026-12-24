@@ -24,6 +24,8 @@ import app.opentv.sync.SyncEngine
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -43,7 +45,8 @@ import kotlinx.serialization.json.Json
  *    order, reminders, recurring recordings, saved multiviews and film history are applied by
  *    matching provider and stream id. What
  *    cannot be matched yet is kept in a small pending file and tried again after every background
- *    sync ([applyPending]), until its provider has loaded or it is clearly gone.
+ *    sync, and when a login is typed in or films are loaded ([applyPending]), until its provider
+ *    has loaded or it is clearly gone.
  *
  * The dependencies are passed in rather than looked up, so the round trip is tested against an
  * in-memory database.
@@ -191,7 +194,11 @@ class BackupManager(
                     idMap[backup.ref] = id
                     if (backup.streams.isNotEmpty()) copies[id] = backup.streams
                     added++
-                    if (backup.credentialsOmitted) needLogin += backup.name
+                    if (backup.credentialsOmitted) {
+                        needLogin += backup.name
+                        // One that was off anyway stays off.
+                        if (backup.enabled) settings.providersWithoutLogin += id
+                    }
                 }
             }
 
@@ -243,7 +250,14 @@ class BackupManager(
                 vodBundle = file.vodBundle,
             )
             val outcome = apply(pending, nowMillis)
-            save(outcome.left)
+            // Nothing in the bundle says whose films it is about. If some are still to come, it goes in once more then.
+            val filmsToCome = idMap.values.filter { id ->
+                db.sources().byId(id)?.let { it.kind.hasVod && it.lastCatalogSyncMillis == 0L } ?: false
+            }
+            save(
+                if (filmsToCome.isEmpty() || file.vodBundle == null) outcome.left
+                else (outcome.left ?: Pending(nowMillis)).copy(vodBundle = file.vodBundle, vodWaitsFor = filmsToCome),
+            )
             if (outcome.rulesApplied > 0) runCatching { onRulesRestored() }
 
             RestoreReport(
@@ -260,17 +274,24 @@ class BackupManager(
             )
         }
 
-    /** Applies whatever a restore could not yet, now that more channel lists may have loaded. */
-    suspend fun applyPending(nowMillis: Long = System.currentTimeMillis()): Int = withContext(Dispatchers.IO) {
-        val pending = load() ?: return@withContext 0
-        if (nowMillis - pending.createdAtMillis > PENDING_LIFETIME_MILLIS) {
-            save(null)
-            return@withContext 0
+    /**
+     * Applies whatever a restore could not yet, now that more channel lists may have loaded. Without [films],
+     * film favourites and history go on waiting: where a provider's films aren't here yet, they would be lost.
+     */
+    suspend fun applyPending(nowMillis: Long = System.currentTimeMillis(), films: Boolean = true): Int =
+        withContext(Dispatchers.IO) {
+            // A refresh in the background may be at it as well.
+            oneAtATime.withLock {
+                val pending = load() ?: return@withContext 0
+                if (nowMillis - pending.createdAtMillis > PENDING_LIFETIME_MILLIS) {
+                    save(null)
+                    return@withContext 0
+                }
+                val outcome = apply(pending, nowMillis, films)
+                save(outcome.left)
+                outcome.channelsApplied + outcome.remindersApplied + outcome.rulesApplied + outcome.multiviewsApplied
+            }
         }
-        val outcome = apply(pending, nowMillis)
-        save(outcome.left)
-        outcome.channelsApplied + outcome.remindersApplied + outcome.rulesApplied + outcome.multiviewsApplied
-    }
 
     fun hasPending(): Boolean = pendingFile.isFile
 
@@ -287,7 +308,7 @@ class BackupManager(
      * never loaded its list waits; one whose provider is gone, or loaded without that channel, is
      * dropped — it is not coming.
      */
-    private suspend fun apply(pending: Pending, nowMillis: Long): Outcome {
+    private suspend fun apply(pending: Pending, nowMillis: Long, films: Boolean = true): Outcome {
         val channelDao = db.channels()
         val sources = HashMap<Long, Source?>()
         suspend fun source(id: Long) = sources.getOrPut(id) { db.sources().byId(id) }
@@ -381,15 +402,17 @@ class BackupManager(
                 if (ids.isNotEmpty()) settings.setFavouriteOrder(ids)
             }
             orderLeft = emptyList()
-            vodLeft?.let { bundle -> vodState?.let { runCatching { it.apply(bundle) } } }
-            vodLeft = null
+            if (films && pending.vodWaitsFor.none { waits(it) }) {
+                vodLeft?.let { bundle -> vodState?.let { runCatching { it.apply(bundle) } } }
+                vodLeft = null
+            }
             // The next start sees which of them are listed. Until then the restored settings aren't in force.
             settings.favouritesMayBeDoubled = true
         }
 
         val left = Pending(
             pending.createdAtMillis, waitingChannels, orderLeft, waitingReminders, waitingRules,
-            waitingMultiviews, vodLeft,
+            waitingMultiviews, vodLeft, pending.vodWaitsFor,
         )
         return Outcome(applied, reminders, rules, multiviewsApplied, left.takeUnless { it.isEmpty() })
     }
@@ -403,6 +426,8 @@ class BackupManager(
         val recordingRules: List<BackupRecordingRule> = emptyList(),
         val multiviews: List<BackupMultiview> = emptyList(),
         val vodBundle: String? = null,
+        /** The providers that had not loaded when the backup came in, and that [vodBundle] may be about. */
+        val vodWaitsFor: List<Long> = emptyList(),
     ) {
         fun isEmpty() = channels.isEmpty() && favouriteOrder.isEmpty() && reminders.isEmpty() &&
             recordingRules.isEmpty() && multiviews.isEmpty() && vodBundle == null
@@ -427,6 +452,8 @@ class BackupManager(
         private const val PENDING_LIFETIME_MILLIS = 30L * 24 * 60 * 60 * 1000
 
         private val pendingJson = Json { ignoreUnknownKeys = true }
+
+        private val oneAtATime = Mutex()
 
         /** The app's own wiring: the real database, catalogue sync, alarms and device sync. */
         fun from(context: Context): BackupManager {
