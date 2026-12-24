@@ -531,6 +531,8 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         val key: Any get() = if (primary.groupKey.isEmpty() || variants.size <= 1) primary.id else primary.groupKey
         val shownTitle: String get() = primary.shownName(rawName)
         val shownName: String get() = shownTitle
+
+        fun withProgrammesOf(other: Row) = copy(now = other.now, next = other.next, programmes = other.programmes)
     }
 
     /**
@@ -621,6 +623,9 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The highlighted row's [Row.key]: always loaded, wherever the list has scrolled. */
     private val guidePinnedKey = MutableStateFlow<Any?>(null)
+
+    /** The rows of the last guide that was read, those with programmes. */
+    @Volatile private var rowsWithGuide: Map<Any, Row> = emptyMap()
 
     /** The grid/list reports which rows are on screen; a long list loads only those (see [GuideLoadWindow]). */
     fun setGuideViewport(firstVisible: Int, lastVisible: Int) {
@@ -763,8 +768,11 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                         out
                     }
             }
-        // Emit once per channel list, not on every viewport or guide-window change.
-        return enriched.onStart { emit(bare) }
+        // Emit once per channel list, not on every viewport or guide-window change. The list also changes
+        // with every star and every refresh: rows that had their programmes keep them until they are read again.
+        return enriched
+            .onEach { rows -> rowsWithGuide = rows.filter { it.programmes.isNotEmpty() }.associateBy { it.key } }
+            .onStart { emit(bare.map { row -> rowsWithGuide[row.key]?.let(row::withProgrammesOf) ?: row }) }
     }
 
     /**

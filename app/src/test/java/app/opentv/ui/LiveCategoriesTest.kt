@@ -20,6 +20,7 @@ import app.opentv.diagnostics.StreamOptimizer
 import app.opentv.testing.ComposeScreen
 import app.opentv.ui.channels.HomeScreen
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -120,6 +121,33 @@ class LiveCategoriesTest {
                 val updates = withTimeout(5_000) { live.withGuide(listOf(row)).take(2).toList() }
                 assertThat(updates.first().single()).isSameInstanceAs(row)
                 assertThat(updates.last().single().now?.title).isEqualTo("Headlines")
+            } finally {
+                programmes.deleteForFeed(7)
+            }
+        }
+    }
+
+    /** A star changes the list of channels, and so does a refresh. The guide isn't to blink each time. */
+    @Test
+    fun `a channel that changes keeps its programmes while they are read again`() {
+        screen.show { live = viewModel() }
+        val station = channel(1, "2", "News").copy(id = 42, epgChannelId = "news")
+        val row = ChannelsViewModel.Row(station, listOf(station), null, null, emptyList())
+        val starred = station.copy(favourite = true)
+        val changed = listOf(row.copy(primary = starred, variants = listOf(starred)), row.copy(primary = station.copy(id = 43), variants = listOf(station.copy(id = 43))))
+        val now = System.currentTimeMillis()
+        runBlocking {
+            val programmes = graph.database.programmes()
+            programmes.upsertAll(listOf(Programme(
+                feedId = 7, epgChannelId = "news", startUtcMillis = now - 60_000,
+                endUtcMillis = now + 3_600_000, title = "Headlines",
+            )))
+            try {
+                withTimeout(5_000) { live.withGuide(listOf(row)).take(2).toList() }
+                val atOnce = withTimeout(5_000) { live.withGuide(changed).first() }
+                assertThat(atOnce.map { it.primary }).isEqualTo(changed.map { it.primary })
+                assertThat(atOnce.map { it.now?.title }).containsExactly("Headlines", null).inOrder()
+                assertThat(atOnce.first().programmes).hasSize(1)
             } finally {
                 programmes.deleteForFeed(7)
             }
