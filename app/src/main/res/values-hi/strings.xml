@@ -1145,7 +1145,8 @@
     <string name="cast_title">कास्ट</string>
     <string name="cast_to_tv">टीवी पर कास्ट करें</string>
     <string name="cast_searching">आपके Wi-Fi पर टीवी खोजे जा रहे हैं…</string>
-    <string name="cast_same_wifi">आपका फ़ोन और टीवी एक ही Wi-Fi पर होने चाहिए। Chromecast और Google TV के साथ काम करता है।</string>
+    <string name="cast_same_wifi">आपका फ़ोन और टीवी एक ही Wi-Fi पर होने चाहिए। Chromecast, Google TV और DLNA वाले स्मार्ट टीवी के साथ काम करता है।</string>
+    <string name="cast_tv_may_ask">अगर आपका टीवी पूछे, तो इस फ़ोन को अनुमति दें।</string>
     <string name="cast_address_label">या टीवी का पता दर्ज करें</string>
     <string name="cast_address_bad">घरेलू नेटवर्क का पता इस्तेमाल करें, जैसे 192.168.1.20</string>
     <string name="cast_connect">कनेक्ट करें</string>
@@ -1162,6 +1163,7 @@
     <string name="cast_fail_protected">सुरक्षित स्ट्रीम केवल इसी डिवाइस पर चल सकती हैं।</string>
     <string name="cast_fail_lost">%1$s से कनेक्शन टूट गया।</string>
     <string name="cast_fail_taken_over">%1$s पर कुछ और चलने लगा।</string>
+    <string name="cast_fail_stopped_there">%1$s पर प्लेबैक रोक दिया गया।</string>
     <string name="exit_body_phone">आप अपनी होम स्क्रीन पर वापस चले जाएंगे।</string>
     <string name="rec_failed_now">%1$s रिकॉर्ड नहीं हो सका।</string>
     <string name="tune_subtitles_title">सबटाइटल की टाइमिंग और स्टाइल</string>
@@ -1386,6 +1388,7 @@
     <string name="copy_start">सब कुछ कॉपी करें</string>
     <string name="copy_on_other_device">दूसरे डिवाइस पर: सेटिंग्स → सिंक → प्राप्त करें। अगर वहां OpenTV नया है, तो उसके पहले पेज पर “दूसरे डिवाइस से कॉपी करें” चुनें। फिर यह डिवाइस चुनें और यह कोड टाइप करें:</string>
     <string name="copy_from_device">दूसरे डिवाइस से कॉपी करें</string>
+    <string name="restore_backup">बैकअप रीस्टोर करें</string>
     <string name="copy_confirm_title">इस डिवाइस पर सब कुछ कॉपी करें?</string>
     <string name="copy_confirm_desc">यहां पहले से जो सेट है वह बना रहेगा, और बाकी जोड़ दिया जाएगा।</string>
     <string name="copy_confirm_button">कॉपी करें</string>
@@ -1446,4 +1449,7 @@
     <string name="rec_background_prompt_never">फिर न पूछें</string>
     <string name="recset_background_remind_title">रिकॉर्ड करते समय इस अनुमति के बारे में पूछें</string>
     <string name="recset_background_remind_subtitle">कुछ डिवाइस में यह अनुमति उपलब्ध नहीं होती। रिकॉर्डिंग्स इसके बिना भी बैकग्राउंड में चलती हैं, लेकिन डिवाइस स्लीप होने पर उन्हें रोक सकता है।</string>
+    <string name="guide_tap_again">चलाने के लिए फिर से टैप करें</string>
+    <string name="settings_description_first_title">पहले विवरण दिखाएं</string>
+    <string name="settings_description_first_subtitle">जब आप गाइड में किसी चैनल पर टैप करते हैं या OK दबाते हैं, तो पहले दिखता है कि क्या चल रहा है और वह किस बारे में है। चैनल चलाने के लिए फिर से टैप करें या OK दबाएं।</string>
 </resources>

@@ -1174,7 +1174,8 @@
     <string name="cast_title">Трансляція</string>
     <string name="cast_to_tv">Трансляція на ТВ</string>
     <string name="cast_searching">Пошук телевізорів у вашій мережі Wi-Fi…</string>
-    <string name="cast_same_wifi">Телефон і телевізор мають бути в одній мережі Wi-Fi. Працює з Chromecast і Google TV.</string>
+    <string name="cast_same_wifi">Телефон і телевізор мають бути в одній мережі Wi-Fi. Працює з Chromecast, Google TV і телевізорами Smart TV з DLNA.</string>
+    <string name="cast_tv_may_ask">Якщо телевізор запитає, дозвольте цей телефон.</string>
     <string name="cast_address_label">Або введіть адресу телевізора</string>
     <string name="cast_address_bad">Вкажіть адресу з домашньої мережі, наприклад 192.168.1.20</string>
     <string name="cast_connect">Підключити</string>
@@ -1191,6 +1192,7 @@
     <string name="cast_fail_protected">Захищені потоки відтворюються лише на цьому пристрої.</string>
     <string name="cast_fail_lost">З\'єднання з %1$s втрачено.</string>
     <string name="cast_fail_taken_over">На %1$s почало відтворюватися щось інше.</string>
+    <string name="cast_fail_stopped_there">Відтворення зупинено на %1$s.</string>
     <string name="exit_body_phone">Ви повернетеся на головний екран.</string>
     <string name="rec_failed_now">Не вдалося записати «%1$s».</string>
     <string name="tune_subtitles_title">Затримка й стиль субтитрів</string>
@@ -1415,6 +1417,7 @@
     <string name="copy_start">Скопіювати все</string>
     <string name="copy_on_other_device">На іншому пристрої: Налаштування → Синхронізація → Отримати. Якщо OpenTV там ще не налаштовано, натисніть «Скопіювати з іншого пристрою» на першому екрані. Потім виберіть цей пристрій і введіть код:</string>
     <string name="copy_from_device">Скопіювати з іншого пристрою</string>
+    <string name="restore_backup">Відновити резервну копію</string>
     <string name="copy_confirm_title">Скопіювати все на цей пристрій?</string>
     <string name="copy_confirm_desc">Те, що тут уже налаштовано, збережеться, а решта додасться.</string>
     <string name="copy_confirm_button">Скопіювати</string>
@@ -1475,4 +1478,7 @@
     <string name="rec_background_prompt_never">Більше не запитувати</string>
     <string name="recset_background_remind_title">Запитувати про це під час запису</string>
     <string name="recset_background_remind_subtitle">На деяких пристроях такого дозволу немає. Без нього записи теж тривають у фоновому режимі, але пристрій може зупинити їх, коли засинає.</string>
+    <string name="guide_tap_again">Торкніться ще раз, щоб дивитися</string>
+    <string name="settings_description_first_title">Спочатку показувати опис</string>
+    <string name="settings_description_first_subtitle">Якщо торкнутися каналу в програмі передач або натиснути на ньому OK, спочатку буде видно, що йде і про що це. Щоб дивитися, торкніться каналу або натисніть OK ще раз.</string>
 </resources>

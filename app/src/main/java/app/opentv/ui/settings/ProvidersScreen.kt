@@ -46,9 +46,12 @@ import app.opentv.R
 import app.opentv.data.model.LiveStreamFormat
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.remote.AddressLogin
+import app.opentv.data.repo.SourceRepository
 import app.opentv.ui.ScreenHeader
 import app.opentv.ui.SourcesViewModel
 import app.opentv.ui.onboarding.productName
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /**
  * The provider list: what's connected, with the plumbing to add another or remove one. Removing
@@ -316,5 +319,8 @@ private fun whereIs(source: Source): String =
     source.username?.ifBlank { null }?.takeIf { source.kind == SourceKind.PLEX } ?: hostOf(source.url)
 
 /** Host only — the full URL carries the login and has no place on a settings list. */
-private fun hostOf(url: String): String =
-    runCatching { java.net.URI(url).host ?: url }.getOrDefault(url)
+internal fun hostOf(url: String): String =
+    runCatching { java.net.URI(url).host }.getOrNull()
+        // Java finds none if there is a _ in it, or a | in the password.
+        ?: url.toHttpUrlOrNull()?.host
+        ?: if (SourceRepository.isLocal(url)) url else AddressLogin.withoutLogin(url)

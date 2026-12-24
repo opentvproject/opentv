@@ -350,8 +350,12 @@ interface ChannelDao {
     @Query("SELECT streamUrl FROM channels WHERE hidden = 1")
     suspend fun hiddenUrls(): List<String>
 
-    @Query("UPDATE channels SET favourite = 1 WHERE streamUrl = :url")
-    suspend fun markFavouriteByUrl(url: String)
+    /**
+     * Every channel at [url]: several providers can have it, each under its own name. The ones on show come
+     * first, and among them the favourites.
+     */
+    @Query("SELECT * FROM channels WHERE streamUrl = :url ORDER BY (hidden = 0 AND $LIVE_ON) DESC, favourite DESC, id")
+    suspend fun allAtAddress(url: String): List<Channel>
 
     @Query("UPDATE channels SET hidden = 1 WHERE streamUrl = :url")
     suspend fun markHiddenByUrl(url: String)

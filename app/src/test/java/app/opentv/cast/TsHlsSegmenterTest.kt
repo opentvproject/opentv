@@ -144,6 +144,32 @@ class TsHlsSegmenterTest {
         assertThat(segmenter.leftBehind).isFalse()
     }
 
+    /** A television that gets the channel as one stream is given one piece after the other, without a list. */
+    @Test
+    fun `what a television is to begin with is kept until it has had it`() {
+        val segmenter = TsHlsSegmenter(targetSeconds = 1.0, keepSegments = 3)
+        segmenter.feed(resource("sample.ts"))
+        val first = segmenter.startWith(4.0)!!
+        assertThat(segmenter.secondsFrom(first)).isAtLeast(4.0)
+        assertThat(segmenter.secondsFrom(first + 1)).isLessThan(4.0)
+        // A lot more comes in before it gets to that.
+        repeat(5) { segmenter.interrupted(); segmenter.feed(resource("sample.ts")) }
+        assertThat(segmenter.isGone(first)).isFalse()
+        assertThat(segmenter.handOut(first)).isNotNull()
+    }
+
+    @Test
+    fun `a piece that is still to come isn't taken for one that was dropped`() {
+        val segmenter = TsHlsSegmenter(targetSeconds = 1.0, keepSegments = 3)
+        assertThat(segmenter.isGone(0)).isFalse()
+        repeat(3) { segmenter.feed(resource("sample.ts")); segmenter.interrupted() }
+        assertThat(segmenter.isGone(0)).isTrue()
+        val newest = segmenter.producedCount - 1
+        for (n in listOf(newest, newest + 1, newest + 2)) assertThat(segmenter.isGone(n)).isFalse()
+        assertThat(segmenter.segment(newest)).isNotNull()
+        assertThat(segmenter.segment(newest + 1)).isNull()
+    }
+
     /** A television starts to load with the first piece; it waits by itself until it has enough. */
     @Test
     fun `one piece is enough for a playlist`() {

@@ -1144,7 +1144,8 @@
     <string name="cast_title">Transmitir</string>
     <string name="cast_to_tv">Transmitir para a TV</string>
     <string name="cast_searching">A procurar televisores no seu Wi-Fi…</string>
-    <string name="cast_same_wifi">O telemóvel e a TV têm de estar no mesmo Wi-Fi. Funciona com Chromecast e Google TV.</string>
+    <string name="cast_same_wifi">O telemóvel e a TV têm de estar no mesmo Wi-Fi. Funciona com Chromecast, Google TV e smart TVs com DLNA.</string>
+    <string name="cast_tv_may_ask">Se a TV perguntar, permita este telemóvel.</string>
     <string name="cast_address_label">Ou introduza o endereço da TV</string>
     <string name="cast_address_bad">Use um endereço da rede doméstica, por ex. 192.168.1.20</string>
     <string name="cast_connect">Ligar</string>
@@ -1161,6 +1162,7 @@
     <string name="cast_fail_protected">As transmissões protegidas só podem ser reproduzidas neste dispositivo.</string>
     <string name="cast_fail_lost">A ligação a %1$s foi perdida.</string>
     <string name="cast_fail_taken_over">Outra coisa começou a ser reproduzida em %1$s.</string>
+    <string name="cast_fail_stopped_there">A reprodução foi parada em %1$s.</string>
     <string name="exit_body_phone">Vai voltar ao ecrã inicial.</string>
     <string name="rec_failed_now">Não foi possível gravar %1$s.</string>
     <string name="tune_subtitles_title">Sincronização e estilo das legendas</string>
@@ -1385,6 +1387,7 @@
     <string name="copy_start">Copiar tudo</string>
     <string name="copy_on_other_device">No outro dispositivo: Definições → Sincronizar → Receber. Se acabou de instalar lá o OpenTV, escolha “Copiar de outro dispositivo” na primeira página. Depois, selecione este dispositivo e introduza o código:</string>
     <string name="copy_from_device">Copiar de outro dispositivo</string>
+    <string name="restore_backup">Restaurar uma cópia de segurança</string>
     <string name="copy_confirm_title">Copiar tudo para este dispositivo?</string>
     <string name="copy_confirm_desc">O que já está configurado aqui mantém-se e o resto é adicionado.</string>
     <string name="copy_confirm_button">Copiar</string>
@@ -1445,4 +1448,7 @@
     <string name="rec_background_prompt_never">Não voltar a perguntar</string>
     <string name="recset_background_remind_title">Perguntar-me sobre isto quando gravar</string>
     <string name="recset_background_remind_subtitle">Alguns dispositivos não oferecem esta autorização. As gravações continuam em segundo plano mesmo sem ela, mas o dispositivo pode interrompê-las quando adormece.</string>
+    <string name="guide_tap_again">Toque novamente para ver</string>
+    <string name="settings_description_first_title">Mostrar primeiro a descrição</string>
+    <string name="settings_description_first_subtitle">Ao tocar num canal no guia, ou ao premir OK sobre ele, vê primeiro o que está a dar e do que se trata. Toque nele ou prima OK novamente para o ver.</string>
 </resources>

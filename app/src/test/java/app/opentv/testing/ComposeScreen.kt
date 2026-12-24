@@ -7,6 +7,8 @@ package app.opentv.testing
 
 import android.os.Looper
 import android.os.SystemClock
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
@@ -99,11 +101,14 @@ class ComposeScreen : ExternalResource() {
     private fun saying(text: String): SemanticsNode =
         nodes().first { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text } }
 
-    /** Presses the first thing on screen that says [text]. */
+    /**
+     * Presses the first thing on screen that says [text], or else the first that a screen reader calls so:
+     * on a phone, some of a player's buttons only have their word while the focus is on them.
+     */
     fun press(text: String) {
-        val node = nodes().first { node ->
-            SemanticsActions.OnClick in node.config && node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text }
-        }
+        val buttons = nodes().filter { SemanticsActions.OnClick in it.config }
+        val node = buttons.firstOrNull { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text } }
+            ?: buttons.first { text in it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }
         node.config[SemanticsActions.OnClick].action!!.invoke()
         settle()
     }
@@ -113,6 +118,44 @@ class ComposeScreen : ExternalResource() {
         val box = nodes().first { SemanticsActions.InsertTextAtCursor in it.config }
         box.config[SemanticsActions.InsertTextAtCursor].action!!.invoke(AnnotatedString(text))
         settle()
+    }
+
+    /** Puts [text] into the box called [label], in place of what is in it. */
+    fun fill(label: String, text: String) {
+        val box = nodes().first { node ->
+            SemanticsActions.SetText in node.config && node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == label }
+        }
+        box.config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text))
+        settle()
+    }
+
+    /** Whether a button called [name] is on screen, in words or as a picture that a screen reader calls so. */
+    fun hasButton(name: String): Boolean = nodes().any { node ->
+        SemanticsActions.OnClick in node.config && (
+            name in node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() ||
+                node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == name }
+            )
+    }
+
+    /** Touches the picture above the middle, where players have no buttons. */
+    fun touchPicture() {
+        val window = activity.window.decorView
+        val at = SystemClock.uptimeMillis()
+        for (action in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
+            val touch = MotionEvent.obtain(at, at + 40 * action, action, window.width / 2f, window.height / 4f, 0)
+            window.dispatchTouchEvent(touch)
+            touch.recycle()
+        }
+        settle()
+    }
+
+    /** Presses a key of the remote's or the phone's. Whether anything on the screen took it. */
+    fun key(code: Int): Boolean {
+        val taken = listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP).map { action ->
+            (activity.window.decorView as ViewGroup).children.any { it.hasFocus() && it.dispatchKeyEvent(KeyEvent(action, code)) }
+        }
+        settle()
+        return taken.any { it }
     }
 
     /** What is in front of the screen, if there is something. */

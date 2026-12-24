@@ -87,7 +87,7 @@ class CastLiveDeviceTest {
 
     @Test
     fun `the same HLS channel sent directly is refused, which is why the relay exists`() = cast { client ->
-        val ok = client.load(CastMedia("$media/h.m3u8", CastRelay.HLS_TYPE, "Direct HLS, no CORS", live = false), timeoutMillis = 20_000)
+        val ok = client.load(CastMedia("$media/h.m3u8", CastRelay.HLS_TYPE, "Direct HLS, no CORS", live = false))
         if (ok) delay(6_000)
         println("Direct HLS without CORS: accepted=$ok state=${client.status.value}")
         assertThat(!ok || client.status.value.loadFailed || client.status.value.playerState == CastPlayerState.IDLE).isTrue()

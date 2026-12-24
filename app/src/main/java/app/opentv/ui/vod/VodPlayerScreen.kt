@@ -144,6 +144,7 @@ import app.opentv.ui.player.TuningPage
 import app.opentv.ui.player.TuningSheet
 import java.util.Locale
 import app.opentv.ui.formatDuration
+import app.opentv.ui.isVolumeKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -189,7 +190,7 @@ fun VodPlayerScreen(
     // http/file URLs of ordinary VOD.
     val controller = remember {
         PlayerController(
-            context, scope, graph.streamingHttpClient, subtitlesEnabled = false,
+            context, scope, graph.streamingHttpClient, graph.sound, subtitlesEnabled = false,
             nasDataSourceFactory = app.opentv.player.NasDataSource.Factory(graph.settings),
             // Lets an `optvrec://<id>` recording play while it's still being written.
             growingDataSourceFactory =
@@ -265,6 +266,23 @@ fun VodPlayerScreen(
 
     fun reveal() { controlsVisible = true; interaction++ }
 
+    fun pause(now: Boolean) {
+        paused = now
+        controller.setPaused(now)
+    }
+
+    // Another app has the sound now, or has given it back.
+    DisposableEffect(controller) {
+        controller.onSoundTaken = { taken ->
+            if (taken != paused) {
+                pause(taken)
+                // They say why the picture stands still, and have the button to go on.
+                if (taken) reveal()
+            }
+        }
+        onDispose { controller.onSoundTaken = null }
+    }
+
     // The transport chips and the focused TV seek bar share the native skip behavior.
     // A hold accelerates the distance, not the rate of seek requests.
     fun seekStep(direction: Int, multiplier: Int = 1) {
@@ -281,6 +299,20 @@ fun VodPlayerScreen(
             seekRelative(increment * direction * multiplier)
         }
         interaction++
+    }
+
+    /** The buttons for play and pause that many remotes have; some have one for both. False for any other [key]. */
+    fun remotePause(key: Key): Boolean {
+        pause(
+            when (key) {
+                Key.MediaPlayPause -> !paused
+                Key.MediaPause -> true
+                Key.MediaPlay -> false
+                else -> return false
+            },
+        )
+        reveal()
+        return true
     }
 
     // A channel of a Stremio add-on, which has neither an end nor a place to carry on from.
@@ -488,6 +520,7 @@ fun VodPlayerScreen(
 
     fun begin(fromMillis: Long) {
         if (started) served = served?.anew()
+        paused = false
         controller.play(
             PlayerController.Request(
                 url = streamUrl,
@@ -546,6 +579,7 @@ fun VodPlayerScreen(
                 defaultUserAgent = userAgent,
                 live = isChannel,
                 startMillis = at,
+                lengthMillis = duration.coerceAtLeast(0L),
                 served = served?.anew(),
                 // Runs even if this screen has gone: the place reached on the television is kept.
                 onStopped = { positionMillis, durationMillis ->
@@ -732,10 +766,28 @@ fun VodPlayerScreen(
     val repeatSeekEnabled = isTelevision && controlsVisible && !showResume &&
         vodPanel == VodPanel.NONE && !showExternalSubtitleDialog && !stoppedWithTheScreen
 
+    // The remote's own buttons for the film, which work without the bar too.
+    val remoteDrives = !showResume && !sheetOpen && !stoppedWithTheScreen && castState is app.opentv.cast.CastState.Idle
+
     Box(
         Modifier
             .fillMaxSize()
             .background(Color.Black)
+            .repeatVodSeekOnHold(
+                enabled = remoteDrives && !isChannel,
+                mediaKey = mediaKey,
+                directionForKey = { key ->
+                    when (key) {
+                        Key.MediaRewind -> -1
+                        Key.MediaFastForward -> 1
+                        else -> null
+                    }
+                },
+                onStep = { direction, multiplier ->
+                    reveal()
+                    seekStep(direction, multiplier)
+                },
+            )
             .onPreviewKeyEvent { event ->
                 when {
                     // Compose would spend this press on moving the focus from a button to the player
@@ -744,7 +796,10 @@ fun VodPlayerScreen(
                         if (event.type == KeyEventType.KeyUp) handleBack()
                         true
                     }
-                    sheetOpen -> false
+                    sheetOpen || isVolumeKey(event.key) -> false
+                    // Held down, a button repeats itself: once is enough.
+                    remoteDrives && event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0 &&
+                        remotePause(event.key) -> true
                     // "Skip intro" is on an otherwise clear screen: OK presses it.
                     event.type == KeyEventType.KeyDown && !controlsVisible && !showResume &&
                         isVodSelectKey(event.key) && skip.showing(withControls = false) && skip.press() -> true
@@ -1013,8 +1068,7 @@ fun VodPlayerScreen(
                         focusRequester = barFocus,
                         labelOnlyWhenFocused = !isTelevision,
                     ) {
-                        paused = !paused
-                        controller.player.playWhenReady = !paused
+                        pause(!paused)
                         interaction++
                     }
                     if (!isChannel) {
@@ -1075,8 +1129,7 @@ fun VodPlayerScreen(
                             labelOnlyWhenFocused = true,
                         ) {
                             val at = controller.player.currentPosition
-                            paused = true
-                            controller.player.playWhenReady = false
+                            pause(true)
                             ExternalPlayer.playVod(context, streamUrl, title, userAgent, startMs = at)
                         }
                     }

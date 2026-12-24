@@ -13,6 +13,7 @@ import java.io.IOException
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Proxy
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
@@ -93,7 +94,8 @@ class NetworkProbe(private val context: Context, baseClient: OkHttpClient) {
             // Round trips are timed as bare TCP handshakes, not HTTP requests: a request's time
             // includes however long the server took to answer, which swings by 50 ms and more on
             // a perfect line and used to be reported as an unsteady connection.
-            val address = InetAddress.getByName(BASELINE_HOST)
+            // They go to the address that has just worked: the host may have others that lead nowhere.
+            val address = cold.address ?: InetAddress.getByName(BASELINE_HOST)
             val rtts = (1..LATENCY_SAMPLES).map {
                 val start = System.nanoTime()
                 Socket().use { it.connect(InetSocketAddress(address, 443), LATENCY_TIMEOUT_MILLIS) }
@@ -307,13 +309,16 @@ class NetworkProbe(private val context: Context, baseClient: OkHttpClient) {
     /** Captures the phases of one HTTP exchange. With redirects, the first hop's setup is kept. */
     private class Timings : EventListener() {
         private var dnsStart = 0L
-        private var connectStart = 0L
+        /** By address, and from several threads: a host's addresses are tried side by side. */
+        private val connectStarts = ConcurrentHashMap<InetSocketAddress, Long>()
         private var tlsStart = 0L
         private var requestSent = 0L
         var dnsMillis = -1L; private set
         var connectMillis = -1L; private set
         var tlsMillis = -1L; private set
         var ttfbMillis = -1L; private set
+        /** The server's address that the connection was made to. Null if that was done by a proxy. */
+        var address: InetAddress? = null; private set
 
         private fun since(start: Long) = (System.nanoTime() - start) / 1_000_000
 
@@ -322,18 +327,18 @@ class NetworkProbe(private val context: Context, baseClient: OkHttpClient) {
             if (dnsMillis < 0) dnsMillis = since(dnsStart)
         }
         override fun connectStart(call: Call, inetSocketAddress: InetSocketAddress, proxy: Proxy) {
-            connectStart = System.nanoTime()
+            connectStarts[inetSocketAddress] = System.nanoTime()
         }
-        override fun secureConnectStart(call: Call) {
-            // TCP is up at this point; what follows is the TLS handshake.
-            if (connectMillis < 0) connectMillis = since(connectStart)
-            tlsStart = System.nanoTime()
-        }
+        override fun secureConnectStart(call: Call) { tlsStart = System.nanoTime() }
         override fun secureConnectEnd(call: Call, handshake: Handshake?) {
             if (tlsMillis < 0) tlsMillis = since(tlsStart)
         }
         override fun connectEnd(call: Call, inetSocketAddress: InetSocketAddress, proxy: Proxy, protocol: Protocol?) {
-            if (connectMillis < 0) connectMillis = since(connectStart)
+            if (connectMillis >= 0) return
+            // TCP was up when the TLS handshake began, if there was one.
+            val connected = if (tlsStart != 0L) tlsStart else System.nanoTime()
+            connectMillis = (connected - (connectStarts[inetSocketAddress] ?: connected)) / 1_000_000
+            if (proxy.type() == Proxy.Type.DIRECT) address = inetSocketAddress.address
         }
         override fun requestHeadersEnd(call: Call, request: Request) { requestSent = System.nanoTime() }
         override fun responseHeadersStart(call: Call) {

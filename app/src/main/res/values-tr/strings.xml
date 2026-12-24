@@ -1144,7 +1144,8 @@
     <string name="cast_title">Yayınla</string>
     <string name="cast_to_tv">TV\'ye yayınla</string>
     <string name="cast_searching">Wi-Fi ağınızdaki TV\'ler aranıyor…</string>
-    <string name="cast_same_wifi">Telefonunuz ve TV\'niz aynı Wi-Fi ağında olmalı. Chromecast ve Google TV ile çalışır.</string>
+    <string name="cast_same_wifi">Telefonunuz ve TV\'niz aynı Wi-Fi ağında olmalı. Chromecast, Google TV ve DLNA destekli akıllı TV\'lerle çalışır.</string>
+    <string name="cast_tv_may_ask">TV\'niz sorarsa bu telefona izin verin.</string>
     <string name="cast_address_label">Ya da TV\'nin adresini girin</string>
     <string name="cast_address_bad">Ev ağınızdan bir adres kullanın, örn. 192.168.1.20</string>
     <string name="cast_connect">Bağlan</string>
@@ -1161,6 +1162,7 @@
     <string name="cast_fail_protected">Korumalı yayınlar yalnızca bu cihazda oynatılabilir.</string>
     <string name="cast_fail_lost">%1$s ile bağlantı koptu.</string>
     <string name="cast_fail_taken_over">%1$s cihazında başka bir şey oynatılmaya başladı.</string>
+    <string name="cast_fail_stopped_there">Oynatma %1$s cihazında durduruldu.</string>
     <string name="exit_body_phone">Ana ekrana döneceksiniz.</string>
     <string name="rec_failed_now">%1$s kaydedilemedi.</string>
     <string name="tune_subtitles_title">Altyazı zamanlaması ve stili</string>
@@ -1385,6 +1387,7 @@
     <string name="copy_start">Her şeyi kopyala</string>
     <string name="copy_on_other_device">Diğer cihazda: Ayarlar → Senkronizasyon → Al. OpenTV orada yeni kurulduysa ilk sayfada “Başka bir cihazdan kopyala” düğmesine basın. Ardından bu cihazı seçin ve kodu girin:</string>
     <string name="copy_from_device">Başka bir cihazdan kopyala</string>
+    <string name="restore_backup">Bir yedeği geri yükle</string>
     <string name="copy_confirm_title">Her şey bu cihaza kopyalansın mı?</string>
     <string name="copy_confirm_desc">Burada zaten kurulu olanlar korunur, geri kalanlar eklenir.</string>
     <string name="copy_confirm_button">Kopyala</string>
@@ -1445,4 +1448,7 @@
     <string name="rec_background_prompt_never">Bir daha sorma</string>
     <string name="recset_background_remind_title">Kayıt yaparken bunu sor</string>
     <string name="recset_background_remind_subtitle">Bazı cihazlar bu izni sunmaz. Kayıtlar bu izin olmadan da arka planda devam eder, ancak cihaz uyku moduna geçtiğinde onları durdurabilir.</string>
+    <string name="guide_tap_again">Oynatmak için tekrar dokunun</string>
+    <string name="settings_description_first_title">Önce açıklamayı göster</string>
+    <string name="settings_description_first_subtitle">Rehberde bir kanala dokunduğunuzda veya kanalın üzerindeyken OK\'a bastığınızda önce ne oynadığını ve konusunu görürsünüz. Oynatmak için tekrar dokunun veya OK\'a basın.</string>
 </resources>

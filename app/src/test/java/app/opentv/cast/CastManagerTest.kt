@@ -192,6 +192,26 @@ class CastManagerTest {
         assertThat(television.loads()).hasSize(1)
     }
 
+    /** The line to the television is kept for the next channel. The buttons need it as much as before. */
+    @Test
+    fun `after a change of channel the buttons still reach the television`() {
+        cast("/live/1.ts")
+        cast("/live/2.ts")
+        assertThat(knocks.get()).isEqualTo(1)
+        assertThat(television.loads()).hasSize(2)
+        runBlocking { withContext(main) { manager.togglePause() } }
+        until("paused") { player() == CastPlayerState.PAUSED }
+        runBlocking { withContext(main) { manager.togglePause() } }
+        until("playing") { player() == CastPlayerState.PLAYING }
+        runBlocking { withContext(main) { manager.stop() } }
+        until("told to stop") { television.last("STOP").first.namespace == CastMessage.NS_RECEIVER }
+        until("left in peace") {
+            val heard = television.received.size
+            Thread.sleep(400)
+            television.received.size == heard
+        }
+    }
+
     /** After a long pause, what it would go on with isn't kept any more. */
     @Test
     fun `a television left too far behind is given the channel again`() {

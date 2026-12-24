@@ -1144,7 +1144,8 @@
     <string name="cast_title">Cast</string>
     <string name="cast_to_tv">Cast til TV</string>
     <string name="cast_searching">Leter etter TV-er på Wi-Fi-nettet ditt…</string>
-    <string name="cast_same_wifi">Telefonen og TV-en må være på samme Wi-Fi. Fungerer med Chromecast og Google TV.</string>
+    <string name="cast_same_wifi">Telefonen og TV-en må være på samme Wi-Fi. Fungerer med Chromecast, Google TV og smart-TV-er med DLNA.</string>
+    <string name="cast_tv_may_ask">Hvis TV-en spør, må du tillate denne telefonen.</string>
     <string name="cast_address_label">Eller skriv inn TV-ens adresse</string>
     <string name="cast_address_bad">Bruk en adresse på hjemmenettet, f.eks. 192.168.1.20</string>
     <string name="cast_connect">Koble til</string>
@@ -1161,6 +1162,7 @@
     <string name="cast_fail_protected">Beskyttede strømmer kan bare spilles av på denne enheten.</string>
     <string name="cast_fail_lost">Tilkoblingen til %1$s ble brutt.</string>
     <string name="cast_fail_taken_over">Noe annet begynte å spille på %1$s.</string>
+    <string name="cast_fail_stopped_there">Avspillingen ble stoppet på %1$s.</string>
     <string name="exit_body_phone">Du går tilbake til startskjermen.</string>
     <string name="rec_failed_now">%1$s kunne ikke tas opp.</string>
     <string name="tune_subtitles_title">Undertekster: timing og stil</string>
@@ -1385,6 +1387,7 @@
     <string name="copy_start">Kopier alt</string>
     <string name="copy_on_other_device">På den andre enheten: Innstillinger → Synkronisering → Motta. Hvis OpenTV er nyinstallert der, velger du «Kopier fra en annen enhet» på den første siden. Velg denne enheten og skriv inn koden:</string>
     <string name="copy_from_device">Kopier fra en annen enhet</string>
+    <string name="restore_backup">Gjenopprett en sikkerhetskopi</string>
     <string name="copy_confirm_title">Kopiere alt til denne enheten?</string>
     <string name="copy_confirm_desc">Det som allerede er satt opp her, beholdes, og resten legges til.</string>
     <string name="copy_confirm_button">Kopier</string>
@@ -1445,4 +1448,7 @@
     <string name="rec_background_prompt_never">Ikke spør igjen</string>
     <string name="recset_background_remind_title">Spør om dette når jeg tar opp</string>
     <string name="recset_background_remind_subtitle">Noen enheter tilbyr ikke denne tillatelsen. Opptak går i bakgrunnen også uten den, men enheten kan stoppe dem når den går i dvale.</string>
+    <string name="guide_tap_again">Trykk igjen for å spille av</string>
+    <string name="settings_description_first_title">Vis beskrivelsen først</string>
+    <string name="settings_description_first_subtitle">Når du trykker på en kanal i guiden, på skjermen eller med OK, ser du først hva som vises, og hva det handler om. Trykk en gang til for å spille av kanalen.</string>
 </resources>

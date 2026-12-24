@@ -334,6 +334,31 @@ class TsHlsSegmenter(
         }
     }
 
+    /**
+     * The segment to begin with for a television that is to have so many [seconds] in hand, or all that there
+     * are. It is what it will want next, and is kept for it from now on.
+     */
+    fun startWith(seconds: Double): Long? = synchronized(lock) {
+        var inHand = 0.0
+        val first = segments.lastOrNull { inHand += it.seconds; inHand >= seconds } ?: segments.firstOrNull()
+        first?.sequence?.also { wanted = it }
+    }
+
+    /** How many seconds there are from this segment on. */
+    fun secondsFrom(sequence: Long): Double = synchronized(lock) { segments.sumOf { if (it.sequence >= sequence) it.seconds else 0.0 } }
+
+    /** The longest segment there is: a new one may take that long to come. */
+    val longestSeconds: Double get() = synchronized(lock) { segments.maxOfOrNull { it.seconds } ?: 0.0 }
+
+    /** Nothing is to go before the television has had it, although it hasn't asked for anything yet. */
+    fun holdAll() = synchronized(lock) { if (wanted == null) wanted = nextSequence }
+
+    /** Whether there are so many [seconds] that the television hasn't had yet, or as much as there is room for. */
+    fun isAhead(seconds: Double): Boolean = synchronized(lock) {
+        val waiting = segments.filter { it.sequence >= (wanted ?: 0) }
+        waiting.sumOf { it.seconds } > seconds || waiting.sumOf { it.bytes.size.toLong() } > maxHeldBytes / 2
+    }
+
     fun segment(sequence: Long): Segment? = synchronized(lock) { segments.firstOrNull { it.sequence == sequence } }
 
     /** The television asks for a segment. The one after it is what it will want next. */
@@ -345,8 +370,10 @@ class TsHlsSegmenter(
      * What the television would go on with isn't kept any more, after a long pause for example. It doesn't
      * ask for it then, nor for anything else.
      */
-    val leftBehind: Boolean
-        get() = synchronized(lock) { wanted.let { it != null && it < (segments.firstOrNull()?.sequence ?: 0) } }
+    val leftBehind: Boolean get() = synchronized(lock) { wanted?.let(::isGone) == true }
+
+    /** This segment was there once and isn't kept any more, unlike one that is still to come. */
+    fun isGone(sequence: Long): Boolean = synchronized(lock) { sequence < (segments.firstOrNull()?.sequence ?: 0) }
 
     private companion object {
         const val TS_PACKET = 188

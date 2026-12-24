@@ -8,12 +8,16 @@ package app.opentv.core
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import androidx.media3.common.C
 import app.opentv.BuildConfig
 import app.opentv.R
+import app.opentv.backup.BackupCodec
 import app.opentv.backup.BackupManager
 import app.opentv.backup.Restores
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.SourceKind
+import app.opentv.data.parser.GuideAddresses
+import app.opentv.data.remote.AddressLogin
 import app.opentv.data.remote.HdHomeRunApi
 import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.StremioClient
@@ -38,6 +42,8 @@ import app.opentv.data.repo.server.ServerNotes
 import app.opentv.data.repo.server.ServerWatchListener
 import app.opentv.player.LivePlaybackSession
 import app.opentv.player.MissingDecoders
+import app.opentv.player.SoundKeeper
+import app.opentv.player.SpeakerFocus
 import app.opentv.recording.RecordingEngine
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -45,6 +51,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 
@@ -109,7 +116,17 @@ object ServiceLocator {
                 // Here and not on each client, because all the others are made from this one: films,
                 // posters, downloads and casting all need a media server's login.
                 .addNetworkInterceptor(ServerAuth(serverDevice) { signedInServers.now() })
+                // The same goes for the login in a playlist's or a guide's address.
+                .also(addressLogin::on)
                 .build()
+        }
+
+        /** Signs in with the logins in the addresses the user typed in, for whatever is on those servers. */
+        val addressLogin: AddressLogin by lazy {
+            AddressLogin {
+                database.sources().observeAll().first().flatMap { listOf(it.url) + GuideAddresses.split(it.epgUrl) } +
+                    database.epgFeeds().all().mapNotNull { it.url }
+            }
         }
 
         /** A backup, or a copy from another device, that is being put back. */
@@ -156,9 +173,11 @@ object ServiceLocator {
                 .build()
         }
 
+        /** Everything with a picture asks for the sound here, so that other apps' music stops for it. */
+        val sound: SoundKeeper by lazy { SoundKeeper(SpeakerFocus(appContext, C.AUDIO_CONTENT_TYPE_MOVIE)) }
+
         private val lazyLivePlaybackSession = lazy {
-            LivePlaybackSession(appContext, streamingHttpClient, settings, onSessionFinished = { diagnostics.record(it) })
-                .also { it.previewSuppressed = { castManager.state.value !is app.opentv.cast.CastState.Idle } }
+            LivePlaybackSession(appContext, streamingHttpClient, settings, sound, onSessionFinished = { diagnostics.record(it) })
         }
 
         /** One live player shared by the guide preview and the full-screen live destination. */
@@ -185,7 +204,7 @@ object ServiceLocator {
             app.opentv.radio.RadioSession(
                 scope = main,
                 host = app.opentv.radio.AppRadioHost(appContext, this),
-                focus = app.opentv.radio.SpeakerFocus(appContext),
+                focus = SpeakerFocus(appContext, C.AUDIO_CONTENT_TYPE_MUSIC),
                 newEngine = { app.opentv.radio.StreamRadioEngine(appContext, main, streamingHttpClient) },
             ).also { app.opentv.player.VideoStarting.listener = it::stop }
         }
@@ -249,7 +268,14 @@ object ServiceLocator {
         val sourceRepository: SourceRepository by lazy {
             SourceRepository(
                 database.sources(), xtreamApi, stalkerApi,
-                onEdited = { before, after -> catalogRepository.sourceEdited(before, after) },
+                onEdited = { before, after ->
+                    catalogRepository.sourceEdited(before, after)
+                    // A backup without logins has brought it back switched off, until its login is typed in.
+                    if (after.id in settings.providersWithoutLogin && BackupCodec.hasLogin(after)) {
+                        catalogRepository.setSourceEnabled(after.id, true)
+                        settings.providersWithoutLogin -= after.id
+                    }
+                },
                 homeDevices = homeDevices,
                 defaultName = {
                     appContext.getString(

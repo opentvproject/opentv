@@ -1160,7 +1160,8 @@
     <string name="cast_title">Proiectează</string>
     <string name="cast_to_tv">Proiectează pe TV</string>
     <string name="cast_searching">Se caută televizoare în rețeaua Wi-Fi…</string>
-    <string name="cast_same_wifi">Telefonul și televizorul trebuie să fie în aceeași rețea Wi-Fi. Funcționează cu Chromecast și Google TV.</string>
+    <string name="cast_same_wifi">Telefonul și televizorul trebuie să fie în aceeași rețea Wi-Fi. Funcționează cu Chromecast, Google TV și televizoare smart cu DLNA.</string>
+    <string name="cast_tv_may_ask">Dacă televizorul întreabă, permite acest telefon.</string>
     <string name="cast_address_label">Sau introdu adresa televizorului</string>
     <string name="cast_address_bad">Folosește o adresă din rețeaua de acasă, de ex. 192.168.1.20</string>
     <string name="cast_connect">Conectează</string>
@@ -1177,6 +1178,7 @@
     <string name="cast_fail_protected">Fluxurile protejate pot fi redate doar pe acest dispozitiv.</string>
     <string name="cast_fail_lost">Conexiunea cu %1$s s-a pierdut.</string>
     <string name="cast_fail_taken_over">Altceva a început să fie redat pe %1$s.</string>
+    <string name="cast_fail_stopped_there">Redarea a fost oprită pe %1$s.</string>
     <string name="exit_body_phone">Te vei întoarce la ecranul de pornire.</string>
     <string name="rec_failed_now">Nu s-a putut înregistra %1$s.</string>
     <string name="tune_subtitles_title">Decalajul și stilul subtitrărilor</string>
@@ -1401,6 +1403,7 @@
     <string name="copy_start">Copiază tot</string>
     <string name="copy_on_other_device">Pe celălalt dispozitiv: Setări → Sincronizare → Primește. Dacă tocmai ai instalat OpenTV acolo, alege „Copiază de pe alt dispozitiv” pe prima pagină. Apoi selectează acest dispozitiv și introdu codul:</string>
     <string name="copy_from_device">Copiază de pe alt dispozitiv</string>
+    <string name="restore_backup">Restaurează un backup</string>
     <string name="copy_confirm_title">Copiezi totul pe acest dispozitiv?</string>
     <string name="copy_confirm_desc">Ce este deja configurat aici se păstrează, iar restul se adaugă.</string>
     <string name="copy_confirm_button">Copiază</string>
@@ -1461,4 +1464,7 @@
     <string name="rec_background_prompt_never">Nu mai întreba</string>
     <string name="recset_background_remind_title">Întreabă-mă despre asta când înregistrez</string>
     <string name="recset_background_remind_subtitle">Unele dispozitive nu oferă această permisiune. Înregistrările continuă în fundal și fără ea, dar dispozitivul le poate opri când intră în stare de repaus.</string>
+    <string name="guide_tap_again">Atinge din nou pentru a urmări</string>
+    <string name="settings_description_first_title">Arată mai întâi descrierea</string>
+    <string name="settings_description_first_subtitle">Când atingi un canal din ghid sau apeși OK pe el, vezi mai întâi ce rulează și despre ce este vorba. Atinge-l sau apasă OK din nou pentru a-l urmări.</string>
 </resources>

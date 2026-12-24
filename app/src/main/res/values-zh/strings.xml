@@ -1130,7 +1130,8 @@
     <string name="cast_title">投屏</string>
     <string name="cast_to_tv">投屏到电视</string>
     <string name="cast_searching">正在查找 Wi-Fi 上的电视…</string>
-    <string name="cast_same_wifi">手机和电视需要连接同一个 Wi-Fi。支持 Chromecast 和 Google TV。</string>
+    <string name="cast_same_wifi">手机和电视需要连接同一个 Wi-Fi。支持 Chromecast、Google TV 和带 DLNA 的智能电视。</string>
+    <string name="cast_tv_may_ask">如果电视询问，请允许这部手机。</string>
     <string name="cast_address_label">或输入电视的地址</string>
     <string name="cast_address_bad">请使用家庭网络中的地址，例如 192.168.1.20</string>
     <string name="cast_connect">连接</string>
@@ -1147,6 +1148,7 @@
     <string name="cast_fail_protected">受保护的视频流只能在本设备上播放。</string>
     <string name="cast_fail_lost">与 %1$s 的连接已断开。</string>
     <string name="cast_fail_taken_over">%1$s 上开始播放其他内容。</string>
+    <string name="cast_fail_stopped_there">%1$s 上的播放已停止。</string>
     <string name="exit_body_phone">将返回主屏幕。</string>
     <string name="rec_failed_now">%1$s 录制失败。</string>
     <string name="tune_subtitles_title">字幕时间与样式</string>
@@ -1371,6 +1373,7 @@
     <string name="copy_start">全部复制</string>
     <string name="copy_on_other_device">在另一台设备上：设置 → 同步 → 接收。如果那台设备首次使用 OpenTV，请在第一个页面选择“从其他设备复制”。然后选择本设备并输入代码：</string>
     <string name="copy_from_device">从其他设备复制</string>
+    <string name="restore_backup">恢复备份</string>
     <string name="copy_confirm_title">将全部内容复制到本设备？</string>
     <string name="copy_confirm_desc">本设备上已设置的内容会保留，其余内容会添加进来。</string>
     <string name="copy_confirm_button">复制</string>
@@ -1431,4 +1434,7 @@
     <string name="rec_background_prompt_never">不再询问</string>
     <string name="recset_background_remind_title">录制时询问此权限</string>
     <string name="recset_background_remind_subtitle">部分设备不提供此权限。没有此权限，录制也会在后台进行，但设备休眠时可能会停止录制。</string>
+    <string name="guide_tap_again">再次点按即可播放</string>
+    <string name="settings_description_first_title">先显示节目简介</string>
+    <string name="settings_description_first_subtitle">在节目单中点按频道，或在频道上按 OK 时，会先显示正在播出的节目及其简介。再次点按或再按一次 OK 即可播放。</string>
 </resources>

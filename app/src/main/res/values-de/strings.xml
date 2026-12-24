@@ -1144,7 +1144,8 @@
     <string name="cast_title">Streamen</string>
     <string name="cast_to_tv">Auf TV streamen</string>
     <string name="cast_searching">Suche nach Fernsehern in deinem WLAN…</string>
-    <string name="cast_same_wifi">Handy und Fernseher müssen im selben WLAN sein. Funktioniert mit Chromecast und Google TV.</string>
+    <string name="cast_same_wifi">Handy und Fernseher müssen im selben WLAN sein. Funktioniert mit Chromecast, Google TV und Smart-TVs mit DLNA.</string>
+    <string name="cast_tv_may_ask">Falls dein Fernseher fragt, erlaube dieses Handy.</string>
     <string name="cast_address_label">Oder Adresse des Fernsehers eingeben</string>
     <string name="cast_address_bad">Adresse aus dem Heimnetz verwenden, z. B. 192.168.1.20</string>
     <string name="cast_connect">Verbinden</string>
@@ -1161,6 +1162,7 @@
     <string name="cast_fail_protected">Geschützte Streams laufen nur auf diesem Gerät.</string>
     <string name="cast_fail_lost">Die Verbindung zu %1$s wurde getrennt.</string>
     <string name="cast_fail_taken_over">Auf %1$s wurde etwas anderes gestartet.</string>
+    <string name="cast_fail_stopped_there">Die Wiedergabe wurde auf %1$s gestoppt.</string>
     <string name="exit_body_phone">Du kehrst zum Startbildschirm zurück.</string>
     <string name="rec_failed_now">%1$s konnte nicht aufgenommen werden.</string>
     <string name="tune_subtitles_title">Untertitel: Timing &amp; Stil</string>
@@ -1385,6 +1387,7 @@
     <string name="copy_start">Alles kopieren</string>
     <string name="copy_on_other_device">Auf dem anderen Gerät: Einstellungen → Sync → Empfangen. Ist OpenTV dort neu installiert, wähle auf der ersten Seite „Von anderem Gerät kopieren“. Wähle dann dieses Gerät aus und gib den Code ein:</string>
     <string name="copy_from_device">Von anderem Gerät kopieren</string>
+    <string name="restore_backup">Sicherung wiederherstellen</string>
     <string name="copy_confirm_title">Alles auf dieses Gerät kopieren?</string>
     <string name="copy_confirm_desc">Was hier schon eingerichtet ist, bleibt erhalten, und der Rest kommt dazu.</string>
     <string name="copy_confirm_button">Kopieren</string>
@@ -1445,4 +1448,7 @@
     <string name="rec_background_prompt_never">Nicht mehr fragen</string>
     <string name="recset_background_remind_title">Beim Aufnehmen nach der Berechtigung fragen</string>
     <string name="recset_background_remind_subtitle">Manche Geräte bieten diese Berechtigung nicht an. Aufnahmen laufen auch ohne sie im Hintergrund, aber das Gerät kann sie stoppen, wenn es in den Ruhezustand geht.</string>
+    <string name="guide_tap_again">Zum Ansehen noch einmal tippen</string>
+    <string name="settings_description_first_title">Zuerst die Beschreibung zeigen</string>
+    <string name="settings_description_first_subtitle">Wenn du im Guide auf einen Sender tippst oder OK drückst, siehst du zuerst, was läuft und worum es geht. Tippe noch einmal darauf oder drücke noch einmal OK, um ihn anzusehen.</string>
 </resources>

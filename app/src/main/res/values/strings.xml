@@ -161,6 +161,7 @@
     <string name="guide_highlight_hint">Highlight a channel to see what\'s on</string>
     <string name="guide_qualities_count">%1$d qualities</string>
     <string name="guide_no_info_channel">No guide information for this channel</string>
+    <string name="guide_tap_again">Tap again to play</string>
     <string name="guide_pager_earlier">Earlier</string>
     <string name="guide_pager_now">Now</string>
     <string name="guide_pager_later">Later</string>
@@ -463,6 +464,8 @@
     <string name="settings_preview_sound_subtitle">Play the preview channel\'s audio too, not just the picture.</string>
     <string name="settings_guide_indicators_title">Progress bars and strength marks</string>
     <string name="settings_guide_indicators_subtitle">Show how far through each programme is, and how well each channel plays here. Turn this off for a lighter guide on an older box.</string>
+    <string name="settings_description_first_title">Show the description first</string>
+    <string name="settings_description_first_subtitle">When you tap a channel in the guide, or press OK on it, you first see what\'s on and what it\'s about. Tap it or press OK again to play it.</string>
     <string name="settings_guide_history_title">Guide history</string>
     <string name="settings_guide_history_one">One day</string>
     <string name="settings_guide_history_three">Three days</string>
@@ -1312,7 +1315,8 @@
     <string name="cast_title">Cast</string>
     <string name="cast_to_tv">Cast to TV</string>
     <string name="cast_searching">Looking for TVs on your Wi-Fi…</string>
-    <string name="cast_same_wifi">Your phone and TV need to be on the same Wi-Fi. Works with Chromecast and Google TV.</string>
+    <string name="cast_same_wifi">Your phone and TV need to be on the same Wi-Fi. Works with Chromecast, Google TV and smart TVs that have DLNA.</string>
+    <string name="cast_tv_may_ask">If your TV asks, allow this phone.</string>
     <string name="cast_address_label">Or enter the TV\'s address</string>
     <string name="cast_address_bad">Use a home network address, like 192.168.1.20</string>
     <string name="cast_connect">Connect</string>
@@ -1329,6 +1333,7 @@
     <string name="cast_fail_protected">Protected streams can only play on this device.</string>
     <string name="cast_fail_lost">The connection to %1$s was lost.</string>
     <string name="cast_fail_taken_over">Something else started playing on %1$s.</string>
+    <string name="cast_fail_stopped_there">Playback was stopped on %1$s.</string>
     <!-- Adding the user's own media server (Plex, Jellyfin, Emby) or HDHomeRun tuner -->
     <string name="onboarding_kind_iptv">IPTV provider</string>
     <string name="onboarding_kind_own">Your own server or TV tuner</string>
@@ -1502,6 +1507,7 @@
     <string name="copy_start">Copy everything</string>
     <string name="copy_on_other_device">On the other device: Settings → Sync → Receive. If OpenTV is new there, choose “Copy from another device” on its first page. Pick this device and type in the code:</string>
     <string name="copy_from_device">Copy from another device</string>
+    <string name="restore_backup">Restore a backup</string>
     <string name="copy_confirm_title">Copy everything to this device?</string>
     <string name="copy_confirm_desc">What\'s set up here already is kept, and the rest is added.</string>
     <string name="copy_confirm_button">Copy</string>

@@ -1175,7 +1175,8 @@
     <string name="cast_title">Odoslať</string>
     <string name="cast_to_tv">Odoslať do TV</string>
     <string name="cast_searching">Hľadajú sa televízory vo vašej Wi-Fi…</string>
-    <string name="cast_same_wifi">Telefón a televízor musia byť v rovnakej Wi-Fi. Funguje s Chromecastom a Google TV.</string>
+    <string name="cast_same_wifi">Telefón a televízor musia byť v rovnakej Wi-Fi. Funguje s Chromecastom, Google TV a inteligentnými televízormi s DLNA.</string>
+    <string name="cast_tv_may_ask">Ak sa televízor opýta, povoľte tento telefón.</string>
     <string name="cast_address_label">Alebo zadajte adresu televízora</string>
     <string name="cast_address_bad">Použite adresu z domácej siete, napr. 192.168.1.20</string>
     <string name="cast_connect">Pripojiť</string>
@@ -1192,6 +1193,7 @@
     <string name="cast_fail_protected">Chránené streamy možno prehrať len na tomto zariadení.</string>
     <string name="cast_fail_lost">Spojenie s %1$s sa prerušilo.</string>
     <string name="cast_fail_taken_over">Na %1$s sa začalo prehrávať niečo iné.</string>
+    <string name="cast_fail_stopped_there">Prehrávanie bolo na %1$s zastavené.</string>
     <string name="exit_body_phone">Vrátite sa na domovskú obrazovku.</string>
     <string name="rec_failed_now">Kanál %1$s sa nepodarilo nahrať.</string>
     <string name="tune_subtitles_title">Časovanie a vzhľad titulkov</string>
@@ -1416,6 +1418,7 @@
     <string name="copy_start">Skopírovať všetko</string>
     <string name="copy_on_other_device">Na druhom zariadení: Nastavenia → Synchronizácia → Prijať. Ak tam s OpenTV ešte len začínate, vyberte na prvej stránke „Skopírovať z iného zariadenia“. Potom zvoľte toto zariadenie a zadajte kód:</string>
     <string name="copy_from_device">Skopírovať z iného zariadenia</string>
+    <string name="restore_backup">Obnoviť zálohu</string>
     <string name="copy_confirm_title">Skopírovať všetko do tohto zariadenia?</string>
     <string name="copy_confirm_desc">Čo je tu už nastavené, zostane a zvyšok sa pridá.</string>
     <string name="copy_confirm_button">Skopírovať</string>
@@ -1476,4 +1479,7 @@
     <string name="rec_background_prompt_never">Už sa nepýtať</string>
     <string name="recset_background_remind_title">Pýtať sa na to pri nahrávaní</string>
     <string name="recset_background_remind_subtitle">Niektoré zariadenia toto povolenie neponúkajú. Nahrávanie beží na pozadí aj bez neho, ale zariadenie ho môže zastaviť, keď zaspí.</string>
+    <string name="guide_tap_again">Ďalším ťuknutím prehráte</string>
+    <string name="settings_description_first_title">Najprv zobraziť popis</string>
+    <string name="settings_description_first_subtitle">Keď v programe ťuknete na kanál alebo na ňom stlačíte OK, najprv uvidíte, čo sa práve vysiela a o čom to je. Ďalším ťuknutím alebo stlačením OK ho prehráte.</string>
 </resources>

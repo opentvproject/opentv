@@ -5,6 +5,8 @@
  */
 package app.opentv.ui.cast
 
+import android.os.SystemClock
+import android.view.KeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,6 +27,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.CastConnected
 import androidx.compose.material.icons.filled.Pause
@@ -35,6 +38,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -43,17 +47,22 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -61,12 +70,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.view.ViewCompat
 import app.opentv.R
 import app.opentv.cast.CastDevice
 import app.opentv.cast.CastPlayerState
 import app.opentv.cast.CastState
 import app.opentv.core.ServiceLocator
 import app.opentv.pairing.PairingHttp
+import kotlinx.coroutines.delay
 
 /**
  * Asks which television to cast to. Lists what answers on the Wi-Fi, and takes an address typed
@@ -91,6 +102,8 @@ fun CastPickerDialog(onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
         askNotifications()
         onPick(device)
     }
+    val growing = remember { GrowingList() }
+    SideEffect { growing.shows(devices.map { "${it.name} ${it.host}:${it.port}" }) }
 
     fun connectTyped() {
         val host = address.trim()
@@ -125,7 +138,7 @@ fun CastPickerDialog(onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .clickable { pick(device) }
+                            .clickable { if (growing.isSteady()) pick(device) }
                             .padding(vertical = 12.dp)
                             .testTag("cast-device"),
                         verticalAlignment = Alignment.CenterVertically,
@@ -134,7 +147,8 @@ fun CastPickerDialog(onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
                         Spacer(Modifier.width(14.dp))
                         Column {
                             Text(device.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            device.model?.let {
+                            // One that has no more to say for itself is at least of that kind.
+                            (device.model ?: device.dlna?.let { "DLNA" })?.let {
                                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                             }
                         }
@@ -161,6 +175,29 @@ fun CastPickerDialog(onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) } },
     )
+}
+
+/**
+ * A list that fills up while somebody looks at it. What turns up pushes the rest along, and a finger
+ * on its way to one television would land on another: a tap just after a change isn't meant for what
+ * is there now.
+ */
+internal class GrowingList(private val now: () -> Long = SystemClock::uptimeMillis) {
+    private var shown: List<String> = emptyList()
+    private var changedAt: Long? = null
+
+    fun shows(what: List<String>) {
+        if (what == shown) return
+        shown = what
+        changedAt = now()
+    }
+
+    fun isSteady(): Boolean = changedAt?.let { now() - it >= ON_ITS_WAY_MILLIS } ?: true
+
+    private companion object {
+        /** From seeing something to touching it takes a person about this long. */
+        const val ON_ITS_WAY_MILLIS = 600L
+    }
 }
 
 /** A typed address, if it is a plain IPv4 address on a home network. Names are not looked up. */
@@ -204,6 +241,11 @@ fun CastOverlay(state: CastState) {
                     Text(stringResource(R.string.cast_connecting_to, state.device.name), color = Color.White, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(6.dp))
                     Text(state.title, color = Color.White.copy(alpha = 0.7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (state.device.dlna != null) {
+                        // Many ask their viewers the first time a phone wants to show something.
+                        Spacer(Modifier.height(14.dp))
+                        Text(stringResource(R.string.cast_tv_may_ask), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.testTag("cast-may-ask"))
+                    }
                     Spacer(Modifier.height(20.dp))
                     OutlinedButton(onClick = { manager.stop() }) { Text(stringResource(android.R.string.cancel)) }
                 }
@@ -272,12 +314,51 @@ private fun Casting(state: CastState.Casting, onStop: () -> Unit) {
         OutlinedButton(onClick = onStop, modifier = Modifier.testTag("cast-stop")) { Text(stringResource(R.string.cast_stop)) }
     }
     Spacer(Modifier.height(16.dp))
-    Text(
-        stringResource(R.string.cast_keep_phone),
-        color = Color.White.copy(alpha = 0.6f),
-        style = MaterialTheme.typography.bodySmall,
-        textAlign = TextAlign.Center,
-    )
+    var volume by remember { mutableStateOf<Double?>(null) }
+    var presses by remember { mutableIntStateOf(0) }
+    VolumeKeys { louder -> manager.turnVolume(louder)?.also { volume = it; presses++ } != null }
+    LaunchedEffect(presses) {
+        delay(2_000)
+        volume = null
+    }
+    Box(contentAlignment = Alignment.Center) {
+        Text(
+            stringResource(R.string.cast_keep_phone),
+            color = Color.White.copy(alpha = if (volume == null) 0.6f else 0f),
+            style = MaterialTheme.typography.bodySmall,
+            textAlign = TextAlign.Center,
+        )
+        // In the place of the words for a moment, so that nothing moves.
+        volume?.let { level ->
+            Row(Modifier.width(200.dp).testTag("cast-volume"), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, tint = Color.White.copy(alpha = 0.75f), modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(10.dp))
+                LinearProgressIndicator(progress = { level.toFloat() }, modifier = Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/**
+ * Hands over the phone's volume keys for as long as this is on the screen. A press that [onPress]
+ * has no use for goes on to the phone.
+ */
+@Composable
+internal fun VolumeKeys(onPress: (louder: Boolean) -> Boolean) {
+    val view = LocalView.current
+    val latest by rememberUpdatedState(onPress)
+    DisposableEffect(view) {
+        // The release belongs to whoever took the press.
+        var taken = false
+        val listener = ViewCompat.OnUnhandledKeyEventListenerCompat { _, event ->
+            val louder = event.keyCode == KeyEvent.KEYCODE_VOLUME_UP
+            if (!louder && event.keyCode != KeyEvent.KEYCODE_VOLUME_DOWN) return@OnUnhandledKeyEventListenerCompat false
+            if (event.action == KeyEvent.ACTION_DOWN) taken = latest(louder)
+            taken
+        }
+        ViewCompat.addOnUnhandledKeyEventListener(view, listener)
+        onDispose { ViewCompat.removeOnUnhandledKeyEventListener(view, listener) }
+    }
 }
 
 @Composable
@@ -288,6 +369,7 @@ private fun failureText(state: CastState.Failed): String = state.message ?: when
     CastState.Reason.PROTECTED -> stringResource(R.string.cast_fail_protected)
     CastState.Reason.LOST -> stringResource(R.string.cast_fail_lost, state.device.name)
     CastState.Reason.TAKEN_OVER -> stringResource(R.string.cast_fail_taken_over, state.device.name)
+    CastState.Reason.STOPPED_THERE -> stringResource(R.string.cast_fail_stopped_there, state.device.name)
 }
 
 private fun clock(seconds: Double): String {
@@ -305,8 +387,8 @@ private fun clock(seconds: Double): String {
 @Composable
 fun CastReturn(state: CastState, onReturn: () -> Unit) {
     var wasCasting by remember { mutableStateOf(false) }
-    val latest by androidx.compose.runtime.rememberUpdatedState(onReturn)
-    androidx.compose.runtime.LaunchedEffect(state is CastState.Idle) {
+    val latest by rememberUpdatedState(onReturn)
+    LaunchedEffect(state is CastState.Idle) {
         if (state is CastState.Idle) {
             if (wasCasting) {
                 wasCasting = false

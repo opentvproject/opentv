@@ -87,7 +87,7 @@ otherwise.
     the screen, and picture-in-picture needs no service.
     - Description: "Radio stations from the user's own provider keep playing with the screen off or
       another app in front, controlled from the notification and lock screen. While casting, the
-      phone passes the stream on to the Chromecast."
+      phone passes the stream on to the TV."
     - Impact: "If deferred, there is no sound when the user presses play. If interrupted, the
       station, or the picture on the television, stops."
     - Video: open Radio, tap a station, switch the screen off with the sound going on, use the

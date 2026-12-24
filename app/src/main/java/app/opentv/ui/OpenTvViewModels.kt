@@ -123,6 +123,8 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
         val syncMessage: String? = null,
         /** The last provider added or changed could not be saved, or nothing could be loaded from it. */
         val saveFailed: Boolean = false,
+        /** Why the last load brought no channels, for the page that stays empty because of it. */
+        val loadError: String? = null,
     )
 
     private val _ui = MutableStateFlow(UiState())
@@ -172,7 +174,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun saveAndSync(draft: Source, adding: Boolean, onSaved: (Long) -> Unit = {}, onDone: (Boolean) -> Unit = {}) {
         viewModelScope.launch {
-            _ui.value = _ui.value.copy(syncing = true, syncMessage = "Saving source…", saveFailed = false)
+            _ui.value = _ui.value.copy(syncing = true, syncMessage = "Saving source…", saveFailed = false, loadError = null)
             val ready = try {
                 graph.sourceRepository.prepared(draft)
             } catch (e: CancellationException) {
@@ -209,11 +211,14 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
             }
             when (result) {
                 is CatalogRepository.SyncResult.Failed -> {
-                    _ui.value = _ui.value.copy(syncing = false, syncMessage = result.reason, saveFailed = true)
+                    _ui.value = _ui.value.copy(syncing = false, syncMessage = result.reason, saveFailed = true, loadError = result.reason)
                     onDone(false)
                     return@launch
                 }
                 is CatalogRepository.SyncResult.Success -> {
+                    // Its channels are what a restored backup may have been waiting for.
+                    runCatching { BackupManager.from(getApplication()).applyPending(now, films = false) }
+                        .onFailure { Log.w("OpenTV", "Applying restored choices failed", it) }
                     _ui.value = _ui.value.copy(
                         syncing = false,
                         syncMessage = "Loaded ${result.channelCount} channels. The guide is " +
@@ -288,10 +293,14 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
             val now = System.currentTimeMillis()
             var channels = 0
             var problems = 0
+            var loadError: String? = null
             for (source in graph.sourceRepository.enabled()) {
                 when (val result = graph.catalogRepository.sync(source, now)) {
                     is CatalogRepository.SyncResult.Success -> channels += result.channelCount
-                    is CatalogRepository.SyncResult.Failed -> problems++
+                    is CatalogRepository.SyncResult.Failed -> {
+                        problems++
+                        loadError = loadError ?: result.reason
+                    }
                 }
             }
             val summary = graph.epgRepository.syncAll(now, force = true)
@@ -299,6 +308,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { graph.recordingEngine.rescanSeriesRules() }
             _ui.value = _ui.value.copy(
                 syncing = false,
+                loadError = loadError,
                 syncMessage = if (problems == 0) {
                     "Refreshed $channels channels, guide matched " +
                         "${summary.channelsMatched} of ${summary.channelsTotal}."
@@ -531,6 +541,8 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         val key: Any get() = if (primary.groupKey.isEmpty() || variants.size <= 1) primary.id else primary.groupKey
         val shownTitle: String get() = primary.shownName(rawName)
         val shownName: String get() = shownTitle
+
+        fun withProgrammesOf(other: Row) = copy(now = other.now, next = other.next, programmes = other.programmes)
     }
 
     /**
@@ -621,6 +633,9 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The highlighted row's [Row.key]: always loaded, wherever the list has scrolled. */
     private val guidePinnedKey = MutableStateFlow<Any?>(null)
+
+    /** The rows of the last guide that was read, those with programmes. */
+    @Volatile private var rowsWithGuide: Map<Any, Row> = emptyMap()
 
     /** The grid/list reports which rows are on screen; a long list loads only those (see [GuideLoadWindow]). */
     fun setGuideViewport(firstVisible: Int, lastVisible: Int) {
@@ -763,8 +778,11 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                         out
                     }
             }
-        // Emit once per channel list, not on every viewport or guide-window change.
-        return enriched.onStart { emit(bare) }
+        // Emit once per channel list, not on every viewport or guide-window change. The list also changes
+        // with every star and every refresh: rows that had their programmes keep them until they are read again.
+        return enriched
+            .onEach { rows -> rowsWithGuide = rows.filter { it.programmes.isNotEmpty() }.associateBy { it.key } }
+            .onStart { emit(bare.map { row -> rowsWithGuide[row.key]?.let(row::withProgrammesOf) ?: row }) }
     }
 
     /**
@@ -1751,6 +1769,11 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         _vodLoading.value = false
+        // What a restored backup has about films has been waiting for them.
+        if (movieFailures.value.isEmpty() && seriesFailures.value.isEmpty()) {
+            runCatching { BackupManager.from(getApplication()).applyPending(now) }
+                .onFailure { Log.w("OpenTV", "Applying restored choices failed", it) }
+        }
         // The catalogue may have grown — recompute the computed home rows off the fresh data.
         loadHomeFeeds()
     }

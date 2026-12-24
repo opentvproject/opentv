@@ -76,6 +76,9 @@ class TimeshiftController(
     private var onLocal = false
     private var baseline: Long? = null
     private var playWhenLocalReady = false
+
+    /** Paused because another app has the sound now. Nothing may play then before somebody says so. */
+    private var silenced = false
     private val ticker: Job
     private val end: Job
 
@@ -101,31 +104,31 @@ class TimeshiftController(
         stopBuffer()
         live = request
         onLocal = false
+        silenced = false
         baseline = null
         _status.value = Status(mode = currentMode())
     }
 
-    fun pause() {
-        val player = controller.player
-        when (currentMode()) {
-            TimeshiftMath.Mode.OFF -> player.playWhenReady = false
-            TimeshiftMath.Mode.NATIVE -> {
-                captureBaseline()
-                player.playWhenReady = false
-            }
-            TimeshiftMath.Mode.LOCAL -> {
-                player.playWhenReady = false
-                if (!onLocal && buffer == null) startLocal(playWhenReady = false)
-            }
-        }
+    /**
+     * @param forOthers it isn't the viewer who pauses: another app has taken the sound. If the channel can't be
+     * kept, it stands still then, instead of going on live over whatever is being heard.
+     */
+    fun pause(forOthers: Boolean = false) {
+        silenced = forOthers
+        playWhenLocalReady = false
+        val mode = currentMode()
+        if (mode == TimeshiftMath.Mode.NATIVE) captureBaseline()
+        controller.setPaused(true)
+        if (mode == TimeshiftMath.Mode.LOCAL && !onLocal && buffer == null) startLocal(playWhenReady = false)
         tick()
     }
 
     fun resume() {
+        silenced = false
         if (buffer != null && !onLocal) {
             playWhenLocalReady = true
         } else {
-            controller.player.playWhenReady = true
+            controller.setPaused(false)
         }
         tick()
     }
@@ -162,7 +165,9 @@ class TimeshiftController(
                 player.seekToDefaultPosition()
             }
         }
-        player.playWhenReady = true
+        silenced = false
+        playWhenLocalReady = true
+        controller.setPaused(false)
         tick()
     }
 
@@ -233,18 +238,19 @@ class TimeshiftController(
                     bufferOf = request.url,
                 ),
                 debounce = false,
+                paused = !playWhenLocalReady,
             )
             // From where it was paused, or else the start of the buffer: that is the moment of the pause.
             controller.player.seekTo(local.startMillis)
-            controller.player.playWhenReady = playWhenLocalReady
             tick()
         }
         scope.launch {
             local.failed.first { it }
             if (buffer !== local) return@launch
             // Couldn't buffer this one, so say so.
+            val playsAgain = !silenced
             backToChannel()
-            _failures.value++
+            if (playsAgain) _failures.value++
         }
     }
 
@@ -272,13 +278,13 @@ class TimeshiftController(
         )
     }
 
-    /** Gives the buffer up for the channel itself, live. */
+    /** Gives the buffer up for the channel itself, live. It stands still there while another app has the sound. */
     private fun backToChannel() {
         val request = live ?: return
         stopBuffer()
         onLocal = false
         baseline = null
-        controller.play(request, debounce = false)
+        controller.play(request, debounce = false, paused = silenced)
         _status.value = Status(mode = TimeshiftMath.Mode.LOCAL)
     }
 

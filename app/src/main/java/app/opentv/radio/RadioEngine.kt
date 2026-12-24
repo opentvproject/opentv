@@ -54,28 +54,6 @@ interface RadioEngine {
     fun release()
 }
 
-/** The right to make sound, which every app on the device has to share. */
-interface RadioFocus {
-    enum class Change {
-        GAINED,
-
-        /** For good: another app plays now. */
-        LOST,
-
-        /** For a while: a call, an alarm, spoken directions. */
-        INTERRUPTED,
-
-        /** Something short is being said over us. */
-        QUIETER,
-    }
-
-    var onChange: (Change) -> Unit
-
-    /** False when it can't be had now, during a call for one. */
-    fun request(): Boolean
-    fun release()
-}
-
 /** What the radio needs from the rest of the app. */
 interface RadioHost {
     /** Ends whatever picture is playing, the guide's preview included. */

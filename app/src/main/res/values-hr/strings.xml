@@ -1160,7 +1160,8 @@
     <string name="cast_title">Emitiraj</string>
     <string name="cast_to_tv">Emitiraj na TV</string>
     <string name="cast_searching">Tražim televizore na vašem Wi-Fi-ju…</string>
-    <string name="cast_same_wifi">Telefon i TV moraju biti na istom Wi-Fi-ju. Radi s Chromecastom i Google TV-om.</string>
+    <string name="cast_same_wifi">Telefon i TV moraju biti na istom Wi-Fi-ju. Radi s Chromecastom, Google TV-om i pametnim televizorima s DLNA-om.</string>
+    <string name="cast_tv_may_ask">Ako TV pita, dopustite ovaj telefon.</string>
     <string name="cast_address_label">Ili unesite adresu TV-a</string>
     <string name="cast_address_bad">Upotrijebite adresu kućne mreže, npr. 192.168.1.20</string>
     <string name="cast_connect">Poveži</string>
@@ -1177,6 +1178,7 @@
     <string name="cast_fail_protected">Zaštićeni streamovi mogu se reproducirati samo na ovom uređaju.</string>
     <string name="cast_fail_lost">Veza s %1$s je prekinuta.</string>
     <string name="cast_fail_taken_over">Na %1$s se počelo reproducirati nešto drugo.</string>
+    <string name="cast_fail_stopped_there">Reprodukcija je zaustavljena na %1$s.</string>
     <string name="exit_body_phone">Vratit ćete se na početni zaslon.</string>
     <string name="rec_failed_now">Snimanje kanala %1$s nije uspjelo.</string>
     <string name="tune_subtitles_title">Pomak i izgled titlova</string>
@@ -1401,6 +1403,7 @@
     <string name="copy_start">Kopiraj sve</string>
     <string name="copy_on_other_device">Na drugom uređaju: Postavke → Sinkronizacija → Primi. Ako ondje tek počinjete s OpenTV-om, na prvoj stranici odaberite „Kopiraj s drugog uređaja”. Zatim odaberite ovaj uređaj i upišite kod:</string>
     <string name="copy_from_device">Kopiraj s drugog uređaja</string>
+    <string name="restore_backup">Vrati sigurnosnu kopiju</string>
     <string name="copy_confirm_title">Kopirati sve na ovaj uređaj?</string>
     <string name="copy_confirm_desc">Sve što je ovdje već postavljeno zadržava se, a ostalo se dodaje.</string>
     <string name="copy_confirm_button">Kopiraj</string>
@@ -1461,4 +1464,7 @@
     <string name="rec_background_prompt_never">Ne pitaj ponovno</string>
     <string name="recset_background_remind_title">Pitaj me o tome kad snimam</string>
     <string name="recset_background_remind_subtitle">Neki uređaji ne nude ovo dopuštenje. Snimanja u pozadini rade i bez njega, ali ih uređaj može zaustaviti kad prijeđe u stanje mirovanja.</string>
+    <string name="guide_tap_again">Dodirnite ponovno za gledanje</string>
+    <string name="settings_description_first_title">Najprije prikaži opis</string>
+    <string name="settings_description_first_subtitle">Kad u vodiču dodirnete kanal ili na njemu pritisnete OK, najprije vidite što je na programu i o čemu je riječ. Dodirnite ga ili pritisnite OK još jednom za gledanje.</string>
 </resources>

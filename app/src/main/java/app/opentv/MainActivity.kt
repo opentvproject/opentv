@@ -553,6 +553,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     isTelevision = isTelevision,
                     hasSources = sourcesUi.sources.isNotEmpty(),
                     hasLiveTv = sourcesUi.hasLiveTv,
+                    loadError = sourcesUi.loadError,
                     added = added,
                     onAddedShown = sourcesViewModel::addedIsShown,
                     isSyncing = sourcesUi.syncing,

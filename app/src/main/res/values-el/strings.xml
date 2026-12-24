@@ -1145,7 +1145,8 @@
     <string name="cast_title">Μετάδοση</string>
     <string name="cast_to_tv">Μετάδοση στην τηλεόραση</string>
     <string name="cast_searching">Αναζήτηση τηλεοράσεων στο Wi-Fi σας…</string>
-    <string name="cast_same_wifi">Το τηλέφωνο και η τηλεόραση πρέπει να είναι στο ίδιο Wi-Fi. Λειτουργεί με Chromecast και Google TV.</string>
+    <string name="cast_same_wifi">Το τηλέφωνο και η τηλεόραση πρέπει να είναι στο ίδιο Wi-Fi. Λειτουργεί με Chromecast, Google TV και έξυπνες τηλεοράσεις με DLNA.</string>
+    <string name="cast_tv_may_ask">Αν ρωτήσει η τηλεόραση, επιτρέψτε αυτό το τηλέφωνο.</string>
     <string name="cast_address_label">Ή εισαγάγετε τη διεύθυνση της τηλεόρασης</string>
     <string name="cast_address_bad">Χρησιμοποιήστε διεύθυνση του οικιακού δικτύου, π.χ. 192.168.1.20</string>
     <string name="cast_connect">Σύνδεση</string>
@@ -1162,6 +1163,7 @@
     <string name="cast_fail_protected">Οι προστατευμένες ροές παίζουν μόνο σε αυτή τη συσκευή.</string>
     <string name="cast_fail_lost">Η σύνδεση με %1$s χάθηκε.</string>
     <string name="cast_fail_taken_over">Κάτι άλλο άρχισε να παίζει σε %1$s.</string>
+    <string name="cast_fail_stopped_there">Η αναπαραγωγή διακόπηκε σε %1$s.</string>
     <string name="exit_body_phone">Θα επιστρέψετε στην αρχική οθόνη της συσκευής σας.</string>
     <string name="rec_failed_now">Δεν ήταν δυνατή η εγγραφή του %1$s.</string>
     <string name="tune_subtitles_title">Χρονισμός και στιλ υποτίτλων</string>
@@ -1386,6 +1388,7 @@
     <string name="copy_start">Αντιγραφή όλων</string>
     <string name="copy_on_other_device">Στην άλλη συσκευή: Ρυθμίσεις → Συγχρονισμός → Λήψη. Αν χρησιμοποιείτε εκεί το OpenTV για πρώτη φορά, επιλέξτε «Αντιγραφή από άλλη συσκευή» στην πρώτη σελίδα. Μετά επιλέξτε αυτή τη συσκευή και πληκτρολογήστε τον κωδικό:</string>
     <string name="copy_from_device">Αντιγραφή από άλλη συσκευή</string>
+    <string name="restore_backup">Επαναφορά αντιγράφου ασφαλείας</string>
     <string name="copy_confirm_title">Αντιγραφή όλων σε αυτή τη συσκευή;</string>
     <string name="copy_confirm_desc">Ό,τι έχει ήδη ρυθμιστεί εδώ διατηρείται και τα υπόλοιπα προστίθενται.</string>
     <string name="copy_confirm_button">Αντιγραφή</string>
@@ -1446,4 +1449,7 @@
     <string name="rec_background_prompt_never">Να μην ερωτηθώ ξανά</string>
     <string name="recset_background_remind_title">Ερώτηση για αυτό κατά την εγγραφή</string>
     <string name="recset_background_remind_subtitle">Ορισμένες συσκευές δεν προσφέρουν αυτή την άδεια. Οι εγγραφές λειτουργούν στο παρασκήνιο και χωρίς αυτήν, αλλά η συσκευή ενδέχεται να τις σταματήσει όταν αδρανοποιείται.</string>
+    <string name="guide_tap_again">Πατήστε ξανά για αναπαραγωγή</string>
+    <string name="settings_description_first_title">Πρώτα η περιγραφή</string>
+    <string name="settings_description_first_subtitle">Όταν αγγίζετε ένα κανάλι στον οδηγό ή πατάτε OK πάνω του, βλέπετε πρώτα τι παίζει και τι αφορά. Αγγίξτε το ή πατήστε OK ξανά για αναπαραγωγή.</string>
 </resources>

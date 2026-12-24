@@ -1145,7 +1145,8 @@
     <string name="cast_title">Átküldés</string>
     <string name="cast_to_tv">Átküldés a tévére</string>
     <string name="cast_searching">Tévék keresése a Wi-Fi-hálózaton…</string>
-    <string name="cast_same_wifi">A telefonnak és a tévének ugyanazon a Wi-Fi-n kell lennie. Chromecasttal és Google TV-vel működik.</string>
+    <string name="cast_same_wifi">A telefonnak és a tévének ugyanazon a Wi-Fi-n kell lennie. Chromecasttal, Google TV-vel és DLNA-s okostévékkel működik.</string>
+    <string name="cast_tv_may_ask">Ha a tévé kérdezi, engedélyezd ezt a telefont.</string>
     <string name="cast_address_label">Vagy add meg a tévé címét</string>
     <string name="cast_address_bad">Otthoni hálózati címet adj meg, pl. 192.168.1.20</string>
     <string name="cast_connect">Csatlakozás</string>
@@ -1162,6 +1163,7 @@
     <string name="cast_fail_protected">A védett adások csak ezen az eszközön játszhatók le.</string>
     <string name="cast_fail_lost">Megszakadt a kapcsolat: %1$s.</string>
     <string name="cast_fail_taken_over">Valami más kezdett el menni itt: %1$s.</string>
+    <string name="cast_fail_stopped_there">A lejátszást leállították itt: %1$s.</string>
     <string name="exit_body_phone">Visszatér a kezdőképernyőre.</string>
     <string name="rec_failed_now">Nem sikerült rögzíteni: %1$s.</string>
     <string name="tune_subtitles_title">Feliratok időzítése és stílusa</string>
@@ -1386,6 +1388,7 @@
     <string name="copy_start">Minden másolása</string>
     <string name="copy_on_other_device">A másik eszközön: Beállítások → Szinkronizálás → Fogadás. Ha ott most kezdi használni az OpenTV-t, az első oldalon válassza a „Másolás másik eszközről” lehetőséget. Ezután válassza ki ezt az eszközt, és írja be a kódot:</string>
     <string name="copy_from_device">Másolás másik eszközről</string>
+    <string name="restore_backup">Biztonsági mentés visszaállítása</string>
     <string name="copy_confirm_title">Mindent átmásol erre az eszközre?</string>
     <string name="copy_confirm_desc">Ami itt már be van állítva, megmarad, a többi pedig hozzáadódik.</string>
     <string name="copy_confirm_button">Másolás</string>
@@ -1446,4 +1449,7 @@
     <string name="rec_background_prompt_never">Ne kérdezze meg újra</string>
     <string name="recset_background_remind_title">Rákérdezés az engedélyre felvételkor</string>
     <string name="recset_background_remind_subtitle">Egyes eszközök nem kínálnak ilyen engedélyt. A felvételek enélkül is futnak a háttérben, de az eszköz leállíthatja őket, amikor elalszik.</string>
+    <string name="guide_tap_again">A lejátszáshoz koppintson újra</string>
+    <string name="settings_description_first_title">Először a leírás megjelenítése</string>
+    <string name="settings_description_first_subtitle">Ha a műsorújságban egy csatornára koppint, vagy megnyomja rajta az OK gombot, először azt látja, mi megy éppen, és miről szól. A lejátszáshoz koppintson rá, vagy nyomja meg az OK gombot még egyszer.</string>
 </resources>

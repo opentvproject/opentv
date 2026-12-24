@@ -139,6 +139,7 @@ import app.opentv.player.LivePlaybackSession
 import app.opentv.player.liveRequest
 import app.opentv.ui.RecordingBackgroundDialog
 import app.opentv.ui.RecordingBackgroundPrompt
+import app.opentv.ui.isVolumeKey
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -561,11 +562,23 @@ fun PlayerScreen(
         zapBy(delta)
     }
 
-    fun togglePause() {
+    fun togglePause(forOthers: Boolean = false) {
         // Behind the PIN pad this would start the previous channel up again.
         if (lockedChannel != null) return
         paused = !paused
-        if (paused) timeshift.pause() else timeshift.resume()
+        if (paused) timeshift.pause(forOthers) else timeshift.resume()
+    }
+
+    // Another app has the sound now, or has given it back: as if the viewer had pressed pause, and play.
+    DisposableEffect(controller) {
+        val onSoundTaken = { taken: Boolean ->
+            if (taken != paused) togglePause(forOthers = true)
+            // The bar says why the picture stands still, and has the button to go on.
+            if (paused && panel == Panel.NONE && tuning == null && !channelListVisible) reveal()
+        }
+        controller.onSoundTaken = onSoundTaken
+        // The guide has the same player, and no such button.
+        onDispose { if (controller.onSoundTaken === onSoundTaken) controller.onSoundTaken = null }
     }
 
     fun toggleRecord() {
@@ -766,7 +779,7 @@ fun PlayerScreen(
 
     /// Explicit exit: release timeshift or hand the live stream to the guide.
     fun exitPlayer() {
-        if (timeshiftStatus.timeshifted) {
+        if (timeshiftStatus.timeshifted || paused) {
             // Paused or behind live, the player is not showing the live channel the guide
             // would carry on with (it may be playing this device's own buffer): handing it
             // over would leave the preview frozen, or playing a buffer about to be deleted.
@@ -914,7 +927,7 @@ fun PlayerScreen(
                     if (event.type == KeyEventType.KeyUp) handleBack()
                     return@onPreviewKeyEvent true
                 }
-                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                if (event.type != KeyEventType.KeyDown || isVolumeKey(event.key)) return@onPreviewKeyEvent false
                 val digit = keyToDigit(event.key)
                 val button = playerButtonFor(event.key)
                 when {

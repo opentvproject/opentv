@@ -31,6 +31,7 @@ class LivePlaybackSession(
     context: Context,
     httpClient: OkHttpClient,
     settings: AppSettings,
+    sound: SoundKeeper,
     /** Where finished viewing sessions go for the playback diagnostics. */
     onSessionFinished: (StreamSession) -> Unit,
 ) {
@@ -49,6 +50,7 @@ class LivePlaybackSession(
         context = context,
         scope = scope,
         httpClient = httpClient,
+        sound = sound,
         subtitlesEnabled = settings.subtitlesEnabled.value,
         // Opt-in shallow DVR so the transport's pause/rewind actually holds on a live stream.
         dvr = settings.livePauseEnabled.value,
@@ -65,6 +67,8 @@ class LivePlaybackSession(
         if (surface == Surface.PLAYER) VideoStarting.announce()
         attachedSurfaces += surface
         applyVolume()
+        // For the same reason: another app may have taken the sound from the preview.
+        if (surface == Surface.PLAYER) controller.askForSound()
         if (pendingHandoff == surface) {
             pendingHandoff = null
             handoffExpiryJob?.cancel()
@@ -111,23 +115,14 @@ class LivePlaybackSession(
         debounce: Boolean,
         debounceMillis: Long? = null,
     ): Boolean {
-        if (controller.canReuse(request)) return true
+        if (controller.canReuse(request)) {
+            // Chosen again, it goes on if it had been paused.
+            if (controller.isPaused) controller.setPaused(false)
+            return true
+        }
         controller.play(request, debounce = debounce, debounceMillis = debounceMillis)
         return false
     }
-
-    /**
-     * True while the picture is being cast to a television. The guide's preview stays off then:
-     * it would be a second stream from a provider that may allow only one.
-     */
-    var previewSuppressed: () -> Boolean = { false }
-
-    fun playPreview(request: PlayerController.Request, debounce: Boolean): Boolean =
-        if (previewSuppressed()) false else play(
-            request = request,
-            debounce = debounce,
-            debounceMillis = if (debounce) GUIDE_SWITCH_DEBOUNCE_MILLIS else null,
-        )
 
     /**
      * Full screen always has sound; the guide's preview has it only when the setting says so.
@@ -137,7 +132,7 @@ class LivePlaybackSession(
      * whichever wrote last used to win, which could leave full screen silent.
      */
     private fun applyVolume() {
-        controller.player.volume = if (Surface.PLAYER in attachedSurfaces || previewSound) 1f else 0f
+        controller.audible = Surface.PLAYER in attachedSurfaces || previewSound
     }
 
     fun stop() {
@@ -149,6 +144,5 @@ class LivePlaybackSession(
 
     private companion object {
         const val HANDOFF_TIMEOUT_MILLIS = 1_500L
-        const val GUIDE_SWITCH_DEBOUNCE_MILLIS = 700L
     }
 }

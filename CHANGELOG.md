@@ -1,5 +1,60 @@
 # Changelog
 
+## 0.17.0
+
+### New
+
+- **Cast to a TV that has DLNA.** That is most smart TVs, older ones and those without Google Cast as
+  well. They are in the same list, under the Cast button in the player, and take channels, films and
+  episodes. A TV like that can't open a channel the way most providers send it, so your phone turns it
+  into one steady stream, and goes on with it when the provider breaks off. A film goes on where you
+  left it, and has a time bar on the phone. The TV may ask whether your phone is allowed to show
+  something. What it can play is up to the TV: some old ones have no HEVC (4K) or Dolby sound.
+- **The phone's volume buttons turn the TV up and down while you cast.** For Chromecast and DLNA alike.
+- **Playlists of Tvheadend.** An address with the login in it now works, such as
+  `http://name:password@host:9981/playlist/channels`, and so do its logos, channels and recordings. The
+  login goes to that server only. The guide has an address of its own, under Advanced:
+  `http://name:password@host:9981/xmltv/channels`. Idea by @SileC. (#156)
+- **Restore a backup on the very first screen.** The button stands next to "Copy from another device", so
+  a new device doesn't need a made-up provider first. Idea by @qwertiger. (#150)
+- **See what's on before you play it.** There is a new switch, "Show the description first", in Settings,
+  Display & playback, under Guide. With it on, the first tap on a channel, or OK on a remote, shows what
+  is on and what it's about, and the next one plays it. The box you open from a programme now has its
+  description too, whether the switch is on or off. Idea by @hasafly. (#152)
+- **Other apps' music stops when you play something.** A channel, film or recording no longer plays over
+  the radio or a music app. For a phone call OpenTV pauses, and goes on by itself afterwards. Idea by
+  @hasafly. (#151)
+
+### Faster
+
+- **Live TV shows your channels straight away.** They no longer wait for the programme guide, which
+  follows a moment later. Thanks to @eugeneogongo. (#159)
+- **Big playlists take less memory.** Refreshing a provider, and opening Movies and Shows, no longer loads
+  everything about every title at once. Thanks to @eugeneogongo. (#157, #158)
+- **No long wait where IPv6 doesn't work.** If one of a provider's addresses leads nowhere, OpenTV tries
+  the next one after a quarter of a second instead of 15 seconds. Thanks to @eugeneogongo. (#153, #154)
+
+### Fixed
+
+- **Favourites no longer show up twice** after importing a backup or copying from another device, when
+  several providers have the same channel. Many that are doubled already are put right when the app
+  starts. (#155)
+- **A provider restored without its login switches on once you type that in**, and its favourites come back
+  with it. It used to stay off until you switched it on yourself.
+- **Live TV says why it is empty** when a provider's channels couldn't be loaded.
+- **Pause, volume and Stop still work after you change channel while casting.** The TV no longer heard
+  them, and your phone went on calling it after you had stopped. This was so for Chromecast as well.
+- **The guide's preview stays off while you cast.** It went on as a second stream, and some providers
+  allow only one.
+- **Play, pause, rewind and fast forward on a remote work in films and episodes.** They only did for
+  channels.
+- **A channel that many providers have shows all of them under "Record from".** The last ones were
+  squashed into a line.
+- **A phone's volume buttons work at the first press in the player.** With the player's buttons hidden,
+  the first press only brought those up, and nothing got louder or quieter.
+- **A tap in the list of TVs goes to the TV you meant.** A TV that answered late could push the others
+  along just as you touched the list, and the picture came up on the wrong one.
+
 ## 0.16.2
 
 For Google Play. In use, nothing is different from 0.16.1.

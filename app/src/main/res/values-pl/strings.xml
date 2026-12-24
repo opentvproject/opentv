@@ -1174,7 +1174,8 @@
     <string name="cast_title">Przesyłaj</string>
     <string name="cast_to_tv">Przesyłaj na telewizor</string>
     <string name="cast_searching">Szukanie telewizorów w Twojej sieci Wi-Fi…</string>
-    <string name="cast_same_wifi">Telefon i telewizor muszą być w tej samej sieci Wi-Fi. Działa z Chromecastem i Google TV.</string>
+    <string name="cast_same_wifi">Telefon i telewizor muszą być w tej samej sieci Wi-Fi. Działa z Chromecastem, Google TV i telewizorami Smart TV z DLNA.</string>
+    <string name="cast_tv_may_ask">Jeśli telewizor zapyta, zezwól na ten telefon.</string>
     <string name="cast_address_label">Lub wpisz adres telewizora</string>
     <string name="cast_address_bad">Użyj adresu z sieci domowej, np. 192.168.1.20</string>
     <string name="cast_connect">Połącz</string>
@@ -1191,6 +1192,7 @@
     <string name="cast_fail_protected">Chronione strumienie można odtwarzać tylko na tym urządzeniu.</string>
     <string name="cast_fail_lost">Utracono połączenie z %1$s.</string>
     <string name="cast_fail_taken_over">Na %1$s zaczęło się odtwarzać coś innego.</string>
+    <string name="cast_fail_stopped_there">Odtwarzanie zostało zatrzymane na %1$s.</string>
     <string name="exit_body_phone">Wrócisz do ekranu głównego.</string>
     <string name="rec_failed_now">Nie udało się nagrać kanału %1$s.</string>
     <string name="tune_subtitles_title">Opóźnienie i styl napisów</string>
@@ -1415,6 +1417,7 @@
     <string name="copy_start">Skopiuj wszystko</string>
     <string name="copy_on_other_device">Na drugim urządzeniu: Ustawienia → Synchronizacja → Odbierz. Jeśli dopiero zaczynasz tam korzystać z OpenTV, wybierz na pierwszej stronie „Skopiuj z innego urządzenia”. Potem wskaż to urządzenie i wpisz kod:</string>
     <string name="copy_from_device">Skopiuj z innego urządzenia</string>
+    <string name="restore_backup">Przywróć kopię zapasową</string>
     <string name="copy_confirm_title">Skopiować wszystko na to urządzenie?</string>
     <string name="copy_confirm_desc">To, co już jest tu skonfigurowane, pozostanie, a reszta zostanie dodana.</string>
     <string name="copy_confirm_button">Skopiuj</string>
@@ -1475,4 +1478,7 @@
     <string name="rec_background_prompt_never">Nie pytaj ponownie</string>
     <string name="recset_background_remind_title">Pytaj o to przy nagrywaniu</string>
     <string name="recset_background_remind_subtitle">Niektóre urządzenia nie oferują tego uprawnienia. Nagrywanie działa w tle także bez niego, ale urządzenie może je zatrzymać, gdy przejdzie w tryb uśpienia.</string>
+    <string name="guide_tap_again">Dotknij ponownie, aby oglądać</string>
+    <string name="settings_description_first_title">Najpierw pokazuj opis</string>
+    <string name="settings_description_first_subtitle">Gdy dotkniesz kanału w przewodniku lub naciśniesz na nim OK, najpierw zobaczysz, co jest emitowane i o czym to jest. Dotknij go lub naciśnij OK jeszcze raz, aby oglądać.</string>
 </resources>

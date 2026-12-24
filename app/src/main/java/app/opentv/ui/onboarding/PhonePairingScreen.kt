@@ -201,7 +201,10 @@ private fun Listening(session: PairingServer.Session, onCancel: () -> Unit, onOw
         FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)) {
             OutlinedButton(onClick = onCancel, modifier = Modifier.focusRequester(first)) { Text(stringResource(R.string.pairing_type_on_tv)) }
             OutlinedButton(onClick = onOwnServer) { Text(stringResource(R.string.pairing_own_server)) }
-            if (onCopy != null) OutlinedButton(onClick = onCopy) { Text(stringResource(R.string.copy_from_device)) }
+            if (onCopy != null) {
+                OutlinedButton(onClick = onCopy) { Text(stringResource(R.string.copy_from_device)) }
+                RestoreBackupButton()
+            }
         }
     }
 }

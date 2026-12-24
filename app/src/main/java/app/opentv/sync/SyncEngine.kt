@@ -148,11 +148,9 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
 
         var favourites = 0
         var hidden = 0
-        for (key in bundle.favouriteChannels) {
-            val url = resolveUrl(key, urlIndex, bundle.version) ?: continue
-            graph.catalogRepository.markChannelFavouriteByUrl(url)
-            if (localFavChannels.add(url)) favourites++
-        }
+        val starred = bundle.favouriteChannels.mapNotNull { resolveUrl(it, urlIndex, bundle.version) }
+        graph.catalogRepository.markChannelsFavouriteByUrl(starred)
+        favourites += starred.count(localFavChannels::add)
         for (key in bundle.hiddenChannels) {
             val url = resolveUrl(key, urlIndex, bundle.version) ?: continue
             graph.catalogRepository.markChannelHiddenByUrl(url)

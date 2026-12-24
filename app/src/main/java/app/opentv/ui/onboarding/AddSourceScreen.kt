@@ -68,12 +68,13 @@ import app.opentv.ui.channels.readClipboardText
  *    are entitled to know it stays on the device, and to be told so without having to go
  *    looking for a privacy policy.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AddSourceScreen(
     viewModel: SourcesViewModel,
     onFinished: () -> Unit,
     editingSourceId: Long? = null,
-    /** Get everything from another device instead. Null where something is set up already. */
+    /** Get everything from another device instead, or from a backup. Null where something is set up already. */
     onCopy: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
@@ -209,7 +210,10 @@ fun AddSourceScreen(
 
             if (onCopy != null) {
                 Spacer(Modifier.height(16.dp))
-                OutlinedButton(onClick = onCopy) { Text(stringResource(R.string.copy_from_device)) }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    OutlinedButton(onClick = onCopy) { Text(stringResource(R.string.copy_from_device)) }
+                    RestoreBackupButton()
+                }
             }
 
             Spacer(Modifier.height(24.dp))

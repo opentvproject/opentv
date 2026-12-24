@@ -64,7 +64,13 @@ data class SyncBundle(
      * never shared — they cannot be opened from another box.
      */
     val recordings: List<SyncRecording> = emptyList(),
-)
+) {
+    /**
+     * As a backup carries it: without what the backup has itself, and has by provider. Here an address or a
+     * group key stands for what every provider has under it, so one favourite came back as several (#155).
+     */
+    fun forBackup() = copy(favouriteChannels = emptyList(), hiddenChannels = emptyList(), userHiddenLiveCategories = emptyList())
+}
 
 @Serializable
 data class SyncPosition(

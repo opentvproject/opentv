@@ -309,6 +309,10 @@ class AppSettings private constructor(context: Context) {
     private val _guideIndicators = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_INDICATORS, true))
     val guideIndicators: StateFlow<Boolean> = _guideIndicators.asStateFlow()
 
+    /** Whether choosing a channel in the guide first shows what is on there, and only the second time plays it (issue #152). */
+    private val _guideDescriptionFirst = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_DESCRIPTION_FIRST, false))
+    val guideDescriptionFirst: StateFlow<Boolean> = _guideDescriptionFirst.asStateFlow()
+
     /** The profile whose watch history is active. Defaults to the built-in profile (id 1). */
     private val _activeProfileId = MutableStateFlow(prefs.getLong(KEY_ACTIVE_PROFILE, 1L))
     val activeProfileId: StateFlow<Long> = _activeProfileId.asStateFlow()
@@ -605,6 +609,11 @@ class AppSettings private constructor(context: Context) {
         _guideIndicators.value = enabled
     }
 
+    fun setGuideDescriptionFirst(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_GUIDE_DESCRIPTION_FIRST, enabled).apply()
+        _guideDescriptionFirst.value = enabled
+    }
+
     /** Whether launching the app jumps straight back to the last channel you watched. */
     private val _resumeLastChannel = MutableStateFlow(prefs.getBoolean(KEY_RESUME_LAST, false))
     val resumeLastChannel: StateFlow<Boolean> = _resumeLastChannel.asStateFlow()
@@ -635,6 +644,19 @@ class AppSettings private constructor(context: Context) {
         persistStringList(KEY_FAVOURITE_ORDER, ids.map { it.toString() })
         _favouriteOrder.value = ids
     }
+
+    /**
+     * Whether some favourites can be here twice, to be put right when the app starts. Up to 0.16.2 it made
+     * two of one, here or on the device that a backup is from (#155).
+     */
+    var favouritesMayBeDoubled: Boolean
+        get() = prefs.getBoolean(KEY_FAVOURITES_DOUBLED, true)
+        set(value) { prefs.edit().putBoolean(KEY_FAVOURITES_DOUBLED, value).apply() }
+
+    /** The providers that are only off because the backup they are from had no login for them, as their ids. */
+    var providersWithoutLogin: Set<Long>
+        get() = prefs.getStringSet(KEY_WITHOUT_LOGIN, emptySet())!!.mapNotNull { it.toLongOrNull() }.toSet()
+        set(ids) { prefs.edit().putStringSet(KEY_WITHOUT_LOGIN, ids.map { it.toString() }.toSet()).apply() }
 
     /** Whether picking a live channel hands it to an external player instead of OpenTV's own. */
     private val _externalPlayerDefault = MutableStateFlow(prefs.getBoolean(KEY_EXTERNAL_PLAYER, false))
@@ -1400,6 +1422,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_PREVIEW_VIDEO = "guide_preview_video"
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
         private const val KEY_GUIDE_INDICATORS = "guide_indicators"
+        private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
         private const val KEY_PREVIEW_MODE = "guide_preview_mode"
         private const val KEY_PIN_HASH = "parental_pin_hash"
         private const val KEY_HIDDEN_CATS = "hidden_categories"
@@ -1421,6 +1444,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_RESUME_LAST = "resume_last_channel"
         private const val KEY_START_ON_FAVOURITES = "start_on_favourites"
         private const val KEY_FAVOURITE_ORDER = "favourite_channel_order"
+        private const val KEY_FAVOURITES_DOUBLED = "favourites_may_be_doubled"
+        private const val KEY_WITHOUT_LOGIN = "providers_without_login"
         private const val KEY_EXTERNAL_PLAYER = "external_player_default"
         private const val KEY_INVERT_CHANNELS = "invert_channel_keys"
         private const val KEY_RESUME_NEXT = "resume_on_next_launch"
@@ -1483,7 +1508,7 @@ class AppSettings private constructor(context: Context) {
          */
         val DEVICE_ONLY_KEYS: Set<String> = setOf(
             KEY_SYNC_DEVICE_ID, KEY_USB_TREE, KEY_USB_LABEL, KEY_LAST_CHANNEL, KEY_RESUME_NEXT,
-            KEY_FAVOURITE_ORDER, KEY_EPG_SUGGESTION, KEY_UI_SCALE, KEY_OPTIMISE_CATS,
+            KEY_FAVOURITE_ORDER, KEY_FAVOURITES_DOUBLED, KEY_WITHOUT_LOGIN, KEY_EPG_SUGGESTION, KEY_UI_SCALE, KEY_OPTIMISE_CATS,
             // TV or phone is a fact about the device: a phone's backup must not turn a TV box into a phone.
             KEY_APP_MODE,
             // So are the bars Android shows on it, and what it allows.

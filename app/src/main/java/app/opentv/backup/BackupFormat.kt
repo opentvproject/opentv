@@ -234,15 +234,19 @@ object BackupCodec {
     /**
      * The preferences to write back, with provider ids renumbered for this install. An entry
      * scoped to a provider that was not restored is dropped rather than left pointing at whatever
-     * provider happens to have that number here.
+     * provider happens to have that number here. What is switched off or locked [here] already stays so.
      */
-    fun restorePreferences(prefs: Map<String, BackupPref>, sourceIds: Map<Long, Long>): Map<String, Any?> =
+    fun restorePreferences(
+        prefs: Map<String, BackupPref>,
+        sourceIds: Map<Long, Long>,
+        here: Map<String, Any?> = emptyMap(),
+    ): Map<String, Any?> =
         prefs.entries
             .filter { (key, _) -> isPortable(key) }
             .mapNotNull { (key, pref) ->
                 val value = fromPref(pref) ?: return@mapNotNull null
                 if (key in AppSettings.SOURCE_SCOPED_SET_KEYS && value is Set<*>) {
-                    key to value.filterIsInstance<String>().mapNotNull { renumber(it, sourceIds) }.toSet()
+                    key to (here[key] as? Set<*>).orEmpty() + value.filterIsInstance<String>().mapNotNull { renumber(it, sourceIds) }
                 } else {
                     key to value
                 }
@@ -333,6 +337,19 @@ object BackupCodec {
             credentialsOmitted = true,
         )
     }
+
+    /** Whether [source] has all that [exportSource] leaves out of a backup without logins. */
+    fun hasLogin(source: Source): Boolean = when (source.kind) {
+        SourceKind.XTREAM -> !source.username.isNullOrBlank() && !source.password.isNullOrBlank()
+        SourceKind.STALKER -> !source.macAddress.isNullOrBlank()
+        SourceKind.JELLYFIN, SourceKind.EMBY, SourceKind.PLEX -> !source.authToken.isNullOrBlank()
+        SourceKind.HDHOMERUN -> true
+        // Anything after the server can be the login. That half of it is missing only shows where both have names.
+        SourceKind.M3U -> source.url.trimEnd('/') != serverOnly(source.url) &&
+            ("username=" in source.url) == ("password=" in source.url) && !EMPTY_LOGIN.containsMatchIn(source.url)
+    }
+
+    private val EMPTY_LOGIN = Regex("[?&](username|password)=(&|#|$)")
 
     /**
      * Whether a backup may carry a copy of [source]'s channels (#129). Only a playlist's: an Xtream or
@@ -430,7 +447,8 @@ object BackupCodec {
     /**
      * The provider as it comes back. Without its login it comes back switched off: a provider that
      * tried to sign in with no password would only fail, and a playlist trimmed to its server
-     * would download the server's front page as a playlist.
+     * would download the server's front page as a playlist. The login, once typed in, switches it on
+     * ([AppSettings.providersWithoutLogin]).
      */
     fun restoreSource(backup: BackupSource): Source = Source(
         name = backup.name,

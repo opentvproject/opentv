@@ -1144,7 +1144,8 @@
     <string name="cast_title">Caster</string>
     <string name="cast_to_tv">Caster sur la TV</string>
     <string name="cast_searching">Recherche de téléviseurs sur votre Wi-Fi…</string>
-    <string name="cast_same_wifi">Votre téléphone et votre TV doivent être sur le même Wi-Fi. Compatible Chromecast et Google TV.</string>
+    <string name="cast_same_wifi">Votre téléphone et votre TV doivent être sur le même Wi-Fi. Compatible Chromecast, Google TV et téléviseurs connectés avec DLNA.</string>
+    <string name="cast_tv_may_ask">Si votre TV le demande, autorisez ce téléphone.</string>
     <string name="cast_address_label">Ou saisissez l\'adresse de la TV</string>
     <string name="cast_address_bad">Utilisez une adresse de votre réseau domestique, par ex. 192.168.1.20</string>
     <string name="cast_connect">Connecter</string>
@@ -1161,6 +1162,7 @@
     <string name="cast_fail_protected">Les flux protégés ne peuvent être lus que sur cet appareil.</string>
     <string name="cast_fail_lost">La connexion à %1$s a été perdue.</string>
     <string name="cast_fail_taken_over">Autre chose a commencé à être lu sur %1$s.</string>
+    <string name="cast_fail_stopped_there">La lecture a été arrêtée sur %1$s.</string>
     <string name="exit_body_phone">Vous reviendrez à votre écran d\'accueil.</string>
     <string name="rec_failed_now">Impossible d\'enregistrer %1$s.</string>
     <string name="tune_subtitles_title">Décalage et style des sous-titres</string>
@@ -1385,6 +1387,7 @@
     <string name="copy_start">Tout copier</string>
     <string name="copy_on_other_device">Sur l\'autre appareil : Paramètres → Synchronisation → Recevoir. Si OpenTV vient d\'y être installé, choisissez « Copier depuis un autre appareil » sur la première page. Sélectionnez ensuite cet appareil et saisissez le code :</string>
     <string name="copy_from_device">Copier depuis un autre appareil</string>
+    <string name="restore_backup">Restaurer une sauvegarde</string>
     <string name="copy_confirm_title">Tout copier sur cet appareil ?</string>
     <string name="copy_confirm_desc">Ce qui est déjà configuré ici est conservé, et le reste est ajouté.</string>
     <string name="copy_confirm_button">Copier</string>
@@ -1445,4 +1448,7 @@
     <string name="rec_background_prompt_never">Ne plus demander</string>
     <string name="recset_background_remind_title">Me poser la question quand j\'enregistre</string>
     <string name="recset_background_remind_subtitle">Certains appareils ne proposent pas cette autorisation. Les enregistrements continuent en arrière-plan même sans elle, mais l\'appareil peut les arrêter lorsqu\'il se met en veille.</string>
+    <string name="guide_tap_again">Touchez à nouveau pour regarder</string>
+    <string name="settings_description_first_title">Afficher d\'abord la description</string>
+    <string name="settings_description_first_subtitle">Quand vous touchez une chaîne dans le guide ou appuyez sur OK, vous voyez d\'abord ce qui est diffusé et de quoi il s\'agit. Touchez-la ou appuyez sur OK une seconde fois pour la regarder.</string>
 </resources>

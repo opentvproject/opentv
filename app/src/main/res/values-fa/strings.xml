@@ -1145,7 +1145,8 @@
     <string name="cast_title">ارسال</string>
     <string name="cast_to_tv">ارسال به تلویزیون</string>
     <string name="cast_searching">در حال جست‌وجوی تلویزیون‌ها در Wi-Fi شما…</string>
-    <string name="cast_same_wifi">گوشی و تلویزیون باید روی یک Wi-Fi باشند. با Chromecast و Google TV کار می‌کند.</string>
+    <string name="cast_same_wifi">گوشی و تلویزیون باید روی یک Wi-Fi باشند. با Chromecast، Google TV و تلویزیون‌های هوشمند دارای DLNA کار می‌کند.</string>
+    <string name="cast_tv_may_ask">اگر تلویزیون پرسید، به این گوشی اجازه دهید.</string>
     <string name="cast_address_label">یا نشانی تلویزیون را وارد کنید</string>
     <string name="cast_address_bad">از نشانی شبکه خانگی استفاده کنید، مثل 192.168.1.20</string>
     <string name="cast_connect">اتصال</string>
@@ -1162,6 +1163,7 @@
     <string name="cast_fail_protected">پخش‌های محافظت‌شده فقط روی همین دستگاه پخش می‌شوند.</string>
     <string name="cast_fail_lost">اتصال به %1$s قطع شد.</string>
     <string name="cast_fail_taken_over">چیز دیگری روی %1$s شروع به پخش کرد.</string>
+    <string name="cast_fail_stopped_there">پخش روی %1$s متوقف شد.</string>
     <string name="exit_body_phone">به صفحه اصلی دستگاه خود بازمی‌گردید.</string>
     <string name="rec_failed_now">ضبط %1$s ممکن نشد.</string>
     <string name="tune_subtitles_title">زمان‌بندی و ظاهر زیرنویس</string>
@@ -1386,6 +1388,7 @@
     <string name="copy_start">کپی همه‌چیز</string>
     <string name="copy_on_other_device">در دستگاه دیگر: تنظیمات ← همگام‌سازی ← دریافت. اگر OpenTV آنجا تازه نصب شده است، در صفحه اول آن «کپی از دستگاهی دیگر» را انتخاب کنید. سپس این دستگاه را انتخاب کنید و کد را وارد کنید:</string>
     <string name="copy_from_device">کپی از دستگاهی دیگر</string>
+    <string name="restore_backup">بازیابی نسخه پشتیبان</string>
     <string name="copy_confirm_title">همه‌چیز در این دستگاه کپی شود؟</string>
     <string name="copy_confirm_desc">آنچه از قبل اینجا تنظیم شده است می‌ماند و بقیه به آن اضافه می‌شود.</string>
     <string name="copy_confirm_button">کپی</string>
@@ -1446,4 +1449,7 @@
     <string name="rec_background_prompt_never">دیگر پرسیده نشود</string>
     <string name="recset_background_remind_title">پرسش درباره این مجوز هنگام ضبط</string>
     <string name="recset_background_remind_subtitle">برخی دستگاه‌ها این مجوز را ارائه نمی‌دهند. ضبط‌ها بدون آن هم در پس‌زمینه ادامه می‌یابند، اما ممکن است دستگاه هنگام خواب رفتن آن‌ها را متوقف کند.</string>
+    <string name="guide_tap_again">برای پخش، یک بار دیگر ضربه بزنید</string>
+    <string name="settings_description_first_title">ابتدا نمایش توضیحات</string>
+    <string name="settings_description_first_subtitle">وقتی در راهنما روی کانالی ضربه می‌زنید یا روی آن OK را می‌زنید، ابتدا می‌بینید چه برنامه‌ای در حال پخش است و درباره چیست. برای پخش، یک بار دیگر ضربه بزنید یا OK را بزنید.</string>
 </resources>

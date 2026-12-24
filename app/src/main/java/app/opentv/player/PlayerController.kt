@@ -72,6 +72,11 @@ class PlayerController(
     context: Context,
     private val scope: CoroutineScope,
     httpClient: OkHttpClient,
+    /**
+     * Where the sound is asked for, so that other apps fall silent for this player. Without a default, for
+     * nobody who makes a player to forget it. Null for the radio, which sees to that itself.
+     */
+    private val sound: SoundKeeper?,
     subtitlesEnabled: Boolean = true,
     /**
      * Tunes the player for the guide's muted preview pane: a shallow start buffer so a highlighted
@@ -206,6 +211,69 @@ class PlayerController(
 
     private var switchJob: Job? = null
     private var current: Request? = null
+
+    /** The viewer hasn't paused [current]: it plays, or will as soon as it has been opened. */
+    private var going = false
+
+    /** How loud the device's other apps let it be, from 0 to 1. */
+    private var loudness = 1f
+
+    /**
+     * Whether this player is to be heard, which the guide's preview and the tiles of Multiview may not be.
+     * Only what can be heard stops the music of other apps.
+     */
+    var audible = true
+        set(value) {
+            if (field == value) return
+            field = value
+            applyVolume()
+            if (value) askForSound() else sound?.stop(voice)
+        }
+
+    /**
+     * Set by a screen that has a pause button: called with true when another app has taken the sound, and with
+     * false when that was only for a while and is over. With nobody to call, the picture goes on in silence.
+     */
+    var onSoundTaken: ((Boolean) -> Unit)? = null
+
+    private val voice = object : SoundKeeper.Voice {
+        override val pauses: Boolean get() = onSoundTaken != null
+
+        override fun setLoudness(loudness: Float) {
+            this@PlayerController.loudness = loudness
+            applyVolume()
+        }
+
+        override fun onTaken() {
+            val state = _state.value
+            // Over, or given up: there is nothing to pause.
+            if (state is State.Ended || state is State.Error && !state.canRetry) return
+            onSoundTaken?.invoke(true)
+        }
+
+        override fun onBack() {
+            onSoundTaken?.invoke(false)
+        }
+    }
+
+    private fun applyVolume() {
+        player.volume = if (audible) loudness else 0f
+    }
+
+    /** Has other apps fall silent for what is on, if it can be heard at all. Once it has the sound, this does nothing. */
+    fun askForSound() {
+        if (audible && going) sound?.start(voice)
+    }
+
+    /** Whether something is on, and has been paused. */
+    val isPaused: Boolean get() = current != null && !going
+
+    /** Pauses, even what is still being opened, or goes on. */
+    fun setPaused(paused: Boolean) {
+        going = !paused && current != null
+        player.playWhenReady = !paused
+        if (paused) sound?.pause(voice) else askForSound()
+    }
 
     /** What the player was last given: which [Request.url] it was for, and the address to play it from. */
     private class Loaded(val url: String, val address: String)
@@ -595,12 +663,16 @@ class PlayerController(
      *
      * @param debounce when true (the default for channel surfing) the switch waits briefly so
      * that rapid presses collapse into a single tune. Pass false for a deliberate selection.
+     * @param paused opens it, and leaves it standing at its first picture.
      */
     fun play(
         request: Request,
         debounce: Boolean = true,
         debounceMillis: Long? = null,
+        paused: Boolean = false,
     ) {
+        going = !paused
+        if (paused) sound?.pause(voice)
         play(request, debounce, debounceMillis, restart = false)
     }
 
@@ -637,6 +709,7 @@ class PlayerController(
             if (added.shown) setTextAllowed(true)
         }
         current = request
+        if (!restart) askForSound()
         app.opentv.diagnostics.PlaybackBusy.set(this, true)
 
         switchJob = scope.launch {
@@ -715,7 +788,7 @@ class PlayerController(
                 if (!request.isLive && request.startPositionMillis > 0) {
                     seekTo(request.startPositionMillis)
                 }
-                playWhenReady = true
+                playWhenReady = going
                 prepare()
             }
 
@@ -798,6 +871,7 @@ class PlayerController(
         if (isLive || player.mediaItemCount == 0) this else copy(startPositionMillis = player.currentPosition.coerceAtLeast(0L))
 
     fun retry() {
+        going = true
         current?.let { play(it.fromHere(), debounce = false, debounceMillis = null, restart = false, afresh = true) }
     }
 
@@ -825,6 +899,7 @@ class PlayerController(
         play(
             request.copy(startPositionMillis = player.currentPosition.coerceAtLeast(0L), externalSubtitle = file),
             debounce = false,
+            paused = !going,
         )
     }
 
@@ -948,12 +1023,14 @@ class PlayerController(
         switchJob?.cancel()
         asking = false
         current = null
+        going = false
         loaded = null
         app.opentv.diagnostics.PlaybackBusy.set(this, false)
         diagnostics?.onStopped()
         player.stop()
         player.clearMediaItems()
         streamCalls.hangUp()
+        sound?.stop(voice)
         _state.value = State.Idle
     }
 
@@ -965,6 +1042,7 @@ class PlayerController(
         diagnostics?.onStopped()
         player.release()
         streamCalls.hangUp()
+        sound?.stop(voice)
         // Drop the shared NAS playback connection when the player goes away.
         runCatching { app.opentv.recording.Nas.releaseReadCache() }
     }
