@@ -81,6 +81,7 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -734,7 +735,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      * the highlighted row leaves the loaded pages, and when the guide table changes.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
-    private fun withGuide(bare: List<Row>): Flow<List<Row>> {
+    internal fun withGuide(bare: List<Row>): Flow<List<Row>> {
         if (bare.isEmpty()) return flowOf(bare)
         val load = combine(guideViewport, guidePinnedKey) { (first, last), pinnedKey ->
             val pinned = if (pinnedKey == null) -1 else bare.indexOfFirst { it.key == pinnedKey }
@@ -743,7 +744,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         // Not combined with the minute tick: "now" is captured per build, and the guide's live
         // progress bars advance off the screen's own clock. The window only moves on the half-hour,
         // which re-reads these rows' programmes.
-        return combine(windowStartMillis, load) { windowStart, rowsToLoad -> windowStart to rowsToLoad }
+        val enriched: Flow<List<Row>> = combine(windowStartMillis, load) { windowStart, rowsToLoad -> windowStart to rowsToLoad }
             .flatMapLatest { (windowStart, rowsToLoad) ->
                 val indices = rowsToLoad.indices()
                 val guideIds = LinkedHashSet<String>()
@@ -762,6 +763,8 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                         out
                     }
             }
+        // Emit once per channel list, not on every viewport or guide-window change.
+        return enriched.onStart { emit(bare) }
     }
 
     /**
