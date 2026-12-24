@@ -507,7 +507,9 @@ class CastManager(
     private suspend fun teardown(stopPlayer: Boolean, report: Boolean, keep: CastLink? = null) {
         val c = client
         val req = request
-        client = null
+        // The line that is kept is still the one for the buttons, and the one to hang up in the end.
+        val kept = keep != null && keep === c
+        if (!kept) client = null
         request = null
         if (c != null && req != null && report && !req.live) {
             val s = c.status.value
@@ -519,10 +521,10 @@ class CastManager(
             }
         }
         // Stopped by name first, so the television is not left pulling at a stream that has gone.
-        if (keep != null && keep === c) withContext(kotlinx.coroutines.NonCancellable) { runCatching { keep.stopMedia() } }
+        if (kept) withContext(kotlinx.coroutines.NonCancellable) { runCatching { keep.stopMedia() } }
         relay?.stop()
         relay = null
-        if (keep != null && keep === c) return
+        if (kept) return
         if (c != null) withContext(kotlinx.coroutines.NonCancellable) { runCatching { c.close(stopPlayer) } }
         CastService.stop(context)
     }

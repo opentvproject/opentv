@@ -168,6 +168,27 @@ class DlnaCastTest {
         assertThat(told.filterIsInstance<CastState.Failed>()).isEmpty()
     }
 
+    /** The line to the television is kept for the next channel. The buttons need it as much as before. */
+    @Test
+    fun `after a change of channel the buttons still reach the television`() {
+        cast("/live/1.ts")
+        cast("/live/2.ts")
+        onMain { manager.togglePause() }
+        until("paused") { player() == CastPlayerState.PAUSED }
+        onMain { manager.togglePause() }
+        until("playing") { player() == CastPlayerState.PLAYING }
+        until("it has said how loud it is") { casting?.status?.volume == 0.19 }
+        onMain { manager.turnVolume(louder = true) }
+        until("louder") { television.volume == 21 }
+        onMain { manager.stop() }
+        until("told to stop") { television.names().last() == "Stop" }
+        until("left in peace") {
+            val asked = television.orders.size
+            Thread.sleep(400)
+            television.orders.size == asked
+        }
+    }
+
     @Test
     fun `the television notices nothing of a channel that breaks off`() {
         clips = 6
