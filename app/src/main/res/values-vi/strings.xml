@@ -1433,4 +1433,7 @@
     <string name="rec_background_prompt_never">Không hỏi lại</string>
     <string name="recset_background_remind_title">Hỏi về quyền này khi tôi ghi hình</string>
     <string name="recset_background_remind_subtitle">Một số thiết bị không cung cấp quyền này. Bản ghi vẫn chạy trong nền dù không có quyền đó, nhưng thiết bị có thể dừng bản ghi khi ngủ.</string>
+    <string name="guide_tap_again">Chạm lần nữa để phát</string>
+    <string name="settings_description_first_title">Hiện mô tả trước</string>
+    <string name="settings_description_first_subtitle">Khi bạn chạm vào một kênh trong lịch phát, hoặc nhấn OK trên kênh đó, trước tiên bạn sẽ thấy chương trình đang chiếu và nội dung của nó. Chạm hoặc nhấn OK lần nữa để phát kênh.</string>
 </resources>

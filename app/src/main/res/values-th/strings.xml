@@ -1434,4 +1434,7 @@
     <string name="rec_background_prompt_never">ไม่ต้องถามอีก</string>
     <string name="recset_background_remind_title">ถามเกี่ยวกับสิทธิ์นี้เมื่อบันทึก</string>
     <string name="recset_background_remind_subtitle">อุปกรณ์บางรุ่นไม่มีสิทธิ์นี้ให้อนุญาต การบันทึกยังทำงานในพื้นหลังได้แม้ไม่มีสิทธิ์นี้ แต่อุปกรณ์อาจหยุดการบันทึกเมื่อเข้าสู่โหมดพัก</string>
+    <string name="guide_tap_again">แตะอีกครั้งเพื่อเล่น</string>
+    <string name="settings_description_first_title">แสดงคำอธิบายก่อน</string>
+    <string name="settings_description_first_subtitle">เมื่อแตะช่องในผังรายการ หรือกด OK ที่ช่องนั้น คุณจะเห็นก่อนว่ากำลังฉายอะไรและเกี่ยวกับอะไร แตะหรือกด OK อีกครั้งเพื่อเล่น</string>
 </resources>

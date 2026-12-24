@@ -1449,4 +1449,7 @@
     <string name="rec_background_prompt_never">Не питай повече</string>
     <string name="recset_background_remind_title">Да се пита за това при запис</string>
     <string name="recset_background_remind_subtitle">Някои устройства не предлагат това разрешение. И без него записите продължават на заден план, но устройството може да ги спре, когато заспи.</string>
+    <string name="guide_tap_again">Докоснете отново, за да гледате</string>
+    <string name="settings_description_first_title">Първо показвай описанието</string>
+    <string name="settings_description_first_subtitle">Когато докоснете канал в програмата или натиснете OK върху него, първо виждате какво се излъчва и за какво става дума. Докоснете го или натиснете OK още веднъж, за да го гледате.</string>
 </resources>

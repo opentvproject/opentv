@@ -1434,4 +1434,7 @@
     <string name="rec_background_prompt_never">不再询问</string>
     <string name="recset_background_remind_title">录制时询问此权限</string>
     <string name="recset_background_remind_subtitle">部分设备不提供此权限。没有此权限，录制也会在后台进行，但设备休眠时可能会停止录制。</string>
+    <string name="guide_tap_again">再次点按即可播放</string>
+    <string name="settings_description_first_title">先显示节目简介</string>
+    <string name="settings_description_first_subtitle">在节目单中点按频道，或在频道上按 OK 时，会先显示正在播出的节目及其简介。再次点按或再按一次 OK 即可播放。</string>
 </resources>

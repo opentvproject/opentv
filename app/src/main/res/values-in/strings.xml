@@ -1433,4 +1433,7 @@
     <string name="rec_background_prompt_never">Jangan tanya lagi</string>
     <string name="recset_background_remind_title">Tanyakan ini saat saya merekam</string>
     <string name="recset_background_remind_subtitle">Beberapa perangkat tidak menyediakan izin ini. Tanpa izin itu pun, rekaman tetap berjalan di latar belakang, tetapi perangkat dapat menghentikannya saat tidur.</string>
+    <string name="guide_tap_again">Ketuk lagi untuk memutar</string>
+    <string name="settings_description_first_title">Tampilkan deskripsi dahulu</string>
+    <string name="settings_description_first_subtitle">Saat Anda mengetuk saluran di panduan, atau menekan OK, Anda melihat dahulu acara yang sedang tayang dan isinya. Ketuk atau tekan OK sekali lagi untuk memutarnya.</string>
 </resources>

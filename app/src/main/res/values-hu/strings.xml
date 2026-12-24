@@ -1449,4 +1449,7 @@
     <string name="rec_background_prompt_never">Ne kérdezze meg újra</string>
     <string name="recset_background_remind_title">Rákérdezés az engedélyre felvételkor</string>
     <string name="recset_background_remind_subtitle">Egyes eszközök nem kínálnak ilyen engedélyt. A felvételek enélkül is futnak a háttérben, de az eszköz leállíthatja őket, amikor elalszik.</string>
+    <string name="guide_tap_again">A lejátszáshoz koppintson újra</string>
+    <string name="settings_description_first_title">Először a leírás megjelenítése</string>
+    <string name="settings_description_first_subtitle">Ha a műsorújságban egy csatornára koppint, vagy megnyomja rajta az OK gombot, először azt látja, mi megy éppen, és miről szól. A lejátszáshoz koppintson rá, vagy nyomja meg az OK gombot még egyszer.</string>
 </resources>

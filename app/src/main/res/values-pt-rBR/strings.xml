@@ -1506,4 +1506,7 @@
     <string name="rec_background_prompt_never">Não perguntar novamente</string>
     <string name="recset_background_remind_title">Perguntar sobre isso quando eu gravar</string>
     <string name="recset_background_remind_subtitle">Alguns dispositivos não oferecem essa permissão. As gravações continuam em segundo plano mesmo sem ela, mas o dispositivo pode interrompê-las quando entrar em repouso.</string>
+    <string name="guide_tap_again">Toque de novo para assistir</string>
+    <string name="settings_description_first_title">Mostrar a descrição primeiro</string>
+    <string name="settings_description_first_subtitle">Ao tocar em um canal no guia, ou pressionar OK nele, você vê primeiro o que está passando e do que se trata. Toque nele ou pressione OK de novo para assistir.</string>
 </resources>

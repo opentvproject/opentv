@@ -1448,4 +1448,7 @@
     <string name="rec_background_prompt_never">Non chiedere più</string>
     <string name="recset_background_remind_title">Chiedimelo quando registro</string>
     <string name="recset_background_remind_subtitle">Alcuni dispositivi non offrono questa autorizzazione. Le registrazioni continuano in background anche senza, ma il dispositivo può interromperle quando va in standby.</string>
+    <string name="guide_tap_again">Tocca di nuovo per guardare</string>
+    <string name="settings_description_first_title">Mostra prima la descrizione</string>
+    <string name="settings_description_first_subtitle">Quando tocchi un canale nella guida, o premi OK su di esso, vedi prima cosa va in onda e di cosa parla. Toccalo o premi OK di nuovo per guardarlo.</string>
 </resources>

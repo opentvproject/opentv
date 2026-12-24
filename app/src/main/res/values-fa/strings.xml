@@ -1449,4 +1449,7 @@
     <string name="rec_background_prompt_never">دیگر پرسیده نشود</string>
     <string name="recset_background_remind_title">پرسش درباره این مجوز هنگام ضبط</string>
     <string name="recset_background_remind_subtitle">برخی دستگاه‌ها این مجوز را ارائه نمی‌دهند. ضبط‌ها بدون آن هم در پس‌زمینه ادامه می‌یابند، اما ممکن است دستگاه هنگام خواب رفتن آن‌ها را متوقف کند.</string>
+    <string name="guide_tap_again">برای پخش، یک بار دیگر ضربه بزنید</string>
+    <string name="settings_description_first_title">ابتدا نمایش توضیحات</string>
+    <string name="settings_description_first_subtitle">وقتی در راهنما روی کانالی ضربه می‌زنید یا روی آن OK را می‌زنید، ابتدا می‌بینید چه برنامه‌ای در حال پخش است و درباره چیست. برای پخش، یک بار دیگر ضربه بزنید یا OK را بزنید.</string>
 </resources>

@@ -1448,4 +1448,7 @@
     <string name="rec_background_prompt_never">Nicht mehr fragen</string>
     <string name="recset_background_remind_title">Beim Aufnehmen nach der Berechtigung fragen</string>
     <string name="recset_background_remind_subtitle">Manche Geräte bieten diese Berechtigung nicht an. Aufnahmen laufen auch ohne sie im Hintergrund, aber das Gerät kann sie stoppen, wenn es in den Ruhezustand geht.</string>
+    <string name="guide_tap_again">Zum Ansehen noch einmal tippen</string>
+    <string name="settings_description_first_title">Zuerst die Beschreibung zeigen</string>
+    <string name="settings_description_first_subtitle">Wenn du im Guide auf einen Sender tippst oder OK drückst, siehst du zuerst, was läuft und worum es geht. Tippe noch einmal darauf oder drücke noch einmal OK, um ihn anzusehen.</string>
 </resources>

@@ -1464,4 +1464,7 @@
     <string name="rec_background_prompt_never">Nu mai întreba</string>
     <string name="recset_background_remind_title">Întreabă-mă despre asta când înregistrez</string>
     <string name="recset_background_remind_subtitle">Unele dispozitive nu oferă această permisiune. Înregistrările continuă în fundal și fără ea, dar dispozitivul le poate opri când intră în stare de repaus.</string>
+    <string name="guide_tap_again">Atinge din nou pentru a urmări</string>
+    <string name="settings_description_first_title">Arată mai întâi descrierea</string>
+    <string name="settings_description_first_subtitle">Când atingi un canal din ghid sau apeși OK pe el, vezi mai întâi ce rulează și despre ce este vorba. Atinge-l sau apasă OK din nou pentru a-l urmări.</string>
 </resources>

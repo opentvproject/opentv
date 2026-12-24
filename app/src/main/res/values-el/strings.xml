@@ -1449,4 +1449,7 @@
     <string name="rec_background_prompt_never">Να μην ερωτηθώ ξανά</string>
     <string name="recset_background_remind_title">Ερώτηση για αυτό κατά την εγγραφή</string>
     <string name="recset_background_remind_subtitle">Ορισμένες συσκευές δεν προσφέρουν αυτή την άδεια. Οι εγγραφές λειτουργούν στο παρασκήνιο και χωρίς αυτήν, αλλά η συσκευή ενδέχεται να τις σταματήσει όταν αδρανοποιείται.</string>
+    <string name="guide_tap_again">Πατήστε ξανά για αναπαραγωγή</string>
+    <string name="settings_description_first_title">Πρώτα η περιγραφή</string>
+    <string name="settings_description_first_subtitle">Όταν αγγίζετε ένα κανάλι στον οδηγό ή πατάτε OK πάνω του, βλέπετε πρώτα τι παίζει και τι αφορά. Αγγίξτε το ή πατήστε OK ξανά για αναπαραγωγή.</string>
 </resources>

@@ -1448,4 +1448,7 @@
     <string name="rec_background_prompt_never">Spørg ikke igen</string>
     <string name="recset_background_remind_title">Spørg om dette, når jeg optager</string>
     <string name="recset_background_remind_subtitle">Nogle enheder tilbyder ikke denne tilladelse. Optagelser kører også i baggrunden uden den, men enheden kan stoppe dem, når den går i dvale.</string>
+    <string name="guide_tap_again">Tryk igen for at afspille</string>
+    <string name="settings_description_first_title">Vis beskrivelsen først</string>
+    <string name="settings_description_first_subtitle">Når du trykker på en kanal i guiden, på skærmen eller med OK, ser du først, hvad der vises, og hvad det handler om. Tryk en gang til for at afspille kanalen.</string>
 </resources>

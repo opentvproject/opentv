@@ -1449,4 +1449,7 @@
     <string name="rec_background_prompt_never">फिर न पूछें</string>
     <string name="recset_background_remind_title">रिकॉर्ड करते समय इस अनुमति के बारे में पूछें</string>
     <string name="recset_background_remind_subtitle">कुछ डिवाइस में यह अनुमति उपलब्ध नहीं होती। रिकॉर्डिंग्स इसके बिना भी बैकग्राउंड में चलती हैं, लेकिन डिवाइस स्लीप होने पर उन्हें रोक सकता है।</string>
+    <string name="guide_tap_again">चलाने के लिए फिर से टैप करें</string>
+    <string name="settings_description_first_title">पहले विवरण दिखाएं</string>
+    <string name="settings_description_first_subtitle">जब आप गाइड में किसी चैनल पर टैप करते हैं या OK दबाते हैं, तो पहले दिखता है कि क्या चल रहा है और वह किस बारे में है। चैनल चलाने के लिए फिर से टैप करें या OK दबाएं।</string>
 </resources>

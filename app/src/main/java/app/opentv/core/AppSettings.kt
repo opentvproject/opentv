@@ -309,6 +309,10 @@ class AppSettings private constructor(context: Context) {
     private val _guideIndicators = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_INDICATORS, true))
     val guideIndicators: StateFlow<Boolean> = _guideIndicators.asStateFlow()
 
+    /** Whether choosing a channel in the guide first shows what is on there, and only the second time plays it (issue #152). */
+    private val _guideDescriptionFirst = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_DESCRIPTION_FIRST, false))
+    val guideDescriptionFirst: StateFlow<Boolean> = _guideDescriptionFirst.asStateFlow()
+
     /** The profile whose watch history is active. Defaults to the built-in profile (id 1). */
     private val _activeProfileId = MutableStateFlow(prefs.getLong(KEY_ACTIVE_PROFILE, 1L))
     val activeProfileId: StateFlow<Long> = _activeProfileId.asStateFlow()
@@ -603,6 +607,11 @@ class AppSettings private constructor(context: Context) {
     fun setGuideIndicators(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_GUIDE_INDICATORS, enabled).apply()
         _guideIndicators.value = enabled
+    }
+
+    fun setGuideDescriptionFirst(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_GUIDE_DESCRIPTION_FIRST, enabled).apply()
+        _guideDescriptionFirst.value = enabled
     }
 
     /** Whether launching the app jumps straight back to the last channel you watched. */
@@ -1408,6 +1417,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_PREVIEW_VIDEO = "guide_preview_video"
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
         private const val KEY_GUIDE_INDICATORS = "guide_indicators"
+        private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
         private const val KEY_PREVIEW_MODE = "guide_preview_mode"
         private const val KEY_PIN_HASH = "parental_pin_hash"
         private const val KEY_HIDDEN_CATS = "hidden_categories"

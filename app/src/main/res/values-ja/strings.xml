@@ -1434,4 +1434,7 @@
     <string name="rec_background_prompt_never">今後は確認しない</string>
     <string name="recset_background_remind_title">録画時にこの許可について確認</string>
     <string name="recset_background_remind_subtitle">この許可を設定できない端末もあります。許可がなくてもバックグラウンドで録画は続きますが、スリープ時に端末によって停止されることがあります。</string>
+    <string name="guide_tap_again">もう一度タップすると再生します</string>
+    <string name="settings_description_first_title">最初に番組の説明を表示</string>
+    <string name="settings_description_first_subtitle">番組表でチャンネルをタップするかOKを押すと、まず放送中の番組とその内容が表示されます。もう一度タップするかOKを押すと再生します。</string>
 </resources>

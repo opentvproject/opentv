@@ -29,6 +29,12 @@ object GuideInfoPolicy {
         val airing: Boolean,
     )
 
+    /** What is on and what comes next, by the clock. The row's own answer is as old as the row: up to half an hour. */
+    fun atTheMoment(row: ChannelsViewModel.Row, nowMillis: Long): Info {
+        val shown = row.programmes.firstOrNull { it.isLiveAt(nowMillis) }
+        return Info(shown, following = row.programmes.firstOrNull { it.startUtcMillis > nowMillis }, airing = shown != null)
+    }
+
     fun info(row: ChannelsViewModel.Row, focused: FocusedProgramme?, nowMillis: Long): Info {
         val picked = focused
             ?.takeIf { it.rowKey == row.key }
