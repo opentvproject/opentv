@@ -301,6 +301,20 @@ fun VodPlayerScreen(
         interaction++
     }
 
+    /** The buttons for play and pause that many remotes have; some have one for both. False for any other [key]. */
+    fun remotePause(key: Key): Boolean {
+        pause(
+            when (key) {
+                Key.MediaPlayPause -> !paused
+                Key.MediaPause -> true
+                Key.MediaPlay -> false
+                else -> return false
+            },
+        )
+        reveal()
+        return true
+    }
+
     // A channel of a Stremio add-on, which has neither an end nor a place to carry on from.
     val isChannel = Addons.isLive(mediaKey)
 
@@ -752,10 +766,28 @@ fun VodPlayerScreen(
     val repeatSeekEnabled = isTelevision && controlsVisible && !showResume &&
         vodPanel == VodPanel.NONE && !showExternalSubtitleDialog && !stoppedWithTheScreen
 
+    // The remote's own buttons for the film, which work without the bar too.
+    val remoteDrives = !showResume && !sheetOpen && !stoppedWithTheScreen && castState is app.opentv.cast.CastState.Idle
+
     Box(
         Modifier
             .fillMaxSize()
             .background(Color.Black)
+            .repeatVodSeekOnHold(
+                enabled = remoteDrives && !isChannel,
+                mediaKey = mediaKey,
+                directionForKey = { key ->
+                    when (key) {
+                        Key.MediaRewind -> -1
+                        Key.MediaFastForward -> 1
+                        else -> null
+                    }
+                },
+                onStep = { direction, multiplier ->
+                    reveal()
+                    seekStep(direction, multiplier)
+                },
+            )
             .onPreviewKeyEvent { event ->
                 when {
                     // Compose would spend this press on moving the focus from a button to the player
@@ -765,6 +797,9 @@ fun VodPlayerScreen(
                         true
                     }
                     sheetOpen || isVolumeKey(event.key) -> false
+                    // Held down, a button repeats itself: once is enough.
+                    remoteDrives && event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0 &&
+                        remotePause(event.key) -> true
                     // "Skip intro" is on an otherwise clear screen: OK presses it.
                     event.type == KeyEventType.KeyDown && !controlsVisible && !showResume &&
                         isVodSelectKey(event.key) && skip.showing(withControls = false) && skip.press() -> true
