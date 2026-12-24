@@ -38,6 +38,7 @@ class DlnaRelayTest {
             "/live.ts" -> Response(headers = mapOf("Content-Type" to "video/mp2t"), stream = { out ->
                 for (i in 0 until clips) { out.write(clip); out.flush(); Thread.sleep(60) }
             })
+            "/lump.ts" -> Response(headers = mapOf("Content-Type" to "video/mp2t"), stream = { out -> out.write(clip); out.flush(); Thread.sleep(6_000) })
             "/news.m3u8" -> {
                 val last = latest.getAndIncrement()
                 list("#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:${last - 4}\n" + (last - 4..last).joinToString("") { "#EXTINF:4.0,\npiece$it.ts\n" })
@@ -109,6 +110,29 @@ class DlnaRelayTest {
     }
 
     @Test
+    fun `a channel that comes by the lump is handed on at the pace at which it is watched`() {
+        // Fourteen seconds at once, and then nothing for a while.
+        val started = relay("/lump.ts").start()
+        ask(started.url).use { response ->
+            val input = response.body!!.byteStream()
+            val part = ByteArray(16 * 1024)
+            val began = System.nanoTime()
+            var last = began
+            var silence = 0L
+            var got = 0
+            while (last - began < 1_500_000_000) {
+                got += input.read(part)
+                val now = System.nanoTime()
+                silence = maxOf(silence, now - last)
+                last = now
+            }
+            assertWithMessage("the longest silence").that(silence / 1_000_000).isLessThan(1_000)
+            // Ten seconds at the most to begin with, and one and a half since.
+            assertWithMessage("what it was given").that(got).isIn(com.google.common.collect.Range.open(clip.size / 4, clip.size * 9 / 10))
+        }
+    }
+
+    @Test
     fun `it is told apart from its beginning without being opened again`() {
         val started = relay("/live.ts").start()
         ask(started.url, "HEAD").use { response ->
@@ -131,9 +155,9 @@ class DlnaRelayTest {
         clips = 2
         val started = relay("/live.ts").start()
         ask(started.url).use { response ->
-            TsReading(response.body!!.byteStream().take(clip.size * 7)).checkSmooth("a channel that breaks off")
+            TsReading(response.body!!.byteStream().take(clip.size * 3)).checkSmooth("a channel that breaks off")
         }
-        assertThat(provider.requests.size).isAtLeast(3)
+        assertThat(provider.requests.size).isAtLeast(2)
     }
 
     @Test

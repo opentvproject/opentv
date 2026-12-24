@@ -340,8 +340,11 @@ class TsHlsSegmenter(
         segments.lastOrNull { inHand += it.seconds; inHand >= seconds }?.sequence ?: segments.firstOrNull()?.sequence
     }
 
-    /** How many seconds there are altogether. */
-    val keptSeconds: Double get() = synchronized(lock) { segments.sumOf { it.seconds } }
+    /** How many seconds there are from this segment on. */
+    fun secondsFrom(sequence: Long): Double = synchronized(lock) { segments.sumOf { if (it.sequence >= sequence) it.seconds else 0.0 } }
+
+    /** The longest segment there is: a new one may take that long to come. */
+    val longestSeconds: Double get() = synchronized(lock) { segments.maxOfOrNull { it.seconds } ?: 0.0 }
 
     /** Nothing is to go before the television has had it, although it hasn't asked for anything yet. */
     fun holdAll() = synchronized(lock) { if (wanted == null) wanted = nextSequence }

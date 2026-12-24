@@ -47,7 +47,8 @@ import java.util.concurrent.TimeUnit
  *
  * A television that has DLNA instead ([tv]) is the other way round: it can't follow a playlist, and
  * plays a transport stream that never ends. So it gets every channel as one, for which the pieces of
- * an HLS channel are fetched here and put together again ([TsSplice]). Films are the same for both.
+ * an HLS channel are fetched here and put together again ([TsSplice]), at the pace at which it is
+ * watched ([EvenFlow]). Films are the same for both.
  *
  * Nothing is re-encoded. The provider's address, and the login inside it, never leaves the
  * phone: the television only ever sees this server's address with a random token in it, and
@@ -296,6 +297,9 @@ class CastRelay(
     @Volatile private var isFilm = false
     @Volatile private var isOver = false
 
+    /** How long one piece of a channel is, and so how long it may be until there is a new one. */
+    @Volatile private var pieceSeconds = 0.0
+
     /** Why the pieces can't be put together. */
     @Volatile private var hopeless: HlsPlaylist.Unsupported? = null
 
@@ -306,7 +310,7 @@ class CastRelay(
         // Pieces of another kind (fMP4) have a beginning of their own, and don't make one stream.
         if (media.segments.any { it.init != null }) throw HlsPlaylist.Unsupported("The pieces are of another kind")
         isFilm = media.ended
-        if (isFilm) segmenter.holdAll()
+        if (isFilm) segmenter.holdAll() else pieceSeconds = media.segments.maxOfOrNull { it.seconds } ?: 0.0
         // A film can be begun anywhere, but only at the beginning of a piece.
         var from = 0.0
         val before = if (!media.ended || startSeconds < 1) null else media.segments
@@ -511,8 +515,12 @@ class CastRelay(
         output.flush()
         if (head) return
         val splice = TsSplice()
+        // A film it takes as fast as it likes, as it would a file.
+        val flow = if (isFilm) null else EvenFlow(inHand = (segmenter.secondsFrom(first) - spareSeconds).coerceIn(LEAST_GIVEN_SECONDS, MOST_GIVEN_SECONDS))
         var next = first
         while (!stopped) {
+            // It has stopped because nothing came in. One wait for enough to go on with is better than stopping again and again.
+            if (flow?.ranDry == true && awaitMore(next)) flow.startOver()
             val piece = segmenter.handOut(next)
             if (piece == null) {
                 // Dropped before the television came for it, or there won't be any more.
@@ -520,27 +528,38 @@ class CastRelay(
                 Thread.sleep(20)
                 continue
             }
-            output.write(splice.join(piece.bytes, piece.discontinuity && next != first))
-            output.flush()
-            bytesServed += piece.bytes.size
+            val bytes = splice.join(piece.bytes, piece.discontinuity && next != first)
+            val write = { from: Int, length: Int ->
+                output.write(bytes, from, length)
+                output.flush()
+                bytesServed += length
+            }
+            if (flow == null) write(0, bytes.size)
+            else flow.give(bytes, piece.seconds, hurry = { segmenter.isAhead(MOST_KEPT_SECONDS) }, write)
             next++
         }
     }
 
+    /** What is held back of a channel so that it lasts until more comes in, with something to spare. */
+    private val spareSeconds: Double get() = maxOf(pieceSeconds, segmenter.longestSeconds) + SPARE_SECONDS
+
     /** Waits until there is enough to begin with. */
-    private fun awaitStart(): Long? {
+    private fun awaitStart(): Long? =
+        // A film isn't joined halfway.
+        if (awaitMore(0)) segmenter.startWith(if (isFilm) Double.MAX_VALUE else MOST_GIVEN_SECONDS + spareSeconds) else null
+
+    /** Waits until there is enough from segment [next] on. If there is at least something, not for long. */
+    private fun awaitMore(next: Long): Boolean {
         val asked = System.nanoTime()
         while (!stopped && !upstreamFailed) {
             val waited = (System.nanoTime() - asked) / 1_000_000
-            val inHand = segmenter.keptSeconds
-            if (inHand >= START_SECONDS || (inHand > 0 && (isOver || waited > NEWS_WAIT_MILLIS))) {
-                // A film isn't joined halfway.
-                return segmenter.startWith(if (isFilm) Double.MAX_VALUE else if (gapNanos > GAP_NANOS) IN_HAND_PIECES_SECONDS else IN_HAND_SECONDS)
-            }
-            if (waited > FIRST_PLAYLIST_WAIT_MILLIS) return null
+            val there = segmenter.secondsFrom(next)
+            if (there >= if (isFilm) START_SECONDS else LEAST_GIVEN_SECONDS + spareSeconds) return true
+            if (there > 0 && (isOver || waited > if (isFilm) NEWS_WAIT_MILLIS else START_WAIT_MILLIS)) return true
+            if (waited > FIRST_PLAYLIST_WAIT_MILLIS) return false
             Thread.sleep(20)
         }
-        return null
+        return false
     }
 
     /** What a television that has DLNA wants to hear about a stream, or nothing for another. */
@@ -674,12 +693,21 @@ class CastRelay(
         private const val PIECES_GAP_NANOS = 20_000_000_000L
         private const val MOST_PLAYLIST_BYTES = 2L * 1024 * 1024
 
-        /** What a television that has DLNA gets at once, and what there has to be before it gets anything. */
-        private const val IN_HAND_SECONDS = 10.0
-
-        /** More of a channel that comes in pieces: the next one may be ten seconds away. */
-        private const val IN_HAND_PIECES_SECONDS = 24.0
+        /** What there has to be of a film before a television that has DLNA gets anything. */
         private const val START_SECONDS = 4.0
+
+        /** How long a channel may take to come in with enough. After that it begins with what there is. */
+        private const val START_WAIT_MILLIS = 6_000L
+
+        /** How much of a channel it gets at once, and has in hand from then on. It depends on how much there is. */
+        private const val LEAST_GIVEN_SECONDS = 4.0
+        private const val MOST_GIVEN_SECONDS = 10.0
+
+        /** What is kept back beyond the length of a piece, which also takes a while to be listed and fetched. */
+        private const val SPARE_SECONDS = 3.0
+
+        /** With more than this waiting, as after a long pause, the television gets it as fast as it takes it. */
+        private const val MOST_KEPT_SECONDS = 40.0
 
         /** As much of a film as is fetched before it is wanted. */
         private const val FILM_AHEAD_SECONDS = 60.0
