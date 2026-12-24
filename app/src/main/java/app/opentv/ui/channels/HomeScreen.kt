@@ -1176,7 +1176,7 @@ fun HomeScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ProgrammeBoxChoices {
                         sourceOptions.forEach { opt ->
                             QualityChip(
                                 label = sources.firstOrNull { it.id == opt.sourceId }?.name
@@ -1194,7 +1194,7 @@ fun HomeScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ProgrammeBoxChoices {
                         targetRow.variants.forEach { variant ->
                             QualityChip(
                                 label = variant.qualityLabel.ifBlank { stringResource(R.string.rec_quality_sd) },

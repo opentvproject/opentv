@@ -287,6 +287,23 @@ class GuideDescriptionTest {
         assertThat(app.focused).contains("Record now")
     }
 
+    @Test
+    @Config(qualifiers = TELEVISION)
+    fun `with many providers for a channel, each has a whole button`() {
+        runBlocking {
+            for (id in 2L..6L) {
+                graph.database.sources().insert(Source(id = id, name = "Provider $id", kind = SourceKind.M3U, url = server.url))
+                graph.database.categories().upsertAll(listOf(Category("b", id, "Bulletins", StreamKind.LIVE)))
+                graph.database.channels().upsertAll(listOf(channel(10 * id, "Harbour").copy(sourceId = id, epgChannelId = "g1")))
+            }
+        }
+        launch(AppSettings.AppMode.TV)
+        app.press(KEYCODE_DPAD_CENTER)
+        val buttons = (2..6).map { app.size("Provider $it") }
+        assertThat(buttons.map { it.height }.toSet()).hasSize(1)
+        assertThat(buttons.minOf { it.width }).isGreaterThan(buttons.first().height)
+    }
+
     private companion object {
         const val TELEVISION = "w960dp-h540dp-land-television-xhdpi"
         const val TABLET = "w1280dp-h800dp-land-xhdpi"

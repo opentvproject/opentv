@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.unit.IntSize
 import androidx.test.platform.app.InstrumentationRegistry
 import app.opentv.MainActivity
 import java.io.Closeable
@@ -69,6 +70,9 @@ internal class AppDriver(private val remote: Boolean) : Closeable {
     val focused: String
         get() = nodes(rootsIn(WindowInspector.getGlobalWindowViews().last()))
             .filter { it.config.getOrNull(SemanticsProperties.Focused) == true }.joinToString { it.words() }
+
+    /** How much room there is for what says [what]. */
+    fun size(what: String): IntSize = nodes().last { what in it.words() }.size
 
     /** Whether the app has closed itself. */
     val closed: Boolean get() = activity.get().isFinishing

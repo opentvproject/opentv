@@ -9,9 +9,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -99,6 +102,16 @@ internal fun ProgrammeBox(
             )
         }
     }
+}
+
+/** Buttons to choose from: side by side as far as they fit, and the others below. In a row the last ones had no room. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun ProgrammeBoxChoices(chips: @Composable () -> Unit) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) { chips() }
 }
 
 /** A text that can be longer than its place. A remote goes up to it, and scrolls it until it is at an end. */
