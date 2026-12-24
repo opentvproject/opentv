@@ -391,11 +391,38 @@
     <string name="recset_background_on_desc">Las grabaciones seguirán en marcha cuando salgas de OpenTV o el TV entre en reposo.</string>
     <string name="recset_background_toast">Grabación en segundo plano activada — las grabaciones seguirán en marcha en segundo plano.</string>
     <string name="epg_updating">Actualizando…</string>
-    <string name="epg_update_now">Actualizar guía ahora</string>
+    <string name="epg_update_all">Actualizar todas</string>
+    <string name="epg_update">Actualizar</string>
+    <string name="epg_waiting">Esperando a las demás descargas</string>
+    <string name="epg_off">Desactivada</string>
+    <string name="epg_failed">Error al actualizar</string>
+    <string name="epg_never">Aún no descargada</string>
+    <string name="epg_updated">Actualizada: %1$s</string>
+    <string name="epg_updating_one">Actualizando %1$s</string>
+    <string name="epg_updating_of">Actualizando %1$d de %2$d: %3$s</string>
+    <string name="epg_matching">Asociando canales…</string>
+    <string name="epg_matched">La guía coincide con %1$d de %2$d canales</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Descargando · %1$s programa hasta ahora</item>
+        <item quantity="other">Descargando · %1$s programas hasta ahora</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s programa</item>
+        <item quantity="other">%1$s programas</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s canal</item>
+        <item quantity="other">%1$s canales</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d guía con error</item>
+        <item quantity="other">%1$d guías con error</item>
+    </plurals>
     <string name="epg_desc">La guía de tu proveedor se usa automáticamente. Si está vacía (muchas lo están), activa una guía gratuita para tu país y los canales se emparejarán con ella por nombre.</string>
     <string name="epg_add_own">Agregar tu propia guía (URL de XMLTV)</string>
     <string name="epg_name_optional">Nombre (opcional)</string>
     <string name="epg_xmltv_url">URL de XMLTV (.xml o .xml.gz)</string>
+    <string name="epg_already_listed">Ya está en la lista: %1$s</string>
     <string name="epg_add_guide">Agregar guía</string>
     <string name="epg_suggestion_title">Hay una guía gratuita para tu región</string>
     <string name="epg_suggestion_body">Tus canales parecen ser de una misma región y hay una guía gratuita que la cubre: %1$s. Activarla la descarga desde un servidor externo, así que solo ocurre si lo dices tú.</string>
@@ -920,7 +947,7 @@
     <string name="vod_play_with">Reproducir con</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Actualizar la guía cada</string>
-    <string name="epg_refresh_note">Cada cuánto OpenTV descarga la guía y la lista de canales en segundo plano. «Actualizar guía ahora» siempre funciona al instante.</string>
+    <string name="epg_refresh_note">Cada cuánto OpenTV descarga la guía y la lista de canales en segundo plano. «Actualizar todas» siempre funciona al instante.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Usar esta guía para</string>
     <string name="epg_for_all_providers">Cualquier proveedor</string>
@@ -943,6 +970,7 @@
     <string name="guide_mapping_title">Elegir una guía</string>
     <string name="guide_mapping_current_auto">Ahora: asociada automáticamente por nombre.</string>
     <string name="guide_mapping_current_manual">Ahora: elegida a mano (%1$s).</string>
+    <string name="guide_mapping_switched_off">Es de «%1$s», que está desactivada en Ajustes → Guía de TV.</string>
     <string name="guide_mapping_search">Buscar en los canales de la guía</string>
     <string name="guide_mapping_use_auto">Volver a asociar automáticamente</string>
     <string name="guide_mapping_no_results">No hay ningún canal de la guía con ese nombre. Prueba con un nombre más corto o activa una guía para tu región en Ajustes → Guía de TV.</string>

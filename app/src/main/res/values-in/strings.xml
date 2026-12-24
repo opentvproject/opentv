@@ -272,11 +272,34 @@
     <string name="recset_background_on_desc">Rekaman akan terus berjalan saat Anda keluar dari OpenTV atau TV tidur.</string>
     <string name="recset_background_toast">Rekaman latar belakang diaktifkan — rekaman akan terus berjalan di latar belakang.</string>
     <string name="epg_updating">Memperbarui…</string>
-    <string name="epg_update_now">Perbarui panduan sekarang</string>
+    <string name="epg_update_all">Perbarui semua</string>
+    <string name="epg_update">Perbarui</string>
+    <string name="epg_waiting">Menunggu unduhan lain</string>
+    <string name="epg_off">Nonaktif</string>
+    <string name="epg_failed">Pembaruan gagal</string>
+    <string name="epg_never">Belum diunduh</string>
+    <string name="epg_updated">Diperbarui %1$s</string>
+    <string name="epg_updating_one">Memperbarui %1$s</string>
+    <string name="epg_updating_of">Memperbarui %1$d dari %2$d: %3$s</string>
+    <string name="epg_matching">Mencocokkan saluran…</string>
+    <string name="epg_matched">Panduan cocok dengan %1$d dari %2$d saluran</string>
+    <plurals name="epg_so_far">
+        <item quantity="other">Mengunduh · %1$s acara sejauh ini</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="other">%1$s acara</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="other">%1$s saluran</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="other">%1$d panduan gagal diperbarui</item>
+    </plurals>
     <string name="epg_desc">Panduan dari penyedia Anda digunakan secara otomatis. Jika kosong — banyak yang begitu — aktifkan panduan gratis untuk negara Anda dan saluran akan dicocokkan dengannya berdasarkan nama.</string>
     <string name="epg_add_own">Tambahkan panduan Anda sendiri (URL XMLTV)</string>
     <string name="epg_name_optional">Nama (opsional)</string>
     <string name="epg_xmltv_url">URL XMLTV (.xml atau .xml.gz)</string>
+    <string name="epg_already_listed">Sudah ada dalam daftar: %1$s</string>
     <string name="epg_add_guide">Tambah panduan</string>
     <string name="sync_share_from_here">Bagikan dari sini</string>
     <string name="sync_receive">Terima</string>
@@ -910,7 +933,7 @@
     <string name="diag_privacy">Semua yang ada di sini diukur dan disimpan hanya di perangkat ini. Tidak ada yang diunggah.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Segarkan panduan setiap</string>
-    <string name="epg_refresh_note">Seberapa sering OpenTV mengunduh panduan dan daftar saluran di latar belakang. “Perbarui panduan sekarang” selalu langsung berfungsi.</string>
+    <string name="epg_refresh_note">Seberapa sering OpenTV mengunduh panduan dan daftar saluran di latar belakang. “Perbarui semua” selalu langsung berfungsi.</string>
     <string name="epg_refresh_hours">%1$d jam</string>
     <string name="epg_for_provider">Gunakan panduan ini untuk</string>
     <string name="epg_for_all_providers">Semua penyedia</string>
@@ -932,6 +955,7 @@
     <string name="guide_mapping_title">Pilih panduan</string>
     <string name="guide_mapping_current_auto">Sekarang: dicocokkan otomatis berdasarkan nama.</string>
     <string name="guide_mapping_current_manual">Sekarang: dipilih manual (%1$s).</string>
+    <string name="guide_mapping_switched_off">Ini berasal dari “%1$s”, yang dinonaktifkan di Pengaturan → Panduan TV.</string>
     <string name="guide_mapping_search">Cari saluran panduan</string>
     <string name="guide_mapping_use_auto">Cocokkan otomatis lagi</string>
     <string name="guide_mapping_no_results">Tidak ada saluran panduan dengan nama itu. Coba nama yang lebih pendek, atau aktifkan panduan untuk wilayah Anda di Pengaturan → Panduan TV.</string>

@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">با خروج از OpenTV یا خواب رفتن تلویزیون، ضبط‌ها همچنان ادامه می‌یابند.</string>
     <string name="recset_background_toast">ضبط در پس‌زمینه فعال شد — ضبط‌ها در پس‌زمینه ادامه می‌یابند.</string>
     <string name="epg_updating">در حال به‌روزرسانی…</string>
-    <string name="epg_update_now">به‌روزرسانی راهنما اکنون</string>
+    <string name="epg_update_all">به‌روزرسانی همه</string>
+    <string name="epg_update">به‌روزرسانی</string>
+    <string name="epg_waiting">در انتظار دانلودهای دیگر</string>
+    <string name="epg_off">خاموش</string>
+    <string name="epg_failed">به‌روزرسانی ناموفق بود</string>
+    <string name="epg_never">هنوز دانلود نشده</string>
+    <string name="epg_updated">به‌روزشده: %1$s</string>
+    <string name="epg_updating_one">در حال به‌روزرسانی %1$s</string>
+    <string name="epg_updating_of">در حال به‌روزرسانی %1$d از %2$d: %3$s</string>
+    <string name="epg_matching">در حال تطبیق کانال‌ها…</string>
+    <string name="epg_matched">راهنما با %1$d از %2$d کانال تطبیق یافت</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">در حال دانلود · تاکنون %1$s برنامه</item>
+        <item quantity="other">در حال دانلود · تاکنون %1$s برنامه</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s برنامه</item>
+        <item quantity="other">%1$s برنامه</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s کانال</item>
+        <item quantity="other">%1$s کانال</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d راهنما به‌روزرسانی نشد</item>
+        <item quantity="other">%1$d راهنما به‌روزرسانی نشد</item>
+    </plurals>
     <string name="epg_desc">راهنمای ارائه‌دهنده شما به‌طور خودکار استفاده می‌شود. اگر خالی باشد — که در بسیاری از موارد همین‌طور است — یک راهنمای رایگان برای کشور خود روشن کنید تا کانال‌ها بر اساس نام با آن تطبیق داده شوند.</string>
     <string name="epg_add_own">افزودن راهنمای شخصی (نشانی URL از نوع XMLTV)</string>
     <string name="epg_name_optional">نام (اختیاری)</string>
     <string name="epg_xmltv_url">نشانی URL از نوع XMLTV (.xml یا .xml.gz)</string>
+    <string name="epg_already_listed">از قبل در فهرست است: %1$s</string>
     <string name="epg_add_guide">افزودن راهنما</string>
     <string name="sync_share_from_here">اشتراک‌گذاری از اینجا</string>
     <string name="sync_receive">دریافت</string>
@@ -921,7 +948,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">به‌روزرسانی راهنما هر</string>
-    <string name="epg_refresh_note">اینکه OpenTV هر چند وقت یک‌بار راهنما و فهرست کانال‌ها را در پس‌زمینه دانلود کند. «به‌روزرسانی راهنما اکنون» همیشه بی‌درنگ کار می‌کند.</string>
+    <string name="epg_refresh_note">اینکه OpenTV هر چند وقت یک‌بار راهنما و فهرست کانال‌ها را در پس‌زمینه دانلود کند. «به‌روزرسانی همه» همیشه بی‌درنگ کار می‌کند.</string>
     <string name="epg_refresh_hours">%1$d ساعت</string>
     <string name="epg_for_provider">استفاده از این راهنما برای</string>
     <string name="epg_for_all_providers">هر ارائه‌دهنده‌ای</string>
@@ -944,6 +971,7 @@
     <string name="guide_mapping_title">انتخاب راهنما</string>
     <string name="guide_mapping_current_auto">اکنون: به‌طور خودکار بر اساس نام تطبیق داده شده.</string>
     <string name="guide_mapping_current_manual">اکنون: به‌صورت دستی انتخاب شده (%1$s).</string>
+    <string name="guide_mapping_switched_off">این مورد از «%1$s» است که در تنظیمات ← راهنمای تلویزیون خاموش است.</string>
     <string name="guide_mapping_search">جستجو در کانال‌های راهنما</string>
     <string name="guide_mapping_use_auto">تطبیق خودکار دوباره</string>
     <string name="guide_mapping_no_results">هیچ کانال راهنمایی با این نام نیست. نام کوتاه‌تری امتحان کنید، یا راهنمایی برای منطقه خود در تنظیمات ← راهنمای تلویزیون روشن کنید.</string>

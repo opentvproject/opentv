@@ -13,6 +13,7 @@ import app.opentv.core.AppSettings
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
+import app.opentv.data.model.EpgFeed
 import app.opentv.data.model.Programme
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
@@ -185,6 +186,25 @@ class SportsGuideTest {
         assertThat(titles()).hasSize(2)
         db.sources().update(db.sources().enabled().single().copy(enabled = false))
         assertThat(titles()).isEmpty()
+    }
+
+    @Test
+    fun `a guide that is switched off stays out, also while the page is open`() = runBlocking<Unit> {
+        val feeds = db.epgFeeds()
+        val off = feeds.insert(EpgFeed(name = "Second", url = "http://example.test/g"))
+        guide(
+            programme("harbour", "Northport v Southbay", 0, 90, feed = off + 1),
+            programme("bay", "Rugby: Cape v Bay", 0, 90, feed = off),
+            programme("bay", "Darts Masters", 90, 180, category = null, feed = off),
+        )
+        val sports = sports()
+        withTimeout(20_000) {
+            assertThat(sports.schedule.first { it?.complete == true }!!.events).hasSize(3)
+            feeds.setEnabled(off, false)
+            assertThat(sports.schedule.first { it!!.events.size == 1 }!!.events.single().title).isEqualTo("Northport v Southbay")
+            feeds.setEnabled(off, true)
+            assertThat(sports.schedule.first { it!!.events.size == 3 }).isNotNull()
+        }
     }
 
     @Test

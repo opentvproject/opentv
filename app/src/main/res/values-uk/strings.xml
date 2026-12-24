@@ -272,11 +272,46 @@
     <string name="recset_background_on_desc">Записи продовжуватимуться, коли ви виходите з OpenTV або телевізор засинає.</string>
     <string name="recset_background_toast">Фоновий запис увімкнено — записи продовжуватимуться у фоновому режимі.</string>
     <string name="epg_updating">Оновлення…</string>
-    <string name="epg_update_now">Оновити програму передач зараз</string>
+    <string name="epg_update_all">Оновити всі</string>
+    <string name="epg_update">Оновити</string>
+    <string name="epg_waiting">Очікує на інші завантаження</string>
+    <string name="epg_off">Вимкнено</string>
+    <string name="epg_failed">Не вдалося оновити</string>
+    <string name="epg_never">Ще не завантажено</string>
+    <string name="epg_updated">Оновлено: %1$s</string>
+    <string name="epg_updating_one">Оновлення: %1$s</string>
+    <string name="epg_updating_of">Оновлення %1$d з %2$d: %3$s</string>
+    <string name="epg_matching">Зіставлення каналів…</string>
+    <string name="epg_matched">Програму передач знайдено для %1$d з %2$d каналів</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Завантаження · поки що %1$s передача</item>
+        <item quantity="few">Завантаження · поки що %1$s передачі</item>
+        <item quantity="many">Завантаження · поки що %1$s передач</item>
+        <item quantity="other">Завантаження · поки що %1$s передачі</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s передача</item>
+        <item quantity="few">%1$s передачі</item>
+        <item quantity="many">%1$s передач</item>
+        <item quantity="other">%1$s передачі</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s канал</item>
+        <item quantity="few">%1$s канали</item>
+        <item quantity="many">%1$s каналів</item>
+        <item quantity="other">%1$s каналу</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d програму не оновлено</item>
+        <item quantity="few">%1$d програми не оновлено</item>
+        <item quantity="many">%1$d програм не оновлено</item>
+        <item quantity="other">%1$d програми не оновлено</item>
+    </plurals>
     <string name="epg_desc">Програма передач вашого провайдера використовується автоматично. Якщо вона порожня — а таке буває часто — увімкніть безкоштовну програму передач для вашої країни, і канали буде зіставлено з нею за назвою.</string>
     <string name="epg_add_own">Додати свою програму передач (URL XMLTV)</string>
     <string name="epg_name_optional">Назва (необов\'язково)</string>
     <string name="epg_xmltv_url">URL XMLTV (.xml або .xml.gz)</string>
+    <string name="epg_already_listed">Уже є у списку: %1$s</string>
     <string name="epg_add_guide">Додати програму передач</string>
     <string name="sync_share_from_here">Поділитися звідси</string>
     <string name="sync_receive">Отримати</string>
@@ -940,7 +975,7 @@
     <string name="diag_privacy">Усе тут вимірюється й зберігається лише на цьому пристрої. Нічого не вивантажується.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Оновлювати програму передач кожні</string>
-    <string name="epg_refresh_note">Як часто OpenTV завантажує програму передач і список каналів у фоні. «Оновити програму передач зараз» спрацьовує одразу в будь-який момент.</string>
+    <string name="epg_refresh_note">Як часто OpenTV завантажує програму передач і список каналів у фоні. «Оновити всі» спрацьовує одразу в будь-який момент.</string>
     <string name="epg_refresh_hours">%1$d год</string>
     <string name="epg_for_provider">Використовувати цю програму для</string>
     <string name="epg_for_all_providers">Будь-який провайдер</string>
@@ -965,6 +1000,7 @@
     <string name="guide_mapping_title">Виберіть програму</string>
     <string name="guide_mapping_current_auto">Зараз: підібрано автоматично за назвою.</string>
     <string name="guide_mapping_current_manual">Зараз: вибрано вручну (%1$s).</string>
+    <string name="guide_mapping_switched_off">Він із програми «%1$s», яку вимкнено в Налаштування → Телепрограма.</string>
     <string name="guide_mapping_search">Пошук каналів у програмі</string>
     <string name="guide_mapping_use_auto">Знову підбирати автоматично</string>
     <string name="guide_mapping_no_results">У програмі немає каналу з такою назвою. Спробуйте коротшу назву або увімкніть програму для свого регіону в Налаштування → Телепрограма.</string>

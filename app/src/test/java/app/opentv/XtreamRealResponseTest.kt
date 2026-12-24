@@ -125,7 +125,7 @@ class XtreamRealResponseTest {
             // The panel this was captured from returns HTTP 200 and zero bytes for
             // xmltv.php unless the period is asked for — an empty guide, with no error to
             // notice. Asking is the whole difference between a guide and no guide.
-            api.openEpgStream(source, prevDays = 3, nextDays = 2).use { stream ->
+            api.guideDownload(source, prevDays = 3, nextDays = 2).read { stream ->
                 val text = stream.bufferedReader().readText()
                 assertThat(text).contains("<programme")
             }

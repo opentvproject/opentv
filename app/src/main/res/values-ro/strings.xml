@@ -272,11 +272,42 @@
     <string name="recset_background_on_desc">Înregistrările vor continua să ruleze când ieși din OpenTV sau televizorul intră în repaus.</string>
     <string name="recset_background_toast">Înregistrarea în fundal a fost activată — înregistrările vor continua în fundal.</string>
     <string name="epg_updating">Se actualizează…</string>
-    <string name="epg_update_now">Actualizează ghidul acum</string>
+    <string name="epg_update_all">Actualizează toate</string>
+    <string name="epg_update">Actualizează</string>
+    <string name="epg_waiting">Așteaptă celelalte descărcări</string>
+    <string name="epg_off">Dezactivat</string>
+    <string name="epg_failed">Actualizarea a eșuat</string>
+    <string name="epg_never">Nedescărcat încă</string>
+    <string name="epg_updated">Actualizat: %1$s</string>
+    <string name="epg_updating_one">Se actualizează %1$s</string>
+    <string name="epg_updating_of">Se actualizează %1$d din %2$d: %3$s</string>
+    <string name="epg_matching">Se asociază canalele…</string>
+    <string name="epg_matched">Ghid asociat cu %1$d din %2$d canale</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Se descarcă · %1$s program până acum</item>
+        <item quantity="few">Se descarcă · %1$s programe până acum</item>
+        <item quantity="other">Se descarcă · %1$s de programe până acum</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s program</item>
+        <item quantity="few">%1$s programe</item>
+        <item quantity="other">%1$s de programe</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s canal</item>
+        <item quantity="few">%1$s canale</item>
+        <item quantity="other">%1$s de canale</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d ghid nu a fost actualizat</item>
+        <item quantity="few">%1$d ghiduri nu au fost actualizate</item>
+        <item quantity="other">%1$d de ghiduri nu au fost actualizate</item>
+    </plurals>
     <string name="epg_desc">Ghidul furnizorului tău este folosit automat. Dacă este gol — mulți sunt — activează un ghid gratuit pentru țara ta, iar canalele vor fi asociate cu el după nume.</string>
     <string name="epg_add_own">Adaugă propriul ghid (URL XMLTV)</string>
     <string name="epg_name_optional">Nume (opțional)</string>
     <string name="epg_xmltv_url">URL XMLTV (.xml sau .xml.gz)</string>
+    <string name="epg_already_listed">Este deja în listă: %1$s</string>
     <string name="epg_add_guide">Adaugă ghid</string>
     <string name="sync_share_from_here">Distribuie de aici</string>
     <string name="sync_receive">Primește</string>
@@ -931,7 +962,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Actualizează ghidul la fiecare</string>
-    <string name="epg_refresh_note">Cât de des descarcă OpenTV ghidul și lista de canale în fundal. „Actualizează ghidul acum” funcționează oricând, imediat.</string>
+    <string name="epg_refresh_note">Cât de des descarcă OpenTV ghidul și lista de canale în fundal. „Actualizează toate” funcționează oricând, imediat.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Folosește acest ghid pentru</string>
     <string name="epg_for_all_providers">Orice furnizor</string>
@@ -955,6 +986,7 @@
     <string name="guide_mapping_title">Alege un ghid</string>
     <string name="guide_mapping_current_auto">Acum: asociat automat după nume.</string>
     <string name="guide_mapping_current_manual">Acum: ales manual (%1$s).</string>
+    <string name="guide_mapping_switched_off">Provine din „%1$s”, care este dezactivat în Setări → Ghid TV.</string>
     <string name="guide_mapping_search">Caută în canalele ghidului</string>
     <string name="guide_mapping_use_auto">Asociază din nou automat</string>
     <string name="guide_mapping_no_results">Niciun canal din ghid cu acest nume. Încearcă un nume mai scurt sau activează un ghid pentru regiunea ta în Setări → Ghid TV.</string>

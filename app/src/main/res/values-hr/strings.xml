@@ -272,11 +272,42 @@
     <string name="recset_background_on_desc">Snimke će se nastaviti izvoditi kad napustite OpenTV ili TV prijeđe u stanje mirovanja.</string>
     <string name="recset_background_toast">Snimanje u pozadini omogućeno — snimke će se nastaviti izvoditi u pozadini.</string>
     <string name="epg_updating">Ažuriranje…</string>
-    <string name="epg_update_now">Ažuriraj vodič sada</string>
+    <string name="epg_update_all">Ažuriraj sve</string>
+    <string name="epg_update">Ažuriraj</string>
+    <string name="epg_waiting">Čeka druga preuzimanja</string>
+    <string name="epg_off">Isključeno</string>
+    <string name="epg_failed">Ažuriranje nije uspjelo</string>
+    <string name="epg_never">Još nije preuzeto</string>
+    <string name="epg_updated">Ažurirano: %1$s</string>
+    <string name="epg_updating_one">Ažuriranje: %1$s</string>
+    <string name="epg_updating_of">Ažuriranje %1$d od %2$d: %3$s</string>
+    <string name="epg_matching">Povezivanje kanala s vodičem…</string>
+    <string name="epg_matched">Vodič povezan s %1$d od %2$d kanala</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Preuzimanje · zasad %1$s program</item>
+        <item quantity="few">Preuzimanje · zasad %1$s programa</item>
+        <item quantity="other">Preuzimanje · zasad %1$s programa</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s program</item>
+        <item quantity="few">%1$s programa</item>
+        <item quantity="other">%1$s programa</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s kanal</item>
+        <item quantity="few">%1$s kanala</item>
+        <item quantity="other">%1$s kanala</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d vodič nije ažuriran</item>
+        <item quantity="few">%1$d vodiča nisu ažurirana</item>
+        <item quantity="other">%1$d vodiča nije ažurirano</item>
+    </plurals>
     <string name="epg_desc">Vodič vašeg pružatelja usluge koristi se automatski. Ako je prazan — mnogi jesu — uključite besplatni vodič za svoju zemlju i kanali će se povezati s njim po nazivu.</string>
     <string name="epg_add_own">Dodaj vlastiti vodič (XMLTV URL)</string>
     <string name="epg_name_optional">Naziv (neobavezno)</string>
     <string name="epg_xmltv_url">XMLTV URL (.xml ili .xml.gz)</string>
+    <string name="epg_already_listed">Već je na popisu: %1$s</string>
     <string name="epg_add_guide">Dodaj vodič</string>
     <string name="sync_share_from_here">Dijeli odavde</string>
     <string name="sync_receive">Primi</string>
@@ -931,7 +962,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Osvježi vodič svakih</string>
-    <string name="epg_refresh_note">Koliko često OpenTV u pozadini preuzima vodič i popis kanala. „Ažuriraj vodič sada“ uvijek radi odmah.</string>
+    <string name="epg_refresh_note">Koliko često OpenTV u pozadini preuzima vodič i popis kanala. „Ažuriraj sve” uvijek radi odmah.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Koristi ovaj vodič za</string>
     <string name="epg_for_all_providers">Bilo koji pružatelj usluga</string>
@@ -955,6 +986,7 @@
     <string name="guide_mapping_title">Odaberite vodič</string>
     <string name="guide_mapping_current_auto">Trenutno: povezano automatski prema nazivu.</string>
     <string name="guide_mapping_current_manual">Trenutno: odabrano ručno (%1$s).</string>
+    <string name="guide_mapping_switched_off">Iz vodiča je „%1$s”, koji je isključen u Postavke → TV vodič.</string>
     <string name="guide_mapping_search">Pretraži kanale vodiča</string>
     <string name="guide_mapping_use_auto">Ponovno poveži automatski</string>
     <string name="guide_mapping_no_results">Nema kanala vodiča s tim nazivom. Pokušajte s kraćim nazivom ili uključite vodič za svoju regiju u Postavke → TV vodič.</string>

@@ -75,7 +75,7 @@ class SyncWorker(
             // free sources and user URLs merge into a single guide, then the matcher runs.
             // The guide is part of Live TV: with that section switched off it isn't downloaded.
             if (graph.settings.liveEnabled.value) {
-                val summary = graph.epgRepository.syncAll(now)
+                val summary = graph.guideUpdates.updateAll(now)
                 if (summary.feedsFailed > summary.ownFeedsFailed) anyFailed = true
                 Log.i(
                     TAG,

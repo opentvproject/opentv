@@ -272,11 +272,46 @@
     <string name="recset_background_on_desc">Nahrávky budú pokračovať aj po opustení OpenTV alebo keď televízor prejde do režimu spánku.</string>
     <string name="recset_background_toast">Nahrávanie na pozadí zapnuté — nahrávky budú pokračovať na pozadí.</string>
     <string name="epg_updating">Aktualizuje sa…</string>
-    <string name="epg_update_now">Aktualizovať program teraz</string>
+    <string name="epg_update_all">Aktualizovať všetko</string>
+    <string name="epg_update">Aktualizovať</string>
+    <string name="epg_waiting">Čaká na iné sťahovania</string>
+    <string name="epg_off">Vypnutý</string>
+    <string name="epg_failed">Aktualizácia zlyhala</string>
+    <string name="epg_never">Zatiaľ nestiahnutý</string>
+    <string name="epg_updated">Aktualizované: %1$s</string>
+    <string name="epg_updating_one">Aktualizuje sa: %1$s</string>
+    <string name="epg_updating_of">Aktualizuje sa %1$d z %2$d: %3$s</string>
+    <string name="epg_matching">Priraďujú sa kanály…</string>
+    <string name="epg_matched">Program priradený k %1$d z %2$d kanálov</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Sťahuje sa · zatiaľ %1$s relácia</item>
+        <item quantity="few">Sťahuje sa · zatiaľ %1$s relácie</item>
+        <item quantity="many">Sťahuje sa · zatiaľ %1$s relácie</item>
+        <item quantity="other">Sťahuje sa · zatiaľ %1$s relácií</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s relácia</item>
+        <item quantity="few">%1$s relácie</item>
+        <item quantity="many">%1$s relácie</item>
+        <item quantity="other">%1$s relácií</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s kanál</item>
+        <item quantity="few">%1$s kanály</item>
+        <item quantity="many">%1$s kanála</item>
+        <item quantity="other">%1$s kanálov</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d program sa nepodarilo aktualizovať</item>
+        <item quantity="few">%1$d programy sa nepodarilo aktualizovať</item>
+        <item quantity="many">%1$d programu sa nepodarilo aktualizovať</item>
+        <item quantity="other">%1$d programov sa nepodarilo aktualizovať</item>
+    </plurals>
     <string name="epg_desc">Automaticky sa používa program vášho poskytovateľa. Ak je prázdny — čo je bežné — zapnite bezplatný program pre vašu krajinu a kanály sa priradia podľa názvu.</string>
     <string name="epg_add_own">Pridať vlastný program (URL adresa XMLTV)</string>
     <string name="epg_name_optional">Názov (voliteľné)</string>
     <string name="epg_xmltv_url">URL adresa XMLTV (.xml alebo .xml.gz)</string>
+    <string name="epg_already_listed">Už je v zozname: %1$s</string>
     <string name="epg_add_guide">Pridať program</string>
     <string name="sync_share_from_here">Zdieľať odtiaľto</string>
     <string name="sync_receive">Prijať</string>
@@ -941,7 +976,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Obnovovať program každých</string>
-    <string name="epg_refresh_note">Ako často OpenTV na pozadí sťahuje program a zoznam kanálov. „Aktualizovať program teraz“ funguje vždy okamžite.</string>
+    <string name="epg_refresh_note">Ako často OpenTV na pozadí sťahuje program a zoznam kanálov. „Aktualizovať všetko“ funguje vždy okamžite.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Použiť tento program pre</string>
     <string name="epg_for_all_providers">Ľubovoľný poskytovateľ</string>
@@ -966,6 +1001,7 @@
     <string name="guide_mapping_title">Vyberte program</string>
     <string name="guide_mapping_current_auto">Teraz: priradený automaticky podľa názvu.</string>
     <string name="guide_mapping_current_manual">Teraz: vybraný ručne (%1$s).</string>
+    <string name="guide_mapping_switched_off">Pochádza z „%1$s“, ktorý je vypnutý v Nastavenia → TV program.</string>
     <string name="guide_mapping_search">Hľadať kanály v programe</string>
     <string name="guide_mapping_use_auto">Znova priradiť automaticky</string>
     <string name="guide_mapping_no_results">V programe nie je kanál s týmto názvom. Skúste kratší názov alebo zapnite program pre svoj región v Nastavenia → TV program.</string>

@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">Le registrazioni continueranno anche se esci da OpenTV o la TV va in standby.</string>
     <string name="recset_background_toast">Registrazione in background attivata — le registrazioni continueranno in background.</string>
     <string name="epg_updating">Aggiornamento in corso…</string>
-    <string name="epg_update_now">Aggiorna la guida ora</string>
+    <string name="epg_update_all">Aggiorna tutte</string>
+    <string name="epg_update">Aggiorna</string>
+    <string name="epg_waiting">In attesa degli altri download</string>
+    <string name="epg_off">Disattivata</string>
+    <string name="epg_failed">Aggiornamento non riuscito</string>
+    <string name="epg_never">Non ancora scaricata</string>
+    <string name="epg_updated">Aggiornata: %1$s</string>
+    <string name="epg_updating_one">Aggiornamento di %1$s</string>
+    <string name="epg_updating_of">Aggiornamento %1$d di %2$d: %3$s</string>
+    <string name="epg_matching">Associazione dei canali…</string>
+    <string name="epg_matched">Guida associata a %1$d canali su %2$d</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Download · %1$s programma finora</item>
+        <item quantity="other">Download · %1$s programmi finora</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s programma</item>
+        <item quantity="other">%1$s programmi</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s canale</item>
+        <item quantity="other">%1$s canali</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d guida non aggiornata</item>
+        <item quantity="other">%1$d guide non aggiornate</item>
+    </plurals>
     <string name="epg_desc">La guida del tuo provider viene usata automaticamente. Se è vuota — capita spesso — attiva una guida gratuita per il tuo paese e i canali verranno abbinati ad essa in base al nome.</string>
     <string name="epg_add_own">Aggiungi la tua guida (URL XMLTV)</string>
     <string name="epg_name_optional">Nome (facoltativo)</string>
     <string name="epg_xmltv_url">URL XMLTV (.xml o .xml.gz)</string>
+    <string name="epg_already_listed">Già presente nell\'elenco: %1$s</string>
     <string name="epg_add_guide">Aggiungi guida</string>
     <string name="sync_share_from_here">Condividi da qui</string>
     <string name="sync_receive">Ricevi</string>
@@ -920,7 +947,7 @@
     <string name="diag_privacy">Tutto ciò che vedi qui viene misurato e conservato solo su questo dispositivo. Nulla viene caricato online.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Aggiorna la guida ogni</string>
-    <string name="epg_refresh_note">Ogni quanto OpenTV scarica la guida e l\'elenco canali in background. “Aggiorna la guida ora” funziona sempre subito.</string>
+    <string name="epg_refresh_note">Ogni quanto OpenTV scarica la guida e l\'elenco canali in background. “Aggiorna tutte” funziona sempre subito.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Usa questa guida per</string>
     <string name="epg_for_all_providers">Qualsiasi provider</string>
@@ -943,6 +970,7 @@
     <string name="guide_mapping_title">Scegli una guida</string>
     <string name="guide_mapping_current_auto">Ora: abbinata automaticamente per nome.</string>
     <string name="guide_mapping_current_manual">Ora: scelta a mano (%1$s).</string>
+    <string name="guide_mapping_switched_off">Proviene da “%1$s”, che è disattivata in Impostazioni → Guida TV.</string>
     <string name="guide_mapping_search">Cerca tra i canali della guida</string>
     <string name="guide_mapping_use_auto">Abbina di nuovo automaticamente</string>
     <string name="guide_mapping_no_results">Nessun canale della guida con quel nome. Prova un nome più corto, oppure attiva una guida per la tua zona in Impostazioni → Guida TV.</string>
