@@ -21,6 +21,7 @@ import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.parser.GuideAddresses
 import app.opentv.data.parser.GuideCompression
 import app.opentv.data.parser.XmltvParser
+import app.opentv.data.remote.AddressLogin
 import app.opentv.data.remote.XtreamApi
 import java.io.InputStream
 import java.util.concurrent.TimeUnit
@@ -220,7 +221,7 @@ class EpgRepository(
         if (trimmed.isEmpty() || feedDao.byUrl(trimmed) != null) return
         feedDao.insert(
             EpgFeed(
-                name = name.trim().ifBlank { trimmed },
+                name = name.trim().takeIf { it.isNotEmpty() && it != trimmed } ?: AddressLogin.withoutLogin(trimmed),
                 url = trimmed,
                 providerSourceId = providerSourceId,
                 enabled = true,
@@ -573,10 +574,10 @@ class EpgRepository(
     }
 
     private fun openUrl(url: String): InputStream {
-        val response = http.newCall(Request.Builder().url(url).build()).execute()
+        val response = http.newCall(Request.Builder().url(AddressLogin.parse(url)).build()).execute()
         if (!response.isSuccessful) {
             response.close()
-            throw IllegalStateException("Guide download failed (HTTP ${response.code}).")
+            throw IllegalStateException(AddressLogin.describeRefusal("Guide", response))
         }
         return response.body?.byteStream()
             ?: throw IllegalStateException("The server returned an empty guide.")

@@ -123,6 +123,8 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
         val syncMessage: String? = null,
         /** The last provider added or changed could not be saved, or nothing could be loaded from it. */
         val saveFailed: Boolean = false,
+        /** Why the last load brought no channels, for the page that stays empty because of it. */
+        val loadError: String? = null,
     )
 
     private val _ui = MutableStateFlow(UiState())
@@ -172,7 +174,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun saveAndSync(draft: Source, adding: Boolean, onSaved: (Long) -> Unit = {}, onDone: (Boolean) -> Unit = {}) {
         viewModelScope.launch {
-            _ui.value = _ui.value.copy(syncing = true, syncMessage = "Saving source…", saveFailed = false)
+            _ui.value = _ui.value.copy(syncing = true, syncMessage = "Saving source…", saveFailed = false, loadError = null)
             val ready = try {
                 graph.sourceRepository.prepared(draft)
             } catch (e: CancellationException) {
@@ -209,7 +211,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
             }
             when (result) {
                 is CatalogRepository.SyncResult.Failed -> {
-                    _ui.value = _ui.value.copy(syncing = false, syncMessage = result.reason, saveFailed = true)
+                    _ui.value = _ui.value.copy(syncing = false, syncMessage = result.reason, saveFailed = true, loadError = result.reason)
                     onDone(false)
                     return@launch
                 }
@@ -291,10 +293,14 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
             val now = System.currentTimeMillis()
             var channels = 0
             var problems = 0
+            var loadError: String? = null
             for (source in graph.sourceRepository.enabled()) {
                 when (val result = graph.catalogRepository.sync(source, now)) {
                     is CatalogRepository.SyncResult.Success -> channels += result.channelCount
-                    is CatalogRepository.SyncResult.Failed -> problems++
+                    is CatalogRepository.SyncResult.Failed -> {
+                        problems++
+                        loadError = loadError ?: result.reason
+                    }
                 }
             }
             val summary = graph.epgRepository.syncAll(now, force = true)
@@ -302,6 +308,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { graph.recordingEngine.rescanSeriesRules() }
             _ui.value = _ui.value.copy(
                 syncing = false,
+                loadError = loadError,
                 syncMessage = if (problems == 0) {
                     "Refreshed $channels channels, guide matched " +
                         "${summary.channelsMatched} of ${summary.channelsTotal}."

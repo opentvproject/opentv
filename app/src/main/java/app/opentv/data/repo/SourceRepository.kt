@@ -8,6 +8,7 @@ package app.opentv.data.repo
 import app.opentv.data.db.SourceDao
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.remote.AddressLogin
 import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.server.HomeDevices
@@ -89,9 +90,12 @@ class SourceRepository(
                     val local = localFile(source.url)
                     when {
                         // A network playlist is still only checked on first sync: fetching it
-                        // here would download the whole thing twice to learn nothing new.
-                        local == null ->
+                        // here would download the whole thing twice to learn nothing new. All
+                        // that can be told here is whether it is an address at all.
+                        local == null -> {
+                            AddressLogin.parse(normaliseUrl(source.url, source.kind))
                             "Playlist address looks valid. It will be checked on first sync."
+                        }
                         !local.exists() -> error("No file at ${local.path}")
                         !local.isFile -> error("${local.path} is a folder, not a playlist file")
                         !local.canRead() -> error(

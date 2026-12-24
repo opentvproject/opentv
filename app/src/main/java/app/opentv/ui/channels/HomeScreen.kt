@@ -153,6 +153,7 @@ fun HomeScreen(
     onProviderSetup: () -> Unit,
     onRefresh: () -> Unit,
     onPlayCatchup: (mediaKey: String, url: String, title: String, ua: String) -> Unit = { _, _, _, _ -> },
+    loadError: String? = null,
     viewModel: ChannelsViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -923,7 +924,7 @@ fun HomeScreen(
                         onEditProvider = onProviderSetup,
                         allSwitchedOff = true,
                     )
-                    hasSources -> ChannelsErrorState(onRetry = onRefresh, onEditProvider = onProviderSetup)
+                    hasSources -> ChannelsErrorState(onRetry = onRefresh, onEditProvider = onProviderSetup, reason = loadError)
                     else -> EmptyState(onAddSource)
                 }
             } else {
@@ -1957,7 +1958,12 @@ private fun NoChannelsHere() {
  * "Loading your channels" spinner with something the user can act on.
  */
 @Composable
-private fun ChannelsErrorState(onRetry: () -> Unit, onEditProvider: () -> Unit, allSwitchedOff: Boolean = false) {
+private fun ChannelsErrorState(
+    onRetry: () -> Unit,
+    onEditProvider: () -> Unit,
+    allSwitchedOff: Boolean = false,
+    reason: String? = null,
+) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -1974,6 +1980,15 @@ private fun ChannelsErrorState(onRetry: () -> Unit, onEditProvider: () -> Unit, 
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
+            if (reason != null) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    reason,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center,
+                )
+            }
             Spacer(Modifier.height(20.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (!allSwitchedOff) androidx.compose.material3.Button(onClick = onRetry) {

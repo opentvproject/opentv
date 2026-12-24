@@ -30,6 +30,7 @@ import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.parser.M3uParser
 import app.opentv.data.parser.RadioMarks
 import app.opentv.data.parser.VodTitleCleaner
+import app.opentv.data.remote.AddressLogin
 import app.opentv.data.remote.HdHomeRunApi
 import app.opentv.data.remote.PortalTitle
 import app.opentv.data.remote.StalkerApi
@@ -1325,13 +1326,13 @@ class CatalogRepository(
             file.inputStream().use { M3uParser.parse(it, source.id) }
         } else {
             val request = Request.Builder()
-                .url(source.url)
+                .url(AddressLogin.parse(source.url))
                 .header("User-Agent", source.userAgent)
                 .build()
 
             http.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) {
-                    return SyncResult.Failed("Playlist download failed (HTTP ${response.code}).", null)
+                    return SyncResult.Failed(AddressLogin.describeRefusal("Playlist", response), null)
                 }
                 val stream = response.body?.byteStream()
                     ?: return SyncResult.Failed("The playlist was empty.", null)

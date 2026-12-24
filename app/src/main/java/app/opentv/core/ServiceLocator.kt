@@ -16,6 +16,8 @@ import app.opentv.backup.BackupManager
 import app.opentv.backup.Restores
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.SourceKind
+import app.opentv.data.parser.GuideAddresses
+import app.opentv.data.remote.AddressLogin
 import app.opentv.data.remote.HdHomeRunApi
 import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.StremioClient
@@ -49,6 +51,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 
@@ -113,7 +116,17 @@ object ServiceLocator {
                 // Here and not on each client, because all the others are made from this one: films,
                 // posters, downloads and casting all need a media server's login.
                 .addNetworkInterceptor(ServerAuth(serverDevice) { signedInServers.now() })
+                // The same goes for the login in a playlist's or a guide's address.
+                .also(addressLogin::on)
                 .build()
+        }
+
+        /** Signs in with the logins in the addresses the user typed in, for whatever is on those servers. */
+        val addressLogin: AddressLogin by lazy {
+            AddressLogin {
+                database.sources().observeAll().first().flatMap { listOf(it.url) + GuideAddresses.split(it.epgUrl) } +
+                    database.epgFeeds().all().mapNotNull { it.url }
+            }
         }
 
         /** A backup, or a copy from another device, that is being put back. */

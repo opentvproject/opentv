@@ -58,7 +58,7 @@ object ExternalPlayer {
         StreamsInUse.set(this, address)
         launch(
             context,
-            raw = graph.mediaServers.withLogin(address),
+            raw = graph.addressLogin.withLogin(graph.mediaServers.withLogin(address)),
             title = channel.shownName,
             defaultUserAgent = source?.userAgent ?: Source.DEFAULT_USER_AGENT,
             chooserTitle = if (chooser) context.getString(R.string.guide_play_channel_with) else null,
@@ -85,7 +85,8 @@ object ExternalPlayer {
                 Toast.makeText(context, e.message ?: PlaybackErrors.notOpened(), Toast.LENGTH_LONG).show()
                 return@launch
             }
-            launch(context, graph.mediaServers.withLogin(address), title, userAgent, context.getString(R.string.vod_play_with), startMs)
+            val withLogin = graph.addressLogin.withLogin(graph.mediaServers.withLogin(address))
+            launch(context, withLogin, title, userAgent, context.getString(R.string.vod_play_with), startMs)
         }
     }
 

@@ -347,7 +347,7 @@ class XtreamApi(
         val response = http.newCall(request(source, url)).execute()
         if (!response.isSuccessful) {
             response.close()
-            throw XtreamException("Guide download failed (HTTP ${response.code}).")
+            throw XtreamException(AddressLogin.describeRefusal("Guide", response))
         }
         response.body?.byteStream()
             ?: throw XtreamException("The server returned an empty guide.")
@@ -442,7 +442,7 @@ class XtreamApi(
 
     private fun endpoint(source: Source, file: String): HttpUrl =
         endpointUrl(source.url, file)
-            ?: throw XtreamException("\"${source.url}\" is not a valid server address.")
+            ?: throw XtreamException("\"${AddressLogin.withoutLogin(source.url)}\" is not a valid server address.")
 
     /** The server address streams hang off, with no trailing slash, path prefix and all. */
     private fun root(source: Source): String = source.url.trimEnd('/')

@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.IntSize
 import androidx.test.platform.app.InstrumentationRegistry
 import app.opentv.MainActivity
@@ -116,6 +117,13 @@ internal class AppDriver(private val remote: Boolean) : Closeable {
     fun tap(what: String) {
         val button = nodes().last { what in it.words() && SemanticsActions.OnClick in it.config }
         button.config[SemanticsActions.OnClick].action!!.invoke()
+        settle()
+    }
+
+    /** Puts [text] into the box that says [what]. */
+    fun type(what: String, text: String) {
+        val box = nodes().last { what in it.words() && SemanticsActions.SetText in it.config }
+        box.config[SemanticsActions.SetText].action!!.invoke(AnnotatedString(text))
         settle()
     }
 

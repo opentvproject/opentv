@@ -181,6 +181,8 @@ fun MainScreen(
     hasSources: Boolean,
     /** False when no provider has channels at all, as with a media server: Live TV has no tab then. */
     hasLiveTv: Boolean,
+    /** Why there are no channels, if the last load failed. */
+    loadError: String?,
     /** A provider that has just been added, to show now. [onAddedShown] is called once it is. */
     added: SourcesViewModel.Added?,
     onAddedShown: () -> Unit,
@@ -310,6 +312,7 @@ fun MainScreen(
                     onProviderSetup = onProviderSetup,
                     onRefresh = onRefresh,
                     onPlayCatchup = onPlayCatchup,
+                    loadError = loadError,
                 )
                 Tab.MOVIES -> MoviesScreen(
                     onOpenAddonTitle = onOpenAddonTitle,
