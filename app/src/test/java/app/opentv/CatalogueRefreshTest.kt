@@ -91,6 +91,20 @@ class CatalogueRefreshTest {
         db.channels().userStateForSource(sourceId).firstOrNull { it.streamId == streamId }
 
     @Test
+    fun `a refresh keeps user edits beyond the first batch and prunes only missing channels`() = runBlocking<Unit> {
+        db.channels().upsertAll(listOf(channel("1001", favourite = true, customName = "News"), channel("old")))
+        val before = checkNotNull(byStreamId("1001"))
+        refresh((1..1001).map { channel(it.toString()) })
+
+        val after = checkNotNull(byStreamId("1001"))
+        assertThat(after.id).isEqualTo(before.id)
+        assertThat(after.favourite).isTrue()
+        assertThat(after.customName).isEqualTo("News")
+        assertThat(byStreamId("old")).isNull()
+        assertThat(db.channels().userStateForSource(sourceId)).hasSize(1001)
+    }
+
+    @Test
     fun `a favourite survives a refresh`() = runBlocking<Unit> {
         db.channels().upsertAll(listOf(channel("a", favourite = true)))
 
