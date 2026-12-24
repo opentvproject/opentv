@@ -44,7 +44,8 @@ class RemoteButtonsInFilmsTest {
                 onPlayNext = { _, _, _ -> }, onBack = {},
             )
         }
-        screen.until("the film") { screen.hasButton("Pause") }
+        // It says so in words once the remote is on it.
+        screen.until("the film") { "Pause" in screen.texts() }
     }
 
     @After

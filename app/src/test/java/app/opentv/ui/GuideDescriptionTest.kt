@@ -290,18 +290,22 @@ class GuideDescriptionTest {
     @Test
     @Config(qualifiers = TELEVISION)
     fun `with many providers for a channel, each has a whole button`() {
+        val providers = listOf(1L) + (11L..22L)
         runBlocking {
-            for (id in 2L..6L) {
-                graph.database.sources().insert(Source(id = id, name = "Provider $id", kind = SourceKind.M3U, url = server.url))
+            // Letters have next to no width here, so it takes many of them to fill a row.
+            providers.drop(1).forEach { id ->
+                graph.database.sources().insert(Source(id = id, name = "Provider $id".padEnd(200, '.'), kind = SourceKind.M3U, url = server.url))
                 graph.database.categories().upsertAll(listOf(Category("b", id, "Bulletins", StreamKind.LIVE)))
-                graph.database.channels().upsertAll(listOf(channel(10 * id, "Harbour").copy(sourceId = id, epgChannelId = "g1")))
             }
+            graph.database.channels().upsertAll(
+                providers.map { channel(if (it == 1L) 1 else 10 * it, "Harbour").copy(sourceId = it, epgChannelId = "g1", groupKey = "harbour") },
+            )
         }
         launch(AppSettings.AppMode.TV)
         app.press(KEYCODE_DPAD_CENTER)
-        val buttons = (2..6).map { app.size("Provider $it") }
-        assertThat(buttons.map { it.height }.toSet()).hasSize(1)
-        assertThat(buttons.minOf { it.width }).isGreaterThan(buttons.first().height)
+        app.waitFor("the providers to record from") { shows("Record from") }
+        // In a row there was no room for all of them, and the last ones were tall lines.
+        assertThat(providers.drop(1).map { app.size("Provider $it") }.toSet()).hasSize(1)
     }
 
     private companion object {
