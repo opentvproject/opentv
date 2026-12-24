@@ -1387,6 +1387,7 @@
     <string name="copy_start">Alles kopieren</string>
     <string name="copy_on_other_device">Auf dem anderen Gerät: Einstellungen → Sync → Empfangen. Ist OpenTV dort neu installiert, wähle auf der ersten Seite „Von anderem Gerät kopieren“. Wähle dann dieses Gerät aus und gib den Code ein:</string>
     <string name="copy_from_device">Von anderem Gerät kopieren</string>
+    <string name="restore_backup">Sicherung wiederherstellen</string>
     <string name="copy_confirm_title">Alles auf dieses Gerät kopieren?</string>
     <string name="copy_confirm_desc">Was hier schon eingerichtet ist, bleibt erhalten, und der Rest kommt dazu.</string>
     <string name="copy_confirm_button">Kopieren</string>

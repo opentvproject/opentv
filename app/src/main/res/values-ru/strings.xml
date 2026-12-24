@@ -1417,6 +1417,7 @@
     <string name="copy_start">Скопировать всё</string>
     <string name="copy_on_other_device">На другом устройстве: Настройки → Синхронизация → Получить. Если OpenTV там ещё не настроен, нажмите «Скопировать с другого устройства» на первом экране. Затем выберите это устройство и введите код:</string>
     <string name="copy_from_device">Скопировать с другого устройства</string>
+    <string name="restore_backup">Восстановить резервную копию</string>
     <string name="copy_confirm_title">Скопировать всё на это устройство?</string>
     <string name="copy_confirm_desc">То, что здесь уже настроено, сохранится, а остальное добавится.</string>
     <string name="copy_confirm_button">Скопировать</string>

@@ -1387,6 +1387,7 @@
     <string name="copy_start">Her şeyi kopyala</string>
     <string name="copy_on_other_device">Diğer cihazda: Ayarlar → Senkronizasyon → Al. OpenTV orada yeni kurulduysa ilk sayfada “Başka bir cihazdan kopyala” düğmesine basın. Ardından bu cihazı seçin ve kodu girin:</string>
     <string name="copy_from_device">Başka bir cihazdan kopyala</string>
+    <string name="restore_backup">Bir yedeği geri yükle</string>
     <string name="copy_confirm_title">Her şey bu cihaza kopyalansın mı?</string>
     <string name="copy_confirm_desc">Burada zaten kurulu olanlar korunur, geri kalanlar eklenir.</string>
     <string name="copy_confirm_button">Kopyala</string>

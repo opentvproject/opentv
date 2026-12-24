@@ -1388,6 +1388,7 @@
     <string name="copy_start">Kopioi kaikki</string>
     <string name="copy_on_other_device">Toisella laitteella: Asetukset → Synkronointi → Vastaanota. Jos OpenTV on juuri asennettu siihen, valitse ensimmäisellä sivulla ”Kopioi toiselta laitteelta”. Valitse tämä laite ja syötä koodi:</string>
     <string name="copy_from_device">Kopioi toiselta laitteelta</string>
+    <string name="restore_backup">Palauta varmuuskopio</string>
     <string name="copy_confirm_title">Kopioidaanko kaikki tälle laitteelle?</string>
     <string name="copy_confirm_desc">Tälle laitteelle jo määritetyt tiedot säilyvät, ja loput lisätään.</string>
     <string name="copy_confirm_button">Kopioi</string>

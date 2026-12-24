@@ -1504,6 +1504,7 @@
     <string name="copy_start">Copy everything</string>
     <string name="copy_on_other_device">On the other device: Settings → Sync → Receive. If OpenTV is new there, choose “Copy from another device” on its first page. Pick this device and type in the code:</string>
     <string name="copy_from_device">Copy from another device</string>
+    <string name="restore_backup">Restore a backup</string>
     <string name="copy_confirm_title">Copy everything to this device?</string>
     <string name="copy_confirm_desc">What\'s set up here already is kept, and the rest is added.</string>
     <string name="copy_confirm_button">Copy</string>

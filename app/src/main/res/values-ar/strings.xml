@@ -1448,6 +1448,7 @@
     <string name="copy_start">نسخ كل شيء</string>
     <string name="copy_on_other_device">على الجهاز الآخر: الإعدادات ← المزامنة ← استقبال. إذا كنت تستخدم OpenTV عليه لأول مرة، فاختر «النسخ من جهاز آخر» في الصفحة الأولى. ثم اختر هذا الجهاز وأدخل الرمز:</string>
     <string name="copy_from_device">النسخ من جهاز آخر</string>
+    <string name="restore_backup">استعادة نسخة احتياطية</string>
     <string name="copy_confirm_title">نسخ كل شيء إلى هذا الجهاز؟</string>
     <string name="copy_confirm_desc">يبقى ما تم إعداده هنا مسبقًا كما هو، ويُضاف الباقي.</string>
     <string name="copy_confirm_button">نسخ</string>

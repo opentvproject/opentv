@@ -1403,6 +1403,7 @@
     <string name="copy_start">Kopiraj sve</string>
     <string name="copy_on_other_device">Na drugom uređaju: Postavke → Sinkronizacija → Primi. Ako ondje tek počinjete s OpenTV-om, na prvoj stranici odaberite „Kopiraj s drugog uređaja”. Zatim odaberite ovaj uređaj i upišite kod:</string>
     <string name="copy_from_device">Kopiraj s drugog uređaja</string>
+    <string name="restore_backup">Vrati sigurnosnu kopiju</string>
     <string name="copy_confirm_title">Kopirati sve na ovaj uređaj?</string>
     <string name="copy_confirm_desc">Sve što je ovdje već postavljeno zadržava se, a ostalo se dodaje.</string>
     <string name="copy_confirm_button">Kopiraj</string>

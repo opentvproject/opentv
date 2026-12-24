@@ -1387,6 +1387,7 @@
     <string name="copy_start">Alles kopiëren</string>
     <string name="copy_on_other_device">Op het andere apparaat: Instellingen → Synchroniseren → Ontvangen. Is OpenTV daar net geïnstalleerd, kies dan op de eerste pagina “Kopiëren vanaf ander apparaat”. Kies dit apparaat en typ de code in:</string>
     <string name="copy_from_device">Kopiëren vanaf ander apparaat</string>
+    <string name="restore_backup">Back-up herstellen</string>
     <string name="copy_confirm_title">Alles naar dit apparaat kopiëren?</string>
     <string name="copy_confirm_desc">Wat hier al is ingesteld, blijft behouden en de rest wordt toegevoegd.</string>
     <string name="copy_confirm_button">Kopiëren</string>
