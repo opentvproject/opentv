@@ -1602,15 +1602,8 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * Recomputes the computed home rows (Recommended + by-genre) from a SINGLE scan of the library.
-     *
-     * The reactive rows (recently-added, continue-watching) keep themselves current, so this only
-     * covers the computed feeds. On a 20k-title library the old version was the lag: it read the
-     * whole movie table three times over (recommended + movie genres, plus a profile-change reload)
-     * and again on every tab re-open. Now [allMovies]/[allSeries] are read once and reused for the
-     * recommended row and every genre row, off the main thread, and a `(profile, movieCount,
-     * seriesCount)` guard skips the work entirely unless the profile changed or the catalogue grew —
-     * so re-opening Movies/Shows is free and a post-sync refresh still fills the rows in.
+     * Recompute recommendations and genre shelves only for a changed library or profile.
+     * The repository ranks lightweight cursor rows before fetching the titles to display.
      */
     fun loadHomeFeeds() {
         viewModelScope.launch {
@@ -1626,8 +1619,6 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
                 // or provider, other hidden categories, or a catalogue whose size moved gets past here.
                 val wanted = HomeFeedsKey(profileId, sourceId, movieCount, seriesCount, closedTitles.first())
                 if (loadedHomeFeeds != wanted) {
-                    // Keep the full catalogue scans sequential: a large Movies list should be eligible
-                    // for collection before the full Shows list is loaded.
                     loadMovieHomeFeeds(profileId, sourceId, round)
                     loadSeriesHomeFeeds(sourceId, round)
                 }
@@ -1641,22 +1632,17 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun loadMovieHomeFeeds(profileId: Long, sourceId: Long?, round: Int) {
-        val movies = runCatching { graph.catalogRepository.allMovies(sourceId) }.getOrDefault(emptyList())
-        val recommended = runCatching {
-            graph.catalogRepository.recommendedMoviesFrom(movies, profileId)
-        }.getOrDefault(emptyList())
-        val genres = runCatching {
-            graph.catalogRepository.moviesByGenreFrom(movies)
-        }.getOrDefault(emptyList())
+        val (recommended, genres) = runCatching {
+            graph.catalogRepository.movieHome(profileId, sourceId)
+        }.getOrDefault(emptyList<Movie>() to emptyList())
         if (homeFeedsRound != round) return
         _recommendedMovies.value = recommended
         _movieGenreRows.value = genres
     }
 
     private suspend fun loadSeriesHomeFeeds(sourceId: Long?, round: Int) {
-        val shows = runCatching { graph.catalogRepository.allSeries(sourceId) }.getOrDefault(emptyList())
         val genres = runCatching {
-            graph.catalogRepository.seriesByGenreFrom(shows)
+            graph.catalogRepository.seriesHome(sourceId)
         }.getOrDefault(emptyList())
         if (homeFeedsRound != round) return
         _seriesGenreRows.value = genres
