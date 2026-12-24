@@ -1388,6 +1388,7 @@
     <string name="copy_start">Minden másolása</string>
     <string name="copy_on_other_device">A másik eszközön: Beállítások → Szinkronizálás → Fogadás. Ha ott most kezdi használni az OpenTV-t, az első oldalon válassza a „Másolás másik eszközről” lehetőséget. Ezután válassza ki ezt az eszközt, és írja be a kódot:</string>
     <string name="copy_from_device">Másolás másik eszközről</string>
+    <string name="restore_backup">Biztonsági mentés visszaállítása</string>
     <string name="copy_confirm_title">Mindent átmásol erre az eszközre?</string>
     <string name="copy_confirm_desc">Ami itt már be van állítva, megmarad, a többi pedig hozzáadódik.</string>
     <string name="copy_confirm_button">Másolás</string>

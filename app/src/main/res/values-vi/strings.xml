@@ -1372,6 +1372,7 @@
     <string name="copy_start">Sao chép tất cả</string>
     <string name="copy_on_other_device">Trên thiết bị kia: Cài đặt → Đồng bộ → Nhận. Nếu thiết bị đó mới cài OpenTV, hãy chọn “Sao chép từ thiết bị khác” ở trang đầu tiên. Sau đó chọn thiết bị này và nhập mã:</string>
     <string name="copy_from_device">Sao chép từ thiết bị khác</string>
+    <string name="restore_backup">Khôi phục bản sao lưu</string>
     <string name="copy_confirm_title">Sao chép tất cả vào thiết bị này?</string>
     <string name="copy_confirm_desc">Những gì đã thiết lập ở đây được giữ nguyên, phần còn lại sẽ được thêm vào.</string>
     <string name="copy_confirm_button">Sao chép</string>

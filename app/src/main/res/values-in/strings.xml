@@ -1372,6 +1372,7 @@
     <string name="copy_start">Salin semuanya</string>
     <string name="copy_on_other_device">Di perangkat lain: Pengaturan → Sinkron → Terima. Jika OpenTV baru dipasang di sana, pilih “Salin dari perangkat lain” di halaman pertamanya. Lalu pilih perangkat ini dan masukkan kodenya:</string>
     <string name="copy_from_device">Salin dari perangkat lain</string>
+    <string name="restore_backup">Pulihkan cadangan</string>
     <string name="copy_confirm_title">Salin semuanya ke perangkat ini?</string>
     <string name="copy_confirm_desc">Yang sudah diatur di sini tetap ada, dan sisanya ditambahkan.</string>
     <string name="copy_confirm_button">Salin</string>

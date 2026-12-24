@@ -1387,6 +1387,7 @@
     <string name="copy_start">Kopier alt</string>
     <string name="copy_on_other_device">På den andre enheten: Innstillinger → Synkronisering → Motta. Hvis OpenTV er nyinstallert der, velger du «Kopier fra en annen enhet» på den første siden. Velg denne enheten og skriv inn koden:</string>
     <string name="copy_from_device">Kopier fra en annen enhet</string>
+    <string name="restore_backup">Gjenopprett en sikkerhetskopi</string>
     <string name="copy_confirm_title">Kopiere alt til denne enheten?</string>
     <string name="copy_confirm_desc">Det som allerede er satt opp her, beholdes, og resten legges til.</string>
     <string name="copy_confirm_button">Kopier</string>

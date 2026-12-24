@@ -1418,6 +1418,7 @@
     <string name="copy_start">Skopírovať všetko</string>
     <string name="copy_on_other_device">Na druhom zariadení: Nastavenia → Synchronizácia → Prijať. Ak tam s OpenTV ešte len začínate, vyberte na prvej stránke „Skopírovať z iného zariadenia“. Potom zvoľte toto zariadenie a zadajte kód:</string>
     <string name="copy_from_device">Skopírovať z iného zariadenia</string>
+    <string name="restore_backup">Obnoviť zálohu</string>
     <string name="copy_confirm_title">Skopírovať všetko do tohto zariadenia?</string>
     <string name="copy_confirm_desc">Čo je tu už nastavené, zostane a zvyšok sa pridá.</string>
     <string name="copy_confirm_button">Skopírovať</string>

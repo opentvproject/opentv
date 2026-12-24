@@ -1403,6 +1403,7 @@
     <string name="copy_start">Copiază tot</string>
     <string name="copy_on_other_device">Pe celălalt dispozitiv: Setări → Sincronizare → Primește. Dacă tocmai ai instalat OpenTV acolo, alege „Copiază de pe alt dispozitiv” pe prima pagină. Apoi selectează acest dispozitiv și introdu codul:</string>
     <string name="copy_from_device">Copiază de pe alt dispozitiv</string>
+    <string name="restore_backup">Restaurează un backup</string>
     <string name="copy_confirm_title">Copiezi totul pe acest dispozitiv?</string>
     <string name="copy_confirm_desc">Ce este deja configurat aici se păstrează, iar restul se adaugă.</string>
     <string name="copy_confirm_button">Copiază</string>

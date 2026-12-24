@@ -871,6 +871,13 @@ class CatalogRepository(
     suspend fun setChannelFavourite(id: Long, favourite: Boolean) =
         channelDao.setFavourite(id, favourite)
 
+    /** Takes the star off the favourites that are only listed as another one's double, see [doubled]. */
+    suspend fun removeDoubledFavourites() {
+        if (!settings.favouritesMayBeDoubled) return
+        listedFavourites().doubled(settings.favouriteOrder.value).forEach { setChannelFavourite(it.id, false) }
+        settings.favouritesMayBeDoubled = false
+    }
+
     suspend fun setChannelHidden(id: Long, hidden: Boolean) = channelDao.setHidden(id, hidden)
 
     /**
@@ -960,7 +967,21 @@ class CatalogRepository(
     // --- Sync helpers: read/apply curation by stable stream URL ---
     suspend fun favouriteChannelUrls(): List<String> = channelDao.favouriteUrls()
     suspend fun hiddenChannelUrls(): List<String> = channelDao.hiddenUrls()
-    suspend fun markChannelFavouriteByUrl(url: String) = channelDao.markFavouriteByUrl(url)
+
+    /**
+     * Stars one channel for each of [urls]. Where several providers have it, starring them all would make
+     * several favourites of one (#155). So it is one that can be seen, and none if one of those is starred.
+     */
+    suspend fun markChannelsFavouriteByUrl(urls: Collection<String>) {
+        if (urls.isEmpty()) return
+        val visible = observeVisible().first()
+        for (url in urls.distinct()) {
+            val copies = channelDao.allAtAddress(url)
+            val channel = copies.firstOrNull(visible::lists) ?: copies.firstOrNull() ?: continue
+            if (!channel.favourite) channelDao.setFavourite(channel.id, true)
+        }
+    }
+
     suspend fun markChannelHiddenByUrl(url: String) = channelDao.markHiddenByUrl(url)
     suspend fun favouriteMovieUrls(): List<String> = movieDao.favouriteUrls()
     suspend fun markMovieFavouriteByUrl(url: String) = movieDao.markFavouriteByUrl(url)

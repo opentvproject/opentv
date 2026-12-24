@@ -1388,6 +1388,7 @@
     <string name="copy_start">Αντιγραφή όλων</string>
     <string name="copy_on_other_device">Στην άλλη συσκευή: Ρυθμίσεις → Συγχρονισμός → Λήψη. Αν χρησιμοποιείτε εκεί το OpenTV για πρώτη φορά, επιλέξτε «Αντιγραφή από άλλη συσκευή» στην πρώτη σελίδα. Μετά επιλέξτε αυτή τη συσκευή και πληκτρολογήστε τον κωδικό:</string>
     <string name="copy_from_device">Αντιγραφή από άλλη συσκευή</string>
+    <string name="restore_backup">Επαναφορά αντιγράφου ασφαλείας</string>
     <string name="copy_confirm_title">Αντιγραφή όλων σε αυτή τη συσκευή;</string>
     <string name="copy_confirm_desc">Ό,τι έχει ήδη ρυθμιστεί εδώ διατηρείται και τα υπόλοιπα προστίθενται.</string>
     <string name="copy_confirm_button">Αντιγραφή</string>

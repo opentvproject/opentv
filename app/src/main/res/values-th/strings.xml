@@ -1373,6 +1373,7 @@
     <string name="copy_start">คัดลอกทุกอย่าง</string>
     <string name="copy_on_other_device">บนอุปกรณ์อีกเครื่อง: การตั้งค่า → ซิงค์ → รับ หากเพิ่งเริ่มใช้ OpenTV บนเครื่องนั้น ให้เลือก “คัดลอกจากอุปกรณ์อื่น” ในหน้าแรก จากนั้นเลือกอุปกรณ์นี้และป้อนรหัส:</string>
     <string name="copy_from_device">คัดลอกจากอุปกรณ์อื่น</string>
+    <string name="restore_backup">กู้คืนข้อมูลสำรอง</string>
     <string name="copy_confirm_title">คัดลอกทุกอย่างมายังอุปกรณ์นี้ไหม</string>
     <string name="copy_confirm_desc">สิ่งที่ตั้งค่าไว้ที่นี่แล้วจะยังอยู่ ส่วนที่เหลือจะถูกเพิ่มเข้ามา</string>
     <string name="copy_confirm_button">คัดลอก</string>

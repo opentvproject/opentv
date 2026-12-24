@@ -1373,6 +1373,7 @@
     <string name="copy_start">すべてコピー</string>
     <string name="copy_on_other_device">もう一方の端末で：設定 → 同期 → 受信を選んでください。その端末でOpenTVを初めて使う場合は、最初の画面で「別の端末からコピー」を選びます。続いてこの端末を選び、次のコードを入力してください：</string>
     <string name="copy_from_device">別の端末からコピー</string>
+    <string name="restore_backup">バックアップを復元</string>
     <string name="copy_confirm_title">この端末にすべてコピーしますか？</string>
     <string name="copy_confirm_desc">この端末で設定済みのものはそのまま残り、それ以外が追加されます。</string>
     <string name="copy_confirm_button">コピー</string>

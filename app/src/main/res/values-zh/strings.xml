@@ -1373,6 +1373,7 @@
     <string name="copy_start">全部复制</string>
     <string name="copy_on_other_device">在另一台设备上：设置 → 同步 → 接收。如果那台设备首次使用 OpenTV，请在第一个页面选择“从其他设备复制”。然后选择本设备并输入代码：</string>
     <string name="copy_from_device">从其他设备复制</string>
+    <string name="restore_backup">恢复备份</string>
     <string name="copy_confirm_title">将全部内容复制到本设备？</string>
     <string name="copy_confirm_desc">本设备上已设置的内容会保留，其余内容会添加进来。</string>
     <string name="copy_confirm_button">复制</string>

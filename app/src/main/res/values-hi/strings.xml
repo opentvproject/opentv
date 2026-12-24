@@ -1388,6 +1388,7 @@
     <string name="copy_start">सब कुछ कॉपी करें</string>
     <string name="copy_on_other_device">दूसरे डिवाइस पर: सेटिंग्स → सिंक → प्राप्त करें। अगर वहां OpenTV नया है, तो उसके पहले पेज पर “दूसरे डिवाइस से कॉपी करें” चुनें। फिर यह डिवाइस चुनें और यह कोड टाइप करें:</string>
     <string name="copy_from_device">दूसरे डिवाइस से कॉपी करें</string>
+    <string name="restore_backup">बैकअप रीस्टोर करें</string>
     <string name="copy_confirm_title">इस डिवाइस पर सब कुछ कॉपी करें?</string>
     <string name="copy_confirm_desc">यहां पहले से जो सेट है वह बना रहेगा, और बाकी जोड़ दिया जाएगा।</string>
     <string name="copy_confirm_button">कॉपी करें</string>

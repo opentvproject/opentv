@@ -181,7 +181,8 @@ class BackupManager(
             val needLogin = ArrayList<String>()
             val copies = HashMap<Long, List<BackupStream>>()
             for (backup in file.sources) {
-                val match = existing.firstOrNull { BackupCodec.sameProvider(it, backup) }
+                // Each of them once: two logins at one provider look the same in a backup without logins.
+                val match = existing.firstOrNull { it.id !in idMap.values && BackupCodec.sameProvider(it, backup) }
                 if (match != null) {
                     idMap[backup.ref] = match.id
                     reused++
@@ -208,7 +209,7 @@ class BackupManager(
             }
 
             // 3. Settings.
-            val prefs = BackupCodec.restorePreferences(file.preferences, idMap)
+            val prefs = BackupCodec.restorePreferences(file.preferences, idMap, here = settings.rawPreferences())
             settings.writeRawPreferences(prefs)
 
             // 4. Channel lists for every provider that can sign in, then everything keyed to them.
@@ -382,6 +383,8 @@ class BackupManager(
             orderLeft = emptyList()
             vodLeft?.let { bundle -> vodState?.let { runCatching { it.apply(bundle) } } }
             vodLeft = null
+            // The next start sees which of them are listed. Until then the restored settings aren't in force.
+            settings.favouritesMayBeDoubled = true
         }
 
         val left = Pending(
@@ -441,8 +444,9 @@ class BackupManager(
                 armReminder = { reminder -> Reminders.arm(app, reminder) },
                 vodState = object : VodState {
                     private val engine = SyncEngine(graph)
-                    override suspend fun gather(): String = engine.encode(engine.gather())
-                    override suspend fun apply(bundleJson: String) { engine.apply(engine.decode(bundleJson)) }
+                    override suspend fun gather(): String = engine.encode(engine.gather().forBackup())
+                    // Up to 0.16.2 the whole bundle went into the file.
+                    override suspend fun apply(bundleJson: String) { engine.apply(engine.decode(bundleJson).forBackup()) }
                 },
                 multiviews = MultiviewStore.get(app),
                 onRulesRestored = { graph.recordingEngine.rescanSeriesRules() },

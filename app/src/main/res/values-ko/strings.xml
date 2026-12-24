@@ -1373,6 +1373,7 @@
     <string name="copy_start">모두 복사</string>
     <string name="copy_on_other_device">다른 기기에서: 설정 → 동기화 → 받기를 선택하세요. 그 기기에서 OpenTV를 처음 사용한다면 첫 화면에서 ‘다른 기기에서 복사’를 선택하세요. 그런 다음 이 기기를 선택하고 다음 코드를 입력하세요:</string>
     <string name="copy_from_device">다른 기기에서 복사</string>
+    <string name="restore_backup">백업 복원</string>
     <string name="copy_confirm_title">이 기기로 모두 복사할까요?</string>
     <string name="copy_confirm_desc">여기에 이미 설정된 내용은 그대로 두고 나머지를 추가합니다.</string>
     <string name="copy_confirm_button">복사</string>

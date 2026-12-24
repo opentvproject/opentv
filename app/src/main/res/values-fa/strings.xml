@@ -1388,6 +1388,7 @@
     <string name="copy_start">کپی همه‌چیز</string>
     <string name="copy_on_other_device">در دستگاه دیگر: تنظیمات ← همگام‌سازی ← دریافت. اگر OpenTV آنجا تازه نصب شده است، در صفحه اول آن «کپی از دستگاهی دیگر» را انتخاب کنید. سپس این دستگاه را انتخاب کنید و کد را وارد کنید:</string>
     <string name="copy_from_device">کپی از دستگاهی دیگر</string>
+    <string name="restore_backup">بازیابی نسخه پشتیبان</string>
     <string name="copy_confirm_title">همه‌چیز در این دستگاه کپی شود؟</string>
     <string name="copy_confirm_desc">آنچه از قبل اینجا تنظیم شده است می‌ماند و بقیه به آن اضافه می‌شود.</string>
     <string name="copy_confirm_button">کپی</string>

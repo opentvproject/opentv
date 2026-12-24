@@ -6,6 +6,7 @@
 package app.opentv
 
 import app.opentv.data.model.Channel
+import app.opentv.data.repo.doubled
 import app.opentv.data.repo.inFavouriteOrder
 import app.opentv.data.repo.moveFavouriteIds
 import org.junit.Assert.assertEquals
@@ -64,6 +65,28 @@ class FavouriteOrderTest {
             listOf(3L, 4L, 1L, 5L, 2L),
             moveFavouriteIds(all = listOf(1, 5, 2, 3, 4), moving = listOf(3, 4), anchor = listOf(1), before = true),
         )
+    }
+
+    @Test
+    fun `another provider's copy without a place of its own is a double`() {
+        val favourites = listOf(
+            channel(1), channel(2),
+            // Starred since, with nothing else at its address.
+            channel(3).copy(sourceId = 2),
+            channel(4).copy(sourceId = 2, streamUrl = channel(1).streamUrl),
+            channel(5).copy(sourceId = 3, streamUrl = channel(1).streamUrl),
+            // The same playlist has one address for several channels that wait for something to be on.
+            channel(6).copy(streamUrl = channel(2).streamUrl),
+        )
+        assertEquals(listOf(4L, 5L), ids(favourites.doubled(listOf(2, 1))))
+    }
+
+    @Test
+    fun `copies that the viewer has put in their places, or that nobody has, are left alone`() {
+        val favourites = listOf(channel(1), channel(2).copy(sourceId = 2, streamUrl = channel(1).streamUrl))
+        assertEquals(emptyList<Long>(), ids(favourites.doubled(listOf(1, 2))))
+        assertEquals(emptyList<Long>(), ids(favourites.doubled(listOf(7))))
+        assertEquals(emptyList<Long>(), ids(favourites.doubled(emptyList())))
     }
 
     @Test

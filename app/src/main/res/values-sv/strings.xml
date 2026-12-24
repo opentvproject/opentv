@@ -1387,6 +1387,7 @@
     <string name="copy_start">Kopiera allt</string>
     <string name="copy_on_other_device">På den andra enheten: Inställningar → Synk → Ta emot. Om OpenTV är nyinstallerat där väljer du ”Kopiera från en annan enhet” på första sidan. Välj den här enheten och ange koden:</string>
     <string name="copy_from_device">Kopiera från en annan enhet</string>
+    <string name="restore_backup">Återställ en säkerhetskopia</string>
     <string name="copy_confirm_title">Kopiera allt till den här enheten?</string>
     <string name="copy_confirm_desc">Det som redan är konfigurerat här behålls, och resten läggs till.</string>
     <string name="copy_confirm_button">Kopiera</string>

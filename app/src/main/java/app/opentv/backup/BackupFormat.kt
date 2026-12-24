@@ -234,15 +234,19 @@ object BackupCodec {
     /**
      * The preferences to write back, with provider ids renumbered for this install. An entry
      * scoped to a provider that was not restored is dropped rather than left pointing at whatever
-     * provider happens to have that number here.
+     * provider happens to have that number here. What is switched off or locked [here] already stays so.
      */
-    fun restorePreferences(prefs: Map<String, BackupPref>, sourceIds: Map<Long, Long>): Map<String, Any?> =
+    fun restorePreferences(
+        prefs: Map<String, BackupPref>,
+        sourceIds: Map<Long, Long>,
+        here: Map<String, Any?> = emptyMap(),
+    ): Map<String, Any?> =
         prefs.entries
             .filter { (key, _) -> isPortable(key) }
             .mapNotNull { (key, pref) ->
                 val value = fromPref(pref) ?: return@mapNotNull null
                 if (key in AppSettings.SOURCE_SCOPED_SET_KEYS && value is Set<*>) {
-                    key to value.filterIsInstance<String>().mapNotNull { renumber(it, sourceIds) }.toSet()
+                    key to (here[key] as? Set<*>).orEmpty() + value.filterIsInstance<String>().mapNotNull { renumber(it, sourceIds) }
                 } else {
                     key to value
                 }

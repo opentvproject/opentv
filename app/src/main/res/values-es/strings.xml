@@ -1387,6 +1387,7 @@
     <string name="copy_start">Copiar todo</string>
     <string name="copy_on_other_device">En el otro dispositivo: Ajustes → Sincronizar → Recibir. Si acabas de instalar OpenTV ahí, elige «Copiar desde otro dispositivo» en la primera página. Luego selecciona este dispositivo y escribe el código:</string>
     <string name="copy_from_device">Copiar desde otro dispositivo</string>
+    <string name="restore_backup">Restaurar una copia de seguridad</string>
     <string name="copy_confirm_title">¿Copiar todo a este dispositivo?</string>
     <string name="copy_confirm_desc">Lo que ya está configurado aquí se conserva, y se agrega el resto.</string>
     <string name="copy_confirm_button">Copiar</string>
