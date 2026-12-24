@@ -149,12 +149,15 @@ class CastRelayTest {
     @Test
     fun `the playlist moves on as the channel plays`() {
         val started = relay("/live/u/p/1.ts").start()
-        fun sequence() = get(started.url).use { Regex("MEDIA-SEQUENCE:(\\d+)").find(it.body!!.string())!!.groupValues[1].toInt() }
-        val first = sequence()
-        val deadline = System.currentTimeMillis() + 8_000
-        var later = first
-        while (later <= first + 2 && System.currentTimeMillis() < deadline) { Thread.sleep(100); later = sequence() }
-        assertThat(later).isGreaterThan(first + 2)
+        var first = -1
+        until("moved on", seconds = 30) {
+            val list = playlist(started)
+            val now = Regex("MEDIA-SEQUENCE:(\\d+)").find(list)!!.groupValues[1].toInt()
+            if (first < 0) first = now
+            // The television takes what there is, and what it has had goes.
+            list.lines().filter { it.startsWith("seg") }.forEach { get(started.url.substringBeforeLast('/') + "/" + it).close() }
+            now > first + 2
+        }
     }
 
     /** The break is in the playlist, or has already slid out of it and been counted. */

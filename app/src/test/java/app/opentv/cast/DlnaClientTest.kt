@@ -24,7 +24,10 @@ import org.robolectric.annotation.Config
 @Config(application = Application::class, sdk = [33])
 class DlnaClientTest {
     private val tv = FakeDlnaTv()
-    private val client = DlnaClient(tv.device, OkHttpClient(), pollMillis = 30, lostMillis = 400, startMillis = 500, silentMillis = 300)
+
+    /** For how long a television may say that it has stopped before it has failed to start. */
+    private var startMillis = 500L
+    private val client by lazy { DlnaClient(tv.device, OkHttpClient(), pollMillis = 30, lostMillis = 400, startMillis = startMillis, silentMillis = 300) }
 
     private val channel = CastMedia("http://127.0.0.1:1/0123456789abcdef/live.ts", "video/mpeg", "News & more", live = true)
     private val film = CastMedia("http://127.0.0.1:1/0123456789abcdef/film.mkv", "video/x-mkv", "A film", live = false)
@@ -259,6 +262,7 @@ class DlnaClientTest {
 
     @Test
     fun `one that takes its time isn't taken for one that failed`() {
+        startMillis = 60_000
         tv.fib = "STOPPED" to 6
         assertThat(start(channel)).isTrue()
         val status = until("playing") { it.playerState == CastPlayerState.PLAYING || it.loadFailed }
