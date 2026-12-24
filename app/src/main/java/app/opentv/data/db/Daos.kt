@@ -944,6 +944,13 @@ interface ProgrammeDao {
 @Dao
 interface MovieDao {
     @Query(
+        """SELECT id, genre, rating FROM movies
+        WHERE $MOVIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
+        ORDER BY addedMillis DESC""",
+    )
+    fun homeTitles(sourceId: Long?, closed: String): android.database.Cursor
+
+    @Query(
         """
         SELECT * FROM movies
         WHERE (:sourceId IS NULL OR sourceId = :sourceId)
@@ -1137,6 +1144,16 @@ interface MovieDao {
 
 @Dao
 interface SeriesDao {
+    @Query(
+        """SELECT id, genre FROM series
+        WHERE $SERIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
+        ORDER BY addedMillis DESC""",
+    )
+    fun homeTitles(sourceId: Long?, closed: String): android.database.Cursor
+
+    @Query("SELECT * FROM series WHERE id IN (:ids)")
+    suspend fun byIds(ids: List<Long>): List<Series>
+
     @Query(
         """
         SELECT * FROM series

@@ -462,6 +462,73 @@ class CatalogRepository(
      *  caller that wants to build its own groupings. */
     suspend fun allMovies(sourceId: Long? = null): List<Movie> = withContext(Dispatchers.IO) { movieDao.shown(sourceId, closedFilms()) }
 
+    /** Scan only ranking columns. Fetch full titles (including URLs and artwork) for shelf winners. */
+    internal suspend fun movieHome(profileId: Long, sourceId: Long?) = withContext(Dispatchers.IO) {
+        val watched = watchedMovieIds(profileId)
+        val shelves = movieDao.homeTitles(sourceId, closedFilms()).use { cursor ->
+            homeShelves(cursor, watched)
+        }
+        val movies = movieDao.byIds(shelves.ids()).associateBy { it.id }
+        shelves.recommended.mapNotNull(movies::get) to shelves.groups(movies)
+    }
+
+    internal suspend fun seriesHome(sourceId: Long?) = withContext(Dispatchers.IO) {
+        val shelves = seriesDao.homeTitles(sourceId, closedShows()).use { cursor ->
+            homeShelves(cursor, null)
+        }
+        shelves.groups(seriesDao.byIds(shelves.ids()).associateBy { it.id })
+    }
+
+    private class Shelves(val recommended: List<Long>, val genres: List<GenreGroup<Long>>) {
+        fun ids() = (recommended + genres.flatMap { it.items }).distinct()
+        fun <T : Any> groups(titles: Map<Long, T>) =
+            genres.map { GenreGroup(it.genre, it.items.mapNotNull(titles::get)) }
+    }
+
+    /** A null watch set denotes the series page, which has no recommendation row. */
+    private fun homeShelves(cursor: android.database.Cursor, watched: Set<Long>?): Shelves {
+        val affinity = HashMap<String, Int>()
+        if (!watched.isNullOrEmpty()) {
+            while (cursor.moveToNext()) {
+                if (cursor.getLong(0) !in watched) continue
+                for (genre in splitGenres(cursor.getString(1))) affinity[genre] = (affinity[genre] ?: 0) + 1
+            }
+            cursor.moveToPosition(-1)
+        }
+
+        class Bucket {
+            var count = 0
+            val ids = mutableListOf<Long>()
+        }
+        class Candidate(val id: Long, val score: Int, val rating: Double, val position: Int)
+        // The cursor is newest first. Keep the worst entry at the head, dropping it at 31.
+        val order = compareBy<Candidate> { it.score }.thenBy { it.rating }.thenByDescending { it.position }
+        val best = java.util.PriorityQueue(30, order)
+        val buckets = linkedMapOf<String, Bucket>()
+        while (cursor.moveToNext()) {
+            val id = cursor.getLong(0)
+            var score = 0
+            for (genre in splitGenres(cursor.getString(1))) {
+                val bucket = buckets.getOrPut(genre) { Bucket() }
+                if (bucket.count++ < 30) bucket.ids.add(id)
+                score += affinity[genre] ?: 0
+            }
+            if (watched == null || id in watched) continue
+            val rating = if (cursor.isNull(2)) -1.0 else cursor.getDouble(2)
+            if (best.size == 30) {
+                val worst = best.element()
+                if (score < worst.score || (score == worst.score && rating <= worst.rating)) continue
+                best.remove()
+            }
+            best.add(Candidate(id, score, rating, cursor.position))
+        }
+        val ranked = best.sortedWith(order.reversed())
+        val recommended = if (ranked.firstOrNull()?.score == 0) ranked else ranked.takeWhile { it.score > 0 }
+        val genres = buckets.entries.sortedByDescending { it.value.count }.take(12)
+            .map { GenreGroup(it.key, it.value.ids) }
+        return Shelves(recommended.map { it.id }, genres)
+    }
+
     /** Every series, newest first. See [allMovies]. */
     suspend fun allSeries(sourceId: Long? = null): List<Series> = withContext(Dispatchers.IO) { seriesDao.shown(sourceId, closedShows()) }
 
