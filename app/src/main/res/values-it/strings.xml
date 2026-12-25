@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Registra il programma in onda</string>
     <string name="guide_cd_refresh">Aggiorna</string>
     <string name="guide_cd_add_source">Aggiungi sorgente</string>
+    <string name="guide_cd_side_menu">Menu laterale</string>
     <string name="guide_prev_day">Giorno precedente</string>
     <string name="guide_next_day">Giorno successivo</string>
     <string name="guide_today">Oggi</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Layout dei canali</string>
     <string name="settings_channel_layout_grid">Griglia guida (con timeline)</string>
     <string name="settings_channel_layout_list">Elenco semplice</string>
+    <string name="settings_compact_guide_title">Guida compatta</string>
+    <string name="settings_compact_guide_subtitle">Per TV e altri schermi larghi. Righe più basse, così ci stanno più canali, e più spazio per la descrizione. Il menu laterale resta nascosto finché non premi sinistra sul telecomando o non tocchi ≡.</string>
     <string name="settings_live_preview_title">Anteprima in diretta nella guida</string>
     <string name="settings_live_preview_subtitle">Riproduce la TV in diretta nel riquadro di anteprima. Disattiva questa opzione se la guida è scattosa su un box datato.</string>
     <string name="settings_preview_sound_title">Audio anteprima</string>

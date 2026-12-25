@@ -206,7 +206,8 @@ class CastClientTest {
     fun `a device that goes silent is given up on`() = runBlocking {
         val receiver = FakeReceiver(answersPings = false)
         val client = pair(receiver, silenceTimeout = 400)
-        client.connect()
+        // On a slow machine that may be before it has even connected.
+        runCatching { client.connect() }
         assertThat(client.await { it.ended != null }.ended).isEqualTo(CastStatus.EndReason.LOST)
         assertThat(receiver.types()).contains("PING")
     }

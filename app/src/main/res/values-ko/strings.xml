@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">지금 방송 중인 프로그램 녹화</string>
     <string name="guide_cd_refresh">새로고침</string>
     <string name="guide_cd_add_source">소스 추가</string>
+    <string name="guide_cd_side_menu">사이드 메뉴</string>
     <string name="guide_prev_day">이전 날짜</string>
     <string name="guide_next_day">다음 날짜</string>
     <string name="guide_today">오늘</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">채널 레이아웃</string>
     <string name="settings_channel_layout_grid">편성표 그리드(타임라인 포함)</string>
     <string name="settings_channel_layout_list">간단한 목록</string>
+    <string name="settings_compact_guide_title">콤팩트 편성표</string>
+    <string name="settings_compact_guide_subtitle">TV와 그 밖의 넓은 화면용입니다. 행 높이를 줄여 더 많은 채널을 표시하고 설명 공간을 넓힙니다. 사이드 메뉴는 리모컨의 왼쪽을 누르거나 ≡를 탭할 때까지 숨겨집니다.</string>
     <string name="settings_live_preview_title">편성표 내 실시간 미리보기</string>
     <string name="settings_live_preview_subtitle">미리보기 창에서 실시간 TV를 재생합니다. 구형 기기에서 편성표가 끊기면 이 기능을 꺼주세요.</string>
     <string name="settings_preview_sound_title">미리보기 소리</string>

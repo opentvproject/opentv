@@ -6,6 +6,7 @@
 package app.opentv.core
 
 import kotlin.math.floor
+import kotlin.math.roundToInt
 
 /**
  * The fixed sizes of the wide Live TV screen (nav rail, preview pane, time-grid guide), in dp, and
@@ -21,18 +22,8 @@ object GuideFit {
     /** The Live TV category rail. A remote slides it shut once you are in the guide. */
     const val CATEGORY_RAIL_DP = 240f
 
-    /** The now/next pane above the guide. */
-    const val PREVIEW_PANE_DP = 212f
-
-    /** Below this width the pane leaves out its video card. */
+    /** Below this width the pane above the guide leaves out its video card. */
     const val PREVIEW_PANE_NARROW_DP = 600f
-
-    /** The half-hour labels above the guide rows. */
-    const val TIME_HEADER_DP = 28f
-
-    /** One channel row of the time grid, and the gap between rows. */
-    const val ROW_DP = 64f
-    const val ROW_GAP_DP = 3f
 
     /** The fixed channel cell at the start of each row. */
     const val CHANNEL_COLUMN_DP = 220f
@@ -41,11 +32,41 @@ object GuideFit {
     const val MINUTE_DP = 4f
 
     /**
+     * The heights that "Compact guide" lowers. It takes from the space around the text and never
+     * from the text itself, so more channels fit without anything getting harder to read.
+     */
+    data class Heights(
+        /** The now/next pane above the guide, and the space it leaves above and below its content. */
+        val paneDp: Float,
+        val panePaddingDp: Float,
+        /** The half-hour labels above the guide rows. */
+        val timeHeaderDp: Float,
+        /** One channel row, the gap between rows, and the channel's logo in its row. */
+        val rowDp: Float,
+        val rowGapDp: Float,
+        val logoDp: Float,
+    )
+
+    private val ROOMY =
+        Heights(paneDp = 212f, panePaddingDp = 12f, timeHeaderDp = 28f, rowDp = 64f, rowGapDp = 3f, logoDp = 34f)
+
+    /**
+     * A 1080p TV is 540dp high: 206 + 24 + 8 rows of 37 + 7 gaps of 2, so eight whole channels.
+     * 37dp is also what a channel's name with a line below it needs, or a title of two lines.
+     */
+    private val COMPACT =
+        Heights(paneDp = 206f, panePaddingDp = 9f, timeHeaderDp = 24f, rowDp = 37f, rowGapDp = 2f, logoDp = 30f)
+
+    /** The heights to draw with, by the "Compact guide" setting. */
+    fun heights(compactGuide: Boolean): Heights = if (compactGuide) COMPACT else ROOMY
+
+    /**
      * How the wide Live TV screen lands on a window [widthPx] x [heightPx] (the area left once
      * system bars are taken off). [baseDensity] is the device's own px per dp; [uiPercent] and
      * [guidePercent] are the two size settings. [categoryRailOpen] is true on a touch screen,
      * where the category rail always stays open, and false for a remote, where it slides shut
-     * once you are in the guide.
+     * once you are in the guide. [compactGuide] is the setting of that name, which also keeps the
+     * nav rail out of sight.
      */
     fun layout(
         widthPx: Int,
@@ -54,10 +75,11 @@ object GuideFit {
         uiPercent: Int,
         guidePercent: Int,
         categoryRailOpen: Boolean,
+        compactGuide: Boolean = false,
     ): Layout = layout(
         widthPx, heightPx, baseDensity,
         SizePercent.factor(uiPercent), SizePercent.factor(guidePercent),
-        categoryRailOpen,
+        categoryRailOpen, compactGuide,
     )
 
     /** As above with the scales as factors (1.0 = 100 %), so an animation can pass values in between. */
@@ -68,16 +90,20 @@ object GuideFit {
         uiScale: Float,
         guideScale: Float,
         categoryRailOpen: Boolean,
+        compactGuide: Boolean = false,
     ): Layout {
         val ui = baseDensity * uiScale
         val guide = ui * guideScale
-        val navRail = NAV_RAIL_DP * ui
+        val heights = heights(compactGuide)
+        val navRail = if (compactGuide) 0f else NAV_RAIL_DP * ui
         val categoryRail = if (categoryRailOpen) CATEGORY_RAIL_DP * ui else 0f
         val guideWidth = (widthPx - navRail - categoryRail).coerceAtLeast(0f)
-        val pane = PREVIEW_PANE_DP * ui
-        val header = TIME_HEADER_DP * guide
-        val row = ROW_DP * guide
-        val gap = ROW_GAP_DP * guide
+        // Whole pixels, as they are drawn. Over a screenful of low rows the parts of a pixel add up
+        // to a row more or less.
+        val pane = wholePx(heights.paneDp * ui)
+        val header = wholePx(heights.timeHeaderDp * guide)
+        val row = wholePx(heights.rowDp * guide)
+        val gap = wholePx(heights.rowGapDp * guide)
         val rowsArea = (heightPx - pane - header).coerceAtLeast(0f)
         return Layout(
             uiDensity = ui,
@@ -95,6 +121,8 @@ object GuideFit {
             rowsFit = rowsFit(rowsArea, row, gap),
         )
     }
+
+    private fun wholePx(px: Float): Float = px.roundToInt().toFloat()
 
     /** Whole rows of [rowPx], [gapPx] apart, that fit in [areaPx]. */
     fun rowsFit(areaPx: Float, rowPx: Float, gapPx: Float): Int {

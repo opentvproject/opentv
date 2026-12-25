@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Spela in det som visas nu</string>
     <string name="guide_cd_refresh">Uppdatera</string>
     <string name="guide_cd_add_source">Lägg till källa</string>
+    <string name="guide_cd_side_menu">Sidomeny</string>
     <string name="guide_prev_day">Föregående dag</string>
     <string name="guide_next_day">Nästa dag</string>
     <string name="guide_today">Idag</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Kanallayout</string>
     <string name="settings_channel_layout_grid">Guidenät (med tidslinje)</string>
     <string name="settings_channel_layout_list">Enkel lista</string>
+    <string name="settings_compact_guide_title">Kompakt guide</string>
+    <string name="settings_compact_guide_subtitle">För tv och andra breda skärmar. Lägre rader, så att fler kanaler får plats, och mer plats för beskrivningen. Sidomenyn är dold tills du trycker åt vänster på fjärrkontrollen eller trycker på ≡.</string>
     <string name="settings_live_preview_title">Livevisning i guiden</string>
     <string name="settings_live_preview_subtitle">Spela upp live-tv i förhandsvisningsrutan. Stäng av det här om guiden hackar på en äldre box.</string>
     <string name="settings_preview_sound_title">Förhandsljud</string>

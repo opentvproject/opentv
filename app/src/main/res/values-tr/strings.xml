@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Şu an oynananı kaydet</string>
     <string name="guide_cd_refresh">Yenile</string>
     <string name="guide_cd_add_source">Kaynak ekle</string>
+    <string name="guide_cd_side_menu">Yan menü</string>
     <string name="guide_prev_day">Önceki gün</string>
     <string name="guide_next_day">Sonraki gün</string>
     <string name="guide_today">Bugün</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Kanal düzeni</string>
     <string name="settings_channel_layout_grid">Rehber ızgarası (zaman çizelgesiyle)</string>
     <string name="settings_channel_layout_list">Basit liste</string>
+    <string name="settings_compact_guide_title">Kompakt rehber</string>
+    <string name="settings_compact_guide_subtitle">TV\'ler ve diğer geniş ekranlar için. Daha çok kanal sığması için daha alçak satırlar ve açıklama için daha fazla yer. Yan menü, uzaktan kumandada sola basana veya ≡ simgesine dokunana kadar gizli kalır.</string>
     <string name="settings_live_preview_title">Rehberde canlı önizleme</string>
     <string name="settings_live_preview_subtitle">Canlı TV\'yi önizleme bölmesinde oynatır. Eski bir cihazda rehber takılıyorsa bunu kapatın.</string>
     <string name="settings_preview_sound_title">Önizleme sesi</string>

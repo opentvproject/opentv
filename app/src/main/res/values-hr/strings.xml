@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Snimi ono što je sada na programu</string>
     <string name="guide_cd_refresh">Osvježi</string>
     <string name="guide_cd_add_source">Dodaj izvor</string>
+    <string name="guide_cd_side_menu">Bočni izbornik</string>
     <string name="guide_prev_day">Prethodni dan</string>
     <string name="guide_next_day">Sljedeći dan</string>
     <string name="guide_today">Danas</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Raspored kanala</string>
     <string name="settings_channel_layout_grid">Mreža vodiča (s vremenskom trakom)</string>
     <string name="settings_channel_layout_list">Jednostavan popis</string>
+    <string name="settings_compact_guide_title">Kompaktni vodič</string>
+    <string name="settings_compact_guide_subtitle">Za televizore i druge široke zaslone. Niži redci, da stane više kanala, i više mjesta za opis. Bočni izbornik ostaje skriven dok na daljinskom upravljaču ne pritisnete lijevo ili ne dodirnete ≡.</string>
     <string name="settings_live_preview_title">Pregled uživo u vodiču</string>
     <string name="settings_live_preview_subtitle">Reproducira TV uživo u prozoru pregleda. Isključite ovo ako vodič trza na starijem uređaju.</string>
     <string name="settings_preview_sound_title">Zvuk pregleda</string>

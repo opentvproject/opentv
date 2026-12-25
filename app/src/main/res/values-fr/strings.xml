@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Enregistrer le programme en cours</string>
     <string name="guide_cd_refresh">Actualiser</string>
     <string name="guide_cd_add_source">Ajouter une source</string>
+    <string name="guide_cd_side_menu">Menu latéral</string>
     <string name="guide_prev_day">Jour précédent</string>
     <string name="guide_next_day">Jour suivant</string>
     <string name="guide_today">Aujourd\'hui</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Disposition des chaînes</string>
     <string name="settings_channel_layout_grid">Grille du guide (avec chronologie)</string>
     <string name="settings_channel_layout_list">Liste simple</string>
+    <string name="settings_compact_guide_title">Guide compact</string>
+    <string name="settings_compact_guide_subtitle">Pour les téléviseurs et autres écrans larges. Des lignes moins hautes, pour afficher plus de chaînes, et plus de place pour la description. Le menu latéral reste masqué jusqu\'à ce que vous appuyiez sur Gauche sur la télécommande ou que vous touchiez ≡.</string>
     <string name="settings_live_preview_title">Aperçu en direct dans le guide</string>
     <string name="settings_live_preview_subtitle">Lit la TV en direct dans le panneau d\'aperçu. Désactivez cette option si le guide rame sur un boîtier ancien.</string>
     <string name="settings_preview_sound_title">Son de l\'aperçu</string>

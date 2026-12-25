@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">現在の番組を録画</string>
     <string name="guide_cd_refresh">更新</string>
     <string name="guide_cd_add_source">ソースを追加</string>
+    <string name="guide_cd_side_menu">サイドメニュー</string>
     <string name="guide_prev_day">前日</string>
     <string name="guide_next_day">翌日</string>
     <string name="guide_today">今日</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">チャンネルレイアウト</string>
     <string name="settings_channel_layout_grid">番組表グリッド（タイムライン付き）</string>
     <string name="settings_channel_layout_list">シンプルリスト</string>
+    <string name="settings_compact_guide_title">コンパクトな番組表</string>
+    <string name="settings_compact_guide_subtitle">テレビなど横長の画面向けです。行を低くしてより多くのチャンネルを表示し、番組の説明も広く表示します。サイドメニューは、リモコンの左を押すか ≡ をタップするまで表示されません。</string>
     <string name="settings_live_preview_title">番組表内のライブプレビュー</string>
     <string name="settings_live_preview_subtitle">ライブTVをプレビュー枠で再生します。古い機器で番組表がカクつく場合はオフにしてください。</string>
     <string name="settings_preview_sound_title">プレビュー音声</string>

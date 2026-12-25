@@ -106,17 +106,23 @@ fun GuidePreview(
     controlModifier: Modifier = Modifier,
     /** Attached to the top-bar row: requesting it focuses its first enabled button. */
     topBarFocusRequester: FocusRequester? = null,
+    /**
+     * "Compact guide": the pane leaves out what the guide below it shows already, the channel's name
+     * and the next programme, and the description gets their room.
+     */
+    compactGuide: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     // Too narrow for the video card beside the details (a tablet held upright, split screen): the
     // card is left out and the details get the width, as on a phone. Tapping a channel still plays it.
     BoxWithConstraints(modifier.fillMaxWidth()) {
     val narrow = maxWidth < GuideFit.PREVIEW_PANE_NARROW_DP.dp
+    val heights = GuideFit.heights(compactGuide)
     Row(
         Modifier
             .fillMaxWidth()
-            .height(GuideFit.PREVIEW_PANE_DP.dp)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .height(heights.paneDp.dp)
+            .padding(horizontal = 16.dp, vertical = heights.panePaddingDp.dp),
     ) {
         if (!narrow) {
         // ---- Logo / "watch" card ----------------------------------------------------------
@@ -252,7 +258,7 @@ fun GuidePreview(
                 return@Column
             }
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            if (!compactGuide) Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     row.shownName,
                     style = MaterialTheme.typography.headlineSmall,
@@ -270,7 +276,8 @@ fun GuidePreview(
                 }
             }
 
-            Spacer(Modifier.height(10.dp))
+            // The buttons above have some space of their own below their icons.
+            Spacer(Modifier.height(if (compactGuide) 2.dp else 10.dp))
 
             // The programme under the d-pad when it is on a block, otherwise what is on now.
             val info = GuideInfoPolicy.info(row, focusedProgramme, nowMillis)
@@ -296,7 +303,8 @@ fun GuidePreview(
                         synopsis,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
+                        // As many whole lines as there is height for.
+                        maxLines = if (compactGuide) Int.MAX_VALUE else 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -308,7 +316,7 @@ fun GuidePreview(
                 )
             }
 
-            info.following?.let { next ->
+            info.following?.takeUnless { compactGuide }?.let { next ->
                 Spacer(Modifier.weight(1f))
                 Text(
                     stringResource(R.string.guide_next_prefix, formatTime(next.startUtcMillis), next.title),

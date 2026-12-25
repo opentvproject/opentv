@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Înregistrează ce rulează acum</string>
     <string name="guide_cd_refresh">Reîmprospătare</string>
     <string name="guide_cd_add_source">Adaugă sursă</string>
+    <string name="guide_cd_side_menu">Meniu lateral</string>
     <string name="guide_prev_day">Ziua anterioară</string>
     <string name="guide_next_day">Ziua următoare</string>
     <string name="guide_today">Astăzi</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Aranjare canale</string>
     <string name="settings_channel_layout_grid">Grilă ghid (cu cronologie)</string>
     <string name="settings_channel_layout_list">Listă simplă</string>
+    <string name="settings_compact_guide_title">Ghid compact</string>
+    <string name="settings_compact_guide_subtitle">Pentru televizoare și alte ecrane late. Rânduri mai joase, ca să încapă mai multe canale, și mai mult loc pentru descriere. Meniul lateral rămâne ascuns până când apeși stânga pe telecomandă sau atingi ≡.</string>
     <string name="settings_live_preview_title">Previzualizare live în ghid</string>
     <string name="settings_live_preview_subtitle">Redă TV în direct în panoul de previzualizare. Dezactivează dacă ghidul are sacadări pe un dispozitiv mai vechi.</string>
     <string name="settings_preview_sound_title">Sunet previzualizare</string>

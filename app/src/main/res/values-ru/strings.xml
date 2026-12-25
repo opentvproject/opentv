@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Записать текущую передачу</string>
     <string name="guide_cd_refresh">Обновить</string>
     <string name="guide_cd_add_source">Добавить источник</string>
+    <string name="guide_cd_side_menu">Боковое меню</string>
     <string name="guide_prev_day">Предыдущий день</string>
     <string name="guide_next_day">Следующий день</string>
     <string name="guide_today">Сегодня</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Вид списка каналов</string>
     <string name="settings_channel_layout_grid">Сетка телегида (с временной шкалой)</string>
     <string name="settings_channel_layout_list">Простой список</string>
+    <string name="settings_compact_guide_title">Компактный телегид</string>
+    <string name="settings_compact_guide_subtitle">Для телевизоров и других широких экранов. Строки ниже, чтобы помещалось больше каналов, и больше места для описания. Боковое меню скрыто, пока вы не нажмёте влево на пульте или не коснётесь ≡.</string>
     <string name="settings_live_preview_title">Предпросмотр эфира в телегиде</string>
     <string name="settings_live_preview_subtitle">Воспроизводить прямой эфир в окне предпросмотра. Отключите, если телегид подтормаживает на старом устройстве.</string>
     <string name="settings_preview_sound_title">Звук предпросмотра</string>

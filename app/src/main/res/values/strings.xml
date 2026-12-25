@@ -153,6 +153,7 @@
     <string name="guide_cd_record_now">Record what\'s on now</string>
     <string name="guide_cd_refresh">Refresh</string>
     <string name="guide_cd_add_source">Add source</string>
+    <string name="guide_cd_side_menu">Side menu</string>
     <string name="guide_prev_day">Previous day</string>
     <string name="guide_next_day">Next day</string>
     <string name="guide_yesterday">Yesterday</string>
@@ -454,6 +455,8 @@
     <string name="settings_channel_layout_title">Channel layout</string>
     <string name="settings_channel_layout_grid">Guide grid (with timeline)</string>
     <string name="settings_channel_layout_list">Simple list</string>
+    <string name="settings_compact_guide_title">Compact guide</string>
+    <string name="settings_compact_guide_subtitle">For TVs and other wide screens. Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡.</string>
     <string name="settings_preview_channel_title">Guide preview channel</string>
     <string name="settings_preview_channel_current">Keep playing the current channel</string>
     <string name="settings_preview_channel_highlighted">Follow the highlighted channel</string>

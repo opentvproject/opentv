@@ -313,6 +313,13 @@ class AppSettings private constructor(context: Context) {
     private val _guideDescriptionFirst = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_DESCRIPTION_FIRST, false))
     val guideDescriptionFirst: StateFlow<Boolean> = _guideDescriptionFirst.asStateFlow()
 
+    /**
+     * Whether Live TV on a wide screen gives its room to channels and descriptions: lower rows, a
+     * pane without the channel's name and the next programme, no side menu in sight (issue #162).
+     */
+    private val _compactGuide = MutableStateFlow(prefs.getBoolean(KEY_COMPACT_GUIDE, false))
+    val compactGuide: StateFlow<Boolean> = _compactGuide.asStateFlow()
+
     /** The profile whose watch history is active. Defaults to the built-in profile (id 1). */
     private val _activeProfileId = MutableStateFlow(prefs.getLong(KEY_ACTIVE_PROFILE, 1L))
     val activeProfileId: StateFlow<Long> = _activeProfileId.asStateFlow()
@@ -612,6 +619,11 @@ class AppSettings private constructor(context: Context) {
     fun setGuideDescriptionFirst(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_GUIDE_DESCRIPTION_FIRST, enabled).apply()
         _guideDescriptionFirst.value = enabled
+    }
+
+    fun setCompactGuide(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_COMPACT_GUIDE, enabled).apply()
+        _compactGuide.value = enabled
     }
 
     /** Whether launching the app jumps straight back to the last channel you watched. */
@@ -1423,6 +1435,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
         private const val KEY_GUIDE_INDICATORS = "guide_indicators"
         private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
+        private const val KEY_COMPACT_GUIDE = "compact_guide"
         private const val KEY_PREVIEW_MODE = "guide_preview_mode"
         private const val KEY_PIN_HASH = "parental_pin_hash"
         private const val KEY_HIDDEN_CATS = "hidden_categories"

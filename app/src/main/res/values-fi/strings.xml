@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Tallenna nyt käynnissä oleva</string>
     <string name="guide_cd_refresh">Päivitä</string>
     <string name="guide_cd_add_source">Lisää lähde</string>
+    <string name="guide_cd_side_menu">Sivuvalikko</string>
     <string name="guide_prev_day">Edellinen päivä</string>
     <string name="guide_next_day">Seuraava päivä</string>
     <string name="guide_today">Tänään</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Kanavien asettelu</string>
     <string name="settings_channel_layout_grid">Opasruudukko (aikajanalla)</string>
     <string name="settings_channel_layout_list">Yksinkertainen lista</string>
+    <string name="settings_compact_guide_title">Tiivis opas</string>
+    <string name="settings_compact_guide_subtitle">Televisioille ja muille leveille näytöille. Matalammat rivit, joten kanavia mahtuu enemmän, ja enemmän tilaa kuvaukselle. Sivuvalikko pysyy piilossa, kunnes painat kaukosäätimestä vasemmalle tai napautat ≡.</string>
     <string name="settings_live_preview_title">Live-esikatselu oppaassa</string>
     <string name="settings_live_preview_subtitle">Toista live-TV:tä esikatseluruudussa. Poista käytöstä, jos opas nykii vanhemmalla laitteella.</string>
     <string name="settings_preview_sound_title">Esikatselun ääni</string>

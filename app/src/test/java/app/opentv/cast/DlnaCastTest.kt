@@ -83,23 +83,24 @@ class DlnaCastTest {
     private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
     private val scope = CoroutineScope(SupervisorJob() + main)
     private val app = ApplicationProvider.getApplicationContext<Application>()
-    private val manager = CastManager(
-        app, http, scope,
-        newClient = {
-            if (it.dlna != null) DlnaClient(it, http, pollMillis = 40, lostMillis = 800, startMillis = 2_000, silentMillis = 300)
-            else CastClient(it, openSocket = { throw ConnectException("nobody there") })
-        },
-        stuckMillis = 1_500, stillMillis = 700, confirmMillis = 200, steadyMillis = 1_000,
-        discovery = TvDiscovery(app, DlnaDiscovery(http, scope, network.address, network.address.port), scope),
-    )
+
+    /** For how long a channel has to come in before a television that stops was stopped by somebody. */
+    private var steadyMillis = 1_000L
+    private val manager by lazy {
+        CastManager(
+            app, http, scope,
+            newClient = {
+                if (it.dlna != null) DlnaClient(it, http, pollMillis = 40, lostMillis = 800, startMillis = 2_000, silentMillis = 300)
+                else CastClient(it, openSocket = { throw ConnectException("nobody there") })
+            },
+            stuckMillis = 1_500, stillMillis = 700, confirmMillis = 200, steadyMillis = steadyMillis,
+            discovery = TvDiscovery(app, DlnaDiscovery(http, scope, network.address, network.address.port), scope),
+        ).also { scope.launch { it.state.collect { state -> told += state } } }
+    }
 
     /** Everything the screens were told, in order. */
     private val told = CopyOnWriteArrayList<CastState>()
     private val stoppedAt = CopyOnWriteArrayList<Pair<Long, Long>>()
-
-    init {
-        scope.launch { manager.state.collect { told += it } }
-    }
 
     @After
     fun tearDown() {
@@ -204,6 +205,7 @@ class DlnaCastTest {
     @Test
     fun `a television that has given up is given the channel again`() {
         clips = 3
+        steadyMillis = 60_000
         cast("/live/1.ts")
         // The channel has only just come back, so nobody can say that it was somebody's wish.
         until("broken off") { provider.requests.size >= 2 }

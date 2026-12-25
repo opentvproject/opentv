@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
@@ -70,6 +71,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -123,17 +125,24 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
     LIBRARY(R.string.nav_library, Icons.Filled.VideoLibrary),
 }
 
-/**
- * Where d-pad RIGHT from the side rail goes, set by the screen beside it. Null (the default) leaves
- * it to Compose's spatial search. Live TV sets it while its category rail is shut, so RIGHT lands
- * on a guide row rather than on whatever the search finds nearest (a preview-pane button).
- */
+/** What the screen beside the side rail has to say about it. */
 @Stable
-internal class NavRailExit {
+internal class NavRailNeighbour {
+    /**
+     * Where d-pad RIGHT from the rail goes. Null (the default) leaves it to Compose's spatial
+     * search. Live TV sets it while its category rail is shut, so RIGHT lands on a guide row
+     * rather than on whatever the search finds nearest (a preview-pane button).
+     */
     var right: (() -> FocusRequester)? = null
+
+    /**
+     * True to have the rail out of sight. Its items stay where they are, just past the edge of the
+     * screen, so LEFT finds them as ever, and with the remote on one of them the rail shows.
+     */
+    var hidden by mutableStateOf(false)
 }
 
-internal val LocalNavRailExit = staticCompositionLocalOf { NavRailExit() }
+internal val LocalNavRailNeighbour = staticCompositionLocalOf { NavRailNeighbour() }
 
 /**
  * The tabs to show, in order, for which content types are on screen. Recordings (Library) is
@@ -377,8 +386,8 @@ fun MainScreen(
     // Phones in landscape and tablets draw edge to edge: keep clear of the navigation bar and any
     // camera cutout at the sides and bottom here, and of the status bar above the content below.
     // A TV reports no insets, so nothing moves there.
-    val navRailExit = remember { NavRailExit() }
-    CompositionLocalProvider(LocalNavRailExit provides navRailExit) {
+    val navRailNeighbour = remember { NavRailNeighbour() }
+    CompositionLocalProvider(LocalNavRailNeighbour provides navRailNeighbour) {
     Column(Modifier.fillMaxSize().then(searchKeys).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
       Row(Modifier.weight(1f).fillMaxWidth()) {
         NavRail(
@@ -561,8 +570,13 @@ private fun NavRail(
 ) {
     // Expand whenever focus is anywhere inside the rail; collapse back to icons when it leaves.
     var expanded by remember { mutableStateOf(false) }
+    val neighbour = LocalNavRailNeighbour.current
     val width by animateDpAsState(
-        targetValue = if (expanded) RAIL_EXPANDED else RAIL_COLLAPSED,
+        targetValue = when {
+            expanded -> RAIL_EXPANDED
+            neighbour.hidden -> 0.dp
+            else -> RAIL_COLLAPSED
+        },
         label = "railWidth",
     )
     val railScroll = rememberScrollState()
@@ -583,6 +597,10 @@ private fun NavRail(
             .width(width)
             .fillMaxHeight()
             .background(MaterialTheme.colorScheme.surface)
+            // Never narrower than its icons inside: on its way out of sight it slides past the edge.
+            .clipToBounds()
+            .wrapContentWidth(Alignment.End, unbounded = true)
+            .width(maxOf(width, RAIL_COLLAPSED))
             .focusGroup()
             .onFocusChanged { expanded = it.hasFocus }
             // Keep the rail clear of the screen edges. The system-bar inset covers phones/tablets;
@@ -668,10 +686,10 @@ private fun RailItem(
     below: (() -> FocusRequester)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val exit = LocalNavRailExit.current
+    val neighbour = LocalNavRailNeighbour.current
     // Read when the key is pressed, so it follows whatever the screen beside the rail says then.
     val exits = Modifier.focusProperties {
-        exit.right?.let { right = it() }
+        neighbour.right?.let { right = it() }
         below?.let { down = it() }
     }
     val bg = when {

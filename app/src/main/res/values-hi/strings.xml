@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">अभी चल रहा प्रोग्राम रिकॉर्ड करें</string>
     <string name="guide_cd_refresh">रीफ्रेश करें</string>
     <string name="guide_cd_add_source">स्रोत जोड़ें</string>
+    <string name="guide_cd_side_menu">साइड मेन्यू</string>
     <string name="guide_prev_day">पिछला दिन</string>
     <string name="guide_next_day">अगला दिन</string>
     <string name="guide_today">आज</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">चैनल लेआउट</string>
     <string name="settings_channel_layout_grid">गाइड ग्रिड (टाइमलाइन के साथ)</string>
     <string name="settings_channel_layout_list">सामान्य सूची</string>
+    <string name="settings_compact_guide_title">कॉम्पैक्ट गाइड</string>
+    <string name="settings_compact_guide_subtitle">टीवी और दूसरी चौड़ी स्क्रीन के लिए। कम ऊँची पंक्तियाँ, ताकि ज़्यादा चैनल दिखें, और विवरण के लिए ज़्यादा जगह। साइड मेन्यू तब तक छिपा रहता है, जब तक आप रिमोट पर बाएं नहीं दबाते या ≡ पर टैप नहीं करते।</string>
     <string name="settings_live_preview_title">गाइड में लाइव पूर्वावलोकन</string>
     <string name="settings_live_preview_subtitle">पूर्वावलोकन पैनल में लाइव टीवी चलाएं। अगर पुराने बॉक्स पर गाइड अटकती है तो इसे बंद कर दें।</string>
     <string name="settings_preview_sound_title">पूर्वावलोकन ध्वनि</string>

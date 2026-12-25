@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Opnemen wat er nu is</string>
     <string name="guide_cd_refresh">Vernieuwen</string>
     <string name="guide_cd_add_source">Bron toevoegen</string>
+    <string name="guide_cd_side_menu">Zijmenu</string>
     <string name="guide_prev_day">Vorige dag</string>
     <string name="guide_next_day">Volgende dag</string>
     <string name="guide_today">Vandaag</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Zenderindeling</string>
     <string name="settings_channel_layout_grid">Gidsraster (met tijdlijn)</string>
     <string name="settings_channel_layout_list">Eenvoudige lijst</string>
+    <string name="settings_compact_guide_title">Compacte gids</string>
+    <string name="settings_compact_guide_subtitle">Voor tv\'s en andere brede schermen. Lagere rijen, zodat er meer zenders passen, en meer ruimte voor de beschrijving. Het zijmenu blijft verborgen tot je op de afstandsbediening naar links drukt of op ≡ tikt.</string>
     <string name="settings_live_preview_title">Live voorbeeld in de gids</string>
     <string name="settings_live_preview_subtitle">Speelt live tv af in het voorbeeldvenster. Zet dit uit als de gids hapert op een oudere box.</string>
     <string name="settings_preview_sound_title">Voorbeeldgeluid</string>
