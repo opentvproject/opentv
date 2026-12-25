@@ -130,6 +130,10 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            // Gradle gives them 512 MB, and all of them run in one process. Robolectric keeps something of every
+            // screen that was ever opened there. After 2,000 tests next to nothing was left, and the last ones
+            // took five times as long as they need. Those that wait for something on the screen ran out of time.
+            all { it.maxHeapSize = "2g" }
         }
     }
 
