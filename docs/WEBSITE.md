@@ -1,0 +1,90 @@
+# The website
+
+The pages at <https://opentvproject.github.io/opentv/> are the files in this folder. They are plain HTML with one
+stylesheet and one small script. Nothing has to be built. When a change under `docs/` lands on `main`,
+`.github/workflows/pages.yml` publishes it by itself.
+
+| Page | File |
+| --- | --- |
+| Start | `index.html` |
+| Features | `features/index.html` |
+| Install | `install/index.html` |
+| Help, questions and answers | `help/index.html` |
+| Privacy (the short version of [PRIVACY.md](PRIVACY.md)) | `privacy/index.html` |
+| The short address for TVs, `/opentv/apk` | `apk/index.html` |
+| Page not found | `404.html` |
+| Look, script, letters, pictures | `assets/` |
+
+## Changing something
+
+Edit the page, then look at it in a browser:
+
+```bash
+python3 -m http.server --directory docs
+```
+
+and let the helper check it. It finds broken links, missing pictures, titles that are too long, a page that is
+missing in `sitemap.xml`, and anything that would be loaded from another site:
+
+```bash
+python3 docs/site.py check
+```
+
+The top and the bottom are the same on every page. If you change them, change them everywhere; the check tells you if
+one differs.
+
+**After a release** nothing needs doing: the version number comes from GitHub, and the buttons always lead to the
+newest APK. If the release brings something new, add it to `features/index.html` and, if it matters to many people, to
+the guide on the start page. If the app contacts a new address, add it to `PRIVACY.md` and `privacy/index.html`.
+
+**Words people search for.** Titles and headings use what people really type into Google: IPTV player, Firestick
+(hardly anybody writes Fire TV Stick), Downloader code, Xtream Codes, M3U, EPG, buffering. Keep them when you change a
+heading. No names of TV companies or of other players, and nothing that sounds like free channels.
+
+**Firesticks that can't run OpenTV** are listed in `install/index.html` under `#which`. Amazon keeps adding models with
+its own system, Vega OS; <https://www.aftvnews.com/> keeps a list of them.
+
+## What has to stay as it is
+
+- `/opentv/apk` is what people type on their TV. (The Downloader code 6398449 leads straight to the newest APK on
+  GitHub.)
+- `docs/PRIVACY.md` is the address both app stores have for the privacy policy.
+- The site loads nothing from other places: no fonts, scripts, statistics or pictures. The only thing it asks for is
+  the newest version, from `api.github.com`.
+- The buttons for Google Play and the APK work without JavaScript.
+
+## Pictures
+
+Every picture shows the real app with made-up channels, programmes and films. The artwork in them was drawn for this
+project. **Never use a picture with a real channel's logo, a film poster or a still from a programme**: they belong to
+somebody else. The same goes for store badges and other companies' logos. Name other products in plain text, and only
+to say what OpenTV works with.
+
+TV pictures are 1600 × 900 (and 960 wide for small screens), phone pictures 720 wide (and 360), both as WebP. The same
+views are in `docs/screenshots/` as PNG for the README.
+
+The letters are Barlow, under the SIL Open Font License (`assets/fonts/OFL.txt`).
+
+## Another address or another name
+
+```bash
+python3 docs/site.py address https://new.example/
+```
+
+changes the address in every page, `sitemap.xml` and `robots.txt`. Then set the new address in the project on GitHub
+under Settings → Pages → Custom domain, and change it here too:
+
+- `README.md` and the "Website" field of the project on GitHub
+- Google Play and the App Store, if they link to the site
+
+GitHub sends visitors of the old address on to the new one.
+
+```bash
+python3 docs/site.py name "New Name"
+```
+
+gives the app another name on every page. The pictures show the name inside the app, so they have to be taken again
+once the app itself has changed.
+
+Somebody else's copy of this project needs no changes: on `somebody.github.io/their-copy/` the buttons lead to the
+releases of that copy.
