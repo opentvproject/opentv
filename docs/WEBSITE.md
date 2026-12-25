@@ -37,6 +37,11 @@ one differs.
 newest APK. If the release brings something new, add it to `features/index.html` and, if it matters to many people, to
 the guide on the start page. If the app contacts a new address, add it to `PRIVACY.md` and `privacy/index.html`.
 
+**Downloads and stars** on the start page are counted by `.github/workflows/pages.yml` whenever it publishes the pages,
+and once a day by itself. No visitor's browser asks for them. The numbers in `index.html` are only shown if GitHub
+doesn't answer that day. The downloads are those of the APK on GitHub. Whoever updates downloads again, so the page
+says "updates included", and they are not to be called users. Reviews are only ever real ones from the two stores.
+
 **Words people search for.** Titles and headings use what people really type into Google: IPTV player, Firestick
 (hardly anybody writes Fire TV Stick), Downloader code, Xtream Codes, M3U, EPG, buffering. Keep them when you change a
 heading. No names of TV companies or of other players, and nothing that sounds like free channels.

@@ -25,6 +25,8 @@
   var ours = "https://github.com/" + OWNER + "/" + REPO, theirs = "https://github.com/" + project.owner + "/" + project.repo;
   if (theirs.toLowerCase() !== ours) {
     each(all('a[href^="' + ours + '"]'), function (a) { a.href = theirs + a.getAttribute("href").slice(ours.length); });
+    // The downloads and stars on the first page are OpenTV's, not theirs.
+    each(all(".nums"), function (e) { e.hidden = true; });
   }
 
   // ---- The short address for the TV ---------------------------------------------------------
