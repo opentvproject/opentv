@@ -47,6 +47,12 @@ jobs:
           stars=$(gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)
           python3 docs/site.py numbers "$downloads" "$stars"
 
+      # Browsers keep a style sheet for ten minutes. With a new address after every change, nobody
+      # sees a new page with the styles of the old one.
+      - name: Give changed styles and scripts a new address
+        continue-on-error: true
+        run: python3 docs/site.py fresh
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
