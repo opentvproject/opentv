@@ -78,13 +78,13 @@ class SportsGuide(
     private val questions: Flow<Question?> = settings.liveEnabled.flatMapLatest { on ->
         if (!on) return@flatMapLatest flowOf(null)
         combine(
-            programmes.observeNewestId(),
+            programmes.observeGuideVersion(),
             channels.observeGuideLinkCount(),
             visible,
             settings.epgOffsets,
             settings.playlistMode,
-        ) { newest, links, (rules, visible), offsets, mode ->
-            Question("$newest/$links/$rules/${offsets.hashCode()}", visible, offsets, mode == AppSettings.PlaylistMode.MERGED)
+        ) { guide, links, (rules, visible), offsets, mode ->
+            Question("$guide/$links/$rules/${offsets.hashCode()}", visible, offsets, mode == AppSettings.PlaylistMode.MERGED)
         }
     }
 

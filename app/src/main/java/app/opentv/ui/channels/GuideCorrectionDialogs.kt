@@ -130,6 +130,10 @@ fun GuideMappingDialog(channel: Channel, onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
     var query by remember(channel.id) { mutableStateOf(channel.shownName) }
     var results by remember(channel.id) { mutableStateOf<List<EpgChannelAlias>>(emptyList()) }
+    var switchedOffGuide by remember(channel.id) { mutableStateOf<String?>(null) }
+    LaunchedEffect(channel.epgOverrideId) {
+        switchedOffGuide = channel.epgOverrideId?.let { graph.epgRepository.switchedOffGuideOf(it) }
+    }
     LaunchedEffect(query) {
         delay(200)
         results = graph.epgRepository.searchGuideChannels(query)
@@ -147,6 +151,14 @@ fun GuideMappingDialog(channel: Channel, onDismiss: () -> Unit) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        // Else the choice looks as if it were simply not working.
+        switchedOffGuide?.let { name ->
+            Text(
+                stringResource(R.string.guide_mapping_switched_off, name),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Spacer(Modifier.height(8.dp))
         RemoteTextField(
             value = query,

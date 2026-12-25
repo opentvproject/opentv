@@ -525,11 +525,38 @@
 
     <!-- ============================ TV guide (EPG) settings ============================ -->
     <string name="epg_updating">Atualizando…</string>
-    <string name="epg_update_now">Atualizar guia agora</string>
+    <string name="epg_update_all">Atualizar todos</string>
+    <string name="epg_update">Atualizar</string>
+    <string name="epg_waiting">Aguardando os outros downloads</string>
+    <string name="epg_off">Desativado</string>
+    <string name="epg_failed">Falha na atualização</string>
+    <string name="epg_never">Ainda não baixado</string>
+    <string name="epg_updated">Atualizado: %1$s</string>
+    <string name="epg_updating_one">Atualizando %1$s</string>
+    <string name="epg_updating_of">Atualizando %1$d de %2$d: %3$s</string>
+    <string name="epg_matching">Associando canais…</string>
+    <string name="epg_matched">Guia associado a %1$d de %2$d canais</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Baixando · %1$s programa até agora</item>
+        <item quantity="other">Baixando · %1$s programas até agora</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s programa</item>
+        <item quantity="other">%1$s programas</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s canal</item>
+        <item quantity="other">%1$s canais</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d guia não atualizado</item>
+        <item quantity="other">%1$d guias não atualizados</item>
+    </plurals>
     <string name="epg_desc">O guia de programação do seu provedor é utilizado automaticamente. Se estiver vazio — como acontece com muitos provedores — ative um guia gratuito para o seu país e os canais serão associados a ele pelo nome.</string>
     <string name="epg_add_own">Adicionar seu próprio guia (URL XMLTV)</string>
     <string name="epg_name_optional">Nome (opcional)</string>
     <string name="epg_xmltv_url">URL XMLTV (.xml ou .xml.gz)</string>
+    <string name="epg_already_listed">Já está na lista: %1$s</string>
     <string name="epg_add_guide">Adicionar guia</string>
     <string name="epg_suggestion_title">Um guia gratuito está disponível para sua região</string>
     <string name="epg_suggestion_body">Seus canais parecem pertencer a uma mesma região, para a qual existe um guia gratuito: %1$s. Ao ativá-lo, o guia será baixado de um servidor de terceiros, portanto isso só acontecerá com sua autorização.</string>
@@ -978,7 +1005,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Atualizar o guia a cada</string>
-    <string name="epg_refresh_note">Com que frequência o OpenTV baixa o guia e a lista de canais em segundo plano. “Atualizar guia agora” funciona sempre na hora.</string>
+    <string name="epg_refresh_note">Com que frequência o OpenTV baixa o guia e a lista de canais em segundo plano. “Atualizar todos” funciona sempre na hora.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Usar este guia para</string>
     <string name="epg_for_all_providers">Qualquer provedor</string>
@@ -1001,6 +1028,7 @@
     <string name="guide_mapping_title">Escolher um guia</string>
     <string name="guide_mapping_current_auto">Agora: associado automaticamente pelo nome.</string>
     <string name="guide_mapping_current_manual">Agora: escolhido manualmente (%1$s).</string>
+    <string name="guide_mapping_switched_off">Ele é de “%1$s”, que está desativado em Configurações → Guia de TV.</string>
     <string name="guide_mapping_search">Buscar nos canais do guia</string>
     <string name="guide_mapping_use_auto">Associar automaticamente de novo</string>
     <string name="guide_mapping_no_results">Nenhum canal do guia com esse nome. Tente um nome mais curto ou ative um guia para sua região em Configurações → Guia de TV.</string>

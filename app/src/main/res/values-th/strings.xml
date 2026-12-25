@@ -272,11 +272,34 @@
     <string name="recset_background_on_desc">การบันทึกจะทำงานต่อไปเมื่อคุณออกจาก OpenTV หรือทีวีเข้าสู่โหมดพัก</string>
     <string name="recset_background_toast">เปิดใช้การบันทึกพื้นหลังแล้ว — การบันทึกจะทำงานต่อในพื้นหลัง</string>
     <string name="epg_updating">กำลังอัปเดต…</string>
-    <string name="epg_update_now">อัปเดตผังรายการตอนนี้</string>
+    <string name="epg_update_all">อัปเดตทั้งหมด</string>
+    <string name="epg_update">อัปเดต</string>
+    <string name="epg_waiting">กำลังรอการดาวน์โหลดอื่น</string>
+    <string name="epg_off">ปิด</string>
+    <string name="epg_failed">อัปเดตไม่สำเร็จ</string>
+    <string name="epg_never">ยังไม่ได้ดาวน์โหลด</string>
+    <string name="epg_updated">อัปเดตล่าสุด: %1$s</string>
+    <string name="epg_updating_one">กำลังอัปเดต %1$s</string>
+    <string name="epg_updating_of">กำลังอัปเดต %1$d จาก %2$d: %3$s</string>
+    <string name="epg_matching">กำลังจับคู่ช่อง…</string>
+    <string name="epg_matched">ผังรายการตรงกับ %1$d จาก %2$d ช่อง</string>
+    <plurals name="epg_so_far">
+        <item quantity="other">กำลังดาวน์โหลด · %1$s รายการแล้ว</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="other">%1$s รายการ</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="other">%1$s ช่อง</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="other">ผังรายการ %1$d ชุดอัปเดตไม่สำเร็จ</item>
+    </plurals>
     <string name="epg_desc">ผังรายการของผู้ให้บริการของคุณจะถูกใช้โดยอัตโนมัติ หากว่างเปล่า — ซึ่งหลายรายก็เป็นแบบนั้น — ให้เปิดใช้ผังรายการฟรีสำหรับประเทศของคุณ แล้วช่องต่าง ๆ จะถูกจับคู่กับผังนั้นตามชื่อ</string>
     <string name="epg_add_own">เพิ่มผังรายการของคุณเอง (URL ของ XMLTV)</string>
     <string name="epg_name_optional">ชื่อ (ไม่บังคับ)</string>
     <string name="epg_xmltv_url">URL ของ XMLTV (.xml หรือ .xml.gz)</string>
+    <string name="epg_already_listed">มีอยู่ในรายการแล้ว: %1$s</string>
     <string name="epg_add_guide">เพิ่มผังรายการ</string>
     <string name="sync_share_from_here">แชร์จากที่นี่</string>
     <string name="sync_receive">รับ</string>
@@ -911,7 +934,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">รีเฟรชผังรายการทุก</string>
-    <string name="epg_refresh_note">ความถี่ที่ OpenTV ดาวน์โหลดผังรายการและรายชื่อช่องในเบื้องหลัง “อัปเดตผังรายการตอนนี้” ใช้ได้ทันทีเสมอ</string>
+    <string name="epg_refresh_note">ความถี่ที่ OpenTV ดาวน์โหลดผังรายการและรายชื่อช่องในเบื้องหลัง “อัปเดตทั้งหมด” ใช้ได้ทันทีเสมอ</string>
     <string name="epg_refresh_hours">%1$d ชม.</string>
     <string name="epg_for_provider">ใช้ผังรายการนี้กับ</string>
     <string name="epg_for_all_providers">ผู้ให้บริการทุกราย</string>
@@ -933,6 +956,7 @@
     <string name="guide_mapping_title">เลือกผังรายการ</string>
     <string name="guide_mapping_current_auto">ตอนนี้: จับคู่อัตโนมัติจากชื่อ</string>
     <string name="guide_mapping_current_manual">ตอนนี้: เลือกเอง (%1$s)</string>
+    <string name="guide_mapping_switched_off">มาจาก “%1$s” ซึ่งปิดอยู่ในการตั้งค่า → ผังรายการทีวี</string>
     <string name="guide_mapping_search">ค้นหาช่องในผังรายการ</string>
     <string name="guide_mapping_use_auto">จับคู่อัตโนมัติอีกครั้ง</string>
     <string name="guide_mapping_no_results">ไม่มีช่องในผังรายการที่ใช้ชื่อนี้ ลองใช้ชื่อที่สั้นลง หรือเปิดผังรายการสำหรับภูมิภาคของคุณในการตั้งค่า → ผังรายการทีวี</string>

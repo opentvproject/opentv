@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">Opnames blijven doorlopen als je OpenTV verlaat of de tv in slaapstand gaat.</string>
     <string name="recset_background_toast">Opnemen op de achtergrond ingeschakeld — opnames gaan door op de achtergrond.</string>
     <string name="epg_updating">Bijwerken…</string>
-    <string name="epg_update_now">Gids nu bijwerken</string>
+    <string name="epg_update_all">Alles bijwerken</string>
+    <string name="epg_update">Bijwerken</string>
+    <string name="epg_waiting">Wacht op andere downloads</string>
+    <string name="epg_off">Uit</string>
+    <string name="epg_failed">Bijwerken mislukt</string>
+    <string name="epg_never">Nog niet gedownload</string>
+    <string name="epg_updated">Bijgewerkt: %1$s</string>
+    <string name="epg_updating_one">%1$s bijwerken</string>
+    <string name="epg_updating_of">%1$d van %2$d bijwerken: %3$s</string>
+    <string name="epg_matching">Zenders koppelen…</string>
+    <string name="epg_matched">Gids gekoppeld aan %1$d van %2$d zenders</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Downloaden · %1$s programma tot nu toe</item>
+        <item quantity="other">Downloaden · %1$s programma\'s tot nu toe</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s programma</item>
+        <item quantity="other">%1$s programma\'s</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s zender</item>
+        <item quantity="other">%1$s zenders</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d gids niet bijgewerkt</item>
+        <item quantity="other">%1$d gidsen niet bijgewerkt</item>
+    </plurals>
     <string name="epg_desc">De gids van je provider wordt automatisch gebruikt. Als die leeg is — veel zijn dat — schakel dan een gratis gids voor jouw land in en zenders worden op naam gekoppeld.</string>
     <string name="epg_add_own">Voeg je eigen gids toe (XMLTV-URL)</string>
     <string name="epg_name_optional">Naam (optioneel)</string>
     <string name="epg_xmltv_url">XMLTV-URL (.xml of .xml.gz)</string>
+    <string name="epg_already_listed">Staat al in de lijst: %1$s</string>
     <string name="epg_add_guide">Gids toevoegen</string>
     <string name="sync_share_from_here">Delen vanaf hier</string>
     <string name="sync_receive">Ontvangen</string>
@@ -920,7 +947,7 @@
     <string name="diag_privacy">Alles hier wordt alleen op dit apparaat gemeten en bewaard. Er wordt niets geüpload.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Gids vernieuwen elke</string>
-    <string name="epg_refresh_note">Hoe vaak OpenTV de gids en zenderlijst op de achtergrond downloadt. “Gids nu bijwerken” werkt altijd meteen.</string>
+    <string name="epg_refresh_note">Hoe vaak OpenTV de gids en zenderlijst op de achtergrond downloadt. “Alles bijwerken” werkt altijd meteen.</string>
     <string name="epg_refresh_hours">%1$d u</string>
     <string name="epg_for_provider">Deze gids gebruiken voor</string>
     <string name="epg_for_all_providers">Elke provider</string>
@@ -943,6 +970,7 @@
     <string name="guide_mapping_title">Kies een gids</string>
     <string name="guide_mapping_current_auto">Nu: automatisch gekoppeld op naam.</string>
     <string name="guide_mapping_current_manual">Nu: handmatig gekozen (%1$s).</string>
+    <string name="guide_mapping_switched_off">Deze komt uit “%1$s”, die uitstaat in Instellingen → Tv-gids.</string>
     <string name="guide_mapping_search">Gidszenders zoeken</string>
     <string name="guide_mapping_use_auto">Weer automatisch koppelen</string>
     <string name="guide_mapping_no_results">Geen gidszender met die naam. Probeer een kortere naam, of zet een gids voor je regio aan in Instellingen → Tv-gids.</string>

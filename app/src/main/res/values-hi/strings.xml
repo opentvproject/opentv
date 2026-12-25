@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">OpenTV छोड़ने या टीवी के स्लीप होने पर भी रिकॉर्डिंग्स चलती रहेंगी।</string>
     <string name="recset_background_toast">बैकग्राउंड रिकॉर्डिंग चालू की गई — रिकॉर्डिंग्स बैकग्राउंड में चलती रहेंगी।</string>
     <string name="epg_updating">अपडेट हो रहा है…</string>
-    <string name="epg_update_now">अभी गाइड अपडेट करें</string>
+    <string name="epg_update_all">सभी अपडेट करें</string>
+    <string name="epg_update">अपडेट करें</string>
+    <string name="epg_waiting">अन्य डाउनलोड की प्रतीक्षा में</string>
+    <string name="epg_off">बंद</string>
+    <string name="epg_failed">अपडेट विफल रहा</string>
+    <string name="epg_never">अभी तक डाउनलोड नहीं हुई</string>
+    <string name="epg_updated">अपडेट की गई: %1$s</string>
+    <string name="epg_updating_one">%1$s अपडेट हो रही है</string>
+    <string name="epg_updating_of">%2$d में से %1$d अपडेट हो रही है: %3$s</string>
+    <string name="epg_matching">चैनलों का मिलान हो रहा है…</string>
+    <string name="epg_matched">गाइड %2$d में से %1$d चैनलों से मेल खाई</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">डाउनलोड हो रहा है · अब तक %1$s प्रोग्राम</item>
+        <item quantity="other">डाउनलोड हो रहा है · अब तक %1$s प्रोग्राम</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s प्रोग्राम</item>
+        <item quantity="other">%1$s प्रोग्राम</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s चैनल</item>
+        <item quantity="other">%1$s चैनल</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d गाइड अपडेट नहीं हुई</item>
+        <item quantity="other">%1$d गाइड अपडेट नहीं हुईं</item>
+    </plurals>
     <string name="epg_desc">आपके प्रदाता की गाइड अपने-आप इस्तेमाल होती है। अगर यह खाली है — जैसा कि कई होती हैं — तो अपने देश के लिए एक मुफ़्त गाइड चालू करें और चैनल नाम के आधार पर उससे मैच किए जाएंगे।</string>
     <string name="epg_add_own">अपनी खुद की गाइड जोड़ें (XMLTV URL)</string>
     <string name="epg_name_optional">नाम (वैकल्पिक)</string>
     <string name="epg_xmltv_url">XMLTV URL (.xml या .xml.gz)</string>
+    <string name="epg_already_listed">पहले से सूची में है: %1$s</string>
     <string name="epg_add_guide">गाइड जोड़ें</string>
     <string name="sync_share_from_here">यहां से शेयर करें</string>
     <string name="sync_receive">प्राप्त करें</string>
@@ -921,7 +948,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">गाइड को हर बार रीफ़्रेश करें</string>
-    <string name="epg_refresh_note">OpenTV बैकग्राउंड में गाइड और चैनल सूची कितनी बार डाउनलोड करे। “अभी गाइड अपडेट करें” हमेशा तुरंत काम करता है।</string>
+    <string name="epg_refresh_note">OpenTV बैकग्राउंड में गाइड और चैनल सूची कितनी बार डाउनलोड करे। “सभी अपडेट करें” हमेशा तुरंत काम करता है।</string>
     <string name="epg_refresh_hours">%1$d घंटे</string>
     <string name="epg_for_provider">यह गाइड इसके लिए इस्तेमाल करें</string>
     <string name="epg_for_all_providers">कोई भी प्रदाता</string>
@@ -944,6 +971,7 @@
     <string name="guide_mapping_title">गाइड चुनें</string>
     <string name="guide_mapping_current_auto">अभी: नाम से अपने-आप मिलाई गई।</string>
     <string name="guide_mapping_current_manual">अभी: हाथ से चुनी गई (%1$s)।</string>
+    <string name="guide_mapping_switched_off">यह “%1$s” से है, जो सेटिंग्स → टीवी गाइड में बंद है।</string>
     <string name="guide_mapping_search">गाइड चैनल खोजें</string>
     <string name="guide_mapping_use_auto">फिर से अपने-आप मिलाएं</string>
     <string name="guide_mapping_no_results">इस नाम का कोई गाइड चैनल नहीं है। छोटा नाम आज़माएं, या सेटिंग्स → टीवी गाइड में अपने क्षेत्र की गाइड चालू करें।</string>

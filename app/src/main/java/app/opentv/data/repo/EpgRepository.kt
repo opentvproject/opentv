@@ -5,6 +5,7 @@
  */
 package app.opentv.data.repo
 
+import android.os.SystemClock
 import android.util.Log
 import app.opentv.core.AppSettings
 import app.opentv.data.db.ChannelDao
@@ -19,21 +20,25 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.parser.GuideAddresses
-import app.opentv.data.parser.GuideCompression
 import app.opentv.data.parser.XmltvParser
 import app.opentv.data.remote.AddressLogin
+import app.opentv.data.remote.GuideDownload
 import app.opentv.data.remote.XtreamApi
-import java.io.InputStream
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -61,6 +66,8 @@ import okhttp3.Request
  *   on `(feedId, epgChannelId, startUtcMillis)` makes a re-run idempotent, so a sync that
  *   dies at 60% leaves 60% of a fresher guide behind — strictly better than before.
  * - Old programmes are pruned **by age**, only after at least one feed succeeds.
+ * - A feed that is switched off keeps its data too, hidden, until it is pruned by age, which
+ *   happens on every sync.
  * - A failed feed leaves that feed's previous data intact and records the reason on the
  *   feed row, where the settings screen shows it — no silent failure.
  */
@@ -215,11 +222,13 @@ class EpgRepository(
      * Adds a guide URL the user typed. With [providerSourceId] it is filed under that provider —
      * an extra guide for one provider's channels, listed with it in settings — but it is
      * downloaded and merged like any other feed: the guide is one guide, matched across the lot.
+     *
+     * Returns its id, or null if there is no address or it is in the list already.
      */
-    suspend fun addCustomFeed(name: String, url: String, providerSourceId: Long? = null) {
+    suspend fun addCustomFeed(name: String, url: String, providerSourceId: Long? = null): Long? {
         val trimmed = url.trim()
-        if (trimmed.isEmpty() || feedDao.byUrl(trimmed) != null) return
-        feedDao.insert(
+        if (trimmed.isEmpty() || feedDao.byUrl(trimmed) != null) return null
+        return feedDao.insert(
             EpgFeed(
                 name = name.trim().takeIf { it.isNotEmpty() && it != trimmed } ?: AddressLogin.withoutLogin(trimmed),
                 url = trimmed,
@@ -229,15 +238,43 @@ class EpgRepository(
         )
     }
 
+    /**
+     * Off, a guide's listings are kept but no longer shown (see GUIDE_ON in Daos.kt), so the channels
+     * have to be matched again among the guides that are on. For the viewer, [GuideUpdates.switch]
+     * does both.
+     */
     suspend fun setFeedEnabled(id: Long, enabled: Boolean) = feedDao.setEnabled(id, enabled)
 
+    /** Whether what is saved of [feed] is older than the viewer's refresh interval, or there is nothing. */
+    suspend fun isDue(feed: EpgFeed, nowUtcMillis: Long): Boolean {
+        val source = if (feed.url == null) feed.providerSourceId?.let { sourceDao.byId(it) } else null
+        return isDue(feed, source?.kind, nowUtcMillis)
+    }
+
+    private fun isDue(feed: EpgFeed, providerKind: SourceKind?, nowUtcMillis: Long): Boolean {
+        val interval = refreshIntervalMillis(settings.epgRefreshHours.value)
+        // The maker of the tuners asks not to be bothered more than about once a day.
+        val fresh = if (providerKind == SourceKind.HDHOMERUN) maxOf(interval, TUNER_GUIDE_MILLIS) else interval
+        return nowUtcMillis - feed.lastSyncMillis >= fresh
+    }
+
+    /** Only the guide and its listings. For the viewer, [GuideUpdates.remove] stops its download first and matches after. */
     suspend fun removeFeed(feed: EpgFeed) {
-        // A removed feed takes its guide data with it — orphaned programmes would otherwise
-        // keep matching channels forever with content that never refreshes.
-        programmeDao.deleteForFeed(feed.id)
-        aliasDao.deleteForFeed(feed.id)
+        deleteGuideData(feed.id)
         feedDao.delete(feed.id)
     }
+
+    /**
+     * A removed feed takes its guide data with it — orphaned programmes would otherwise
+     * keep matching channels forever with content that never refreshes.
+     */
+    private suspend fun deleteGuideData(feedId: Long) {
+        programmeDao.deleteForFeed(feedId)
+        aliasDao.deleteForFeed(feedId)
+    }
+
+    /** The provider's own guide, and any extra guides filed under it. */
+    suspend fun feedsForProvider(sourceId: Long): List<EpgFeed> = feedDao.allForProvider(sourceId)
 
     /**
      * A removed provider takes its guides with it: its own guide and any extra guide URLs filed
@@ -296,63 +333,86 @@ class EpgRepository(
 
     // ---- Sync ------------------------------------------------------------------------------
 
-    /** Downloads every enabled feed, merges, prunes, and re-runs the matcher. */
-    suspend fun syncAll(nowUtcMillis: Long, force: Boolean = false): SyncSummary =
-        withContext(Dispatchers.IO) {
-            ensureFeeds()
-            maybeAutoEnableRegionalFeed()
+    /**
+     * Downloads every enabled feed, merges, prunes, and re-runs the matcher, all in one go.
+     *
+     * The app itself goes through [GuideUpdates], which does the same steps for one guide at a time
+     * and lets the viewer watch and cancel them.
+     */
+    suspend fun syncAll(nowUtcMillis: Long, force: Boolean = false): SyncSummary {
+        val plan = planUpdate(nowUtcMillis, force)
+        val updates = plan.due.mapNotNull { updateFeed(it, nowUtcMillis) }
+        return finishUpdate(nowUtcMillis, updates, plan.fresh)
+    }
 
-            var succeeded = 0
-            var failed = 0
-            var ownFailed = 0
-            var written = 0
+    /** The ids of the guides to download, and how many others are recent enough to leave alone. */
+    class UpdatePlan(val due: List<Long>, val fresh: Int)
 
-            val interval = refreshIntervalMillis(settings.epgRefreshHours.value)
-            val own = sourceDao.enabled().filter { it.kind.isOwn }.associate { it.id to it.kind }
+    /** Every guide that is on, or without [force] only those that are out of date. */
+    suspend fun planUpdate(nowUtcMillis: Long, force: Boolean): UpdatePlan = withContext(Dispatchers.IO) {
+        ensureFeeds()
+        maybeAutoEnableRegionalFeed()
+        val (due, fresh) = feedDao.enabled().partition { force || isDue(it, nowUtcMillis) }
+        UpdatePlan(due.map { it.id }, fresh.size)
+    }
 
-            for (feed in feedDao.enabled()) {
-                val from = own[feed.providerSourceId].takeIf { feed.url == null }
-                // The maker of the tuners asks not to be bothered more than about once a day.
-                val fresh = if (from == SourceKind.HDHOMERUN) maxOf(interval, TUNER_GUIDE_MILLIS) else interval
-                if (!force && nowUtcMillis - feed.lastSyncMillis < fresh) {
-                    succeeded++
-                    continue
-                }
-                when (val result = syncFeed(feed, nowUtcMillis)) {
-                    is FeedResult.Success -> {
-                        succeeded++
-                        written += result.programmes
-                        feedDao.markSynced(
-                            feed.id,
-                            nowUtcMillis,
-                            "${result.programmes} programmes, ${result.channels} channels",
-                        )
-                    }
-                    is FeedResult.Empty -> {
-                        // Every window came back empty: the panel holds a guide for a
-                        // window it was never asked for, or holds none at all.
-                        failed++
-                        if (from != null) ownFailed++
-                        feedDao.markSynced(feed.id, feed.lastSyncMillis, result.reason)
-                        Log.w(TAG, "Feed '${feed.name}' is empty: ${result.reason}")
-                    }
-                    is FeedResult.Failed -> {
-                        failed++
-                        if (from != null) ownFailed++
-                        // The stamp is NOT advanced on failure, so the next sync retries
-                        // rather than waiting out the interval on a feed that never landed.
-                        feedDao.markSynced(feed.id, feed.lastSyncMillis, result.reason)
-                        Log.w(TAG, "Feed '${feed.name}' failed: ${result.reason}")
-                    }
-                }
+    /** How far the download of a guide is. [fraction] is null when nobody knows how much there is. */
+    data class Progress(val programmes: Int, val fraction: Float?)
+
+    /** How the update of one guide went. [own] is for a guide of the user's own server or tuner. */
+    data class FeedUpdate(val programmes: Int, val failed: Boolean, val own: Boolean)
+
+    /**
+     * Downloads one guide, however recent the saved copy is, and writes down how it went. Null if it
+     * has been removed or switched off by now. Channels aren't matched yet: see [finishUpdate].
+     */
+    suspend fun updateFeed(
+        id: Long,
+        nowUtcMillis: Long,
+        onProgress: (Progress) -> Unit = {},
+    ): FeedUpdate? = withContext(Dispatchers.IO) {
+        val feed = feedDao.byId(id)?.takeIf { it.enabled } ?: return@withContext null
+        val own = feed.url == null && feed.providerSourceId?.let { sourceDao.byId(it) }?.kind?.isOwn == true
+        val result = try {
+            syncFeed(feed, nowUtcMillis, onProgress)
+        } finally {
+            // Removed meanwhile: what came in since would stay for good, with nothing left to remove it by.
+            withContext(NonCancellable) { if (feedDao.byId(id) == null) deleteGuideData(id) }
+        }
+        val reason = when (result) {
+            is FeedResult.Success -> {
+                feedDao.markSynced(feed.id, nowUtcMillis, result.programmes, result.channels)
+                return@withContext FeedUpdate(result.programmes, failed = false, own = own)
             }
+            // Every window came back empty: the panel holds a guide for a window it was never
+            // asked for, or holds none at all.
+            is FeedResult.Empty -> result.reason
+            is FeedResult.Failed -> result.reason
+        }
+        feedDao.markFailed(feed.id, reason)
+        Log.w(TAG, "Feed '${feed.name}' failed: $reason")
+        FeedUpdate(0, failed = true, own = own)
+    }
 
+    /** What follows a round of [updates]: clears old programmes and matches the channels again. */
+    suspend fun finishUpdate(nowUtcMillis: Long, updates: Collection<FeedUpdate>, fresh: Int): SyncSummary =
+        withContext(Dispatchers.IO) {
+            val succeeded = updates.count { !it.failed } + fresh
             if (succeeded > 0) {
                 programmeDao.deleteEndedBefore(nowUtcMillis - retentionMillis)
+            } else {
+                // Nobody misses these, and with every guide off no update would ever clear them.
+                programmeDao.deleteHiddenEndedBefore(nowUtcMillis - retentionMillis)
             }
-
             val (matched, total) = runMatcher()
-            SyncSummary(succeeded, failed, written, matched, total, ownFailed)
+            SyncSummary(
+                feedsSucceeded = succeeded,
+                feedsFailed = updates.count { it.failed },
+                programmesWritten = updates.sumOf { it.programmes },
+                channelsMatched = matched,
+                channelsTotal = total,
+                ownFeedsFailed = updates.count { it.failed && it.own },
+            )
         }
 
     private sealed interface FeedResult {
@@ -369,16 +429,16 @@ class EpgRepository(
         data class Empty(val reason: String) : FeedResult
     }
 
-    private suspend fun syncFeed(feed: EpgFeed, nowUtcMillis: Long): FeedResult {
+    private suspend fun syncFeed(feed: EpgFeed, nowUtcMillis: Long, onProgress: (Progress) -> Unit): FeedResult {
         val provider = if (feed.url == null) feed.providerSourceId?.let { sourceDao.byId(it) } else null
-        if (provider?.kind?.isMediaServer == true) return syncServerFeed(feed, provider, nowUtcMillis)
+        if (provider?.kind?.isMediaServer == true) return syncServerFeed(feed, provider, nowUtcMillis, onProgress)
         val windows = if (provider?.kind == SourceKind.HDHOMERUN) listOf(GuideWindow(null, null)) else guideWindows(feed)
         // Every row this refresh writes carries the next stamp, so once it lands the rows it
         // replaced can be told apart from the rows it wrote.
         val stamp = programmeDao.latestStamp(feed.id) + 1
         var empty: FeedResult.Empty? = null
         for (window in windows) {
-            when (val result = syncFeedWindow(feed, nowUtcMillis, window, stamp)) {
+            when (val result = syncFeedWindow(feed, nowUtcMillis, window, stamp, onProgress)) {
                 is FeedResult.Success -> return result
                 is FeedResult.Empty -> {
                     // An empty answer costs nothing to ask for — it is a zero-byte file —
@@ -395,7 +455,12 @@ class EpgRepository(
      * The guide of a media server's own channels. Asked for a day at a time, because a server with
      * hundreds of them takes its time over a week.
      */
-    private suspend fun syncServerFeed(feed: EpgFeed, server: Source, nowUtcMillis: Long): FeedResult {
+    private suspend fun syncServerFeed(
+        feed: EpgFeed,
+        server: Source,
+        nowUtcMillis: Long,
+        onProgress: (Progress) -> Unit,
+    ): FeedResult {
         val stamp = programmeDao.latestStamp(feed.id) + 1
         val named = HashSet<String>()
         var written = 0
@@ -408,6 +473,7 @@ class EpgRepository(
                 programmes.chunked(BATCH_SIZE).forEach { rows -> programmeDao.upsertAll(rows.map { it.copy(syncStamp = stamp) }) }
                 programmes.mapTo(named) { it.epgChannelId }
                 written += programmes.size
+                onProgress(Progress(written, fraction = null))
             }
             if (written == 0) return FeedResult.Empty("The server has no guide for its channels.")
             // So that the same channel from another provider can use this guide too.
@@ -425,6 +491,8 @@ class EpgRepository(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            // A request that broke off because the viewer cancelled the update is no failure.
+            currentCoroutineContext().ensureActive()
             return FeedResult.Failed(e.message ?: "Download failed.")
         }
     }
@@ -456,6 +524,7 @@ class EpgRepository(
         nowUtcMillis: Long,
         window: GuideWindow,
         stamp: Long,
+        onProgress: (Progress) -> Unit,
     ): FeedResult {
         val batch = ArrayList<Programme>(BATCH_SIZE)
         val aliases = ArrayList<EpgChannelAlias>(256)
@@ -464,14 +533,30 @@ class EpgRepository(
         val tuner = if (feed.url == null) feed.providerSourceId?.let { sourceDao.byId(it) }?.takeIf { it.kind == SourceKind.HDHOMERUN } else null
         val byNumber = tuner?.let { source -> channelDao.forSource(source.id).associate { it.streamId to it.name } }.orEmpty()
         var numbered: Pair<String, String>? = null
+        var fraction: Float? = null
+
+        suspend fun writeBatch() {
+            if (batch.isEmpty()) return
+            programmeDao.upsertAll(batch)
+            written += batch.size
+            batch.clear()
+            onProgress(Progress(written, fraction))
+        }
 
         try {
             var programmeCount = 0
             var channelCount = 0
             // Usually one file; a playlist that names several guides gets each in turn, all
             // under the same refresh number, so together they replace the last refresh.
-            for (part in feedParts(feed)) {
-                openFeedStream(feed, window, part).use { stream ->
+            val parts = feedParts(feed)
+            for ((index, part) in parts.withIndex()) {
+                val onBytes = { read: Long, size: Long? ->
+                    val before = fraction
+                    fraction = size?.let { (index + (read.toFloat() / it).coerceAtMost(1f)) / parts.size }
+                    // Bytes come a few thousand at a time. A whole percent is worth telling.
+                    if (percent(fraction) != percent(before)) onProgress(Progress(written, fraction))
+                }
+                guideDownload(feed, window, part).read(onBytes) { stream ->
                     val stats = XmltvParser.parse(
                         input = stream,
                         feedId = feed.id,
@@ -490,19 +575,11 @@ class EpgRepository(
                             // writing rows we are about to prune.
                             if (programme.endUtcMillis >= nowUtcMillis - retentionMillis) {
                                 batch += programme.copy(syncStamp = stamp)
-                                if (batch.size >= BATCH_SIZE) {
-                                    programmeDao.upsertAll(batch)
-                                    written += batch.size
-                                    batch.clear()
-                                }
+                                if (batch.size >= BATCH_SIZE) writeBatch()
                             }
                         },
                     )
-                    if (batch.isNotEmpty()) {
-                        programmeDao.upsertAll(batch)
-                        written += batch.size
-                        batch.clear()
-                    }
+                    writeBatch()
                     if (aliases.isNotEmpty()) {
                         aliases.chunked(BATCH_SIZE).forEach { aliasDao.upsertAll(it) }
                         aliases.clear()
@@ -523,20 +600,14 @@ class EpgRepository(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            // As above, and as below when it comes to what has been written.
+            currentCoroutineContext().ensureActive()
             // Deliberately no cleanup. Whatever was written is newer than what was there,
             // and what was there is still there.
             return FeedResult.Failed(e.message ?: "Download failed.")
         }
     }
 
-    /**
-     * Opens a feed as a decompressed XML stream.
-     *
-     * Several of the free guide sources publish `.gz` or `.xz` files (a national guide
-     * compresses roughly 10:1), and providers occasionally gzip xmltv.php without saying so.
-     * [GuideCompression] sniffs the magic bytes, so all of these work regardless of what the
-     * URL or the headers claim.
-     */
     /**
      * The addresses one feed downloads, in order. A null entry means "the provider's own guide,
      * as the panel serves it". Several when the address field names more than one guide (#115).
@@ -550,48 +621,36 @@ class EpgRepository(
         return listed.ifEmpty { listOf(feed.url) }
     }
 
-    private suspend fun openFeedStream(feed: EpgFeed, window: GuideWindow, address: String?): InputStream {
-        val raw: InputStream = when {
-            // A URL wins: an extra guide filed under a provider is still a plain download.
-            feed.url != null -> openUrl(address ?: feed.url)
-            feed.providerSourceId != null -> {
-                val source: Source = sourceDao.byId(feed.providerSourceId)
-                    ?: throw IllegalStateException("Provider for this guide no longer exists.")
-                if (source.kind == SourceKind.HDHOMERUN) return GuideCompression.open(openUrl(tunerGuide(source)))
-                // The panel is asked for exactly as much guide as the app is going to keep:
-                // asking for more would only be thrown away by the next prune.
-                api.openEpgStream(
-                    source,
-                    prevDays = window.prevDays,
-                    nextDays = window.nextDays,
-                    address = address,
-                )
-            }
-            else -> throw IllegalStateException("Feed has no URL and no provider.")
-        }
-
-        return GuideCompression.open(raw)
+    private suspend fun guideDownload(feed: EpgFeed, window: GuideWindow, address: String?): GuideDownload {
+        // A URL wins: an extra guide filed under a provider is still a plain download.
+        if (feed.url != null) return urlDownload(address ?: feed.url)
+        checkNotNull(feed.providerSourceId) { "Feed has no URL and no provider." }
+        val source = checkNotNull(sourceDao.byId(feed.providerSourceId)) { "Provider for this guide no longer exists." }
+        if (source.kind == SourceKind.HDHOMERUN) return urlDownload(tunerGuide(source))
+        // The panel is asked for exactly as much guide as the app is going to keep:
+        // asking for more would only be thrown away by the next prune.
+        return api.guideDownload(source, prevDays = window.prevDays, nextDays = window.nextDays, address = address)
     }
 
-    private fun openUrl(url: String): InputStream {
-        val response = http.newCall(Request.Builder().url(AddressLogin.parse(url)).build()).execute()
-        if (!response.isSuccessful) {
-            response.close()
-            throw IllegalStateException(AddressLogin.describeRefusal("Guide", response))
-        }
-        return response.body?.byteStream()
-            ?: throw IllegalStateException("The server returned an empty guide.")
-    }
+    private fun urlDownload(url: String) = GuideDownload(http, Request.Builder().url(AddressLogin.parse(url)).build())
+
+    private fun percent(fraction: Float?): Int? = fraction?.let { (it * 100).toInt() }
 
     // ---- Matching --------------------------------------------------------------------------
+
+    /** One matching at a time: an older one finishing last would undo a newer one's answer. */
+    private val matching = Mutex()
 
     /**
      * Joins every channel to the merged guide by normalised name.
      * Returns (channels with a working guide id, total channels).
      */
-    suspend fun runMatcher(): Pair<Int, Int> {
+    suspend fun runMatcher(): Pair<Int, Int> = withContext(Dispatchers.IO) { matching.withLock { matchChannels() } }
+
+    private suspend fun matchChannels(): Pair<Int, Int> {
+        val startedAt = SystemClock.elapsedRealtime()
         if (copiesAreOne) channelDao.shareEpgOverrides()
-        val aliases = aliasDao.all()
+        val aliases = aliasDao.allSwitchedOn()
         // The guide of a server or tuner at home names the same channels as a provider's does, and
         // two answers to one name count as none. So each of those is asked by itself, and last.
         val homes = sourceDao.observeAll().first().filter { it.kind.isOwn }.map { it.id }.toSet()
@@ -627,7 +686,7 @@ class EpgRepository(
         Log.i(
             TAG,
             "Matcher: $matched of ${channels.size} channels have a working guide " +
-                "(${aliases.size} guide aliases, ${populated.size} populated guide channels)",
+                "(${aliases.size} guide aliases, ${populated.size} populated guide channels) in ${SystemClock.elapsedRealtime() - startedAt} ms",
         )
         return matched to channels.size
     }
@@ -648,6 +707,9 @@ class EpgRepository(
             // A guide channel listed by two feeds is one choice: the id is what gets stored.
             aliasDao.search(pattern, limit * 2).distinctBy { it.epgId }.take(limit)
         }
+
+    /** The name of the guide that [epgId] is from if that is switched off, and so can't feed any channel. */
+    suspend fun switchedOffGuideOf(epgId: String): String? = aliasDao.switchedOffGuideOf(epgId)
 
     /**
      * The guide channel that actually feeds [candidates] (a channel's epgCandidates): the first

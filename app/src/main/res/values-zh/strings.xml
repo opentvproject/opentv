@@ -272,11 +272,34 @@
     <string name="recset_background_on_desc">离开 OpenTV 或电视进入休眠时，录制仍会继续进行。</string>
     <string name="recset_background_toast">已启用后台录制——录制将在后台继续进行。</string>
     <string name="epg_updating">更新中…</string>
-    <string name="epg_update_now">立即更新节目单</string>
+    <string name="epg_update_all">全部更新</string>
+    <string name="epg_update">更新</string>
+    <string name="epg_waiting">正在等待其他下载</string>
+    <string name="epg_off">已关闭</string>
+    <string name="epg_failed">更新失败</string>
+    <string name="epg_never">尚未下载</string>
+    <string name="epg_updated">更新时间：%1$s</string>
+    <string name="epg_updating_one">正在更新 %1$s</string>
+    <string name="epg_updating_of">正在更新第 %1$d 个，共 %2$d 个：%3$s</string>
+    <string name="epg_matching">正在匹配频道…</string>
+    <string name="epg_matched">节目单已匹配 %1$d 个频道，共 %2$d 个</string>
+    <plurals name="epg_so_far">
+        <item quantity="other">下载中 · 目前 %1$s 个节目</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="other">%1$s 个节目</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="other">%1$s 个频道</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="other">%1$d 个节目单更新失败</item>
+    </plurals>
     <string name="epg_desc">系统会自动使用你的提供商提供的节目单。如果节目单是空的（很多情况下确实如此），可以为你所在的国家开启一个免费节目单，频道会按名称自动匹配。</string>
     <string name="epg_add_own">添加自己的节目单（XMLTV URL）</string>
     <string name="epg_name_optional">名称（可选）</string>
     <string name="epg_xmltv_url">XMLTV URL（.xml 或 .xml.gz）</string>
+    <string name="epg_already_listed">已在列表中：%1$s</string>
     <string name="epg_add_guide">添加节目单</string>
     <string name="sync_share_from_here">从此设备共享</string>
     <string name="sync_receive">接收</string>
@@ -911,7 +934,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">节目单刷新间隔</string>
-    <string name="epg_refresh_note">OpenTV 在后台下载节目单和频道列表的频率。“立即更新节目单”随时都能立刻生效。</string>
+    <string name="epg_refresh_note">OpenTV 在后台下载节目单和频道列表的频率。“全部更新”随时都能立刻生效。</string>
     <string name="epg_refresh_hours">%1$d 小时</string>
     <string name="epg_for_provider">此节目单用于</string>
     <string name="epg_for_all_providers">所有提供商</string>
@@ -933,6 +956,7 @@
     <string name="guide_mapping_title">选择节目单</string>
     <string name="guide_mapping_current_auto">当前：按名称自动匹配。</string>
     <string name="guide_mapping_current_manual">当前：手动选择（%1$s）。</string>
+    <string name="guide_mapping_switched_off">它来自“%1$s”，该节目单已在 设置 → 电视节目单 中关闭。</string>
     <string name="guide_mapping_search">搜索节目单频道</string>
     <string name="guide_mapping_use_auto">重新自动匹配</string>
     <string name="guide_mapping_no_results">没有这个名称的节目单频道。试试更短的名称，或在 设置 → 电视节目单 中开启你所在地区的节目单。</string>

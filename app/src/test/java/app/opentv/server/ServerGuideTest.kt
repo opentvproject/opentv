@@ -164,7 +164,7 @@ class ServerGuideTest {
                 channel(id).copy(sourceId = iptv, name = name, epgChannelId = null)
             },
         )
-        val free = db.epgFeeds().insert(EpgFeed(name = "Free guide", url = "http://127.0.0.1:9/uk.xml", enabled = false))
+        val free = db.epgFeeds().insert(EpgFeed(name = "Free guide", url = "http://127.0.0.1:9/uk.xml", lastSyncMillis = now))
         db.epgAliases().upsertAll(listOf(EpgChannelAlias(free, "dave.uk", "Dave", "dave")))
         db.programmes().upsertAll(
             listOf(Programme(feedId = free, epgChannelId = "dave.uk", title = "Panel show", startUtcMillis = now, endUtcMillis = now + hour)),

@@ -15,7 +15,6 @@ import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.RadioMarks
-import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -329,28 +328,22 @@ class XtreamApi(
     }
 
     /**
-     * Opens the XMLTV guide as a stream. The caller must close it.
+     * The provider's XMLTV guide, ready to download.
      *
      * [prevDays] and [nextDays] are how much guide to ask the panel for. The panel's own
      * default is one day either way, which is less than the app's guide window shows, so
      * they are asked for explicitly rather than left to chance.
      */
-    suspend fun openEpgStream(
+    fun guideDownload(
         source: Source,
         prevDays: Int? = null,
         nextDays: Int? = null,
         /** One of the provider's guide addresses (see [GuideAddresses]); null for the first. */
         address: String? = null,
-    ): InputStream = withContext(Dispatchers.IO) {
+    ): GuideDownload {
         val url = (address ?: GuideAddresses.split(source.epgUrl).firstOrNull())?.toHttpUrlOrNull()
             ?: xmltvUrl(source, prevDays, nextDays)
-        val response = http.newCall(request(source, url)).execute()
-        if (!response.isSuccessful) {
-            response.close()
-            throw XtreamException(AddressLogin.describeRefusal("Guide", response))
-        }
-        response.body?.byteStream()
-            ?: throw XtreamException("The server returned an empty guide.")
+        return GuideDownload(http, request(source, url))
     }
 
     // ---- URL construction ----------------------------------------------------------------

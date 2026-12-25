@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">Opptak fortsetter når du forlater OpenTV eller TV-en går i dvale.</string>
     <string name="recset_background_toast">Bakgrunnsopptak aktivert — opptak fortsetter i bakgrunnen.</string>
     <string name="epg_updating">Oppdaterer…</string>
-    <string name="epg_update_now">Oppdater guiden nå</string>
+    <string name="epg_update_all">Oppdater alle</string>
+    <string name="epg_update">Oppdater</string>
+    <string name="epg_waiting">Venter på andre nedlastinger</string>
+    <string name="epg_off">Av</string>
+    <string name="epg_failed">Oppdateringen mislyktes</string>
+    <string name="epg_never">Ikke lastet ned ennå</string>
+    <string name="epg_updated">Oppdatert %1$s</string>
+    <string name="epg_updating_one">Oppdaterer %1$s</string>
+    <string name="epg_updating_of">Oppdaterer %1$d av %2$d: %3$s</string>
+    <string name="epg_matching">Kobler kanaler til guiden…</string>
+    <string name="epg_matched">Guiden passer til %1$d av %2$d kanaler</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Laster ned · %1$s program så langt</item>
+        <item quantity="other">Laster ned · %1$s programmer så langt</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s program</item>
+        <item quantity="other">%1$s programmer</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s kanal</item>
+        <item quantity="other">%1$s kanaler</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d guide ble ikke oppdatert</item>
+        <item quantity="other">%1$d guider ble ikke oppdatert</item>
+    </plurals>
     <string name="epg_desc">Guiden fra leverandøren din brukes automatisk. Hvis den er tom — det er mange som er det — slå på en gratis guide for landet ditt, så matches kanalene mot den etter navn.</string>
     <string name="epg_add_own">Legg til din egen guide (XMLTV-URL)</string>
     <string name="epg_name_optional">Navn (valgfritt)</string>
     <string name="epg_xmltv_url">XMLTV-URL (.xml eller .xml.gz)</string>
+    <string name="epg_already_listed">Finnes allerede i listen: %1$s</string>
     <string name="epg_add_guide">Legg til guide</string>
     <string name="sync_share_from_here">Del herfra</string>
     <string name="sync_receive">Motta</string>
@@ -920,7 +947,7 @@
     <string name="diag_privacy">Alt her måles og lagres kun på denne enheten. Ingenting lastes opp.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Oppdater guiden hver</string>
-    <string name="epg_refresh_note">Hvor ofte OpenTV laster ned guiden og kanallisten i bakgrunnen. «Oppdater guiden nå» virker alltid med en gang.</string>
+    <string name="epg_refresh_note">Hvor ofte OpenTV laster ned guiden og kanallisten i bakgrunnen. «Oppdater alle» virker alltid med en gang.</string>
     <string name="epg_refresh_hours">%1$d t</string>
     <string name="epg_for_provider">Bruk denne guiden for</string>
     <string name="epg_for_all_providers">Alle leverandører</string>
@@ -943,6 +970,7 @@
     <string name="guide_mapping_title">Velg en guide</string>
     <string name="guide_mapping_current_auto">Nå: matchet automatisk etter navn.</string>
     <string name="guide_mapping_current_manual">Nå: valgt manuelt (%1$s).</string>
+    <string name="guide_mapping_switched_off">Den er fra «%1$s», som er slått av i Innstillinger → TV-guide.</string>
     <string name="guide_mapping_search">Søk i guidekanalene</string>
     <string name="guide_mapping_use_auto">Match automatisk igjen</string>
     <string name="guide_mapping_no_results">Ingen guidekanal med det navnet. Prøv et kortere navn, eller slå på en guide for regionen din i Innstillinger → TV-guide.</string>

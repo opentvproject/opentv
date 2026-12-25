@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">Записите ще продължат да работят, когато излезете от OpenTV или телевизорът заспи.</string>
     <string name="recset_background_toast">Записът на заден план е включен — записите ще продължат на заден план.</string>
     <string name="epg_updating">Актуализиране…</string>
-    <string name="epg_update_now">Актуализирай програмата сега</string>
+    <string name="epg_update_all">Актуализирай всички</string>
+    <string name="epg_update">Актуализирай</string>
+    <string name="epg_waiting">Изчаква други изтегляния</string>
+    <string name="epg_off">Изключена</string>
+    <string name="epg_failed">Актуализирането не бе успешно</string>
+    <string name="epg_never">Още не е изтеглена</string>
+    <string name="epg_updated">Актуализирана: %1$s</string>
+    <string name="epg_updating_one">Актуализиране: %1$s</string>
+    <string name="epg_updating_of">Актуализиране %1$d от %2$d: %3$s</string>
+    <string name="epg_matching">Съпоставяне на каналите…</string>
+    <string name="epg_matched">Програмата съвпада с %1$d от %2$d канала</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Изтегляне · %1$s предаване дотук</item>
+        <item quantity="other">Изтегляне · %1$s предавания дотук</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s предаване</item>
+        <item quantity="other">%1$s предавания</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s канал</item>
+        <item quantity="other">%1$s канала</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d програма не е актуализирана</item>
+        <item quantity="other">%1$d програми не са актуализирани</item>
+    </plurals>
     <string name="epg_desc">Програмата на вашия доставчик се използва автоматично. Ако е празна — както при много от тях — включете безплатна програма за вашата държава и каналите ще бъдат съпоставени по име.</string>
     <string name="epg_add_own">Добавяне на собствена програма (XMLTV URL)</string>
     <string name="epg_name_optional">Име (по избор)</string>
     <string name="epg_xmltv_url">XMLTV URL адрес (.xml или .xml.gz)</string>
+    <string name="epg_already_listed">Вече е в списъка: %1$s</string>
     <string name="epg_add_guide">Добавяне на програма</string>
     <string name="sync_share_from_here">Споделяне оттук</string>
     <string name="sync_receive">Получаване</string>
@@ -921,7 +948,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Обновяване на програмата на всеки</string>
-    <string name="epg_refresh_note">Колко често OpenTV изтегля програмата и списъка с канали във фонов режим. „Актуализирай програмата сега“ работи винаги веднага.</string>
+    <string name="epg_refresh_note">Колко често OpenTV изтегля програмата и списъка с канали във фонов режим. „Актуализирай всички“ работи винаги веднага.</string>
     <string name="epg_refresh_hours">%1$d ч</string>
     <string name="epg_for_provider">Използване на тази програма за</string>
     <string name="epg_for_all_providers">Всеки доставчик</string>
@@ -944,6 +971,7 @@
     <string name="guide_mapping_title">Избор на програма</string>
     <string name="guide_mapping_current_auto">Сега: съпоставена автоматично по име.</string>
     <string name="guide_mapping_current_manual">Сега: избрана ръчно (%1$s).</string>
+    <string name="guide_mapping_switched_off">Тя е от „%1$s“, която е изключена в Настройки → Телевизионна програма.</string>
     <string name="guide_mapping_search">Търсене в каналите на програмата</string>
     <string name="guide_mapping_use_auto">Отново автоматично съпоставяне</string>
     <string name="guide_mapping_no_results">Няма канал в програмата с това име. Опитайте с по-кратко име или включете програма за вашия регион в Настройки → Телевизионна програма.</string>

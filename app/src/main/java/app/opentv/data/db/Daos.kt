@@ -49,6 +49,14 @@ private const val MOVIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled
 private const val SERIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncSeries = 1)"
 
 /**
+ * Guides switched off in Settings → TV guide work the same way: their listings and channel names stay
+ * on disk, so switching one back on needs no download, but nothing is shown from or matched to them.
+ * Written as "not one of those that are off" because that is no use as a way into the index on feedId:
+ * SQLite goes on using the time and channel indexes, which these queries depend on.
+ */
+private const val GUIDE_ON = "feedId NOT IN (SELECT id FROM epg_feeds WHERE enabled = 0)"
+
+/**
  * Not in a category the viewer has hidden either: `:closed` holds those, as
  * [app.opentv.data.repo.closedTitles] writes them. SQLite works the list out once per query, so hiding
  * hundreds costs nothing per film. (A query can't have that many parameters on older Androids.)
@@ -632,6 +640,9 @@ interface EpgFeedDao {
     @Query("SELECT * FROM epg_feeds WHERE enabled = 1")
     suspend fun enabled(): List<EpgFeed>
 
+    @Query("SELECT * FROM epg_feeds WHERE id = :id")
+    suspend fun byId(id: Long): EpgFeed?
+
     /**
      * The provider's own guide (the panel's xmltv.php). Extra guide URLs filed under a provider
      * carry the same providerSourceId but a URL of their own, and are not it.
@@ -673,14 +684,27 @@ interface EpgFeedDao {
      * and the next sync has to run against the new one rather than wait out the interval
      * on a URL that is now dead.
      */
-    @Query("UPDATE epg_feeds SET url = :url, lastSyncMillis = 0, lastResult = '' WHERE id = :id")
+    @Query(
+        "UPDATE epg_feeds SET url = :url, lastSyncMillis = 0, lastResult = '', lastFailed = 0, " +
+            "programmeCount = 0, channelCount = 0 WHERE id = :id",
+    )
     suspend fun setUrl(id: Long, url: String)
 
     @Query("UPDATE epg_feeds SET enabled = :enabled WHERE id = :id")
     suspend fun setEnabled(id: Long, enabled: Boolean)
 
-    @Query("UPDATE epg_feeds SET lastSyncMillis = :millis, lastResult = :result WHERE id = :id")
-    suspend fun markSynced(id: Long, millis: Long, result: String)
+    @Query(
+        "UPDATE epg_feeds SET lastSyncMillis = :millis, lastResult = '', lastFailed = 0, " +
+            "programmeCount = :programmes, channelCount = :channels WHERE id = :id",
+    )
+    suspend fun markSynced(id: Long, millis: Long, programmes: Int, channels: Int)
+
+    /**
+     * The time of the last update stays as it was, so that the next refresh tries again rather than
+     * waiting out the interval on a guide that never landed.
+     */
+    @Query("UPDATE epg_feeds SET lastResult = :reason, lastFailed = 1 WHERE id = :id")
+    suspend fun markFailed(id: Long, reason: String)
 
     @Query("DELETE FROM epg_feeds WHERE id = :id")
     suspend fun delete(id: Long)
@@ -691,6 +715,10 @@ interface EpgChannelAliasDao {
     @Query("SELECT * FROM epg_channels")
     suspend fun all(): List<EpgChannelAlias>
 
+    /** The channels of the guides that are switched on: what the matcher may choose from. */
+    @Query("SELECT * FROM epg_channels WHERE $GUIDE_ON")
+    suspend fun allSwitchedOn(): List<EpgChannelAlias>
+
     @Query("SELECT COUNT(*) FROM epg_channels")
     suspend fun count(): Int
 
@@ -700,11 +728,22 @@ interface EpgChannelAliasDao {
     @Query("DELETE FROM epg_channels WHERE feedId = :feedId")
     suspend fun deleteForFeed(feedId: Long)
 
+    /** The name of the switched-off guide that [epgId] is from. Null when a guide that is on has it too, or none. */
+    @Query(
+        """
+        SELECT name FROM epg_feeds
+        WHERE enabled = 0 AND id IN (SELECT feedId FROM epg_channels WHERE epgId = :epgId)
+          AND NOT EXISTS (SELECT 1 FROM epg_channels WHERE epgId = :epgId AND $GUIDE_ON)
+        ORDER BY id LIMIT 1
+        """
+    )
+    suspend fun switchedOffGuideOf(epgId: String): String?
+
     /** Guide channels whose name or id contains the pattern, for picking a channel's guide by hand. */
     @Query(
         """
         SELECT * FROM epg_channels
-        WHERE displayName LIKE :pattern ESCAPE '\' OR epgId LIKE :pattern ESCAPE '\'
+        WHERE (displayName LIKE :pattern ESCAPE '\' OR epgId LIKE :pattern ESCAPE '\') AND $GUIDE_ON
         ORDER BY displayName
         LIMIT :limit
         """
@@ -757,7 +796,7 @@ interface ProgrammeDao {
         """
         SELECT * FROM programmes
         WHERE endUtcMillis > :fromUtcMillis
-          AND startUtcMillis < :toUtcMillis
+          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON
         ORDER BY epgChannelId, startUtcMillis
         """
     )
@@ -774,7 +813,7 @@ interface ProgrammeDao {
         SELECT * FROM programmes
         WHERE epgChannelId IN (:channelIds)
           AND endUtcMillis > :fromUtcMillis
-          AND startUtcMillis < :toUtcMillis
+          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON
         """
     )
     fun observeWindowFor(channelIds: List<String>, fromUtcMillis: Long, toUtcMillis: Long): Flow<List<Programme>>
@@ -783,7 +822,7 @@ interface ProgrammeDao {
     @Query(
         """
         SELECT * FROM programmes
-        WHERE startUtcMillis <= :nowUtcMillis AND endUtcMillis > :nowUtcMillis
+        WHERE startUtcMillis <= :nowUtcMillis AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON
         """
     )
     fun observeNow(nowUtcMillis: Long): Flow<List<Programme>>
@@ -791,7 +830,7 @@ interface ProgrammeDao {
     @Query(
         """
         SELECT * FROM programmes
-        WHERE epgChannelId = :channelId AND endUtcMillis > :nowUtcMillis
+        WHERE epgChannelId = :channelId AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON
         ORDER BY startUtcMillis LIMIT :limit
         """
     )
@@ -810,7 +849,7 @@ interface ProgrammeDao {
         SELECT * FROM programmes
         WHERE epgChannelId = :channelId
           AND endUtcMillis <= :nowUtcMillis
-          AND endUtcMillis > :sinceUtcMillis
+          AND endUtcMillis > :sinceUtcMillis AND $GUIDE_ON
         ORDER BY startUtcMillis DESC
         LIMIT :limit
         """
@@ -826,7 +865,7 @@ interface ProgrammeDao {
         """
         SELECT * FROM programmes
         WHERE endUtcMillis > :afterUtcMillis
-          AND (title LIKE :pattern ESCAPE '\' OR description LIKE :pattern ESCAPE '\')
+          AND (title LIKE :pattern ESCAPE '\' OR description LIKE :pattern ESCAPE '\') AND $GUIDE_ON
         ORDER BY startUtcMillis
         LIMIT :limit
         """
@@ -855,6 +894,7 @@ interface ProgrammeDao {
         FROM programmes
         WHERE id >= :fromId AND id <= :upToId AND category NOT IN (:categories)
           AND +endUtcMillis > :endsAfter AND startUtcMillis >= :startsFrom AND startUtcMillis < :startsBefore
+          AND $GUIDE_ON
         """
     )
     suspend fun airingsNotFiledUnder(
@@ -873,6 +913,7 @@ interface ProgrammeDao {
         SELECT id, title FROM programmes
         WHERE id >= :fromId AND id <= :upToId AND (category IS NULL OR category IN (:categories))
           AND +endUtcMillis > :endsAfter AND startUtcMillis >= :startsFrom AND startUtcMillis < :startsBefore
+          AND $GUIDE_ON
         """
     )
     suspend fun unfiledTitles(
@@ -884,7 +925,7 @@ interface ProgrammeDao {
         startsBefore: Long,
     ): List<TitleRow>
 
-    /** Callers chunk [ids]. */
+    /** Callers chunk [ids], which come from the queries above and so from guides that are on. */
     @Query(
         """
         SELECT id, epgChannelId, startUtcMillis, endUtcMillis, title, category, substr(description, 1, :aboutLength) AS about
@@ -894,18 +935,35 @@ interface ProgrammeDao {
     suspend fun airings(ids: List<Long>, aboutLength: Int): List<AiringRow>
 
     /** Which of these guide channels have anything that isn't over. Callers chunk [epgChannelIds]. */
-    @Query("SELECT DISTINCT epgChannelId FROM programmes WHERE epgChannelId IN (:epgChannelIds) AND endUtcMillis > :nowUtcMillis")
+    @Query("SELECT DISTINCT epgChannelId FROM programmes WHERE epgChannelId IN (:epgChannelIds) AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON")
     suspend fun withProgrammes(epgChannelIds: List<String>, nowUtcMillis: Long): List<String>
 
-    /** Goes up with everything that is written, and speaks up whenever the guide changes at all. */
-    @Query("SELECT MAX(id) FROM programmes")
-    fun observeNewestId(): Flow<Long?>
+    /**
+     * Another value for everything that is written and for every guide switched on or off, and speaks
+     * up whenever the guide changes at all. The same again after a restart if nothing has changed.
+     */
+    @Query(
+        """
+        SELECT IFNULL((SELECT MAX(id) FROM programmes), 0) || '-' ||
+            IFNULL((SELECT group_concat(id, ',') FROM (SELECT id FROM epg_feeds WHERE enabled = 0 ORDER BY id)), '')
+        """
+    )
+    fun observeGuideVersion(): Flow<String>
 
     @Query("SELECT COUNT(*) FROM programmes WHERE feedId = :feedId")
     suspend fun countForFeed(feedId: Long): Int
 
-    /** Distinct guide channels that actually have programmes — the match report's baseline. */
-    @Query("SELECT DISTINCT epgChannelId FROM programmes")
+    /**
+     * Distinct guide channels that actually have programmes — the match report's baseline. Grouped by
+     * guide first, so that an index alone answers it: asked directly, SQLite looks every programme up in
+     * the table to see which guide it is from, up to twelve times slower.
+     */
+    @Query(
+        """
+        SELECT DISTINCT epgChannelId FROM (SELECT feedId, epgChannelId FROM programmes GROUP BY feedId, epgChannelId)
+        WHERE $GUIDE_ON
+        """
+    )
     suspend fun channelIdsWithProgrammes(): List<String>
 
     /**
@@ -948,6 +1006,10 @@ interface ProgrammeDao {
     /** Housekeeping: drop anything that finished before the retention cut-off. */
     @Query("DELETE FROM programmes WHERE endUtcMillis < :beforeUtcMillis")
     suspend fun deleteEndedBefore(beforeUtcMillis: Long)
+
+    /** The same for the guides that are switched off only. */
+    @Query("DELETE FROM programmes WHERE endUtcMillis < :beforeUtcMillis AND NOT ($GUIDE_ON)")
+    suspend fun deleteHiddenEndedBefore(beforeUtcMillis: Long)
 
     @Query("DELETE FROM programmes WHERE feedId = :feedId")
     suspend fun deleteForFeed(feedId: Long)
