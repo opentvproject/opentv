@@ -103,17 +103,18 @@ keep it alive. That is the entire point.
 
 ## Screenshots
 
-The live TV guide — programme grid, favourites, and a live preview:
+The live TV guide — programme grid, favourites, and a live preview. Every channel, programme and film in
+these pictures is made up:
 
 ![OpenTV live TV guide](docs/screenshots/01-guide.png)
 
-| Recordings &amp; reminders | Free cloud sync — your own NAS, no server |
+| Recordings: running, planned and finished | Sync between your own devices, no server of ours |
 | :---: | :---: |
-| ![Recordings and reminders](docs/screenshots/02-recordings.png) | ![NAS cloud sync](docs/screenshots/03-cloud-sync.png) |
+| ![Recordings in the library](docs/screenshots/02-recordings.png) | ![Sync between your own devices](docs/screenshots/03-cloud-sync.png) |
 | Movies &amp; series | Settings |
 | ![Movies](docs/screenshots/04-movies.png) | ![Settings](docs/screenshots/05-settings.png) |
 
-Open-source through and through — the About screen carries the licence, the links, and a donation QR:
+Open source through and through — the About page carries the version, the licence and the links:
 
 ![About](docs/screenshots/06-about.png)
 
