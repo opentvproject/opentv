@@ -84,32 +84,30 @@ figcaption { margin-top: 14px; color: var(--muted); font-size: .96rem; line-heig
 
 /* ---- first screen ---- */
 .hero { position: relative; overflow: hidden; padding: 64px 0 76px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-gap: 56px; align-items: center; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-gap: 0 56px; align-items: center; }
 .hero .wrap > div:first-child { position: relative; z-index: 1; }
 .hero .lead { margin-top: 22px; max-width: 34rem; }
 .ver { margin-top: 18px; color: var(--muted); font-size: .98rem; }
 .ontv { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 34rem; font-size: 1rem; color: var(--muted); }
 .ontv b { color: var(--text); }
 .code { display: inline-block; padding: 1px 10px 2px; border-radius: 6px; background: var(--cell); color: #fff; letter-spacing: .06em; }
-.addr { display: flex; align-items: center; margin-top: 12px; }
+/* The address, and next to it, under the picture: downloads, stars and reviews. */
+.get { position: relative; z-index: 2; grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; margin-top: 14px; }
+.nums { display: flex; margin-left: 32px; padding: 0; list-style: none; }
+.nums li { padding: 0 28px; border-left: 1px solid var(--line); color: var(--muted); font-size: .96rem; line-height: 1.35; }
+.nums b { display: block; color: var(--text); font: 600 1.75rem/1.1 var(--head); }
+.nums span { display: block; margin-top: 2px; }
+.nums li > a { display: block; color: var(--muted); text-decoration: none; }
+.nums li > a:hover, .nums li > a:hover b { color: #fff; }
+.addr { display: flex; flex: none; align-items: center; max-width: 100%; }
 .addr code { flex: 0 1 auto; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: #fff; }
 .addr .btn { flex: none; margin-left: 10px; }
-.stage { position: relative; }
+.stage { position: relative; grid-column: 2; grid-row: 1; }
 .stage .tv { z-index: 1; width: calc(100% + 60px); }
 /* The light a television throws on the wall behind it. */
 .stage::before { content: ""; position: absolute; z-index: 0; left: -12%; right: -26%; top: -22%; bottom: -26%; background: url(img/glow.webp) center / 100% 100% no-repeat; pointer-events: none; }
 .stage .phone { position: absolute; z-index: 2; right: -38px; bottom: -58px; width: 22%; border-radius: 24px; padding: 6px; }
 .stage .phone img { border-radius: 19px; }
-
-/* ---- downloads, stars and reviews ---- */
-.nums { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
-.nums ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
-.nums li { padding: 24px 28px 26px; border-left: 1px solid var(--line); color: var(--muted); }
-.nums li:first-child { padding-left: 0; border-left: 0; }
-.nums b { display: block; color: var(--text); font: 600 2.3rem/1.1 var(--head); }
-.nums span { display: block; margin-top: 4px; font-size: 1rem; line-height: 1.45; }
-.nums li > a { display: block; color: var(--muted); text-decoration: none; }
-.nums li > a:hover, .nums li > a:hover b { color: #fff; }
 
 /* ---- sections ---- */
 .sec { padding: 92px 0; }
@@ -267,7 +265,9 @@ details ol, details ul { padding-left: 1.3em; }
 
 /* ---- narrower screens ---- */
 @media (max-width: 1080px) {
-  .hero .wrap { grid-gap: 44px; }
+  .hero .wrap { grid-gap: 0 44px; }
+  .nums { margin-left: 22px; }
+  .nums li { padding: 0 20px; }
   .stage .tv { width: calc(100% + 24px); }
   .pair { grid-gap: 48px 32px; }
 }
@@ -275,7 +275,10 @@ details ol, details ul { padding-left: 1.3em; }
   .hero { padding: 40px 0 56px; }
   .hero .wrap, .split, .split-b, .own, .two, .group .wrap { grid-template-columns: minmax(0, 1fr); }
   .side { padding-top: 0; max-width: 480px; }
-  .stage { margin: 0 26px 34px 0; }
+  .get { grid-column: 1; grid-row: auto; flex-wrap: wrap; }
+  .nums { width: 100%; margin: 24px 0 0; }
+  .nums li:first-child { padding-left: 0; border-left: 0; }
+  .stage { grid-column: 1; grid-row: auto; margin: 48px 26px 34px 0; }
   .stage .tv { width: 100%; }
   .stage .phone { right: -26px; bottom: -34px; width: 22%; }
   .split-b .split-say { order: -1; }
@@ -294,9 +297,7 @@ details ol, details ul { padding-left: 1.3em; }
   .tv { padding: 6px; border-radius: 11px; }
   .tv img { border-radius: 6px; }
   .btns .btn { flex: 1 1 100%; }
-  .nums ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nums li { padding: 18px 0 20px 18px; }
-  .nums li:last-child { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .nums li { flex: 1 1 0; padding: 0 0 0 14px; }
   .phones { display: flex; margin: 0 -20px; padding: 2px 20px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .group .phones.also { margin: 40px -20px 0; }
   .phones > * { flex: 0 0 62%; margin-right: 18px; }
@@ -319,7 +320,7 @@ details ol, details ul { padding-left: 1.3em; }
 @media (min-width: 900px) and (max-height: 640px) {
   .top .wrap { min-height: 60px; }
   .hero { padding: 26px 0 56px; }
-  .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: 40px; align-items: start; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: 0 40px; align-items: start; }
   .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); }
   .hero .lead { margin-top: 12px; font-size: 1.08rem; line-height: 1.45; }
   .hero .btns { margin-top: 14px; }
