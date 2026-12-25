@@ -1265,6 +1265,7 @@
     <string name="server_plex_note">Te autentifici pe site-ul Plex. OpenTV nu îți vede niciodată parola.</string>
     <string name="server_password_note">Parola ta este trimisă doar către serverul tău, iar OpenTV nu o păstrează.</string>
     <string name="server_added">Conectat la %1$s. Filmele și serialele lui se încarcă atunci când le deschizi.</string>
+    <string name="vod_watched">Vizionat</string>
     <string name="vod_mark_watched">Marchează ca vizionat</string>
     <string name="vod_mark_unwatched">Marchează ca nevizionat</string>
     <string name="trakt_subtitle">Sincronizează ce urmărești cu trakt.tv</string>

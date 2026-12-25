@@ -1235,6 +1235,7 @@
     <string name="server_plex_note">ログインはPlexの公式サイトで行います。OpenTVがパスワードを知ることはありません。</string>
     <string name="server_password_note">パスワードはご自身のサーバーにのみ送信され、OpenTVには保存されません。</string>
     <string name="server_added">%1$sに接続しました。映画やTV番組は、開いたときに読み込まれます。</string>
+    <string name="vod_watched">視聴済み</string>
     <string name="vod_mark_watched">視聴済みにする</string>
     <string name="vod_mark_unwatched">未視聴にする</string>
     <string name="trakt_subtitle">視聴履歴をtrakt.tvと同期</string>

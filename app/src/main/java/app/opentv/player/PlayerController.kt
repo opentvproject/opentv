@@ -303,8 +303,9 @@ class PlayerController(
     private var conversionRefused = false
     private val restarts = Restarts()
 
-    /** [current] has played since the viewer chose it, over this connection or one before it. */
-    private var hasPlayed = false
+    /** What is on has played since the viewer chose it, over this connection or one before it. */
+    var hasPlayed = false
+        private set
 
     /** This connection has been playing, and from an address that had to be asked for. Read while loading. */
     @Volatile

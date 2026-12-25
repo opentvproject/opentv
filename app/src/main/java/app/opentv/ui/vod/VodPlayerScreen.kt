@@ -118,17 +118,20 @@ import androidx.media3.common.Player
 import androidx.media3.common.Tracks
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.PlayerView
 import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.core.SleepTimer
+import app.opentv.data.model.DownloadStatus
 import app.opentv.data.repo.Addons
 import app.opentv.data.repo.NextVideo
 import app.opentv.data.remote.PortalTitle
 import app.opentv.data.remote.server.JellyfinApi
 import app.opentv.data.repo.server.MediaServers
+import app.opentv.data.work.Downloads
 import app.opentv.player.ExternalPlayer
 import app.opentv.player.ExternalSubtitle
 import app.opentv.core.findActivity
@@ -137,6 +140,7 @@ import app.opentv.core.hasRealActivityHandler
 import app.opentv.pairing.SubtitleUploadServer
 import app.opentv.player.PlayerController
 import app.opentv.player.ServedStream
+import app.opentv.player.Standstill
 import app.opentv.player.applyLook
 import app.opentv.player.isExternalSubtitle
 import app.opentv.ui.player.SheetRow
@@ -162,6 +166,8 @@ import kotlinx.coroutines.withContext
  * controller needs the embedded view to hold d-pad focus to be summoned — which it doesn't, on a
  * TV inside Compose, so it reads as "no controls". This is the same self-drawn, auto-hiding bar as
  * the live player, with a seek bar added since a film needs scrubbing.
+ *
+ * @param goingOn it follows the episode that was on until now, and nobody may be there to answer.
  */
 @OptIn(UnstableApi::class)
 @Composable
@@ -172,6 +178,7 @@ fun VodPlayerScreen(
     userAgent: String,
     onPlayNext: (mediaKey: String, streamUrl: String, title: String) -> Unit,
     onBack: () -> Unit,
+    goingOn: Boolean = false,
 ) {
     // Full-screen video on a phone is watched sideways; rotation is handed back on the way out.
     app.opentv.ui.LandscapeOnPhones()
@@ -219,6 +226,9 @@ fun VodPlayerScreen(
     var resumeMs by remember { mutableLongStateOf(0L) }
     var started by remember { mutableStateOf(false) }
     val resumeFocus = remember { FocusRequester() }
+    // An episode that comes by itself only waits so long for that answer, unless somebody shows up.
+    var answersItself by remember { mutableStateOf(goingOn) }
+    var answersInMs by remember { mutableLongStateOf(ANSWER_MILLIS) }
     var vodPanel by remember { mutableStateOf(VodPanel.NONE) }
     // The sheet down the side for subtitle and sound adjustments, when it is open.
     var tuning by remember { mutableStateOf<TuningPage?>(null) }
@@ -245,6 +255,8 @@ fun VodPlayerScreen(
     val panelFocus = remember { FocusRequester() }
     var positionMs by remember { mutableLongStateOf(0L) }
     var durationMs by remember { mutableLongStateOf(0L) }
+    val standstill = remember { Standstill() }
+    var standsStill by remember { mutableStateOf(false) }
     var scrubbing by remember { mutableStateOf(false) }
     var scrubValue by remember { mutableFloatStateOf(0f) }
     // Playback speed: films, episodes, catch-up and recordings alike. Back to normal for each new item.
@@ -317,12 +329,19 @@ fun VodPlayerScreen(
 
     // A channel of a Stremio add-on, which has neither an end nor a place to carry on from.
     val isChannel = Addons.isLive(mediaKey)
+    // Whether another app or a television can have it too: a recording or a download plays from a file or
+    // share that only OpenTV can read.
+    val fromProvider = remember(streamUrl) { streamUrl.startsWith("http", ignoreCase = true) || PortalTitle.of(streamUrl) != null }
 
     // An episode, of a provider or an add-on. It has a season to mark an intro for, and one after it.
     var isEpisode by remember(mediaKey) { mutableStateOf(mediaKey.startsWith("ep:")) }
     LaunchedEffect(mediaKey) {
         val episodeId = mediaKey.removePrefix("ep:").takeIf { it != mediaKey }?.toLongOrNull()
-        nextEpisode = episodeId?.let { graph.catalogRepository.nextEpisode(it) }?.let { NextVideo.OfProvider(it) }
+        nextEpisode = episodeId?.let { graph.catalogRepository.nextEpisode(it) }?.let { next ->
+            // Out of the Library it goes on with the next one there: maybe there is no internet where they watch.
+            val download = if (fromProvider) null else graph.downloadRepository.byMediaKey("ep:${next.id}")
+            NextVideo.OfProvider(next, download?.takeIf { it.status == DownloadStatus.COMPLETED }?.let { Downloads.playbackUrl(it.filePath) })
+        }
         if (Addons.isKey(mediaKey)) {
             isEpisode = graph.addons.watched(mediaKey)?.season != null
             nextEpisode = graph.addons.following(mediaKey)
@@ -331,23 +350,6 @@ fun VodPlayerScreen(
 
     // Going on to the next episode finishes this one, however little of it is left.
     var movedOn by remember(mediaKey) { mutableStateOf(false) }
-
-    fun playNextEpisode() {
-        val next = nextEpisode ?: return
-        // Pressed while the countdown runs out, or twice while an add-on is still being asked.
-        if (movedOn) return
-        movedOn = true
-        scope.launch {
-            val url = next.address()
-            if (url != null) {
-                onPlayNext(next.mediaKey, url, next.title)
-            } else {
-                movedOn = false
-                nextEpisodeDismissed = true
-                Toast.makeText(context, R.string.addon_no_streams, Toast.LENGTH_LONG).show()
-            }
-        }
-    }
 
     // For a title on a portal, or on a media server, which knows its skip times and subtitle files,
     // and can turn it into something this device plays. Null for everything else.
@@ -481,11 +483,37 @@ fun VodPlayerScreen(
         savePositionAt(player.currentPosition, player.duration)
     }
 
+    fun playNextEpisode() {
+        val next = nextEpisode ?: return
+        // Pressed while the countdown runs out, or twice while an add-on is still being asked.
+        if (movedOn) return
+        movedOn = true
+        // Taken now: when this screen goes, a file that broke off may just be being opened again, its length unknown.
+        val position = positionMs
+        val duration = durationMs
+        scope.launch {
+            val url = next.address()
+            if (url != null) {
+                savePositionAt(position, duration)
+                onPlayNext(next.mediaKey, url, next.title)
+            } else {
+                movedOn = false
+                nextEpisodeDismissed = true
+                Toast.makeText(context, R.string.addon_no_streams, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     // For a media server or Trakt, which keep track of what is watched as well.
     val viewing = remember(mediaKey) { graph.watchReporter.viewing(mediaKey, settings.activeProfileId.value) }
 
-    LaunchedEffect(state, nextEpisode, nextEpisodeDismissed, paused) {
-        if (state is PlayerController.State.Ended) {
+    // Not every file has all of its last minute. If one breaks off once the next episode has been offered,
+    // that is its end: going on is worth more than a message, or a picture that stands still.
+    val over = state is PlayerController.State.Ended ||
+        nextEpisode != null && durationMs > 0L && positionMs >= nextEpisodeFromMs &&
+        (standsStill || (state as? PlayerController.State.Error)?.canRetry == false)
+    LaunchedEffect(over, nextEpisode, nextEpisodeDismissed, paused) {
+        if (over) {
             savePosition()
             viewing.stop(controller.player.currentPosition, controller.player.duration)
             if (nextEpisode != null && !nextEpisodeDismissed && !paused) {
@@ -536,9 +564,6 @@ fun VodPlayerScreen(
         started = true
     }
 
-    // Whether another app or a television can have it too: a recording plays from a file or share that
-    // only OpenTV can read.
-    val fromProvider = remember(streamUrl) { streamUrl.startsWith("http", ignoreCase = true) || PortalTitle.of(streamUrl) != null }
     // Casting: phones and tablets only.
     val castAvailable = fromProvider && remember { !context.isTelevisionDevice() }
     val castManager = remember { graph.castManager }
@@ -651,6 +676,22 @@ fun VodPlayerScreen(
     // empty room is not a television, so the film stops with the picture, and starts again
     // where it was when the viewer comes back.
     val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(showResume, answersItself) {
+        if (!showResume || !answersItself) return@LaunchedEffect
+        // Not while the screen is off.
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            answersInMs = ANSWER_MILLIS
+            // On this thread, by whose clock a test lets the seconds pass.
+            withContext(Dispatchers.Main) {
+                while (answersInMs > 0) {
+                    delay(1_000)
+                    answersInMs -= 1_000
+                }
+            }
+            showResume = false
+            begin(resumeMs)
+        }
+    }
     var stoppedWithTheScreen by remember { mutableStateOf(false) }
     DisposableEffect(lifecycleOwner, isTelevision) {
         val observer = LifecycleEventObserver { _, event ->
@@ -712,6 +753,10 @@ fun VodPlayerScreen(
                     }
                 }
             }
+            standsStill = Standstill.TOO_LONG_MILLIS <= standstill.millis(
+                controller.player.currentPosition, SystemClock.elapsedRealtime(),
+                meantToMove = controller.hasPlayed && !paused && !scrubbing,
+            )
             delay(500)
         }
     }
@@ -789,6 +834,8 @@ fun VodPlayerScreen(
                 },
             )
             .onPreviewKeyEvent { event ->
+                // Pressed down: the key that chose "Play next" has yet to come up.
+                if (showResume && event.type == KeyEventType.KeyDown) answersItself = false
                 when {
                     // Compose would spend this press on moving the focus from a button to the player
                     // around it, and nothing would seem to happen. So both halves are taken here.
@@ -816,6 +863,7 @@ fun VodPlayerScreen(
                     when {
                         // Asked for now: this is set up once, and would go on knowing what was open then.
                         isSheetOpen() -> closeSheet()
+                        showResume -> answersItself = false
                         controlsVisible -> controlsVisible = false
                         else -> reveal()
                     }
@@ -1206,6 +1254,7 @@ fun VodPlayerScreen(
             ResumePrompt(
                 title = title,
                 positionMs = resumeMs,
+                answersInMs = answersInMs.takeIf { answersItself },
                 firstFocus = resumeFocus,
                 onResume = { showResume = false; begin(resumeMs) },
                 onStartOver = { showResume = false; begin(0L) },
@@ -1264,6 +1313,8 @@ private fun VodBackButton(
 private fun ResumePrompt(
     title: String,
     positionMs: Long,
+    /** How long until it resumes by itself. Null if it waits for an answer. */
+    answersInMs: Long?,
     firstFocus: FocusRequester,
     onResume: () -> Unit,
     onStartOver: () -> Unit,
@@ -1298,6 +1349,12 @@ private fun ResumePrompt(
                     onClick = onStartOver,
                 )
             }
+            Spacer(Modifier.height(20.dp))
+            // It keeps its place when it goes, so the buttons don't jump under the thumb.
+            Text(
+                answersInMs?.let { stringResource(R.string.player_next_episode_in, formatDuration(it)) }.orEmpty(),
+                color = Color.White.copy(alpha = 0.8f),
+            )
         }
     }
 }
@@ -1763,3 +1820,6 @@ private fun vodTrackLabel(label: String?, language: String?, index: Int): String
 
 /** Below this, a saved position isn't worth a prompt — just start from the top. */
 private const val RESUME_MIN_MILLIS = 15_000L
+
+/** How long the next episode waits to be told where to start, before it goes on from where it was left. */
+private const val ANSWER_MILLIS = 10_000L

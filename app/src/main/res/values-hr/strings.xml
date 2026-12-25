@@ -1265,6 +1265,7 @@
     <string name="server_plex_note">Prijavljujete se izravno na Plexovoj web-stranici. OpenTV nikad ne vidi vašu lozinku.</string>
     <string name="server_password_note">Lozinka se šalje samo vašem poslužitelju, a OpenTV je ne sprema.</string>
     <string name="server_added">Povezano s poslužiteljem %1$s. Filmovi i serije učitat će se kad ih otvorite.</string>
+    <string name="vod_watched">Pogledano</string>
     <string name="vod_mark_watched">Označi kao pogledano</string>
     <string name="vod_mark_unwatched">Označi kao nepogledano</string>
     <string name="trakt_subtitle">Sinkronizacija povijesti gledanja s trakt.tv</string>

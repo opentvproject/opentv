@@ -1279,6 +1279,7 @@
     <string name="server_plex_note">Přihlašujete se přímo na webu služby Plex. OpenTV vaše heslo nikdy neuvidí.</string>
     <string name="server_password_note">Heslo se odešle jen na váš vlastní server a OpenTV si ho neukládá.</string>
     <string name="server_added">Připojeno k serveru %1$s. Filmy a seriály se načtou, až je otevřete.</string>
+    <string name="vod_watched">Zhlédnuto</string>
     <string name="vod_mark_watched">Označit jako zhlédnuté</string>
     <string name="vod_mark_unwatched">Označit jako nezhlédnuté</string>
     <string name="trakt_subtitle">Synchronizace historie sledování s trakt.tv</string>

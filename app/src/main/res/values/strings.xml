@@ -1367,6 +1367,8 @@
     <string name="server_plex_note">You sign in on Plex\'s own website. OpenTV never sees your password.</string>
     <string name="server_password_note">Your password goes to your own server only, and OpenTV doesn\'t keep it.</string>
     <string name="server_added">Connected to %1$s. Its films and shows load when you open them.</string>
+    <!-- Beside an episode that has been watched. -->
+    <string name="vod_watched">Watched</string>
     <string name="vod_mark_watched">Mark as watched</string>
     <string name="vod_mark_unwatched">Mark as not watched</string>
     <!-- Trakt. The two that aren't to be translated are its name, and a sentence it asks for word for word. -->

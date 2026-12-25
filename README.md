@@ -87,8 +87,8 @@ keep it alive. That is the entire point.
 - **Recording (DVR)** — record to the box, a USB drive or your NAS (SMB or NFS); schedule from the
   guide; repeating time slots; series-link a whole show; play back in-app with full seeking
 - **Programme reminders**, auto frame rate and playback speed
-- **Movies and series** with resume, up next, skip intro and per-profile watch history; the timing and
-  style of subtitles up to you, and a sound delay for lip sync
+- **Movies and series** with resume, autoplay of the next episode, marks on the watched ones, skip intro
+  and per-profile watch history; the timing and style of subtitles up to you, and a sound delay for lip sync
 - **Stremio add-ons** you bring yourself — browse their lists, and play what they give links for
 - **Radio** in a tab of its own, playing on with the screen off, and **Sports**: every match in your
   guide, day by day

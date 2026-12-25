@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.17.2
+
+### New
+
+- **You can see at a glance which episodes you have watched.** They say "Watched" and step back, so the
+  next one to watch stands out. Only those have a tick now; the others have an empty circle, which you
+  can still press to tick an episode off yourself. Each season says how many of its episodes you have
+  watched, such as "3/8". The same goes for shows from Stremio add-ons, and for what you have
+  downloaded, in the Library.
+
+### Fixed
+
+- **The next episode starts by itself, whatever comes next.** Four things used to get in the way:
+  - An episode you had begun before. It stopped at the question where to start, and waited for an answer.
+    Now it goes on from where you left it after ten seconds, unless you press a key.
+  - A provider that doesn't number its episodes. The rest of the season was passed over. OpenTV now numbers
+    them itself, from the title or in the provider's order.
+  - A file that breaks off just before its end. The picture stood still for minutes, while OpenTV tried again
+    and again. Now the next episode follows after half a minute.
+  - An episode that came out after you last opened the show's page. OpenTV now asks the provider again when it
+    knows of no next one.
+- **Out of the Library, the next episode plays from the Library too**, if you have downloaded it. It used to
+  come from the provider, which doesn't work without internet.
+- **After the last of the specials, the first season no longer starts by itself.**
+- **Shows from Stremio add-ons have their episodes right after the app starts.** Now and then such a page
+  said that there were none, and the player didn't know the next one.
+
 ## 0.17.1
 
 ### New

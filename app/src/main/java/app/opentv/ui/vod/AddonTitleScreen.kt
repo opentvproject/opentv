@@ -6,9 +6,7 @@
 package app.opentv.ui.vod
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -153,8 +151,7 @@ fun AddonTitleScreen(
         for ((season, ofSeason) in episodes.groupBy { it.season }) {
             if (season != null) {
                 item(key = "season:$season") {
-                    Spacer(Modifier.height(8.dp))
-                    SectionHeader(seasonName(season))
+                    SeasonHeader(season, watchedOf(ofSeason, positions, ::keyOf) { it.number ?: 0 })
                 }
             }
             items(ofSeason, key = { "video:${it.id}" }) { video ->

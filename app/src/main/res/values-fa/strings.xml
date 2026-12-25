@@ -1250,6 +1250,7 @@
     <string name="server_plex_note">ورود در سایت خود Plex انجام می‌شود. OpenTV هرگز گذرواژه شما را نمی‌بیند.</string>
     <string name="server_password_note">گذرواژه شما فقط به سرور خودتان فرستاده می‌شود و OpenTV آن را نگه نمی‌دارد.</string>
     <string name="server_added">به %1$s متصل شدید. فیلم‌ها و سریال‌های آن هنگام باز کردنشان بارگذاری می‌شوند.</string>
+    <string name="vod_watched">تماشاشده</string>
     <string name="vod_mark_watched">علامت‌گذاری به‌عنوان تماشاشده</string>
     <string name="vod_mark_unwatched">علامت‌گذاری به‌عنوان تماشانشده</string>
     <string name="trakt_subtitle">همگام‌سازی آنچه تماشا می‌کنید با trakt.tv</string>

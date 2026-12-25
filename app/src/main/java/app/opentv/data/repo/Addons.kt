@@ -68,9 +68,17 @@ class Addons(
 
     private fun StremioAddon.with(manifest: AddonManifest?) = Addon(manifestUrl, manifest?.name ?: name, manifest)
 
+    /**
+     * What [all] is about to say. It hears of what was just read or set up a moment later, which is soon
+     * enough for a page that lists them. Whoever asks them something in that moment would find that none has
+     * an answer, and a show would have no episodes.
+     */
+    private val current: List<Addon>
+        get() = manifests.value.let { known -> settings.stremioAddons.value.map { it.with(known[it.manifestUrl]) } }
+
     // ---- Which there are ------------------------------------------------------------------------
 
-    fun nameOf(address: String): String = all.value.firstOrNull { it.address == address }?.name.orEmpty()
+    fun nameOf(address: String): String = current.firstOrNull { it.address == address }?.name.orEmpty()
 
     private val recalling = Mutex()
     private val triedAt = ConcurrentHashMap<String, Long>()
@@ -180,7 +188,7 @@ class Addons(
     suspend fun details(address: String, title: AddonTitle): AddonDetails {
         known(address, title)?.let { return it }
         recall()
-        val askable = all.value.sortedByDescending { it.address == address }
+        val askable = current.sortedByDescending { it.address == address }
             .filter { it.manifest?.offers("meta", title.type, title.id) == true }
         var failure: AddonException? = null
         for (addon in askable) {
@@ -234,7 +242,7 @@ class Addons(
         video.streams?.let { send(Found(it)); return@channelFlow }
         recall()
         // One that hasn't been heard from yet may well have some.
-        val askable = all.value.filter { it.manifest?.offers("stream", type, video.id) ?: true }
+        val askable = current.filter { it.manifest?.offers("stream", type, video.id) ?: true }
         val found = MutableStateFlow(Found(asked = askable.size))
         send(found.value)
         val inOrder = Mutex()

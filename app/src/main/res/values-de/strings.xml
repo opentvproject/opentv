@@ -1249,6 +1249,7 @@
     <string name="server_plex_note">Du meldest dich direkt auf der Website von Plex an. OpenTV sieht dein Passwort nie.</string>
     <string name="server_password_note">Dein Passwort geht nur an deinen eigenen Server. OpenTV speichert es nicht.</string>
     <string name="server_added">Mit %1$s verbunden. Die Filme und Serien von dort werden geladen, wenn du sie öffnest.</string>
+    <string name="vod_watched">Gesehen</string>
     <string name="vod_mark_watched">Als gesehen markieren</string>
     <string name="vod_mark_unwatched">Als ungesehen markieren</string>
     <string name="trakt_subtitle">Gesehenes mit trakt.tv abgleichen</string>

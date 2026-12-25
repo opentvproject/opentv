@@ -1279,6 +1279,7 @@
     <string name="server_plex_note">Вы входите на сайте самого Plex. OpenTV никогда не видит ваш пароль.</string>
     <string name="server_password_note">Пароль отправляется только на ваш сервер, OpenTV его не хранит.</string>
     <string name="server_added">Сервер «%1$s» подключён. Фильмы и сериалы загрузятся, когда вы их откроете.</string>
+    <string name="vod_watched">Просмотрено</string>
     <string name="vod_mark_watched">Отметить как просмотренное</string>
     <string name="vod_mark_unwatched">Отметить как непросмотренное</string>
     <string name="trakt_subtitle">Синхронизируйте просмотренное с trakt.tv</string>

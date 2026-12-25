@@ -61,9 +61,13 @@ import app.opentv.data.work.Downloads
 import app.opentv.recording.RecordingStorage
 import app.opentv.ui.ChoiceChip
 import app.opentv.ui.recordings.RecordingsScreen
+import app.opentv.ui.vod.WatchedMark
 import coil3.compose.AsyncImage
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -73,6 +77,14 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
     val downloads: StateFlow<List<Download>> =
         graph.downloadRepository.observeAll()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** The media keys of what the viewer has watched. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val watched: StateFlow<Set<String>> =
+        graph.settings.activeProfileId
+            .flatMapLatest { graph.playbackPositions.observeForProfile(it) }
+            .map { positions -> positions.filter { it.isFinished }.mapTo(HashSet()) { it.mediaKey } }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
     fun delete(download: Download) {
         viewModelScope.launch {
@@ -161,6 +173,7 @@ private fun FilmsSection(
         EmptyState(stringResource(R.string.library_empty_films))
         return
     }
+    val watched by viewModel.watched.collectAsState()
     // Group by the first genre token — "Comedy, Drama" files under Comedy — with "Other" last.
     val byGenre = films.groupBy { genreOf(it) }
         .toSortedMap(compareBy({ it == "Other" }, { it }))
@@ -170,6 +183,7 @@ private fun FilmsSection(
             items(rows, key = { it.id }) { d ->
                 DownloadRow(
                     download = d,
+                    watched = d.mediaKey in watched,
                     onPlay = { onPlay(d.mediaKey, Downloads.playbackUrl(d.filePath), d.title) },
                     onRetry = { viewModel.retry(d) },
                     onDelete = { viewModel.delete(d) },
@@ -189,6 +203,7 @@ private fun ShowsSection(
         EmptyState(stringResource(R.string.library_empty_shows))
         return
     }
+    val watched by viewModel.watched.collectAsState()
     val byShow = episodes.groupBy { it.seriesTitle?.takeIf { s -> s.isNotBlank() } ?: it.title }
         .toSortedMap()
     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -198,6 +213,7 @@ private fun ShowsSection(
             items(ordered, key = { it.id }) { d ->
                 DownloadRow(
                     download = d,
+                    watched = d.mediaKey in watched,
                     onPlay = { onPlay(d.mediaKey, Downloads.playbackUrl(d.filePath), d.title) },
                     onRetry = { viewModel.retry(d) },
                     onDelete = { viewModel.delete(d) },
@@ -227,6 +243,7 @@ private fun EmptyState(text: String) {
 @Composable
 private fun DownloadRow(
     download: Download,
+    watched: Boolean,
     onPlay: () -> Unit,
     onRetry: () -> Unit,
     onDelete: () -> Unit,
@@ -263,13 +280,19 @@ private fun DownloadRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(2.dp))
-            Text(
-                statusLine(download),
-                style = MaterialTheme.typography.bodySmall,
-                color = statusColor(download.status),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (watched) {
+                    WatchedMark()
+                    Spacer(Modifier.width(10.dp))
+                }
+                Text(
+                    statusLine(download),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = statusColor(download.status),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             if (download.status == DownloadStatus.DOWNLOADING || download.status == DownloadStatus.QUEUED) {
                 Spacer(Modifier.height(6.dp))
                 if (download.totalBytes > 0) {

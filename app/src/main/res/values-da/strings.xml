@@ -1249,6 +1249,7 @@
     <string name="server_plex_note">Du logger ind på Plex\' egen hjemmeside. OpenTV ser aldrig din adgangskode.</string>
     <string name="server_password_note">Din adgangskode sendes kun til din egen server, og OpenTV gemmer den ikke.</string>
     <string name="server_added">Forbundet til %1$s. Film og serier derfra indlæses, når du åbner dem.</string>
+    <string name="vod_watched">Set</string>
     <string name="vod_mark_watched">Markér som set</string>
     <string name="vod_mark_unwatched">Markér som ikke set</string>
     <string name="trakt_subtitle">Synkroniser det, du ser, med trakt.tv</string>
