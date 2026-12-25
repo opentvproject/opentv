@@ -1258,6 +1258,7 @@
     <string name="server_plex_note">Bạn đăng nhập trên chính trang web của Plex. OpenTV không bao giờ thấy mật khẩu của bạn.</string>
     <string name="server_password_note">Mật khẩu chỉ được gửi đến máy chủ của bạn, và OpenTV không lưu lại.</string>
     <string name="server_added">Đã kết nối với %1$s. Phim và phim bộ sẽ được tải khi bạn mở.</string>
+    <string name="vod_watched">Đã xem</string>
     <string name="vod_mark_watched">Đánh dấu đã xem</string>
     <string name="vod_mark_unwatched">Đánh dấu chưa xem</string>
     <string name="trakt_subtitle">Đồng bộ lịch sử xem của bạn với trakt.tv</string>

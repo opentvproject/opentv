@@ -90,6 +90,19 @@ class NextUpTest {
     }
 
     @Test
+    fun `how much of a season has been watched`() {
+        fun watched(episodes: List<Episode>, vararg positions: Pair<String, PlaybackPosition>) =
+            watchedOf(episodes, mapOf(*positions), { "ep:${it.id}" }, { it.episodeNumber })
+        val season = twoSeasons.filter { it.season == 1 }
+        assertThat(watched(season)).isEqualTo(0 to 3)
+        assertThat(watched(season, at(101, 100, 1), at(102, 40, 2), at(201, 100, 3))).isEqualTo(1 to 3)
+        // In two qualities it is still one episode.
+        assertThat(watched(season + episode(1, 1, id = 901), at(901, 100, 1))).isEqualTo(1 to 3)
+        // Those without a number are each one of their own.
+        assertThat(watched((1L..3L).map { episode(1, 0, id = it) }, at(1, 100, 1))).isEqualTo(1 to 3)
+    }
+
+    @Test
     fun `opened by mistake isn't begun`() {
         assertThat(offered(twoSeasons, at(101, 0, 1))).isEqualTo("watch S1E1")
     }

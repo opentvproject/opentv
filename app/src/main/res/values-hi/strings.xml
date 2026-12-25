@@ -1278,6 +1278,7 @@
     <string name="server_plex_note">आप Plex की अपनी वेबसाइट पर लॉगिन करते हैं। OpenTV आपका पासवर्ड कभी नहीं देखता।</string>
     <string name="server_password_note">आपका पासवर्ड सिर्फ़ आपके अपने सर्वर पर जाता है और OpenTV उसे सेव नहीं करता।</string>
     <string name="server_added">%1$s से कनेक्ट हो गया। इसकी फ़िल्में और शोज़ खोलने पर लोड होंगे।</string>
+    <string name="vod_watched">देखा हुआ</string>
     <string name="vod_mark_watched">देखा हुआ मार्क करें</string>
     <string name="vod_mark_unwatched">न देखा हुआ मार्क करें</string>
     <string name="trakt_subtitle">आप जो देखते हैं, उसे trakt.tv के साथ सिंक रखें</string>

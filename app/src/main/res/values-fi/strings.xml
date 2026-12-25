@@ -1278,6 +1278,7 @@
     <string name="server_plex_note">Kirjaudut Plexin omalla sivustolla. OpenTV ei koskaan näe salasanaasi.</string>
     <string name="server_password_note">Salasanasi lähetetään vain omalle palvelimellesi, eikä OpenTV tallenna sitä.</string>
     <string name="server_added">Yhdistetty palvelimeen %1$s. Sen elokuvat ja sarjat ladataan, kun avaat ne.</string>
+    <string name="vod_watched">Katsottu</string>
     <string name="vod_mark_watched">Merkitse katsotuksi</string>
     <string name="vod_mark_unwatched">Merkitse katsomattomaksi</string>
     <string name="trakt_subtitle">Synkronoi katseluhistoriasi trakt.tv:n kanssa</string>

@@ -1354,6 +1354,7 @@
     <string name="server_plex_note">تسجّل الدخول على موقع Plex نفسه، ولا يرى OpenTV كلمة مرورك أبدًا.</string>
     <string name="server_password_note">تُرسَل كلمة مرورك إلى خادمك فقط، ولا يحتفظ بها OpenTV.</string>
     <string name="server_added">تم الاتصال بـ %1$s. تُحمَّل أفلامه ومسلسلاته عند فتحها.</string>
+    <string name="vod_watched">تمت مشاهدته</string>
     <string name="vod_mark_watched">وضع علامة «تمت مشاهدته»</string>
     <string name="vod_mark_unwatched">إزالة علامة «تمت مشاهدته»</string>
     <string name="trakt_subtitle">مزامنة ما تشاهده مع trakt.tv</string>

@@ -340,10 +340,16 @@ data class EpgFeed(
 data class EpgChannelAlias(
     val feedId: Long,
     val epgId: String,
+    /** All that the guide calls it, one per line. See [names]. */
     val displayName: String,
-    /** ChannelNameNormalizer.groupKeyOf(displayName), precomputed for the matcher. */
+    /** ChannelNameNormalizer.groupKeyOf(the first name), precomputed for the matcher. */
     val normalizedKey: String,
-)
+) {
+    /** The most common one first. */
+    val names: List<String> get() = displayName.split('\n')
+
+    val name: String get() = displayName.substringBefore('\n')
+}
 
 /**
  * One programme in the guide.

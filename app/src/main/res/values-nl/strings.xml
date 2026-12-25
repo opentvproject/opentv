@@ -1277,6 +1277,7 @@
     <string name="server_plex_note">Je logt in op de website van Plex zelf. OpenTV krijgt je wachtwoord nooit te zien.</string>
     <string name="server_password_note">Je wachtwoord gaat alleen naar je eigen server. OpenTV bewaart het niet.</string>
     <string name="server_added">Verbonden met %1$s. De films en series daarvan worden geladen als je ze opent.</string>
+    <string name="vod_watched">Bekeken</string>
     <string name="vod_mark_watched">Markeren als bekeken</string>
     <string name="vod_mark_unwatched">Markeren als niet bekeken</string>
     <string name="trakt_subtitle">Synchroniseer wat je kijkt met trakt.tv</string>

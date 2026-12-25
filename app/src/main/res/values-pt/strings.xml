@@ -1277,6 +1277,7 @@
     <string name="server_plex_note">A sessão é iniciada no site do próprio Plex. O OpenTV nunca vê a sua palavra-passe.</string>
     <string name="server_password_note">A sua palavra-passe só é enviada para o seu próprio servidor, e o OpenTV não a guarda.</string>
     <string name="server_added">Ligado a %1$s. Os filmes e as séries são carregados quando os abrir.</string>
+    <string name="vod_watched">Visto</string>
     <string name="vod_mark_watched">Marcar como visto</string>
     <string name="vod_mark_unwatched">Marcar como não visto</string>
     <string name="trakt_subtitle">Mantenha o que vê sincronizado com o trakt.tv</string>

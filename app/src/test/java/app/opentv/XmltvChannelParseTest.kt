@@ -41,7 +41,7 @@ class XmltvChannelParseTest {
         val stats = XmltvParser.parse(
             input = xml.byteInputStream(),
             feedId = 1L,
-            onChannelAlias = { id, name -> aliases += id to name },
+            onChannelAlias = { id, names -> aliases += id to names.joinToString().ifEmpty { null } },
             onProgramme = { programmes += it },
         )
         return Parsed(aliases, programmes, stats)
@@ -147,11 +147,34 @@ class XmltvChannelParseTest {
             """.trimIndent().byteInputStream(),
             feedId = 1L,
             onChannelNumbers = { id, numbers -> order += "$id $numbers" },
-            onChannelAlias = { id, name -> order += "$id $name" },
+            onChannelAlias = { id, names -> order += "$id ${names.joinToString()}" },
             onProgramme = { },
         )
         assertThat(order).containsExactly(
-            "US28055 [5.1]", "US28055 WNYW-HD", "GB1 [101]", "GB1 BBC One", "GB2 E4", "GB3 [7]", "GB3 7",
+            "US28055 [5.1]", "US28055 WNYW-HD", "GB1 [101]", "GB1 BBC One", "GB2 E4, 4seven", "GB3 [7]", "GB3 7",
+        ).inOrder()
+    }
+
+    /** What tv_grab_na_dd and zap2xml write, and Tvheadend's readers of such files compare with all of (issue #156). */
+    @Test
+    fun `a name with the number in front isn't the channel's name if there is another`() = runBlocking<Unit> {
+        fun channel(id: String, vararg names: String) =
+            names.joinToString("", "<channel id=\"$id\">", "</channel>") { "<display-name>$it</display-name>" }
+        val result = parse(
+            "<tv>" +
+                channel("a", "7 WHBR", "7 WHBR NY12345:-", "7", "12 WHBR fcc", "WHBR", "WHBR", "Harbour Affiliate") +
+                channel("b", "7.1 WHBRDT", "7.1", "WHBRDT", "WHBR-DT (Harbour)") +
+                channel("c", "101", "Harbour One") +
+                // Here the number is part of the name.
+                channel("d", "24 Horas", "24") +
+                channel("e", "4 Music", "4") +
+                channel("f", "Quay\n                News") +
+                channel("g", *(1..20).map { "Name $it" }.toTypedArray()) +
+                "</tv>",
+        )
+        assertThat(result.aliases).containsExactly(
+            "a" to "WHBR, Harbour Affiliate", "b" to "WHBRDT, WHBR-DT (Harbour)", "c" to "Harbour One",
+            "d" to "24 Horas", "e" to "4 Music", "f" to "Quay News", "g" to (1..8).joinToString { "Name $it" },
         ).inOrder()
     }
 }

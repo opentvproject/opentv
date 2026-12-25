@@ -1258,6 +1258,7 @@
     <string name="server_plex_note">Anda masuk langsung di situs web Plex. OpenTV tidak pernah melihat kata sandi Anda.</string>
     <string name="server_password_note">Kata sandi Anda hanya dikirim ke server Anda sendiri, dan OpenTV tidak menyimpannya.</string>
     <string name="server_added">Terhubung ke %1$s. Film dan acara TV-nya dimuat saat Anda membukanya.</string>
+    <string name="vod_watched">Sudah ditonton</string>
     <string name="vod_mark_watched">Tandai sudah ditonton</string>
     <string name="vod_mark_unwatched">Tandai belum ditonton</string>
     <string name="trakt_subtitle">Sinkronkan tontonan Anda dengan trakt.tv</string>

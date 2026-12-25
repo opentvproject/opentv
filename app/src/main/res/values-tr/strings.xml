@@ -1277,6 +1277,7 @@
     <string name="server_plex_note">Plex\'in kendi sitesinde giriş yaparsınız. OpenTV parolanızı asla görmez.</string>
     <string name="server_password_note">Parolanız yalnızca kendi sunucunuza gönderilir, OpenTV onu saklamaz.</string>
     <string name="server_added">%1$s sunucusuna bağlanıldı. Filmler ve diziler, açtığınızda yüklenir.</string>
+    <string name="vod_watched">İzlendi</string>
     <string name="vod_mark_watched">İzlendi olarak işaretle</string>
     <string name="vod_mark_unwatched">İzlenmedi olarak işaretle</string>
     <string name="trakt_subtitle">İzlediklerinizi trakt.tv ile senkronize edin</string>

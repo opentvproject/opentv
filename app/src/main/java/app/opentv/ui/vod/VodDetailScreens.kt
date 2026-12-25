@@ -17,6 +17,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.PaddingValues
@@ -35,8 +38,9 @@ import androidx.compose.material3.LinearProgressIndicator
 import kotlinx.coroutines.flow.map
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.outlined.CheckCircleOutline
+import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.Downloading
@@ -362,11 +366,7 @@ fun SeriesDetailScreen(
         } else {
             seasons.forEach { (season, eps) ->
                 item(key = "season:$season") {
-                    Spacer(Modifier.height(8.dp))
-                    // Beside the heading rather than at the far edge: a remote's Up/Down only finds
-                    // it when it sits in line with the episode rows and the chips above.
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        SectionHeader(seasonName(season))
+                    SeasonHeader(season, watchedOf(eps, positions, { "ep:${it.id}" }, { it.episodeNumber })) {
                         SeasonDownloadButton { seasonToDownload = season }
                     }
                 }
@@ -761,6 +761,29 @@ internal fun DetailButton(
 internal fun seasonName(season: Int): String =
     if (season == 0) stringResource(R.string.vod_specials) else stringResource(R.string.vod_season, season)
 
+/**
+ * What stands above the episodes of a season: its name, and how many of them have been watched.
+ *
+ * @param watched how many, and of how many.
+ * @param button beside the rest rather than at the far edge: a remote's Up/Down only finds it when it sits
+ *   in line with the episode rows and the chips above.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun SeasonHeader(season: Int, watched: Pair<Int, Int>, button: @Composable () -> Unit = {}) {
+    val (seen, all) = watched
+    Spacer(Modifier.height(8.dp))
+    // In some languages a narrow phone hasn't the room for it in one line.
+    FlowRow {
+        Row(Modifier.align(Alignment.CenterVertically), verticalAlignment = Alignment.CenterVertically) {
+            SectionHeader(seasonName(season))
+            // As high as the name, which has its padding below it.
+            if (seen > 0) WatchedMark(Modifier.padding(bottom = 4.dp), "$seen/$all".takeIf { seen < all })
+        }
+        Box(Modifier.align(Alignment.CenterVertically).padding(start = if (seen > 0) 16.dp else 0.dp)) { button() }
+    }
+}
+
 /** Ticks an episode off as watched, or takes the tick away again, and tells whoever keeps track of that as well. */
 internal suspend fun ServiceLocator.Graph.toggleWatched(key: String, profileId: Long, position: PlaybackPosition?) {
     val watched = position?.isFinished != true
@@ -772,6 +795,8 @@ internal suspend fun ServiceLocator.Graph.toggleWatched(key: String, profileId: 
 /**
  * One episode row: season/episode marker, title, and a focus highlight; plays on click. A long
  * press, or held OK on a remote, does the same as one of the [buttons].
+ *
+ * One that has been watched says so, and steps back, so that the next one to watch stands out.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -787,6 +812,10 @@ internal fun EpisodeRow(
 ) {
     var focused by remember { mutableStateOf(false) }
     val watched = position?.isFinished == true
+    val faded = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f).takeIf { watched && !focused }
+    // The colour of the highlight is too close to the usual one.
+    val accent = MaterialTheme.colorScheme.run { if (focused) onPrimaryContainer else primary }
+    val narrow = isCompactWidth()
     val shape = RoundedCornerShape(8.dp)
     Row(
         modifier
@@ -811,7 +840,7 @@ internal fun EpisodeRow(
                 Text(
                     label,
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = faded ?: accent,
                     modifier = Modifier.width(72.dp),
                 )
             }
@@ -819,11 +848,12 @@ internal fun EpisodeRow(
                 Text(
                     title,
                     style = MaterialTheme.typography.bodyLarge,
-                    // A watched episode steps back, so the next one to watch is the one that stands out.
-                    color = if (watched && !focused) MaterialTheme.colorScheme.onSurfaceVariant else Color.Unspecified,
+                    color = faded ?: Color.Unspecified,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                // On a phone there is no room for it beside the title.
+                if (watched && narrow) WatchedWord(accent)
                 // Part-way through: a thin line shows how far.
                 if (position != null && !watched && position.fraction > 0.01f) {
                     Spacer(Modifier.height(6.dp))
@@ -833,17 +863,47 @@ internal fun EpisodeRow(
                     )
                 }
             }
+            if (watched && !narrow) {
+                Spacer(Modifier.width(12.dp))
+                WatchedWord(accent)
+            }
         }
         // Beside the part that plays and not in it: a remote doesn't get at a button within another one.
         Spacer(Modifier.width(6.dp))
         EpisodeIconButton(
-            if (watched) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircleOutline,
+            // Ticks are for the watched ones only: those are to be found at a glance.
+            if (watched) Icons.Filled.CheckCircle else Icons.Outlined.Circle,
             stringResource(if (watched) R.string.vod_mark_unwatched else R.string.vod_mark_watched),
             tint = if (watched) MaterialTheme.colorScheme.primary else null,
             onClick = onToggleWatched,
         )
         buttons()
         Spacer(Modifier.width(6.dp))
+    }
+}
+
+@Composable
+private fun WatchedWord(color: Color) = Text(
+    stringResource(R.string.vod_watched),
+    style = MaterialTheme.typography.labelLarge,
+    color = color,
+    maxLines = 1,
+    overflow = TextOverflow.Ellipsis,
+)
+
+/** A tick with the word for it, or with [count] in its place where only a part has been watched. */
+@Composable
+internal fun WatchedMark(modifier: Modifier = Modifier, count: String? = null) {
+    val word = stringResource(R.string.vod_watched)
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+            Icons.Filled.Check,
+            contentDescription = word.takeIf { count != null },
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(18.dp),
+        )
+        Spacer(Modifier.width(4.dp))
+        Text(count ?: word, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
     }
 }
 

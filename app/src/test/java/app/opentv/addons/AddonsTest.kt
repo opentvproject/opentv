@@ -20,8 +20,11 @@ import com.google.common.truth.Truth.assertThat
 import java.nio.file.Files
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
@@ -278,6 +281,23 @@ class AddonsTest {
 
         restarted.forgetAllBut(emptySet())
         assertThat(anew().watched.first()).isEmpty()
+    }
+
+    @Test
+    fun `right after a start a show has its episodes, however late the pages hear of the add-on`() = runBlocking<Unit> {
+        val harbour = tidewater()
+        val stream = addons.streams("series", part(1, 1)).last().streams.first()
+        val seen = addons.starting(harbour.address, show, part(1, 1), stream)
+
+        // Nothing that is told to this one's pages ever gets there.
+        val deaf = CoroutineScope(object : CoroutineDispatcher() {
+            override fun dispatch(context: CoroutineContext, block: Runnable) = Unit
+        })
+        val restarted = Addons(settings, StremioClient(OkHttpClient()), folder, deaf)
+        assertThat(restarted.following(seen.mediaKey)?.title).isEqualTo("Tidewater · S1E2 · Slack Water")
+        assertThat(restarted.nameOf(harbour.address)).isEqualTo("Harbour")
+        assertThat(restarted.streams("series", part(1, 1)).last().streams).isNotEmpty()
+        deaf.cancel()
     }
 
     @Test

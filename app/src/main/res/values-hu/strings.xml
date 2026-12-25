@@ -1278,6 +1278,7 @@
     <string name="server_plex_note">A Plex saját weboldalán jelentkezik be. Az OpenTV soha nem látja a jelszavát.</string>
     <string name="server_password_note">A jelszavát csak a saját szervere kapja meg, az OpenTV nem tárolja.</string>
     <string name="server_added">Csatlakozva: %1$s. A filmek és sorozatok akkor töltődnek be, amikor megnyitja őket.</string>
+    <string name="vod_watched">Megnézve</string>
     <string name="vod_mark_watched">Megjelölés megnézettként</string>
     <string name="vod_mark_unwatched">Megjelölés nem megnézettként</string>
     <string name="trakt_subtitle">Megtekintési előzmények szinkronizálása a trakt.tv-vel</string>

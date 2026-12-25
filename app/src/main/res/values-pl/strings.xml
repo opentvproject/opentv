@@ -1315,6 +1315,7 @@
     <string name="server_plex_note">Logujesz się bezpośrednio na stronie Plex. OpenTV nigdy nie widzi Twojego hasła.</string>
     <string name="server_password_note">Hasło trafia tylko na Twój serwer, a OpenTV go nie przechowuje.</string>
     <string name="server_added">Połączono z serwerem %1$s. Jego filmy i seriale wczytają się, gdy je otworzysz.</string>
+    <string name="vod_watched">Obejrzane</string>
     <string name="vod_mark_watched">Oznacz jako obejrzane</string>
     <string name="vod_mark_unwatched">Oznacz jako nieobejrzane</string>
     <string name="trakt_subtitle">Synchronizuj to, co oglądasz, z trakt.tv</string>

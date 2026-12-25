@@ -238,7 +238,8 @@ class XtreamApi(
      *
      * `episodes` is an object keyed by season number whose values are arrays — except on some
      * panels, where it is an array of arrays, and on others where a season with a single
-     * episode collapses to a bare object. All three shapes are handled.
+     * episode collapses to a bare object. All three shapes are handled, and episodes that come
+     * without a number are given one ([EpisodeNumbers]).
      */
     suspend fun episodes(source: Source, seriesId: String): List<Episode> =
         withContext(Dispatchers.IO) {
@@ -251,7 +252,7 @@ class XtreamApi(
                 else -> emptyList()
             }
 
-            seasonBuckets.flatMap { (seasonHint, bucket) ->
+            val episodes = seasonBuckets.flatMap { (seasonHint, bucket) ->
                 val items: List<JsonElement> = when (bucket) {
                     is JsonArray -> bucket.toList()
                     is JsonObject -> listOf(bucket)
@@ -268,7 +269,7 @@ class XtreamApi(
                         seriesId = seriesId,
                         episodeId = episodeId,
                         season = obj["season"].asIntOrNull ?: seasonHint ?: 1,
-                        episodeNumber = obj["episode_num"].asIntOrNull ?: 0,
+                        episodeNumber = EpisodeNumbers.read(obj["episode_num"].asStringOrNull),
                         title = obj["title"].asStringOrNull ?: "Episode",
                         plot = info?.get("plot").asStringOrNull,
                         durationSeconds = info?.get("duration_secs").asIntOrNull,
@@ -277,6 +278,7 @@ class XtreamApi(
                     )
                 }
             }
+            EpisodeNumbers.completed(episodes)
         }
 
     /**

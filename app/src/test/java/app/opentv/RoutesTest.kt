@@ -63,6 +63,8 @@ class RoutesTest {
             val page = go(Routes.vodPlayer("movie:7", address, name, "VLC/3.0 (a; b) +%"))
             assertThat(listOf("key", "url", "title", "ua").map(page::text))
                 .containsExactly("movie:7", address, name, "VLC/3.0 (a; b) +%").inOrder()
+            assertThat(page.text("on")).isEqualTo("false")
         }
+        assertThat(go(Routes.vodPlayer("ep:7", addresses.first(), "", "", goingOn = true)).text("on")).isEqualTo("true")
     }
 }

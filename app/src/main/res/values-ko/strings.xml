@@ -1259,6 +1259,7 @@
     <string name="server_plex_note">로그인은 Plex 웹사이트에서 진행됩니다. OpenTV는 비밀번호를 볼 수 없습니다.</string>
     <string name="server_password_note">비밀번호는 내 서버로만 전송되며 OpenTV에는 저장되지 않습니다.</string>
     <string name="server_added">%1$s에 연결되었습니다. 영화와 시리즈는 열 때 불러옵니다.</string>
+    <string name="vod_watched">시청함</string>
     <string name="vod_mark_watched">시청함으로 표시</string>
     <string name="vod_mark_unwatched">시청하지 않음으로 표시</string>
     <string name="trakt_subtitle">시청 기록을 trakt.tv와 동기화</string>

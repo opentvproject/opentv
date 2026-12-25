@@ -404,15 +404,24 @@ class CatalogRepository(
         return ids.distinct().chunked(500).flatMap { episodeDao.byIds(it) }.associateBy { it.id }
     }
 
+    /**
+     * The one after it.
+     *
+     * What is stored of a show is as old as the last look at its page. Where that has nothing to go on with,
+     * the provider is asked: a new episode may be out.
+     */
     suspend fun nextEpisode(episodeId: Long): Episode? {
         val current = episodeDao.byId(episodeId) ?: return null
-        return episodeDao.nextForSeries(
-            current.sourceId,
-            current.seriesId,
-            current.season,
-            current.episodeNumber,
-        )
+        // Up to 0.17.1, those that came without a number were stored with 0. They have one now.
+        if (current.episodeNumber > 0) after(current)?.let { return it }
+        sourceDao.byId(current.sourceId)?.let { ensureEpisodes(it, current.seriesId) }
+        return episodeDao.byId(episodeId)?.let { after(it) }
     }
+
+    /** The next one that is stored. The last of the specials has none: the story doesn't begin there. */
+    private suspend fun after(episode: Episode): Episode? =
+        episodeDao.nextForSeries(episode.sourceId, episode.seriesId, episode.season, episode.episodeNumber)
+            ?.takeUnless { episode.season == 0 && it.season != 0 }
 
     suspend fun seriesForEpisode(sourceId: Long, seriesId: String): Series? =
         seriesDao.byProviderId(sourceId, seriesId)

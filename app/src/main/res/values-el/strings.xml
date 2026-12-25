@@ -1278,6 +1278,7 @@
     <string name="server_plex_note">Η σύνδεση γίνεται στον ιστότοπο του Plex. Το OpenTV δεν βλέπει ποτέ τον κωδικό πρόσβασής σας.</string>
     <string name="server_password_note">Ο κωδικός πρόσβασής σας στέλνεται μόνο στον δικό σας διακομιστή και το OpenTV δεν τον αποθηκεύει.</string>
     <string name="server_added">Έγινε σύνδεση στο %1$s. Οι ταινίες και οι σειρές του φορτώνουν όταν τις ανοίγετε.</string>
+    <string name="vod_watched">Το έχετε δει</string>
     <string name="vod_mark_watched">Σήμανση ότι το έχετε δει</string>
     <string name="vod_mark_unwatched">Σήμανση ότι δεν το έχετε δει</string>
     <string name="trakt_subtitle">Συγχρονίζει όσα βλέπετε με το trakt.tv</string>

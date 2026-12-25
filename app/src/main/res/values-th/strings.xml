@@ -1259,6 +1259,7 @@
     <string name="server_plex_note">คุณเข้าสู่ระบบบนเว็บไซต์ของ Plex โดยตรง OpenTV จะไม่เห็นรหัสผ่านของคุณ</string>
     <string name="server_password_note">รหัสผ่านของคุณจะส่งไปที่เซิร์ฟเวอร์ของคุณเท่านั้น และ OpenTV จะไม่เก็บไว้</string>
     <string name="server_added">เชื่อมต่อกับ %1$s แล้ว ภาพยนตร์และซีรีส์จะโหลดเมื่อคุณเปิดดู</string>
+    <string name="vod_watched">ดูแล้ว</string>
     <string name="vod_mark_watched">ทำเครื่องหมายว่าดูแล้ว</string>
     <string name="vod_mark_unwatched">ทำเครื่องหมายว่ายังไม่ได้ดู</string>
     <string name="trakt_subtitle">ซิงค์สิ่งที่คุณดูกับ trakt.tv</string>
