@@ -10,6 +10,7 @@ stylesheet and one small script. Nothing has to be built. When a change under `d
 | Features | `features/index.html` |
 | Install | `install/index.html` |
 | Help, questions and answers | `help/index.html` |
+| Every setting, explained | `settings/index.html` |
 | Privacy (the short version of [PRIVACY.md](PRIVACY.md)) | `privacy/index.html` |
 | The short address for TVs, `opentvproject.com/apk` | `apk/index.html` |
 | Page not found | `404.html` |
@@ -24,7 +25,8 @@ python3 -m http.server --directory docs
 ```
 
 and let the helper check it. It finds broken links, missing pictures, titles that are too long, a page that is
-missing in `sitemap.xml`, and anything that would be loaded from another site:
+missing in `sitemap.xml`, anything that would be loaded from another site, and settings that have another name in the
+app by now:
 
 ```bash
 python3 docs/site.py check
@@ -35,7 +37,15 @@ one differs.
 
 **After a release** nothing needs doing: the version number comes from GitHub, and the buttons always lead to the
 newest APK. If the release brings something new, add it to `features/index.html` and, if it matters to many people, to
-the guide on the start page. If the app contacts a new address, add it to `PRIVACY.md` and `privacy/index.html`.
+the guide on the start page. If a setting is new, gone, or starts out differently, change `settings/index.html`. If the
+app contacts a new address, add it to `PRIVACY.md` and `privacy/index.html`.
+
+**An entry on the settings page** is a `<details class="set">` like its neighbours: the name, how it is set on a new
+installation, what it does, and rows such as "When it helps", "Where" and "Choices". Leave out a row that has nothing
+to say. `id` is its address (`settings/#playback-buffer`), so don't change it. `data-s` is the name of its text in
+`app/src/main/res/values/strings.xml`; with it the helper notices when the app calls the setting something else.
+`data-w` holds more words to find it by, such as "freeze" for the buffer. The version the page describes stands near
+the end of the page.
 
 **Downloads and stars** on the start page are counted by `.github/workflows/pages.yml` whenever it publishes the pages,
 and once a day by itself. No visitor's browser asks for them. The numbers in `index.html` are only shown if GitHub
