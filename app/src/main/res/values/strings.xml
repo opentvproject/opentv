@@ -624,11 +624,38 @@
 
     <!-- ============================ TV guide (EPG) settings ============================ -->
     <string name="epg_updating">Updating…</string>
-    <string name="epg_update_now">Update guide now</string>
+    <string name="epg_update_all">Update all</string>
+    <string name="epg_update">Update</string>
+    <string name="epg_waiting">Waiting for other downloads</string>
+    <string name="epg_off">Off</string>
+    <string name="epg_failed">Update failed</string>
+    <string name="epg_never">Not downloaded yet</string>
+    <string name="epg_updated">Updated %1$s</string>
+    <string name="epg_updating_one">Updating %1$s</string>
+    <string name="epg_updating_of">Updating %1$d of %2$d: %3$s</string>
+    <string name="epg_matching">Matching channels…</string>
+    <string name="epg_matched">Guide matched %1$d of %2$d channels</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Downloading · %1$s programme so far</item>
+        <item quantity="other">Downloading · %1$s programmes so far</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s programme</item>
+        <item quantity="other">%1$s programmes</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s channel</item>
+        <item quantity="other">%1$s channels</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d guide failed</item>
+        <item quantity="other">%1$d guides failed</item>
+    </plurals>
     <string name="epg_desc">Your provider\'s guide is used automatically. If it\'s empty — many are — turn on a free guide for your country and channels are matched to it by name.</string>
     <string name="epg_add_own">Add your own guide (XMLTV URL)</string>
     <string name="epg_name_optional">Name (optional)</string>
     <string name="epg_xmltv_url">XMLTV URL (.xml or .xml.gz)</string>
+    <string name="epg_already_listed">Already in the list: %1$s</string>
     <string name="epg_add_guide">Add guide</string>
     <string name="epg_suggestion_title">A free guide is available for your region</string>
     <string name="epg_suggestion_body">Your channels look like they are from one region, and a free guide covers it: %1$s. Turning it on downloads it from a third-party server, so it only happens if you say so.</string>
@@ -1090,7 +1117,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Refresh the guide every</string>
-    <string name="epg_refresh_note">How often OpenTV downloads the guide and channel list in the background. \"Update guide now\" always works straight away.</string>
+    <string name="epg_refresh_note">How often OpenTV downloads the guide and channel list in the background. \"Update all\" always works straight away.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Use this guide for</string>
     <string name="epg_for_all_providers">Any provider</string>
@@ -1113,6 +1140,7 @@
     <string name="guide_mapping_title">Choose a guide</string>
     <string name="guide_mapping_current_auto">Now: matched automatically by name.</string>
     <string name="guide_mapping_current_manual">Now: chosen by hand (%1$s).</string>
+    <string name="guide_mapping_switched_off">It is from “%1$s”, which is switched off in Settings → TV guide.</string>
     <string name="guide_mapping_search">Search the guide channels</string>
     <string name="guide_mapping_use_auto">Match automatically again</string>
     <string name="guide_mapping_no_results">No guide channel by that name. Try a shorter name, or turn on a guide for your region in Settings → TV guide.</string>
@@ -1367,6 +1395,8 @@
     <string name="server_plex_note">You sign in on Plex\'s own website. OpenTV never sees your password.</string>
     <string name="server_password_note">Your password goes to your own server only, and OpenTV doesn\'t keep it.</string>
     <string name="server_added">Connected to %1$s. Its films and shows load when you open them.</string>
+    <!-- Beside an episode that has been watched. -->
+    <string name="vod_watched">Watched</string>
     <string name="vod_mark_watched">Mark as watched</string>
     <string name="vod_mark_unwatched">Mark as not watched</string>
     <!-- Trakt. The two that aren't to be translated are its name, and a sentence it asks for word for word. -->

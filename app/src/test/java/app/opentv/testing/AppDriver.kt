@@ -34,6 +34,7 @@ import java.net.URI
 import java.time.Duration
 import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.shadows.ShadowChoreographer
 import org.robolectric.shadows.ShadowSystemClock
 
@@ -48,13 +49,14 @@ import org.robolectric.shadows.ShadowSystemClock
 @OptIn(ExperimentalComposeUiApi::class, InternalComposeUiApi::class)
 internal class AppDriver(private val remote: Boolean) : Closeable {
     private val network = ProxySelector.getDefault()
-    private val activity = Robolectric.buildActivity(MainActivity::class.java, Intent())
+    private val activity: ActivityController<MainActivity>
 
     init {
         // The app asks for a newer version of itself when it starts. No test talks to another machine.
         ProxySelector.setDefault(ThisMachineOnly)
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(STEP_MILLIS))
         startComposeAfresh()
+        activity = Robolectric.buildActivity(MainActivity::class.java, Intent())
         // Out of touch mode, buttons take the focus, as they do with a remote.
         InstrumentationRegistry.getInstrumentation().setInTouchMode(!remote)
         activity.setup()
@@ -118,7 +120,8 @@ internal class AppDriver(private val remote: Boolean) : Closeable {
     }
 
     fun tap(what: String) {
-        val button = nodes().last { what in it.words() && SemanticsActions.OnClick in it.config }
+        val button = nodes().lastOrNull { what in it.words() && SemanticsActions.OnClick in it.config }
+        checkNotNull(button) { "Nothing to tap says \"$what\", with $words on screen" }
         button.config[SemanticsActions.OnClick].action!!.invoke()
         settle()
     }
@@ -141,6 +144,17 @@ internal class AppDriver(private val remote: Boolean) : Closeable {
 
     /** Long enough for a press to have its effect on screen, though not for a stream to start. */
     fun settle(millis: Long = 400) = repeat((millis / STEP_MILLIS).toInt()) { run() }
+
+    /** Another app comes to the front, or the screen goes dark. */
+    fun leave() {
+        activity.pause().stop()
+        settle()
+    }
+
+    fun comeBack() {
+        activity.start().resume()
+        settle()
+    }
 
     private fun run() {
         val looper = shadowOf(Looper.getMainLooper())

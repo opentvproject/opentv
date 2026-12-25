@@ -272,11 +272,34 @@
     <string name="recset_background_on_desc">OpenTVを離れたりテレビがスリープしたりしても、録画は継続します。</string>
     <string name="recset_background_toast">バックグラウンド録画が有効になりました——録画はバックグラウンドで継続します。</string>
     <string name="epg_updating">更新中…</string>
-    <string name="epg_update_now">番組表を今すぐ更新</string>
+    <string name="epg_update_all">すべて更新</string>
+    <string name="epg_update">更新</string>
+    <string name="epg_waiting">他のダウンロードの完了待ち</string>
+    <string name="epg_off">オフ</string>
+    <string name="epg_failed">更新に失敗しました</string>
+    <string name="epg_never">未ダウンロード</string>
+    <string name="epg_updated">更新：%1$s</string>
+    <string name="epg_updating_one">%1$sを更新中</string>
+    <string name="epg_updating_of">更新中（%1$d/%2$d）：%3$s</string>
+    <string name="epg_matching">チャンネルを照合中…</string>
+    <string name="epg_matched">%2$dチャンネル中%1$dチャンネルが番組表と一致</string>
+    <plurals name="epg_so_far">
+        <item quantity="other">ダウンロード中 · 現在%1$s番組</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="other">%1$s番組</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="other">%1$sチャンネル</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="other">%1$d件の番組表の更新に失敗</item>
+    </plurals>
     <string name="epg_desc">プロバイダーの番組表が自動的に使用されます。空の場合（よくあることです）は、お住まいの国の無料番組表をオンにすると、チャンネル名で自動的に照合されます。</string>
     <string name="epg_add_own">独自の番組表を追加（XMLTV URL）</string>
     <string name="epg_name_optional">名前（任意）</string>
     <string name="epg_xmltv_url">XMLTV URL（.xmlまたは.xml.gz）</string>
+    <string name="epg_already_listed">すでにリストにあります：%1$s</string>
     <string name="epg_add_guide">番組表を追加</string>
     <string name="sync_share_from_here">この端末から共有</string>
     <string name="sync_receive">受信</string>
@@ -911,7 +934,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">番組表の更新間隔</string>
-    <string name="epg_refresh_note">OpenTVがバックグラウンドで番組表とチャンネルリストをダウンロードする頻度です。「番組表を今すぐ更新」はいつでもすぐに実行できます。</string>
+    <string name="epg_refresh_note">OpenTVがバックグラウンドで番組表とチャンネルリストをダウンロードする頻度です。「すべて更新」はいつでもすぐに実行できます。</string>
     <string name="epg_refresh_hours">%1$d時間</string>
     <string name="epg_for_provider">この番組表を使うプロバイダー</string>
     <string name="epg_for_all_providers">すべてのプロバイダー</string>
@@ -933,6 +956,7 @@
     <string name="guide_mapping_title">番組表を選択</string>
     <string name="guide_mapping_current_auto">現在：名前で自動照合</string>
     <string name="guide_mapping_current_manual">現在：手動で選択（%1$s）</string>
+    <string name="guide_mapping_switched_off">これは「%1$s」の番組表で、設定 → 番組表でオフになっています。</string>
     <string name="guide_mapping_search">番組表のチャンネルを検索</string>
     <string name="guide_mapping_use_auto">自動照合に戻す</string>
     <string name="guide_mapping_no_results">その名前の番組表チャンネルはありません。短い名前で試すか、設定 → 番組表でお住まいの地域の番組表をオンにしてください。</string>
@@ -1235,6 +1259,7 @@
     <string name="server_plex_note">ログインはPlexの公式サイトで行います。OpenTVがパスワードを知ることはありません。</string>
     <string name="server_password_note">パスワードはご自身のサーバーにのみ送信され、OpenTVには保存されません。</string>
     <string name="server_added">%1$sに接続しました。映画やTV番組は、開いたときに読み込まれます。</string>
+    <string name="vod_watched">視聴済み</string>
     <string name="vod_mark_watched">視聴済みにする</string>
     <string name="vod_mark_unwatched">未視聴にする</string>
     <string name="trakt_subtitle">視聴履歴をtrakt.tvと同期</string>

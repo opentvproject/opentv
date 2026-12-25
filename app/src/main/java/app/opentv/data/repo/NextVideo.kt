@@ -15,10 +15,14 @@ interface NextVideo {
     /** Where it plays from. Finding that out can take a while. Null if there is nothing to play it from. */
     suspend fun address(): String?
 
-    /** An episode of a provider, which comes with its address. */
-    class OfProvider(private val episode: Episode) : NextVideo {
+    /**
+     * An episode of a provider, which comes with its address.
+     *
+     * @param copy where it was downloaded to, if it is to play from there.
+     */
+    class OfProvider(private val episode: Episode, private val copy: String? = null) : NextVideo {
         override val mediaKey get() = "ep:${episode.id}"
         override val title get() = episode.numberedTitle
-        override suspend fun address() = episode.streamUrl
+        override suspend fun address() = copy ?: episode.streamUrl
     }
 }

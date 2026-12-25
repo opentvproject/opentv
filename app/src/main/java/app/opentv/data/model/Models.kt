@@ -319,8 +319,13 @@ data class EpgFeed(
     val builtIn: Boolean = false,
     val enabled: Boolean = true,
     val lastSyncMillis: Long = 0,
-    /** Human-readable outcome of the last sync attempt, shown in settings. */
+    /** Why the last update failed. Empty when it didn't. */
     val lastResult: String = "",
+    /** Whether the last update failed. [lastSyncMillis] and the counts are still those of the last one that worked. */
+    @ColumnInfo(defaultValue = "0") val lastFailed: Boolean = false,
+    /** What the last update that worked brought in. */
+    @ColumnInfo(defaultValue = "0") val programmeCount: Int = 0,
+    @ColumnInfo(defaultValue = "0") val channelCount: Int = 0,
 )
 
 /**
@@ -335,10 +340,16 @@ data class EpgFeed(
 data class EpgChannelAlias(
     val feedId: Long,
     val epgId: String,
+    /** All that the guide calls it, one per line. See [names]. */
     val displayName: String,
-    /** ChannelNameNormalizer.groupKeyOf(displayName), precomputed for the matcher. */
+    /** ChannelNameNormalizer.groupKeyOf(the first name), precomputed for the matcher. */
     val normalizedKey: String,
-)
+) {
+    /** The most common one first. */
+    val names: List<String> get() = displayName.split('\n')
+
+    val name: String get() = displayName.substringBefore('\n')
+}
 
 /**
  * One programme in the guide.

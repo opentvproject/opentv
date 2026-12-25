@@ -15,12 +15,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import app.opentv.ui.ChoiceChip
@@ -39,14 +39,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
 import app.opentv.core.ServiceLocator
 import app.opentv.data.work.SyncWorker
 import app.opentv.data.model.EpgFeed
+import app.opentv.data.repo.EpgRepository
+import app.opentv.data.repo.GuideUpdates
 import app.opentv.ui.EpgViewModel
 import app.opentv.ui.ScreenHeader
+import app.opentv.ui.isCompactWidth
+import java.text.NumberFormat
 
 /**
  * Guide settings: where guide data comes from.
@@ -56,6 +66,8 @@ import app.opentv.ui.ScreenHeader
  * user adds. Every enabled feed merges into a single guide, and each row shows its last
  * sync outcome, because "the guide silently didn't update" is the failure this whole app
  * exists to avoid.
+ *
+ * The switch decides whether a guide is seen, and the button beside it when it is downloaded.
  */
 @Composable
 fun EpgSettingsScreen(
@@ -83,13 +95,12 @@ fun EpgSettingsScreen(
             .padding(horizontal = 32.dp, vertical = 24.dp),
     ) {
         ScreenHeader(stringResource(R.string.settings_guide_title)) {
-            OutlinedButton(onClick = { viewModel.refresh() }, enabled = !ui.syncing) {
-                Text(if (ui.syncing) stringResource(R.string.epg_updating) else stringResource(R.string.epg_update_now))
-            }
+            // Never dimmed: that would take the remote's focus off it as soon as it is pressed.
+            OutlinedButton(onClick = { viewModel.updateAll() }) { Text(stringResource(R.string.epg_update_all)) }
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
 
-        ui.statusLine?.let { line ->
+        overallLine(ui.updates, ui.feeds)?.let { line ->
             Spacer(Modifier.height(8.dp))
             Text(
                 line,
@@ -167,10 +178,13 @@ fun EpgSettingsScreen(
             items(ui.feeds, key = { it.id }) { feed ->
                 FeedRow(
                     feed = feed,
+                    updates = ui.updates,
                     providerName = feed.providerSourceId?.takeIf { feed.url != null }
                         ?.let { id -> sources.firstOrNull { it.id == id }?.name },
                     removable = isRemovableFeed(feed, providerIds),
                     onToggle = { enabled -> viewModel.setEnabled(feed, enabled) },
+                    onUpdate = { viewModel.update(feed) },
+                    onCancel = { viewModel.cancelUpdate(feed) },
                     onRemove = { viewModel.remove(feed) },
                 )
             }
@@ -181,6 +195,7 @@ fun EpgSettingsScreen(
                     OutlinedButton(onClick = { showAdd = true }) { Text(stringResource(R.string.epg_add_own)) }
                 } else {
                     Card {
+                        val listed = ui.feeds.firstOrNull { it.url == newUrl.trim() }
                         Column(Modifier.padding(16.dp)) {
                             RemoteTextField(
                                 value = newName,
@@ -194,6 +209,14 @@ fun EpgSettingsScreen(
                                 value = newUrl,
                                 onValueChange = { newUrl = it },
                                 label = { Text(stringResource(R.string.epg_xmltv_url)) },
+                                supportingText = listed?.let {
+                                    {
+                                        Text(
+                                            stringResource(R.string.epg_already_listed, it.name),
+                                            color = MaterialTheme.colorScheme.error,
+                                        )
+                                    }
+                                },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
                             )
@@ -218,7 +241,7 @@ fun EpgSettingsScreen(
                                         viewModel.addCustom(newName, newUrl, newForSource)
                                         newName = ""; newUrl = ""; newForSource = null; showAdd = false
                                     },
-                                    enabled = newUrl.isNotBlank(),
+                                    enabled = newUrl.isNotBlank() && listed == null,
                                 ) { Text(stringResource(R.string.epg_add_guide)) }
                                 TextButton(onClick = { showAdd = false }) { Text(stringResource(R.string.common_cancel)) }
                             }
@@ -230,49 +253,165 @@ fun EpgSettingsScreen(
     }
 }
 
+/** The line at the top: how far all of it is, or how it went. Null when there is nothing to tell. */
 @Composable
-private fun FeedRow(
-    feed: EpgFeed,
-    providerName: String?,
-    removable: Boolean,
-    onToggle: (Boolean) -> Unit,
-    onRemove: () -> Unit,
-) {
-    Card {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(feed.name, style = MaterialTheme.typography.titleMedium)
-                if (providerName != null) {
-                    Text(
-                        stringResource(R.string.epg_extra_for_provider, providerName),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-                // The last sync outcome, verbatim — success counts or the actual error.
-                // A guide that fails must say so where the user can see it.
-                if (feed.lastResult.isNotEmpty()) {
-                    Text(
-                        feed.lastResult,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+private fun overallLine(updates: GuideUpdates.State, feeds: List<EpgFeed>): String? {
+    val downloading = updates.downloading
+    val result = updates.result
+    return when {
+        downloading != null -> {
+            val name = feeds.firstOrNull { it.id == downloading.feedId }?.name.orEmpty()
+            if (updates.total > 1) {
+                stringResource(R.string.epg_updating_of, updates.position, updates.total, name)
+            } else {
+                stringResource(R.string.epg_updating_one, name)
             }
-
-            if (removable) {
-                TextButton(onClick = onRemove) { Text(stringResource(R.string.common_remove)) }
-                Spacer(Modifier.width(4.dp))
-            }
-            OnOffSwitch(checked = feed.enabled, onCheckedChange = onToggle)
+        }
+        updates.waiting.isNotEmpty() -> stringResource(R.string.epg_updating)
+        updates.matching -> stringResource(R.string.epg_matching)
+        // Before there are any channels, "0 of 0" says nothing.
+        result == null || result.total == 0 -> null
+        else -> {
+            // As many as there are rows that say so.
+            val failed = feeds.count { it.enabled && it.lastFailed }
+            listOfNotNull(
+                stringResource(R.string.epg_matched, result.matched, result.total),
+                if (failed > 0) pluralStringResource(R.plurals.epg_n_failed, failed, failed) else null,
+            ).joinToString(SEPARATOR)
         }
     }
 }
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FeedRow(
+    feed: EpgFeed,
+    updates: GuideUpdates.State,
+    providerName: String?,
+    removable: Boolean,
+    onToggle: (Boolean) -> Unit,
+    onUpdate: () -> Unit,
+    onCancel: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    val progress = updates.downloading?.takeIf { it.feedId == feed.id }?.progress
+    val waiting = feed.id in updates.waiting
+    val updating = progress != null || waiting
+
+    // Every row has the same buttons, so a screen reader has to say whose they are.
+    fun Modifier.named(label: String) = semantics { contentDescription = "$label, ${feed.name}" }
+
+    @Composable
+    fun Actions() {
+        if (removable) {
+            val remove = stringResource(R.string.common_remove)
+            TextButton(onClick = onRemove, modifier = Modifier.named(remove)) { Text(remove) }
+        }
+        // One button with two meanings and not two buttons, so that the remote stays on it.
+        val label = stringResource(if (updating) R.string.common_cancel else R.string.epg_update)
+        OutlinedButton(
+            onClick = if (updating) onCancel else onUpdate,
+            enabled = feed.enabled || updating,
+            modifier = Modifier.widthIn(min = 112.dp).named(label),
+        ) {
+            Text(label)
+        }
+        OnOffSwitch(
+            checked = feed.enabled,
+            onCheckedChange = onToggle,
+            modifier = Modifier.semantics { contentDescription = feed.name },
+        )
+    }
+
+    Card {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(feed.name, style = MaterialTheme.typography.titleMedium)
+                    if (providerName != null) {
+                        Text(
+                            stringResource(R.string.epg_extra_for_provider, providerName),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    FeedStatus(feed, waiting, progress)
+                }
+                if (!isCompactWidth()) Actions()
+            }
+            progress?.fraction?.let { fraction ->
+                Spacer(Modifier.height(8.dp))
+                LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
+            }
+            // Beside the buttons, a narrow phone has no room left for the guide's name. In some languages
+            // it hasn't even for all the buttons, and those go on to a second line.
+            if (isCompactWidth()) {
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
+                ) { Actions() }
+            }
+        }
+    }
+}
+
+/** What is happening to a guide, or else how its last update went. A guide that fails must say so here. */
+@Composable
+private fun FeedStatus(feed: EpgFeed, waiting: Boolean, progress: EpgRepository.Progress?) {
+    val failed = feed.enabled && feed.lastFailed && !waiting && progress == null
+    if (failed) {
+        Text(
+            buildAnnotatedString {
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(stringResource(R.string.epg_failed)) }
+                if (feed.lastResult.isNotEmpty()) append(SEPARATOR + feed.lastResult)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error,
+        )
+    }
+    val updated = if (feed.lastSyncMillis > 0) stringResource(R.string.epg_updated, ago(feed.lastSyncMillis)) else null
+    val line = when {
+        progress != null -> downloadingText(progress)
+        waiting -> stringResource(R.string.epg_waiting)
+        !feed.enabled -> listOfNotNull(stringResource(R.string.epg_off), updated).joinToString(SEPARATOR)
+        failed -> updated
+        updated == null -> stringResource(R.string.epg_never)
+        // Updated by a version that didn't count, or nothing in it was recent enough to keep.
+        feed.programmeCount == 0 -> updated
+        else -> updated + SEPARATOR +
+            pluralStringResource(R.plurals.epg_n_programmes, feed.programmeCount, grouped(feed.programmeCount)) + ", " +
+            pluralStringResource(R.plurals.epg_n_channels, feed.channelCount, grouped(feed.channelCount))
+    }
+    if (line != null) {
+        Text(
+            line,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun downloadingText(progress: EpgRepository.Progress): String {
+    val fraction = progress.fraction
+    return when {
+        fraction != null -> stringResource(R.string.vod_downloading_pct, (fraction * 100).toInt())
+        // No answer yet, or one that doesn't say how much there is and of which nothing has been saved so far.
+        progress.programmes == 0 -> stringResource(R.string.server_connecting)
+        else -> pluralStringResource(R.plurals.epg_so_far, progress.programmes, grouped(progress.programmes))
+    }
+}
+
+private fun grouped(number: Int): String = NumberFormat.getIntegerInstance().format(number)
+
+private const val SEPARATOR = " · "
 
 /**
  * Whether a guide row gets a Remove button. User-added feeds (extra provider URLs included) can be

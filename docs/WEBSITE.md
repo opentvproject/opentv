@@ -1,6 +1,6 @@
 # The website
 
-The pages at <https://opentvproject.github.io/opentv/> are the files in this folder. They are plain HTML with one
+The pages at <https://opentvproject.com/> are the files in this folder. They are plain HTML with one
 stylesheet and one small script. Nothing has to be built. When a change under `docs/` lands on `main`,
 `.github/workflows/pages.yml` publishes it by itself.
 
@@ -12,7 +12,7 @@ stylesheet and one small script. Nothing has to be built. When a change under `d
 | Help, questions and answers | `help/index.html` |
 | Every setting, explained | `settings/index.html` |
 | Privacy (the short version of [PRIVACY.md](PRIVACY.md)) | `privacy/index.html` |
-| The short address for TVs, `/opentv/apk` | `apk/index.html` |
+| The short address for TVs, `opentvproject.com/apk` | `apk/index.html` |
 | Page not found | `404.html` |
 | Look, script, letters, pictures | `assets/` |
 
@@ -41,9 +41,11 @@ the guide on the start page. If a setting is new, gone, or starts out differentl
 app contacts a new address, add it to `PRIVACY.md` and `privacy/index.html`.
 
 **An entry on the settings page** is a `<details class="set">` like its neighbours: the name, how it is set on a new
-installation, what it does, who wants it, and where it is. `id` is its address (`settings/#playback-buffer`), so don't
-change it. `data-s` is the name of its text in `app/src/main/res/values/strings.xml`; with it the helper notices when
-the app calls the setting something else. `data-w` holds more words to find it by, such as "freeze" for the buffer.
+installation, what it does, and rows such as "When it helps", "Where" and "Choices". Leave out a row that has nothing
+to say. `id` is its address (`settings/#playback-buffer`), so don't change it. `data-s` is the name of its text in
+`app/src/main/res/values/strings.xml`; with it the helper notices when the app calls the setting something else.
+`data-w` holds more words to find it by, such as "freeze" for the buffer. The version the page describes stands near
+the end of the page.
 
 **Words people search for.** Titles and headings use what people really type into Google: IPTV player, Firestick
 (hardly anybody writes Fire TV Stick), Downloader code, Xtream Codes, M3U, EPG, buffering. Keep them when you change a
@@ -54,8 +56,10 @@ its own system, Vega OS; <https://www.aftvnews.com/> keeps a list of them.
 
 ## What has to stay as it is
 
-- `/opentv/apk` is what people type on their TV. (The Downloader code 6398449 leads straight to the newest APK on
-  GitHub.)
+- `opentvproject.com/apk` is what people type on their TV. (The Downloader code 6398449 leads straight to the newest
+  APK on GitHub.)
+- GitHub sends the old address, `opentvproject.github.io/opentv/`, on to the new one, `/apk` included. That only works
+  as long as the new address stays set in the project under Settings → Pages.
 - `docs/PRIVACY.md` is the address both app stores have for the privacy policy.
 - The site loads nothing from other places: no fonts, scripts, statistics or pictures. The only thing it asks for is
   the newest version, from `api.github.com`.
@@ -86,6 +90,13 @@ under Settings → Pages → Custom domain, and change it here too:
 - Google Play and the App Store, if they link to the site
 
 GitHub sends visitors of the old address on to the new one.
+
+For the address to lead here, its DNS needs these entries, made with the company it was bought from:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (four entries) |
+| CNAME | `www` | `opentvproject.github.io.` |
 
 ```bash
 python3 docs/site.py name "New Name"

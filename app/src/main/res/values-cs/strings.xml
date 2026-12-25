@@ -272,11 +272,46 @@
     <string name="recset_background_on_desc">Nahrávání bude pokračovat, i když opustíte OpenTV nebo televize přejde do režimu spánku.</string>
     <string name="recset_background_toast">Nahrávání na pozadí povoleno — nahrávání bude pokračovat i na pozadí.</string>
     <string name="epg_updating">Aktualizace…</string>
-    <string name="epg_update_now">Aktualizovat program nyní</string>
+    <string name="epg_update_all">Aktualizovat vše</string>
+    <string name="epg_update">Aktualizovat</string>
+    <string name="epg_waiting">Čeká na jiná stahování</string>
+    <string name="epg_off">Vypnuto</string>
+    <string name="epg_failed">Aktualizace selhala</string>
+    <string name="epg_never">Zatím nestaženo</string>
+    <string name="epg_updated">Aktualizováno: %1$s</string>
+    <string name="epg_updating_one">Aktualizace: %1$s</string>
+    <string name="epg_updating_of">Aktualizace %1$d z %2$d: %3$s</string>
+    <string name="epg_matching">Přiřazování kanálů…</string>
+    <string name="epg_matched">Program přiřazen k %1$d z %2$d kanálů</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Stahování · zatím %1$s pořad</item>
+        <item quantity="few">Stahování · zatím %1$s pořady</item>
+        <item quantity="many">Stahování · zatím %1$s pořadu</item>
+        <item quantity="other">Stahování · zatím %1$s pořadů</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s pořad</item>
+        <item quantity="few">%1$s pořady</item>
+        <item quantity="many">%1$s pořadu</item>
+        <item quantity="other">%1$s pořadů</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s kanál</item>
+        <item quantity="few">%1$s kanály</item>
+        <item quantity="many">%1$s kanálu</item>
+        <item quantity="other">%1$s kanálů</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d program se nepodařilo aktualizovat</item>
+        <item quantity="few">%1$d programy se nepodařilo aktualizovat</item>
+        <item quantity="many">%1$d programu se nepodařilo aktualizovat</item>
+        <item quantity="other">%1$d programů se nepodařilo aktualizovat</item>
+    </plurals>
     <string name="epg_desc">Automaticky se používá program od vašeho poskytovatele. Pokud je prázdný — jako u mnoha z nich — zapněte bezplatný program pro svou zemi a kanály se k němu přiřadí podle názvu.</string>
     <string name="epg_add_own">Přidat vlastní program (URL adresa XMLTV)</string>
     <string name="epg_name_optional">Název (volitelné)</string>
     <string name="epg_xmltv_url">URL adresa XMLTV (.xml nebo .xml.gz)</string>
+    <string name="epg_already_listed">Už je v seznamu: %1$s</string>
     <string name="epg_add_guide">Přidat program</string>
     <string name="sync_share_from_here">Sdílet odsud</string>
     <string name="sync_receive">Přijmout</string>
@@ -940,7 +975,7 @@
     <string name="diag_privacy">Vše zde se měří a ukládá pouze v tomto zařízení. Nic se neodesílá.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Obnovovat program každých</string>
-    <string name="epg_refresh_note">Jak často OpenTV stahuje na pozadí program a seznam kanálů. „Aktualizovat program nyní“ funguje vždy okamžitě.</string>
+    <string name="epg_refresh_note">Jak často OpenTV stahuje na pozadí program a seznam kanálů. „Aktualizovat vše“ funguje vždy okamžitě.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Použít tento program pro</string>
     <string name="epg_for_all_providers">Libovolný poskytovatel</string>
@@ -965,6 +1000,7 @@
     <string name="guide_mapping_title">Vyberte program</string>
     <string name="guide_mapping_current_auto">Nyní: přiřazeno automaticky podle názvu.</string>
     <string name="guide_mapping_current_manual">Nyní: vybráno ručně (%1$s).</string>
+    <string name="guide_mapping_switched_off">Pochází z „%1$s“, který je vypnutý v Nastavení → TV program.</string>
     <string name="guide_mapping_search">Hledat kanály v programu</string>
     <string name="guide_mapping_use_auto">Znovu přiřazovat automaticky</string>
     <string name="guide_mapping_no_results">V programu není kanál s tímto názvem. Zkuste kratší název nebo zapněte program pro svůj region v Nastavení → TV program.</string>
@@ -1279,6 +1315,7 @@
     <string name="server_plex_note">Přihlašujete se přímo na webu služby Plex. OpenTV vaše heslo nikdy neuvidí.</string>
     <string name="server_password_note">Heslo se odešle jen na váš vlastní server a OpenTV si ho neukládá.</string>
     <string name="server_added">Připojeno k serveru %1$s. Filmy a seriály se načtou, až je otevřete.</string>
+    <string name="vod_watched">Zhlédnuto</string>
     <string name="vod_mark_watched">Označit jako zhlédnuté</string>
     <string name="vod_mark_unwatched">Označit jako nezhlédnuté</string>
     <string name="trakt_subtitle">Synchronizace historie sledování s trakt.tv</string>

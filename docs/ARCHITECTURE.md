@@ -77,6 +77,16 @@ scratch. It fixes nothing. The next refresh fails the same way.
 2. Pruning happens **by age** (`deleteEndedBefore`), never by source, and only **after** a sync
    reports success.
 3. A failed sync leaves the previous guide completely intact and returns the reason.
+4. A guide the viewer switches **off is hidden, not deleted**, so switching it back on needs no
+   download. Every query that reads listings or guide channels to show or match them carries
+   `GUIDE_ON` (in `Daos.kt`); a new one needs it too. Channels are matched again after each switch.
+   What is hidden is still pruned by age, on every sync, even one in which nothing succeeds.
+
+Guides are updated in one place, `GuideUpdates`: the refresh at launch, the one in the background and
+the buttons in Settings → TV guide all put guides in its queue. They are downloaded one at a time, so
+two updates never write the same guide at once, and the channels are matched when the queue is empty.
+It belongs to the app and not to a screen, so leaving the page stops nothing. App code that wants fresh
+guides asks it, and not `EpgRepository.syncAll`, which does the same steps without the queue.
 
 `XmltvParser` streams via `XmlPullParser` and emits programmes to a callback. A week of guide
 data for a large provider is comfortably 150 MB of XML; nothing about that fits in the heap of

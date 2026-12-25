@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">Οι εγγραφές θα συνεχίζουν να εκτελούνται όταν βγαίνετε από το OpenTV ή όταν η τηλεόραση μπαίνει σε αναστολή λειτουργίας.</string>
     <string name="recset_background_toast">Η εγγραφή στο παρασκήνιο ενεργοποιήθηκε — οι εγγραφές θα συνεχίζουν στο παρασκήνιο.</string>
     <string name="epg_updating">Ενημέρωση…</string>
-    <string name="epg_update_now">Ενημέρωση οδηγού τώρα</string>
+    <string name="epg_update_all">Ενημέρωση όλων</string>
+    <string name="epg_update">Ενημέρωση</string>
+    <string name="epg_waiting">Αναμονή για τις άλλες λήψεις</string>
+    <string name="epg_off">Ανενεργός</string>
+    <string name="epg_failed">Η ενημέρωση απέτυχε</string>
+    <string name="epg_never">Δεν έχει ληφθεί ακόμα</string>
+    <string name="epg_updated">Ενημερώθηκε: %1$s</string>
+    <string name="epg_updating_one">Ενημέρωση: %1$s</string>
+    <string name="epg_updating_of">Ενημέρωση %1$d από %2$d: %3$s</string>
+    <string name="epg_matching">Αντιστοίχιση καναλιών…</string>
+    <string name="epg_matched">Ο οδηγός αντιστοιχίστηκε σε %1$d από %2$d κανάλια</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Λήψη · %1$s πρόγραμμα έως τώρα</item>
+        <item quantity="other">Λήψη · %1$s προγράμματα έως τώρα</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s πρόγραμμα</item>
+        <item quantity="other">%1$s προγράμματα</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s κανάλι</item>
+        <item quantity="other">%1$s κανάλια</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d οδηγός δεν ενημερώθηκε</item>
+        <item quantity="other">%1$d οδηγοί δεν ενημερώθηκαν</item>
+    </plurals>
     <string name="epg_desc">Ο οδηγός του παρόχου σας χρησιμοποιείται αυτόματα. Αν είναι κενός — πολλοί είναι — ενεργοποιήστε έναν δωρεάν οδηγό για τη χώρα σας και τα κανάλια θα αντιστοιχιστούν σε αυτόν βάσει ονόματος.</string>
     <string name="epg_add_own">Προσθέστε τον δικό σας οδηγό (URL XMLTV)</string>
     <string name="epg_name_optional">Όνομα (προαιρετικό)</string>
     <string name="epg_xmltv_url">URL XMLTV (.xml ή .xml.gz)</string>
+    <string name="epg_already_listed">Υπάρχει ήδη στη λίστα: %1$s</string>
     <string name="epg_add_guide">Προσθήκη οδηγού</string>
     <string name="sync_share_from_here">Κοινή χρήση από εδώ</string>
     <string name="sync_receive">Λήψη</string>
@@ -921,7 +948,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Ανανέωση οδηγού κάθε</string>
-    <string name="epg_refresh_note">Πόσο συχνά το OpenTV κατεβάζει τον οδηγό και τη λίστα καναλιών στο παρασκήνιο. Το «Ενημέρωση οδηγού τώρα» λειτουργεί πάντα αμέσως.</string>
+    <string name="epg_refresh_note">Πόσο συχνά το OpenTV κατεβάζει τον οδηγό και τη λίστα καναλιών στο παρασκήνιο. Το «Ενημέρωση όλων» λειτουργεί πάντα αμέσως.</string>
     <string name="epg_refresh_hours">%1$d ώ.</string>
     <string name="epg_for_provider">Χρήση αυτού του οδηγού για</string>
     <string name="epg_for_all_providers">Οποιονδήποτε πάροχο</string>
@@ -944,6 +971,7 @@
     <string name="guide_mapping_title">Επιλογή οδηγού</string>
     <string name="guide_mapping_current_auto">Τώρα: αντιστοιχίστηκε αυτόματα βάσει ονόματος.</string>
     <string name="guide_mapping_current_manual">Τώρα: επιλέχθηκε χειροκίνητα (%1$s).</string>
+    <string name="guide_mapping_switched_off">Προέρχεται από τον οδηγό «%1$s», που είναι απενεργοποιημένος στις Ρυθμίσεις → Οδηγός τηλεόρασης.</string>
     <string name="guide_mapping_search">Αναζήτηση στα κανάλια του οδηγού</string>
     <string name="guide_mapping_use_auto">Αυτόματη αντιστοίχιση ξανά</string>
     <string name="guide_mapping_no_results">Κανένα κανάλι οδηγού με αυτό το όνομα. Δοκιμάστε ένα συντομότερο όνομα ή ενεργοποιήστε έναν οδηγό για την περιοχή σας στις Ρυθμίσεις → Οδηγός τηλεόρασης.</string>
@@ -1250,6 +1278,7 @@
     <string name="server_plex_note">Η σύνδεση γίνεται στον ιστότοπο του Plex. Το OpenTV δεν βλέπει ποτέ τον κωδικό πρόσβασής σας.</string>
     <string name="server_password_note">Ο κωδικός πρόσβασής σας στέλνεται μόνο στον δικό σας διακομιστή και το OpenTV δεν τον αποθηκεύει.</string>
     <string name="server_added">Έγινε σύνδεση στο %1$s. Οι ταινίες και οι σειρές του φορτώνουν όταν τις ανοίγετε.</string>
+    <string name="vod_watched">Το έχετε δει</string>
     <string name="vod_mark_watched">Σήμανση ότι το έχετε δει</string>
     <string name="vod_mark_unwatched">Σήμανση ότι δεν το έχετε δει</string>
     <string name="trakt_subtitle">Συγχρονίζει όσα βλέπετε με το trakt.tv</string>

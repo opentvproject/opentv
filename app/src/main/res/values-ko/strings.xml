@@ -272,11 +272,34 @@
     <string name="recset_background_on_desc">OpenTV를 벗어나거나 TV가 절전 모드로 전환되어도 녹화가 계속됩니다.</string>
     <string name="recset_background_toast">백그라운드 녹화가 활성화되었습니다 - 녹화가 백그라운드에서 계속됩니다.</string>
     <string name="epg_updating">업데이트 중…</string>
-    <string name="epg_update_now">지금 편성표 업데이트</string>
+    <string name="epg_update_all">모두 업데이트</string>
+    <string name="epg_update">업데이트</string>
+    <string name="epg_waiting">다른 다운로드를 기다리는 중</string>
+    <string name="epg_off">꺼짐</string>
+    <string name="epg_failed">업데이트 실패</string>
+    <string name="epg_never">아직 다운로드하지 않음</string>
+    <string name="epg_updated">업데이트: %1$s</string>
+    <string name="epg_updating_one">%1$s 업데이트 중</string>
+    <string name="epg_updating_of">%2$d개 중 %1$d번째 업데이트 중: %3$s</string>
+    <string name="epg_matching">채널 매칭 중…</string>
+    <string name="epg_matched">채널 %2$d개 중 %1$d개에 편성표 매칭됨</string>
+    <plurals name="epg_so_far">
+        <item quantity="other">다운로드 중 · 지금까지 프로그램 %1$s개</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="other">프로그램 %1$s개</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="other">채널 %1$s개</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="other">편성표 %1$d개 업데이트 실패</item>
+    </plurals>
     <string name="epg_desc">공급자의 편성표가 자동으로 사용됩니다. 비어 있는 경우(흔한 일입니다) 사용 중인 국가의 무료 편성표를 켜면 채널 이름으로 자동 매칭됩니다.</string>
     <string name="epg_add_own">나만의 편성표 추가(XMLTV URL)</string>
     <string name="epg_name_optional">이름(선택 사항)</string>
     <string name="epg_xmltv_url">XMLTV URL(.xml 또는 .xml.gz)</string>
+    <string name="epg_already_listed">이미 목록에 있음: %1$s</string>
     <string name="epg_add_guide">편성표 추가</string>
     <string name="sync_share_from_here">여기서 공유</string>
     <string name="sync_receive">받기</string>
@@ -911,7 +934,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">편성표 새로 고침 간격</string>
-    <string name="epg_refresh_note">OpenTV가 백그라운드에서 편성표와 채널 목록을 다운로드하는 주기입니다. ‘지금 편성표 업데이트’는 언제든 바로 실행됩니다.</string>
+    <string name="epg_refresh_note">OpenTV가 백그라운드에서 편성표와 채널 목록을 다운로드하는 주기입니다. ‘모두 업데이트’는 언제든 바로 실행됩니다.</string>
     <string name="epg_refresh_hours">%1$d시간</string>
     <string name="epg_for_provider">이 편성표를 사용할 공급자</string>
     <string name="epg_for_all_providers">모든 공급자</string>
@@ -933,6 +956,7 @@
     <string name="guide_mapping_title">편성표 선택</string>
     <string name="guide_mapping_current_auto">현재: 이름으로 자동 매칭됨</string>
     <string name="guide_mapping_current_manual">현재: 직접 선택함(%1$s)</string>
+    <string name="guide_mapping_switched_off">설정 → 편성표에서 꺼져 있는 “%1$s” 편성표의 채널입니다.</string>
     <string name="guide_mapping_search">편성표 채널 검색</string>
     <string name="guide_mapping_use_auto">다시 자동 매칭</string>
     <string name="guide_mapping_no_results">그 이름의 편성표 채널이 없습니다. 더 짧은 이름으로 시도하거나 설정 → 편성표에서 사용 중인 지역의 편성표를 켜세요.</string>
@@ -1235,6 +1259,7 @@
     <string name="server_plex_note">로그인은 Plex 웹사이트에서 진행됩니다. OpenTV는 비밀번호를 볼 수 없습니다.</string>
     <string name="server_password_note">비밀번호는 내 서버로만 전송되며 OpenTV에는 저장되지 않습니다.</string>
     <string name="server_added">%1$s에 연결되었습니다. 영화와 시리즈는 열 때 불러옵니다.</string>
+    <string name="vod_watched">시청함</string>
     <string name="vod_mark_watched">시청함으로 표시</string>
     <string name="vod_mark_unwatched">시청하지 않음으로 표시</string>
     <string name="trakt_subtitle">시청 기록을 trakt.tv와 동기화</string>

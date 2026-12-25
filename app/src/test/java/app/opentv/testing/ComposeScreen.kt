@@ -95,6 +95,10 @@ class ComposeScreen : ExternalResource() {
     /** Where the first thing on screen that says [text] is. */
     fun bounds(text: String): Rect = saying(text).boundsInWindow
 
+    /** Where the first thing is that a screen reader calls [name]. */
+    fun boundsOf(name: String): Rect =
+        nodes().first { name in it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }.boundsInWindow
+
     /** Whether the box that says [text] is ticked, as a screen reader is told. */
     fun ticked(text: String): Boolean = saying(text).config[SemanticsProperties.ToggleableState] == ToggleableState.On
 
@@ -113,9 +117,12 @@ class ComposeScreen : ExternalResource() {
         settle()
     }
 
-    /** Types [text] where the cursor is, in the first box on screen that is open for typing. */
-    fun type(text: String) {
-        val box = nodes().first { SemanticsActions.InsertTextAtCursor in it.config }
+    /** Whether the button that says [text] can be pressed. */
+    fun enabled(text: String): Boolean = SemanticsProperties.Disabled !in saying(text).config
+
+    /** Types [text] where the cursor is, in the first [box] on screen that is open for typing, or a later one. */
+    fun type(text: String, box: Int = 0) {
+        val box = nodes().filter { SemanticsActions.InsertTextAtCursor in it.config }[box]
         box.config[SemanticsActions.InsertTextAtCursor].action!!.invoke(AnnotatedString(text))
         settle()
     }

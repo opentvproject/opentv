@@ -323,7 +323,7 @@ object Routes {
 
     // VOD plays carry the stream inline; a movie/episode is a one-off URL, not a stored id
     // the player can look up the way a channel is.
-    const val VOD_PLAYER = "vod?key={key}&url={url}&title={title}&ua={ua}"
+    const val VOD_PLAYER = "vod?key={key}&url={url}&title={title}&ua={ua}&on={on}"
 
     fun player(channelId: Long) = "player/$channelId"
     fun radio(channelId: Long? = null) = if (channelId == null) "radio" else "radio?id=$channelId"
@@ -336,8 +336,10 @@ object Routes {
         "addon-title?from=${part(from)}&type=${part(title.type)}&id=${part(title.id)}&name=${part(title.name)}" +
             "&poster=${part(title.poster.orEmpty())}&whole=${title.posterIsWhole}&years=${part(title.years.orEmpty())}"
     fun person(name: String) = "person?name=${part(name)}"
-    fun vodPlayer(key: String, url: String, title: String, ua: String) =
-        "vod?key=${part(key)}&url=${part(url)}&title=${part(title)}&ua=${part(ua)}"
+
+    /** @param goingOn it follows the episode that was on until now. */
+    fun vodPlayer(key: String, url: String, title: String, ua: String, goingOn: Boolean = false) =
+        "vod?key=${part(key)}&url=${part(url)}&title=${part(title)}&ua=${part(ua)}&on=$goingOn"
 
     /** [text] as it has to stand in a route. [text] of the entry that the route leads to is the way back. */
     private fun part(text: String): String = android.net.Uri.encode(text)
@@ -892,9 +894,10 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     streamUrl = entry.text("url"),
                     title = entry.text("title"),
                     userAgent = userAgent,
+                    goingOn = entry.text("on") == "true",
                     onPlayNext = { key, url, nextTitle ->
                         navController.navigate(
-                            Routes.vodPlayer(key, url, nextTitle, userAgent),
+                            Routes.vodPlayer(key, url, nextTitle, userAgent, goingOn = true),
                         ) {
                             popUpTo(Routes.VOD_PLAYER) { inclusive = true }
                             launchSingleTop = true

@@ -56,5 +56,17 @@ internal fun <E> nextUp(
     return next?.let(::offer)
 }
 
+/** How many of [episodes], which are all of one season, have been watched, and how many there are. */
+internal fun <E> watchedOf(
+    episodes: List<E>,
+    positions: Map<String, PlaybackPosition>,
+    keyOf: (E) -> String,
+    numberOf: (E) -> Int,
+): Pair<Int, Int> {
+    // Here too, one that is listed in several qualities is one episode.
+    val copies = episodes.groupBy { episode -> numberOf(episode).takeIf { it > 0 } ?: keyOf(episode) }.values
+    return copies.count { it.any { copy -> positions[keyOf(copy)]?.isFinished == true } } to copies.size
+}
+
 /** Less than this counts as opened by mistake. The page draws no line for it either. */
 private const val BEGUN = 0.01f

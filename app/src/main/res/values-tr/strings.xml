@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">OpenTV\'den çıktığınızda veya TV uyku moduna geçtiğinde kayıtlar devam edecektir.</string>
     <string name="recset_background_toast">Arka planda kayıt etkinleştirildi — kayıtlar arka planda devam edecek.</string>
     <string name="epg_updating">Güncelleniyor…</string>
-    <string name="epg_update_now">Rehberi şimdi güncelle</string>
+    <string name="epg_update_all">Tümünü güncelle</string>
+    <string name="epg_update">Güncelle</string>
+    <string name="epg_waiting">Diğer indirmeler bekleniyor</string>
+    <string name="epg_off">Kapalı</string>
+    <string name="epg_failed">Güncelleme başarısız</string>
+    <string name="epg_never">Henüz indirilmedi</string>
+    <string name="epg_updated">Güncellendi: %1$s</string>
+    <string name="epg_updating_one">%1$s güncelleniyor</string>
+    <string name="epg_updating_of">Güncelleniyor (%1$d/%2$d): %3$s</string>
+    <string name="epg_matching">Kanallar eşleştiriliyor…</string>
+    <string name="epg_matched">Rehber %2$d kanaldan %1$d tanesiyle eşleşti</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">İndiriliyor · şimdiye kadar %1$s program</item>
+        <item quantity="other">İndiriliyor · şimdiye kadar %1$s program</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s program</item>
+        <item quantity="other">%1$s program</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s kanal</item>
+        <item quantity="other">%1$s kanal</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d rehber güncellenemedi</item>
+        <item quantity="other">%1$d rehber güncellenemedi</item>
+    </plurals>
     <string name="epg_desc">Sağlayıcınızın rehberi otomatik olarak kullanılır. Eğer boşsa — ki çoğu öyledir — ülkeniz için ücretsiz bir rehber açın; kanallar isme göre onunla eşleştirilir.</string>
     <string name="epg_add_own">Kendi rehberinizi ekleyin (XMLTV URL)</string>
     <string name="epg_name_optional">Ad (isteğe bağlı)</string>
     <string name="epg_xmltv_url">XMLTV URL (.xml veya .xml.gz)</string>
+    <string name="epg_already_listed">Zaten listede: %1$s</string>
     <string name="epg_add_guide">Rehber ekle</string>
     <string name="sync_share_from_here">Buradan paylaş</string>
     <string name="sync_receive">Al</string>
@@ -920,7 +947,7 @@
     <string name="diag_privacy">Buradaki her şey yalnızca bu cihazda ölçülür ve saklanır. Hiçbir şey yüklenmez.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Rehberi yenileme sıklığı</string>
-    <string name="epg_refresh_note">OpenTV\'nin rehberi ve kanal listesini arka planda ne sıklıkla indireceği. “Rehberi şimdi güncelle” her zaman anında çalışır.</string>
+    <string name="epg_refresh_note">OpenTV\'nin rehberi ve kanal listesini arka planda ne sıklıkla indireceği. “Tümünü güncelle” her zaman anında çalışır.</string>
     <string name="epg_refresh_hours">%1$d sa</string>
     <string name="epg_for_provider">Bu rehberi şunun için kullan</string>
     <string name="epg_for_all_providers">Tüm sağlayıcılar</string>
@@ -943,6 +970,7 @@
     <string name="guide_mapping_title">Bir rehber seçin</string>
     <string name="guide_mapping_current_auto">Şu an: ada göre otomatik eşleştirildi.</string>
     <string name="guide_mapping_current_manual">Şu an: elle seçildi (%1$s).</string>
+    <string name="guide_mapping_switched_off">Bu, Ayarlar → TV rehberi bölümünde kapalı olan “%1$s” rehberinden.</string>
     <string name="guide_mapping_search">Rehber kanallarında ara</string>
     <string name="guide_mapping_use_auto">Yeniden otomatik eşleştir</string>
     <string name="guide_mapping_no_results">Bu adla bir rehber kanalı yok. Daha kısa bir ad deneyin veya Ayarlar → TV rehberi bölümünden bölgeniz için bir rehber açın.</string>
@@ -1249,6 +1277,7 @@
     <string name="server_plex_note">Plex\'in kendi sitesinde giriş yaparsınız. OpenTV parolanızı asla görmez.</string>
     <string name="server_password_note">Parolanız yalnızca kendi sunucunuza gönderilir, OpenTV onu saklamaz.</string>
     <string name="server_added">%1$s sunucusuna bağlanıldı. Filmler ve diziler, açtığınızda yüklenir.</string>
+    <string name="vod_watched">İzlendi</string>
     <string name="vod_mark_watched">İzlendi olarak işaretle</string>
     <string name="vod_mark_unwatched">İzlenmedi olarak işaretle</string>
     <string name="trakt_subtitle">İzlediklerinizi trakt.tv ile senkronize edin</string>

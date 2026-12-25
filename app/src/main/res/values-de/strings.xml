@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">Aufnahmen laufen weiter, auch wenn du OpenTV verlässt oder der Fernseher in den Ruhezustand geht.</string>
     <string name="recset_background_toast">Hintergrundaufnahme aktiviert — Aufnahmen laufen im Hintergrund weiter.</string>
     <string name="epg_updating">Wird aktualisiert…</string>
-    <string name="epg_update_now">Guide jetzt aktualisieren</string>
+    <string name="epg_update_all">Alle aktualisieren</string>
+    <string name="epg_update">Aktualisieren</string>
+    <string name="epg_waiting">Wartet auf andere Downloads</string>
+    <string name="epg_off">Aus</string>
+    <string name="epg_failed">Aktualisierung fehlgeschlagen</string>
+    <string name="epg_never">Noch nicht heruntergeladen</string>
+    <string name="epg_updated">Aktualisiert: %1$s</string>
+    <string name="epg_updating_one">%1$s wird aktualisiert</string>
+    <string name="epg_updating_of">%1$d von %2$d wird aktualisiert: %3$s</string>
+    <string name="epg_matching">Sender werden zugeordnet…</string>
+    <string name="epg_matched">Guide für %1$d von %2$d Sendern gefunden</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Lädt · bisher %1$s Sendung</item>
+        <item quantity="other">Lädt · bisher %1$s Sendungen</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s Sendung</item>
+        <item quantity="other">%1$s Sendungen</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s Sender</item>
+        <item quantity="other">%1$s Sender</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d Guide fehlgeschlagen</item>
+        <item quantity="other">%1$d Guides fehlgeschlagen</item>
+    </plurals>
     <string name="epg_desc">Der Guide deines Anbieters wird automatisch verwendet. Falls er leer ist — das ist oft der Fall —, aktiviere einen kostenlosen Guide für dein Land; die Sender werden dann anhand ihres Namens damit abgeglichen.</string>
     <string name="epg_add_own">Eigenen Guide hinzufügen (XMLTV-URL)</string>
     <string name="epg_name_optional">Name (optional)</string>
     <string name="epg_xmltv_url">XMLTV-URL (.xml oder .xml.gz)</string>
+    <string name="epg_already_listed">Bereits in der Liste: %1$s</string>
     <string name="epg_add_guide">Guide hinzufügen</string>
     <string name="sync_share_from_here">Von hier freigeben</string>
     <string name="sync_receive">Empfangen</string>
@@ -920,7 +947,7 @@
     <string name="diag_privacy">Alles hier wird nur auf diesem Gerät gemessen und gespeichert. Nichts wird hochgeladen.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Guide aktualisieren alle</string>
-    <string name="epg_refresh_note">Wie oft OpenTV den Guide und die Senderliste im Hintergrund herunterlädt. „Guide jetzt aktualisieren“ funktioniert immer sofort.</string>
+    <string name="epg_refresh_note">Wie oft OpenTV den Guide und die Senderliste im Hintergrund herunterlädt. „Alle aktualisieren“ funktioniert immer sofort.</string>
     <string name="epg_refresh_hours">%1$d Std.</string>
     <string name="epg_for_provider">Diesen Guide verwenden für</string>
     <string name="epg_for_all_providers">Alle Anbieter</string>
@@ -943,6 +970,7 @@
     <string name="guide_mapping_title">Guide wählen</string>
     <string name="guide_mapping_current_auto">Aktuell: automatisch per Name zugeordnet.</string>
     <string name="guide_mapping_current_manual">Aktuell: von Hand gewählt (%1$s).</string>
+    <string name="guide_mapping_switched_off">Er stammt aus „%1$s“. Dieser Guide ist unter Einstellungen → TV-Guide ausgeschaltet.</string>
     <string name="guide_mapping_search">Guide-Sender durchsuchen</string>
     <string name="guide_mapping_use_auto">Wieder automatisch zuordnen</string>
     <string name="guide_mapping_no_results">Kein Guide-Sender mit diesem Namen. Versuche einen kürzeren Namen oder aktiviere unter Einstellungen → TV-Guide einen Guide für deine Region.</string>
@@ -1249,6 +1277,7 @@
     <string name="server_plex_note">Du meldest dich direkt auf der Website von Plex an. OpenTV sieht dein Passwort nie.</string>
     <string name="server_password_note">Dein Passwort geht nur an deinen eigenen Server. OpenTV speichert es nicht.</string>
     <string name="server_added">Mit %1$s verbunden. Die Filme und Serien von dort werden geladen, wenn du sie öffnest.</string>
+    <string name="vod_watched">Gesehen</string>
     <string name="vod_mark_watched">Als gesehen markieren</string>
     <string name="vod_mark_unwatched">Als ungesehen markieren</string>
     <string name="trakt_subtitle">Gesehenes mit trakt.tv abgleichen</string>

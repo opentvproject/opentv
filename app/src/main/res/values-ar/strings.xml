@@ -272,11 +272,54 @@
     <string name="recset_background_on_desc">ستستمر التسجيلات عند مغادرة OpenTV أو دخول التلفاز في وضع السكون.</string>
     <string name="recset_background_toast">تم تفعيل التسجيل في الخلفية — ستستمر التسجيلات في العمل بالخلفية.</string>
     <string name="epg_updating">جارٍ التحديث…</string>
-    <string name="epg_update_now">تحديث الدليل الآن</string>
+    <string name="epg_update_all">تحديث الكل</string>
+    <string name="epg_update">تحديث</string>
+    <string name="epg_waiting">في انتظار التنزيلات الأخرى</string>
+    <string name="epg_off">متوقف</string>
+    <string name="epg_failed">فشل التحديث</string>
+    <string name="epg_never">لم يُنزَّل بعد</string>
+    <string name="epg_updated">آخر تحديث: %1$s</string>
+    <string name="epg_updating_one">جارٍ تحديث %1$s</string>
+    <string name="epg_updating_of">جارٍ تحديث %1$d من %2$d: %3$s</string>
+    <string name="epg_matching">جارٍ مطابقة القنوات…</string>
+    <string name="epg_matched">طابق الدليل %1$d من %2$d قناة</string>
+    <plurals name="epg_so_far">
+        <item quantity="zero">جارٍ التنزيل · %1$s برنامج حتى الآن</item>
+        <item quantity="one">جارٍ التنزيل · برنامج واحد (%1$s) حتى الآن</item>
+        <item quantity="two">جارٍ التنزيل · برنامجان (%1$s) حتى الآن</item>
+        <item quantity="few">جارٍ التنزيل · %1$s برامج حتى الآن</item>
+        <item quantity="many">جارٍ التنزيل · %1$s برنامجًا حتى الآن</item>
+        <item quantity="other">جارٍ التنزيل · %1$s برنامج حتى الآن</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="zero">%1$s برنامج</item>
+        <item quantity="one">برنامج واحد (%1$s)</item>
+        <item quantity="two">برنامجان (%1$s)</item>
+        <item quantity="few">%1$s برامج</item>
+        <item quantity="many">%1$s برنامجًا</item>
+        <item quantity="other">%1$s برنامج</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="zero">%1$s قناة</item>
+        <item quantity="one">قناة واحدة (%1$s)</item>
+        <item quantity="two">قناتان (%1$s)</item>
+        <item quantity="few">%1$s قنوات</item>
+        <item quantity="many">%1$s قناة</item>
+        <item quantity="other">%1$s قناة</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="zero">فشل تحديث %1$d دليل</item>
+        <item quantity="one">فشل تحديث دليل واحد (%1$d)</item>
+        <item quantity="two">فشل تحديث دليلين (%1$d)</item>
+        <item quantity="few">فشل تحديث %1$d أدلة</item>
+        <item quantity="many">فشل تحديث %1$d دليلًا</item>
+        <item quantity="other">فشل تحديث %1$d دليل</item>
+    </plurals>
     <string name="epg_desc">يُستخدم دليل مزوّدك تلقائيًا. إذا كان فارغًا — وهذا شائع — فعّل دليلًا مجانيًا لبلدك، وستتم مطابقة القنوات به حسب الاسم.</string>
     <string name="epg_add_own">أضف دليلك الخاص (رابط XMLTV)</string>
     <string name="epg_name_optional">الاسم (اختياري)</string>
     <string name="epg_xmltv_url">رابط XMLTV (.xml أو .xml.gz)</string>
+    <string name="epg_already_listed">موجود بالفعل في القائمة: %1$s</string>
     <string name="epg_add_guide">إضافة دليل</string>
     <string name="sync_share_from_here">المشاركة من هنا</string>
     <string name="sync_receive">استقبال</string>
@@ -961,7 +1004,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">تحديث الدليل كل</string>
-    <string name="epg_refresh_note">عدد مرات تنزيل OpenTV للدليل وقائمة القنوات في الخلفية. يعمل «تحديث الدليل الآن» فورًا دائمًا.</string>
+    <string name="epg_refresh_note">عدد مرات تنزيل OpenTV للدليل وقائمة القنوات في الخلفية. يعمل «تحديث الكل» فورًا دائمًا.</string>
     <string name="epg_refresh_hours">%1$d س</string>
     <string name="epg_for_provider">استخدام هذا الدليل لـ</string>
     <string name="epg_for_all_providers">أي مزوّد</string>
@@ -988,6 +1031,7 @@
     <string name="guide_mapping_title">اختيار دليل</string>
     <string name="guide_mapping_current_auto">الآن: مطابَق تلقائيًا حسب الاسم.</string>
     <string name="guide_mapping_current_manual">الآن: مُختار يدويًا (%1$s).</string>
+    <string name="guide_mapping_switched_off">مصدرها «%1$s»، وهو متوقف في الإعدادات ← دليل البرامج.</string>
     <string name="guide_mapping_search">البحث في قنوات الدليل</string>
     <string name="guide_mapping_use_auto">المطابقة تلقائيًا مرة أخرى</string>
     <string name="guide_mapping_no_results">لا توجد قناة دليل بهذا الاسم. جرّب اسمًا أقصر، أو فعّل دليلًا لمنطقتك من الإعدادات ← دليل البرامج.</string>
@@ -1310,6 +1354,7 @@
     <string name="server_plex_note">تسجّل الدخول على موقع Plex نفسه، ولا يرى OpenTV كلمة مرورك أبدًا.</string>
     <string name="server_password_note">تُرسَل كلمة مرورك إلى خادمك فقط، ولا يحتفظ بها OpenTV.</string>
     <string name="server_added">تم الاتصال بـ %1$s. تُحمَّل أفلامه ومسلسلاته عند فتحها.</string>
+    <string name="vod_watched">تمت مشاهدته</string>
     <string name="vod_mark_watched">وضع علامة «تمت مشاهدته»</string>
     <string name="vod_mark_unwatched">إزالة علامة «تمت مشاهدته»</string>
     <string name="trakt_subtitle">مزامنة ما تشاهده مع trakt.tv</string>

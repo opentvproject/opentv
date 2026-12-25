@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">Inspelningar fortsätter köras när du lämnar OpenTV eller TV:n går i viloläge.</string>
     <string name="recset_background_toast">Bakgrundsinspelning aktiverad – inspelningar fortsätter i bakgrunden.</string>
     <string name="epg_updating">Uppdaterar…</string>
-    <string name="epg_update_now">Uppdatera guiden nu</string>
+    <string name="epg_update_all">Uppdatera alla</string>
+    <string name="epg_update">Uppdatera</string>
+    <string name="epg_waiting">Väntar på andra nedladdningar</string>
+    <string name="epg_off">Av</string>
+    <string name="epg_failed">Uppdateringen misslyckades</string>
+    <string name="epg_never">Inte hämtad än</string>
+    <string name="epg_updated">Uppdaterad %1$s</string>
+    <string name="epg_updating_one">Uppdaterar %1$s</string>
+    <string name="epg_updating_of">Uppdaterar %1$d av %2$d: %3$s</string>
+    <string name="epg_matching">Matchar kanaler…</string>
+    <string name="epg_matched">Guiden matchade %1$d av %2$d kanaler</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Laddar ned · %1$s program hittills</item>
+        <item quantity="other">Laddar ned · %1$s program hittills</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s program</item>
+        <item quantity="other">%1$s program</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s kanal</item>
+        <item quantity="other">%1$s kanaler</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d guide kunde inte uppdateras</item>
+        <item quantity="other">%1$d guider kunde inte uppdateras</item>
+    </plurals>
     <string name="epg_desc">Din leverantörs guide används automatiskt. Om den är tom – vilket många är – slår du på en gratis guide för ditt land, så matchas kanalerna mot den efter namn.</string>
     <string name="epg_add_own">Lägg till din egen guide (XMLTV-URL)</string>
     <string name="epg_name_optional">Namn (valfritt)</string>
     <string name="epg_xmltv_url">XMLTV-URL (.xml eller .xml.gz)</string>
+    <string name="epg_already_listed">Finns redan i listan: %1$s</string>
     <string name="epg_add_guide">Lägg till guide</string>
     <string name="sync_share_from_here">Dela härifrån</string>
     <string name="sync_receive">Ta emot</string>
@@ -920,7 +947,7 @@
     <string name="diag_privacy">Allt här mäts och sparas bara på den här enheten. Inget laddas upp.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Uppdatera guiden var</string>
-    <string name="epg_refresh_note">Hur ofta OpenTV hämtar guiden och kanallistan i bakgrunden. ”Uppdatera guiden nu” fungerar alltid direkt.</string>
+    <string name="epg_refresh_note">Hur ofta OpenTV hämtar guiden och kanallistan i bakgrunden. ”Uppdatera alla” fungerar alltid direkt.</string>
     <string name="epg_refresh_hours">%1$d tim</string>
     <string name="epg_for_provider">Använd den här guiden för</string>
     <string name="epg_for_all_providers">Alla leverantörer</string>
@@ -943,6 +970,7 @@
     <string name="guide_mapping_title">Välj en guide</string>
     <string name="guide_mapping_current_auto">Nu: matchad automatiskt efter namn.</string>
     <string name="guide_mapping_current_manual">Nu: vald manuellt (%1$s).</string>
+    <string name="guide_mapping_switched_off">Den är från ”%1$s”, som är avstängd under Inställningar → TV-guide.</string>
     <string name="guide_mapping_search">Sök bland guidekanalerna</string>
     <string name="guide_mapping_use_auto">Matcha automatiskt igen</string>
     <string name="guide_mapping_no_results">Ingen guidekanal med det namnet. Prova ett kortare namn, eller slå på en guide för din region under Inställningar → TV-guide.</string>
@@ -1249,6 +1277,7 @@
     <string name="server_plex_note">Du loggar in på Plex egen webbplats. OpenTV ser aldrig ditt lösenord.</string>
     <string name="server_password_note">Lösenordet skickas bara till din egen server, och OpenTV sparar det inte.</string>
     <string name="server_added">Ansluten till %1$s. Filmerna och serierna läses in när du öppnar dem.</string>
+    <string name="vod_watched">Sedd</string>
     <string name="vod_mark_watched">Markera som sedd</string>
     <string name="vod_mark_unwatched">Markera som osedd</string>
     <string name="trakt_subtitle">Synka det du tittar på med trakt.tv</string>

@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">Tallenteet jatkuvat, kun poistut OpenTV:stä tai TV siirtyy lepotilaan.</string>
     <string name="recset_background_toast">Taustalla tallentaminen otettu käyttöön — tallenteet jatkuvat taustalla.</string>
     <string name="epg_updating">Päivitetään…</string>
-    <string name="epg_update_now">Päivitä opas nyt</string>
+    <string name="epg_update_all">Päivitä kaikki</string>
+    <string name="epg_update">Päivitä</string>
+    <string name="epg_waiting">Odottaa muita latauksia</string>
+    <string name="epg_off">Pois</string>
+    <string name="epg_failed">Päivitys epäonnistui</string>
+    <string name="epg_never">Ei vielä ladattu</string>
+    <string name="epg_updated">Päivitetty %1$s</string>
+    <string name="epg_updating_one">Päivitetään: %1$s</string>
+    <string name="epg_updating_of">Päivitetään %1$d/%2$d: %3$s</string>
+    <string name="epg_matching">Kohdistetaan kanavia oppaaseen…</string>
+    <string name="epg_matched">Opas löytyi %1$d/%2$d kanavalle</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Ladataan · %1$s ohjelma tähän mennessä</item>
+        <item quantity="other">Ladataan · %1$s ohjelmaa tähän mennessä</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s ohjelma</item>
+        <item quantity="other">%1$s ohjelmaa</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s kanava</item>
+        <item quantity="other">%1$s kanavaa</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d oppaan päivitys epäonnistui</item>
+        <item quantity="other">%1$d oppaan päivitys epäonnistui</item>
+    </plurals>
     <string name="epg_desc">Palveluntarjoajasi opasta käytetään automaattisesti. Jos se on tyhjä — kuten monilla on — ota käyttöön maasi ilmainen opas, niin kanavat täsmäytetään siihen nimen perusteella.</string>
     <string name="epg_add_own">Lisää oma opas (XMLTV-URL)</string>
     <string name="epg_name_optional">Nimi (valinnainen)</string>
     <string name="epg_xmltv_url">XMLTV-URL (.xml tai .xml.gz)</string>
+    <string name="epg_already_listed">On jo luettelossa: %1$s</string>
     <string name="epg_add_guide">Lisää opas</string>
     <string name="sync_share_from_here">Jaa täältä</string>
     <string name="sync_receive">Vastaanota</string>
@@ -921,7 +948,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Oppaan päivitysväli</string>
-    <string name="epg_refresh_note">Kuinka usein OpenTV lataa oppaan ja kanavaluettelon taustalla. ”Päivitä opas nyt” toimii aina heti.</string>
+    <string name="epg_refresh_note">Kuinka usein OpenTV lataa oppaan ja kanavaluettelon taustalla. ”Päivitä kaikki” toimii aina heti.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Käytä tätä opasta palveluntarjoajalle</string>
     <string name="epg_for_all_providers">Mikä tahansa palveluntarjoaja</string>
@@ -944,6 +971,7 @@
     <string name="guide_mapping_title">Valitse opas</string>
     <string name="guide_mapping_current_auto">Nyt: täsmäytetty automaattisesti nimen perusteella.</string>
     <string name="guide_mapping_current_manual">Nyt: valittu käsin (%1$s).</string>
+    <string name="guide_mapping_switched_off">Se on oppaasta ”%1$s”, joka on kytketty pois kohdassa Asetukset → TV-opas.</string>
     <string name="guide_mapping_search">Hae oppaan kanavia</string>
     <string name="guide_mapping_use_auto">Täsmäytä taas automaattisesti</string>
     <string name="guide_mapping_no_results">Oppaassa ei ole sen nimistä kanavaa. Kokeile lyhyempää nimeä tai ota alueesi opas käyttöön kohdassa Asetukset → TV-opas.</string>
@@ -1250,6 +1278,7 @@
     <string name="server_plex_note">Kirjaudut Plexin omalla sivustolla. OpenTV ei koskaan näe salasanaasi.</string>
     <string name="server_password_note">Salasanasi lähetetään vain omalle palvelimellesi, eikä OpenTV tallenna sitä.</string>
     <string name="server_added">Yhdistetty palvelimeen %1$s. Sen elokuvat ja sarjat ladataan, kun avaat ne.</string>
+    <string name="vod_watched">Katsottu</string>
     <string name="vod_mark_watched">Merkitse katsotuksi</string>
     <string name="vod_mark_unwatched">Merkitse katsomattomaksi</string>
     <string name="trakt_subtitle">Synkronoi katseluhistoriasi trakt.tv:n kanssa</string>

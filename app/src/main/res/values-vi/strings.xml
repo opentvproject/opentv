@@ -272,11 +272,34 @@
     <string name="recset_background_on_desc">Bản ghi sẽ tiếp tục chạy khi bạn rời khỏi OpenTV hoặc TV chuyển sang chế độ ngủ.</string>
     <string name="recset_background_toast">Đã bật ghi hình nền — bản ghi sẽ tiếp tục chạy trong nền.</string>
     <string name="epg_updating">Đang cập nhật…</string>
-    <string name="epg_update_now">Cập nhật lịch phát ngay</string>
+    <string name="epg_update_all">Cập nhật tất cả</string>
+    <string name="epg_update">Cập nhật</string>
+    <string name="epg_waiting">Đang chờ các lượt tải khác</string>
+    <string name="epg_off">Tắt</string>
+    <string name="epg_failed">Cập nhật thất bại</string>
+    <string name="epg_never">Chưa tải xuống</string>
+    <string name="epg_updated">Đã cập nhật: %1$s</string>
+    <string name="epg_updating_one">Đang cập nhật %1$s</string>
+    <string name="epg_updating_of">Đang cập nhật %1$d/%2$d: %3$s</string>
+    <string name="epg_matching">Đang khớp kênh…</string>
+    <string name="epg_matched">Lịch phát khớp với %1$d trên %2$d kênh</string>
+    <plurals name="epg_so_far">
+        <item quantity="other">Đang tải · %1$s chương trình đến lúc này</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="other">%1$s chương trình</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="other">%1$s kênh</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="other">%1$d lịch phát cập nhật thất bại</item>
+    </plurals>
     <string name="epg_desc">Lịch phát từ nhà cung cấp của bạn được sử dụng tự động. Nếu nó trống — nhiều nơi vậy — hãy bật lịch phát miễn phí cho quốc gia của bạn và các kênh sẽ được khớp theo tên.</string>
     <string name="epg_add_own">Thêm lịch phát của riêng bạn (URL XMLTV)</string>
     <string name="epg_name_optional">Tên (không bắt buộc)</string>
     <string name="epg_xmltv_url">URL XMLTV (.xml hoặc .xml.gz)</string>
+    <string name="epg_already_listed">Đã có trong danh sách: %1$s</string>
     <string name="epg_add_guide">Thêm lịch phát</string>
     <string name="sync_share_from_here">Chia sẻ từ đây</string>
     <string name="sync_receive">Nhận</string>
@@ -910,7 +933,7 @@
     <string name="diag_privacy">Mọi thứ ở đây được đo và lưu chỉ trên thiết bị này. Không có gì được tải lên.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Làm mới lịch phát mỗi</string>
-    <string name="epg_refresh_note">Tần suất OpenTV tải lịch phát và danh sách kênh ở chế độ nền. “Cập nhật lịch phát ngay” luôn có tác dụng tức thì.</string>
+    <string name="epg_refresh_note">Tần suất OpenTV tải lịch phát và danh sách kênh ở chế độ nền. “Cập nhật tất cả” luôn có tác dụng tức thì.</string>
     <string name="epg_refresh_hours">%1$d giờ</string>
     <string name="epg_for_provider">Dùng lịch phát này cho</string>
     <string name="epg_for_all_providers">Mọi nhà cung cấp</string>
@@ -932,6 +955,7 @@
     <string name="guide_mapping_title">Chọn lịch phát</string>
     <string name="guide_mapping_current_auto">Hiện tại: tự động khớp theo tên.</string>
     <string name="guide_mapping_current_manual">Hiện tại: chọn thủ công (%1$s).</string>
+    <string name="guide_mapping_switched_off">Lựa chọn này lấy từ lịch phát “%1$s”, hiện đang tắt trong Cài đặt → Lịch phát TV.</string>
     <string name="guide_mapping_search">Tìm kênh trong lịch phát</string>
     <string name="guide_mapping_use_auto">Tự động khớp lại</string>
     <string name="guide_mapping_no_results">Không có kênh lịch phát nào mang tên đó. Hãy thử tên ngắn hơn, hoặc bật lịch phát cho khu vực của bạn trong Cài đặt → Lịch phát TV.</string>
@@ -1234,6 +1258,7 @@
     <string name="server_plex_note">Bạn đăng nhập trên chính trang web của Plex. OpenTV không bao giờ thấy mật khẩu của bạn.</string>
     <string name="server_password_note">Mật khẩu chỉ được gửi đến máy chủ của bạn, và OpenTV không lưu lại.</string>
     <string name="server_added">Đã kết nối với %1$s. Phim và phim bộ sẽ được tải khi bạn mở.</string>
+    <string name="vod_watched">Đã xem</string>
     <string name="vod_mark_watched">Đánh dấu đã xem</string>
     <string name="vod_mark_unwatched">Đánh dấu chưa xem</string>
     <string name="trakt_subtitle">Đồng bộ lịch sử xem của bạn với trakt.tv</string>

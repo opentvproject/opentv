@@ -38,6 +38,7 @@ import app.opentv.data.model.catchupCovers
 import app.opentv.data.parser.displayTitle
 import app.opentv.data.repo.Addons
 import app.opentv.data.repo.CatalogRepository
+import app.opentv.data.repo.GuideUpdates
 import app.opentv.data.work.SyncWorker
 import app.opentv.data.repo.GenreGroup
 import app.opentv.data.repo.MovieVariantGroup
@@ -233,7 +234,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
             // nothing the user hasn't asked for ever blocks the channels they can already watch.
             runCatching {
                 val summary = StatusBus.during("Building the TV guide…") {
-                    graph.epgRepository.syncAll(now)
+                    graph.guideUpdates.updateAll(now)
                 }
                 _ui.value = _ui.value.copy(
                     syncMessage = when {
@@ -245,8 +246,6 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
                                 "under Guide settings."
                     },
                 )
-                // Book any new series-link airings the fresh guide just revealed.
-                runCatching { graph.recordingEngine.rescanSeriesRules() }
             }.onFailure { Log.w("OpenTV", "Background VOD/guide load failed", it) }
         }
     }
@@ -303,9 +302,8 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
             }
-            val summary = graph.epgRepository.syncAll(now, force = true)
+            val summary = graph.guideUpdates.updateAll(now, force = true)
             problems += summary.feedsFailed
-            runCatching { graph.recordingEngine.rescanSeriesRules() }
             _ui.value = _ui.value.copy(
                 syncing = false,
                 loadError = loadError,
@@ -1147,8 +1145,8 @@ class EpgViewModel(app: Application) : AndroidViewModel(app) {
 
     data class UiState(
         val feeds: List<EpgFeed> = emptyList(),
-        val syncing: Boolean = false,
-        val statusLine: String? = null,
+        /** What is being downloaded, by whoever asked for it. */
+        val updates: GuideUpdates.State = GuideUpdates.State(),
         /** Built-in feed the app thinks fits this region, offered but never auto-enabled. */
         val suggestion: String? = null,
     )
@@ -1161,6 +1159,11 @@ class EpgViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             graph.epgRepository.observeFeeds().collect { feeds ->
                 _ui.value = _ui.value.copy(feeds = feeds)
+            }
+        }
+        viewModelScope.launch {
+            graph.guideUpdates.state.collect { updates ->
+                _ui.value = _ui.value.copy(updates = updates)
             }
         }
         viewModelScope.launch {
@@ -1178,10 +1181,7 @@ class EpgViewModel(app: Application) : AndroidViewModel(app) {
         val name = _ui.value.suggestion ?: return
         viewModelScope.launch {
             graph.settings.setEpgSuggestion(null)
-            _ui.value.feeds.firstOrNull { it.name == name }?.let { feed ->
-                graph.epgRepository.setFeedEnabled(feed.id, true)
-                refresh()
-            }
+            _ui.value.feeds.firstOrNull { it.name == name }?.let { feed -> setEnabled(feed, true) }
         }
     }
 
@@ -1190,36 +1190,25 @@ class EpgViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setEnabled(feed: EpgFeed, enabled: Boolean) {
-        viewModelScope.launch {
-            graph.epgRepository.setFeedEnabled(feed.id, enabled)
-            if (enabled) refresh() // turning a guide on should visibly do something
-        }
+        viewModelScope.launch { graph.guideUpdates.switch(feed, enabled) }
     }
 
     fun addCustom(name: String, url: String, providerSourceId: Long? = null) {
         viewModelScope.launch {
-            graph.epgRepository.addCustomFeed(name, url, providerSourceId)
-            refresh()
+            graph.epgRepository.addCustomFeed(name, url, providerSourceId)?.let(graph.guideUpdates::start)
         }
     }
 
     fun remove(feed: EpgFeed) {
-        viewModelScope.launch { graph.epgRepository.removeFeed(feed) }
+        viewModelScope.launch { graph.guideUpdates.remove(feed) }
     }
 
-    fun refresh() {
-        if (_ui.value.syncing) return
-        viewModelScope.launch {
-            _ui.value = _ui.value.copy(syncing = true, statusLine = "Downloading guides…")
-            val summary = graph.epgRepository.syncAll(System.currentTimeMillis(), force = true)
-            _ui.value = _ui.value.copy(
-                syncing = false,
-                statusLine = "Guide matched ${summary.channelsMatched} of " +
-                    "${summary.channelsTotal} channels" +
-                    if (summary.feedsFailed > 0) " · ${summary.feedsFailed} feed(s) failed" else "",
-            )
-        }
-    }
+    fun update(feed: EpgFeed) = graph.guideUpdates.start(feed.id)
+
+    fun cancelUpdate(feed: EpgFeed) = graph.guideUpdates.cancel(feed.id)
+
+    /** Downloads every guide that is on. */
+    fun updateAll() = graph.guideUpdates.startAll()
 }
 
 class VodViewModel(app: Application) : AndroidViewModel(app) {

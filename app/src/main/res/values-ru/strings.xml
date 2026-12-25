@@ -272,11 +272,46 @@
     <string name="recset_background_on_desc">Записи будут продолжаться, даже если вы закроете OpenTV или ТВ перейдёт в спящий режим.</string>
     <string name="recset_background_toast">Фоновая запись включена — записи будут продолжаться в фоновом режиме.</string>
     <string name="epg_updating">Обновление…</string>
-    <string name="epg_update_now">Обновить телегид сейчас</string>
+    <string name="epg_update_all">Обновить все</string>
+    <string name="epg_update">Обновить</string>
+    <string name="epg_waiting">Ожидание других загрузок</string>
+    <string name="epg_off">Выключен</string>
+    <string name="epg_failed">Не удалось обновить</string>
+    <string name="epg_never">Ещё не загружен</string>
+    <string name="epg_updated">Обновлено: %1$s</string>
+    <string name="epg_updating_one">Обновление: %1$s</string>
+    <string name="epg_updating_of">Обновление %1$d из %2$d: %3$s</string>
+    <string name="epg_matching">Сопоставление каналов…</string>
+    <string name="epg_matched">Телегид найден для %1$d из %2$d каналов</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Загрузка · пока %1$s передача</item>
+        <item quantity="few">Загрузка · пока %1$s передачи</item>
+        <item quantity="many">Загрузка · пока %1$s передач</item>
+        <item quantity="other">Загрузка · пока %1$s передачи</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s передача</item>
+        <item quantity="few">%1$s передачи</item>
+        <item quantity="many">%1$s передач</item>
+        <item quantity="other">%1$s передачи</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s канал</item>
+        <item quantity="few">%1$s канала</item>
+        <item quantity="many">%1$s каналов</item>
+        <item quantity="other">%1$s канала</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d телегид не обновлён</item>
+        <item quantity="few">%1$d телегида не обновлены</item>
+        <item quantity="many">%1$d телегидов не обновлено</item>
+        <item quantity="other">%1$d телегида не обновлено</item>
+    </plurals>
     <string name="epg_desc">Телегид вашего провайдера используется автоматически. Если он пуст — а так бывает часто — включите бесплатный телегид для вашей страны, и каналы будут сопоставлены с ним по названию.</string>
     <string name="epg_add_own">Добавить собственный телегид (ссылка XMLTV)</string>
     <string name="epg_name_optional">Название (необязательно)</string>
     <string name="epg_xmltv_url">Ссылка XMLTV (.xml или .xml.gz)</string>
+    <string name="epg_already_listed">Уже есть в списке: %1$s</string>
     <string name="epg_add_guide">Добавить телегид</string>
     <string name="sync_share_from_here">Поделиться отсюда</string>
     <string name="sync_receive">Получить</string>
@@ -940,7 +975,7 @@
     <string name="diag_privacy">Всё здесь измеряется и хранится только на этом устройстве. Ничего не отправляется.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Обновлять телегид каждые</string>
-    <string name="epg_refresh_note">Как часто OpenTV загружает телегид и список каналов в фоне. «Обновить телегид сейчас» срабатывает сразу в любой момент.</string>
+    <string name="epg_refresh_note">Как часто OpenTV загружает телегид и список каналов в фоне. «Обновить все» срабатывает сразу в любой момент.</string>
     <string name="epg_refresh_hours">%1$d ч</string>
     <string name="epg_for_provider">Использовать этот телегид для</string>
     <string name="epg_for_all_providers">Любой провайдер</string>
@@ -965,6 +1000,7 @@
     <string name="guide_mapping_title">Выберите телегид</string>
     <string name="guide_mapping_current_auto">Сейчас: подобран автоматически по названию.</string>
     <string name="guide_mapping_current_manual">Сейчас: выбран вручную (%1$s).</string>
+    <string name="guide_mapping_switched_off">Он из телегида «%1$s», который отключён в разделе Настройки → Телегид.</string>
     <string name="guide_mapping_search">Поиск по каналам телегида</string>
     <string name="guide_mapping_use_auto">Снова подбирать автоматически</string>
     <string name="guide_mapping_no_results">В телегиде нет канала с таким названием. Попробуйте название покороче или включите телегид для своего региона в разделе Настройки → Телегид.</string>
@@ -1279,6 +1315,7 @@
     <string name="server_plex_note">Вы входите на сайте самого Plex. OpenTV никогда не видит ваш пароль.</string>
     <string name="server_password_note">Пароль отправляется только на ваш сервер, OpenTV его не хранит.</string>
     <string name="server_added">Сервер «%1$s» подключён. Фильмы и сериалы загрузятся, когда вы их откроете.</string>
+    <string name="vod_watched">Просмотрено</string>
     <string name="vod_mark_watched">Отметить как просмотренное</string>
     <string name="vod_mark_unwatched">Отметить как непросмотренное</string>
     <string name="trakt_subtitle">Синхронизируйте просмотренное с trakt.tv</string>

@@ -30,6 +30,7 @@ import app.opentv.data.remote.server.SignedInServers
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.DownloadRepository
 import app.opentv.data.repo.EpgRepository
+import app.opentv.data.repo.GuideUpdates
 import app.opentv.data.repo.RecordingRepository
 import app.opentv.data.repo.ReminderRepository
 import app.opentv.data.repo.SourceRepository
@@ -320,7 +321,7 @@ object ServiceLocator {
                 settings = settings,
                 addonTitle = { addons.identify(it) },
                 onLiveResynced = { epgRepository.runMatcher() },
-                onSourceDeleted = { sourceId -> epgRepository.removeFeedsForProvider(sourceId) },
+                onSourceDeleted = { sourceId -> guideUpdates.removeForProvider(sourceId) },
                 onEpisodesStored = { sourceId, seriesId -> trakt?.episodesStored(sourceId, seriesId) },
             )
         }
@@ -340,6 +341,11 @@ object ServiceLocator {
                 },
                 tunerGuide = { hdHomeRun.guideAddress(it) },
             )
+        }
+
+        /** Everything that downloads guides goes through here, so that two updates never run at once. */
+        val guideUpdates: GuideUpdates by lazy {
+            GuideUpdates(epgRepository, scope) { recordingEngine.rescanSeriesRules() }
         }
 
         /** Where intros, recaps and end credits are. */

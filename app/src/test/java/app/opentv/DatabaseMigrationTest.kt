@@ -88,6 +88,7 @@ class DatabaseMigrationTest {
         OpenTvDatabase.MIGRATION_16_17,
         OpenTvDatabase.MIGRATION_17_18,
         OpenTvDatabase.MIGRATION_18_19,
+        OpenTvDatabase.MIGRATION_19_20,
     )
 
     /** A v2 database with the things a user would miss if the upgrade wiped them. */
@@ -298,6 +299,29 @@ class DatabaseMigrationTest {
             assertThat(it.isNull(1)).isTrue()
             assertThat(it.getInt(2)).isEqualTo(1)
         }
+        db.close()
+    }
+
+    @Test
+    fun `how a guide's last update went is taken over from the sentence it was kept in`() {
+        helper.createDatabase(databaseName, 19).apply {
+            listOf("12400 programmes, 270 channels", "Guide download failed (HTTP 404).", "").forEachIndexed { index, result ->
+                execSQL(
+                    "INSERT INTO epg_feeds (id, name, builtIn, enabled, lastSyncMillis, lastResult) VALUES (?, 'G', 0, 1, 5, ?)",
+                    arrayOf<Any>(index + 1, result),
+                )
+            }
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(databaseName, 20, true, OpenTvDatabase.MIGRATION_19_20)
+        val rows = db.query("SELECT lastFailed, programmeCount, channelCount, lastResult, lastSyncMillis FROM epg_feeds ORDER BY id").use {
+            buildList { while (it.moveToNext()) add((0..4).map(it::getString)) }
+        }
+        assertThat(rows).containsExactly(
+            listOf("0", "12400", "270", "", "5"),
+            listOf("1", "0", "0", "Guide download failed (HTTP 404).", "5"),
+            listOf("0", "0", "0", "", "5"),
+        ).inOrder()
         db.close()
     }
 }

@@ -172,7 +172,7 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
             // the refresh button. ensureFeeds + auto-enable-by-region + matcher all live here.
             // Not with Live TV switched off in Settings → Content: the guide is part of it.
             if (graph.settings.liveEnabled.value) {
-                graph.epgRepository.syncAll(System.currentTimeMillis(), force = false)
+                graph.guideUpdates.updateAll(System.currentTimeMillis())
             }
         }
     }

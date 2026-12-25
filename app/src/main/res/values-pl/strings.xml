@@ -272,11 +272,46 @@
     <string name="recset_background_on_desc">Nagrywanie będzie kontynuowane po opuszczeniu OpenTV lub przejściu telewizora w tryb uśpienia.</string>
     <string name="recset_background_toast">Włączono nagrywanie w tle — nagrywanie będzie kontynuowane w tle.</string>
     <string name="epg_updating">Aktualizowanie…</string>
-    <string name="epg_update_now">Zaktualizuj przewodnik teraz</string>
+    <string name="epg_update_all">Zaktualizuj wszystkie</string>
+    <string name="epg_update">Zaktualizuj</string>
+    <string name="epg_waiting">Oczekuje na inne pobierania</string>
+    <string name="epg_off">Wyłączony</string>
+    <string name="epg_failed">Aktualizacja nie powiodła się</string>
+    <string name="epg_never">Jeszcze nie pobrano</string>
+    <string name="epg_updated">Zaktualizowano: %1$s</string>
+    <string name="epg_updating_one">Aktualizowanie: %1$s</string>
+    <string name="epg_updating_of">Aktualizowanie %1$d z %2$d: %3$s</string>
+    <string name="epg_matching">Dopasowywanie kanałów…</string>
+    <string name="epg_matched">Przewodnik dopasowano do %1$d z %2$d kanałów</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Pobieranie · dotąd %1$s program</item>
+        <item quantity="few">Pobieranie · dotąd %1$s programy</item>
+        <item quantity="many">Pobieranie · dotąd %1$s programów</item>
+        <item quantity="other">Pobieranie · dotąd %1$s programu</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s program</item>
+        <item quantity="few">%1$s programy</item>
+        <item quantity="many">%1$s programów</item>
+        <item quantity="other">%1$s programu</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s kanał</item>
+        <item quantity="few">%1$s kanały</item>
+        <item quantity="many">%1$s kanałów</item>
+        <item quantity="other">%1$s kanału</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">Nie zaktualizowano %1$d przewodnika</item>
+        <item quantity="few">Nie zaktualizowano %1$d przewodników</item>
+        <item quantity="many">Nie zaktualizowano %1$d przewodników</item>
+        <item quantity="other">Nie zaktualizowano %1$d przewodnika</item>
+    </plurals>
     <string name="epg_desc">Przewodnik Twojego dostawcy jest używany automatycznie. Jeśli jest pusty — wiele takich jest — włącz bezpłatny przewodnik dla swojego kraju, a kanały zostaną dopasowane do niego po nazwie.</string>
     <string name="epg_add_own">Dodaj własny przewodnik (adres URL XMLTV)</string>
     <string name="epg_name_optional">Nazwa (opcjonalnie)</string>
     <string name="epg_xmltv_url">Adres URL XMLTV (.xml lub .xml.gz)</string>
+    <string name="epg_already_listed">Jest już na liście: %1$s</string>
     <string name="epg_add_guide">Dodaj przewodnik</string>
     <string name="sync_share_from_here">Udostępnij stąd</string>
     <string name="sync_receive">Odbierz</string>
@@ -940,7 +975,7 @@
     <string name="diag_privacy">Wszystko tutaj jest mierzone i przechowywane wyłącznie na tym urządzeniu. Nic nie jest wysyłane.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Odświeżaj przewodnik co</string>
-    <string name="epg_refresh_note">Jak często OpenTV pobiera w tle przewodnik i listę kanałów. „Zaktualizuj przewodnik teraz” zawsze działa od razu.</string>
+    <string name="epg_refresh_note">Jak często OpenTV pobiera w tle przewodnik i listę kanałów. „Zaktualizuj wszystkie” zawsze działa od razu.</string>
     <string name="epg_refresh_hours">%1$d godz.</string>
     <string name="epg_for_provider">Używaj tego przewodnika dla</string>
     <string name="epg_for_all_providers">Dowolny dostawca</string>
@@ -965,6 +1000,7 @@
     <string name="guide_mapping_title">Wybierz przewodnik</string>
     <string name="guide_mapping_current_auto">Teraz: dopasowany automatycznie po nazwie.</string>
     <string name="guide_mapping_current_manual">Teraz: wybrany ręcznie (%1$s).</string>
+    <string name="guide_mapping_switched_off">Pochodzi z „%1$s”. Ten przewodnik jest wyłączony w Ustawienia → Przewodnik TV.</string>
     <string name="guide_mapping_search">Szukaj kanałów w przewodniku</string>
     <string name="guide_mapping_use_auto">Znów dopasowuj automatycznie</string>
     <string name="guide_mapping_no_results">Brak kanału o tej nazwie w przewodniku. Spróbuj krótszej nazwy albo włącz przewodnik dla swojego regionu w Ustawienia → Przewodnik TV.</string>
@@ -1279,6 +1315,7 @@
     <string name="server_plex_note">Logujesz się bezpośrednio na stronie Plex. OpenTV nigdy nie widzi Twojego hasła.</string>
     <string name="server_password_note">Hasło trafia tylko na Twój serwer, a OpenTV go nie przechowuje.</string>
     <string name="server_added">Połączono z serwerem %1$s. Jego filmy i seriale wczytają się, gdy je otworzysz.</string>
+    <string name="vod_watched">Obejrzane</string>
     <string name="vod_mark_watched">Oznacz jako obejrzane</string>
     <string name="vod_mark_unwatched">Oznacz jako nieobejrzane</string>
     <string name="trakt_subtitle">Synchronizuj to, co oglądasz, z trakt.tv</string>

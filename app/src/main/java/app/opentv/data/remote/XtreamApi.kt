@@ -15,7 +15,6 @@ import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.RadioMarks
-import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -239,7 +238,8 @@ class XtreamApi(
      *
      * `episodes` is an object keyed by season number whose values are arrays — except on some
      * panels, where it is an array of arrays, and on others where a season with a single
-     * episode collapses to a bare object. All three shapes are handled.
+     * episode collapses to a bare object. All three shapes are handled, and episodes that come
+     * without a number are given one ([EpisodeNumbers]).
      */
     suspend fun episodes(source: Source, seriesId: String): List<Episode> =
         withContext(Dispatchers.IO) {
@@ -252,7 +252,7 @@ class XtreamApi(
                 else -> emptyList()
             }
 
-            seasonBuckets.flatMap { (seasonHint, bucket) ->
+            val episodes = seasonBuckets.flatMap { (seasonHint, bucket) ->
                 val items: List<JsonElement> = when (bucket) {
                     is JsonArray -> bucket.toList()
                     is JsonObject -> listOf(bucket)
@@ -269,7 +269,7 @@ class XtreamApi(
                         seriesId = seriesId,
                         episodeId = episodeId,
                         season = obj["season"].asIntOrNull ?: seasonHint ?: 1,
-                        episodeNumber = obj["episode_num"].asIntOrNull ?: 0,
+                        episodeNumber = EpisodeNumbers.read(obj["episode_num"].asStringOrNull),
                         title = obj["title"].asStringOrNull ?: "Episode",
                         plot = info?.get("plot").asStringOrNull,
                         durationSeconds = info?.get("duration_secs").asIntOrNull,
@@ -278,6 +278,7 @@ class XtreamApi(
                     )
                 }
             }
+            EpisodeNumbers.completed(episodes)
         }
 
     /**
@@ -329,28 +330,22 @@ class XtreamApi(
     }
 
     /**
-     * Opens the XMLTV guide as a stream. The caller must close it.
+     * The provider's XMLTV guide, ready to download.
      *
      * [prevDays] and [nextDays] are how much guide to ask the panel for. The panel's own
      * default is one day either way, which is less than the app's guide window shows, so
      * they are asked for explicitly rather than left to chance.
      */
-    suspend fun openEpgStream(
+    fun guideDownload(
         source: Source,
         prevDays: Int? = null,
         nextDays: Int? = null,
         /** One of the provider's guide addresses (see [GuideAddresses]); null for the first. */
         address: String? = null,
-    ): InputStream = withContext(Dispatchers.IO) {
+    ): GuideDownload {
         val url = (address ?: GuideAddresses.split(source.epgUrl).firstOrNull())?.toHttpUrlOrNull()
             ?: xmltvUrl(source, prevDays, nextDays)
-        val response = http.newCall(request(source, url)).execute()
-        if (!response.isSuccessful) {
-            response.close()
-            throw XtreamException(AddressLogin.describeRefusal("Guide", response))
-        }
-        response.body?.byteStream()
-            ?: throw XtreamException("The server returned an empty guide.")
+        return GuideDownload(http, request(source, url))
     }
 
     // ---- URL construction ----------------------------------------------------------------

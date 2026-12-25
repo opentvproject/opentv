@@ -273,11 +273,38 @@
     <string name="recset_background_on_desc">As gravações continuam a decorrer quando sai do OpenTV ou a TV entra em suspensão.</string>
     <string name="recset_background_toast">Gravação em segundo plano ativada — as gravações continuam em segundo plano.</string>
     <string name="epg_updating">A atualizar…</string>
-    <string name="epg_update_now">Atualizar guia agora</string>
+    <string name="epg_update_all">Atualizar todos</string>
+    <string name="epg_update">Atualizar</string>
+    <string name="epg_waiting">A aguardar as outras transferências</string>
+    <string name="epg_off">Desligado</string>
+    <string name="epg_failed">A atualização falhou</string>
+    <string name="epg_never">Ainda não transferido</string>
+    <string name="epg_updated">Atualizado: %1$s</string>
+    <string name="epg_updating_one">A atualizar %1$s</string>
+    <string name="epg_updating_of">A atualizar %1$d de %2$d: %3$s</string>
+    <string name="epg_matching">A associar canais…</string>
+    <string name="epg_matched">Guia associado a %1$d de %2$d canais</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">A transferir · %1$s programa até agora</item>
+        <item quantity="other">A transferir · %1$s programas até agora</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s programa</item>
+        <item quantity="other">%1$s programas</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s canal</item>
+        <item quantity="other">%1$s canais</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d guia não atualizado</item>
+        <item quantity="other">%1$d guias não atualizados</item>
+    </plurals>
     <string name="epg_desc">O guia do seu fornecedor é usado automaticamente. Se estiver vazio — muitos estão — ative um guia gratuito para o seu país e os canais são associados a ele pelo nome.</string>
     <string name="epg_add_own">Adicionar o seu próprio guia (URL XMLTV)</string>
     <string name="epg_name_optional">Nome (opcional)</string>
     <string name="epg_xmltv_url">URL XMLTV (.xml ou .xml.gz)</string>
+    <string name="epg_already_listed">Já está na lista: %1$s</string>
     <string name="epg_add_guide">Adicionar guia</string>
     <string name="sync_share_from_here">Partilhar a partir daqui</string>
     <string name="sync_receive">Receber</string>
@@ -920,7 +947,7 @@
     <string name="diag_privacy">Tudo aqui é medido e guardado apenas neste dispositivo. Nada é enviado.</string>
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Atualizar o guia a cada</string>
-    <string name="epg_refresh_note">Com que frequência o OpenTV transfere o guia e a lista de canais em segundo plano. “Atualizar guia agora” funciona sempre de imediato.</string>
+    <string name="epg_refresh_note">Com que frequência o OpenTV transfere o guia e a lista de canais em segundo plano. “Atualizar todos” funciona sempre de imediato.</string>
     <string name="epg_refresh_hours">%1$d h</string>
     <string name="epg_for_provider">Usar este guia para</string>
     <string name="epg_for_all_providers">Qualquer fornecedor</string>
@@ -943,6 +970,7 @@
     <string name="guide_mapping_title">Escolher um guia</string>
     <string name="guide_mapping_current_auto">Agora: associado automaticamente pelo nome.</string>
     <string name="guide_mapping_current_manual">Agora: escolhido manualmente (%1$s).</string>
+    <string name="guide_mapping_switched_off">É de “%1$s”, que está desligado em Definições → Guia de TV.</string>
     <string name="guide_mapping_search">Pesquisar nos canais do guia</string>
     <string name="guide_mapping_use_auto">Voltar a associar automaticamente</string>
     <string name="guide_mapping_no_results">Nenhum canal do guia com esse nome. Experimente um nome mais curto ou ative um guia para a sua região em Definições → Guia de TV.</string>
@@ -1249,6 +1277,7 @@
     <string name="server_plex_note">A sessão é iniciada no site do próprio Plex. O OpenTV nunca vê a sua palavra-passe.</string>
     <string name="server_password_note">A sua palavra-passe só é enviada para o seu próprio servidor, e o OpenTV não a guarda.</string>
     <string name="server_added">Ligado a %1$s. Os filmes e as séries são carregados quando os abrir.</string>
+    <string name="vod_watched">Visto</string>
     <string name="vod_mark_watched">Marcar como visto</string>
     <string name="vod_mark_unwatched">Marcar como não visto</string>
     <string name="trakt_subtitle">Mantenha o que vê sincronizado com o trakt.tv</string>

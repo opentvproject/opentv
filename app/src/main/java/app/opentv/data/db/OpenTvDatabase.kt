@@ -72,7 +72,7 @@ class Converters {
  * The schema version, in one place: the annotation below uses it, and the migration tests
  * migrate *to* it, so a version bump that forgets the tests cannot pass quietly.
  */
-const val DATABASE_VERSION = 19
+const val DATABASE_VERSION = 20
 
 @Database(
     entities = [
@@ -423,6 +423,25 @@ abstract class OpenTvDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * v19 → v20: how a guide's last update went, as values instead of one English sentence. That
+         * sentence was "123 programmes, 4 channels", or else why it failed, and is taken apart here.
+         */
+        internal val MIGRATION_19_20 = object : Migration(19, 20) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                for (column in listOf("lastFailed", "programmeCount", "channelCount")) {
+                    db.execSQL("ALTER TABLE `epg_feeds` ADD COLUMN `$column` INTEGER NOT NULL DEFAULT 0")
+                }
+                // CAST reads the number that a text begins with.
+                db.execSQL(
+                    "UPDATE `epg_feeds` SET `programmeCount` = CAST(`lastResult` AS INTEGER), " +
+                        "`channelCount` = CAST(substr(`lastResult`, instr(`lastResult`, ' programmes, ') + 13) AS INTEGER), " +
+                        "`lastResult` = '' WHERE `lastResult` GLOB '[0-9]* programmes, [0-9]* channels'",
+                )
+                db.execSQL("UPDATE `epg_feeds` SET `lastFailed` = 1 WHERE `lastResult` != ''")
+            }
+        }
+
         fun build(context: Context): OpenTvDatabase =
             Room.databaseBuilder(context, OpenTvDatabase::class.java, "opentv.db")
                 // WAL keeps guide writes from blocking guide reads, so a background EPG
@@ -432,7 +451,7 @@ abstract class OpenTvDatabase : RoomDatabase() {
                     MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7,
                     MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12,
                     MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16,
-                    MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19,
+                    MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20,
                 )
                 /*
                                   * Migration policy: every schema change ships a Migration (see the chain

@@ -272,11 +272,38 @@
     <string name="recset_background_on_desc">A felvételek akkor is folytatódnak, ha kilép az OpenTV-ből, vagy a TV elalszik.</string>
     <string name="recset_background_toast">A háttérfelvétel engedélyezve — a felvételek a háttérben is folytatódnak.</string>
     <string name="epg_updating">Frissítés…</string>
-    <string name="epg_update_now">Műsorújság frissítése most</string>
+    <string name="epg_update_all">Összes frissítése</string>
+    <string name="epg_update">Frissítés</string>
+    <string name="epg_waiting">Más letöltésekre vár</string>
+    <string name="epg_off">Kikapcsolva</string>
+    <string name="epg_failed">A frissítés sikertelen</string>
+    <string name="epg_never">Még nincs letöltve</string>
+    <string name="epg_updated">Frissítve: %1$s</string>
+    <string name="epg_updating_one">Frissítés: %1$s</string>
+    <string name="epg_updating_of">Frissítés, %1$d/%2$d: %3$s</string>
+    <string name="epg_matching">Csatornák párosítása…</string>
+    <string name="epg_matched">Műsorújság %1$d csatornához a(z) %2$d közül</string>
+    <plurals name="epg_so_far">
+        <item quantity="one">Letöltés · eddig %1$s műsor</item>
+        <item quantity="other">Letöltés · eddig %1$s műsor</item>
+    </plurals>
+    <plurals name="epg_n_programmes">
+        <item quantity="one">%1$s műsor</item>
+        <item quantity="other">%1$s műsor</item>
+    </plurals>
+    <plurals name="epg_n_channels">
+        <item quantity="one">%1$s csatorna</item>
+        <item quantity="other">%1$s csatorna</item>
+    </plurals>
+    <plurals name="epg_n_failed">
+        <item quantity="one">%1$d műsorújság frissítése sikertelen</item>
+        <item quantity="other">%1$d műsorújság frissítése sikertelen</item>
+    </plurals>
     <string name="epg_desc">A szolgáltató műsorújságát a rendszer automatikusan használja. Ha üres — sok az — kapcsoljon be egy ingyenes műsorújságot az országához, és a csatornák név szerint hozzá lesznek illesztve.</string>
     <string name="epg_add_own">Saját műsorújság hozzáadása (XMLTV URL)</string>
     <string name="epg_name_optional">Név (nem kötelező)</string>
     <string name="epg_xmltv_url">XMLTV URL (.xml vagy .xml.gz)</string>
+    <string name="epg_already_listed">Már szerepel a listában: %1$s</string>
     <string name="epg_add_guide">Műsorújság hozzáadása</string>
     <string name="sync_share_from_here">Megosztás innen</string>
     <string name="sync_receive">Fogadás</string>
@@ -921,7 +948,7 @@
 
     <!-- ============================ Guide settings: refresh, extra URLs, corrections ============================ -->
     <string name="epg_refresh_title">Műsorújság frissítési gyakorisága</string>
-    <string name="epg_refresh_note">Milyen gyakran töltse le az OpenTV a háttérben a műsorújságot és a csatornalistát. A „Műsorújság frissítése most” mindig azonnal működik.</string>
+    <string name="epg_refresh_note">Milyen gyakran töltse le az OpenTV a háttérben a műsorújságot és a csatornalistát. Az „Összes frissítése” mindig azonnal működik.</string>
     <string name="epg_refresh_hours">%1$d óra</string>
     <string name="epg_for_provider">Műsorújság használata ehhez</string>
     <string name="epg_for_all_providers">Bármely szolgáltató</string>
@@ -944,6 +971,7 @@
     <string name="guide_mapping_title">Műsorújság kiválasztása</string>
     <string name="guide_mapping_current_auto">Jelenleg: automatikusan, név alapján párosítva.</string>
     <string name="guide_mapping_current_manual">Jelenleg: kézzel kiválasztva (%1$s).</string>
+    <string name="guide_mapping_switched_off">Forrása: „%1$s”, amely ki van kapcsolva itt: Beállítások → Műsorújság.</string>
     <string name="guide_mapping_search">Keresés a műsorújság csatornái között</string>
     <string name="guide_mapping_use_auto">Ismét automatikus párosítás</string>
     <string name="guide_mapping_no_results">Nincs ilyen nevű csatorna a műsorújságban. Próbáljon rövidebb nevet, vagy kapcsoljon be egy műsorújságot a régiójához itt: Beállítások → Műsorújság.</string>
@@ -1250,6 +1278,7 @@
     <string name="server_plex_note">A Plex saját weboldalán jelentkezik be. Az OpenTV soha nem látja a jelszavát.</string>
     <string name="server_password_note">A jelszavát csak a saját szervere kapja meg, az OpenTV nem tárolja.</string>
     <string name="server_added">Csatlakozva: %1$s. A filmek és sorozatok akkor töltődnek be, amikor megnyitja őket.</string>
+    <string name="vod_watched">Megnézve</string>
     <string name="vod_mark_watched">Megjelölés megnézettként</string>
     <string name="vod_mark_unwatched">Megjelölés nem megnézettként</string>
     <string name="trakt_subtitle">Megtekintési előzmények szinkronizálása a trakt.tv-vel</string>
