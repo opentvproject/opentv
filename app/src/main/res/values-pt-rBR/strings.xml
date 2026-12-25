@@ -152,6 +152,7 @@
     <string name="guide_cd_record_now">Gravar o programa atual</string>
     <string name="guide_cd_refresh">Atualizar</string>
     <string name="guide_cd_add_source">Adicionar fonte</string>
+    <string name="guide_cd_side_menu">Menu lateral</string>
     <string name="guide_prev_day">Dia anterior</string>
     <string name="guide_next_day">Próximo dia</string>
     <string name="guide_yesterday">Ontem</string>
@@ -379,6 +380,8 @@
     <string name="settings_channel_layout_title">Layout dos canais</string>
     <string name="settings_channel_layout_grid">Grade de programação (com linha do tempo)</string>
     <string name="settings_channel_layout_list">Lista simples</string>
+    <string name="settings_compact_guide_title">Guia compacto</string>
+    <string name="settings_compact_guide_subtitle">Para TVs e outras telas largas. Linhas mais baixas, para caberem mais canais, e mais espaço para a descrição. O menu lateral fica oculto até você pressionar para a esquerda no controle remoto ou tocar em ≡.</string>
     <string name="settings_live_preview_title">Prévia ao vivo no guia</string>
     <string name="settings_live_preview_subtitle">Reproduz a TV ao vivo no painel de prévia. Desative esta opção se o guia apresentar travamentos em dispositivos mais antigos.</string>
     <string name="settings_preview_sound_title">Áudio da prévia</string>

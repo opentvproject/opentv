@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Записати поточну передачу</string>
     <string name="guide_cd_refresh">Оновити</string>
     <string name="guide_cd_add_source">Додати джерело</string>
+    <string name="guide_cd_side_menu">Бічне меню</string>
     <string name="guide_prev_day">Попередній день</string>
     <string name="guide_next_day">Наступний день</string>
     <string name="guide_today">Сьогодні</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Вигляд каналів</string>
     <string name="settings_channel_layout_grid">Сітка програми передач (з таймлінією)</string>
     <string name="settings_channel_layout_list">Простий список</string>
+    <string name="settings_compact_guide_title">Компактна програма передач</string>
+    <string name="settings_compact_guide_subtitle">Для телевізорів та інших широких екранів. Нижчі рядки, щоб вміщалося більше каналів, і більше місця для опису. Бічне меню приховане, доки ви не натиснете вліво на пульті або не торкнетеся ≡.</string>
     <string name="settings_live_preview_title">Попередній перегляд у програмі передач</string>
     <string name="settings_live_preview_subtitle">Відтворювати прямий ефір у панелі попереднього перегляду. Вимкніть, якщо програма передач гальмує на старішому пристрої.</string>
     <string name="settings_preview_sound_title">Звук попереднього перегляду</string>

@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">تسجيل ما يُعرض الآن</string>
     <string name="guide_cd_refresh">تحديث</string>
     <string name="guide_cd_add_source">إضافة مصدر</string>
+    <string name="guide_cd_side_menu">القائمة الجانبية</string>
     <string name="guide_prev_day">اليوم السابق</string>
     <string name="guide_next_day">اليوم التالي</string>
     <string name="guide_today">اليوم</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">تخطيط القنوات</string>
     <string name="settings_channel_layout_grid">شبكة الدليل (مع الجدول الزمني)</string>
     <string name="settings_channel_layout_list">قائمة بسيطة</string>
+    <string name="settings_compact_guide_title">دليل مضغوط</string>
+    <string name="settings_compact_guide_subtitle">للتلفاز والشاشات العريضة الأخرى. صفوف أقل ارتفاعًا لتظهر قنوات أكثر، ومساحة أكبر للوصف. تبقى القائمة الجانبية مخفية حتى تضغط على زر اليمين في جهاز التحكم عن بُعد أو تنقر على ≡.</string>
     <string name="settings_live_preview_title">المعاينة المباشرة في الدليل</string>
     <string name="settings_live_preview_subtitle">تشغيل البث المباشر في لوحة المعاينة. أوقف هذا الخيار إذا كان الدليل يتقطع على جهاز أقدم.</string>
     <string name="settings_preview_sound_title">صوت المعاينة</string>

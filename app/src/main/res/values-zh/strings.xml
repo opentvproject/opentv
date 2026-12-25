@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">录制正在播出的节目</string>
     <string name="guide_cd_refresh">刷新</string>
     <string name="guide_cd_add_source">添加来源</string>
+    <string name="guide_cd_side_menu">侧边菜单</string>
     <string name="guide_prev_day">前一天</string>
     <string name="guide_next_day">后一天</string>
     <string name="guide_today">今天</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">频道布局</string>
     <string name="settings_channel_layout_grid">节目单网格（含时间轴）</string>
     <string name="settings_channel_layout_list">简单列表</string>
+    <string name="settings_compact_guide_title">紧凑节目单</string>
+    <string name="settings_compact_guide_subtitle">适用于电视和其他宽屏幕。降低行高以显示更多频道，并为简介留出更多空间。侧边菜单会一直隐藏，直到你按遥控器上的左键或点按 ≡。</string>
     <string name="settings_live_preview_title">节目单中的直播预览</string>
     <string name="settings_live_preview_subtitle">在预览窗格中播放直播。如果节目单在较旧的设备上卡顿，请关闭此项。</string>
     <string name="settings_preview_sound_title">预览声音</string>

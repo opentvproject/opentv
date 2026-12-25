@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Nahrať, čo práve beží</string>
     <string name="guide_cd_refresh">Obnoviť</string>
     <string name="guide_cd_add_source">Pridať zdroj</string>
+    <string name="guide_cd_side_menu">Bočná ponuka</string>
     <string name="guide_prev_day">Predchádzajúci deň</string>
     <string name="guide_next_day">Ďalší deň</string>
     <string name="guide_today">Dnes</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Rozloženie kanálov</string>
     <string name="settings_channel_layout_grid">Mriežka programu (s časovou osou)</string>
     <string name="settings_channel_layout_list">Jednoduchý zoznam</string>
+    <string name="settings_compact_guide_title">Kompaktný program</string>
+    <string name="settings_compact_guide_subtitle">Pre televízory a iné široké obrazovky. Nižšie riadky, aby sa zmestilo viac kanálov, a viac miesta na popis. Bočná ponuka zostane skrytá, kým na diaľkovom ovládači nestlačíte doľava alebo neťuknete na ≡.</string>
     <string name="settings_live_preview_title">Živý náhľad v programe</string>
     <string name="settings_live_preview_subtitle">Prehráva živé vysielanie v paneli s náhľadom. Ak program na staršom zariadení sekáva, túto funkciu vypnite.</string>
     <string name="settings_preview_sound_title">Zvuk náhľadu</string>

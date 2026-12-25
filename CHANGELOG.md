@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### New
+
+- **More channels and longer descriptions in the guide.** There is a new switch, "Compact guide", in
+  Settings, Display & playback, under Guide. With it on, a 1080p TV shows 8 channels instead of 4, and up
+  to 6 lines of a programme's description instead of 2. The letters stay as big as they are. The rows are
+  lower, the part above the guide leaves out the channel's name and what is on next, and the side menu
+  stays hidden until you go left. A phone held upright looks the same with it on. Idea by @usr20210909.
+  (#162)
+
+### Fixed
+
+- **"Channels that fit on screen" is right at every size.** For a few combinations of Interface size and
+  Guide size, the settings said one channel too many or too few.
+
 ## 0.17.0
 
 ### New

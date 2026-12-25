@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Aktuelle Sendung aufnehmen</string>
     <string name="guide_cd_refresh">Aktualisieren</string>
     <string name="guide_cd_add_source">Quelle hinzufügen</string>
+    <string name="guide_cd_side_menu">Seitenmenü</string>
     <string name="guide_prev_day">Vorheriger Tag</string>
     <string name="guide_next_day">Nächster Tag</string>
     <string name="guide_today">Heute</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Senderlayout</string>
     <string name="settings_channel_layout_grid">Guide-Raster (mit Zeitleiste)</string>
     <string name="settings_channel_layout_list">Einfache Liste</string>
+    <string name="settings_compact_guide_title">Kompakter Guide</string>
+    <string name="settings_compact_guide_subtitle">Für Fernseher und andere breite Bildschirme. Niedrigere Zeilen, damit mehr Sender passen, und mehr Platz für die Beschreibung. Das Seitenmenü bleibt ausgeblendet, bis du auf der Fernbedienung nach links drückst oder auf ≡ tippst.</string>
     <string name="settings_live_preview_title">Live-Vorschau im Guide</string>
     <string name="settings_live_preview_subtitle">Spielt Live-TV im Vorschaubereich ab. Schalte dies aus, wenn der Guide auf einer älteren Box ruckelt.</string>
     <string name="settings_preview_sound_title">Vorschauton</string>

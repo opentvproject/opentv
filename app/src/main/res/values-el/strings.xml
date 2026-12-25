@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Εγγραφή του τρέχοντος προγράμματος</string>
     <string name="guide_cd_refresh">Ανανέωση</string>
     <string name="guide_cd_add_source">Προσθήκη πηγής</string>
+    <string name="guide_cd_side_menu">Πλευρικό μενού</string>
     <string name="guide_prev_day">Προηγούμενη ημέρα</string>
     <string name="guide_next_day">Επόμενη ημέρα</string>
     <string name="guide_today">Σήμερα</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Διάταξη καναλιών</string>
     <string name="settings_channel_layout_grid">Πλέγμα οδηγού (με χρονογραμμή)</string>
     <string name="settings_channel_layout_list">Απλή λίστα</string>
+    <string name="settings_compact_guide_title">Συμπαγής οδηγός</string>
+    <string name="settings_compact_guide_subtitle">Για τηλεοράσεις και άλλες πλατιές οθόνες. Χαμηλότερες γραμμές, για να χωρούν περισσότερα κανάλια, και περισσότερος χώρος για την περιγραφή. Το πλευρικό μενού μένει κρυφό μέχρι να πατήσετε αριστερά στο τηλεχειριστήριο ή να αγγίξετε το ≡.</string>
     <string name="settings_live_preview_title">Ζωντανή προεπισκόπηση στον οδηγό</string>
     <string name="settings_live_preview_subtitle">Αναπαραγωγή ζωντανής τηλεόρασης στο παράθυρο προεπισκόπησης. Απενεργοποιήστε το αν ο οδηγός κολλάει σε παλαιότερη συσκευή.</string>
     <string name="settings_preview_sound_title">Ήχος προεπισκόπησης</string>

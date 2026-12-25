@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">บันทึกรายการที่กำลังฉาย</string>
     <string name="guide_cd_refresh">รีเฟรช</string>
     <string name="guide_cd_add_source">เพิ่มแหล่งที่มา</string>
+    <string name="guide_cd_side_menu">เมนูด้านข้าง</string>
     <string name="guide_prev_day">วันก่อนหน้า</string>
     <string name="guide_next_day">วันถัดไป</string>
     <string name="guide_today">วันนี้</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">รูปแบบช่อง</string>
     <string name="settings_channel_layout_grid">ตารางผังรายการ (พร้อมไทม์ไลน์)</string>
     <string name="settings_channel_layout_list">รายการแบบง่าย</string>
+    <string name="settings_compact_guide_title">ผังรายการแบบกะทัดรัด</string>
+    <string name="settings_compact_guide_subtitle">สำหรับทีวีและจอกว้างอื่น ๆ แถวเตี้ยลงเพื่อให้แสดงช่องได้มากขึ้น และมีพื้นที่สำหรับคำอธิบายมากขึ้น เมนูด้านข้างจะซ่อนอยู่จนกว่าคุณจะกดซ้ายบนรีโมตหรือแตะ ≡</string>
     <string name="settings_live_preview_title">ตัวอย่างสดในผังรายการ</string>
     <string name="settings_live_preview_subtitle">เล่นทีวีสดในแผงตัวอย่าง ปิดตัวเลือกนี้หากผังรายการกระตุกบนอุปกรณ์รุ่นเก่า</string>
     <string name="settings_preview_sound_title">เสียงตัวอย่าง</string>

@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Nahrát právě vysílaný pořad</string>
     <string name="guide_cd_refresh">Obnovit</string>
     <string name="guide_cd_add_source">Přidat zdroj</string>
+    <string name="guide_cd_side_menu">Postranní nabídka</string>
     <string name="guide_prev_day">Předchozí den</string>
     <string name="guide_next_day">Další den</string>
     <string name="guide_today">Dnes</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Rozložení kanálů</string>
     <string name="settings_channel_layout_grid">Mřížka průvodce (s časovou osou)</string>
     <string name="settings_channel_layout_list">Jednoduchý seznam</string>
+    <string name="settings_compact_guide_title">Kompaktní průvodce</string>
+    <string name="settings_compact_guide_subtitle">Pro televize a další široké obrazovky. Nižší řádky, aby se vešlo více kanálů, a více místa pro popis. Postranní nabídka zůstane skrytá, dokud na dálkovém ovladači nestisknete šipku doleva nebo neklepnete na ≡.</string>
     <string name="settings_live_preview_title">Živý náhled v průvodci</string>
     <string name="settings_live_preview_subtitle">Přehrávat živé vysílání v panelu náhledu. Pokud průvodce na starším zařízení seká, tuto možnost vypněte.</string>
     <string name="settings_preview_sound_title">Zvuk náhledu</string>

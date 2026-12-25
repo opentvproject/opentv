@@ -39,6 +39,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarOutline
@@ -118,7 +119,7 @@ import app.opentv.ui.RecordingBackgroundDialog
 import app.opentv.ui.RecordingBackgroundPrompt
 import app.opentv.ui.KeepInView
 import app.opentv.ui.LazyListDpadFocus
-import app.opentv.ui.LocalNavRailExit
+import app.opentv.ui.LocalNavRailNeighbour
 import app.opentv.ui.ownedDpadItem
 import app.opentv.ui.ownedDpadSteps
 import app.opentv.ui.sports.SportsPage
@@ -173,6 +174,8 @@ fun HomeScreen(
     val channelLayout by settings.channelLayout.collectAsState()
     val guideIndicators by settings.guideIndicators.collectAsState()
     val descriptionFirst by settings.guideDescriptionFirst.collectAsState()
+    // Not to be mixed up with [compact]: this is for wide screens, and a phone held upright stays as it is.
+    val compactGuide = settings.compactGuide.collectAsState().value && !compact
 
     val categories by viewModel.visibleCategoryGroups.collectAsState()
     val rows by viewModel.rows.collectAsState()
@@ -341,14 +344,22 @@ fun HomeScreen(
     val previewDownIntoGuide = Modifier.focusProperties { down = guideEntry.target() }
     // The app's side rail is beside the guide whenever the category rail is shut: RIGHT from it
     // goes to the guide too. With the category rail open, RIGHT reaches the category rail as before.
-    val navRailExit = LocalNavRailExit.current
+    val navRail = LocalNavRailNeighbour.current
     val categoryRailShowing by rememberUpdatedState(!compact && (railExpanded || !isTelevision))
-    DisposableEffect(navRailExit, guideEntry) {
+    DisposableEffect(navRail, guideEntry) {
         val right: () -> FocusRequester = {
             if (categoryRailShowing) FocusRequester.Default else guideEntry.target()
         }
-        navRailExit.right = right
-        onDispose { if (navRailExit.right === right) navRailExit.right = null }
+        navRail.right = right
+        onDispose { if (navRail.right === right) navRail.right = null }
+    }
+    // In the compact guide the side rail comes and goes with the category rail. That one always stays
+    // on a touch screen, where a button on it has the side rail come and go.
+    var navRailAsked by remember { mutableStateOf(false) }
+    val navRailHidden = compactGuide && !(if (isTelevision) railExpanded else navRailAsked)
+    DisposableEffect(navRail, navRailHidden) {
+        navRail.hidden = navRailHidden
+        onDispose { navRail.hidden = false }
     }
 
     // If the currently selected category gets hidden in settings, return to All Channels.
@@ -689,11 +700,18 @@ fun HomeScreen(
                 }
                 .padding(vertical = 16.dp),
         ) {
-            Text(
-                stringResource(R.string.nav_live_tv),
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(horizontal = 20.dp),
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (compactGuide && !isTelevision) {
+                    IconButton(onClick = { navRailAsked = !navRailAsked }, Modifier.padding(start = 8.dp).size(40.dp)) {
+                        Icon(Icons.Filled.Menu, contentDescription = stringResource(R.string.guide_cd_side_menu))
+                    }
+                }
+                Text(
+                    stringResource(R.string.nav_live_tv),
+                    style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.padding(horizontal = if (compactGuide && !isTelevision) 8.dp else 20.dp),
+                )
+            }
             Spacer(Modifier.height(12.dp))
             // The top "Search channels" bar was removed — Search now lives in the global nav rail.
 
@@ -972,6 +990,7 @@ fun HomeScreen(
                     focusedProgramme = focusedProgramme,
                     controlModifier = previewDownIntoGuide,
                     topBarFocusRequester = previewTopBar,
+                    compactGuide = compactGuide,
                 )
                 // Shared by both layouts: focus follows the highlight and collapses the rail.
                 val onFocusChannel: (ChannelsViewModel.Row) -> Unit = {
@@ -1064,6 +1083,7 @@ fun HomeScreen(
                             nowMillis = nowMillis,
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
+                            compactGuide = compactGuide,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                             entryFocus = guideEntry,
                             upExit = previewTopBar,
@@ -1096,6 +1116,7 @@ fun HomeScreen(
                             },
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
+                            compactGuide = compactGuide,
                             entryFocus = guideEntry,
                             upExit = previewTopBar,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),

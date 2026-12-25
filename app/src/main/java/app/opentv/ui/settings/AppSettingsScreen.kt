@@ -111,6 +111,7 @@ fun AppSettingsScreen(
     val previewSound by settings.guidePreviewSound.collectAsState()
     val guideIndicators by settings.guideIndicators.collectAsState()
     val descriptionFirst by settings.guideDescriptionFirst.collectAsState()
+    val compactGuide by settings.compactGuide.collectAsState()
     val captions by settings.subtitlesEnabled.collectAsState()
     val systemKeyboard by settings.systemKeyboard.collectAsState()
     val decoder by settings.decoderPreference.collectAsState()
@@ -288,6 +289,7 @@ fun AppSettingsScreen(
                 uiPercent = uiScalePercent,
                 guidePercent = guideScalePercent,
                 isTelevision = appMode == AppSettings.AppMode.TV,
+                compactGuide = compactGuide,
                 modifier = Modifier.onGloballyPositioned { sizeSpots.previewBottom = it.positionInRoot().y + it.size.height },
             )
         }
@@ -414,6 +416,12 @@ fun AppSettingsScreen(
                 stringResource(R.string.settings_channel_layout_list),
                 channelLayout == AppSettings.ChannelLayout.LIST,
             ) { settings.setChannelLayout(AppSettings.ChannelLayout.LIST) }
+            ToggleRow(
+                title = stringResource(R.string.settings_compact_guide_title),
+                subtitle = stringResource(R.string.settings_compact_guide_subtitle),
+                checked = compactGuide,
+                onToggle = settings::setCompactGuide,
+            )
             Spacer(Modifier.height(8.dp))
             Text(
                 stringResource(R.string.settings_preview_channel_title),

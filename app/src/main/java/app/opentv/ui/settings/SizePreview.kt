@@ -49,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -58,7 +59,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.opentv.R
@@ -68,6 +71,7 @@ import app.opentv.core.findActivity
 import app.opentv.ui.COMPACT_WIDTH_DP
 import app.opentv.ui.Tab
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 /**
  * A small picture of the Live TV screen at the chosen interface and guide sizes, shaped like this
@@ -83,6 +87,7 @@ fun SizePreview(
     uiPercent: Int,
     guidePercent: Int,
     isTelevision: Boolean,
+    compactGuide: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val noteStyle = MaterialTheme.typography.bodyMedium
@@ -132,8 +137,8 @@ fun SizePreview(
     val uiScale by animateFloatAsState(SizePercent.factor(uiPercent), tween(250), label = "previewUi")
     val guideScale by animateFloatAsState(SizePercent.factor(guidePercent), tween(250), label = "previewGuide")
     // The note uses the settled values, not the ones in mid-animation.
-    val settled = GuideFit.layout(areaW, areaH, baseDensity, uiPercent, guidePercent, categoryRailOpen = !isTelevision)
-    val fit = GuideFit.layout(areaW, areaH, baseDensity, uiScale, guideScale, categoryRailOpen = !isTelevision)
+    val settled = GuideFit.layout(areaW, areaH, baseDensity, uiPercent, guidePercent, categoryRailOpen = !isTelevision, compactGuide)
+    val fit = GuideFit.layout(areaW, areaH, baseDensity, uiScale, guideScale, categoryRailOpen = !isTelevision, compactGuide)
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         BoxWithConstraints(
@@ -144,15 +149,16 @@ fun SizePreview(
             // The same size on the glass whatever the interface size, so stepping it changes
             // what is inside the frame, not the frame. 400dp at the device's own density.
             val boxW = minOf(maxWidth, (PREVIEW_WIDTH_DP / SizePercent.factor(uiPercent)).dp)
-            val framePx = with(LocalDensity.current) { boxW.toPx() }
+            val pictureW = with(LocalDensity.current) { (boxW - FRAME * 2).toPx() }
             // Real pixels to preview pixels.
-            val r = framePx / windowW
+            val r = pictureW / windowW
             Box(
                 Modifier
                     .width(boxW)
+                    .border(FRAME, MaterialTheme.colorScheme.outline, RoundedCornerShape(6.dp))
+                    .padding(FRAME)
+                    // The picture has the window's shape, not the frame around it: nothing is cut off.
                     .aspectRatio(windowW.toFloat() / windowH)
-                    .border(2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(6.dp))
-                    .padding(2.dp)
                     .clip(RoundedCornerShape(4.dp))
                     .background(MaterialTheme.colorScheme.background)
                     // Placeholder text at a few pixels high means nothing to a screen reader; the
@@ -175,6 +181,7 @@ fun SizePreview(
                                     bottom = (insetB * r).toDp(),
                                 ),
                             categoryRailOpen = !isTelevision,
+                            compactGuide = compactGuide,
                         )
                     }
                 }
@@ -201,18 +208,20 @@ private fun MiniLiveTv(
     r: Float,
     baseFontScale: Float,
     categoryRailOpen: Boolean,
+    compactGuide: Boolean,
     modifier: Modifier,
 ) {
+    val heights = GuideFit.heights(compactGuide)
     Row(modifier.fillMaxSize().clipToBounds()) {
-        MiniNavRail()
+        if (!compactGuide) MiniNavRail()
         if (categoryRailOpen) MiniCategoryRail()
         Column(Modifier.weight(1f).fillMaxHeight().clipToBounds()) {
-            MiniPreviewPane(fit.paneHasVideoCard)
+            MiniPreviewPane(fit.paneHasVideoCard, heights, withChannelName = !compactGuide)
             // The guide has its own size on top of the interface size, as in HomeScreen.
             CompositionLocalProvider(
                 LocalDensity provides Density(density = fit.guideDensity * r, fontScale = baseFontScale),
             ) {
-                MiniGuide(rows = fit.rowsFit + 2)
+                MiniGuide(fit, r, heights)
             }
         }
     }
@@ -294,12 +303,12 @@ private fun MiniCategoryRail() {
 }
 
 @Composable
-private fun MiniPreviewPane(withVideoCard: Boolean) {
+private fun MiniPreviewPane(withVideoCard: Boolean, heights: GuideFit.Heights, withChannelName: Boolean) {
     Row(
         Modifier
             .fillMaxWidth()
-            .height(GuideFit.PREVIEW_PANE_DP.dp)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .height(heights.paneDp.dp)
+            .padding(horizontal = 16.dp, vertical = heights.panePaddingDp.dp),
     ) {
         if (withVideoCard) {
             Box(
@@ -312,14 +321,16 @@ private fun MiniPreviewPane(withVideoCard: Boolean) {
             Spacer(Modifier.width(18.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(
-                stringResource(R.string.settings_size_preview_channel, 1),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(10.dp))
+            if (withChannelName) {
+                Text(
+                    stringResource(R.string.settings_size_preview_channel, 1),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(10.dp))
+            }
             Text(
                 "20:00–21:00   " + stringResource(R.string.settings_size_preview_news),
                 style = MaterialTheme.typography.titleMedium,
@@ -352,8 +363,9 @@ private fun placeholderProgrammes(): List<String> = listOf(
 private val PROGRAMME_MINUTES = listOf(30, 60, 45, 90, 30, 120, 60)
 
 @Composable
-private fun MiniGuide(rows: Int) {
+private fun MiniGuide(fit: GuideFit.Layout, r: Float, heights: GuideFit.Heights) {
     val titles = placeholderProgrammes()
+    val rows = fit.rowsFit + 2
     Column(
         Modifier
             .fillMaxWidth()
@@ -361,7 +373,7 @@ private fun MiniGuide(rows: Int) {
             .wrapContentHeight(Alignment.Top, unbounded = true),
     ) {
         // Half-hour labels, starting at the hour the window opens on.
-        Row(Modifier.fillMaxWidth().height(GuideFit.TIME_HEADER_DP.dp).clipToBounds()) {
+        Row(Modifier.fillMaxWidth().height(heights.timeHeaderDp.dp).clipToBounds()) {
             Box(Modifier.width(GuideFit.CHANNEL_COLUMN_DP.dp))
             Row(Modifier.wrapContentWidth(Alignment.Start, unbounded = true)) {
                 repeat(12) { i ->
@@ -378,15 +390,24 @@ private fun MiniGuide(rows: Int) {
                 }
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(GuideFit.ROW_GAP_DP.dp)) {
-            repeat(rows) { index -> MiniGuideRow(index, titles) }
+        // Every row where it is in the real guide. One below the other, each would be rounded to a
+        // whole pixel, and by the bottom of so small a picture that is half a row.
+        Layout(content = { repeat(rows) { index -> MiniGuideRow(index, titles, heights.logoDp.dp) } }) { measurables, constraints ->
+            fun top(index: Int) = (index * (fit.rowPx + fit.rowGapPx) * r).roundToInt()
+            fun bottom(index: Int) = ((index * (fit.rowPx + fit.rowGapPx) + fit.rowPx) * r).roundToInt()
+            val placeables = measurables.mapIndexed { index, row ->
+                row.measure(Constraints.fixed(constraints.maxWidth, bottom(index) - top(index)))
+            }
+            layout(constraints.maxWidth, bottom(rows - 1)) {
+                placeables.forEachIndexed { index, row -> row.place(0, top(index)) }
+            }
         }
     }
 }
 
 @Composable
-private fun MiniGuideRow(index: Int, titles: List<String>) {
-    Row(Modifier.fillMaxWidth().height(GuideFit.ROW_DP.dp).clipToBounds()) {
+private fun MiniGuideRow(index: Int, titles: List<String>, logoSize: Dp) {
+    Row(Modifier.clipToBounds()) {
         Row(
             Modifier
                 .width(GuideFit.CHANNEL_COLUMN_DP.dp)
@@ -408,7 +429,7 @@ private fun MiniGuideRow(index: Int, titles: List<String>) {
             )
             Box(
                 Modifier
-                    .size(34.dp)
+                    .size(logoSize)
                     .clip(RoundedCornerShape(4.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             )
@@ -458,6 +479,7 @@ private fun MiniGuideRow(index: Int, titles: List<String>) {
 }
 
 private const val PREVIEW_WIDTH_DP = 400f
+private val FRAME = 2.dp
 
 // As GuideGrid's floor for a programme block.
 private const val MIN_BLOCK_DP = 72f

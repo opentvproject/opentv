@@ -75,6 +75,9 @@ internal class AppDriver(private val remote: Boolean) : Closeable {
     /** How much room there is for what says [what]. */
     fun size(what: String): IntSize = nodes().last { what in it.words() }.size
 
+    /** Whether any of what says [what] is on screen, and not past the edge of it or cut away. */
+    fun inSight(what: String): Boolean = nodes().any { what in it.words() && !it.boundsInRoot.isEmpty }
+
     /** Whether the app has closed itself. */
     val closed: Boolean get() = activity.get().isFinishing
 

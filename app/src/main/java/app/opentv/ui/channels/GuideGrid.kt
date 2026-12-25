@@ -81,6 +81,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -157,6 +158,8 @@ fun GuideGrid(
     dayOffset: Int = 0,
     /** Progress bars and strength marks; off in Settings for a lighter guide (issue #72). */
     showIndicators: Boolean = true,
+    /** "Compact guide": lower rows with the text as big as ever. */
+    compactGuide: Boolean = false,
     /** The way in from the rails and the preview pane: see [GuideEntryFocus]. */
     entryFocus: GuideEntryFocus? = null,
     /** Where UP from the first row goes (the preview pane's buttons). Null keeps UP closed there. */
@@ -165,6 +168,7 @@ fun GuideGrid(
     /** The rows on screen (first, last index), so a long guide loads only their programmes. */
     onViewport: (Int, Int) -> Unit = { _, _ -> },
 ) {
+    val heights = GuideFit.heights(compactGuide)
     val scroll = rememberScrollState()
     val listState = rememberLazyListState()
     ReportViewport(listState, onViewport)
@@ -199,12 +203,12 @@ fun GuideGrid(
     Column(modifier.fillMaxSize()) {
         // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
         // scrolls the whole timeline (header and every row in lock-step) on its own.
-        TimeHeader(windowStartMillis, scroll)
+        TimeHeader(windowStartMillis, scroll, heights.timeHeaderDp.dp)
 
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(GuideFit.ROW_GAP_DP.dp),
+            verticalArrangement = Arrangement.spacedBy(heights.rowGapDp.dp),
             modifier = Modifier.boundedDpadSteps(listState, dpad, dpadScope, focusManager),
         ) {
             itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
@@ -219,6 +223,7 @@ fun GuideGrid(
                     scroll = scroll,
                     span = stripSpan.value,
                     showProgress = showIndicators,
+                    compactGuide = compactGuide,
                     isSelected = row.key == selectedKey,
                     strength = rowStrength,
                     focusRequester = if (row.key == focusRequestKey) returnFocus else null,
@@ -266,6 +271,8 @@ fun ChannelList(
     onExitLeftFromChannel: () -> Boolean = { false },
     /** Progress bars and strength marks; off in Settings for a lighter list (issue #72). */
     showIndicators: Boolean = true,
+    /** "Compact guide": rows as low as the grid's, with what is on and what is next beside the name. */
+    compactGuide: Boolean = false,
     modifier: Modifier = Modifier,
     /** Touch only: what a long press does (a remote has no long press — OK is [onSelectRow]). */
     onLongPressRow: ((ChannelsViewModel.Row) -> Unit)? = null,
@@ -298,7 +305,7 @@ fun ChannelList(
         modifier = modifier.fillMaxSize().boundedDpadSteps(listState, dpad, dpadScope, focusManager),
         state = listState,
         contentPadding = PaddingValues(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+        verticalArrangement = Arrangement.spacedBy(GuideFit.heights(compactGuide).rowGapDp.dp),
     ) {
         itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
             val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
@@ -309,6 +316,7 @@ fun ChannelList(
                 isLastRow = index == rows.lastIndex,
                 nowMillis = nowMillis,
                 showProgress = showIndicators,
+                compactGuide = compactGuide,
                 isSelected = row.key == selectedKey,
                 strength = rowStrength,
                 focusRequester = if (row.key == focusRequestKey) returnFocus else null,
@@ -417,6 +425,7 @@ private fun ChannelListRow(
     isLastRow: Boolean,
     nowMillis: Long,
     showProgress: Boolean,
+    compactGuide: Boolean,
     isSelected: Boolean,
     strength: StreamStrength?,
     focusRequester: FocusRequester?,
@@ -476,7 +485,10 @@ private fun ChannelListRow(
                 onLongClick = { onLongPress?.invoke() ?: onOpenOptions() },
                 onLongClickRelease = onOptionsRelease,
             )
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .then(
+                if (compactGuide) Modifier.height(GuideFit.heights(true).rowDp.dp).padding(horizontal = 10.dp)
+                else Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         row.primary.channelNumber?.let { num ->
@@ -491,29 +503,16 @@ private fun ChannelListRow(
         AsyncImage(
             model = row.primary.logoUrl,
             contentDescription = null,
-            modifier = Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)),
+            modifier = Modifier
+                .size(if (compactGuide) GuideFit.heights(true).logoDp.dp else 40.dp)
+                .clip(RoundedCornerShape(4.dp)),
         )
         Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    row.shownName,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
-                )
-                StrengthMark(strength)
-                if (row.variants.size > 1) {
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        stringResource(R.string.guide_qualities_count, row.variants.size),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        maxLines = 1,
-                    )
-                }
-            }
+        if (compactGuide) {
+            ListRowName(row, strength, Modifier.weight(1f))
+            ListRowProgrammes(row, nowMillis, showProgress, Modifier.weight(2f))
+        } else Column(Modifier.weight(1f)) {
+            ListRowName(row, strength)
             Spacer(Modifier.height(2.dp))
             val info = if (isOpen) {
                 GuideInfoPolicy.atTheMoment(row, nowMillis)
@@ -538,23 +537,10 @@ private fun ChannelListRow(
             )
             if (nowProg != null && showProgress) {
                 Spacer(Modifier.height(6.dp))
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(3.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(
-                            if (isOpen) MaterialTheme.colorScheme.surface
-                            else MaterialTheme.colorScheme.surfaceVariant,
-                        ),
-                ) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth(nowProg.progressAt(nowMillis).coerceIn(0f, 1f))
-                            .height(3.dp)
-                            .background(MaterialTheme.colorScheme.primary),
-                    )
-                }
+                ListRowProgress(
+                    nowProg.progressAt(nowMillis),
+                    track = if (isOpen) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant,
+                )
             }
             if (isOpen) nowProg?.description?.takeIf { it.isNotBlank() }?.let { description ->
                 Spacer(Modifier.height(6.dp))
@@ -589,6 +575,74 @@ private fun ChannelListRow(
     }
 }
 
+/** A list row's channel: its name, how well it plays, and how many copies of it there are. */
+@Composable
+private fun ListRowName(row: ChannelsViewModel.Row, strength: StreamStrength?, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            row.shownName,
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+        StrengthMark(strength)
+        if (row.variants.size > 1) {
+            Spacer(Modifier.width(8.dp))
+            Text(
+                stringResource(R.string.guide_qualities_count, row.variants.size),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+/** How far through the programme on now it is, in a list row. */
+@Composable
+private fun ListRowProgress(progress: Float, track: Color, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxWidth().height(BAR_HEIGHT).clip(RoundedCornerShape(2.dp)).background(track)) {
+        Box(
+            Modifier
+                .fillMaxWidth(progress.coerceIn(0f, 1f))
+                .height(BAR_HEIGHT)
+                .background(MaterialTheme.colorScheme.primary),
+        )
+    }
+}
+
+/** A compact list row's programmes, side by side: what is on, with how far it is, and what is next. */
+@Composable
+private fun ListRowProgrammes(row: ChannelsViewModel.Row, nowMillis: Long, showProgress: Boolean, modifier: Modifier) {
+    val info = GuideInfoPolicy.info(row, focused = null, nowMillis)
+    val nowProg = info.shown
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(start = 16.dp)) {
+            Text(
+                if (nowProg == null) stringResource(R.string.guide_no_info)
+                else "${time(nowProg.startUtcMillis)}  ${nowProg.title}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (nowProg != null && showProgress) {
+                Spacer(Modifier.height(2.dp))
+                ListRowProgress(nowProg.progressAt(nowMillis), track = MaterialTheme.colorScheme.surfaceVariant)
+            }
+        }
+        Text(
+            info.following?.let { stringResource(R.string.guide_next_prefix, time(it.startUtcMillis), it.title) }.orEmpty(),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).padding(start = 16.dp),
+        )
+    }
+}
+
 /** For something that has just come on screen, or grown: scrolls until the whole of it is in sight. */
 @Composable
 private fun Modifier.scrollsIntoView(): Modifier {
@@ -613,8 +667,8 @@ private fun FavouriteMarker() {
 }
 
 @Composable
-private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundation.ScrollState) {
-    Row(Modifier.fillMaxWidth().height(GuideFit.TIME_HEADER_DP.dp)) {
+private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundation.ScrollState, height: Dp) {
+    Row(Modifier.fillMaxWidth().height(height)) {
         // Empty corner above the channel column.
         Box(Modifier.width(CHANNEL_COLUMN))
         Row(
@@ -631,7 +685,7 @@ private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundat
                 val fromPx = GuideStrip.px(i * HALF_HOUR_WIDTH.value, density)
                 val toPx = GuideStrip.px((i + 1) * HALF_HOUR_WIDTH.value, density)
                 Box(
-                    Modifier.widthPx(toPx - fromPx).height(GuideFit.TIME_HEADER_DP.dp).padding(start = 6.dp),
+                    Modifier.widthPx(toPx - fromPx).height(height).padding(start = 6.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     Text(
@@ -655,6 +709,7 @@ private fun GuideRow(
     scroll: androidx.compose.foundation.ScrollState,
     span: StripSpan?,
     showProgress: Boolean,
+    compactGuide: Boolean,
     isSelected: Boolean,
     strength: StreamStrength? = null,
     focusRequester: FocusRequester?,
@@ -673,11 +728,12 @@ private fun GuideRow(
     // Focus (the d-pad border) just moves the highlight. Selection (the filled cell) is the
     // channel the preview is playing — it only changes when you press OK.
     var focused by remember { mutableStateOf(false) }
+    val heights = GuideFit.heights(compactGuide)
 
     Row(
         modifier
             .fillMaxWidth()
-            .height(ROW_HEIGHT)
+            .height(heights.rowDp.dp)
             // Never let a held vertical direction fall out of the lazy guide at either edge.
             // Without this boundary Compose's spatial search can choose MainScreen's global rail.
             .onPreviewKeyEvent { event ->
@@ -747,10 +803,14 @@ private fun GuideRow(
             AsyncImage(
                 model = row.primary.logoUrl,
                 contentDescription = null,
-                modifier = Modifier.size(34.dp).clip(RoundedCornerShape(4.dp)),
+                modifier = Modifier.size(heights.logoDp.dp).clip(RoundedCornerShape(4.dp)),
             )
             Spacer(Modifier.width(8.dp))
-            Column(Modifier.weight(1f)) {
+            Column(
+                Modifier.weight(1f),
+                // Lines have some empty space above and below their letters. A low row can't spare all of it.
+                verticalArrangement = Arrangement.spacedBy(if (compactGuide) (-2).dp else 0.dp),
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         row.shownName,
@@ -767,6 +827,8 @@ private fun GuideRow(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary,
                         maxLines = 1,
+                        // A low row has room for it up to the usual text size.
+                        modifier = if (compactGuide) Modifier.wholeOrNotAtAll() else Modifier,
                     )
                 }
             }
@@ -830,6 +892,7 @@ private fun GuideRow(
                                 widthPx = block.widthPx,
                                 isNow = isNow,
                                 progress = if (isNow && showProgress) programme.progressAt(nowMillis) else 0f,
+                                compactGuide = compactGuide,
                                 onClick = { onProgramme(programme) },
                                 onFocusChange = { isFocused ->
                                     if (isFocused) {
@@ -855,11 +918,13 @@ private fun ProgrammeBlock(
     widthPx: Int,
     isNow: Boolean,
     progress: Float,
+    compactGuide: Boolean,
     onClick: () -> Unit,
     onFocusChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val hasBar = isNow && progress > 0f
     // Performance on TV boxes: a guide screen holds hundreds of these, so no `clip()` (each one
     // would get its own render layer) - the shape is drawn by background/border instead - and a
     // single focus node via `clickable` (an extra `focusable()` doubled the focus tree).
@@ -897,23 +962,35 @@ private fun ProgrammeBlock(
                 isNow -> MaterialTheme.colorScheme.onPrimaryContainer
                 else -> MaterialTheme.colorScheme.onSurface
             },
+            // Two lines if there is the height for them, or else one.
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 8.dp),
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                // In a low row the second line would reach into the bar.
+                .padding(bottom = if (compactGuide && hasBar) BAR_HEIGHT else 0.dp)
+                .padding(horizontal = 8.dp),
         )
         // How far through the current programme we are — a live fill along the bottom edge.
-        if (isNow && progress > 0f) {
+        if (hasBar) {
             Box(
                 Modifier
                     .align(Alignment.BottomStart)
                     // Inset so the bar sits inside the rounded corners without needing a clip.
                     .padding(horizontal = 4.dp)
                     .fillMaxWidth(progress.coerceIn(0f, 1f))
-                    .height(3.dp)
+                    .height(BAR_HEIGHT)
                     .background(MaterialTheme.colorScheme.primary),
             )
         }
     }
+}
+
+/** Leaves something out where there isn't the height for the whole of it, rather than showing it cut. */
+private fun Modifier.wholeOrNotAtAll(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+    if (placeable.height > constraints.maxHeight) layout(0, 0) {}
+    else layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
 
 /** An exact width in pixels: guide strips are laid out in whole pixels so nothing drifts. */
@@ -1066,7 +1143,8 @@ private const val GUIDE_RETURN_SETTLE_DELAY_MILLIS = 50L
 private const val HOURS_IN_WINDOW = 24
 private const val HALF_HOUR_MS = 30 * 60 * 1000L
 private val CHANNEL_COLUMN = GuideFit.CHANNEL_COLUMN_DP.dp
-private val ROW_HEIGHT = GuideFit.ROW_DP.dp
+// The line that shows how far through a programme is.
+private val BAR_HEIGHT = 3.dp
 // Floor for a programme block so a nearly-finished or very short show still shows its name.
 private val MIN_BLOCK_WIDTH = 72.dp
 private val BLOCK_SHAPE = RoundedCornerShape(6.dp)

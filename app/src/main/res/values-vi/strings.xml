@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Ghi lại chương trình đang chiếu</string>
     <string name="guide_cd_refresh">Làm mới</string>
     <string name="guide_cd_add_source">Thêm nguồn</string>
+    <string name="guide_cd_side_menu">Menu bên</string>
     <string name="guide_prev_day">Ngày trước</string>
     <string name="guide_next_day">Ngày sau</string>
     <string name="guide_today">Hôm nay</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Bố cục kênh</string>
     <string name="settings_channel_layout_grid">Lưới lịch phát (có dòng thời gian)</string>
     <string name="settings_channel_layout_list">Danh sách đơn giản</string>
+    <string name="settings_compact_guide_title">Lịch phát thu gọn</string>
+    <string name="settings_compact_guide_subtitle">Dành cho TV và các màn hình rộng khác. Hàng thấp hơn để hiện được nhiều kênh hơn, và có thêm chỗ cho phần mô tả. Menu bên được ẩn cho đến khi bạn nhấn trái trên điều khiển từ xa hoặc chạm vào ≡.</string>
     <string name="settings_live_preview_title">Xem trước trực tiếp trong lịch phát</string>
     <string name="settings_live_preview_subtitle">Phát truyền hình trực tiếp trong khung xem trước. Tắt tính năng này nếu lịch phát bị giật trên thiết bị cũ.</string>
     <string name="settings_preview_sound_title">Âm thanh xem trước</string>

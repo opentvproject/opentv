@@ -59,6 +59,7 @@
     <string name="guide_cd_record_now">Запис на текущото предаване</string>
     <string name="guide_cd_refresh">Опресняване</string>
     <string name="guide_cd_add_source">Добавяне на източник</string>
+    <string name="guide_cd_side_menu">Странично меню</string>
     <string name="guide_prev_day">Предишен ден</string>
     <string name="guide_next_day">Следващ ден</string>
     <string name="guide_today">Днес</string>
@@ -169,6 +170,8 @@
     <string name="settings_channel_layout_title">Изглед на каналите</string>
     <string name="settings_channel_layout_grid">Мрежа на програмата (с времева линия)</string>
     <string name="settings_channel_layout_list">Опростен списък</string>
+    <string name="settings_compact_guide_title">Компактна програма</string>
+    <string name="settings_compact_guide_subtitle">За телевизори и други широки екрани. По-ниски редове, за да се побират повече канали, и повече място за описанието. Страничното меню е скрито, докато не натиснете наляво на дистанционното или не докоснете ≡.</string>
     <string name="settings_live_preview_title">Преглед на живо в програмата</string>
     <string name="settings_live_preview_subtitle">Възпроизвежда телевизия на живо в панела за преглед. Изключете това, ако програмата забива на по-стара приставка.</string>
     <string name="settings_preview_sound_title">Звук при преглед</string>
