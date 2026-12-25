@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!--
+  This file is part of OpenTV.
+  Copyright (C) 2026 The OpenTV Contributors
+  Licensed under the GNU General Public License v3.0 or later.
+  How the website is put together: docs/WEBSITE.md
+-->
+<html lang="en" class="no-js" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install OpenTV on Firestick, Android TV, Google TV or a phone</title>
+<meta name="description" content="How to install the free IPTV player OpenTV: on a Firestick with the Downloader code 6398449, on Android TV, Google TV and TV boxes, on phones and tablets.">
+<link rel="canonical" href="https://opentvproject.github.io/opentv/install/">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenTV">
+<meta property="og:title" content="Install OpenTV on Firestick, Android TV, Google TV or a phone">
+<meta property="og:description" content="How to install the free IPTV player OpenTV: on a Firestick with the Downloader code 6398449, on Android TV, Google TV and TV boxes, on phones and tablets.">
+<meta property="og:url" content="https://opentvproject.github.io/opentv/install/">
+<meta property="og:image" content="https://opentvproject.github.io/opentv/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenTV on a television, with its programme guide">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="preload" href="../assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "OpenTV",
+   "item": "https://opentvproject.github.io/opentv/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Install",
+   "item": "https://opentvproject.github.io/opentv/install/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Install OpenTV",
+ "url": "https://opentvproject.github.io/opentv/install/",
+ "about": {
+  "@id": "https://opentvproject.github.io/opentv/#app"
+ }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 108 108" aria-hidden="true"><path d="M38 20l16 14M70 20l-16 14" stroke="#4b5db8" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="16" y="34" width="76" height="54" rx="9" fill="#7c93ff"/><path d="M46 47l22 14l-22 14z" fill="#07080c"/></svg>OpenTV</a>
+    <nav aria-label="Pages">
+      <a href="../features/">Features</a>
+      <a href="../install/" aria-current="page">Install</a>
+      <a href="../help/">Help</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="https://github.com/opentvproject/opentv">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="head" style="padding-bottom:28px">
+  <div class="wrap">
+    <h1>Install OpenTV on your Firestick, TV or phone</h1>
+    <p class="lead">It’s free and takes a few minutes. Which device do you have?</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <nav class="tabs" aria-label="Your device" data-tabs>
+      <a href="#google-tv">Google TV and Android TV</a>
+      <a href="#fire-tv">Firestick and Fire TV</a>
+      <a href="#tv-box">Other TV boxes</a>
+      <a href="#phone">Phone or tablet</a>
+      <a href="#apple">Apple TV, iPhone, iPad and Mac</a>
+    </nav>
+    <div class="two">
+      <div>
+      <section class="way" id="google-tv">
+        <h2>Google TV and Android TV</h2>
+        <p>Chromecast with Google TV, a TV with Google TV or Android TV built in, onn, NVIDIA Shield and other certified boxes.</p>
+      <div class="btns" style="margin-top:20px"><a class="btn btn-main" href="https://play.google.com/store/apps/details?id=app.opentv">Open it on Google Play</a></div>
+      <p>The easiest way: search for OpenTV in the Play Store on the TV, or use the button and pick your TV as the device. New versions arrive there a little later than on GitHub.</p>
+      <h3 style="margin-top:44px">Or the newest version, with the Downloader app</h3>
+      <ol class="do">
+        <li><b class="t">Get the Downloader app</b><p>Search for “Downloader” in the Play Store on your TV. It’s an orange icon, by <a href='https://www.aftvnews.com/downloader/'>AFTVnews</a>.</p></li>
+        <li><b class="t">Let it install apps</b><p>Go to Settings → System → Apps → Security &amp; restrictions → Unknown sources and switch Downloader on. On older TVs it’s Settings → Device Preferences → Security &amp; restrictions. Can’t find it? Carry on: the TV asks when it’s needed and takes you there.</p></li>
+        <li><b class="t">Fetch OpenTV</b><p>Open Downloader and enter the Downloader code <b class="code">6398449</b>, or type this address:</p><div class="addr"><code id="a1" data-short>opentvproject.github.io/<wbr>opentv/apk</code><button class="btn btn-small" type="button" data-copy="#a1" hidden>Copy</button></div><p>Both always lead to the newest version. Choose Go.</p></li>
+        <li><b class="t">Install it</b><p>When the download is finished, choose Install, then Done. Downloader offers to delete the file: go ahead, it isn’t needed any more.</p></li>
+        <li><b class="t">Find it again</b><p>OpenTV is under Apps. If it isn’t on the home screen, look in Settings → Apps → See all apps.</p></li>
+      </ol>
+      </section>
+      <section class="way" id="fire-tv">
+        <h2>Firestick and Fire TV</h2>
+        <p>Fire TV Stick, Fire TV Cube and TVs with Fire TV built in. OpenTV isn’t in Amazon’s store, so it comes straight from us.</p>
+      <div class="note" id="which" style="margin-top:22px"><b>First check which one you have.</b> Open Settings → My Fire TV → About and look for the software version:
+        <ul class="check">
+          <li><b>Fire OS 6 or higher:</b> fine, OpenTV runs.</li>
+          <li class="no"><b>Fire OS 5:</b> too old. That’s the second Fire TV Stick, from 2016, and what came before it.</li>
+          <li class="no"><b>OS 1, without the word Fire:</b> that’s Amazon’s new system, Vega OS. It can’t run Android apps and has no Downloader. So far it’s on the Fire TV Stick 4K Select, the Fire TV Stick HD from 2026 and the third-generation Fire TV Stick 4K. The 4K Plus, the 4K Max, the Cube and TVs aren’t affected.</li>
+        </ul>
+      </div>
+      <ol class="do">
+        <li><b class="t">Get the Downloader app</b><p>Install <a href='https://www.aftvnews.com/downloader/'>Downloader</a> from Amazon’s Appstore.</p></li>
+        <li><b class="t">Let it install apps</b><p>Go to Settings → My Fire TV → About and press OK on the name of your device seven times. Go back one page, open Developer options, then Install unknown apps, and switch Downloader on. On older sticks the switch is called Apps from Unknown Sources.</p></li>
+        <li><b class="t">Fetch OpenTV</b><p>Open Downloader and enter the Downloader code <b class="code">6398449</b>, or type this address:</p><div class="addr"><code id="a2" data-short>opentvproject.github.io/<wbr>opentv/apk</code><button class="btn btn-small" type="button" data-copy="#a2" hidden>Copy</button></div><p>Both always lead to the newest version. Choose Go.</p></li>
+        <li><b class="t">Install it</b><p>When the download is finished, choose Install, then Done. Downloader offers to delete the file: go ahead, it isn’t needed any more.</p></li>
+      </ol>
+      <p class="note" style="margin-top:26px"><b>An older or smaller stick?</b> It takes its time with thousands of channels, above all the first time. <a href="../help/#slow">How to make it faster</a></p>
+      </section>
+      <section class="way" id="tv-box">
+        <h2>Other TV boxes</h2>
+        <p>Boxes that run Android but have no Play Store, or an old one.</p>
+      <ol class="do">
+        <li><b class="t">Get the file onto the box</b><p>Open this address in the box’s browser, or in the Downloader app if you have it:</p><div class="addr"><code id="a3" data-short>opentvproject.github.io/<wbr>opentv/apk</code><button class="btn btn-small" type="button" data-copy="#a3" hidden>Copy</button></div><p>You can also download the <a href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">APK</a> on a computer and carry it over on a USB stick.</p></li>
+        <li><b class="t">Open it</b><p>Start the file from the browser’s downloads or from the box’s file manager. Android asks whether this app may install others. Allow it and choose Install.</p></li>
+      </ol>
+      <h3 style="margin-top:44px">If you know adb</h3>
+      <p>Switch on USB debugging in the Developer options, then on your computer:</p>
+      <p><code>adb connect 192.168.1.20:5555</code> (your box’s address), then <code>adb install -r opentv.apk</code></p>
+      </section>
+      <section class="way" id="phone">
+        <h2>Phone or tablet</h2>
+        <p>Any Android phone or tablet with Android 6.0 or newer.</p>
+      <div class="btns" style="margin-top:20px"><a class="btn btn-main" href="https://play.google.com/store/apps/details?id=app.opentv">Open it on Google Play</a><a class="btn" href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">Download the APK</a></div>
+      <p class="ver"><span data-version>The APK is always the newest version</span></p>
+      <h3 style="margin-top:44px">With the APK</h3>
+      <ol class="do">
+        <li><b class="t">Download it</b><p>Your browser may warn you about the kind of file. It does that for every app that doesn’t come from the Play Store.</p></li>
+        <li><b class="t">Open it</b><p>Android asks whether your browser may install apps. Allow it, go back, and choose Install.</p></li>
+      </ol>
+      <p class="note" style="margin-top:26px"><b>Good to know:</b> a phone is the quickest place to find out whether your provider’s details work, even if you want to watch on the TV. Later the TV can <a href="../help/#move">copy everything from the phone</a>.</p>
+      </section>
+      <section class="way" id="apple">
+        <h2>Apple TV, iPhone, iPad and Mac</h2>
+        <p>OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source.</p>
+      <div class="btns" style="margin-top:20px"><a class="btn btn-main" href="https://apps.apple.com/app/id6841135471">Apple TV: App Store</a><a class="btn" href="https://testflight.apple.com/join/cA4pm1Ad">Beta on TestFlight</a></div>
+      <p>In the App Store it’s for Apple TV with tvOS 17 or newer. For iPhone, iPad and Mac there’s a free beta on Apple’s TestFlight, as long as there are places. The price pays for Apple’s fees and for the work on a second app. What this website says about functions is about the Android app.</p>
+      </section>
+      </div>
+      <aside class="side">
+        <figure>
+          <div class="tv"><img src="../assets/img/tv-setup.webp" srcset="../assets/img/tv-setup-960.webp 960w, ../assets/img/tv-setup.webp 1600w" sizes="(max-width: 899px) 92vw, 400px" width="1600" height="900" alt="The first page of OpenTV on a TV, with a square code to scan and a six-digit number" loading="lazy"></div>
+          <figcaption>What comes next: OpenTV shows a code. Scan it with your phone and type your provider’s details there. <a href="../help/#add">What to enter</a></figcaption>
+        </figure>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-line" id="safe" style="margin-top:88px">
+  <div class="wrap own">
+    <h2>Is this safe to install?</h2>
+    <div class="text prose muted">
+      <p class="lead">A fair question, and you don’t have to take our word for it.</p>
+      <ul>
+        <li>The source code is public. Anybody can <a href="https://github.com/opentvproject/opentv">read all of it</a>.</li>
+        <li>GitHub builds every APK from that code, not somebody’s computer at home, and <a href="https://github.com/opentvproject/opentv/actions/workflows/release.yml">the record of each build is public</a>.</li>
+        <li>You can build it yourself from the same code.</li>
+        <li>There is no account, and no server of ours that would get your data. The <a href="../privacy/">privacy page</a> lists every address the app can contact.</li>
+      </ul>
+      <p>Get it from Google Play, from this website or from <a href="https://github.com/opentvproject/opentv/releases">our releases on GitHub</a>. Copies on other pages may have been changed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-line" id="versions">
+  <div class="wrap own">
+    <h2>Google Play or APK?</h2>
+    <div class="text prose muted">
+      <p class="lead">Both are the same app, and both are free.</p>
+      <p>The APK from GitHub is some days ahead. It looks for updates itself and asks before it installs them. Google Play updates its own version for you.</p>
+      <p>They are signed differently, so Android won’t put one over the other. To change from one to the other, <a href="../help/#move">save a backup</a>, uninstall OpenTV, install the other one and restore the backup.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>OpenTV</h2>
+        <ul>
+          <li><a href="../">Start</a></li>
+          <li><a href="../features/">Everything it does</a></li>
+          <li><a href="../install/">Install</a></li>
+          <li><a href="../help/">Help and questions</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get it</h2>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Google Play</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">Newest APK</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases">All versions</a></li>
+          <li><a href="https://apps.apple.com/app/id6841135471">App Store (Apple TV)</a></li>
+          <li><a href="https://testflight.apple.com/join/cA4pm1Ad">TestFlight (Apple beta)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Take part</h2>
+        <ul>
+          <li><a href="https://github.com/opentvproject/opentv">Source code on GitHub</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://www.reddit.com/r/OpenTVProject/">Reddit: r/OpenTVProject</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">How to help</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues">Ideas and open reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say thanks</h2>
+        <ul>
+          <li><a href="https://www.paypal.com/donate/?business=leetobin1982@gmail.com&amp;item_name=Support+OpenTV&amp;no_recurring=0&amp;currency_code=GBP">PayPal</a></li>
+          <li><a href="https://github.com/sponsors/legionnaireneyland">GitHub Sponsors</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Review it on Google Play</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>OpenTV is a player. It comes without channels, playlists or films, has nothing to do with any provider, and can’t help you find one.</p>
+      <p>OpenTV is free software under the <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. All channels, programmes, films and logos in the pictures are made up.</p>
+      <p>The names of other products and services belong to their owners. They’re only here to say what OpenTV works with.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

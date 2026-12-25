@@ -3,566 +3,452 @@
   This file is part of OpenTV.
   Copyright (C) 2026 The OpenTV Contributors
   Licensed under the GNU General Public License v3.0 or later.
-
-  Self-contained on purpose: no external CSS, no fonts, no analytics, no trackers.
-  Nothing here phones home except one call to api.github.com to find the newest build.
-
-  Nothing is hardcoded to a particular GitHub account either — the owner and repo are read
-  from this page's own URL at runtime, so the same file works whoever forks it.
+  How the website is put together: docs/WEBSITE.md
 -->
-<html lang="en">
+<html lang="en" class="no-js" data-root="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install OpenTV</title>
-<meta name="description" content="Free, open-source IPTV player for Google TV, Fire TV, Android TV, phones and tablets.">
-<style>
-  :root {
-    --bg: #07080c;
-    --surface: #0d0f16;
-    --surface-2: #171a24;
-    --line: #2a2f3d;
-    --text: #e8eaf0;
-    --muted: #a8aec0;
-    --accent: #7c93ff;
-    --accent-dim: #4b5db8;
-    --ok: #6bd6a0;
-    --warn: #ffca6b;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 56px 24px 96px; }
-
-  header { text-align: center; margin-bottom: 44px; }
-  .logo {
-    width: 74px; height: 74px; margin: 0 auto 20px; display: block;
-  }
-  h1 { font-size: 2.4rem; margin: 0 0 10px; letter-spacing: -0.02em; }
-  .tagline { color: var(--muted); font-size: 1.08rem; margin: 0; }
-  .pills { margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-  .pill {
-    border: 1px solid var(--line); border-radius: 999px;
-    padding: 5px 13px; font-size: .82rem; color: var(--muted);
-  }
-
-  .card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 14px; padding: 26px; margin: 22px 0;
-  }
-
-  /* --- The download box --- */
-  #release-box { text-align: center; }
-  .btn {
-    display: inline-block; background: var(--accent); color: #0a0c14;
-    font-weight: 650; font-size: 1.05rem; text-decoration: none;
-    padding: 15px 34px; border-radius: 10px; border: 0; cursor: pointer;
-    transition: transform .08s ease, background .15s ease;
-  }
-  .btn:hover { background: #93a6ff; }
-  .btn:active { transform: translateY(1px); }
-  .btn[aria-disabled="true"] {
-    background: var(--surface-2); color: var(--muted); cursor: not-allowed; pointer-events: none;
-  }
-  .meta { color: var(--muted); font-size: .88rem; margin-top: 12px; }
-  .status-line { margin: 0 0 18px; color: var(--muted); font-size: .95rem; }
-  .status-line.warn { color: var(--warn); }
-
-  /* --- The short URL to type into Downloader --- */
-  .url-label { color: var(--muted); font-size: .9rem; margin: 0 0 10px; }
-  .url-row { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; justify-content: center; }
-  code.url {
-    flex: 1 1 260px; min-width: 0;
-    background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px;
-    padding: 15px 18px; font-size: 1.28rem; font-weight: 600; letter-spacing: .01em;
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    color: var(--text); word-break: break-all; text-align: center;
-  }
-  .copy {
-    background: var(--surface-2); color: var(--text);
-    border: 1px solid var(--line); border-radius: 9px;
-    padding: 0 20px; font-size: .92rem; cursor: pointer; white-space: nowrap;
-  }
-  .copy:hover { border-color: var(--accent-dim); }
-
-  h2 { font-size: 1.35rem; margin: 40px 0 6px; letter-spacing: -0.01em; }
-  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
-  p { margin: 10px 0; }
-  ol, ul { margin: 10px 0; padding-left: 22px; }
-  li { margin: 7px 0; }
-  a { color: var(--accent); }
-  .muted { color: var(--muted); }
-  .small { font-size: .9rem; }
-
-  /* --- Device tabs --- */
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0; }
-  .tab {
-    background: var(--surface); color: var(--muted);
-    border: 1px solid var(--line); border-radius: 999px;
-    padding: 9px 17px; font-size: .92rem; cursor: pointer; font-family: inherit;
-  }
-  .tab[aria-selected="true"] {
-    background: var(--accent-dim); border-color: var(--accent-dim); color: #fff;
-  }
-  .panel[hidden] { display: none; }
-
-  kbd {
-    background: var(--surface-2); border: 1px solid var(--line); border-bottom-width: 2px;
-    border-radius: 5px; padding: 1px 7px; font-size: .87em;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  .path { color: var(--text); font-weight: 550; }
-
-  .note {
-    border-left: 3px solid var(--accent-dim); background: var(--surface);
-    padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 18px 0;
-    color: var(--muted); font-size: .94rem;
-  }
-  .note strong { color: var(--text); }
-
-  /* --- Feature grid --- */
-  .section-lead { color: var(--muted); margin: 6px 0 2px; }
-  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
-  @media (max-width: 620px) { .features { grid-template-columns: 1fr; } }
-  .feature {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 12px; padding: 18px 20px;
-  }
-  .feature h3 { margin: 0 0 8px; font-size: 1rem; color: var(--accent); }
-  .feature ul { margin: 0; padding-left: 18px; }
-  .feature li { margin: 6px 0; font-size: .93rem; }
-  .feature .new {
-    color: var(--ok); font-size: .74rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .04em; margin-left: 6px; vertical-align: 1px;
-  }
-
-  /* --- Screenshots --- */
-  .hero-shot {
-    width: 100%; border-radius: 14px; border: 1px solid var(--line);
-    display: block; margin: 0 0 8px;
-  }
-  .shot-caption { color: var(--muted); font-size: .86rem; text-align: center; margin: 0; }
-  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
-  @media (max-width: 620px) { .gallery { grid-template-columns: 1fr; } }
-  .gallery figure { margin: 0; }
-  .gallery img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
-  .gallery figcaption { color: var(--muted); font-size: .84rem; margin-top: 7px; text-align: center; }
-
-  footer {
-    margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line);
-    color: var(--muted); font-size: .89rem; text-align: center;
-  }
-  footer a { color: var(--muted); }
-</style>
+<title>OpenTV: free IPTV player for Android TV, Firestick and phones</title>
+<meta name="description" content="Free, open source IPTV player with a real TV guide (EPG), recording and catch-up. Plays Xtream Codes and M3U on Android TV, Firestick and phones. No ads.">
+<link rel="canonical" href="https://opentvproject.github.io/opentv/">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenTV">
+<meta property="og:title" content="OpenTV: free IPTV player for Android TV, Firestick and phones">
+<meta property="og:description" content="Free, open source IPTV player with a real TV guide (EPG), recording and catch-up. Plays Xtream Codes and M3U on Android TV, Firestick and phones. No ads.">
+<meta property="og:url" content="https://opentvproject.github.io/opentv/">
+<meta property="og:image" content="https://opentvproject.github.io/opentv/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenTV on a television, with its programme guide">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="./assets/img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="./assets/img/icon-180.png">
+<link rel="preload" href="./assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/site.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "MobileApplication",
+ "@id": "https://opentvproject.github.io/opentv/#app",
+ "name": "OpenTV",
+ "url": "https://opentvproject.github.io/opentv/",
+ "identifier": "app.opentv",
+ "sameAs": [
+  "https://play.google.com/store/apps/details?id=app.opentv",
+  "https://github.com/opentvproject/opentv"
+ ],
+ "description": "A free, open source IPTV player with a TV guide, recording, films and series, for Android TV, Google TV, Fire TV, phones and tablets.",
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "Android 6.0 or later, Android TV, Google TV, Fire OS",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "GBP"
+ },
+ "isAccessibleForFree": true,
+ "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "downloadUrl": "https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk",
+ "installUrl": "https://play.google.com/store/apps/details?id=app.opentv",
+ "releaseNotes": "https://github.com/opentvproject/opentv/releases",
+ "softwareHelp": "https://opentvproject.github.io/opentv/help/",
+ "image": "https://opentvproject.github.io/opentv/assets/img/icon-512.png",
+ "screenshot": [
+  "https://opentvproject.github.io/opentv/assets/img/tv-guide.webp",
+  "https://opentvproject.github.io/opentv/assets/img/tv-movies.webp",
+  "https://opentvproject.github.io/opentv/assets/img/tv-library.webp",
+  "https://opentvproject.github.io/opentv/assets/img/tv-multiview.webp",
+  "https://opentvproject.github.io/opentv/assets/img/ph-live.webp"
+ ],
+ "featureList": [
+  "TV guide (XMLTV)",
+  "Recording to the device, USB or a network drive",
+  "Catch-up",
+  "Films and series",
+  "Multiview with up to four channels",
+  "Radio",
+  "Casting to Chromecast, Google TV and DLNA",
+  "Sync between your own devices"
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "The OpenTV project",
+  "url": "https://opentvproject.github.io/opentv/",
+  "logo": "https://opentvproject.github.io/opentv/assets/img/icon-512.png",
+  "sameAs": [
+   "https://github.com/opentvproject/opentv",
+   "https://www.reddit.com/r/OpenTVProject/",
+   "https://play.google.com/store/apps/details?id=app.opentv"
+  ]
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "OpenTV",
+ "url": "https://opentvproject.github.io/opentv/",
+ "inLanguage": "en"
+}
+</script>
 </head>
 <body>
-<div class="wrap">
-
-  <header>
-    <svg class="logo" viewBox="0 0 108 108" aria-hidden="true">
-      <!-- Aerial -->
-      <path d="M38 20l16 14M70 20l-16 14" stroke="#4b5db8" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <!-- Screen -->
-      <rect x="16" y="34" width="76" height="54" rx="9" fill="#7c93ff"/>
-      <!-- Play mark -->
-      <path d="M46 47l22 14l-22 14z" fill="#07080c"/>
-    </svg>
-    <h1>OpenTV</h1>
-    <p class="tagline">A free, open-source IPTV player for your TV.</p>
-    <div class="pills">
-      <span class="pill">No account</span>
-      <span class="pill">No subscription</span>
-      <span class="pill">No servers of ours</span>
-      <span class="pill">GPL-3.0</span>
-    </div>
-  </header>
-
-  <img class="hero-shot" src="screenshots/01-guide.png" alt="OpenTV live TV guide with the current channel playing in the preview pane" loading="lazy">
-  <p class="shot-caption">The guide — the channel you're on keeps playing while you browse.</p>
-
-  <div class="card" id="stores">
-    <p class="status-line"><strong>Android TV, Google TV, phones and tablets:</strong> <a href="https://play.google.com/store/apps/details?id=app.opentv">get OpenTV on Google Play</a>, or the newest version as an APK below.<br>
-    <strong>Apple TV:</strong> <a href="https://apps.apple.com/app/id6841135471">get OpenTV on the App Store</a> (iPhone, iPad and Mac coming soon).</p>
-    <p class="meta">An honest review on the store helps other people find OpenTV. Found a bug? <a href="https://github.com/opentvproject/opentv/issues/new/choose">Tell us on GitHub</a>.</p>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 108 108" aria-hidden="true"><path d="M38 20l16 14M70 20l-16 14" stroke="#4b5db8" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="16" y="34" width="76" height="54" rx="9" fill="#7c93ff"/><path d="M46 47l22 14l-22 14z" fill="#07080c"/></svg>OpenTV</a>
+    <nav aria-label="Pages">
+      <a href="./features/">Features</a>
+      <a href="./install/">Install</a>
+      <a href="./help/">Help</a>
+      <a href="./privacy/">Privacy</a>
+      <a href="https://github.com/opentvproject/opentv">GitHub</a>
+    </nav>
   </div>
+</header>
+<main id="main">
 
-  <div class="card" id="release-box">
-    <p class="status-line" id="status">Checking for the latest build…</p>
-    <a class="btn" id="download" href="#" aria-disabled="true">Download APK</a>
-    <p class="meta" id="release-meta"></p>
-  </div>
-
-  <div class="card">
-    <p class="url-label">On a TV, type this into the <strong>Downloader</strong> app:</p>
-    <div class="url-row">
-      <code class="url" id="short-url">…</code>
-      <button class="copy" id="copy-btn" type="button">Copy</button>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>The open source IPTV player with a proper TV guide</h1>
+      <p class="lead">OpenTV plays the channels, films and series of your own provider on Android TV, Google TV, Firestick, phones and tablets. It’s free, shows no ads and wants no account.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=app.opentv">Install from Google Play</a>
+        <a class="btn" href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">Download the APK</a>
+      </div>
+      <p class="ver"><span data-version>The APK is always the newest version</span>. For Android 6.0 and newer. <a href="https://github.com/opentvproject/opentv/releases/latest">What’s new</a></p>
+      <div class="ontv">
+        <p><b>On a Firestick or another TV box?</b> The Downloader code is <b class="code">6398449</b>. Or type this address:</p>
+        <div class="addr"><code id="short" data-short>opentvproject.github.io/<wbr>opentv/apk</code><button class="btn btn-small" type="button" data-copy="#short" hidden>Copy</button></div>
+      </div>
     </div>
-    <p class="meta">It redirects straight to the newest APK, so it never goes out of date.</p>
-  </div>
-
-  <h2>What you get</h2>
-  <p class="section-lead small">A full IPTV player — you bring the playlist, it does the rest. Everything below is in the app today.</p>
-
-  <div class="features">
-    <div class="feature">
-      <h3>Live TV &amp; guide</h3>
-      <ul>
-        <li>Full EPG guide (XMLTV) that scrolls, survives restarts and refreshes in the background</li>
-        <li>Live preview — the highlighted channel plays, muted, in the guide</li>
-        <li>Catch-up / archive on providers that offer it</li>
-        <li>Programme reminders</li>
-        <li>Channel numbers, direct number entry and a last-channel button</li>
-        <li>Comes back by itself when a channel breaks off<span class="new">new</span></li>
-        <li>Radio in a tab of its own, playing on with the screen off<span class="new">new</span></li>
-        <li>Sports: every match in your guide, day by day<span class="new">new</span></li>
-      </ul>
-    </div>
-    <div class="feature">
-      <h3>Recording (DVR)</h3>
-      <ul>
-        <li>Record to the box, a plugged-in USB / external drive, or a NAS over SMB or NFS</li>
-        <li>Schedule from the guide, or series-link a whole show</li>
-        <li>Scheduled and failed recordings show when they were set, with one-tap retry</li>
-        <li>Keeps recording when you leave the app or the TV sleeps</li>
-        <li>Play recordings back in-app — even from your other devices</li>
-      </ul>
-    </div>
-    <div class="feature">
-      <h3>Movies &amp; series</h3>
-      <ul>
-        <li>Cinematic Movies &amp; Shows &mdash; big artwork, cast, director and genre</li>
-        <li>&ldquo;More with this cast&rdquo; and by-genre rows, Plex-style</li>
-        <li>Optional TMDB back-fill for missing posters and synopsis &mdash; your own free key, kept on-device</li>
-        <li>Loads instantly &mdash; the catalogue is cached, not re-fetched each time</li>
-        <li>Video-on-demand with resume and Continue Watching</li>
-        <li>Skip the intro and the recap; ticks on what you have watched<span class="new">new</span></li>
-        <li>Per-profile watch history</li>
-        <li>One search across channels, movies and shows</li>
-      </ul>
-    </div>
-    <div class="feature">
-      <h3>Channel management</h3>
-      <ul>
-        <li>Channel Manager: browse by category, hide or favourite</li>
-        <li>Manage from a phone or laptop — rename, reorder, hide, favourite</li>
-        <li>Keep multiple providers separate instead of merged</li>
-        <li>Parental PIN and hidden categories</li>
-      </ul>
-    </div>
-    <div class="feature">
-      <h3>Player</h3>
-      <ul>
-        <li>Cast to a Chromecast, a Google TV or a TV with DLNA from your phone<span class="new">new</span></li>
-        <li>Subtitle, audio-track, quality and aspect-ratio pickers</li>
-        <li>Set the timing and style of subtitles<span class="new">new</span></li>
-        <li>Sound delay for when lips and voices don&rsquo;t match<span class="new">new</span></li>
-        <li>Choose what the arrow buttons of your remote do<span class="new">new</span></li>
-        <li>Picture-in-picture</li>
-        <li>HLS and MPEG-TS streams</li>
-        <li>Hand off to VLC or MX Player; sleep timer</li>
-      </ul>
-    </div>
-    <div class="feature">
-      <h3>Setup &amp; sync</h3>
-      <ul>
-        <li>Xtream login, or an M3U playlist with XMLTV guide</li>
-        <li>Your own Plex, Jellyfin or Emby server, or an HDHomeRun tuner<span class="new">new</span></li>
-        <li>Set up from your phone by scanning a code, or on the TV</li>
-        <li>Free sync between your own devices — favourites, history, even recordings — over your wifi or Tailscale, with no server</li>
-        <li>Multiple profiles, and a choice of colour themes<span class="new">new</span></li>
-      </ul>
+    <div class="stage">
+      <div class="tv"><img src="./assets/img/tv-guide.webp" srcset="./assets/img/tv-guide-960.webp 960w, ./assets/img/tv-guide.webp 1600w" sizes="(max-width: 899px) 92vw, 760px" width="1600" height="900" alt="OpenTV’s TV guide on a television: a channel plays in the corner, the evening’s programmes are listed below"></div>
+      <div class="phone"><img src="./assets/img/ph-live.webp" srcset="./assets/img/ph-live-360.webp 360w, ./assets/img/ph-live.webp 720w" sizes="(max-width: 899px) 20vw, 170px" width="720" height="1600" alt="OpenTV on a phone: channels with what is on now"></div>
     </div>
   </div>
+</section>
 
-  <div class="note">
-    <strong>Free, forever.</strong> No account, no subscription, no servers of ours — happy with a
-    coffee, but nothing is ever paywalled. It's open-source (GPL-3.0), self-updating, translated
-    into 31 languages, and runs on Android TV, Fire TV, Google TV, phones and tablets.
-  </div>
-
-  <h2>Screenshots</h2>
-  <div class="gallery">
-    <figure><img src="screenshots/02-recordings.png" alt="Recordings and reminders" loading="lazy"><figcaption>Recordings &amp; reminders</figcaption></figure>
-    <figure><img src="screenshots/04-movies.png" alt="Movies with Continue Watching" loading="lazy"><figcaption>Movies &amp; series, with resume</figcaption></figure>
-    <figure><img src="screenshots/03-cloud-sync.png" alt="Sync between your own devices" loading="lazy"><figcaption>Free sync between your devices</figcaption></figure>
-    <figure><img src="screenshots/05-settings.png" alt="OpenTV settings" loading="lazy"><figcaption>Settings</figcaption></figure>
-    <figure><img src="screenshots/06-about.png" alt="About OpenTV" loading="lazy"><figcaption>About</figcaption></figure>
-  </div>
-
-  <h2>How to install</h2>
-  <p class="muted small">
-    Android won't install apps from outside the Play Store until you allow it. That's a
-    sensible default — you're about to turn it off for one app, so it's worth knowing that's
-    what you're doing.
-  </p>
-
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-google" aria-selected="true" aria-controls="panel-google">Chromecast with Google TV</button>
-    <button class="tab" role="tab" id="tab-androidtv" aria-selected="false" aria-controls="panel-androidtv">Android TV box</button>
-    <button class="tab" role="tab" id="tab-fire" aria-selected="false" aria-controls="panel-fire">Fire TV Stick</button>
-    <button class="tab" role="tab" id="tab-phone" aria-selected="false" aria-controls="panel-phone">Phone or tablet</button>
-  </div>
-
-  <section class="panel" id="panel-google" role="tabpanel" aria-labelledby="tab-google">
-    <h3>1. Get the Downloader app</h3>
-    <ol>
-      <li>From the Google TV home screen, search for <strong>Downloader</strong> (the orange icon, by AFTVnews) and install it.</li>
+<section class="sec sec-line">
+  <div class="wrap own">
+    <div class="text">
+      <h2>You bring the channels</h2>
+      <p class="lead" style="margin-top:16px">OpenTV is a player, like a television set without an aerial. It comes with no channels, playlists or films. You add the service you already have, or the media server you have at home.</p>
+      <p class="muted" style="margin-top:14px">The project has nothing to do with any provider, sells no subscriptions and can’t help you find one.</p>
+    </div>
+    <ol class="steps">
+      <li><i>1</i> <div><b>Install OpenTV</b> <span>From Google Play, or with the APK on a Firestick. <a href="./install/">Step by step</a></span></div></li>
+      <li><i>2</i> <div><b>Add what you have</b> <span>Scan the code on the TV and type your login or playlist on the phone. <a href="./help/#add">What to enter</a></span></div></li>
+      <li><i>3</i> <div><b>Watch</b> <span>Channels, guide, films and series load by themselves. The first time can take a few minutes with a very large service.</span></div></li>
     </ol>
+  </div>
+</section>
 
-    <h3>2. Allow it to install apps</h3>
-    <ol>
-      <li>Go to <span class="path">Settings → System → Apps → Security &amp; restrictions → Unknown sources</span>.</li>
-      <li>Turn the switch <strong>on</strong> for <strong>Downloader</strong>.</li>
-    </ol>
-    <p class="muted small">
-      Some Google TV builds hide this until you've tried and failed to install once. If you
-      can't find it, carry on to step 3 — the prompt will appear when it's needed and take you
-      straight there.
-    </p>
+<section class="sec sec-line" id="whats-on">
+  <div class="wrap">
+    <h2>What’s on</h2>
+    <p class="lead">Everything OpenTV does, laid out like a guide. The full list, with every function explained, is on the <a href="./features/">features page</a>.</p>
+    <div class="guide" role="group" aria-label="What OpenTV does, as a programme guide">
+      <div class="g-now" aria-hidden="true">
+        <div class="g-pic"><img src="./assets/img/tv-guide-960.webp" width="960" height="540" alt="The programme guide on a TV, with the channel you are on playing in the corner" loading="lazy"></div>
+        <div class="g-say">
+          <div class="g-of">1 Live TV and guide</div>
+          <h3>TV guide</h3>
+          <p>Channels down the side, the evening across the top, days ahead. It reads your provider’s EPG or any XMLTV address.</p>
+          <a class="more" href="./features/#live" tabindex="-1">Read more</a>
+        </div>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-guide-960.webp" data-alt="The programme guide on a TV, with the channel you are on playing in the corner">
+        <a class="g-ch" href="./features/#live"><i>1</i> Live TV and guide</a>
+        <ul class="g-ps">
+          <li><a href="./features/#live"><b>TV guide</b> <span>Channels down the side, the evening across the top, days ahead. It reads your provider’s EPG or any XMLTV address.</span></a></li>
+          <li><a href="./features/#live"><b>Live preview</b> <span>The channel you’re on keeps playing in the corner while you look around.</span></a></li>
+          <li><a href="./features/#live" data-pic="./assets/img/tv-compact-960.webp" data-alt="The compact guide on a TV, with eight channels on the screen"><b>Compact guide</b> <span>Eight channels on the screen instead of four, with longer descriptions.</span></a></li>
+          <li><a href="./features/#live"><b>Guide search</b> <span>Type a name and see every time it’s on.</span></a></li>
+          <li><a href="./features/#live"><b>Reminders</b> <span>Get a nudge before a programme starts, or let OpenTV switch over for you.</span></a></li>
+          <li><a href="./features/#live"><b>Pause live TV</b> <span>Stop, go back, carry on. OpenTV can keep the last five minutes, or up to two hours.</span></a></li>
+        </ul>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-library-960.webp" data-alt="Planned, running and finished recordings on a TV">
+        <a class="g-ch" href="./features/#recording"><i>2</i> Recording</a>
+        <ul class="g-ps">
+          <li><a href="./features/#recording"><b>Now or later</b> <span>Record what’s on, or pick any programme in the guide. It can start a little early and end a little late.</span></a></li>
+          <li><a href="./features/#recording"><b>The whole series</b> <span>Record every episode by itself, or the same time every day or week.</span></a></li>
+          <li><a href="./features/#recording"><b>USB drive or NAS</b> <span>Recordings go on the device, on a USB drive or on your own network drive.</span></a></li>
+          <li><a href="./features/#recording"><b>Watch while it records</b> <span>Start from the beginning while the end is still on air.</span></a></li>
+          <li><a href="./features/#recording"><b>Catch-up</b> <span>If your provider keeps past programmes, choose one in the guide and watch it now.</span></a></li>
+        </ul>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-movies-960.webp" data-alt="Films with their posters on a TV">
+        <a class="g-ch" href="./features/#films"><i>3</i> Films and series</a>
+        <ul class="g-ps">
+          <li><a href="./features/#films"><b>Posters, cast and story</b> <span>Every film and series has a page of its own, and rows with more of the same.</span></a></li>
+          <li><a href="./features/#films"><b>Continue watching</b> <span>Stop anywhere and go on from there. Everybody at home can have a profile.</span></a></li>
+          <li><a href="./features/#films"><b>Skip the intro</b> <span>By itself, with a button, or not at all.</span></a></li>
+          <li><a href="./features/#films"><b>Download</b> <span>Take a film, an episode or a whole season with you.</span></a></li>
+          <li><a href="./features/#films"><b>Subtitles your way</b> <span>Set their size, colour and timing, or add a file of your own.</span></a></li>
+        </ul>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-multiview-960.webp" data-alt="Football, tennis and the news at the same time on a TV">
+        <a class="g-ch" href="./features/#more"><i>4</i> Sport, radio, Multiview</a>
+        <ul class="g-ps">
+          <li><a href="./features/#more" data-pic="./assets/img/tv-sports-960.webp" data-alt="The Sports page on a TV, with what is on now and later"><b>Sports page</b> <span>Every match in your guide, day by day, with the channel that shows it.</span></a></li>
+          <li><a href="./features/#more"><b>Four channels at once</b> <span>Watch up to four side by side, choose which one you hear, and save the set.</span></a></li>
+          <li><a href="./features/#more" data-pic="./assets/img/tv-radio-960.webp" data-alt="The Radio page on a TV"><b>Radio</b> <span>The stations have a page of their own, and play on with the screen off.</span></a></li>
+        </ul>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-player-960.webp" data-alt="A film playing on a TV, with the subtitle menu open">
+        <a class="g-ch" href="./features/#player"><i>5</i> The player</a>
+        <ul class="g-ps">
+          <li><a href="./features/#player"><b>Cast to the TV</b> <span>From your phone to a Chromecast, a Google TV or a TV with DLNA.</span></a></li>
+          <li><a href="./features/#player"><b>Picture-in-picture</b> <span>Keep watching in a small window while you do something else.</span></a></li>
+          <li><a href="./features/#player"><b>Sound in step</b> <span>Shift the sound until voices and lips match.</span></a></li>
+          <li><a href="./features/#player"><b>Dolby and DTS</b> <span>OpenTV brings its own decoders for devices that have none.</span></a></li>
+          <li><a href="./features/#player"><b>Sleep timer</b> <span>Fall asleep; OpenTV stops by itself.</span></a></li>
+          <li><a href="./features/#player"><b>Your remote</b> <span>Choose what the arrow buttons do while you watch.</span></a></li>
+        </ul>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-health-960.webp" data-alt="The page that finds out why a stream struggles">
+        <a class="g-ch" href="./features/#fix"><i>6</i> When a channel buffers</a>
+        <ul class="g-ps">
+          <li><a href="./features/#fix"><b>Fix my streams</b> <span>Finds out whether it’s your network, your provider or the channel.</span></a></li>
+          <li><a href="./features/#fix"><b>Steadier copy</b> <span>Many providers carry a channel several times. OpenTV can move to the copy that arrives in time.</span></a></li>
+          <li><a href="./features/#fix"><b>Nightly check</b> <span>Tests your channels at three in the morning and remembers the best copy of each.</span></a></li>
+          <li><a href="./features/#fix"><b>Weekly report</b> <span>A grade from A to E for how your service did.</span></a></li>
+        </ul>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-channels-960.webp" data-alt="The channel manager on a TV">
+        <a class="g-ch" href="./features/#channels"><i>7</i> Your channels</a>
+        <ul class="g-ps">
+          <li><a href="./features/#channels"><b>Favourites, in your order</b> <span>Star what you watch and put it in the order you like.</span></a></li>
+          <li><a href="./features/#channels"><b>Hide the rest</b> <span>Hide channels, whole categories or everything with a country prefix. Undo is always there.</span></a></li>
+          <li><a href="./features/#channels"><b>Rename from a laptop</b> <span>Open the channel manager in a browser on your phone or computer.</span></a></li>
+          <li><a href="./features/#channels"><b>PIN lock</b> <span>Lock single channels and hidden categories.</span></a></li>
+        </ul>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-providers-960.webp" data-alt="The page for adding a provider">
+        <a class="g-ch" href="./features/#services"><i>8</i> What it plays</a>
+        <ul class="g-ps">
+          <li><a href="./features/#services"><b>Xtream Codes</b> <span>Address, user name and password: channels, films, series and guide.</span></a></li>
+          <li><a href="./features/#services"><b>M3U playlist</b> <span>By link or from a file, with an XMLTV guide next to it.</span></a></li>
+          <li><a href="./features/#services"><b>Stalker portal</b> <span>Live TV, films and series with the portal’s address and a MAC address.</span></a></li>
+          <li><a href="./features/#services"><b>Plex, Jellyfin, Emby</b> <span>Your own server, found on your network.</span></a></li>
+          <li><a href="./features/#services"><b>HDHomeRun, Tvheadend</b> <span>The aerial at home, in the same guide as everything else.</span></a></li>
+          <li><a href="./features/#services"><b>Stremio <span class="nb">add-ons</span></b> <span>The ones you bring yourself.</span></a></li>
+        </ul>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-sync-960.webp" data-alt="The page for syncing devices">
+        <a class="g-ch" href="./features/#devices"><i>9</i> All your devices</a>
+        <ul class="g-ps">
+          <li><a href="./features/#devices"><b>Set up by phone</b> <span>Scan a code on the TV and type on your phone.</span></a></li>
+          <li><a href="./features/#devices"><b>Sync at home</b> <span>Favourites and history go from device to device over your own network.</span></a></li>
+          <li><a href="./features/#devices"><b>Copy everything</b> <span>A new TV gets it all in one go, encrypted and behind a code.</span></a></li>
+          <li><a href="./features/#devices"><b>Backup</b> <span>To a file, a USB drive or your NAS, and back again.</span></a></li>
+        </ul>
+      </div>
+      <div class="g-row" data-pic="./assets/img/tv-themes-960.webp" data-alt="The guide in amber, green, violet and a light theme">
+        <a class="g-ch" href="./features/#look"><i>10</i> Look and language</a>
+        <ul class="g-ps">
+          <li><a href="./features/#look"><b>Ten colour themes</b> <span>Dark, light or like the system, and pure black for an OLED.</span></a></li>
+          <li><a href="./features/#look"><b>Larger or smaller</b> <span>The whole app or only the guide, from 70 to 130 per cent.</span></a></li>
+          <li><a href="./features/#look"><b>31 languages</b> <span>From Arabic to Vietnamese. Corrections are welcome.</span></a></li>
+          <li><a href="./features/#look"><b>Voice search</b> <span>Say it instead of typing it.</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="keys">Use the arrow keys like a remote: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd>, or a number to jump to a row. <kbd>Enter</kbd> opens it.</p>
+  </div>
+</section>
 
-    <h3>3. Download and install</h3>
-    <ol>
-      <li>Open Downloader and type the address from the box above into the URL field.</li>
-      <li>Press <strong>Go</strong>. It'll download the APK.</li>
-      <li>When it finishes, choose <strong>Install</strong>, then <strong>Done</strong>.</li>
-      <li>Choose <strong>Delete</strong> when Downloader offers — it's just clearing the copy it saved.</li>
-    </ol>
+<section class="sec sec-line">
+  <div class="wrap">
+    <div class="split">
+      <figure class="tv"><img src="./assets/img/tv-movies.webp" srcset="./assets/img/tv-movies-960.webp 960w, ./assets/img/tv-movies.webp 1600w" sizes="(max-width: 899px) 92vw, 780px" width="1600" height="900" alt="The film page on a television: three films to carry on with, and rows of posters" loading="lazy"></figure>
+      <div class="split-say">
+        <h2>Films and series get a shelf of their own</h2>
+        <p>Posters, cast, director and story, whatever your service sends. Stop on the sofa and go on in bed: OpenTV keeps your place, for everybody in the family.</p>
+        <p>Intros can be skipped, whole seasons can be downloaded, and what you’ve finished gets a tick.</p>
+        <a class="more" href="./features/#films">More about films and series</a>
+      </div>
+    </div>
+    <div class="pair">
+      <div>
+        <figure class="tv"><img src="./assets/img/tv-library.webp" srcset="./assets/img/tv-library-960.webp 960w, ./assets/img/tv-library.webp 1600w" sizes="(max-width: 680px) 92vw, 580px" width="1600" height="900" alt="The library on a television, with a planned, a running and two finished recordings" loading="lazy"></figure>
+        <h2>Record tonight, watch on Sunday</h2>
+        <p>Record a programme, a series or a time of day. Recordings go on the box, a USB drive or your own network drive, where every OpenTV in the house can play them.</p>
+        <a class="more" href="./features/#recording">More about recording</a>
+      </div>
+      <div>
+        <figure class="tv"><img src="./assets/img/tv-multiview.webp" srcset="./assets/img/tv-multiview-960.webp 960w, ./assets/img/tv-multiview.webp 1600w" sizes="(max-width: 680px) 92vw, 580px" width="1600" height="900" alt="Multiview on a television: football large on the left, tennis and the news on the right" loading="lazy"></figure>
+        <h2>Up to four channels at once</h2>
+        <p>Put up to four channels side by side, choose which one you hear, and keep the set for next week. Your provider has to allow that many streams at once.</p>
+        <a class="more" href="./features/#more">More about sport, radio and Multiview</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h3>4. Find it</h3>
-    <p>
-      Sideloaded apps often don't show on the Google TV home row. Look in
-      <span class="path">Settings → Apps → See all apps</span>, or install
-      <strong>Sideload Launcher</strong> to pin it somewhere you can reach with the remote.
-    </p>
-  </section>
+<section class="sec sec-line">
+  <div class="wrap">
+    <div class="split split-b">
+      <div class="split-say">
+        <h2>It’s all on your phone, too</h2>
+        <p>The same app, turned upright. Watch on the train, send a channel or a film to the TV, or listen to the radio with the screen off.</p>
+        <p>It’s also the easiest place to begin: scan the code on your TV and type your provider’s details on the phone.</p>
+        <a class="more" href="./features/#devices">More about using several devices</a>
+      </div>
+      <div class="phones">
+        <div class="phone"><img src="./assets/img/ph-sports.webp" srcset="./assets/img/ph-sports-360.webp 360w, ./assets/img/ph-sports.webp 720w" sizes="(max-width: 680px) 62vw, 300px" width="720" height="1600" alt="The Sports page on a phone, with the matches that are on now and later" loading="lazy"></div>
+        <div class="phone"><img src="./assets/img/ph-movies.webp" srcset="./assets/img/ph-movies-360.webp 360w, ./assets/img/ph-movies.webp 720w" sizes="(max-width: 680px) 62vw, 300px" width="720" height="1600" alt="Films with their posters on a phone" loading="lazy"></div>
+        <div class="phone"><img src="./assets/img/ph-film.webp" srcset="./assets/img/ph-film-360.webp 360w, ./assets/img/ph-film.webp 720w" sizes="(max-width: 680px) 62vw, 300px" width="720" height="1600" alt="The page of a film on a phone, with buttons to watch and to download it" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section class="panel" id="panel-androidtv" role="tabpanel" aria-labelledby="tab-androidtv" hidden>
-    <p class="muted small">Onn boxes, Nvidia Shield, Ugoos, and TVs with Android TV or Google TV built in.</p>
-    <ol>
-      <li>Install <strong>Downloader</strong> from the Play Store.</li>
-      <li>Go to <span class="path">Settings → Apps → Security &amp; restrictions → Unknown sources</span> and enable <strong>Downloader</strong>.
-        On older Android TV builds it's <span class="path">Settings → Device Preferences → Security &amp; restrictions</span>.</li>
-      <li>Open Downloader, type the address from the box above, press <strong>Go</strong>.</li>
-      <li>Choose <strong>Install</strong> when the download finishes.</li>
-    </ol>
-    <h3>Or, if you have adb set up</h3>
-    <p>Faster and less fiddly if you already use it:</p>
-    <ul>
-      <li>Enable <span class="path">Developer options → USB debugging</span> on the box.</li>
-      <li>On your computer: <kbd>adb connect &lt;box-ip&gt;:5555</kbd> then <kbd>adb install opentv.apk</kbd></li>
+<section class="sec sec-line" id="services">
+  <div class="wrap">
+    <h2>Plays Xtream Codes, M3U and your own server</h2>
+    <p class="lead">Several at once, if you like. Each one can be switched off, or used only for its channels, films or series.</p>
+    <table class="tbl">
+      <thead><tr><th scope="col">You have</th><th scope="col">You enter</th><th scope="col">You get</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Xtream Codes login</th><td data-l="You enter">Address, user name and password</td><td data-l="You get">Channels, films, series, guide, catch-up</td></tr>
+        <tr><th scope="row">M3U or M3U8 playlist</th><td data-l="You enter">The link, or the file itself</td><td data-l="You get">Channels and radio, with a guide from any XMLTV address</td></tr>
+        <tr><th scope="row">Stalker portal</th><td data-l="You enter">The portal’s address and a MAC address</td><td data-l="You get">Channels, films, series</td></tr>
+        <tr><th scope="row">Plex, Jellyfin or Emby</th><td data-l="You enter">Nothing but your sign-in; the server is found on your network</td><td data-l="You get">Films and series with your ticks; live TV from Jellyfin and Emby</td></tr>
+        <tr><th scope="row">HDHomeRun tuner</th><td data-l="You enter">Nothing, it’s found on your network</td><td data-l="You get">The channels from your aerial or cable, with a guide</td></tr>
+        <tr><th scope="row">Tvheadend server</th><td data-l="You enter">Its playlist address</td><td data-l="You get">Channels, with its guide</td></tr>
+        <tr><th scope="row">Stremio add-ons</th><td data-l="You enter">The address of an add-on you use</td><td data-l="You get">Its lists and what it has direct links for</td></tr>
+      </tbody>
+    </table>
+    <a class="more" href="./help/#add">How to add your provider</a>
+  </div>
+</section>
+
+<section class="sec sec-line" id="devices">
+  <div class="wrap">
+    <h2>One IPTV app for the TV, the Firestick and the phone</h2>
+    <table class="tbl">
+      <thead><tr><th scope="col">Device</th><th scope="col">Where to get it</th><th scope="col">Good to know</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Android TV and Google TV</th><td><a href="https://play.google.com/store/apps/details?id=app.opentv">Google Play</a> or the <a href="./install/#google-tv">APK</a></td><td>TVs, Chromecast with Google TV and TV boxes. Made for the remote.</td></tr>
+        <tr><th scope="row">Firestick and Fire TV</th><td><a href="./install/#fire-tv">APK with the Downloader app</a></td><td>With Fire OS 6 or higher. Amazon’s newest sticks can’t run Android apps: <a href="./install/#which">which ones</a>.</td></tr>
+        <tr><th scope="row">Android phones and tablets</th><td><a href="https://play.google.com/store/apps/details?id=app.opentv">Google Play</a> or the <a href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">APK</a></td><td>Android 6.0 or newer. Casts to your TV.</td></tr>
+        <tr><th scope="row">Apple TV</th><td><a href="https://apps.apple.com/app/id6841135471">App Store</a></td><td>A separate app, made for Apple’s devices. It costs money there and isn’t open source.</td></tr>
+        <tr><th scope="row">iPhone, iPad and Mac</th><td><a href="https://testflight.apple.com/join/cA4pm1Ad">Free beta on TestFlight</a></td><td>The same Apple app, while places last. It isn’t in the App Store yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec sec-line">
+  <div class="wrap own">
+    <div>
+      <h2>Open, so it can’t vanish</h2>
+      <ul class="facts">
+        <li>Free, with nothing locked</li>
+        <li>No ads</li>
+        <li>No account</li>
+        <li>No tracking, no statistics</li>
+        <li>No server of ours in between</li>
+        <li>Open source, <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GPL 3.0 or later</a></li>
+      </ul>
+    </div>
+    <div class="text prose">
+      <p class="lead">Too many good TV apps sold a “lifetime” licence and were gone a year later. OpenTV’s source code is public. If its makers stopped tomorrow, anybody could carry on.</p>
+      <p class="muted">Every version is built by GitHub from the public code, and the record of how it was built is public as well. You don’t have to take our word for what’s inside: read it, or build it yourself.</p>
+      <p class="muted">What you type into OpenTV stays on your device and goes only to the services you chose. The <a href="./privacy/">privacy page</a> lists every address the app can contact, and why.</p>
+      <p><a class="more" style="margin-top:0" href="https://github.com/opentvproject/opentv">Read the code on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-line" id="community">
+  <div class="wrap own">
+    <div class="text">
+      <h2>Ask, report, join in</h2>
+      <p class="lead" style="margin-top:14px">Most of what’s new in OpenTV began with somebody’s report or idea.</p>
+    </div>
+    <ul class="links" style="margin-top:0">
+      <li><a href="https://www.reddit.com/r/OpenTVProject/"><b>Reddit</b> <span>Questions, ideas and news in r/OpenTVProject</span></a></li>
+      <li><a href="https://github.com/opentvproject/opentv/issues/new/choose"><b>Report a problem</b> <span>On GitHub, with a free account there</span></a></li>
+      <li><a href="https://github.com/opentvproject/opentv/releases"><b>What’s new</b> <span>Every version and what changed in it</span></a></li>
+      <li><a href="https://github.com/opentvproject/opentv/issues"><b>What’s next</b> <span>Ideas and open reports, and where to add yours</span></a></li>
+      <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md"><b>Lend a hand</b> <span>Code, translations, or a device we don’t have</span></a></li>
     </ul>
-  </section>
-
-  <section class="panel" id="panel-fire" role="tabpanel" aria-labelledby="tab-fire" hidden>
-    <p class="muted small">Fire OS hides this in a different place from Android TV.</p>
-    <ol>
-      <li>Go to <span class="path">Settings → My Fire TV → About</span> and click the name of your device <strong>seven times</strong> to unlock Developer options.</li>
-      <li>Back out one level, open <span class="path">Developer options</span>, and turn on
-        <strong>Install unknown apps</strong> (older sticks call it <strong>Apps from Unknown Sources</strong>).</li>
-      <li>Install <strong>Downloader</strong> from the Amazon Appstore.</li>
-      <li>If you turned on <em>Install unknown apps</em>, enable the switch for <strong>Downloader</strong> in that list.</li>
-      <li>Open Downloader, type the address from the box above, press <strong>Go</strong>, then <strong>Install</strong>.</li>
-    </ol>
-    <p class="muted small">
-      Fire TV Stick Lite and older 1st-gen sticks are slow with large channel lists. It'll work;
-      expect the first catalogue sync to take a while.
-    </p>
-  </section>
-
-  <section class="panel" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" hidden>
-    <ol>
-      <li>Open this page on the phone and tap <strong>Download APK</strong> above.</li>
-      <li>Your browser will warn you about the file type — that warning is expected for any APK not from the Play Store.</li>
-      <li>Open the downloaded file. Android will ask whether to allow your browser to install apps; allow it, then install.</li>
-    </ol>
-    <p class="muted small">
-      Worth doing first even if the TV is the real target — it's far quicker to find out
-      whether your provider details work using a touchscreen than a remote.
-    </p>
-  </section>
-
-  <h2>Is this safe to install?</h2>
-  <p class="small muted">
-    Fair question, and you shouldn't take anyone's word for it. Every APK here is built by
-    GitHub Actions from a public commit, and the build log is public too — you can read exactly
-    what went into it, and rebuild it yourself from the same source to check you get the same
-    thing. That's a stronger guarantee than a Play Store listing gives you, and it's the whole
-    reason this project is open in the first place.
-  </p>
-
-  <div class="note">
-    <strong>OpenTV supplies no channels.</strong> It's a player, like VLC. You point it at an
-    IPTV service you already pay for. The project has no affiliation with any provider and
-    doesn't help you find one.
   </div>
+</section>
 
-  <footer>
-    <p>
-      <a href="#" id="repo-link">Source on GitHub</a> ·
-      <a href="#" id="issues-link">Report a bug</a> ·
-      <a href="#" id="licence-link">GPL-3.0</a>
-    </p>
-    <p class="small">Your provider details stay on your device. There is no OpenTV account and no OpenTV server.</p>
-  </footer>
+<section class="sec sec-line" id="support">
+  <div class="wrap own">
+    <h2>Say thanks</h2>
+    <div class="text">
+      <p class="lead">OpenTV is free and stays free. If it saved you some money or some trouble, you can put something in the hat. An honest review on Google Play helps just as much.</p>
+      <div class="btns" style="margin-top:20px">
+        <a class="btn" href="https://www.paypal.com/donate/?business=leetobin1982@gmail.com&amp;item_name=Support+OpenTV&amp;no_recurring=0&amp;currency_code=GBP">PayPal</a>
+        <a class="btn" href="https://github.com/sponsors/legionnaireneyland">GitHub Sponsors</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=app.opentv">Write a review</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-</div>
-
-<script>
-(function () {
-  "use strict";
-
-  // ---- Device tabs -------------------------------------------------------------------------
-  // Wired first, deliberately. Everything below can bail out early when the page is opened
-  // somewhere it cannot resolve a repo from, and the instructions must still work there.
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      tabs.forEach(function (other) {
-        var selected = other === tab;
-        other.setAttribute("aria-selected", String(selected));
-        document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
-      });
-    });
-  });
-
-  // ---- Work out which repo this page belongs to -------------------------------------------
-  // Nothing is hardcoded to one GitHub account, so a fork's copy of this page points at the
-  // fork's own releases without anyone editing it.
-  function resolveRepo() {
-    var host = location.hostname;                       // e.g. someone.github.io
-    var segments = location.pathname.split("/").filter(Boolean);
-
-    if (/\.github\.io$/i.test(host)) {
-      var owner = host.replace(/\.github\.io$/i, "");
-      // A project site lives at /<repo>/; a user site (owner.github.io) has no repo segment.
-      var repo = segments.length ? segments[0] : owner + ".github.io";
-      return { owner: owner, repo: repo };
-    }
-    return null; // custom domain or opened from disk — handled below
-  }
-
-  var target = resolveRepo();
-  var statusEl = document.getElementById("status");
-  var buttonEl = document.getElementById("download");
-  var metaEl = document.getElementById("release-meta");
-  var shortUrlEl = document.getElementById("short-url");
-
-  // ---- The short URL people type into Downloader ------------------------------------------
-  var shortUrl = location.host + location.pathname.replace(/\/?$/, "/") + "apk";
-  shortUrlEl.textContent = shortUrl;
-
-  document.getElementById("copy-btn").addEventListener("click", function () {
-    var button = this;
-    var done = function () {
-      button.textContent = "Copied";
-      setTimeout(function () { button.textContent = "Copy"; }, 1600);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText("https://" + shortUrl).then(done, done);
-    } else {
-      done();
-    }
-  });
-
-  // ---- Footer links ------------------------------------------------------------------------
-  if (target) {
-    var base = "https://github.com/" + target.owner + "/" + target.repo;
-    document.getElementById("repo-link").href = base;
-    document.getElementById("issues-link").href = base + "/issues/new/choose";
-    document.getElementById("licence-link").href = base + "/blob/main/LICENSE";
-  }
-
-  // ---- Find the newest published build -----------------------------------------------------
-  function humanSize(bytes) {
-    if (!bytes) return "";
-    return (bytes / 1048576).toFixed(1) + " MB";
-  }
-
-  function humanDate(iso) {
-    try {
-      return new Date(iso).toLocaleDateString(undefined, {
-        year: "numeric", month: "long", day: "numeric"
-      });
-    } catch (e) { return ""; }
-  }
-
-  function noBuildYet(reason) {
-    statusEl.textContent = reason;
-    statusEl.className = "status-line warn";
-    buttonEl.textContent = "No build published yet";
-    buttonEl.setAttribute("aria-disabled", "true");
-  }
-
-  if (!target) {
-    noBuildYet("Open this page from its GitHub Pages address to get the download link.");
-    return;
-  }
-
-  var api = "https://api.github.com/repos/" + target.owner + "/" + target.repo + "/releases/latest";
-
-  fetch(api, { headers: { Accept: "application/vnd.github+json" } })
-    .then(function (response) {
-      if (response.status === 404) {
-        // Expected before the first tag is pushed. Say so plainly rather than showing a
-        // download button that 404s.
-        noBuildYet("No release has been published yet. Push a tag to build the first APK.");
-        return null;
-      }
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    })
-    .then(function (release) {
-      if (!release) return;
-
-      var apk = (release.assets || []).filter(function (asset) {
-        return /\.apk$/i.test(asset.name);
-      })[0];
-
-      if (!apk) {
-        noBuildYet("The latest release has no APK attached yet.");
-        return;
-      }
-
-      statusEl.textContent = "Latest build";
-      statusEl.className = "status-line";
-      buttonEl.textContent = "Download " + (release.tag_name || "APK");
-      buttonEl.href = apk.browser_download_url;
-      buttonEl.removeAttribute("aria-disabled");
-
-      var bits = [humanSize(apk.size), humanDate(release.published_at)].filter(Boolean);
-      metaEl.textContent = bits.join(" · ");
-      showDownloadCount(bits);
-    })
-    .catch(function () {
-      noBuildYet("Couldn't reach GitHub to check for a build. Try the Releases page directly.");
-    });
-
-  // How many times the APK has been downloaded across every release, from GitHub's own asset
-  // counters. Nothing is collected from the app or this page; if GitHub doesn't answer, the
-  // line simply stays as it was.
-  function showDownloadCount(bits) {
-    var all = "https://api.github.com/repos/" + target.owner + "/" + target.repo + "/releases?per_page=100";
-    fetch(all, { headers: { Accept: "application/vnd.github+json" } })
-      .then(function (response) { return response.ok ? response.json() : []; })
-      .then(function (releases) {
-        var total = 0;
-        (releases || []).forEach(function (release) {
-          (release.assets || []).forEach(function (asset) {
-            if (/\.apk$/i.test(asset.name)) total += asset.download_count || 0;
-          });
-        });
-        if (total > 0) metaEl.textContent = bits.concat([total.toLocaleString() + " downloads"]).join(" · ");
-      })
-      .catch(function () {});
-  }
-
-})();
-</script>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>OpenTV</h2>
+        <ul>
+          <li><a href="./">Start</a></li>
+          <li><a href="./features/">Everything it does</a></li>
+          <li><a href="./install/">Install</a></li>
+          <li><a href="./help/">Help and questions</a></li>
+          <li><a href="./privacy/">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get it</h2>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Google Play</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">Newest APK</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases">All versions</a></li>
+          <li><a href="https://apps.apple.com/app/id6841135471">App Store (Apple TV)</a></li>
+          <li><a href="https://testflight.apple.com/join/cA4pm1Ad">TestFlight (Apple beta)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Take part</h2>
+        <ul>
+          <li><a href="https://github.com/opentvproject/opentv">Source code on GitHub</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://www.reddit.com/r/OpenTVProject/">Reddit: r/OpenTVProject</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">How to help</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues">Ideas and open reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say thanks</h2>
+        <ul>
+          <li><a href="https://www.paypal.com/donate/?business=leetobin1982@gmail.com&amp;item_name=Support+OpenTV&amp;no_recurring=0&amp;currency_code=GBP">PayPal</a></li>
+          <li><a href="https://github.com/sponsors/legionnaireneyland">GitHub Sponsors</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Review it on Google Play</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>OpenTV is a player. It comes without channels, playlists or films, has nothing to do with any provider, and can’t help you find one.</p>
+      <p>OpenTV is free software under the <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. All channels, programmes, films and logos in the pictures are made up.</p>
+      <p>The names of other products and services belong to their owners. They’re only here to say what OpenTV works with.</p>
+    </div>
+  </div>
+</footer>
+<script src="./assets/site.js"></script>
 </body>
 </html>
