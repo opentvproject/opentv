@@ -52,6 +52,9 @@ and once a day by itself. No visitor's browser asks for them. The numbers in `in
 doesn't answer that day. The downloads are those of the APK on GitHub. Whoever updates downloads again, so the page
 says "updates included", and they are not to be called users. Reviews are only ever real ones from the two stores.
 
+**Styles and scripts** get a new address with every change (`site.css?v=1a2b3c4d`), also from `pages.yml`: browsers keep
+them for ten minutes, and would otherwise show a new page with old styles. In this folder they have none.
+
 **Words people search for.** Titles and headings use what people really type into Google: IPTV player, Firestick
 (hardly anybody writes Fire TV Stick), Downloader code, Xtream Codes, M3U, EPG, buffering. Keep them when you change a
 heading. No names of TV companies or of other players, and nothing that sounds like free channels.

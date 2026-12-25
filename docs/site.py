@@ -11,9 +11,11 @@ Looks after the website in this folder. The pages are plain HTML, so there is no
   python3 docs/site.py address https://new.example/  move the site to another address
   python3 docs/site.py name "New Name"               give the app another name on every page
   python3 docs/site.py numbers 45000 300             downloads and stars, on the first page
+  python3 docs/site.py fresh                         no browser uses an old style sheet for a new page
 
 More about the website: docs/WEBSITE.md
 """
+import hashlib
 import json
 import os
 import re
@@ -67,6 +69,7 @@ def check():
         if re.match(r"(https?:|mailto:|data:|opentv:)", link):
             return None
         path, _, place = link.partition("#")
+        path = path.partition("?")[0]
         folder = "" if page == "404.html" else os.path.dirname(page)
         target = os.path.normpath(os.path.join(folder, unquote(path))) if path else page
         if os.path.isdir(os.path.join(HERE, target)):
@@ -208,6 +211,23 @@ def numbers(downloads, stars):
     print(f"{int(downloads):,} downloads, {int(stars):,} stars")
 
 
+def fresh():
+    """Done by .github/workflows/pages.yml just before it publishes the pages: site.css becomes site.css?v=1a2b3c4d.
+    Browsers keep a style sheet for ten minutes. Under the same address, somebody who was here a moment ago would
+    see the new page in the old one's clothes."""
+    for name in ("site.css", "site.js"):
+        with open(os.path.join(HERE, "assets", name), "rb") as f:
+            version = hashlib.sha256(f.read()).hexdigest()[:8]
+        pages = 0
+        for page in files(".html"):
+            old = read(page)
+            new = re.sub(rf"(assets/{re.escape(name)})(\?v=\w+)?\"", rf'\g<1>?v={version}"', old)
+            if new != old:
+                write(page, new)
+                pages += 1
+        print(f"{name}?v={version} on {pages} pages")
+
+
 if __name__ == "__main__":
     what = sys.argv[1:]
     if what == ["check"]:
@@ -218,5 +238,7 @@ if __name__ == "__main__":
         rename(what[1])
     elif len(what) == 3 and what[0] == "numbers":
         numbers(*what[1:])
+    elif what == ["fresh"]:
+        fresh()
     else:
         print(__doc__.strip())
