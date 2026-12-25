@@ -302,6 +302,161 @@ class EpgMatcherTest {
     }
 
     @Test
+    fun `a channel that the guide has in two qualities is one channel`() {
+        val idx = index("bbc1.uk" to "BBC One", "bbc1hd.uk" to "BBC One HD")
+        assertThat(idx.find("UK| BBC ONE")).isEqualTo("bbc1.uk")
+        assertThat(idx.find("UK| BBC ONE HD")).isEqualTo("bbc1hd.uk")
+        // The nearest, where the guide doesn't have that quality.
+        assertThat(idx.find("UK| BBC ONE SD")).isEqualTo("bbc1.uk")
+        assertThat(idx.find("UK| BBC ONE FHD")).isEqualTo("bbc1hd.uk")
+        assertThat(idx.find("BBC 1 4K")).isEqualTo("bbc1hd.uk")
+        assertThat(idx.find("UK| BBC ONE HEVC 50fps")).isEqualTo("bbc1.uk")
+        // Whoever knows better than the name says so.
+        assertThat(EpgMatcher.matchName("UK| BBC ONE", listOf(idx), quality = 300)).isEqualTo("bbc1hd.uk")
+    }
+
+    @Test
+    fun `nor is it two channels where the names differ in a tag word as well`() {
+        val shorter = index("disc.id" to "Discovery", "dischd.id" to "Discovery HD")
+        assertThat(shorter.find("Discovery Channel")).isEqualTo("disc.id")
+        assertThat(shorter.find("Discovery Channel HD")).isEqualTo("dischd.id")
+        // Here the ids are names that fit, too.
+        val longer = index("BBC.One.London.uk" to "BBC One London", "BBC.One.London.HD.uk" to "BBC One London HD")
+        assertThat(longer.find("UK| BBC ONE")).isEqualTo("BBC.One.London.uk")
+        assertThat(longer.find("UK| BBC ONE HD")).isEqualTo("BBC.One.London.HD.uk")
+        // Two regions are still two channels.
+        val regions = index("lon.uk" to "BBC One London", "lonhd.uk" to "BBC One London HD", "wal.uk" to "BBC One Wales HD")
+        assertThat(regions.find("UK| BBC ONE HD")).isNull()
+        assertThat(regions.find("UK| BBC ONE LONDON HD")).isEqualTo("lonhd.uk")
+    }
+
+    @Test
+    fun `of a channel's qualities one that has programmes is taken`() {
+        val names = listOf("bbc1.uk" to "BBC One", "bbc1hd.uk" to "BBC One HD", "cnn.us" to "CNN", "cnn.int" to "CNN", "e4.uk" to "E4")
+        fun found(channel: String, vararg filled: String) = EpgMatcher.buildIndex(names, filled.toSet()).find(channel)
+        assertThat(found("UK| BBC ONE HD", "bbc1.uk")).isEqualTo("bbc1.uk")
+        assertThat(found("UK| BBC ONE", "bbc1hd.uk")).isEqualTo("bbc1hd.uk")
+        // Two of the same name are two channels, whichever has programmes.
+        assertThat(found("CNN", "cnn.us", "cnn.int")).isNull()
+        assertThat(found("CNN", "cnn.int")).isNull()
+        assertThat(found("CNN")).isNull()
+        assertThat(found("UK| BBC ONE HD")).isEqualTo("bbc1hd.uk")
+        // The only one there is stays, so that its programmes show as soon as there are any.
+        assertThat(found("UK| E4 HD", "bbc1.uk")).isEqualTo("e4.uk")
+        // The Latin part of a name finds the one with programmes, too.
+        val chinese = listOf("a.cn" to "CCTV-1 综合", "b.cn" to "CCTV-1 综合 HD", "c.cn" to "CCTV-2 财经")
+        assertThat(EpgMatcher.buildIndex(chinese, setOf("a.cn")).find("CCTV1 HD")).isEqualTo("a.cn")
+        assertThat(EpgMatcher.buildIndex(chinese, setOf("c.cn")).find("CCTV1 HD")).isEqualTo("b.cn")
+    }
+
+    /** Tvheadend's own guide has all channels under their names, also when it doesn't know what is on. */
+    @Test
+    fun `a guide that only lists the channels leaves them to the one that has programmes`() {
+        val server = listOf("0a1" to "Das Erste HD", "0a2" to "ZDF HD", "0a3" to "Discovery Channel HD", "0a4" to "SPORT1 HD", "0a5" to "CNN HD")
+        val filled = listOf("ard.de" to "Das Erste", "zdf.de" to "ZDF", "zdfhd.de" to "ZDF HD", "disc.de" to "Discovery")
+        fun found(channel: String, vararg more: Pair<String, String>) =
+            EpgMatcher.buildIndex(listOf(server, filled + more), (filled + more).map { it.first }.toSet()).find(channel)
+        assertThat(found("Das Erste HD")).isEqualTo("ard.de")
+        assertThat(found("ZDF HD")).isEqualTo("zdfhd.de")
+        assertThat(found("ZDF")).isEqualTo("zdf.de")
+        assertThat(found("Discovery Channel HD")).isEqualTo("disc.de")
+        // What the other guide has may still be another channel.
+        assertThat(found("SPORT1 HD", "sport1plus.de" to "SPORT1+")).isEqualTo("0a4")
+        assertThat(found("SPORT1+ HD", "sport1plus.de" to "SPORT1+")).isEqualTo("sport1plus.de")
+        assertThat(found("US| CNN HD", "cnn.uk" to "CNN")).isEqualTo("0a5")
+        assertThat(found("CNN HD", "cnn.uk" to "CNN")).isEqualTo("cnn.uk")
+    }
+
+    @Test
+    fun `a guide that has both a channel and its sister doesn't mix them up`() {
+        val guide = listOf("sn.ca2" to "Sportsnet 4K", "snwest.ca2" to "Sportsnet West HD")
+        // Nothing is on in the west, as far as this guide knows, and the provider's own knows nothing at all.
+        for (guides in listOf(listOf(guide), listOf(listOf("0a1" to "Sportsnet West"), guide))) {
+            val idx = EpgMatcher.buildIndex(guides, setOf("sn.ca2"))
+            assertThat(idx.find("CA| SPORTSNET WEST HD")).isEqualTo("snwest.ca2")
+            assertThat(idx.find("CA| SPORTSNET HD")).isEqualTo("sn.ca2")
+        }
+    }
+
+    @Test
+    fun `of two guides that both have a channel the first is taken, if it is surely the same`() {
+        fun found(channel: String, one: Pair<String, String>, two: Pair<String, String>) =
+            EpgMatcher.buildIndex(listOf(listOf(one), listOf(two)), setOf(one.first, two.first)).find(channel)
+        assertThat(found("BBC TWO HD", "bbc2.uk" to "BBC Two", "BBC.Two.uk" to "BBC Two")).isEqualTo("bbc2.uk")
+        assertThat(found("UK| BBC TWO HD", "bbc2.uk" to "BBC Two", "BBC.Two.HD.uk" to "BBC Two HD")).isEqualTo("BBC.Two.HD.uk")
+        assertThat(found("CNN HD", "cnn.us" to "CNN", "cnn.uk" to "CNN")).isNull()
+        assertThat(found("UK| CNN HD", "cnn.us" to "CNN", "cnn.uk" to "CNN")).isEqualTo("cnn.uk")
+        assertThat(found("CNN HD", "1001" to "CNN", "cnn" to "CNN")).isNull()
+    }
+
+    @Test
+    fun `channels whose names differ in what the key leaves out are told apart by the whole name`() {
+        val plus = index("sport1.de" to "SPORT1", "sport1plus.de" to "SPORT1+")
+        assertThat(plus.find("DE| SPORT1 HD")).isEqualTo("sport1.de")
+        assertThat(plus.find("DE| SPORT1+ HD")).isEqualTo("sport1plus.de")
+        assertThat(plus.find("Sport 1 Plus")).isEqualTo("sport1plus.de")
+        val accent = index("tva.ca" to "TVA", "teva.fr" to "Téva", "tevahd.fr" to "Téva HD")
+        assertThat(accent.find("CA| TVA FHD")).isEqualTo("tva.ca")
+        assertThat(accent.find("FR| TÉVA FHD")).isEqualTo("tevahd.fr")
+    }
+
+    @Test
+    fun `two countries' channels stay two, whatever the quality`() {
+        // The country stands in the name or, more often, in the id.
+        for (idx in listOf(
+            index("1" to "US| CNN", "2" to "UK| CNN HD"),
+            index("1" to "USA: CNN", "2" to "GB: CNN HD"),
+        )) {
+            assertThat(idx.find("US| CNN HD")).isEqualTo("1")
+            assertThat(idx.find("UK| CNN")).isEqualTo("2")
+            assertThat(idx.find("CNN HD")).isNull()
+            assertThat(idx.find("DE| CNN HD")).isNull()
+        }
+        val ids = index("Comedy.Central.us2" to "Comedy Central", "Comedy.Central.HD.uk" to "Comedy Central HD")
+        assertThat(ids.find("US| COMEDY CENTRAL HD")).isEqualTo("Comedy.Central.us2")
+        assertThat(ids.find("USA| COMEDY CENTRAL HD")).isEqualTo("Comedy.Central.us2")
+        assertThat(ids.find("UK| COMEDY CENTRAL")).isEqualTo("Comedy.Central.HD.uk")
+        assertThat(ids.find("COMEDY CENTRAL HD")).isNull()
+        assertThat(ids.find("DE| COMEDY CENTRAL HD")).isNull()
+        // The same in the tier for names that differ in a tag word.
+        val shorter = index("disc.us" to "Discovery", "dischd.uk" to "Discovery HD")
+        assertThat(shorter.find("US| DISCOVERY CHANNEL HD")).isEqualTo("disc.us")
+        assertThat(shorter.find("DISCOVERY CHANNEL HD")).isNull()
+        // A guide that doesn't say may mean any country.
+        val unsaid = index("cc.us" to "Comedy Central", "cc" to "Comedy Central")
+        assertThat(unsaid.find("US| COMEDY CENTRAL")).isEqualTo("cc.us")
+        assertThat(unsaid.find("DE| COMEDY CENTRAL")).isEqualTo("cc")
+        assertThat(unsaid.find("COMEDY CENTRAL")).isNull()
+        // `VIP|` is no country, and `AR|` is Arabic at least as often as Argentina.
+        val sports = index("bein1.qa" to "beIN Sports 1", "bein1.fr" to "FR| beIN SPORTS 1 HD")
+        assertThat(sports.find("VIP| BEIN SPORTS 1 HD")).isNull()
+        assertThat(sports.find("AR| BEIN SPORTS 1 HD")).isNull()
+        // Only one country's to be had: that has always been taken.
+        assertThat(index("cnn.uk" to "CNN").find("US| CNN HD")).isEqualTo("cnn.uk")
+    }
+
+    @Test
+    fun `two qualities are one channel in other alphabets as well`() {
+        val idx = index("a.id" to "Первый канал", "b.id" to "ПЕРВЫЙ КАНАЛ HD", "c.id" to "CCTV-1 综合", "d.id" to "CCTV-1 综合 HD")
+        assertThat(idx.find("RU| Первый канал")).isEqualTo("a.id")
+        assertThat(idx.find("RU| Первый канал FHD")).isEqualTo("b.id")
+        assertThat(idx.find("CN| CCTV1")).isEqualTo("c.id")
+        assertThat(idx.find("CN| CCTV1 HD")).isEqualTo("d.id")
+        // Other words after the same Latin ones are another channel, whatever the quality.
+        assertThat(index("a.id" to "CCTV-5 体育", "b.id" to "CCTV-5 足球 HD").find("CCTV5 HD")).isNull()
+    }
+
+    @Test
+    fun `another name of a channel is matched exactly or not at all`() {
+        val idx = EpgMatcher.buildIndex(listOf(listOf("sho.id" to "SHOW", "espn.id" to "ESPN HD", "ard.de" to "ARD")), otherNames = true)
+        assertThat(idx.find("US| SHOW HD")).isEqualTo("sho.id")
+        assertThat(idx.find("US| ESPN FHD")).isEqualTo("espn.id")
+        assertThat(idx.find("DE| ARD HD")).isEqualTo("ard.de")
+        assertThat(idx.find("TR| SHOW TV")).isNull()
+        assertThat(idx.find("sho.id")).isNull()
+    }
+
+    @Test
     fun `unknown channels match nothing`() {
         val idx = index("bbc1.uk" to "BBC One")
 

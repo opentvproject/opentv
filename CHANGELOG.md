@@ -2,6 +2,8 @@
 
 ## 0.17.2
 
+🎄 **Happy Christmas, and thank you for all your support!** To everyone who reported a fault, sent an idea, translated, wrote code or chipped in: you made OpenTV what it is today. Enjoy the holidays!
+
 ### New
 
 - **You can see at a glance which episodes you have watched.** They say "Watched" and step back, so the
@@ -9,6 +11,12 @@
   can still press to tick an episode off yourself. Each season says how many of its episodes you have
   watched, such as "3/8". The same goes for shows from Stremio add-ons, and for what you have
   downloaded, in the Library.
+- **Update one guide at a time.** Every guide in Settings, TV guide has its own Update button, which turns
+  into Cancel. It says how far the download is, when the guide was last updated and what that brought, or
+  why it failed. Adding a guide no longer downloads all the others again. By @KAH-Rhyme. (#161)
+- **A guide that is switched off is hidden.** Before, it only wasn't updated any more. Now its programmes no
+  longer show in the guide, Search, catch-up and Sports, and its channels use another guide that has them.
+  Switched on again, it is back at once. By @KAH-Rhyme.
 
 ### Fixed
 
@@ -21,6 +29,17 @@
     and again. Now the next episode follows after half a minute.
   - An episode that came out after you last opened the show's page. OpenTV now asks the provider again when it
     knows of no next one.
+- **Many more channels find their programmes in a guide you add yourself.** Three things used to get in the
+  way, and a channel was left without a guide:
+  - The guide has it twice, as "ZDF" and "ZDF HD". Now it gets the one that is nearest in quality.
+  - Another guide lists it too, but doesn't know what is on. Tvheadend's own guide lists all its channels,
+    for example.
+  - The guide puts the number first, as many American ones do: "13 KERA", and only then "KERA". OpenTV now
+    reads all the names of a channel.
+
+  Thanks to @SileC. (#156)
+- **Very large guides can finish.** A download no longer stops after 5 minutes, as long as something keeps
+  coming. By @KAH-Rhyme.
 - **Out of the Library, the next episode plays from the Library too**, if you have downloaded it. It used to
   come from the provider, which doesn't work without internet.
 - **After the last of the specials, the first season no longer starts by itself.**

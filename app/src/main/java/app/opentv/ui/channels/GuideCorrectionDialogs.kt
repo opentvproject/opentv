@@ -178,8 +178,8 @@ fun GuideMappingDialog(channel: Channel, onDismiss: () -> Unit) {
                 }
             }
             items(results, key = { it.epgId }) { alias ->
-                val label = if (alias.displayName == alias.epgId) alias.displayName
-                else "${alias.displayName}  ·  ${alias.epgId}"
+                // With all its names, as it may have been found by any of them.
+                val label = (alias.names + alias.epgId).distinct().joinToString("  ·  ")
                 RecordActionRow(label, primary = alias.epgId == channel.epgOverrideId) {
                     scope.launch {
                         graph.epgRepository.setManualOverride(channel.id, alias.epgId)

@@ -476,13 +476,13 @@ class EpgRepository(
                         input = stream,
                         feedId = feed.id,
                         onChannelNumbers = { id, numbers -> numbered = numbers.firstNotNullOfOrNull { byNumber[it] }?.let { id to it } },
-                        onChannelAlias = { id, displayName ->
-                            val name = numbered?.takeIf { it.first == id }?.second ?: displayName ?: id
+                        onChannelAlias = { id, displayNames ->
+                            val names = numbered?.takeIf { it.first == id }?.let { listOf(it.second) } ?: displayNames.ifEmpty { listOf(id) }
                             aliases += EpgChannelAlias(
                                 feedId = feed.id,
                                 epgId = id,
-                                displayName = name,
-                                normalizedKey = ChannelNameNormalizer.normalize(name).groupKey,
+                                displayName = names.joinToString("\n"),
+                                normalizedKey = ChannelNameNormalizer.normalize(names.first()).groupKey,
                             )
                         },
                         onProgramme = { programme ->
@@ -595,25 +595,43 @@ class EpgRepository(
         // The guide of a server or tuner at home names the same channels as a provider's does, and
         // two answers to one name count as none. So each of those is asked by itself, and last.
         val homes = sourceDao.observeAll().first().filter { it.kind.isOwn }.map { it.id }.toSet()
-        val homeOf = feedDao.all().filter { it.url == null && it.providerSourceId in homes }.associate { it.id to it.providerSourceId }
-        val (fromHome, others) = aliases.partition { it.feedId in homeOf }
-        val guides = (listOf(others) + fromHome.groupBy { it.feedId }.values)
-            .map { guide -> EpgMatcher.buildIndex(guide.map { it.epgId to it.displayName }) }
-        // What a tuner's guide has is filed under the tuner's own names, so those need no guessing.
-        val filed = fromHome.associate { (homeOf[it.feedId] to it.displayName) to it.epgId }
+        val feeds = feedDao.all().associateBy { it.id }
+        val homeOf = feeds.values.filter { it.url == null && it.providerSourceId in homes }.associate { it.id to it.providerSourceId }
+        val (fromHome, others) = aliases.groupBy { it.feedId }.toList().partition { (feed, _) -> feed in homeOf }
         // Only ids that actually have programmes count as "working" — a match against a
         // channel the guide lists but never fills is a guide that looks broken.
         val populated = programmeDao.channelIdsWithProgrammes().toHashSet()
+        // The viewer's own guides go first, then the providers', and the built-in ones last.
+        val together = others
+            .sortedWith(compareBy({ (feed, _) -> feeds[feed]?.builtIn == true }, { (feed, _) -> feeds[feed]?.url == null }, { it.first }))
+            .map { (_, channels) -> channels }
+        val inTurn = listOf(together) + fromHome.map { (_, channels) -> listOf(channels) }
+        // By their first names, and then by whatever else they are called.
+        val guides = listOf(false, true).flatMap { otherNames ->
+            inTurn.map { guides ->
+                val named = guides.map { channels ->
+                    channels.flatMap { channel ->
+                        (if (otherNames) channel.names.drop(1) else channel.names.take(1)).map { channel.epgId to it }
+                    }
+                }
+                EpgMatcher.buildIndex(named, populated, otherNames)
+            }
+        }
+        // What a tuner's guide has is filed under the tuner's own names, so those need no guessing.
+        val filed = fromHome.flatMap { it.second }.associate { (homeOf[it.feedId] to it.name) to it.epgId }
 
         val channels = channelDao.allForMatching()
         val listed = channels.mapTo(HashSet()) { it.groupKey }
+        // Copies that are one row in the list go by one guide, the one for the best of them.
+        val best = HashMap<String, Int>()
+        if (copiesAreOne) for (channel in channels) best.merge(channel.groupKey, channel.qualityRank, ::maxOf)
         var matched = 0
         val changed = ArrayList<Pair<Long, String?>>()
 
         for (channel in channels) {
             // By name, not the stored groupKey: see EpgMatcher.matchName.
             val newMatch = filed[channel.sourceId to channel.name]?.takeIf { channel.epgChannelId == null && it in populated }
-                ?: EpgMatcher.matchName(channel.name, guides, listed)
+                ?: EpgMatcher.matchName(channel.name, guides, listed, best[channel.groupKey])
             if (newMatch != channel.matchedEpgId) {
                 changed += channel.id to newMatch
             }

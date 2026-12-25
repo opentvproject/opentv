@@ -42,7 +42,8 @@ object XmltvParser {
     /**
      * @param onChannelNumbers called with (channelId, numbers) just before [onChannelAlias] for a
      *   channel that comes with its number, as an `<lcn>` or as one of its display names (`5.1`).
-     * @param onChannelAlias called with (channelId, displayName) for each `<channel>` element.
+     * @param onChannelAlias called with (channelId, displayNames) for each `<channel>` element, the most
+     *   common name first. There may be none.
      * @param onProgramme called for each successfully parsed `<programme>`.
      *
      * [onProgramme] is a suspending callback, and this function is therefore suspending too.
@@ -58,7 +59,7 @@ object XmltvParser {
         input: InputStream,
         feedId: Long,
         onChannelNumbers: (id: String, numbers: List<String>) -> Unit = { _, _ -> },
-        onChannelAlias: (id: String, displayName: String?) -> Unit = { _, _ -> },
+        onChannelAlias: (id: String, displayNames: List<String>) -> Unit = { _, _ -> },
         onProgramme: suspend (Programme) -> Unit,
     ): Stats {
         var channelCount = 0
@@ -76,11 +77,11 @@ object XmltvParser {
                 when (parser.name) {
                     "channel" -> {
                         val id = parser.getAttributeValue(null, "id")
-                        val (displayName, numbers) = readChannelNames(parser)
+                        val (displayNames, numbers) = readChannelNames(parser)
                         if (!id.isNullOrBlank()) {
                             channelCount++
                             if (numbers.isNotEmpty()) onChannelNumbers(id, numbers)
-                            onChannelAlias(id, displayName)
+                            onChannelAlias(id, displayNames)
                         }
                     }
 
@@ -101,9 +102,9 @@ object XmltvParser {
         return Stats(channelCount, programmeCount, skipped)
     }
 
-    /** A channel's first display name, and whatever it gives as its number. */
-    private fun readChannelNames(parser: XmlPullParser): Pair<String?, List<String>> {
-        var displayName: String? = null
+    /** A channel's display names, and whatever it gives as its number. */
+    private fun readChannelNames(parser: XmlPullParser): Pair<List<String>, List<String>> {
+        val names = LinkedHashSet<String>()
         var numbers = emptyList<String>()
         var depth = 1
         while (depth > 0) {
@@ -112,9 +113,9 @@ object XmltvParser {
                     depth++
                     if (parser.name == "display-name" || parser.name == "lcn") {
                         val isName = parser.name == "display-name"
-                        val text = parser.nextText().trim()
+                        val text = parser.nextText().trim().replace(WHITESPACE, " ")
                         depth--
-                        if (isName && displayName == null) displayName = text.takeIf { it.isNotEmpty() }
+                        if (isName && text.isNotEmpty()) names += text
                         if (CHANNEL_NUMBER.matches(text)) numbers = numbers + text
                     }
                 }
@@ -122,7 +123,12 @@ object XmltvParser {
                 XmlPullParser.END_DOCUMENT -> depth = 0
             }
         }
-        return displayName to numbers
+        // American guides say `13 KERA`, `13` and `KERA`. The number is no name, and adds nothing to one.
+        val proper = names.filterNot { name ->
+            val number = LEADING_NUMBER.find(name)?.value ?: return@filterNot false
+            number.length == name.length || names.any { it != name && name.startsWith(it, number.length) }
+        }
+        return proper.ifEmpty { names.take(1) }.take(MAX_NAMES) to numbers
     }
 
     private fun readProgramme(parser: XmlPullParser, feedId: Long, choice: CategoryChoice): Programme? {
@@ -255,6 +261,12 @@ object XmltvParser {
     private const val DEFAULT_DURATION_MILLIS = 30 * 60 * 1000L
     /** `101`, or `5.1` as they are written in America. */
     private val CHANNEL_NUMBER = Regex("""\d{1,5}([.-]\d{1,3})?""")
+
+    private val LEADING_NUMBER = Regex("""^\d{1,5}(?:[.-]\d{1,3})?(?: |$)""")
+    private val WHITESPACE = Regex("""\s+""")
+
+    /** Enough for any channel. What a guide may add after these only costs time. */
+    private const val MAX_NAMES = 8
 
     /** The title of a programme that the guide has no title for. */
     internal const val UNTITLED = "No information"
