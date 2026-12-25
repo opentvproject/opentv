@@ -75,7 +75,7 @@
    "name": "What is an Xtream Codes login?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "<p>What many providers send their customers: the address of a server, a user name and a password. With these three OpenTV fetches channels, guide, films, series and catch-up. If all you got is one long link with <code>get.php</code> in it, they’re inside: the address is at the front, the other two follow after <code>username=</code> and <code>password=</code>.</p>"
+    "text": "<p>What many providers send their customers: the address of a server, a user name and a password. With these three OpenTV fetches channels, guide, films and series. If all you got is one long link with <code>get.php</code> in it, they’re inside: the address is at the front, the other two follow after <code>username=</code> and <code>password=</code>.</p>"
    }
   },
   {
@@ -203,7 +203,7 @@
    "name": "A channel doesn’t play in OpenTV, but it does in another app.",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "<ul><li>Edit the provider and change the stream format from HLS to MPEG-TS, or back.</li><li>Switch on “Prefer the software decoder” in Settings → Display &amp; playback.</li><li>Some providers expect a certain User-Agent. Ask yours, and enter it under Advanced.</li><li>If nothing helps, <a href=\"https://github.com/opentvproject/opentv/issues/new/choose\">tell us</a>. Until it’s solved you can open the channel in VLC or another player: hold it and choose “Open in external player”.</li></ul>"
+    "text": "<ul><li>Edit the provider and change the stream format from HLS to MPEG-TS, or back.</li><li>Switch on “Prefer the software decoder” in Settings → Display &amp; playback, then switch the device off and on again.</li><li>Some providers expect a certain User-Agent. Ask yours, and enter it under Advanced.</li><li>If nothing helps, <a href=\"https://github.com/opentvproject/opentv/issues/new/choose\">tell us</a>. Until it’s solved you can open the channel in VLC or another player: hold it and choose “Open in external player”.</li></ul>"
    }
   },
   {
@@ -267,7 +267,7 @@
    "name": "Can I watch one channel and record another?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "<p>If your provider allows two streams at once, or if you have two providers with that channel. With a single connection OpenTV warns you 30 seconds before and moves the screen to the channel it records.</p>"
+    "text": "<p>If your provider allows two streams at once, or if you have two providers with that channel. With a single connection, and a recording that goes to the device itself, OpenTV warns you 30 seconds before and moves the screen to the channel it records.</p>"
    }
   },
   {
@@ -339,6 +339,7 @@
       <a href="../features/">Features</a>
       <a href="../install/">Install</a>
       <a href="../help/" aria-current="page">Help</a>
+      <a href="../settings/">Settings</a>
       <a href="../privacy/">Privacy</a>
       <a href="https://github.com/opentvproject/opentv">GitHub</a>
     </nav>
@@ -357,6 +358,7 @@
       <li><a href="#slow">The app is slow</a></li>
       <li><a href="#move">Move to another device</a></li>
       <li><a href="#faq">Questions and answers</a></li>
+      <li><a href="../settings/">Every setting, explained</a></li>
       <li><a href="#stuck">Still stuck?</a></li>
     </ul>
   </div>
@@ -399,9 +401,9 @@
     </div>
     <div>
       <ol class="do" style="margin-top:0">
-        <li><b class="t">Fetch it again</b><p>Settings → TV guide → “Update guide now”. A large guide takes a few minutes.</p></li>
+        <li><b class="t">Fetch it again</b><p>Settings → TV guide → “Update all”. A large guide takes a few minutes; you can leave the page meanwhile.</p></li>
         <li><b class="t">Switch on a free guide for your country</b><p>On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it.</p></li>
-        <li><b class="t">Add a guide of your own</b><p>If you know the address of an XMLTV guide, enter it under “Add your own guide”. You can have several, and one for a single provider.</p></li>
+        <li><b class="t">Add a guide of your own</b><p>If you know the address of an XMLTV guide, enter it under “Add your own guide”. You can have several, and switch each one on or off.</p></li>
         <li><b class="t">Pick the guide for one channel by hand</b><p>Hold the channel in the guide and choose “Choose this channel’s guide…”. Search for a short part of its name.</p></li>
         <li><b class="t">Right programme, wrong time?</b><p>Hold the channel and choose “Guide times are wrong…”. Move the times until they fit. Every channel with the same guide moves along.</p></li>
       </ol>
@@ -417,9 +419,9 @@
     </div>
     <div>
       <ol class="do" style="margin-top:0">
-        <li><b class="t">Run “Fix my streams”</b><p>It’s in Settings → Playback diagnostics. In a minute or two it tests your internet, your provider’s server and every copy of the channels you watch most, then opens each on the best one.</p></li>
+        <li><b class="t">Run “Fix my streams”</b><p>It’s in Settings → Playback diagnostics. In a minute or two it tests your internet, your provider’s server and the copies of the channels you watch most, then opens each on the best one.</p></li>
         <li><b class="t">Let OpenTV switch by itself</b><p>“Switch streams automatically” on the same page moves to a steadier copy when a channel keeps buffering.</p></li>
-        <li><b class="t">Give it a larger buffer</b><p>Settings → Display &amp; playback → Playback buffer → Large. Channels start a little later and get over a bad line better.</p></li>
+        <li><b class="t">Give it a larger buffer</b><p>Settings → Display &amp; playback → Playback buffer → Large. Then switch the device off and on again, so that live TV takes it. Channels start a little later and get over a bad line better.</p></li>
         <li><b class="t">Look at your network</b><p>If the speed test on that page is slow too, move the TV box or Firestick closer to the router, or use a network cable. If only the provider is slow, only the provider can put it right.</p></li>
       </ol>
     </div>
@@ -465,12 +467,13 @@
     <div class="aside">
       <h2>Questions and answers</h2>
       <p>What people asked us on GitHub, and what many look up on the web.</p>
+      <p>Looking for a switch? <a href="../settings/">Every setting is explained</a> on a page of its own.</p>
     </div>
     <div class="faqs">
       <h3>IPTV in plain words</h3>
       <details><summary>What is an IPTV player?</summary><div><p>An app that shows television from the internet. You give it the login or the playlist of a provider, and it makes channels, a guide, films and series out of that. The player itself brings no channels, just as a browser brings no websites. OpenTV is a player like that.</p></div></details>
       <details><summary>What is an M3U playlist?</summary><div><p>A text file with a list of channels, each with its name and its address. It ends in .m3u or .m3u8, and your provider usually gives you a link to it. In OpenTV choose “M3U playlist URL” and enter the link. If you have an Xtream Codes login as well, use that: it brings more.</p></div></details>
-      <details><summary>What is an Xtream Codes login?</summary><div><p>What many providers send their customers: the address of a server, a user name and a password. With these three OpenTV fetches channels, guide, films, series and catch-up. If all you got is one long link with <code>get.php</code> in it, they’re inside: the address is at the front, the other two follow after <code>username=</code> and <code>password=</code>.</p></div></details>
+      <details><summary>What is an Xtream Codes login?</summary><div><p>What many providers send their customers: the address of a server, a user name and a password. With these three OpenTV fetches channels, guide, films and series. If all you got is one long link with <code>get.php</code> in it, they’re inside: the address is at the front, the other two follow after <code>username=</code> and <code>password=</code>.</p></div></details>
       <details><summary>What is an EPG?</summary><div><p>The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a href="../help/#guide">a free one for your country</a>.</p></div></details>
       <details><summary>Is IPTV legal?</summary><div><p>IPTV only means television over the internet, and many phone and TV companies deliver their channels that way. What counts is the service: whoever offers channels needs the rights to show them. If somebody sells every pay channel in the world for a few pounds a month, they hardly have those rights. OpenTV is only the player and can’t check this for you.</p></div></details>
       <h3>Starting out</h3>
@@ -489,7 +492,7 @@
       <details><summary>Can I lock channels for my children?</summary><div><p>Yes. In Settings → Channels every channel has a Lock switch; the first time you choose a PIN. A locked channel shows no picture and no sound until somebody enters it. Whole categories can be put out of sight in Settings → Parental controls.</p></div></details>
       <h3>Watching</h3>
       <details><summary>A channel has a picture but no sound.</summary><div><p>First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open Audio in the player and pick another track.</p></div></details>
-      <details><summary>A channel doesn’t play in OpenTV, but it does in another app.</summary><div><ul><li>Edit the provider and change the stream format from HLS to MPEG-TS, or back.</li><li>Switch on “Prefer the software decoder” in Settings → Display &amp; playback.</li><li>Some providers expect a certain User-Agent. Ask yours, and enter it under Advanced.</li><li>If nothing helps, <a href="https://github.com/opentvproject/opentv/issues/new/choose">tell us</a>. Until it’s solved you can open the channel in VLC or another player: hold it and choose “Open in external player”.</li></ul></div></details>
+      <details><summary>A channel doesn’t play in OpenTV, but it does in another app.</summary><div><ul><li>Edit the provider and change the stream format from HLS to MPEG-TS, or back.</li><li>Switch on “Prefer the software decoder” in Settings → Display &amp; playback, then switch the device off and on again.</li><li>Some providers expect a certain User-Agent. Ask yours, and enter it under Advanced.</li><li>If nothing helps, <a href="https://github.com/opentvproject/opentv/issues/new/choose">tell us</a>. Until it’s solved you can open the channel in VLC or another player: hold it and choose “Open in external player”.</li></ul></div></details>
       <details><summary>How do I cast to my TV?</summary><div><p>Play something on your phone, then press Cast in the player. Phone and TV have to be on the same Wi-Fi. It works with Chromecast, Google TV and most smart TVs that have DLNA. Multiview can’t be cast.</p></div></details>
       <details><summary>Multiview says my provider refused another stream.</summary><div><p>Each picture is a stream of its own, and many plans allow only one or two at a time. Your device sets a limit too: small sticks can’t decode four pictures at once.</p></div></details>
       <details><summary>Can I change what the arrow buttons do?</summary><div><p>Yes, in Settings → Live TV &amp; reminders → Remote buttons. It counts for live channels in full screen.</p></div></details>
@@ -498,7 +501,7 @@
       <details><summary>Where do recordings go?</summary><div><p>You choose in Settings → Recording: this device, a USB drive (exFAT or FAT32), a network drive over SMB or NFS, or a folder of a storage app.</p></div></details>
       <details><summary>My recording stopped when the TV went to sleep.</summary><div><p>Android may stop apps in standby. Open Settings → Recording and allow recording in the background. Some boxes switch off completely in standby; nothing can record then.</p></div></details>
       <details><summary>My network drive refuses OpenTV over NFS.</summary><div><p>In the drive’s NFS settings, allow your TV to read and write the folder, switch on NFS version 3, and allow connections from “non-privileged ports” (on Linux the option is called <code>insecure</code>). Android apps have no others.</p></div></details>
-      <details><summary>Can I watch one channel and record another?</summary><div><p>If your provider allows two streams at once, or if you have two providers with that channel. With a single connection OpenTV warns you 30 seconds before and moves the screen to the channel it records.</p></div></details>
+      <details><summary>Can I watch one channel and record another?</summary><div><p>If your provider allows two streams at once, or if you have two providers with that channel. With a single connection, and a recording that goes to the device itself, OpenTV warns you 30 seconds before and moves the screen to the channel it records.</p></div></details>
       <h3>Films, series and add-ons</h3>
       <details><summary>Films or series don’t load.</summary><div><p>The page tells you why, with a button to try again. A very large service can take some minutes the first time; you can watch what’s there already. For a Stalker portal, check the MAC address with your provider.</p></div></details>
       <details><summary>I’ve added a Stremio add-on. Where is it?</summary><div><p>Open Movies or Shows and choose it at the top, next to your providers. If it isn’t there, the add-on has no lists of its own, only streams for titles you open. OpenTV plays links, not torrents.</p></div></details>
@@ -537,6 +540,7 @@
           <li><a href="../features/">Everything it does</a></li>
           <li><a href="../install/">Install</a></li>
           <li><a href="../help/">Help and questions</a></li>
+          <li><a href="../settings/">Every setting</a></li>
           <li><a href="../privacy/">Privacy</a></li>
         </ul>
       </div>

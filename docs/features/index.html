@@ -10,13 +10,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IPTV player features: TV guide, recording, Multiview | OpenTV</title>
-<meta name="description" content="Every function of the free IPTV player OpenTV: EPG guide, recording to USB or NAS, catch-up, films and series, Multiview, radio, casting and sync.">
+<meta name="description" content="Every function of the free IPTV player OpenTV: EPG guide, recording to USB or NAS, films and series, Multiview, radio, casting and sync.">
 <link rel="canonical" href="https://opentvproject.com/features/">
 <meta name="theme-color" content="#07080c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenTV">
 <meta property="og:title" content="IPTV player features: TV guide, recording, Multiview | OpenTV">
-<meta property="og:description" content="Every function of the free IPTV player OpenTV: EPG guide, recording to USB or NAS, catch-up, films and series, Multiview, radio, casting and sync.">
+<meta property="og:description" content="Every function of the free IPTV player OpenTV: EPG guide, recording to USB or NAS, films and series, Multiview, radio, casting and sync.">
 <meta property="og:url" content="https://opentvproject.com/features/">
 <meta property="og:image" content="https://opentvproject.com/assets/img/share.png">
 <meta property="og:image:width" content="1200">
@@ -59,6 +59,7 @@
       <a href="../features/" aria-current="page">Features</a>
       <a href="../install/">Install</a>
       <a href="../help/">Help</a>
+      <a href="../settings/">Settings</a>
       <a href="../privacy/">Privacy</a>
       <a href="https://github.com/opentvproject/opentv">GitHub</a>
     </nav>
@@ -69,10 +70,10 @@
 <div class="head">
   <div class="wrap">
     <h1>Everything OpenTV does</h1>
-    <p class="lead">OpenTV is a free IPTV player, and everything on this page is in the app today. Some things depend on your service: OpenTV can only offer catch-up, a guide or a cast list if your provider sends them.</p>
+    <p class="lead">OpenTV is a free IPTV player, and everything on this page is in the app today. Some things depend on your service: OpenTV can only show a guide or a cast list if your provider sends one.</p>
     <ul class="jump">
       <li><a href="#live">Live TV and TV guide (EPG)</a></li>
-      <li><a href="#recording">Recording and catch-up</a></li>
+      <li><a href="#recording">Recording</a></li>
       <li><a href="#films">Films and series</a></li>
       <li><a href="#more">Sport, radio and Multiview</a></li>
       <li><a href="#player">The player</a></li>
@@ -99,7 +100,7 @@
         <div><dt>Compact guide</dt><dd>Eight channels on a Full HD TV instead of four, and up to six lines of description.</dd></div>
         <div><dt>Live preview</dt><dd>The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off.</dd></div>
         <div><dt>Description first</dt><dd>If you like to read before you watch, the first press shows what a programme is about and the second one plays it.</dd></div>
-        <div><dt>Your guide, or any other</dt><dd>OpenTV uses your provider’s guide by itself and takes any XMLTV address on top, packed as .gz, .xz or .zip as well. Each provider can have an extra guide of its own.</dd></div>
+        <div><dt>Your guide, or any other</dt><dd>OpenTV uses your provider’s guide by itself and takes any XMLTV address on top, packed as .gz, .xz or .zip as well. Each guide can be updated or switched off by itself.</dd></div>
         <div><dt>A free guide for your country</dt><dd>If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so.</dd></div>
         <div><dt>Put a wrong guide right</dt><dd>Hold a channel to pick its guide by hand, or to move its times forwards or back.</dd></div>
         <div><dt>Guide search</dt><dd>Find a programme by name and see each time it’s on. Watch, record or be reminded from there.</dd></div>
@@ -108,7 +109,7 @@
         <div><dt>Made for zapping</dt><dd>Type a channel number, jump back to the last channel, or hold the channel button: only the one you stop on is opened.</dd></div>
         <div><dt>Comes back by itself</dt><dd>If a channel breaks off, OpenTV opens it again and tells you what’s wrong if that takes longer.</dd></div>
         <div><dt>Start where you like</dt><dd>Open on your favourites, on the last channel, or as soon as the TV starts.</dd></div>
-        <div><dt>How much, how often</dt><dd>Keep one, three or seven days of past guide, and refresh it every 3 to 24 hours.</dd></div>
+        <div><dt>Always up to date</dt><dd>A new guide every 3, 6, 12 or 24 hours, as you like, or whenever you ask for one.</dd></div>
       </dl>
       <figure class="tv also"><img src="../assets/img/tv-compact.webp" srcset="../assets/img/tv-compact-960.webp 960w, ../assets/img/tv-compact.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The compact guide on a TV, with smaller rows and more channels on the screen" loading="lazy"></figure>
       <p class="cap">The compact guide: smaller rows, so more channels fit on the screen.</p>
@@ -119,7 +120,7 @@
 <section class="group" id="recording">
   <div class="wrap">
     <div class="aside">
-      <h2><i>2</i>Recording and catch-up</h2>
+      <h2><i>2</i>Recording</h2>
       <p>Like the video recorder you used to have, only that it writes to a USB drive or your own network drive as well.</p>
     </div>
     <div>
@@ -135,9 +136,9 @@
         <div><dt>Carries on without you</dt><dd>Recording goes on when you leave the app or the TV goes to standby, if your device allows it.</dd></div>
         <div><dt>Gets over a break</dt><dd>If the channel or the network drive drops out, OpenTV waits and goes on. The list tells you why a recording stopped.</dd></div>
         <div><dt>Two at the same time</dt><dd>A second recording can come from another of your providers, if both have the channel.</dd></div>
-        <div><dt>Only one connection?</dt><dd>OpenTV warns you 30 seconds before, then moves the screen to the channel it records, so that neither is cut off.</dd></div>
+        <div><dt>Only one connection?</dt><dd>If you record to the device itself, OpenTV warns you 30 seconds before and moves the screen to the channel it records, so that neither is cut off.</dd></div>
         <div><dt>Play them anywhere</dt><dd>Recordings on a network drive can be played by every OpenTV in your home.</dd></div>
-        <div><dt>Catch-up</dt><dd>If your provider keeps past programmes, choose one in the guide and watch it from the start.</dd></div>
+        <div><dt>Just missed it?</dt><dd>If your provider keeps an archive, choose a programme that has just ended in the guide and watch it from the start.</dd></div>
         <div><dt>Don’t need it?</dt><dd>Switch recording off and all its buttons are gone.</dd></div>
       </dl>
     </div>
@@ -158,10 +159,10 @@
         <div><dt>Continue watching</dt><dd>Stop anywhere and carry on later, on this device or another.</dd></div>
         <div><dt>My Views</dt><dd>All the films and series you’ve started, on a page of their own.</dd></div>
         <div><dt>Who’s watching?</dt><dd>A profile for everybody at home, with their own history.</dd></div>
-        <div><dt>What you’ve seen</dt><dd>Finished episodes have a tick, others a line that shows how far you got. You can set and remove ticks yourself.</dd></div>
-        <div><dt>Next episode</dt><dd>When the credits begin, the next one is offered.</dd></div>
+        <div><dt>What you’ve seen</dt><dd>Finished episodes say “Watched”, and each season shows how many you’ve seen, such as 3/8. A line shows how far you got in the others. You can set and remove the ticks yourself.</dd></div>
+        <div><dt>Next episode</dt><dd>When the credits begin, the next one is offered. Do nothing, and it starts by itself.</dd></div>
         <div><dt>Skip intro and recap</dt><dd>With a button, by itself or never. If the times aren’t known, mark them once and they count for the whole season.</dd></div>
-        <div><dt>Download</dt><dd>A film, an episode or a whole season, in the size you choose. If the connection breaks off, it carries on where it was.</dd></div>
+        <div><dt>Download</dt><dd>A film, an episode or a whole season. If a film comes in several sizes, you choose. If the connection breaks off, it carries on where it was.</dd></div>
         <div><dt>Library</dt><dd>Recordings and downloads in one list, with the space that’s left.</dd></div>
         <div><dt>Subtitles from a file</dt><dd>SRT, VTT, SSA, ASS and TTML, from your device or a link.</dd></div>
         <div><dt>Faster, slower</dt><dd>From half speed to double speed.</dd></div>
@@ -237,7 +238,7 @@
     <div>
       <figure class="tv"><img src="../assets/img/tv-health.webp" srcset="../assets/img/tv-health-960.webp 960w, ../assets/img/tv-health.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The result of Fix my streams on a TV: the internet is fine and the channels open on their strongest copy" loading="lazy"></figure>
       <dl class="fl">
-        <div><dt>Fix my streams</dt><dd>One press tests your internet, your provider’s server and every copy of the channels you watch most, then uses the best ones.</dd></div>
+        <div><dt>Fix my streams</dt><dd>One press tests your internet, your provider’s server and the copies of the channels you watch most, then uses the best ones.</dd></div>
         <div><dt>Switch to a steadier copy</dt><dd>Many providers have the same channel several times. If one keeps buffering, OpenTV moves to the copy that plays best. You can go straight back.</dd></div>
         <div><dt>Optimise streams</dt><dd>Tests your favourites, some categories or everything, at three in the morning if you like. It waits while you watch or record.</dd></div>
         <div><dt>Marks in the guide</dt><dd>See before you press OK whether a channel plays well here.</dd></div>
@@ -282,7 +283,7 @@
     <div>
       <figure class="tv"><img src="../assets/img/tv-providers.webp" srcset="../assets/img/tv-providers-960.webp 960w, ../assets/img/tv-providers.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The page where you add a provider: Xtream Codes login, M3U playlist, Stalker portal, Plex, Jellyfin, Emby or HDHomeRun" loading="lazy"></figure>
       <dl class="fl">
-        <div><dt>Xtream Codes</dt><dd>Address, user name and password bring channels, films, series, guide and catch-up.</dd></div>
+        <div><dt>Xtream Codes</dt><dd>Address, user name and password bring channels, films, series and guide.</dd></div>
         <div><dt>M3U and M3U8 playlists</dt><dd>From a link or a file. The guide comes from the playlist or from any XMLTV address.</dd></div>
         <div><dt>Stalker portals</dt><dd>Live TV, films and series, with the portal’s address and your MAC address.</dd></div>
         <div><dt>Plex, Jellyfin and Emby</dt><dd>Your own films and series, with the ticks you already have. Live TV from Jellyfin and Emby joins the guide.</dd></div>
@@ -348,6 +349,7 @@
       <div class="btns">
         <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=app.opentv">Install from Google Play</a>
         <a class="btn" href="../install/">Other ways to install</a>
+        <a class="btn" href="../settings/">Every setting, explained</a>
         <a class="btn" href="https://github.com/opentvproject/opentv/issues/new/choose">Suggest something</a>
       </div>
     </div>
@@ -365,6 +367,7 @@
           <li><a href="../features/">Everything it does</a></li>
           <li><a href="../install/">Install</a></li>
           <li><a href="../help/">Help and questions</a></li>
+          <li><a href="../settings/">Every setting</a></li>
           <li><a href="../privacy/">Privacy</a></li>
         </ul>
       </div>

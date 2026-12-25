@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<!--
+  This file is part of OpenTV.
+  Copyright (C) 2026 The OpenTV Contributors
+  Licensed under the GNU General Public License v3.0 or later.
+  How the website is put together: docs/WEBSITE.md
+-->
+<html lang="en" class="no-js" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPTV settings explained: every switch in OpenTV</title>
+<meta name="description" content="What every setting in the IPTV player OpenTV does and when to change it: buffer, sound, subtitles, TV guide, recording, parental PIN, remote and backup.">
+<link rel="canonical" href="https://opentvproject.com/settings/">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenTV">
+<meta property="og:title" content="IPTV settings explained: every switch in OpenTV">
+<meta property="og:description" content="What every setting in the IPTV player OpenTV does and when to change it: buffer, sound, subtitles, TV guide, recording, parental PIN, remote and backup.">
+<meta property="og:url" content="https://opentvproject.com/settings/">
+<meta property="og:image" content="https://opentvproject.com/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenTV on a television, with its programme guide">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="preload" href="../assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "OpenTV",
+   "item": "https://opentvproject.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Settings",
+   "item": "https://opentvproject.com/settings/"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What are the best IPTV settings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Leave them as they are, and change one when something bothers you. These make the biggest difference:</p><ul><li>The picture stops: <a href=\"https://opentvproject.com/settings/#playback-buffer\">Playback buffer</a>, and <a href=\"https://opentvproject.com/settings/#optimise-streams\">Optimise streams</a> if only some channels do it.</li><li>Movement jerks on a TV: <a href=\"https://opentvproject.com/settings/#match-the-tvs-frame-rate\">Match the TV’s frame rate</a>.</li><li>The lists are too long: <a href=\"https://opentvproject.com/settings/#sections\">leave out films or shows</a>, and <a href=\"https://opentvproject.com/settings/#manage-categories\">untick the categories</a> you never watch.</li><li>Too few channels fit on the screen: <a href=\"https://opentvproject.com/settings/#compact-guide\">Compact guide</a>.</li></ul>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "My IPTV keeps freezing. Which setting helps?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p><a href=\"https://opentvproject.com/settings/#fix-my-streams\">Fix my streams</a> is one press. It tests your line, your provider and the copies of your channels, and tells you what is wrong.</p><p>If every channel stops, set <a href=\"https://opentvproject.com/settings/#playback-buffer\">Playback buffer</a> to Large or Extra large, switch the device off and on again so that live TV takes it, and use a cable instead of Wi-Fi if you can. If only some do, pick another copy with <a href=\"https://opentvproject.com/settings/#quality\">Quality</a>. If nothing helps, your provider’s server is too slow, and no setting changes that. <a href=\"https://opentvproject.com/help/#slow\">More on the Help page</a>.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "HLS or MPEG-TS: which one is better?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>The picture is the same. HLS sends it in small pieces and gets over short gaps more easily, so OpenTV starts with it. MPEG-TS is one long stream, and some providers send nothing else. If channels stay black or keep stopping, try the other one under <a href=\"https://opentvproject.com/settings/#stream-format\">Stream format</a>.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "There is a picture but no sound. What now?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>In the small picture of the guide that is normal: <a href=\"https://opentvproject.com/settings/#preview-sound\">its sound</a> is off until you switch it on. In the player, open <a href=\"https://opentvproject.com/settings/#sound\">Audio</a> and pick another track. If it stays silent, try another copy of the channel with <a href=\"https://opentvproject.com/settings/#quality\">Quality</a>, and look whether the TV itself is on mute.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sound and picture are out of sync. How do I fix it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>While you watch, open <a href=\"https://opentvproject.com/settings/#sound\">Audio</a> and then “Sound delay”. You hear the words before the lips move? Go up. After? Go down. It is kept for everything on that device, so a soundbar or Bluetooth headphones have to be set only once.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I turn subtitles on or off?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Open <a href=\"https://opentvproject.com/settings/#subtitles-in-the-player\">Subtitles</a> in the player. For live TV your choice is remembered, and it is the same as <a href=\"https://opentvproject.com/settings/#subtitles\">the switch in the settings</a>. Films and shows start without subtitles until you pick some there. You can also <a href=\"https://opentvproject.com/settings/#load-external-subtitle\">add a file of your own</a>.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "The subtitles are late, too small or hard to read. What can I change?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>All of it, in the player under Subtitles, “Subtitle timing and style”: <a href=\"https://opentvproject.com/settings/#subtitle-timing\">the timing</a>, <a href=\"https://opentvproject.com/settings/#subtitle-size\">the size</a>, <a href=\"https://opentvproject.com/settings/#subtitle-colour\">the colour</a>, <a href=\"https://opentvproject.com/settings/#subtitle-background\">the background</a> and <a href=\"https://opentvproject.com/settings/#subtitle-height\">the height</a>.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do I enter an EPG link?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Settings → TV guide → <a href=\"https://opentvproject.com/settings/#add-your-own-guide-xmltv-url\">Add your own guide</a>. Addresses that end in .xml or .xml.gz both work. Without a link, try one of <a href=\"https://opentvproject.com/settings/#free-guides\">the free guides</a>. If your login is a portal with a MAC address, you always need one or the other. If a single channel stays empty, hold it and <a href=\"https://opentvproject.com/settings/#choose-this-channels-guide\">choose its guide by hand</a>.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "The TV guide shows the wrong time. How do I move it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Hold the channel in the guide and choose “<a href=\"https://opentvproject.com/settings/#guide-times-are-wrong\">Guide times are wrong</a>”. That puts it right for every channel with the same guide. If only programmes from the archive start at the wrong time, set <a href=\"https://opentvproject.com/settings/#provider-timezone\">the time zone of your provider</a>.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I hide channels I never watch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>One channel: <a href=\"https://opentvproject.com/settings/#show-channel\">switch it off</a>. A whole category: hold it in the guide, or untick it in <a href=\"https://opentvproject.com/settings/#manage-categories\">the list of all categories</a>. Everything with the same tag in front, such as a country: <a href=\"https://opentvproject.com/settings/#hide-by-prefix\">Hide by prefix</a>. All films or shows: <a href=\"https://opentvproject.com/settings/#sections\">switch off the section</a>. Nothing is deleted, and you can bring everything back.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A channel is missing. Where is it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Search for it with <a href=\"https://opentvproject.com/settings/#search-include-hidden\">Include hidden</a> on. If you find it, it is only hidden: Settings → Channels brings it back. If not, look whether <a href=\"https://opentvproject.com/settings/#category-in-live-tv\">its category</a> is switched off, or whether it went into one row with another copy: <a href=\"https://opentvproject.com/settings/#channel-display-mode\">Original playlist</a> shows every channel by itself. If it is still missing, <a href=\"https://opentvproject.com/settings/#refresh\">refresh</a>. Providers rename channels and drop them.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I lock channels so that children can’t watch them?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Yes. Set a <a href=\"https://opentvproject.com/settings/#pin\">PIN</a> first. Then lock <a href=\"https://opentvproject.com/settings/#lock-channel\">single channels</a>, or put <a href=\"https://opentvproject.com/settings/#hidden-categories\">whole categories</a> behind the PIN, so that they don’t show at all. A channel that is in two categories has to be locked in both.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I record IPTV, and where do recordings go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Press <a href=\"https://opentvproject.com/settings/#record\">Record</a> in the player, or choose a programme in the guide for <a href=\"https://opentvproject.com/settings/#schedule-recording\">later</a>, or <a href=\"https://opentvproject.com/settings/#record-series\">a whole series</a>. Recordings stay on the device unless you pick <a href=\"https://opentvproject.com/settings/#save-to-usb\">a USB drive</a> or <a href=\"https://opentvproject.com/settings/#save-to-smb\">a NAS</a>, and you find them in the <a href=\"https://opentvproject.com/settings/#library\">Library</a>. What you may record depends on your country and your provider.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is time shift?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Pausing live TV, going back in it, and catching up again. In OpenTV the switch is called <a href=\"https://opentvproject.com/settings/#pause-live-tv\">Pause &amp; rewind live TV</a>, and it is off at the start. <a href=\"https://opentvproject.com/settings/#rewind-buffer\">Rewind buffer</a> says how far back you can go.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does football jerk on my TV?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>The programme has 50 pictures a second and the TV shows 60, or the other way round. <a href=\"https://opentvproject.com/settings/#match-the-tvs-frame-rate\">Match the TV’s frame rate</a> puts that right. If the box is simply too slow for 4K, pick a smaller copy with <a href=\"https://opentvproject.com/settings/#quality\">Quality</a>.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "The picture is green or black. Hardware or software decoder?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Leave the hardware decoder on as long as all is well: it is faster and manages 4K. For a green or broken picture, <a href=\"https://opentvproject.com/settings/#prefer-the-software-decoder\">Prefer the software decoder</a> is the way out; switch the device off and on again afterwards. If one channel is black but has sound, its video may be too much for the device, so try another copy with <a href=\"https://opentvproject.com/settings/#quality\">Quality</a>. If all are black, try the other <a href=\"https://opentvproject.com/settings/#stream-format\">Stream format</a>.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I watch several channels on one screen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Yes, up to four, in <a href=\"https://opentvproject.com/settings/#multiview\">Multiview</a>. How many depends on your device, and on how many connections your provider allows.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "My provider allows only one connection. What should I set?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Every picture counts, even the small one in the guide. Switch off <a href=\"https://opentvproject.com/settings/#live-preview\">the live preview</a>, and raise <a href=\"https://opentvproject.com/settings/#wait-before-tuning\">the wait before tuning</a>, so that passing by a channel doesn’t open it. If a recording starts while you watch something else, OpenTV <a href=\"https://opentvproject.com/settings/#auto-switch-when-recording-starts\">takes you to it</a>, unless you say no or record to a NAS or a USB drive.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I send IPTV from my phone to the TV?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Play a channel or a film on the phone and press <a href=\"https://opentvproject.com/settings/#cast\">Cast</a>. It works with Chromecast, Google TV and smart TVs that have DLNA. Phone and TV have to be on the same Wi-Fi.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the user agent for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>It is the name an app gives when it asks a provider for something. Some providers only answer names they know. If yours is one of them, type the name it told you under <a href=\"https://opentvproject.com/settings/#user-agent\">User-Agent</a>. It is used for live channels, recordings and downloads. Otherwise leave it empty.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can OpenTV start with the TV, right on a channel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Yes, with two switches: <a href=\"https://opentvproject.com/settings/#open-opentv-when-the-tv-starts\">Open OpenTV when the TV starts</a> and <a href=\"https://opentvproject.com/settings/#resume-last-channel-on-startup\">Resume last channel on startup</a>.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I keep changing channel by accident. Can I stop that?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Yes. Under <a href=\"https://opentvproject.com/settings/#remote-buttons\">Remote buttons</a> you choose what each arrow does while you watch. “Do nothing” is one of the choices.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "The letters are too small, or too few channels fit. What helps?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p><a href=\"https://opentvproject.com/settings/#interface-size\">Interface size</a> changes everything, <a href=\"https://opentvproject.com/settings/#guide-size\">Guide size</a> only the guide and the channel list. <a href=\"https://opentvproject.com/settings/#compact-guide\">Compact guide</a> makes the rows lower, so that about twice as many channels fit on a TV.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I move my settings to another device?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Over Wi-Fi with <a href=\"https://opentvproject.com/settings/#copy-everything\">Copy everything</a>: that takes a minute and brings the logins too. Or save <a href=\"https://opentvproject.com/settings/#save-backup\">a backup</a> and open it on the other device. With a NAS, <a href=\"https://opentvproject.com/settings/#sync-now\">the sync</a> then brings favourites and what you have watched to all your devices.</p>"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need a VPN for IPTV?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p>Only if your internet company slows the channels down or blocks them. OpenTV can measure it: <a href=\"https://opentvproject.com/settings/#does-a-vpn-help\">with and without</a>. If the numbers are the same, you don’t need one.</p>"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 108 108" aria-hidden="true"><path d="M38 20l16 14M70 20l-16 14" stroke="#4b5db8" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="16" y="34" width="76" height="54" rx="9" fill="#7c93ff"/><path d="M46 47l22 14l-22 14z" fill="#07080c"/></svg>OpenTV</a>
+    <nav aria-label="Pages">
+      <a href="../features/">Features</a>
+      <a href="../install/">Install</a>
+      <a href="../help/">Help</a>
+      <a href="../settings/" aria-current="page">Settings</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="https://github.com/opentvproject/opentv">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="head">
+  <div class="wrap">
+    <h1>Every setting in OpenTV, explained</h1>
+    <p class="lead">What each switch does, who it’s for, how it’s set when you start, and where to find it. The IPTV settings that matter most come first, as the questions people ask.</p>
+  </div>
+</div>
+
+<div class="find" data-find hidden>
+  <div class="wrap">
+    <label class="off" for="find">Search the settings</label>
+    <input id="find" type="search" placeholder="Search the settings" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <output for="find" aria-live="polite">218 entries</output>
+    <button class="btn btn-small" type="button">Open all</button>
+  </div>
+</div>
+
+<nav class="parts" aria-label="Parts of this page">
+  <div class="wrap">
+    <p id="in-settings">In the Settings menu</p>
+    <ul class="jump" aria-labelledby="in-settings">
+      <li><a href="#providers">Providers</a></li>
+      <li><a href="#addons">Add-ons (Stremio)</a></li>
+      <li><a href="#tv-guide">TV guide</a></li>
+      <li><a href="#channels">Channels</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#manager">Manage on phone or laptop</a></li>
+      <li><a href="#display">Display &amp; playback</a></li>
+      <li><a href="#live-tv">Live TV &amp; reminders</a></li>
+      <li><a href="#backup">Back up &amp; restore</a></li>
+      <li><a href="#recording">Recording</a></li>
+      <li><a href="#parental">Parental controls</a></li>
+      <li><a href="#sync">Sync with other devices</a></li>
+      <li><a href="#diagnostics">Playback diagnostics</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <p id="elsewhere">Elsewhere in the app</p>
+    <ul class="jump" aria-labelledby="elsewhere">
+      <li><a href="#first-page">The first page</a></li>
+      <li><a href="#in-the-guide">In the guide</a></li>
+      <li><a href="#live-player">While you watch live TV</a></li>
+      <li><a href="#multiview">Multiview</a></li>
+      <li><a href="#films">Films and series</a></li>
+      <li><a href="#sports-page">Sports</a></li>
+      <li><a href="#radio">Radio</a></li>
+      <li><a href="#library">Library</a></li>
+      <li><a href="#search">Search</a></li>
+      <li><a href="#profiles">Who’s watching?</a></li>
+      <li><a href="#keys">Keys on the remote and the keyboard</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="group long" id="questions" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>What people ask</h2>
+      <p>The usual questions about IPTV settings, and the switch that helps.</p>
+    </div>
+    <div class="sets"><div>
+      <details class="set" id="q-best"><summary><b>What are the best IPTV settings?</b></summary><div><p>Leave them as they are, and change one when something bothers you. These make the biggest difference:</p><ul><li>The picture stops: <a href="#playback-buffer">Playback buffer</a>, and <a href="#optimise-streams">Optimise streams</a> if only some channels do it.</li><li>Movement jerks on a TV: <a href="#match-the-tvs-frame-rate">Match the TV’s frame rate</a>.</li><li>The lists are too long: <a href="#sections">leave out films or shows</a>, and <a href="#manage-categories">untick the categories</a> you never watch.</li><li>Too few channels fit on the screen: <a href="#compact-guide">Compact guide</a>.</li></ul><a class="here" href="#q-best">Link to this question</a></div></details>
+      <details class="set" id="q-freezing"><summary><b>My IPTV keeps freezing. Which setting helps?</b></summary><div><p><a href="#fix-my-streams">Fix my streams</a> is one press. It tests your line, your provider and the copies of your channels, and tells you what is wrong.</p><p>If every channel stops, set <a href="#playback-buffer">Playback buffer</a> to Large or Extra large, switch the device off and on again so that live TV takes it, and use a cable instead of Wi-Fi if you can. If only some do, pick another copy with <a href="#quality">Quality</a>. If nothing helps, your provider’s server is too slow, and no setting changes that. <a href="../help/#slow">More on the Help page</a>.</p><a class="here" href="#q-freezing">Link to this question</a></div></details>
+      <details class="set" id="q-hls"><summary><b>HLS or MPEG-TS: which one is better?</b></summary><div><p>The picture is the same. HLS sends it in small pieces and gets over short gaps more easily, so OpenTV starts with it. MPEG-TS is one long stream, and some providers send nothing else. If channels stay black or keep stopping, try the other one under <a href="#stream-format">Stream format</a>.</p><a class="here" href="#q-hls">Link to this question</a></div></details>
+      <details class="set" id="q-sound"><summary><b>There is a picture but no sound. What now?</b></summary><div><p>In the small picture of the guide that is normal: <a href="#preview-sound">its sound</a> is off until you switch it on. In the player, open <a href="#sound">Audio</a> and pick another track. If it stays silent, try another copy of the channel with <a href="#quality">Quality</a>, and look whether the TV itself is on mute.</p><a class="here" href="#q-sound">Link to this question</a></div></details>
+      <details class="set" id="q-out-of-sync"><summary><b>Sound and picture are out of sync. How do I fix it?</b></summary><div><p>While you watch, open <a href="#sound">Audio</a> and then “Sound delay”. You hear the words before the lips move? Go up. After? Go down. It is kept for everything on that device, so a soundbar or Bluetooth headphones have to be set only once.</p><a class="here" href="#q-out-of-sync">Link to this question</a></div></details>
+      <details class="set" id="q-subtitles"><summary><b>How do I turn subtitles on or off?</b></summary><div><p>Open <a href="#subtitles-in-the-player">Subtitles</a> in the player. For live TV your choice is remembered, and it is the same as <a href="#subtitles">the switch in the settings</a>. Films and shows start without subtitles until you pick some there. You can also <a href="#load-external-subtitle">add a file of your own</a>.</p><a class="here" href="#q-subtitles">Link to this question</a></div></details>
+      <details class="set" id="q-subtitles-late"><summary><b>The subtitles are late, too small or hard to read. What can I change?</b></summary><div><p>All of it, in the player under Subtitles, “Subtitle timing and style”: <a href="#subtitle-timing">the timing</a>, <a href="#subtitle-size">the size</a>, <a href="#subtitle-colour">the colour</a>, <a href="#subtitle-background">the background</a> and <a href="#subtitle-height">the height</a>.</p><a class="here" href="#q-subtitles-late">Link to this question</a></div></details>
+      <details class="set" id="q-epg"><summary><b>Where do I enter an EPG link?</b></summary><div><p>Settings → TV guide → <a href="#add-your-own-guide-xmltv-url">Add your own guide</a>. Addresses that end in .xml or .xml.gz both work. Without a link, try one of <a href="#free-guides">the free guides</a>. If your login is a portal with a MAC address, you always need one or the other. If a single channel stays empty, hold it and <a href="#choose-this-channels-guide">choose its guide by hand</a>.</p><a class="here" href="#q-epg">Link to this question</a></div></details>
+      <details class="set" id="q-epg-time"><summary><b>The TV guide shows the wrong time. How do I move it?</b></summary><div><p>Hold the channel in the guide and choose “<a href="#guide-times-are-wrong">Guide times are wrong</a>”. That puts it right for every channel with the same guide. If only programmes from the archive start at the wrong time, set <a href="#provider-timezone">the time zone of your provider</a>.</p><a class="here" href="#q-epg-time">Link to this question</a></div></details>
+      <details class="set" id="q-hide"><summary><b>How do I hide channels I never watch?</b></summary><div><p>One channel: <a href="#show-channel">switch it off</a>. A whole category: hold it in the guide, or untick it in <a href="#manage-categories">the list of all categories</a>. Everything with the same tag in front, such as a country: <a href="#hide-by-prefix">Hide by prefix</a>. All films or shows: <a href="#sections">switch off the section</a>. Nothing is deleted, and you can bring everything back.</p><a class="here" href="#q-hide">Link to this question</a></div></details>
+      <details class="set" id="q-missing"><summary><b>A channel is missing. Where is it?</b></summary><div><p>Search for it with <a href="#search-include-hidden">Include hidden</a> on. If you find it, it is only hidden: Settings → Channels brings it back. If not, look whether <a href="#category-in-live-tv">its category</a> is switched off, or whether it went into one row with another copy: <a href="#channel-display-mode">Original playlist</a> shows every channel by itself. If it is still missing, <a href="#refresh">refresh</a>. Providers rename channels and drop them.</p><a class="here" href="#q-missing">Link to this question</a></div></details>
+      <details class="set" id="q-lock"><summary><b>Can I lock channels so that children can’t watch them?</b></summary><div><p>Yes. Set a <a href="#pin">PIN</a> first. Then lock <a href="#lock-channel">single channels</a>, or put <a href="#hidden-categories">whole categories</a> behind the PIN, so that they don’t show at all. A channel that is in two categories has to be locked in both.</p><a class="here" href="#q-lock">Link to this question</a></div></details>
+      <details class="set" id="q-record"><summary><b>How do I record IPTV, and where do recordings go?</b></summary><div><p>Press <a href="#record">Record</a> in the player, or choose a programme in the guide for <a href="#schedule-recording">later</a>, or <a href="#record-series">a whole series</a>. Recordings stay on the device unless you pick <a href="#save-to-usb">a USB drive</a> or <a href="#save-to-smb">a NAS</a>, and you find them in the <a href="#library">Library</a>. What you may record depends on your country and your provider.</p><a class="here" href="#q-record">Link to this question</a></div></details>
+      <details class="set" id="q-timeshift"><summary><b>What is time shift?</b></summary><div><p>Pausing live TV, going back in it, and catching up again. In OpenTV the switch is called <a href="#pause-live-tv">Pause &amp; rewind live TV</a>, and it is off at the start. <a href="#rewind-buffer">Rewind buffer</a> says how far back you can go.</p><a class="here" href="#q-timeshift">Link to this question</a></div></details>
+      <details class="set" id="q-judder"><summary><b>Why does football jerk on my TV?</b></summary><div><p>The programme has 50 pictures a second and the TV shows 60, or the other way round. <a href="#match-the-tvs-frame-rate">Match the TV’s frame rate</a> puts that right. If the box is simply too slow for 4K, pick a smaller copy with <a href="#quality">Quality</a>.</p><a class="here" href="#q-judder">Link to this question</a></div></details>
+      <details class="set" id="q-black"><summary><b>The picture is green or black. Hardware or software decoder?</b></summary><div><p>Leave the hardware decoder on as long as all is well: it is faster and manages 4K. For a green or broken picture, <a href="#prefer-the-software-decoder">Prefer the software decoder</a> is the way out; switch the device off and on again afterwards. If one channel is black but has sound, its video may be too much for the device, so try another copy with <a href="#quality">Quality</a>. If all are black, try the other <a href="#stream-format">Stream format</a>.</p><a class="here" href="#q-black">Link to this question</a></div></details>
+      <details class="set" id="q-multiscreen"><summary><b>Can I watch several channels on one screen?</b></summary><div><p>Yes, up to four, in <a href="#multiview">Multiview</a>. How many depends on your device, and on how many connections your provider allows.</p><a class="here" href="#q-multiscreen">Link to this question</a></div></details>
+      <details class="set" id="q-one-connection"><summary><b>My provider allows only one connection. What should I set?</b></summary><div><p>Every picture counts, even the small one in the guide. Switch off <a href="#live-preview">the live preview</a>, and raise <a href="#wait-before-tuning">the wait before tuning</a>, so that passing by a channel doesn’t open it. If a recording starts while you watch something else, OpenTV <a href="#auto-switch-when-recording-starts">takes you to it</a>, unless you say no or record to a NAS or a USB drive.</p><a class="here" href="#q-one-connection">Link to this question</a></div></details>
+      <details class="set" id="q-cast"><summary><b>How do I send IPTV from my phone to the TV?</b></summary><div><p>Play a channel or a film on the phone and press <a href="#cast">Cast</a>. It works with Chromecast, Google TV and smart TVs that have DLNA. Phone and TV have to be on the same Wi-Fi.</p><a class="here" href="#q-cast">Link to this question</a></div></details>
+      <details class="set" id="q-user-agent"><summary><b>What is the user agent for?</b></summary><div><p>It is the name an app gives when it asks a provider for something. Some providers only answer names they know. If yours is one of them, type the name it told you under <a href="#user-agent">User-Agent</a>. It is used for live channels, recordings and downloads. Otherwise leave it empty.</p><a class="here" href="#q-user-agent">Link to this question</a></div></details>
+      <details class="set" id="q-start"><summary><b>Can OpenTV start with the TV, right on a channel?</b></summary><div><p>Yes, with two switches: <a href="#open-opentv-when-the-tv-starts">Open OpenTV when the TV starts</a> and <a href="#resume-last-channel-on-startup">Resume last channel on startup</a>.</p><a class="here" href="#q-start">Link to this question</a></div></details>
+      <details class="set" id="q-arrows"><summary><b>I keep changing channel by accident. Can I stop that?</b></summary><div><p>Yes. Under <a href="#remote-buttons">Remote buttons</a> you choose what each arrow does while you watch. “Do nothing” is one of the choices.</p><a class="here" href="#q-arrows">Link to this question</a></div></details>
+      <details class="set" id="q-size"><summary><b>The letters are too small, or too few channels fit. What helps?</b></summary><div><p><a href="#interface-size">Interface size</a> changes everything, <a href="#guide-size">Guide size</a> only the guide and the channel list. <a href="#compact-guide">Compact guide</a> makes the rows lower, so that about twice as many channels fit on a TV.</p><a class="here" href="#q-size">Link to this question</a></div></details>
+      <details class="set" id="q-move"><summary><b>How do I move my settings to another device?</b></summary><div><p>Over Wi-Fi with <a href="#copy-everything">Copy everything</a>: that takes a minute and brings the logins too. Or save <a href="#save-backup">a backup</a> and open it on the other device. With a NAS, <a href="#sync-now">the sync</a> then brings favourites and what you have watched to all your devices.</p><a class="here" href="#q-move">Link to this question</a></div></details>
+      <details class="set" id="q-vpn"><summary><b>Do I need a VPN for IPTV?</b></summary><div><p>Only if your internet company slows the channels down or blocks them. OpenTV can measure it: <a href="#does-a-vpn-help">with and without</a>. If the numbers are the same, you don’t need one.</p><a class="here" href="#q-vpn">Link to this question</a></div></details>
+    </div></div>
+  </div>
+</section>
+
+<section class="group long" id="providers" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Providers</h2>
+      <p>Where your channels, films and shows come from. OpenTV has none of its own: you add what you already have, and you can add several.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <h3>For each provider</h3>
+      <details class="set" id="provider-on" data-s="provider_on" data-w="disable enable switch off pause provider playlist"><summary><b>Provider on</b><i>On</i></summary><div><p>Switched off, the provider keeps its details and your favourites, but is hidden everywhere, and its channels and films aren’t updated any more. Switched on again, it refreshes by itself.</p><dl><div><dt>When it helps</dt><dd>A provider you only need now and then.</dd></div><div><dt>Where</dt><dd>Settings → Providers</dd></div></dl><a class="here" href="#provider-on">Link to this setting</a></div></details>
+      <details class="set" id="show-from-this-provider" data-w="hide vod movies series live provider content sync"><summary><b>Channels, Movies and Series</b><i>All on</i></summary><div><p>“Show from this provider”: which of the three you want from it.</p><dl><div><dt>When it helps</dt><dd>One provider for live TV and another for films, or lists that are too long to search.</dd></div><div><dt>Where</dt><dd>Settings → Providers</dd></div><div><dt>Good to know</dt><dd>A playlist and a TV tuner only have channels, so there is nothing to pick.</dd></div></dl><a class="here" href="#show-from-this-provider">Link to this setting</a></div></details>
+      <details class="set" id="stream-format" data-s="provider_stream_format" data-w="hls ts mpegts mpeg-ts m3u8 output format not playing black screen"><summary><b>Stream format</b><i>HLS</i></summary><div><p>In which form OpenTV asks an Xtream provider for its live channels. Most send both.</p><dl><div><dt>When it helps</dt><dd>Try MPEG-TS if channels don’t play or keep stopping: some providers only send that one.</dd></div><div><dt>Where</dt><dd>Settings → Providers</dd></div><div><dt>Choices</dt><dd>HLS (.m3u8), MPEG-TS (.ts)</dd></div><div><dt>Good to know</dt><dd>Only there for an Xtream login. In a playlist, the address of each channel decides.</dd></div></dl><a class="here" href="#stream-format">Link to this setting</a></div></details>
+      <details class="set" id="edit-or-remove" data-w="delete provider change password username new login"><summary><b>Edit and Remove</b></summary><div><p>“Edit” opens the details again, “Remove” asks first and then takes the provider out with its channels and favourites. To keep those, switch the provider off instead.</p><dl><div><dt>Where</dt><dd>Settings → Providers</dd></div><div><dt>Good to know</dt><dd>A server of your own that no longer accepts the login says so here, and “Edit” becomes “Sign in again”.</dd></div></dl><a class="here" href="#edit-or-remove">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Add provider</h3>
+      <details class="set" id="xtream-login" data-s="onboarding_xtream_login" data-w="xtream codes login add host port username password server url"><summary><b>Xtream Codes login</b></summary><div><p>The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it.</p><dl><div><dt>Where</dt><dd>Settings → Providers → Add provider</dd></div></dl><a class="here" href="#xtream-login">Link to this setting</a></div></details>
+      <details class="set" id="m3u-playlist" data-s="onboarding_m3u_url" data-w="m3u8 playlist file url link add local"><summary><b>M3U playlist URL</b></summary><div><p>The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device.</p><dl><div><dt>Where</dt><dd>Settings → Providers → Add provider</dd></div></dl><a class="here" href="#m3u-playlist">Link to this setting</a></div></details>
+      <details class="set" id="stalker-portal" data-s="onboarding_stalker_portal" data-w="mac portal ministra mag stb emu"><summary><b>Stalker portal</b></summary><div><p>The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx.</p><dl><div><dt>Where</dt><dd>Settings → Providers → Add provider</dd></div></dl><a class="here" href="#stalker-portal">Link to this setting</a></div></details>
+      <details class="set" id="own-server" data-s="onboarding_kind_own" data-w="plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"><summary><b>Your own server or TV tuner</b></summary><div><p>Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password.</p><dl><div><dt>Where</dt><dd>Settings → Providers → Add provider</dd></div><div><dt>Good to know</dt><dd>Your password isn’t kept. Plex only brings films and shows, no live TV.</dd></div></dl><a class="here" href="#own-server">Link to this setting</a></div></details>
+      <details class="set" id="test-connection" data-s="recset_test_connection" data-w="expiry expires max connections check account"><summary><b>Test connection</b></summary><div><p>Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends.</p><dl><div><dt>When it helps</dt><dd>You want to know whether the login still works, or what it allows.</dd></div><div><dt>Where</dt><dd>Settings → Providers → Add provider, or Edit</dd></div></dl><a class="here" href="#test-connection">Link to this setting</a></div></details>
+      <details class="set" id="use-my-phone-instead" data-s="onboarding_use_phone" data-w="qr code pairing pair phone typing remote"><summary><b>Use my phone instead <em>TV</em></b></summary><div><p>Shows a QR code. Scan it, and type the address and the password on your phone instead of with the remote.</p><dl><div><dt>Where</dt><dd>Settings → Providers → Add provider</dd></div><div><dt>Good to know</dt><dd>The page comes from your TV itself: nothing you type leaves your home network.</dd></div></dl><a class="here" href="#use-my-phone-instead">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Advanced</h3>
+      <details class="set" id="provider-guide-url" data-s="onboarding_guide_url_optional" data-w="epg url xmltv guide address"><summary><b>Guide (XMLTV) URL — optional</b><i>Empty</i></summary><div><p>The address of a TV guide (XMLTV) that belongs to this provider. Left empty, OpenTV uses the provider’s own.</p><dl><div><dt>When it helps</dt><dd>You have a portal with a MAC address. OpenTV can’t read the guide of a portal, so it needs one from somewhere else.</dd></div><div><dt>Where</dt><dd>Settings → Providers → Edit → Advanced</dd></div><div><dt>Good to know</dt><dd>More guides can be added under <a href="#add-your-own-guide-xmltv-url">Settings → TV guide</a>.</dd></div></dl><a class="here" href="#provider-guide-url">Link to this setting</a></div></details>
+      <details class="set" id="user-agent" data-w="403 forbidden blocked user agent header not playing"><summary><b>User-Agent</b><i>OpenTV</i></summary><div><p>The name your device gives when it asks the provider for its lists, a live channel, a recording or a download.</p><dl><div><dt>When it helps</dt><dd>Every channel fails, and your provider says that only certain apps are let in. Type the name of a player it knows.</dd></div><div><dt>Where</dt><dd>Settings → Providers → Edit → Advanced</dd></div><div><dt>Good to know</dt><dd>Films and series are always played under OpenTV’s own name. Leave the box empty to go back to that name everywhere.</dd></div></dl><a class="here" href="#user-agent">Link to this setting</a></div></details>
+      <details class="set" id="provider-timezone" data-s="onboarding_timezone_optional" data-w="time zone catch-up catchup wrong time archive hours off"><summary><b>Timezone — optional</b><i>Your device’s time</i></summary><div><p>The clock your provider goes by, such as Europe/Paris. Programmes from the archive are asked for by that clock.</p><dl><div><dt>When it helps</dt><dd>Catch-up starts at the wrong time or finds nothing.</dd></div><div><dt>Where</dt><dd>Settings → Providers → Edit → Advanced</dd></div><div><dt>Good to know</dt><dd>An Xtream provider usually says this by itself. In a playlist you may have to type it.</dd></div></dl><a class="here" href="#provider-timezone">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="addons" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Add-ons (Stremio)</h2>
+      <p>Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="add-on-manifest-url" data-s="addons_url_label" data-w="stremio addon manifest url plugin extension add"><summary><b>Add-on manifest URL</b><i>Empty</i></summary><div><p>Paste the address of the add-on’s manifest and press “Add”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it.</p><dl><div><dt>When it helps</dt><dd>You already use an add-on, for example for your own film collection.</dd></div><div><dt>Where</dt><dd>Settings → Add-ons (Stremio)</dd></div><div><dt>Good to know</dt><dd>Some add-ons have to be set up on their own website first; paste the address you get there. It can contain a key, so keep it to yourself. “Remove” next to an add-on takes it out again.</dd></div></dl><a class="here" href="#add-on-manifest-url">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="tv-guide" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>TV guide</h2>
+      <p>What’s on, and when. Your provider’s own guide is used by itself. If it is empty or has gaps, add another one here. Each guide has a line that says when it was last updated and what that brought, or why it failed.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="refresh-the-guide-every" data-s="epg_refresh_title" data-w="epg update interval refresh automatic background"><summary><b>Refresh the guide every</b><i>6 hours</i></summary><div><p>How often OpenTV fetches the guide and the channel list anew in the background.</p><dl><div><dt>When it helps</dt><dd>Less often if you pay for your data.</dd></div><div><dt>Where</dt><dd>Settings → TV guide</dd></div><div><dt>Choices</dt><dd>3, 6, 12 or 24 hours</dd></div></dl><a class="here" href="#refresh-the-guide-every">Link to this setting</a></div></details>
+      <details class="set" id="update-all" data-s="epg_update_all" data-w="epg refresh reload empty guide not working missing now"><summary><b>Update all</b></summary><div><p>Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide.</p><dl><div><dt>Where</dt><dd>Settings → TV guide</dd></div><div><dt>Good to know</dt><dd>You can leave the page meanwhile, it goes on by itself.</dd></div></dl><a class="here" href="#update-all">Link to this setting</a></div></details>
+      <details class="set" id="update-one-guide" data-s="epg_update" data-w="epg download one single guide cancel stop"><summary><b>Update</b></summary><div><p>Next to each guide: fetches only this one, and shows how far it is. While it runs, the button says “Cancel”.</p><dl><div><dt>When it helps</dt><dd>One of your guides has failed, or you don’t want to wait for the others.</dd></div><div><dt>Where</dt><dd>Settings → TV guide</dd></div><div><dt>Good to know</dt><dd>It only works while the guide is switched on.</dd></div></dl><a class="here" href="#update-one-guide">Link to this setting</a></div></details>
+      <details class="set" id="provider-guide" data-w="epg provider guide disable xmltv stalker mac portal"><summary><b>The guide of your provider</b><i>On</i></summary><div><p>Each provider that sends a guide has a line here with a switch. A guide you switch off disappears at once, and its channels take another one that has them. Switched on again, it is back at once.</p><dl><div><dt>When it helps</dt><dd>Its times or names are wrong, and another guide is better.</dd></div><div><dt>Where</dt><dd>Settings → TV guide</dd></div><div><dt>Good to know</dt><dd>OpenTV can’t read the guide of a portal with a MAC address. Such a provider needs one of those below.</dd></div></dl><a class="here" href="#provider-guide">Link to this setting</a></div></details>
+      <details class="set" id="free-guides" data-w="free epg uk us usa canada australia xmltv no guide information"><summary><b>The free guides</b><i>Off</i></summary><div><p>Five guides that anyone may use: two for the United Kingdom, one each for the USA, Canada and Australia. Your channels are matched to them by name.</p><dl><div><dt>When it helps</dt><dd>Your provider sends no guide, or only a part of one.</dd></div><div><dt>Where</dt><dd>Settings → TV guide</dd></div><div><dt>Good to know</dt><dd>They come from other people’s servers, so OpenTV only fetches one after you switch it on. If your channels look like they are from one of these countries, it suggests the guide.</dd></div></dl><a class="here" href="#free-guides">Link to this setting</a></div></details>
+      <details class="set" id="add-your-own-guide-xmltv-url" data-s="epg_add_own" data-w="epg url add custom xmltv xml gz source address iptv epg"><summary><b>Add your own guide (XMLTV URL)</b><i>None</i></summary><div><p>Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional.</p><dl><div><dt>When it helps</dt><dd>You have found a guide for your country, or pay for one.</dd></div><div><dt>Where</dt><dd>Settings → TV guide</dd></div><div><dt>Good to know</dt><dd>It is fetched right away. “Remove” on its line takes it out again.</dd></div></dl><a class="here" href="#add-your-own-guide-xmltv-url">Link to this setting</a></div></details>
+      <details class="set" id="use-this-guide-for" data-s="epg_for_provider" data-w="epg provider assign"><summary><b>Use this guide for</b><i>Any provider</i></summary><div><p>Files a guide you add under one of your providers. If you remove that provider, the guide goes with it.</p><dl><div><dt>Where</dt><dd>Settings → TV guide → Add your own guide</dd></div><div><dt>Good to know</dt><dd>All your channels are matched to it, whichever you choose here.</dd></div></dl><a class="here" href="#use-this-guide-for">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="channels" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Channels</h2>
+      <p>The channel manager. Your categories are on the left and the channels of the chosen one on the right, hidden ones as well. “Search” finds a channel by name.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <h3>For each channel</h3>
+      <details class="set" id="show-channel" data-s="channels_show" data-w="hide channel remove delete unwanted channels"><summary><b>Show</b><i>On</i></summary><div><p>Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back.</p><dl><div><dt>When it helps</dt><dd>The shopping channels between the ones you watch.</dd></div><div><dt>Where</dt><dd>Settings → Channels</dd></div><div><dt>Good to know</dt><dd>If the channel is in other categories too, switch it off there as well. <a href="#search-include-hidden">Include hidden</a> in Search finds it all the same.</dd></div></dl><a class="here" href="#show-channel">Link to this setting</a></div></details>
+      <details class="set" id="favourite-star" data-w="favorite favourites favorites star add"><summary><b>★</b><i>Off</i></summary><div><p>The star makes the channel a favourite.</p><dl><div><dt>Where</dt><dd>Settings → Channels</dd></div><div><dt>Good to know</dt><dd>There are other ways to do it: hold the channel in the guide, or press “Favourite” in the player.</dd></div></dl><a class="here" href="#favourite-star">Link to this setting</a></div></details>
+      <details class="set" id="lock-channel" data-s="channels_lock" data-w="lock channel pin parental block child kids adult password"><summary><b>Lock</b><i>Off</i></summary><div><p>The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here.</p><dl><div><dt>When it helps</dt><dd>Channels that aren’t for children.</dd></div><div><dt>Where</dt><dd>Settings → Channels</dd></div><div><dt>Good to know</dt><dd>If the channel is in other categories too, lock it there as well. Once unlocked, it stays open until you change to another channel. The lock only works while there is a <a href="#pin">PIN</a>.</dd></div></dl><a class="here" href="#lock-channel">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>For each category</h3>
+      <details class="set" id="category-in-live-tv" data-s="channels_category_in_guide" data-w="hide category group country language remove unwanted"><summary><b>Show this category in Live TV</b><i>On</i></summary><div><p>Switched off, the category and its channels aren’t loaded at all: not in Live TV, not in Search, not among your favourites.</p><dl><div><dt>When it helps</dt><dd>Countries and languages you never watch. OpenTV gets quicker that way.</dd></div><div><dt>Where</dt><dd>Settings → Channels</dd></div><div><dt>Good to know</dt><dd>In the guide you can hold a category to switch it off.</dd></div></dl><a class="here" href="#category-in-live-tv">Link to this setting</a></div></details>
+      <details class="set" id="manage-categories" data-s="channels_manage_categories" data-w="bulk hide categories groups countries tick"><summary><b>Manage categories</b></summary><div><p>All categories of Live TV in one list with ticks, a search box, “Select all” and “Deselect all”. Nothing changes until you press “Save”.</p><dl><div><dt>When it helps</dt><dd>Sorting out hundreds of categories in one go.</dd></div><div><dt>Where</dt><dd>Settings → Channels</dd></div></dl><a class="here" href="#manage-categories">Link to this setting</a></div></details>
+      <details class="set" id="hide-by-prefix" data-s="prefix_title" data-w="prefix country tag hide language bulk filter usa arabic"><summary><b>Hide by prefix</b><i>Nothing hidden</i></summary><div><p>Many providers put a tag in front of the names, such as US| or HINDI|. Tick the tags you never watch, look at the list, and hide all those channels at once.</p><dl><div><dt>Where</dt><dd>Settings → Channels</dd></div><div><dt>Good to know</dt><dd>Nothing is deleted. “Undo last filter” brings the last lot back.</dd></div></dl><a class="here" href="#hide-by-prefix">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="categories" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Categories</h2>
+      <p>The categories of Live TV, Shows and Movies, each on its own tab. With several providers you can look at one at a time.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="hide-category" data-w="hide category group vod movies series genre adult"><summary><b>The eye</b><i>Shown</i></summary><div><p>Hides a category or shows it again. A hidden one from Live TV isn’t loaded any more at all. A hidden one from Movies or Shows disappears from its tab.</p><dl><div><dt>Where</dt><dd>Settings → Categories</dd></div></dl><a class="here" href="#hide-category">Link to this setting</a></div></details>
+      <details class="set" id="move-category" data-w="sort reorder order move categories groups favourites first"><summary><b>The arrows</b><i>Your provider’s order</i></summary><div><p>Move a category up or down. “Reset order” goes back to the order of your provider.</p><dl><div><dt>When it helps</dt><dd>Put what you watch most at the top.</dd></div><div><dt>Where</dt><dd>Settings → Categories</dd></div></dl><a class="here" href="#move-category">Link to this setting</a></div></details>
+      <details class="set" id="show-or-hide-all" data-w="bulk hide show all categories"><summary><b>Show all and Hide all</b></summary><div><p>Switches all categories of the tab at once.</p><dl><div><dt>When it helps</dt><dd>You only want a few out of hundreds: hide all, then show those few.</dd></div><div><dt>Where</dt><dd>Settings → Categories</dd></div></dl><a class="here" href="#show-or-hide-all">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="manager" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Manage on phone or laptop</h2>
+      <p>A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="manager-channels" data-w="rename channel edit name sort order browser pc computer laptop web"><summary><b>Rename, hide, star and reorder channels</b></summary><div><p>Tap a name to give the channel another one. The star makes it a favourite, the eye hides it, the arrows move it. Every change shows on the TV at once.</p><dl><div><dt>When it helps</dt><dd>A long list, which takes ages with a remote.</dd></div><div><dt>Where</dt><dd>Settings → Manage on phone or laptop</dd></div><div><dt>Good to know</dt><dd>Your own names stay when the list is updated.</dd></div></dl><a class="here" href="#manager-channels">Link to this setting</a></div></details>
+      <details class="set" id="manager-categories" data-w="hide categories browser"><summary><b>Switch categories off</b></summary><div><p>The eye next to a category switches it off, as in <a href="#channels">Channels</a>.</p><dl><div><dt>Where</dt><dd>Settings → Manage on phone or laptop</dd></div></dl><a class="here" href="#manager-categories">Link to this setting</a></div></details>
+      <details class="set" id="manager-provider" data-w="add playlist m3u xtream browser phone paste"><summary><b>Add a provider</b></summary><div><p>Type or paste a login or a playlist there instead of on the TV, and test it first.</p><dl><div><dt>Where</dt><dd>Settings → Manage on phone or laptop</dd></div><div><dt>Good to know</dt><dd>Its guide comes with the next update. <a href="#update-all">Update all</a> fetches it at once.</dd></div></dl><a class="here" href="#manager-provider">Link to this setting</a></div></details>
+      <details class="set" id="manager-nas" data-w="smb nas share browser"><summary><b>Recording to NAS</b></summary><div><p>The address, the folder and the login of your NAS, with a test. They are the same as in <a href="#recording">Recording</a>.</p><dl><div><dt>Where</dt><dd>Settings → Manage on phone or laptop</dd></div><div><dt>Good to know</dt><dd>Once you save them here, your recordings go to that NAS.</dd></div></dl><a class="here" href="#manager-nas">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="display" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Display &amp; playback</h2>
+      <p>How OpenTV looks, which sections it has, and how it plays. A change counts at once, apart from two under Playback that say so.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="interface-mode" data-s="settings_section_mode" data-w="layout touch remote fire stick wrong"><summary><b>Interface mode</b><i>As your device says</i></summary><div><p>TV is laid out for a remote and a sofa, Phone / tablet for your fingers. In TV mode the list of categories stays out of the way until you press left, a text box waits until you press OK, and a new provider can be set up from your phone.</p><dl><div><dt>When it helps</dt><dd>A box or stick that tells its apps it is a phone.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback</dd></div><div><dt>Choices</dt><dd>TV — remote control, Phone / tablet — touch</dd></div><div><dt>At the start</dt><dd>OpenTV asks Android whether this is a TV. You can change it at any time.</dd></div></dl><a class="here" href="#interface-mode">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Appearance</h3>
+      <details class="set" id="dark-or-light" data-w="theme night mode day bright white black"><summary><b>Follow system, Dark or Light</b><i>Follow system</i></summary><div><p>Light text on a dark page, or dark text on a light one. “Follow system” does what your phone or tablet does. A TV stays dark on it, until you pick Light.</p><dl><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Appearance</dd></div></dl><a class="here" href="#dark-or-light">Link to this setting</a></div></details>
+      <details class="set" id="colour-theme" data-s="settings_color_theme_title" data-w="color theme accent skin"><summary><b>Colour theme</b><i>Classic blue</i></summary><div><p>The colour of the buttons, the highlight and the bars.</p><dl><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Appearance</dd></div><div><dt>Choices</dt><dd>Classic blue, Violet, Soft rose, Cinema red, Sunset orange, Warm amber, Forest green, Ocean teal, Graphite, From your wallpaper</dd></div><div><dt>Good to know</dt><dd>“From your wallpaper” is there on phones and tablets with Android 12 or newer.</dd></div></dl><a class="here" href="#colour-theme">Link to this setting</a></div></details>
+      <details class="set" id="pure-black-background" data-s="settings_pure_black_title" data-w="amoled dark night"><summary><b>Pure black background</b><i>Off</i></summary><div><p>Makes the dark background fully black.</p><dl><div><dt>When it helps</dt><dd>OLED screens, where a black pixel is switched off, and dark rooms.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Appearance</dd></div><div><dt>Good to know</dt><dd>It only counts while the theme is dark.</dd></div></dl><a class="here" href="#pure-black-background">Link to this setting</a></div></details>
+      <details class="set" id="full-screen" data-s="settings_full_screen_title" data-w="status bar navigation bar hide immersive fullscreen"><summary><b>Full screen <em>phone and tablet</em></b><i>Off</i></summary><div><p>Hides Android’s own bars at the top and bottom, all the time you are in OpenTV. Swipe in from the edge to see them for a moment.</p><dl><div><dt>When it helps</dt><dd>More room on a small screen.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Appearance</dd></div><div><dt>Good to know</dt><dd>A TV has no such bars, so there the switch is missing.</dd></div></dl><a class="here" href="#full-screen">Link to this setting</a></div></details>
+      <details class="set" id="interface-size" data-s="settings_ui_size_title" data-w="zoom scale font text bigger smaller letters too small too big"><summary><b>Interface size</b><i>100%</i></summary><div><p>Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit.</p><dl><div><dt>When it helps</dt><dd>Up if you sit far from the TV or like large letters, down to see more at once.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Appearance</dd></div><div><dt>Choices</dt><dd>70% to 130%, in steps of 5</dd></div></dl><a class="here" href="#interface-size">Link to this setting</a></div></details>
+      <details class="set" id="guide-size" data-s="settings_guide_size_title" data-w="zoom scale font text bigger smaller rows more channels"><summary><b>Guide size</b><i>100%</i></summary><div><p>The same for the guide and the channel list only, on top of the interface size.</p><dl><div><dt>When it helps</dt><dd>Go down to see more channels at once on a big screen.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Appearance</dd></div><div><dt>Choices</dt><dd>70% to 130%, in steps of 5</dd></div></dl><a class="here" href="#guide-size">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Typing</h3>
+      <details class="set" id="use-the-tvs-own-keyboard" data-s="settings_system_keyboard" data-w="gboard voice search type letters onscreen language keyboard"><summary><b>Use the TV’s own keyboard</b><i>Off</i></summary><div><p>Search and the boxes for names open the keyboard of your TV instead of OpenTV’s.</p><dl><div><dt>When it helps</dt><dd>You need another alphabet, small letters or voice typing.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Typing</dd></div></dl><a class="here" href="#use-the-tvs-own-keyboard">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Content</h3>
+      <details class="set" id="sections" data-w="hide vod movies series tabs menu remove films section"><summary><b>Live TV, Movies and Shows</b><i>All on</i></summary><div><p>Three switches for the three big sections. One you switch off loses its tab and its results in Search, and it isn’t fetched from your provider any more, so updates are quicker. “Refresh” next to each one fetches everything anew.</p><dl><div><dt>When it helps</dt><dd>You only watch live TV and your provider sends thousands of films.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Content</dd></div><div><dt>Good to know</dt><dd>OpenTV asks before it hides a section, and one always stays on. To leave films out for one provider only, use <a href="#show-from-this-provider">its own switches</a>.</dd></div></dl><a class="here" href="#sections">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <details class="set" id="language" data-s="settings_section_language" data-w="translate translation english spanish german french portuguese"><summary><b>Language</b><i>As your device</i></summary><div><p>The language of the app. There are 32, each written in its own name.</p><dl><div><dt>Where</dt><dd>Settings → Display &amp; playback</dd></div><div><dt>At the start</dt><dd>System default: the language your phone or TV is set to.</dd></div><div><dt>Good to know</dt><dd>The page loads again when you change it. Channel names and the guide stay in the language your provider sends.</dd></div></dl><a class="here" href="#language">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Guide</h3>
+      <details class="set" id="channel-display-mode" data-s="settings_playlist_mode_title" data-w="duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"><summary><b>Channel display mode</b><i>Merged &amp; cleaned</i></summary><div><p>“Merged &amp; cleaned” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a href="#quality">Quality</a> in the player. “Original playlist” shows every channel, name and category just as your provider sends them, in the same order.</p><dl><div><dt>When it helps</dt><dd>“Original playlist” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Guide</dd></div><div><dt>Choices</dt><dd>Original playlist, Merged &amp; cleaned</dd></div></dl><a class="here" href="#channel-display-mode">Link to this setting</a></div></details>
+      <details class="set" id="channel-layout" data-s="settings_channel_layout_title" data-w="epg timeline view rows"><summary><b>Channel layout</b><i>Guide grid</i></summary><div><p>The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now.</p><dl><div><dt>When it helps</dt><dd>The simple list is calmer, and lighter for an old box.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Guide</dd></div><div><dt>Choices</dt><dd>Guide grid (with timeline), Simple list</dd></div><div><dt>Good to know</dt><dd>A phone held upright always shows the list.</dd></div></dl><a class="here" href="#channel-layout">Link to this setting</a></div></details>
+      <details class="set" id="compact-guide" data-s="settings_compact_guide_title" data-w="more channels smaller rows dense menu"><summary><b>Compact guide</b><i>Off</i></summary><div><p>Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡.</p><dl><div><dt>When it helps</dt><dd>TVs and other wide screens.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Guide</dd></div><div><dt>Good to know</dt><dd>It changes nothing on a phone held upright.</dd></div></dl><a class="here" href="#compact-guide">Link to this setting</a></div></details>
+      <details class="set" id="guide-preview-channel" data-s="settings_preview_channel_title" data-w="pip small window mini player browse"><summary><b>Guide preview channel</b><i>The channel you were watching</i></summary><div><p>What the small picture in the guide plays while you move through the channels: the one you were watching, or the one that is highlighted.</p><dl><div><dt>When it helps</dt><dd>“Follow the highlighted channel” lets you look into a channel before you open it.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Guide</dd></div><div><dt>Choices</dt><dd>Keep playing the current channel, Follow the highlighted channel</dd></div><div><dt>Good to know</dt><dd>How long the highlight has to rest before the picture follows is set by <a href="#wait-before-previewing">Wait before previewing</a>.</dd></div></dl><a class="here" href="#guide-preview-channel">Link to this setting</a></div></details>
+      <details class="set" id="live-preview" data-s="settings_live_preview_title" data-w="small picture pip window mini slow lag"><summary><b>Live preview in the guide</b><i>On for a TV, off for a phone</i></summary><div><p>Plays live TV in the small picture of the guide.</p><dl><div><dt>When it helps</dt><dd>Switch it off if the guide stutters on an older box, or if you pay for your data.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Guide</dd></div><div><dt>Good to know</dt><dd>The preview counts as a connection at your provider. It makes way for a recording that needs the line. A phone held upright has no room for it. The same switch is in <a href="#live-tv">Live TV &amp; reminders</a>.</dd></div></dl><a class="here" href="#live-preview">Link to this setting</a></div></details>
+      <details class="set" id="preview-sound" data-s="settings_preview_sound_title" data-w="no sound mute audio silent guide"><summary><b>Preview sound</b><i>Off</i></summary><div><p>Plays the sound of that small picture too.</p><dl><div><dt>When it helps</dt><dd>You want to go on listening while you look for something else.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Guide</dd></div><div><dt>Good to know</dt><dd>With this off, a channel in the small picture is silent. That is not a fault: open it, and the sound is there.</dd></div></dl><a class="here" href="#preview-sound">Link to this setting</a></div></details>
+      <details class="set" id="progress-bars-and-strength-marks" data-s="settings_guide_indicators_title" data-w="signal bars green yellow red dots quality slow"><summary><b>Progress bars and strength marks</b><i>On</i></summary><div><p>The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor.</p><dl><div><dt>When it helps</dt><dd>Switch it off for a lighter guide on an older box.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Guide</dd></div><div><dt>Good to know</dt><dd>A mark appears once a channel has been watched or tested, see <a href="#optimise-streams">Optimise streams</a>.</dd></div></dl><a class="here" href="#progress-bars-and-strength-marks">Link to this setting</a></div></details>
+      <details class="set" id="show-the-description-first" data-s="settings_description_first_title" data-w="info details plot double press"><summary><b>Show the description first</b><i>Off</i></summary><div><p>A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it.</p><dl><div><dt>When it helps</dt><dd>You like to read before you watch, or keep opening channels by accident.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Guide</dd></div></dl><a class="here" href="#show-the-description-first">Link to this setting</a></div></details>
+      <details class="set" id="guide-history" data-s="settings_guide_history_title" data-w="catch-up catchup archive past replay days back"><summary><b>Guide history</b><i>One day</i></summary><div><p>How long OpenTV keeps programmes that are over.</p><dl><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Guide</dd></div><div><dt>Choices</dt><dd>One day, Three days, Seven days</dd></div><div><dt>Good to know</dt><dd>In this version the guide begins with today, so a longer history doesn’t show you more. It only makes the download longer.</dd></div></dl><a class="here" href="#guide-history">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Subtitles</h3>
+      <details class="set" id="subtitles" data-s="settings_subtitles_title" data-w="captions cc closed caption turn off always on"><summary><b>Show subtitles when available</b><i>On</i></summary><div><p>If a live channel sends subtitles, they come on by themselves.</p><dl><div><dt>When it helps</dt><dd>Switch it off if you never want them.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Subtitles</dd></div><div><dt>Good to know</dt><dd>For what you’re watching now, use the <a href="#subtitles-in-the-player">Subtitles button</a> in the player. Films and shows start without subtitles until you pick some there.</dd></div></dl><a class="here" href="#subtitles">Link to this setting</a></div></details>
+      <details class="set" id="use-this-devices-caption-style" data-s="tune_subtitle_device" data-w="captions font accessibility android style"><summary><b>Use this device’s caption style</b><i>On</i></summary><div><p>Draws subtitles in the style that is set in Android itself. The rows below change it for OpenTV alone, and switch this off by themselves.</p><dl><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Subtitles</dd></div></dl><a class="here" href="#use-this-devices-caption-style">Link to this setting</a></div></details>
+      <details class="set" id="subtitle-size" data-s="tune_subtitle_size" data-w="captions font text bigger smaller subtitles too small too big"><summary><b>Size</b><i>100%</i></summary><div><p>How large the subtitles are. The line above the rows shows the result.</p><dl><div><dt>When it helps</dt><dd>Up for a TV across the room.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Subtitles</dd></div><div><dt>Choices</dt><dd>50% to 250%, in steps of 10</dd></div></dl><a class="here" href="#subtitle-size">Link to this setting</a></div></details>
+      <details class="set" id="subtitle-colour" data-s="tune_subtitle_colour" data-w="captions color font subtitles"><summary><b>Colour</b><i>As sent</i></summary><div><p>“As sent” keeps the colours of the channel: some give every speaker a colour of their own.</p><dl><div><dt>When it helps</dt><dd>Yellow is easy to read on a bright picture, Grey is kind to your eyes in a dark room.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Subtitles</dd></div><div><dt>Choices</dt><dd>As sent, White, Yellow, Light blue, Green, Grey</dd></div></dl><a class="here" href="#subtitle-colour">Link to this setting</a></div></details>
+      <details class="set" id="subtitle-background" data-s="tune_subtitle_background" data-w="captions box shade black bar subtitles hard to read"><summary><b>Background</b><i>None</i></summary><div><p>What is behind the letters.</p><dl><div><dt>When it helps</dt><dd>Subtitles you can’t read on a bright picture.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Subtitles</dd></div><div><dt>Choices</dt><dd>None, See-through, Solid black</dd></div></dl><a class="here" href="#subtitle-background">Link to this setting</a></div></details>
+      <details class="set" id="subtitle-edge" data-s="tune_subtitle_edge" data-w="captions border stroke font subtitles"><summary><b>Letter edge</b><i>Outline</i></summary><div><p>A line or a shadow around the letters, so that they stand out.</p><dl><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Subtitles</dd></div><div><dt>Choices</dt><dd>None, Outline, Shadow</dd></div></dl><a class="here" href="#subtitle-edge">Link to this setting</a></div></details>
+      <details class="set" id="subtitle-height" data-s="tune_subtitle_height" data-w="captions position move up down subtitles"><summary><b>Height</b><i>8%</i></summary><div><p>How far up from the bottom of the picture the subtitles sit.</p><dl><div><dt>When it helps</dt><dd>Subtitles that cover the score or a name.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Subtitles</dd></div><div><dt>Choices</dt><dd>0% to 40%, in steps of 2</dd></div><div><dt>Good to know</dt><dd>Some channels send subtitles as pictures, or say where they go. Those keep their own look and place.</dd></div></dl><a class="here" href="#subtitle-height">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Intros and recaps</h3>
+      <details class="set" id="skip-intros" data-w="intro recap opening credits skip automatically"><summary><b>Show a Skip button, skip by itself, or never</b><i>Show a Skip button</i></summary><div><p>What happens at an intro or a recap of a series, and in films that mark theirs.</p><dl><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Intros and recaps</dd></div><div><dt>Choices</dt><dd>Show a Skip button, Skip them automatically, Never skip</dd></div><div><dt>Good to know</dt><dd>The times come from the file itself or from your media server. You can also mark them yourself, with <a href="#intro-times">Intro times</a> in the player. Once for an episode is enough for the whole season.</dd></div></dl><a class="here" href="#skip-intros">Link to this setting</a></div></details>
+      <details class="set" id="look-up-intro-times" data-s="skip_lookup_title" data-w="introdb online internet intro"><summary><b>Look up missing intro times online</b><i>Off</i></summary><div><p>Asks IntroDB, a free public list, where the intro of an episode is.</p><dl><div><dt>When it helps</dt><dd>Series whose files don’t say where the intro is.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Intros and recaps</dd></div><div><dt>Good to know</dt><dd>It sends the public number of the show, the season and the episode. Shows from an IPTV provider also need a <a href="#tmdb-api-key">TMDB key</a>.</dd></div></dl><a class="here" href="#look-up-intro-times">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Playback</h3>
+      <details class="set" id="resume-last-channel-on-startup" data-s="settings_resume_title" data-w="start startup autoplay last channel launch boot"><summary><b>Resume last channel on startup</b><i>Off</i></summary><div><p>OpenTV opens straight on the channel you watched last. Back takes you to the guide.</p><dl><div><dt>When it helps</dt><dd>You want a TV that starts like a TV. It goes well with <a href="#open-opentv-when-the-tv-starts">Open OpenTV when the TV starts</a>.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Playback</dd></div></dl><a class="here" href="#resume-last-channel-on-startup">Link to this setting</a></div></details>
+      <details class="set" id="open-live-tv-on-favourites" data-s="settings_start_favourites_title" data-w="favorites start startup launch home"><summary><b>Open Live TV on Favourites</b><i>Off</i></summary><div><p>Live TV opens on your favourites instead of the first category.</p><dl><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Playback</dd></div><div><dt>Good to know</dt><dd>As long as you have no favourites, it opens on the first category.</dd></div></dl><a class="here" href="#open-live-tv-on-favourites">Link to this setting</a></div></details>
+      <details class="set" id="ask-before-leaving-opentv" data-s="settings_ask_leaving_title" data-w="exit close quit confirm back button"><summary><b>Ask before leaving OpenTV</b><i>On</i></summary><div><p>Back on the first page asks whether you want to leave. Switched off, it closes the app at once.</p><dl><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Playback</dd></div></dl><a class="here" href="#ask-before-leaving-opentv">Link to this setting</a></div></details>
+      <details class="set" id="play-channels-in-an-external-player" data-s="settings_external_player_title" data-w="vlc mx player other app default player"><summary><b>Play channels in an external player</b><i>Off</i></summary><div><p>A live channel opens in another video app on your device, such as VLC or MX Player.</p><dl><div><dt>When it helps</dt><dd>A channel that another player handles better.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Playback</dd></div><div><dt>Good to know</dt><dd>Hold a channel for “Watch in OpenTV” when you want it here once. Films and episodes have their own button for it, see <a href="#open-in-another-player">Open in another player</a>.</dd></div></dl><a class="here" href="#play-channels-in-an-external-player">Link to this setting</a></div></details>
+      <details class="set" id="invert-channel-change-buttons" data-s="settings_invert_channel_keys_title" data-w="channel up down reverse remote ch+ ch- swap zap"><summary><b>Invert channel change buttons</b><i>Off</i></summary><div><p>Swaps what CH+ and CH− do. At the start CH+ goes to the next channel in the list and CH− to the one before.</p><dl><div><dt>When it helps</dt><dd>A remote that feels the wrong way round.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Playback</dd></div><div><dt>Good to know</dt><dd>The arrow buttons have <a href="#remote-buttons">a page of their own</a>.</dd></div></dl><a class="here" href="#invert-channel-change-buttons">Link to this setting</a></div></details>
+      <details class="set" id="match-the-tvs-frame-rate" data-s="afr_title" data-w="afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"><summary><b>Match the TV’s frame rate <em>TV</em></b><i>Off</i></summary><div><p>Switches the TV to the programme’s own number of pictures a second (24, 25, 50 and so on), so that movement is smooth. When you leave the player, the TV goes back.</p><dl><div><dt>When it helps</dt><dd>Football or a film that jerks a little when the camera moves.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Playback</dd></div><div><dt>Good to know</dt><dd>Some TVs go dark for a moment when they switch. Nothing happens if the TV has no better rate to offer.</dd></div></dl><a class="here" href="#match-the-tvs-frame-rate">Link to this setting</a></div></details>
+      <details class="set" id="sound-delay" data-s="tune_sound_delay" data-w="audio lip sync out of sync ahead behind bluetooth soundbar latency"><summary><b>Sound delay</b><i>0 ms</i></summary><div><p>Moves the sound against the picture. If you hear the words before the lips move, go up. If you hear them after, go down.</p><dl><div><dt>When it helps</dt><dd>A soundbar or Bluetooth headphones that come in late or early.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Playback</dd></div><div><dt>Choices</dt><dd>3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)</dd></div><div><dt>Good to know</dt><dd>It is kept for everything on this device. The player has it too, so you can set it while you watch: <a href="#sound">Sound</a>.</dd></div></dl><a class="here" href="#sound-delay">Link to this setting</a></div></details>
+      <details class="set" id="playback-buffer" data-s="settings_buffer_title" data-w="buffering buffer size freeze freezing stutter stuttering lag loading slow internet"><summary><b>Playback buffer</b><i>Default</i></summary><div><p>How much video is kept in reserve while you watch. A larger reserve gets you over gaps in a bad connection, a smaller one starts faster.</p><dl><div><dt>When it helps</dt><dd>Large or Extra large if the picture often freezes. Small for a box with little memory.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Playback</dd></div><div><dt>Choices</dt><dd>Default (up to 60 seconds), Small (15), Medium (30), Large (90), Extra large (120)</dd></div><div><dt>Good to know</dt><dd>For films it counts from the next one you open. For live TV OpenTV has to start afresh: switch the device off and on again, or press “Force stop” for OpenTV in Android’s settings. If it freezes just as often on Extra large, the line or the provider is the reason, see <a href="#optimise-streams">Optimise streams</a>.</dd></div></dl><a class="here" href="#playback-buffer">Link to this setting</a></div></details>
+      <details class="set" id="prefer-the-software-decoder" data-s="settings_decoder_title" data-w="hardware software decoder green screen black screen codec hevc h265 artefacts pixels"><summary><b>Prefer the software decoder</b><i>Off</i></summary><div><p>Lets the main processor work out the picture instead of the video chip.</p><dl><div><dt>When it helps</dt><dd>A green or broken picture, or a stutter that no other setting helps against.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Playback</dd></div><div><dt>Good to know</dt><dd>It is slower, and a weak box may not manage 4K this way. Just as with the <a href="#playback-buffer">buffer</a>, live TV only takes it after a fresh start.</dd></div></dl><a class="here" href="#prefer-the-software-decoder">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Metadata</h3>
+      <details class="set" id="tmdb-api-key" data-s="settings_tmdb_key_label" data-w="tmdb posters covers artwork cast plot metadata"><summary><b>TMDB API key</b><i>Empty</i></summary><div><p>Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows.</p><dl><div><dt>When it helps</dt><dd>Your provider sends bare titles without pictures.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback, under Metadata</dd></div><div><dt>Good to know</dt><dd>You get the key on TMDB’s website after signing up there. Press “Save key” once you have pasted it. A backup only holds it if you include your logins.</dd></div></dl><a class="here" href="#tmdb-api-key">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <details class="set" id="sleep-timer" data-s="settings_sleep_timer" data-w="turn off automatically night bed switch off timer"><summary><b>Sleep timer</b><i>Off</i></summary><div><p>Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept.</p><dl><div><dt>When it helps</dt><dd>Falling asleep in front of the TV.</dd></div><div><dt>Where</dt><dd>Settings → Display &amp; playback</dd></div><div><dt>Choices</dt><dd>Off, 15, 30, 45, 60, 90 or 120 minutes</dd></div></dl><a class="here" href="#sleep-timer">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="live-tv" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Live TV &amp; reminders</h2>
+      <p>Changing channel, the preview, starting with the TV, and reminders.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <h3>Changing channel</h3>
+      <details class="set" id="wait-before-tuning" data-s="livetv_zap_delay_title" data-w="zap zapping channel change speed slow fast delay"><summary><b>Wait before tuning</b><i>350 ms</i></summary><div><p>When you change channel, the name changes at once, but the picture waits this long for another press. So holding CH+ through ten channels only opens the one you stop on.</p><dl><div><dt>When it helps</dt><dd>Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection.</dd></div><div><dt>Where</dt><dd>Settings → Live TV &amp; reminders, under Changing channel</dd></div><div><dt>Choices</dt><dd>Instant, 150 ms, 350 ms, 700 ms, 1.2 s</dd></div></dl><a class="here" href="#wait-before-tuning">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Guide preview</h3>
+      <details class="set" id="wait-before-previewing" data-s="livetv_preview_delay_title" data-w="delay small picture pip browse"><summary><b>Wait before previewing</b><i>700 ms</i></summary><div><p>How long the highlight has to rest on a channel before the small picture in the guide switches to it.</p><dl><div><dt>Where</dt><dd>Settings → Live TV &amp; reminders, under Guide preview</dd></div><div><dt>Choices</dt><dd>300 ms, 700 ms, 1.2 s, 2 s</dd></div><div><dt>Good to know</dt><dd>It only counts while the preview <a href="#guide-preview-channel">follows the highlighted channel</a>.</dd></div></dl><a class="here" href="#wait-before-previewing">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Start-up</h3>
+      <details class="set" id="open-opentv-when-the-tv-starts" data-s="livetv_boot_title" data-w="autostart auto start boot startup launch power on automatically"><summary><b>Open OpenTV when the TV starts <em>TV</em></b><i>Off</i></summary><div><p>OpenTV comes up by itself when the TV or the box is switched on.</p><dl><div><dt>When it helps</dt><dd>A box that is only there for TV. Together with <a href="#resume-last-channel-on-startup">Resume last channel on startup</a> it starts right on a channel.</dd></div><div><dt>Where</dt><dd>Settings → Live TV &amp; reminders, under Start-up</dd></div><div><dt>Good to know</dt><dd>Android wants a permission for this, “Display over other apps”; the page takes you there. Newer Android versions don’t let an app from Google Play open itself. If yours is one of them, the page says so.</dd></div></dl><a class="here" href="#open-opentv-when-the-tv-starts">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Reminders</h3>
+      <details class="set" id="remind-me" data-s="livetv_lead_title" data-w="reminder notification alert notify alarm early"><summary><b>Remind me</b><i>At the start</i></summary><div><p>How early a reminder goes off. You set one by choosing a programme in the guide, on the Sports page or in Search.</p><dl><div><dt>Where</dt><dd>Settings → Live TV &amp; reminders, under Reminders</dd></div><div><dt>Choices</dt><dd>At the start, 1, 2, 5 or 10 minutes before</dd></div><div><dt>Good to know</dt><dd>A reminder that <a href="#remind-me-and-switch">switches the channel</a> always does so right at the start.</dd></div></dl><a class="here" href="#remind-me">Link to this setting</a></div></details>
+      <details class="set" id="reminder-permissions" data-s="livetv_allow" data-w="notification permission reminders not working late"><summary><b>Allow</b><i>Only there if something is missing</i></summary><div><p>Reminders need notifications and exact alarms. If one of them is off in Android, a line in red says so, and “Allow” takes you to the right place.</p><dl><div><dt>Where</dt><dd>Settings → Live TV &amp; reminders, under Reminders</dd></div></dl><a class="here" href="#reminder-permissions">Link to this setting</a></div></details>
+      <details class="set" id="upcoming-reminders" data-s="rec_upcoming_reminders" data-w="list cancel delete reminder"><summary><b>Upcoming reminders</b></summary><div><p>The reminders that are still to come, with a button to cancel each.</p><dl><div><dt>Where</dt><dd>Settings → Live TV &amp; reminders, under Reminders</dd></div></dl><a class="here" href="#upcoming-reminders">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Remote buttons</h3>
+      <details class="set" id="remote-buttons" data-w="remap buttons dpad d-pad arrow keys customise mapping shortcut"><summary><b>Up, Down, Left and Right <em>remote</em></b><i>See below</i></summary><div><p>What the four arrow buttons do while a live channel fills the screen.</p><dl><div><dt>When it helps</dt><dd>You keep changing channel by accident, or miss a job your old remote had.</dd></div><div><dt>Where</dt><dd>Settings → Live TV &amp; reminders → Remote buttons</dd></div><div><dt>Choices</dt><dd>Previous in the list, Next in the list, Channels, Quality, Show controls, Rewind, Forward, Last channel, Play / Pause, Info, Do nothing</dd></div><div><dt>At the start</dt><dd>Up goes to the previous channel, Down to the next, Left opens the channels, Right opens Quality. “Reset” brings this back.</dd></div><div><dt>Good to know</dt><dd>OK always shows the controls and Back always goes back. Everywhere else the arrows work as before.</dd></div></dl><a class="here" href="#remote-buttons">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="backup" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Back up &amp; restore</h2>
+      <p>One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="save-backup" data-s="backup_export_button" data-w="export save settings backup file usb"><summary><b>Save backup…</b></summary><div><p>Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which.</p><dl><div><dt>When it helps</dt><dd>Before you change devices or uninstall, and every now and then.</dd></div><div><dt>Where</dt><dd>Settings → Back up &amp; restore</dd></div></dl><a class="here" href="#save-backup">Link to this setting</a></div></details>
+      <details class="set" id="include-provider-logins" data-s="backup_include_logins" data-w="password username login backup secret"><summary><b>Include provider logins</b><i>Off</i></summary><div><p>Puts your usernames, passwords and MAC addresses in the file as well, the login of your NAS too.</p><dl><div><dt>When it helps</dt><dd>You want to restore everything in one go.</dd></div><div><dt>Where</dt><dd>Settings → Back up &amp; restore</dd></div><div><dt>Good to know</dt><dd>They are in it as plain text: whoever has the file can use your subscription. Without them, providers come back switched off until you type the login again.</dd></div></dl><a class="here" href="#include-provider-logins">Link to this setting</a></div></details>
+      <details class="set" id="restore-backup" data-s="backup_import_button" data-w="import restore load backup new device move transfer"><summary><b>Choose a backup…</b></summary><div><p>Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards.</p><dl><div><dt>When it helps</dt><dd>A new device, or everything after a reset.</dd></div><div><dt>Where</dt><dd>Settings → Back up &amp; restore</dd></div><div><dt>Good to know</dt><dd>If recordings go to a USB drive, choose its folder again. A backup from a newer version needs the newer app. On a new device you find “Restore a backup” on the first page.</dd></div></dl><a class="here" href="#restore-backup">Link to this setting</a></div></details>
+      <details class="set" id="backup-nas" data-w="smb nfs network share backup"><summary><b>To your NAS, from your NAS</b></summary><div><p>Two more buttons, for a backup on your NAS.</p><dl><div><dt>Where</dt><dd>Settings → Back up &amp; restore</dd></div><div><dt>Good to know</dt><dd>They are there once a NAS is set up under <a href="#recording">Recording</a>.</dd></div></dl><a class="here" href="#backup-nas">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="recording" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Recording</h2>
+      <p>How OpenTV records, how you pause live TV, and where the files go. You start a recording in the <a href="#in-the-guide">guide</a> or in the <a href="#live-player">player</a>.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <h3>Recording in the background</h3>
+      <details class="set" id="background-recording" data-s="recset_background_fix" data-w="battery optimisation optimization standby sleep doze recording stops"><summary><b>Fix</b><i>Only there if it’s needed</i></summary><div><p>Android may stop a recording when the device goes to sleep. “Fix” asks for the permission that keeps it going. Once it is given, the page says “Background recording is on”.</p><dl><div><dt>When it helps</dt><dd>You record while the TV is off.</dd></div><div><dt>Where</dt><dd>Settings → Recording, under Recording in the background</dd></div><div><dt>Good to know</dt><dd>Google TV has no such switch, and the page says so. There a recording goes on when you leave the app, but not when the box shuts down completely.</dd></div></dl><a class="here" href="#background-recording">Link to this setting</a></div></details>
+      <details class="set" id="ask-about-this-when-i-record" data-s="recset_background_remind_title" data-w="battery prompt question background"><summary><b>Ask about this when I record</b><i>On</i></summary><div><p>Asks for that permission when you start a recording and it is missing.</p><dl><div><dt>Where</dt><dd>Settings → Recording, under Recording in the background</dd></div><div><dt>Good to know</dt><dd>Not in the app from Google Play, where an app may not ask.</dd></div></dl><a class="here" href="#ask-about-this-when-i-record">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Recording behaviour</h3>
+      <details class="set" id="recording-on" data-s="recset_enabled" data-w="disable recording dvr pvr record button hide"><summary><b>Recording</b><i>On</i></summary><div><p>Switched off, every record button and the list of recordings disappear.</p><dl><div><dt>When it helps</dt><dd>You never record, or somebody presses the button by accident.</dd></div><div><dt>Where</dt><dd>Settings → Recording, under Recording behaviour</dd></div><div><dt>Good to know</dt><dd>Nothing is deleted. Planned recordings are kept, but only run once this is back on. One that is running is stopped.</dd></div></dl><a class="here" href="#recording-on">Link to this setting</a></div></details>
+      <details class="set" id="start-early" data-s="recset_pad_start" data-w="padding pre-roll before beginning cut off"><summary><b>Start early</b><i>1 minute</i></summary><div><p>Starts a planned recording this much before the time in the guide.</p><dl><div><dt>Where</dt><dd>Settings → Recording, under Recording behaviour</dd></div><div><dt>Choices</dt><dd>0 to 30 minutes</dd></div></dl><a class="here" href="#start-early">Link to this setting</a></div></details>
+      <details class="set" id="end-late" data-s="recset_pad_end" data-w="padding post-roll overrun after end cut off missing"><summary><b>End late</b><i>5 minutes</i></summary><div><p>Goes on for this long after the time in the guide.</p><dl><div><dt>When it helps</dt><dd>Matches and shows that run over.</dd></div><div><dt>Where</dt><dd>Settings → Recording, under Recording behaviour</dd></div><div><dt>Choices</dt><dd>0 to 60 minutes</dd></div></dl><a class="here" href="#end-late">Link to this setting</a></div></details>
+      <details class="set" id="auto-switch-when-recording-starts" data-s="recset_autoswitch" data-w="switch channel recording one connection interrupted"><summary><b>Auto-switch when recording starts</b><i>On</i></summary><div><p>If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded.</p><dl><div><dt>Where</dt><dd>Settings → Recording, under Recording behaviour</dd></div><div><dt>Good to know</dt><dd>It only does so for recordings that are saved on the device itself, not on a NAS or a USB drive. Switched off, you always stay where you are.</dd></div></dl><a class="here" href="#auto-switch-when-recording-starts">Link to this setting</a></div></details>
+      <details class="set" id="pause-live-tv" data-s="recset_livepause" data-w="timeshift time shift pause live tv rewind buffer"><summary><b>Pause &amp; rewind live TV</b><i>Off</i></summary><div><p>Lets you pause a live channel, go back in it and catch up again.</p><dl><div><dt>When it helps</dt><dd>The doorbell, or a goal you want to see again.</dd></div><div><dt>Where</dt><dd>Settings → Recording, under Recording behaviour</dd></div><div><dt>Good to know</dt><dd>If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a href="#playback-buffer">buffer</a> you chose.</dd></div></dl><a class="here" href="#pause-live-tv">Link to this setting</a></div></details>
+      <details class="set" id="rewind-buffer" data-s="ts_minutes" data-w="timeshift buffer length storage space"><summary><b>Rewind buffer</b><i>30 minutes</i></summary><div><p>How far back you can go once you have paused.</p><dl><div><dt>Where</dt><dd>Settings → Recording, under Recording behaviour</dd></div><div><dt>Choices</dt><dd>5 to 120 minutes, in steps of 5</dd></div><div><dt>Good to know</dt><dd>It is only there while <a href="#pause-live-tv">Pause &amp; rewind live TV</a> is on. The free space on the device counts too.</dd></div></dl><a class="here" href="#rewind-buffer">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Save recordings to</h3>
+      <details class="set" id="save-to-device" data-s="recset_internal_label" data-w="storage internal where are recordings saved space free"><summary><b>This device (internal storage)</b><i>Chosen</i></summary><div><p>Recordings and downloads go to the device itself. “Storage” shows how much they take up and how much is free.</p><dl><div><dt>Where</dt><dd>Settings → Recording, under Save recordings to</dd></div><div><dt>Good to know</dt><dd>If you uninstall OpenTV, Android deletes them with it.</dd></div></dl><a class="here" href="#save-to-device">Link to this setting</a></div></details>
+      <details class="set" id="save-to-smb" data-s="recset_smb_label" data-w="nas synology windows share network folder smb samba"><summary><b>NAS / network share (SMB)</b></summary><div><p>A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login.</p><dl><div><dt>When it helps</dt><dd>A box with little space, or one place for all your recordings.</dd></div><div><dt>Where</dt><dd>Settings → Recording, under Save recordings to</dd></div><div><dt>At the start</dt><dd>The folder is called OpenTV unless you type another name.</dd></div><div><dt>Good to know</dt><dd>“Test connection” checks the server, the share and the login, but not whether OpenTV may write there. A short recording shows that. “Save” is at the bottom.</dd></div></dl><a class="here" href="#save-to-smb">Link to this setting</a></div></details>
+      <details class="set" id="save-to-nfs" data-s="recset_nfs_label" data-w="nas nfs linux truenas unraid network"><summary><b>NAS / network share (NFS)</b></summary><div><p>The same over NFS version 3, for a Synology, TrueNAS or Linux. “Show its shared folders” lists what the NAS has to offer.</p><dl><div><dt>Where</dt><dd>Settings → Recording, under Save recordings to</dd></div><div><dt>At the start</dt><dd>The folder is called OpenTV unless you type another name.</dd></div><div><dt>Good to know</dt><dd>In the NAS’s own settings, allow this device to write, and allow “non-privileged ports” (on Linux the option is called “insecure”). “User and group number” can stay empty: OpenTV then uses 1000:1000.</dd></div></dl><a class="here" href="#save-to-nfs">Link to this setting</a></div></details>
+      <details class="set" id="save-to-usb" data-s="recset_usb_label" data-w="usb stick hard drive external storage exfat fat32 sd card"><summary><b>USB / external drive</b></summary><div><p>A drive in the device, formatted as exFAT or FAT32. “Choose folder” opens Android’s picker; every folder it shows will do, even one from a storage app.</p><dl><div><dt>Where</dt><dd>Settings → Recording, under Save recordings to</dd></div><div><dt>Good to know</dt><dd>Some TV boxes have no picker, and then this isn’t possible.</dd></div></dl><a class="here" href="#save-to-usb">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="parental" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Parental controls</h2>
+      <p>A PIN, and what it keeps out of sight. It is a family lock, not a safe.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="pin" data-s="parental_pin" data-w="password code lock kids children parental forgot"><summary><b>PIN</b><i>None</i></summary><div><p>Four digits. With a PIN this page is locked, and so are the channels you gave a <a href="#lock-channel">lock</a>.</p><dl><div><dt>When it helps</dt><dd>Children who use the same TV.</dd></div><div><dt>Where</dt><dd>Settings → Parental controls</dd></div><div><dt>Good to know</dt><dd>“Change PIN” and “Remove PIN” are here too, once you have typed it. Without a PIN the locks do nothing, and anybody can open this page. A backup only holds the PIN if you include your logins.</dd></div></dl><a class="here" href="#pin">Link to this setting</a></div></details>
+      <details class="set" id="hidden-categories" data-s="parental_hidden_categories" data-w="adult xxx 18+ hide category kids block"><summary><b>Hidden categories</b><i>None</i></summary><div><p>Every category of Live TV has a switch here. The ones you switch on disappear from Live TV and from Search.</p><dl><div><dt>When it helps</dt><dd>The adult categories of your provider.</dd></div><div><dt>Where</dt><dd>Settings → Parental controls</dd></div><div><dt>Good to know</dt><dd>For films and shows, hide the category under <a href="#hide-category">Categories</a>; that works without a PIN.</dd></div></dl><a class="here" href="#hidden-categories">Link to this setting</a></div></details>
+      <details class="set" id="show-hidden-now-this-session" data-s="parental_show_hidden_title" data-w="unlock temporarily session show adult"><summary><b>Show hidden now (this session)</b><i>Off</i></summary><div><p>Shows the hidden categories for now. When OpenTV starts again, they are hidden again.</p><dl><div><dt>Where</dt><dd>Settings → Parental controls</dd></div></dl><a class="here" href="#show-hidden-now-this-session">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="sync" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Sync with other devices</h2>
+      <p>Between your own devices, over your own Wi-Fi. No account, and nothing leaves the house.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <h3>Share from here</h3>
+      <details class="set" id="copy-everything" data-s="copy_start" data-w="transfer move settings second tv new device clone copy setup"><summary><b>Copy everything</b></summary><div><p>Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here.</p><dl><div><dt>When it helps</dt><dd>A second TV, or a new box.</dd></div><div><dt>Where</dt><dd>Settings → Sync with other devices, under Share from here</dd></div><div><dt>Good to know</dt><dd>Only for your own devices: whoever has the copy can use your subscription. Recurring recordings stay on this device. If recordings go to a USB drive, choose a folder on the other one.</dd></div></dl><a class="here" href="#copy-everything">Link to this setting</a></div></details>
+      <details class="set" id="share-history" data-s="sync_history_title" data-w="watch history favourites resume another tv"><summary><b>Watch history and favourites</b></summary><div><p>Shares only what you have watched, your favourites and your hidden channels, for a few minutes and behind a code.</p><dl><div><dt>When it helps</dt><dd>Go on with a film in another room.</dd></div><div><dt>Where</dt><dd>Settings → Sync with other devices, under Share from here</dd></div></dl><a class="here" href="#share-history">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Receive</h3>
+      <details class="set" id="receive" data-s="sync_receive" data-w="code receive import from other device"><summary><b>Receive</b></summary><div><p>On the other device: choose the one that is sharing, and type its code. If the list stays empty, “Type in its address” lets you enter it by hand.</p><dl><div><dt>Where</dt><dd>Settings → Sync with other devices, under Receive</dd></div><div><dt>Good to know</dt><dd>On a new device this is on the first page, as “Copy from another device”.</dd></div></dl><a class="here" href="#receive">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>NAS (cloud)</h3>
+      <details class="set" id="sync-now" data-s="sync_nas_sync_now" data-w="nas cloud sync smb nfs all devices"><summary><b>Sync now</b></summary><div><p>Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others.</p><dl><div><dt>Where</dt><dd>Settings → Sync with other devices, under NAS (cloud)</dd></div><div><dt>Good to know</dt><dd>It only adds: a favourite you take away comes back as long as another device still has it. Set up the NAS under <a href="#recording">Recording</a> first.</dd></div></dl><a class="here" href="#sync-now">Link to this setting</a></div></details>
+      <details class="set" id="auto-sync-when-the-app-opens" data-s="sync_nas_auto" data-w="automatic sync startup nas"><summary><b>Auto-sync when the app opens</b><i>Off</i></summary><div><p>Does this by itself each time OpenTV opens.</p><dl><div><dt>Where</dt><dd>Settings → Sync with other devices, under NAS (cloud)</dd></div></dl><a class="here" href="#auto-sync-when-the-app-opens">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="diagnostics" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Playback diagnostics</h2>
+      <p>Finds out why a channel stops: your line, your provider or the channel itself. Everything is measured and kept on this device. A report card marks each provider from A to E for the last seven days.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="fix-my-streams" data-s="diag_fix_title" data-w="freeze freezing buffering stutter automatic repair fix my streams"><summary><b>Fix my streams</b></summary><div><p>One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best.</p><dl><div><dt>When it helps</dt><dd>The picture keeps stopping and you don’t want to look into it. It takes a minute or two.</dd></div><div><dt>Where</dt><dd>Settings → Playback diagnostics</dd></div><div><dt>Good to know</dt><dd>Stay on the page until it is done. It doesn’t run during a recording.</dd></div></dl><a class="here" href="#fix-my-streams">Link to this setting</a></div></details>
+      <details class="set" id="run-speed-test" data-s="diag_run_speed_test" data-w="speed test internet mbps connection wifi slow"><summary><b>Run speed test</b></summary><div><p>Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K.</p><dl><div><dt>Where</dt><dd>Settings → Playback diagnostics</dd></div></dl><a class="here" href="#run-speed-test">Link to this setting</a></div></details>
+      <details class="set" id="test-provider-servers" data-s="diag_test_servers" data-w="provider server down slow ping"><summary><b>Test provider servers</b></summary><div><p>How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week.</p><dl><div><dt>Where</dt><dd>Settings → Playback diagnostics</dd></div></dl><a class="here" href="#test-provider-servers">Link to this setting</a></div></details>
+      <details class="set" id="test-copies" data-s="diag_section_copies" data-w="best copy quality compare fhd hd sd backup"><summary><b>Best copy of a channel</b></summary><div><p>Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “Choose a different channel” picks another.</p><dl><div><dt>Where</dt><dd>Settings → Playback diagnostics</dd></div></dl><a class="here" href="#test-copies">Link to this setting</a></div></details>
+      <details class="set" id="does-a-vpn-help" data-s="diag_section_vpn" data-w="vpn throttling isp slow down blocked"><summary><b>Does a VPN help?</b></summary><div><p>Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer.</p><dl><div><dt>When it helps</dt><dd>You think your internet company slows the channels down.</dd></div><div><dt>Where</dt><dd>Settings → Playback diagnostics</dd></div></dl><a class="here" href="#does-a-vpn-help">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>When a stream struggles</h3>
+      <details class="set" id="optimise-streams" data-s="optimise_title" data-w="optimize stream test best quality copy server freeze"><summary><b>Optimise streams</b></summary><div><p>Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one.</p><dl><div><dt>When it helps</dt><dd>Some channels stop while others are fine.</dd></div><div><dt>Where</dt><dd>Settings → Playback diagnostics, under When a stream struggles</dd></div><div><dt>Good to know</dt><dd>It tests one stream at a time and waits while you watch or record, so it takes its time. The night is best.</dd></div></dl><a class="here" href="#optimise-streams">Link to this setting</a></div></details>
+      <details class="set" id="optimise-scope" data-w="optimise categories all channels"><summary><b>What to test</b><i>Favourites</i></summary><div><p>Your favourites, categories you choose, or everything.</p><dl><div><dt>Where</dt><dd>Settings → Playback diagnostics → Optimise streams</dd></div><div><dt>Choices</dt><dd>Favourites, Chosen categories, Everything</dd></div><div><dt>Good to know</dt><dd>“Everything” can take several nights. Your favourites go first.</dd></div></dl><a class="here" href="#optimise-scope">Link to this setting</a></div></details>
+      <details class="set" id="run-every-night-at-3-am" data-s="optimise_nightly_title" data-w="automatic night schedule optimise"><summary><b>Run every night at 3 am</b><i>Off</i></summary><div><p>Tests at night whatever has waited longest, and stops by morning.</p><dl><div><dt>Where</dt><dd>Settings → Playback diagnostics → Optimise streams</dd></div><div><dt>Good to know</dt><dd>The device has to be on or in standby, with a connection.</dd></div></dl><a class="here" href="#run-every-night-at-3-am">Link to this setting</a></div></details>
+      <details class="set" id="use-the-results" data-s="optimise_use_title" data-w="optimise results quality"><summary><b>Use the results</b><i>On</i></summary><div><p>Opens a channel on the copy that tested best. Switched off, it always opens the highest quality.</p><dl><div><dt>Where</dt><dd>Settings → Playback diagnostics → Optimise streams</dd></div><div><dt>Good to know</dt><dd>It changes nothing until something has been tested. “Clear results” forgets all of it.</dd></div></dl><a class="here" href="#use-the-results">Link to this setting</a></div></details>
+      <details class="set" id="switch-streams-automatically" data-s="diag_auto_switch_title" data-w="automatic switch copy quality changes by itself buffering"><summary><b>Switch streams automatically</b><i>On</i></summary><div><p>When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back.</p><dl><div><dt>When it helps</dt><dd>Switch it off if you’d rather decide yourself: then you are only asked.</dd></div><div><dt>Where</dt><dd>Settings → Playback diagnostics, under When a stream struggles</dd></div></dl><a class="here" href="#switch-streams-automatically">Link to this setting</a></div></details>
+      <details class="set" id="show-stream-stats-while-watching" data-s="diag_stats_overlay_title" data-w="stats overlay bitrate fps codec info nerds debug"><summary><b>Show stream stats while watching</b><i>Off</i></summary><div><p>Figures in the corner while you watch: speed, buffer, pictures left out and more. “Stats” in the player switches the same thing.</p><dl><div><dt>When it helps</dt><dd>You want to see what is wrong, or to tell somebody.</dd></div><div><dt>Where</dt><dd>Settings → Playback diagnostics, under When a stream struggles</dd></div></dl><a class="here" href="#show-stream-stats-while-watching">Link to this setting</a></div></details>
+      <details class="set" id="clear-diagnostics-data" data-s="diag_clear" data-w="reset delete data statistics"><summary><b>Clear diagnostics data</b></summary><div><p>Forgets how your channels have played, and the results of the tests.</p><dl><div><dt>Where</dt><dd>Settings → Playback diagnostics, under When a stream struggles</dd></div><div><dt>Good to know</dt><dd>What <a href="#optimise-streams">Optimise streams</a> has found stays; “Clear results” there forgets that. Whatever is older than 30 days goes by itself.</dd></div></dl><a class="here" href="#clear-diagnostics-data">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="about" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>About</h2>
+      <p>Your version, the licence, and the links to the project.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="check-for-updates" data-s="about_check_updates" data-w="update version upgrade new latest"><summary><b>Check for updates</b></summary><div><p>Looks for a newer version on GitHub and offers to install it.</p><dl><div><dt>Where</dt><dd>Settings → About</dd></div><div><dt>Good to know</dt><dd>OpenTV also looks by itself now and then. The app from Google Play is updated by Google Play, so the button isn’t there.</dd></div></dl><a class="here" href="#check-for-updates">Link to this setting</a></div></details>
+      <details class="set" id="links" data-w="github issue bug feature licence gpl"><summary><b>Source code, report a bug</b></summary><div><p>Links to the project on GitHub: the code, and the place to report a problem or wish for something.</p><dl><div><dt>Where</dt><dd>Settings → About</dd></div><div><dt>Good to know</dt><dd>If you’d like to chip in, “Support the project” is here too. In the app from Google Play it is missing.</dd></div></dl><a class="here" href="#links">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="first-page" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>The first page</h2>
+      <p>What a new OpenTV asks. On a TV it opens as “Set up from your phone”. You can come back to it with “Add provider” in <a href="#providers">Providers</a>.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="set-up-from-phone" data-s="onboarding_use_phone" data-w="qr code pairing phone setup login remote typing"><summary><b>Use my phone instead</b><i>Shown on a TV</i></summary><div><p>Point your phone’s camera at the square code, or type the address below it in the phone’s browser. A page opens that belongs to your TV. Type the code from the TV and your login there, and it goes straight to the TV.</p><dl><div><dt>When it helps</dt><dd>Long web addresses and passwords, which are no fun with a remote.</dd></div><div><dt>Where</dt><dd>First page, or Settings → Providers → Add provider</dd></div><div><dt>Good to know</dt><dd>Phone and TV need the same Wi-Fi. “Type it on the TV instead” is there too.</dd></div></dl><a class="here" href="#set-up-from-phone">Link to this setting</a></div></details>
+      <details class="set" id="how-will-you-use-opentv" data-s="onboarding_mode_title" data-w="tv phone mode remote touch"><summary><b>How will you use OpenTV?</b><i>As your device says</i></summary><div><p>The same choice as <a href="#interface-mode">Interface mode</a> in the settings: TV for a remote, or Phone / tablet for your fingers.</p><dl><div><dt>Where</dt><dd>First page</dd></div></dl><a class="here" href="#how-will-you-use-opentv">Link to this setting</a></div></details>
+      <details class="set" id="copy-from-another-device" data-s="copy_from_device" data-w="transfer clone second tv new box move"><summary><b>Copy from another device</b></summary><div><p>Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a href="#copy-everything">Copy everything</a>.</p><dl><div><dt>When it helps</dt><dd>A second TV or a new box. It takes a minute.</dd></div><div><dt>Where</dt><dd>First page</dd></div></dl><a class="here" href="#copy-from-another-device">Link to this setting</a></div></details>
+      <details class="set" id="first-restore" data-s="restore_backup" data-w="import backup restore new device"><summary><b>Restore a backup</b></summary><div><p>Reads a backup you saved before.</p><dl><div><dt>Where</dt><dd>First page</dd></div><div><dt>Good to know</dt><dd>More about it under <a href="#restore-backup">Choose a backup</a>.</dd></div></dl><a class="here" href="#first-restore">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="in-the-guide" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>In the guide</h2>
+      <p>The list on the left has your provider (if you have several), Favourites, Sports, All channels and the categories. Next to it are the channels with their programmes.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <h3>The bar and the list</h3>
+      <details class="set" id="refresh" data-s="guide_cd_refresh" data-w="reload update channels guide missing empty"><summary><b>Refresh</b></summary><div><p>Fetches everything from your providers again: channels, films, shows and the guide.</p><dl><div><dt>When it helps</dt><dd>A channel is missing or its programmes are old.</dd></div><div><dt>Where</dt><dd>Live TV: above the guide, or in the list on the left</dd></div></dl><a class="here" href="#refresh">Link to this setting</a></div></details>
+      <details class="set" id="guide-days" data-w="tomorrow yesterday date time jump"><summary><b>Previous day, next day</b></summary><div><p>The arrows around “Today” move the guide on by a day, and back again.</p><dl><div><dt>Where</dt><dd>Live TV: above the guide, or in the list on the left</dd></div><div><dt>Good to know</dt><dd>It begins with today and goes up to six days ahead, if your provider sends that much.</dd></div></dl><a class="here" href="#guide-days">Link to this setting</a></div></details>
+      <details class="set" id="guide-source" data-w="provider playlist filter switch"><summary><b>Source</b><i>All sources</i></summary><div><p>Shows the channels of one provider only.</p><dl><div><dt>Where</dt><dd>Live TV: above the guide, or in the list on the left</dd></div><div><dt>Good to know</dt><dd>It is there once you have more than one.</dd></div></dl><a class="here" href="#guide-source">Link to this setting</a></div></details>
+      <details class="set" id="hold-category" data-w="hide category long press group"><summary><b>Hold a category</b></summary><div><p>Switches the category off, with its channels. Settings → Channels brings it back.</p><dl><div><dt>Where</dt><dd>Live TV: above the guide, or in the list on the left</dd></div></dl><a class="here" href="#hold-category">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Hold a channel</h3>
+      <details class="set" id="watch-in-opentv" data-s="guide_watch_in_app" data-w="long press menu external player"><summary><b>Watch in OpenTV</b></summary><div><p>Plays the channel here, when you normally use <a href="#play-channels-in-an-external-player">another app</a> for it.</p><dl><div><dt>Where</dt><dd>Live TV → hold a channel, with OK or a finger</dd></div></dl><a class="here" href="#watch-in-opentv">Link to this setting</a></div></details>
+      <details class="set" id="guide-favourite" data-w="long press star order sort move favorites arrange"><summary><b>Favourite, and its place</b></summary><div><p>Makes the channel a favourite or takes it off the list. In Favourites there are also “Move up”, “Move down” and “Move to top”.</p><dl><div><dt>When it helps</dt><dd>The channels you watch most, in your own order.</dd></div><div><dt>Where</dt><dd>Live TV → hold a channel, with OK or a finger</dd></div></dl><a class="here" href="#guide-favourite">Link to this setting</a></div></details>
+      <details class="set" id="guide-external" data-s="guide_open_external" data-w="vlc mx player long press"><summary><b>Open in external player</b></summary><div><p>Plays the channel in another video app, once.</p><dl><div><dt>Where</dt><dd>Live TV → hold a channel, with OK or a finger</dd></div></dl><a class="here" href="#guide-external">Link to this setting</a></div></details>
+      <details class="set" id="guide-times-are-wrong" data-s="guide_menu_offset" data-w="epg wrong time hour early late shift offset timezone long press"><summary><b>Guide times are wrong…</b></summary><div><p>Moves the guide of this channel, by an hour or a quarter of an hour at a time.</p><dl><div><dt>When it helps</dt><dd>Every programme on the channel is an hour early or late.</dd></div><div><dt>Where</dt><dd>Live TV → hold a channel, with OK or a finger</dd></div><div><dt>Choices</dt><dd>Up to 14 hours either way</dd></div><div><dt>Good to know</dt><dd>It counts for every channel that uses the same guide.</dd></div></dl><a class="here" href="#guide-times-are-wrong">Link to this setting</a></div></details>
+      <details class="set" id="choose-this-channels-guide" data-s="guide_menu_mapping" data-w="epg no information missing wrong guide assign map match long press"><summary><b>Choose this channel’s guide…</b></summary><div><p>Picks the guide by hand. Search for the channel’s name and choose the entry that fits.</p><dl><div><dt>When it helps</dt><dd>A channel has no programmes, or those of another channel.</dd></div><div><dt>Where</dt><dd>Live TV → hold a channel, with OK or a finger</dd></div><div><dt>Good to know</dt><dd>“Match automatically again” goes back to OpenTV’s own choice. If the entry is from a guide you have switched off, OpenTV tells you which one.</dd></div></dl><a class="here" href="#choose-this-channels-guide">Link to this setting</a></div></details>
+      <details class="set" id="add-to-multiview" data-s="mv_add_to_multiview" data-w="split screen several channels long press"><summary><b>Add to multiview</b></summary><div><p>Puts the channel next to others on one screen, see <a href="#multiview">Multiview</a>.</p><dl><div><dt>Where</dt><dd>Live TV → hold a channel, with OK or a finger</dd></div><div><dt>Good to know</dt><dd>It is there if your device can play two channels at once.</dd></div></dl><a class="here" href="#add-to-multiview">Link to this setting</a></div></details>
+      <details class="set" id="record-whats-on-now" data-w="long press dvr record"><summary><b>Record what’s on now</b></summary><div><p>Records what the channel shows at the moment, until the programme ends. During a recording it says “Stop recording”.</p><dl><div><dt>Where</dt><dd>Live TV → hold a channel, with OK or a finger</dd></div><div><dt>Good to know</dt><dd>“Record whole series” and the next eight programmes are below it, each to record or to be reminded of.</dd></div></dl><a class="here" href="#record-whats-on-now">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>Press a programme</h3>
+      <details class="set" id="record-from" data-w="quality provider recording source hd sd"><summary><b>Record from, Record in</b></summary><div><p>Which provider and which quality a recording uses, when a channel is there more than once.</p><dl><div><dt>Where</dt><dd>Live TV → press a programme in the guide</dd></div></dl><a class="here" href="#record-from">Link to this setting</a></div></details>
+      <details class="set" id="schedule-recording" data-w="plan timer record later dvr"><summary><b>Schedule recording</b></summary><div><p>Records a programme that is still to come. For one that is on, it says “Record now”.</p><dl><div><dt>Where</dt><dd>Live TV → press a programme in the guide</dd></div><div><dt>Good to know</dt><dd><a href="#start-early">Start early</a> and <a href="#end-late">End late</a> add some minutes before and after.</dd></div></dl><a class="here" href="#schedule-recording">Link to this setting</a></div></details>
+      <details class="set" id="watch-from-start-catch-up" data-w="catch-up catchup replay past missed"><summary><b>Watch from start (catch-up)</b></summary><div><p>Plays a programme that has just ended from the beginning, out of the archive of your provider.</p><dl><div><dt>Where</dt><dd>Live TV → press a programme in the guide</dd></div><div><dt>Good to know</dt><dd>Only for channels whose provider keeps an archive, and only as long as the programme still stands in the guide, which begins with the last half hour.</dd></div></dl><a class="here" href="#watch-from-start-catch-up">Link to this setting</a></div></details>
+      <details class="set" id="in-the-guide-remind-me" data-w="reminder notification alert"><summary><b>Remind me</b></summary><div><p>Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a href="#remind-me">the settings</a>.</p><dl><div><dt>Where</dt><dd>Live TV → press a programme in the guide</dd></div></dl><a class="here" href="#in-the-guide-remind-me">Link to this setting</a></div></details>
+      <details class="set" id="remind-me-and-switch" data-w="autotune switch channel reminder automatically"><summary><b>Auto-switch when it starts</b></summary><div><p>Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “Stay here” stops it.</p><dl><div><dt>Where</dt><dd>Live TV → press a programme in the guide</dd></div><div><dt>Good to know</dt><dd>While another app is on the screen, you may only get a notification. Press it to change over.</dd></div></dl><a class="here" href="#remind-me-and-switch">Link to this setting</a></div></details>
+      <details class="set" id="record-series" data-w="series link recurring daily weekly repeat timer"><summary><b>Record whole series, every day, every week</b></summary><div><p>Records everything with that name on the channel, repeats too, or whatever is on it at that time every day or every week.</p><dl><div><dt>When it helps</dt><dd>A serial, or a news programme with a different name each time.</dd></div><div><dt>Where</dt><dd>Live TV → press a programme in the guide</dd></div><div><dt>Good to know</dt><dd>You see and remove these under <a href="#library">Library</a>, Recordings.</dd></div></dl><a class="here" href="#record-series">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="live-player" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>While you watch live TV</h2>
+      <p>Not every button is always there: some depend on the channel, others on your device.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="player-pause" data-w="timeshift pause go back live"><summary><b>Rewind, Pause, Forward</b></summary><div><p>Pause stops the picture. Rewind and Forward jump by 30 seconds, and “Live” takes you back to now.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>Rewind and Forward need <a href="#pause-live-tv">Pause &amp; rewind live TV</a>, or a channel that has a rewind window of its own. There they jump by 15 seconds.</dd></div></dl><a class="here" href="#player-pause">Link to this setting</a></div></details>
+      <details class="set" id="info" data-s="player_info" data-w="epg banner plot details"><summary><b>Info</b></summary><div><p>What is on now, with its description, and what comes next. It goes away by itself.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#info">Link to this setting</a></div></details>
+      <details class="set" id="player-channels" data-s="common_channels" data-w="list zap overlay"><summary><b>Channels</b></summary><div><p>Your list of channels on top of the picture, so that you can pick one without leaving.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#player-channels">Link to this setting</a></div></details>
+      <details class="set" id="last-channel" data-s="zap_last_channel" data-w="recall previous jump back swap"><summary><b>Last channel</b></summary><div><p>Goes back to the channel before, and with the next press back again.</p><dl><div><dt>When it helps</dt><dd>Two matches at once.</dd></div><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#last-channel">Link to this setting</a></div></details>
+      <details class="set" id="number" data-s="zap_number" data-w="channel number keypad dial"><summary><b>Number</b></summary><div><p>Type a channel’s number on the screen.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>The number keys of your remote do the same.</dd></div></dl><a class="here" href="#number">Link to this setting</a></div></details>
+      <details class="set" id="player-favourite" data-s="common_favourite" data-w="star favorite"><summary><b>Favourite</b></summary><div><p>Makes the channel a favourite, or takes it off the list.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#player-favourite">Link to this setting</a></div></details>
+      <details class="set" id="subtitles-in-the-player" data-s="player_subtitles" data-w="captions cc language turn off on"><summary><b>Subtitles</b></summary><div><p>Switches subtitles off, or picks a language if the channel sends several. “Subtitle timing and style” opens their looks.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>Your choice is kept as <a href="#subtitles">the setting</a>.</dd></div></dl><a class="here" href="#subtitles-in-the-player">Link to this setting</a></div></details>
+      <details class="set" id="subtitle-timing" data-s="tune_subtitle_timing" data-w="subtitles out of sync delay early late timing"><summary><b>Timing</b><i>0 s</i></summary><div><p>Shows the words later (plus) or sooner (minus).</p><dl><div><dt>When it helps</dt><dd>Subtitles that don’t fit what is being said.</dd></div><div><dt>Where</dt><dd>The bar in the player → Subtitles → Subtitle timing and style</dd></div><div><dt>Choices</dt><dd>60 seconds either way, in steps of a quarter of a second</dd></div><div><dt>Good to know</dt><dd>It goes back to 0 for the next thing you watch.</dd></div></dl><a class="here" href="#subtitle-timing">Link to this setting</a></div></details>
+      <details class="set" id="sound" data-s="player_audio" data-w="audio track language dubbed original sound delay lip sync"><summary><b>Audio</b></summary><div><p>Picks another language if the channel has several, or switches the sound off. “Sound delay” sets sound and picture right while you watch.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#sound">Link to this setting</a></div></details>
+      <details class="set" id="quality" data-s="player_quality" data-w="resolution sd hd fhd 4k stream variant backup"><summary><b>Quality</b></summary><div><p>The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>It is there when there is more than one.</dd></div></dl><a class="here" href="#quality">Link to this setting</a></div></details>
+      <details class="set" id="picture" data-s="player_aspect" data-w="aspect ratio zoom black bars wide stretched 16:9 4:3"><summary><b>Aspect</b><i>Fit</i></summary><div><p>How the picture fills the screen. “Fit” shows all of it, “Fill” cuts off the edges, “Stretch” pulls it wide.</p><dl><div><dt>When it helps</dt><dd>Black bars you don’t want, or faces that look too wide.</dd></div><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Choices</dt><dd>Fit, Fill, Stretch</dd></div><div><dt>Good to know</dt><dd>OpenTV remembers it for live TV.</dd></div></dl><a class="here" href="#picture">Link to this setting</a></div></details>
+      <details class="set" id="stats" data-s="player_stats" data-w="statistics bitrate info"><summary><b>Stats</b></summary><div><p>Figures about the stream in the corner. The same switch as <a href="#show-stream-stats-while-watching">Show stream stats while watching</a>.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#stats">Link to this setting</a></div></details>
+      <details class="set" id="record" data-s="player_record" data-w="dvr record button"><summary><b>Record</b></summary><div><p>Records what you’re watching, and stops with a second press.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>It goes on until you stop it. <a href="#record-whats-on-now">The same</a> in the guide stops with the programme.</dd></div></dl><a class="here" href="#record">Link to this setting</a></div></details>
+      <details class="set" id="player-multiview" data-s="mv_title" data-w="split screen"><summary><b>Multiview</b></summary><div><p>Puts this channel next to others, see <a href="#multiview">Multiview</a>.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#player-multiview">Link to this setting</a></div></details>
+      <details class="set" id="cast" data-s="cast_title" data-w="chromecast google tv dlna smart tv airplay send screen"><summary><b>Cast <em>phone and tablet</em></b></summary><div><p>Sends the picture to a TV on your Wi-Fi: a Chromecast, a Google TV, or a TV with DLNA. If yours isn’t found, type its address. The phone’s volume keys turn the TV up and down, and “Stop casting” brings the picture back.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>Keep the phone on the Wi-Fi: it passes the picture on.</dd></div></dl><a class="here" href="#cast">Link to this setting</a></div></details>
+      <details class="set" id="pop-out" data-s="player_pop_out" data-w="picture in picture pip small window floating"><summary><b>Pop out</b></summary><div><p>Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>It is there if your device can do it.</dd></div></dl><a class="here" href="#pop-out">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="multiview" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Multiview</h2>
+      <p>Two, three or four channels on one screen. How many depends on the device: the memory and the video chip decide.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="multiview-sound" data-w="audio sound tile focus"><summary><b>Which one you hear</b><i>The marked one</i></summary><div><p>The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture.</p><dl><div><dt>Where</dt><dd>Multiview in the player, or “Add to multiview” when you hold a channel</dd></div></dl><a class="here" href="#multiview-sound">Link to this setting</a></div></details>
+      <details class="set" id="multiview-layout" data-w="grid tiles arrange large small swap"><summary><b>The layout</b><i>Grid of four</i></summary><div><p>Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small.</p><dl><div><dt>Where</dt><dd>Multiview in the player, or “Add to multiview” when you hold a channel</dd></div><div><dt>Choices</dt><dd>Grid of four; one large, three small</dd></div><div><dt>Good to know</dt><dd>OK opens the menu for it, or hold a picture on a phone. In the same menu are “Full screen”, “Open in the player”, “Swap with another tile”, “Change channel” and “Remove from multiview”.</dd></div></dl><a class="here" href="#multiview-layout">Link to this setting</a></div></details>
+      <details class="set" id="save-this-multiview" data-s="mv_save" data-w="preset name store"><summary><b>Save this multiview</b></summary><div><p>Keeps the channels and their layout under a name. “Saved multiviews” opens them again.</p><dl><div><dt>When it helps</dt><dd>The same matches or news channels every week.</dd></div><div><dt>Where</dt><dd>Multiview in the player, or “Add to multiview” when you hold a channel</dd></div></dl><a class="here" href="#save-this-multiview">Link to this setting</a></div></details>
+      <details class="set" id="multiview-limit" data-w="connections limit refused stutter"><summary><b>How many can run</b></summary><div><p>Every picture is a connection of its own at your provider. If your plan allows two, the third stays dark.</p><dl><div><dt>Where</dt><dd>Multiview in the player, or “Add to multiview” when you hold a channel</dd></div><div><dt>Good to know</dt><dd>On a phone, three or four can make it warm and use a lot of data. OpenTV says so once.</dd></div></dl><a class="here" href="#multiview-limit">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="films" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Films and series</h2>
+      <p>On the lists, on a film’s page, and while it plays.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <h3>On the lists and pages</h3>
+      <details class="set" id="film-category" data-w="genre filter movies shows source provider"><summary><b>Category</b><i>All</i></summary><div><p>Shows one category of your provider. On a phone, a long list has a box to search it. With several providers you choose the source here too.</p><dl><div><dt>Where</dt><dd>Movies or Shows</dd></div></dl><a class="here" href="#film-category">Link to this setting</a></div></details>
+      <details class="set" id="download" data-s="vod_download" data-w="offline save movie episode season"><summary><b>Download</b></summary><div><p>Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “Download season” takes all the episodes at once.</p><dl><div><dt>When it helps</dt><dd>A journey without internet.</dd></div><div><dt>Where</dt><dd>Movies or Shows</dd></div><div><dt>Good to know</dt><dd>It goes where your <a href="#recording">recordings</a> go, and you find it in the <a href="#library">Library</a>.</dd></div></dl><a class="here" href="#download">Link to this setting</a></div></details>
+      <details class="set" id="mark-watched" data-w="tick mark seen unwatched episode season progress"><summary><b>Watched or not</b></summary><div><p>An episode you have seen says “Watched” and has a tick, the others have an empty circle. Press it to change that yourself. Each season says how far you are, such as 3/8.</p><dl><div><dt>Where</dt><dd>Movies or Shows</dd></div><div><dt>Good to know</dt><dd>An episode you have seen to the end marks itself.</dd></div></dl><a class="here" href="#mark-watched">Link to this setting</a></div></details>
+      <details class="set" id="my-views" data-w="history continue watching remove clear resume delete"><summary><b>My Views</b></summary><div><p>What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay.</p><dl><div><dt>Where</dt><dd>My Views</dd></div><div><dt>Good to know</dt><dd>Each <a href="#profiles">profile</a> has a history of its own.</dd></div></dl><a class="here" href="#my-views">Link to this setting</a></div></details>
+      <details class="set" id="add-on-sources" data-s="vod_addon_sources" data-w="stremio add-on streams"><summary><b>Add-on sources</b></summary><div><p>The streams your <a href="#addons">add-ons</a> have for this film.</p><dl><div><dt>Where</dt><dd>Movies or Shows</dd></div><div><dt>Good to know</dt><dd>It is there once you have an add-on with streams, and OpenTV knows the film’s number in IMDb, a public film list. Your provider sends that number, or your own <a href="#tmdb-api-key">TMDB key</a> finds it.</dd></div></dl><a class="here" href="#add-on-sources">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>While a film plays</h3>
+      <details class="set" id="film-seek" data-w="seek skip jump back scrub"><summary><b>Rewind and Forward</b></summary><div><p>Jump by 15 seconds. On a remote, hold the button to go faster and faster.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#film-seek">Link to this setting</a></div></details>
+      <details class="set" id="film-resume" data-w="continue start over position"><summary><b>Resume or start from the beginning</b></summary><div><p>A film or an episode you have begun asks where to start: where you stopped, or at the beginning.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>When an episode follows by itself, it only waits ten seconds and then goes on where you stopped.</dd></div></dl><a class="here" href="#film-resume">Link to this setting</a></div></details>
+      <details class="set" id="load-external-subtitle" data-s="player_add_external_subtitle" data-w="srt vtt ass file own subtitles add"><summary><b>Load external subtitle</b></summary><div><p>Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead.</p><dl><div><dt>Where</dt><dd>The bar in the player → Subtitles</dd></div><div><dt>Choices</dt><dd>SRT, VTT, SSA, ASS and TTML files</dd></div></dl><a class="here" href="#load-external-subtitle">Link to this setting</a></div></details>
+      <details class="set" id="speed" data-s="speed_title" data-w="playback speed slow fast tempo"><summary><b>Speed</b><i>1×</i></summary><div><p>Plays faster or slower.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Choices</dt><dd>0.5×, 0.75×, 1×, 1.25×, 1.5×, 2×</dd></div></dl><a class="here" href="#speed">Link to this setting</a></div></details>
+      <details class="set" id="intro-times" data-s="skip_times_title" data-w="intro skip mark credits recap season"><summary><b>Intro times</b></summary><div><p>Tell OpenTV where the intro of a series is: play the episode, and press “Intro starts here” and “Intro ends here” at the right moments. “End credits start here” says when the next episode may be offered.</p><dl><div><dt>When it helps</dt><dd>A series that has no <a href="#skip-intros">Skip button</a> yet.</dd></div><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>Once is enough for the whole season. “Forget these times” removes them.</dd></div></dl><a class="here" href="#intro-times">Link to this setting</a></div></details>
+      <details class="set" id="open-in-another-player" data-s="guide_open_external" data-w="vlc mx player external app"><summary><b>Open in external player</b></summary><div><p>Hands the film to another video app on your device, at the point where you are.</p><dl><div><dt>When it helps</dt><dd>A file that another player handles better.</dd></div><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#open-in-another-player">Link to this setting</a></div></details>
+      <details class="set" id="cast-film" data-s="cast_to_tv" data-w="chromecast dlna google tv"><summary><b>Cast to TV <em>phone and tablet</em></b></summary><div><p>Sends the film to a TV on your Wi-Fi, just as with <a href="#cast">live TV</a>.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#cast-film">Link to this setting</a></div></details>
+      <details class="set" id="next-episode" data-w="autoplay automatically binge following episode"><summary><b>Next episode</b></summary><div><p>When the credits begin, or in the last minute, the next episode is offered. “Play next” starts it at once, “Dismiss” leaves it. If you do nothing, it starts when this one is over.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div><div><dt>Good to know</dt><dd>In the <a href="#library">Library</a> it takes the next one from your downloads, as long as it is there. That works without internet.</dd></div></dl><a class="here" href="#next-episode">Link to this setting</a></div></details>
+      <details class="set" id="turn-off" data-s="player_turn_off" data-w="exit close stop power"><summary><b>Turn off <em>TV</em></b></summary><div><p>Stops the film and closes OpenTV.</p><dl><div><dt>Where</dt><dd>The bar in the player: press OK or tap the picture</dd></div></dl><a class="here" href="#turn-off">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="sports-page" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Sports</h2>
+      <p>OpenTV looks through your guide for sport of the next days. It is there if your guide has any.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="sports-filter" data-w="football soccer tennis filter match live today"><summary><b>The row of sports</b><i>All sports</i></summary><div><p>Shows one sport only, such as football, tennis or darts.</p><dl><div><dt>Where</dt><dd>Live TV → Sports</dd></div><div><dt>Good to know</dt><dd>Hold a match to record it or to be reminded of it. If several of your channels show it, OpenTV asks which one to take.</dd></div></dl><a class="here" href="#sports-filter">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="radio" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Radio</h2>
+      <p>Has its own tab once your provider sends radio stations. It plays on while you use something else, and on a phone also when the screen is off. When a TV goes to standby, it stops.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="radio-favourites" data-w="stations star skip"><summary><b>Favourites, previous and next</b></summary><div><p>Hold a station to make it a favourite. On the page of the station, CH+ and CH− or the arrows go to the next one and back.</p><dl><div><dt>Where</dt><dd>Radio</dd></div></dl><a class="here" href="#radio-favourites">Link to this setting</a></div></details>
+      <details class="set" id="radio-sleep-timer" data-s="settings_sleep_timer" data-w="night bed turn off"><summary><b>Sleep timer</b><i>Off</i></summary><div><p>Switches the radio off after a while.</p><dl><div><dt>Where</dt><dd>Radio</dd></div><div><dt>Choices</dt><dd>Off, 15, 30, 45, 60, 90 or 120 minutes</dd></div><div><dt>Good to know</dt><dd>It is the same timer as <a href="#sleep-timer">the one in the settings</a>.</dd></div></dl><a class="here" href="#radio-sleep-timer">Link to this setting</a></div></details>
+      <details class="set" id="radio-off" data-s="radio_switch_off" data-w="stop quit close"><summary><b>Switch off</b></summary><div><p>Stops the radio altogether. Pause keeps the station ready.</p><dl><div><dt>Where</dt><dd>Radio</dd></div></dl><a class="here" href="#radio-off">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="library" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Library</h2>
+      <p>Everything you have saved, in three parts: Films, TV Shows and Recordings.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="library-downloads" data-w="downloads offline delete remove space"><summary><b>Films and TV Shows</b></summary><div><p>What you have downloaded. Episodes you have seen say “Watched” here too. “Delete” removes the file.</p><dl><div><dt>Where</dt><dd>Library</dd></div><div><dt>Good to know</dt><dd>A download gets over a break by itself. If it has failed all the same, “Retry” starts it from the beginning.</dd></div></dl><a class="here" href="#library-downloads">Link to this setting</a></div></details>
+      <details class="set" id="library-recordings" data-w="dvr scheduled delete stop retry failed overlap conflict"><summary><b>Recordings</b></summary><div><p>What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “Stop” ends it and keeps what is there.</p><dl><div><dt>Where</dt><dd>Library</dd></div><div><dt>Good to know</dt><dd>“Overlaps another recording” means that two are planned at the same time. With one connection at your provider only one of them works.</dd></div></dl><a class="here" href="#library-recordings">Link to this setting</a></div></details>
+      <details class="set" id="series-links" data-s="rec_section_series_links" data-w="recurring series daily weekly delete cancel"><summary><b>Series links</b></summary><div><p>Everything that <a href="#record-series">records again and again</a>, with the next date. “Remove series link” ends it.</p><dl><div><dt>Where</dt><dd>Library</dd></div></dl><a class="here" href="#series-links">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="search" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Search</h2>
+      <p>Finds channels, programmes in the guide, films and series in one go.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="search-include-hidden" data-s="search_include_hidden" data-w="hidden channels missing not found"><summary><b>Include hidden</b><i>Off</i></summary><div><p>Also shows channels and categories you have hidden.</p><dl><div><dt>When it helps</dt><dd>You know a channel is there, but can’t find it.</dd></div><div><dt>Where</dt><dd>Search</dd></div><div><dt>Good to know</dt><dd>What is behind the <a href="#parental">PIN</a> stays out, and so do categories you have switched off for Live TV.</dd></div></dl><a class="here" href="#search-include-hidden">Link to this setting</a></div></details>
+      <details class="set" id="search-by-voice" data-s="search_voice" data-w="microphone speech talk"><summary><b>Search by voice</b></summary><div><p>Say what you’re looking for.</p><dl><div><dt>Where</dt><dd>Search</dd></div><div><dt>Good to know</dt><dd>It is there if your device has speech recognition. The device does that part, not OpenTV.</dd></div></dl><a class="here" href="#search-by-voice">Link to this setting</a></div></details>
+      <details class="set" id="search-hold" data-w="star favorite long press reminder"><summary><b>Hold a result</b></summary><div><p>Holding a channel makes it a favourite, or takes it off the list. Press a programme that comes later to be reminded of it.</p><dl><div><dt>Where</dt><dd>Search</dd></div></dl><a class="here" href="#search-hold">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="profiles" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Who’s watching?</h2>
+      <p>For homes where more than one person watches.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <details class="set" id="add-profile" data-s="profiles_add" data-w="user family kids household account separate history"><summary><b>Add profile</b><i>One profile</i></summary><div><p>Each profile has its own list of what was watched, and films go on where that person stopped.</p><dl><div><dt>When it helps</dt><dd>Your place in a series is always somebody else’s.</dd></div><div><dt>Where</dt><dd>The name with the little person: at the bottom of the side menu, or at the top on a phone</dd></div><div><dt>Good to know</dt><dd>Channels, favourites and settings are the same for everyone. “Rename” and “Remove” are next to each profile; the first one can’t be removed.</dd></div></dl><a class="here" href="#add-profile">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group long" id="keys" data-part>
+  <div class="wrap">
+    <div class="aside">
+      <h2>Keys on the remote and the keyboard</h2>
+      <p>Many boxes are sold with remotes of six or seven buttons. OpenTV makes do with the arrows, OK and Back, and uses the rest if you have them.</p>
+    </div>
+    <div class="sets">
+      <div data-part>
+      <h3>While you watch</h3>
+      <details class="set" id="key-ok" data-w="enter select centre"><summary><b>OK</b></summary><div><p>Shows the bar with the buttons. When OpenTV offers a better copy of a channel, OK takes it.</p><dl><div><dt>Where</dt><dd>Remote or keyboard, while you watch</dd></div></dl><a class="here" href="#key-ok">Link to this setting</a></div></details>
+      <details class="set" id="key-channel" data-w="channel up down zap page"><summary><b>CH+ and CH−</b></summary><div><p>Next and previous channel, in the order of the list you came from. Page Up and Page Down do the same on a keyboard.</p><dl><div><dt>Where</dt><dd>Remote or keyboard, while you watch</dd></div><div><dt>Good to know</dt><dd>They can be <a href="#invert-channel-change-buttons">swapped</a>.</dd></div></dl><a class="here" href="#key-channel">Link to this setting</a></div></details>
+      <details class="set" id="key-numbers" data-w="digits number keypad"><summary><b>0 to 9</b></summary><div><p>Type a channel’s number and wait a moment.</p><dl><div><dt>Where</dt><dd>Remote or keyboard, while you watch</dd></div></dl><a class="here" href="#key-numbers">Link to this setting</a></div></details>
+      <details class="set" id="key-info" data-w="details epg"><summary><b>Info or Menu</b></summary><div><p>What is on now, with its description. A second press makes it smaller.</p><dl><div><dt>Where</dt><dd>Remote or keyboard, while you watch</dd></div></dl><a class="here" href="#key-info">Link to this setting</a></div></details>
+      <details class="set" id="key-media" data-w="media keys transport"><summary><b>Play, pause, rewind and forward</b></summary><div><p>Work without the bar, in live TV and in films.</p><dl><div><dt>Where</dt><dd>Remote or keyboard, while you watch</dd></div></dl><a class="here" href="#key-media">Link to this setting</a></div></details>
+      <details class="set" id="key-last" data-w="recall previous channel"><summary><b>Last</b></summary><div><p>Back to the channel before. Some remotes call it Recall.</p><dl><div><dt>Where</dt><dd>Remote or keyboard, while you watch</dd></div></dl><a class="here" href="#key-last">Link to this setting</a></div></details>
+      <details class="set" id="key-arrows" data-w="d-pad arrows"><summary><b>Up, Down, Left and Right</b></summary><div><p>Change channel, open the list, or do what you choose for them, see <a href="#remote-buttons">Remote buttons</a>.</p><dl><div><dt>Where</dt><dd>Remote or keyboard, while you watch</dd></div></dl><a class="here" href="#key-arrows">Link to this setting</a></div></details>
+      </div>
+      <div data-part>
+      <h3>In the guide</h3>
+      <details class="set" id="key-hold" data-w="long press hold context menu"><summary><b>Menu, Info or OK for longer</b></summary><div><p>Opens the menu of a channel. A short press on a programme opens the box for recording and reminders.</p><dl><div><dt>Where</dt><dd>Remote or keyboard, in the guide</dd></div><div><dt>Good to know</dt><dd>Menu and Info do this in the guide grid, not in the simple list.</dd></div></dl><a class="here" href="#key-hold">Link to this setting</a></div></details>
+      <details class="set" id="key-search" data-w="microphone voice assistant"><summary><b>Search</b></summary><div><p>The search or microphone key opens OpenTV’s search, if your remote passes it on to apps.</p><dl><div><dt>Where</dt><dd>Remote or keyboard, in the guide</dd></div></dl><a class="here" href="#key-search">Link to this setting</a></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap none" hidden>
+  <p class="lead">Nothing here has these words. Try a single one, such as “sound” or “guide”.</p>
+</div>
+
+<section class="group">
+  <div class="wrap">
+    <div class="aside"><h2>Not found?</h2></div>
+    <div>
+      <p class="lead">Ask us, and we’ll answer there and add it here.</p>
+      <p class="muted" style="margin-top:16px">This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: Settings → About shows yours.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="https://www.reddit.com/r/OpenTVProject/">Ask on Reddit</a>
+        <a class="btn" href="https://github.com/opentvproject/opentv/issues/new/choose">Report a problem on GitHub</a>
+        <a class="btn" href="../help/">More help</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>OpenTV</h2>
+        <ul>
+          <li><a href="../">Start</a></li>
+          <li><a href="../features/">Everything it does</a></li>
+          <li><a href="../install/">Install</a></li>
+          <li><a href="../help/">Help and questions</a></li>
+          <li><a href="../settings/">Every setting</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get it</h2>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Google Play</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">Newest APK</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases">All versions</a></li>
+          <li><a href="https://apps.apple.com/app/id6841135471">App Store (Apple TV)</a></li>
+          <li><a href="https://testflight.apple.com/join/cA4pm1Ad">TestFlight (Apple beta)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Take part</h2>
+        <ul>
+          <li><a href="https://github.com/opentvproject/opentv">Source code on GitHub</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://www.reddit.com/r/OpenTVProject/">Reddit: r/OpenTVProject</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">How to help</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues">Ideas and open reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say thanks</h2>
+        <ul>
+          <li><a href="https://www.paypal.com/donate/?business=leetobin1982@gmail.com&amp;item_name=Support+OpenTV&amp;no_recurring=0&amp;currency_code=GBP">PayPal</a></li>
+          <li><a href="https://github.com/sponsors/legionnaireneyland">GitHub Sponsors</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Review it on Google Play</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>OpenTV is a player. It comes without channels, playlists or films, has nothing to do with any provider, and can’t help you find one.</p>
+      <p>OpenTV is free software under the <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. All channels, programmes, films and logos in the pictures are made up.</p>
+      <p>The names of other products and services belong to their owners. They’re only here to say what OpenTV works with.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

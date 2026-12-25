@@ -10,13 +10,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenTV: free IPTV player for Android TV, Firestick and phones</title>
-<meta name="description" content="Free, open source IPTV player with a real TV guide (EPG), recording and catch-up. Plays Xtream Codes and M3U on Android TV, Firestick and phones. No ads.">
+<meta name="description" content="Free, open source IPTV player with a real TV guide (EPG), recording and Multiview. Plays Xtream Codes and M3U on Android TV, Firestick and phones. No ads.">
 <link rel="canonical" href="https://opentvproject.com/">
 <meta name="theme-color" content="#07080c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenTV">
 <meta property="og:title" content="OpenTV: free IPTV player for Android TV, Firestick and phones">
-<meta property="og:description" content="Free, open source IPTV player with a real TV guide (EPG), recording and catch-up. Plays Xtream Codes and M3U on Android TV, Firestick and phones. No ads.">
+<meta property="og:description" content="Free, open source IPTV player with a real TV guide (EPG), recording and Multiview. Plays Xtream Codes and M3U on Android TV, Firestick and phones. No ads.">
 <meta property="og:url" content="https://opentvproject.com/">
 <meta property="og:image" content="https://opentvproject.com/assets/img/share.png">
 <meta property="og:image:width" content="1200">
@@ -66,7 +66,6 @@
  "featureList": [
   "TV guide (XMLTV)",
   "Recording to the device, USB or a network drive",
-  "Catch-up",
   "Films and series",
   "Multiview with up to four channels",
   "Radio",
@@ -105,6 +104,7 @@
       <a href="./features/">Features</a>
       <a href="./install/">Install</a>
       <a href="./help/">Help</a>
+      <a href="./settings/">Settings</a>
       <a href="./privacy/">Privacy</a>
       <a href="https://github.com/opentvproject/opentv">GitHub</a>
     </nav>
@@ -188,7 +188,7 @@
           <li><a href="./features/#recording"><b>The whole series</b> <span>Record every episode by itself, or the same time every day or week.</span></a></li>
           <li><a href="./features/#recording"><b>USB drive or NAS</b> <span>Recordings go on the device, on a USB drive or on your own network drive.</span></a></li>
           <li><a href="./features/#recording"><b>Watch while it records</b> <span>Start from the beginning while the end is still on air.</span></a></li>
-          <li><a href="./features/#recording"><b>Catch-up</b> <span>If your provider keeps past programmes, choose one in the guide and watch it now.</span></a></li>
+          <li><a href="./features/#recording"><b>Just missed it?</b> <span>If your provider keeps an archive, play a programme that has just ended from the start.</span></a></li>
         </ul>
       </div>
       <div class="g-row" data-pic="./assets/img/tv-movies-960.webp" data-alt="Films with their posters on a TV">
@@ -279,7 +279,7 @@
       <div class="split-say">
         <h2>Films and series get a shelf of their own</h2>
         <p>Posters, cast, director and story, whatever your service sends. Stop on the sofa and go on in bed: OpenTV keeps your place, for everybody in the family.</p>
-        <p>Intros can be skipped, whole seasons can be downloaded, and what you’ve finished gets a tick.</p>
+        <p>Intros can be skipped, whole seasons can be downloaded, and the next episode starts by itself. What you’ve seen is marked.</p>
         <a class="more" href="./features/#films">More about films and series</a>
       </div>
     </div>
@@ -325,7 +325,7 @@
     <table class="tbl">
       <thead><tr><th scope="col">You have</th><th scope="col">You enter</th><th scope="col">You get</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Xtream Codes login</th><td data-l="You enter">Address, user name and password</td><td data-l="You get">Channels, films, series, guide, catch-up</td></tr>
+        <tr><th scope="row">Xtream Codes login</th><td data-l="You enter">Address, user name and password</td><td data-l="You get">Channels, films, series, guide</td></tr>
         <tr><th scope="row">M3U or M3U8 playlist</th><td data-l="You enter">The link, or the file itself</td><td data-l="You get">Channels and radio, with a guide from any XMLTV address</td></tr>
         <tr><th scope="row">Stalker portal</th><td data-l="You enter">The portal’s address and a MAC address</td><td data-l="You get">Channels, films, series</td></tr>
         <tr><th scope="row">Plex, Jellyfin or Emby</th><td data-l="You enter">Nothing but your sign-in; the server is found on your network</td><td data-l="You get">Films and series with your ticks; live TV from Jellyfin and Emby</td></tr>
@@ -417,6 +417,7 @@
           <li><a href="./features/">Everything it does</a></li>
           <li><a href="./install/">Install</a></li>
           <li><a href="./help/">Help and questions</a></li>
+          <li><a href="./settings/">Every setting</a></li>
           <li><a href="./privacy/">Privacy</a></li>
         </ul>
       </div>
