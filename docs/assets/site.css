@@ -298,6 +298,7 @@ details ol, details ul { padding-left: 1.3em; }
   .nums { margin-left: 22px; }
   .nums li { padding: 0 20px; }
   .stage .tv { width: calc(100% + 24px); }
+  .stage .phone { right: -26px; }
   .pair { grid-gap: 48px 32px; }
 }
 @media (max-width: 899px) {
