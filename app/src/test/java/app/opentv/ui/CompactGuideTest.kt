@@ -106,6 +106,9 @@ class CompactGuideTest {
     /** Settings is in the side menu and nowhere else. */
     private val menuInSight get() = app.inSight("Settings")
 
+    /** Once the remote is in the guide the side menu slides away, which takes a moment. */
+    private fun waitForTheMenuToGo() = app.waitFor("the side menu to go") { !menuInSight }
+
     // ---- A television ----
 
     @Test
@@ -211,7 +214,7 @@ class CompactGuideTest {
         app.press(KEYCODE_DPAD_CENTER)
         app.waitFor("the guide") { shows("Tides 0") }
         app.reach("Harbour", KEYCODE_DPAD_RIGHT)
-        assertThat(menuInSight).isFalse()
+        waitForTheMenuToGo()
     }
 
     @Test
@@ -233,7 +236,7 @@ class CompactGuideTest {
         app.press(KEYCODE_BACK, KEYCODE_BACK)
         app.waitFor("the guide") { "Harbour" in app.focused }
         assertThat(app.size("1 | Harbour").height).isEqualTo(37 * XHDPI)
-        assertThat(menuInSight).isFalse()
+        waitForTheMenuToGo()
     }
 
     // ---- By touch ----
