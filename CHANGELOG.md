@@ -46,6 +46,12 @@
 - **Shows from Stremio add-ons have their episodes right after the app starts.** Now and then such a page
   said that there were none, and the player didn't know the next one.
 
+### Thank you
+
+**Code and translations:** @Amaru221, @chewablemonkey, @Datacus1, @elsimer-flvs, @eugeneogongo, @jagjordi, @KAH-Rhyme, @Keldarne, @mithunskumar, @nedarta, @neutr0nslayer, @sekmo, @serajr and @T3lo5.
+
+**Reports, ideas and suggestions:** @Alex1617-cy, @aniel300, @backy-commits, @BenS12362, @blacklabelpaul, @bobbrook2000, @burakozarslan, @catbaert, @coder966, @Cutolds, @darkknight7777777, @darpit33, @devertemon, @DisabledAbel, @DrekAnon, @drewmerc, @e-cuni, @EvanTalos, @Eyma88, @filpgame, @fiobig, @hasafly, @icelikespy, @jeffdoria, @jeroen68-star, @jwvary, @kimjez11-ctrl, @LITUATUI, @murre87, @omit66, @pablocesar87, @pitinagasolina, @preseagpt-glitch, @qwertiger, @reghukwa, @SavaLione, @shiruken, @SileC, @thirud4a4, @tiny-e, @Trevyjano, @umutavcilarbnd-source, @usr20210909, @vanginger, @vce93 and @WerctFourth.
+
 ## 0.17.1
 
 ### New
