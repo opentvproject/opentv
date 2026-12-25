@@ -84,6 +84,13 @@ object LanguageFilter {
 
     const val SAMPLE_COUNT = 3
 
+    /** Ids of [rows] in a hidden language: the same decision as [filter], for a caller that holds ids, not rows. */
+    fun hiddenIds(rows: List<app.opentv.data.db.LanguageRow>, hidden: Set<String>, categoryLanguages: Map<String, String>): List<Long> {
+        if (hidden.isEmpty() || rows.isEmpty()) return emptyList()
+        val kept = filter(rows, hidden, categoryLanguages, { it.sourceId }, { it.categoryId }, { it.name }).mapTo(HashSet()) { it.id }
+        return rows.mapNotNull { r -> r.id.takeIf { it !in kept } }
+    }
+
     /**
      * [items] without those in a hidden language. Returns [items] itself, untouched, when nothing is hidden,
      * so the default (no languages hidden) costs nothing.

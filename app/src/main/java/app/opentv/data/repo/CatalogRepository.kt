@@ -599,18 +599,45 @@ class CatalogRepository(
     /** Scan only ranking columns. Fetch full titles (including URLs and artwork) for shelf winners. */
     internal suspend fun movieHome(profileId: Long, sourceId: Long?) = withContext(Dispatchers.IO) {
         val watched = watchedMovieIds(profileId)
+        val skip = hiddenLanguageIds(StreamKind.MOVIE, movieDao::languageRows)
         val shelves = movieDao.homeTitles(sourceId, closedFilms()).use { cursor ->
-            homeShelves(cursor, watched)
+            homeShelves(cursor, watched, skip)
         }
         val movies = movieDao.byIds(shelves.ids()).associateBy { it.id }
         shelves.recommended.mapNotNull(movies::get) to shelves.groups(movies)
     }
 
     internal suspend fun seriesHome(sourceId: Long?) = withContext(Dispatchers.IO) {
+        val skip = hiddenLanguageIds(StreamKind.SERIES, seriesDao::languageRows)
         val shelves = seriesDao.homeTitles(sourceId, closedShows()).use { cursor ->
-            homeShelves(cursor, null)
+            homeShelves(cursor, null, skip)
         }
         shelves.groups(seriesDao.byIds(shelves.ids()).associateBy { it.id })
+    }
+
+    /**
+     * Ids of the films or shows in a language the viewer hid, for the home shelves. Their scan reads only
+     * the ranking columns, which can't tell a language, and filtering the winners afterwards would leave a
+     * shelf short. Read a census page at a time so the names never sit in memory at once. Nothing hidden
+     * (the default) costs nothing.
+     */
+    private suspend fun hiddenLanguageIds(
+        kind: StreamKind,
+        page: suspend (after: Long, limit: Int) -> List<app.opentv.data.db.LanguageRow>,
+    ): Set<Long> {
+        val hidden = settings.hiddenLanguages.value
+        if (hidden.isEmpty()) return emptySet()
+        val cats = LanguageFilter.categoryLanguages(categoryDao.allByKind(kind))
+        val out = HashSet<Long>()
+        var after = 0L
+        while (true) {
+            val rows = page(after, CENSUS_PAGE)
+            if (rows.isEmpty()) break
+            out += LanguageFilter.hiddenIds(rows, hidden, cats)
+            after = rows.last().id
+            if (rows.size < CENSUS_PAGE) break
+        }
+        return out
     }
 
     private class Shelves(val recommended: List<Long>, val genres: List<GenreGroup<Long>>) {
@@ -620,7 +647,7 @@ class CatalogRepository(
     }
 
     /** A null watch set denotes the series page, which has no recommendation row. */
-    private fun homeShelves(cursor: android.database.Cursor, watched: Set<Long>?): Shelves {
+    private fun homeShelves(cursor: android.database.Cursor, watched: Set<Long>?, skip: Set<Long> = emptySet()): Shelves {
         val affinity = HashMap<String, Int>()
         if (!watched.isNullOrEmpty()) {
             while (cursor.moveToNext()) {
@@ -641,6 +668,7 @@ class CatalogRepository(
         val buckets = linkedMapOf<String, Bucket>()
         while (cursor.moveToNext()) {
             val id = cursor.getLong(0)
+            if (id in skip) continue
             var score = 0
             for (genre in splitGenres(cursor.getString(1))) {
                 val bucket = buckets.getOrPut(genre) { Bucket() }

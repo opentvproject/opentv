@@ -62,6 +62,12 @@ class LanguageFastPathTest {
         assertEquals(2, whole.first { it.language == "en" }.channels)
     }
 
+    @Test fun hiddenIdsAreWhatFilterDrops() {
+        val rows = listOf(LanguageRow(1, 1L, null, "EN - A"), LanguageRow(2, 1L, null, "FR - B"), LanguageRow(3, 1L, null, "Plain"))
+        assertEquals(listOf(2L), LanguageFilter.hiddenIds(rows, setOf("fr"), emptyMap()))
+        assertEquals(emptyList<Long>(), LanguageFilter.hiddenIds(rows, emptySet(), emptyMap()))
+    }
+
     @Test fun filterWithoutCategoryNamesStillUsesTitleTags() {
         val items = listOf("EN - A", "FR - B", "Plain")
         val out = LanguageFilter.filter(items, setOf("fr"), emptyMap(), { 1L }, { null }, { it })
