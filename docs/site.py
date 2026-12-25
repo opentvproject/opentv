@@ -133,6 +133,15 @@ def check():
     if len(set(frames.values())) > 1:
         usual = max(frames.values(), key=list(frames.values()).count)
         wrong += [f"{p}: its header or footer differs from the other pages" for p, f in frames.items() if f != usual]
+    # The settings page calls everything what the app calls it. Does the app still say so?
+    names = os.path.join(HERE, "..", "app", "src", "main", "res", "values", "strings.xml")
+    if os.path.isfile(names) and "settings/index.html" in text:
+        with open(names, encoding="utf-8") as f:
+            app = dict(re.findall(r'<string name="([^"]+)"[^>]*>(.*?)</string>', f.read(), re.S))
+        plain = lambda t: unescape(t).replace("\\'", "'").replace("’", "'").strip()
+        for key, name in re.findall(r'\sdata-s="([^"]+)"[^>]*><summary><b>(.*?)(?: <em>.*?)?</b>', text["settings/index.html"]):
+            if plain(app.get(key, "")) != plain(name):
+                wrong.append(f"settings/index.html: “{unescape(name)}” is now “{plain(app[key])}” in the app" if key in app else f"settings/index.html: the app no longer has “{unescape(name)}” ({key})")
     for style in files(".css"):
         for link in re.findall(r"url\(\"?([^)\"]+)", read(style)):
             if re.match(r"(https?:)?//", link) or not os.path.isfile(os.path.join(HERE, os.path.dirname(style), link)):

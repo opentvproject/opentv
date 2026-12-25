@@ -98,6 +98,60 @@
       .catch(function () { /* the line on the page is right without it */ });
   }
 
+  // ---- Every setting: the search box, and links that open an entry ---------------------------
+  // Without this script the entries are there all the same, and the browser's own search finds them.
+  var finder = document.querySelector("[data-find]");
+  if (finder) {
+    var box = finder.querySelector("input"), count = finder.querySelector("output"), toggle = finder.querySelector("button"), none = document.querySelector(".none"), chips = document.querySelector(".parts"), head = document.querySelector(".head");
+    var plain = function (t) { t = t.toLowerCase().replace(/[’']/g, ""); return t.normalize ? t.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : t; };
+    var sets = Array.prototype.map.call(all(".set"), function (e) {
+      return { el: e, name: plain(e.querySelector("summary").textContent), text: plain(e.textContent + " " + (e.getAttribute("data-w") || "")) };
+    });
+    var parts = Array.prototype.map.call(all("[data-part]"), function (e) { return { el: e, sets: e.querySelectorAll(".set") }; });
+    var search = function () {
+      var words = plain(box.value).split(/[^a-z0-9.+-]+/).filter(Boolean), hits = [];
+      sets.forEach(function (s) {
+        var hit = words.every(function (w) { return s.text.indexOf(w) >= 0; });
+        s.el.hidden = !hit;
+        if (hit) hits.push(s);
+      });
+      parts.forEach(function (p) { p.el.hidden = !Array.prototype.some.call(p.sets, function (e) { return !e.hidden; }); });
+      if (none) none.hidden = hits.length > 0;
+      if (chips) chips.hidden = words.length > 0;
+      var start = head.getBoundingClientRect().bottom + window.pageYOffset;
+      if (words.length && window.pageYOffset > start) window.scrollTo(0, start);   // the hits begin under the box
+      count.textContent = words.length ? hits.length + " of " + sets.length : sets.length + " entries";
+      if (words.length && hits.length === 1) hits[0].el.open = true;
+      say();
+    };
+    var shown = function () { return sets.filter(function (s) { return !s.el.hidden; }); };
+    var say = function () { toggle.textContent = shown().some(function (s) { return !s.el.open; }) ? "Open all" : "Close all"; };
+    var goTo = function () {   // an address with an entry's name opens that entry
+      var e = null;
+      try { e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) { /* not one of ours */ }
+      if (!e) return;
+      if (e.hidden || (e.closest && e.closest("[hidden]"))) { box.value = ""; search(); }
+      if (e.className === "set") { e.open = true; e.scrollIntoView(); }
+    };
+    finder.hidden = false;
+    document.documentElement.style.scrollBehavior = "auto";   // the page is long: go there at once, not past everything
+    box.addEventListener("input", search);
+    box.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.value) { e.preventDefault(); box.value = ""; search(); } });
+    toggle.addEventListener("click", function () {
+      var open = toggle.textContent === "Open all";
+      shown().forEach(function (s) { s.el.open = open; });
+      say();
+    });
+    sets.forEach(function (s) {
+      s.el.addEventListener("toggle", say);
+      s.el.querySelector("summary").addEventListener("click", function () {   // so that the address can be passed on
+        if (!s.el.open) try { history.replaceState(null, "", "#" + s.el.id); } catch (x) { /* opened from a file */ }
+      });
+    });
+    search(); goTo();
+    window.addEventListener("hashchange", goTo);
+  }
+
   // ---- The guide on the first page ----------------------------------------------------------
   var guide = document.querySelector(".guide");
   if (!guide) return;
