@@ -4,6 +4,8 @@
 
 No account. No subscription. No server of ours between you and your provider.
 
+**[Website](https://opentvproject.github.io/opentv/)** · [Everything it does](https://opentvproject.github.io/opentv/features/) · [Install](https://opentvproject.github.io/opentv/install/) · [Help and questions](https://opentvproject.github.io/opentv/help/)
+
 [![Build](https://github.com/opentvproject/opentv/actions/workflows/build.yml/badge.svg)](https://github.com/opentvproject/opentv/actions/workflows/build.yml)
 [![Downloads](https://img.shields.io/github/downloads/opentvproject/opentv/total?label=downloads&color=success)](https://github.com/opentvproject/opentv/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
@@ -21,7 +23,7 @@ No account. No subscription. No server of ours between you and your provider.
 | Device | Where | Status |
 | --- | --- | --- |
 | Android TV, Google TV, phones and tablets | **[Google Play](https://play.google.com/store/apps/details?id=app.opentv)** | Available now; new versions arrive there a little later |
-| Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.github.io/opentv/)) | Available now |
+| Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.github.io/opentv/install/)) | Available now |
 | Apple TV | **[App Store](https://apps.apple.com/app/id6841135471)** | Available now |
 | iPhone, iPad and Mac | **[App Store](https://apps.apple.com/app/id6841135471)** | In Apple's review |
 | iPhone, iPad, Apple TV and Mac (beta) | **[TestFlight](https://testflight.apple.com/join/cA4pm1Ad)** | Open beta: first 50 testers, free |
@@ -103,17 +105,18 @@ keep it alive. That is the entire point.
 
 ## Screenshots
 
-The live TV guide — programme grid, favourites, and a live preview:
+The live TV guide — programme grid, favourites, and a live preview. Every channel, programme and film in
+these pictures is made up:
 
 ![OpenTV live TV guide](docs/screenshots/01-guide.png)
 
-| Recordings &amp; reminders | Free cloud sync — your own NAS, no server |
+| Recordings: running, planned and finished | Sync between your own devices, no server of ours |
 | :---: | :---: |
-| ![Recordings and reminders](docs/screenshots/02-recordings.png) | ![NAS cloud sync](docs/screenshots/03-cloud-sync.png) |
+| ![Recordings in the library](docs/screenshots/02-recordings.png) | ![Sync between your own devices](docs/screenshots/03-cloud-sync.png) |
 | Movies &amp; series | Settings |
 | ![Movies](docs/screenshots/04-movies.png) | ![Settings](docs/screenshots/05-settings.png) |
 
-Open-source through and through — the About screen carries the licence, the links, and a donation QR:
+Open source through and through — the About page carries the version, the licence and the links:
 
 ![About](docs/screenshots/06-about.png)
 
@@ -130,7 +133,7 @@ Open-source through and through — the About screen carries the licence, the li
 
 ## Install
 
-**→ [Install page](https://opentvproject.github.io/opentv/)** — step-by-step for Chromecast with
+**→ [Install page](https://opentvproject.github.io/opentv/install/)** — step-by-step for Chromecast with
 Google TV, Android TV boxes, Fire TV Sticks, and phones.
 
 On a TV, the quickest route is the **[Downloader app](https://www.aftvnews.com/downloader/)** —
@@ -141,7 +144,7 @@ enter the code:
 ```
 
 That code (or `aftv.news/6398449` in a browser) always points at the newest APK, so it never
-goes stale. On a phone, the [install page](https://opentvproject.github.io/opentv/) is a
+goes stale. On a phone, the [install page](https://opentvproject.github.io/opentv/install/) is a
 one-tap download. Or grab the APK straight from [Releases](../../releases).
 
 Every release is built by GitHub Actions from a tagged commit, and the workflow that built it

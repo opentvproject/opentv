@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<!--
+  This file is part of OpenTV.
+  Copyright (C) 2026 The OpenTV Contributors
+  Licensed under the GNU General Public License v3.0 or later.
+  How the website is put together: docs/WEBSITE.md
+-->
+<html lang="en" class="no-js" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPTV player features: TV guide, recording, Multiview | OpenTV</title>
+<meta name="description" content="Every function of the free IPTV player OpenTV: EPG guide, recording to USB or NAS, catch-up, films and series, Multiview, radio, casting and sync.">
+<link rel="canonical" href="https://opentvproject.github.io/opentv/features/">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenTV">
+<meta property="og:title" content="IPTV player features: TV guide, recording, Multiview | OpenTV">
+<meta property="og:description" content="Every function of the free IPTV player OpenTV: EPG guide, recording to USB or NAS, catch-up, films and series, Multiview, radio, casting and sync.">
+<meta property="og:url" content="https://opentvproject.github.io/opentv/features/">
+<meta property="og:image" content="https://opentvproject.github.io/opentv/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenTV on a television, with its programme guide">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="preload" href="../assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "OpenTV",
+   "item": "https://opentvproject.github.io/opentv/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Features",
+   "item": "https://opentvproject.github.io/opentv/features/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 108 108" aria-hidden="true"><path d="M38 20l16 14M70 20l-16 14" stroke="#4b5db8" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="16" y="34" width="76" height="54" rx="9" fill="#7c93ff"/><path d="M46 47l22 14l-22 14z" fill="#07080c"/></svg>OpenTV</a>
+    <nav aria-label="Pages">
+      <a href="../features/" aria-current="page">Features</a>
+      <a href="../install/">Install</a>
+      <a href="../help/">Help</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="https://github.com/opentvproject/opentv">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="head">
+  <div class="wrap">
+    <h1>Everything OpenTV does</h1>
+    <p class="lead">OpenTV is a free IPTV player, and everything on this page is in the app today. Some things depend on your service: OpenTV can only offer catch-up, a guide or a cast list if your provider sends them.</p>
+    <ul class="jump">
+      <li><a href="#live">Live TV and TV guide (EPG)</a></li>
+      <li><a href="#recording">Recording and catch-up</a></li>
+      <li><a href="#films">Films and series</a></li>
+      <li><a href="#more">Sport, radio and Multiview</a></li>
+      <li><a href="#player">The player</a></li>
+      <li><a href="#fix">When a channel keeps buffering</a></li>
+      <li><a href="#channels">Your channels, your order</a></li>
+      <li><a href="#services">What it plays</a></li>
+      <li><a href="#devices">All your devices</a></li>
+      <li><a href="#look">Look and language</a></li>
+    </ul>
+  </div>
+</div>
+
+<section class="group" id="live">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>1</i>Live TV and TV guide (EPG)</h2>
+      <p>The part you’ll look at every evening. It works with a remote, a keyboard or a finger.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-guide.webp" srcset="../assets/img/tv-guide-960.webp 960w, ../assets/img/tv-guide.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The TV guide on a television: the current channel plays at the top left, details stand next to it, the evening’s programmes are below"></figure>
+      <dl class="fl">
+        <div><dt>TV guide</dt><dd>Channels down the side, time across the top. Page through the days, or jump back to now.</dd></div>
+        <div><dt>Or a plain list</dt><dd>If you don’t need the timeline, show the channels as a simple list with what’s on now and next.</dd></div>
+        <div><dt>Compact guide</dt><dd>Eight channels on a Full HD TV instead of four, and up to six lines of description.</dd></div>
+        <div><dt>Live preview</dt><dd>The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off.</dd></div>
+        <div><dt>Description first</dt><dd>If you like to read before you watch, the first press shows what a programme is about and the second one plays it.</dd></div>
+        <div><dt>Your guide, or any other</dt><dd>OpenTV uses your provider’s guide by itself and takes any XMLTV address on top, packed as .gz, .xz or .zip as well. Each provider can have an extra guide of its own.</dd></div>
+        <div><dt>A free guide for your country</dt><dd>If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so.</dd></div>
+        <div><dt>Put a wrong guide right</dt><dd>Hold a channel to pick its guide by hand, or to move its times forwards or back.</dd></div>
+        <div><dt>Guide search</dt><dd>Find a programme by name and see each time it’s on. Watch, record or be reminded from there.</dd></div>
+        <div><dt>Reminders</dt><dd>A message before the programme starts, as early as you like, or OpenTV changes the channel for you.</dd></div>
+        <div><dt>Pause and rewind</dt><dd>Off until you switch it on. Then you can go back up to two hours, as far as your storage allows.</dd></div>
+        <div><dt>Made for zapping</dt><dd>Type a channel number, jump back to the last channel, or hold the channel button: only the one you stop on is opened.</dd></div>
+        <div><dt>Comes back by itself</dt><dd>If a channel breaks off, OpenTV opens it again and tells you what’s wrong if that takes longer.</dd></div>
+        <div><dt>Start where you like</dt><dd>Open on your favourites, on the last channel, or as soon as the TV starts.</dd></div>
+        <div><dt>How much, how often</dt><dd>Keep one, three or seven days of past guide, and refresh it every 3 to 24 hours.</dd></div>
+      </dl>
+      <figure class="tv also"><img src="../assets/img/tv-compact.webp" srcset="../assets/img/tv-compact-960.webp 960w, ../assets/img/tv-compact.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The compact guide on a TV, with smaller rows and more channels on the screen" loading="lazy"></figure>
+      <p class="cap">The compact guide: smaller rows, so more channels fit on the screen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="recording">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>2</i>Recording and catch-up</h2>
+      <p>Like the video recorder you used to have, only that it writes to a USB drive or your own network drive as well.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-library.webp" srcset="../assets/img/tv-library-960.webp 960w, ../assets/img/tv-library.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The library on a TV: one planned recording, one that is running and two that are finished" loading="lazy"></figure>
+      <dl class="fl">
+        <div><dt>Record now</dt><dd>One press while you watch, or from the guide.</dd></div>
+        <div><dt>Plan it</dt><dd>Choose a programme in the guide and it’s recorded when it’s on.</dd></div>
+        <div><dt>Whole series</dt><dd>Every episode is recorded by itself.</dd></div>
+        <div><dt>Same time every day or week</dt><dd>For everything that has a fixed time but no proper guide.</dd></div>
+        <div><dt>Start early, end late</dt><dd>Add some minutes before and after, so that nothing is cut off.</dd></div>
+        <div><dt>Watch while it records</dt><dd>Start at the beginning, although the end is still to come.</dd></div>
+        <div><dt>Where you want it</dt><dd>On the device, a USB drive (exFAT or FAT32), a network drive over SMB or NFS, or a folder of a storage app.</dd></div>
+        <div><dt>Carries on without you</dt><dd>Recording goes on when you leave the app or the TV goes to standby, if your device allows it.</dd></div>
+        <div><dt>Gets over a break</dt><dd>If the channel or the network drive drops out, OpenTV waits and goes on. The list tells you why a recording stopped.</dd></div>
+        <div><dt>Two at the same time</dt><dd>A second recording can come from another of your providers, if both have the channel.</dd></div>
+        <div><dt>Only one connection?</dt><dd>OpenTV warns you 30 seconds before, then moves the screen to the channel it records, so that neither is cut off.</dd></div>
+        <div><dt>Play them anywhere</dt><dd>Recordings on a network drive can be played by every OpenTV in your home.</dd></div>
+        <div><dt>Catch-up</dt><dd>If your provider keeps past programmes, choose one in the guide and watch it from the start.</dd></div>
+        <div><dt>Don’t need it?</dt><dd>Switch recording off and all its buttons are gone.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="films">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>3</i>Films and series</h2>
+      <p>From your provider, your own media server or your add-ons, all in one place.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-movies.webp" srcset="../assets/img/tv-movies-960.webp 960w, ../assets/img/tv-movies.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The film page on a TV: three films to carry on with, rows of posters below, categories on the left" loading="lazy"></figure>
+      <dl class="fl">
+        <div><dt>Posters, cast and story</dt><dd>Artwork, director, cast and description, as far as your service sends them. With a free key of your own from TMDB, OpenTV fills the gaps.</dd></div>
+        <div><dt>More of the same</dt><dd>Every film has a row with others like it and with more from its cast.</dd></div>
+        <div><dt>Continue watching</dt><dd>Stop anywhere and carry on later, on this device or another.</dd></div>
+        <div><dt>My Views</dt><dd>All the films and series you’ve started, on a page of their own.</dd></div>
+        <div><dt>Who’s watching?</dt><dd>A profile for everybody at home, with their own history.</dd></div>
+        <div><dt>What you’ve seen</dt><dd>Finished episodes have a tick, others a line that shows how far you got. You can set and remove ticks yourself.</dd></div>
+        <div><dt>Next episode</dt><dd>When the credits begin, the next one is offered.</dd></div>
+        <div><dt>Skip intro and recap</dt><dd>With a button, by itself or never. If the times aren’t known, mark them once and they count for the whole season.</dd></div>
+        <div><dt>Download</dt><dd>A film, an episode or a whole season, in the size you choose. If the connection breaks off, it carries on where it was.</dd></div>
+        <div><dt>Library</dt><dd>Recordings and downloads in one list, with the space that’s left.</dd></div>
+        <div><dt>Subtitles from a file</dt><dd>SRT, VTT, SSA, ASS and TTML, from your device or a link.</dd></div>
+        <div><dt>Faster, slower</dt><dd>From half speed to double speed.</dd></div>
+        <div><dt>One search for everything</dt><dd>Channels, programmes, films and series. It doesn’t mind missing accents.</dd></div>
+      </dl>
+      <div class="phones also">
+        <div class="phone"><img src="../assets/img/ph-movies.webp" srcset="../assets/img/ph-movies-360.webp 360w, ../assets/img/ph-movies.webp 720w" sizes="(max-width: 680px) 62vw, 300px" width="720" height="1600" alt="Films on a phone: two to carry on with, others recommended" loading="lazy"></div>
+        <div class="phone"><img src="../assets/img/ph-film.webp" srcset="../assets/img/ph-film-360.webp 360w, ../assets/img/ph-film.webp 720w" sizes="(max-width: 680px) 62vw, 300px" width="720" height="1600" alt="The page of a film on a phone, with story, cast and similar films" loading="lazy"></div>
+        <div class="phone"><img src="../assets/img/ph-show.webp" srcset="../assets/img/ph-show-360.webp 360w, ../assets/img/ph-show.webp 720w" sizes="(max-width: 680px) 62vw, 300px" width="720" height="1600" alt="The page of a series on a phone, with its episodes and a button to download the season" loading="lazy"></div>
+      </div>
+      <p class="cap">The same on a phone: all films, one film, one series.</p>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="more">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>4</i>Sport, radio and Multiview</h2>
+      <p>For match day, for the kitchen, and for those who can’t decide.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-multiview.webp" srcset="../assets/img/tv-multiview-960.webp 960w, ../assets/img/tv-multiview.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="Multiview on a TV: football large on the left, tennis and the news on the right" loading="lazy"></figure>
+      <dl class="fl">
+        <div><dt>Sports page</dt><dd>Every match in your guide: on now, later today, tomorrow and day by day, sorted by sport, each one with the channels that show it.</dd></div>
+        <div><dt>Straight from there</dt><dd>Watch what’s on. Record what’s to come, be reminded, or let OpenTV switch over.</dd></div>
+        <div><dt>Up to four at once</dt><dd>Put channels side by side, choose which one you hear, and make one of them large and small again.</dd></div>
+        <div><dt>Saved sets</dt><dd>Give a set of channels a name and open it again next week. How many run at once depends on your provider and on how strong your device is.</dd></div>
+        <div><dt>Radio</dt><dd>If your provider has radio stations, they get a page of their own, favourites first.</dd></div>
+        <div><dt>With the screen off</dt><dd>Radio plays on in the background. The controls are on the lock screen, in the notification and on your headset.</dd></div>
+      </dl>
+      <div class="twos also">
+        <div><figure class="tv"><img src="../assets/img/tv-sports.webp" srcset="../assets/img/tv-sports-960.webp 960w, ../assets/img/tv-sports.webp 1600w" sizes="(max-width: 680px) 92vw, 380px" width="1600" height="900" alt="The Sports page on a TV, with the matches that are on now and later today" loading="lazy"></figure><p class="cap">Every match in your guide</p></div>
+        <div><figure class="tv"><img src="../assets/img/tv-radio.webp" srcset="../assets/img/tv-radio-960.webp 960w, ../assets/img/tv-radio.webp 1600w" sizes="(max-width: 680px) 92vw, 380px" width="1600" height="900" alt="The Radio page on a TV, with eight stations" loading="lazy"></figure><p class="cap">Radio stations on a page of their own</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="player">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>5</i>The player</h2>
+      <p>Everything that’s one press away while you watch.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-player.webp" srcset="../assets/img/tv-player-960.webp 960w, ../assets/img/tv-player.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="A film playing on a TV. The bar with the player’s buttons is at the bottom, and the subtitle menu is open" loading="lazy"></figure>
+      <dl class="fl">
+        <div><dt>Cast to the TV</dt><dd>Send channels, films and episodes from your phone to a Chromecast, a Google TV or a TV with DLNA. The phone’s volume buttons turn the TV up and down, and its screen can be off.</dd></div>
+        <div><dt>Languages</dt><dd>Choose the sound track and the subtitles, or neither.</dd></div>
+        <div><dt>Subtitles your way</dt><dd>Set their size, colour, background and height, and show them sooner or later.</dd></div>
+        <div><dt>Sound in step</dt><dd>Delay the sound until voices and lips match.</dd></div>
+        <div><dt>Picture-in-picture</dt><dd>The picture shrinks to a small window while you use other apps.</dd></div>
+        <div><dt>Quality and shape</dt><dd>Choose the quality if there are several, and fit, fill or stretch the picture.</dd></div>
+        <div><dt>Your remote’s arrows</dt><dd>Give up, down, left and right other jobs in full screen, such as rewind and forward.</dd></div>
+        <div><dt>Sleep timer</dt><dd>Stops by itself after the time you set.</dd></div>
+        <div><dt>Dolby and DTS</dt><dd>OpenTV has decoders of its own, for devices that would stay silent.</dd></div>
+        <div><dt>Smooth motion</dt><dd>Matches your TV’s frame rate to the film, if the TV can do that.</dd></div>
+        <div><dt>Another player</dt><dd>Open a channel in VLC, MX Player or another video app, once or always.</dd></div>
+        <div><dt>Good manners</dt><dd>Other apps’ music stops when you play something, and OpenTV pauses for a phone call.</dd></div>
+        <div><dt>For stubborn streams</dt><dd>HLS and MPEG-TS, protected streams with ClearKey or Widevine, a larger buffer, and a software decoder for boxes that show a green picture.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="fix">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>6</i>When a channel keeps buffering</h2>
+      <p>OpenTV can measure where the trouble is, and often get round it.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-health.webp" srcset="../assets/img/tv-health-960.webp 960w, ../assets/img/tv-health.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The result of Fix my streams on a TV: the internet is fine and the channels open on their strongest copy" loading="lazy"></figure>
+      <dl class="fl">
+        <div><dt>Fix my streams</dt><dd>One press tests your internet, your provider’s server and every copy of the channels you watch most, then uses the best ones.</dd></div>
+        <div><dt>Switch to a steadier copy</dt><dd>Many providers have the same channel several times. If one keeps buffering, OpenTV moves to the copy that plays best. You can go straight back.</dd></div>
+        <div><dt>Optimise streams</dt><dd>Tests your favourites, some categories or everything, at three in the morning if you like. It waits while you watch or record.</dd></div>
+        <div><dt>Marks in the guide</dt><dd>See before you press OK whether a channel plays well here.</dd></div>
+        <div><dt>Speed test</dt><dd>Shows what your internet can carry, from SD to 4K.</dd></div>
+        <div><dt>Weekly report card</dt><dd>A grade for each provider, from what you really watched in the last seven days.</dd></div>
+        <div><dt>Does a VPN help?</dt><dd>Measure with and without your VPN and compare the numbers side by side.</dd></div>
+        <div><dt>Live figures</dt><dd>Bitrate, buffer and dropped pictures in a corner, for those who like to know.</dd></div>
+        <div><dt>Stays with you</dt><dd>All of this is measured and kept on your device. Nothing is sent to us.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="channels">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>7</i>Your channels, your order</h2>
+      <p>Nobody needs eight thousand channels. Keep the forty you watch.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-channels.webp" srcset="../assets/img/tv-channels-960.webp 960w, ../assets/img/tv-channels.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The channel manager on a TV: each channel has a star and switches to show and to lock it" loading="lazy"></figure>
+      <dl class="fl">
+        <div><dt>Favourites</dt><dd>Put a star on a channel and move it to the place you want.</dd></div>
+        <div><dt>Hide channels</dt><dd>One by one, or a whole category at once.</dd></div>
+        <div><dt>Hide by prefix</dt><dd>Tick the country or language tags you never watch and all their channels are gone. You can undo it.</dd></div>
+        <div><dt>Categories in your order</dt><dd>For channels, films and series.</dd></div>
+        <div><dt>Tidy up on a laptop</dt><dd>Open the channel manager in the browser of a phone or computer: rename, reorder, hide and star with a real keyboard.</dd></div>
+        <div><dt>One name, several copies</dt><dd>OpenTV can join HD, SD and other copies of a channel and clean up its name. Or it leaves everything as it is in your playlist.</dd></div>
+        <div><dt>PIN lock</dt><dd>Lock single channels, and put categories out of sight behind a PIN.</dd></div>
+        <div><dt>Switch off what you don’t use</dt><dd>Without films, series or live TV, OpenTV is smaller and faster to update.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="services">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>8</i>What it plays</h2>
+      <p>Bring one of these, or several. Every provider can be switched off, or used only for its channels, films or series.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-providers.webp" srcset="../assets/img/tv-providers-960.webp 960w, ../assets/img/tv-providers.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The page where you add a provider: Xtream Codes login, M3U playlist, Stalker portal, Plex, Jellyfin, Emby or HDHomeRun" loading="lazy"></figure>
+      <dl class="fl">
+        <div><dt>Xtream Codes</dt><dd>Address, user name and password bring channels, films, series, guide and catch-up.</dd></div>
+        <div><dt>M3U and M3U8 playlists</dt><dd>From a link or a file. The guide comes from the playlist or from any XMLTV address.</dd></div>
+        <div><dt>Stalker portals</dt><dd>Live TV, films and series, with the portal’s address and your MAC address.</dd></div>
+        <div><dt>Plex, Jellyfin and Emby</dt><dd>Your own films and series, with the ticks you already have. Live TV from Jellyfin and Emby joins the guide.</dd></div>
+        <div><dt>HDHomeRun</dt><dd>The channels from your aerial or cable. The tuner is found by itself.</dd></div>
+        <div><dt>Tvheadend</dt><dd>Its playlist and its guide, with the login in the address.</dd></div>
+        <div><dt>Stremio add-ons</dt><dd>Add the ones you use and browse their lists. OpenTV plays links, not torrents.</dd></div>
+        <div><dt>Multicast at home</dt><dd>Channels through a udpxy or rtp2httpd relay on your network.</dd></div>
+        <div><dt>Picky servers</dt><dd>Set the stream format, the User-Agent or the time zone if your provider needs it.</dd></div>
+      </dl>
+      <p style="margin-top:28px"><a class="more" style="margin:0" href="../help/#add">How to add your provider</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="devices">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>9</i>All your devices</h2>
+      <p>No account, no cloud of ours. Your devices talk to each other.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-sync.webp" srcset="../assets/img/tv-sync-960.webp 960w, ../assets/img/tv-sync.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The page for syncing with other devices, with a button to copy everything" loading="lazy"></figure>
+      <dl class="fl">
+        <div><dt>Set up by phone</dt><dd>Scan the code on the TV and type your login on the phone.</dd></div>
+        <div><dt>Copy everything</dt><dd>A new TV gets providers, favourites, order, settings and history in one go, encrypted and behind a code.</dd></div>
+        <div><dt>Sync at home</dt><dd>Favourites, hidden channels and what you’ve watched go from one device to another over your own network, or over Tailscale.</dd></div>
+        <div><dt>Sync through your NAS</dt><dd>Let every device meet on your network drive, by itself each time the app opens.</dd></div>
+        <div><dt>Back up and restore</dt><dd>To a file, a USB drive or your NAS. A new device can restore it on its very first page.</dd></div>
+        <div><dt>One app for all of them</dt><dd>A big layout for remote controls, a small one for fingers. Phones work upright, tablets both ways.</dd></div>
+        <div><dt>Updates by itself</dt><dd>The version from GitHub looks for new ones and asks before it installs them. Google Play does that for its own.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="look">
+  <div class="wrap">
+    <div class="aside">
+      <h2><i>10</i>Look and language</h2>
+      <p>Make it yours.</p>
+    </div>
+    <div>
+      <figure class="tv"><img src="../assets/img/tv-themes.webp" srcset="../assets/img/tv-themes-960.webp 960w, ../assets/img/tv-themes.webp 1600w" sizes="(max-width: 899px) 92vw, 790px" width="1600" height="900" alt="The same guide in four looks: amber, green, violet and a light one" loading="lazy"></figure>
+      <dl class="fl">
+        <div><dt>Ten colour themes</dt><dd>Nine fixed ones, and one that takes its colours from your wallpaper on Android 12 and newer.</dd></div>
+        <div><dt>Dark, light or automatic</dt><dd>And pure black for OLED screens.</dd></div>
+        <div><dt>Size</dt><dd>Make everything larger or smaller, or only the guide, from 70 to 130 per cent.</dd></div>
+        <div><dt>Full screen</dt><dd>Hides Android’s own bars, which helps on tablets and in cars.</dd></div>
+        <div><dt>Voice search</dt><dd>Say what you’re looking for.</dd></div>
+        <div><dt>Keyboard</dt><dd>OpenTV’s own on-screen keyboard for the remote, or the one of your device.</dd></div>
+        <div><dt>Search from outside</dt><dd>Other apps and shortcuts can open a search with opentv://search?q=…</dd></div>
+      </dl>
+      <p class="muted" style="margin-top:32px"><b style="color:var(--text)">31 languages.</b> Arabic, Bulgarian, Chinese, Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Norwegian, Persian, Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese. A mistake in yours? <a href="https://github.com/opentvproject/opentv/issues/new/choose">Tell us</a>, or <a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">correct it yourself</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="group">
+  <div class="wrap">
+    <div class="aside"><h2>Try it</h2></div>
+    <div>
+      <p class="lead">It costs nothing, and there’s nothing to sign up for. If something is missing, tell us: many things on this page began that way.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=app.opentv">Install from Google Play</a>
+        <a class="btn" href="../install/">Other ways to install</a>
+        <a class="btn" href="https://github.com/opentvproject/opentv/issues/new/choose">Suggest something</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>OpenTV</h2>
+        <ul>
+          <li><a href="../">Start</a></li>
+          <li><a href="../features/">Everything it does</a></li>
+          <li><a href="../install/">Install</a></li>
+          <li><a href="../help/">Help and questions</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get it</h2>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Google Play</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">Newest APK</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases">All versions</a></li>
+          <li><a href="https://apps.apple.com/app/id6841135471">App Store (Apple TV)</a></li>
+          <li><a href="https://testflight.apple.com/join/cA4pm1Ad">TestFlight (Apple beta)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Take part</h2>
+        <ul>
+          <li><a href="https://github.com/opentvproject/opentv">Source code on GitHub</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://www.reddit.com/r/OpenTVProject/">Reddit: r/OpenTVProject</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">How to help</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues">Ideas and open reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say thanks</h2>
+        <ul>
+          <li><a href="https://www.paypal.com/donate/?business=leetobin1982@gmail.com&amp;item_name=Support+OpenTV&amp;no_recurring=0&amp;currency_code=GBP">PayPal</a></li>
+          <li><a href="https://github.com/sponsors/legionnaireneyland">GitHub Sponsors</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Review it on Google Play</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>OpenTV is a player. It comes without channels, playlists or films, has nothing to do with any provider, and can’t help you find one.</p>
+      <p>OpenTV is free software under the <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. All channels, programmes, films and logos in the pictures are made up.</p>
+      <p>The names of other products and services belong to their owners. They’re only here to say what OpenTV works with.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

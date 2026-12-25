@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://opentvproject.github.io/opentv/sitemap.xml

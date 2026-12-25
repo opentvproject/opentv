@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!--
+  This file is part of OpenTV.
+  Copyright (C) 2026 The OpenTV Contributors
+  Licensed under the GNU General Public License v3.0 or later.
+  How the website is put together: docs/WEBSITE.md
+-->
+<html lang="en" class="no-js" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: what OpenTV stores and whom it contacts | OpenTV</title>
+<meta name="description" content="OpenTV has no account, no tracking and no server of its own. This page lists what the app keeps on your device and every address it can contact, and why.">
+<link rel="canonical" href="https://opentvproject.github.io/opentv/privacy/">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenTV">
+<meta property="og:title" content="Privacy: what OpenTV stores and whom it contacts | OpenTV">
+<meta property="og:description" content="OpenTV has no account, no tracking and no server of its own. This page lists what the app keeps on your device and every address it can contact, and why.">
+<meta property="og:url" content="https://opentvproject.github.io/opentv/privacy/">
+<meta property="og:image" content="https://opentvproject.github.io/opentv/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenTV on a television, with its programme guide">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="preload" href="../assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "OpenTV",
+   "item": "https://opentvproject.github.io/opentv/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Privacy",
+   "item": "https://opentvproject.github.io/opentv/privacy/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 108 108" aria-hidden="true"><path d="M38 20l16 14M70 20l-16 14" stroke="#4b5db8" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="16" y="34" width="76" height="54" rx="9" fill="#7c93ff"/><path d="M46 47l22 14l-22 14z" fill="#07080c"/></svg>OpenTV</a>
+    <nav aria-label="Pages">
+      <a href="../features/">Features</a>
+      <a href="../install/">Install</a>
+      <a href="../help/">Help</a>
+      <a href="../privacy/" aria-current="page">Privacy</a>
+      <a href="https://github.com/opentvproject/opentv">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="head">
+  <div class="wrap">
+    <h1>Privacy</h1>
+    <p class="lead">OpenTV collects nothing about you. There’s no account, no statistics, no crash reports and no advertising, and the project has no server that could receive any of it.</p>
+    <p class="muted" style="margin-top:14px;max-width:44rem">You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a href="https://github.com/opentvproject/opentv">source code</a>. The addresses were last compared with the code of version 0.17.1, in December 2026.</p>
+  </div>
+</div>
+
+<section class="group" id="device">
+  <div class="wrap">
+    <div class="aside"><h2>What stays on your device</h2></div>
+    <div class="prose">
+      <p class="muted">Everything you enter and everything you do in OpenTV is kept in the app’s own storage, on your device only:</p>
+      <ul class="muted">
+        <li>your providers’ addresses, user names and passwords</li>
+        <li>the address of your media server and the key it gave this device, never your password there</li>
+        <li>the address and password of your NAS, if you set one up</li>
+        <li>channels, films, series and the guide</li>
+        <li>favourites, hidden channels, where you stopped and what you’ve watched</li>
+        <li>your PIN, as a check value and not as the number itself</li>
+      </ul>
+      <p class="muted">Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud.</p>
+      <p class="note"><b>Passwords are stored as you typed them.</b> Android keeps other apps away from them, but OpenTV doesn’t encrypt them on top. Somebody who has your unlocked or rooted device could read them. A backup you make yourself contains logins only if you tick the box for it, and then as plain text.</p>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="addresses">
+  <div class="wrap" style="display:block">
+    <h2>Every address the app can contact</h2>
+    <p class="muted" style="margin-top:14px;max-width:44rem">Most of these are only used if you add or switch on what they belong to.</p>
+      <h3 style="margin-top:44px">Services you added yourself</h3>
+      <table class="tbl tbl-fix" style="margin-top:14px">
+        <thead><tr><th scope="col">Address</th><th scope="col">When</th><th scope="col">What it’s told</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Your provider<br><span class="muted small" style="font-weight:400">Xtream Codes, playlist or Stalker portal</span></th><td data-l="When">When OpenTV loads channels, guide, films or a stream, radio included</td><td data-l="What it’s told">Your login, the way your provider’s system asks for it</td></tr>
+          <tr><th scope="row">Your provider’s picture servers</th><td data-l="When">When logos and posters load</td><td data-l="What it’s told">Only the request for the picture</td></tr>
+          <tr><th scope="row">Your media server<br><span class="muted small" style="font-weight:400">Plex, Jellyfin or Emby</span></th><td data-l="When">Only if you add one, and while you use it</td><td data-l="What it’s told">Your user name and password once, to sign in to Jellyfin or Emby, and after that the key it gave. Your device’s name, the app’s version and a random number. What you play, how far, and the ticks you set</td></tr>
+          <tr><th scope="row">plex.tv,<br>clients.<wbr>plex.tv</th><td data-l="When">Only if you add a Plex server: while you link it, and later if it can’t be found</td><td data-l="What it’s told">The code for linking, then the key Plex gave for your account. You type your password on Plex’s own website, never in OpenTV</td></tr>
+          <tr><th scope="row">Your HDHomeRun tuner</th><td data-l="When">Only if you add one</td><td data-l="What it’s told">Which channel to send</td></tr>
+          <tr><th scope="row">api.<wbr>hdhomerun.com</th><td data-l="When">Only if you add a tuner, about once a day, for its guide</td><td data-l="What it’s told">The key your tuner gives out for this. Its maker knows the tuner by it</td></tr>
+          <tr><th scope="row">Stremio add-ons</th><td data-l="When">Only those you add. Their lists once a day at most while Movies or Shows is open, and their streams when you want to watch something</td><td data-l="What it’s told">What you open and search for in it. The add-on’s address holds whatever you set up on its page, which can be a key</td></tr>
+          <tr><th scope="row">Your NAS<br><span class="muted small" style="font-weight:400">SMB or NFS</span></th><td data-l="When">Only if you set one up for recordings, sync or backups</td><td data-l="What it’s told">Your user name and password for SMB. NFS has none, only a user and group number if you gave one</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:44px">Things you switch on or press</h3>
+      <table class="tbl tbl-fix" style="margin-top:14px">
+        <thead><tr><th scope="col">Address</th><th scope="col">When</th><th scope="col">What it’s told</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">epgshare01.online,<br>raw.<wbr>githubusercontent.com<br><span class="muted small" style="font-weight:400">Free guides</span></th><td data-l="When">Only if you switch on one of the free guides</td><td data-l="What it’s told">The request for the guide</td></tr>
+          <tr><th scope="row">api.<wbr>themoviedb.org,<br>image.<wbr>tmdb.org<br><span class="muted small" style="font-weight:400">TMDB</span></th><td data-l="When">Only if you enter a key of your own</td><td data-l="What it’s told">The title and year it looks up, and your key</td></tr>
+          <tr><th scope="row">api.<wbr>introdb.app<br><span class="muted small" style="font-weight:400">IntroDB</span></th><td data-l="When">Only if “Look up missing intro times online” is on</td><td data-l="What it’s told">The series’ public number, season and episode</td></tr>
+          <tr><th scope="row">speed.<wbr>cloudflare.com<br><span class="muted small" style="font-weight:400">Speed test</span></th><td data-l="When">Only when you run the speed test</td><td data-l="What it’s told">Nothing but the request for test data</td></tr>
+          <tr><th scope="row">api.<wbr>github.com<br><span class="muted small" style="font-weight:400">Updates</span></th><td data-l="When">When the app starts, at most every six hours, and when you tap “Check for updates”. Never in the version from Google Play</td><td data-l="What it’s told">The question which version is the newest. An update you agree to is then loaded from GitHub</td></tr>
+          <tr><th scope="row">paypal.com,<br>github.com/sponsors</th><td data-l="When">Only if you tap a donate button. Google Play’s version has none</td><td data-l="What it’s told">Nothing. It opens in your browser</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:44px">Inside your home</h3>
+      <table class="tbl tbl-fix" style="margin-top:14px">
+        <thead><tr><th scope="col">Address</th><th scope="col">When</th><th scope="col">What it’s told</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Devices on your network</th><td data-l="When">While the page for adding a server or tuner is open, while you look for a TV to cast to or a device to copy from, and when a tuner has moved</td><td data-l="What it’s told">The question whether there is a server, a tuner, a TV or another OpenTV</td></tr>
+          <tr><th scope="row">The TV you cast to</th><td data-l="When">Only while you cast</td><td data-l="What it’s told">The title, and an address on your phone where it gets the picture. It never gets your provider’s address</td></tr>
+          <tr><th scope="row">Your other devices<br><span class="muted small" style="font-weight:400">Sync, copying, channel manager</span></th><td data-l="When">Only while one of these pages is open</td><td data-l="What it’s told">See below</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:44px">Built in, but not switched on yet</h3>
+      <table class="tbl tbl-fix" style="margin-top:14px">
+        <thead><tr><th scope="col">Address</th><th scope="col">When</th><th scope="col">What it’s told</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">api.<wbr>trakt.tv,<br>auth.trakt.tv<br><span class="muted small" style="font-weight:400">Trakt</span></th><td data-l="When">You can’t sign in to it yet. Later: only for a profile that signs in</td><td data-l="What it’s told">What was watched and when, with the title’s public number</td></tr>
+          <tr><th scope="row">api.<wbr>opensubtitles.com,<br>www.opensubtitles.com<br><span class="muted small" style="font-weight:400">OpenSubtitles</span></th><td data-l="When">You can’t use it yet. Later: only when you look for subtitles online</td><td data-l="What it’s told">The title or its public number, and the language</td></tr>
+        </tbody>
+      </table>
+  </div>
+</section>
+
+<section class="group" id="home">
+  <div class="wrap">
+    <div class="aside"><h2>Between your own devices</h2></div>
+    <div class="prose muted">
+      <p><b style="color:var(--text)">Sync</b> sends favourites, hidden channels and what you’ve watched straight from one device to the other, behind a six-digit code and only inside your own network. Your provider’s login isn’t part of it. The transfer isn’t encrypted, so use it on a Wi-Fi you trust.</p>
+      <p><b style="color:var(--text)">Copy everything</b> does include your logins, because a second device needs them. It’s encrypted with a key that both devices work out from an eight-digit code. Whoever has the copy can use your subscription. <a href="../help/#move">How to copy everything to another device</a></p>
+      <p><b style="color:var(--text)">Setting up by phone and the channel manager</b> are pages your TV shows to your phone or laptop. They exist only while that page is open on the TV, and only for devices on your network.</p>
+      <p><b style="color:var(--text)">Casting</b> goes through your phone. The TV gets an address on the phone with a random key in it, which ends with the cast.</p>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="http">
+  <div class="wrap">
+    <div class="aside"><h2>If your address begins with http://</h2></div>
+    <div class="prose muted">
+      <p>Many providers don’t offer encrypted connections, so OpenTV has to allow plain ones. Your user name and password then travel readable from your device to the provider, and somebody in between could read them. If your provider has an address with https://, use that one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="website">
+  <div class="wrap">
+    <div class="aside"><h2>This website</h2></div>
+    <div class="prose muted">
+      <p>These pages set no cookies and count no visitors. Letters, pictures and scripts come from the same place as the pages.</p>
+      <p>They’re hosted on GitHub Pages. GitHub sees your IP address when you open them, like every web server, and explains what it does with it in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>. To show you the newest version’s number, some pages ask GitHub for it. Your browser remembers the answer until you close the tab.</p>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="more">
+  <div class="wrap">
+    <div class="aside"><h2>The long version, and questions</h2></div>
+    <div class="prose muted">
+      <p>The <a href="https://github.com/opentvproject/opentv/blob/main/docs/PRIVACY.md">full privacy policy</a> is kept with the source code, where every change to it can be seen. It’s the one the app stores link to. This page says the same in fewer words.</p>
+      <p>Is something wrong or missing? <a href="https://github.com/opentvproject/opentv/issues/new/choose">Tell us on GitHub</a>. If it’s something you’d rather not write in public, just say so there without the details.</p>
+      <p>The app for Apple’s devices is a separate one, with its own details in the App Store.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>OpenTV</h2>
+        <ul>
+          <li><a href="../">Start</a></li>
+          <li><a href="../features/">Everything it does</a></li>
+          <li><a href="../install/">Install</a></li>
+          <li><a href="../help/">Help and questions</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get it</h2>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Google Play</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">Newest APK</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/releases">All versions</a></li>
+          <li><a href="https://apps.apple.com/app/id6841135471">App Store (Apple TV)</a></li>
+          <li><a href="https://testflight.apple.com/join/cA4pm1Ad">TestFlight (Apple beta)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Take part</h2>
+        <ul>
+          <li><a href="https://github.com/opentvproject/opentv">Source code on GitHub</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues/new/choose">Report a problem</a></li>
+          <li><a href="https://www.reddit.com/r/OpenTVProject/">Reddit: r/OpenTVProject</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">How to help</a></li>
+          <li><a href="https://github.com/opentvproject/opentv/issues">Ideas and open reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Say thanks</h2>
+        <ul>
+          <li><a href="https://www.paypal.com/donate/?business=leetobin1982@gmail.com&amp;item_name=Support+OpenTV&amp;no_recurring=0&amp;currency_code=GBP">PayPal</a></li>
+          <li><a href="https://github.com/sponsors/legionnaireneyland">GitHub Sponsors</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=app.opentv">Review it on Google Play</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>OpenTV is a player. It comes without channels, playlists or films, has nothing to do with any provider, and can’t help you find one.</p>
+      <p>OpenTV is free software under the <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. All channels, programmes, films and logos in the pictures are made up.</p>
+      <p>The names of other products and services belong to their owners. They’re only here to say what OpenTV works with.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
