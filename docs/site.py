@@ -10,6 +10,7 @@ Looks after the website in this folder. The pages are plain HTML, so there is no
   python3 docs/site.py check                         is everything in order?
   python3 docs/site.py address https://new.example/  move the site to another address
   python3 docs/site.py name "New Name"               give the app another name on every page
+  python3 docs/site.py numbers 45000 300             downloads and stars, on the first page
 
 More about the website: docs/WEBSITE.md
 """
@@ -144,6 +145,9 @@ def check():
     for place in listed:
         if not os.path.isfile(os.path.join(HERE, place[len(base):], "index.html")):
             wrong.append(f"sitemap.xml: {place} doesn't exist")
+    for what in ("downloads", "stars"):
+        if len(re.findall(rf"<b data-{what}>\d{{1,3}}(?:,\d{{3}})*</b>", text["index.html"])) != 1:
+            wrong.append(f"index.html: the number of {what} should be there once, as {{:,}}".replace("{:,}", "1,234"))
     if f"{base}sitemap.xml" not in read("robots.txt"):
         wrong.append("robots.txt: names another address")
     print("\n".join(wrong) if wrong else f"All in order: {len(pages)} pages at {base}")
@@ -182,6 +186,19 @@ def rename(new):
     print(f"\n{old} is now called {new} on every page. The pictures still show the app's old name.")
 
 
+def numbers(downloads, stars):
+    """Counted by .github/workflows/pages.yml every day, just before it publishes the pages."""
+    if not (downloads.isdigit() and stars.isdigit() and int(downloads) and int(stars)):
+        sys.exit(f"These are no numbers to show: {downloads!r}, {stars!r}")
+    s = read("index.html")
+    for what, number in (("downloads", downloads), ("stars", stars)):
+        s, places = re.subn(rf"(<b data-{what}>)[^<]*", rf"\g<1>{int(number):,}", s)
+        if places != 1:
+            sys.exit(f"There should be one place for the {what}, not {places}")
+    write("index.html", s)
+    print(f"{int(downloads):,} downloads, {int(stars):,} stars")
+
+
 if __name__ == "__main__":
     what = sys.argv[1:]
     if what == ["check"]:
@@ -190,5 +207,7 @@ if __name__ == "__main__":
         move(what[1])
     elif len(what) == 2 and what[0] == "name":
         rename(what[1])
+    elif len(what) == 3 and what[0] == "numbers":
+        numbers(*what[1:])
     else:
         print(__doc__.strip())

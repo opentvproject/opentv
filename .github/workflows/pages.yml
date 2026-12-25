@@ -7,6 +7,9 @@ on:
       - 'docs/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
+  # Once a day, so that the number of downloads and stars on the first page keeps up.
+  schedule:
+    - cron: '23 4 * * *'
 
 permissions:
   contents: read
@@ -30,6 +33,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      # Counted here, so that no visitor's browser has to ask anybody for them. If GitHub doesn't
+      # answer, the page goes out with the numbers it had when it was last changed.
+      - name: Count downloads and stars
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          downloads=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[].assets[] | select(.name | endswith(".apk")) | .download_count' | awk '{ n += $1 } END { print n + 0 }')
+          stars=$(gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)
+          python3 docs/site.py numbers "$downloads" "$stars"
 
       - uses: actions/configure-pages@v5
 

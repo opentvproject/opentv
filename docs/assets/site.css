@@ -101,6 +101,16 @@ figcaption { margin-top: 14px; color: var(--muted); font-size: .96rem; line-heig
 .stage .phone { position: absolute; z-index: 2; right: -38px; bottom: -58px; width: 22%; border-radius: 24px; padding: 6px; }
 .stage .phone img { border-radius: 19px; }
 
+/* ---- downloads, stars and reviews ---- */
+.nums { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+.nums ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
+.nums li { padding: 24px 28px 26px; border-left: 1px solid var(--line); color: var(--muted); }
+.nums li:first-child { padding-left: 0; border-left: 0; }
+.nums b { display: block; color: var(--text); font: 600 2.3rem/1.1 var(--head); }
+.nums span { display: block; margin-top: 4px; font-size: 1rem; line-height: 1.45; }
+.nums li > a { display: block; color: var(--muted); text-decoration: none; }
+.nums li > a:hover, .nums li > a:hover b { color: #fff; }
+
 /* ---- sections ---- */
 .sec { padding: 92px 0; }
 .sec-line { border-top: 1px solid var(--line); }
@@ -284,6 +294,9 @@ details ol, details ul { padding-left: 1.3em; }
   .tv { padding: 6px; border-radius: 11px; }
   .tv img { border-radius: 6px; }
   .btns .btn { flex: 1 1 100%; }
+  .nums ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nums li { padding: 18px 0 20px 18px; }
+  .nums li:last-child { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .phones { display: flex; margin: 0 -20px; padding: 2px 20px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .group .phones.also { margin: 40px -20px 0; }
   .phones > * { flex: 0 0 62%; margin-right: 18px; }
