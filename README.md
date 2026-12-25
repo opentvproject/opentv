@@ -4,7 +4,7 @@
 
 No account. No subscription. No server of ours between you and your provider.
 
-**[Website](https://opentvproject.github.io/opentv/)** · [Everything it does](https://opentvproject.github.io/opentv/features/) · [Install](https://opentvproject.github.io/opentv/install/) · [Help and questions](https://opentvproject.github.io/opentv/help/)
+**[Website](https://opentvproject.com/)** · [Everything it does](https://opentvproject.com/features/) · [Install](https://opentvproject.com/install/) · [Help and questions](https://opentvproject.com/help/)
 
 [![Build](https://github.com/opentvproject/opentv/actions/workflows/build.yml/badge.svg)](https://github.com/opentvproject/opentv/actions/workflows/build.yml)
 [![Downloads](https://img.shields.io/github/downloads/opentvproject/opentv/total?label=downloads&color=success)](https://github.com/opentvproject/opentv/releases)
@@ -23,7 +23,7 @@ No account. No subscription. No server of ours between you and your provider.
 | Device | Where | Status |
 | --- | --- | --- |
 | Android TV, Google TV, phones and tablets | **[Google Play](https://play.google.com/store/apps/details?id=app.opentv)** | Available now; new versions arrive there a little later |
-| Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.github.io/opentv/install/)) | Available now |
+| Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.com/install/)) | Available now |
 | Apple TV | **[App Store](https://apps.apple.com/app/id6841135471)** | Available now |
 | iPhone, iPad and Mac | **[App Store](https://apps.apple.com/app/id6841135471)** | In Apple's review |
 | iPhone, iPad, Apple TV and Mac (beta) | **[TestFlight](https://testflight.apple.com/join/cA4pm1Ad)** | Open beta: first 50 testers, free |
@@ -133,7 +133,7 @@ Open source through and through — the About page carries the version, the lice
 
 ## Install
 
-**→ [Install page](https://opentvproject.github.io/opentv/install/)** — step-by-step for Chromecast with
+**→ [Install page](https://opentvproject.com/install/)** — step-by-step for Chromecast with
 Google TV, Android TV boxes, Fire TV Sticks, and phones.
 
 On a TV, the quickest route is the **[Downloader app](https://www.aftvnews.com/downloader/)** —
@@ -144,7 +144,7 @@ enter the code:
 ```
 
 That code (or `aftv.news/6398449` in a browser) always points at the newest APK, so it never
-goes stale. On a phone, the [install page](https://opentvproject.github.io/opentv/install/) is a
+goes stale. On a phone, the [install page](https://opentvproject.com/install/) is a
 one-tap download. Or grab the APK straight from [Releases](../../releases).
 
 Every release is built by GitHub Actions from a tagged commit, and the workflow that built it

@@ -48,7 +48,7 @@ That's the only setting. Don't pick "Deploy from a branch" — the workflow in
 Your install page will be at:
 
 ```
-https://opentvproject.github.io/opentv/
+https://opentvproject.com/
 ```
 
 It goes live a minute or two after the first push.
@@ -80,7 +80,7 @@ Open the install page and follow the steps there. The short address to type into
 **Downloader** app is:
 
 ```
-opentvproject.github.io/opentv/apk
+opentvproject.com/apk
 ```
 
 That link always redirects to the newest APK, so it never needs changing between releases.
