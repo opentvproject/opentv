@@ -156,13 +156,21 @@
       if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f]/g, "");
       return t.replace(/[ßøæłđıςيىكة]/g, function (c) { return same[c]; });
     };
+    var split = function (t) { return plain(t).split(/[\s,;:!?"“”„«»()\/\\、。，؛،؟…]+/).filter(Boolean); };
     var sets = Array.prototype.map.call(all(".set"), function (e) {
-      return { el: e, name: plain(e.querySelector("summary").textContent), text: plain(e.textContent + " " + (e.getAttribute("data-w") || "")) };
+      var more = " " + (e.getAttribute("data-w") || "");
+      return { el: e, raw: e.textContent, own: " " + split(e.querySelector("summary").textContent + more).join(" ") + " ", text: plain(e.textContent + more) };
     });
     var parts = Array.prototype.map.call(all("[data-part]"), function (e) { return { el: e, sets: e.querySelectorAll(".set") }; });
-    var find = function (words) { return sets.filter(function (s) { return words.every(function (w) { return s.text.indexOf(w) >= 0; }); }); };
+    var find = function (words, short) {
+      return sets.filter(function (s) {
+        return words.every(function (w) { return short && w.length < 4 && w !== "tv" ? s.raw.indexOf(w.toUpperCase()) >= 0 || s.own.indexOf(" " + w + " ") >= 0 : s.text.indexOf(w) >= 0; });
+      });
+    };
     var search = function () {
-      var words = plain(box.value).split(/[\s,;:!?"“”„«»()\/\\、。，؛،؟…]+/).filter(Boolean), hits = find(words);
+      var words = split(box.value), hits = find(words), short = find(words, true);
+      // "nas" is a NAS, and not the beginning of "Nastavenia"; "hd" isn't the middle of "yhdessä".
+      if (short.length && hits.length > 2 * short.length) hits = short;
       // Nothing? Words change their endings: "subtitling" is nearly "subtitles".
       for (var cut = 1; cut < 4 && !hits.length; cut++) hits = find(words.map(function (w) { return w.length > cut + 3 ? w.slice(0, -cut) : w; }));
       sets.forEach(function (s) { s.el.hidden = hits.indexOf(s) < 0; });
