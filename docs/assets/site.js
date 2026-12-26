@@ -190,9 +190,9 @@
       if (short.length && hits.length > 2 * short.length) hits = short;
       // Nothing? Words change their endings: "subtitling" is nearly "subtitles".
       for (var cut = 1; cut < 4 && !hits.length; cut++) hits = find(words.map(function (w) { return w.length > cut + 3 ? w.slice(0, -cut) : w; }));
-      // Still nothing, or a whole sentence that only one entry has every word of, down to the "how" and the "my".
+      // Still nothing, or only one entry that has every word, down to the "how" and the "my"? It may be there by chance.
       var only = hits.length === 1 && hits[0];
-      if (!hits.length || only && words.length > 2) hits = hits.concat(near(words).filter(function (s) { return s !== only; }));
+      if (!hits.length || only && words.length > 1) hits = hits.concat(near(words).filter(function (s) { return s !== only; }));
       sets.forEach(function (s) { s.el.hidden = hits.indexOf(s) < 0; });
       parts.forEach(function (p) { p.el.hidden = !Array.prototype.some.call(p.sets, function (e) { return !e.hidden; }); });
       if (none) none.hidden = hits.length > 0;
