@@ -532,14 +532,22 @@ SIGNS = re.compile(r"(?<![A-Za-z0-9./])\.[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*
 PIECES = re.compile(r"(<(script|style|code|kbd|svg)\b.*?</\2>|<[^>]+>)", re.S)
 
 
+# Between names and numbers nobody has to translate, such as "Plex, Jellyfin, Emby".
+COMMA = {"ar": "، ", "fa": "، ", "ja": "、", "zh": "、"}
+
+
 def polish(body, language):
     """What a sentence can't know: how its script behaves on a page."""
-    if language.address not in ("ar", "fa", "th"):
+    if language.address not in ("ar", "fa", "ja", "th", "zh"):
         return body
     out, last, end, heading = [], "", 0, False
     for m in list(PIECES.finditer(body)) + [None]:
         text = body[end: m.start() if m else len(body)]
-        if language.address == "th":
+        if language.address in COMMA and not re.search("[\u0600-\u06ff\u3040-\u30ff\u4e00-\u9fff]", text):
+            text = text.replace(", ", COMMA[language.address])
+        if language.address in ("ja", "zh"):
+            pass
+        elif language.address == "th":
             text = (WHOLE if heading else UNCUT).sub(lambda w: f'<span class="uncut">{w[0]}</span>', text)
         else:   # a list of names in Latin letters keeps its order from right to left
             text = SIGNS.sub("\u200e\\g<0>\u200e", text)

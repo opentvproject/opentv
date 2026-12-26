@@ -164,24 +164,24 @@
       return { el: e, raw: copy.textContent, own: " " + split(name + more).join(" ") + " ", text: plain(copy.textContent + more) };
     });
     var parts = Array.prototype.map.call(all("[data-part]"), function (e) { return { el: e, sets: e.querySelectorAll(".set") }; });
+    var solid = /^[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]+$/;   // Thai, Japanese and Chinese are written without spaces
     var capital = function (s, w) { return /^[a-z0-9]{2,3}$/.test(w) && new RegExp("(^|[^A-Z0-9])" + w.toUpperCase() + "(?![A-Z0-9])").test(s.raw); };   // PIN, and PIN’i
     var find = function (words, short) {
       return sets.filter(function (s) {
-        return words.every(function (w) { return short && w.length < 4 && w !== "tv" ? s.own.indexOf(" " + w + " ") >= 0 || capital(s, w) : s.text.indexOf(w) >= 0; });
+        return words.every(function (w) { return short && w.length < 4 && w !== "tv" ? s.own.indexOf(solid.test(w) ? w : " " + w + " ") >= 0 || capital(s, w) : s.text.indexOf(w) >= 0; });
       });
     };
-    // The entries that most of the words lead to; a rare word counts more than one that is everywhere.
-    // Japanese, Chinese and Thai are written without spaces: there every two letters count as a word.
-    var solid = /[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]{3,}/g;
+    // The entries that most of the words lead to. A rare word counts more than one that is everywhere, and one from the
+    // name or the hidden words counts double. Where nobody writes spaces, every two letters count as a word.
     var near = function (words) {
       var points = sets.map(function () { return 0; }), top = 0;
-      words = words.join(" ").replace(solid, function (t) { return t.split("").map(function (c, i) { return t.substr(i, 2); }).slice(0, -1).join(" "); }).split(" ");
+      words = words.join(" ").replace(/([a-z0-9])(?=[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff])|([\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff])(?=[a-z0-9])/g, "$& ").replace(/[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]{3,}/g, function (t) { return t.split("").map(function (c, i) { return t.substr(i, 2); }).slice(0, -1).join(" "); }).split(" ");
       words.forEach(function (w) {
         // "nas" and "pin" are abbreviations, "how" and "the" are not
-        for (var cut = 0, seen = [], short = sets.some(function (s) { return capital(s, w); }); cut < 4 && !seen.length && (!cut || w.length > cut + 3); cut++) seen = find([cut ? w.slice(0, -cut) : w], short);
-        seen.forEach(function (s) { var i = sets.indexOf(s); points[i] += Math.log(sets.length / seen.length); top = Math.max(top, points[i]); });
+        for (var cut = 0, seen = [], part = w, short = sets.some(function (s) { return capital(s, w); }); cut < 4 && !seen.length && (!cut || w.length > cut + 3); cut++) seen = find([part = cut ? w.slice(0, -cut) : w], short);
+        seen.forEach(function (s) { var i = sets.indexOf(s); points[i] += Math.log(sets.length / seen.length) * (s.own.indexOf(part) < 0 ? 1 : 2); top = Math.max(top, points[i]); });
       });
-      var hits = sets.filter(function (s, i) { return points[i] >= .65 * top; });
+      var hits = sets.filter(function (s, i) { return points[i] >= .6 * top; });
       return top > 1 && hits.length < 41 ? hits : [];
     };
     var search = function () {
