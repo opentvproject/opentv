@@ -2779,7 +2779,7 @@ msgstr "Tìm nó khi đang bật <a1>{Include hidden}</a1>. Nếu thấy thì n�
 
 #: settings/#q-lock
 msgid "Can I lock channels so that children can’t watch them?"
-msgstr "Khóa kênh để trẻ em không xem được không?"
+msgstr "Có thể khóa kênh không cho trẻ em xem không?"
 
 #: settings/#q-lock
 msgid "Yes. Set a <a1>{PIN}</a1> first. Then lock <a2>single channels</a2>, or put <a3>whole categories</a3> behind the PIN, so that they don’t show at all. The lock goes on every copy of a channel, in other categories and from other providers too."
@@ -2900,7 +2900,7 @@ msgstr "Cho từng nhà cung cấp"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "tắt bật nhà cung cấp tạm ngưng danh sách phát provider tat bat"
+msgstr "tắt bật nhà cung cấp tạm ngưng danh sách phát provider tat bat playlist thời"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "Liên kết đến cài đặt này"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "ẩn phim phim bộ truyền hình trực tiếp vod đồng bộ nội dung an kenh"
+msgstr "ẩn phim phim bộ truyền hình trực tiếp vod đồng bộ nội dung an kenh chỉ của tắt một"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "Danh sách phát và bộ thu TV chỉ có kênh, nên không có gì đ
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "hls ts mpegts định dạng luồng m3u8 không phát được màn hình đen"
+msgstr "hls ts mpegts định dạng luồng m3u8 không phát được màn hình đen xem lên vào mở có mất tiếng bị lỗi ko tín hiệu sao hoạt động die chạy ảnh coi đổi"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "Chỉ có với tài khoản Xtream. Với danh sách phát, việc này
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "xóa nhà cung cấp đổi mật khẩu tên người dùng đăng nhập mới xoa sua"
+msgstr "xóa nhà cung cấp đổi mật khẩu tên người dùng đăng nhập mới xoa sua link playlist danh sách phát tài khoản iptv gỡ xuất nhật m3u đường thoát"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "Nếu máy chủ riêng của bạn không còn chấp nhận thông tin
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream codes đăng nhập thêm host port tên người dùng mật khẩu máy chủ url"
+msgstr "xtream codes đăng nhập thêm host port tên người dùng mật khẩu máy chủ url username password login tài khoản cách iptv thông tin không được"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "Kiểu đăng nhập hầu hết nhà cung cấp gửi: địa chỉ má
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u m3u8 danh sách phát file url link thêm danh sach iptv"
+msgstr "m3u m3u8 danh sách phát file url link thêm danh sach iptv playlist nhập kênh cách nguồn nạp mở cài tải từ usb đưa vào làm sao"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr "Địa chỉ danh sách phát .m3u hoặc .m3u8, hoặc file:// kèm đ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac portal ministra mag stb cổng cong"
+msgstr "mac portal ministra mag stb cổng cong link nhập đổi address bằng địa chỉ đâu ở đăng"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3019,7 +3019,7 @@ msgstr "Địa chỉ cổng, và địa chỉ MAC mà nhà cung cấp gắn vớ
 #. Not shown: words somebody may type to find this setting
 #: settings/#own-server
 msgid "plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"
-msgstr "plex jellyfin emby hdhomerun máy chủ media nas ăng-ten bộ thu quick connect"
+msgstr "plex jellyfin emby hdhomerun máy chủ media nas ăng-ten bộ thu quick connect antena đầu dvb-t2 tuner riêng server tôi kỹ thuật"
 
 #: settings/#own-server
 msgid "Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password."
@@ -3032,7 +3032,7 @@ msgstr "Mật khẩu của bạn không được lưu. Plex chỉ có phim và p
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "hết hạn số kết nối tối đa kiểm tra tài khoản kiem tra"
+msgstr "hết hạn số kết nối tối đa kiểm tra tài khoản kiem tra sai mật khẩu lỗi gia ngày test cước giới tên một bao bị chưa còn xem"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider}, hoặc {Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "mã qr ghép đôi điện thoại gõ chữ điều khiển từ xa dien thoai"
+msgstr "mã qr ghép đôi điện thoại gõ chữ điều khiển từ xa dien thoai nhập link remote làm bàn được phím bằng"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3066,7 +3066,7 @@ msgstr "Trang do chính TV của bạn tạo ra: không có gì bạn gõ rời 
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide-url
 msgid "epg url xmltv guide address"
-msgstr "epg url xmltv địa chỉ lịch phát sóng lich phat"
+msgstr "epg url xmltv địa chỉ lịch phát sóng lich phat link nhà cấp"
 
 #: settings/#provider-guide-url settings/#add-on-manifest-url settings/#tmdb-api-key
 msgid "Empty"
@@ -3087,7 +3087,7 @@ msgstr "Thêm lịch phát khác trong <a>{Settings} → {TV guide}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 forbidden bị chặn user agent header không phát được khong xem duoc"
+msgstr "403 forbidden bị chặn user agent header không phát được khong xem duoc useragent lỗi"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3104,7 +3104,7 @@ msgstr "Phim và phim bộ luôn được phát dưới tên riêng của OpenTV
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-timezone
 msgid "time zone catch-up catchup wrong time archive hours off"
-msgstr "múi giờ sai giờ catch-up catchup xem lại lệch giờ kho lưu trữ mui gio"
+msgstr "múi giờ sai giờ catch-up catchup xem lại lệch giờ kho lưu trữ mui gio chỉnh đổi"
 
 #: settings/#provider-timezone
 msgid "Your device’s time"
@@ -3129,7 +3129,7 @@ msgstr "Phim và phim bộ từ các tiện ích Stremio mà chính bạn đã t
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio addon tiện ích manifest url plugin thêm tien ich"
+msgstr "stremio addon tiện ích manifest url plugin thêm tien ich link gỡ cài"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "Đang chiếu gì, lúc nào. Lịch phát của nhà cung cấp đượ
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg cập nhật định kỳ làm mới tự động chạy nền lich phat"
+msgstr "epg cập nhật định kỳ làm mới tự động chạy nền lich phat tốn tiết kiệm data dữ liệu 4g tắt ngày"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3, 6, 12 hoặc 24 giờ"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg làm mới tải lại lịch trống không hoạt động thiếu cap nhat"
+msgstr "epg làm mới tải lại lịch trống không hoạt động thiếu cap nhat sóng chiếu tivi load hiện có mất lỗi chương trình bị cũ"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3184,7 +3184,7 @@ msgstr "Trong lúc đó bạn rời trang cũng được, việc tải vẫn t�
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-one-guide
 msgid "epg download one single guide cancel stop"
-msgstr "epg tải một lịch phát hủy dừng cap nhat huy"
+msgstr "epg tải một lịch phát hủy dừng cap nhat huy load"
 
 #: settings/#update-one-guide
 msgid "Next to each guide: fetches only this one, and shows how far it is. While it runs, the button says “{Cancel}”."
@@ -3201,7 +3201,7 @@ msgstr "Chỉ dùng được khi lịch đó đang bật."
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide
 msgid "epg provider guide disable xmltv stalker mac portal"
-msgstr "epg lịch nhà cung cấp tắt xmltv stalker mac cổng"
+msgstr "epg lịch nhà cung cấp tắt xmltv stalker mac cổng bỏ"
 
 #: settings/#provider-guide
 msgid "The guide of your provider"
@@ -3222,7 +3222,7 @@ msgstr "OpenTV không đọc được lịch phát của cổng dùng địa ch�
 #. Not shown: words somebody may type to find this setting
 #: settings/#free-guides
 msgid "free epg uk us usa canada australia xmltv no guide information"
-msgstr "epg miễn phí uk us mỹ canada úc xmltv không có lịch phát"
+msgstr "epg miễn phí uk us mỹ canada úc xmltv không có lịch phát free lấy đâu tìm link"
 
 #: settings/#free-guides
 msgid "The free guides"
@@ -3243,7 +3243,7 @@ msgstr "Chúng đến từ máy chủ của người khác, nên OpenTV chỉ t�
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url thêm lịch riêng xmltv xml gz địa chỉ nguồn iptv"
+msgstr "epg url thêm lịch riêng xmltv xml gz địa chỉ nguồn iptv link nhập đổi cài sóng làm sao dán"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3281,7 +3281,7 @@ msgstr "Cho từng kênh"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "ẩn kênh xóa bỏ kênh không muốn xem an kenh xoa kenh"
+msgstr "ẩn kênh xóa bỏ kênh không muốn xem an kenh xoa kenh bớt cách thừa rác phục gỡ lấy lại quá nhiều bán hàng làm sao loại tắt"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3298,7 +3298,7 @@ msgstr "Nếu kênh còn ở danh mục khác, tắt nó ở đó nữa. <a>{Inc
 #. Not shown: words somebody may type to find this setting
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
-msgstr "yêu thích ngôi sao gắn sao thêm favorite yeu thich"
+msgstr "yêu thích ngôi sao gắn sao thêm favorite yeu thich lưu ghim dấu xóa khỏi danh sách tạo mục favourite bookmark bỏ ưa vào làm"
 
 #: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
 msgid "Off"
@@ -3315,7 +3315,7 @@ msgstr "Còn cách khác: nhấn giữ kênh trong lịch phát, hoặc bấm �
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "khóa kênh pin mật khẩu trẻ em chặn người lớn khoa kenh"
+msgstr "khóa kênh pin mật khẩu trẻ em chặn người lớn khoa kenh giới hạn bỏ cách cấm mở cài đặt cho con làm sao"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "Cho từng danh mục"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "ẩn danh mục nhóm quốc gia ngôn ngữ bỏ không muốn an danh muc"
+msgstr "ẩn danh mục nhóm quốc gia ngôn ngữ bỏ không muốn an danh muc ngoài việt nam chỉ xóa tắt thừa category thư tiếng cách"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "Trong lịch phát, nhấn giữ một danh mục để tắt nó."
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "ẩn hàng loạt danh mục nhóm quốc gia đánh dấu quản lý an danh muc"
+msgstr "ẩn hàng loạt danh mục nhóm quốc gia đánh dấu quản lý an danh muc nhiều hết bỏ cách"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "Dọn hàng trăm danh mục trong một lượt."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "tiền tố thẻ quốc gia ẩn ngôn ngữ lọc hàng loạt usa arabic tien to"
+msgstr "tiền tố thẻ quốc gia ẩn ngôn ngữ lọc hàng loạt usa arabic tien to nước trung độ rập khác bộ các"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "Danh mục của {Live TV}, {Shows} và {Movies}, mỗi loại một th�
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "ẩn danh mục nhóm phim phim bộ thể loại người lớn an danh muc"
+msgstr "ẩn danh mục nhóm phim phim bộ thể loại người lớn an danh muc tắt xóa cách"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "Ẩn một danh mục hoặc hiện lại. Danh mục ẩn của {Live T
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "sắp xếp thứ tự dời danh mục nhóm yêu thích lên đầu sap xep"
+msgstr "sắp xếp thứ tự dời danh mục nhóm yêu thích lên đầu sap xep chuyển kênh cách"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3425,7 +3425,7 @@ msgstr "Đưa thứ bạn xem nhiều nhất lên đầu."
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-or-hide-all
 msgid "bulk hide show all categories"
-msgstr "ẩn hiện tất cả danh mục hàng loạt an hien"
+msgstr "ẩn hiện tất cả danh mục hàng loạt an hien hết kênh"
 
 #: settings/#show-or-hide-all
 msgid "{Show all} and {Hide all}"
@@ -3446,7 +3446,7 @@ msgstr "Một trang mà TV hoặc điện thoại của bạn mở cho thiết b
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "đổi tên kênh sửa tên sắp xếp trình duyệt máy tính laptop web doi ten kenh"
+msgstr "đổi tên kênh sửa tên sắp xếp trình duyệt máy tính laptop web doi ten kenh chỉnh chuyển vị trí chỗ pc cách dùng làm"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3480,7 +3480,7 @@ msgstr "Con mắt cạnh danh mục sẽ tắt nó, giống như trong <a>{Chann
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "thêm danh sách phát m3u xtream trình duyệt điện thoại dán them"
+msgstr "thêm danh sách phát m3u xtream trình duyệt điện thoại dán them playlist link máy tính"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3497,7 +3497,7 @@ msgstr "Lịch phát của nó sẽ có ở lần cập nhật tới. Muốn có
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-nas
 msgid "smb nas share browser"
-msgstr "smb nas thư mục chia sẻ trình duyệt ghi hình"
+msgstr "smb nas thư mục chia sẻ trình duyệt ghi hình máy tính"
 
 #: settings/#manager-nas
 msgid "Recording to NAS"
@@ -3518,7 +3518,7 @@ msgstr "OpenTV trông ra sao, có những mục nào và phát thế nào. Thay 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "bố cục cảm ứng điều khiển fire stick giao diện sai"
+msgstr "bố cục cảm ứng điều khiển fire stick giao diện sai tivi tablet như chuyển sang màn máy hình"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "OpenTV hỏi Android xem đây có phải TV không. Bạn đổi đư�
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "giao diện chế độ tối sáng nền đen trắng ban đêm dark mode"
+msgstr "giao diện chế độ tối sáng nền đen trắng ban đêm dark mode chói mắt quá đổi màu chuyển tắt"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback}, trong {Appearance}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "màu chủ đề điểm nhấn color theme mau sac"
+msgstr "màu chủ đề điểm nhấn color theme mau sac đổi app thay nền"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3573,7 +3573,7 @@ msgstr "“{From your wallpaper}” có trên điện thoại và máy tính b�
 #. Not shown: words somebody may type to find this setting
 #: settings/#pure-black-background
 msgid "amoled dark night"
-msgstr "amoled đen tối ban đêm nen den"
+msgstr "amoled đen tối ban đêm nen den tuyệt đối hoàn toàn"
 
 #: settings/#pure-black-background
 msgid "Makes the dark background fully black."
@@ -3590,7 +3590,7 @@ msgstr "Chỉ có tác dụng khi chủ đề đang tối."
 #. Not shown: words somebody may type to find this setting
 #: settings/#full-screen
 msgid "status bar navigation bar hide immersive fullscreen"
-msgstr "thanh trạng thái điều hướng ẩn toàn màn hình fullscreen toan man hinh"
+msgstr "thanh trạng thái điều hướng ẩn toàn màn hình fullscreen toan man hinh phía bỏ"
 
 #: settings/#full-screen
 msgid "{Full screen} <em>phone and tablet</em>"
@@ -3611,7 +3611,7 @@ msgstr "TV không có thanh này nên ở đó không có công tắc."
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "phóng to thu nhỏ cỡ chữ lớn hơn nhỏ hơn chữ quá nhỏ co chu"
+msgstr "phóng to thu nhỏ cỡ chữ lớn hơn nhỏ hơn chữ quá nhỏ co chu font size chỉnh đổi khó đọc nhìn mắt người già bé làm kém sao để tràn"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3628,7 +3628,7 @@ msgstr "70% đến 130%, mỗi nấc 5"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-size
 msgid "zoom scale font text bigger smaller rows more channels"
-msgstr "phóng to thu nhỏ cỡ chữ hàng thấp hơn nhiều kênh hơn lịch phát"
+msgstr "phóng to thu nhỏ cỡ chữ hàng thấp hơn nhiều kênh hơn lịch phát quá tên"
 
 #: settings/#guide-size
 msgid "The same for the guide and the channel list only, on top of the interface size."
@@ -3641,7 +3641,7 @@ msgstr "Giảm xuống để thấy nhiều kênh hơn cùng lúc trên màn hì
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "gboard tìm bằng giọng nói gõ chữ bàn phím ngôn ngữ ban phim"
+msgstr "gboard tìm bằng giọng nói gõ chữ bàn phím ngôn ngữ ban phim tiếng việt có dấu không được đổi tivi ảo trên màn"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback}, trong {Typing}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "ẩn phim phim bộ thẻ menu xóa mục phim an muc"
+msgstr "ẩn phim phim bộ thẻ menu xóa mục phim an muc chỉ xem tivi kênh tắt cần"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "OpenTV hỏi trước khi ẩn một mục, và luôn phải còn một 
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "ngôn ngữ dịch tiếng việt tiếng anh language ngon ngu"
+msgstr "ngôn ngữ dịch tiếng việt tiếng anh language ngon ngu đổi chuyển sang chọn cách app thay không có cài qua làm sao"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "Trang tải lại khi bạn đổi. Tên kênh và lịch phát vẫn gi
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "trùng lặp thiếu kênh gộp chất lượng hd sd fhd 4k thứ tự tên danh sách"
+msgstr "trùng lặp thiếu kênh gộp chất lượng hd sd fhd 4k thứ tự tên danh sách bị giống tách 2 nhau lại sao"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3725,7 +3725,7 @@ msgstr "{Original playlist}, Gộp & làm gọn"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-layout
 msgid "epg timeline view rows"
-msgstr "epg dòng thời gian kiểu xem hàng lịch phát"
+msgstr "epg dòng thời gian kiểu xem hàng lịch phát đổi giao"
 
 #: settings/#channel-layout
 msgid "The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now."
@@ -3742,7 +3742,7 @@ msgstr "Điện thoại cầm dọc luôn hiện danh sách."
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "nhiều kênh hơn hàng nhỏ dày menu thu gọn thu gon"
+msgstr "nhiều kênh hơn hàng nhỏ dày menu thu gọn thu gon ẩn ít màn"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "Không thay đổi gì trên điện thoại cầm dọc."
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "đánh số thứ tự chữ số gõ số phím điều khiển chuyển kênh so kenh"
+msgstr "đánh số thứ tự chữ số gõ số phím điều khiển chuyển kênh so kenh tắt đổi ẩn"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3776,7 +3776,7 @@ msgstr "Số do đếm là vị trí của kênh trong danh sách bạn đang �
 #. Not shown: words somebody may type to find this setting
 #: settings/#jump-from-last-to-first
 msgid "loop wrap around endless circular scroll end top bottom"
-msgstr "vòng lặp cuộn vòng hết danh sách về đầu cuối trên dưới"
+msgstr "vòng lặp cuộn vòng hết danh sách về đầu cuối trên dưới quay"
 
 #: settings/#jump-from-last-to-first
 msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
@@ -3818,7 +3818,7 @@ msgstr "Ô chọn phải dừng bao lâu thì hình mới đổi theo do <a>{Wai
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "hình nhỏ pip cửa sổ mini chậm lag giật xem truoc"
+msgstr "hình nhỏ pip cửa sổ mini chậm lag giật xem truoc app menu nặng yếu cũ tivi máy bỏ video khung ứng màn chạy"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "Phần xem trước bị tính là một kết nối với nhà cung c�
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "không có tiếng tắt tiếng âm thanh im lặng lịch phát khong co tieng"
+msgstr "không có tiếng tắt tiếng âm thanh im lặng lịch phát khong co tieng nhỏ"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3856,7 +3856,7 @@ msgstr "Khi tắt mục này, kênh trong hình nhỏ không có tiếng. Đó k
 #. Not shown: words somebody may type to find this setting
 #: settings/#progress-bars-and-strength-marks
 msgid "signal bars green yellow red dots quality slow"
-msgstr "cột sóng xanh vàng đỏ chấm chất lượng chậm chat luong"
+msgstr "cột sóng xanh vàng đỏ chấm chất lượng chậm chat luong vạch màu"
 
 #: settings/#progress-bars-and-strength-marks
 msgid "The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor."
@@ -3873,7 +3873,7 @@ msgstr "Dấu xuất hiện sau khi kênh đã được xem hoặc kiểm tra, x
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-the-description-first
 msgid "info details plot double press"
-msgstr "thông tin chi tiết nội dung bấm hai lần mo ta"
+msgstr "thông tin chi tiết nội dung bấm hai lần mo ta 2 phải"
 
 #: settings/#show-the-description-first
 msgid "A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it."
@@ -3886,7 +3886,7 @@ msgstr "Bạn thích đọc trước khi xem, hoặc cứ lỡ tay mở kênh."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-history
 msgid "catch-up catchup archive past replay days back"
-msgstr "catch-up catchup kho lưu trữ xem lại ngày trước xem lai"
+msgstr "catch-up catchup kho lưu trữ xem lại ngày trước xem lai hôm qua mấy bao nhiêu giữ"
 
 #: settings/#guide-history
 msgid "How long OpenTV keeps programmes that are over."
@@ -3899,7 +3899,7 @@ msgstr "Ở phiên bản này lịch phát bắt đầu từ hôm nay, nên lị
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "phụ đề cc closed caption tắt luôn bật phu de"
+msgstr "phụ đề cc closed caption tắt luôn bật phu de cách sub subtitle chữ dưới chạy mất xóa bỏ tự phía động sao làm mặc định màn hình"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3920,7 +3920,7 @@ msgstr "Với nội dung đang xem, hãy dùng <a>nút {Subtitles}</a> trong tr�
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-devices-caption-style
 msgid "captions font accessibility android style"
-msgstr "phụ đề font chữ trợ năng android kiểu chữ phu de"
+msgstr "phụ đề font chữ trợ năng android kiểu chữ phu de phông đổi cài"
 
 #: settings/#use-this-devices-caption-style
 msgid "Draws subtitles in the style that is set in Android itself. The rows below change it for OpenTV alone, and switch this off by themselves."
@@ -3929,7 +3929,7 @@ msgstr "Hiện phụ đề theo kiểu đã đặt trong chính Android. Các d�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "phụ đề cỡ chữ to nhỏ quá nhỏ quá to phu de"
+msgstr "phụ đề cỡ chữ to nhỏ quá nhỏ quá to phu de kích thước chỉnh bé lớn cách làm"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3946,7 +3946,7 @@ msgstr "50% đến 250%, mỗi nấc 10"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-colour
 msgid "captions color font subtitles"
-msgstr "phụ đề màu chữ font phu de mau"
+msgstr "phụ đề màu chữ font phu de mau đổi cách"
 
 #: settings/#subtitle-colour
 msgid "“{As sent}” keeps the colours of the channel: some give every speaker a colour of their own."
@@ -3959,7 +3959,7 @@ msgstr "{Yellow} dễ đọc trên hình sáng, {Grey} dịu mắt trong phòng 
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-background
 msgid "captions box shade black bar subtitles hard to read"
-msgstr "phụ đề khung bóng nền đen khó đọc phu de"
+msgstr "phụ đề khung bóng nền đen khó đọc phu de nhìn bỏ"
 
 #: settings/#subtitle-background
 msgid "What is behind the letters."
@@ -3972,7 +3972,7 @@ msgstr "Phụ đề không đọc được trên hình sáng."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-edge
 msgid "captions border stroke font subtitles"
-msgstr "phụ đề viền chữ nét bóng font phu de"
+msgstr "phụ đề viền chữ nét bóng font phu de đen"
 
 #: settings/#subtitle-edge
 msgid "A line or a shadow around the letters, so that they stand out."
@@ -3981,7 +3981,7 @@ msgstr "Đường viền hoặc bóng quanh chữ để chữ nổi bật."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "phụ đề vị trí dời lên xuống phu de"
+msgstr "phụ đề vị trí dời lên xuống phu de thấp quá bị che cắt chỉnh chuyển trên đẩy màn"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "Một số kênh gửi phụ đề dạng hình, hoặc tự định v�
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "giới thiệu tóm tắt nhạc đầu phim bỏ qua tự động bo qua intro"
+msgstr "giới thiệu tóm tắt nhạc đầu phim bỏ qua tự động bo qua intro đoạn mở skip cách"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4023,7 +4023,7 @@ msgstr "Các mốc lấy từ chính file hoặc từ máy chủ media. Bạn c�
 #. Not shown: words somebody may type to find this setting
 #: settings/#look-up-intro-times
 msgid "introdb online internet intro"
-msgstr "introdb trực tuyến internet phần giới thiệu intro"
+msgstr "introdb trực tuyến internet phần giới thiệu intro mất nút"
 
 #: settings/#look-up-intro-times
 msgid "Asks IntroDB, a free public list, where the intro of an episode is."
@@ -4040,7 +4040,7 @@ msgstr "Ứng dụng gửi mã số công khai của phim bộ, số mùa và s�
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "khởi động tự phát kênh gần nhất mở máy bật tv khoi dong"
+msgstr "khởi động tự phát kênh gần nhất mở máy bật tv khoi dong nhớ vào mặc định lại đang vừa"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4057,7 +4057,7 @@ msgstr "{Settings} → {Display & playback}, trong {Playback}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-live-tv-on-favourites
 msgid "favorites start startup launch home"
-msgstr "yêu thích khởi động mở đầu trang chủ yeu thich"
+msgstr "yêu thích khởi động mở đầu trang chủ yeu thich vào trước bằng"
 
 #: settings/#open-live-tv-on-favourites
 msgid "Live TV opens on your favourites instead of the first category."
@@ -4070,7 +4070,7 @@ msgstr "Khi chưa có mục yêu thích, nó mở vào danh mục đầu tiên."
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "thoát đóng tắt xác nhận nút quay lại thoat"
+msgstr "thoát đóng tắt xác nhận nút quay lại thoat app cách bấm nhầm tự ra ứng lỡ khỏi tay hay"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4079,7 +4079,7 @@ msgstr "Bấm Quay lại ở trang đầu sẽ hỏi bạn có muốn thoát kh�
 #. Not shown: words somebody may type to find this setting
 #: settings/#play-channels-in-an-external-player
 msgid "vlc mx player other app default player"
-msgstr "vlc mx player ứng dụng khác trình phát mặc định ngoài"
+msgstr "vlc mx player ứng dụng khác trình phát mặc định ngoài app đổi mở cách"
 
 #: settings/#play-channels-in-an-external-player
 msgid "A live channel opens in another video app on your device, such as VLC or MX Player."
@@ -4096,7 +4096,7 @@ msgstr "Nhấn giữ kênh để chọn “{Watch in OpenTV}” khi muốn xem �
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
 msgid "channel up down reverse remote ch+ ch- swap zap"
-msgstr "chuyển kênh lên xuống đảo ngược điều khiển ch+ ch- đổi kênh"
+msgstr "chuyển kênh lên xuống đảo ngược điều khiển ch+ ch- đổi kênh bị bấm"
 
 #: settings/#invert-channel-change-buttons
 msgid "Swaps what CH+ and CH− do. At the start CH+ goes to the next channel in the list and CH− to the one before."
@@ -4113,7 +4113,7 @@ msgstr "Các nút mũi tên có <a>một trang riêng</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "afr tốc độ khung hình tần số quét giật hình chuyển động 50hz 60hz 24p"
+msgstr "afr tốc độ khung hình tần số quét giật hình chuyển động 50hz 60hz 24p fps bị frame rate banh sao rung"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "Một số TV tối màn hình giây lát khi chuyển. Không có gì x
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "âm thanh lệch hình khớp tiếng bluetooth loa soundbar trễ tieng lech"
+msgstr "âm thanh lệch hình khớp tiếng bluetooth loa soundbar trễ tieng lech không bị chậm nhanh hơn miệng audio delay bộ ra làm sau"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "Mức này được giữ cho mọi thứ trên thiết bị này. Trìn
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "bộ đệm kích thước giật đứng hình tải chậm mạng chậm buffering lag"
+msgstr "bộ đệm kích thước giật đứng hình tải chậm mạng chậm buffering lag load lâu bị đơ treo khựng xoay vòng hoài ngắt quãng giựt tăng lên chạy mãi xem không đang một chỉnh hay cứ"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4184,7 +4184,7 @@ msgstr "Với phim, có hiệu lực từ lần mở phim tiếp theo. Với tru
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "giải mã phần cứng phần mềm màn hình xanh đen codec hevc h265 vỡ hình"
+msgstr "giải mã phần cứng phần mềm màn hình xanh đen codec hevc h265 vỡ hình bị sọc nhiễu bể ô vuông decoder hỗ trợ tối thui định dạng làm sao tăng"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "Cách này chậm hơn, và box yếu có thể không kham nổi 4K. C�
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb áp phích ảnh bìa diễn viên nội dung siêu dữ liệu poster"
+msgstr "tmdb áp phích ảnh bìa diễn viên nội dung siêu dữ liệu poster key imdb điểm có tin đánh giá thêm tả mô"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "Bạn lấy khóa trên trang web TMDB sau khi đăng ký ở đó. Dán
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "tự động tắt ban đêm đi ngủ hẹn giờ tắt tv hen gio"
+msgstr "tự động tắt ban đêm đi ngủ hẹn giờ tắt tv hen gio tivi timer cài tiếng khi nhiên làm sau"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4243,7 +4243,7 @@ msgstr "Chuyển kênh, xem trước, khởi động cùng TV và nhắc hẹn."
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-tuning
 msgid "zap zapping channel change speed slow fast delay"
-msgstr "chuyển kênh tốc độ chậm nhanh trễ đổi kênh zapping"
+msgstr "chuyển kênh tốc độ chậm nhanh trễ đổi kênh zapping lâu bị sao"
 
 #: settings/#wait-before-tuning
 msgid "350 ms"
@@ -4268,7 +4268,7 @@ msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 giây"
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
 msgid "delay small picture pip browse"
-msgstr "trễ hình nhỏ pip duyệt kênh xem trước"
+msgstr "trễ hình nhỏ pip duyệt kênh xem trước chậm hiện"
 
 #: settings/#wait-before-previewing
 msgid "700 ms"
@@ -4293,7 +4293,7 @@ msgstr "Chỉ có tác dụng khi phần xem trước <a>đi theo kênh đang đ
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "tự khởi động boot bật nguồn tự động mở tv khoi dong cung tv"
+msgstr "tự khởi động boot bật nguồn tự động mở tv khoi dong cung tv tivi app chạy vào làm"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "Android cần một quyền cho việc này, “Hiển thị trên các 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "nhắc hẹn thông báo cảnh báo báo thức sớm nhac hen"
+msgstr "nhắc hẹn thông báo cảnh báo báo thức sớm nhac hen nhở đặt xem phim bóng đá chiếu giờ khi"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "Nhắc hẹn kèm <a>chuyển kênh</a> luôn chuyển đúng lúc bắt
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "thông báo quyền nhắc hẹn không hoạt động trễ thong bao"
+msgstr "thông báo quyền nhắc hẹn không hoạt động trễ thong bao cấp bật tắt nhở nhận thấy được"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4352,7 +4352,7 @@ msgstr "Nhắc hẹn cần quyền thông báo và báo thức chính xác. Nế
 #. Not shown: words somebody may type to find this setting
 #: settings/#upcoming-reminders
 msgid "list cancel delete reminder"
-msgstr "danh sách hủy xóa nhắc hẹn thông báo nhac hen"
+msgstr "danh sách hủy xóa nhắc hẹn thông báo nhac hen nhở đâu xem"
 
 #: settings/#upcoming-reminders
 msgid "The reminders that are still to come, with a button to cancel each."
@@ -4361,7 +4361,7 @@ msgstr "Những nhắc hẹn còn chờ, mỗi cái có nút để hủy."
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "đổi nút dpad d-pad phím mũi tên tùy chỉnh gán phím tắt điều khiển"
+msgstr "đổi nút dpad d-pad phím mũi tên tùy chỉnh gán phím tắt điều khiển remote bấm nhầm nhảy được lỡ tay từ xa bị làm sao"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4398,7 +4398,7 @@ msgstr "Một file chứa mọi thứ bạn đã thiết lập: nhà cung cấp,
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "xuất lưu cài đặt sao lưu file usb luu sao luu"
+msgstr "xuất lưu cài đặt sao lưu file usb luu sao luu backup dữ liệu kênh danh sách cấu cách tạo yêu thích lại ra làm"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4411,7 +4411,7 @@ msgstr "Trước khi đổi thiết bị hay gỡ ứng dụng, và thỉnh tho�
 #. Not shown: words somebody may type to find this setting
 #: settings/#include-provider-logins
 msgid "password username login backup secret"
-msgstr "mật khẩu tên người dùng đăng nhập sao lưu bí mật mat khau"
+msgstr "mật khẩu tên người dùng đăng nhập sao lưu bí mật mat khau tài khoản kèm"
 
 #: settings/#include-provider-logins
 msgid "Puts your usernames, passwords and MAC addresses in the file as well, the login of your NAS too."
@@ -4428,7 +4428,7 @@ msgstr "Chúng nằm trong file ở dạng ai mở ra cũng đọc được: ng�
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "nhập khôi phục tải bản sao lưu thiết bị mới chuyển khoi phuc"
+msgstr "nhập khôi phục tải bản sao lưu thiết bị mới chuyển khoi phuc mất hết dữ liệu cài lại restore import app cách hồi đặt file cũ làm danh sách"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4445,7 +4445,7 @@ msgstr "Nếu bản ghi lưu vào ổ USB, hãy chọn lại thư mục của n�
 #. Not shown: words somebody may type to find this setting
 #: settings/#backup-nas
 msgid "smb nfs network share backup"
-msgstr "smb nfs thư mục chia sẻ mạng sao lưu sao luu"
+msgstr "smb nfs thư mục chia sẻ mạng sao lưu sao luu lên"
 
 #: settings/#backup-nas
 msgid "To your NAS, from your NAS"
@@ -4466,7 +4466,7 @@ msgstr "OpenTV ghi hình thế nào, bạn tạm dừng truyền hình trực ti
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "tối ưu pin chế độ chờ ngủ ghi hình bị dừng ghi hinh"
+msgstr "tối ưu pin chế độ chờ ngủ ghi hình bị dừng ghi hinh tivi màn máy ngắt tự hết nửa nền chạy"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4491,7 +4491,7 @@ msgstr "Google TV không có công tắc này, và trang sẽ nói rõ. Ở đó
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-about-this-when-i-record
 msgid "battery prompt question background"
-msgstr "pin hỏi quyền chạy nền ghi hình ghi hinh"
+msgstr "pin hỏi quyền chạy nền ghi hình ghi hinh tắt"
 
 #: settings/#ask-about-this-when-i-record
 msgid "Asks for that permission when you start a recording and it is missing."
@@ -4504,7 +4504,7 @@ msgstr "Không có trong ứng dụng từ Google Play, vì ở đó ứng dụn
 #. Not shown: words somebody may type to find this setting
 #: settings/#recording-on
 msgid "disable recording dvr pvr record button hide"
-msgstr "tắt ghi hình dvr pvr nút ghi ẩn ghi hinh"
+msgstr "tắt ghi hình dvr pvr nút ghi ẩn ghi hinh có thấy mất cần bỏ chức năng"
 
 #: settings/#recording-on
 msgid "Switched off, every record button and the list of recordings disappear."
@@ -4525,7 +4525,7 @@ msgstr "Không có gì bị xóa. Bản ghi đã lên lịch được giữ, nh�
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "đệm ghi sớm trước giờ bị cắt đầu ghi hình ghi som"
+msgstr "đệm ghi sớm trước giờ bị cắt đầu ghi hình ghi som mất thiếu đoạn vài trễ khúc"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "0 đến 30 phút"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "ghi thêm sau giờ kéo dài bị cắt cuối thiếu đoạn kết ghi hinh"
+msgstr "ghi thêm sau giờ kéo dài bị cắt cuối thiếu đoạn kết ghi hinh mất không hết vài hơn phim khúc"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "0 đến 60 phút"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "chuyển kênh ghi hình một kết nối bị gián đoạn chuyen kenh"
+msgstr "chuyển kênh ghi hình một kết nối bị gián đoạn chuyen kenh khác vừa này"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "Chỉ làm vậy với bản ghi lưu trên chính thiết bị, không 
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "timeshift time shift tạm dừng tivi trực tiếp tua lại bộ đệm tam dung"
+msgstr "timeshift time shift tạm dừng tivi trực tiếp tua lại bộ đệm tam dung pause được"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4593,7 +4593,7 @@ msgstr "Nếu kênh có sẵn khoảng tua lại, OpenTV dùng khoảng đó. N�
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
 msgid "timeshift buffer length storage space"
-msgstr "timeshift độ dài bộ đệm dung lượng lưu trữ tua lại"
+msgstr "timeshift độ dài bộ đệm dung lượng lưu trữ tua lại lâu hơn thời gian cách"
 
 #: settings/#rewind-buffer
 msgid "30 minutes"
@@ -4614,7 +4614,7 @@ msgstr "Chỉ có khi <a>{Pause & rewind live TV}</a> đang bật. Dung lượng
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "bộ nhớ trong bản ghi lưu ở đâu dung lượng trống luu o dau"
+msgstr "bộ nhớ trong bản ghi lưu ở đâu dung lượng trống luu o dau hết đầy đổi nơi máy video đủ không thư mục cách cho"
 
 #: settings/#save-to-device
 msgid "Chosen"
@@ -4635,7 +4635,7 @@ msgstr "Nếu bạn gỡ OpenTV, Android xóa chúng theo."
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-smb
 msgid "nas synology windows share network folder smb samba"
-msgstr "nas synology windows thư mục chia sẻ mạng smb samba"
+msgstr "nas synology windows thư mục chia sẻ mạng smb samba máy tính ổ đĩa cứng ghi sang vào"
 
 #: settings/#save-to-smb
 msgid "A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login."
@@ -4669,7 +4669,7 @@ msgstr "Trong cài đặt của NAS, cho phép thiết bị này ghi, và cho ph
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "usb ổ cứng ngoài ổ đĩa exfat fat32 thẻ nhớ sd o cung"
+msgstr "usb ổ cứng ngoài ổ đĩa exfat fat32 thẻ nhớ sd o cung ghi lưu ra nhận chép di động đổi vào cách"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "Mã PIN, và những gì nó giấu đi. Đây là khóa cho gia đình,
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "mật khẩu mã khóa trẻ em phụ huynh quên pin mat khau"
+msgstr "mật khẩu mã khóa trẻ em phụ huynh quên pin mat khau đổi đặt tạo sai app con nít mặc định gì quản lý là cho bỏ làm"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "“{Change PIN}” và “{Remove PIN}” cũng ở đây, sau khi bạn
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "người lớn xxx 18+ ẩn danh mục trẻ em chặn an danh muc"
+msgstr "người lớn xxx 18+ ẩn danh mục trẻ em chặn an danh muc kênh sex tắt nội dung xóa làm"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4720,7 +4720,7 @@ msgstr "Với phim và phim bộ, ẩn danh mục trong <a>{Categories}</a>; cá
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-hidden-now-this-session
 msgid "unlock temporarily session show adult"
-msgstr "mở khóa tạm thời phiên hiện người lớn hien muc an"
+msgstr "mở khóa tạm thời phiên hiện người lớn hien muc an kênh xem"
 
 #: settings/#show-hidden-now-this-session
 msgid "Shows the hidden categories for now. When OpenTV starts again, they are hidden again."
@@ -4733,7 +4733,7 @@ msgstr "Giữa các thiết bị của bạn, qua Wi-Fi của chính bạn. Khô
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "chuyển cài đặt tv thứ hai thiết bị mới sao chép thiết lập sao chep"
+msgstr "chuyển cài đặt tv thứ hai thiết bị mới sao chép thiết lập sao chep tivi nhiều đổi 2 máy copy qua mua dữ liệu điện thoại box"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4754,7 +4754,7 @@ msgstr "Chỉ dùng cho thiết bị của bạn: ai có bản sao đều dùng 
 #. Not shown: words somebody may type to find this setting
 #: settings/#share-history
 msgid "watch history favourites resume another tv"
-msgstr "lịch sử xem mục yêu thích xem tiếp tv khác lich su"
+msgstr "lịch sử xem mục yêu thích xem tiếp tv khác lich su tivi trên bộ điện thoại"
 
 #: settings/#share-history
 msgid "Shares only what you have watched, your favourites and your hidden channels, for a few minutes and behind a code."
@@ -4767,7 +4767,7 @@ msgstr "Xem tiếp một phim ở phòng khác."
 #. Not shown: words somebody may type to find this setting
 #: settings/#receive
 msgid "code receive import from other device"
-msgstr "mã nhận nhập từ thiết bị khác nhan"
+msgstr "mã nhận nhập từ thiết bị khác nhan gõ số không thấy tìm hiện màn hình"
 
 #: settings/#receive
 msgid "On the other device: choose the one that is sharing, and type its code. If the list stays empty, “{Type in its address}” lets you enter it by hand."
@@ -4784,7 +4784,7 @@ msgstr "Trên thiết bị mới, mục này ở trang đầu tiên với tên �
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas đồng bộ đám mây smb nfs mọi thiết bị dong bo"
+msgstr "nas đồng bộ đám mây smb nfs mọi thiết bị dong bo không dữ liệu cloud tivi điện thoại nhiều các với cách"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4814,7 +4814,7 @@ msgstr "Tìm ra vì sao kênh bị dừng: do đường truyền, nhà cung cấ
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "đứng hình tải đệm giật lag tự động sửa sua luong phat"
+msgstr "đứng hình tải đệm giật lag tự động sửa sua luong phat bị lỗi khắc phục cách hết giảm chống chập sao làm"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "Ở lại trang cho đến khi xong. Không chạy trong lúc đang ghi.
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "đo tốc độ mạng internet mbps wifi chậm toc do"
+msgstr "đo tốc độ mạng internet mbps wifi chậm toc do speedtest yếu lag cần đủ bao nhiêu"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "Đo đường truyền với một máy chủ trung lập, và cho biế
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "máy chủ nhà cung cấp chết chậm ping may chu"
+msgstr "máy chủ nhà cung cấp chết chậm ping may chu server sập lỗi không test bị phản hồi"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4849,7 +4849,7 @@ msgstr "Máy chủ của mỗi nhà cung cấp trả lời nhanh ra sao. Cạnh 
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-copies
 msgid "best copy quality compare fhd hd sd backup"
-msgstr "bản tốt nhất chất lượng so sánh fhd hd sd dự phòng"
+msgstr "bản tốt nhất chất lượng so sánh fhd hd sd dự phòng nào nguồn các hơn"
 
 #: settings/#test-copies
 msgid "Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “{Choose a different channel}” picks another."
@@ -4858,7 +4858,7 @@ msgstr "Phát vài giây mỗi bản của một kênh, tối đa sáu bản, r�
 #. Not shown: words somebody may type to find this setting
 #: settings/#does-a-vpn-help
 msgid "vpn throttling isp slow down blocked"
-msgstr "vpn bóp băng thông nhà mạng làm chậm chặn"
+msgstr "vpn bóp băng thông nhà mạng làm chậm chặn bị dùng cần đổi ip nên"
 
 #: settings/#does-a-vpn-help
 msgid "Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer."
@@ -4871,7 +4871,7 @@ msgstr "Bạn nghĩ nhà mạng làm chậm các kênh."
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "tối ưu kiểm tra luồng chất lượng tốt nhất bản máy chủ đứng hình toi uu"
+msgstr "tối ưu kiểm tra luồng chất lượng tốt nhất bản máy chủ đứng hình toi uu lag giật vài test một hoá xem được"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4922,7 +4922,7 @@ msgstr "Thiết bị phải đang bật hoặc ở chế độ chờ, có kết 
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-results
 msgid "optimise results quality"
-msgstr "tối ưu kết quả chất lượng toi uu"
+msgstr "tối ưu kết quả chất lượng toi uu tiên cao"
 
 #: settings/#use-the-results
 msgid "Opens a channel on the copy that tested best. Switched off, it always opens the highest quality."
@@ -4935,7 +4935,7 @@ msgstr "Không đổi gì cho đến khi đã có kết quả kiểm tra. “{Cl
 #. Not shown: words somebody may type to find this setting
 #: settings/#switch-streams-automatically
 msgid "automatic switch copy quality changes by itself buffering"
-msgstr "tự động đổi bản chất lượng tự đổi giật lag chuyen luong"
+msgstr "tự động đổi bản chất lượng tự đổi giật lag chuyen luong thay"
 
 #: settings/#switch-streams-automatically
 msgid "When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back."
@@ -4948,7 +4948,7 @@ msgstr "Tắt nếu bạn muốn tự quyết: khi đó OpenTV chỉ hỏi bạn
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-stream-stats-while-watching
 msgid "stats overlay bitrate fps codec info nerds debug"
-msgstr "thống kê lớp phủ bitrate fps codec thông tin gỡ lỗi thong ke"
+msgstr "thống kê lớp phủ bitrate fps codec thông tin gỡ lỗi thong ke kỹ thuật chữ ẩn số ở màn"
 
 #: settings/#show-stream-stats-while-watching
 msgid "Figures in the corner while you watch: speed, buffer, pictures left out and more. “{Stats}” in the player switches the same thing."
@@ -4961,7 +4961,7 @@ msgstr "Bạn muốn biết lỗi gì, hoặc báo cho người khác biết."
 #. Not shown: words somebody may type to find this setting
 #: settings/#clear-diagnostics-data
 msgid "reset delete data statistics"
-msgstr "đặt lại xóa dữ liệu thống kê xoa du lieu"
+msgstr "đặt lại xóa dữ liệu thống kê xoa du lieu reset cache bộ nhớ đệm"
 
 #: settings/#clear-diagnostics-data
 msgid "Forgets how your channels have played, and the results of the tests."
@@ -4978,7 +4978,7 @@ msgstr "Phiên bản của bạn, giấy phép và liên kết đến dự án."
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "cập nhật phiên bản nâng cấp mới nhất cap nhat"
+msgstr "cập nhật phiên bản nâng cấp mới nhất cap nhat update app tải cách được phần mềm ở đâu làm sao cài"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "OpenTV thỉnh thoảng cũng tự tìm. Ứng dụng từ Google Play d
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github báo lỗi tính năng giấy phép gpl"
+msgstr "github báo lỗi tính năng giấy phép gpl app bị trợ phản hồi xuất donate quyên miễn phí mở có gửi tiền tác cáo yêu cầu ủng hộ"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5012,7 +5012,7 @@ msgstr "Những gì OpenTV mới cài sẽ hỏi. Trên TV nó mở ra ở “{S
 #. Not shown: words somebody may type to find this setting
 #: settings/#set-up-from-phone
 msgid "qr code pairing phone setup login remote typing"
-msgstr "mã qr ghép đôi điện thoại thiết lập đăng nhập điều khiển gõ chữ"
+msgstr "mã qr ghép đôi điện thoại thiết lập đăng nhập điều khiển gõ chữ remote link"
 
 #: settings/#set-up-from-phone
 msgid "Shown on a TV"
@@ -5037,7 +5037,7 @@ msgstr "Điện thoại và TV cần cùng Wi-Fi. “{Type it on the TV instead}
 #. Not shown: words somebody may type to find this setting
 #: settings/#how-will-you-use-opentv
 msgid "tv phone mode remote touch"
-msgstr "tv điện thoại chế độ điều khiển cảm ứng"
+msgstr "tv điện thoại chế độ điều khiển cảm ứng tivi cho"
 
 #: settings/#how-will-you-use-opentv
 msgid "The same choice as <a>{Interface mode}</a> in the settings: TV for a remote, or Phone / tablet for your fingers."
@@ -5050,7 +5050,7 @@ msgstr "Trang đầu tiên"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "chuyển sao chép tv thứ hai box mới sao chep"
+msgstr "chuyển sao chép tv thứ hai box mới sao chep tivi lấy"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "TV thứ hai hoặc box mới. Mất một phút."
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "nhập sao lưu khôi phục thiết bị mới khoi phuc"
+msgstr "nhập sao lưu khôi phục thiết bị mới khoi phuc tivi trên"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "Thanh nút và danh sách"
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "tải lại cập nhật kênh lịch phát thiếu trống lam moi"
+msgstr "tải lại cập nhật kênh lịch phát thiếu trống lam moi dò quét refresh load sao không"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,7 +5101,7 @@ msgstr "Truyền hình trực tiếp: phía trên lịch phát, hoặc trong dan
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "ngày mai hôm qua ngày giờ nhảy ngay mai"
+msgstr "ngày mai hôm qua ngày giờ nhảy ngay mai tuần khác xem"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
@@ -5114,7 +5114,7 @@ msgstr "Lịch bắt đầu từ hôm nay và kéo dài tối đa sáu ngày t�
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "nhà cung cấp danh sách phát lọc chuyển"
+msgstr "nhà cung cấp danh sách phát lọc chuyển chọn đổi nhiều playlist 2 theo chỉ xem một"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5144,7 +5144,7 @@ msgstr "Nhấn giữ kênh"
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-in-opentv
 msgid "long press menu external player"
-msgstr "nhấn giữ menu trình phát ngoài"
+msgstr "nhấn giữ menu trình phát ngoài app"
 
 #: settings/#watch-in-opentv
 msgid "Plays the channel here, when you normally use <a>another app</a> for it."
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → nhấn giữ một kênh, bằng OK hoặc ngón tay"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "nhấn giữ sao thứ tự sắp xếp dời yêu thích yeu thich"
+msgstr "nhấn giữ sao thứ tự sắp xếp dời yêu thích yeu thich chuyển đưa"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5174,7 +5174,7 @@ msgstr "Những kênh bạn xem nhiều nhất, theo thứ tự của bạn."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-external
 msgid "vlc mx player long press"
-msgstr "vlc mx player nhấn giữ"
+msgstr "vlc mx player nhấn giữ app ngoài"
 
 #: settings/#guide-external
 msgid "Plays the channel in another video app, once."
@@ -5183,7 +5183,7 @@ msgstr "Phát kênh trong ứng dụng video khác, một lần."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "epg sai giờ sớm muộn lệch giờ múi giờ nhấn giữ sai gio"
+msgstr "epg sai giờ sớm muộn lệch giờ múi giờ nhấn giữ sai gio tiếng chỉnh đổi thời gian trễ không làm sao việt nam"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5204,7 +5204,7 @@ msgstr "Áp dụng cho mọi kênh dùng chung lịch phát đó."
 #. Not shown: words somebody may type to find this setting
 #: settings/#choose-this-channels-guide
 msgid "epg no information missing wrong guide assign map match long press"
-msgstr "epg không có thông tin thiếu sai lịch gán ghép nhấn giữ lich phat"
+msgstr "epg không có thông tin thiếu sai lịch gán ghép nhấn giữ lich phat đúng"
 
 #: settings/#choose-this-channels-guide
 msgid "Picks the guide by hand. Search for the channel’s name and choose the entry that fits."
@@ -5221,7 +5221,7 @@ msgstr "“{Match automatically again}” quay về lựa chọn của OpenTV. N
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-to-multiview
 msgid "split screen several channels long press"
-msgstr "chia màn hình nhiều kênh nhấn giữ da man hinh"
+msgstr "chia màn hình nhiều kênh nhấn giữ da man hinh 2 hai"
 
 #: settings/#add-to-multiview
 msgid "Puts the channel next to others on one screen, see <a>{Multiview}</a>."
@@ -5234,7 +5234,7 @@ msgstr "Chỉ có nếu thiết bị phát được hai kênh cùng lúc."
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-whats-on-now
 msgid "long press dvr record"
-msgstr "nhấn giữ dvr ghi hình ghi hinh"
+msgstr "nhấn giữ dvr ghi hình ghi hinh ngay bây giờ"
 
 #: settings/#record-whats-on-now
 msgid "Record what’s on now"
@@ -5255,7 +5255,7 @@ msgstr "Bấm vào một chương trình"
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-from
 msgid "quality provider recording source hd sd"
-msgstr "chất lượng nhà cung cấp nguồn ghi hd sd"
+msgstr "chất lượng nhà cung cấp nguồn ghi hd sd chọn cao nét 4k"
 
 #: settings/#record-from
 msgid "Which provider and which quality a recording uses, when a channel is there more than once."
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → bấm vào chương trình trong lịch phát"
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "lên lịch hẹn giờ ghi sau dvr ghi hinh"
+msgstr "lên lịch hẹn giờ ghi sau dvr ghi hinh đặt tự tối mai đêm động ban khi phim cách làm sao vắng nhà"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "<a1>{Start early}</a1> và <a2>{End late}</a2> thêm vài phút trước
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "catch-up catchup xem lại phát lại đã bỏ lỡ xem lai"
+msgstr "catch-up catchup xem lại phát lại đã bỏ lỡ xem lai chiếu hôm qua phim tivi kho lưu trữ trước cũ trận"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "Chỉ dành cho kênh mà nhà cung cấp có kho lưu trữ, và chỉ 
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "nhắc hẹn thông báo cảnh báo nhac hen"
+msgstr "nhắc hẹn thông báo cảnh báo nhac hen nhở đặt"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5303,7 +5303,7 @@ msgstr "Báo cho bạn khi chương trình bắt đầu, dù bạn đang ở đ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me-and-switch
 msgid "autotune switch channel reminder automatically"
-msgstr "tự chuyển kênh nhắc hẹn tự động chuyen kenh"
+msgstr "tự chuyển kênh nhắc hẹn tự động chuyen kenh giờ mở đổi"
 
 #: settings/#remind-me-and-switch
 msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
@@ -5316,7 +5316,7 @@ msgstr "Khi ứng dụng khác đang trên màn hình, có thể bạn chỉ nh�
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "ghi cả bộ định kỳ hằng ngày hằng tuần lặp lại hẹn giờ ghi hinh"
+msgstr "ghi cả bộ định kỳ hằng ngày hằng tuần lặp lại hẹn giờ ghi hinh hết các tập tất cách"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "Không phải nút nào cũng luôn có: một số tùy vào kênh, s�
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "timeshift tạm dừng tua lại trực tiếp tam dung"
+msgstr "timeshift tạm dừng tua lại trực tiếp tam dung nhanh ngược xem quay về không được"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "{Rewind} và {Forward} cần <a>{Pause & rewind live TV}</a>, hoặc m�
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "epg thông tin chương trình nội dung thong tin"
+msgstr "epg thông tin chương trình nội dung thong tin gì chiếu tên phim mô tả info chi tiết"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5367,7 +5367,7 @@ msgstr "Chương trình đang phát kèm mô tả, và chương trình kế ti�
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-channels
 msgid "list zap overlay"
-msgstr "danh sách chuyển kênh lớp phủ kenh"
+msgstr "danh sách chuyển kênh lớp phủ kenh xem mở"
 
 #: settings/#player-channels
 msgid "Your list of channels on top of the picture, so that you can pick one without leaving."
@@ -5376,7 +5376,7 @@ msgstr "Danh sách kênh hiện trên hình, để chọn kênh mà không phả
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "recall kênh trước quay lại đổi qua lại kenh truoc"
+msgstr "recall kênh trước quay lại đổi qua lại kenh truoc vừa xem 2 lúc nãy chuyển"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5389,7 +5389,7 @@ msgstr "Hai trận đấu cùng lúc."
 #. Not shown: words somebody may type to find this setting
 #: settings/#number
 msgid "channel number keypad dial"
-msgstr "số kênh bàn phím số gõ số so kenh"
+msgstr "số kênh bàn phím số gõ số so kenh chuyển bằng nhập chọn bấm để"
 
 #: settings/#number
 msgid "Type a channel’s number on the screen."
@@ -5402,7 +5402,7 @@ msgstr "Phím số trên điều khiển cũng làm được vậy."
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-favourite
 msgid "star favorite"
-msgstr "sao yêu thích favorite yeu thich"
+msgstr "sao yêu thích favorite yeu thich lưu xóa"
 
 #: settings/#player-favourite
 msgid "Makes the channel a favourite, or takes it off the list."
@@ -5411,7 +5411,7 @@ msgstr "Thêm kênh vào yêu thích, hoặc bỏ ra."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "phụ đề cc ngôn ngữ tắt bật phu de"
+msgstr "phụ đề cc ngôn ngữ tắt bật phu de sub vietsub đổi chuyển anh có làm mở cách"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "Lựa chọn của bạn được giữ trong <a>cài đặt</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "phụ đề lệch trễ sớm thời gian phu de tre"
+msgstr "phụ đề lệch trễ sớm thời gian phu de tre bị sub chậm nhanh chạy trước đồng bộ với tiếng làm"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "Sẽ về 0 cho nội dung bạn xem tiếp theo."
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "đường tiếng ngôn ngữ lồng tiếng thuyết minh âm gốc trễ tiếng lệch tieng lech"
+msgstr "đường tiếng ngôn ngữ lồng tiếng thuyết minh âm gốc trễ tiếng lệch tieng lech không có mất bật đổi nghe được ko audio phim việt nhỏ sao xem lỗi lượng ra bị tivi"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "Chọn ngôn ngữ khác nếu kênh có nhiều, hoặc tắt tiếng. 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "độ phân giải sd hd fhd 4k bản dự phòng chat luong"
+msgstr "độ phân giải sd hd fhd 4k bản dự phòng chat luong mờ nét không bị xấu thấp kém tăng đổi xem full nhòe chỉnh giảm làm sao phim"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "Chỉ hiện khi kênh có từ hai bản trở lên."
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "tỷ lệ khung hình phóng to viền đen rộng kéo giãn 16:9 4:3"
+msgstr "tỷ lệ khung hình phóng to viền đen rộng kéo giãn 16:9 4:3 bị méo zoom full sọc dài cắt nhỏ quá hai bên đầy làm sao dẹt màn"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5492,7 +5492,7 @@ msgstr "OpenTV ghi nhớ cho truyền hình trực tiếp."
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
-msgstr "thống kê bitrate thông tin thong ke"
+msgstr "thống kê bitrate thông tin thong ke tắt ẩn"
 
 #: settings/#stats
 msgid "Figures about the stream in the corner. The same switch as <a>{Show stream stats while watching}</a>."
@@ -5501,7 +5501,7 @@ msgstr "Số liệu về luồng ở góc màn hình. Cùng công tắc với <a
 #. Not shown: words somebody may type to find this setting
 #: settings/#record
 msgid "dvr record button"
-msgstr "dvr nút ghi hình ghi hinh"
+msgstr "dvr nút ghi hình ghi hinh cách thu lại quay record phim tivi kênh màn ngừng bắt đầu tắt làm không"
 
 #: settings/#record
 msgid "Records what you’re watching, and stops with a second press."
@@ -5514,7 +5514,7 @@ msgstr "Ghi mãi cho đến khi bạn dừng. <a>Nút tương tự</a> trong l�
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "chia màn hình đa màn hình da man hinh"
+msgstr "chia màn hình đa màn hình da man hinh 2 4 hai nhiều cùng lúc xem multiview đôi trận bốn làm sao mở được"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "Đặt kênh này cạnh các kênh khác, xem <a>{Multiview}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna smart tv airplay truyền màn hình lên tivi"
+msgstr "chromecast google tv dlna smart tv airplay truyền màn hình lên tivi chiếu từ xem trên kết nối mở phản với đưa lớn làm sao"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5540,7 +5540,7 @@ msgstr "Giữ điện thoại trong Wi-Fi: nó đang chuyển tiếp hình."
 #. Not shown: words somebody may type to find this setting
 #: settings/#pop-out
 msgid "picture in picture pip small window floating"
-msgstr "hình trong hình pip cửa sổ nhỏ nổi thu nhỏ"
+msgstr "hình trong hình pip cửa sổ nhỏ nổi thu nhỏ xem app khi video ngoài picture màn"
 
 #: settings/#pop-out
 msgid "Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing."
@@ -5557,7 +5557,7 @@ msgstr "Hai, ba hoặc bốn kênh trên một màn hình. Được bao nhiêu t
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
 msgid "audio sound tile focus"
-msgstr "âm thanh tiếng ô đang chọn am thanh"
+msgstr "âm thanh tiếng ô đang chọn am thanh đổi chuyển giữa các"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5578,7 +5578,7 @@ msgstr "Đa màn hình trong trình phát, hoặc “{Add to multiview}” khi n
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
 msgid "grid tiles arrange large small swap"
-msgstr "lưới ô sắp xếp lớn nhỏ đổi chỗ bố cục bo cuc"
+msgstr "lưới ô sắp xếp lớn nhỏ đổi chỗ bố cục bo cuc 4"
 
 #: settings/#multiview-layout
 msgid "The layout"
@@ -5603,7 +5603,7 @@ msgstr "Bấm OK mở menu của ô, hoặc nhấn giữ hình trên điện tho
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
 msgid "preset name store"
-msgstr "lưu tên bộ kênh bố cục luu"
+msgstr "lưu tên bộ kênh bố cục luu chia mở"
 
 #: settings/#save-this-multiview
 msgid "Keeps the channels and their layout under a name. “{Saved multiviews}” opens them again."
@@ -5616,7 +5616,7 @@ msgstr "Cùng những trận đấu hay kênh tin tức mỗi tuần."
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "giới hạn kết nối bị từ chối giật lag ket noi"
+msgstr "giới hạn kết nối bị từ chối giật lag ket noi xem mấy lúc quá vượt đa màn số mở thiết"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5641,7 +5641,7 @@ msgstr "Trong danh sách và các trang"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-category
 msgid "genre filter movies shows source provider"
-msgstr "thể loại lọc phim phim bộ nguồn nhà cung cấp the loai"
+msgstr "thể loại lọc phim phim bộ nguồn nhà cung cấp the loai theo hành động hài kinh dị hoạt hình hàn quốc"
 
 #: settings/#film-category
 msgid "Category"
@@ -5658,7 +5658,7 @@ msgstr "Phim hoặc Phim bộ"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "ngoại tuyến offline lưu phim tập mùa tải phim tai phim"
+msgstr "ngoại tuyến offline lưu phim tập mùa tải phim tai phim về download xem cần mạng được video máy cách bộ thoại nguyên sao có điện"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5675,7 +5675,7 @@ msgstr "File vào cùng chỗ với <a1>bản ghi</a1>, và bạn tìm thấy tr
 #. Not shown: words somebody may type to find this setting
 #: settings/#mark-watched
 msgid "tick mark seen unwatched episode season progress"
-msgstr "đánh dấu đã xem chưa xem tập mùa tiến độ da xem"
+msgstr "đánh dấu đã xem chưa xem tập mùa tiến độ da xem tới nào mấy bỏ đang gần"
 
 #: settings/#mark-watched
 msgid "Watched or not"
@@ -5692,7 +5692,7 @@ msgstr "Tập bạn xem hết tự được đánh dấu."
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "lịch sử xem tiếp xóa dọn tiếp tục lich su"
+msgstr "lịch sử xem tiếp xóa dọn tiếp tục lich su phim sau lưu gần dở đang đã đây muốn vừa"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5705,7 +5705,7 @@ msgstr "Mỗi <a>hồ sơ</a> có lịch sử riêng."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-sources
 msgid "stremio add-on streams"
-msgstr "stremio tiện ích luồng addon"
+msgstr "stremio tiện ích luồng addon từ khác thêm"
 
 #: settings/#add-on-sources
 msgid "The streams your <a>add-ons</a> have for this film."
@@ -5722,7 +5722,7 @@ msgstr "Khi phim đang phát"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "tua nhảy tới lùi tua phim"
+msgstr "tua nhảy tới lùi tua phim không được 10 đoạn"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "Nhảy 15 giây. Trên điều khiển, giữ nút để tua nhanh dần
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "xem tiếp xem lại từ đầu vị trí xem tiep"
+msgstr "xem tiếp xem lại từ đầu vị trí xem tiep nhớ không chạy tục dở tập chỗ"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "Khi tập sau tự phát tiếp, nó chỉ chờ mười giây rồi ph�
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "srt vtt ass file phụ đề riêng thêm phu de"
+msgstr "srt vtt ass file phụ đề riêng thêm phu de sub rời load chèn về làm"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "File SRT, VTT, SSA, ASS và TTML"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "tốc độ phát chậm nhanh toc do"
+msgstr "tốc độ phát chậm nhanh toc do xem tăng giảm chỉnh phim 2x 1.5x cách làm"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5778,7 +5778,7 @@ msgstr "Phát nhanh hơn hoặc chậm hơn."
 #. Not shown: words somebody may type to find this setting
 #: settings/#intro-times
 msgid "intro skip mark credits recap season"
-msgstr "giới thiệu bỏ qua đánh dấu danh đề tóm tắt mùa intro"
+msgstr "giới thiệu bỏ qua đánh dấu danh đề tóm tắt mùa intro đặt tự đoạn"
 
 #: settings/#intro-times
 msgid "Tell OpenTV where the intro of a series is: play the episode, and press “{Intro starts here}” and “{Intro ends here}” at the right moments. “{End credits start here}” says when the next episode may be offered."
@@ -5795,7 +5795,7 @@ msgstr "Làm một lần là đủ cho cả mùa. “{Forget these times}” xó
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-in-another-player
 msgid "vlc mx player external app"
-msgstr "vlc mx player ứng dụng ngoài"
+msgstr "vlc mx player ứng dụng ngoài app"
 
 #: settings/#open-in-another-player
 msgid "Hands the film to another video app on your device, at the point where you are."
@@ -5808,7 +5808,7 @@ msgstr "Một file mà trình phát khác xử lý tốt hơn."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast-film
 msgid "chromecast dlna google tv"
-msgstr "chromecast dlna google tv truyền tivi"
+msgstr "chromecast dlna google tv truyền tivi chiếu xem từ trên đưa cách được"
 
 #: settings/#cast-film
 msgid "{Cast to TV} <em>phone and tablet</em>"
@@ -5821,7 +5821,7 @@ msgstr "Gửi phim lên TV cùng Wi-Fi, giống như với <a>truyền hình tr�
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "tự phát tự động xem liên tục tập sau tap tiep theo"
+msgstr "tự phát tự động xem liên tục tập sau tap tiep theo chuyển tắt mới qua cách"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5834,7 +5834,7 @@ msgstr "Trong <a>{Library}</a>, nó lấy tập kế tiếp từ nội dung tả
 #. Not shown: words somebody may type to find this setting
 #: settings/#turn-off
 msgid "exit close stop power"
-msgstr "thoát đóng dừng tắt nguồn thoat"
+msgstr "thoát đóng dừng tắt nguồn thoat app tivi ứng"
 
 #: settings/#turn-off
 msgid "{Turn off} <em>TV</em>"
@@ -5851,11 +5851,11 @@ msgstr "OpenTV tìm trong lịch phát của bạn các chương trình thể th
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "bóng đá tennis quần vợt lọc trận trực tiếp hôm nay bong da"
+msgstr "bóng đá tennis quần vợt lọc trận trực tiếp hôm nay bong da đấu xem lịch thi banh tỷ số rổ đua xe chuyền tối có nào"
 
 #: settings/#sports-filter
 msgid "The row of sports"
-msgstr "Hàng các môn thể thao"
+msgstr "Dãy các môn thể thao"
 
 #: settings/#sports-filter
 msgid "Shows one sport only, such as football, tennis or darts."
@@ -5872,7 +5872,7 @@ msgstr "Có thẻ riêng khi nhà cung cấp gửi đài radio. Đài vẫn phá
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "đài radio sao bỏ qua dai"
+msgstr "đài radio sao bỏ qua dai nghe nhạc fm kênh đổi chuyển lưu thanh phát mở cách tiếp theo"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5885,7 +5885,7 @@ msgstr "Nhấn giữ một đài để thêm vào yêu thích. Ở trang của �
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-sleep-timer
 msgid "night bed turn off"
-msgstr "ban đêm đi ngủ hẹn giờ tắt hen gio"
+msgstr "ban đêm đi ngủ hẹn giờ tắt hen gio nghe tự"
 
 #: settings/#radio-sleep-timer
 msgid "Switches the radio off after a while."
@@ -5898,7 +5898,7 @@ msgstr "Cùng bộ hẹn giờ với <a>bộ trong cài đặt</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-off
 msgid "stop quit close"
-msgstr "dừng thoát đóng tat"
+msgstr "dừng thoát đóng tat chạy không cách vẫn hoài đài"
 
 #: settings/#radio-off
 msgid "Stops the radio altogether. Pause keeps the station ready."
@@ -5911,7 +5911,7 @@ msgstr "Mọi thứ bạn đã lưu, chia ba phần: {Films}, {TV Shows} và {Re
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "tải xuống ngoại tuyến xóa dung lượng tai ve"
+msgstr "tải xuống ngoại tuyến xóa dung lượng tai ve video bị lỗi đâu tìm lại"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "Nếu bị gián đoạn, việc tải tự tiếp tục. Nếu vẫn th
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "dvr lên lịch xóa dừng thử lại lỗi trùng giờ"
+msgstr "dvr lên lịch xóa dừng thử lại lỗi trùng giờ không video bị mất phim xem đâu danh sách tìm ở đã thất bại"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5941,7 +5941,7 @@ msgstr "“{Overlaps another recording}” nghĩa là hai bản ghi lên lịch 
 #. Not shown: words somebody may type to find this setting
 #: settings/#series-links
 msgid "recurring series daily weekly delete cancel"
-msgstr "định kỳ hằng ngày hằng tuần xóa hủy trọn bộ"
+msgstr "định kỳ hằng ngày hằng tuần xóa hủy trọn bộ phim dừng hình ghi cách"
 
 #: settings/#series-links
 msgid "Everything that <a>records again and again</a>, with the next date. “{Remove series link}” ends it."
@@ -5954,7 +5954,7 @@ msgstr "Tìm kênh, chương trình trong lịch phát, phim và phim bộ trong
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "kênh ẩn thiếu không tìm thấy khong tim thay"
+msgstr "kênh ẩn thiếu không tìm thấy khong tim thay mất bị sao hết biến đâu có lại"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -5975,7 +5975,7 @@ msgstr "Những gì sau <a>{PIN}</a> không hiện, cả các danh mục bạn �
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-by-voice
 msgid "microphone speech talk"
-msgstr "micrô giọng nói nói chuyện giong noi"
+msgstr "micrô giọng nói nói chuyện giong noi để tiếng"
 
 #: settings/#search-by-voice
 msgid "It is there if your device has speech recognition. The device does that part, not OpenTV."
@@ -5984,7 +5984,7 @@ msgstr "Chỉ có nếu thiết bị có nhận dạng giọng nói. Phần đó
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-hold
 msgid "star favorite long press reminder"
-msgstr "sao yêu thích nhấn giữ nhắc hẹn yeu thich"
+msgstr "sao yêu thích nhấn giữ nhắc hẹn yeu thich từ"
 
 #: settings/#search-hold
 msgid "Hold a result"
@@ -6001,7 +6001,7 @@ msgstr "Cho nhà có hơn một người xem."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "người dùng gia đình trẻ em tài khoản lịch sử riêng ho so"
+msgstr "người dùng gia đình trẻ em tài khoản lịch sử riêng ho so profile nhiều tạo đổi xem chung cho con vợ cách"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6034,7 +6034,7 @@ msgstr "Khi đang xem"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-ok
 msgid "enter select centre"
-msgstr "enter chọn giữa nút ok"
+msgstr "enter chọn giữa nút ok bấm"
 
 #: settings/#key-ok
 msgid "Shows the bar with the buttons. When OpenTV offers a better copy of a channel, OK takes it."
@@ -6047,7 +6047,7 @@ msgstr "Điều khiển hoặc bàn phím, khi đang xem"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
 msgid "channel up down zap page"
-msgstr "chuyển kênh lên xuống zap trang đổi kênh doi kenh"
+msgstr "chuyển kênh lên xuống zap trang đổi kênh doi kenh tiếp cách bằng nút sau"
 
 #: settings/#key-channel
 msgid "CH+ and CH−"
@@ -6064,7 +6064,7 @@ msgstr "Có thể <a>đảo hai nút</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-numbers
 msgid "digits number keypad"
-msgstr "phím số bàn phím số so"
+msgstr "phím số bàn phím số so bấm"
 
 #: settings/#key-numbers
 msgid "0 to 9"
@@ -6077,7 +6077,7 @@ msgstr "Gõ số kênh rồi chờ một chút."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-info
 msgid "details epg"
-msgstr "chi tiết thông tin epg"
+msgstr "chi tiết thông tin epg nút"
 
 #: settings/#key-info
 msgid "Info or Menu"
@@ -6090,7 +6090,7 @@ msgstr "Chương trình đang phát kèm mô tả. Bấm lần nữa thì thu nh
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-media
 msgid "media keys transport"
-msgstr "phím media phát tạm dừng tua"
+msgstr "phím media phát tạm dừng tua play nút"
 
 #: settings/#key-media
 msgid "Play, pause, rewind and forward"
@@ -6103,7 +6103,7 @@ msgstr "Dùng được mà không cần thanh nút, cả với truyền hình tr
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-last
 msgid "recall previous channel"
-msgstr "recall kênh trước kenh truoc"
+msgstr "recall kênh trước kenh truoc nút quay lại"
 
 #: settings/#key-last
 msgid "Last"
@@ -6116,7 +6116,7 @@ msgstr "Về kênh trước đó. Một số điều khiển gọi là Recall (g
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-arrows
 msgid "d-pad arrows"
-msgstr "d-pad mũi tên mui ten"
+msgstr "d-pad mũi tên mui ten nút"
 
 #: settings/#key-arrows
 msgid "Up, Down, Left and Right"
@@ -6129,7 +6129,7 @@ msgstr "Đổi kênh, mở danh sách, hoặc làm việc bạn chọn cho chún
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-hold
 msgid "long press hold context menu"
-msgstr "nhấn giữ menu ngữ cảnh nhan giu"
+msgstr "nhấn giữ menu ngữ cảnh nhan giu nút đè bấm"
 
 #: settings/#key-hold
 msgid "Menu, Info or OK for longer"
@@ -6150,7 +6150,7 @@ msgstr "Trong lịch dạng lưới và danh sách đơn giản. Mục đầu c�
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "micrô giọng nói trợ lý giong noi"
+msgstr "micrô giọng nói trợ lý giong noi kênh search nút cách đâu tên chương trình"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."
