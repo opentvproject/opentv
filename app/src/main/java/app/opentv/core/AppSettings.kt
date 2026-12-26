@@ -324,7 +324,7 @@ class AppSettings private constructor(context: Context) {
     private val _channelNumbers = MutableStateFlow(prefs.getBoolean(KEY_CHANNEL_NUMBERS, true))
     val channelNumbers: StateFlow<Boolean> = _channelNumbers.asStateFlow()
 
-    /** Whether the remote goes on at the other end of the guide's list of channels, instead of stopping (issue #174). */
+    /** Whether the remote goes on at the other end of a list of channels, the guide's or the player's, instead of stopping (issue #174). */
     private val _guideGoesRound = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_GOES_ROUND, false))
     val guideGoesRound: StateFlow<Boolean> = _guideGoesRound.asStateFlow()
 

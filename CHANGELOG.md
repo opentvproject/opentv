@@ -20,6 +20,9 @@
   where it was. And if it was opened for a recording, the channel you had watched last could come up on top.
 - **Leaving a recording that is still running no longer disturbs it.** Back in the guide, the small picture of
   the last channel started for a moment. If your provider allows only one stream, that could end the recording.
+- **"Jump from the last channel to the first" works in the player's channel list too,** the one that Left
+  opens while you watch. Until now it did so in the guide only. If the channel you watched before is on top
+  of that list, Up leads there first, and then to the last channel. Reported by @usr20210909. (#174)
 - **The subtitle file you picked last is the one that stays.** With two picked in quick succession, it could
   be the other one.
 

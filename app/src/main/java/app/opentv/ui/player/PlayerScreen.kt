@@ -324,6 +324,7 @@ fun PlayerScreen(
     var queue by remember { mutableStateOf(PlaybackQueue.items) }
     // The numbers to be shown are the ones that can be typed: see [ZapPolicy.label].
     val channelNumbers by settings.channelNumbers.collectAsState()
+    val goesRound by settings.guideGoesRound.collectAsState()
     val countsPlaces = remember(queue) { ZapPolicy.countsPlaces(queue) { it.number } }
 
     fun reveal() {
@@ -1448,6 +1449,19 @@ fun PlayerScreen(
             val currentIndex = findCurrentIndex().coerceAtLeast(0)
             val listState = rememberLazyListState()
             LaunchedEffect(Unit) { runCatching { listState.scrollToItem(currentIndex) } }
+            // "Jump from the last channel to the first" (issue #174), as in the guide. A row at the other
+            // end is only there once the list has scrolled to it.
+            val firstRow = remember { FocusRequester() }
+            val lastRow = remember { FocusRequester() }
+            fun jump(index: Int, row: FocusRequester): () -> Unit = {
+                scope.launch {
+                    listState.scrollToItem(index)
+                    runCatching { row.requestFocus() }
+                }
+            }
+            val round = goesRound && queue.size > 1
+            val toFirst = if (round) jump(0, firstRow) else null
+            val toLast = if (round) jump(queue.lastIndex, lastRow) else null
             Column(
                 Modifier
                     .fillMaxHeight()
@@ -1468,11 +1482,13 @@ fun PlayerScreen(
                 Spacer(Modifier.height(8.dp))
                 // A quick "jump back to the channel you just left" pin, TiviMate-style.
                 val lastItem = previousId?.let { pid -> queue.firstOrNull { it.id == pid } }
-                if (lastItem != null && lastItem.id != (queueId ?: currentId)) {
+                    ?.takeIf { it.id != (queueId ?: currentId) }
+                if (lastItem != null) {
                     ChannelListRow(
                         item = lastItem,
                         playing = false,
-                        focusRequester = null,
+                        // It is above the first channel, so it has its place on the way round.
+                        modifier = Modifier.atTheEnd(Key.DirectionUp, toLast),
                         leadingLabel = stringResource(R.string.player_last),
                         onClick = {
                             playChannelId(lastItem.id)
@@ -1487,7 +1503,16 @@ fun PlayerScreen(
                             item = item,
                             number = ZapPolicy.label(item.number, index, countsPlaces).takeIf { channelNumbers },
                             playing = item.id == (queueId ?: currentId),
-                            focusRequester = if (index == currentIndex) listFocus else null,
+                            modifier = Modifier
+                                .then(if (index == currentIndex) Modifier.focusRequester(listFocus) else Modifier)
+                                .then(
+                                    when (index) {
+                                        0 -> Modifier.focusRequester(firstRow)
+                                            .atTheEnd(Key.DirectionUp, toLast.takeIf { lastItem == null })
+                                        queue.lastIndex -> Modifier.focusRequester(lastRow).atTheEnd(Key.DirectionDown, toFirst)
+                                        else -> Modifier
+                                    },
+                                ),
                             onClick = {
                                 playChannelId(item.id)
                                 channelListVisible = false
@@ -1564,8 +1589,8 @@ private fun PlayerBackButton(
 private fun ChannelListRow(
     item: PlaybackQueue.Item,
     playing: Boolean,
-    focusRequester: FocusRequester?,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     number: String? = null,
     leadingLabel: String? = null,
 ) {
@@ -1577,9 +1602,8 @@ private fun ChannelListRow(
     }
     val fg = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
-            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .background(bg)
             .clickable(onClick = onClick)
@@ -1603,6 +1627,16 @@ private fun ChannelListRow(
         Spacer(Modifier.width(12.dp))
         Text(item.name, style = MaterialTheme.typography.titleMedium, color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
+}
+
+/**
+ * What [key] does at the end of the channel list, if anything. By a press of its own, as in the guide:
+ * held down, the key stops there.
+ */
+private fun Modifier.atTheEnd(key: Key, jump: (() -> Unit)?): Modifier = if (jump == null) this else onPreviewKeyEvent { event ->
+    val here = event.type == KeyEventType.KeyDown && event.key == key
+    if (here && event.nativeKeyEvent.repeatCount == 0) jump()
+    here
 }
 
 private enum class Panel { NONE, SUBTITLES, AUDIO, QUALITY, ASPECT }

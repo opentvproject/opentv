@@ -175,7 +175,7 @@
     <string name="settings_channel_numbers_title">شماره کانال‌ها</string>
     <string name="settings_channel_numbers_subtitle">شماره‌ای جلوی هر کانال. اگر ارائه‌دهنده شما شماره‌ای ندهد، OpenTV کانال‌های فهرست را می‌شمارد. هنگام تماشا، با کنترل شماره‌ای وارد کنید تا به آن کانال بروید.</string>
     <string name="settings_guide_goes_round_title">پرش از آخرین کانال به اولین</string>
-    <string name="settings_guide_goes_round_subtitle">در راهنما، دکمه پایین روی آخرین کانال به اولین کانال می‌رود و دکمه بالا روی اولین کانال به آخرین. برای رسیدن به دکمه‌های بالای راهنما، راست و سپس بالا را بزنید.</string>
+    <string name="settings_guide_goes_round_subtitle">در راهنما و در فهرست کانال‌های پخش‌کننده، دکمه پایین روی آخرین کانال به اولین کانال می‌رود و دکمه بالا روی اولین کانال به آخرین. برای رسیدن به دکمه‌های بالای راهنما، راست و سپس بالا را بزنید.</string>
     <string name="settings_live_preview_title">پیش‌نمایش زنده در راهنما</string>
     <string name="settings_live_preview_subtitle">تلویزیون زنده را در قاب پیش‌نمایش پخش می‌کند. اگر راهنما روی دستگاه‌های قدیمی‌تر تکه‌تکه می‌شود، این گزینه را خاموش کنید.</string>
     <string name="settings_preview_sound_title">صدای پیش‌نمایش</string>

@@ -175,7 +175,7 @@
     <string name="settings_channel_numbers_title">Čísla kanálů</string>
     <string name="settings_channel_numbers_subtitle">Číslo před každým kanálem. Pokud poskytovatel žádná neuvádí, OpenTV očísluje kanály v seznamu podle pořadí. Při sledování zadejte číslo na ovladači a přejdete na daný kanál.</string>
     <string name="settings_guide_goes_round_title">Přeskočit z posledního kanálu na první</string>
-    <string name="settings_guide_goes_round_subtitle">V průvodci vede Dolů na posledním kanálu na první a Nahoru na prvním na poslední. K tlačítkům nad průvodcem se dostanete stisknutím Doprava a potom Nahoru.</string>
+    <string name="settings_guide_goes_round_subtitle">V průvodci a v seznamu kanálů v přehrávači vede Dolů na posledním kanálu na první a Nahoru na prvním na poslední. K tlačítkům nad průvodcem se dostanete stisknutím Doprava a potom Nahoru.</string>
     <string name="settings_live_preview_title">Živý náhled v průvodci</string>
     <string name="settings_live_preview_subtitle">Přehrávat živé vysílání v panelu náhledu. Pokud průvodce na starším zařízení seká, tuto možnost vypněte.</string>
     <string name="settings_preview_sound_title">Zvuk náhledu</string>
