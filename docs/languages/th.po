@@ -2900,7 +2900,7 @@ msgstr "สำหรับผู้ให้บริการแต่ละร
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "ปิด เปิด ผู้ให้บริการ หยุดชั่วคราว เพลย์ลิสต์ disable enable provider"
+msgstr "ปิด เปิด ผู้ให้บริการ หยุดชั่วคราว เพลย์ลิสต์ disable enable provider ปิดเพลย์ลิสต์ชั่วคราว ปิดชั่วคราว"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "ลิงก์ไปยังการตั้งค่านี้"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "ซ่อน ภาพยนตร์ ซีรีส์ ทีวีสด หนัง ผู้ให้บริการ เนื้อหา vod sync"
+msgstr "ซ่อน ภาพยนตร์ ซีรีส์ ทีวีสด หนัง ผู้ให้บริการ เนื้อหา vod sync เอาแต่ทีวีสด ไม่เอาหนัง ไม่เอาซีรีส์ ซ่อนซีรีส์ ปิดหนัง movies series"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "เพลย์ลิสต์และจูนเนอร์ทีว
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "hls ts mpegts mpeg-ts m3u8 รูปแบบ เล่นไม่ได้ จอดำ ดูไม่ได้"
+msgstr "hls ts mpegts mpeg-ts m3u8 รูปแบบ เล่นไม่ได้ จอดำ ดูไม่ได้ เปิดช่องไม่ได้ ดูช่องไม่ได้ เปิดไม่ขึ้น เล่นไม่ขึ้น ภาพไม่ขึ้น มีแต่เสียงไม่มีภาพ จอมืด ช่องไม่ติด ภาพไม่มา ช่องไม่เล่น"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "มีเฉพาะกับการเข้าสู่ระบบ
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "ลบ ผู้ให้บริการ เปลี่ยนรหัสผ่าน ชื่อผู้ใช้ เข้าสู่ระบบใหม่ แก้ไข"
+msgstr "ลบ ผู้ให้บริการ เปลี่ยนรหัสผ่าน ชื่อผู้ใช้ เข้าสู่ระบบใหม่ แก้ไข ลบเพลย์ลิสต์ เปลี่ยนเพลย์ลิสต์ แก้ไขเพลย์ลิสต์ แก้ลิงค์ เปลี่ยนลิงค์ ออกจากระบบ ล็อกเอาท์ logout เปลี่ยนผู้ให้บริการ แก้รหัสผ่าน ลบบัญชี ลบลิสต์เก่า"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "ถ้าเซิร์ฟเวอร์ของคุณเองไ
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream codes ล็อกอิน host port username password url เซิร์ฟเวอร์"
+msgstr "xtream codes ล็อกอิน host port username password url เซิร์ฟเวอร์ ล็อคอินไม่ได้ ล๊อคอิน ล๊อกอิน ใส่ยูสเซอร์ พาสเวิร์ด login รหัสไม่ถูกต้อง"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "ข้อมูลเข้าสู่ระบบที่ผู้ใ
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u m3u8 เพลย์ลิสต์ playlist ไฟล์ ลิงก์ url เพิ่ม"
+msgstr "m3u m3u8 เพลย์ลิสต์ playlist ไฟล์ ลิงก์ url เพิ่ม ใส่ลิ้งค์ เพิ่มลิงค์ เพลลิสต์ เพิ่มลิสต์ วิธีเพิ่มช่อง ใส่ช่อง วางลิงค์ ใส่ลิงค์ตรงไหน ใส่ลิงก์ตรงไหน"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr "ที่อยู่ของเพลย์ลิสต์ .m3u หร
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac portal พอร์ทัล ministra mag stb emu"
+msgstr "mac portal พอร์ทัล ministra mag stb emu macaddress แมคแอดเดรส"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3019,7 +3019,7 @@ msgstr "ที่อยู่ของพอร์ทัล และที่�
 #. Not shown: words somebody may type to find this setting
 #: settings/#own-server
 msgid "plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"
-msgstr "plex jellyfin emby hdhomerun มีเดียเซิร์ฟเวอร์ nas เสาอากาศ จูนเนอร์"
+msgstr "plex jellyfin emby hdhomerun มีเดียเซิร์ฟเวอร์ nas เสาอากาศ จูนเนอร์ ทีวีดิจิตอล กล่องดิจิตอล หนังในคอม"
 
 #: settings/#own-server
 msgid "Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password."
@@ -3032,7 +3032,7 @@ msgstr "OpenTV ไม่เก็บรหัสผ่านของคุณ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "หมดอายุ จำนวนเชื่อมต่อ เช็ก บัญชี แพ็กเกจ expiry"
+msgstr "หมดอายุ จำนวนเชื่อมต่อ เช็ก บัญชี แพ็กเกจ expiry เช็ควันหมดอายุ หมดอายุวันไหน ต่ออายุ เหลือกี่วัน เช็คลิงค์ ดูได้กี่เครื่อง แพคเกจ เข้าไม่ได้ ล็อกอินไม่ได้ เข้าสู่ระบบไม่ได้ เช็คบัญชี เหลืออีกกี่วัน"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider} หรือ {Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "qr code คิวอาร์ จับคู่ โทรศัพท์ พิมพ์ รีโมต"
+msgstr "qr code คิวอาร์ จับคู่ โทรศัพท์ พิมพ์ รีโมต ใช้มือถือพิมพ์ พิมพ์ในมือถือ พิมพ์บนมือถือ พิมพ์ลำบาก สแกนคิวอาร์โค้ด"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3066,7 +3066,7 @@ msgstr "หน้านี้มาจากทีวีของคุณเอ
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide-url
 msgid "epg url xmltv guide address"
-msgstr "epg url xmltv ผังรายการ ที่อยู่ ลิงก์"
+msgstr "epg url xmltv ผังรายการ ที่อยู่ ลิงก์ ลิงค์ ลิ้งค์ ใส่ผังรายการ ผังไม่ขึ้น"
 
 #: settings/#provider-guide-url settings/#add-on-manifest-url settings/#tmdb-api-key
 msgid "Empty"
@@ -3087,7 +3087,7 @@ msgstr "เพิ่มผังอื่นได้ที่ <a>{Settings} →
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 forbidden ถูกบล็อก user agent header เล่นไม่ได้"
+msgstr "403 forbidden ถูกบล็อก user agent header เล่นไม่ได้ useragent โดนบล็อก ดูไม่ได้ทุกช่อง ทุกช่องดูไม่ได้ เปิดไม่ได้ทุกช่อง ช่องเปิดไม่ได้"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3104,7 +3104,7 @@ msgstr "ภาพยนตร์และซีรีส์เล่นด้ว
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-timezone
 msgid "time zone catch-up catchup wrong time archive hours off"
-msgstr "เขตเวลา ย้อนหลัง เวลาผิด คลาดเคลื่อน catch-up catchup"
+msgstr "เขตเวลา ย้อนหลัง เวลาผิด คลาดเคลื่อน catch-up catchup timezone โซนเวลา ไทม์โซน ย้อนหลังเวลาไม่ตรง"
 
 #: settings/#provider-timezone
 msgid "Your device’s time"
@@ -3129,7 +3129,7 @@ msgstr "ภาพยนตร์และซีรีส์จากแอดอ
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio addon แอดออน manifest url ปลั๊กอิน ส่วนเสริม เพิ่ม"
+msgstr "stremio addon แอดออน manifest url ปลั๊กอิน ส่วนเสริม เพิ่ม add-on ลงแอดออน"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "ดูว่ามีอะไรฉายและฉายเมื่
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg อัปเดต รีเฟรช ช่วงเวลา อัตโนมัติ เบื้องหลัง"
+msgstr "epg อัปเดต รีเฟรช ช่วงเวลา อัตโนมัติ เบื้องหลัง อัปเดตผังรายการ อัพเดทอัตโนมัติ ประหยัดเน็ต เปลืองเน็ต กินเน็ต ประหยัดดาต้า"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3, 6, 12 หรือ 24 ชั่วโมง"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg รีเฟรช โหลดใหม่ ผังว่าง ไม่มีผังรายการ ไม่ขึ้น"
+msgstr "epg รีเฟรช โหลดใหม่ ผังว่าง ไม่มีผังรายการ ไม่ขึ้น อัพเดทผังรายการ อัพเดตผังรายการ ผังรายการไม่ขึ้น ผังรายการว่าง โหลดผังใหม่ refresh"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3184,7 +3184,7 @@ msgstr "ออกจากหน้านี้ได้ระหว่างร
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-one-guide
 msgid "epg download one single guide cancel stop"
-msgstr "epg ดาวน์โหลด ผังเดียว ยกเลิก หยุด"
+msgstr "epg ดาวน์โหลด ผังเดียว ยกเลิก หยุด อัพเดทผัง โหลดผังไม่สำเร็จ"
 
 #: settings/#update-one-guide
 msgid "Next to each guide: fetches only this one, and shows how far it is. While it runs, the button says “{Cancel}”."
@@ -3201,7 +3201,7 @@ msgstr "ใช้ได้เฉพาะเมื่อผังนั้นเ
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide
 msgid "epg provider guide disable xmltv stalker mac portal"
-msgstr "epg ผังของผู้ให้บริการ ปิด xmltv stalker mac portal"
+msgstr "epg ผังของผู้ให้บริการ ปิด xmltv stalker mac portal ตารางรายการไม่ขึ้น ผังไม่ขึ้น ผังรายการผิด เปลี่ยนผังรายการ"
 
 #: settings/#provider-guide
 msgid "The guide of your provider"
@@ -3222,7 +3222,7 @@ msgstr "OpenTV อ่านผังของพอร์ทัลที่ใ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#free-guides
 msgid "free epg uk us usa canada australia xmltv no guide information"
-msgstr "ผังรายการฟรี free epg uk usa canada australia xmltv ไม่มีข้อมูล"
+msgstr "ผังรายการฟรี free epg uk usa canada australia xmltv ไม่มีข้อมูล ผังฟรี แจก ไม่มีข้อมูลรายการ ผังช่องต่างประเทศ"
 
 #: settings/#free-guides
 msgid "The free guides"
@@ -3243,7 +3243,7 @@ msgstr "ผังเหล่านี้มาจากเซิร์ฟเว
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url เพิ่มเอง xmltv xml gz ที่อยู่ ลิงก์ ผังรายการ iptv"
+msgstr "epg url เพิ่มเอง xmltv xml gz ที่อยู่ ลิงก์ ผังรายการ iptv ลิงค์ ลิ้งค์ ใส่ผังรายการ ผังรายการไทย ตารางรายการทีวี ตารางทีวี โปรแกรมทีวี ตารางออกอากาศ"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3281,7 +3281,7 @@ msgstr "สำหรับแต่ละช่อง"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "ซ่อนช่อง ลบช่อง เอาออก ช่องที่ไม่ต้องการ"
+msgstr "ซ่อนช่อง ลบช่อง เอาออก ช่องที่ไม่ต้องการ เอาช่องออก ลบช่องที่ไม่ดู ช่องเยอะเกินไป ไม่อยากเห็นช่อง เอาช่องที่ซ่อนกลับมา เอาช่องกลับมา ยกเลิกซ่อนช่อง ยกเลิกการซ่อน"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3298,7 +3298,7 @@ msgstr "ถ้าช่องอยู่ในหมวดอื่นด้ว
 #. Not shown: words somebody may type to find this setting
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
-msgstr "favorite favourite รายการโปรด ดาว ติดดาว เพิ่ม"
+msgstr "favorite favourite รายการโปรด ดาว ติดดาว เพิ่ม เพิ่มช่องโปรด เพิ่มรายการโปรด ลบรายการโปรด ลบช่องโปรด ช่องที่ชอบ เฟเวอริท กดดาว กดหัวใจ"
 
 #: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
 msgid "Off"
@@ -3315,7 +3315,7 @@ msgstr "ทำได้อีกแบบ: กดช่องค้างไว�
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "ล็อกช่อง pin รหัส ผู้ปกครอง เด็ก บล็อก รหัสผ่าน"
+msgstr "ล็อกช่อง pin รหัส ผู้ปกครอง เด็ก บล็อก รหัสผ่าน ปลดล็อคช่อง ปลดล็อก ล๊อคช่อง ใส่รหัสช่อง ตั้งรหัสช่อง ล็อครหัส ล็อคเด็ก กันเด็กดู"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "สำหรับแต่ละหมวดหมู่"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "ซ่อนหมวดหมู่ กลุ่ม ประเทศ ภาษา ลบ ไม่ต้องการ"
+msgstr "ซ่อนหมวดหมู่ กลุ่ม ประเทศ ภาษา ลบ ไม่ต้องการ ลบหมวดหมู่ เอาหมวดออก ซ่อนกลุ่มช่อง ลบกลุ่ม ช่องต่างประเทศ ดูแต่ช่องไทย ช่องฝรั่ง"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "ในผังรายการ กดหมวดหมู่ค้�
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "ซ่อนหลายหมวด กลุ่ม ประเทศ ติ๊กเลือก จัดการหมวดหมู่"
+msgstr "ซ่อนหลายหมวด กลุ่ม ประเทศ ติ๊กเลือก จัดการหมวดหมู่ ลบหมวดหมู่ ลบกลุ่มช่อง ซ่อนกลุ่ม ช่องเยอะเกินไป ช่องต่างประเทศ เอาแต่ช่องไทย"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "จัดการหมวดหมู่หลายร้อยหม
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "คำนำหน้า แท็ก ประเทศ ซ่อน ภาษา กรอง prefix usa"
+msgstr "คำนำหน้า แท็ก ประเทศ ซ่อน ภาษา กรอง prefix usa ซ่อนช่องต่างประเทศ ลบช่องต่างประเทศ ช่องฝรั่ง ช่องแขก"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "หมวดหมู่ของ “{Live TV}”, “{Shows}” แล�
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "ซ่อนหมวดหมู่ กลุ่ม หนัง ซีรีส์ แนวหนัง ผู้ใหญ่ vod"
+msgstr "ซ่อนหมวดหมู่ กลุ่ม หนัง ซีรีส์ แนวหนัง ผู้ใหญ่ vod ซ่อนหนังผู้ใหญ่ หนังโป๊ ลบหมวดหนัง ซ่อนกลุ่ม adult"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "ซ่อนหมวดหมู่หรือแสดงอีกค
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "เรียง ลำดับ ย้ายหมวดหมู่ กลุ่ม รายการโปรดก่อน"
+msgstr "เรียง ลำดับ ย้ายหมวดหมู่ กลุ่ม รายการโปรดก่อน จัดเรียงหมวดหมู่ เรียงกลุ่มช่อง จัดลำดับช่อง"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3425,7 +3425,7 @@ msgstr "เอาสิ่งที่ดูบ่อยที่สุดไว
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-or-hide-all
 msgid "bulk hide show all categories"
-msgstr "ซ่อนทั้งหมด แสดงทั้งหมด หมวดหมู่ หลายหมวด"
+msgstr "ซ่อนทั้งหมด แสดงทั้งหมด หมวดหมู่ หลายหมวด ช่องเยอะเกินไป ลบทั้งหมด"
 
 #: settings/#show-or-hide-all
 msgid "{Show all} and {Hide all}"
@@ -3446,7 +3446,7 @@ msgstr "หน้าเว็บจากทีวีหรือโทรศั
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "เปลี่ยนชื่อช่อง แก้ชื่อ เรียงลำดับ เบราว์เซอร์ คอมพิวเตอร์ แล็ปท็อป เว็บ"
+msgstr "เปลี่ยนชื่อช่อง แก้ชื่อ เรียงลำดับ เบราว์เซอร์ คอมพิวเตอร์ แล็ปท็อป เว็บ จัดเรียงช่อง เรียงลำดับช่อง จัดลำดับช่อง ย้ายช่อง เลื่อนช่อง สลับตำแหน่งช่อง แก้ชื่อช่อง ตั้งชื่อช่อง จัดช่อง"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3467,7 +3467,7 @@ msgstr "เปลี่ยนชื่อช่องได้ที่นี่
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-categories
 msgid "hide categories browser"
-msgstr "ซ่อนหมวดหมู่ ปิดหมวดหมู่ กลุ่มช่อง เบราว์เซอร์ คอมพิวเตอร์ แล็ปท็อป"
+msgstr "ซ่อนหมวดหมู่ ปิดหมวดหมู่ กลุ่มช่อง เบราว์เซอร์ คอมพิวเตอร์ แล็ปท็อป ลบหมวดหมู่ ลบกลุ่ม"
 
 #: settings/#manager-categories
 msgid "Switch categories off"
@@ -3480,7 +3480,7 @@ msgstr "รูปตาข้างหมวดหมู่ใช้ปิดห
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "เพิ่มเพลย์ลิสต์ m3u xtream เบราว์เซอร์ โทรศัพท์ วาง"
+msgstr "เพิ่มเพลย์ลิสต์ m3u xtream เบราว์เซอร์ โทรศัพท์ วาง เพิ่มช่อง เพิ่มลิงค์ ใส่ลิงค์ วางลิงค์ เพิ่มลิสต์ เพิ่มค่าย"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3497,7 +3497,7 @@ msgstr "ผังรายการจะมาในการอัปเดต
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-nas
 msgid "smb nas share browser"
-msgstr "smb nas แชร์ ไดรฟ์เครือข่าย เบราว์เซอร์"
+msgstr "smb nas แชร์ ไดรฟ์เครือข่าย เบราว์เซอร์ บันทึกลงnas อัดลงnas"
 
 #: settings/#manager-nas
 msgid "Recording to NAS"
@@ -3518,7 +3518,7 @@ msgstr "เลือกได้ว่า OpenTV จะหน้าตาแบ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "หน้าจอสัมผัส รีโมต fire stick โหมดผิด รูปแบบ"
+msgstr "หน้าจอสัมผัส รีโมต fire stick โหมดผิด รูปแบบ โหมดมือถือ โหมดแท็บเล็ต หน้าตาเหมือนมือถือ ทัชสกรีน รีโมทไม่ทำงาน รีโมทกดไม่ได้ ใช้รีโมทไม่ได้"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "OpenTV ถาม Android ว่านี่เป็นทีวีห�
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "ธีม โหมดกลางคืน โหมดมืด โหมดสว่าง สีขาว สีดำ"
+msgstr "ธีม โหมดกลางคืน โหมดมืด โหมดสว่าง สีขาว สีดำ ดาร์กโหมด ดาร์คโหมด darkmode lightmode พื้นหลังสีขาว พื้นหลังสีดำ จอสว่างไป แสบตา ตีม เปลี่ยนธีม"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback} หัวข้อ “{Appearance}�
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "ธีมสี เปลี่ยนสี สีแอป สีปุ่ม color theme accent skin"
+msgstr "ธีมสี เปลี่ยนสี สีแอป สีปุ่ม color theme accent skin ตีม เปลี่ยนธีม สีเมนู สีธีม"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3573,7 +3573,7 @@ msgstr "“{From your wallpaper}” มีในโทรศัพท์แล�
 #. Not shown: words somebody may type to find this setting
 #: settings/#pure-black-background
 msgid "amoled dark night"
-msgstr "amoled โหมดมืด กลางคืน พื้นดำ"
+msgstr "amoled โหมดมืด กลางคืน พื้นดำ พื้นหลังสีดำ จอดำสนิท ดาร์กโหมด darkmode"
 
 #: settings/#pure-black-background
 msgid "Makes the dark background fully black."
@@ -3590,7 +3590,7 @@ msgstr "มีผลเฉพาะเมื่อใช้ธีมมืด"
 #. Not shown: words somebody may type to find this setting
 #: settings/#full-screen
 msgid "status bar navigation bar hide immersive fullscreen"
-msgstr "แถบสถานะ แถบนำทาง ซ่อน เต็มจอ fullscreen immersive"
+msgstr "แถบสถานะ แถบนำทาง ซ่อน เต็มจอ fullscreen immersive ทำให้เต็มจอ ปรับเต็มจอ แถบด้านล่าง แถบด้านบน"
 
 #: settings/#full-screen
 msgid "{Full screen} <em>phone and tablet</em>"
@@ -3611,7 +3611,7 @@ msgstr "ทีวีไม่มีแถบแบบนี้ จึงไม�
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "ซูม ตัวอักษร ใหญ่ขึ้น เล็กลง ตัวหนังสือเล็กเกินไป ใหญ่เกินไป"
+msgstr "ซูม ตัวอักษร ใหญ่ขึ้น เล็กลง ตัวหนังสือเล็กเกินไป ใหญ่เกินไป ปรับขนาดตัวอักษร ปรับขนาดตัวหนังสือ ขยายตัวหนังสือ ขยายตัวอักษร ขยายเมนู เมนูเล็ก มองไม่เห็น คนแก่ ฟอนต์ ผู้สูงอายุ อ่านไม่ออก สายตาไม่ดี ตัวอักษรใหญ่ ตัวหนังสือใหญ่ขึ้น"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3628,7 +3628,7 @@ msgstr "70% ถึง 130% ปรับทีละ 5"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-size
 msgid "zoom scale font text bigger smaller rows more channels"
-msgstr "ซูม ตัวอักษร ขนาดผัง แถว ช่องมากขึ้น ใหญ่ เล็ก"
+msgstr "ซูม ตัวอักษร ขนาดผัง แถว ช่องมากขึ้น ใหญ่ เล็ก แสดงช่องเยอะขึ้น ช่องบนจอน้อย ขยายผังรายการ"
 
 #: settings/#guide-size
 msgid "The same for the guide and the channel list only, on top of the interface size."
@@ -3641,7 +3641,7 @@ msgstr "ลดลงเพื่อเห็นช่องมากขึ้น
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "gboard ค้นหาด้วยเสียง พิมพ์ คีย์บอร์ดบนจอ ภาษา แป้นพิมพ์"
+msgstr "gboard ค้นหาด้วยเสียง พิมพ์ คีย์บอร์ดบนจอ ภาษา แป้นพิมพ์ พิมพ์ภาษาไทยไม่ได้ พิมพ์ไทยไม่ได้ คีบอร์ด keyboard เปลี่ยนคีย์บอร์ด"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback} หัวข้อ “{Typing}”"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "ซ่อนหนัง ซีรีส์ แท็บ เมนู เอาออก vod ส่วนภาพยนตร์"
+msgstr "ซ่อนหนัง ซีรีส์ แท็บ เมนู เอาออก vod ส่วนภาพยนตร์ ไม่ดูหนัง ไม่เอาหนัง เอาหนังออก ดูแต่ทีวีสด ปิดเมนูหนัง ซ่อนซีรีส์ movies series"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "OpenTV จะถามก่อนซ่อนส่วนใด แล�
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "แปลภาษา เปลี่ยนภาษา ภาษาไทย english language"
+msgstr "แปลภาษา เปลี่ยนภาษา ภาษาไทย english language เปลี่ยนเป็นภาษาไทย เปลี่ยนเป็นไทย เมนูภาษาไทย เมนูไทย ภาษาอังกฤษ ตั้งค่าภาษา ตั้งภาษา แปลไทย"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "หน้าจะโหลดใหม่เมื่อคุณเป
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "ช่องซ้ำ ช่องหาย รวมช่อง ความคมชัด hd sd fhd 4k ลำดับ ชื่อ"
+msgstr "ช่องซ้ำ ช่องหาย รวมช่อง ความคมชัด hd sd fhd 4k ลำดับ ชื่อ แยกช่อง ช่องเหมือนกัน ช่องไม่ครบ"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3725,7 +3725,7 @@ msgstr "{Original playlist}, รวมและจัดระเบียบ"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-layout
 msgid "epg timeline view rows"
-msgstr "epg ไทม์ไลน์ มุมมอง แถว ตาราง รายชื่อ"
+msgstr "epg ไทม์ไลน์ มุมมอง แถว ตาราง รายชื่อ ตารางรายการทีวี เปลี่ยนมุมมองช่อง รายชื่อแบบง่าย รูปแบบรายการ"
 
 #: settings/#channel-layout
 msgid "The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now."
@@ -3742,7 +3742,7 @@ msgstr "โทรศัพท์ที่ถือแนวตั้งจะแ
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "ช่องมากขึ้น แถวเล็กลง กะทัดรัด เมนูข้าง"
+msgstr "ช่องมากขึ้น แถวเล็กลง กะทัดรัด เมนูข้าง ซ่อนเมนูข้าง แสดงช่องเยอะขึ้น ช่องบนจอน้อย"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "ไม่มีผลอะไรกับโทรศัพท์ที
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "เลขช่อง ลำดับ กดตัวเลข ปุ่มตัวเลข รีโมต เปลี่ยนช่อง"
+msgstr "เลขช่อง ลำดับ กดตัวเลข ปุ่มตัวเลข รีโมต เปลี่ยนช่อง ซ่อนเลขช่อง เอาเลขช่องออก ช่องไม่มีเลข กดเลขช่อง ใส่เลขช่อง เบอร์ช่อง"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3776,7 +3776,7 @@ msgstr "เลขที่ OpenTV นับให้คือตำแหน่�
 #. Not shown: words somebody may type to find this setting
 #: settings/#jump-from-last-to-first
 msgid "loop wrap around endless circular scroll end top bottom"
-msgstr "วนรอบ เลื่อนต่อ บนสุด ล่างสุด ช่องสุดท้าย ช่องแรก loop"
+msgstr "วนรอบ เลื่อนต่อ บนสุด ล่างสุด ช่องสุดท้าย ช่องแรก loop วนช่อง วนกลับ"
 
 #: settings/#jump-from-last-to-first
 msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
@@ -3797,7 +3797,7 @@ msgstr "หากต้องการไปที่ปุ่มเหนือ
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-preview-channel
 msgid "pip small window mini player browse"
-msgstr "pip หน้าต่างเล็ก จอเล็ก ตัวอย่าง เลือกดู"
+msgstr "pip หน้าต่างเล็ก จอเล็ก ตัวอย่าง เลือกดู พรีวิว preview ตัวอย่างช่อง"
 
 #: settings/#guide-preview-channel
 msgid "The channel you were watching"
@@ -3818,7 +3818,7 @@ msgstr "ต้องค้างไฮไลต์นานแค่ไหนภ
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "จอเล็ก pip หน้าต่างเล็ก ตัวอย่าง ช้า กระตุก"
+msgstr "จอเล็ก pip หน้าต่างเล็ก ตัวอย่าง ช้า กระตุก ปิดพรีวิว preview ปิดจอเล็ก ปิดตัวอย่าง ปิดภาพตัวอย่าง ตัวอย่างช่อง ใช้เน็ตเยอะ ประหยัดเน็ต เปลืองดาต้า เน็ตมือถือ"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "ตัวอย่างสดนับเป็นหนึ่งกา
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "ไม่มีเสียง ปิดเสียง เสียงผังรายการ เงียบ mute"
+msgstr "ไม่มีเสียง ปิดเสียง เสียงผังรายการ เงียบ mute ช่องไม่มีเสียง ไม่ได้ยินเสียง เปิดเสียง เสียงพรีวิว เสียงในผัง เสียงเงียบ ปิดเสียงจอเล็ก"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3856,7 +3856,7 @@ msgstr "เมื่อปิด ช่องในภาพเล็กจะ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#progress-bars-and-strength-marks
 msgid "signal bars green yellow red dots quality slow"
-msgstr "แถบสัญญาณ สีเขียว เหลือง แดง จุด คุณภาพ ช้า"
+msgstr "แถบสัญญาณ สีเขียว เหลือง แดง จุด คุณภาพ ช้า จุดสีเขียว จุดเขียว จุดแดง แถบสี"
 
 #: settings/#progress-bars-and-strength-marks
 msgid "The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor."
@@ -3873,7 +3873,7 @@ msgstr "เครื่องหมายจะขึ้นเมื่อเค
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-the-description-first
 msgid "info details plot double press"
-msgstr "คำอธิบาย ข้อมูล รายละเอียด เรื่องย่อ กดสองครั้ง"
+msgstr "คำอธิบาย ข้อมูล รายละเอียด เรื่องย่อ กดสองครั้ง อ่านเรื่องย่อก่อน"
 
 #: settings/#show-the-description-first
 msgid "A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it."
@@ -3886,7 +3886,7 @@ msgstr "คุณชอบอ่านก่อนดู หรือเปิ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-history
 msgid "catch-up catchup archive past replay days back"
-msgstr "ย้อนหลัง catch-up ประวัติ รายการเก่า กี่วัน"
+msgstr "ย้อนหลัง catch-up ประวัติ รายการเก่า กี่วัน ย้อนหลังกี่วัน"
 
 #: settings/#guide-history
 msgid "How long OpenTV keeps programmes that are over."
@@ -3899,7 +3899,7 @@ msgstr "ในเวอร์ชันนี้ผังรายการเร
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "คำบรรยาย ซับ ซับไตเติล cc captions เปิด ปิด"
+msgstr "คำบรรยาย ซับ ซับไตเติล cc captions เปิด ปิด เปิดซับ ไม่เอาซับ ไม่มีซับ ซับไม่ขึ้น คำบรรยายไม่ขึ้น subtitles เอาตัวหนังสือข้างล่างออก"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3920,7 +3920,7 @@ msgstr "สำหรับสิ่งที่กำลังดูตอนน
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-devices-caption-style
 msgid "captions font accessibility android style"
-msgstr "ซับ ฟอนต์ การช่วยเหลือพิเศษ รูปแบบ android captions"
+msgstr "ซับ ฟอนต์ การช่วยเหลือพิเศษ รูปแบบ android captions เปลี่ยนฟอนต์ซับ รูปแบบซับ"
 
 #: settings/#use-this-devices-caption-style
 msgid "Draws subtitles in the style that is set in Android itself. The rows below change it for OpenTV alone, and switch this off by themselves."
@@ -3929,7 +3929,7 @@ msgstr "แสดงคำบรรยายในรูปแบบที่ต
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "ซับ ขนาดตัวอักษร ใหญ่ เล็ก คำบรรยายเล็กเกินไป"
+msgstr "ซับ ขนาดตัวอักษร ใหญ่ เล็ก คำบรรยายเล็กเกินไป ซับเล็กเกินไป ซับใหญ่เกินไป ปรับขนาดซับ เพิ่มขนาดซับ ขยายซับ ซับตัวเล็ก ตัวหนังสือซับ"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3946,7 +3946,7 @@ msgstr "50% ถึง 250% ปรับทีละ 10"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-colour
 msgid "captions color font subtitles"
-msgstr "ซับ สีซับ สีตัวอักษร คำบรรยาย ฟอนต์"
+msgstr "ซับ สีซับ สีตัวอักษร คำบรรยาย ฟอนต์ เปลี่ยนสีซับ ซับสีเหลือง สีคำบรรยาย"
 
 #: settings/#subtitle-colour
 msgid "“{As sent}” keeps the colours of the channel: some give every speaker a colour of their own."
@@ -3959,7 +3959,7 @@ msgstr "สี{Yellow}อ่านง่ายบนภาพสว่าง ส
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-background
 msgid "captions box shade black bar subtitles hard to read"
-msgstr "ซับ พื้นหลังคำบรรยาย แถบดำ อ่านยาก มองไม่ชัด"
+msgstr "ซับ พื้นหลังคำบรรยาย แถบดำ อ่านยาก มองไม่ชัด ซับอ่านยาก อ่านซับไม่ออก ซับมีพื้นดำ"
 
 #: settings/#subtitle-background
 msgid "What is behind the letters."
@@ -3972,7 +3972,7 @@ msgstr "อ่านคำบรรยายไม่ออกบนภาพส
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-edge
 msgid "captions border stroke font subtitles"
-msgstr "ซับ ขอบตัวอักษร เส้นขอบ เงา ฟอนต์"
+msgstr "ซับ ขอบตัวอักษร เส้นขอบ เงา ฟอนต์ ขอบซับ เงาซับ ฟอนต์ซับ"
 
 #: settings/#subtitle-edge
 msgid "A line or a shadow around the letters, so that they stand out."
@@ -3981,7 +3981,7 @@ msgstr "เส้นหรือเงารอบตัวอักษร ช�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "ซับ ตำแหน่ง เลื่อนขึ้น เลื่อนลง คำบรรยาย"
+msgstr "ซับ ตำแหน่ง เลื่อนขึ้น เลื่อนลง คำบรรยาย เลื่อนซับขึ้น ย้ายซับ ซับบังจอ ซับอยู่ต่ำ ซับสูงไป"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "บางช่องส่งคำบรรยายเป็นรู
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "อินโทร ความเดิม เครดิตเปิดเรื่อง ข้ามอัตโนมัติ intro"
+msgstr "อินโทร ความเดิม เครดิตเปิดเรื่อง ข้ามอัตโนมัติ intro ข้ามเพลงเปิดเรื่อง ข้ามไตเติ้ล ข้ามไตเติล ข้ามเครดิต skip"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4040,7 +4040,7 @@ msgstr "ส่งหมายเลขสาธารณะของซีรี
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "เปิดแอป เริ่มเครื่อง เล่นอัตโนมัติ ช่องล่าสุด boot"
+msgstr "เปิดแอป เริ่มเครื่อง เล่นอัตโนมัติ ช่องล่าสุด boot เปิดมาเข้าช่องเลย เปิดมาเจอช่องเดิม จำช่องล่าสุด ช่องสุดท้ายที่ดู"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4057,7 +4057,7 @@ msgstr "{Settings} → {Display & playback} หัวข้อ “{Playback}”"
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-live-tv-on-favourites
 msgid "favorites start startup launch home"
-msgstr "รายการโปรด favorites เปิดแอป หน้าแรก เริ่มต้น"
+msgstr "รายการโปรด favorites เปิดแอป หน้าแรก เริ่มต้น ตั้งหน้าแรก เปิดมาเจอช่องโปรด เริ่มที่รายการโปรด"
 
 #: settings/#open-live-tv-on-favourites
 msgid "Live TV opens on your favourites instead of the first category."
@@ -4070,7 +4070,7 @@ msgstr "ถ้ายังไม่มีรายการโปรด จะ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "ออก ปิดแอป ยืนยัน ปุ่มย้อนกลับ exit"
+msgstr "ออก ปิดแอป ยืนยัน ปุ่มย้อนกลับ exit ออกจากแอพ ออกจากแอป วิธีออก ออกยังไง กดออก back ปิดแอพ"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4079,7 +4079,7 @@ msgstr "กดย้อนกลับในหน้าแรกจะถาม
 #. Not shown: words somebody may type to find this setting
 #: settings/#play-channels-in-an-external-player
 msgid "vlc mx player other app default player"
-msgstr "vlc mx player แอปอื่น เครื่องเล่นภายนอก ค่าเริ่มต้น"
+msgstr "vlc mx player แอปอื่น เครื่องเล่นภายนอก ค่าเริ่มต้น เปิดด้วยแอพอื่น เล่นด้วยแอพอื่น เปลี่ยนเครื่องเล่น เปลี่ยนตัวเล่น ตัวเล่นอื่น external"
 
 #: settings/#play-channels-in-an-external-player
 msgid "A live channel opens in another video app on your device, such as VLC or MX Player."
@@ -4096,7 +4096,7 @@ msgstr "กดช่องค้างไว้แล้วเลือก “{W
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
 msgid "channel up down reverse remote ch+ ch- swap zap"
-msgstr "ปุ่มเปลี่ยนช่อง ขึ้น ลง สลับ กลับด้าน รีโมต ch+ ch-"
+msgstr "ปุ่มเปลี่ยนช่อง ขึ้น ลง สลับ กลับด้าน รีโมต ch+ ch- ปุ่มขึ้นลงสลับกัน ปุ่มเปลี่ยนช่องสลับกัน ปุ่มสลับกัน ปุ่มกลับด้าน ปุ่มกลับกัน สลับปุ่ม กดขึ้นแล้วลง กดขึ้นแต่ช่องลง"
 
 #: settings/#invert-channel-change-buttons
 msgid "Swaps what CH+ and CH− do. At the start CH+ goes to the next channel in the list and CH− to the one before."
@@ -4113,7 +4113,7 @@ msgstr "ปุ่มลูกศรมี <a>หน้าของตัวเ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "afr เฟรมเรต refresh rate ภาพกระตุก สะดุด 50hz 60hz 24p"
+msgstr "afr เฟรมเรต refresh rate ภาพกระตุก สะดุด 50hz 60hz 24p ดูบอลกระตุก ภาพไม่ลื่น ภาพเคลื่อนไหวกระตุก framerate รีเฟรชเรท"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "ทีวีบางรุ่นจะดับไปครู่หน
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "เสียงไม่ตรงปาก ลิปซิงค์ เสียงช้า เสียงเร็ว บลูทูธ ซาวด์บาร์"
+msgstr "เสียงไม่ตรงปาก ลิปซิงค์ เสียงช้า เสียงเร็ว บลูทูธ ซาวด์บาร์ ภาพกับเสียงไม่ตรงกัน เสียงไม่ตรงกับภาพ เสียงช้ากว่าภาพ เสียงมาก่อนภาพ ปากไม่ตรงกับเสียง เสียงดีเลย์ lipsync soundbar bluetooth ลำโพงบลูทูธ audiodelay เสียงไม่ซิงค์ เสียงเร็วกว่าภาพ ปากกับเสียงไม่ตรงกัน"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "ค่านี้จำไว้ใช้กับทุกอย่า
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "บัฟเฟอร์ IPTV กระตุก ค้าง สะดุด โหลดนาน เน็ตช้า buffering"
+msgstr "บัฟเฟอร์ IPTV กระตุก ค้าง สะดุด โหลดนาน เน็ตช้า buffering หมุนตลอด โหลดช้า โหลดไม่ขึ้น ดูไม่ลื่น ติดๆดับๆ แลค lag อืด บัพเฟอร์ ขึ้นหมุนๆ ภาพสะดุดบ่อย หมุนโหลดนาน"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4184,7 +4184,7 @@ msgstr "สำหรับภาพยนตร์ มีผลตั้งแ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "ฮาร์ดแวร์ ซอฟต์แวร์ ถอดรหัส จอเขียว จอดำ codec hevc h265"
+msgstr "ฮาร์ดแวร์ ซอฟต์แวร์ ถอดรหัส จอเขียว จอดำ codec hevc h265 มีเสียงไม่มีภาพ มีเสียงแต่ไม่มีภาพ ภาพดำ ภาพแตก ภาพเพี้ยน สีเพี้ยน ภาพเป็นสีเขียว decoder ซอฟแวร์ blackscreen"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "ช้ากว่า และกล่องที่ไม่แร�
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb โปสเตอร์ หน้าปก ภาพ นักแสดง เรื่องย่อ metadata"
+msgstr "tmdb โปสเตอร์ หน้าปก ภาพ นักแสดง เรื่องย่อ metadata ปกหนังไม่ขึ้น รูปปกไม่ขึ้น รูปไม่ขึ้น ไม่มีปกหนัง รูปหนัง"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "คุณจะได้คีย์จากเว็บไซต์ TM
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "ตั้งเวลาปิด อัตโนมัติ นอน กลางคืน ปิดเอง sleep timer"
+msgstr "ตั้งเวลาปิด อัตโนมัติ นอน กลางคืน ปิดเอง sleep timer ตั้งเวลาปิดทีวี ตั้งเวลาปิดเครื่อง ตั้งปิดทีวี ตั้งปิดเอง ปิดทีวีอัตโนมัติ ดูแล้วหลับ ปิดเองตอนหลับ เปิดทิ้งไว้ นับถอยหลังปิด"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4243,7 +4243,7 @@ msgstr "การเปลี่ยนช่อง ตัวอย่าง ก�
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-tuning
 msgid "zap zapping channel change speed slow fast delay"
-msgstr "เปลี่ยนช่อง ช้า เร็ว หน่วง ดีเลย์ zap"
+msgstr "เปลี่ยนช่อง ช้า เร็ว หน่วง ดีเลย์ zap เปลี่ยนช่องช้า เปลี่ยนช่องเร็วขึ้น เปลี่ยนช่องให้เร็วขึ้น เปลี่ยนช่องนาน กดเปลี่ยนช่องแล้วรอนาน"
 
 #: settings/#wait-before-tuning
 msgid "350 ms"
@@ -4293,7 +4293,7 @@ msgstr "มีผลเฉพาะเมื่อตัวอย่าง <a>�
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "autostart เปิดอัตโนมัติ บูต เปิดเครื่อง เปิดทีวี เริ่มเอง"
+msgstr "autostart เปิดอัตโนมัติ บูต เปิดเครื่อง เปิดทีวี เริ่มเอง เปิดทีวีแล้วเข้าแอพเลย เปิดเครื่องแล้วเข้าแอพ เปิดทีวีเข้าแอพ เปิดเครื่องเข้าแอพ เปิดแอพอัตโนมัติ เปิดทีวีแล้วเข้าแอปเลย"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "เรื่องนี้ต้องใช้สิทธิ์ “�
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "เตือน แจ้งเตือน ปลุก ล่วงหน้า notification reminder"
+msgstr "เตือน แจ้งเตือน ปลุก ล่วงหน้า notification reminder ตั้งแจ้งเตือน ตั้งปลุก เตือนก่อนรายการเริ่ม เตือนดูบอล เตือนความจำ"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "การเตือนที่ <a>เปลี่ยนช่อง�
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "สิทธิ์ การแจ้งเตือน ไม่ทำงาน มาช้า ไม่เตือน"
+msgstr "สิทธิ์ การแจ้งเตือน ไม่ทำงาน มาช้า ไม่เตือน ไม่แจ้งเตือน แจ้งเตือนไม่ขึ้น แจ้งเตือนไม่มา แจ้งเตือนไม่ทำงาน เปิดแจ้งเตือน"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4352,7 +4352,7 @@ msgstr "การแจ้งเตือนรายการต้องอา
 #. Not shown: words somebody may type to find this setting
 #: settings/#upcoming-reminders
 msgid "list cancel delete reminder"
-msgstr "รายการเตือน ยกเลิกเตือน ลบ การแจ้งเตือน ตั้งเตือนไว้ reminder"
+msgstr "รายการเตือน ยกเลิกเตือน ลบ การแจ้งเตือน ตั้งเตือนไว้ reminder ยกเลิกแจ้งเตือน ลบแจ้งเตือน ปิดแจ้งเตือน รายการที่ตั้งเตือน"
 
 #: settings/#upcoming-reminders
 msgid "The reminders that are still to come, with a button to cancel each."
@@ -4361,7 +4361,7 @@ msgstr "การแจ้งเตือนที่ยังมาไม่ถ
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "ปุ่มรีโมต ปุ่มลูกศร ตั้งปุ่มเอง กำหนดปุ่ม ทางลัด d-pad"
+msgstr "ปุ่มรีโมต ปุ่มลูกศร ตั้งปุ่มเอง กำหนดปุ่ม ทางลัด d-pad ตั้งค่ารีโมท ตั้งค่าปุ่มรีโมท เปลี่ยนปุ่มรีโมท ปุ่มขึ้นลง ช่องเปลี่ยนเอง เผลอกดเปลี่ยนช่อง กดโดน remote เปลี่ยนช่องเอง"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4398,7 +4398,7 @@ msgstr "ไฟล์เดียวที่มีทุกอย่างที
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "ส่งออก สำรองการตั้งค่า ไฟล์สำรอง usb backup"
+msgstr "ส่งออก สำรองการตั้งค่า ไฟล์สำรอง usb backup แบ็คอัพ แบคอัพ แบ๊คอัพ แบ็กอัป เซฟการตั้งค่า ก่อนลบแอพ ก่อนล้างเครื่อง"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4411,7 +4411,7 @@ msgstr "ก่อนเปลี่ยนเครื่องหรือถอ
 #. Not shown: words somebody may type to find this setting
 #: settings/#include-provider-logins
 msgid "password username login backup secret"
-msgstr "รหัสผ่าน ชื่อผู้ใช้ ข้อมูลเข้าสู่ระบบ สำรอง ความลับ"
+msgstr "รหัสผ่าน ชื่อผู้ใช้ ข้อมูลเข้าสู่ระบบ สำรอง ความลับ สำรองรหัสผ่าน"
 
 #: settings/#include-provider-logins
 msgid "Puts your usernames, passwords and MAC addresses in the file as well, the login of your NAS too."
@@ -4428,7 +4428,7 @@ msgstr "ข้อมูลอยู่ในไฟล์เป็นข้อค
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "นำเข้า กู้คืน โหลดข้อมูลสำรอง เครื่องใหม่ ย้ายเครื่อง"
+msgstr "นำเข้า กู้คืน โหลดข้อมูลสำรอง เครื่องใหม่ ย้ายเครื่อง กู้ข้อมูล กู้คืนการตั้งค่า ดึงข้อมูลกลับ นำเข้าข้อมูล restore ข้อมูลหาย"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4445,7 +4445,7 @@ msgstr "ถ้าคุณบันทึกรายการทีวีลง
 #. Not shown: words somebody may type to find this setting
 #: settings/#backup-nas
 msgid "smb nfs network share backup"
-msgstr "smb nfs ไดรฟ์เครือข่าย สำรอง nas"
+msgstr "smb nfs ไดรฟ์เครือข่าย สำรอง nas แบ็คอัพ แบคอัพ"
 
 #: settings/#backup-nas
 msgid "To your NAS, from your NAS"
@@ -4466,7 +4466,7 @@ msgstr "OpenTV บันทึกรายการอย่างไร หย�
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "ประหยัดแบตเตอรี่ สแตนด์บาย โหมดพัก บันทึกหยุดเอง battery"
+msgstr "ประหยัดแบตเตอรี่ สแตนด์บาย โหมดพัก บันทึกหยุดเอง battery อัดหยุดเอง อัดแล้วหยุด อัดไม่ได้ อัดไม่ติด อัดตอนปิดทีวี อัดตอนปิดเครื่อง บันทึกตอนปิดทีวี ปิดทีวีแล้วอัด"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4504,7 +4504,7 @@ msgstr "ไม่มีในแอปจาก Google Play เพราะแ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#recording-on
 msgid "disable recording dvr pvr record button hide"
-msgstr "ปิดการบันทึก dvr pvr ปุ่มบันทึก ซ่อน"
+msgstr "ปิดการบันทึก dvr pvr ปุ่มบันทึก ซ่อน ซ่อนปุ่มอัด ไม่ใช้อัด ปิดการอัด"
 
 #: settings/#recording-on
 msgid "Switched off, every record button and the list of recordings disappear."
@@ -4525,7 +4525,7 @@ msgstr "ไม่มีอะไรถูกลบ การบันทึก�
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "เผื่อเวลา บันทึกก่อนเวลา เริ่มเร็ว ต้นรายการขาด อัดไม่ทันต้นเรื่อง"
+msgstr "เผื่อเวลา บันทึกก่อนเวลา เริ่มเร็ว ต้นรายการขาด อัดไม่ทันต้นเรื่อง อัดก่อนเวลา"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "0 ถึง 30 นาที"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "เผื่อเวลา ท้ายรายการขาด ตอนจบขาด รายการเกินเวลา จบช้า"
+msgstr "เผื่อเวลา ท้ายรายการขาด ตอนจบขาด รายการเกินเวลา จบช้า อัดเผื่อเวลา อัดไม่จบ อัดไม่ครบ อัดขาด บอลต่อเวลา"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "0 ถึง 60 นาที"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "สลับช่อง บันทึก เชื่อมต่อเดียว ถูกขัดจังหวะ"
+msgstr "สลับช่อง บันทึก เชื่อมต่อเดียว ถูกขัดจังหวะ อัดช่องอื่น อัดไปดูไป ดูช่องอื่นตอนอัด"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "ทำแบบนี้เฉพาะการบันทึกลง
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "timeshift หยุดทีวีสด ย้อนกลับ pause บัฟเฟอร์"
+msgstr "timeshift หยุดทีวีสด ย้อนกลับ pause บัฟเฟอร์ หยุดดูชั่วคราว หยุดไว้ก่อน หยุดสด พอส ไทม์ชิฟต์ ย้อนทีวีสด ย้อนดูสด ย้อนดูประตู"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4614,7 +4614,7 @@ msgstr "มีเฉพาะเมื่อเปิด <a>{Pause & rewind live
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "พื้นที่เก็บข้อมูล ภายในเครื่อง ไฟล์บันทึกอยู่ไหน พื้นที่ว่าง"
+msgstr "พื้นที่เก็บข้อมูล ภายในเครื่อง ไฟล์บันทึกอยู่ไหน พื้นที่ว่าง ไฟล์อัดอยู่ไหน ที่อัดไว้อยู่ไหน เก็บไว้ที่ไหน บันทึกไว้ที่ไหน เปลี่ยนที่เก็บไฟล์ พื้นที่เต็ม พื้นที่ไม่พอ หน่วยความจำเต็ม เมมเต็ม เครื่องเต็ม เลือกที่เก็บ ไฟล์อยู่ไหน"
 
 #: settings/#save-to-device
 msgid "Chosen"
@@ -4635,7 +4635,7 @@ msgstr "ถ้าถอนการติดตั้ง OpenTV ระบบ And
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-smb
 msgid "nas synology windows share network folder smb samba"
-msgstr "nas synology windows แชร์โฟลเดอร์ ไดรฟ์เครือข่าย smb samba"
+msgstr "nas synology windows แชร์โฟลเดอร์ ไดรฟ์เครือข่าย smb samba บันทึกลงnas อัดลงnas อัดลงคอม"
 
 #: settings/#save-to-smb
 msgid "A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login."
@@ -4656,7 +4656,7 @@ msgstr "“{Test connection}” ตรวจเซิร์ฟเวอร์ �
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-nfs
 msgid "nas nfs linux truenas unraid network"
-msgstr "nas nfs linux truenas unraid เครือข่าย"
+msgstr "nas nfs linux truenas unraid เครือข่าย บันทึกลงnas อัดลงnas"
 
 #: settings/#save-to-nfs
 msgid "The same over NFS version 3, for a Synology, TrueNAS or Linux. “{Show its shared folders}” lists what the NAS has to offer."
@@ -4669,7 +4669,7 @@ msgstr "ในการตั้งค่าของ NAS เอง ให้อ
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "แฟลชไดรฟ์ ฮาร์ดดิสก์ภายนอก usb exfat fat32 sd card"
+msgstr "แฟลชไดรฟ์ ฮาร์ดดิสก์ภายนอก usb exfat fat32 sd card บันทึกลงแฟลชไดร์ฟ อัดลงแฟลชไดร์ฟ เสียบแฟลชไดร์ฟ เซฟลงusb แฟรชไดร์ ทรัมไดร์ ฮาร์ดดิสภายนอก external hdd เมมโมรี่การ์ด แฟลชไดร์ฟไม่ขึ้น"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "PIN และสิ่งที่ PIN ช่วยซ่อนไว้
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "รหัสผ่าน ล็อก เด็ก ผู้ปกครอง ลืมรหัส pin"
+msgstr "รหัสผ่าน ล็อก เด็ก ผู้ปกครอง ลืมรหัส pin ตั้งรหัส เปลี่ยนรหัส ยกเลิกรหัส เอารหัสออก ลืมพิน ยกเลิกล็อค ปลดล็อค รหัสล็อค ล็อคเด็ก parental จำรหัสล็อกไม่ได้"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "“{Change PIN}” และ “{Remove PIN}” อยู่ตรงน
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "ผู้ใหญ่ xxx 18+ ซ่อนหมวดหมู่ เด็ก บล็อก"
+msgstr "ผู้ใหญ่ xxx 18+ ซ่อนหมวดหมู่ เด็ก บล็อก ซ่อนช่องผู้ใหญ่ ซ่อนหนังผู้ใหญ่ หนังโป๊ ช่องโป๊ adult เอาช่องผู้ใหญ่ออก"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4720,7 +4720,7 @@ msgstr "สำหรับภาพยนตร์และซีรีส์ �
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-hidden-now-this-session
 msgid "unlock temporarily session show adult"
-msgstr "ปลดล็อกชั่วคราว เซสชัน แสดง ผู้ใหญ่ ที่ซ่อนไว้"
+msgstr "ปลดล็อกชั่วคราว เซสชัน แสดง ผู้ใหญ่ ที่ซ่อนไว้ แสดงช่องที่ซ่อน เลิกซ่อน"
 
 #: settings/#show-hidden-now-this-session
 msgid "Shows the hidden categories for now. When OpenTV starts again, they are hidden again."
@@ -4733,7 +4733,7 @@ msgstr "ซิงค์ระหว่างอุปกรณ์ของคุ
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "ย้ายการตั้งค่า ทีวีเครื่องที่สอง เครื่องใหม่ โคลน คัดลอก"
+msgstr "ย้ายการตั้งค่า ทีวีเครื่องที่สอง เครื่องใหม่ โคลน คัดลอก ย้ายไปทีวีใหม่ ย้ายไปเครื่องใหม่ เปลี่ยนทีวี เปลี่ยนมือถือใหม่ โอนข้อมูลไปอีกเครื่อง ส่งข้อมูลไปอีกเครื่อง ใช้สองเครื่อง ใช้หลายเครื่อง ก๊อปปี้ copy ทีวีเครื่องใหม่"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4767,7 +4767,7 @@ msgstr "ดูภาพยนตร์ต่อในอีกห้อง"
 #. Not shown: words somebody may type to find this setting
 #: settings/#receive
 msgid "code receive import from other device"
-msgstr "รหัส รับข้อมูล นำเข้า จากอุปกรณ์อื่น ย้ายเครื่อง โอนข้อมูล"
+msgstr "รหัส รับข้อมูล นำเข้า จากอุปกรณ์อื่น ย้ายเครื่อง โอนข้อมูล โอนข้อมูลจากเครื่องเก่า"
 
 #: settings/#receive
 msgid "On the other device: choose the one that is sharing, and type its code. If the list stays empty, “{Type in its address}” lets you enter it by hand."
@@ -4784,7 +4784,7 @@ msgstr "บนเครื่องใหม่จะอยู่ในหน้
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas cloud ซิงค์ smb nfs ทุกอุปกรณ์"
+msgstr "nas cloud ซิงค์ smb nfs ทุกอุปกรณ์ sync ซิงก์ ซิงค์ข้อมูล ซิงค์ทุกเครื่อง"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4801,7 +4801,7 @@ msgstr "ระบบเพิ่มอย่างเดียว: รายก�
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-sync-when-the-app-opens
 msgid "automatic sync startup nas"
-msgstr "ซิงค์อัตโนมัติ ซิงค์เอง เปิดแอป nas sync"
+msgstr "ซิงค์อัตโนมัติ ซิงค์เอง เปิดแอป nas sync ซิงก์ ซิงค์ทุกเครื่อง"
 
 #: settings/#auto-sync-when-the-app-opens
 msgid "Does this by itself each time OpenTV opens."
@@ -4814,7 +4814,7 @@ msgstr "หาว่าช่องหยุดเพราะอะไร: เ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "ค้าง กระตุก บัฟเฟอร์ สะดุด แก้อัตโนมัติ buffering"
+msgstr "ค้าง กระตุก บัฟเฟอร์ สะดุด แก้อัตโนมัติ buffering แก้ภาพกระตุก แก้กระตุก แก้ภาพค้าง แก้ค้าง ดูแล้วค้าง ดูแล้วกระตุก ภาพสะดุด หลุดบ่อย ค้างตลอด freeze ทีวีค้าง"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "อยู่ที่หน้านี้จนกว่าจะเส
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "ทดสอบความเร็วเน็ต mbps เชื่อมต่อ wifi ช้า"
+msgstr "ทดสอบความเร็วเน็ต mbps เชื่อมต่อ wifi ช้า เทสเน็ต เช็คเน็ต เช็กเน็ต ทดสอบเน็ต วัดเน็ต เช็คความเร็วเน็ต สปีดเทส speedtest เน็ตกี่เมก ไวไฟ"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "วัดความเร็วเน็ตของคุณกับ
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "เซิร์ฟเวอร์ ผู้ให้บริการ ล่ม ช้า ping"
+msgstr "เซิร์ฟเวอร์ ผู้ให้บริการ ล่ม ช้า ping เซิฟเวอร์ล่ม เซิฟล่ม เซิร์ฟเวอร์ล่ม เช็คเซิร์ฟเวอร์ server"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4849,7 +4849,7 @@ msgstr "เซิร์ฟเวอร์ของผู้ให้บริก
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-copies
 msgid "best copy quality compare fhd hd sd backup"
-msgstr "สำเนาดีที่สุด คุณภาพ เปรียบเทียบ fhd hd sd สำรอง"
+msgstr "สำเนาดีที่สุด คุณภาพ เปรียบเทียบ fhd hd sd สำรอง ช่องสำรอง ภาพชัด เปลี่ยนสตรีม"
 
 #: settings/#test-copies
 msgid "Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “{Choose a different channel}” picks another."
@@ -4858,7 +4858,7 @@ msgstr "เล่นแต่ละสำเนาของช่องเดี
 #. Not shown: words somebody may type to find this setting
 #: settings/#does-a-vpn-help
 msgid "vpn throttling isp slow down blocked"
-msgstr "vpn บีบความเร็ว isp เน็ตช้า ถูกบล็อก"
+msgstr "vpn บีบความเร็ว isp เน็ตช้า ถูกบล็อก วีพีเอ็น เน็ตโดนบล็อก เน็ตไม่แรง เนตช้า"
 
 #: settings/#does-a-vpn-help
 msgid "Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer."
@@ -4871,7 +4871,7 @@ msgstr "คุณคิดว่าผู้ให้บริการอิน
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "ปรับสตรีม ทดสอบ สำเนาดีที่สุด เซิร์ฟเวอร์ ค้าง optimize"
+msgstr "ปรับสตรีม ทดสอบ สำเนาดีที่สุด เซิร์ฟเวอร์ ค้าง optimize กระตุกบ่อย ค้างบ่อย บางช่องกระตุก เน็ตแรงแต่กระตุก ทำยังไงไม่ให้กระตุก ช่องไหนดูได้ เทสช่อง เช็คช่อง"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4892,7 +4892,7 @@ msgstr "ทดสอบทีละสตรีมและรอขณะคุ
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-scope
 msgid "optimise categories all channels"
-msgstr "ปรับสตรีม ทดสอบช่อง เลือกหมวดหมู่ ทุกช่อง รายการโปรด"
+msgstr "ปรับสตรีม ทดสอบช่อง เลือกหมวดหมู่ ทุกช่อง รายการโปรด ทดสอบทุกช่อง เทสช่อง"
 
 #: settings/#optimise-scope
 msgid "What to test"
@@ -4909,7 +4909,7 @@ msgstr "“{Everything}” อาจใช้เวลาหลายคืน �
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-every-night-at-3-am
 msgid "automatic night schedule optimise"
-msgstr "อัตโนมัติ กลางคืน ทุกคืน ตีสาม ตั้งเวลา ปรับสตรีม"
+msgstr "อัตโนมัติ กลางคืน ทุกคืน ตีสาม ตั้งเวลา ปรับสตรีม ทดสอบตอนกลางคืน"
 
 #: settings/#run-every-night-at-3-am
 msgid "Tests at night whatever has waited longest, and stops by morning."
@@ -4935,7 +4935,7 @@ msgstr "ถ้ายังไม่เคยทดสอบ จะไม่ม�
 #. Not shown: words somebody may type to find this setting
 #: settings/#switch-streams-automatically
 msgid "automatic switch copy quality changes by itself buffering"
-msgstr "อัตโนมัติ สลับสำเนา คุณภาพเปลี่ยนเอง บัฟเฟอร์"
+msgstr "อัตโนมัติ สลับสำเนา คุณภาพเปลี่ยนเอง บัฟเฟอร์ ปิดสลับอัตโนมัติ เปลี่ยนความชัดเอง ภาพหยุดเอง ภาพนิ่ง ดูไปสักพักค้าง แล็ก"
 
 #: settings/#switch-streams-automatically
 msgid "When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back."
@@ -4948,7 +4948,7 @@ msgstr "ปิดถ้าอยากตัดสินใจเอง แล�
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-stream-stats-while-watching
 msgid "stats overlay bitrate fps codec info nerds debug"
-msgstr "สถิติ บิตเรต fps codec ข้อมูลเทคนิค debug"
+msgstr "สถิติ บิตเรต fps codec ข้อมูลเทคนิค debug bitrate ข้อมูลช่อง ตัวเลขมุมจอ ตัวเลขบนจอ"
 
 #: settings/#show-stream-stats-while-watching
 msgid "Figures in the corner while you watch: speed, buffer, pictures left out and more. “{Stats}” in the player switches the same thing."
@@ -4961,7 +4961,7 @@ msgstr "คุณอยากรู้ว่าปัญหาอยู่ตร
 #. Not shown: words somebody may type to find this setting
 #: settings/#clear-diagnostics-data
 msgid "reset delete data statistics"
-msgstr "รีเซ็ต ลบข้อมูล ล้างข้อมูล สถิติ ประวัติการเล่น"
+msgstr "รีเซ็ต ลบข้อมูล ล้างข้อมูล สถิติ ประวัติการเล่น ล้างแคช เคลียร์แคช cache reset"
 
 #: settings/#clear-diagnostics-data
 msgid "Forgets how your channels have played, and the results of the tests."
@@ -4978,7 +4978,7 @@ msgstr "เวอร์ชันของคุณ สัญญาอนุญ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "อัปเดต เวอร์ชันใหม่ อัปเกรด ล่าสุด update"
+msgstr "อัปเดต เวอร์ชันใหม่ อัปเกรด ล่าสุด update อัพเดทแอพ อัพเดตแอพ เช็คอัพเดท โหลดเวอร์ชั่นใหม่ version รุ่นใหม่ อัพเกรด อัพเดทแอปยังไง"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "OpenTV ตรวจเองเป็นครั้งคราวด�
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github แจ้งบั๊ก ฟีเจอร์ สัญญาอนุญาต gpl"
+msgstr "github แจ้งบั๊ก ฟีเจอร์ สัญญาอนุญาต gpl แจ้งบัค แจ้งข้อผิดพลาด ติดต่อผู้พัฒนา แอพเด้ง แอพค้าง แอพหลุด บริจาค bug แอปเด้ง แอพมีปัญหา เปิดแอปแล้วเด้งออก"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5012,7 +5012,7 @@ msgstr "สิ่งที่ OpenTV ถามเมื่อเปิดใช�
 #. Not shown: words somebody may type to find this setting
 #: settings/#set-up-from-phone
 msgid "qr code pairing phone setup login remote typing"
-msgstr "qr code คิวอาร์ จับคู่ โทรศัพท์ ตั้งค่า เข้าสู่ระบบ"
+msgstr "qr code คิวอาร์ จับคู่ โทรศัพท์ ตั้งค่า เข้าสู่ระบบ พิมพ์จากมือถือ ใช้มือถือพิมพ์ สแกนด้วยมือถือ"
 
 #: settings/#set-up-from-phone
 msgid "Shown on a TV"
@@ -5037,7 +5037,7 @@ msgstr "โทรศัพท์และทีวีต้องใช้ Wi-Fi
 #. Not shown: words somebody may type to find this setting
 #: settings/#how-will-you-use-opentv
 msgid "tv phone mode remote touch"
-msgstr "ทีวี โทรศัพท์ โหมด รีโมต สัมผัส"
+msgstr "ทีวี โทรศัพท์ โหมด รีโมต สัมผัส โหมดทีวี โหมดมือถือ"
 
 #: settings/#how-will-you-use-opentv
 msgid "The same choice as <a>{Interface mode}</a> in the settings: TV for a remote, or Phone / tablet for your fingers."
@@ -5050,7 +5050,7 @@ msgstr "หน้าแรก"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "ย้ายข้อมูล คัดลอก โคลน ทีวีเครื่องที่สอง กล่องใหม่ ย้ายเครื่อง"
+msgstr "ย้ายข้อมูล คัดลอก โคลน ทีวีเครื่องที่สอง กล่องใหม่ ย้ายเครื่อง ซื้อทีวีใหม่ ทีวีสองเครื่อง ทีวีอีกเครื่อง โอนข้อมูล ก๊อปปี้ copy ทีวีเครื่องใหม่"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "ทีวีเครื่องที่สองหรือกล่
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "นำเข้า ข้อมูลสำรอง กู้คืน เครื่องใหม่ ย้ายเครื่อง backup"
+msgstr "นำเข้า ข้อมูลสำรอง กู้คืน เครื่องใหม่ ย้ายเครื่อง backup กู้ข้อมูล ดึงข้อมูลกลับ restore แบ็คอัพ"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "แถบด้านบนและรายการด้านซ้
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "โหลดใหม่ อัปเดตช่อง ผังรายการ หาย ว่าง"
+msgstr "โหลดใหม่ อัปเดตช่อง ผังรายการ หาย ว่าง ช่องไม่ขึ้น ช่องไม่มา ไม่มีช่อง ช่องว่าง โหลดช่องใหม่ ดึงช่องใหม่ อัพเดทช่อง รีเฟรชช่อง รีโหลด refresh"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,7 +5101,7 @@ msgstr "ทีวีสด: เหนือผังรายการ หรื
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "พรุ่งนี้ เมื่อวาน วันที่ เวลา ข้ามวัน"
+msgstr "พรุ่งนี้ เมื่อวาน วันที่ เวลา ข้ามวัน รายการพรุ่งนี้ รายการวันพรุ่งนี้ รายการเมื่อวาน ผังพรุ่งนี้ ดูผังล่วงหน้า"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
@@ -5114,7 +5114,7 @@ msgstr "เริ่มจากวันนี้และไปได้ล่
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "ผู้ให้บริการ เพลย์ลิสต์ กรอง สลับ ดูเฉพาะราย playlist"
+msgstr "ผู้ให้บริการ เพลย์ลิสต์ กรอง สลับ ดูเฉพาะราย playlist สลับเพลย์ลิสต์ หลายเพลย์ลิสต์ สองเพลย์ลิสต์ สลับผู้ให้บริการ"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5127,7 +5127,7 @@ msgstr "จะแสดงเมื่อคุณมีผู้ให้บร
 #. Not shown: words somebody may type to find this setting
 #: settings/#hold-category
 msgid "hide category long press group"
-msgstr "ซ่อนหมวดหมู่ ปิดหมวดหมู่ กลุ่มช่อง กดค้าง เอาออก"
+msgstr "ซ่อนหมวดหมู่ ปิดหมวดหมู่ กลุ่มช่อง กดค้าง เอาออก ลบหมวดหมู่ เอาหมวดออก ลบกลุ่ม"
 
 #: settings/#hold-category
 msgid "Hold a category"
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → กดช่องค้างไว้ ด้วยปุ
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "กดค้าง ดาว เรียงลำดับ ย้าย รายการโปรด จัดอันดับ"
+msgstr "กดค้าง ดาว เรียงลำดับ ย้าย รายการโปรด จัดอันดับ จัดเรียงช่อง เรียงช่องโปรด ย้ายช่อง เลื่อนช่อง จัดลำดับช่อง ลบรายการโปรด"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5174,7 +5174,7 @@ msgstr "ช่องที่ดูบ่อยที่สุด เรีย�
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-external
 msgid "vlc mx player long press"
-msgstr "vlc mx player กดค้าง เครื่องเล่นอื่น แอปอื่น"
+msgstr "vlc mx player กดค้าง เครื่องเล่นอื่น แอปอื่น เปิดด้วยแอพอื่น external"
 
 #: settings/#guide-external
 msgid "Plays the channel in another video app, once."
@@ -5183,7 +5183,7 @@ msgstr "เล่นช่องในแอปวิดีโออื่นเ
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "epg เวลาผิด ช้า เร็ว ชั่วโมง เลื่อนเวลา เขตเวลา"
+msgstr "epg เวลาผิด ช้า เร็ว ชั่วโมง เลื่อนเวลา เขตเวลา เวลาไม่ตรง เวลาเพี้ยน เวลาเร็ว ปรับเวลา ผังรายการผิดเวลา ผังไม่ตรง ตั้งเวลาผัง ช้าไปชั่วโมง เวลาช้าไปหนึ่งชั่วโมง"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5204,7 +5204,7 @@ msgstr "มีผลกับทุกช่องที่ใช้ผังร
 #. Not shown: words somebody may type to find this setting
 #: settings/#choose-this-channels-guide
 msgid "epg no information missing wrong guide assign map match long press"
-msgstr "epg ไม่มีข้อมูล ผังผิด จับคู่ช่อง กดค้าง"
+msgstr "epg ไม่มีข้อมูล ผังผิด จับคู่ช่อง กดค้าง ผังรายการผิดช่อง ผังผิดช่อง จับคู่ผัง ไม่มีข้อมูลรายการ ผังรายการไม่มา"
 
 #: settings/#choose-this-channels-guide
 msgid "Picks the guide by hand. Search for the channel’s name and choose the entry that fits."
@@ -5221,7 +5221,7 @@ msgstr "“{Match automatically again}” ให้ OpenTV กลับไปจ
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-to-multiview
 msgid "split screen several channels long press"
-msgstr "แบ่งจอ ดูหลายช่อง หลายจอ มัลติวิว กดค้าง split screen"
+msgstr "แบ่งจอ ดูหลายช่อง หลายจอ มัลติวิว กดค้าง split screen multiview แบ่งหน้าจอ สองจอ ดูสองช่องพร้อมกัน"
 
 #: settings/#add-to-multiview
 msgid "Puts the channel next to others on one screen, see <a>{Multiview}</a>."
@@ -5234,7 +5234,7 @@ msgstr "จะแสดงเมื่ออุปกรณ์เล่นสอ
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-whats-on-now
 msgid "long press dvr record"
-msgstr "กดค้าง บันทึก อัดรายการ อัดทันที dvr record"
+msgstr "กดค้าง บันทึก อัดรายการ อัดทันที dvr record อัด อัดตอนนี้ อัดละคร อัดบอล บันทึกรายการทีวี"
 
 #: settings/#record-whats-on-now
 msgid "Record what’s on now"
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → กดรายการในผังรายการ"
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "ตั้งเวลาบันทึก ตั้งเวลาอัด บันทึกล่วงหน้า บันทึกภายหลัง dvr timer"
+msgstr "ตั้งเวลาบันทึก ตั้งเวลาอัด บันทึกล่วงหน้า บันทึกภายหลัง dvr timer อัด อัดล่วงหน้า ตั้งอัด จองอัด ตั้งเวลาอัดรายการ อัดไว้ดูทีหลัง"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "<a1>{Start early}</a1> และ <a2>{End late}</a2> เพิ่มเ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "ย้อนหลัง catch-up รีเพลย์ พลาดรายการ ดูซ้ำ"
+msgstr "ย้อนหลัง catch-up รีเพลย์ พลาดรายการ ดูซ้ำ ดูย้อนหลังไม่ได้ ดูรายการย้อนหลัง ดูละครย้อนหลัง ข่าวย้อนหลัง บอลย้อนหลัง ดูรายการที่จบแล้ว catchup รีรัน replay"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "ใช้ได้เฉพาะช่องที่ผู้ให้
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "เตือน ตั้งเตือน แจ้งเตือน เตือนก่อนเริ่ม reminder"
+msgstr "เตือน ตั้งเตือน แจ้งเตือน เตือนก่อนเริ่ม reminder ตั้งเตือนรายการ เตือนเมื่อรายการเริ่ม เตือนก่อนบอลเริ่ม"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5303,7 +5303,7 @@ msgstr "บอกคุณเมื่อรายการเริ่ม ไ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me-and-switch
 msgid "autotune switch channel reminder automatically"
-msgstr "เปลี่ยนช่องอัตโนมัติ เตือน สลับช่อง autotune"
+msgstr "เปลี่ยนช่องอัตโนมัติ เตือน สลับช่อง autotune เปลี่ยนช่องให้เอง"
 
 #: settings/#remind-me-and-switch
 msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
@@ -5316,7 +5316,7 @@ msgstr "ถ้ามีแอปอื่นเปิดอยู่บนจอ
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "บันทึกซีรีส์ ประจำ ทุกวัน ทุกสัปดาห์ ซ้ำ ตั้งเวลา"
+msgstr "บันทึกซีรีส์ ประจำ ทุกวัน ทุกสัปดาห์ ซ้ำ ตั้งเวลา อัดซีรีส์ อัดทุกตอน อัดทุกวัน อัดทั้งเรื่อง อัดละครทุกวัน บันทึกทุกตอน"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "บางปุ่มไม่ได้มีตลอด บางป�
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "timeshift หยุดชั่วคราว ย้อนกลับ กลับสด pause"
+msgstr "timeshift หยุดชั่วคราว ย้อนกลับ กลับสด pause หยุดดู พอส กรอกลับ กลับไปสด"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "“{Rewind}” และ “{Forward}” ต้องเปิด <a>{Pa
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "epg แบนเนอร์ กำลังฉายอะไร เรื่องย่อ รายละเอียด ข้อมูลรายการ"
+msgstr "epg แบนเนอร์ กำลังฉายอะไร เรื่องย่อ รายละเอียด ข้อมูลรายการ ช่องนี้ฉายอะไร ตอนนี้ฉายอะไร เรื่องนี้ชื่ออะไร รายละเอียดรายการ รายการต่อไป"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5367,7 +5367,7 @@ msgstr "รายการที่ฉายอยู่พร้อมคำอ
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-channels
 msgid "list zap overlay"
-msgstr "รายชื่อช่อง เลือกช่อง เปลี่ยนช่อง ซ้อนบนภาพ zap"
+msgstr "รายชื่อช่อง เลือกช่อง เปลี่ยนช่อง ซ้อนบนภาพ zap ลิสต์ช่อง ดูรายชื่อช่อง เปิดรายชื่อช่อง รายการช่อง"
 
 #: settings/#player-channels
 msgid "Your list of channels on top of the picture, so that you can pick one without leaving."
@@ -5376,7 +5376,7 @@ msgstr "รายชื่อช่องของคุณซ้อนบนภ
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "recall last ช่องก่อนหน้า กลับช่องเดิม สลับช่อง"
+msgstr "recall last ช่องก่อนหน้า กลับช่องเดิม สลับช่อง ช่องที่แล้ว ช่องเมื่อกี้ ย้อนช่อง กลับไปช่องเดิม สลับสองช่อง lastchannel"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5389,7 +5389,7 @@ msgstr "ดูการแข่งขันสองคู่พร้อมก
 #. Not shown: words somebody may type to find this setting
 #: settings/#number
 msgid "channel number keypad dial"
-msgstr "เลขช่อง หมายเลขช่อง กดตัวเลข ปุ่มตัวเลข แป้นตัวเลข"
+msgstr "เลขช่อง หมายเลขช่อง กดตัวเลข ปุ่มตัวเลข แป้นตัวเลข กดเลขช่อง ใส่เลขช่อง เบอร์ช่อง"
 
 #: settings/#number
 msgid "Type a channel’s number on the screen."
@@ -5402,7 +5402,7 @@ msgstr "ปุ่มตัวเลขบนรีโมตก็ทำได้
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-favourite
 msgid "star favorite"
-msgstr "ดาว ติดดาว รายการโปรด ช่องโปรด favorite"
+msgstr "ดาว ติดดาว รายการโปรด ช่องโปรด favorite เพิ่มช่องโปรด เพิ่มรายการโปรด เอาออกจากรายการโปรด รายการที่ชอบ"
 
 #: settings/#player-favourite
 msgid "Makes the channel a favourite, or takes it off the list."
@@ -5411,7 +5411,7 @@ msgstr "เพิ่มช่องในรายการโปรด หร�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "ซับ คำบรรยาย ภาษา เปิด ปิด captions cc"
+msgstr "ซับ คำบรรยาย ภาษา เปิด ปิด captions cc ปิดซับ เอาซับออก ซับหาย เปลี่ยนซับ เปลี่ยนภาษาซับ เลือกซับ ซับภาษาไทย ซับอังกฤษ คำบรรยายไทย เปิดคำบรรยาย subtitles"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "OpenTV จะจำค่าที่คุณเลือกไว้�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "ซับไม่ตรง คำบรรยายช้า คำบรรยายเร็ว หน่วงเวลา"
+msgstr "ซับไม่ตรง คำบรรยายช้า คำบรรยายเร็ว หน่วงเวลา ซับไม่ตรงเสียง ซับช้า ซับเร็ว ซับมาช้า ซับมาก่อน ซับดีเลย์ ซับไม่ซิงค์ ซิงค์ซับ ซับขึ้นก่อนพูด"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "เมื่อดูเรื่องถัดไปจะกลับ
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "แทร็กเสียง ภาษา พากย์ เสียงต้นฉบับ เสียงไม่ตรงปาก ลิปซิงค์"
+msgstr "แทร็กเสียง ภาษา พากย์ เสียงต้นฉบับ เสียงไม่ตรงปาก ลิปซิงค์ มีภาพไม่มีเสียง เปิดเสียงไม่ได้ เสียงไม่ขึ้น เปลี่ยนเสียงพากย์ เสียงอังกฤษ เสียงสองภาษา เปลี่ยนภาษาเสียง ซาวด์แทร็ก audio หนังไม่มีเสียง ภาพมาเสียงไม่มา พากษ์ไทย ปากไม่ตรงเสียง เสียงเบามาก หนังพากย์ไทย"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "เลือกภาษาอื่นถ้าช่องมีหล
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "ความละเอียด sd hd fhd 4k สตรีม สำรอง ความคมชัด"
+msgstr "ความละเอียด sd hd fhd 4k สตรีม สำรอง ความคมชัด ภาพไม่ชัด ภาพเบลอ ภาพแตก ปรับความชัด ลดความชัด เปลี่ยนความละเอียด ปรับความละเอียด ลดความละเอียด ปรับภาพให้ชัด เลือกความชัด"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "จะแสดงเมื่อมีมากกว่าหนึ่
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "สัดส่วนภาพ ซูม ขอบดำ กว้าง ภาพยืด 16:9 4:3"
+msgstr "สัดส่วนภาพ ซูม ขอบดำ กว้าง ภาพยืด 16:9 4:3 ภาพไม่เต็มจอ แถบดำ ขยายภาพ ขยายจอ ปรับขนาดภาพ อัตราส่วนภาพ ภาพล้นจอ ภาพตกขอบ aspectratio ปรับขนาดจอ ภาพเบี้ยว ซูมภาพ ขอบดำข้างๆ"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5492,7 +5492,7 @@ msgstr "OpenTV จำค่านี้ไว้สำหรับทีวี�
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
-msgstr "สถิติ บิตเรต ข้อมูลสตรีม เฟรม fps stats"
+msgstr "สถิติ บิตเรต ข้อมูลสตรีม เฟรม fps stats bitrate ตัวเลขบนจอ"
 
 #: settings/#stats
 msgid "Figures about the stream in the corner. The same switch as <a>{Show stream stats while watching}</a>."
@@ -5501,7 +5501,7 @@ msgstr "ตัวเลขเกี่ยวกับสตรีมที่ม
 #. Not shown: words somebody may type to find this setting
 #: settings/#record
 msgid "dvr record button"
-msgstr "บันทึก ปุ่มบันทึก อัดรายการ อัดทีวี dvr record"
+msgstr "บันทึก ปุ่มบันทึก อัดรายการ อัดทีวี dvr record อัด อัดช่อง อัดสด กดอัด วิธีอัด อัดวิดีโอ อัดไว้ดู บันทึกวิดีโอ บันทึกช่อง อัดละครไม่ได้"
 
 #: settings/#record
 msgid "Records what you’re watching, and stops with a second press."
@@ -5514,7 +5514,7 @@ msgstr "บันทึกต่อไปจนกว่าคุณจะกด
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "แบ่งจอ ดูหลายช่อง หลายจอ สี่จอ split screen"
+msgstr "แบ่งจอ ดูหลายช่อง หลายจอ สี่จอ split screen multiview แบ่งหน้าจอ แยกจอ สองจอ 2จอ 4จอ ดูสองช่องพร้อมกัน ดูหลายช่องพร้อมกัน ดูพร้อมกัน ดูบอลสองคู่ ดูสองช่องในจอเดียว 2 4"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "วางช่องนี้คู่กับช่องอื่น
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna smart tv airplay ส่งจอ แคสต์"
+msgstr "chromecast google tv dlna smart tv airplay ส่งจอ แคสต์ ส่งภาพขึ้นทีวี แคสขึ้นทีวี แคสไม่ได้ เชื่อมต่อทีวี หาทีวีไม่เจอ แชร์หน้าจอ มิเรอร์ มิลเลอร์ screenmirroring ส่งจากมือถือขึ้นทีวี"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5540,7 +5540,7 @@ msgstr "ให้โทรศัพท์อยู่ใน Wi-Fi ไว้ เ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#pop-out
 msgid "picture in picture pip small window floating"
-msgstr "ภาพซ้อนภาพ pip หน้าต่างเล็ก หน้าต่างลอย"
+msgstr "ภาพซ้อนภาพ pip หน้าต่างเล็ก หน้าต่างลอย จอลอย ย่อจอ ย่อหน้าจอ จอเล็ก ดูไปเล่นไป ดูไปแชทไป เล่นพื้นหลัง ย่อเล็ก ดูไปเล่นแอปอื่นไปด้วย"
 
 #: settings/#pop-out
 msgid "Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing."
@@ -5557,7 +5557,7 @@ msgstr "สอง สาม หรือสี่ช่องบนจอเด�
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
 msgid "audio sound tile focus"
-msgstr "เสียง เลือกเสียง สลับเสียง ฟังช่องไหน ช่องจอ"
+msgstr "เสียง เลือกเสียง สลับเสียง ฟังช่องไหน ช่องจอ เลือกเสียงช่องไหน"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5616,7 +5616,7 @@ msgstr "การแข่งขันหรือช่องข่าวชุ
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "จำกัดการเชื่อมต่อ ดูได้กี่จอ ถูกปฏิเสธ จอดำ กระตุก"
+msgstr "จำกัดการเชื่อมต่อ ดูได้กี่จอ ถูกปฏิเสธ จอดำ กระตุก ดูได้กี่เครื่อง ดูพร้อมกันกี่เครื่อง connection ใช้ได้กี่เครื่อง"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5641,7 +5641,7 @@ msgstr "ในรายชื่อเรื่องและในหน้า
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-category
 msgid "genre filter movies shows source provider"
-msgstr "แนวหนัง กรอง ภาพยนตร์ ซีรีส์ แหล่ง ผู้ให้บริการ"
+msgstr "แนวหนัง กรอง ภาพยนตร์ ซีรีส์ แหล่ง ผู้ให้บริการ ประเภทหนัง หนังแอคชั่น ดูหนัง หนังซีรีส์ movies series หมวดหนัง"
 
 #: settings/#film-category
 msgid "Category"
@@ -5658,7 +5658,7 @@ msgstr "ภาพยนตร์หรือซีรีส์"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "ออฟไลน์ บันทึก ดาวน์โหลดหนัง ตอน ซีซัน offline"
+msgstr "ออฟไลน์ บันทึก ดาวน์โหลดหนัง ตอน ซีซัน offline ดาวโหลด โหลดเก็บไว้ดู โหลดหนังไว้ดู โหลดซีรีส์ ดูออฟไลน์ ดูตอนไม่มีเน็ต ดูไม่ใช้เน็ต download โหลดหนังเก็บไว้ดู"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5675,7 +5675,7 @@ msgstr "ไฟล์จะไปอยู่ที่เดียวกับ <a
 #. Not shown: words somebody may type to find this setting
 #: settings/#mark-watched
 msgid "tick mark seen unwatched episode season progress"
-msgstr "ติ๊ก ดูแล้ว ยังไม่ดู ตอน ซีซัน ความคืบหน้า"
+msgstr "ติ๊ก ดูแล้ว ยังไม่ดู ตอน ซีซัน ความคืบหน้า ดูถึงไหนแล้ว ดูถึงตอนไหน ทำเครื่องหมายว่าดูแล้ว"
 
 #: settings/#mark-watched
 msgid "Watched or not"
@@ -5692,7 +5692,7 @@ msgstr "ตอนที่ดูจนจบจะทำเครื่องห
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "ประวัติ ดูต่อ ลบ ล้าง รายการที่ดูค้าง"
+msgstr "ประวัติ ดูต่อ ลบ ล้าง รายการที่ดูค้าง ลบประวัติการดู ล้างประวัติ เคลียร์ประวัติ ดูล่าสุด ลบรายการที่ดู หนังที่ดูค้าง ดูค้างไว้เมื่อวาน"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5705,7 +5705,7 @@ msgstr "แต่ละ <a>โปรไฟล์</a> มีประวัติ
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-sources
 msgid "stremio add-on streams"
-msgstr "stremio แอดออน addon สตรีม ลิงก์"
+msgstr "stremio แอดออน addon สตรีม ลิงก์ add-on"
 
 #: settings/#add-on-sources
 msgid "The streams your <a>add-ons</a> have for this film."
@@ -5722,7 +5722,7 @@ msgstr "ขณะเล่นภาพยนตร์"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "ข้าม กรอ ย้อน เลื่อนเวลา seek"
+msgstr "ข้าม กรอ ย้อน เลื่อนเวลา seek กรอหนัง กรอกลับ กรอไม่ได้ กดกรอ เลื่อนไปข้างหน้า ข้ามไปข้างหน้า"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "ข้ามทีละ 15 วินาที บนรีโมต ก
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "ดูต่อ ดูค้าง เริ่มใหม่ ดูตั้งแต่ต้น resume"
+msgstr "ดูต่อ ดูค้าง เริ่มใหม่ ดูตั้งแต่ต้น resume ดูต่อจากเดิม ดูต่อจากครั้งที่แล้ว จำที่ดูค้าง จำว่าดูถึงไหน ดูใหม่ เริ่มใหม่ตั้งแต่ต้น"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "เมื่อตอนถัดไปเล่นต่อเอง �
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "srt vtt ass ไฟล์ซับ ใส่คำบรรยายเอง เพิ่มซับ"
+msgstr "srt vtt ass ไฟล์ซับ ใส่คำบรรยายเอง เพิ่มซับ ใส่ซับเอง หาซับ ซับนอก โหลดซับ"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "ไฟล์ SRT, VTT, SSA, ASS และ TTML"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "ความเร็วการเล่น เร่งความเร็ว เล่นช้า เล่นเร็ว speed"
+msgstr "ความเร็วการเล่น เร่งความเร็ว เล่นช้า เล่นเร็ว speed ปรับความเร็ว ความเร็วในการเล่น เร่งสปีด สโลว์ ดูแบบเร็ว 1.5x x2"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5778,7 +5778,7 @@ msgstr "เล่นเร็วขึ้นหรือช้าลง"
 #. Not shown: words somebody may type to find this setting
 #: settings/#intro-times
 msgid "intro skip mark credits recap season"
-msgstr "อินโทร ข้าม กำหนดเวลา เครดิต ความเดิม ซีซัน"
+msgstr "อินโทร ข้าม กำหนดเวลา เครดิต ความเดิม ซีซัน ข้ามเพลงเปิด"
 
 #: settings/#intro-times
 msgid "Tell OpenTV where the intro of a series is: play the episode, and press “{Intro starts here}” and “{Intro ends here}” at the right moments. “{End credits start here}” says when the next episode may be offered."
@@ -5795,7 +5795,7 @@ msgstr "ทำครั้งเดียวใช้ได้ทั้งซี
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-in-another-player
 msgid "vlc mx player external app"
-msgstr "vlc mx player แอปภายนอก เครื่องเล่นอื่น เปิดด้วย"
+msgstr "vlc mx player แอปภายนอก เครื่องเล่นอื่น เปิดด้วย เล่นด้วยแอพอื่น external"
 
 #: settings/#open-in-another-player
 msgid "Hands the film to another video app on your device, at the point where you are."
@@ -5808,7 +5808,7 @@ msgstr "ไฟล์ที่เครื่องเล่นอื่นเล
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast-film
 msgid "chromecast dlna google tv"
-msgstr "chromecast dlna google tv แคสต์ขึ้นทีวี ส่งขึ้นจอ"
+msgstr "chromecast dlna google tv แคสต์ขึ้นทีวี ส่งขึ้นจอ ส่งขึ้นจอทีวี ส่งขึ้นทีวี ฉายขึ้นทีวี ต่อขึ้นทีวี ส่งไปทีวี ดูบนจอทีวี ขึ้นจอใหญ่ สะท้อนหน้าจอ แชร์จอ โครมแคสต์ miracast"
 
 #: settings/#cast-film
 msgid "{Cast to TV} <em>phone and tablet</em>"
@@ -5821,7 +5821,7 @@ msgstr "ส่งภาพยนตร์ไปยังทีวีใน Wi-Fi
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "เล่นตอนถัดไป ตอนต่อไป เล่นต่ออัตโนมัติ ดูต่อเนื่อง autoplay"
+msgstr "เล่นตอนถัดไป ตอนต่อไป เล่นต่ออัตโนมัติ ดูต่อเนื่อง autoplay เล่นตอนต่อไปเอง เล่นตอนต่อไปอัตโนมัติ ไปตอนต่อไป ปิดเล่นอัตโนมัติ nextepisode ตอนถัดไปเล่นเอง"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5834,7 +5834,7 @@ msgstr "ใน <a>{Library}</a> จะหยิบตอนถัดไปจา
 #. Not shown: words somebody may type to find this setting
 #: settings/#turn-off
 msgid "exit close stop power"
-msgstr "ออก ปิด หยุด ปิดแอป ปิดเครื่อง"
+msgstr "ออก ปิด หยุด ปิดแอป ปิดเครื่อง ปิดแอพ"
 
 #: settings/#turn-off
 msgid "{Turn off} <em>TV</em>"
@@ -5851,7 +5851,7 @@ msgstr "OpenTV ค้นหากีฬาของวันข้างหน�
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "ฟุตบอล เทนนิส กรอง การแข่งขัน ถ่ายทอดสด วันนี้"
+msgstr "ฟุตบอล เทนนิส กรอง การแข่งขัน ถ่ายทอดสด วันนี้ ดูบอลสด บอลวันนี้ บอลคืนนี้ ตารางบอล โปรแกรมบอล มวย แบดมินตัน วอลเลย์บอล sports"
 
 #: settings/#sports-filter
 msgid "The row of sports"
@@ -5872,7 +5872,7 @@ msgstr "มีแท็บของตัวเองเมื่อผู้ใ
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "สถานี สถานีวิทยุ สถานีโปรด ติดดาว เปลี่ยนสถานี"
+msgstr "สถานี สถานีวิทยุ สถานีโปรด ติดดาว เปลี่ยนสถานี ฟังวิทยุออนไลน์ ฟังเพลง radio"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5885,7 +5885,7 @@ msgstr "กดสถานีค้างไว้เพื่อเพิ่ม
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-sleep-timer
 msgid "night bed turn off"
-msgstr "กลางคืน ก่อนนอน ตั้งเวลาปิด ปิดอัตโนมัติ ปิดวิทยุเอง"
+msgstr "กลางคืน ก่อนนอน ตั้งเวลาปิด ปิดอัตโนมัติ ปิดวิทยุเอง ฟังวิทยุปิดจอ"
 
 #: settings/#radio-sleep-timer
 msgid "Switches the radio off after a while."
@@ -5911,7 +5911,7 @@ msgstr "ทุกอย่างที่คุณเก็บไว้ดู �
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "ดาวน์โหลด ออฟไลน์ ลบ ลบไฟล์ พื้นที่เต็ม"
+msgstr "ดาวน์โหลด ออฟไลน์ ลบ ลบไฟล์ พื้นที่เต็ม ดาวน์โหลดไม่ได้ ไฟล์ดาวน์โหลดอยู่ไหน ลบไฟล์ดาวน์โหลด หนังที่โหลดไว้ โหลดไม่สำเร็จ"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "ถ้าเน็ตหลุด การดาวน์โหลด�
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "dvr ตั้งเวลา ลบ หยุด ลองใหม่ ล้มเหลว ทับซ้อน"
+msgstr "dvr ตั้งเวลา ลบ หยุด ลองใหม่ ล้มเหลว ทับซ้อน อัด ดูที่อัดไว้ รายการที่อัดไว้ ลบที่อัด ลบไฟล์ที่อัด หยุดอัด ยกเลิกอัด ยกเลิกการบันทึก ดูรายการที่บันทึก อัดสองช่อง อัดพร้อมกัน อัดซ้อนกัน ลบที่บันทึกไว้"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5941,7 +5941,7 @@ msgstr "“{Overlaps another recording}” แปลว่ามีสองร�
 #. Not shown: words somebody may type to find this setting
 #: settings/#series-links
 msgid "recurring series daily weekly delete cancel"
-msgstr "ซีรีส์ประจำ ทุกวัน ทุกสัปดาห์ ลบ ยกเลิก"
+msgstr "ซีรีส์ประจำ ทุกวัน ทุกสัปดาห์ ลบ ยกเลิก อัดซีรีส์ อัดทุกวัน"
 
 #: settings/#series-links
 msgid "Everything that <a>records again and again</a>, with the next date. “{Remove series link}” ends it."
@@ -5954,7 +5954,7 @@ msgstr "ค้นหาช่อง รายการในผังราย�
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "ช่องที่ซ่อน ช่องหาย ค้นไม่เจอ หาไม่เจอ hidden"
+msgstr "ช่องที่ซ่อน ช่องหาย ค้นไม่เจอ หาไม่เจอ hidden แสดงช่องที่ซ่อน หาช่องที่ซ่อน หาช่องไม่เจอ หาช่องเดิมไม่เจอ"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -5975,7 +5975,7 @@ msgstr "สิ่งที่ซ่อนไว้ด้วย <a>{PIN}</a> จ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-by-voice
 msgid "microphone speech talk"
-msgstr "ไมโครโฟน ไมค์ พูด เสียง สั่งด้วยเสียง voice"
+msgstr "ไมโครโฟน ไมค์ พูด เสียง สั่งด้วยเสียง voice สั่งงานด้วยเสียง พูดค้นหา พูดหาหนัง ไมค์ไม่ทำงาน"
 
 #: settings/#search-by-voice
 msgid "It is there if your device has speech recognition. The device does that part, not OpenTV."
@@ -6001,7 +6001,7 @@ msgstr "สำหรับบ้านที่มีคนดูมากกว
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "ผู้ใช้ ครอบครัว เด็ก บัญชี ประวัติแยก"
+msgstr "ผู้ใช้ ครอบครัว เด็ก บัญชี ประวัติแยก เพิ่มผู้ใช้ บัญชีผู้ใช้ หลายคนใช้ หลายคนดู แยกคนดู แยกประวัติ คนในบ้าน profile user"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6034,7 +6034,7 @@ msgstr "ขณะดู"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-ok
 msgid "enter select centre"
-msgstr "enter ok ตกลง เลือก ปุ่มกลาง"
+msgstr "enter ok ตกลง เลือก ปุ่มกลาง ปุ่มโอเค ปุ่มตกลง"
 
 #: settings/#key-ok
 msgid "Shows the bar with the buttons. When OpenTV offers a better copy of a channel, OK takes it."
@@ -6064,7 +6064,7 @@ msgstr "<a>สลับทิศทาง</a> ได้"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-numbers
 msgid "digits number keypad"
-msgstr "ตัวเลข ปุ่มตัวเลข กดตัวเลข เลขช่อง หมายเลข"
+msgstr "ตัวเลข ปุ่มตัวเลข กดตัวเลข เลขช่อง หมายเลข กดเลข"
 
 #: settings/#key-numbers
 msgid "0 to 9"
@@ -6103,7 +6103,7 @@ msgstr "ใช้ได้โดยไม่ต้องเปิดแถบ �
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-last
 msgid "recall previous channel"
-msgstr "recall last ช่องก่อนหน้า กลับช่องเดิม สลับช่อง"
+msgstr "recall last ช่องก่อนหน้า กลับช่องเดิม สลับช่อง ช่องที่แล้ว ย้อนช่อง กลับไปช่องเดิม lastchannel"
 
 #: settings/#key-last
 msgid "Last"
@@ -6116,7 +6116,7 @@ msgstr "กลับไปช่องก่อนหน้า รีโมต�
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-arrows
 msgid "d-pad arrows"
-msgstr "d-pad ปุ่มลูกศร ขึ้น ลง ซ้าย ขวา"
+msgstr "d-pad ปุ่มลูกศร ขึ้น ลง ซ้าย ขวา ปุ่มขึ้นลง ปุ่มซ้ายขวา ปุ่มบนรีโมท remote ตั้งปุ่มรีโมท"
 
 #: settings/#key-arrows
 msgid "Up, Down, Left and Right"
@@ -6129,7 +6129,7 @@ msgstr "เปลี่ยนช่อง เปิดรายชื่อ ห�
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-hold
 msgid "long press hold context menu"
-msgstr "กดค้าง เมนู ปุ่มเมนู ตัวเลือกช่อง long press"
+msgstr "กดค้าง เมนู ปุ่มเมนู ตัวเลือกช่อง long press เมนูช่อง"
 
 #: settings/#key-hold
 msgid "Menu, Info or OK for longer"
@@ -6150,7 +6150,7 @@ msgstr "ใช้ได้ทั้งในตารางผังรายก
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "ไมโครโฟน ไมค์ ผู้ช่วยเสียง ค้นหาด้วยเสียง ปุ่มค้นหา"
+msgstr "ไมโครโฟน ไมค์ ผู้ช่วยเสียง ค้นหาด้วยเสียง ปุ่มค้นหา ค้นหาช่อง search เสิร์ช เซิร์ช หาหนังไม่เจอ"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."

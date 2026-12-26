@@ -2900,7 +2900,7 @@ msgstr "Pentru fiecare furnizor"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "activare dezactivare furnizor oprire pauză listă de redare enable disable"
+msgstr "activare dezactivare furnizor oprire pauză listă de redare enable disable opresc dezactivez"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "Link la această setare"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "ascunde filme seriale vod canale live furnizor conținut sincronizare"
+msgstr "ascunde filme seriale vod canale live furnizor conținut sincronizare nu apar merg filmele serialele pornește deschide am filmul lipsesc se încarcă"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "O listă de redare și un tuner TV au doar canale, deci nu e nimic de al
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "hls ts mpegts mpeg-ts m3u8 format ieșire nu merge ecran negru"
+msgstr "hls ts mpegts mpeg-ts m3u8 format ieșire nu merge ecran negru canalul se încarcă semnal fără eroare am lipsă imagine pornește"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "Există doar la un cont Xtream. Într-o listă de redare decide adresa f
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "ștergere furnizor schimbare parolă nume utilizator login date conectare noi"
+msgstr "ștergere furnizor schimbare parolă nume utilizator login date conectare noi scot lista playlist m3u linkul iptv alt abonamentul modific înlocuiesc editare veche"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "Un server al tău care nu mai acceptă datele de conectare spune asta ai
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream login logare cont adăugare host port utilizator parolă adresă server url"
+msgstr "xtream login logare cont adăugare host port utilizator parolă adresă server url loghez pot intra username password introduc creare extream de merge eroare greșită mă nu"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "Datele de conectare pe care le trimit cei mai mulți furnizori: adresa s
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u8 listă de redare fișier url link adăugare playlist local"
+msgstr "m3u8 listă de redare fișier url link adăugare playlist local iptv pun bag unde cum introduc linkul aleg canale gratis încărcare nu merge invalid expirat am greșit"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr "Adresa unei liste de redare .m3u sau .m3u8 ori file:// cu calea unui fi�
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac portal ministra mag stb emu stalker"
+msgstr "mac portal ministra mag stb emu stalker cod introduc schimb unde găsesc address cutie"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3019,7 +3019,7 @@ msgstr "Adresa portalului și adresa MAC pe care furnizorul a legat-o de linia t
 #. Not shown: words somebody may type to find this setting
 #: settings/#own-server
 msgid "plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"
-msgstr "plex jellyfin emby hdhomerun server media nas antenă tuner quick connect"
+msgstr "plex jellyfin emby hdhomerun server media nas antenă tuner quick connect satelit cablu dvb digital terestru filmele calculator propriu colecția canale prin mea meu"
 
 #: settings/#own-server
 msgid "Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password."
@@ -3032,7 +3032,7 @@ msgstr "Parola nu este păstrată. Plex aduce doar filme și seriale, fără TV 
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "expirare expiră conexiuni maxime verificare cont abonament"
+msgstr "expirare expiră conexiuni maxime verificare cont abonament eroare autentificare eșuată nu conectează data valabilitate reînnoire prelungesc perioada zile meu până expirat"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider} sau {Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "cod qr asociere telefon scris telecomandă"
+msgstr "cod qr asociere telefon scris telecomandă codul tastatura greu lipesc linkul copiez copy paste trimit"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3066,7 +3066,7 @@ msgstr "Pagina vine chiar de la televizor: nimic din ce scrii nu iese din rețea
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide-url
 msgid "epg url xmltv guide address"
-msgstr "epg url xmltv adresă ghid tv program"
+msgstr "epg url xmltv adresă ghid tv program link pun"
 
 #: settings/#provider-guide-url settings/#add-on-manifest-url settings/#tmdb-api-key
 msgid "Empty"
@@ -3087,7 +3087,7 @@ msgstr "Mai multe ghiduri se pot adăuga la <a>{Settings} → {TV guide}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 forbidden blocat user agent header nu merge"
+msgstr "403 forbidden blocat user agent header nu merge useragent interzis restricționat 404 blochează canalele"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3129,7 +3129,7 @@ msgstr "Filme și seriale din suplimente Stremio pe care le-ai configurat chiar 
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio supliment addon manifest url plugin extensie adăugare"
+msgstr "stremio supliment addon manifest url plugin extensie adăugare instalare șterg link add-on instalez"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "Ce e la TV și când. Ghidul furnizorului este folosit automat. Dacă e 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg actualizare interval reîmprospătare automat fundal"
+msgstr "epg actualizare interval reîmprospătare automat fundal mobile economisire trafic consumă limitat"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3, 6, 12 sau 24 de ore"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg reîmprospătare reîncărcare refresh ghid gol nu merge lipsește acum"
+msgstr "epg reîmprospătare reîncărcare refresh ghid gol nu merge lipsește acum programele programul apare informații am incomplet update vechi nicio arată fără"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3222,7 +3222,7 @@ msgstr "OpenTV nu poate citi ghidul unui portal cu adresă MAC. Un astfel de fur
 #. Not shown: words somebody may type to find this setting
 #: settings/#free-guides
 msgid "free epg uk us usa canada australia xmltv no guide information"
-msgstr "epg gratuit uk sua canada australia xmltv fără informații ghid"
+msgstr "epg gratuit uk sua canada australia xmltv fără informații ghid gratis"
 
 #: settings/#free-guides
 msgid "The free guides"
@@ -3243,7 +3243,7 @@ msgstr "Vin de pe serverele altora, așa că OpenTV le aduce doar după ce le ac
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url adăugare personalizat xmltv xml gz sursă adresă iptv"
+msgstr "epg url adăugare personalizat xmltv xml gz sursă adresă iptv pun link bag cum unde instalare încarc extern fișier românesc moldova program canale românia"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3260,7 +3260,7 @@ msgstr "Se descarcă imediat. „{Remove}” de pe rândul lui îl scoate."
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-guide-for
 msgid "epg provider assign"
-msgstr "epg furnizor atribuire legare asociere ghid xmltv"
+msgstr "epg furnizor atribuire legare asociere ghid xmltv alt"
 
 #: settings/#use-this-guide-for
 msgid "Files a guide you add under one of your providers. If you remove that provider, the guide goes with it."
@@ -3281,7 +3281,7 @@ msgstr "Pentru fiecare canal"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "ascunde canal ștergere scoatere canale nedorite"
+msgstr "ascunde canal ștergere scoatere canale nedorite scot dezactivare inutile plus scap reafișare readuc un eliminare"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3298,7 +3298,7 @@ msgstr "Dacă acel canal e și în alte categorii, dezactivează-l și acolo. <a
 #. Not shown: words somebody may type to find this setting
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
-msgstr "favorit favorite favourites stea steluță adăugare"
+msgstr "favorit favorite favourites stea steluță adăugare preferate dispărut unde sunt mea canalele favoritele mi-au cum din scot ștergere nu am mele inimă"
 
 #: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
 msgid "Off"
@@ -3315,7 +3315,7 @@ msgstr "Se poate și altfel: ține apăsat pe canal în ghid sau apasă „{Favo
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "blocare canal pin control parental copii adulți parolă"
+msgstr "blocare canal pin control parental copii adulți parolă protecție pun blochez lacăt filtru siguranță vârstă acces uite protejare restricție cu"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "Pentru fiecare categorie"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "ascunde categorie grup țară limbă scoatere nedorite"
+msgstr "ascunde categorie grup țară limbă scoatere nedorite românești străine"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "În ghid poți ține apăsat pe o categorie ca s-o dezactivezi."
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "ascunde în masă categorii grupuri țări bifare"
+msgstr "ascunde în masă categorii grupuri țări bifare elimin scot multe editare nedorite mai prea șterg selectez"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "Să triezi sute de categorii dintr-o dată."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "prefix etichetă țară ascunde limbă filtru în masă usa arabic"
+msgstr "prefix etichetă țară ascunde limbă filtru în masă usa arabic românești străine turcești doar numai scot alte aleg română maghiară"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "Categoriile pentru {Live TV}, {Shows} și {Movies}, fiecare în fila ei.
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "ascunde categorie grup vod filme seriale gen adulți"
+msgstr "ascunde categorie grup vod filme seriale gen adulți ștergere"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "Ascunde o categorie sau o afișează din nou. Una ascunsă din {Live TV}
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "sortare reordonare ordine mutare categorii grupuri favorite primele"
+msgstr "sortare reordonare ordine mutare categorii grupuri favorite primele schimb aranjare prima categoria"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3425,7 +3425,7 @@ msgstr "Pune sus ce urmărești cel mai mult."
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-or-hide-all
 msgid "bulk hide show all categories"
-msgstr "ascunde afișează toate categoriile în masă"
+msgstr "ascunde afișează toate categoriile în masă arată"
 
 #: settings/#show-or-hide-all
 msgid "{Show all} and {Hide all}"
@@ -3446,7 +3446,7 @@ msgstr "O pagină pe care televizorul sau telefonul o arată unui alt dispozitiv
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "redenumire canal editare nume sortare ordine browser pc calculator computer laptop web"
+msgstr "redenumire canal editare nume sortare ordine browser pc calculator computer laptop web ordinea numele alfabetică rearanjez editez poziție redenumesc logo modific iconițe canalelor alt greșit mut"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3467,7 +3467,7 @@ msgstr "Este singurul loc unde un canal poate primi alt nume. Rămâne și după
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-categories
 msgid "hide categories browser"
-msgstr "ascunde categorii dezactivare grupuri browser laptop telefon"
+msgstr "ascunde categorii dezactivare grupuri browser laptop telefon pagina site interfață web administrare pc mouse"
 
 #: settings/#manager-categories
 msgid "Switch categories off"
@@ -3480,7 +3480,7 @@ msgstr "Ochiul de lângă o categorie o dezactivează, ca în <a>{Channels}</a>.
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "adăugare playlist listă m3u xtream browser telefon lipire"
+msgstr "adăugare playlist listă m3u xtream browser telefon lipire iptv instalare configurare nou abonament setare instalez"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3518,7 +3518,7 @@ msgstr "Cum arată OpenTV, ce secțiuni are și cum redă. O schimbare se aplic�
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "aspect atingere telecomandă fire stick greșit mod tv telefon"
+msgstr "aspect atingere telecomandă fire stick greșit mod tv telefon nu merge răspunde touchscreen tactil mouse box cutie arată ecran"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "OpenTV întreabă Android dacă acesta e un televizor. Poți schimba ori
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "temă mod noapte zi luminos întunecat alb negru"
+msgstr "temă mod noapte zi luminos întunecat alb negru darkmode light ecran albă prea luminozitate dor ochii"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback}, la {Appearance}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "culoare temă accent aspect skin color"
+msgstr "culoare temă accent aspect skin color culori roșie meniu design teme schimbare altă aplicație"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3573,7 +3573,7 @@ msgstr "„{From your wallpaper}” există pe telefoane și tablete cu Android 
 #. Not shown: words somebody may type to find this setting
 #: settings/#pure-black-background
 msgid "amoled dark night"
-msgstr "amoled oled temă neagră întunecată noapte"
+msgstr "amoled oled temă neagră întunecată noapte schimb"
 
 #: settings/#pure-black-background
 msgid "Makes the dark background fully black."
@@ -3590,7 +3590,7 @@ msgstr "Se aplică doar cât tema este întunecată."
 #. Not shown: words somebody may type to find this setting
 #: settings/#full-screen
 msgid "status bar navigation bar hide immersive fullscreen"
-msgstr "bară de stare bară de navigare ascunde imersiv ecran complet fullscreen"
+msgstr "bară de stare bară de navigare ascunde imersiv ecran complet fullscreen notificări butoanele telefonului"
 
 #: settings/#full-screen
 msgid "{Full screen} <em>phone and tablet</em>"
@@ -3611,7 +3611,7 @@ msgstr "Televizorul nu are astfel de bare, așa că acolo comutatorul lipsește.
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "zoom scară font text mai mare mai mic litere prea mici"
+msgstr "zoom scară font text mai mare mai mic litere prea mici scrisul meniul iconițe mărire văd bătrâni scalare greu mărimea ecranului pot citit pentru micșorez bine"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3628,7 +3628,7 @@ msgstr "70% – 130%, în pași de 5"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-size
 msgid "zoom scale font text bigger smaller rows more channels"
-msgstr "zoom scară font text mărime rânduri mai multe canale"
+msgstr "zoom scară font text mărime rânduri mai multe canale puține văd"
 
 #: settings/#guide-size
 msgid "The same for the guide and the channel list only, on top of the interface size."
@@ -3641,7 +3641,7 @@ msgstr "Micșorează ca să vezi mai multe canale deodată pe un ecran mare."
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "gboard căutare vocală tastare litere tastatură pe ecran limbă"
+msgstr "gboard căutare vocală tastare litere tastatură pe ecran limbă apare altă română diacritice bluetooth schimb merge deschide mari"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback}, la {Typing}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "ascunde vod filme seriale file meniu scoatere secțiune"
+msgstr "ascunde vod filme seriale file meniu scoatere secțiune scot elimin vreau fără numai filmele serialele dezactivez televiziune canale"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "OpenTV întreabă înainte să ascundă o secțiune, iar una rămâne me
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "traducere limbă engleză spaniolă germană franceză portugheză română language"
+msgstr "traducere limbă engleză spaniolă germană franceză portugheză română language pun setez cum meniu maghiară greșită altă românește setare schimbare în"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "Pagina se încarcă din nou când o schimbi. Numele canalelor și ghidul
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "duplicate canale lipsă combinare calitate hd sd fhd 4k ordine nume playlist"
+msgstr "duplicate canale lipsă combinare calitate hd sd fhd 4k ordine nume playlist același dublu dublate multe repetă identice fel unesc unite două"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3725,7 +3725,7 @@ msgstr "{Original playlist}, Combinat & curățat"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-layout
 msgid "epg timeline view rows"
-msgstr "epg cronologie vizualizare rânduri grilă listă"
+msgstr "epg cronologie vizualizare rânduri grilă listă orar programul canalelor mod vedere schimb aspectul așezare afișare tv"
 
 #: settings/#channel-layout
 msgid "The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now."
@@ -3742,7 +3742,7 @@ msgstr "Un telefon ținut vertical arată mereu lista."
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "mai multe canale rânduri mai mici dens meniu"
+msgstr "mai multe canale rânduri mai mici dens meniu mod bara prea mari din"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "Pe un telefon ținut vertical nu schimbă nimic."
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "numerotare ordine cifre număr taste zapping telecomandă"
+msgstr "numerotare ordine cifre număr taste zapping telecomandă ascund scot fără schimb corespund nr renumerotare"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3776,7 +3776,7 @@ msgstr "Când numără OpenTV, numărul este locul canalului în lista în care 
 #. Not shown: words somebody may type to find this setting
 #: settings/#jump-from-last-to-first
 msgid "loop wrap around endless circular scroll end top bottom"
-msgstr "buclă circular derulare la nesfârșit capăt sus jos"
+msgstr "buclă circular derulare la nesfârșit capăt sus jos început infinită revine salt"
 
 #: settings/#jump-from-last-to-first
 msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
@@ -3818,7 +3818,7 @@ msgstr "Cât trebuie să stea selecția până se schimbă și imaginea se setea
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "imagine mică pip fereastră mini lent întârziere"
+msgstr "imagine mică pip fereastră mini lent întârziere oprire opresc scot video blochează mic ecranul consumă mult"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "Previzualizarea se numără ca o conexiune la furnizor. Face loc unei î
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "fără sunet mut audio liniște ghid"
+msgstr "fără sunet mut audio liniște ghid opresc mute ecran listă volum pornire"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3856,7 +3856,7 @@ msgstr "Când e dezactivat, canalul din imaginea mică nu are sunet. Nu e o defe
 #. Not shown: words somebody may type to find this setting
 #: settings/#progress-bars-and-strength-marks
 msgid "signal bars green yellow red dots quality slow"
-msgstr "bare semnal verde galben roșu puncte calitate lent"
+msgstr "bare semnal verde galben roșu puncte calitate lent colorate lângă înseamnă culori bara bulina roșie"
 
 #: settings/#progress-bars-and-strength-marks
 msgid "The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor."
@@ -3873,7 +3873,7 @@ msgstr "Un marcaj apare după ce canalul a fost urmărit sau testat, vezi <a>{Op
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-the-description-first
 msgid "info details plot double press"
-msgstr "info detalii subiect dublă apăsare descriere"
+msgstr "info detalii subiect dublă apăsare descriere ori pornește deschide imediat click canalul"
 
 #: settings/#show-the-description-first
 msgid "A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it."
@@ -3886,7 +3886,7 @@ msgstr "Îți place să citești înainte să te uiți sau tot deschizi canale d
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-history
 msgid "catch-up catchup archive past replay days back"
-msgstr "catch-up catchup replay arhivă trecut reluare zile în urmă"
+msgstr "catch-up catchup replay arhivă trecut reluare zile în urmă programe vechi epg câte trecute"
 
 #: settings/#guide-history
 msgid "How long OpenTV keeps programmes that are over."
@@ -3899,7 +3899,7 @@ msgstr "În această versiune ghidul începe cu ziua de azi, deci un istoric mai
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "subtitrare captions cc oprire scoatere mereu pornite"
+msgstr "subtitrare captions cc oprire scoatere mereu pornite pun vreau am lipsă elimin automată surzi ecran textul nu"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3929,7 +3929,7 @@ msgstr "Afișează subtitrările în stilul setat în Android. Rândurile de mai
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "subtitrare font text mai mare mai mic prea mici prea mari"
+msgstr "subtitrare font text mai mare mai mic prea mici prea mari mică micșorez nu văd litere"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3946,7 +3946,7 @@ msgstr "50% – 250%, în pași de 10"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-colour
 msgid "captions color font subtitles"
-msgstr "subtitrare culoare font text litere captions"
+msgstr "subtitrare culoare font text litere captions scris"
 
 #: settings/#subtitle-colour
 msgid "“{As sent}” keeps the colours of the channel: some give every speaker a colour of their own."
@@ -3959,7 +3959,7 @@ msgstr "{Yellow} se citește ușor pe o imagine luminoasă, {Grey} e blând cu o
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-background
 msgid "captions box shade black bar subtitles hard to read"
-msgstr "subtitrare fundal casetă umbră bară neagră greu de citit"
+msgstr "subtitrare fundal casetă umbră bară neagră greu de citit aspect"
 
 #: settings/#subtitle-background
 msgid "What is behind the letters."
@@ -3981,7 +3981,7 @@ msgstr "O linie sau o umbră în jurul literelor, ca să iasă în evidență."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "subtitrare poziție mutare sus jos înălțime"
+msgstr "subtitrare poziție mutare sus jos înălțime prea ridic mai"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "Unele canale trimit subtitrările ca imagini sau spun unde să stea. Ace
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "introducere recapitulare generic skip omite sari automat intro"
+msgstr "introducere recapitulare generic skip omite sari automat intro peste rezumatul fără"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4040,7 +4040,7 @@ msgstr "Trimite numărul public al serialului, sezonul și episodul. Serialele d
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "pornire redare automată autoplay ultimul canal lansare boot"
+msgstr "pornire redare automată autoplay ultimul canal lansare boot memorează ține minte începe primul live pe"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4057,7 +4057,7 @@ msgstr "{Settings} → {Display & playback}, la {Playback}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-live-tv-on-favourites
 msgid "favorites start startup launch home"
-msgstr "favorite pornire lansare ecran de start"
+msgstr "favorite pornire lansare ecran de start pagina principal pornește începe acasă favoritele cu"
 
 #: settings/#open-live-tv-on-favourites
 msgid "Live TV opens on your favourites instead of the first category."
@@ -4070,7 +4070,7 @@ msgstr "Cât timp nu ai favorite, se deschide pe prima categorie."
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "ieșire închidere confirmare buton înapoi"
+msgstr "ieșire închidere confirmare buton înapoi iese greșeală când apăs tasta"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4079,7 +4079,7 @@ msgstr "Butonul Înapoi pe prima pagină întreabă dacă vrei să ieși. Dezact
 #. Not shown: words somebody may type to find this setting
 #: settings/#play-channels-in-an-external-player
 msgid "vlc mx player other app default player"
-msgstr "vlc mx player altă aplicație player implicit extern"
+msgstr "vlc mx player altă aplicație player implicit extern schimbare aleg în"
 
 #: settings/#play-channels-in-an-external-player
 msgid "A live channel opens in another video app on your device, such as VLC or MX Player."
@@ -4096,7 +4096,7 @@ msgstr "Ține apăsat pe un canal pentru „{Watch in OpenTV}” când îl vrei 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
 msgid "channel up down reverse remote ch+ ch- swap zap"
-msgstr "canal sus jos inversare telecomandă ch+ ch- schimbare zapping"
+msgstr "canal sus jos inversare telecomandă ch+ ch- schimbare zapping p+ p- merg program"
 
 #: settings/#invert-channel-change-buttons
 msgid "Swaps what CH+ and CH− do. At the start CH+ goes to the next channel in the list and CH− to the one before."
@@ -4113,7 +4113,7 @@ msgstr "Butoanele săgeată au <a>o pagină a lor</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "afr rată de cadre refresh rate reîmprospătare sacadare mișcare 50hz 60hz 24p"
+msgstr "afr rată de cadre refresh rate reîmprospătare sacadare mișcare 50hz 60hz 24p meciul mingea blochează fluiditate hertzi textul fps"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "Unele televizoare se întunecă o clipă când comută. Nu se întâmpl�
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "audio sunet desincronizat sincronizare buze decalaj bluetooth soundbar latență întârziere"
+msgstr "audio sunet desincronizat sincronizare buze decalaj bluetooth soundbar latență întârziere nu potrivește urmă nesincronizat boxe boxa sistem home cinema amplificator vine rămâne mișcă difuzor"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "Se păstrează pentru tot ce redai pe acest dispozitiv. O are și player
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "buffering iptv se blochează se întrerupe sacadează lag merge greu internet lent"
+msgstr "buffering iptv se blochează se întrerupe sacadează lag merge greu internet lent încarcă mereu învârte rotița taie pică semnalul sacadată încet stream întrerupt filmul canalele cercul tot laguri laghează deconectează"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4184,7 +4184,7 @@ msgstr "La filme se aplică de la următorul pe care îl deschizi. La TV în dir
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "hardware software decodor ecran verde ecran negru codec hevc h265 pixeli artefacte"
+msgstr "hardware software decodor ecran verde ecran negru codec hevc h265 pixeli artefacte fără sunet doar aude vede mov roz culori pixelează purici dungi pătrățele tremură h.265 h264 ciudate"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "Este mai lent, iar un dispozitiv slab s-ar putea să nu poată reda 4K a
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb postere afișe coperte imagini distribuție descriere metadate"
+msgstr "tmdb postere afișe coperte imagini distribuție descriere metadate nu apar actori notă imdb informații pozele încarcă"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "Primești cheia pe site-ul TMDB după ce te înregistrezi acolo. Apasă 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "oprire automată sleep timer cronometru noapte pat somn"
+msgstr "oprire automată sleep timer cronometru noapte pat somn temporizator se singur oră când închidere noaptea oprească"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4243,7 +4243,7 @@ msgstr "Schimbarea canalului, previzualizarea, pornirea odată cu televizorul ș
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-tuning
 msgid "zap zapping channel change speed slow fast delay"
-msgstr "zapping schimbare canal viteză lent rapid întârziere"
+msgstr "zapping schimbare canal viteză lent rapid întârziere canalele greu repede durează mult timp pornește"
 
 #: settings/#wait-before-tuning
 msgid "350 ms"
@@ -4293,7 +4293,7 @@ msgstr "Se aplică doar cât previzualizarea <a>urmează canalul evidențiat</a>
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "pornire automată autostart boot lansare la aprindere televizor"
+msgstr "pornire automată autostart boot lansare la aprindere televizor se deschidere iptv"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "Android cere pentru asta o permisiune, „Afișare peste alte aplicații
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "memento reminder notificare alertă anunț alarmă mai devreme"
+msgstr "memento reminder notificare alertă anunț alarmă mai devreme atenționare uit"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "Un memento care <a>schimbă canalul</a> o face mereu chiar la început."
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "permisiune notificări mementouri nu merg întârziate"
+msgstr "permisiune notificări mementouri nu merg întârziate opresc dezactivez pornesc vin primesc fără merge reminder"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4361,7 +4361,7 @@ msgstr "Mementourile care urmează, fiecare cu un buton de anulare."
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "remapare butoane dpad d-pad taste săgeți personalizare scurtătură telecomandă"
+msgstr "remapare butoane dpad d-pad taste săgeți personalizare scurtătură telecomandă configurare butonul apăs accidentală blochez schimbarea ating asociere programez când roșu"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4398,7 +4398,7 @@ msgstr "Un singur fișier cu tot ce ai configurat: furnizori, ghiduri, favorite,
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "export salvare setări backup fișier usb"
+msgstr "export salvare setări backup fișier usb setările copie siguranță rezervă lista favoritele canalele configurația fac"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4428,7 +4428,7 @@ msgstr "Sunt în fișier ca text simplu: cine are fișierul îți poate folosi a
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "import restaurare încărcare backup dispozitiv nou mutare transfer"
+msgstr "import restaurare încărcare backup dispozitiv nou mutare transfer recuperez refac"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4466,7 +4466,7 @@ msgstr "Cum înregistrează OpenTV, cum pui pauză la TV în direct și unde aju
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "optimizare baterie standby repaus doze înregistrarea se oprește"
+msgstr "optimizare baterie standby repaus doze înregistrarea se oprește închis economisire rulează modul incompletă jumătate întreruptă cu în"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4504,7 +4504,7 @@ msgstr "Nu și în aplicația din Google Play, unde o aplicație nu are voie să
 #. Not shown: words somebody may type to find this setting
 #: settings/#recording-on
 msgid "disable recording dvr pvr record button hide"
-msgstr "dezactivare înregistrare dvr pvr buton înregistrare ascunde"
+msgstr "dezactivare înregistrare dvr pvr buton înregistrare ascunde scot vreau fără opresc"
 
 #: settings/#recording-on
 msgid "Switched off, every record button and the list of recordings disappear."
@@ -4525,7 +4525,7 @@ msgstr "Nimic nu se șterge. Înregistrările programate se păstrează, dar rul
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "marjă înainte de început tăiat"
+msgstr "marjă înainte de început tăiat lipsește târziu"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "0 – 30 de minute"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "marjă după final prelungiri tăiat lipsește sfârșit"
+msgstr "marjă după final prelungiri tăiat lipsește sfârșit prea scurtă devreme înregistrează plus lungă"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "0 – 60 de minute"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "schimbare canal înregistrare o singură conexiune întrerupt"
+msgstr "schimbare canal înregistrare o singură conexiune întrerupt înregistrez două altceva uit când timp deodată simultană multe"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "Face asta doar pentru înregistrările salvate chiar pe dispozitiv, nu p
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "timeshift time shift pauză tv live derulare înapoi buffer"
+msgstr "timeshift time shift pauză tv live derulare înapoi buffer opresc emisiunea pause merge golul reluare revăd reiau"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4614,11 +4614,11 @@ msgstr "Apare doar cât <a>{Pause & rewind live TV}</a> e activată. Contează �
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "stocare internă unde se salvează înregistrările spațiu liber"
+msgstr "stocare internă unde se salvează înregistrările spațiu liber locul schimb memorie insuficientă disc eliberez nu mai am plină"
 
 #: settings/#save-to-device
 msgid "Chosen"
-msgstr "Aleasă"
+msgstr "Ales"
 
 #: settings/#save-to-device
 msgid "Recordings and downloads go to the device itself. “{Storage}” shows how much they take up and how much is free."
@@ -4635,7 +4635,7 @@ msgstr "Dacă dezinstalezi OpenTV, Android le șterge odată cu el."
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-smb
 msgid "nas synology windows share network folder smb samba"
-msgstr "nas synology windows partajare rețea folder smb samba"
+msgstr "nas synology windows partajare rețea folder smb samba calculator pc disc router fișiere hard"
 
 #: settings/#save-to-smb
 msgid "A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login."
@@ -4669,7 +4669,7 @@ msgstr "În setările NAS-ului, permite acestui dispozitiv să scrie și permite
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "stick usb hard disk hdd extern stocare exfat fat32 card sd"
+msgstr "stick usb hard disk hdd extern stocare exfat fat32 card sd vede recunoaște apare citește disc memorie ntfs ssd înregistrez nerecunoscut stickul plin"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "Un PIN și ce ține ascuns. E o încuietoare de familie, nu un seif."
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "parolă cod am uitat pinul blocare copii control parental"
+msgstr "parolă cod am uitat pinul blocare copii control parental schimbare resetez scot ștergere greșit cere codul știu mai"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "„{Change PIN}” și „{Remove PIN}” sunt tot aici, după ce îl in
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "adulți xxx 18+ ascunde categorie copii blocare"
+msgstr "adulți xxx 18+ ascunde categorie copii blocare porno erotice sex +18 ani nud sunt șterg blochez conținut peste canalele"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4720,7 +4720,7 @@ msgstr "La filme și seriale, ascunde categoria din <a>{Categories}</a>; merge f
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-hidden-now-this-session
 msgid "unlock temporarily session show adult"
-msgstr "deblocare temporară sesiune afișare adulți"
+msgstr "deblocare temporară sesiune afișare adulți deblochează"
 
 #: settings/#show-hidden-now-this-session
 msgid "Shows the hidden categories for now. When OpenTV starts again, they are hidden again."
@@ -4733,7 +4733,7 @@ msgstr "Între dispozitivele tale, prin propriul Wi-Fi. Fără cont și nimic nu
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "transfer mutare setări al doilea televizor dispozitiv nou clonare copiere"
+msgstr "transfer mutare setări al doilea televizor dispozitiv nou clonare copiere trec schimbat telefonul televizorul alt copiez lista"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4754,7 +4754,7 @@ msgstr "Doar pentru dispozitivele tale: cine are copia îți poate folosi abonam
 #. Not shown: words somebody may type to find this setting
 #: settings/#share-history
 msgid "watch history favourites resume another tv"
-msgstr "istoric vizionare favorite reluare alt televizor"
+msgstr "istoric vizionare favorite reluare alt televizor sincronizează"
 
 #: settings/#share-history
 msgid "Shares only what you have watched, your favourites and your hidden channels, for a few minutes and behind a code."
@@ -4784,7 +4784,7 @@ msgstr "Pe un dispozitiv nou este pe prima pagină, sub numele „{Copy from ano
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas cloud sincronizare smb nfs toate dispozitivele"
+msgstr "nas cloud sincronizare smb nfs toate dispozitivele aceleași sync între televizoare multe conectez două tv aceeași lista"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4814,7 +4814,7 @@ msgstr "Află de ce se oprește un canal: conexiunea ta, furnizorul sau chiar ca
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "se blochează îngheață merge greu buffering sacadează reparare automată fluxuri"
+msgstr "se blochează îngheață merge greu buffering sacadează reparare automată fluxuri nu canalul pornește funcționează rezolv problema defect mai televizorul cum canalele iptv"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "Rămâi pe pagină până termină. Nu rulează în timpul unei înregis
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "test viteză internet mbps conexiune wifi lent"
+msgstr "test viteză internet mbps conexiune wifi lent prost merge cablu ethernet router speedtest trebuie necesară nu am fără wi-fi slabă internetul rețea"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "Îți măsoară conexiunea față de un server neutru și arată dacă a
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "server furnizor căzut lent ping"
+msgstr "server furnizor căzut lent ping picat nu merge eroare probleme suprasolicitat furnizorul"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4858,7 +4858,7 @@ msgstr "Redă câteva secunde din fiecare copie a unui canal, cel mult șase, ș
 #. Not shown: words somebody may type to find this setting
 #: settings/#does-a-vpn-help
 msgid "vpn throttling isp slow down blocked"
-msgstr "vpn limitare furnizor internet încetinire blocat"
+msgstr "vpn limitare furnizor internet încetinire blocat trebuie operatorul blochează țară geografică geoblocare site proxy dns legal schimb lent restricție viteza"
 
 #: settings/#does-a-vpn-help
 msgid "Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer."
@@ -4871,7 +4871,7 @@ msgstr "Crezi că furnizorul de internet încetinește canalele."
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "optimizare flux testare cea mai bună calitate copie server blocare"
+msgstr "optimizare flux testare cea mai bună calitate copie server blocare verificare îmbunătățire depanare"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4922,7 +4922,7 @@ msgstr "Dispozitivul trebuie să fie pornit sau în standby, cu conexiune."
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-results
 msgid "optimise results quality"
-msgstr "rezultate optimizare calitate cea mai bună copie flux"
+msgstr "rezultate optimizare calitate cea mai bună copie flux întotdeauna"
 
 #: settings/#use-the-results
 msgid "Opens a channel on the copy that tested best. Switched off, it always opens the highest quality."
@@ -4935,7 +4935,7 @@ msgstr "Nu schimbă nimic până nu s-a testat ceva. „{Clear results}” uită
 #. Not shown: words somebody may type to find this setting
 #: settings/#switch-streams-automatically
 msgid "automatic switch copy quality changes by itself buffering"
-msgstr "comutare automată copie calitate se schimbă singur buffering"
+msgstr "comutare automată copie calitate se schimbă singur buffering scade sd mereu hd imaginea strică"
 
 #: settings/#switch-streams-automatically
 msgid "When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back."
@@ -4948,7 +4948,7 @@ msgstr "Dezactiveaz-o dacă preferi să decizi tu: atunci doar ești întrebat."
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-stream-stats-while-watching
 msgid "stats overlay bitrate fps codec info nerds debug"
-msgstr "statistici overlay bitrate fps codec informații debug"
+msgstr "statistici overlay bitrate fps codec informații debug rata biți date tehnice text scris stream ascund"
 
 #: settings/#show-stream-stats-while-watching
 msgid "Figures in the corner while you watch: speed, buffer, pictures left out and more. “{Stats}” in the player switches the same thing."
@@ -4961,7 +4961,7 @@ msgstr "Vrei să vezi ce nu merge sau să spui cuiva."
 #. Not shown: words somebody may type to find this setting
 #: settings/#clear-diagnostics-data
 msgid "reset delete data statistics"
-msgstr "resetare ștergere date statistici rezultate"
+msgstr "resetare ștergere date statistici rezultate cache golire implicite fabrică totală inițializare aplicație din resetez"
 
 #: settings/#clear-diagnostics-data
 msgid "Forgets how your channels have played, and the results of the tests."
@@ -4978,7 +4978,7 @@ msgstr "Versiunea ta, licența și linkurile către proiect."
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "actualizare versiune upgrade nouă cea mai recentă"
+msgstr "actualizare versiune upgrade nouă cea mai recentă update apk descarc am ultima vechea opresc"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "OpenTV caută și singur din când în când. Aplicația din Google Play
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github problemă eroare bug funcție nouă licență gpl"
+msgstr "github problemă eroare bug funcție nouă licență gpl nu pornește deschide închide singură blochează crapă crash merge răspunde suport ajutor feedback donație email open cade donez"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5037,7 +5037,7 @@ msgstr "Telefonul și televizorul trebuie să fie în aceeași rețea Wi-Fi. Exi
 #. Not shown: words somebody may type to find this setting
 #: settings/#how-will-you-use-opentv
 msgid "tv phone mode remote touch"
-msgstr "tv telefon mod telecomandă atingere"
+msgstr "tv telefon mod telecomandă atingere instalez funcționează folosește aplicația instrucțiuni tutorial manual începător pași pornire configurez ghid utilizare"
 
 #: settings/#how-will-you-use-opentv
 msgid "The same choice as <a>{Interface mode}</a> in the settings: TV for a remote, or Phone / tablet for your fingers."
@@ -5050,7 +5050,7 @@ msgstr "Prima pagină"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "transfer clonare al doilea televizor dispozitiv nou mutare"
+msgstr "transfer clonare al doilea televizor dispozitiv nou mutare telefon box mut lista"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "Un al doilea televizor sau un dispozitiv nou. Durează un minut."
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "import backup restaurare dispozitiv nou"
+msgstr "import backup restaurare dispozitiv nou nu găsesc"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "Bara și lista"
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "reîncărcare refresh actualizare canale ghid lipsă gol"
+msgstr "reîncărcare refresh actualizare canale ghid lipsă gol dispărute niciun nu apare canalul canalele noi nouă actualizez goală fără toate mi-au lipsesc scanare"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,7 +5101,7 @@ msgstr "TV Live: deasupra ghidului sau în lista din stânga"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "mâine ieri dată oră salt"
+msgstr "mâine ieri dată oră salt programul altă schimb săptămâna viitoare poimâine azi weekend peste două ce diseară"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
@@ -5114,7 +5114,7 @@ msgstr "Începe cu ziua de azi și merge până la șase zile înainte, dacă fu
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "furnizor listă playlist filtru comutare"
+msgstr "furnizor listă playlist filtru comutare furnizori schimb trec alta aleg selectez unesc doilea mai între două liste"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → ține apăsat pe un canal, cu OK sau cu degetul"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "apăsare lungă steluță ordine sortare mutare favorite aranjare"
+msgstr "apăsare lungă steluță ordine sortare mutare favorite aranjare schimb favoritelor mut pun sus știri de"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5183,7 +5183,7 @@ msgstr "Redă canalul în altă aplicație video, o singură dată."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "epg oră greșită decalaj mai devreme mai târziu fus orar apăsare lungă"
+msgstr "epg oră greșită decalaj mai devreme mai târziu fus orar apăsare lungă nu bună incorectă ceasul vară iarnă plus schimb programul potrivește urmă setez ora"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5204,7 +5204,7 @@ msgstr "Se aplică tuturor canalelor care folosesc același ghid."
 #. Not shown: words somebody may type to find this setting
 #: settings/#choose-this-channels-guide
 msgid "epg no information missing wrong guide assign map match long press"
-msgstr "epg fără informații lipsă ghid greșit atribuire mapare potrivire apăsare lungă"
+msgstr "epg fără informații lipsă ghid greșit atribuire mapare potrivire apăsare lungă programul schimb corespunde îmi arată alta emisiune alt"
 
 #: settings/#choose-this-channels-guide
 msgid "Picks the guide by hand. Search for the channel’s name and choose the entry that fits."
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → apasă pe o emisiune din ghid"
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "programare înregistrare programată timer cronometru mai târziu dvr"
+msgstr "programare înregistrare programată timer cronometru mai târziu dvr temporizator planificare oră setez anumită noaptea anulez"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "<a1>{Start early}</a1> și <a2>{End late}</a2> adaugă câteva minute î
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "catch-up catchup replay reluare arhivă trecut ratat"
+msgstr "catch-up catchup replay reluare arhivă trecut ratat pierdut revăd ieri meciul 7 zile înapoi reluări program aseară"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "Doar pentru canalele al căror furnizor păstrează o arhivă și doar c
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "memento reminder notificare alertă anunț"
+msgstr "memento reminder notificare alertă anunț meciul mă"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5303,7 +5303,7 @@ msgstr "Te anunță când începe emisiunea, oriunde ai fi în OpenTV sau pe dis
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me-and-switch
 msgid "autotune switch channel reminder automatically"
-msgstr "schimbare automată canal memento reminder"
+msgstr "schimbare automată canal memento reminder dă pe alt post"
 
 #: settings/#remind-me-and-switch
 msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
@@ -5316,7 +5316,7 @@ msgstr "Cât timp altă aplicație e pe ecran, poate primești doar o notificare
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "serial toate episoadele înregistrare recurentă zilnic săptămânal repetare automat programare"
+msgstr "serial toate episoadele înregistrare recurentă zilnic săptămânal repetare automat programare înregistrez episod"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "Nu toate butoanele sunt mereu acolo: unele depind de canal, altele de di
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "timeshift pauză derulare înapoi live"
+msgstr "timeshift pauză derulare înapoi live dau meci revin"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "„{Rewind}” și „{Forward}” au nevoie de <a>{Pause & rewind live 
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "epg bandă informații descriere detalii"
+msgstr "epg bandă informații descriere detalii rulează program film următorul următoarea emisiune canal numește ce diseară"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5367,7 +5367,7 @@ msgstr "Ce e acum, cu descrierea, și ce urmează. Dispare de la sine."
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-channels
 msgid "list zap overlay"
-msgstr "listă canale zapping suprapunere peste imagine"
+msgstr "listă canale zapping suprapunere peste imagine canalelor văd afișare rapidă de"
 
 #: settings/#player-channels
 msgid "Your list of channels on top of the picture, so that you can pick one without leaving."
@@ -5376,7 +5376,7 @@ msgstr "Lista de canale peste imagine, ca să alegi unul fără să ieși."
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "recall precedent anterior înapoi salt schimbare ultimul"
+msgstr "recall precedent anterior înapoi salt schimbare ultimul vechi văzut la de"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5411,7 +5411,7 @@ msgstr "Adaugă canalul la favorite sau îl scoate din listă."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "subtitrare captions cc limbă oprire scoatere pornire"
+msgstr "subtitrare captions cc limbă oprire scoatere pornire română engleză altă scot nu merge apare adaug subtitrarea schimbare am"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "Alegerea ta se păstrează ca <a>setare</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "subtitrare desincronizată întârziere devreme târziu decalaj"
+msgstr "subtitrare desincronizată întârziere devreme târziu decalaj prea repede rămâne"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "Revine la 0 la următorul lucru pe care îl urmărești."
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "pistă audio limbă dublat original întârziere sunet lip sync"
+msgstr "pistă audio limbă dublat original întârziere sunet lip sync nu merge aude nimic lipsește fără încet întrerupt dispărut probleme schimb română engleză filmul voce prea slab"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "Alege altă limbă, dacă un canal are mai multe, sau oprește sunetul. 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "rezoluție sd hd fhd 4k flux variantă rezervă"
+msgstr "rezoluție sd hd fhd 4k flux variantă rezervă slabă proastă neclară ceață uhd vede prost setare măresc imaginii schimbare nu bine setări blurată rău se"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "Apare când există mai multe."
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "raport aspect zoom benzi negre lat întins 16:9 4:3"
+msgstr "raport aspect zoom benzi negre lat întins 16:9 4:3 bare dungi tot plin întreg mică tăiate dimensiune mărime format lată proporții măresc încape neagră mărire alungită"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5501,7 +5501,7 @@ msgstr "Cifre despre flux în colț. Același comutator ca <a>{Show stream stats
 #. Not shown: words somebody may type to find this setting
 #: settings/#record
 msgid "dvr record button"
-msgstr "dvr buton înregistrare înregistrez live salvare"
+msgstr "dvr buton înregistrare înregistrez live salvare filmul meci nu merge pot recording vreau captură eșuată încep înregistrarea"
 
 #: settings/#record
 msgid "Records what you’re watching, and stops with a second press."
@@ -5514,7 +5514,7 @@ msgstr "Continuă până o oprești. <a>Aceeași funcție</a> din ghid se opreș
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "ecran împărțit mai multe canale deodată multiview split screen"
+msgstr "ecran împărțit mai multe canale deodată multiview split screen două 2 4 meciuri simultan ferestre mozaic"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "Pune acest canal lângă altele, vezi <a>{Multiview}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna smart tv airplay trimite ecran"
+msgstr "chromecast google tv dlna smart tv airplay trimite ecran oglindesc partajare duplicare conectez leg văd găsește vede apare screen mirroring conectare"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5540,7 +5540,7 @@ msgstr "Ține telefonul pe Wi-Fi: el transmite imaginea mai departe."
 #. Not shown: words somebody may type to find this setting
 #: settings/#pop-out
 msgid "picture in picture pip small window floating"
-msgstr "imagine în imagine pip fereastră mică flotantă"
+msgstr "imagine în imagine pip fereastră mică flotantă picture fundal redare minimizare plutitoare colț video stins merge ecran"
 
 #: settings/#pop-out
 msgid "Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing."
@@ -5557,7 +5557,7 @@ msgstr "Două, trei sau patru canale pe un ecran. Câte depinde de dispozitiv: d
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
 msgid "audio sound tile focus"
-msgstr "audio sunet volum fereastră selectată"
+msgstr "audio sunet volum fereastră selectată celuilalt aude aleg schimb unde"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5616,7 +5616,7 @@ msgstr "Aceleași meciuri sau canale de știri în fiecare săptămână."
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "conexiuni limită simultan refuzat sacadare"
+msgstr "conexiuni limită simultan refuzat sacadare televizoare dispozitive prea număr camere locuri același timp maxim canale deodată blochează mai în"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5641,7 +5641,7 @@ msgstr "În liste și pagini"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-category
 msgid "genre filter movies shows source provider"
-msgstr "gen filtru filme seriale sursă furnizor"
+msgstr "gen filtru filme seriale sursă furnizor genuri horror comedii desene documentare românești noi sortare categorii dublate movies copii adăugate după pentru acțiune"
 
 #: settings/#film-category
 msgid "Category"
@@ -5658,7 +5658,7 @@ msgstr "Filme sau Seriale"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "download descărcare offline fără internet salvare film episod sezon"
+msgstr "download descărcare offline fără internet salvare film episod sezon avion vacanță văd telefon pe"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5692,7 +5692,7 @@ msgstr "Un episod urmărit până la capăt se marchează singur."
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "istoric continuă vizionarea scoatere ștergere reluare"
+msgstr "istoric continuă vizionarea scoatere ștergere reluare văzute recent filme scot golesc history ultimele din"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5722,7 +5722,7 @@ msgstr "În timpul unui film"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "derulare salt sari înainte înapoi repede seek"
+msgstr "derulare salt sari înainte înapoi repede seek dau filmul 10 peste rapidă avans pot"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "Sar cu 15 secunde. Pe telecomandă, ține apăsat butonul ca să mergi t
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "continuare de la început poziție reluare"
+msgstr "continuare de la început poziție reluare reiau filmul rămas ține minte neterminat repornesc reîncep iar nou serialul"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "Când un episod urmează singur, așteaptă doar zece secunde, apoi cont
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "srt vtt ass fișier propriu subtitrări adăugare"
+msgstr "srt vtt ass fișier propriu subtitrări adăugare descărcare import caut găsesc mea"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "Fișiere SRT, VTT, SSA, ASS și TTML"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "viteză redare încet repede tempo"
+msgstr "viteză redare încet repede tempo rapidă filmul accelerare încetinire încetinesc 1.5x 2x ori video două"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5795,7 +5795,7 @@ msgstr "O singură dată e de ajuns pentru tot sezonul. Le scoți cu „{Forget 
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-in-another-player
 msgid "vlc mx player external app"
-msgstr "vlc mx player aplicație externă"
+msgstr "vlc mx player aplicație externă alt"
 
 #: settings/#open-in-another-player
 msgid "Hands the film to another video app on your device, at the point where you are."
@@ -5821,7 +5821,7 @@ msgstr "Trimite filmul pe un televizor din Wi-Fi, la fel ca la <a>TV în direct<
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "autoplay redare automată maraton episodul următor"
+msgstr "autoplay redare automată maraton episodul următor opresc anterior singur nu trece schimb alt sezonul 2"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5834,7 +5834,7 @@ msgstr "În <a>{Library}</a> ia următorul episod din descărcările tale, cât 
 #. Not shown: words somebody may type to find this setting
 #: settings/#turn-off
 msgid "exit close stop power"
-msgstr "ieșire închidere oprire film aplicație"
+msgstr "ieșire închidere oprire film aplicație cum opresc aplicația nu pot"
 
 #: settings/#turn-off
 msgid "{Turn off} <em>TV</em>"
@@ -5851,7 +5851,7 @@ msgstr "OpenTV caută în ghid sportul din zilele următoare. Apare dacă ghidul
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "fotbal tenis filtru meci live azi sport"
+msgstr "fotbal tenis filtru meci live azi sport meciurile ce sunt baschet handbal formula f1 box liga campionilor scoruri program rezultate meciul"
 
 #: settings/#sports-filter
 msgid "The row of sports"
@@ -5872,7 +5872,7 @@ msgstr "Are propria filă după ce furnizorul trimite posturi de radio. Se aude 
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "posturi radio favorit steluță sari"
+msgstr "posturi radio favorit steluță sari muzică ascult stație online canale ecranul stins dau drumul"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5898,7 +5898,7 @@ msgstr "Este același cronometru ca <a>cel din setări</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-off
 msgid "stop quit close"
-msgstr "oprire stop ieșire închidere radio"
+msgstr "oprire stop ieșire închidere radio fundal cum"
 
 #: settings/#radio-off
 msgid "Stops the radio altogether. Pause keeps the station ready."
@@ -5911,7 +5911,7 @@ msgstr "Tot ce ai salvat, în trei părți: {Films}, {TV Shows} și {Recordings}
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "download descărcări offline ștergere scoatere spațiu"
+msgstr "download descărcări offline ștergere scoatere spațiu mele unde anulez nu merge se"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "O descărcare trece singură peste o întrerupere. Dacă totuși a eșua
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "dvr programate ștergere oprire reîncercare eșuat suprapunere conflict"
+msgstr "dvr programate ștergere oprire reîncercare eșuat suprapunere conflict unde înregistrările mele văd uit redare listă filme deschid anulez copiez înregistrarea pe telefon"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5954,7 +5954,7 @@ msgstr "Găsește dintr-o dată canale, emisiuni din ghid, filme și seriale."
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "canale ascunse lipsă dispărut nu găsesc"
+msgstr "canale ascunse lipsă dispărut nu găsesc am șters recuperare restaurez văd afișez toate vreau înapoi"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -5975,7 +5975,7 @@ msgstr "Ce e ascuns cu un <a>{PIN}</a> nu apare, la fel și categoriile pe care 
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-by-voice
 msgid "microphone speech talk"
-msgstr "microfon voce vorbit căutare vocală"
+msgstr "microfon voce vorbit căutare vocală comenzi permisiune lupă dictare"
 
 #: settings/#search-by-voice
 msgid "It is there if your device has speech recognition. The device does that part, not OpenTV."
@@ -6001,7 +6001,7 @@ msgstr "Pentru casele unde se uită mai mulți."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "utilizator familie copii casă cont separat istoric profil"
+msgstr "utilizator familie copii casă cont separat istoric profil șterg nou creez mulți schimbare alt mai"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6034,7 +6034,7 @@ msgstr "În timp ce te uiți"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-ok
 msgid "enter select centre"
-msgstr "ok enter selectare centru confirmare"
+msgstr "ok enter selectare centru confirmare butonul mijloc comenzi player arată jos redare din de butoanele meniul"
 
 #: settings/#key-ok
 msgid "Shows the bar with the buttons. When OpenTV offers a better copy of a channel, OK takes it."
@@ -6047,7 +6047,7 @@ msgstr "Telecomandă sau tastatură, în timp ce te uiți"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
 msgid "channel up down zap page"
-msgstr "canal sus jos zapping pagină"
+msgstr "canal sus jos zapping pagină programe"
 
 #: settings/#key-channel
 msgid "CH+ and CH−"
@@ -6064,7 +6064,7 @@ msgstr "Pot fi <a>inversate</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-numbers
 msgid "digits number keypad"
-msgstr "cifre număr canal tastatură numerică"
+msgstr "cifre număr canal tastatură numerică butoane introduc formez cu"
 
 #: settings/#key-numbers
 msgid "0 to 9"
@@ -6116,7 +6116,7 @@ msgstr "Înapoi la canalul de dinainte. Pe unele telecomenzi scrie Recall (reven
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-arrows
 msgid "d-pad arrows"
-msgstr "săgeți dpad d-pad sus jos"
+msgstr "săgeți dpad d-pad sus jos roșu butonul"
 
 #: settings/#key-arrows
 msgid "Up, Down, Left and Right"
@@ -6129,7 +6129,7 @@ msgstr "Schimbă canalul, deschid lista sau fac ce alegi tu pentru ele, vezi <a>
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-hold
 msgid "long press hold context menu"
-msgstr "apăsare lungă ținere meniu contextual"
+msgstr "apăsare lungă ținere meniu contextual buton apăsat opțiuni intru linii click dreapta nu am trei cum"
 
 #: settings/#key-hold
 msgid "Menu, Info or OK for longer"
@@ -6150,7 +6150,7 @@ msgstr "În grila ghidului și în lista simplă. Prima opțiune din meniu e sel
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "microfon asistent vocal căutare voce"
+msgstr "microfon asistent vocal căutare voce buton bara găsesc unde search niciun rezultat nu merge după nume filmul titlu canal cum"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."
