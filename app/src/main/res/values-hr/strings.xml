@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Jednostavan popis</string>
     <string name="settings_compact_guide_title">Kompaktni vodič</string>
     <string name="settings_compact_guide_subtitle">Za televizore i druge široke zaslone. Niži redci, da stane više kanala, i više mjesta za opis. Bočni izbornik ostaje skriven dok na daljinskom upravljaču ne pritisnete lijevo ili ne dodirnete ≡.</string>
+    <string name="settings_channel_numbers_title">Brojevi kanala</string>
+    <string name="settings_channel_numbers_subtitle">Broj ispred svakog kanala. Ako ih pružatelj usluge ne navodi, OpenTV broji kanale na popisu. Dok gledate, upišite broj na daljinskom da biste prešli na taj kanal.</string>
+    <string name="settings_guide_goes_round_title">Skoči s posljednjeg kanala na prvi</string>
+    <string name="settings_guide_goes_round_subtitle">U vodiču Dolje na posljednjem kanalu vodi na prvi, a Gore na prvom vodi na posljednji. Do gumba iznad vodiča dolazite pritiskom na Desno, a zatim na Gore.</string>
     <string name="settings_live_preview_title">Pregled uživo u vodiču</string>
     <string name="settings_live_preview_subtitle">Reproducira TV uživo u prozoru pregleda. Isključite ovo ako vodič trza na starijem uređaju.</string>
     <string name="settings_preview_sound_title">Zvuk pregleda</string>

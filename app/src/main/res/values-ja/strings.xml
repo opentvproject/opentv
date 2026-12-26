@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">シンプルリスト</string>
     <string name="settings_compact_guide_title">コンパクトな番組表</string>
     <string name="settings_compact_guide_subtitle">テレビなど横長の画面向けです。行を低くしてより多くのチャンネルを表示し、番組の説明も広く表示します。サイドメニューは、リモコンの左を押すか ≡ をタップするまで表示されません。</string>
+    <string name="settings_channel_numbers_title">チャンネル番号</string>
+    <string name="settings_channel_numbers_subtitle">各チャンネルの前に番号を表示します。プロバイダーが番号を提供していない場合は、OpenTVがリストのチャンネルを順に数えます。視聴中にリモコンで番号を入力すると、そのチャンネルに移動します。</string>
+    <string name="settings_guide_goes_round_title">最後のチャンネルから最初へ移動</string>
+    <string name="settings_guide_goes_round_subtitle">番組表の最後のチャンネルで下を押すと最初のチャンネルへ、最初のチャンネルで上を押すと最後のチャンネルへ移動します。番組表の上にあるボタンへは、右、上の順に押します。</string>
     <string name="settings_live_preview_title">番組表内のライブプレビュー</string>
     <string name="settings_live_preview_subtitle">ライブTVをプレビュー枠で再生します。古い機器で番組表がカクつく場合はオフにしてください。</string>
     <string name="settings_preview_sound_title">プレビュー音声</string>

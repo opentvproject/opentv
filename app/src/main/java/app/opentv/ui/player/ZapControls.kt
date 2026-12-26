@@ -65,8 +65,18 @@ internal object ZapPolicy {
         return first { it == ChannelNumber(typed) }
             ?: first { it.major == typed }
             ?: first { it.minor != null && "${it.major}${it.minor}" == "$typed" }
-            ?: (typed - 1).takeIf { typed <= numbers.size && numbers.all { it == null } }
+            ?: (typed - 1).takeIf { typed <= numbers.size && countsPlaces(numbers) { it } }
     }
+
+    /** Whether a list is numbered by position: none of its channels has a number of its own. */
+    inline fun <T> countsPlaces(list: List<T>, number: (T) -> Any?): Boolean = list.all { number(it) == null }
+
+    /**
+     * What stands in front of the channel at [index] of a list, and what [indexForNumber] finds when it is
+     * typed: its [own] number, or its place where the list [countsPlaces].
+     */
+    fun label(own: ChannelNumber?, index: Int, countsPlaces: Boolean): String? =
+        own?.toString() ?: "${index + 1}".takeIf { countsPlaces }
 
     fun indexInQueue(queue: List<PlaybackQueue.Item>, typed: Int): Int? =
         indexForNumber(queue.map { it.number }, typed)

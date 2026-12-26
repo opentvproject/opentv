@@ -457,6 +457,10 @@
     <string name="settings_channel_layout_list">Simple list</string>
     <string name="settings_compact_guide_title">Compact guide</string>
     <string name="settings_compact_guide_subtitle">For TVs and other wide screens. Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡.</string>
+    <string name="settings_channel_numbers_title">Channel numbers</string>
+    <string name="settings_channel_numbers_subtitle">A number in front of each channel. If your provider gives none, OpenTV counts the channels in the list. While you watch, type a number on the remote to go to that channel.</string>
+    <string name="settings_guide_goes_round_title">Jump from the last channel to the first</string>
+    <string name="settings_guide_goes_round_subtitle">In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last. For the buttons above the guide, press Right and then Up.</string>
     <string name="settings_preview_channel_title">Guide preview channel</string>
     <string name="settings_preview_channel_current">Keep playing the current channel</string>
     <string name="settings_preview_channel_highlighted">Follow the highlighted channel</string>

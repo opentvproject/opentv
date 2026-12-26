@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">सामान्य सूची</string>
     <string name="settings_compact_guide_title">कॉम्पैक्ट गाइड</string>
     <string name="settings_compact_guide_subtitle">टीवी और दूसरी चौड़ी स्क्रीन के लिए। कम ऊँची पंक्तियाँ, ताकि ज़्यादा चैनल दिखें, और विवरण के लिए ज़्यादा जगह। साइड मेन्यू तब तक छिपा रहता है, जब तक आप रिमोट पर बाएं नहीं दबाते या ≡ पर टैप नहीं करते।</string>
+    <string name="settings_channel_numbers_title">चैनल नंबर</string>
+    <string name="settings_channel_numbers_subtitle">हर चैनल के आगे एक नंबर। अगर आपका प्रदाता नंबर नहीं देता, तो OpenTV सूची के चैनल गिनता है। देखते समय किसी चैनल पर जाने के लिए रिमोट पर उसका नंबर टाइप करें।</string>
+    <string name="settings_guide_goes_round_title">आखिरी चैनल से पहले चैनल पर जाएं</string>
+    <string name="settings_guide_goes_round_subtitle">गाइड में आखिरी चैनल पर नीचे दबाने से पहला चैनल आता है, और पहले चैनल पर ऊपर दबाने से आखिरी। गाइड के ऊपर वाले बटनों के लिए पहले दाएं और फिर ऊपर दबाएं।</string>
     <string name="settings_live_preview_title">गाइड में लाइव पूर्वावलोकन</string>
     <string name="settings_live_preview_subtitle">पूर्वावलोकन पैनल में लाइव टीवी चलाएं। अगर पुराने बॉक्स पर गाइड अटकती है तो इसे बंद कर दें।</string>
     <string name="settings_preview_sound_title">पूर्वावलोकन ध्वनि</string>

@@ -99,6 +99,13 @@ class ComposeScreen : ExternalResource() {
     fun boundsOf(name: String): Rect =
         nodes().first { name in it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }.boundsInWindow
 
+    /** How far the bar on the card that says [text] has got, from 0 to 1. Null if it has no bar. */
+    fun progress(text: String): Float? {
+        val card = bounds(text)
+        return nodes().filter { card.overlaps(it.boundsInWindow) }
+            .firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.ProgressBarRangeInfo)?.current }
+    }
+
     /** Whether the box that says [text] is ticked, as a screen reader is told. */
     fun ticked(text: String): Boolean = saying(text).config[SemanticsProperties.ToggleableState] == ToggleableState.On
 

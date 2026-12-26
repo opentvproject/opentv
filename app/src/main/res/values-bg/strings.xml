@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Опростен списък</string>
     <string name="settings_compact_guide_title">Компактна програма</string>
     <string name="settings_compact_guide_subtitle">За телевизори и други широки екрани. По-ниски редове, за да се побират повече канали, и повече място за описанието. Страничното меню е скрито, докато не натиснете наляво на дистанционното или не докоснете ≡.</string>
+    <string name="settings_channel_numbers_title">Номера на каналите</string>
+    <string name="settings_channel_numbers_subtitle">Номер пред всеки канал. Ако доставчикът не дава номера, OpenTV брои каналите в списъка. Докато гледате, въведете номер с дистанционното, за да отидете на този канал.</string>
+    <string name="settings_guide_goes_round_title">Преминаване от последния канал към първия</string>
+    <string name="settings_guide_goes_round_subtitle">В програмата Надолу на последния канал води към първия, а Нагоре на първия – към последния. За бутоните над програмата натиснете Надясно и после Нагоре.</string>
     <string name="settings_live_preview_title">Преглед на живо в програмата</string>
     <string name="settings_live_preview_subtitle">Възпроизвежда телевизия на живо в панела за преглед. Изключете това, ако програмата забива на по-стара приставка.</string>
     <string name="settings_preview_sound_title">Звук при преглед</string>

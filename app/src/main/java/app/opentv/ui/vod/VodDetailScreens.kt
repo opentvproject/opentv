@@ -91,6 +91,7 @@ import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.work.DownloadSizes
 import app.opentv.data.work.Downloads
+import app.opentv.ui.TakesHighlight
 import app.opentv.ui.isCompactWidth
 import app.opentv.ui.VodViewModel
 import coil3.compose.AsyncImage
@@ -150,10 +151,7 @@ fun MovieDetailScreen(
     }
 
     // Land focus on the primary action once the page is up, so a d-pad has somewhere to be.
-    LaunchedEffect(m.id) {
-        delay(60)
-        runCatching { playFocus.requestFocus() }
-    }
+    TakesHighlight(m.id) { playFocus.requestFocus() }
 
     LazyColumn(Modifier.fillMaxSize()) {
         item(key = "header") {
@@ -299,11 +297,10 @@ fun SeriesDetailScreen(
     // there until the episodes are, so it waits on the next, unless the viewer has moved on by then.
     var placed by remember(s.id) { mutableStateOf(false) }
     var onFavourite by remember { mutableStateOf(false) }
-    LaunchedEffect(s.id, next == null) {
-        delay(60)
-        if (next == null) runCatching { favFocus.requestFocus() }
-        else if (!placed || onFavourite) runCatching { playFocus.requestFocus() }
+    TakesHighlight(s.id, next == null) {
+        val button = if (next == null) favFocus else playFocus.takeIf { !placed || onFavourite }
         placed = true
+        button?.requestFocus()
     }
 
     seasonToDownload?.let { season ->

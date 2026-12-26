@@ -289,6 +289,10 @@
     <string name="settings_channel_layout_list">Lista simple</string>
     <string name="settings_compact_guide_title">Guía compacta</string>
     <string name="settings_compact_guide_subtitle">Para televisores y otras pantallas anchas. Filas más bajas, para que quepan más canales, y más espacio para la descripción. El menú lateral permanece oculto hasta que pulsas izquierda en el control remoto o tocas ≡.</string>
+    <string name="settings_channel_numbers_title">Números de canal</string>
+    <string name="settings_channel_numbers_subtitle">Un número delante de cada canal. Si tu proveedor no da ninguno, OpenTV cuenta los canales de la lista. Mientras ves la tele, escribe un número con el control remoto para ir a ese canal.</string>
+    <string name="settings_guide_goes_round_title">Saltar del último canal al primero</string>
+    <string name="settings_guide_goes_round_subtitle">En la guía, Abajo en el último canal lleva al primero, y Arriba en el primero lleva al último. Para llegar a los botones de encima de la guía, pulsa Derecha y luego Arriba.</string>
     <string name="settings_live_preview_title">Vista previa en vivo en la guía</string>
     <string name="settings_live_preview_subtitle">Reproduce la TV en vivo en el panel de vista previa. Desactiva esto si la guía se traba en un dispositivo más antiguo.</string>
     <string name="settings_preview_sound_title">Sonido de la vista previa</string>

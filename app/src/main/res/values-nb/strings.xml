@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Enkel liste</string>
     <string name="settings_compact_guide_title">Kompakt guide</string>
     <string name="settings_compact_guide_subtitle">For TV-er og andre brede skjermer. Lavere rader, så det blir plass til flere kanaler, og mer plass til beskrivelsen. Sidemenyen er skjult til du trykker til venstre på fjernkontrollen eller trykker på ≡.</string>
+    <string name="settings_channel_numbers_title">Kanalnumre</string>
+    <string name="settings_channel_numbers_subtitle">Et nummer foran hver kanal. Hvis leverandøren din ikke oppgir noen, teller OpenTV kanalene på listen. Skriv et nummer på fjernkontrollen mens du ser på, for å gå til den kanalen.</string>
+    <string name="settings_guide_goes_round_title">Hopp fra den siste kanalen til den første</string>
+    <string name="settings_guide_goes_round_subtitle">I guiden går Ned på den siste kanalen til den første, og Opp på den første går til den siste. Trykk på Høyre og deretter Opp for å komme til knappene over guiden.</string>
     <string name="settings_live_preview_title">Direkte forhåndsvisning i guiden</string>
     <string name="settings_live_preview_subtitle">Spill av live-TV i forhåndsvisningsruten. Slå dette av hvis guiden hakker på en eldre boks.</string>
     <string name="settings_preview_sound_title">Lyd i forhåndsvisning</string>

@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">قائمة بسيطة</string>
     <string name="settings_compact_guide_title">دليل مضغوط</string>
     <string name="settings_compact_guide_subtitle">للتلفاز والشاشات العريضة الأخرى. صفوف أقل ارتفاعًا لتظهر قنوات أكثر، ومساحة أكبر للوصف. تبقى القائمة الجانبية مخفية حتى تضغط على زر اليمين في جهاز التحكم عن بُعد أو تنقر على ≡.</string>
+    <string name="settings_channel_numbers_title">أرقام القنوات</string>
+    <string name="settings_channel_numbers_subtitle">رقم أمام كل قناة. إذا لم يوفّر مزوّدك أرقامًا، يعدّ OpenTV القنوات في القائمة. أثناء المشاهدة، أدخل رقمًا بجهاز التحكم للانتقال إلى تلك القناة.</string>
+    <string name="settings_guide_goes_round_title">الانتقال من آخر قناة إلى الأولى</string>
+    <string name="settings_guide_goes_round_subtitle">في الدليل، ينقلك زر أسفل عند آخر قناة إلى القناة الأولى، وزر أعلى عند الأولى إلى الأخيرة. للوصول إلى الأزرار فوق الدليل، اضغط يمين ثم أعلى.</string>
     <string name="settings_live_preview_title">المعاينة المباشرة في الدليل</string>
     <string name="settings_live_preview_subtitle">تشغيل البث المباشر في لوحة المعاينة. أوقف هذا الخيار إذا كان الدليل يتقطع على جهاز أقدم.</string>
     <string name="settings_preview_sound_title">صوت المعاينة</string>

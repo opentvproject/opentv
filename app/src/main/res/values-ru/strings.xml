@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Простой список</string>
     <string name="settings_compact_guide_title">Компактный телегид</string>
     <string name="settings_compact_guide_subtitle">Для телевизоров и других широких экранов. Строки ниже, чтобы помещалось больше каналов, и больше места для описания. Боковое меню скрыто, пока вы не нажмёте влево на пульте или не коснётесь ≡.</string>
+    <string name="settings_channel_numbers_title">Номера каналов</string>
+    <string name="settings_channel_numbers_subtitle">Номер перед каждым каналом. Если провайдер не даёт номеров, OpenTV считает каналы в списке. Во время просмотра введите номер на пульте, чтобы перейти на этот канал.</string>
+    <string name="settings_guide_goes_round_title">Переход с последнего канала на первый</string>
+    <string name="settings_guide_goes_round_subtitle">В телегиде Вниз на последнем канале ведёт к первому, а Вверх на первом — к последнему. Чтобы попасть к кнопкам над телегидом, нажмите Вправо, а затем Вверх.</string>
     <string name="settings_live_preview_title">Предпросмотр эфира в телегиде</string>
     <string name="settings_live_preview_subtitle">Воспроизводить прямой эфир в окне предпросмотра. Отключите, если телегид подтормаживает на старом устройстве.</string>
     <string name="settings_preview_sound_title">Звук предпросмотра</string>

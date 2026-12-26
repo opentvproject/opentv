@@ -23,10 +23,20 @@ class NextUpTest {
     private fun at(id: Long, percent: Int, day: Long) =
         "ep:$id" to PlaybackPosition(1, "ep:$id", percent * 1_000L, 100_000L, day)
 
+    private fun ticked(id: Long, day: Long) = "ep:$id" to PlaybackPosition.watched(1, "ep:$id", day)
+
     private fun offered(episodes: List<Episode>, vararg positions: Pair<String, PlaybackPosition>): String? =
-        nextUp(episodes.shuffled(), mapOf(*positions))?.let {
-            (if (it.begun) "resume " else "watch ") + "S${it.episode.season}E${it.episode.episodeNumber}"
-        }
+        nextUp(episodes.shuffled(), mapOf(*positions))?.let(::said)
+
+    /** What there is to carry on with once [last] has been watched to its end. */
+    private fun after(last: Long, episodes: List<Episode>, vararg positions: Pair<String, PlaybackPosition>): String? =
+        nextAfter(
+            episodes.single { it.id == last }, episodes.shuffled(), mapOf(*positions),
+            keyOf = { "ep:${it.id}" }, seasonOf = { it.season }, numberOf = { it.episodeNumber },
+        )?.let(::said)
+
+    private fun said(next: NextUp<Episode>) =
+        (if (next.begun) "resume " else "watch ") + "S${next.episode.season}E${next.episode.episodeNumber}"
 
     @Test
     fun `a show nobody has watched begins at the beginning`() {
@@ -87,6 +97,55 @@ class NextUpTest {
         val unnumbered = (1L..3L).map { episode(1, 0, id = it) }
         val next = nextUp(unnumbered, mapOf(at(1, 100, 1)))
         assertThat(next?.episode?.id).isEqualTo(2L)
+    }
+
+    @Test
+    fun `a finished episode is followed by the next, and the last of the show by nothing`() {
+        assertThat(after(101, twoSeasons, at(101, 100, 1))).isEqualTo("watch S1E2")
+        assertThat(after(103, twoSeasons, at(103, 98, 1))).isEqualTo("watch S2E1")
+        assertThat(after(101, twoSeasons, at(102, 40, 1), at(101, 100, 2))).isEqualTo("resume S1E2")
+        // On the page of the show this one offers what was passed over.
+        assertThat(after(202, twoSeasons, at(101, 100, 1), at(202, 100, 9))).isNull()
+        assertThat(after(202, twoSeasons, *twoSeasons.map { at(it.id, 100, it.id) }.toTypedArray())).isNull()
+    }
+
+    @Test
+    fun `what was ticked since has been seen as well`() {
+        assertThat(after(101, twoSeasons, at(101, 100, 1), ticked(102, 2))).isEqualTo("watch S1E3")
+        assertThat(after(201, twoSeasons, at(201, 100, 1), ticked(202, 2))).isNull()
+    }
+
+    @Test
+    fun `somebody who watches a show again goes on from there`() {
+        val seen = twoSeasons.map { ticked(it.id, it.id) }.toTypedArray()
+        assertThat(after(101, twoSeasons, *seen, at(101, 100, 900))).isEqualTo("watch S1E2")
+        assertThat(offered(twoSeasons, *seen, at(101, 100, 900))).isEqualTo("watch S1E2")
+        assertThat(after(202, twoSeasons, *seen, at(202, 100, 900))).isNull()
+        // Ticking them off in any order is no watching.
+        assertThat(offered(twoSeasons, *seen, ticked(102, 900))).isEqualTo("watch S1E1")
+        // The same episode in another quality isn't the next one.
+        val twice = twoSeasons + episode(1, 1, id = 901)
+        assertThat(after(101, twice, *seen, ticked(901, 1), at(101, 100, 900))).isEqualTo("watch S1E2")
+    }
+
+    @Test
+    fun `specials follow each other, and lead back into the story but not to its beginning`() {
+        val withSpecials = twoSeasons + episode(0, 1) + episode(0, 2)
+        assertThat(after(1, withSpecials, at(1, 100, 1))).isEqualTo("watch S0E2")
+        assertThat(after(2, withSpecials, at(1, 100, 1), at(2, 100, 2))).isNull()
+        assertThat(after(1, withSpecials, at(102, 100, 1), at(1, 100, 5))).isEqualTo("watch S1E3")
+        // With the story at its end, there are still the other specials. But they don't come after its end.
+        val story = twoSeasons.map { at(it.id, 100, it.id) }.toTypedArray()
+        assertThat(after(1, withSpecials, *story, at(1, 100, 900))).isEqualTo("watch S0E2")
+        assertThat(after(202, withSpecials, *story, at(1, 100, 1))).isNull()
+    }
+
+    @Test
+    fun `an episode left part-way is still the one after a special in between`() {
+        val withSpecials = twoSeasons + episode(0, 1)
+        val positions = arrayOf(at(101, 100, 1), at(102, 40, 2), at(1, 100, 5))
+        assertThat(offered(withSpecials, *positions)).isEqualTo("resume S1E2")
+        assertThat(after(1, withSpecials, *positions)).isEqualTo("resume S1E2")
     }
 
     @Test

@@ -100,9 +100,8 @@ class EpisodeHistoryDaoTest {
 
             val history = database.positions().observeForProfile(1, limit = 40).first().map { it.updatedAtMillis }
             assertThat(history).isEqualTo((100L downTo 61).toList() + (50L downTo 11))
-            // None of them can be resumed, so here they aren't wanted at all.
-            val recent = database.positions().observeRecent(1, limit = 40).first().map { it.updatedAtMillis }
-            assertThat(recent).isEqualTo((50L downTo 11).toList())
+            // None of them can be resumed, so here they aren't wanted at all, but all the others are.
+            assertThat(database.positions().playedBesidesShows(1).map { it.updatedAtMillis }).isEqualTo((50L downTo 1).toList())
         }
     }
 

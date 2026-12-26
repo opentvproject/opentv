@@ -13,14 +13,21 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
 import app.opentv.testing.ComposeScreen
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -110,6 +117,30 @@ class WayBackTest {
         loaded = 40
         screen.settle()
         assertThat(highlighted).isEqualTo("Card 5")
+    }
+
+    /** Back, pressed twice in a row: what the page in between was waiting for comes when the one below is back. */
+    @Test
+    fun `a page on its way out leaves the highlight alone`() {
+        val page = object : LifecycleOwner {
+            override val lifecycle = LifecycleRegistry(this)
+        }
+        page.lifecycle.currentState = Lifecycle.State.CREATED
+        screen.show {
+            CompositionLocalProvider(LocalLifecycleOwner provides page) {
+                val button = remember { FocusRequester() }
+                Text("Watch now", Modifier.focusRequester(button).onFocusChanged { if (it.isFocused) highlighted = "Watch now" }.focusable())
+                TakesHighlight(Unit) { button.requestFocus() }
+            }
+        }
+        Thread.sleep(200)
+        screen.settle()
+        assertThat(highlighted).isNull()
+
+        // Nor does it miss its turn if the app wasn't in front just then.
+        page.lifecycle.currentState = Lifecycle.State.STARTED
+        screen.settle()
+        assertThat(highlighted).isEqualTo("Watch now")
     }
 
     /** By then it is somewhere else on the page, where the viewer has moved it. */

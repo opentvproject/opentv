@@ -490,7 +490,7 @@ private fun HistoryPosterRow(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(items, key = { it.mediaKey }) { item ->
+            items(items, key = { it.key }) { item ->
                 Row(
                     Modifier.focusGroup(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -502,7 +502,7 @@ private fun HistoryPosterRow(
                         progress = if (watched) null else item.progress,
                         onClick = { onClick(item) },
                     )
-                    var clearFocused by remember(item.mediaKey) { mutableStateOf(false) }
+                    var clearFocused by remember { mutableStateOf(false) }
                     IconButton(
                         onClick = { onClear(item) },
                         modifier = Modifier
@@ -774,16 +774,20 @@ internal fun ContinueWatchingRow(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(items, key = { it.mediaKey }) { item ->
+            items(items, key = { it.key }) { item ->
                 ResumeCard(item) { onResume(item.mediaKey, item.streamUrl, item.title) }
             }
         }
     }
 }
 
-/** A landscape resume thumbnail with a progress fill — a movie or an episode part-way through. */
+/**
+ * A landscape resume thumbnail with a progress fill — a movie or an episode part-way through. The next
+ * episode of a show has no fill: it is still to be begun.
+ */
 @Composable
 private fun ResumeCard(item: VodViewModel.ResumeItem, onClick: () -> Unit) {
+    val name = item.show?.displayTitle ?: item.title
     var focused by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(if (focused) 1.06f else 1f, label = "resumeScale")
     val wayBack = rememberWayBack()
@@ -810,23 +814,34 @@ private fun ResumeCard(item: VodViewModel.ResumeItem, onClick: () -> Unit) {
         ) {
             AsyncImage(
                 model = item.posterUrl,
-                contentDescription = item.title,
+                contentDescription = name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
             )
-            LinearProgressIndicator(
-                progress = { item.progress },
-                modifier = Modifier.fillMaxWidth().height(4.dp).align(Alignment.BottomStart),
-            )
+            item.progress?.let { progress ->
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth().height(4.dp).align(Alignment.BottomStart),
+                )
+            }
         }
         Spacer(Modifier.height(6.dp))
         Text(
-            item.title,
+            name,
             style = MaterialTheme.typography.bodyMedium,
             color = if (focused) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+        if (item.show != null) {
+            Text(
+                item.title,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 

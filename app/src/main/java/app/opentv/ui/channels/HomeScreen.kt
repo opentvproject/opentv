@@ -51,6 +51,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
@@ -132,6 +133,44 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+
+/**
+ * What is open on top of the guide: its boxes, its menus and its questions. One object for all of them, and
+ * not a variable each: [HomeScreen] is long, and a debug build of a function that needs more than 256
+ * registers crashes as the app starts.
+ */
+@Stable
+private class OnTopOfTheGuide {
+    /** The programme the user pressed OK on in the grid — drives the per-programme record menu. */
+    var recordTarget by mutableStateOf<ProgrammeTarget?>(null)
+
+    /** The event that menu is open for, if the Sports page has opened it. */
+    var sportsEvent by mutableStateOf<SportEvent?>(null)
+
+    /** The channel whose OK menu (Watch / Record / Schedule) is open. */
+    var channelMenu by mutableStateOf<ChannelsViewModel.Row?>(null)
+
+    /**
+     * A held Select opens the dialog before release. While true, the dialog consumes that same
+     * press's repeats and key-up so its initially focused Watch action cannot activate itself.
+     */
+    var guardChannelMenuSelectUntilRelease by mutableStateOf(false)
+    var channelMenuReleaseJob: Job? = null
+
+    /** Guide corrections opened from that menu: move the channel's guide times, or pick its guide. */
+    var offsetDialogChannel by mutableStateOf<Channel?>(null)
+    var mappingDialogChannel by mutableStateOf<Channel?>(null)
+
+    /** A channel that would cut a recording short, until somebody has said what matters more. */
+    var pendingLiveChannel by mutableStateOf<Channel?>(null)
+    var pendingInApp = false
+
+    /**
+     * First time the user records or schedules while OpenTV isn't exempt from battery optimisation,
+     * offer the exemption so the capture survives standby. Once per session; never blocks recording.
+     */
+    var showBackgroundPrompt by mutableStateOf(false)
+}
 
 /**
  * Live TV: a category rail on the left, the channel list on the right.
@@ -218,40 +257,30 @@ fun HomeScreen(
     // Settings → Recordings can switch the whole feature off; every Record action below asks.
     val recordingEnabled by settings.recordingEnabled.collectAsState()
     val recordScope = rememberCoroutineScope()
-    // The programme the user pressed OK on in the grid — drives the per-programme record menu.
-    var recordTarget by remember { mutableStateOf<ProgrammeTarget?>(null) }
+    val onTop = remember { OnTopOfTheGuide() }
     // On a phone, with "Show the description first": the channel whose row is open. Another list opens with none.
     var openRowKey by remember(selectedCategory, favouritesOnly, selectedSource) { mutableStateOf<Any?>(null) }
-    // The channel whose OK menu (Watch / Record / Schedule) is open.
-    var channelMenu by remember { mutableStateOf<ChannelsViewModel.Row?>(null) }
     // Booking a reminder is when to ask for notifications: the viewer has just said they want one.
     val askNotifications = rememberNotificationPermissionAsker()
-    // Guide corrections opened from that menu: move the channel's guide times, or pick its guide.
-    var offsetDialogChannel by remember { mutableStateOf<Channel?>(null) }
-    var mappingDialogChannel by remember { mutableStateOf<Channel?>(null) }
-    // A held Select opens the dialog before release. While true, the dialog consumes that same
-    // press's repeats and key-up so its initially focused Watch action cannot activate itself.
-    var guardChannelMenuSelectUntilRelease by remember { mutableStateOf(false) }
-    var channelMenuReleaseJob by remember { mutableStateOf<Job?>(null) }
     fun armChannelMenuSelectGuard() {
-        channelMenuReleaseJob?.cancel()
-        channelMenuReleaseJob = null
-        guardChannelMenuSelectUntilRelease = true
+        onTop.channelMenuReleaseJob?.cancel()
+        onTop.channelMenuReleaseJob = null
+        onTop.guardChannelMenuSelectUntilRelease = true
     }
     fun releaseChannelMenuSelectGuardAfterEventTail() {
-        channelMenuReleaseJob?.cancel()
-        channelMenuReleaseJob = recordScope.launch {
+        onTop.channelMenuReleaseJob?.cancel()
+        onTop.channelMenuReleaseJob = recordScope.launch {
             // Compose can synthesize the focused row's click immediately after key-up. Keep every
             // menu action inert until that tail of the original held press has drained.
             delay(CHANNEL_MENU_RELEASE_TAIL_MILLIS)
-            guardChannelMenuSelectUntilRelease = false
-            channelMenuReleaseJob = null
+            onTop.guardChannelMenuSelectUntilRelease = false
+            onTop.channelMenuReleaseJob = null
         }
     }
     fun clearChannelMenuSelectGuard() {
-        channelMenuReleaseJob?.cancel()
-        channelMenuReleaseJob = null
-        guardChannelMenuSelectUntilRelease = false
+        onTop.channelMenuReleaseJob?.cancel()
+        onTop.channelMenuReleaseJob = null
+        onTop.guardChannelMenuSelectUntilRelease = false
     }
 
     // The Sports page is an entry of the category rail that takes the guide's place. It is there as long
@@ -261,17 +290,13 @@ fun HomeScreen(
     // Back from the player, the remote goes straight to the page. Opened from the rail, the page waits
     // for RIGHT, as the guide does.
     var sportsTakesFocus by remember { mutableStateOf(sportsOpen) }
-    // The event the programme dialog is open for, and what the page had on now when something was opened.
-    var sportsEvent by remember { mutableStateOf<SportEvent?>(null) }
+    // What the page had on now when something was opened.
     var sportsOnNow by remember { mutableStateOf<List<SportEvent>>(emptyList()) }
 
-    // First time the user records or schedules while OpenTV isn't exempt from battery optimisation,
-    // offer the exemption so the capture survives standby. Once per session; never blocks recording.
-    var showBackgroundPrompt by remember { mutableStateOf(false) }
     fun promptBackgroundIfNeeded() {
         if (RecordingBackgroundPrompt.shouldShow(context)) {
             RecordingBackgroundPrompt.markShown()
-            showBackgroundPrompt = true
+            onTop.showBackgroundPrompt = true
         }
     }
 
@@ -454,7 +479,6 @@ fun HomeScreen(
     // full-screen live is funnelled through [requestLive]: where that would happen it asks first.
     val recordedSources = remember(activeRecordings) { activeRecordings.mapTo(HashSet()) { it.sourceId } }
     val recordingGuard = remember(recordedSources, allSources) { RecordingGuard(recordedSources, allSources) }
-    var pendingLiveChannel by remember { mutableStateOf<Channel?>(null) }
     val externalDefault by settings.externalPlayerDefault.collectAsState()
     // inApp = true forces OpenTV's own player even when the "external player" setting is on (the
     // menu's "Watch in OpenTV"). Otherwise the setting decides.
@@ -473,10 +497,9 @@ fun HomeScreen(
         if (!channel.radio) liveSession.prepareHandoff(LivePlaybackSession.Surface.PLAYER)
         onPlayChannel(channel)
     }
-    var pendingInApp by remember { mutableStateOf(false) }
     fun requestLive(channel: Channel, inApp: Boolean = false) {
-        pendingInApp = inApp
-        if (recordingGuard.cutShortBy(channel.sourceId).isNotEmpty()) pendingLiveChannel = channel else startLive(channel, inApp)
+        onTop.pendingInApp = inApp
+        if (recordingGuard.cutShortBy(channel.sourceId).isNotEmpty()) onTop.pendingLiveChannel = channel else startLive(channel, inApp)
     }
 
     /** The programme dialog for [event] as [showing] has it, which the Sports page opens where the guide would. */
@@ -493,8 +516,8 @@ fun HomeScreen(
                     title = event.title,
                     description = event.about,
                 )
-            sportsEvent = event
-            recordTarget = ProgrammeTarget(ChannelsViewModel.Row(showing.channel, showing.copies, null, null, programmes), programme)
+            onTop.sportsEvent = event
+            onTop.recordTarget = ProgrammeTarget(ChannelsViewModel.Row(showing.channel, showing.copies, null, null, programmes), programme)
         }
     }
 
@@ -575,6 +598,7 @@ fun HomeScreen(
     var stationInPreview by remember { mutableStateOf(false) }
     val previewVisible = previewEnabled && !previewGivesWay && !radioOn && !casting && !stationInPreview
     LaunchedEffect(
+        currentChannelId,
         previewChannelId,
         previewEnabled,
         screenResumed,
@@ -585,8 +609,20 @@ fun HomeScreen(
         sportsOpen,
     ) {
         if (!screenResumed) return@LaunchedEffect
-        // The Sports page has no preview pane.
-        if (!previewEnabled || radioOn || casting || sportsOpen || previewChannelId == null) {
+        // The Sports page has no preview pane. Where no preview is wanted, its stream ends before anything is
+        // looked up: what is on instead may need the connection.
+        val wanted = previewEnabled && !radioOn && !casting && !sportsOpen
+        if (!wanted) liveSession.stop()
+        // The channel that was last on may be in a category that has been hidden behind the PIN again since.
+        // Then it is as if nothing had been watched yet.
+        val current = graph.catalogRepository.channel(currentChannelId)
+        if (current != null && graph.catalogRepository.isBehindPin(current)) {
+            liveSession.stop()
+            currentChannelId = 0L
+            return@LaunchedEffect
+        }
+        if (!wanted) return@LaunchedEffect
+        if (previewChannelId == null) {
             liveSession.stop()
             return@LaunchedEffect
         }
@@ -626,10 +662,10 @@ fun HomeScreen(
     // Not while the radio is on: Back would put it off for a picture nobody asked for.
     val guideBackEnabled = !radioOn && GuideBackPolicy.resumesChannel(
         currentChannelId = currentChannelId,
-        overlayOpen = channelMenu != null ||
-            recordTarget != null ||
-            pendingLiveChannel != null ||
-            showBackgroundPrompt,
+        overlayOpen = onTop.channelMenu != null ||
+            onTop.recordTarget != null ||
+            onTop.pendingLiveChannel != null ||
+            onTop.showBackgroundPrompt,
         cameBackFromPlayer = cameBackFromPlayer,
     )
     fun returnToCurrentChannel() {
@@ -640,7 +676,9 @@ fun HomeScreen(
             requestLive(visibleChannel)
         } else {
             recordScope.launch {
-                graph.catalogRepository.channel(currentChannelId)?.let(::requestLive)
+                graph.catalogRepository.channel(currentChannelId)
+                    ?.takeUnless { graph.catalogRepository.isBehindPin(it) }
+                    ?.let(::requestLive)
             }
         }
     }
@@ -700,18 +738,7 @@ fun HomeScreen(
                 }
                 .padding(vertical = 16.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (compactGuide && !isTelevision) {
-                    IconButton(onClick = { navRailAsked = !navRailAsked }, Modifier.padding(start = 8.dp).size(40.dp)) {
-                        Icon(Icons.Filled.Menu, contentDescription = stringResource(R.string.guide_cd_side_menu))
-                    }
-                }
-                Text(
-                    stringResource(R.string.nav_live_tv),
-                    style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.padding(horizontal = if (compactGuide && !isTelevision) 8.dp else 20.dp),
-                )
-            }
+            RailHeading(onSideMenu = if (compactGuide && !isTelevision) ({ navRailAsked = !navRailAsked }) else null)
             Spacer(Modifier.height(12.dp))
             // The top "Search channels" bar was removed — Search now lives in the global nav rail.
 
@@ -1004,13 +1031,13 @@ fun HomeScreen(
                     val programme = GuideInfoPolicy.atTheMoment(row, System.currentTimeMillis()).shown
                     val action = GuideChoicePolicy.ok(
                         descriptionFirst = descriptionFirst,
-                        boxOpen = recordTarget != null,
+                        boxOpen = onTop.recordTarget != null,
                         knowsProgramme = programme != null,
                     )
                     if (action == GuideChoicePolicy.Action.DESCRIBE && programme != null) {
-                        recordTarget = ProgrammeTarget(row, programme, watchFirst = true)
+                        onTop.recordTarget = ProgrammeTarget(row, programme, watchFirst = true)
                     } else {
-                        recordTarget = null
+                        onTop.recordTarget = null
                         requestLive(row.primary)
                     }
                 }
@@ -1027,9 +1054,9 @@ fun HomeScreen(
                 }
                 val onOpenChannelMenu: (ChannelsViewModel.Row) -> Unit = { row ->
                     // Not on top of a dialog: that one has the end of this press, and it was a short one.
-                    if (recordTarget == null) {
+                    if (onTop.recordTarget == null) {
                         armChannelMenuSelectGuard()
-                        channelMenu = row
+                        onTop.channelMenu = row
                     }
                 }
                 // The guide has its own size on top of the interface size. Applied as density so
@@ -1042,6 +1069,13 @@ fun HomeScreen(
                         fontScale = outerDensity.fontScale,
                     ),
                 ) {
+                    val channelNumbers by settings.channelNumbers.collectAsState()
+                    val guideGoesRound by settings.guideGoesRound.collectAsState()
+                    // With the remote's Menu key, OK isn't being held: there is nothing for the menu to wait
+                    // out, and waiting for OK to be let go of would leave it shut to the remote (issue #173).
+                    val onMenuKeyChannel: (ChannelsViewModel.Row) -> Unit = { row ->
+                        if (onTop.recordTarget == null) onTop.channelMenu = row
+                    }
                     if (compact) {
                         // Touch: a tap watches, a long press opens the same menu OK does on a remote. There is no
                         // pane here for a description, so that opens in the channel's own row.
@@ -1055,9 +1089,10 @@ fun HomeScreen(
                                     GuideChoicePolicy.Action.DESCRIBE -> openRowKey = row.key
                                 }
                             },
-                            onLongPressRow = { row -> channelMenu = row },
-                            onOpenRowOptions = { row -> channelMenu = row },
+                            onLongPressRow = { row -> onTop.channelMenu = row },
+                            onOpenRowOptions = { row -> onTop.channelMenu = row },
                             onRowOptionsRelease = {},
+                            showNumbers = channelNumbers,
                             onFocusRow = {
                                 highlightedRow = it
                                 focusedProgramme = null
@@ -1076,6 +1111,9 @@ fun HomeScreen(
                             onSelectRow = onOkChannel,
                             onTapRow = onTapChannel,
                             onOpenRowOptions = onOpenChannelMenu,
+                            onMenuKeyRow = onMenuKeyChannel,
+                            showNumbers = channelNumbers,
+                            goesRound = guideGoesRound,
                             onRowOptionsRelease = {
                                 releaseChannelMenuSelectGuardAfterEventTail()
                             },
@@ -1103,11 +1141,14 @@ fun HomeScreen(
                             onSelectRow = onOkChannel,
                             onTapRow = onTapChannel,
                             onOpenRowOptions = onOpenChannelMenu,
+                            onMenuKeyRow = onMenuKeyChannel,
+                            showNumbers = channelNumbers,
+                            goesRound = guideGoesRound,
                             onRowOptionsRelease = {
                                 releaseChannelMenuSelectGuardAfterEventTail()
                             },
                             onFocusRow = onFocusChannel,
-                            onProgramme = { row, programme -> recordTarget = ProgrammeTarget(row, programme) },
+                            onProgramme = { row, programme -> onTop.recordTarget = ProgrammeTarget(row, programme) },
                             // A programme block is in its channel's row: the row is highlighted (the
                             // preview follows it in that mode) and the pane describes the programme.
                             onFocusProgramme = { row, programme ->
@@ -1129,7 +1170,7 @@ fun HomeScreen(
     }
 
     // The record menu for a programme picked in the grid.
-    recordTarget?.let { (targetRow, programme, watchFirst) ->
+    onTop.recordTarget?.let { (targetRow, programme, watchFirst) ->
         val channel = targetRow.primary
         // Which quality actually gets recorded. Defaults to the best variant, but the user can pick
         // (Sky Q's "record HD or SD"). Each variant channel carries its own stream URL, so the pick
@@ -1151,7 +1192,7 @@ fun HomeScreen(
         val decisionNow = remember(programme, nowMillis) { System.currentTimeMillis() }
         val liveNow = decisionNow in programme.startUtcMillis until programme.endUtcMillis
         val recordingThis = activeRecordings.firstOrNull { it.channelId == channel.id }
-        Dialog(onDismissRequest = { recordTarget = null }) {
+        Dialog(onDismissRequest = { onTop.recordTarget = null }) {
             ProgrammeBox(
                 title = programme.title,
                 line = "${formatTime(programme.startUtcMillis)}–${formatTime(programme.endUtcMillis)}   ${channel.shownName}",
@@ -1159,14 +1200,14 @@ fun HomeScreen(
             ) {
                 val watchChannel = @Composable {
                     RecordActionRow(stringResource(R.string.guide_watch_channel), primary = watchFirst) {
-                        recordTarget = null
+                        onTop.recordTarget = null
                         requestLive(channel)
                     }
                 }
                 if (watchFirst) watchChannel()
 
                 // From the Sports page: one event can be on several channels.
-                val showings = if (sportsOpen) sportsEvent?.showings.orEmpty() else emptyList()
+                val showings = if (sportsOpen) onTop.sportsEvent?.showings.orEmpty() else emptyList()
                 if (showings.size > 1) {
                     Text(
                         stringResource(R.string.sports_channel),
@@ -1182,7 +1223,7 @@ fun HomeScreen(
                             QualityChip(
                                 label = showing.name,
                                 selected = showing.channel.id == channel.id,
-                                onClick = { sportsEvent?.let { askAboutEvent(it, showing) } },
+                                onClick = { onTop.sportsEvent?.let { askAboutEvent(it, showing) } },
                             )
                         }
                     }
@@ -1240,13 +1281,13 @@ fun HomeScreen(
                     RecordActionPolicy.ProgrammeAction.STOP_RECORDING -> RecordActionRow(stringResource(R.string.rec_stop_recording), primary = !watchFirst) {
                         recordingThis?.let { graph.recordingEngine.stop(it.id) }
                         Toast.makeText(context, context.getString(R.string.rec_recording_stopped), Toast.LENGTH_SHORT).show()
-                        recordTarget = null
+                        onTop.recordTarget = null
                     }
                     RecordActionPolicy.ProgrammeAction.RECORD_NOW -> RecordActionRow(stringResource(R.string.rec_record_now), primary = !watchFirst) {
                         recordScope.launch { graph.recordingEngine.startChannel(chosenVariant, programme) }
                         Toast.makeText(context, context.getString(R.string.rec_recording_channel, channel.shownName), Toast.LENGTH_LONG).show()
                         promptBackgroundIfNeeded()
-                        recordTarget = null
+                        onTop.recordTarget = null
                     }
                     // A finished programme on a catch-up channel plays back from the archive.
                     RecordActionPolicy.ProgrammeAction.WATCH_FROM_START -> RecordActionRow(stringResource(R.string.guide_watch_from_start), primary = true) {
@@ -1273,13 +1314,13 @@ fun HomeScreen(
                                 )
                             }
                         }
-                        recordTarget = null
+                        onTop.recordTarget = null
                     }
                     RecordActionPolicy.ProgrammeAction.SCHEDULE_RECORDING -> RecordActionRow(stringResource(R.string.rec_schedule_recording), primary = true) {
                         recordScope.launch { graph.recordingEngine.scheduleProgramme(chosenVariant, programme) }
                         Toast.makeText(context, context.getString(R.string.rec_scheduled_title, programme.title), Toast.LENGTH_LONG).show()
                         promptBackgroundIfNeeded()
-                        recordTarget = null
+                        onTop.recordTarget = null
                     }
                     null -> Unit
                 }
@@ -1301,20 +1342,20 @@ fun HomeScreen(
                                 }
                             }
                             Toast.makeText(context, context.getString(R.string.guide_reminder_removed), Toast.LENGTH_SHORT).show()
-                            recordTarget = null
+                            onTop.recordTarget = null
                         }
                     } else {
                         RecordActionRow(stringResource(R.string.guide_remind_me)) {
                             recordScope.launch { Reminders.book(context, channel, programme, autoTune = false) }
                             askNotifications()
                             Toast.makeText(context, context.getString(R.string.guide_reminder_set, programme.title), Toast.LENGTH_LONG).show()
-                            recordTarget = null
+                            onTop.recordTarget = null
                         }
                         RecordActionRow(stringResource(R.string.guide_auto_switch)) {
                             recordScope.launch { Reminders.book(context, channel, programme, autoTune = true) }
                             askNotifications()
                             Toast.makeText(context, context.getString(R.string.guide_will_switch, channel.shownName), Toast.LENGTH_LONG).show()
-                            recordTarget = null
+                            onTop.recordTarget = null
                         }
                     }
                 }
@@ -1325,7 +1366,7 @@ fun HomeScreen(
                         }
                         Toast.makeText(context, context.getString(R.string.rec_series_recording_set, programme.title), Toast.LENGTH_LONG).show()
                         promptBackgroundIfNeeded()
-                        recordTarget = null
+                        onTop.recordTarget = null
                     }
                     // The same time every day or week, whatever the guide calls it.
                     listOf(false to R.string.rec_record_daily, true to R.string.rec_record_weekly).forEach { (weekly, label) ->
@@ -1339,21 +1380,21 @@ fun HomeScreen(
                                 Toast.LENGTH_LONG,
                             ).show()
                             promptBackgroundIfNeeded()
-                            recordTarget = null
+                            onTop.recordTarget = null
                         }
                     }
                 }
                 if (!watchFirst) watchChannel()
-                RecordActionRow(stringResource(R.string.common_cancel)) { recordTarget = null }
+                RecordActionRow(stringResource(R.string.common_cancel)) { onTop.recordTarget = null }
             }
         }
     }
 
     // Single-connection guard: confirm before opening a live stream that would fight a recording.
-    pendingLiveChannel?.let { liveChannel ->
+    onTop.pendingLiveChannel?.let { liveChannel ->
         val cutShort = recordingGuard.cutShortBy(liveChannel.sourceId)
         val recTitle = activeRecordings.firstOrNull { it.sourceId in cutShort }?.title.orEmpty()
-        Dialog(onDismissRequest = { pendingLiveChannel = null }) {
+        Dialog(onDismissRequest = { onTop.pendingLiveChannel = null }) {
             Column(
                 Modifier
                     .fillMaxWidth()
@@ -1375,11 +1416,11 @@ fun HomeScreen(
                 )
                 Spacer(Modifier.height(16.dp))
                 RecordActionRow(stringResource(R.string.rec_live_warn_watch)) {
-                    pendingLiveChannel = null
+                    onTop.pendingLiveChannel = null
                     activeRecordings.filter { it.sourceId in cutShort }.forEach { graph.recordingEngine.stop(it.id) }
-                    startLive(liveChannel, pendingInApp)
+                    startLive(liveChannel, onTop.pendingInApp)
                 }
-                RecordActionRow(stringResource(R.string.rec_live_warn_keep)) { pendingLiveChannel = null }
+                RecordActionRow(stringResource(R.string.rec_live_warn_keep)) { onTop.pendingLiveChannel = null }
             }
         }
     }
@@ -1387,7 +1428,7 @@ fun HomeScreen(
     // The channel menu — opened by pressing OK on a channel. Watch, record what's on now, schedule
     // a later programme, or record the whole series. A plain vertical list, so it's reliable on any
     // remote — no fiddly timeline navigation needed.
-    channelMenu?.let { menuRow ->
+    onTop.channelMenu?.let { menuRow ->
         val channel = menuRow.primary
         val nowProg = menuRow.now
         val recordingThis = activeRecordings.firstOrNull { it.channelId == channel.id }
@@ -1398,41 +1439,47 @@ fun HomeScreen(
         Dialog(
             onDismissRequest = {
                 clearChannelMenuSelectGuard()
-                channelMenu = null
+                onTop.channelMenu = null
             },
         ) {
-            LaunchedEffect(menuRow.key) {
-                runCatching { heldPressFocusRequester.requestFocus() }
+            // The remote is on the first entry, as soon as the entries can be chosen: at once, or a moment
+            // after a held OK has opened the menu. A finger needs no highlight, and gets none.
+            val firstEntryFocusRequester = remember(menuRow.key) { FocusRequester() }
+            LaunchedEffect(menuRow.key, onTop.guardChannelMenuSelectUntilRelease) {
+                val target = if (onTop.guardChannelMenuSelectUntilRelease) heldPressFocusRequester else firstEntryFocusRequester
+                runCatching { target.requestFocus() }
             }
+            // Only a press of OK that begins in here chooses anything. The one that has opened the menu may
+            // well go on: Android tells the guide that OK was let go of as soon as the menu is in front, and
+            // sends the menu the rest of the press.
+            var pressIsOurs by remember(menuRow.key) { mutableStateOf(false) }
             Column(
                 Modifier
                     .fillMaxWidth()
                     .widthIn(max = 480.dp)
                     .onPreviewKeyEvent { event ->
-                        if (
-                            guardChannelMenuSelectUntilRelease &&
-                            event.key.isChannelMenuSelectKey()
-                        ) {
-                            if (event.type == KeyEventType.KeyUp) {
-                                releaseChannelMenuSelectGuardAfterEventTail()
-                            }
-                            true
-                        } else {
-                            false
+                        if (!event.key.isChannelMenuSelectKey()) return@onPreviewKeyEvent false
+                        if (event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0) {
+                            pressIsOurs = !onTop.guardChannelMenuSelectUntilRelease
                         }
+                        val ours = pressIsOurs
+                        if (event.type == KeyEventType.KeyUp) {
+                            pressIsOurs = false
+                            if (onTop.guardChannelMenuSelectUntilRelease) releaseChannelMenuSelectGuardAfterEventTail()
+                        }
+                        !ours
                     }
                     .clip(RoundedCornerShape(16.dp))
                     .background(MaterialTheme.colorScheme.surface)
                     .padding(20.dp),
             ) {
                 // Own the remainder of the held press. Action rows stay disabled until the release
-                // guard drains, and focus remains here afterwards. The user must make a fresh
-                // directional choice before Select can activate Watch or another action.
+                // guard drains. After that there is nothing here for the remote to get to.
                 Box(
                     Modifier
                         .size(1.dp)
                         .focusRequester(heldPressFocusRequester)
-                        .focusable(),
+                        .focusable(enabled = onTop.guardChannelMenuSelectUntilRelease),
                 )
                 Text(
                     channel.shownName,
@@ -1469,9 +1516,10 @@ fun HomeScreen(
                 ) {
                     RecordActionRow(
                         stringResource(if (externalDefault) R.string.guide_watch_in_app else R.string.guide_watch),
-                        blockActivation = guardChannelMenuSelectUntilRelease,
+                        Modifier.focusRequester(firstEntryFocusRequester),
+                        blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                     ) {
-                        channelMenu = null
+                        onTop.channelMenu = null
                         requestLive(channel, inApp = true)
                     }
                     RecordActionRow(
@@ -1482,87 +1530,87 @@ fun HomeScreen(
                                 R.string.common_favourite
                             },
                         ),
-                        blockActivation = guardChannelMenuSelectUntilRelease,
+                        blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                     ) {
                         viewModel.toggleFavourite(menuRow)
-                        channelMenu = null
+                        onTop.channelMenu = null
                     }
                     if (canReorder) {
                         RecordActionRow(
                             stringResource(R.string.guide_favourite_move_up),
-                            blockActivation = guardChannelMenuSelectUntilRelease,
+                            blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                         ) { viewModel.moveFavourite(menuRow, -1) }
                         RecordActionRow(
                             stringResource(R.string.guide_favourite_move_down),
-                            blockActivation = guardChannelMenuSelectUntilRelease,
+                            blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                         ) { viewModel.moveFavourite(menuRow, 1) }
                         RecordActionRow(
                             stringResource(R.string.guide_favourite_move_top),
-                            blockActivation = guardChannelMenuSelectUntilRelease,
+                            blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                         ) { viewModel.moveFavourite(menuRow, 0, toTop = true) }
                     }
                     RecordActionRow(
                         stringResource(R.string.guide_open_external),
-                        blockActivation = guardChannelMenuSelectUntilRelease,
+                        blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                     ) {
-                        channelMenu = null
+                        onTop.channelMenu = null
                         recordScope.launch { ExternalPlayer.play(context, channel, chooser = true) }
                     }
                     RecordActionRow(
                         stringResource(R.string.guide_menu_offset),
-                        blockActivation = guardChannelMenuSelectUntilRelease,
+                        blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                     ) {
-                        channelMenu = null
-                        offsetDialogChannel = channel
+                        onTop.channelMenu = null
+                        onTop.offsetDialogChannel = channel
                     }
                     RecordActionRow(
                         stringResource(R.string.guide_menu_mapping),
-                        blockActivation = guardChannelMenuSelectUntilRelease,
+                        blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                     ) {
-                        channelMenu = null
-                        mappingDialogChannel = channel
+                        onTop.channelMenu = null
+                        onTop.mappingDialogChannel = channel
                     }
                     // Several channels at once. Not offered on a device that can only play one.
                     if (remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }) {
                         RecordActionRow(
                             stringResource(R.string.mv_add_to_multiview),
-                            blockActivation = guardChannelMenuSelectUntilRelease,
+                            blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                         ) {
-                            channelMenu = null
+                            onTop.channelMenu = null
                             app.opentv.multiview.MultiviewRequests.add(context, channel.id)
                         }
                     }
                     when (RecordActionPolicy.channelAction(recordingEnabled, recordingThis != null)) {
                         RecordActionPolicy.ChannelAction.STOP_RECORDING -> RecordActionRow(
                             stringResource(R.string.rec_stop_recording),
-                            blockActivation = guardChannelMenuSelectUntilRelease,
+                            blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                         ) {
                             recordingThis?.let { graph.recordingEngine.stop(it.id) }
                             Toast.makeText(context, context.getString(R.string.rec_recording_stopped), Toast.LENGTH_SHORT).show()
-                            channelMenu = null
+                            onTop.channelMenu = null
                         }
                         RecordActionPolicy.ChannelAction.RECORD_NOW -> RecordActionRow(
                             stringResource(R.string.guide_record_now_playing),
-                            blockActivation = guardChannelMenuSelectUntilRelease,
+                            blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                         ) {
                             recordScope.launch { graph.recordingEngine.startChannel(channel, nowProg) }
                             Toast.makeText(context, context.getString(R.string.rec_recording_started_see_tab, channel.shownName), Toast.LENGTH_LONG).show()
                             promptBackgroundIfNeeded()
-                            channelMenu = null
+                            onTop.channelMenu = null
                         }
                         null -> Unit
                     }
                     if (nowProg != null && RecordActionPolicy.offersSeriesLink(recordingEnabled)) {
                         RecordActionRow(
                             stringResource(R.string.rec_record_series_named, nowProg.title),
-                            blockActivation = guardChannelMenuSelectUntilRelease,
+                            blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                         ) {
                             recordScope.launch {
                                 graph.recordingEngine.recordSeries(channel, nowProg, menuRow.programmes)
                             }
                             Toast.makeText(context, context.getString(R.string.rec_series_recording_set, nowProg.title), Toast.LENGTH_LONG).show()
                             promptBackgroundIfNeeded()
-                            channelMenu = null
+                            onTop.channelMenu = null
                         }
                     }
                     if (upcoming.isNotEmpty()) {
@@ -1576,34 +1624,51 @@ fun HomeScreen(
                         upcoming.forEach { programme ->
                             RecordActionRow(
                                 "${formatTime(programme.startUtcMillis)}   ${programme.title}",
-                                blockActivation = guardChannelMenuSelectUntilRelease,
+                                blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                             ) {
                                 // Open the programme dialog so the choice is record, remind or auto-switch —
                                 // not a surprise one-tap recording.
-                                channelMenu = null
-                                recordTarget = ProgrammeTarget(menuRow, programme)
+                                onTop.channelMenu = null
+                                onTop.recordTarget = ProgrammeTarget(menuRow, programme)
                             }
                         }
                     }
                     RecordActionRow(
                         stringResource(R.string.common_cancel),
-                        blockActivation = guardChannelMenuSelectUntilRelease,
-                    ) { channelMenu = null }
+                        blockActivation = onTop.guardChannelMenuSelectUntilRelease,
+                    ) { onTop.channelMenu = null }
                 }
             }
         }
     }
 
-    offsetDialogChannel?.let { GuideOffsetDialog(it) { offsetDialogChannel = null } }
-    mappingDialogChannel?.let { GuideMappingDialog(it) { mappingDialogChannel = null } }
+    onTop.offsetDialogChannel?.let { GuideOffsetDialog(it) { onTop.offsetDialogChannel = null } }
+    onTop.mappingDialogChannel?.let { GuideMappingDialog(it) { onTop.mappingDialogChannel = null } }
 
-    if (showBackgroundPrompt) {
+    if (onTop.showBackgroundPrompt) {
         RecordingBackgroundDialog(
             onAllow = {
-                showBackgroundPrompt = false
+                onTop.showBackgroundPrompt = false
                 context.requestIgnoreBatteryOptimizations()
             },
-            onDismiss = { showBackgroundPrompt = false },
+            onDismiss = { onTop.showBackgroundPrompt = false },
+        )
+    }
+}
+
+/** The page's name above the categories, with a button beside it where the side menu comes and goes by touch. */
+@Composable
+private fun RailHeading(onSideMenu: (() -> Unit)?) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (onSideMenu != null) {
+            IconButton(onClick = onSideMenu, Modifier.padding(start = 8.dp).size(40.dp)) {
+                Icon(Icons.Filled.Menu, contentDescription = stringResource(R.string.guide_cd_side_menu))
+            }
+        }
+        Text(
+            stringResource(R.string.nav_live_tv),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(horizontal = if (onSideMenu != null) 8.dp else 20.dp),
         )
     }
 }

@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Egyszerű lista</string>
     <string name="settings_compact_guide_title">Kompakt műsorújság</string>
     <string name="settings_compact_guide_subtitle">Tévékhez és más széles képernyőkhöz. Alacsonyabb sorok, hogy több csatorna férjen ki, és több hely a leírásnak. Az oldalsó menü rejtve marad, amíg meg nem nyomja a balra gombot a távirányítón, vagy rá nem koppint a ≡ jelre.</string>
+    <string name="settings_channel_numbers_title">Csatornaszámok</string>
+    <string name="settings_channel_numbers_subtitle">Szám minden csatorna előtt. Ha a szolgáltató nem ad meg számokat, az OpenTV megszámozza a listában lévő csatornákat. Nézés közben írjon be egy számot a távirányítón, és arra a csatornára vált.</string>
+    <string name="settings_guide_goes_round_title">Ugrás az utolsó csatornáról az elsőre</string>
+    <string name="settings_guide_goes_round_subtitle">A műsorújságban az utolsó csatornán a Le az elsőre, az elsőn a Fel az utolsóra visz. A műsorújság feletti gombokhoz nyomja meg a Jobbra, majd a Fel gombot.</string>
     <string name="settings_live_preview_title">Élő előnézet a műsorújságban</string>
     <string name="settings_live_preview_subtitle">Élő tévét játszik le az előnézeti panelen. Kapcsolja ki, ha a műsorújság akadozik egy régebbi eszközön.</string>
     <string name="settings_preview_sound_title">Előnézet hangja</string>

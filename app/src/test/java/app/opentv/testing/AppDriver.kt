@@ -47,7 +47,7 @@ import org.robolectric.shadows.ShadowSystemClock
  * for every frame.
  */
 @OptIn(ExperimentalComposeUiApi::class, InternalComposeUiApi::class)
-internal class AppDriver(private val remote: Boolean) : Closeable {
+internal class AppDriver(private val remote: Boolean, start: Intent = Intent()) : Closeable {
     private val network = ProxySelector.getDefault()
     private val activity: ActivityController<MainActivity>
 
@@ -56,10 +56,10 @@ internal class AppDriver(private val remote: Boolean) : Closeable {
         ProxySelector.setDefault(ThisMachineOnly)
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(STEP_MILLIS))
         startComposeAfresh()
-        activity = Robolectric.buildActivity(MainActivity::class.java, Intent())
+        activity = Robolectric.buildActivity(MainActivity::class.java, start)
         // Out of touch mode, buttons take the focus, as they do with a remote.
         InstrumentationRegistry.getInstrumentation().setInTouchMode(!remote)
-        activity.setup()
+        if (start.data == null && start.extras == null) activity.setup() else setUpWithoutFrames()
         settle()
         // What Android does itself when it gives the window to somebody holding a remote.
         if (remote) roots().first().view.requestFocus()
@@ -93,17 +93,26 @@ internal class AppDriver(private val remote: Boolean) : Closeable {
         }
     }
 
-    /** Keeps [key] down for longer than a press. */
-    fun hold(key: Int) {
+    /** Keeps [key] down for longer than a press, and [until] something has happened. */
+    fun hold(key: Int, until: () -> Boolean = { true }) {
         val at = SystemClock.uptimeMillis()
-        fun send(action: Int, repeat: Int) {
-            val event = KeyEvent(at, SystemClock.uptimeMillis(), action, key, repeat)
-            WindowInspector.getGlobalWindowViews().last().dispatchKeyEvent(event)
+        var window = WindowInspector.getGlobalWindowViews().last()
+        fun send(action: Int, repeat: Int, flags: Int = 0) {
+            window.dispatchKeyEvent(KeyEvent(at, SystemClock.uptimeMillis(), action, key, repeat, 0, 0, 0, flags))
         }
+        val deadline = System.nanoTime() + PATIENCE_NANOS
         send(KeyEvent.ACTION_DOWN, repeat = 0)
         settle(500)
-        repeat(6) {
-            send(KeyEvent.ACTION_DOWN, repeat = it + 1)
+        var repeats = 0
+        while (repeats < 6 || !until()) {
+            check(System.nanoTime() < deadline) { "Held in vain. On \"$focused\", with $words on screen" }
+            val front = WindowInspector.getGlobalWindowViews().last()
+            if (front !== window) {
+                // As Android does it: the window behind hears that the key was let go of, the one in front gets the rest.
+                send(KeyEvent.ACTION_UP, repeat = 0, flags = KeyEvent.FLAG_CANCELED)
+                window = front
+            }
+            send(KeyEvent.ACTION_DOWN, ++repeats)
             settle(60)
         }
         send(KeyEvent.ACTION_UP, repeat = 0)
@@ -154,6 +163,30 @@ internal class AppDriver(private val remote: Boolean) : Closeable {
     fun comeBack() {
         activity.start().resume()
         settle()
+    }
+
+    /** Another app opens something in this one while it is there. */
+    fun send(intent: Intent) {
+        activity.pause().newIntent(intent).resume()
+        settle()
+    }
+
+    /** Android takes the app down and puts it up again as it was, for one after a change of language. */
+    fun rebuild() {
+        activity.recreate()
+        settle()
+    }
+
+    /**
+     * For a start that has a channel opened at once. The looper is run until it comes to rest here, which it
+     * doesn't while something goes round on screen: the time in which a stream may start would be over before
+     * anything was looked at. So no frame comes by itself meanwhile.
+     */
+    private fun setUpWithoutFrames() {
+        ShadowChoreographer.setPaused(true)
+        activity.setup()
+        ShadowChoreographer.setPaused(false)
+        askComposeForItsFrame()
     }
 
     private fun run() {

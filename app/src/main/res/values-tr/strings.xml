@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Basit liste</string>
     <string name="settings_compact_guide_title">Kompakt rehber</string>
     <string name="settings_compact_guide_subtitle">TV\'ler ve diğer geniş ekranlar için. Daha çok kanal sığması için daha alçak satırlar ve açıklama için daha fazla yer. Yan menü, uzaktan kumandada sola basana veya ≡ simgesine dokunana kadar gizli kalır.</string>
+    <string name="settings_channel_numbers_title">Kanal numaraları</string>
+    <string name="settings_channel_numbers_subtitle">Her kanalın önünde bir numara. Sağlayıcınız numara vermiyorsa OpenTV listedeki kanalları sayar. İzlerken bir kanala gitmek için kumandadan numarasını yazın.</string>
+    <string name="settings_guide_goes_round_title">Son kanaldan ilk kanala atla</string>
+    <string name="settings_guide_goes_round_subtitle">Rehberde son kanaldayken Aşağı ilk kanala, ilk kanaldayken Yukarı son kanala gider. Rehberin üstündeki düğmeler için Sağ, ardından Yukarı tuşuna basın.</string>
     <string name="settings_live_preview_title">Rehberde canlı önizleme</string>
     <string name="settings_live_preview_subtitle">Canlı TV\'yi önizleme bölmesinde oynatır. Eski bir cihazda rehber takılıyorsa bunu kapatın.</string>
     <string name="settings_preview_sound_title">Önizleme sesi</string>

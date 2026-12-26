@@ -47,7 +47,9 @@ import app.opentv.data.repo.distinctByQuality
 import app.opentv.data.repo.isVodCategoryHidden
 import app.opentv.R
 import app.opentv.ui.channels.GuideLoadWindow
+import app.opentv.ui.vod.CarryOn
 import app.opentv.ui.vod.VodChoices
+import app.opentv.ui.vod.carryOn
 import app.opentv.pairing.ManagerServer
 import app.opentv.recording.Nas
 import app.opentv.sync.NasSync
@@ -1090,8 +1092,20 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Lock or unlock a whole logical channel behind the parental PIN — every copy follows (#126). */
-    fun setRowLocked(row: Row, locked: Boolean) = settings.setChannelsLocked(row.variants + row.primary, locked)
+    /**
+     * Lock or unlock a whole logical channel behind the parental PIN — every copy follows (#126), those too
+     * that [row] doesn't know of, as they are in another category or come from another provider.
+     */
+    fun setRowLocked(row: Row, locked: Boolean) {
+        val here = row.variants + row.primary
+        settings.setChannelsLocked(here, locked)
+        // Whoever leaves the page at once has still locked all of them.
+        graph.scope.launch {
+            val copies = graph.catalogRepository.everyCopy(here)
+            // Unless it has been changed back meanwhile.
+            if (settings.isChannelLocked(row.primary) == locked) settings.setChannelsLocked(copies, locked)
+        }
+    }
 
     fun toggleFavourite(row: Row) {
         viewModelScope.launch {
@@ -1221,9 +1235,17 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
         val title: String,
         val posterUrl: String?,
         val streamUrl: String,
-        val progress: Float,
+        /** Null for the next episode of a show, which hasn't been begun. */
+        val progress: Float?,
         val sourceId: Long,
-    )
+        /** When this was last played, or the episode before it. */
+        val playedAtMillis: Long,
+        /** For an episode of a provider: the show it is of. */
+        val show: Series? = null,
+    ) {
+        /** The same for every episode of a show, as they follow each other on one card. */
+        val key: String get() = show?.let { "show:${it.id}" } ?: mediaKey
+    }
 
     data class HistoryItem(
         val mediaKey: String,
@@ -1232,42 +1254,63 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
         val subtitle: String?,
         val posterUrl: String?,
         val streamUrl: String,
-        val progress: Float,
+        /** Null for the next episode of a show, which hasn't been begun. */
+        val progress: Float?,
+        /** See [ResumeItem.playedAtMillis]. */
+        val playedAtMillis: Long,
         val isWatched: Boolean,
         val movie: Movie? = null,
         val series: Series? = null,
         /** The other copies of the film that this one stands for. */
         val otherCopies: List<String> = emptyList(),
-    )
-
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val continueWatching: StateFlow<List<ResumeItem>> =
-        settings.activeProfileId
-            .flatMapLatest { pid -> graph.playbackPositions.observeRecent(pid) }
-            .mapLatest { positions -> positions.filter { !it.isFinished }.mapNotNull { resolveResume(it) } }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    ) {
+        /** See [ResumeItem.key]. */
+        val key: String get() = series?.let { "show:${it.id}" } ?: mediaKey
+    }
 
     /** Provider filter for Movies/Shows. null = every source. Surfaced only when there's >1 source. */
     val selectedVodSource = MutableStateFlow<Long?>(null)
 
     /** Continue Watching filtered to movies only — for the Movies tab. */
-    val continueWatchingMovies: StateFlow<List<ResumeItem>> = continueWatchingIn("movie:", AddonKind.MOVIES)
+    val continueWatchingMovies: StateFlow<List<ResumeItem>> = continueWatchingIn(StreamKind.MOVIE, AddonKind.MOVIES)
 
-    /** Continue Watching filtered to episodes only — for the Shows tab. */
-    val continueWatchingEpisodes: StateFlow<List<ResumeItem>> = continueWatchingIn("ep:", AddonKind.SHOWS)
+    /** Continue Watching filtered to shows only — for the Shows tab. A show has one card, see [carryOn]. */
+    val continueWatchingEpisodes: StateFlow<List<ResumeItem>> = continueWatchingIn(StreamKind.SERIES, AddonKind.SHOWS)
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private fun continueWatchingIn(kind: String, addonKind: AddonKind): StateFlow<List<ResumeItem>> =
-        settings.activeProfileId
-            .flatMapLatest { pid -> graph.playbackPositions.observeRecent(pid) }
-            .mapLatest { positions ->
-                positions.filter { !it.isFinished && (it.mediaKey.startsWith(kind) || Addons.isKey(it.mediaKey, addonKind)) }
-                    .mapNotNull { resolveResume(it) }
+    private fun continueWatchingIn(kind: StreamKind, addonKind: AddonKind): StateFlow<List<ResumeItem>> {
+        // Who is watching, and again each time that something changes in what has been watched.
+        val viewer = settings.activeProfileId.flatMapLatest { profileId ->
+            graph.database.invalidationTracker.createFlow("playback_positions").map { profileId }
+        }
+        return combine(viewer, selectedVodSource, switchedOff(kind), ::Triple)
+            .mapLatest { (profileId, chosen, off) ->
+                resumeItems(profileId, kind, addonKind) { (chosen == null || it == chosen) && it !in off }
             }
-            .combine(selectedVodSource) { items, sourceId ->
-                if (sourceId == null) items else items.filter { it.sourceId == sourceId }
-            }
+            .flowOn(Dispatchers.Default)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    }
+
+    /** What a profile can carry on with, the last [MOST_TO_RESUME] of it. */
+    private suspend fun resumeItems(
+        profileId: Long,
+        kind: StreamKind,
+        addonKind: AddonKind,
+        offered: (sourceId: Long) -> Boolean,
+    ): List<ResumeItem> {
+        val left = graph.playbackPositions.playedBesidesShows(profileId).filterNot { it.isFinished }
+        val fromProviders = when (kind) {
+            StreamKind.SERIES -> carryOn(graph.database, profileId, MOST_TO_RESUME, offered).map(::resumeShow)
+            else -> resumeMovies(left, offered)
+        }
+        val fromAddons = left.filter { Addons.isKey(it.mediaKey, addonKind) }.mapNotNull { resumeAddon(it) }.filter { offered(it.sourceId) }
+        return (fromProviders + fromAddons).sortedByDescending { it.playedAtMillis }.take(MOST_TO_RESUME)
+    }
+
+    /** The providers that are switched off, or what they have of this [kind]. Add-ons aren't among them. */
+    private fun switchedOff(kind: StreamKind): Flow<Set<Long>> = graph.sourceRepository.observeAll().map { sources ->
+        sources.filterNot { it.enabled && if (kind == StreamKind.MOVIE) it.syncMovies else it.syncSeries }.map { it.id }.toSet()
+    }.distinctUntilChanged()
 
     val favouriteMovies: StateFlow<List<Movie>> =
         graph.catalogRepository.observeFavouriteMovies()
@@ -1277,87 +1320,91 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
         graph.catalogRepository.observeFavouriteSeries()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    /** For My Views: what there is to carry on with, however long ago it was played, and what has been watched lately. */
     @OptIn(ExperimentalCoroutinesApi::class)
     val watchHistory: StateFlow<List<HistoryItem>> =
-        settings.activeProfileId
-            .flatMapLatest { profileId -> graph.playbackPositions.observeForProfile(profileId) }
-            .mapLatest { positions ->
-                val parsed = positions.mapNotNull { position ->
-                    val parts = position.mediaKey.split(":", limit = 2)
-                    if (parts.size != 2) return@mapNotNull null
-                    val id = parts[1].toLongOrNull() ?: return@mapNotNull null
-                    Triple(position, parts[0], id)
-                }
-                val movieIds = parsed.filter { it.second == "movie" }.map { it.third }
-                val episodeIds = parsed.filter { it.second == "ep" }.map { it.third }
-                val moviesById = graph.catalogRepository.moviesByIds(movieIds)
-                val episodesById = graph.catalogRepository.episodesByIds(episodeIds)
-                val seriesByProviderId = graph.catalogRepository.seriesForProviderIds(
-                    episodesById.values.map { it.seriesId },
-                )
-                // A film watched elsewhere is ticked on every copy of it here, all with the same time.
-                val copies = parsed.filter { it.second == "movie" && it.first.durationMillis == 1L }
-                    .groupBy({ it.first.updatedAtMillis }, { moviesById[it.third] })
-                    .values.flatMap { graph.catalogRepository.collapseVariants(it.filterNotNull()) }
-                    .associate { film -> film.primary.id to film.variants.map { it.movie.id } }
+        combine(
+            settings.activeProfileId
+                .flatMapLatest { profileId -> graph.playbackPositions.observeForProfile(profileId).map { profileId to it } }
+                .mapLatest { (profileId, recent) -> (begun(profileId) + watched(recent)).sortedByDescending { it.playedAtMillis } },
+            switchedOff(StreamKind.MOVIE),
+            switchedOff(StreamKind.SERIES),
+        ) { items, filmsOff, showsOff ->
+            items.filter { it.isWatched || it.movie?.sourceId !in filmsOff && it.series?.sourceId !in showsOff }
+        }.flowOn(Dispatchers.Default).stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000, replayExpirationMillis = 0),
+            emptyList(),
+        )
 
-                val seenShows = mutableSetOf<Pair<Long, Boolean>>()
-                buildList {
-                    for ((position, kind, id) in parsed) {
-                        val progress = if (position.durationMillis > 0) {
-                            (position.positionMillis.toFloat() / position.durationMillis).coerceIn(0f, 1f)
-                        } else {
-                            0f
-                        }
-                        when (kind) {
-                            "movie" -> {
-                                val movie = moviesById[id] ?: continue
-                                if (position.durationMillis == 1L && id !in copies) continue
-                                add(
-                                    HistoryItem(
-                                        mediaKey = position.mediaKey,
-                                        title = movie.displayTitle,
-                                        resumeTitle = movie.displayTitle,
-                                        subtitle = movie.year?.toString(),
-                                        posterUrl = movie.posterUrl,
-                                        streamUrl = movie.streamUrl,
-                                        progress = progress,
-                                        isWatched = position.isFinished,
-                                        movie = movie,
-                                        otherCopies = copies[id].orEmpty().filter { it != id }.map { "movie:$it" },
-                                    ),
-                                )
-                            }
-                            "ep" -> {
-                                val episode = episodesById[id] ?: continue
-                                val show = seriesByProviderId[episode.sourceId to episode.seriesId]
-                                    ?: continue
-                                if (seenShows.add(show.id to position.isFinished)) {
-                                    val episodeLabel = "S${episode.season} E${episode.episodeNumber}"
-                                    add(
-                                        HistoryItem(
-                                            mediaKey = position.mediaKey,
-                                            title = show.displayTitle,
-                                            resumeTitle = episode.numberedTitle,
-                                            subtitle = "$episodeLabel · ${episode.title.ifBlank { episodeLabel }}",
-                                            posterUrl = show.posterUrl ?: episode.stillUrl,
-                                            streamUrl = episode.streamUrl,
-                                            progress = progress,
-                                            isWatched = position.isFinished,
-                                            series = show,
-                                        ),
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+    /** What a profile can carry on with: films it left part-way, and shows. */
+    private suspend fun begun(profileId: Long): List<HistoryItem> {
+        val left = graph.playbackPositions.playedBesidesShows(profileId).filter { !it.isFinished && it.filmId != null }
+        val films = graph.catalogRepository.moviesByIds(left.mapNotNull { it.filmId })
+        return left.mapNotNull { position -> films[position.filmId]?.let { historyItem(it, position) } } +
+            carryOn(graph.database, profileId).mapNotNull { place ->
+                place.show?.let { historyItem(it, place.episode, place.progress, place.playedAtMillis, isWatched = false) }
             }
-            .stateIn(
-                viewModelScope,
-                SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000, replayExpirationMillis = 0),
-                emptyList(),
-            )
+    }
+
+    /** Of the [positions], those that say a film has been watched, and for each show the last that says so of an episode. */
+    private suspend fun watched(positions: List<PlaybackPosition>): List<HistoryItem> {
+        val finished = positions.filter { it.isFinished }
+        val moviesById = graph.catalogRepository.moviesByIds(finished.mapNotNull { it.filmId })
+        val episodesById = graph.catalogRepository.episodesByIds(finished.mapNotNull { it.episodeId })
+        val seriesByProviderId = graph.catalogRepository.seriesForProviderIds(episodesById.values.map { it.seriesId })
+        // A film watched elsewhere is ticked on every copy of it here, all with the same time.
+        val copies = finished.filter { it.isTick && it.filmId != null }
+            .groupBy({ it.updatedAtMillis }, { moviesById[it.filmId] })
+            .values.flatMap { graph.catalogRepository.collapseVariants(it.filterNotNull()) }
+            .associate { film -> film.primary.id to film.variants.map { it.movie.id } }
+
+        val seenShows = mutableSetOf<Long>()
+        return finished.mapNotNull { position ->
+            val film = moviesById[position.filmId]
+            val episode = episodesById[position.episodeId]
+            val show = episode?.let { seriesByProviderId[it.sourceId to it.seriesId] }
+            when {
+                film != null -> historyItem(film, position, copies[film.id].orEmpty()).takeUnless { position.isTick && film.id !in copies }
+                show != null && seenShows.add(show.id) ->
+                    historyItem(show, episode, position.fraction, position.updatedAtMillis, isWatched = true)
+                else -> null
+            }
+        }
+    }
+
+    private val PlaybackPosition.filmId: Long? get() = mediaKey.removePrefix("movie:").toLongOrNull()
+    private val PlaybackPosition.episodeId: Long? get() = mediaKey.removePrefix("ep:").toLongOrNull()
+
+    private fun historyItem(film: Movie, position: PlaybackPosition, copies: List<Long> = emptyList()) = HistoryItem(
+        mediaKey = position.mediaKey,
+        title = film.displayTitle,
+        resumeTitle = film.displayTitle,
+        subtitle = film.year?.toString(),
+        posterUrl = film.posterUrl,
+        streamUrl = film.streamUrl,
+        progress = position.fraction,
+        playedAtMillis = position.updatedAtMillis,
+        isWatched = position.isFinished,
+        movie = film,
+        otherCopies = copies.filter { it != film.id }.map { "movie:$it" },
+    )
+
+    private fun historyItem(show: Series, episode: Episode, progress: Float?, playedAtMillis: Long, isWatched: Boolean): HistoryItem {
+        val episodeLabel = "S${episode.season} E${episode.episodeNumber}"
+        return HistoryItem(
+            mediaKey = "ep:${episode.id}",
+            title = show.displayTitle,
+            resumeTitle = episode.numberedTitle,
+            subtitle = "$episodeLabel · ${episode.title.ifBlank { episodeLabel }}",
+            posterUrl = show.posterUrl ?: episode.stillUrl,
+            streamUrl = episode.streamUrl,
+            progress = progress,
+            playedAtMillis = playedAtMillis,
+            isWatched = isWatched,
+            series = show,
+        )
+    }
 
     fun clearHistoryItem(item: HistoryItem) {
         val profileId = settings.activeProfileId.value
@@ -1382,32 +1429,27 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private suspend fun resolveResume(pos: PlaybackPosition): ResumeItem? {
-        val progress =
-            if (pos.durationMillis > 0) (pos.positionMillis.toFloat() / pos.durationMillis).coerceIn(0f, 1f) else 0f
-        // It opens the title's page, as the address it played from the last time may be no good any more.
-        graph.addons.watched(pos.mediaKey)?.let {
-            return ResumeItem(pos.mediaKey, it.label, it.poster, streamUrl = "", progress, Addon.idOf(it.address))
-        }
-        val parts = pos.mediaKey.split(":", limit = 2)
-        if (parts.size != 2) return null
-        val id = parts[1].toLongOrNull() ?: return null
-        return when (parts[0]) {
-            "movie" -> graph.catalogRepository.movie(id)?.let {
-                ResumeItem(pos.mediaKey, it.displayTitle, it.posterUrl, it.streamUrl, progress, it.sourceId)
+    private fun resumeShow(place: CarryOn): ResumeItem = with(place.episode) {
+        val poster = stillUrl ?: place.show?.posterUrl
+        ResumeItem("ep:$id", numberedTitle, poster, streamUrl, place.progress, sourceId, place.playedAtMillis, place.show)
+    }
+
+    /** The films among what was [left] part-way. No more are looked up than it takes to find enough. */
+    private suspend fun resumeMovies(left: List<PlaybackPosition>, offered: (sourceId: Long) -> Boolean): List<ResumeItem> = buildList {
+        for (some in left.filter { it.filmId != null }.chunked(MOST_TO_RESUME)) {
+            val films = graph.catalogRepository.moviesByIds(some.mapNotNull { it.filmId })
+            for (pos in some) {
+                films[pos.filmId]?.takeIf { offered(it.sourceId) }?.let {
+                    add(ResumeItem(pos.mediaKey, it.displayTitle, it.posterUrl, it.streamUrl, pos.fraction, it.sourceId, pos.updatedAtMillis))
+                }
             }
-            "ep" -> graph.catalogRepository.episode(id)?.let {
-                ResumeItem(
-                    pos.mediaKey,
-                    it.numberedTitle,
-                    it.stillUrl,
-                    it.streamUrl,
-                    progress,
-                    it.sourceId,
-                )
-            }
-            else -> null
+            if (size >= MOST_TO_RESUME) break
         }
+    }
+
+    /** It opens the title's page, as the address it played from the last time may be no good any more. */
+    private suspend fun resumeAddon(pos: PlaybackPosition): ResumeItem? = graph.addons.watched(pos.mediaKey)?.let {
+        ResumeItem(pos.mediaKey, it.label, it.poster, streamUrl = "", pos.fraction, Addon.idOf(it.address), pos.updatedAtMillis)
     }
 
     private val movieCategory = MutableStateFlow<String?>(null)
@@ -1964,6 +2006,11 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
     /** The user-agent to play a movie/episode with (per source). */
     suspend fun userAgentForSource(sourceId: Long): String =
         graph.sourceRepository.byId(sourceId)?.userAgent ?: "OpenTV/0.1 (Android)"
+
+    private companion object {
+        /** How many cards "Continue watching" has at most on Movies and on Shows. */
+        const val MOST_TO_RESUME = 30
+    }
 }
 
 /**

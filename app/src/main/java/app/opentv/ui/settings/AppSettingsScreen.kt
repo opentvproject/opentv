@@ -112,6 +112,8 @@ fun AppSettingsScreen(
     val guideIndicators by settings.guideIndicators.collectAsState()
     val descriptionFirst by settings.guideDescriptionFirst.collectAsState()
     val compactGuide by settings.compactGuide.collectAsState()
+    val channelNumbers by settings.channelNumbers.collectAsState()
+    val guideGoesRound by settings.guideGoesRound.collectAsState()
     val captions by settings.subtitlesEnabled.collectAsState()
     val systemKeyboard by settings.systemKeyboard.collectAsState()
     val decoder by settings.decoderPreference.collectAsState()
@@ -421,6 +423,18 @@ fun AppSettingsScreen(
                 subtitle = stringResource(R.string.settings_compact_guide_subtitle),
                 checked = compactGuide,
                 onToggle = settings::setCompactGuide,
+            )
+            ToggleRow(
+                title = stringResource(R.string.settings_channel_numbers_title),
+                subtitle = stringResource(R.string.settings_channel_numbers_subtitle),
+                checked = channelNumbers,
+                onToggle = settings::setChannelNumbers,
+            )
+            if (appMode == AppSettings.AppMode.TV) ToggleRow(
+                title = stringResource(R.string.settings_guide_goes_round_title),
+                subtitle = stringResource(R.string.settings_guide_goes_round_subtitle),
+                checked = guideGoesRound,
+                onToggle = settings::setGuideGoesRound,
             )
             Spacer(Modifier.height(8.dp))
             Text(

@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Listă simplă</string>
     <string name="settings_compact_guide_title">Ghid compact</string>
     <string name="settings_compact_guide_subtitle">Pentru televizoare și alte ecrane late. Rânduri mai joase, ca să încapă mai multe canale, și mai mult loc pentru descriere. Meniul lateral rămâne ascuns până când apeși stânga pe telecomandă sau atingi ≡.</string>
+    <string name="settings_channel_numbers_title">Numerele canalelor</string>
+    <string name="settings_channel_numbers_subtitle">Un număr în fața fiecărui canal. Dacă furnizorul tău nu dă niciunul, OpenTV numără canalele din listă. În timp ce te uiți, introdu un număr de la telecomandă ca să ajungi la acel canal.</string>
+    <string name="settings_guide_goes_round_title">Sari de la ultimul canal la primul</string>
+    <string name="settings_guide_goes_round_subtitle">În ghid, Jos pe ultimul canal duce la primul, iar Sus pe primul duce la ultimul. Pentru butoanele de deasupra ghidului, apasă Dreapta și apoi Sus.</string>
     <string name="settings_live_preview_title">Previzualizare live în ghid</string>
     <string name="settings_live_preview_subtitle">Redă TV în direct în panoul de previzualizare. Dezactivează dacă ghidul are sacadări pe un dispozitiv mai vechi.</string>
     <string name="settings_preview_sound_title">Sunet previzualizare</string>

@@ -6,6 +6,7 @@
 package app.opentv
 
 import android.app.PictureInPictureParams
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import android.content.Context
 import android.content.Intent
@@ -45,6 +46,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -70,14 +72,18 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.opentv.backup.Restores
 import app.opentv.core.AppSettings
+import app.opentv.core.PlayRequests
 import app.opentv.core.ServiceLocator
 import app.opentv.core.isTelevisionDevice
 import app.opentv.data.model.AddonTitle
 import app.opentv.data.model.Channel
+import app.opentv.data.model.Recording
 import app.opentv.data.parser.displayTitle
 import app.opentv.data.repo.Addons
+import app.opentv.recording.RecordingGuard
 import app.opentv.ui.MainScreen
 import app.opentv.ui.ProfilesViewModel
+import app.opentv.ui.RecordingQuestion
 import app.opentv.ui.SourcesViewModel
 import app.opentv.ui.channels.ChannelManagerScreen
 import app.opentv.ui.channels.SearchScreen
@@ -121,7 +127,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        handlePlayIntent(intent)
+        // Android hands over the old intent once more when it rebuilds the app, or opens it from the list
+        // of recent ones. What that asked for has been done.
+        val again = savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        if (!again) handlePlayIntent(intent)
 
         setContent {
             val settings = remember { ServiceLocator.get(this).settings }
@@ -209,7 +218,7 @@ class MainActivity : ComponentActivity() {
 
     private fun handlePlayIntent(intent: Intent?) {
         val id = intent?.getLongExtra(EXTRA_PLAY_CHANNEL, 0L) ?: 0L
-        if (id != 0L) app.opentv.core.PlayRequests.request(id)
+        if (id != 0L) PlayRequests.request(id)
         // opentv://search?q=… — a voice-search bridge handing over a spoken query.
         if (intent?.action == Intent.ACTION_VIEW) {
             app.opentv.core.DeepLinks.searchQuery(intent.dataString)
@@ -277,6 +286,9 @@ class MainActivity : ComponentActivity() {
         private const val DARK_SCRIM = 0x801B1B1B.toInt()
     }
 }
+
+/** Kept with the open player's page: the channel a reminder asks it for, and a stamp, as that may be the same one again. */
+private const val ASKED_CHANNEL = "asked-channel"
 
 object Routes {
     const val HOME = "home"
@@ -429,6 +441,8 @@ private fun OpenTvApp(isTelevision: Boolean) {
         val bookmarked = bootSettings.resumeOnNextLaunch
         // The bookmark is for this one launch; the standing preference is the user's own.
         if (bookmarked) bootSettings.resumeOnNextLaunch = false
+        // Started by a reminder, the app goes where that leads.
+        if (PlayRequests.channelId.value != null) return@LaunchedEffect
         if (!bookmarked && !bootSettings.resumeLastChannel.value) return@LaunchedEffect
         // Not one from a category behind the PIN, watched while those were being shown.
         if (graph.catalogRepository.mayList(bootSettings.lastChannelId)) {
@@ -436,15 +450,100 @@ private fun OpenTvApp(isTelevision: Boolean) {
         }
     }
 
-    // A tapped reminder notification asks for a specific channel. Consume it so it fires once and
-    // never re-triggers on a later launch.
-    val playRequest by app.opentv.core.PlayRequests.channelId.collectAsState()
-    LaunchedEffect(playRequest) {
-        val id = playRequest
-        if (id != null && id != 0L) {
-            app.opentv.core.PlayRequests.consume()
-            navController.navigate(Routes.player(id))
+    /**
+     * The channel of a reminder. It takes the place of the one that is on, so that Back leads out of it to
+     * where the viewer was before. A film stays underneath, and Back goes on with it.
+     */
+    fun openAsked(channel: Channel) {
+        if (bootSettings.externalPlayerDefault.value) {
+            // It turns down a channel that is locked, and then what is on stays on.
+            if (!bootSettings.needsPin(channel)) graph.stopLiveVideo()
+            appScope.launch { ExternalPlayer.play(bootContext, channel, chooser = false) }
+            return
         }
+        val here = navController.currentBackStackEntry ?: return
+        val page = here.destination.route
+        if (page == Routes.PLAYER && !(channel.radio && radioPlaysHere())) {
+            // The open player changes over, as it does with the channel keys. A second page on top would share
+            // its stream with this one, which closes it when it goes.
+            here.savedStateHandle[ASKED_CHANNEL] = longArrayOf(channel.id, System.nanoTime())
+        } else {
+            openChannel(channel, replacing = page.takeIf { it in setOf(Routes.PLAYER, Routes.RADIO, Routes.MULTIVIEW) })
+        }
+    }
+
+    // "Switch" in a reminder's alert, or its notification, asks for a channel. Any other app can do the same as
+    // the notification, so what Live TV asks before it opens a channel is asked here too: the PIN, for one
+    // in a category that is hidden behind it, and whether a recording may be cut short. For a channel that
+    // is locked by itself the player asks for the PIN.
+    var behindPin by remember { mutableStateOf<Channel?>(null) }
+    var cutsShort by remember { mutableStateOf<Pair<Channel, List<Recording>>?>(null) }
+    suspend fun askThenOpen(channel: Channel) {
+        val recordings = graph.recordingRepository.active()
+        val guard = RecordingGuard(recordings.mapTo(HashSet()) { it.sourceId }, graph.sourceRepository.observeAll().first())
+        val lost = guard.cutShortBy(channel.sourceId)
+        if (lost.isEmpty()) openAsked(channel) else cutsShort = channel to recordings.filter { it.sourceId in lost }
+    }
+    val playRequest by PlayRequests.channelId.collectAsState()
+    LaunchedEffect(playRequest) {
+        val id = playRequest ?: return@LaunchedEffect
+        behindPin = null
+        cutsShort = null
+        val channel = graph.catalogRepository.channel(id)
+        when {
+            channel == null -> Unit
+            graph.catalogRepository.isBehindPin(channel) -> behindPin = channel
+            else -> askThenOpen(channel)
+        }
+        // Last, as it ends this effect.
+        PlayRequests.done(id)
+    }
+    behindPin?.let { channel ->
+        app.opentv.ui.player.EnterPinDialog(
+            // Without the channel's name, which nobody is to learn this way.
+            title = stringResource(R.string.parental_enter_pin),
+            subtitle = null,
+            onSubmit = { pin ->
+                bootSettings.verifyPin(pin).also { right ->
+                    if (right) {
+                        behindPin = null
+                        appScope.launch { askThenOpen(channel) }
+                    }
+                }
+            },
+            onCancel = { behindPin = null },
+        )
+    }
+    cutsShort?.let { (channel, recordings) ->
+        RecordingQuestion(
+            text = stringResource(R.string.rec_live_warn_body, recordings.first().title),
+            goAhead = stringResource(R.string.rec_live_warn_watch),
+            onGoAhead = {
+                cutsShort = null
+                recordings.forEach { graph.recordingEngine.stop(it.id) }
+                openAsked(channel)
+            },
+            onKeep = { cutsShort = null },
+            keepFirst = true,
+        )
+    }
+
+    /**
+     * Whether the player may be put up for channel [id]. Android puts it up again as it was after it has ended
+     * the app in the background, and the channel's category may have been shown then, and be hidden behind the
+     * PIN again now. The guide takes over in that case.
+     */
+    @Composable
+    fun mayBePutUp(id: Long?): Boolean {
+        var wasUp by rememberSaveable { mutableStateOf(false) }
+        var may by remember { mutableStateOf(!wasUp) }
+        LaunchedEffect(Unit) {
+            wasUp = true
+            if (may) return@LaunchedEffect
+            val channel = id?.let { graph.catalogRepository.channel(it) }
+            if (channel != null && graph.catalogRepository.isBehindPin(channel)) navController.popScreen() else may = true
+        }
+        return may
     }
 
     // The radio's notification was tapped. It may have gone off since.
@@ -783,8 +882,12 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
             composable(Routes.PLAYER) { entry ->
                 val channelId = entry.arguments?.getString("channelId")?.toLongOrNull()
+                val asked by remember(entry) { entry.savedStateHandle.getStateFlow<LongArray?>(ASKED_CHANNEL, null) }.collectAsState()
+                val toPlay = asked?.first() ?: channelId
+                if (!mayBePutUp(toPlay)) return@composable
                 PlayerScreen(
-                    channelId = channelId,
+                    channelId = toPlay,
+                    asked = asked?.last() ?: 0,
                     onOpenStation = { channel ->
                         if (navController.currentBackStackEntry == entry) openChannel(channel, replacing = Routes.PLAYER)
                     },
@@ -895,12 +998,16 @@ private fun OpenTvApp(isTelevision: Boolean) {
                     title = entry.text("title"),
                     userAgent = userAgent,
                     goingOn = entry.text("on") == "true",
+                    isCovered = { navController.previousBackStackEntry == entry },
                     onPlayNext = { key, url, nextTitle ->
-                        navController.navigate(
-                            Routes.vodPlayer(key, url, nextTitle, userAgent, goingOn = true),
-                        ) {
-                            popUpTo(Routes.VOD_PLAYER) { inclusive = true }
-                            launchSingleTop = true
+                        // Not over a channel that a reminder has put on top meanwhile.
+                        if (navController.currentBackStackEntry == entry) {
+                            navController.navigate(
+                                Routes.vodPlayer(key, url, nextTitle, userAgent, goingOn = true),
+                            ) {
+                                popUpTo(Routes.VOD_PLAYER) { inclusive = true }
+                                launchSingleTop = true
+                            }
                         }
                     },
                     onBack = { navController.popScreen() },

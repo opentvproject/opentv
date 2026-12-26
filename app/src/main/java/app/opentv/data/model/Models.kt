@@ -523,6 +523,9 @@ data class PlaybackPosition(
     val fraction: Float
         get() = if (durationMillis > 0) (positionMillis.toDouble() / durationMillis).toFloat().coerceIn(0f, 1f) else 0f
 
+    /** Only marked as [watched], here or elsewhere: nobody has played it in this app. */
+    val isTick: Boolean get() = durationMillis == 1L
+
     companion object {
         /**
          * A record that says "watched" for something marked by hand, whose real length may not be

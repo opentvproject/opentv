@@ -320,6 +320,14 @@ class AppSettings private constructor(context: Context) {
     private val _compactGuide = MutableStateFlow(prefs.getBoolean(KEY_COMPACT_GUIDE, false))
     val compactGuide: StateFlow<Boolean> = _compactGuide.asStateFlow()
 
+    /** Whether channels have their numbers in front of them, in the guide and in the channel lists (issue #175). */
+    private val _channelNumbers = MutableStateFlow(prefs.getBoolean(KEY_CHANNEL_NUMBERS, true))
+    val channelNumbers: StateFlow<Boolean> = _channelNumbers.asStateFlow()
+
+    /** Whether the remote goes on at the other end of the guide's list of channels, instead of stopping (issue #174). */
+    private val _guideGoesRound = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_GOES_ROUND, false))
+    val guideGoesRound: StateFlow<Boolean> = _guideGoesRound.asStateFlow()
+
     /** The profile whose watch history is active. Defaults to the built-in profile (id 1). */
     private val _activeProfileId = MutableStateFlow(prefs.getLong(KEY_ACTIVE_PROFILE, 1L))
     val activeProfileId: StateFlow<Long> = _activeProfileId.asStateFlow()
@@ -624,6 +632,16 @@ class AppSettings private constructor(context: Context) {
     fun setCompactGuide(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_COMPACT_GUIDE, enabled).apply()
         _compactGuide.value = enabled
+    }
+
+    fun setChannelNumbers(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_CHANNEL_NUMBERS, enabled).apply()
+        _channelNumbers.value = enabled
+    }
+
+    fun setGuideGoesRound(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_GUIDE_GOES_ROUND, enabled).apply()
+        _guideGoesRound.value = enabled
     }
 
     /** Whether launching the app jumps straight back to the last channel you watched. */
@@ -1436,6 +1454,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_GUIDE_INDICATORS = "guide_indicators"
         private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
         private const val KEY_COMPACT_GUIDE = "compact_guide"
+        private const val KEY_CHANNEL_NUMBERS = "channel_numbers"
+        private const val KEY_GUIDE_GOES_ROUND = "guide_goes_round"
         private const val KEY_PREVIEW_MODE = "guide_preview_mode"
         private const val KEY_PIN_HASH = "parental_pin_hash"
         private const val KEY_HIDDEN_CATS = "hidden_categories"

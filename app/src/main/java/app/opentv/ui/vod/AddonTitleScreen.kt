@@ -40,7 +40,7 @@ import app.opentv.data.model.AddonVideo
 import app.opentv.data.model.PlaybackPosition
 import app.opentv.data.remote.AddonException
 import app.opentv.data.repo.Addons
-import kotlinx.coroutines.delay
+import app.opentv.ui.TakesHighlight
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -106,10 +106,7 @@ fun AddonTitleScreen(
     var choosing by remember { mutableStateOf<NextUp<AddonVideo>?>(null) }
 
     val playFocus = remember { FocusRequester() }
-    LaunchedEffect(next == null) {
-        delay(60)
-        if (next != null) runCatching { playFocus.requestFocus() }
-    }
+    TakesHighlight(next == null) { if (next != null) playFocus.requestFocus() }
 
     LazyColumn(Modifier.fillMaxSize()) {
         item(key = "header") {

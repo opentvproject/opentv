@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Einfache Liste</string>
     <string name="settings_compact_guide_title">Kompakter Guide</string>
     <string name="settings_compact_guide_subtitle">Für Fernseher und andere breite Bildschirme. Niedrigere Zeilen, damit mehr Sender passen, und mehr Platz für die Beschreibung. Das Seitenmenü bleibt ausgeblendet, bis du auf der Fernbedienung nach links drückst oder auf ≡ tippst.</string>
+    <string name="settings_channel_numbers_title">Sendernummern</string>
+    <string name="settings_channel_numbers_subtitle">Vor jedem Sender steht eine Nummer. Gibt dein Anbieter keine an, zählt OpenTV die Sender der Liste durch. Tippst du beim Fernsehen eine Nummer auf der Fernbedienung, kommst du zu diesem Sender.</string>
+    <string name="settings_guide_goes_round_title">Vom letzten Sender zum ersten springen</string>
+    <string name="settings_guide_goes_round_subtitle">Im Guide führt Runter auf dem letzten Sender zum ersten und Hoch auf dem ersten zum letzten. Zu den Schaltflächen über dem Guide kommst du mit Rechts und dann Hoch.</string>
     <string name="settings_live_preview_title">Live-Vorschau im Guide</string>
     <string name="settings_live_preview_subtitle">Spielt Live-TV im Vorschaubereich ab. Schalte dies aus, wenn der Guide auf einer älteren Box ruckelt.</string>
     <string name="settings_preview_sound_title">Vorschauton</string>

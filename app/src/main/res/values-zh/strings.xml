@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">简单列表</string>
     <string name="settings_compact_guide_title">紧凑节目单</string>
     <string name="settings_compact_guide_subtitle">适用于电视和其他宽屏幕。降低行高以显示更多频道，并为简介留出更多空间。侧边菜单会一直隐藏，直到你按遥控器上的左键或点按 ≡。</string>
+    <string name="settings_channel_numbers_title">频道号</string>
+    <string name="settings_channel_numbers_subtitle">在每个频道前显示编号。如果提供商没有提供编号，OpenTV 会按列表顺序为频道编号。观看时用遥控器输入编号即可切换到该频道。</string>
+    <string name="settings_guide_goes_round_title">从最后一个频道跳到第一个</string>
+    <string name="settings_guide_goes_round_subtitle">在节目单中，在最后一个频道按“下”键会跳到第一个，在第一个频道按“上”键会跳到最后一个。要使用节目单上方的按钮，请先按“右”键，再按“上”键。</string>
     <string name="settings_live_preview_title">节目单中的直播预览</string>
     <string name="settings_live_preview_subtitle">在预览窗格中播放直播。如果节目单在较旧的设备上卡顿，请关闭此项。</string>
     <string name="settings_preview_sound_title">预览声音</string>

@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Elenco semplice</string>
     <string name="settings_compact_guide_title">Guida compatta</string>
     <string name="settings_compact_guide_subtitle">Per TV e altri schermi larghi. Righe più basse, così ci stanno più canali, e più spazio per la descrizione. Il menu laterale resta nascosto finché non premi sinistra sul telecomando o non tocchi ≡.</string>
+    <string name="settings_channel_numbers_title">Numeri dei canali</string>
+    <string name="settings_channel_numbers_subtitle">Un numero davanti a ogni canale. Se il tuo provider non ne dà, OpenTV conta i canali dell\'elenco. Mentre guardi, digita un numero sul telecomando per andare a quel canale.</string>
+    <string name="settings_guide_goes_round_title">Passa dall\'ultimo canale al primo</string>
+    <string name="settings_guide_goes_round_subtitle">Nella guida, Giù sull\'ultimo canale porta al primo e Su sul primo porta all\'ultimo. Per i pulsanti sopra la guida, premi Destra e poi Su.</string>
     <string name="settings_live_preview_title">Anteprima in diretta nella guida</string>
     <string name="settings_live_preview_subtitle">Riproduce la TV in diretta nel riquadro di anteprima. Disattiva questa opzione se la guida è scattosa su un box datato.</string>
     <string name="settings_preview_sound_title">Audio anteprima</string>
