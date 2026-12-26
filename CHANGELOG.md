@@ -31,8 +31,8 @@
 - **After a restart, a channel from a hidden category doesn't come back without the PIN.** If you had
   watched it last, the small picture in the guide went on with it.
 - **"Switch" in a reminder no longer leaves the picture black** when you are watching something else. The
-  channel changes, and Back leads to where you were before. A film stops, and goes on after Back. If a
-  recording would be cut short, OpenTV asks first.
+  channel changes, and Back leads to where you were before. A film stops, and Back leads you to it again.
+  If a recording would be cut short, OpenTV asks first.
 - **"Continue watching" no longer forgets what you left part-way.** A film or show was gone from there after
   thirty others, finished ones included, which doesn't take long with short children's programmes; in My
   Views after two hundred. Now only what you can carry on with counts: Movies and Shows have room for thirty

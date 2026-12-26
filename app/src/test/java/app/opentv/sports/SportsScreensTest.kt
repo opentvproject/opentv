@@ -106,11 +106,12 @@ class SportsScreensTest {
     private fun openPageOnTelevision() {
         settings.setAppMode(AppSettings.AppMode.TV)
         driver = AppDriver(remote = true)
-        app.waitFor("the guide") { "News One" in app.focused }
+        // The guide's preview is there and gone again before anything else is played, as it is for a viewer.
+        app.waitFor("the guide, and its preview") { "News One" in app.focused && server.open.get() == 1 }
         app.reach("Bulletins", KEYCODE_DPAD_LEFT)
         app.reach("Sports", KEYCODE_DPAD_UP)
         app.press(KEYCODE_DPAD_CENTER)
-        app.waitFor("the page") { shows("On now") }
+        app.waitFor("the page, and the connection back") { shows("On now") && server.open.get() == 0 }
         app.press(KEYCODE_DPAD_RIGHT)
         app.waitFor("the first line") { "Shoreline Open Tennis" in app.focused }
     }

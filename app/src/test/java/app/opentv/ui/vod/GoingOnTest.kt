@@ -161,9 +161,19 @@ class GoingOnTest {
         app.waitFor("the show") { shows("Tidewater") }
     }
 
+    /**
+     * A page forgets which card was opened in its first second and a half, by the clock on the wall. After
+     * that, Back leads to the card again.
+     */
+    private fun lookAround() {
+        Thread.sleep(2_000)
+        app.settle()
+    }
+
     /** Opens the show's page with the remote. */
-    private fun openShow() {
+    private fun openShow(atOnce: Boolean = true) {
         openShows()
+        if (!atOnce) lookAround()
         app.press(KEYCODE_DPAD_RIGHT)
         app.reach("Tidewater", KEYCODE_DPAD_RIGHT)
         app.press(KEYCODE_DPAD_CENTER)
@@ -267,13 +277,14 @@ class GoingOnTest {
 
     @Test
     fun `the show stays at hand with the episode that comes next, until there is none`() {
-        openShow()
+        openShow(atOnce = false)
         app.press(KEYCODE_DPAD_CENTER)
         app.waitFor("the second") { played().lastOrNull() == "Slack Water" }
         app.press(KEYCODE_BACK)
         app.waitFor("the page") { shows("Season 1") }
         app.press(KEYCODE_BACK)
         app.waitFor("the row") { cards() == listOf("Tidewater | S1E2 · Slack Water") }
+        assertThat(app.focused).isEqualTo("Tidewater | 2020")
         app.reach("Tidewater | S1E2 · Slack Water", KEYCODE_DPAD_UP)
 
         // It has hardly been seen, so nobody is asked where to start.
@@ -305,9 +316,7 @@ class GoingOnTest {
         assertThat(app.focused).isEqualTo("Tidewater | S1E2 · Slack Water")
         assertThat(cards()).containsExactly("Ebb | S1E1 · Low Water", "Tidewater | S1E2 · Slack Water").inOrder()
 
-        // A page forgets what is opened in its first second and a half, by the clock on the wall.
-        Thread.sleep(1_600)
-        app.settle()
+        lookAround()
         // One is enough for tonight.
         app.press(KEYCODE_DPAD_CENTER)
         app.waitFor("the next to be offered") { shows("Playing automatically in") }
