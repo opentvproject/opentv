@@ -526,6 +526,8 @@ def address():
 PERSIAN = str.maketrans("0123456789,", "۰۱۲۳۴۵۶۷۸۹٬")
 # Loan words that browsers don't know: they would cut them anywhere at the end of a line, "สตรีม" into "สตรี" and "ม".
 UNCUT = re.compile("โอเพนซอร์ส|สตรีมมิง|สตรีม|เพลย์ลิสต์|เราเตอร์|ซีรีส์|สมาร์ททีวี|มัลติวิว|ซับไตเติล|อินโทร|แพ็กเกจ|จูนเนอร์")
+# Between Arabic letters a sign at the end of a Latin word jumps to its other side: "CH+" would read "+CH", ".m3u" "m3u.".
+SIGNS = re.compile(r"(?<![A-Za-z0-9./])\.[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*|(?<![A-Za-z0-9.,])(?:[A-Za-z]+://|[A-Za-z0-9]+(?:[.,][0-9]+)*[+−|×])(?![A-Za-z0-9])")
 PIECES = re.compile(r"(<(script|style|code|kbd|svg)\b.*?</\2>|<[^>]+>)", re.S)
 
 
@@ -539,7 +541,8 @@ def polish(body, language):
         if language.address == "th":
             text = UNCUT.sub(lambda w: f'<span class="uncut">{w[0]}</span>', text)
         else:   # a list of names in Latin letters keeps its order from right to left
-            text = re.sub(r"(^|.)(?=[،؛])", lambda c: c[1] + ("\u200f" if re.match(r"[A-Za-z0-9)+%]", c[1] or last) else ""), text)
+            text = SIGNS.sub("\u200e\\g<0>\u200e", text)
+            text = re.sub(r"(^|.)(?=[،؛])", lambda c: c[1] + ("\u200f" if re.match("[A-Za-z0-9)+%\u200e]", c[1] or last) else ""), text)
         out += [text, m[0]] if m else [text]
         last, end = (text.rstrip("\n") or last)[-1:], m.end() if m else end
     return "".join(out)
