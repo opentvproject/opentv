@@ -427,7 +427,7 @@ html:not(:lang(en)) .top nav a { flex: none; outline-offset: -3px; }
 @media (min-width: 900px) { .top .wrap { flex-wrap: nowrap; } .brand, .langs { flex: none; } }
 @media (min-width: 900px) and (max-width: 1099px) {
   html:not(:lang(en)) .top nav a { padding: 12px 9px; }
-  html:not(:lang(en)) .langs { margin-left: 8px; }
+  html:not(:lang(en)) .langs { margin-left: 20px; }
   html:not(:lang(en)) .g-row { grid-template-columns: 200px minmax(0, 1fr); }
   html:not(:lang(en)) .g-ps a { padding: 8px 10px; }
   html:not(:lang(en)) .g-ps a > b { font-size: .97rem; }
