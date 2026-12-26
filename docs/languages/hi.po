@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "हमसे पूछें, हम वहाँ जवाब देंगे और यहाँ भी जोड़ देंगे।"
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "यह पेज Android के लिए OpenTV के वर्शन 0.17.2 के बारे में है। पुराने वर्शन में इसकी कुछ चीज़ें शायद न हों: {Settings} → {About} में आपका वर्शन दिखता है।"
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "यह पेज Android के लिए OpenTV के वर्शन {version} के बारे में है। पुराने वर्शन में इसकी कुछ चीज़ें शायद न हों: {Settings} → {About} में आपका वर्शन दिखता है।"
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "किसी चैनल में तस्वीर है पर आवाज़ नहीं।"
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "पहले OpenTV अपडेट करें: वर्शन 0.15.4 से यह Dolby और DTS आवाज़ के लिए अपने डिकोडर साथ लाता है। फिर भी आवाज़ न आए, तो प्लेयर में {Audio} खोलें और दूसरा ट्रैक चुनें।"
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "पहले OpenTV अपडेट करें: वर्शन {version} से यह Dolby और DTS आवाज़ के लिए अपने डिकोडर साथ लाता है। फिर भी आवाज़ न आए, तो प्लेयर में {Audio} खोलें और दूसरा ट्रैक चुनें।"
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTV आपके बारे में कुछ इकट्ठा नहीं करता। न कोई अकाउंट है, न आँकड़े, न क्रैश रिपोर्ट और न विज्ञापन, और प्रोजेक्ट के पास कोई ऐसा सर्वर नहीं जिस पर इनमें से कुछ पहुँच सके।"
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "आपको यह मान लेने की ज़रूरत नहीं। इस पेज पर हर वह पता लिखा है जिससे ऐप संपर्क कर सकता है और वहाँ क्या कहता है, और आप इसे <a>सोर्स कोड</a> से मिलाकर देख सकते हैं। पते आखिरी बार दिसंबर 2026 में वर्शन 0.17.2 के कोड से मिलाए गए थे।"
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "आपको यह मान लेने की ज़रूरत नहीं। इस पेज पर हर वह पता लिखा है जिससे ऐप संपर्क कर सकता है और वहाँ क्या कहता है, और आप इसे <a>सोर्स कोड</a> से मिलाकर देख सकते हैं। पते आखिरी बार दिसंबर 2026 में वर्शन {version} के कोड से मिलाए गए थे।"
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

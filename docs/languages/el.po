@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "Ρωτήστε μας, θα απαντήσουμε εκεί και θα το προσθέσουμε εδώ."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "Αυτή η σελίδα περιγράφει την έκδοση 0.17.2 του OpenTV για Android. Σε παλαιότερη έκδοση μπορεί να λείπουν κάποια: τη δική σας τη βρίσκετε στις {Settings} → {About}."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "Αυτή η σελίδα περιγράφει την έκδοση {version} του OpenTV για Android. Σε παλαιότερη έκδοση μπορεί να λείπουν κάποια: τη δική σας τη βρίσκετε στις {Settings} → {About}."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "Ένα κανάλι έχει εικόνα αλλά όχι ήχο."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "Πρώτα ενημερώστε το OpenTV: από την έκδοση 0.15.4 έχει δικούς του αποκωδικοποιητές για ήχο Dolby και DTS. Αν πάλι δεν ακούγεται, ανοίξτε την επιλογή «{Audio}» στον player και διαλέξτε άλλο κομμάτι ήχου."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "Πρώτα ενημερώστε το OpenTV: από την έκδοση {version} έχει δικούς του αποκωδικοποιητές για ήχο Dolby και DTS. Αν πάλι δεν ακούγεται, ανοίξτε την επιλογή «{Audio}» στον player και διαλέξτε άλλο κομμάτι ήχου."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "Το OpenTV δεν συλλέγει τίποτα για εσάς. Δεν υπάρχει λογαριασμός, στατιστικά, αναφορές κατάρρευσης ούτε διαφημίσεις, και το έργο δεν έχει διακομιστή που θα μπορούσε να λάβει κάτι από αυτά."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "Δεν χρειάζεται να το πιστέψετε. Αυτή η σελίδα αναφέρει κάθε διεύθυνση με την οποία μπορεί να επικοινωνήσει η εφαρμογή και τι λέει εκεί, και μπορείτε να το ελέγξετε με τον <a>πηγαίο κώδικα</a>. Οι διευθύνσεις συγκρίθηκαν τελευταία φορά με τον κώδικα της έκδοσης 0.17.2, τον Δεκέμβριο του 2026."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "Δεν χρειάζεται να το πιστέψετε. Αυτή η σελίδα αναφέρει κάθε διεύθυνση με την οποία μπορεί να επικοινωνήσει η εφαρμογή και τι λέει εκεί, και μπορείτε να το ελέγξετε με τον <a>πηγαίο κώδικα</a>. Οι διευθύνσεις συγκρίθηκαν τελευταία φορά με τον κώδικα της έκδοσης {version}, τον Δεκέμβριο του 2026."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

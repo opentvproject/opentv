@@ -11,7 +11,8 @@ two together. A sentence that has no translation, or one that doesn't fit any mo
 
 A sentence is what an element has of its own text. Its tags lose their attributes, so that nobody has to copy a link:
 <a>here</a>, or <a1>here</a1> and <a2>there</a2>. {Playback buffer} is a word of the app: in the English page it is
-<app>Playback buffer</app>, and the app's own strings.xml says what it is in the other language.
+<app>Playback buffer</app>, and the app's own strings.xml says what it is in the other language. {version} is the number
+in the English sentence, such as 0.17.3, so that a new one doesn't need 31 new translations.
 """
 import collections
 import difflib
@@ -175,6 +176,9 @@ def text_of(node):
     return html.unescape(node) if isinstance(node, str) else "".join(text_of(k) for k in node.kids)
 
 
+VERSION = re.compile(r"(?<![\d.])\d+\.\d+\.\d+(?!\.?\d)")
+
+
 class Unit:
     """One sentence, as the translator sees it, and the tags that belong to it."""
 
@@ -194,13 +198,17 @@ class Unit:
             if isinstance(k, Node) and k.tag not in ("code", "kbd"):
                 self._look(k.kids, opens)
 
+    def _version(self, number):
+        self.apps["version"], self.version = None, number[0]
+        return "{version}"
+
     @staticmethod
     def _loose(node):   # only keeps an English word together
         return node.tag == "span" and 'class="nb"' in node.open
 
     def _pack(self, k):
         if isinstance(k, str):
-            return html.unescape(k)
+            return VERSION.sub(self._version, html.unescape(k))
         if k.tag in ("wbr", ""):
             return ""
         if k.tag == "app":
@@ -243,7 +251,7 @@ class Unit:
                 if part[1:-1] not in self.apps:
                     raise ValueError(f"{part} isn't in the English sentence")
                 named.add(part[1:-1])
-                out.append(html.escape(words.get(part[1:-1], self.apps[part[1:-1]]) or part[1:-1], False))
+                out.append(self.version if part == "{version}" else html.escape(words.get(part[1:-1], self.apps[part[1:-1]]) or part[1:-1], False))
             else:
                 if re.search(r"[<>{}]", part):
                     raise ValueError(f"something is left over: {part.strip()[:60]}")

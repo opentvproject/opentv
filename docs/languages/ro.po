@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "Întreabă-ne, iar noi răspundem acolo și adăugăm răspunsul aici."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "Această pagină descrie versiunea 0.17.2 a OpenTV pentru Android. O versiune mai veche poate să nu aibă unele lucruri: {Settings} → {About} o arată pe a ta."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "Această pagină descrie versiunea {version} a OpenTV pentru Android. O versiune mai veche poate să nu aibă unele lucruri: {Settings} → {About} o arată pe a ta."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "Un canal are imagine, dar nu are sunet."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "Mai întâi actualizează OpenTV: de la versiunea 0.15.4 are decodoare proprii pentru sunetul Dolby și DTS. Dacă tot nu se aude, deschide {Audio} în player și alege altă pistă."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "Mai întâi actualizează OpenTV: de la versiunea {version} are decodoare proprii pentru sunetul Dolby și DTS. Dacă tot nu se aude, deschide {Audio} în player și alege altă pistă."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTV nu colectează nimic despre tine. Nu există cont, statistici, rapoarte de erori sau reclame, iar proiectul nu are niciun server care să le poată primi."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "Nu trebuie să crezi asta pe cuvânt. Pagina aceasta enumeră toate adresele pe care le poate contacta aplicația și ce le spune, iar tu poți verifica în <a>codul sursă</a>. Adresele au fost comparate ultima dată cu codul versiunii 0.17.2, în decembrie 2026."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "Nu trebuie să crezi asta pe cuvânt. Pagina aceasta enumeră toate adresele pe care le poate contacta aplicația și ce le spune, iar tu poți verifica în <a>codul sursă</a>. Adresele au fost comparate ultima dată cu codul versiunii {version}, în decembrie 2026."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

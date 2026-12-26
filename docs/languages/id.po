@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "Tanya kami, dan kami akan menjawab di sana serta menambahkannya di sini."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "Halaman ini menjelaskan OpenTV versi 0.17.2 untuk Android. Versi lama mungkin belum punya sebagiannya: {Settings} → {About} menunjukkan versi Anda."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "Halaman ini menjelaskan OpenTV versi {version} untuk Android. Versi lama mungkin belum punya sebagiannya: {Settings} → {About} menunjukkan versi Anda."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "Saluran ada gambar tapi tidak ada suara."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "Perbarui OpenTV dulu: sejak versi 0.15.4 aplikasi ini membawa dekoder sendiri untuk suara Dolby dan DTS. Kalau masih senyap, buka {Audio} di pemutar dan pilih trek lain."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "Perbarui OpenTV dulu: sejak versi {version} aplikasi ini membawa dekoder sendiri untuk suara Dolby dan DTS. Kalau masih senyap, buka {Audio} di pemutar dan pilih trek lain."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTV tidak mengumpulkan apa pun tentang Anda. Tidak ada akun, statistik, laporan crash, atau iklan, dan proyek ini tidak punya server yang bisa menerima semua itu."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "Anda tidak harus percaya begitu saja. Halaman ini mencantumkan semua alamat yang bisa dihubungi aplikasi dan apa yang dikirim ke sana, dan Anda bisa mengeceknya dengan <a>kode sumber</a>. Daftar alamat ini terakhir dicocokkan dengan kode versi 0.17.2, pada Desember 2026."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "Anda tidak harus percaya begitu saja. Halaman ini mencantumkan semua alamat yang bisa dihubungi aplikasi dan apa yang dikirim ke sana, dan Anda bisa mengeceknya dengan <a>kode sumber</a>. Daftar alamat ini terakhir dicocokkan dengan kode versi {version}, pada Desember 2026."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

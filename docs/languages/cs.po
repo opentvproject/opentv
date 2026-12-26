@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "Zeptejte se, odpovíme tam a doplníme to sem."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "Tato stránka popisuje verzi 0.17.2 aplikace OpenTV pro Android. Starší verzi může něco z toho chybět: svou verzi najdete v {Settings} → {About}."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "Tato stránka popisuje verzi {version} aplikace OpenTV pro Android. Starší verzi může něco z toho chybět: svou verzi najdete v {Settings} → {About}."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "Kanál má obraz, ale žádný zvuk."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "Nejdřív aktualizujte OpenTV: od verze 0.15.4 má vlastní dekodéry pro zvuk Dolby a DTS. Pokud je pořád ticho, otevřete v přehrávači „{Audio}“ a vyberte jinou stopu."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "Nejdřív aktualizujte OpenTV: od verze {version} má vlastní dekodéry pro zvuk Dolby a DTS. Pokud je pořád ticho, otevřete v přehrávači „{Audio}“ a vyberte jinou stopu."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTV o vás nic nesbírá. Není tu účet, statistiky, hlášení o pádech ani reklama a projekt nemá server, který by cokoli z toho mohl přijímat."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "Nemusíte tomu věřit. Tato stránka uvádí všechny adresy, které aplikace může kontaktovat, a co jim sděluje, a můžete si to ověřit ve <a>zdrojovém kódu</a>. Adresy byly naposledy porovnány s kódem verze 0.17.2 v prosinci 2026."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "Nemusíte tomu věřit. Tato stránka uvádí všechny adresy, které aplikace může kontaktovat, a co jim sděluje, a můžete si to ověřit ve <a>zdrojovém kódu</a>. Adresy byly naposledy porovnány s kódem verze {version} v prosinci 2026."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

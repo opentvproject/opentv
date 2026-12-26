@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "下のボタンからお気軽にご質問ください。そちらで回答し、このページにも追加します。"
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "このページはAndroid版OpenTVのバージョン0.17.2の説明です。古いバージョンにはないものもあります。お使いのバージョンは「{Settings} → {About}」で確認できます。"
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "このページはAndroid版OpenTVのバージョン{version}の説明です。古いバージョンにはないものもあります。お使いのバージョンは「{Settings} → {About}」で確認できます。"
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "映像は出るのに音が出ない。"
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "まずOpenTVを更新してください。バージョン0.15.4からDolbyとDTSのデコーダーを内蔵しています。まだ無音なら、プレーヤーで「{Audio}」を開いて別のトラックを選びます。"
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "まずOpenTVを更新してください。バージョン{version}からDolbyとDTSのデコーダーを内蔵しています。まだ無音なら、プレーヤーで「{Audio}」を開いて別のトラックを選びます。"
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTVは利用者の情報を一切収集しません。アカウント、統計、クラッシュ報告、広告はなく、それらを受け取るサーバーもプロジェクトにはありません。"
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "うのみにする必要はありません。このページには、アプリが接続する可能性のある全アドレスと送る内容が載っていて、<a>ソースコード</a>と照らし合わせられます。アドレスは2026年12月に、バージョン0.17.2のコードと最後に照合しました。"
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "うのみにする必要はありません。このページには、アプリが接続する可能性のある全アドレスと送る内容が載っていて、<a>ソースコード</a>と照らし合わせられます。アドレスは2026年12月に、バージョン{version}のコードと最後に照合しました。"
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

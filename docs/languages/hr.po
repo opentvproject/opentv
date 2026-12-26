@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "Pitajte nas, a mi ćemo ondje odgovoriti i dodati to ovdje."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "Ova stranica opisuje verziju 0.17.2 OpenTV-a za Android. Starijoj verziji možda nešto od toga nedostaje: vašu pokazuje {Settings} → {About}."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "Ova stranica opisuje verziju {version} OpenTV-a za Android. Starijoj verziji možda nešto od toga nedostaje: vašu pokazuje {Settings} → {About}."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "Kanal ima sliku, ali nema zvuk."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "Najprije ažurirajte OpenTV: od verzije 0.15.4 ima vlastite dekodere za Dolby i DTS zvuk. Ako i dalje nema zvuka, u playeru otvorite „{Audio}” i odaberite drugi zvučni zapis."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "Najprije ažurirajte OpenTV: od verzije {version} ima vlastite dekodere za Dolby i DTS zvuk. Ako i dalje nema zvuka, u playeru otvorite „{Audio}” i odaberite drugi zvučni zapis."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTV o vama ne prikuplja ništa. Nema računa, statistike, izvješća o rušenju ni reklama, a projekt nema poslužitelj koji bi išta od toga mogao primiti."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "Ne morate nam vjerovati na riječ. Ova stranica navodi svaku adresu s kojom se aplikacija može povezati i što joj javlja, a to možete usporediti s <a>izvornim kodom</a>. Adrese su zadnji put uspoređene s kodom verzije 0.17.2, u prosincu 2026."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "Ne morate nam vjerovati na riječ. Ova stranica navodi svaku adresu s kojom se aplikacija može povezati i što joj javlja, a to možete usporediti s <a>izvornim kodom</a>. Adrese su zadnji put uspoređene s kodom verzije {version}, u prosincu 2026."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

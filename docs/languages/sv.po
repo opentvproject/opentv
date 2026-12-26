@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "Fråga oss, så svarar vi där och lägger till det här."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "Den här sidan beskriver version 0.17.2 av OpenTV för Android. En äldre version kan sakna en del av det: {Settings} → {About} visar vilken du har."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "Den här sidan beskriver version {version} av OpenTV för Android. En äldre version kan sakna en del av det: {Settings} → {About} visar vilken du har."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "En kanal har bild men inget ljud."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "Uppdatera först OpenTV: sedan version 0.15.4 har den egna avkodare för Dolby- och DTS-ljud. Är det fortfarande tyst, öppna {Audio} i spelaren och välj ett annat spår."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "Uppdatera först OpenTV: sedan version {version} har den egna avkodare för Dolby- och DTS-ljud. Är det fortfarande tyst, öppna {Audio} i spelaren och välj ett annat spår."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTV samlar inte in något om dig. Det finns inget konto, ingen statistik, inga kraschrapporter och ingen reklam, och projektet har ingen server som skulle kunna ta emot något av det."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "Du behöver inte tro oss på vårt ord. Den här sidan listar alla adresser som appen kan kontakta och vad den säger där, och du kan jämföra med <a>källkoden</a>. Adresserna jämfördes senast med koden för version 0.17.2, i december 2026."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "Du behöver inte tro oss på vårt ord. Den här sidan listar alla adresser som appen kan kontakta och vad den säger där, och du kan jämföra med <a>källkoden</a>. Adresserna jämfördes senast med koden för version {version}, i december 2026."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

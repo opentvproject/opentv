@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "Попитайте ни: ще отговорим там и ще добавим отговора тук."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "Тази страница описва версия 0.17.2 на OpenTV за Android. В по-стара версия може да липсват някои неща: {Settings} → {About} показва вашата."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "Тази страница описва версия {version} на OpenTV за Android. В по-стара версия може да липсват някои неща: {Settings} → {About} показва вашата."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "Канал има картина, но няма звук."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "Първо обновете OpenTV: от версия 0.15.4 той има свои декодери за звук Dolby и DTS. Ако пак е тихо, отворете „{Audio}“ в плейъра и изберете друга пътека."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "Първо обновете OpenTV: от версия {version} той има свои декодери за звук Dolby и DTS. Ако пак е тихо, отворете „{Audio}“ в плейъра и изберете друга пътека."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTV не събира нищо за вас. Няма акаунт, статистики, доклади за сривове и реклами, а проектът няма сървър, който изобщо да получи такива неща."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "Не е нужно да ни вярвате. Тази страница изброява всеки адрес, с който приложението може да се свърже, и какво му казва, а вие можете да го сверите с <a>изходния код</a>. Адресите са сравнени за последно с кода на версия 0.17.2 през декември 2026 г."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "Не е нужно да ни вярвате. Тази страница изброява всеки адрес, с който приложението може да се свърже, и какво му казва, а вие можете да го сверите с <a>изходния код</a>. Адресите са сравнени за последно с кода на версия {version} през декември 2026 г."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

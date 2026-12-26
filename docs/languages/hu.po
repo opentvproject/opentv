@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "Kérdezzen tőlünk: ott válaszolunk, és a választ ide is beírjuk."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "Ez az oldal az androidos OpenTV 0.17.2-es verzióját írja le. Egy régebbi verzióból hiányozhat egy-két dolog: a {Settings} → {About} alatt látja, Önnél melyik van."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "Ez az oldal az androidos OpenTV {version}-es verzióját írja le. Egy régebbi verzióból hiányozhat egy-két dolog: a {Settings} → {About} alatt látja, Önnél melyik van."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "Egy csatornán van kép, de nincs hang."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "Először frissítse az OpenTV-t: a 0.15.4-es verzió óta saját dekóderei vannak a Dolby- és a DTS-hanghoz. Ha ezután is néma, nyissa meg a {Audio} pontot a lejátszóban, és válasszon másik sávot."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "Először frissítse az OpenTV-t: a {version}-es verzió óta saját dekóderei vannak a Dolby- és a DTS-hanghoz. Ha ezután is néma, nyissa meg a {Audio} pontot a lejátszóban, és válasszon másik sávot."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "Az OpenTV semmit sem gyűjt Önről. Nincs fiók, statisztika, hibajelentés vagy reklám, és a projektnek nincs olyan szervere, amely bármit fogadhatna ezekből."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "Nem kell elhinnie. Ez az oldal felsorolja az összes címet, amelyet az alkalmazás elérhet, és hogy ott mit közöl, és mindezt összevetheti a <a>forráskóddal</a>. A címeket legutóbb a 0.17.2-es verzió kódjával hasonlítottuk össze, 2026 decemberében."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "Nem kell elhinnie. Ez az oldal felsorolja az összes címet, amelyet az alkalmazás elérhet, és hogy ott mit közöl, és mindezt összevetheti a <a>forráskóddal</a>. A címeket legutóbb a {version}-es verzió kódjával hasonlítottuk össze, 2026 decemberében."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

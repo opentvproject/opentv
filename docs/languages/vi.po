@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "Hỏi chúng tôi, chúng tôi sẽ trả lời ở đó và bổ sung vào đây."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "Trang này mô tả phiên bản 0.17.2 của OpenTV cho Android. Phiên bản cũ hơn có thể thiếu vài thứ: {Settings} → {About} cho biết phiên bản của bạn."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "Trang này mô tả phiên bản {version} của OpenTV cho Android. Phiên bản cũ hơn có thể thiếu vài thứ: {Settings} → {About} cho biết phiên bản của bạn."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "Kênh có hình mà không có tiếng."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "Trước hết cập nhật OpenTV: từ phiên bản 0.15.4, ứng dụng có sẵn bộ giải mã cho tiếng Dolby và DTS. Nếu vẫn im, mở {Audio} trong trình phát rồi chọn đường tiếng khác."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "Trước hết cập nhật OpenTV: từ phiên bản {version}, ứng dụng có sẵn bộ giải mã cho tiếng Dolby và DTS. Nếu vẫn im, mở {Audio} trong trình phát rồi chọn đường tiếng khác."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTV không thu thập gì về bạn. Không tài khoản, không thống kê, không báo cáo sự cố và không quảng cáo, và dự án không có máy chủ nào nhận được những thứ đó."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "Bạn không cần phải tin suông. Trang này liệt kê mọi địa chỉ ứng dụng có thể liên hệ và nói gì ở đó, và bạn có thể đối chiếu với <a>mã nguồn</a>. Các địa chỉ được so với mã phiên bản 0.17.2 lần gần nhất vào tháng 12 năm 2026."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "Bạn không cần phải tin suông. Trang này liệt kê mọi địa chỉ ứng dụng có thể liên hệ và nói gì ở đó, và bạn có thể đối chiếu với <a>mã nguồn</a>. Các địa chỉ được so với mã phiên bản {version} lần gần nhất vào tháng 12 năm 2026."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "问我们吧，我们会在那里回答，并补充到这里。"
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "本页介绍的是 Android 版 OpenTV 0.17.2。旧版本可能缺少其中部分功能：{Settings} → {About} 可查看你的版本。"
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "本页介绍的是 Android 版 OpenTV {version}。旧版本可能缺少其中部分功能：{Settings} → {About} 可查看你的版本。"
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "某个频道有画面没声音。"
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "先更新 OpenTV：0.15.4 版起自带杜比和 DTS 音频解码器。如果还是没声音，在播放器里打开“{Audio}”，换一条音轨。"
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "先更新 OpenTV：{version} 版起自带杜比和 DTS 音频解码器。如果还是没声音，在播放器里打开“{Audio}”，换一条音轨。"
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "OpenTV 不收集任何关于你的信息。没有账户、统计、崩溃报告和广告，项目也没有任何能接收这些的服务器。"
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "不必只听我们说。本页列出应用可能访问的每个地址和发送的内容，你可以对照<a>源代码</a>核对。这些地址最后一次与代码核对是在 2026 年 12 月，版本 0.17.2。"
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "不必只听我们说。本页列出应用可能访问的每个地址和发送的内容，你可以对照<a>源代码</a>核对。这些地址最后一次与代码核对是在 2026 年 12 月，版本 {version}。"
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."

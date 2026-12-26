@@ -52,7 +52,8 @@ to say. `id` is its address (`settings/#playback-buffer`), so don't change it. `
 `app/src/main/res/values/strings.xml`; with it the helper notices when the app calls the setting something else.
 `data-w` holds more words to find it by, such as "freeze" for the buffer: words people really type, never the name of
 another player. The search shows the entries that have every word somebody typed; if there are none, those that most of
-the words lead to. The version the page describes stands near the end of the page.
+the words lead to. The version the page describes stands near the end of the page. Change it when you have looked at
+what a release changes, and every language has it.
 
 **Words of the app** are marked: `<app>Playback buffer</app>`. That way they are the app's own words in every language,
 taken from its `strings.xml`, and the helper notices when the app changes them. Where the app has one English word for two
@@ -96,6 +97,7 @@ translators, such as Poedit, open these files too.
 
 - `{Names in curly brackets}` are words of the app. The build puts in what the app says in that language, so leave them in
   English. To change such a word, change it in the app, in `app/src/main/res/values-de/strings.xml`.
+- `{version}` is the number that stands in the English sentence, such as 0.17.3. It comes from there by itself.
 - Tags such as `<a>…</a>` belong around the same words as in English. If a sentence has two links, they are `<a1>` and `<a2>`.
 - `<code>…</code>`, `%1` and addresses stay as they are.
 

@@ -6169,8 +6169,8 @@ msgid "Ask us, and we’ll answer there and add it here."
 msgstr "اسألنا، وسنجيب هناك ونضيفه هنا."
 
 #: settings/#main
-msgid "This page describes version 0.17.2 of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
-msgstr "تصف هذه الصفحة الإصدار 0.17.2 من OpenTV لنظام Android. وقد ينقص الإصدار الأقدم بعض ما فيها: {Settings} ← {About} يعرض إصدارك."
+msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
+msgstr "تصف هذه الصفحة الإصدار {version} من OpenTV لنظام Android. وقد ينقص الإصدار الأقدم بعض ما فيها: {Settings} ← {About} يعرض إصدارك."
 
 #: settings/#main help/#stuck
 msgid "Ask on Reddit"
@@ -6663,8 +6663,8 @@ msgid "A channel has a picture but no sound."
 msgstr "قناة فيها صورة بلا صوت."
 
 #: help/#faq
-msgid "First update OpenTV: since version 0.15.4 it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
-msgstr "حدّث OpenTV أولًا: منذ الإصدار 0.15.4 يأتي بأدوات فك ترميز خاصة به لصوت Dolby وDTS. وإذا بقيت صامتة، فافتح {Audio} في المشغّل واختر مسارًا آخر."
+msgid "First update OpenTV: since version {version} it brings its own decoders for Dolby and DTS sound. If it’s still silent, open {Audio} in the player and pick another track."
+msgstr "حدّث OpenTV أولًا: منذ الإصدار {version} يأتي بأدوات فك ترميز خاصة به لصوت Dolby وDTS. وإذا بقيت صامتة، فافتح {Audio} في المشغّل واختر مسارًا آخر."
 
 #: help/#faq
 msgid "A channel doesn’t play in OpenTV, but it does in another app."
@@ -6837,8 +6837,8 @@ msgid "OpenTV collects nothing about you. There’s no account, no statistics, n
 msgstr "لا يجمع OpenTV أي شيء عنك. لا يوجد حساب، ولا إحصاءات، ولا تقارير أعطال، ولا إعلانات، وليس للمشروع خادم يمكنه استقبال أي من ذلك."
 
 #: privacy/#main
-msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026."
-msgstr "لست مضطرًا إلى تصديق ذلك. تذكر هذه الصفحة كل عنوان قد يتصل به التطبيق وما يقوله هناك، ويمكنك مقارنتها مع <a>الشيفرة المصدرية</a>. آخر مقارنة للعناوين كانت مع شيفرة الإصدار 0.17.2، في ديسمبر 2026."
+msgid "You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a>source code</a>. The addresses were last compared with the code of version {version}, in December 2026."
+msgstr "لست مضطرًا إلى تصديق ذلك. تذكر هذه الصفحة كل عنوان قد يتصل به التطبيق وما يقوله هناك، ويمكنك مقارنتها مع <a>الشيفرة المصدرية</a>. آخر مقارنة للعناوين كانت مع شيفرة الإصدار {version}، في ديسمبر 2026."
 
 #: privacy/#main
 msgid "This is a translation, for easier reading. If it says anything else than the <a>English text</a>, the English text is the one that counts."
