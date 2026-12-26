@@ -16,6 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.withStarted
 import kotlinx.coroutines.delay
 
 /** Which of the page's cards led away from it. */
@@ -51,12 +53,27 @@ fun rememberWayBack(): WayBack {
     // Stands for this place on the page, the same each time the page is built. Saved state goes by it too.
     val here = currentCompositeKeyHash
     val focus = remember { FocusRequester() }
+    val page = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(Unit) {
         if (left == null || left.value != here) return@LaunchedEffect
         left.value = null
         // It has to be laid out first.
         withFrameNanos { }
-        runCatching { focus.requestFocus() }
+        page.withStarted { runCatching { focus.requestFocus() } }
     }
     return remember(left, here) { WayBack(focus) { left?.value = here } }
+}
+
+/**
+ * Puts a remote's highlight where the page wants it, by [take], a moment after the page has come up and again
+ * whenever one of [keys] changes. A page on its way out leaves it alone: with Back pressed twice in a row, what
+ * the page in between was waiting for comes when the one below is back already, and has the highlight.
+ */
+@Composable
+fun TakesHighlight(vararg keys: Any?, take: () -> Unit) {
+    val page = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(*keys) {
+        delay(60)
+        page.withStarted { runCatching(take) }
+    }
 }

@@ -42,6 +42,8 @@
 - **"Watch now" on the page of a show no longer jumps over an episode you left part-way**, if you watched
   a special in between. And if you watch a show again after you have seen all of it, it goes on with the
   next episode instead of the very first.
+- **Back pressed twice in a row leads to the poster again.** On the way out of an episode and of the show's
+  page, the highlight could end up on "All" at the side.
 
 ## 0.17.2
 
