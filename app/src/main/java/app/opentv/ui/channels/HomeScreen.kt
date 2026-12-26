@@ -575,6 +575,7 @@ fun HomeScreen(
     var stationInPreview by remember { mutableStateOf(false) }
     val previewVisible = previewEnabled && !previewGivesWay && !radioOn && !casting && !stationInPreview
     LaunchedEffect(
+        currentChannelId,
         previewChannelId,
         previewEnabled,
         screenResumed,
@@ -585,6 +586,14 @@ fun HomeScreen(
         sportsOpen,
     ) {
         if (!screenResumed) return@LaunchedEffect
+        // The channel that was last on may be in a category that has been hidden behind the PIN again since.
+        // Then it is as if nothing had been watched yet.
+        val current = graph.catalogRepository.channel(currentChannelId)
+        if (current != null && graph.catalogRepository.isBehindPin(current)) {
+            liveSession.stop()
+            currentChannelId = 0L
+            return@LaunchedEffect
+        }
         // The Sports page has no preview pane.
         if (!previewEnabled || radioOn || casting || sportsOpen || previewChannelId == null) {
             liveSession.stop()
@@ -640,7 +649,9 @@ fun HomeScreen(
             requestLive(visibleChannel)
         } else {
             recordScope.launch {
-                graph.catalogRepository.channel(currentChannelId)?.let(::requestLive)
+                graph.catalogRepository.channel(currentChannelId)
+                    ?.takeUnless { graph.catalogRepository.isBehindPin(it) }
+                    ?.let(::requestLive)
             }
         }
     }
@@ -1042,6 +1053,13 @@ fun HomeScreen(
                         fontScale = outerDensity.fontScale,
                     ),
                 ) {
+                    val channelNumbers by settings.channelNumbers.collectAsState()
+                    val guideGoesRound by settings.guideGoesRound.collectAsState()
+                    // With the remote's Menu key, OK isn't being held: there is nothing for the menu to wait
+                    // out, and waiting for OK to be let go of would leave it shut to the remote (issue #173).
+                    val onMenuKeyChannel: (ChannelsViewModel.Row) -> Unit = { row ->
+                        if (recordTarget == null) channelMenu = row
+                    }
                     if (compact) {
                         // Touch: a tap watches, a long press opens the same menu OK does on a remote. There is no
                         // pane here for a description, so that opens in the channel's own row.
@@ -1058,6 +1076,7 @@ fun HomeScreen(
                             onLongPressRow = { row -> channelMenu = row },
                             onOpenRowOptions = { row -> channelMenu = row },
                             onRowOptionsRelease = {},
+                            showNumbers = channelNumbers,
                             onFocusRow = {
                                 highlightedRow = it
                                 focusedProgramme = null
@@ -1076,6 +1095,9 @@ fun HomeScreen(
                             onSelectRow = onOkChannel,
                             onTapRow = onTapChannel,
                             onOpenRowOptions = onOpenChannelMenu,
+                            onMenuKeyRow = onMenuKeyChannel,
+                            showNumbers = channelNumbers,
+                            goesRound = guideGoesRound,
                             onRowOptionsRelease = {
                                 releaseChannelMenuSelectGuardAfterEventTail()
                             },
@@ -1103,6 +1125,9 @@ fun HomeScreen(
                             onSelectRow = onOkChannel,
                             onTapRow = onTapChannel,
                             onOpenRowOptions = onOpenChannelMenu,
+                            onMenuKeyRow = onMenuKeyChannel,
+                            showNumbers = channelNumbers,
+                            goesRound = guideGoesRound,
                             onRowOptionsRelease = {
                                 releaseChannelMenuSelectGuardAfterEventTail()
                             },
@@ -1401,38 +1426,44 @@ fun HomeScreen(
                 channelMenu = null
             },
         ) {
-            LaunchedEffect(menuRow.key) {
-                runCatching { heldPressFocusRequester.requestFocus() }
+            // The remote is on the first entry, as soon as the entries can be chosen: at once, or a moment
+            // after a held OK has opened the menu. A finger needs no highlight, and gets none.
+            val firstEntryFocusRequester = remember(menuRow.key) { FocusRequester() }
+            LaunchedEffect(menuRow.key, guardChannelMenuSelectUntilRelease) {
+                val target = if (guardChannelMenuSelectUntilRelease) heldPressFocusRequester else firstEntryFocusRequester
+                runCatching { target.requestFocus() }
             }
+            // Only a press of OK that begins in here chooses anything. The one that has opened the menu may
+            // well go on: Android tells the guide that OK was let go of as soon as the menu is in front, and
+            // sends the menu the rest of the press.
+            var pressIsOurs by remember(menuRow.key) { mutableStateOf(false) }
             Column(
                 Modifier
                     .fillMaxWidth()
                     .widthIn(max = 480.dp)
                     .onPreviewKeyEvent { event ->
-                        if (
-                            guardChannelMenuSelectUntilRelease &&
-                            event.key.isChannelMenuSelectKey()
-                        ) {
-                            if (event.type == KeyEventType.KeyUp) {
-                                releaseChannelMenuSelectGuardAfterEventTail()
-                            }
-                            true
-                        } else {
-                            false
+                        if (!event.key.isChannelMenuSelectKey()) return@onPreviewKeyEvent false
+                        if (event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0) {
+                            pressIsOurs = !guardChannelMenuSelectUntilRelease
                         }
+                        val ours = pressIsOurs
+                        if (event.type == KeyEventType.KeyUp) {
+                            pressIsOurs = false
+                            if (guardChannelMenuSelectUntilRelease) releaseChannelMenuSelectGuardAfterEventTail()
+                        }
+                        !ours
                     }
                     .clip(RoundedCornerShape(16.dp))
                     .background(MaterialTheme.colorScheme.surface)
                     .padding(20.dp),
             ) {
                 // Own the remainder of the held press. Action rows stay disabled until the release
-                // guard drains, and focus remains here afterwards. The user must make a fresh
-                // directional choice before Select can activate Watch or another action.
+                // guard drains. After that there is nothing here for the remote to get to.
                 Box(
                     Modifier
                         .size(1.dp)
                         .focusRequester(heldPressFocusRequester)
-                        .focusable(),
+                        .focusable(enabled = guardChannelMenuSelectUntilRelease),
                 )
                 Text(
                     channel.shownName,
@@ -1469,6 +1500,7 @@ fun HomeScreen(
                 ) {
                     RecordActionRow(
                         stringResource(if (externalDefault) R.string.guide_watch_in_app else R.string.guide_watch),
+                        Modifier.focusRequester(firstEntryFocusRequester),
                         blockActivation = guardChannelMenuSelectUntilRelease,
                     ) {
                         channelMenu = null

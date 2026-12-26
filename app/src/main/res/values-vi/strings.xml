@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Danh sách đơn giản</string>
     <string name="settings_compact_guide_title">Lịch phát thu gọn</string>
     <string name="settings_compact_guide_subtitle">Dành cho TV và các màn hình rộng khác. Hàng thấp hơn để hiện được nhiều kênh hơn, và có thêm chỗ cho phần mô tả. Menu bên được ẩn cho đến khi bạn nhấn trái trên điều khiển từ xa hoặc chạm vào ≡.</string>
+    <string name="settings_channel_numbers_title">Số kênh</string>
+    <string name="settings_channel_numbers_subtitle">Một số đứng trước mỗi kênh. Nếu nhà cung cấp không đưa số, OpenTV sẽ đếm các kênh trong danh sách. Khi đang xem, nhập số trên điều khiển để chuyển đến kênh đó.</string>
+    <string name="settings_guide_goes_round_title">Nhảy từ kênh cuối về kênh đầu</string>
+    <string name="settings_guide_goes_round_subtitle">Trong lịch phát, Xuống ở kênh cuối sẽ về kênh đầu, và Lên ở kênh đầu sẽ đến kênh cuối. Để đến các nút phía trên lịch phát, nhấn Phải rồi Lên.</string>
     <string name="settings_live_preview_title">Xem trước trực tiếp trong lịch phát</string>
     <string name="settings_live_preview_subtitle">Phát truyền hình trực tiếp trong khung xem trước. Tắt tính năng này nếu lịch phát bị giật trên thiết bị cũ.</string>
     <string name="settings_preview_sound_title">Âm thanh xem trước</string>

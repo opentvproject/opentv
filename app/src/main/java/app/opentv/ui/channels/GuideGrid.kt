@@ -76,6 +76,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -84,6 +85,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.opentv.R
 import app.opentv.core.GuideFit
@@ -98,11 +100,13 @@ import app.opentv.diagnostics.score
 import app.opentv.ui.ChannelsViewModel
 import app.opentv.ui.LazyListDpadFocus
 import app.opentv.ui.boundedDpadSteps
+import app.opentv.ui.player.ZapPolicy
 import app.opentv.ui.trackDpadItem
 import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -143,6 +147,8 @@ fun GuideGrid(
     /** A tap on a channel, where that isn't the same as a remote's OK. */
     onTapRow: (ChannelsViewModel.Row) -> Unit = onSelectRow,
     onOpenRowOptions: (ChannelsViewModel.Row) -> Unit,
+    /** The remote's Menu or Info key on a channel. Unlike a held OK, it leaves no press for the menu to wait out. */
+    onMenuKeyRow: (ChannelsViewModel.Row) -> Unit = onOpenRowOptions,
     onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
     onProgramme: (ChannelsViewModel.Row, Programme) -> Unit = { _, _ -> },
@@ -160,6 +166,10 @@ fun GuideGrid(
     showIndicators: Boolean = true,
     /** "Compact guide": lower rows with the text as big as ever. */
     compactGuide: Boolean = false,
+    /** "Channel numbers": each channel's own, or its place in the list. See [ZapPolicy.label]. */
+    showNumbers: Boolean = true,
+    /** "Jump from the last channel to the first", and the other way round. See [wayRound]. */
+    goesRound: Boolean = false,
     /** The way in from the rails and the preview pane: see [GuideEntryFocus]. */
     entryFocus: GuideEntryFocus? = null,
     /** Where UP from the first row goes (the preview pane's buttons). Null keeps UP closed there. */
@@ -178,6 +188,7 @@ fun GuideGrid(
     val dpad = remember { LazyListDpadFocus() }
     val dpadScope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
+    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
     val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     // Which part of the strip to compose. derivedStateOf only signals when the snapped span
     // changes, and it is read inside each row's item scope, not here, so scrolling never
@@ -199,6 +210,8 @@ fun GuideGrid(
         }
     }
     entryFocus?.let { ConnectGuideEntry(it, listState, selectedKey) }
+    val countsPlaces = remember(rows) { ZapPolicy.countsPlaces(rows) { it.primary.number } }
+    val goTo = if (goesRound) wayRound(entryFocus, listState, dpadScope) { focusedRowKey } else null
 
     Column(modifier.fillMaxSize()) {
         // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
@@ -228,10 +241,16 @@ fun GuideGrid(
                     strength = rowStrength,
                     focusRequester = if (row.key == focusRequestKey) returnFocus else null,
                     entryRequester = entryFocus?.requester(index),
+                    number = if (showNumbers) ZapPolicy.label(row.primary.channelNumber, index, countsPlaces) else null,
                     upExit = if (index == 0) upExit else null,
+                    onGoRound = roundFrom(index, rows.lastIndex, goTo),
+                    // UP doesn't lead to the pane's buttons then, so RIGHT does, where there is nothing
+                    // else on that side: no programmes, or a language that has them on the left.
+                    rightExit = if (goTo != null && (row.programmes.isEmpty() || mirrored)) upExit else null,
                     onSelect = { onSelectRow(row) },
                     onTap = { onTapRow(row) },
                     onOpenOptions = { onOpenRowOptions(row) },
+                    onMenuKey = { onMenuKeyRow(row) },
                     onOptionsRelease = onRowOptionsRelease,
                     onFocus = {
                         focusedRowKey = row.key
@@ -264,6 +283,8 @@ fun ChannelList(
     /** A tap on a channel, where that isn't the same as a remote's OK. */
     onTapRow: (ChannelsViewModel.Row) -> Unit = onSelectRow,
     onOpenRowOptions: (ChannelsViewModel.Row) -> Unit,
+    /** The remote's Menu or Info key on a channel. Unlike a held OK, it leaves no press for the menu to wait out. */
+    onMenuKeyRow: (ChannelsViewModel.Row) -> Unit = onOpenRowOptions,
     onRowOptionsRelease: () -> Unit,
     onFocusRow: (ChannelsViewModel.Row) -> Unit,
     /** The time at the screen's last [GuideClock] tick: changes once a minute, on the minute. */
@@ -273,6 +294,10 @@ fun ChannelList(
     showIndicators: Boolean = true,
     /** "Compact guide": rows as low as the grid's, with what is on and what is next beside the name. */
     compactGuide: Boolean = false,
+    /** "Channel numbers": each channel's own, or its place in the list. See [ZapPolicy.label]. */
+    showNumbers: Boolean = true,
+    /** "Jump from the last channel to the first", and the other way round. See [wayRound]. */
+    goesRound: Boolean = false,
     modifier: Modifier = Modifier,
     /** Touch only: what a long press does (a remote has no long press — OK is [onSelectRow]). */
     onLongPressRow: ((ChannelsViewModel.Row) -> Unit)? = null,
@@ -301,6 +326,8 @@ fun ChannelList(
         }
     }
     entryFocus?.let { ConnectGuideEntry(it, listState, selectedKey) }
+    val countsPlaces = remember(rows) { ZapPolicy.countsPlaces(rows) { it.primary.number } }
+    val goTo = if (goesRound) wayRound(entryFocus, listState, dpadScope) { focusedRowKey } else null
     LazyColumn(
         modifier = modifier.fillMaxSize().boundedDpadSteps(listState, dpad, dpadScope, focusManager),
         state = listState,
@@ -321,11 +348,15 @@ fun ChannelList(
                 strength = rowStrength,
                 focusRequester = if (row.key == focusRequestKey) returnFocus else null,
                 entryRequester = entryFocus?.requester(index),
+                number = if (showNumbers) ZapPolicy.label(row.primary.channelNumber, index, countsPlaces) else null,
                 upExit = if (index == 0) upExit else null,
+                onGoRound = roundFrom(index, rows.lastIndex, goTo),
+                rightExit = if (goTo != null) upExit else null,
                 isOpen = row.key == openKey,
                 onSelect = { onSelectRow(row) },
                 onTap = { onTapRow(row) },
                 onOpenOptions = { onOpenRowOptions(row) },
+                onMenuKey = { onMenuKeyRow(row) },
                 onOptionsRelease = onRowOptionsRelease,
                 onFocus = {
                     focusedRowKey = row.key
@@ -430,11 +461,17 @@ private fun ChannelListRow(
     strength: StreamStrength?,
     focusRequester: FocusRequester?,
     entryRequester: FocusRequester? = null,
+    number: String?,
     upExit: FocusRequester? = null,
+    /** At either end of the list: to the other one. Null keeps the list closed there. */
+    onGoRound: (() -> Unit)? = null,
+    /** Where RIGHT goes, for want of anything beside the channel. */
+    rightExit: FocusRequester? = null,
     isOpen: Boolean = false,
     onSelect: () -> Unit,
     onTap: () -> Unit,
     onOpenOptions: () -> Unit,
+    onMenuKey: () -> Unit,
     onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
     onExitLeft: () -> Boolean,
@@ -461,17 +498,20 @@ private fun ChannelListRow(
             )
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .then(if (entryRequester != null) Modifier.focusRequester(entryRequester) else Modifier)
-            // LEFT from a row reopens the collapsed rail, exactly like the grid's channel column.
+            // LEFT from a row reopens the collapsed rail, exactly like the grid's channel column, and
+            // the Menu or Info key opens the channel menu.
             .onPreviewKeyEvent { e ->
                 when {
                     e.type != KeyEventType.KeyDown -> false
-                    isFirstRow && e.key == Key.DirectionUp -> {
-                        upExit?.let { runCatching { it.requestFocus() } }
+                    isFirstRow && e.key == Key.DirectionUp || isLastRow && e.key == Key.DirectionDown -> {
+                        when {
+                            // By a press of its own: held down, the key stops at the end of the list.
+                            onGoRound != null -> if (e.nativeKeyEvent.repeatCount == 0) onGoRound()
+                            e.key == Key.DirectionUp -> upExit?.let { runCatching { it.requestFocus() } }
+                        }
                         true
                     }
-                    isLastRow && e.key == Key.DirectionDown -> true
-                    e.key == Key.DirectionLeft -> onExitLeft()
-                    else -> false
+                    else -> handleChannelKey(e, onExitLeft, rightExit, onMenuKey)
                 }
             }
             .onFocusChanged {
@@ -491,9 +531,9 @@ private fun ChannelListRow(
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        row.primary.channelNumber?.let { num ->
+        number?.let {
             Text(
-                "$num",
+                it,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -714,10 +754,16 @@ private fun GuideRow(
     strength: StreamStrength? = null,
     focusRequester: FocusRequester?,
     entryRequester: FocusRequester? = null,
+    number: String?,
     upExit: FocusRequester? = null,
+    /** At either end of the guide: to the other one. Null keeps the guide closed there. */
+    onGoRound: (() -> Unit)? = null,
+    /** Where RIGHT goes from a channel that has nothing beside it. */
+    rightExit: FocusRequester? = null,
     onSelect: () -> Unit,
     onTap: () -> Unit,
     onOpenOptions: () -> Unit,
+    onMenuKey: () -> Unit,
     onOptionsRelease: () -> Unit,
     onFocus: () -> Unit,
     onProgramme: (Programme) -> Unit,
@@ -746,8 +792,14 @@ private fun GuideRow(
                     )
                 // UP from the first row still never searches (that search could pick the side
                 // rail), but it may go straight to the preview pane's buttons above the guide.
-                if (consume && direction == GuideDirectionRepeatGate.Direction.UP && upExit != null) {
-                    runCatching { upExit.requestFocus() }
+                if (consume) {
+                    when {
+                        // From the channel itself, and by a press of its own: held down, the key
+                        // stops at the end of the guide. From a programme, UP still leads above it.
+                        focused && onGoRound != null -> if (event.nativeKeyEvent.repeatCount == 0) onGoRound()
+                        direction == GuideDirectionRepeatGate.Direction.UP && upExit != null ->
+                            runCatching { upExit.requestFocus() }
+                    }
                 }
                 consume
             },
@@ -776,7 +828,7 @@ private fun GuideRow(
                 // moving left onto programme blocks and into an already-visible rail still works.
                 // The remote's Menu / Info key opens the channel menu too, for remotes (Fire TV)
                 // where holding OK is awkward.
-                .onPreviewKeyEvent { e -> handleChannelKey(e, onExitLeft, onOpenOptions) }
+                .onPreviewKeyEvent { e -> handleChannelKey(e, onExitLeft, rightExit, onMenuKey) }
                 .onFocusChanged {
                     focused = it.isFocused
                     if (it.isFocused) onFocus()
@@ -791,9 +843,9 @@ private fun GuideRow(
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            row.primary.channelNumber?.let { num ->
+            number?.let {
                 Text(
-                    "$num",
+                    it,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -1001,16 +1053,19 @@ private fun Modifier.widthPx(px: Int): Modifier = layout { measurable, constrain
 
 /**
  * Shared key handling for a channel cell/row: LEFT may reopen the category rail (consumed only
- * when [onExitLeft] handled it); the remote's Menu or Info key opens the channel menu.
+ * when [onExitLeft] handled it); RIGHT may leave for [rightExit]; the remote's Menu or Info key
+ * opens the channel menu.
  */
 private fun handleChannelKey(
     e: androidx.compose.ui.input.key.KeyEvent,
     onExitLeft: () -> Boolean,
+    rightExit: FocusRequester?,
     onMenu: () -> Unit,
 ): Boolean {
     if (e.type != KeyEventType.KeyDown) return false
     return when (e.key) {
         Key.DirectionLeft -> onExitLeft()
+        Key.DirectionRight -> rightExit != null && runCatching { rightExit.requestFocus() }.isSuccess
         Key.Menu, Key.Info -> { onMenu(); true }
         else -> false
     }
@@ -1018,6 +1073,38 @@ private fun handleChannelKey(
 
 // The whole strip is 24h * 60 * 4dp = 5760dp wide; only the part near the screen is composed.
 private const val MINUTE_DP = GuideFit.MINUTE_DP
+
+/**
+ * "Jump from the last channel to the first" (issue #174): what takes the highlight to a row at the other
+ * end of the list. That row is only there once the list has scrolled to it.
+ */
+private fun wayRound(
+    entry: GuideEntryFocus?,
+    listState: LazyListState,
+    scope: CoroutineScope,
+    focusedRowKey: () -> Any?,
+): ((Int) -> Unit)? {
+    if (entry == null) return null
+    return { index ->
+        scope.launch {
+            val from = focusedRowKey()
+            listState.scrollToItem(index)
+            val arrival = entry.requester(index)
+            runCatching { arrival.requestFocus() }
+            // Any other row will do as well: whoever is quick has moved on by then.
+            requestGuideRowFocus(arrival) { focusedRowKey() != from }
+        }
+    }
+}
+
+/** What UP on the first row and DOWN on the last one do with [goTo]. Null for any other row, and without it. */
+private fun roundFrom(index: Int, lastIndex: Int, goTo: ((Int) -> Unit)?): (() -> Unit)? = when {
+    goTo == null || lastIndex < 1 -> null
+    index == 0 -> { { goTo(lastIndex) } }
+    index == lastIndex -> { { goTo(0) } }
+    else -> null
+}
+
 /**
  * Lazy rows are not guaranteed to have a focus target in the same frame as a scroll. Try
  * again only while Compose rejects the request; once accepted, stop immediately so a fast user

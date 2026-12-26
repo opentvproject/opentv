@@ -28,10 +28,25 @@ import org.robolectric.util.ReflectionHelpers
  */
 internal fun startComposeAfresh() {
     @Suppress("DEPRECATION")
-    if (ShadowDisplay.getDefaultDisplay().width == 0) RuntimeEnvironment.setQualifiers(RuntimeEnvironment.getQualifiers())
+    if (ShadowDisplay.getDefaultDisplay().width == 0) {
+        // The app's own idea of the screen: Robolectric has it right. The system's is empty as well, if that
+        // something has asked for it too, and what came out of it was a small phone.
+        val own = RuntimeEnvironment.getApplication().resources
+        RuntimeEnvironment.setQualifiers(RuntimeEnvironment.getQualifiers(own.configuration, own.displayMetrics))
+    }
     val compose = AndroidUiDispatcher.Main[ContinuationInterceptor] as AndroidUiDispatcher
     ReflectionHelpers.setField(compose.choreographer, "mFrameScheduled", false)
     ReflectionHelpers.setField(compose.choreographer, "mLastFrameTimeNanos", Long.MIN_VALUE)
     // The turn that it is waiting for.
     ReflectionHelpers.getField<Choreographer.FrameCallback>(compose, "dispatchCallback").doFrame(System.nanoTime())
+}
+
+/**
+ * To be called after a time in which the frames waited for the clock. The one that Compose asked for then
+ * would never come: its timer is from the first test, and after every test the clock forgets who waits.
+ */
+internal fun askComposeForItsFrame() {
+    val timer = (AndroidUiDispatcher.Main[ContinuationInterceptor] as AndroidUiDispatcher).choreographer
+    ReflectionHelpers.setField(timer, "mFrameScheduled", false)
+    timer.postFrameCallback {}
 }

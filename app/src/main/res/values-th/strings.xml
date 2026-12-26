@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">รายการแบบง่าย</string>
     <string name="settings_compact_guide_title">ผังรายการแบบกะทัดรัด</string>
     <string name="settings_compact_guide_subtitle">สำหรับทีวีและจอกว้างอื่น ๆ แถวเตี้ยลงเพื่อให้แสดงช่องได้มากขึ้น และมีพื้นที่สำหรับคำอธิบายมากขึ้น เมนูด้านข้างจะซ่อนอยู่จนกว่าคุณจะกดซ้ายบนรีโมตหรือแตะ ≡</string>
+    <string name="settings_channel_numbers_title">หมายเลขช่อง</string>
+    <string name="settings_channel_numbers_subtitle">หมายเลขหน้าชื่อแต่ละช่อง หากผู้ให้บริการของคุณไม่ได้ให้หมายเลขมา OpenTV จะนับช่องในรายการให้ ขณะรับชม ให้พิมพ์หมายเลขบนรีโมตเพื่อไปยังช่องนั้น</string>
+    <string name="settings_guide_goes_round_title">ข้ามจากช่องสุดท้ายไปช่องแรก</string>
+    <string name="settings_guide_goes_round_subtitle">ในผังรายการ กดลงที่ช่องสุดท้ายจะไปช่องแรก และกดขึ้นที่ช่องแรกจะไปช่องสุดท้าย หากต้องการไปที่ปุ่มเหนือผังรายการ ให้กดขวาแล้วกดขึ้น</string>
     <string name="settings_live_preview_title">ตัวอย่างสดในผังรายการ</string>
     <string name="settings_live_preview_subtitle">เล่นทีวีสดในแผงตัวอย่าง ปิดตัวเลือกนี้หากผังรายการกระตุกบนอุปกรณ์รุ่นเก่า</string>
     <string name="settings_preview_sound_title">เสียงตัวอย่าง</string>

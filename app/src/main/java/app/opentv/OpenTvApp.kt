@@ -166,6 +166,7 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
                 if (seen < 5) CategoryLocks.nameTheNumbered(graph.settings, graph.catalogRepository.everyLiveCategory())
                 prefs.edit().putInt("normalizer_version", CatalogRepository.NORMALIZER_VERSION).apply()
             }
+            graph.catalogRepository.lockEveryCopy()
             // Runs on every launch. It is cheap when nothing is stale (feeds within their
             // refresh window are skipped), but it is what makes the free regional guide turn
             // itself on and download the first time — without waiting for the user to find
