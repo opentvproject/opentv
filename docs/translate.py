@@ -221,6 +221,8 @@ class Unit:
     def fill(self, translation, words):
         """The translation as HTML, with the links and the app's words back in it. Says what is wrong with it otherwise."""
         out, way, used, named, codes = [], [], collections.Counter(), set(), []
+        if "\t" in translation:
+            raise ValueError("there is a tab in it: was a note copied along?")
         for part in re.split(r"(<(?:code|kbd)>.*?</(?:code|kbd)>|</?\w+>|\{[^{}]*\})", translation):
             if re.match(r"<(code|kbd)>", part):
                 if part not in self.codes:
