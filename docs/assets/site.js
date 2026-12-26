@@ -149,13 +149,13 @@
   var finder = document.querySelector("[data-find]");
   if (finder) {
     var box = finder.querySelector("input"), count = finder.querySelector("output"), toggle = finder.querySelector("button"), none = document.querySelector(".none"), chips = document.querySelector(".parts"), head = document.querySelector(".head");
-    // Accents, Arabic vowel signs and letters that only look different don't matter: "senal" finds "señal".
-    var same = { "ß": "ss", "ø": "o", "æ": "ae", "ł": "l", "đ": "d", "ı": "i", "ς": "σ", "ي": "ی", "ى": "ی", "ك": "ک", "ة": "ه" };
+    // Accents, Arabic vowel signs, Hindi dots and letters that only look different don't matter: "senal" finds "señal".
+    var same = { "ß": "ss", "ø": "o", "æ": "ae", "ł": "l", "đ": "d", "ı": "i", "ς": "σ", "ي": "ی", "ى": "ی", "ك": "ک", "ة": "ه", "ँ": "ं" };
     var german = document.documentElement.lang === "de";
     var plain = function (t) {
       t = t.replace(/…/g, " ").toLowerCase().replace(/[’'\u02bc\u00ad\u0640\u200c-\u200f]/g, "").replace(/[٠-٩۰-۹]/g, function (d) { return d.charCodeAt(0) & 15; });
-      if (t.normalize) t = t.normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f]/g, "");
-      t = t.replace(/[ßøæłđıςيىكة]/g, function (c) { return same[c]; });
+      if (t.normalize) t = t.normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u093c]/g, "");
+      t = t.replace(/[ßøæłđıςيىكةँ]/g, function (c) { return same[c]; });
       return german ? t.replace(/([aou])e/g, "$1") : t;   // "loeschen" is "löschen"
     };
     var split = function (t) { return plain(t).split(/[\s,;:!?"“”„«»()\/\\、。，؛،؟…]+/).filter(Boolean); };
