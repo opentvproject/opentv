@@ -6,6 +6,8 @@ on:
     paths:
       - 'docs/**'
       - '.github/workflows/pages.yml'
+      # The pages call every setting what the app calls it, in every language.
+      - 'app/src/main/res/values*/strings.xml'
   workflow_dispatch:
   # Once a day, so that the number of downloads and stars on the first page keeps up.
   schedule:
@@ -47,17 +49,15 @@ jobs:
           stars=$(gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)
           python3 docs/site.py numbers "$downloads" "$stars"
 
-      # Browsers keep a style sheet for ten minutes. With a new address after every change, nobody
-      # sees a new page with the styles of the old one.
-      - name: Give changed styles and scripts a new address
-        continue-on-error: true
-        run: python3 docs/site.py fresh
+      # The pages in docs/ are English. This adds all the other languages, from docs/languages.
+      - name: Build the pages in every language
+        run: python3 docs/site.py build _site
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
 
       - id: deployment
         uses: actions/deploy-pages@v4

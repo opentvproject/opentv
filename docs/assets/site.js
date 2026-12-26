@@ -5,13 +5,15 @@
 
   The little the website does by itself: the newest version's number, the copy button, and the guide on the
   first page. Everything on the site works without it. Plain old JavaScript, for the browsers on older TV boxes.
+  Its words are in the pages (data-done, data-open …), so that they get translated with them.
 */
 (function () {
   "use strict";
   var OWNER = "opentvproject", REPO = "opentv";
   var each = function (list, f) { Array.prototype.forEach.call(list, f); };
   var all = function (what) { return document.querySelectorAll(what); };
-  var root = document.documentElement.getAttribute("data-root") || "./";
+  var page = document.documentElement, root = page.getAttribute("data-root") || "./", mirrored = page.dir === "rtl";
+  var put = function (text) { for (var i = 1; i < arguments.length; i++) text = text.replace("%" + i, arguments[i]); return text; };
 
   // ---- Whose site is this? ------------------------------------------------------------------
   // On somebody.github.io/project the address says which GitHub project the page belongs to, so
@@ -47,12 +49,43 @@
         document.body.appendChild(box); box.select();
         try { ok = document.execCommand("copy"); } catch (e) { /* said below */ }
         document.body.removeChild(box); button.focus();
-        say(ok ? "Copied" : "Not possible here");
+        say(button.getAttribute(ok ? "data-done" : "data-failed"));
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say("Copied"); }, byHand);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(button.getAttribute("data-done")); }, byHand);
       else byHand();
     });
   });
+
+  // ---- The other languages --------------------------------------------------------------------
+  // The menu leads to the same place on the page. And who comes from elsewhere and whose browser asks for another
+  // language that is there gets a line that says so, nothing more.
+  var menu = document.querySelector(".langs details"), tongues = all(".langs a");
+  each(tongues, function (a) { a.addEventListener("click", function () { if (location.hash.length > 1) a.hash = location.hash; }); });
+  if (menu) {
+    document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+  }
+  (function () {
+    var from = document.createElement("a"), wants = navigator.languages || [navigator.language || ""], found = null;
+    from.href = document.referrer || "about:blank";
+    if (!tongues.length || (document.referrer && from.host === location.host)) return;
+    var fits = function (want, a) {   // de-AT is happy with de, zh-CN with zh-Hans, and pt-PT with pt but not with pt-BR
+      var tag = a.getAttribute("hreflang").toLowerCase(), w = want.toLowerCase().replace(/^no\b/, "nb").replace(/^in\b/, "id");
+      return w === tag || (w.split("-")[0] === tag.split("-")[0] && (tag.indexOf("-") < 0 || tag === "zh-hans"));
+    };
+    for (var i = 0; i < wants.length && !found; i++) {
+      for (var exact = 1; exact >= 0 && !found; exact--) each(tongues, function (a) {
+        if (!found && (exact ? a.getAttribute("hreflang").toLowerCase() === wants[i].toLowerCase() : fits(wants[i], a))) found = a;
+      });
+    }
+    if (!found || found.getAttribute("aria-current") || !found.getAttribute("data-hint")) return;
+    var line = document.createElement("p"), link = document.createElement("a");
+    line.className = "also-in"; link.href = found.getAttribute("href") + location.hash; link.textContent = found.getAttribute("data-hint");
+    line.lang = link.lang = found.lang; line.dir = /^(ar|fa)$/.test(found.lang) ? "rtl" : "ltr";
+    line.appendChild(link);
+    var header = document.querySelector("header.top");
+    header.parentNode.insertBefore(line, header);
+  })();
 
   // ---- One device at a time on the install page ----------------------------------------------
   // Without this script all of them are there, one below the other.
@@ -79,11 +112,9 @@
   var places = all("[data-version]");
   if (places.length && window.fetch) {
     var show = function (r) {
-      if (!r || !r.v) return;
-      each(places, function (p) {
-        var date = r.d ? new Date(r.d).toLocaleDateString(document.documentElement.lang === "en" ? "en-GB" : undefined, { day: "numeric", month: "long", year: "numeric" }) : "";
-        p.textContent = "Version " + r.v + (date ? ", " + date : "") + (r.s ? " · " + Math.round(r.s / 1048576) + " MB" : "");
-      });
+      if (!r || !r.v || !r.d || !r.s) return;
+      var date = new Date(r.d).toLocaleDateString(page.lang === "en" ? "en-GB" : page.lang + (mirrored ? "-u-nu-latn" : ""), { day: "numeric", month: "long", year: "numeric" });
+      each(places, function (p) { p.textContent = put(p.getAttribute("data-version"), r.v, date, Math.round(r.s / 1048576)); });
     };
     var key = "newest:" + project.owner + "/" + project.repo, kept = null;
     try { kept = JSON.parse(sessionStorage.getItem(key)); } catch (e) { /* asked again */ }
@@ -109,13 +140,19 @@
   var finder = document.querySelector("[data-find]");
   if (finder) {
     var box = finder.querySelector("input"), count = finder.querySelector("output"), toggle = finder.querySelector("button"), none = document.querySelector(".none"), chips = document.querySelector(".parts"), head = document.querySelector(".head");
-    var plain = function (t) { t = t.toLowerCase().replace(/[’']/g, ""); return t.normalize ? t.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : t; };
+    // Accents, Arabic vowel signs and letters that only look different don't matter: "senal" finds "señal".
+    var same = { "ß": "ss", "ø": "o", "æ": "ae", "ł": "l", "đ": "d", "ı": "i", "ς": "σ", "ي": "ی", "ى": "ی", "ك": "ک", "ة": "ه" };
+    var plain = function (t) {
+      t = t.toLowerCase().replace(/[’'\u00ad\u0640\u200c-\u200f]/g, "");
+      if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f]/g, "");
+      return t.replace(/[ßøæłđıςيىكة]/g, function (c) { return same[c]; });
+    };
     var sets = Array.prototype.map.call(all(".set"), function (e) {
       return { el: e, name: plain(e.querySelector("summary").textContent), text: plain(e.textContent + " " + (e.getAttribute("data-w") || "")) };
     });
     var parts = Array.prototype.map.call(all("[data-part]"), function (e) { return { el: e, sets: e.querySelectorAll(".set") }; });
     var search = function () {
-      var words = plain(box.value).split(/[^a-z0-9.+-]+/).filter(Boolean), hits = [];
+      var words = plain(box.value).split(/[\s,;:!?"“”„«»()\/\\、。，؛،؟…]+/).filter(Boolean), hits = [];
       sets.forEach(function (s) {
         var hit = words.every(function (w) { return s.text.indexOf(w) >= 0; });
         s.el.hidden = !hit;
@@ -126,12 +163,13 @@
       if (chips) chips.hidden = words.length > 0;
       var start = head.getBoundingClientRect().bottom + window.pageYOffset;
       if (words.length && window.pageYOffset > start) window.scrollTo(0, start);   // the hits begin under the box
-      count.textContent = words.length ? hits.length + " of " + sets.length : sets.length + " entries";
+      count.textContent = words.length ? put(count.getAttribute("data-some"), hits.length, sets.length) : put(count.getAttribute("data-all"), sets.length);
       if (words.length && hits.length === 1) hits[0].el.open = true;
       say();
     };
     var shown = function () { return sets.filter(function (s) { return !s.el.hidden; }); };
-    var say = function () { toggle.textContent = shown().some(function (s) { return !s.el.open; }) ? "Open all" : "Close all"; };
+    var closed = function () { return shown().some(function (s) { return !s.el.open; }); };
+    var say = function () { toggle.textContent = toggle.getAttribute(closed() ? "data-open" : "data-close"); };
     var goTo = function () {   // an address with an entry's name opens that entry
       var e = null;
       try { e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) { /* not one of ours */ }
@@ -140,11 +178,11 @@
       if (e.className === "set") { e.open = true; e.scrollIntoView(); }
     };
     finder.hidden = false;
-    document.documentElement.style.scrollBehavior = "auto";   // the page is long: go there at once, not past everything
+    page.style.scrollBehavior = "auto";   // the page is long: go there at once, not past everything
     box.addEventListener("input", search);
     box.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.value) { e.preventDefault(); box.value = ""; search(); } });
     toggle.addEventListener("click", function () {
-      var open = toggle.textContent === "Open all";
+      var open = closed();
       shown().forEach(function (s) { s.el.open = open; });
       say();
     });
@@ -179,8 +217,8 @@
 
   // The cell of another row that lies under or over this one, as on the TV.
   function beside(cell, row) {
-    var box = cell.getBoundingClientRect(), x = box.left + Math.min(box.width / 2, 60), best = row.cells[0];
-    row.cells.forEach(function (c) { if (c.getBoundingClientRect().left <= x) best = c; });
+    var box = cell.getBoundingClientRect(), reach = Math.min(box.width / 2, 60), x = mirrored ? box.right - reach : box.left + reach, best = row.cells[0];
+    row.cells.forEach(function (c) { var b = c.getBoundingClientRect(); if (mirrored ? b.right >= x : b.left <= x) best = c; });
     return best;
   }
 
@@ -214,8 +252,8 @@
     var cell = document.activeElement;
     if (!cell || !cell.row || !wide() || e.altKey || e.ctrlKey || e.metaKey) return;
     var r = rows.indexOf(cell.row), c = cell.row.cells.indexOf(cell), to = null;
-    if (e.key === "ArrowRight") to = cell.row.cells[c + 1];
-    else if (e.key === "ArrowLeft") to = cell.row.cells[c - 1];
+    if (e.key === (mirrored ? "ArrowLeft" : "ArrowRight")) to = cell.row.cells[c + 1];
+    else if (e.key === (mirrored ? "ArrowRight" : "ArrowLeft")) to = cell.row.cells[c - 1];
     else if (e.key === "ArrowDown") to = rows[r + 1] && beside(cell, rows[r + 1]);
     else if (e.key === "ArrowUp") to = rows[r - 1] && beside(cell, rows[r - 1]);
     else if (/^[0-9]$/.test(e.key)) {   // like on a remote: 1 and then 0 is row 10
