@@ -1346,12 +1346,12 @@ msgid "OpenTV uses your provider’s guide by itself and takes any XMLTV address
 msgstr "OpenTVはプロバイダーの番組表を自動で使い、任意のXMLTVアドレスも追加できます。.gz、.xz、.zip圧縮にも対応。番組表ごとに更新やオフができます。"
 
 #: features/#live
-msgid "A free guide for your country"
-msgstr "お住まいの国の無料番組表"
+msgid "Free guides for some countries"
+msgstr "一部の国向けの無料番組表"
 
 #: features/#live
-msgid "If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so."
-msgstr "プロバイダーが番組表を配信していなければ、無料のものをオンにできます。第三者のサーバーから取得するため、指示した場合にだけ読み込みます。"
+msgid "If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so."
+msgstr "プロバイダーが番組表を配信していなければ、イギリス、アメリカ、カナダ、オーストラリア向けの無料のものをオンにできます。第三者のサーバーから取得するため、指示した場合にだけ読み込みます。"
 
 #: features/#live
 msgid "Put a wrong guide right"
@@ -2991,7 +2991,7 @@ msgstr "ご自身のサーバーがログインを受け付けなくなった場
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
-msgid "xtream codes login add host port username password server url"
+msgid "xtream codes login add host port username password server url second another provider"
 msgstr "xtream codes ログイン サーバー URL ユーザー名 パスワード ポート 追加 プロバイダー追加 チャンネル追加 ログインできない ログイン出来ない ログイン方法 アカウント登録 id url入力"
 
 #: settings/#xtream-login
@@ -3000,7 +3000,7 @@ msgstr "多くのプロバイダーが送ってくるログイン情報で、サ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local"
+msgid "m3u8 playlist file url link add local second another provider"
 msgstr "m3u m3u8 プレイリスト ファイル URL リンク 追加 読み込み チャンネル追加 プレイリスト追加 プレイリストを追加 プレイリストが読み込めない チャンネルリスト url入力 登録方法 m3uの入れ方"
 
 #: settings/#m3u-playlist
@@ -3009,8 +3009,8 @@ msgstr ".m3uや.m3u8プレイリストのアドレス、または端末内のフ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
-msgid "mac portal ministra mag stb emu"
-msgstr "mac ポータル stalker ministra mag stb emu マックアドレス"
+msgid "mac portal ministra mag stb"
+msgstr "mac ポータル stalker ministra mag stb マックアドレス"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3445,7 +3445,7 @@ msgstr "テレビやスマホが、同じWi-Fiの別の端末にページを表�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
-msgid "rename channel edit name sort order browser pc computer laptop web"
+msgid "rename channel edit name sort order browser pc computer laptop web change position"
 msgstr "チャンネル名 変更 編集 並べ替え ブラウザ パソコン pc web チャンネル並び替え方法 チャンネル並べ替え チャンネルの順番 順番変更 順番を変える 入れ替え 名前変更 名前を変える チャンネル編集"
 
 #: settings/#manager-channels
@@ -3559,7 +3559,7 @@ msgstr "{Settings} → {Display & playback}の「{Appearance}」"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
-msgid "color theme accent skin"
+msgid "color theme accent skin change colour colours design look"
 msgstr "カラー テーマ 色 アクセント 着せ替え 色を変える テーマ変更 画面の色 ボタンの色 デザイン 配色 見た目"
 
 #: settings/#colour-theme
@@ -3610,7 +3610,7 @@ msgstr "テレビにはこのバーがないので、スイッチはありませ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
-msgid "zoom scale font text bigger smaller letters too small too big"
+msgid "zoom scale font text bigger smaller letters too small too big change"
 msgstr "拡大 縮小 文字サイズ フォント 大きく 小さく 小さすぎる ズーム 文字を大きくする 文字が小さい 文字の大きさ 文字サイズ変更 フォントサイズ 画面サイズ 画面設定 画面を大きく 表示が小さい ボタンが小さい"
 
 #: settings/#interface-size
@@ -4090,8 +4090,8 @@ msgid "A channel that another player handles better."
 msgstr "別のプレーヤーのほうがうまく再生できるチャンネルがあるとき。"
 
 #: settings/#play-channels-in-an-external-player
-msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>Open in another player</a>."
-msgstr "ここで一度だけ見たいときは、チャンネルを長押しして「{Watch in OpenTV}」を選びます。映画とエピソードには専用のボタンがあります。「<a>別のプレーヤーで開く</a>」をご覧ください。"
+msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>{Open in external player}</a>."
+msgstr "ここで一度だけ見たいときは、チャンネルを長押しして「{Watch in OpenTV}」を選びます。映画とエピソードには専用のボタンがあります。「<a>{Open in external player}</a>」をご覧ください。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
@@ -4112,7 +4112,7 @@ msgstr "矢印ボタンには<a>専用のページ</a>があります。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
-msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
+msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz football sport choppy"
 msgstr "フレームレート リフレッシュレート カクつき 映像がなめらか 50hz 60hz 24p afr 映像がカクカクする かくかく かくつく 滑らか ガクガク 残像 ぬるぬる スポーツ"
 
 #: settings/#match-the-tvs-frame-rate
@@ -4133,7 +4133,7 @@ msgstr "切り替え時に一瞬画面が暗くなるテレビもあります。
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
-msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
+msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency late early voice voices"
 msgstr "音ズレ 音声の遅延 リップシンク 早い 遅い bluetooth サウンドバー 音ずれ 音づれ 音がずれる 音がズレる 音と映像が合わない 口と音が合わない イヤホン ヘッドフォン ブルートゥース スピーカー"
 
 #: settings/#sound-delay
@@ -4153,12 +4153,12 @@ msgid "3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)"
 msgstr "3秒早くから3秒遅くまで（0.05秒＝50ミリ秒刻み）"
 
 #: settings/#sound-delay
-msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>Sound</a>."
-msgstr "この端末のすべての再生に適用されます。プレーヤーの「<a>音声</a>」にもあるので、視聴しながら調整できます。"
+msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>{Audio}</a>."
+msgstr "この端末のすべての再生に適用されます。プレーヤーの「<a>{Audio}</a>」にもあるので、視聴しながら調整できます。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
-msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
+msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet keeps stopping stops pauses choppy laggy"
 msgstr "バッファ バッファリング 止まる カクカク 重い 読み込み 回線が遅い buffering 動画が止まる 画面が止まった 画面が固まる 音が途切れる ぐるぐる 読み込み中 読み込まない 読み込みが遅い ネットが遅い"
 
 #: settings/#playback-buffer
@@ -4360,7 +4360,7 @@ msgstr "これから通知されるリマインダーの一覧で、それぞれ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
 msgstr "ボタン割り当て 十字キー 矢印キー 方向キー カスタマイズ ショートカット チャンネルが勝手に変わる リモコン設定 ボタン設定 ボタン変更 キー設定 カーソルキー 誤操作 押し間違い"
 
 #: settings/#remote-buttons
@@ -4541,7 +4541,7 @@ msgstr "0～30分"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
-msgid "padding post-roll overrun after end cut off missing"
+msgid "padding post-roll overrun after end cut off missing stops too early"
 msgstr "遅めに終了 延長 最後が切れる 余白 録画終了 録画延長 野球中継延長 放送延長 最後まで録画 途中で切れる 終わりが切れる 録画時間変更"
 
 #: settings/#end-late
@@ -4783,7 +4783,7 @@ msgstr "新しい端末では、最初の画面の「{Copy from another device}�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
-msgid "nas cloud sync smb nfs all devices"
+msgid "nas cloud sync smb nfs all devices two tvs several every tv"
 msgstr "nas クラウド 同期 smb nfs 全端末 同期されない 同期できない 複数のテレビ"
 
 #: settings/#sync-now
@@ -5083,7 +5083,7 @@ msgstr "バーと一覧"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
-msgid "reload update channels guide missing empty"
+msgid "reload update channels guide missing empty playlist gone disappeared"
 msgstr "再読み込み 更新 チャンネル 番組表 ない 空 チャンネルがない チャンネルが出ない 出ない チャンネルが消えた チャンネルが表示されない プレイリスト更新 更新されない 最新 キャッシュ"
 
 #: settings/#refresh
@@ -5306,7 +5306,7 @@ msgid "autotune switch channel reminder automatically"
 msgstr "自動切り替え チャンネル リマインダー 視聴予約 自動選局 番組予約 勝手に変わる"
 
 #: settings/#remind-me-and-switch
-msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
+msgid "Goes to the channel by itself when the programme begins. A small window counts down 10 seconds first, and “{Stay here}” stops it."
 msgstr "番組が始まると自動でそのチャンネルに移ります。先に画面に10秒のカウントダウンが表示され、「{Stay here}」で中止できます。"
 
 #: settings/#remind-me-and-switch
@@ -5461,7 +5461,7 @@ msgstr "チャンネルに複数の言語があれば選べます。音を消す
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
-msgid "resolution sd hd fhd 4k stream variant backup"
+msgid "resolution sd hd fhd 4k stream variant backup better picture blurry sharp"
 msgstr "解像度 画質 sd hd fhd 4k 別のストリーム 予備 画質が悪い 画質変更 画質設定 画質を上げる 高画質 画質が荒い 画面が荒い ぼやける フルhd"
 
 #: settings/#quality
@@ -5513,7 +5513,7 @@ msgstr "停止するまで続きます。番組表の<a>同じ機能</a>は、�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
-msgid "split screen"
+msgid "split screen two channels at once games same time side by side"
 msgstr "画面分割 複数画面 同時視聴 2画面 4画面 二画面 二つの画面 分割画面 同時に見る 複数チャンネル 並べて見る"
 
 #: settings/#player-multiview
@@ -5734,7 +5734,7 @@ msgstr "15秒ずつ移動します。リモコンのボタンを長押しする�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
-msgid "continue start over position"
+msgid "continue start over position watching"
 msgstr "続きから 最初から 再生位置 途中から レジューム 再開 続きを見る 続きから見る 前回の続き"
 
 #: settings/#film-resume
@@ -6012,7 +6012,7 @@ msgid "Each profile has its own list of what was watched, and films go on where 
 msgstr "プロフィールごとに視聴履歴が別で、映画はその人が止めたところから再開します。"
 
 #: settings/#add-profile
-msgid "Your place in a series is always somebody else’s."
+msgid "A series always goes on where somebody else stopped."
 msgstr "シリーズを開くと、いつもほかの人の続きになってしまうとき。"
 
 #: settings/#add-profile
@@ -6323,12 +6323,12 @@ msgid "{Settings} → {TV guide} → “{Update all}”. A large guide takes a f
 msgstr "「{Settings} → {TV guide} → {Update all}」です。大きな番組表は数分かかります。その間にページを離れてもかまいません。"
 
 #: help/#guide
-msgid "Switch on a free guide for your country"
-msgstr "お住まいの国の無料番組表をオン"
+msgid "Switch on a free guide"
+msgstr "無料番組表をオン"
 
 #: help/#guide
-msgid "On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
-msgstr "同じページにあります。OpenTVがチャンネル名で照合します。番組表は第三者のサーバーから届くため、許可した場合にだけ読み込みます。"
+msgid "On the same page, for the UK, the USA, Canada and Australia. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
+msgstr "同じページにあります（イギリス、アメリカ、カナダ、オーストラリア向け）。OpenTVがチャンネル名で照合します。番組表は第三者のサーバーから届くため、許可した場合にだけ読み込みます。"
 
 #: help/#guide
 msgid "Add a guide of your own"
@@ -6503,8 +6503,8 @@ msgid "What is an EPG?"
 msgstr "EPGとは？"
 
 #: help/#faq
-msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>a free one for your country</a>."
-msgstr "電子番組表のことで、今の番組、次の番組、明日の番組がわかります。多くのプロバイダーが配信しています。なければ、OpenTVは任意のXMLTVアドレスか、<a>お住まいの国の無料番組表</a>を読み込めます。"
+msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>one of the free ones</a> for the UK, the USA, Canada and Australia."
+msgstr "電子番組表のことで、今の番組、次の番組、明日の番組がわかります。多くのプロバイダーが配信しています。なければ、OpenTVは任意のXMLTVアドレスか、イギリス、アメリカ、カナダ、オーストラリア向けの<a>無料番組表</a>を読み込めます。"
 
 #: help/#faq
 msgid "Is IPTV legal?"
@@ -6643,8 +6643,8 @@ msgid "How do I hide what I never watch?"
 msgstr "見ないものを非表示にするには？"
 
 #: help/#faq
-msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” removes everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
-msgstr "チャンネル単位は「{Settings} → {Channels}」、カテゴリ単位は「{Settings} → {Categories}」です。「{Hide by prefix}」は、<code>US|</code>のように同じタグが前に付くものをすべて消します。何も削除されず、すべて元に戻せます。"
+msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” hides everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
+msgstr "チャンネル単位は「{Settings} → {Channels}」、カテゴリ単位は「{Settings} → {Categories}」です。「{Hide by prefix}」は、<code>US|</code>のように同じタグが前に付くものをすべて非表示にします。何も削除されず、すべて元に戻せます。"
 
 #: help/#faq
 msgid "Can I lock channels for my children?"

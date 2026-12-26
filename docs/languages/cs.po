@@ -1346,12 +1346,12 @@ msgid "OpenTV uses your provider’s guide by itself and takes any XMLTV address
 msgstr "OpenTV samo používá program od vašeho poskytovatele a navíc přijme libovolnou adresu XMLTV, i zabalenou jako .gz, .xz nebo .zip. Každý zdroj programu jde zvlášť aktualizovat nebo vypnout."
 
 #: features/#live
-msgid "A free guide for your country"
-msgstr "Bezplatný TV program pro vaši zemi"
+msgid "Free guides for some countries"
+msgstr "Bezplatný TV program pro některé země"
 
 #: features/#live
-msgid "If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so."
-msgstr "Pokud váš poskytovatel žádný neposílá, můžete zapnout bezplatný. Pochází ze serveru někoho jiného, takže se načte, jen když to sami zvolíte."
+msgid "If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so."
+msgstr "Pokud váš poskytovatel žádný neposílá, můžete zapnout bezplatný pro Spojené království, USA, Kanadu nebo Austrálii. Pochází ze serveru někoho jiného, takže se načte, jen když to sami zvolíte."
 
 #: features/#live
 msgid "Put a wrong guide right"
@@ -2991,7 +2991,7 @@ msgstr "Váš vlastní server, který už přihlášení nepřijímá, to tady o
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
-msgid "xtream codes login add host port username password server url"
+msgid "xtream codes login add host port username password server url second another provider"
 msgstr "xtream codes přihlášení login přidat adresa serveru port jméno heslo url přihlásit iptv zadat kam kódy účet nová nejde a nastavit"
 
 #: settings/#xtream-login
@@ -3000,7 +3000,7 @@ msgstr "Přihlášení, které posílá většina poskytovatelů: adresa serveru
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local"
+msgid "m3u8 playlist file url link add local second another provider"
 msgstr "m3u m3u8 playlist soubor odkaz url adresa přidat místní vložit nahrát naladit seznam kanály iptv druhý nový jak link přidání kanálu kde adresu"
 
 #: settings/#m3u-playlist
@@ -3009,8 +3009,8 @@ msgstr "Adresa playlistu .m3u nebo .m3u8, případně file:// s cestou k playlis
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
-msgid "mac portal ministra mag stb emu"
-msgstr "mac portál stalker ministra mag stb emu přidat zadat adresu iptv"
+msgid "mac portal ministra mag stb"
+msgstr "mac portál stalker ministra mag stb přidat zadat adresu iptv"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3445,7 +3445,7 @@ msgstr "Stránka z vaší televize nebo telefonu, kterou si otevřete v jiném z
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
-msgid "rename channel edit name sort order browser pc computer laptop web"
+msgid "rename channel edit name sort order browser pc computer laptop web change position"
 msgstr "přejmenovat kanál upravit název seřadit prohlížeč počítač notebook web kanály změnit pořadí přesunout přehodit přeházet uspořádat stanice programy jak třídění seřazení"
 
 #: settings/#manager-channels
@@ -3559,7 +3559,7 @@ msgstr "{Settings} → {Display & playback}, v části „{Appearance}“"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
-msgid "color theme accent skin"
+msgid "color theme accent skin change colour colours design look"
 msgstr "barva barevný motiv zvýraznění vzhled skin změnit barvu barvy téma"
 
 #: settings/#colour-theme
@@ -3610,7 +3610,7 @@ msgstr "Televize takové lišty nemá, proto tam tento přepínač chybí."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
-msgid "zoom scale font text bigger smaller letters too small too big"
+msgid "zoom scale font text bigger smaller letters too small too big change"
 msgstr "zoom velikost písma textu větší menší malá velká písmena zvětšit zmenšit změnit malé menu font ikony jak"
 
 #: settings/#interface-size
@@ -4090,8 +4090,8 @@ msgid "A channel that another player handles better."
 msgstr "Kanál, se kterým si jiný přehrávač poradí lépe."
 
 #: settings/#play-channels-in-an-external-player
-msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>Open in another player</a>."
-msgstr "Když ho chcete jednou přehrát tady, podržte kanál a zvolte „{Watch in OpenTV}“. Filmy a epizody na to mají vlastní tlačítko, viz <a>Otevřít v externím přehrávači</a>."
+msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>{Open in external player}</a>."
+msgstr "Když ho chcete jednou přehrát tady, podržte kanál a zvolte „{Watch in OpenTV}“. Filmy a epizody na to mají vlastní tlačítko, viz <a>{Open in external player}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
@@ -4112,7 +4112,7 @@ msgstr "Tlačítka se šipkami mají <a>vlastní stránku</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
-msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
+msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz football sport choppy"
 msgstr "afr snímková obnovovací frekvence cukání trhaný pohyb 50hz 60hz 24p hz plynulost trhá cuká fps sport refresh rate"
 
 #: settings/#match-the-tvs-frame-rate
@@ -4133,7 +4133,7 @@ msgstr "Některé televize při přepnutí na chvíli ztmavnou. Pokud televize n
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
-msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
+msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency late early voice voices"
 msgstr "zvuk zpoždění nesedí pusa se rozchází bluetooth soundbar latence synchronizace napřed pozadu rozjetý mimo opožděný spoždění posunout"
 
 #: settings/#sound-delay
@@ -4153,12 +4153,12 @@ msgid "3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)"
 msgstr "Od 3 sekund dřív po 3 sekundy později, po 0,05 (50 ms)"
 
 #: settings/#sound-delay
-msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>Sound</a>."
-msgstr "Nastavení platí pro všechno v tomto zařízení. Najdete ho i v přehrávači, takže ho můžete měnit během sledování: <a>Zvuk</a>."
+msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>{Audio}</a>."
+msgstr "Nastavení platí pro všechno v tomto zařízení. Najdete ho i v přehrávači, takže ho můžete měnit během sledování: <a>{Audio}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
-msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
+msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet keeps stopping stops pauses choppy laggy"
 msgstr "vyrovnávací paměť buffer seká se zamrzá zasekávání načítání pomalý internet buffering sekání zamrzne stojí kolečko laguje lagy vypadává mezipaměť cache"
 
 #: settings/#playback-buffer
@@ -4360,7 +4360,7 @@ msgstr "Připomenutí, která teprve přijdou, s tlačítkem na zrušení u kaž
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
 msgstr "přemapovat tlačítka ovladač šipky nastavit zkratka dpad dálkové dálkový ovládání změnit klávesové zkratky jak nefunguje"
 
 #: settings/#remote-buttons
@@ -4541,7 +4541,7 @@ msgstr "0 až 30 minut"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
-msgid "padding post-roll overrun after end cut off missing"
+msgid "padding post-roll overrun after end cut off missing stops too early"
 msgstr "rezerva po konci přetahuje useknutý konec chybí později nahrávka nahrávky prodloužit nahrávat"
 
 #: settings/#end-late
@@ -4783,7 +4783,7 @@ msgstr "Na novém zařízení to najdete na první stránce jako „{Copy from a
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
-msgid "nas cloud sync smb nfs all devices"
+msgid "nas cloud sync smb nfs all devices two tvs several every tv"
 msgstr "nas cloud synchronizace smb nfs všechna zařízení synchronizovat více televizí televize mezi propojit"
 
 #: settings/#sync-now
@@ -5083,7 +5083,7 @@ msgstr "Lišta a seznam"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
-msgid "reload update channels guide missing empty"
+msgid "reload update channels guide missing empty playlist gone disappeared"
 msgstr "obnovit aktualizovat kanály program chybí prázdný zmizely zmizel ztratily nevidím nejsou žádné nenačítá nejde načíst playlist nové nemám moje kde chybějící"
 
 #: settings/#refresh
@@ -5306,7 +5306,7 @@ msgid "autotune switch channel reminder automatically"
 msgstr "automaticky přepnout kanál připomenutí samo sám přepíná"
 
 #: settings/#remind-me-and-switch
-msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
+msgid "Goes to the channel by itself when the programme begins. A small window counts down 10 seconds first, and “{Stay here}” stops it."
 msgstr "Když pořad začne, OpenTV samo přepne na jeho kanál. Okénko na obrazovce předtím 10 sekund odpočítává a tlačítkem „{Stay here}“ to zastavíte."
 
 #: settings/#remind-me-and-switch
@@ -5461,7 +5461,7 @@ msgstr "Vybere jiný jazyk, pokud jich kanál má víc, nebo vypne zvuk. „{Sou
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
-msgid "resolution sd hd fhd 4k stream variant backup"
+msgid "resolution sd hd fhd 4k stream variant backup better picture blurry sharp"
 msgstr "rozlišení sd hd fhd 4k kvalita varianta záložní stream špatná rozmazaný změnit snížit zvýšit kvalitu lepší obrazu jiný nastavit"
 
 #: settings/#quality
@@ -5513,7 +5513,7 @@ msgstr "Běží, dokud ho nezastavíte. <a>Totéž</a> v průvodci skončí s ko
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
-msgid "split screen"
+msgid "split screen two channels at once games same time side by side"
 msgstr "rozdělená obrazovka multiview více kanálů najednou dva rozdělit obrazovku mozaika"
 
 #: settings/#player-multiview
@@ -5734,7 +5734,7 @@ msgstr "Skočí o 15 sekund. Na ovladači tlačítko podržte a přetáčení bu
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
-msgid "continue start over position"
+msgid "continue start over position watching"
 msgstr "pokračovat od začátku pozice znovu skončil jsem pustit přehrát dokoukat"
 
 #: settings/#film-resume
@@ -6012,7 +6012,7 @@ msgid "Each profile has its own list of what was watched, and films go on where 
 msgstr "Každý profil má vlastní seznam zhlédnutého a filmy pokračují tam, kde daný člověk skončil."
 
 #: settings/#add-profile
-msgid "Your place in a series is always somebody else’s."
+msgid "A series always goes on where somebody else stopped."
 msgstr "Seriál se vám vždycky otevře tam, kde skončil někdo jiný."
 
 #: settings/#add-profile
@@ -6323,12 +6323,12 @@ msgid "{Settings} → {TV guide} → “{Update all}”. A large guide takes a f
 msgstr "{Settings} → {TV guide} → „{Update all}“. U velkého programu to trvá několik minut; stránku můžete mezitím opustit."
 
 #: help/#guide
-msgid "Switch on a free guide for your country"
-msgstr "Zapněte bezplatný TV program pro svou zemi"
+msgid "Switch on a free guide"
+msgstr "Zapněte bezplatný TV program"
 
 #: help/#guide
-msgid "On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
-msgstr "Na stejné stránce. OpenTV ho k vašim kanálům přiřadí podle názvu. Program pochází ze serveru, který není náš, takže se načte, až když to povolíte."
+msgid "On the same page, for the UK, the USA, Canada and Australia. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
+msgstr "Na stejné stránce, pro Spojené království, USA, Kanadu a Austrálii. OpenTV ho k vašim kanálům přiřadí podle názvu. Program pochází ze serveru, který není náš, takže se načte, až když to povolíte."
 
 #: help/#guide
 msgid "Add a guide of your own"
@@ -6503,8 +6503,8 @@ msgid "What is an EPG?"
 msgstr "Co je EPG?"
 
 #: help/#faq
-msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>a free one for your country</a>."
-msgstr "Elektronický programový průvodce: co běží teď, co bude dál a co dávají zítra. Mnoho poskytovatelů ho posílá. Pokud ten váš ne, OpenTV načte program z libovolné adresy XMLTV, nebo <a>bezplatný pro vaši zemi</a>."
+msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>one of the free ones</a> for the UK, the USA, Canada and Australia."
+msgstr "Elektronický programový průvodce: co běží teď, co bude dál a co dávají zítra. Mnoho poskytovatelů ho posílá. Pokud ten váš ne, OpenTV načte program z libovolné adresy XMLTV, nebo <a>jeden z bezplatných</a> pro Spojené království, USA, Kanadu a Austrálii."
 
 #: help/#faq
 msgid "Is IPTV legal?"
@@ -6643,8 +6643,8 @@ msgid "How do I hide what I never watch?"
 msgstr "Jak skrýt to, na co se nikdy nedívám?"
 
 #: help/#faq
-msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” removes everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
-msgstr "Jednotlivé kanály v {Settings} → {Channels}, celé kategorie v {Settings} → {Categories}. „{Hide by prefix}“ odstraní všechno se stejnou předponou, například <code>US|</code>. Nic se nesmaže a všechno můžete vrátit."
+msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” hides everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
+msgstr "Jednotlivé kanály v {Settings} → {Channels}, celé kategorie v {Settings} → {Categories}. „{Hide by prefix}“ skryje všechno se stejnou předponou, například <code>US|</code>. Nic se nesmaže a všechno můžete vrátit."
 
 #: help/#faq
 msgid "Can I lock channels for my children?"

@@ -1346,12 +1346,12 @@ msgid "OpenTV uses your provider’s guide by itself and takes any XMLTV address
 msgstr "OpenTV сам бере програму передач вашого провайдера й додатково приймає будь-яку XMLTV-адресу, також запаковану як .gz, .xz чи .zip. Кожну програму можна оновити чи вимкнути окремо."
 
 #: features/#live
-msgid "A free guide for your country"
-msgstr "Безкоштовна програма передач для вашої країни"
+msgid "Free guides for some countries"
+msgstr "Безкоштовні програми передач для деяких країн"
 
 #: features/#live
-msgid "If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so."
-msgstr "Якщо ваш провайдер не надсилає програму, можна ввімкнути безкоштовну. Вона надходить із чужого сервера, тому завантажується лише з вашої згоди."
+msgid "If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so."
+msgstr "Якщо ваш провайдер не надсилає програму передач, можна ввімкнути безкоштовну для Великої Британії, США, Канади чи Австралії. Вона надходить із чужого сервера, тому завантажується лише з вашої згоди."
 
 #: features/#live
 msgid "Put a wrong guide right"
@@ -2991,7 +2991,7 @@ msgstr "Власний сервер, який більше не приймає �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
-msgid "xtream codes login add host port username password server url"
+msgid "xtream codes login add host port username password server url second another provider"
 msgstr "xtream codes логін додати хост порт пароль сервер url увійти зайти ввести можу куди підключити активація активувати код авторизація підписку акаунт iptv дані і"
 
 #: settings/#xtream-login
@@ -3000,7 +3000,7 @@ msgstr "Логін, який надсилає більшість провайд�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local"
+msgid "m3u8 playlist file url link add local second another provider"
 msgstr "m3u m3u8 плейлист файл посилання url додати локальний як куди завантажити вставити ввести відкрити канали іптв м3у силка адресу імпорт лінк"
 
 #: settings/#m3u-playlist
@@ -3009,8 +3009,8 @@ msgstr "Адреса плейлиста .m3u чи .m3u8 або file:// зі шл
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
-msgid "mac portal ministra mag stb emu"
-msgstr "mac портал portal ministra mag stb emu сталкер мак-адреса ввести підключити"
+msgid "mac portal ministra mag stb"
+msgstr "mac портал portal ministra mag stb сталкер мак-адреса ввести підключити"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3445,7 +3445,7 @@ msgstr "Сторінка, яку ваш телевізор або телефон
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
-msgid "rename channel edit name sort order browser pc computer laptop web"
+msgid "rename channel edit name sort order browser pc computer laptop web change position"
 msgstr "перейменувати канал назва сортувати порядок браузер комп’ютер ноутбук web каналів сортування змінити поміняти місцями пересунути перемістити редагувати ім'я розташування розставити відсортувати редактор"
 
 #: settings/#manager-channels
@@ -3559,7 +3559,7 @@ msgstr "{Settings} → {Display & playback}, розділ «{Appearance}»"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
-msgid "color theme accent skin"
+msgid "color theme accent skin change colour colours design look"
 msgstr "колір тема акцент оформлення color theme змінити поміняти теми інтерфейсу меню схема шпалери дизайн тему зовнішній"
 
 #: settings/#colour-theme
@@ -3610,7 +3610,7 @@ msgstr "На телевізорі таких панелей немає, тому
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
-msgid "zoom scale font text bigger smaller letters too small too big"
+msgid "zoom scale font text bigger smaller letters too small too big change"
 msgstr "масштаб шрифт текст більше менше літери замалі завеликі збільшити зменшити змінити поміняти шрифту букви дрібний видно меню зробити занадто погано зір"
 
 #: settings/#interface-size
@@ -4090,8 +4090,8 @@ msgid "A channel that another player handles better."
 msgstr "Канал, з яким інший плеєр справляється краще."
 
 #: settings/#play-channels-in-an-external-player
-msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>Open in another player</a>."
-msgstr "Утримуйте канал, щоб вибрати «{Watch in OpenTV}», коли хочете один раз дивитися тут. Для фільмів і епізодів є окрема кнопка, див. <a>Відкрити в зовнішньому плеєрі</a>."
+msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>{Open in external player}</a>."
+msgstr "Утримуйте канал, щоб вибрати «{Watch in OpenTV}», коли хочете один раз дивитися тут. Для фільмів і епізодів є окрема кнопка, див. <a>{Open in external player}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
@@ -4112,7 +4112,7 @@ msgstr "Для кнопок зі стрілками є <a>окрема стор�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
-msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
+msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz football sport choppy"
 msgstr "afr частота кадрів оновлення смикається ривки рух 50hz 60hz 24p картинка зображення відео ривками фреймрейт герц гц плавність йде автоматична"
 
 #: settings/#match-the-tvs-frame-rate
@@ -4133,7 +4133,7 @@ msgstr "Деякі телевізори на мить гаснуть під ча
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
-msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
+msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency late early voice voices"
 msgstr "аудіо губи не збігається звук відстає випереджає bluetooth саундбар затримка збігаються співпадають співпадає розсинхронізація блютуз запізнюється поспішає відео картинка"
 
 #: settings/#sound-delay
@@ -4153,12 +4153,12 @@ msgid "3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)"
 msgstr "Від 3 секунд раніше до 3 секунд пізніше з кроком 0,05 (50 мс)"
 
 #: settings/#sound-delay
-msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>Sound</a>."
-msgstr "Значення зберігається для всього на цьому пристрої. Воно є і в плеєрі, тож можна налаштувати під час перегляду: <a>Аудіо</a>."
+msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>{Audio}</a>."
+msgstr "Значення зберігається для всього на цьому пристрої. Воно є і в плеєрі, тож можна налаштувати під час перегляду: <a>{Audio}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
-msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
+msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet keeps stopping stops pauses choppy laggy"
 msgstr "буферизація буфер зависає гальмує лагає завантажує повільний інтернет висне глючить лаги тормозить завантажується довго крутиться постійно збільшити канали грузиться кружечок завантаження вмикається буфера"
 
 #: settings/#playback-buffer
@@ -4360,7 +4360,7 @@ msgstr "Нагадування, які ще попереду, з кнопкою 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
 msgstr "переназначити кнопки dpad стрілки пульта налаштувати ярлик працює змінити поміняти призначення пультом пульті самі перемикаються вимкнути перепризначити переключається"
 
 #: settings/#remote-buttons
@@ -4541,7 +4541,7 @@ msgstr "Від 0 до 30 хвилин"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
-msgid "padding post-roll overrun after end cut off missing"
+msgid "padding post-roll overrun after end cut off missing stops too early"
 msgstr "пізніше після кінця обрізається кінцівка запас кінець фільму закінчується до раніше записався довше немає"
 
 #: settings/#end-late
@@ -4783,7 +4783,7 @@ msgstr "На новому пристрої це є на першій сторі�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
-msgid "nas cloud sync smb nfs all devices"
+msgid "nas cloud sync smb nfs all devices two tvs several every tv"
 msgstr "nas хмара синхронізація smb nfs усі пристрої синхронізується кілька телевізорів телевізори хмарна всі пристроїв"
 
 #: settings/#sync-now
@@ -5083,7 +5083,7 @@ msgstr "Панель і список"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
-msgid "reload update channels guide missing empty"
+msgid "reload update channels guide missing empty playlist gone disappeared"
 msgstr "перезавантажити оновити канали програма зникли порожньо як плейлиста список каналів оновлення оновлюється оновлюються нові немає"
 
 #: settings/#refresh
@@ -5306,7 +5306,7 @@ msgid "autotune switch channel reminder automatically"
 msgstr "автоперемикання канал нагадування автоматично перемкнути сам увімкнути"
 
 #: settings/#remind-me-and-switch
-msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
+msgid "Goes to the channel by itself when the programme begins. A small window counts down 10 seconds first, and “{Stay here}” stops it."
 msgstr "Сам переходить на канал, коли починається передача. Спершу віконце відраховує 10 секунд, і «{Stay here}» це зупиняє."
 
 #: settings/#remind-me-and-switch
@@ -5461,7 +5461,7 @@ msgstr "Вибирає іншу мову, якщо в каналу їх кіль
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
-msgid "resolution sd hd fhd 4k stream variant backup"
+msgid "resolution sd hd fhd 4k stream variant backup better picture blurry sharp"
 msgstr "роздільна здатність якість sd hd fhd 4k копія потоку 4к full погана низька покращити змінити поміняти вибрати картинка відео роздільність розмита зменшити знизити нечітка"
 
 #: settings/#quality
@@ -5513,7 +5513,7 @@ msgstr "Триває, доки ви не зупините. <a>Той самий 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
-msgid "split screen"
+msgid "split screen two channels at once games same time side by side"
 msgstr "розділити екран кілька каналів одночасно мультиекран два 2 4 чотири канали дивитися мозаїка декілька екрани одразу multiview поділити"
 
 #: settings/#player-multiview
@@ -5734,7 +5734,7 @@ msgstr "Перестрибують на 15 секунд. На пульті ут�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
-msgid "continue start over position"
+msgid "continue start over position watching"
 msgstr "продовжити спочатку з місця зупинки заново запам'ятовує того місце починається"
 
 #: settings/#film-resume
@@ -6012,8 +6012,8 @@ msgid "Each profile has its own list of what was watched, and films go on where 
 msgstr "Кожен профіль має власний список переглянутого, а фільми продовжуються там, де зупинилася саме ця людина."
 
 #: settings/#add-profile
-msgid "Your place in a series is always somebody else’s."
-msgstr "Ваше місце в серіалі постійно збиває хтось інший."
+msgid "A series always goes on where somebody else stopped."
+msgstr "Серіал завжди продовжується з місця, де зупинився хтось інший."
 
 #: settings/#add-profile
 msgid "The name with the little person: at the bottom of the side menu, or at the top on a phone"
@@ -6323,12 +6323,12 @@ msgid "{Settings} → {TV guide} → “{Update all}”. A large guide takes a f
 msgstr "{Settings} → {TV guide} → «{Update all}». Велика програма передач завантажується кілька хвилин; тим часом можна піти зі сторінки."
 
 #: help/#guide
-msgid "Switch on a free guide for your country"
-msgstr "Увімкніть безкоштовну програму передач для своєї країни"
+msgid "Switch on a free guide"
+msgstr "Увімкніть безкоштовну програму передач"
 
 #: help/#guide
-msgid "On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
-msgstr "На тій самій сторінці. OpenTV зіставляє канали за назвою. Програма надходить не з нашого сервера, тому завантажується лише з вашого дозволу."
+msgid "On the same page, for the UK, the USA, Canada and Australia. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
+msgstr "На тій самій сторінці, для Великої Британії, США, Канади й Австралії. OpenTV зіставляє канали за назвою. Програма передач надходить не з нашого сервера, тому завантажується лише з вашого дозволу."
 
 #: help/#guide
 msgid "Add a guide of your own"
@@ -6503,8 +6503,8 @@ msgid "What is an EPG?"
 msgstr "Що таке EPG?"
 
 #: help/#faq
-msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>a free one for your country</a>."
-msgstr "Електронна програма передач: що йде зараз, що далі і що буде завтра. Багато провайдерів її надсилають. Якщо ваш ні, OpenTV читає програму з будь-якої XMLTV-адреси або <a>безкоштовну для вашої країни</a>."
+msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>one of the free ones</a> for the UK, the USA, Canada and Australia."
+msgstr "Електронна програма передач: що йде зараз, що далі і що буде завтра. Багато провайдерів її надсилають. Якщо ваш ні, OpenTV читає програму передач із будь-якої XMLTV-адреси або <a>одну з безкоштовних</a> для Великої Британії, США, Канади й Австралії."
 
 #: help/#faq
 msgid "Is IPTV legal?"
@@ -6643,8 +6643,8 @@ msgid "How do I hide what I never watch?"
 msgstr "Як приховати те, чого я ніколи не дивлюся?"
 
 #: help/#faq
-msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” removes everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
-msgstr "Окремі канали — в меню «{Settings} → {Channels}», цілі категорії — в меню «{Settings} → {Categories}». «{Hide by prefix}» прибирає все з тією самою міткою на початку, наприклад <code>US|</code>. Нічого не видаляється, і все можна повернути."
+msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” hides everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
+msgstr "Окремі канали — в меню «{Settings} → {Channels}», цілі категорії — в меню «{Settings} → {Categories}». «{Hide by prefix}» приховує все з тією самою міткою на початку, наприклад <code>US|</code>. Нічого не видаляється, і все можна повернути."
 
 #: help/#faq
 msgid "Can I lock channels for my children?"

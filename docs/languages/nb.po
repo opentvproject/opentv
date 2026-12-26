@@ -1346,12 +1346,12 @@ msgid "OpenTV uses your provider’s guide by itself and takes any XMLTV address
 msgstr "OpenTV bruker leverandørens guide av seg selv og tar imot en hvilken som helst XMLTV-adresse i tillegg, også pakket som .gz, .xz eller .zip. Hver guide kan oppdateres eller slås av for seg."
 
 #: features/#live
-msgid "A free guide for your country"
-msgstr "En gratis guide for landet ditt"
+msgid "Free guides for some countries"
+msgstr "Gratis guider for noen land"
 
 #: features/#live
-msgid "If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so."
-msgstr "Sender ikke leverandøren noen, kan du slå på en gratis guide. Den kommer fra noen andres server, så den lastes bare hvis du sier ja."
+msgid "If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so."
+msgstr "Sender ikke leverandøren noen, kan du slå på en gratis guide for Storbritannia, USA, Canada eller Australia. Den kommer fra noen andres server, så den lastes bare hvis du sier ja."
 
 #: features/#live
 msgid "Put a wrong guide right"
@@ -2991,7 +2991,7 @@ msgstr "En egen server som ikke lenger godtar innloggingen, sier fra her, og «{
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
-msgid "xtream codes login add host port username password server url"
+msgid "xtream codes login add host port username password server url second another provider"
 msgstr "xtream codes innlogging legge til server port brukernavn passord url ny iptv logger inn abonnement kanaler påloggingsinformasjon komme gang nytt"
 
 #: settings/#xtream-login
@@ -3000,7 +3000,7 @@ msgstr "Innloggingen de fleste leverandører sender: serveradresse, brukernavn o
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local"
+msgid "m3u8 playlist file url link add local second another provider"
 msgstr "m3u8 spilleliste fil url lenke legge til lokal playlist ny kanalliste link henter limer importerer iptv kanaler legger inn"
 
 #: settings/#m3u-playlist
@@ -3009,8 +3009,8 @@ msgstr "Adressen til en .m3u- eller .m3u8-spilleliste, eller file:// med banen t
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
-msgid "mac portal ministra mag stb emu"
-msgstr "mac portal ministra mag stb emu stalker macadresse innlogging boks"
+msgid "mac portal ministra mag stb"
+msgstr "mac portal ministra mag stb stalker macadresse innlogging boks"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3445,7 +3445,7 @@ msgstr "En side som TV-en eller mobilen viser til en annen enhet på samme Wi-Fi
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
-msgid "rename channel edit name sort order browser pc computer laptop web"
+msgid "rename channel edit name sort order browser pc computer laptop web change position"
 msgstr "gi kanal nytt navn endre sortere nettleser pc datamaskin kanalnavn kanalliste endrer redigerer styrer mobilen nettside omdøper feil plass"
 
 #: settings/#manager-channels
@@ -3559,7 +3559,7 @@ msgstr "{Settings} → {Display & playback}, under {Appearance}"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
-msgid "color theme accent skin"
+msgid "color theme accent skin change colour colours design look"
 msgstr "farge tema aksentfarge skin utseende farger endrer bytter bakgrunnsfarge skifter"
 
 #: settings/#colour-theme
@@ -3610,7 +3610,7 @@ msgstr "En TV har ikke slike linjer, så der mangler bryteren."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
-msgid "zoom scale font text bigger smaller letters too small too big"
+msgid "zoom scale font text bigger smaller letters too small too big change"
 msgstr "zoom skriftstørrelse tekst større mindre bokstaver for liten stor tekststørrelse teksten forstørrer smått stort alt knappene svaksynt endrer dårlig"
 
 #: settings/#interface-size
@@ -4090,8 +4090,8 @@ msgid "A channel that another player handles better."
 msgstr "En kanal som en annen spiller klarer bedre."
 
 #: settings/#play-channels-in-an-external-player
-msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>Open in another player</a>."
-msgstr "Hold inne på en kanal for å få «{Watch in OpenTV}» når du vil se den her én gang. Filmer og episoder har sin egen knapp for det, se <a>Åpne i en annen spiller</a>."
+msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>{Open in external player}</a>."
+msgstr "Hold inne på en kanal for å få «{Watch in OpenTV}» når du vil se den her én gang. Filmer og episoder har sin egen knapp for det, se <a>{Open in external player}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
@@ -4112,7 +4112,7 @@ msgstr "Piltastene har <a>en egen side</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
-msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
+msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz football sport choppy"
 msgstr "bildefrekvens frame rate hakker rykker ujevnt 50hz 60hz 24p hertz oppdateringsfrekvens flimrer hakkete går framerate blinker tven"
 
 #: settings/#match-the-tvs-frame-rate
@@ -4133,7 +4133,7 @@ msgstr "Noen TV-er blir svarte et øyeblikk når de bytter. Ingenting skjer hvis
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
-msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
+msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency late early voice voices"
 msgstr "lyd leppesynk ute av takt forsinket bluetooth lydplanke usynkron lydforskyvning stemmer ikke henger ligger soundbar høyttalere"
 
 #: settings/#sound-delay
@@ -4153,12 +4153,12 @@ msgid "3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)"
 msgstr "3 sekunder tidligere til 3 sekunder senere, i trinn på 0,05 (50 ms)"
 
 #: settings/#sound-delay
-msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>Sound</a>."
-msgstr "Det huskes for alt på denne enheten. Spilleren har det også, så du kan stille det mens du ser på: <a>Lyd</a>."
+msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>{Audio}</a>."
+msgstr "Det huskes for alt på denne enheten. Spilleren har det også, så du kan stille det mens du ser på: <a>{Audio}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
-msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
+msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet keeps stopping stops pauses choppy laggy"
 msgstr "bufrer buffering buffer fryser henger hakker laster tregt internett hele tiden seg mister appen forbindelse buffrer bufferstørrelse restarter snurrer"
 
 #: settings/#playback-buffer
@@ -4360,7 +4360,7 @@ msgstr "Påminnelsene som ennå ikke har kommet, med en knapp for å avbryte hve
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
 msgstr "knapper dpad piltaster tilpasse snarvei omprogrammere fjernkontroll endrer seg selv pil hurtigtast pluss minus"
 
 #: settings/#remote-buttons
@@ -4541,7 +4541,7 @@ msgstr "0 til 30 minutter"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
-msgid "padding post-roll overrun after end cut off missing"
+msgid "padding post-roll overrun after end cut off missing stops too early"
 msgstr "margin slutte etter overtid slutten mangler kuttet kort lengre senere ta opp ekstra forlenger"
 
 #: settings/#end-late
@@ -4783,7 +4783,7 @@ msgstr "På en ny enhet finner du dette på den første siden, som «{Copy from 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
-msgid "nas cloud sync smb nfs all devices"
+msgid "nas cloud sync smb nfs all devices two tvs several every tv"
 msgstr "nas sky synkronisering smb nfs alle enheter synke samme flere to på tver skyen begge"
 
 #: settings/#sync-now
@@ -5083,7 +5083,7 @@ msgstr "Linjen og listen"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
-msgid "reload update channels guide missing empty"
+msgid "reload update channels guide missing empty playlist gone disappeared"
 msgstr "laste på nytt oppdatere kanaler guide mangler tom nye borte forsvunnet kanalene mine mistet oppdateres ikke"
 
 #: settings/#refresh
@@ -5306,7 +5306,7 @@ msgid "autotune switch channel reminder automatically"
 msgstr "bytte skifte kanal automatisk påminnelse varsel"
 
 #: settings/#remind-me-and-switch
-msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
+msgid "Goes to the channel by itself when the programme begins. A small window counts down 10 seconds first, and “{Stay here}” stops it."
 msgstr "Går til kanalen av seg selv når programmet begynner. Først teller en melding på skjermen ned 10 sekunder, og «{Stay here}» stopper det."
 
 #: settings/#remind-me-and-switch
@@ -5461,7 +5461,7 @@ msgstr "Velger et annet språk hvis kanalen har flere, eller slår av lyden. «{
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
-msgid "resolution sd hd fhd 4k stream variant backup"
+msgid "resolution sd hd fhd 4k stream variant backup better picture blurry sharp"
 msgstr "oppløsning sd hd fhd 4k strøm variant reserve bildekvalitet lavere uklart uskarpt kornete 1080p endrer velger senker bare"
 
 #: settings/#quality
@@ -5513,7 +5513,7 @@ msgstr "Opptaket går til du stopper det. <a>Det samme</a> i guiden stopper når
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
-msgid "split screen"
+msgid "split screen two channels at once games same time side by side"
 msgstr "delt skjerm flere kanaler samtidig side om side to kamper bilder splitscreen"
 
 #: settings/#player-multiview
@@ -5734,7 +5734,7 @@ msgstr "Hopper 15 sekunder. På en fjernkontroll holder du knappen inne for å g
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
-msgid "continue start over position"
+msgid "continue start over position watching"
 msgstr "fortsette starte på nytt posisjon husker jeg slapp var sist videre starter starten"
 
 #: settings/#film-resume
@@ -6012,7 +6012,7 @@ msgid "Each profile has its own list of what was watched, and films go on where 
 msgstr "Hver profil har sin egen liste over det som er sett, og filmer fortsetter der den personen stoppet."
 
 #: settings/#add-profile
-msgid "Your place in a series is always somebody else’s."
+msgid "A series always goes on where somebody else stopped."
 msgstr "Serien åpner alltid der noen andre stoppet."
 
 #: settings/#add-profile
@@ -6323,12 +6323,12 @@ msgid "{Settings} → {TV guide} → “{Update all}”. A large guide takes a f
 msgstr "{Settings} → {TV guide} → «{Update all}». En stor guide tar noen minutter; du kan forlate siden imens."
 
 #: help/#guide
-msgid "Switch on a free guide for your country"
-msgstr "Slå på en gratis guide for landet ditt"
+msgid "Switch on a free guide"
+msgstr "Slå på en gratis guide"
 
 #: help/#guide
-msgid "On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
-msgstr "På samme side. OpenTV matcher kanalene dine etter navn. Guiden kommer fra en server som ikke er vår, så den lastes bare når du tillater det."
+msgid "On the same page, for the UK, the USA, Canada and Australia. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
+msgstr "På samme side, for Storbritannia, USA, Canada og Australia. OpenTV matcher kanalene dine etter navn. Guiden kommer fra en server som ikke er vår, så den lastes bare når du tillater det."
 
 #: help/#guide
 msgid "Add a guide of your own"
@@ -6503,8 +6503,8 @@ msgid "What is an EPG?"
 msgstr "Hva er EPG?"
 
 #: help/#faq
-msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>a free one for your country</a>."
-msgstr "Den elektroniske programguiden: det som går nå, det som kommer etterpå og det som går i morgen. Mange leverandører sender en. Gjør ikke din det, leser OpenTV en guide fra en hvilken som helst XMLTV-adresse, eller <a>en gratis guide for landet ditt</a>."
+msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>one of the free ones</a> for the UK, the USA, Canada and Australia."
+msgstr "Den elektroniske programguiden: det som går nå, det som kommer etterpå og det som går i morgen. Mange leverandører sender en. Gjør ikke din det, leser OpenTV en guide fra en hvilken som helst XMLTV-adresse, eller <a>en av de gratis guidene</a> for Storbritannia, USA, Canada og Australia."
 
 #: help/#faq
 msgid "Is IPTV legal?"
@@ -6643,8 +6643,8 @@ msgid "How do I hide what I never watch?"
 msgstr "Hvordan skjuler jeg det jeg aldri ser på?"
 
 #: help/#faq
-msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” removes everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
-msgstr "Enkeltkanaler under {Settings} → {Channels}, hele kategorier under {Settings} → {Categories}. «{Hide by prefix}» fjerner alt med samme merke foran, for eksempel <code>US|</code>. Ingenting slettes, og du kan hente alt tilbake."
+msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” hides everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
+msgstr "Enkeltkanaler under {Settings} → {Channels}, hele kategorier under {Settings} → {Categories}. «{Hide by prefix}» skjuler alt med samme merke foran, for eksempel <code>US|</code>. Ingenting slettes, og du kan hente alt tilbake."
 
 #: help/#faq
 msgid "Can I lock channels for my children?"

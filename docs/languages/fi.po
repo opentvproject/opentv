@@ -1346,12 +1346,12 @@ msgid "OpenTV uses your provider’s guide by itself and takes any XMLTV address
 msgstr "OpenTV käyttää palveluntarjoajasi opasta automaattisesti ja ottaa lisäksi minkä tahansa XMLTV-osoitteen, myös pakattuna .gz-, .xz- tai .zip-muotoon. Jokaisen oppaan voi päivittää tai kytkeä pois erikseen."
 
 #: features/#live
-msgid "A free guide for your country"
-msgstr "Ilmainen opas maallesi"
+msgid "Free guides for some countries"
+msgstr "Ilmaisia oppaita joihinkin maihin"
 
 #: features/#live
-msgid "If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so."
-msgstr "Jos palveluntarjoajasi ei lähetä opasta, voit ottaa käyttöön ilmaisen. Se tulee jonkun muun palvelimelta, joten se ladataan vain, jos itse pyydät."
+msgid "If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so."
+msgstr "Jos palveluntarjoajasi ei lähetä opasta, voit ottaa käyttöön ilmaisen Ison-Britannian, USA:n, Kanadan tai Australian kanaville. Se tulee jonkun muun palvelimelta, joten se ladataan vain, jos itse pyydät."
 
 #: features/#live
 msgid "Put a wrong guide right"
@@ -2991,7 +2991,7 @@ msgstr "Oma palvelin, joka ei enää hyväksy kirjautumista, ilmoittaa siitä t�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
-msgid "xtream codes login add host port username password server url"
+msgid "xtream codes login add host port username password server url second another provider"
 msgstr "xtream codes kirjautuminen lisää palvelin portti käyttäjätunnus salasana url osoite iptv tunnukset kirjaudun sisään tili host käyttäjänimi password extreme miten"
 
 #: settings/#xtream-login
@@ -3000,7 +3000,7 @@ msgstr "Kirjautuminen, jonka useimmat palveluntarjoajat lähettävät: palvelime
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local"
+msgid "m3u8 playlist file url link add local second another provider"
 msgstr "m3u m3u8 soittolista tiedosto url linkki lisää paikallinen playlist kanavalista kanavia lisääminen soitolista tuo syötän nettiosoite verkko-osoite avaan miten"
 
 #: settings/#m3u-playlist
@@ -3009,8 +3009,8 @@ msgstr ".m3u- tai .m3u8-soittolistan osoite, tai file:// ja laitteelle tallennet
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
-msgid "mac portal ministra mag stb emu"
-msgstr "mac portaali portal ministra mag stb emu stalker iptv boksi tunnukset mistä"
+msgid "mac portal ministra mag stb"
+msgstr "mac portaali portal ministra mag stb stalker iptv boksi tunnukset mistä"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3445,7 +3445,7 @@ msgstr "Sivu, jonka televisio tai puhelin näyttää toiselle laitteelle samassa
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
-msgid "rename channel edit name sort order browser pc computer laptop web"
+msgid "rename channel edit name sort order browser pc computer laptop web change position"
 msgstr "nimeä kanava uudelleen muokkaa nimi järjestys selain tietokone kannettava läppäri kanavan kanavien kanavaa nimet nimeäminen vaihdan kanavalistan kanavajärjestys siirrän uusi"
 
 #: settings/#manager-channels
@@ -3559,7 +3559,7 @@ msgstr "{Settings} → {Display & playback}, kohdassa {Appearance}"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
-msgid "color theme accent skin"
+msgid "color theme accent skin change colour colours design look"
 msgstr "väri värit väriteema teema korostusväri ulkoasu skin pinkki värin ulkoasun eri väriasetukset vaihdan"
 
 #: settings/#colour-theme
@@ -3610,7 +3610,7 @@ msgstr "Televisiossa tällaisia palkkeja ei ole, joten kytkin puuttuu sieltä."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
-msgid "zoom scale font text bigger smaller letters too small too big"
+msgid "zoom scale font text bigger smaller letters too small too big change"
 msgstr "zoomaus skaalaus fontti teksti isompi pienempi kirjaimet liian pienet isommaksi pienemmäksi suuremmat suurentaminen fonttikoko tekstikoko kirjasinkoko kirjainkoko näytön valikko"
 
 #: settings/#interface-size
@@ -4090,8 +4090,8 @@ msgid "A channel that another player handles better."
 msgstr "Kanava, jonka toinen soitin hoitaa paremmin."
 
 #: settings/#play-channels-in-an-external-player
-msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>Open in another player</a>."
-msgstr "Jos haluat tällä kertaa katsoa kanavaa OpenTV:ssä, pidä sitä painettuna ja valitse ”{Watch in OpenTV}”. Elokuvilla ja jaksoilla on ulkoista soitinta varten oma painikkeensa, katso <a>Avaa ulkoisessa soittimessa</a>."
+msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>{Open in external player}</a>."
+msgstr "Jos haluat tällä kertaa katsoa kanavaa OpenTV:ssä, pidä sitä painettuna ja valitse ”{Watch in OpenTV}”. Elokuvilla ja jaksoilla on ulkoista soitinta varten oma painikkeensa, katso <a>{Open in external player}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
@@ -4112,7 +4112,7 @@ msgstr "Nuolipainikkeilla on <a>oma sivunsa</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
-msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
+msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz football sport choppy"
 msgstr "afr kuvataajuus virkistystaajuus nykiminen tökkiminen 50hz 60hz 24p liike futis lätkä jääkiekko urheilu pätkii hertsit ruudunpäivitysnopeus frame rate hyppii"
 
 #: settings/#match-the-tvs-frame-rate
@@ -4133,7 +4133,7 @@ msgstr "Jotkin televisiot pimenevät hetkeksi vaihtaessaan. Mitään ei tapahdu,
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
-msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
+msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency late early voice voices"
 msgstr "ääni huulisynkka eri tahdissa edellä jäljessä bluetooth soundbar viive epäsynkassa tahtia ääniviive äänenviive viivästys viiveellä kuulokkeiden synkronointi lip sync"
 
 #: settings/#sound-delay
@@ -4153,12 +4153,12 @@ msgid "3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)"
 msgstr "Enintään 3 sekuntia aikaisemmin tai myöhemmin, 0,05 sekunnin (50 ms) välein"
 
 #: settings/#sound-delay
-msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>Sound</a>."
-msgstr "Asetus koskee kaikkea, mitä katsot tällä laitteella. Sama säätö on myös soittimessa, joten voit muuttaa sitä katsellessasi: <a>Ääni</a>."
+msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>{Audio}</a>."
+msgstr "Asetus koskee kaikkea, mitä katsot tällä laitteella. Sama säätö on myös soittimessa, joten voit muuttaa sitä katsellessasi: <a>{Audio}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
-msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
+msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet keeps stopping stops pauses choppy laggy"
 msgstr "puskurointi puskuri pätkii jumittaa jäätyy takkuaa lataa hidas netti buffering tökkii katkeilee lagaa lagittaa takkuilee pätkiminen bufferointi isompi sovellus ääni"
 
 #: settings/#playback-buffer
@@ -4360,7 +4360,7 @@ msgstr "Vielä edessä olevat muistutukset, ja jokaisen kohdalla painike sen per
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
 msgstr "määritä painikkeet nuolinäppäimet kaukosäädin muokkaa pikavalinta dpad napit kapula ohjain remote pikanäppäimet painikkeiden nappien miten vaihdan"
 
 #: settings/#remote-buttons
@@ -4541,7 +4541,7 @@ msgstr "0–30 minuuttia"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
-msgid "padding post-roll overrun after end cut off missing"
+msgid "padding post-roll overrun after end cut off missing stops too early"
 msgstr "loppu myöhään venyy katkeaa puuttuu pelivara loppuu kesken liian lyhyt pidempään jatkoaika myöhemmin leffan aikaisin"
 
 #: settings/#end-late
@@ -4783,7 +4783,7 @@ msgstr "Uudella laitteella tämä on ensimmäisellä sivulla nimellä ”{Copy f
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
-msgid "nas cloud sync smb nfs all devices"
+msgid "nas cloud sync smb nfs all devices two tvs several every tv"
 msgstr "nas pilvi synkronointi smb nfs kaikki laitteet synkkaan synkkaus sync pilvipalvelu samat"
 
 #: settings/#sync-now
@@ -5083,7 +5083,7 @@ msgstr "Palkki ja luettelo"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
-msgid "reload update channels guide missing empty"
+msgid "reload update channels guide missing empty playlist gone disappeared"
 msgstr "lataa uudelleen päivitä kanavat opas puuttuu tyhjä kanavalistan kanavien soittolista hävisi katosi palautan virkistä miten päivitän hävinneet"
 
 #: settings/#refresh
@@ -5306,7 +5306,7 @@ msgid "autotune switch channel reminder automatically"
 msgstr "automaattinen kanavanvaihto vaihda kanava itsestään muistutus autotune kanavaa vaihtuu"
 
 #: settings/#remind-me-and-switch
-msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
+msgid "Goes to the channel by itself when the programme begins. A small window counts down 10 seconds first, and “{Stay here}” stops it."
 msgstr "Vaihtaa itsestään kanavalle, kun ohjelma alkaa. Ensin näytölle tulee 10 sekunnin laskuri, ja ”{Stay here}” keskeyttää sen."
 
 #: settings/#remind-me-and-switch
@@ -5461,7 +5461,7 @@ msgstr "Valitsee toisen kielen, jos kanavalla on useita, tai kytkee äänen pois
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
-msgid "resolution sd hd fhd 4k stream variant backup"
+msgid "resolution sd hd fhd 4k stream variant backup better picture blurry sharp"
 msgstr "resoluutio tarkkuus sd hd fhd 4k kopio varakanava huono parempi kuvanlaatua kuvanlaadun vaihdan sumea epätarkka epäselvä suttuinen laske"
 
 #: settings/#quality
@@ -5513,7 +5513,7 @@ msgstr "Se jatkuu, kunnes pysäytät sen. <a>Sama oppaassa</a> päättyy ohjelma
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
-msgid "split screen"
+msgid "split screen two channels at once games same time side by side"
 msgstr "jaettu näyttö multiview monta kanavaa yhtä aikaa kaksi useampi ruutua ruudunjako samaan aikaan peliä multi-view split screen"
 
 #: settings/#player-multiview
@@ -5734,7 +5734,7 @@ msgstr "Hyppää 15 sekuntia. Kun pidät kaukosäätimen painiketta pohjassa, ke
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
-msgid "continue start over position"
+msgid "continue start over position watching"
 msgstr "jatka katselua aloita alusta kohta kesken elokuvaa leffaa jäin katsomista kohdasta muista"
 
 #: settings/#film-resume
@@ -6012,7 +6012,7 @@ msgid "Each profile has its own list of what was watched, and films go on where 
 msgstr "Jokaisella profiililla on oma luettelo katsotuista, ja elokuvat jatkuvat siitä, mihin kyseinen henkilö jäi."
 
 #: settings/#add-profile
-msgid "Your place in a series is always somebody else’s."
+msgid "A series always goes on where somebody else stopped."
 msgstr "Sarjassa olet aina siinä kohdassa, johon joku muu jäi."
 
 #: settings/#add-profile
@@ -6323,12 +6323,12 @@ msgid "{Settings} → {TV guide} → “{Update all}”. A large guide takes a f
 msgstr "{Settings} → {TV guide} → ”{Update all}”. Suuri opas vie muutaman minuutin; voit poistua sivulta sillä välin."
 
 #: help/#guide
-msgid "Switch on a free guide for your country"
-msgstr "Ota käyttöön ilmainen opas maallesi"
+msgid "Switch on a free guide"
+msgstr "Ota käyttöön ilmainen opas"
 
 #: help/#guide
-msgid "On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
-msgstr "Samalla sivulla. OpenTV kohdistaa kanavasi nimen perusteella. Opas tulee palvelimelta, joka ei ole meidän, joten se ladataan vasta, kun sallit sen."
+msgid "On the same page, for the UK, the USA, Canada and Australia. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
+msgstr "Samalla sivulla, Ison-Britannian, USA:n, Kanadan ja Australian kanaville. OpenTV kohdistaa kanavasi nimen perusteella. Opas tulee palvelimelta, joka ei ole meidän, joten se ladataan vasta, kun sallit sen."
 
 #: help/#guide
 msgid "Add a guide of your own"
@@ -6503,8 +6503,8 @@ msgid "What is an EPG?"
 msgstr "Mikä on EPG?"
 
 #: help/#faq
-msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>a free one for your country</a>."
-msgstr "Sähköinen ohjelmaopas: mitä tulee nyt, mitä seuraavaksi ja mitä huomenna. Monet palveluntarjoajat lähettävät sellaisen. Jos omasi ei lähetä, OpenTV lukee oppaan mistä tahansa XMLTV-osoitteesta tai <a>ilmaisen oppaan maallesi</a>."
+msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>one of the free ones</a> for the UK, the USA, Canada and Australia."
+msgstr "Sähköinen ohjelmaopas: mitä tulee nyt, mitä seuraavaksi ja mitä huomenna. Monet palveluntarjoajat lähettävät sellaisen. Jos omasi ei lähetä, OpenTV lukee oppaan mistä tahansa XMLTV-osoitteesta tai <a>jonkin ilmaisista oppaista</a> Ison-Britannian, USA:n, Kanadan ja Australian kanaville."
 
 #: help/#faq
 msgid "Is IPTV legal?"
@@ -6643,8 +6643,8 @@ msgid "How do I hide what I never watch?"
 msgstr "Miten piilotan sen, mitä en koskaan katso?"
 
 #: help/#faq
-msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” removes everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
-msgstr "Yksittäiset kanavat kohdassa {Settings} → {Channels}, kokonaiset kategoriat kohdassa {Settings} → {Categories}. ”{Hide by prefix}” ottaa pois näkyvistä kaiken, jonka edessä on sama tunniste, esimerkiksi <code>US|</code>. Mitään ei poisteta, ja voit palauttaa kaiken."
+msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” hides everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
+msgstr "Yksittäiset kanavat kohdassa {Settings} → {Channels}, kokonaiset kategoriat kohdassa {Settings} → {Categories}. ”{Hide by prefix}” piilottaa kaiken, jonka edessä on sama tunniste, esimerkiksi <code>US|</code>. Mitään ei poisteta, ja voit palauttaa kaiken."
 
 #: help/#faq
 msgid "Can I lock channels for my children?"

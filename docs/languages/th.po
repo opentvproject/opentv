@@ -1346,12 +1346,12 @@ msgid "OpenTV uses your provider’s guide by itself and takes any XMLTV address
 msgstr "OpenTV ใช้ผังรายการของผู้ให้บริการโดยอัตโนมัติ และเพิ่มที่อยู่ XMLTV อื่นได้ด้วย แม้บีบอัดเป็น .gz, .xz หรือ .zip ก็ได้ ผังแต่ละชุดอัปเดตหรือปิดแยกกันได้"
 
 #: features/#live
-msgid "A free guide for your country"
-msgstr "ผังรายการฟรีของประเทศคุณ"
+msgid "Free guides for some countries"
+msgstr "ผังรายการฟรีสำหรับบางประเทศ"
 
 #: features/#live
-msgid "If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so."
-msgstr "ถ้าผู้ให้บริการไม่ส่งผังมา คุณเปิดผังฟรีใช้ได้ ผังนี้มาจากเซิร์ฟเวอร์ของคนอื่น จึงโหลดเฉพาะเมื่อคุณสั่งเท่านั้น"
+msgid "If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so."
+msgstr "ถ้าผู้ให้บริการไม่ส่งผังมา คุณเปิดใช้ผังฟรีสำหรับสหราชอาณาจักร สหรัฐอเมริกา แคนาดา หรือออสเตรเลียได้ ผังนี้มาจากเซิร์ฟเวอร์ของคนอื่น จึงโหลดเฉพาะเมื่อคุณสั่งเท่านั้น"
 
 #: features/#live
 msgid "Put a wrong guide right"
@@ -2991,7 +2991,7 @@ msgstr "ถ้าเซิร์ฟเวอร์ของคุณเองไ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
-msgid "xtream codes login add host port username password server url"
+msgid "xtream codes login add host port username password server url second another provider"
 msgstr "xtream codes ล็อกอิน host port username password url เซิร์ฟเวอร์ ล็อคอินไม่ได้ ล๊อคอิน ล๊อกอิน ใส่ยูสเซอร์ พาสเวิร์ด login รหัสไม่ถูกต้อง"
 
 #: settings/#xtream-login
@@ -3000,7 +3000,7 @@ msgstr "ข้อมูลเข้าสู่ระบบที่ผู้ใ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local"
+msgid "m3u8 playlist file url link add local second another provider"
 msgstr "m3u m3u8 เพลย์ลิสต์ playlist ไฟล์ ลิงก์ url เพิ่ม ใส่ลิ้งค์ เพิ่มลิงค์ เพลลิสต์ เพิ่มลิสต์ วิธีเพิ่มช่อง ใส่ช่อง วางลิงค์ ใส่ลิงค์ตรงไหน ใส่ลิงก์ตรงไหน"
 
 #: settings/#m3u-playlist
@@ -3009,8 +3009,8 @@ msgstr "ที่อยู่ของเพลย์ลิสต์ .m3u หร
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
-msgid "mac portal ministra mag stb emu"
-msgstr "mac portal พอร์ทัล ministra mag stb emu macaddress แมคแอดเดรส"
+msgid "mac portal ministra mag stb"
+msgstr "mac portal พอร์ทัล ministra mag stb macaddress แมคแอดเดรส"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3445,7 +3445,7 @@ msgstr "หน้าเว็บจากทีวีหรือโทรศั
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
-msgid "rename channel edit name sort order browser pc computer laptop web"
+msgid "rename channel edit name sort order browser pc computer laptop web change position"
 msgstr "เปลี่ยนชื่อช่อง แก้ชื่อ เรียงลำดับ เบราว์เซอร์ คอมพิวเตอร์ แล็ปท็อป เว็บ จัดเรียงช่อง เรียงลำดับช่อง จัดลำดับช่อง ย้ายช่อง เลื่อนช่อง สลับตำแหน่งช่อง แก้ชื่อช่อง ตั้งชื่อช่อง จัดช่อง"
 
 #: settings/#manager-channels
@@ -3559,7 +3559,7 @@ msgstr "{Settings} → {Display & playback} หัวข้อ “{Appearance}�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
-msgid "color theme accent skin"
+msgid "color theme accent skin change colour colours design look"
 msgstr "ธีมสี เปลี่ยนสี สีแอป สีปุ่ม color theme accent skin ตีม เปลี่ยนธีม สีเมนู สีธีม"
 
 #: settings/#colour-theme
@@ -3610,7 +3610,7 @@ msgstr "ทีวีไม่มีแถบแบบนี้ จึงไม�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
-msgid "zoom scale font text bigger smaller letters too small too big"
+msgid "zoom scale font text bigger smaller letters too small too big change"
 msgstr "ซูม ตัวอักษร ใหญ่ขึ้น เล็กลง ตัวหนังสือเล็กเกินไป ใหญ่เกินไป ปรับขนาดตัวอักษร ปรับขนาดตัวหนังสือ ขยายตัวหนังสือ ขยายตัวอักษร ขยายเมนู เมนูเล็ก มองไม่เห็น คนแก่ ฟอนต์ ผู้สูงอายุ อ่านไม่ออก สายตาไม่ดี ตัวอักษรใหญ่ ตัวหนังสือใหญ่ขึ้น"
 
 #: settings/#interface-size
@@ -4090,8 +4090,8 @@ msgid "A channel that another player handles better."
 msgstr "ช่องที่เครื่องเล่นอื่นเล่นได้ดีกว่า"
 
 #: settings/#play-channels-in-an-external-player
-msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>Open in another player</a>."
-msgstr "กดช่องค้างไว้แล้วเลือก “{Watch in OpenTV}” ถ้าอยากดูใน OpenTV สักครั้ง ภาพยนตร์และตอนต่าง ๆ มีปุ่มของตัวเอง อ่านต่อที่ <a>เปิดในเครื่องเล่นภายนอก</a>"
+msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>{Open in external player}</a>."
+msgstr "กดช่องค้างไว้แล้วเลือก “{Watch in OpenTV}” ถ้าอยากดูใน OpenTV สักครั้ง ภาพยนตร์และตอนต่าง ๆ มีปุ่มของตัวเอง อ่านต่อที่ <a>{Open in external player}</a>"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
@@ -4112,7 +4112,7 @@ msgstr "ปุ่มลูกศรมี <a>หน้าของตัวเ�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
-msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
+msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz football sport choppy"
 msgstr "afr เฟรมเรต refresh rate ภาพกระตุก สะดุด 50hz 60hz 24p ดูบอลกระตุก ภาพไม่ลื่น ภาพเคลื่อนไหวกระตุก framerate รีเฟรชเรท"
 
 #: settings/#match-the-tvs-frame-rate
@@ -4133,7 +4133,7 @@ msgstr "ทีวีบางรุ่นจะดับไปครู่หน
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
-msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
+msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency late early voice voices"
 msgstr "เสียงไม่ตรงปาก ลิปซิงค์ เสียงช้า เสียงเร็ว บลูทูธ ซาวด์บาร์ ภาพกับเสียงไม่ตรงกัน เสียงไม่ตรงกับภาพ เสียงช้ากว่าภาพ เสียงมาก่อนภาพ ปากไม่ตรงกับเสียง เสียงดีเลย์ lipsync soundbar bluetooth ลำโพงบลูทูธ audiodelay เสียงไม่ซิงค์ เสียงเร็วกว่าภาพ ปากกับเสียงไม่ตรงกัน"
 
 #: settings/#sound-delay
@@ -4153,12 +4153,12 @@ msgid "3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)"
 msgstr "เร็วขึ้น 3 วินาทีถึงช้าลง 3 วินาที ปรับทีละ 0.05 วินาที (50 มิลลิวินาที)"
 
 #: settings/#sound-delay
-msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>Sound</a>."
-msgstr "ค่านี้จำไว้ใช้กับทุกอย่างบนอุปกรณ์นี้ ในเครื่องเล่นก็มีให้ตั้งขณะดู: <a>เสียง</a>"
+msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>{Audio}</a>."
+msgstr "ค่านี้จำไว้ใช้กับทุกอย่างบนอุปกรณ์นี้ ในเครื่องเล่นก็มีให้ตั้งขณะดู: <a>{Audio}</a>"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
-msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
+msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet keeps stopping stops pauses choppy laggy"
 msgstr "บัฟเฟอร์ IPTV กระตุก ค้าง สะดุด โหลดนาน เน็ตช้า buffering หมุนตลอด โหลดช้า โหลดไม่ขึ้น ดูไม่ลื่น ติดๆดับๆ แลค lag อืด บัพเฟอร์ ขึ้นหมุนๆ ภาพสะดุดบ่อย หมุนโหลดนาน"
 
 #: settings/#playback-buffer
@@ -4360,7 +4360,7 @@ msgstr "การแจ้งเตือนที่ยังมาไม่ถ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
 msgstr "ปุ่มรีโมต ปุ่มลูกศร ตั้งปุ่มเอง กำหนดปุ่ม ทางลัด d-pad ตั้งค่ารีโมท ตั้งค่าปุ่มรีโมท เปลี่ยนปุ่มรีโมท ปุ่มขึ้นลง ช่องเปลี่ยนเอง เผลอกดเปลี่ยนช่อง กดโดน remote เปลี่ยนช่องเอง"
 
 #: settings/#remote-buttons
@@ -4541,7 +4541,7 @@ msgstr "0 ถึง 30 นาที"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
-msgid "padding post-roll overrun after end cut off missing"
+msgid "padding post-roll overrun after end cut off missing stops too early"
 msgstr "เผื่อเวลา ท้ายรายการขาด ตอนจบขาด รายการเกินเวลา จบช้า อัดเผื่อเวลา อัดไม่จบ อัดไม่ครบ อัดขาด บอลต่อเวลา"
 
 #: settings/#end-late
@@ -4783,7 +4783,7 @@ msgstr "บนเครื่องใหม่จะอยู่ในหน้
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
-msgid "nas cloud sync smb nfs all devices"
+msgid "nas cloud sync smb nfs all devices two tvs several every tv"
 msgstr "nas cloud ซิงค์ smb nfs ทุกอุปกรณ์ sync ซิงก์ ซิงค์ข้อมูล ซิงค์ทุกเครื่อง"
 
 #: settings/#sync-now
@@ -5083,7 +5083,7 @@ msgstr "แถบด้านบนและรายการด้านซ้
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
-msgid "reload update channels guide missing empty"
+msgid "reload update channels guide missing empty playlist gone disappeared"
 msgstr "โหลดใหม่ อัปเดตช่อง ผังรายการ หาย ว่าง ช่องไม่ขึ้น ช่องไม่มา ไม่มีช่อง ช่องว่าง โหลดช่องใหม่ ดึงช่องใหม่ อัพเดทช่อง รีเฟรชช่อง รีโหลด refresh"
 
 #: settings/#refresh
@@ -5306,7 +5306,7 @@ msgid "autotune switch channel reminder automatically"
 msgstr "เปลี่ยนช่องอัตโนมัติ เตือน สลับช่อง autotune เปลี่ยนช่องให้เอง"
 
 #: settings/#remind-me-and-switch
-msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
+msgid "Goes to the channel by itself when the programme begins. A small window counts down 10 seconds first, and “{Stay here}” stops it."
 msgstr "เปลี่ยนไปที่ช่องนั้นเองเมื่อรายการเริ่ม จะมีหน้าต่างเล็กนับถอยหลัง 10 วินาทีก่อน กด “{Stay here}” เพื่อยกเลิก"
 
 #: settings/#remind-me-and-switch
@@ -5461,7 +5461,7 @@ msgstr "เลือกภาษาอื่นถ้าช่องมีหล
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
-msgid "resolution sd hd fhd 4k stream variant backup"
+msgid "resolution sd hd fhd 4k stream variant backup better picture blurry sharp"
 msgstr "ความละเอียด sd hd fhd 4k สตรีม สำรอง ความคมชัด ภาพไม่ชัด ภาพเบลอ ภาพแตก ปรับความชัด ลดความชัด เปลี่ยนความละเอียด ปรับความละเอียด ลดความละเอียด ปรับภาพให้ชัด เลือกความชัด"
 
 #: settings/#quality
@@ -5513,7 +5513,7 @@ msgstr "บันทึกต่อไปจนกว่าคุณจะกด
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
-msgid "split screen"
+msgid "split screen two channels at once games same time side by side"
 msgstr "แบ่งจอ ดูหลายช่อง หลายจอ สี่จอ split screen multiview แบ่งหน้าจอ แยกจอ สองจอ 2จอ 4จอ ดูสองช่องพร้อมกัน ดูหลายช่องพร้อมกัน ดูพร้อมกัน ดูบอลสองคู่ ดูสองช่องในจอเดียว 2 4"
 
 #: settings/#player-multiview
@@ -5734,7 +5734,7 @@ msgstr "ข้ามทีละ 15 วินาที บนรีโมต ก
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
-msgid "continue start over position"
+msgid "continue start over position watching"
 msgstr "ดูต่อ ดูค้าง เริ่มใหม่ ดูตั้งแต่ต้น resume ดูต่อจากเดิม ดูต่อจากครั้งที่แล้ว จำที่ดูค้าง จำว่าดูถึงไหน ดูใหม่ เริ่มใหม่ตั้งแต่ต้น"
 
 #: settings/#film-resume
@@ -6012,7 +6012,7 @@ msgid "Each profile has its own list of what was watched, and films go on where 
 msgstr "แต่ละโปรไฟล์มีรายการที่ดูแล้วของตัวเอง และภาพยนตร์ดูต่อจากจุดที่คนนั้นหยุด"
 
 #: settings/#add-profile
-msgid "Your place in a series is always somebody else’s."
+msgid "A series always goes on where somebody else stopped."
 msgstr "เปิดซีรีส์ทีไรก็ไปต่อตรงที่คนอื่นดูค้างไว้ทุกที"
 
 #: settings/#add-profile
@@ -6323,12 +6323,12 @@ msgid "{Settings} → {TV guide} → “{Update all}”. A large guide takes a f
 msgstr "{Settings} → {TV guide} → “{Update all}” ผังขนาดใหญ่ใช้เวลาสองสามนาที ระหว่างนั้นออกจากหน้านี้ได้"
 
 #: help/#guide
-msgid "Switch on a free guide for your country"
-msgstr "เปิดผังรายการฟรีของประเทศคุณ"
+msgid "Switch on a free guide"
+msgstr "เปิดผังรายการฟรี"
 
 #: help/#guide
-msgid "On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
-msgstr "อยู่ในหน้าเดียวกัน OpenTV จับคู่ช่องของคุณตามชื่อ ผังนี้มาจากเซิร์ฟเวอร์ที่ไม่ใช่ของเรา จึงโหลดเมื่อคุณอนุญาตเท่านั้น"
+msgid "On the same page, for the UK, the USA, Canada and Australia. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
+msgstr "อยู่ในหน้าเดียวกัน มีสำหรับสหราชอาณาจักร สหรัฐอเมริกา แคนาดา และออสเตรเลีย OpenTV จับคู่ช่องของคุณตามชื่อ ผังนี้มาจากเซิร์ฟเวอร์ที่ไม่ใช่ของเรา จึงโหลดเมื่อคุณอนุญาตเท่านั้น"
 
 #: help/#guide
 msgid "Add a guide of your own"
@@ -6503,8 +6503,8 @@ msgid "What is an EPG?"
 msgstr "EPG คืออะไร"
 
 #: help/#faq
-msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>a free one for your country</a>."
-msgstr "คือผังรายการอิเล็กทรอนิกส์: ตอนนี้ฉายอะไร ต่อไปคืออะไร และพรุ่งนี้มีอะไร ผู้ให้บริการหลายรายส่งมาให้ ถ้าของคุณไม่ส่ง OpenTV อ่านผังจากที่อยู่ XMLTV ใดก็ได้ หรือ <a>ผังฟรีของประเทศคุณ</a>"
+msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>one of the free ones</a> for the UK, the USA, Canada and Australia."
+msgstr "คือผังรายการอิเล็กทรอนิกส์: ตอนนี้ฉายอะไร ต่อไปคืออะไร และพรุ่งนี้มีอะไร ผู้ให้บริการหลายรายส่งมาให้ ถ้าของคุณไม่ส่ง OpenTV อ่านผังจากที่อยู่ XMLTV ใดก็ได้ หรือใช้<a>ผังฟรี</a>สำหรับสหราชอาณาจักร สหรัฐอเมริกา แคนาดา และออสเตรเลีย"
 
 #: help/#faq
 msgid "Is IPTV legal?"
@@ -6643,7 +6643,7 @@ msgid "How do I hide what I never watch?"
 msgstr "ซ่อนสิ่งที่ไม่เคยดูอย่างไร"
 
 #: help/#faq
-msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” removes everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
+msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” hides everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
 msgstr "ซ่อนทีละช่องได้ที่ {Settings} → {Channels} และซ่อนทั้งหมวดหมู่ได้ที่ {Settings} → {Categories} ส่วน “{Hide by prefix}” ใช้ซ่อนทุกช่องที่มีแท็กเดียวกันนำหน้า เช่น <code>US|</code> ไม่มีอะไรถูกลบ และเอากลับมาได้ทั้งหมด"
 
 #: help/#faq

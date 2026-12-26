@@ -1346,12 +1346,12 @@ msgid "OpenTV uses your provider’s guide by itself and takes any XMLTV address
 msgstr "OpenTV sağlayıcınızın rehberini kendiliğinden kullanır, üstüne .gz, .xz veya .zip olarak paketlenmiş olanlar dahil her XMLTV adresini de kabul eder. Her rehber tek başına güncellenebilir veya kapatılabilir."
 
 #: features/#live
-msgid "A free guide for your country"
-msgstr "Ülkeniz için ücretsiz rehber"
+msgid "Free guides for some countries"
+msgstr "Bazı ülkeler için ücretsiz rehberler"
 
 #: features/#live
-msgid "If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so."
-msgstr "Sağlayıcınız rehber göndermiyorsa ücretsiz bir tanesini açabilirsiniz. Başkasının sunucusundan geldiği için yalnızca siz isterseniz yüklenir."
+msgid "If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so."
+msgstr "Sağlayıcınız rehber göndermiyorsa Birleşik Krallık, ABD, Kanada veya Avustralya için ücretsiz bir tanesini açabilirsiniz. Başkasının sunucusundan geldiği için yalnızca siz isterseniz yüklenir."
 
 #: features/#live
 msgid "Put a wrong guide right"
@@ -2991,7 +2991,7 @@ msgstr "Kendi sunucunuz giriş bilgilerini artık kabul etmiyorsa burada bildiri
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
-msgid "xtream codes login add host port username password server url"
+msgid "xtream codes login add host port username password server url second another provider"
 msgstr "xtream codes giriş ekle sunucu adresi port kullanıcı adı şifre yapma yapamıyorum login username password oturum açma hatası host kodları extream giremiyorum başarısız iptv"
 
 #: settings/#xtream-login
@@ -3000,7 +3000,7 @@ msgstr "Çoğu sağlayıcının gönderdiği giriş: sunucu adresi, kullanıcı 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local"
+msgid "m3u8 playlist file url link add local second another provider"
 msgstr "m3u m3u8 kanal listesi dosyası url bağlantısı link yükleme ekleme playlist iptv linki girme nereye yazılır nasıl eklenir seçme bedava ücretsiz çalışmıyor geçersiz dosyadan yüklenmiyor açılmıyor"
 
 #: settings/#m3u-playlist
@@ -3009,8 +3009,8 @@ msgstr "Bir .m3u veya .m3u8 listesinin adresi ya da cihazda kayıtlı bir liste 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
-msgid "mac portal ministra mag stb emu"
-msgstr "mac portal ministra mag stb emu stalker url girme nerede değiştirme cihazı bulurum"
+msgid "mac portal ministra mag stb"
+msgstr "mac portal ministra mag stb stalker url girme nerede değiştirme cihazı bulurum"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3445,7 +3445,7 @@ msgstr "TV’nizin veya telefonunuzun aynı Wi-Fi’deki başka bir cihaza göst
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
-msgid "rename channel edit name sort order browser pc computer laptop web"
+msgid "rename channel edit name sort order browser pc computer laptop web change position"
 msgstr "kanal adı değiştirme sıralama düzenleme tarayıcı bilgisayar dizüstü web ismi yerini alfabetik pc bozuldu koyma yeniden isimleri"
 
 #: settings/#manager-channels
@@ -3559,7 +3559,7 @@ msgstr "{Settings} → {Display & playback}, “{Appearance}” altında"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
-msgid "color theme accent skin"
+msgid "color theme accent skin change colour colours design look"
 msgstr "renk teması vurgu rengi görünüm theme değiştirme renkleri arka plan uygulama menü tasarım"
 
 #: settings/#colour-theme
@@ -3610,7 +3610,7 @@ msgstr "TV’de böyle çubuklar olmadığı için orada bu ayar yoktur."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
-msgid "zoom scale font text bigger smaller letters too small too big"
+msgid "zoom scale font text bigger smaller letters too small too big change"
 msgstr "büyüt küçült yazı boyutu harfler çok küçük zoom büyütme küçültme tipi font okunmuyor okuyamıyorum menü simgeler her şey punto yaşlı yazıları okunuyor zor"
 
 #: settings/#interface-size
@@ -4090,8 +4090,8 @@ msgid "A channel that another player handles better."
 msgstr "Başka bir oynatıcının daha iyi başa çıktığı bir kanal."
 
 #: settings/#play-channels-in-an-external-player
-msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>Open in another player</a>."
-msgstr "Bir kereliğine burada izlemek isterseniz kanalı basılı tutup “{Watch in OpenTV}” seçeneğini seçin. Filmlerin ve bölümlerin bunun için kendi düğmesi var, bkz. <a>Başka oynatıcıda açma</a>."
+msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>{Open in external player}</a>."
+msgstr "Bir kereliğine burada izlemek isterseniz kanalı basılı tutup “{Watch in OpenTV}” seçeneğini seçin. Filmlerin ve bölümlerin bunun için kendi düğmesi var, bkz. <a>{Open in external player}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
@@ -4112,7 +4112,7 @@ msgstr "Ok tuşlarının <a>kendi sayfası</a> var."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
-msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
+msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz football sport choppy"
 msgstr "kare hızı yenileme hızı titreme takılan hareket 50hz 60hz afr fps top takılıyor donuyor değil hertz atlıyor"
 
 #: settings/#match-the-tvs-frame-rate
@@ -4133,7 +4133,7 @@ msgstr "Bazı TV’ler geçiş sırasında bir an kararır. TV’nin sunacağı 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
-msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
+msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency late early voice voices"
 msgstr "ses gecikmesi kayması dudak senkronu uyumsuz bluetooth soundbar hoparlör önde geride geliyor uymuyor gecikiyor kayıyor senkronizasyon bozuk sistemi amfi konuşma arkada farkı"
 
 #: settings/#sound-delay
@@ -4153,12 +4153,12 @@ msgid "3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)"
 msgstr "3 saniye erken ile 3 saniye geç arası, 0,05 saniyelik (50 ms) adımlarla"
 
 #: settings/#sound-delay
-msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>Sound</a>."
-msgstr "Bu cihazdaki her şey için saklanır. Oynatıcıda da var, izlerken ayarlayabilirsiniz: <a>Ses</a>."
+msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>{Audio}</a>."
+msgstr "Bu cihazdaki her şey için saklanır. Oynatıcıda da var, izlerken ayarlayabilirsiniz: <a>{Audio}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
-msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
+msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet keeps stopping stops pauses choppy laggy"
 msgstr "donma donuyor takılma takılıyor kasma kasıyor önbellek tampon buffering yavaş internet yükleniyor kesiliyor kesinti kopuyor daire lag arabellek sürekli neden dizi gidip geliyor kopma tekliyor yavaşlıyor takılıp kalıyor bölünüyor televizyon"
 
 #: settings/#playback-buffer
@@ -4360,7 +4360,7 @@ msgstr "Henüz zamanı gelmemiş hatırlatmalar, her birini iptal etme düğmesi
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
 msgstr "tuş atama yön tuşları ok tuşları özelleştirme kısayol kumanda hangi yapar değişiyor istemeden kazara değişmesin ayarları değiştirme basma renkli"
 
 #: settings/#remote-buttons
@@ -4541,7 +4541,7 @@ msgstr "0 ile 30 dakika arası"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
-msgid "padding post-roll overrun after end cut off missing"
+msgid "padding post-roll overrun after end cut off missing stops too early"
 msgstr "geç bitme pay sonu kesiliyor uzayan maç kayıt kaydın yok eksik süresini uzatma uzarsa erken"
 
 #: settings/#end-late
@@ -4783,7 +4783,7 @@ msgstr "Yeni bir cihazda bu, ilk sayfada “{Copy from another device}” olarak
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
-msgid "nas cloud sync smb nfs all devices"
+msgid "nas cloud sync smb nfs all devices two tvs several every tv"
 msgstr "nas bulut senkronizasyon smb nfs tüm cihazlar cloud eşitleme etme iki tv aynı eşleştirme telefon liste"
 
 #: settings/#sync-now
@@ -5083,7 +5083,7 @@ msgstr "Üst çubuk ve liste"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
-msgid "reload update channels guide missing empty"
+msgid "reload update channels guide missing empty playlist gone disappeared"
 msgstr "yenileme güncelleme kanallar rehber eksik boş gelmiyor yüklenmiyor yok gitti görünmüyor gözükmüyor çıkmıyor bazı tarama refresh tekrar hiç kanalları filmleri bulunamadı kayboldu"
 
 #: settings/#refresh
@@ -5306,7 +5306,7 @@ msgid "autotune switch channel reminder automatically"
 msgstr "otomatik kanal değiştir hatırlatma program başlayınca geç atlıyor saatinde değiştirme kendine değişiyor"
 
 #: settings/#remind-me-and-switch
-msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
+msgid "Goes to the channel by itself when the programme begins. A small window counts down 10 seconds first, and “{Stay here}” stops it."
 msgstr "Program başlayınca kanala kendiliğinden geçer. Önce ekranda 10 saniyelik bir geri sayım görünür; “{Stay here}” bunu durdurur."
 
 #: settings/#remind-me-and-switch
@@ -5461,7 +5461,7 @@ msgstr "Kanalda birkaç dil varsa başka bir dil seçer ya da sesi kapatır. “
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
-msgid "resolution sd hd fhd 4k stream variant backup"
+msgid "resolution sd hd fhd 4k stream variant backup better picture blurry sharp"
 msgstr "çözünürlük sd hd fhd 4k yayın kopyası yedek düşürme artırma yükseltme değiştirme ayarı bulanık net resim uhd kötü full yapma ayarları açılmıyor düşük flu netleştirme"
 
 #: settings/#quality
@@ -5513,7 +5513,7 @@ msgstr "Siz durdurana kadar sürer. Rehberdeki <a>aynısı</a> ise program bitin
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
-msgid "split screen"
+msgid "split screen two channels at once games same time side by side"
 msgstr "ekran bölme bölünmüş ekran çoklu izleme multiview iki maç birden aynı anda 2 4 split screen mozaik ikiye çift fazla"
 
 #: settings/#player-multiview
@@ -5734,7 +5734,7 @@ msgstr "15’er saniye atlar. Kumandada düğmeyi basılı tutunca giderek hızl
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
-msgid "continue start over position"
+msgid "continue start over position watching"
 msgstr "devam et baştan başla kaldığım yer etme izleme başlatma sıfırdan hatırlamıyor yeniden yarım kalan yeri"
 
 #: settings/#film-resume
@@ -6012,8 +6012,8 @@ msgid "Each profile has its own list of what was watched, and films go on where 
 msgstr "Her profilin kendi izlenenler listesi vardır ve filmler o kişinin bıraktığı yerden devam eder."
 
 #: settings/#add-profile
-msgid "Your place in a series is always somebody else’s."
-msgstr "Bir dizide kaldığınız yeri hep başkası değiştiriyor."
+msgid "A series always goes on where somebody else stopped."
+msgstr "Dizi hep başkasının kaldığı yerden devam ediyor."
 
 #: settings/#add-profile
 msgid "The name with the little person: at the bottom of the side menu, or at the top on a phone"
@@ -6323,12 +6323,12 @@ msgid "{Settings} → {TV guide} → “{Update all}”. A large guide takes a f
 msgstr "{Settings} → {TV guide} → “{Update all}”. Büyük bir rehber birkaç dakika sürer; bu arada sayfadan çıkabilirsiniz."
 
 #: help/#guide
-msgid "Switch on a free guide for your country"
-msgstr "Ülkeniz için ücretsiz bir rehber açın"
+msgid "Switch on a free guide"
+msgstr "Ücretsiz bir rehber açın"
 
 #: help/#guide
-msgid "On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
-msgstr "Aynı sayfada. OpenTV kanallarınızı adlarına göre eşleştirir. Rehber bize ait olmayan bir sunucudan geldiği için yalnızca izin verdiğinizde yüklenir."
+msgid "On the same page, for the UK, the USA, Canada and Australia. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
+msgstr "Aynı sayfada; Birleşik Krallık, ABD, Kanada ve Avustralya için. OpenTV kanallarınızı adlarına göre eşleştirir. Rehber bize ait olmayan bir sunucudan geldiği için yalnızca izin verdiğinizde yüklenir."
 
 #: help/#guide
 msgid "Add a guide of your own"
@@ -6503,8 +6503,8 @@ msgid "What is an EPG?"
 msgstr "EPG nedir?"
 
 #: help/#faq
-msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>a free one for your country</a>."
-msgstr "Elektronik program rehberi: şu an ne yayında, sırada ne var, yarın ne olacak. Birçok sağlayıcı bir tane gönderir. Sizinki göndermiyorsa OpenTV herhangi bir XMLTV adresinden ya da <a>ülkeniz için ücretsiz bir rehberden</a> okur."
+msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>one of the free ones</a> for the UK, the USA, Canada and Australia."
+msgstr "Elektronik program rehberi: şu an ne yayında, sırada ne var, yarın ne olacak. Birçok sağlayıcı bir tane gönderir. Sizinki göndermiyorsa OpenTV rehberi herhangi bir XMLTV adresinden ya da Birleşik Krallık, ABD, Kanada ve Avustralya için olan <a>ücretsiz rehberlerin birinden</a> okur."
 
 #: help/#faq
 msgid "Is IPTV legal?"
@@ -6643,8 +6643,8 @@ msgid "How do I hide what I never watch?"
 msgstr "Hiç izlemediklerimi nasıl gizlerim?"
 
 #: help/#faq
-msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” removes everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
-msgstr "Tek tek kanalları {Settings} → {Channels}, kategorileri toptan {Settings} → {Categories} bölümünden gizlersiniz. “{Hide by prefix}” önünde <code>US|</code> gibi aynı etiket olan her şeyi kaldırır. Hiçbir şey silinmez, hepsini geri getirebilirsiniz."
+msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” hides everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
+msgstr "Tek tek kanalları {Settings} → {Channels}, kategorileri toptan {Settings} → {Categories} bölümünden gizlersiniz. “{Hide by prefix}” önünde <code>US|</code> gibi aynı etiket olan her şeyi gizler. Hiçbir şey silinmez, hepsini geri getirebilirsiniz."
 
 #: help/#faq
 msgid "Can I lock channels for my children?"

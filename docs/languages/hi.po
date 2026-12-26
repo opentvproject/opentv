@@ -1346,12 +1346,12 @@ msgid "OpenTV uses your provider’s guide by itself and takes any XMLTV address
 msgstr "OpenTV आपके प्रदाता की गाइड अपने-आप इस्तेमाल करता है और साथ में कोई भी XMLTV पता ले लेता है, .gz, .xz या .zip में पैक किया हुआ भी। हर गाइड को अलग से अपडेट या बंद किया जा सकता है।"
 
 #: features/#live
-msgid "A free guide for your country"
-msgstr "आपके देश की फ़्री गाइड"
+msgid "Free guides for some countries"
+msgstr "कुछ देशों के लिए फ़्री गाइड"
 
 #: features/#live
-msgid "If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so."
-msgstr "अगर आपका प्रदाता कोई गाइड नहीं भेजता, तो आप एक फ़्री गाइड चालू कर सकते हैं। यह किसी और के सर्वर से आती है, इसलिए तभी लोड होती है जब आप कहें।"
+msgid "If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so."
+msgstr "अगर आपका प्रदाता कोई गाइड नहीं भेजता, तो आप यूनाइटेड किंगडम, अमेरिका, कनाडा या ऑस्ट्रेलिया के लिए एक फ़्री गाइड चालू कर सकते हैं। यह किसी और के सर्वर से आती है, इसलिए तभी लोड होती है जब आप कहें।"
 
 #: features/#live
 msgid "Put a wrong guide right"
@@ -2991,7 +2991,7 @@ msgstr "आपका अपना सर्वर अगर लॉगिन स�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
-msgid "xtream codes login add host port username password server url"
+msgid "xtream codes login add host port username password server url second another provider"
 msgstr "xtream codes लॉगिन कैसे डालें यूज़रनेम पासवर्ड सर्वर url पोर्ट host login username password id dale sign यूजरनेम आईडी kaha server साइन port एक्सट्रीम"
 
 #: settings/#xtream-login
@@ -3000,7 +3000,7 @@ msgstr "वह लॉगिन जो ज़्यादातर प्रद�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local"
+msgid "m3u8 playlist file url link add local second another provider"
 msgstr "m3u m3u8 प्लेलिस्ट लिंक फ़ाइल जोड़ना playlist url add file local link kaise dale kare iptv channels chalaye setup provider free kaha कैसे डालें चैनल आईपीटीवी प्रोवाइडर फाइल एम3यू यूआरएल naya फ्री मिलेंगे लोड load"
 
 #: settings/#m3u-playlist
@@ -3009,8 +3009,8 @@ msgstr "किसी .m3u या .m3u8 प्लेलिस्ट का पत
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
-msgid "mac portal ministra mag stb emu"
-msgstr "stalker पोर्टल mac address mag stb emu ministra सेटअप portal kaise dale kaha मैक एड्रेस id url login"
+msgid "mac portal ministra mag stb"
+msgstr "stalker पोर्टल mac address mag stb ministra सेटअप portal kaise dale kaha मैक एड्रेस id url login"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3445,7 +3445,7 @@ msgstr "एक पेज जो आपका टीवी या फ़ोन �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
-msgid "rename channel edit name sort order browser pc computer laptop web"
+msgid "rename channel edit name sort order browser pc computer laptop web change position"
 msgstr "चैनल का नाम बदलना क्रम लगाना ब्राउज़र कंप्यूटर लैपटॉप rename sort channel order badle list laptop computer pc browser edit कम्प्यूटर सॉर्ट एडिट से setting अरेंज lagaye arrange"
 
 #: settings/#manager-channels
@@ -3559,7 +3559,7 @@ msgstr "{Settings} → {Display & playback}, {Appearance} के नीचे"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
-msgid "color theme accent skin"
+msgid "color theme accent skin change colour colours design look"
 msgstr "रंग थीम बदलना colour color theme accent rang badle app kaise wallpaper कलर बदलें"
 
 #: settings/#colour-theme
@@ -3610,7 +3610,7 @@ msgstr "टीवी में ऐसी पट्टियाँ नहीं �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
-msgid "zoom scale font text bigger smaller letters too small too big"
+msgid "zoom scale font text bigger smaller letters too small too big change"
 msgstr "ज़ूम अक्षर बड़े छोटे फ़ॉन्ट text size zoom आकार font bada bade chhota kaise badhaye akshar kare साइज फॉन्ट बड़ा छोटा लिखावट पढ़ा करें मेन्यू बहुत padha"
 
 #: settings/#interface-size
@@ -4090,8 +4090,8 @@ msgid "A channel that another player handles better."
 msgstr "ऐसा चैनल जिसे कोई दूसरा प्लेयर बेहतर चलाता है।"
 
 #: settings/#play-channels-in-an-external-player
-msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>Open in another player</a>."
-msgstr "कभी उसे यहीं चलाना हो, तो चैनल को दबाकर रखें और “{Watch in OpenTV}” चुनें। फ़िल्मों और एपिसोड के लिए उनका अपना बटन है, <a>किसी दूसरे प्लेयर में खोलें</a> देखें।"
+msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>{Open in external player}</a>."
+msgstr "कभी उसे यहीं चलाना हो, तो चैनल को दबाकर रखें और “{Watch in OpenTV}” चुनें। फ़िल्मों और एपिसोड के लिए उनका अपना बटन है, <a>{Open in external player}</a> देखें।"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
@@ -4112,7 +4112,7 @@ msgstr "ऐरो बटनों का <a>अपना अलग पेज</a>
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
-msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
+msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz football sport choppy"
 msgstr "फ़्रेम रेट रिफ़्रेश रेट झटके अटकना afr judder 50hz 60hz jhatke smooth rate fps रिफ्रेश वीडियो nahi"
 
 #: settings/#match-the-tvs-frame-rate
@@ -4133,7 +4133,7 @@ msgstr "कुछ टीवी बदलते समय पल भर के �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
-msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
+msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency late early voice voices"
 msgstr "ऑडियो लिप सिंक आवाज़ आगे पीछे ब्लूटूथ साउंडबार delay sync audio video awaaz late bluetooth headphone lip piche soundbar वीडियो लेट रही earphone baad बाद aage"
 
 #: settings/#sound-delay
@@ -4153,12 +4153,12 @@ msgid "3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)"
 msgstr "3 सेकंड पहले से 3 सेकंड बाद तक, 0.05 (50 ms) के अंतर से"
 
 #: settings/#sound-delay
-msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>Sound</a>."
-msgstr "यह इस डिवाइस पर हर चीज़ के लिए याद रहता है। प्लेयर में भी यह है, ताकि आप देखते हुए सेट कर सकें: <a>ऑडियो</a>।"
+msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>{Audio}</a>."
+msgstr "यह इस डिवाइस पर हर चीज़ के लिए याद रहता है। प्लेयर में भी यह है, ताकि आप देखते हुए सेट कर सकें: <a>{Audio}</a>।"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
-msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
+msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet keeps stopping stops pauses choppy laggy"
 msgstr "बफ़रिंग बफ़र अटकना रुकना लोडिंग धीमा इंटरनेट buffering freeze lag atak ruk raha hai bar loading hang slow stuck channel बफरिंग रहा हैंग फ्रीज स्लो चलता karta घूम buffring bufering ghumta गोला"
 
 #: settings/#playback-buffer
@@ -4360,7 +4360,7 @@ msgstr "वे रिमाइंडर जो अभी आने बाकी 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
 msgstr "बटन का काम बदलना ऐरो रिमोट शॉर्टकट mapping remap dpad remote button setting channel badal arrow तीर अपने रहा shortcut up साइड working"
 
 #: settings/#remote-buttons
@@ -4541,7 +4541,7 @@ msgstr "0 से 30 मिनट"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
-msgid "padding post-roll overrun after end cut off missing"
+msgid "padding post-roll overrun after end cut off missing stops too early"
 msgstr "देर तक रिकॉर्ड आखिर कट जाता है ओवरटाइम padding end cut kat extra जल्दी part"
 
 #: settings/#end-late
@@ -4783,7 +4783,7 @@ msgstr "नए डिवाइस पर यह पहले पेज पर �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
-msgid "nas cloud sync smb nfs all devices"
+msgid "nas cloud sync smb nfs all devices two tvs several every tv"
 msgstr "nas क्लाउड सिंक smb nfs सभी डिवाइस sync tv dono cloud kaise टीवी दो सब नहीं par raha साथ same"
 
 #: settings/#sync-now
@@ -5083,7 +5083,7 @@ msgstr "पट्टी और सूची"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
-msgid "reload update channels guide missing empty"
+msgid "reload update channels guide missing empty playlist gone disappeared"
 msgstr "रीफ़्रेश दोबारा लोड चैनल गाइड गायब खाली reload refresh channel naye playlist kaise रिफ्रेश अपडेट नए प्लेलिस्ट kare purani"
 
 #: settings/#refresh
@@ -5306,7 +5306,7 @@ msgid "autotune switch channel reminder automatically"
 msgstr "अपने-आप चैनल बदलना रिमाइंडर auto switch autotune channel badle program shuru लगे होते"
 
 #: settings/#remind-me-and-switch
-msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
+msgid "Goes to the channel by itself when the programme begins. A small window counts down 10 seconds first, and “{Stay here}” stops it."
 msgstr "प्रोग्राम शुरू होने पर अपने-आप उस चैनल पर चला जाता है। पहले स्क्रीन पर एक छोटी विंडो 10 सेकंड की उल्टी गिनती दिखाती है, और “{Stay here}” उसे रोक देता है।"
 
 #: settings/#remind-me-and-switch
@@ -5461,7 +5461,7 @@ msgstr "अगर चैनल में कई भाषाएँ हों त
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
-msgid "resolution sd hd fhd 4k stream variant backup"
+msgid "resolution sd hd fhd 4k stream variant backup better picture blurry sharp"
 msgstr "क्वालिटी रिज़ॉल्यूशन sd hd fhd 4k कॉपी बदलना quality change resolution picture saaf blur hai nahi बढ़ाएं खराब एचडी साफ नहीं धुंधला रेजोल्यूशन वीडियो clear बदलें कम दिख dhundhla 1080p low kaise"
 
 #: settings/#quality
@@ -5513,7 +5513,7 @@ msgstr "रिकॉर्डिंग तब तक चलती है जब 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
-msgid "split screen"
+msgid "split screen two channels at once games same time side by side"
 msgstr "स्प्लिट स्क्रीन मल्टीव्यू कई चैनल do sath channels split multiview kaise 4 two दो एक मैच kare multiscreen"
 
 #: settings/#player-multiview
@@ -5734,7 +5734,7 @@ msgstr "15 सेकंड आगे-पीछे करते हैं। र�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
-msgid "continue start over position"
+msgid "continue start over position watching"
 msgstr "वहीं से आगे शुरू से resume continue movie shuru se jahan wahi restart dekhe मूवी फिल्म छोड़ा जहां अधूरी over बीच adhuri फिर"
 
 #: settings/#film-resume
@@ -6012,7 +6012,7 @@ msgid "Each profile has its own list of what was watched, and films go on where 
 msgstr "हर प्रोफ़ाइल की देखी चीज़ों की अपनी सूची होती है, और फ़िल्में वहीं से आगे चलती हैं जहाँ उस व्यक्ति ने रोका था।"
 
 #: settings/#add-profile
-msgid "Your place in a series is always somebody else’s."
+msgid "A series always goes on where somebody else stopped."
 msgstr "सीरीज़ हमेशा वहाँ से खुलती है जहाँ किसी और ने रोका था।"
 
 #: settings/#add-profile
@@ -6323,12 +6323,12 @@ msgid "{Settings} → {TV guide} → “{Update all}”. A large guide takes a f
 msgstr "{Settings} → {TV guide} → “{Update all}”। बड़ी गाइड में कुछ मिनट लगते हैं; इस बीच आप पेज छोड़ सकते हैं।"
 
 #: help/#guide
-msgid "Switch on a free guide for your country"
-msgstr "अपने देश की फ़्री गाइड चालू करें"
+msgid "Switch on a free guide"
+msgstr "एक फ़्री गाइड चालू करें"
 
 #: help/#guide
-msgid "On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
-msgstr "उसी पेज पर। OpenTV आपके चैनल नाम से मिलाता है। गाइड ऐसे सर्वर से आती है जो हमारा नहीं है, इसलिए तभी लोड होती है जब आप अनुमति दें।"
+msgid "On the same page, for the UK, the USA, Canada and Australia. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
+msgstr "उसी पेज पर, यूनाइटेड किंगडम, अमेरिका, कनाडा और ऑस्ट्रेलिया के लिए। OpenTV आपके चैनल नाम से मिलाता है। गाइड ऐसे सर्वर से आती है जो हमारा नहीं है, इसलिए तभी लोड होती है जब आप अनुमति दें।"
 
 #: help/#guide
 msgid "Add a guide of your own"
@@ -6503,8 +6503,8 @@ msgid "What is an EPG?"
 msgstr "EPG क्या होता है?"
 
 #: help/#faq
-msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>a free one for your country</a>."
-msgstr "इलेक्ट्रॉनिक प्रोग्राम गाइड: अभी क्या चल रहा है, आगे क्या है और कल क्या आएगा। कई प्रदाता यह भेजते हैं। अगर आपका न भेजे, तो OpenTV किसी भी XMLTV पते से गाइड पढ़ लेता है, या <a>आपके देश के लिए फ़्री वाली</a>।"
+msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>one of the free ones</a> for the UK, the USA, Canada and Australia."
+msgstr "इलेक्ट्रॉनिक प्रोग्राम गाइड: अभी क्या चल रहा है, आगे क्या है और कल क्या आएगा। कई प्रदाता यह भेजते हैं। अगर आपका न भेजे, तो OpenTV किसी भी XMLTV पते से गाइड पढ़ लेता है, या यूनाइटेड किंगडम, अमेरिका, कनाडा और ऑस्ट्रेलिया के लिए <a>फ़्री गाइडों में से एक</a>।"
 
 #: help/#faq
 msgid "Is IPTV legal?"
@@ -6643,8 +6643,8 @@ msgid "How do I hide what I never watch?"
 msgstr "जो कभी नहीं देखते उसे कैसे छिपाएँ?"
 
 #: help/#faq
-msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” removes everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
-msgstr "अलग-अलग चैनल {Settings} → {Channels} में, पूरी श्रेणियाँ {Settings} → {Categories} में। “{Hide by prefix}” आगे एक जैसे टैग वाली सब चीज़ें हटा देता है, जैसे <code>US|</code>। कुछ भी मिटता नहीं, और आप सब वापस ला सकते हैं।"
+msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” hides everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
+msgstr "अलग-अलग चैनल {Settings} → {Channels} में, पूरी श्रेणियाँ {Settings} → {Categories} में। “{Hide by prefix}” आगे एक जैसे टैग वाली सब चीज़ें छिपा देता है, जैसे <code>US|</code>। कुछ भी मिटता नहीं, और आप सब वापस ला सकते हैं।"
 
 #: help/#faq
 msgid "Can I lock channels for my children?"

@@ -1346,12 +1346,12 @@ msgid "OpenTV uses your provider’s guide by itself and takes any XMLTV address
 msgstr "OpenTV는 공급자의 편성표를 알아서 사용하고, 원하는 XMLTV 주소를 추가로 받습니다. .gz, .xz, .zip 압축 파일도 됩니다. 편성표는 하나씩 업데이트하거나 끌 수 있습니다."
 
 #: features/#live
-msgid "A free guide for your country"
-msgstr "나라별 무료 편성표"
+msgid "Free guides for some countries"
+msgstr "일부 국가용 무료 편성표"
 
 #: features/#live
-msgid "If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so."
-msgstr "공급자가 편성표를 보내지 않으면 무료 편성표를 켤 수 있습니다. 다른 사람의 서버에서 오기 때문에, 직접 켜야만 불러옵니다."
+msgid "If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so."
+msgstr "공급자가 편성표를 보내지 않으면 영국, 미국, 캐나다, 호주용 무료 편성표를 켤 수 있습니다. 다른 사람의 서버에서 오기 때문에, 직접 켜야만 불러옵니다."
 
 #: features/#live
 msgid "Put a wrong guide right"
@@ -2991,7 +2991,7 @@ msgstr "내 서버가 더 이상 로그인을 받아주지 않으면 여기에 �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
-msgid "xtream codes login add host port username password server url"
+msgid "xtream codes login add host port username password server url second another provider"
 msgstr "xtream codes 로그인 추가 서버 주소 포트 아이디 비밀번호 url 엑스트림 iptv추가 공급자추가 채널추가방법 계정추가 비번 로그인안됨 로그인이안돼요 로그인하는법 주소입력"
 
 #: settings/#xtream-login
@@ -3000,7 +3000,7 @@ msgstr "대부분의 공급자가 보내주는 로그인 정보입니다: 서버
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local"
+msgid "m3u8 playlist file url link add local second another provider"
 msgstr "m3u8 재생목록 파일 url 링크 추가 로컬 playlist iptv등록 iptv연결방법 플레이리스트추가 재생목록안열림 채널추가하는법 공급자추가 채널리스트 url입력"
 
 #: settings/#m3u-playlist
@@ -3009,7 +3009,7 @@ msgstr ".m3u 또는 .m3u8 재생 목록의 주소, 또는 기기에 저장된 �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
-msgid "mac portal ministra mag stb emu"
+msgid "mac portal ministra mag stb"
 msgstr "mac 포털 portal ministra mag stb 스토커 셋톱 맥주소확인 mac주소 맥어드레스 셋톱박스 셋탑박스"
 
 #: settings/#stalker-portal
@@ -3445,7 +3445,7 @@ msgstr "TV나 휴대폰이 같은 Wi-Fi의 다른 기기에 보여주는 페이�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
-msgid "rename channel edit name sort order browser pc computer laptop web"
+msgid "rename channel edit name sort order browser pc computer laptop web change position"
 msgstr "채널 이름 바꾸기 편집 정렬 순서 브라우저 pc 컴퓨터 노트북 채널순서변경 채널순서바꾸는법 채널정렬방법 채널위치변경 채널이동 채널편집 채널이름수정 채널번호변경 채널명 컴퓨터에서설정"
 
 #: settings/#manager-channels
@@ -3559,7 +3559,7 @@ msgstr "{Settings} → {Display & playback}, {Appearance} 아래"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
-msgid "color theme accent skin"
+msgid "color theme accent skin change colour colours design look"
 msgstr "색상 테마 color theme 강조색 스킨 색상변경 색바꾸기 테마변경 버튼색 색깔 디자인"
 
 #: settings/#colour-theme
@@ -3610,7 +3610,7 @@ msgstr "TV에는 이런 표시줄이 없어 스위치도 없습니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
-msgid "zoom scale font text bigger smaller letters too small too big"
+msgid "zoom scale font text bigger smaller letters too small too big change"
 msgstr "확대 축소 글자크기 글꼴 크게 작게 글씨 안보임 글씨크기조절 글씨크기변경 글씨크게하는법 글씨가너무작아요 글자키우기 폰트크기 화면이작아요 화면이커요 화면줄이기 메뉴글씨크기"
 
 #: settings/#interface-size
@@ -4090,8 +4090,8 @@ msgid "A channel that another player handles better."
 msgstr "다른 플레이어가 더 잘 재생하는 채널."
 
 #: settings/#play-channels-in-an-external-player
-msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>Open in another player</a>."
-msgstr "한 번만 여기에서 보려면 채널을 길게 눌러 ‘{Watch in OpenTV}’을 고르세요. 영화와 에피소드에는 따로 버튼이 있습니다. <a>다른 플레이어로 열기</a>를 참고하세요."
+msgid "Hold a channel for “{Watch in OpenTV}” when you want it here once. Films and episodes have their own button for it, see <a>{Open in external player}</a>."
+msgstr "한 번만 여기에서 보려면 채널을 길게 눌러 ‘{Watch in OpenTV}’을 고르세요. 영화와 에피소드에는 따로 버튼이 있습니다. <a>{Open in external player}</a>를 참고하세요."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
@@ -4112,7 +4112,7 @@ msgstr "화살표 버튼은 <a>별도의 페이지</a>가 있습니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
-msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
+msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz football sport choppy"
 msgstr "afr 프레임 레이트 주사율 끊김 버벅임 50hz 60hz 24p 화면이뚝뚝끊겨요 축구볼때끊김 화면떨림 화면깜빡임 영상이버벅거림 부드럽게 60프레임 잔상 스포츠"
 
 #: settings/#match-the-tvs-frame-rate
@@ -4133,7 +4133,7 @@ msgstr "일부 TV는 전환할 때 잠시 화면이 꺼집니다. TV에 더 맞�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
-msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
+msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency late early voice voices"
 msgstr "오디오 싱크 립싱크 소리 늦음 빠름 블루투스 사운드바 싱크안맞음 싱크가안맞아요 소리싱크조절 소리가이상해요 소리밀림 소리가늦어요 소리가먼저나옴 영상소리안맞음 입모양안맞음"
 
 #: settings/#sound-delay
@@ -4153,12 +4153,12 @@ msgid "3 seconds earlier to 3 seconds later, in steps of 0.05 (50 ms)"
 msgstr "3초 앞당기기부터 3초 늦추기까지, 0.05초(50 ms) 단위"
 
 #: settings/#sound-delay
-msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>Sound</a>."
-msgstr "이 기기에서 재생하는 모든 것에 적용됩니다. 플레이어에도 있어 시청하면서 맞출 수 있습니다: <a>소리</a>."
+msgid "It is kept for everything on this device. The player has it too, so you can set it while you watch: <a>{Audio}</a>."
+msgstr "이 기기에서 재생하는 모든 것에 적용됩니다. 플레이어에도 있어 시청하면서 맞출 수 있습니다: <a>{Audio}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
-msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
+msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet keeps stopping stops pauses choppy laggy"
 msgstr "버퍼링 버퍼 크기 끊김 멈춤 렉 로딩 느린 인터넷 화면이자꾸멈춰요 화면이자꾸끊겨요 끊기지않게 실시간방송끊김 화면멈춤 앱멈춤 소리끊김 버퍼링심함 버퍼늘리기 렉걸림"
 
 #: settings/#playback-buffer
@@ -4360,7 +4360,7 @@ msgstr "앞으로 울릴 알림 목록이며, 하나씩 취소하는 버튼이 �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
 msgstr "버튼 재설정 방향키 화살표 리모컨 매핑 단축키 리모컨버튼바꾸기 리모컨버튼안됨 리모컨설정 버튼변경 채널이저절로바뀜 채널이마음대로바뀜 채널이자꾸혼자바뀌어요 채널고정 잘못누름"
 
 #: settings/#remote-buttons
@@ -4541,7 +4541,7 @@ msgstr "0~30분"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
-msgid "padding post-roll overrun after end cut off missing"
+msgid "padding post-roll overrun after end cut off missing stops too early"
 msgstr "녹화 여유시간 늦게 종료 뒷부분 잘림 연장 뒷부분잘림 끝부분잘림 야구연장 녹화연장 끝까지녹화 녹화길게 녹화시간변경"
 
 #: settings/#end-late
@@ -4783,7 +4783,7 @@ msgstr "새 기기에서는 첫 화면에 ‘{Copy from another device}’로 �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
-msgid "nas cloud sync smb nfs all devices"
+msgid "nas cloud sync smb nfs all devices two tvs several every tv"
 msgstr "nas 클라우드 동기화 smb nfs 모든 기기 동기화방법 동기화하는법 동기화안됨 기기연동 나스 티비2대 티비두대 여러기기 티비랑폰같이"
 
 #: settings/#sync-now
@@ -5083,7 +5083,7 @@ msgstr "위쪽 바와 목록"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
-msgid "reload update channels guide missing empty"
+msgid "reload update channels guide missing empty playlist gone disappeared"
 msgstr "새로고침 업데이트 채널 편성표 안나옴 비어있음 채널안나옴 채널이안나와요 채널안떠요 채널이없어요 채널없음 채널이사라졌어요 채널갱신 재생목록업데이트 새로고침안됨 캐시삭제"
 
 #: settings/#refresh
@@ -5306,7 +5306,7 @@ msgid "autotune switch channel reminder automatically"
 msgstr "자동 채널 전환 바꾸기 알림 예약 시청예약 채널예약 채널자동변경 채널이저절로바뀜 본방사수"
 
 #: settings/#remind-me-and-switch
-msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
+msgid "Goes to the channel by itself when the programme begins. A small window counts down 10 seconds first, and “{Stay here}” stops it."
 msgstr "프로그램이 시작하면 그 채널로 자동으로 이동합니다. 먼저 화면에 10초 카운트다운 창이 뜨며, ‘{Stay here}’를 누르면 취소됩니다."
 
 #: settings/#remind-me-and-switch
@@ -5461,7 +5461,7 @@ msgstr "채널에 음성이 여러 개면 다른 언어를 고르거나 소리�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
-msgid "resolution sd hd fhd 4k stream variant backup"
+msgid "resolution sd hd fhd 4k stream variant backup better picture blurry sharp"
 msgstr "해상도 sd hd fhd 4k 스트림 화질 백업 화질변경 화질설정방법 화질바꾸기 화질높이기 화질낮추기 화질안좋음 화질나쁨 화질이흐려요 고화질 화질좋게"
 
 #: settings/#quality
@@ -5513,7 +5513,7 @@ msgstr "직접 멈출 때까지 계속됩니다. 편성표의 <a>같은 기능</
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
-msgid "split screen"
+msgid "split screen two channels at once games same time side by side"
 msgstr "화면분할 분할화면 멀티뷰 여러 채널 동시 split screen 화면나누기 두개같이보기 동시시청 두채널동시에 다중화면 2분할 4분할"
 
 #: settings/#player-multiview
@@ -5734,7 +5734,7 @@ msgstr "15초씩 건너뜁니다. 리모컨에서는 버튼을 누르고 있으�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
-msgid "continue start over position"
+msgid "continue start over position watching"
 msgstr "이어보기 처음부터 위치 계속 다시 이어서보기 이어보기안됨 보던거이어보기 보던영화 드라마이어보기 처음부터보기"
 
 #: settings/#film-resume
@@ -6012,7 +6012,7 @@ msgid "Each profile has its own list of what was watched, and films go on where 
 msgstr "프로필마다 본 것의 목록이 따로 있고, 영화는 그 사람이 멈춘 곳부터 이어집니다."
 
 #: settings/#add-profile
-msgid "Your place in a series is always somebody else’s."
+msgid "A series always goes on where somebody else stopped."
 msgstr "시리즈를 틀면 항상 다른 사람이 멈춘 위치일 때."
 
 #: settings/#add-profile
@@ -6323,12 +6323,12 @@ msgid "{Settings} → {TV guide} → “{Update all}”. A large guide takes a f
 msgstr "{Settings} → {TV guide} → ‘{Update all}’. 편성표가 크면 몇 분 걸리며, 그동안 페이지를 벗어나도 됩니다."
 
 #: help/#guide
-msgid "Switch on a free guide for your country"
-msgstr "나라별 무료 편성표 켜기"
+msgid "Switch on a free guide"
+msgstr "무료 편성표 켜기"
 
 #: help/#guide
-msgid "On the same page. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
-msgstr "같은 페이지에 있습니다. OpenTV가 이름을 보고 채널에 맞춥니다. 저희 서버가 아닌 곳에서 오는 편성표이므로, 허용한 뒤에만 불러옵니다."
+msgid "On the same page, for the UK, the USA, Canada and Australia. OpenTV matches your channels by name. The guide comes from a server that isn’t ours, so it’s only loaded once you allow it."
+msgstr "같은 페이지에 있습니다(영국, 미국, 캐나다, 호주용). OpenTV가 이름을 보고 채널에 맞춥니다. 저희 서버가 아닌 곳에서 오는 편성표이므로, 허용한 뒤에만 불러옵니다."
 
 #: help/#guide
 msgid "Add a guide of your own"
@@ -6503,8 +6503,8 @@ msgid "What is an EPG?"
 msgstr "EPG란 무엇인가요?"
 
 #: help/#faq
-msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>a free one for your country</a>."
-msgstr "전자 프로그램 편성표입니다. 지금 방송, 다음 방송, 내일 방송을 보여줍니다. 많은 공급자가 보내줍니다. 공급자가 안 보내면 OpenTV는 원하는 XMLTV 주소나 <a>나라별 무료 편성표</a>에서 읽어옵니다."
+msgid "The electronic programme guide: what’s on now, what’s next and what comes tomorrow. Many providers send one. If yours doesn’t, OpenTV reads a guide from any XMLTV address, or <a>one of the free ones</a> for the UK, the USA, Canada and Australia."
+msgstr "전자 프로그램 편성표입니다. 지금 방송, 다음 방송, 내일 방송을 보여줍니다. 많은 공급자가 보내줍니다. 공급자가 안 보내면 OpenTV는 원하는 XMLTV 주소나 영국, 미국, 캐나다, 호주용 <a>무료 편성표</a>에서 읽어옵니다."
 
 #: help/#faq
 msgid "Is IPTV legal?"
@@ -6643,7 +6643,7 @@ msgid "How do I hide what I never watch?"
 msgstr "안 보는 것은 어떻게 숨기나요?"
 
 #: help/#faq
-msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” removes everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
+msgid "Single channels in {Settings} → {Channels}, whole categories in {Settings} → {Categories}. “{Hide by prefix}” hides everything with the same tag in front, such as <code>US|</code>. Nothing is deleted, and you can bring it all back."
 msgstr "채널은 하나씩 {Settings} → {Channels}에서, 카테고리는 통째로 {Settings} → {Categories}에서 숨깁니다. ‘{Hide by prefix}’는 <code>US|</code>처럼 같은 태그가 앞에 붙은 것을 모두 숨깁니다. 아무것도 삭제되지 않고 모두 되돌릴 수 있습니다."
 
 #: help/#faq
