@@ -2900,7 +2900,7 @@ msgstr "За всеки доставчик"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "изключване изключи спиране пауза доставчик плейлист disable enable"
+msgstr "изключване изключи спиране пауза доставчик плейлист disable enable iptv деактивиране"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "Връзка към тази настройка"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "скриване скрий филми сериали канали на живо доставчик съдържание vod"
+msgstr "скриване скрий филми сериали канали на живо доставчик съдържание vod премахни изключи изтрий искам филмите телевизия липсват без"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "Плейлистът и ТВ тунерът имат само канал
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "hls ts mpegts m3u8 формат на потока не тръгва черен екран"
+msgstr "hls ts mpegts m3u8 формат на потока не тръгва черен екран няма картина без липсва работи работят зареждат отваря нищо каналът пускане вижда защо стрийминг stream показва мога гледам пусна iptv върви вървят"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "Има го само при вход с Xtream. При плейлист 
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "изтриване изтрий доставчик смяна парола потребителско име нов вход"
+msgstr "изтриване изтрий доставчик смяна парола потребителско име нов вход плейлист iptv смени премахване грешна как преименувай промени линк адреса нова"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "Ако ваш собствен сървър вече не приема �
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream codes вход добавяне host port потребителско име парола адрес на сървър"
+msgstr "xtream codes вход добавяне host port потребителско име парола адрес на сървър добави iptv влизане логин код въведи за се login username password канали и къде"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "Данните за вход, които повечето доставч
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u m3u8 плейлист файл url връзка адрес добавяне"
+msgstr "m3u m3u8 плейлист файл url връзка адрес добавяне добави качи зареди сложи линк iptv канали списък нов playlist мога да се какво вкарай нямам"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr "Адресът на .m3u или .m3u8 плейлист или file:// с
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac портал портала stalker ministra mag stb emu"
+msgstr "mac портал портала stalker ministra mag stb emu мак добави сталкер"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3019,7 +3019,7 @@ msgstr "Адресът на портала и MAC адресът, който д�
 #. Not shown: words somebody may type to find this setting
 #: settings/#own-server
 msgid "plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"
-msgstr "plex jellyfin emby hdhomerun медиен сървър nas антена тунер quick connect"
+msgstr "plex jellyfin emby hdhomerun медиен сървър nas антена тунер quick connect ефирна нямам цифрова телевизия dvb-t кабелна"
 
 #: settings/#own-server
 msgid "Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password."
@@ -3032,7 +3032,7 @@ msgstr "Паролата ви не се пази. Plex дава само фил�
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "изтича срок на абонамента брой връзки проверка акаунт тест"
+msgstr "изтича срок на абонамента брой връзки проверка акаунт тест изтекъл устройства няма мога вляза валидност поднови телевизора свършва"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider} или {Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "qr код сдвояване телефон писане с дистанционно"
+msgstr "qr код сдвояване телефон писане с дистанционно кю ар през пиши мобилен"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3066,7 +3066,7 @@ msgstr "Страницата идва от самия телевизор: нищ
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide-url
 msgid "epg url xmltv guide address"
-msgstr "epg url xmltv адрес на тв програма"
+msgstr "epg url xmltv адрес на тв програма епг линк връзка добави телевизионна гид какво"
 
 #: settings/#provider-guide-url settings/#add-on-manifest-url settings/#tmdb-api-key
 msgid "Empty"
@@ -3087,7 +3087,7 @@ msgstr "Още програми се добавят от <a>{Settings} → {TV g
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 forbidden блокиран достъп user agent не тръгва"
+msgstr "403 forbidden блокиран достъп user agent не тръгва грешка работи работят отказан нищо error линк грешен"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3104,7 +3104,7 @@ msgstr "Филмите и сериалите винаги се пускат по
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-timezone
 msgid "time zone catch-up catchup wrong time archive hours off"
-msgstr "часова зона catch-up архив грешен час отместване"
+msgstr "часова зона catch-up архив грешен час отместване часови пояс време лятно зимно верен часа назад"
 
 #: settings/#provider-timezone
 msgid "Your device’s time"
@@ -3129,7 +3129,7 @@ msgstr "Филми и сериали от добавки за Stremio, коит�
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio добавка добавяне manifest url plugin разширение"
+msgstr "stremio добавка добавяне manifest url plugin разширение плъгин адон инсталиране"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "Какво дават и кога. Програмата на доста�
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg обновяване интервал автоматично на заден план"
+msgstr "epg обновяване интервал автоматично на заден план епг обнови актуализация плейлист каналите обновяват"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3, 6, 12 или 24 часа"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg обновяване презареждане празна програма не работи липсва сега"
+msgstr "epg обновяване презареждане празна програма не работи липсва сега епг обнови актуализация излиза изтегли свали защо нямат каналите"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3184,7 +3184,7 @@ msgstr "Междувременно можете да излезете от ст�
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-one-guide
 msgid "epg download one single guide cancel stop"
-msgstr "epg изтегляне една програма отказ спиране"
+msgstr "epg изтегляне една програма отказ спиране епг обнови изтегли как обновя"
 
 #: settings/#update-one-guide
 msgid "Next to each guide: fetches only this one, and shows how far it is. While it runs, the button says “{Cancel}”."
@@ -3201,7 +3201,7 @@ msgstr "Работи само докато програмата е включе�
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide
 msgid "epg provider guide disable xmltv stalker mac portal"
-msgstr "epg програма на доставчика изключване xmltv stalker mac портал"
+msgstr "epg програма на доставчика изключване xmltv stalker mac портал епг грешна смени"
 
 #: settings/#provider-guide
 msgid "The guide of your provider"
@@ -3222,7 +3222,7 @@ msgstr "OpenTV не може да прочете програмата на по�
 #. Not shown: words somebody may type to find this setting
 #: settings/#free-guides
 msgid "free epg uk us usa canada australia xmltv no guide information"
-msgstr "безплатна епг epg програма великобритания сащ канада австралия xmltv липсва информация"
+msgstr "безплатна епг epg програма великобритания сащ канада австралия xmltv липсва информация няма празна free"
 
 #: settings/#free-guides
 msgid "The free guides"
@@ -3243,7 +3243,7 @@ msgstr "Идват от чужди сървъри, затова OpenTV изте�
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url добавяне на собствена xmltv xml gz източник адрес iptv"
+msgstr "epg url добавяне на собствена xmltv xml gz източник адрес iptv епг добави бг линк гид сложи как втора български канали"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3260,7 +3260,7 @@ msgstr "Изтегля се веднага. „{Remove}“ на реда ѝ я �
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-guide-for
 msgid "epg provider assign"
-msgstr "epg доставчик програма присвояване свързване"
+msgstr "epg доставчик програма присвояване свързване епг"
 
 #: settings/#use-this-guide-for
 msgid "Files a guide you add under one of your providers. If you remove that provider, the guide goes with it."
@@ -3281,7 +3281,7 @@ msgstr "За всеки канал"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "скриване на канал махане изтриване ненужни канали"
+msgstr "скриване на канал махане изтриване ненужни канали изтрий премахни премахване скрий върни покажи как изключване включване мога трие махна kanali възстановяване"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3298,7 +3298,7 @@ msgstr "Ако каналът е и в други категории, изклю
 #. Not shown: words somebody may type to find this setting
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
-msgstr "любим любими favorite favourites звезда добавяне"
+msgstr "любим любими favorite favourites звезда добавяне фаворити добави премахни изтрий списък моите как към любимите изтриване favorites само предпочитани звездичката изчезнаха къде са"
 
 #: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
 msgid "Off"
@@ -3315,7 +3315,7 @@ msgstr "Има и други начини: задръжте върху кана�
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "заключване на канал pin пин родителски контрол деца парола"
+msgstr "заключване на канал pin пин родителски контрол деца парола детско защита заключи отключване сложи как за отблокирай забрани"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "За всяка категория"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "скриване на категория група държава език махане ненужни"
+msgstr "скриване на категория група държава език махане ненужни скрий изтрий премахни групи чужди български турски немски само покажи премахване категории няма"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "В програмата можете да задържите върху 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "скриване на много категории групи държави отметки управление"
+msgstr "скриване на много категории групи държави отметки управление скрий категория група изтрий само български чужди покажи премахване скрия как"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "Да подредите стотици категории наведнъ
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "представка префикс етикет държава скриване език филтър usa arabic"
+msgstr "представка префикс етикет държава скриване език филтър usa arabic чужди турски немски руски само български чуждестранни арабски английски сръбски"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "Категориите на „{Live TV}“, „{Shows}“ и „{Movies
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "скриване на категория група филми сериали жанр за възрастни"
+msgstr "скриване на категория група филми сериали жанр за възрастни скрий изтрий премахни групи еротика порно изтриване покажи премахване"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "Скрива категория или я показва отново. �
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "подреждане ред преместване на категории групи любими най-отгоре"
+msgstr "подреждане ред преместване на категории групи любими най-отгоре сортиране подреди размести смени"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3425,7 +3425,7 @@ msgstr "Сложете най-отгоре това, което гледате �
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-or-hide-all
 msgid "bulk hide show all categories"
-msgstr "скриване показване на всички категории наведнъж"
+msgstr "скриване показване на всички категории наведнъж групи изключи"
 
 #: settings/#show-or-hide-all
 msgid "{Show all} and {Hide all}"
@@ -3446,7 +3446,7 @@ msgstr "Страница, която телевизорът или телефо�
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "преименуване на канал редактиране подреждане браузър компютър лаптоп уеб"
+msgstr "преименуване на канал редактиране подреждане браузър компютър лаптоп уеб преименувай смени смяна името подреди сортиране размести пренареждане как няма разбъркани настройка разместване програмите"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3467,7 +3467,7 @@ msgstr "Само тук каналът може да получи друго и�
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-categories
 msgid "hide categories browser"
-msgstr "скриване на категории изключване групи браузър компютър лаптоп"
+msgstr "скриване на категории изключване групи браузър компютър лаптоп през премахване настройка уеб"
 
 #: settings/#manager-categories
 msgid "Switch categories off"
@@ -3480,7 +3480,7 @@ msgstr "Окото до категорията я изключва, както �
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "добавяне плейлист m3u xtream браузър телефон поставяне"
+msgstr "добавяне плейлист m3u xtream браузър телефон поставяне добави iptv качи сложи зареди втори нов компютър как"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3497,7 +3497,7 @@ msgstr "Програмата му идва със следващото обно�
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-nas
 msgid "smb nas share browser"
-msgstr "smb nas споделена папка браузър"
+msgstr "smb nas споделена папка браузър записване компютър"
 
 #: settings/#manager-nas
 msgid "Recording to NAS"
@@ -3518,7 +3518,7 @@ msgstr "Как изглежда OpenTV, какви раздели има и ка
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "изглед докосване дистанционно fire stick грешен режим"
+msgstr "изглед докосване дистанционно fire stick грешен режим смени firestick андроид за"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "OpenTV пита Android дали това е телевизор. Мож�
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "тема нощен режим дневен светла тъмна черна бяла"
+msgstr "тема нощен режим дневен светла тъмна черна бяла dark mode смени външен вид смяна светло на нощна"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback}, под „{Appearance}“"
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "цвят цветова тема акцент облик color theme"
+msgstr "цвят цветова тема акцент облик color theme смени цветове външен вид темата смяна фона на"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3573,7 +3573,7 @@ msgstr "Вариантът „{From your wallpaper}“ го има на теле
 #. Not shown: words somebody may type to find this setting
 #: settings/#pure-black-background
 msgid "amoled dark night"
-msgstr "amoled черен фон тъмен нощ"
+msgstr "amoled черен фон тъмен нощ oled режим тема"
 
 #: settings/#pure-black-background
 msgid "Makes the dark background fully black."
@@ -3590,7 +3590,7 @@ msgstr "Важи само когато темата е тъмна."
 #. Not shown: words somebody may type to find this setting
 #: settings/#full-screen
 msgid "status bar navigation bar hide immersive fullscreen"
-msgstr "лента за състояние навигация скриване цял екран fullscreen"
+msgstr "лента за състояние навигация скриване цял екран fullscreen пълен скрий менюто"
 
 #: settings/#full-screen
 msgid "{Full screen} <em>phone and tablet</em>"
@@ -3611,7 +3611,7 @@ msgstr "Телевизорът няма такива ленти, затова т
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "мащаб шрифт текст по-голям по-малък букви малки големи zoom"
+msgstr "мащаб шрифт текст по-голям по-малък букви малки големи zoom уголеми увеличи намали шрифта буквите екрана икони как смени смяна увеличаване намаляване менюто ситни"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3628,7 +3628,7 @@ msgstr "От 70% до 130%, през 5%"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-size
 msgid "zoom scale font text bigger smaller rows more channels"
-msgstr "мащаб шрифт по-голям по-малък редове повече канали zoom"
+msgstr "мащаб шрифт по-голям по-малък редове повече канали zoom уголеми намали екрана увеличаване намаляване"
 
 #: settings/#guide-size
 msgid "The same for the guide and the channel list only, on top of the interface size."
@@ -3641,7 +3641,7 @@ msgstr "Намалете, за да виждате повече канали н�
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "gboard гласово търсене пишене букви клавиатура на екрана език"
+msgstr "gboard гласово търсене пишене букви клавиатура на екрана език кирилица латиница смени пиша мога българска няма как главни"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback}, под „{Typing}“"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "скриване филми сериали раздел меню премахване"
+msgstr "скриване филми сериали раздел меню премахване скрий премахни изключи изтрий искам телевизия липсват изчезнаха покажи сериалите без къде"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "OpenTV пита, преди да скрие раздел, и един в
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "превод език български английски сменяне на езика language"
+msgstr "превод език български английски сменяне на езика language смяна промени избери мога как ezik bulgarski къде менюто искам"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "Страницата се зарежда отново, когато го
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "дублирани канали липсващи обединяване качество hd sd fhd 4k имена плейлист"
+msgstr "дублирани канали липсващи обединяване качество hd sd fhd 4k имена плейлист дублират еднакви повтарящи два пъти двойни дубликати"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3725,7 +3725,7 @@ msgstr "{Original playlist}, Обединени и изчистени"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-layout
 msgid "epg timeline view rows"
-msgstr "epg програма времева линия изглед редове списък"
+msgstr "epg програма времева линия изглед редове списък епг решетка таблица смени гид вид изгледа смяна"
 
 #: settings/#channel-layout
 msgid "The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now."
@@ -3742,7 +3742,7 @@ msgstr "Телефон, държан изправен, винаги показв
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "повече канали по-ниски редове сбита програма меню"
+msgstr "повече канали по-ниски редове сбита програма меню екрана скрий менюто вляво къде странична лента покажи"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "Не променя нищо на телефон, държан изпр�
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "номерация номера на канали цифри превключване дистанционно"
+msgstr "номерация номера на канали цифри превключване дистанционно номер скрий смени"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3818,7 +3818,7 @@ msgstr "Колко време маркировката трябва да сто�
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "малка картина pip прозорец мини бавно насича преглед"
+msgstr "малка картина pip прозорец мини бавно насича преглед спри малък мобилни данни махни изключване прегледа включване видеото искам"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "Прегледът се брои за връзка при доставч
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "няма звук тишина заглушен аудио програма преглед"
+msgstr "няма звук тишина заглушен аудио програма преглед липсва работи спря пусни спри изчезна включване как програмата"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3856,7 +3856,7 @@ msgstr "При изключена настройка каналът в малк�
 #. Not shown: words somebody may type to find this setting
 #: settings/#progress-bars-and-strength-marks
 msgid "signal bars green yellow red dots quality slow"
-msgstr "сигнал зелено жълто червено точки качество ленти бавно"
+msgstr "сигнал зелено жълто червено точки качество ленти бавно слаб цветни няма лош точката какво значи канала"
 
 #: settings/#progress-bars-and-strength-marks
 msgid "The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor."
@@ -3873,7 +3873,7 @@ msgstr "Оценка се появява, след като каналът е г
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-the-description-first
 msgid "info details plot double press"
-msgstr "информация подробности сюжет описание двойно натискане"
+msgstr "информация подробности сюжет описание двойно натискане предаването скрий покажи"
 
 #: settings/#show-the-description-first
 msgid "A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it."
@@ -3886,7 +3886,7 @@ msgstr "Обичате да четете, преди да гледате, или
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-history
 msgid "catch-up catchup archive past replay days back"
-msgstr "catch-up архив минали предавания дни назад"
+msgstr "catch-up архив минали предавания дни назад вчера вчерашна гледане връщане"
 
 #: settings/#guide-history
 msgid "How long OpenTV keeps programmes that are over."
@@ -3899,7 +3899,7 @@ msgstr "В тази версия програмата започва от дне
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "captions cc субтитри изключване винаги включени"
+msgstr "captions cc субтитри изключване винаги включени субтитрите няма липсват излизат работят пусни спри включи премахни премахване пускане как спра изчезнаха"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3920,7 +3920,7 @@ msgstr "За това, което гледате сега, ползвайте <a
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-devices-caption-style
 msgid "captions font accessibility android style"
-msgstr "captions шрифт достъпност android стил субтитри субтитрите"
+msgstr "captions шрифт достъпност android стил субтитри субтитрите смени шрифта смяна на"
 
 #: settings/#use-this-devices-caption-style
 msgid "Draws subtitles in the style that is set in Android itself. The rows below change it for OpenTV alone, and switch this off by themselves."
@@ -3929,7 +3929,7 @@ msgstr "Изписва субтитрите в стила, зададен в с�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "субтитри субтитрите шрифт размер по-големи по-малки captions"
+msgstr "субтитри субтитрите шрифт размер по-големи по-малки captions увеличи уголеми намали смени шрифта смяна увеличаване намаляване буквите"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3946,7 +3946,7 @@ msgstr "От 50% до 250%, през 10%"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-colour
 msgid "captions color font subtitles"
-msgstr "captions цвят шрифт субтитри субтитрите"
+msgstr "captions цвят шрифт субтитри субтитрите жълти бели смени буквите"
 
 #: settings/#subtitle-colour
 msgid "“{As sent}” keeps the colours of the channel: some give every speaker a colour of their own."
@@ -3959,7 +3959,7 @@ msgstr "„{Yellow}“ се чете лесно на светла картина
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-background
 msgid "captions box shade black bar subtitles hard to read"
-msgstr "captions фон черна лента субтитри трудно се четат"
+msgstr "captions фон черна лента субтитри трудно се четат субтитрите прозрачност"
 
 #: settings/#subtitle-background
 msgid "What is behind the letters."
@@ -3981,7 +3981,7 @@ msgstr "Линия или сянка около буквите, за да изп
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "captions позиция нагоре надолу субтитри субтитрите"
+msgstr "captions позиция нагоре надолу субтитри субтитрите премести вдигни по-горе по-долу"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "Някои канали изпращат субтитрите като �
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "въведение обобщение начални надписи пропускане intro recap"
+msgstr "въведение обобщение начални надписи пропускане intro recap интро пропусни прескочи началото песен"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4023,7 +4023,7 @@ msgstr "Данните се вземат от самия файл или от в
 #. Not shown: words somebody may type to find this setting
 #: settings/#look-up-intro-times
 msgid "introdb online internet intro"
-msgstr "introdb интернет въведение липсва пропускане начални надписи intro"
+msgstr "introdb интернет въведение липсва пропускане начални надписи intro интро пропусни прескочи"
 
 #: settings/#look-up-intro-times
 msgid "Asks IntroDB, a free public list, where the intro of an episode is."
@@ -4040,7 +4040,7 @@ msgstr "Изпраща се публичният номер на сериала,
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "стартиране пускане последен канал при включване boot autoplay"
+msgstr "стартиране пускане последен канал при включване boot autoplay старт начален"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4057,7 +4057,7 @@ msgstr "{Settings} → {Display & playback}, под „{Playback}“"
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-live-tv-on-favourites
 msgid "favorites start startup launch home"
-msgstr "любими favorites стартиране начало при отваряне"
+msgstr "любими favorites стартиране начало при отваряне започни начална страница старт начален екран"
 
 #: settings/#open-live-tv-on-favourites
 msgid "Live TV opens on your favourites instead of the first category."
@@ -4070,7 +4070,7 @@ msgstr "Докато нямате любими, се отваря на първ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "изход затваряне потвърждение бутон назад"
+msgstr "изход затваряне потвърждение бутон назад затвори изключи излизане как спри изключване изляза спра"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4079,7 +4079,7 @@ msgstr "„Назад“ на първата страница пита дали 
 #. Not shown: words somebody may type to find this setting
 #: settings/#play-channels-in-an-external-player
 msgid "vlc mx player other app default player"
-msgstr "vlc mx player друг плейър външно приложение"
+msgstr "vlc mx player друг плейър външно приложение плеър смени смяна"
 
 #: settings/#play-channels-in-an-external-player
 msgid "A live channel opens in another video app on your device, such as VLC or MX Player."
@@ -4096,7 +4096,7 @@ msgstr "Задръжте върху канал за „{Watch in OpenTV}“, к�
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
 msgid "channel up down reverse remote ch+ ch- swap zap"
-msgstr "канал нагоре надолу обратно дистанционно ch+ ch- размяна"
+msgstr "канал нагоре надолу обратно дистанционно ch+ ch- размяна размени обърнати смени наопаки"
 
 #: settings/#invert-channel-change-buttons
 msgid "Swaps what CH+ and CH− do. At the start CH+ goes to the next channel in the list and CH− to the one before."
@@ -4113,7 +4113,7 @@ msgstr "Стрелките имат <a>своя страница</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "afr кадрова честота опресняване накъсване насичане 50hz 60hz judder"
+msgstr "afr кадрова честота опресняване накъсване насичане 50hz 60hz judder насичат мачовете херца плавно картината трепти мига fps"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "Някои телевизори потъмняват за миг при 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "звук устни синхрон изостава избързва bluetooth саундбар аудио"
+msgstr "звук устни синхрон изостава избързва bluetooth саундбар аудио закъснява забавен съвпада разминаване разминава синхронизация несинхронен"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "Запомня се за всичко на това устройство
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "буфериране буфер забива насича зарежда бавен интернет buffering"
+msgstr "буфериране буфер забива насича зарежда бавен интернет buffering замръзва зацикля прекъсване кръгче cache постоянно върти накъсване бавно защо кеша буфера увеличи засича лагване"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4184,7 +4184,7 @@ msgstr "За филмите важи от следващия, който отв�
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "хардуерен софтуерен декодер зелен черен екран codec hevc h265"
+msgstr "хардуерен софтуерен декодер зелен черен екран codec hevc h265 няма без само звук квадратчета пикселизира ускорение има смяна вижда защо чува липсва изчезва картината"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "По-бавно е и слаба приставка може да не �
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb плакати корици актьори сюжет метаданни"
+msgstr "tmdb плакати корици актьори сюжет метаданни постери обложки няма описание"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "Ключа получавате на сайта на TMDB, след ка
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "автоматично изключване нощ легло таймер за сън"
+msgstr "автоматично изключване нощ легло таймер за сън изключи изключва сам час сложи махни sleep timer се"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4243,7 +4243,7 @@ msgstr "Смяна на канал, преглед, стартиране с те
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-tuning
 msgid "zap zapping channel change speed slow fast delay"
-msgstr "превключване на канали скорост бавно бързо zapping забавяне"
+msgstr "превключване на канали скорост бавно бързо zapping забавяне смяна сменя по-бързо зареждане защо върви много"
 
 #: settings/#wait-before-tuning
 msgid "350 ms"
@@ -4293,7 +4293,7 @@ msgstr "Важи само когато прегледът <a>следва мар
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "автостарт автоматично пускане при включване boot startup"
+msgstr "автостарт автоматично пускане при включване boot startup стартиране стартира старт пусни отвори приложението се сам"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "Android иска за това разрешение „Показван�
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "напомняне известие аларма по-рано предупреждение"
+msgstr "напомняне известие аларма по-рано предупреждение напомни нотификация нотификации добави сложи"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "Напомняне, което <a>сменя канала</a>, вина�
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "разрешение за известия напомнянията не работят закъсняват"
+msgstr "разрешение за известия напомнянията не работят закъсняват напомнянето работи нотификации идват"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4352,7 +4352,7 @@ msgstr "За напомнянията са нужни известия и точ
 #. Not shown: words somebody may type to find this setting
 #: settings/#upcoming-reminders
 msgid "list cancel delete reminder"
-msgstr "списък отказ изтриване на напомняне"
+msgstr "списък отказ изтриване на напомняне махни изтрий спри сложи известията изключи"
 
 #: settings/#upcoming-reminders
 msgid "The reminders that are still to come, with a button to cancel each."
@@ -4361,7 +4361,7 @@ msgstr "Напомнянията, които още предстоят, с бу�
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "бутони стрелки дистанционно dpad настройка пренасочване пряк път"
+msgstr "бутони стрелки дистанционно dpad настройка пренасочване пряк път смени бутоните клавиши бързи копчета на нямам управление да реагира"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4398,7 +4398,7 @@ msgstr "Един файл с всичко, което сте настроили:
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "експортиране запазване на настройки резервно копие файл usb backup"
+msgstr "експортиране запазване на настройки резервно копие файл usb backup бекъп настройките направи как създай архивиране преинсталиране"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4428,7 +4428,7 @@ msgstr "Записани са като обикновен текст: който
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "импортиране възстановяване зареждане backup ново устройство преместване прехвърляне"
+msgstr "импортиране възстановяване зареждане backup ново устройство преместване прехвърляне възстанови бекъп зареди нов телевизор отвори как върни файл"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4466,7 +4466,7 @@ msgstr "Как записва OpenTV, как спирате на пауза ка
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "батерия оптимизация режим на готовност заспиване записът спира"
+msgstr "батерия оптимизация режим на готовност заспиване записът спира записва работи запис изключен прекъсва прекъсна"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4504,7 +4504,7 @@ msgstr "Няма го в приложението от Google Play, където
 #. Not shown: words somebody may type to find this setting
 #: settings/#recording-on
 msgid "disable recording dvr pvr record button hide"
-msgstr "изключване на записа dvr pvr бутон за запис скриване"
+msgstr "изключване на записа dvr pvr бутон за запис скриване включи записване"
 
 #: settings/#recording-on
 msgid "Switched off, every record button and the list of recordings disappear."
@@ -4525,7 +4525,7 @@ msgstr "Нищо не се изтрива. Планираните записи �
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "запис по-рано преди началото отрязано начало padding"
+msgstr "запис по-рано преди началото отрязано начало padding липсва"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "От 0 до 30 минути"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "запис по-дълго след края отрязан край продължаване padding"
+msgstr "запис по-дълго след края отрязан край продължаване padding липсва удължи удължаване продължителност"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "От 0 до 60 минути"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "превключване на канал запис една връзка прекъсване"
+msgstr "превключване на канал запис една връзка прекъсване сам сменя"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "Прави го само за записи, които се пазят �
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "timeshift пауза на живо връщане назад превъртане буфер"
+msgstr "timeshift пауза на живо връщане назад превъртане буфер таймшифт спри върни няма"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4614,7 +4614,7 @@ msgstr "Има го само докато <a>{Pause & rewind live TV}</a> е в�
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "вътрешна памет къде са записите свободно място"
+msgstr "вътрешна памет къде са записите свободно място няма малко пълна запазя освободи се записва смяна диска пълен папката смени размер мястото"
 
 #: settings/#save-to-device
 msgid "Chosen"
@@ -4635,7 +4635,7 @@ msgstr "Ако деинсталирате OpenTV, Android ги изтрива з
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-smb
 msgid "nas synology windows share network folder smb samba"
-msgstr "nas synology windows споделена папка мрежа smb samba"
+msgstr "nas synology windows споделена папка мрежа smb samba мрежов диск нас"
 
 #: settings/#save-to-smb
 msgid "A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login."
@@ -4656,7 +4656,7 @@ msgstr "„{Test connection}“ проверява сървъра, сподел�
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-nfs
 msgid "nas nfs linux truenas unraid network"
-msgstr "nas nfs linux truenas unraid мрежа"
+msgstr "nas nfs linux truenas unraid мрежа мрежов диск споделена папка парола мрежова за нас"
 
 #: settings/#save-to-nfs
 msgid "The same over NFS version 3, for a Synology, TrueNAS or Linux. “{Show its shared folders}” lists what the NAS has to offer."
@@ -4669,7 +4669,7 @@ msgstr "В настройките на самия NAS разрешете на т
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "usb флашка твърд диск външен диск exfat fat32 sd карта"
+msgstr "usb флашка твърд диск външен диск exfat fat32 sd карта хард вижда на разпознава флашката записване външна памет"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "PIN и това, което той държи скрито. Това е 
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "парола код заключване деца родителски контрол забравен пин pin"
+msgstr "парола код заключване деца родителски контрол забравен пин pin пина смени премахни детско защита изтрий пинкод пинът къде"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "„{Change PIN}“ и „{Remove PIN}“ също са тук, щом г
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "за възрастни xxx 18+ скриване на категория деца блокиране"
+msgstr "за възрастни xxx 18+ скриване на категория деца блокиране еротика еротични порно секс групи канали adult изключи парола"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4720,7 +4720,7 @@ msgstr "За филми и сериали скрийте категорията 
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-hidden-now-this-session
 msgid "unlock temporarily session show adult"
-msgstr "отключване временно сесия показване за възрастни"
+msgstr "отключване временно сесия показване за възрастни покажи пин"
 
 #: settings/#show-hidden-now-this-session
 msgid "Shows the hidden categories for now. When OpenTV starts again, they are hidden again."
@@ -4733,7 +4733,7 @@ msgstr "Между вашите устройства, по вашата Wi-Fi м
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "прехвърляне преместване на настройки втори телевизор ново устройство копиране"
+msgstr "прехвърляне преместване на настройки втори телевизор ново устройство копиране прехвърли копирай нов няколко телевизора как телефон смяна сменям"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4754,7 +4754,7 @@ msgstr "Само за вашите устройства: който има ко�
 #. Not shown: words somebody may type to find this setting
 #: settings/#share-history
 msgid "watch history favourites resume another tv"
-msgstr "история на гледане любими продължаване друг телевизор"
+msgstr "история на гледане любими продължаване друг телевизор последно гледани"
 
 #: settings/#share-history
 msgid "Shares only what you have watched, your favourites and your hidden channels, for a few minutes and behind a code."
@@ -4767,7 +4767,7 @@ msgstr "Продължете филма в друга стая."
 #. Not shown: words somebody may type to find this setting
 #: settings/#receive
 msgid "code receive import from other device"
-msgstr "код получаване импортиране от друго устройство"
+msgstr "код получаване импортиране от друго устройство получи"
 
 #: settings/#receive
 msgid "On the other device: choose the one that is sharing, and type its code. If the list stays empty, “{Type in its address}” lets you enter it by hand."
@@ -4784,7 +4784,7 @@ msgstr "На ново устройство това е на първата ст�
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas облак синхронизиране smb nfs всички устройства"
+msgstr "nas облак синхронизиране smb nfs всички устройства синхронизация синхронизирай няколко телевизора телевизорите"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4801,7 +4801,7 @@ msgstr "Само добавя: ако махнете нещо от любими�
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-sync-when-the-app-opens
 msgid "automatic sync startup nas"
-msgstr "автоматично синхронизиране при стартиране nas"
+msgstr "автоматично синхронизиране при стартиране nas синхронизация"
 
 #: settings/#auto-sync-when-the-app-opens
 msgid "Does this by itself each time OpenTV opens."
@@ -4814,7 +4814,7 @@ msgstr "Открива защо каналът спира: връзката ви
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "забива буфериране насичане автоматична поправка потоците"
+msgstr "забива буфериране насичане автоматична поправка потоците замръзва зацикля лагва кръгче прекъсва зарежда каналите звук накъсва спиране приложението защо лагове на засича телевизията насича"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "Останете на страницата, докато приключ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "тест на скоростта интернет mbps връзка wifi бавен speed test"
+msgstr "тест на скоростта интернет mbps връзка wifi бавен speed test speedtest спийд скорост измери няма проверка провери"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "Измерва връзката ви спрямо неутрален с�
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "сървър на доставчика паднал бавен ping"
+msgstr "сървър на доставчика паднал бавен ping работи свързва връзка открива пинг скорост сървъра"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4849,7 +4849,7 @@ msgstr "Колко бързо отговаря сървърът на всеки 
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-copies
 msgid "best copy quality compare fhd hd sd backup"
-msgstr "най-добро копие качество сравнение fhd hd sd резервно"
+msgstr "най-добро копие качество сравнение fhd hd sd резервно канали тест по-добро"
 
 #: settings/#test-copies
 msgid "Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “{Choose a different channel}” picks another."
@@ -4858,7 +4858,7 @@ msgstr "Пуска по няколко секунди от всяко копие
 #. Not shown: words somebody may type to find this setting
 #: settings/#does-a-vpn-help
 msgid "vpn throttling isp slow down blocked"
-msgstr "vpn ограничаване забавяне интернет доставчик блокиране"
+msgstr "vpn ограничаване забавяне интернет доставчик блокиране впн"
 
 #: settings/#does-a-vpn-help
 msgid "Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer."
@@ -4871,7 +4871,7 @@ msgstr "Мислите, че интернет доставчикът ви заб
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "оптимизиране тест на потоци най-добро качество копие сървър забива"
+msgstr "оптимизиране тест на потоци най-добро качество копие сървър забива насича по-добро оптимизация проверка тестване каналите провери"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4935,7 +4935,7 @@ msgstr "Не променя нищо, докато нещо не бъде тес
 #. Not shown: words somebody may type to find this setting
 #: settings/#switch-streams-automatically
 msgid "automatic switch copy quality changes by itself buffering"
-msgstr "автоматично превключване копие качеството се сменя само буфериране"
+msgstr "автоматично превключване копие качеството се сменя само буфериране сам смяна прекъсва"
 
 #: settings/#switch-streams-automatically
 msgid "When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back."
@@ -4978,7 +4978,7 @@ msgstr "Вашата версия, лицензът и връзките към �
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "актуализация обновяване версия нова най-нова update"
+msgstr "актуализация обновяване версия нова най-нова update ъпдейт обнови актуализирай как откъде изтегля последна обновление стара"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "OpenTV от време на време търси и сам. Прило�
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github проблем бъг функция лиценз gpl"
+msgstr "github проблем бъг функция лиценз gpl контакт поддръжка помощ дарение забива затваря крашва се тръгва работи гърми бъгва изключва изхвърля сам"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5012,7 +5012,7 @@ msgstr "Това, което пита един нов OpenTV. На телеви�
 #. Not shown: words somebody may type to find this setting
 #: settings/#set-up-from-phone
 msgid "qr code pairing phone setup login remote typing"
-msgstr "qr код сдвояване телефон настройка вход дистанционно писане"
+msgstr "qr код сдвояване телефон настройка вход дистанционно писане кю ар през пиши как мобилен свържа"
 
 #: settings/#set-up-from-phone
 msgid "Shown on a TV"
@@ -5050,7 +5050,7 @@ msgstr "Първата страница"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "прехвърляне клониране втори телевизор нова приставка преместване"
+msgstr "прехвърляне клониране втори телевизор нова приставка преместване прехвърли копирай друг нов"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "Втори телевизор или нова приставка. Отн
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "импортиране резервно копие възстановяване ново устройство"
+msgstr "импортиране резервно копие възстановяване ново устройство възстанови бекъп импорт зареди backup отвори"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "Лентата и списъкът"
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "презареждане обновяване на канали програма липсва празна"
+msgstr "презареждане обновяване на канали програма липсва празна изчезнали липсват виждам излизат обнови презареди плейлист каналите епг ги категории как защо нямам къде"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,7 +5101,7 @@ msgstr "На живо: над програмата или в списъка от
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "утре вчера дата час прескачане"
+msgstr "утре вчера дата час прескачане вчерашна"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
@@ -5114,7 +5114,7 @@ msgstr "Започва от днес и стига до шест дни напр
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "доставчик плейлист филтър смяна избор само един"
+msgstr "доставчик плейлист филтър смяна избор само един втори два няколко плейлиста смени доставчика друг превключи"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5127,7 +5127,7 @@ msgstr "Появява се, когато имате повече от един.
 #. Not shown: words somebody may type to find this setting
 #: settings/#hold-category
 msgid "hide category long press group"
-msgstr "скриване на категория задържане група"
+msgstr "скриване на категория задържане група скрий изтрий махни премахни покажи премахване категории"
 
 #: settings/#hold-category
 msgid "Hold a category"
@@ -5144,7 +5144,7 @@ msgstr "Задържане върху канал"
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-in-opentv
 msgid "long press menu external player"
-msgstr "задържане меню външен плейър вграден плейър пускане тук"
+msgstr "задържане меню външен плейър вграден плейър пускане тук задръж"
 
 #: settings/#watch-in-opentv
 msgid "Plays the channel here, when you normally use <a>another app</a> for it."
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → задръжте върху канал, с OK или с п
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "задържане звезда ред подреждане преместване любими"
+msgstr "задържане звезда ред подреждане преместване любими добави премахни подреди сортиране размести към от изтриване на как"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5174,7 +5174,7 @@ msgstr "Каналите, които гледате най-много, подр�
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-external
 msgid "vlc mx player long press"
-msgstr "vlc mx player задържане друг плейър"
+msgstr "vlc mx player задържане друг плейър задръж плеър смяна пускане"
 
 #: settings/#guide-external
 msgid "Plays the channel in another video app, once."
@@ -5183,7 +5183,7 @@ msgstr "Пуска канала в друго видео приложение, �
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "epg грешен час по-рано по-късно отместване часова зона"
+msgstr "epg грешен час по-рано по-късно отместване часова зона назад напред лятно зимно верен съвпада разместена смяна как настроя закъснява избързва времето смени"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5204,7 +5204,7 @@ msgstr "Важи за всеки канал, който ползва същат�
 #. Not shown: words somebody may type to find this setting
 #: settings/#choose-this-channels-guide
 msgid "epg no information missing wrong guide assign map match long press"
-msgstr "epg няма информация грешна програма свързване ръчно задържане"
+msgstr "epg няма информация грешна програма свързване ръчно задържане епг празна липсва съвпада смени сложи каналът един избери"
 
 #: settings/#choose-this-channels-guide
 msgid "Picks the guide by hand. Search for the channel’s name and choose the entry that fits."
@@ -5221,7 +5221,7 @@ msgstr "„{Match automatically again}“ връща избора на OpenTV. �
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-to-multiview
 msgid "split screen several channels long press"
-msgstr "разделен екран няколко канала задържане multiview"
+msgstr "разделен екран няколко канала задържане multiview два едновременно раздели мозайка екрана как гледам"
 
 #: settings/#add-to-multiview
 msgid "Puts the channel next to others on one screen, see <a>{Multiview}</a>."
@@ -5234,7 +5234,7 @@ msgstr "Има го, ако устройството ви може да пуск
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-whats-on-now
 msgid "long press dvr record"
-msgstr "задържане запис записване веднага сега dvr предаване"
+msgstr "задържане запис записване веднага сега dvr предаване филм как мач на тв телевизия мога запиша"
 
 #: settings/#record-whats-on-now
 msgid "Record what’s on now"
@@ -5255,7 +5255,7 @@ msgstr "Натиснете предаване"
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-from
 msgid "quality provider recording source hd sd"
-msgstr "качество доставчик източник на записа hd sd"
+msgstr "качество доставчик източник на записа hd sd качеството записите какво смени друг"
 
 #: settings/#record-from
 msgid "Which provider and which quality a recording uses, when a channel is there more than once."
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → натиснете предаване в програма�
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "планиране таймер запис по-късно dvr"
+msgstr "планиране таймер запис по-късно dvr планирай планиран график филм утре запиши ръчен"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "<a1>{Start early}</a1> и <a2>{End late}</a2> добавят минут�
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "catch-up архив минали предавания изпуснато от началото"
+msgstr "catch-up архив минали предавания изпуснато от началото пропуснато пусни върни назад вчерашна гледай няма превъртане как replay повторения снощи"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "Само за канали, чийто доставчик пази ар�
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "напомняне напомни ми известие аларма предупреждение предаване"
+msgstr "напомняне напомни ми известие аларма предупреждение предаване известия нотификация мач"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5303,7 +5303,7 @@ msgstr "Съобщава ви, когато предаването започн�
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me-and-switch
 msgid "autotune switch channel reminder automatically"
-msgstr "автоматично превключване на канал напомняне"
+msgstr "автоматично превключване на канал напомняне сам сменя"
 
 #: settings/#remind-me-and-switch
 msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
@@ -5316,7 +5316,7 @@ msgstr "Докато на екрана е друго приложение, мо�
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "запис на сериал повтарящ се всеки ден всяка седмица таймер"
+msgstr "запис на сериал повтарящ се всеки ден всяка седмица таймер запиши записвай серии епизоди записване автоматичен редовно"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "Не всеки бутон е винаги наличен: някои з
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "timeshift пауза връщане назад на живо"
+msgstr "timeshift пауза връщане назад на живо превърти спри върни прескочи таймшифт няма"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "„{Rewind}“ и „{Forward}“ изискват <a>{Pause & rewind li
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "epg информация описание подробности сюжет какво дават"
+msgstr "epg информация описание подробности сюжет какво дават предаването следващо момента"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5376,7 +5376,7 @@ msgstr "Списъкът с каналите ви върху картината,
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "recall предишен канал връщане назад размяна"
+msgstr "recall предишен канал връщане назад размяна последен"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5402,7 +5402,7 @@ msgstr "Цифровите бутони на дистанционното пра
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-favourite
 msgid "star favorite"
-msgstr "звезда любими любим канал добавяне favorite"
+msgstr "звезда любими любим канал добавяне favorite добави премахни фаворити от към изтриване на"
 
 #: settings/#player-favourite
 msgid "Makes the channel a favourite, or takes it off the list."
@@ -5411,7 +5411,7 @@ msgstr "Прави канала любим или го маха от списъ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "captions cc субтитри език изключване включване"
+msgstr "captions cc субтитри език изключване включване няма пусни български суптитри смени премахни надписи пускане смяна как на subtitri английски превод"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "Изборът ви се запазва като <a>настройкат
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "субтитри несинхронни закъсняват избързват забавяне"
+msgstr "субтитри несинхронни закъсняват избързват забавяне разминаване премести синхронизация изостават на синхронизиране"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "За следващото, което гледате, се връща н
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "звукова пътека език дублаж оригинален звук забавяне lip sync audio"
+msgstr "звукова пътека език дублаж оригинален звук забавяне lip sync audio няма чувам бг български смени се нищо смяна ми защо zvuk грешен английски настройка на озвучаване"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "Избира друг език, ако каналът има някол�
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "резолюция sd hd fhd 4k качество вариант копие"
+msgstr "резолюция sd hd fhd 4k качество вариант копие лошо по-добро смени смяна размазана замъглена 4к качеството 1080p ниско лоша промени настрой"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "Има го, когато копията са повече от едно
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "съотношение zoom черни ленти разтегната картина 16:9 4:3"
+msgstr "съотношение zoom черни ленти разтегната картина 16:9 4:3 цял пълен увеличи уголеми изрязана ивици намали увеличаване смяна разпъни зуум мащабиране настрой формата смени намаляване настройка на"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5501,7 +5501,7 @@ msgstr "Данни за потока в ъгъла. Същият превклю�
 #. Not shown: words somebody may type to find this setting
 #: settings/#record
 msgid "dvr record button"
-msgstr "dvr запис записване запиши бутон спиране"
+msgstr "dvr запис записване запиши бутон спиране филм спри записвай как"
 
 #: settings/#record
 msgid "Records what you’re watching, and stops with a second press."
@@ -5514,7 +5514,7 @@ msgstr "Записът продължава, докато не го спрете
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "разделен екран multiview мултиекран няколко канала едновременно"
+msgstr "разделен екран multiview мултиекран няколко канала едновременно два раздели мозайка екрана четири 2 4"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "Слага този канал до други, вижте <a>{Multiview
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna смарт телевизор airplay изпращане екран"
+msgstr "chromecast google tv dlna смарт телевизор airplay изпращане екран хромкаст прехвърли пусни сподели екрана изпрати сила звука увеличаване как излъчване дублиране mirroring намира"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5540,7 +5540,7 @@ msgstr "Дръжте телефона в Wi-Fi мрежата: той препр
 #. Not shown: words somebody may type to find this setting
 #: settings/#pop-out
 msgid "picture in picture pip small window floating"
-msgstr "картина в картината pip малък плаващ прозорец"
+msgstr "картина в картината pip малък плаващ прозорец заден минимизирай план екран смали"
 
 #: settings/#pop-out
 msgid "Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing."
@@ -5557,7 +5557,7 @@ msgstr "Два, три или четири канала на един екран
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
 msgid "audio sound tile focus"
-msgstr "звук прозорец фокус audio мултиекран"
+msgstr "звук прозорец фокус audio мултиекран другия"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5578,7 +5578,7 @@ msgstr "Мултиекран в плейъра или „{Add to multiview}“, 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
 msgid "grid tiles arrange large small swap"
-msgstr "мрежа решетка прозорци подреждане голям малък размяна"
+msgstr "мрежа решетка прозорци подреждане голям малък размяна раздели"
 
 #: settings/#multiview-layout
 msgid "The layout"
@@ -5616,7 +5616,7 @@ msgstr "Едни и същи мачове или новинарски канал
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "връзки лимит брой канали отказ отказан поток насичане"
+msgstr "връзки лимит брой канали отказ отказан поток насичане устройства стриймове"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5641,7 +5641,7 @@ msgstr "В списъците и страниците"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-category
 msgid "genre filter movies shows source provider"
-msgstr "жанр филтър филми сериали източник доставчик категория"
+msgstr "жанр филтър филми сериали източник доставчик категория жанрове категории екшън комедии"
 
 #: settings/#film-category
 msgid "Category"
@@ -5658,7 +5658,7 @@ msgstr "Филми или сериали"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "без интернет запазване филм епизод сезон сваляне"
+msgstr "без интернет запазване филм епизод сезон сваляне свали изтегли офлайн offline сериал download телефона гледане"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5675,7 +5675,7 @@ msgstr "Отива там, където отиват <a1>записите</a1> �
 #. Not shown: words somebody may type to find this setting
 #: settings/#mark-watched
 msgid "tick mark seen unwatched episode season progress"
-msgstr "отметка гледано негледано епизод сезон напредък"
+msgstr "отметка гледано негледано епизод сезон напредък гледани гледан отбележи маркирай като серия"
 
 #: settings/#mark-watched
 msgid "Watched or not"
@@ -5692,7 +5692,7 @@ msgstr "Епизод, изгледан докрай, се отбелязва с�
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "история продължи гледането изтриване изчистване моят списък"
+msgstr "история продължи гледането изтриване изчистване моят списък изтрий последно стигнах изчисти гледаните недовършени недогледани махни"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5722,7 +5722,7 @@ msgstr "Докато върви филм"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "превъртане прескачане назад напред seek"
+msgstr "превъртане прескачане назад напред seek превърти прескочи"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "Прескачат по 15 секунди. На дистанционно
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "продължаване отначало позиция докъде съм стигнал"
+msgstr "продължаване отначало позиция докъде съм стигнал продължи стигнах започни пусни продължение гледай отново"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "Когато епизод следва сам, изчаква само �
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "srt vtt ass файл свои субтитри добавяне"
+msgstr "srt vtt ass файл свои субтитри добавяне добави свали изтегли сложи бг български липсват как превод"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "Файлове SRT, VTT, SSA, ASS и TTML"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "скорост на възпроизвеждане бавно бързо темпо"
+msgstr "скорост на възпроизвеждане бавно бързо темпо ускори забави забързване двойна филма"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5778,7 +5778,7 @@ msgstr "Пуска по-бързо или по-бавно."
 #. Not shown: words somebody may type to find this setting
 #: settings/#intro-times
 msgid "intro skip mark credits recap season"
-msgstr "въведение пропускане отбелязване надписи обобщение сезон intro"
+msgstr "въведение пропускане отбелязване надписи обобщение сезон intro интро пропусни прескочи"
 
 #: settings/#intro-times
 msgid "Tell OpenTV where the intro of a series is: play the episode, and press “{Intro starts here}” and “{Intro ends here}” at the right moments. “{End credits start here}” says when the next episode may be offered."
@@ -5795,7 +5795,7 @@ msgstr "Веднъж стига за целия сезон. „{Forget these tim
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-in-another-player
 msgid "vlc mx player external app"
-msgstr "vlc mx player външно приложение друг плейър"
+msgstr "vlc mx player външно приложение друг плейър плеър"
 
 #: settings/#open-in-another-player
 msgid "Hands the film to another video app on your device, at the point where you are."
@@ -5808,7 +5808,7 @@ msgstr "Файл, с който друг плейър се справя по-д�
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast-film
 msgid "chromecast dlna google tv"
-msgstr "chromecast dlna google tv смарт телевизор изпращане на филм от телефона"
+msgstr "chromecast dlna google tv смарт телевизор изпращане на филм от телефона каст хромкаст пусни прехвърли телевизора свържи свързване гледай"
 
 #: settings/#cast-film
 msgid "{Cast to TV} <em>phone and tablet</em>"
@@ -5821,7 +5821,7 @@ msgstr "Изпраща филма към телевизор в Wi-Fi мрежа�
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "автоматично следващ епизод пускане един след друг autoplay"
+msgstr "автоматично следващ епизод пускане един след друг autoplay серия изключи спри следващата епизоди"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5834,7 +5834,7 @@ msgstr "В <a>{Library}</a> взема следващия от изтеглян�
 #. Not shown: words somebody may type to find this setting
 #: settings/#turn-off
 msgid "exit close stop power"
-msgstr "изход затваряне спиране изключване на филма"
+msgstr "изход затваряне спиране изключване на филма затвори изключи спри приложението"
 
 #: settings/#turn-off
 msgid "{Turn off} <em>TV</em>"
@@ -5851,7 +5851,7 @@ msgstr "OpenTV преглежда програмата ви за спорт в �
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "футбол тенис спорт филтър мач на живо днес"
+msgstr "футбол тенис спорт филтър мач на живо днес мачове спортни предавания програма баскетбол волейбол"
 
 #: settings/#sports-filter
 msgid "The row of sports"
@@ -5872,7 +5872,7 @@ msgstr "Има свой раздел, щом доставчикът ви изп�
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "радиостанции радио любими звезда следваща предишна прескачане"
+msgstr "радиостанции радио любими звезда следваща предишна прескачане станция музика спри слушане"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5885,7 +5885,7 @@ msgstr "Задръжте върху радиостанция, за да я на�
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-sleep-timer
 msgid "night bed turn off"
-msgstr "нощ легло изключване таймер радио"
+msgstr "нощ легло изключване таймер радио сложи махни"
 
 #: settings/#radio-sleep-timer
 msgid "Switches the radio off after a while."
@@ -5898,7 +5898,7 @@ msgstr "Същият таймер като <a>този в настройките
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-off
 msgid "stop quit close"
-msgstr "спиране изход затваряне на радиото"
+msgstr "спиране изход затваряне на радиото радио"
 
 #: settings/#radio-off
 msgid "Stops the radio altogether. Pause keeps the station ready."
@@ -5911,7 +5911,7 @@ msgstr "Всичко, което сте запазили, в три части: 
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "изтегляния без интернет изтриване премахване място"
+msgstr "изтегляния без интернет изтриване премахване място изтеглени свалените офлайн offline освободи изчисти са свалянето спира работи къде"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "При прекъсване изтеглянето продължава 
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "dvr планирани изтриване спиране повторен опит неуспешни припокриване"
+msgstr "dvr планирани изтриване спиране повторен опит неуспешни припокриване записите пусни къде моите откажи намери покажи няма zapis виждат изчезнаха отмени списък със"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5941,7 +5941,7 @@ msgstr "„{Overlaps another recording}“ значи, че два записа 
 #. Not shown: words somebody may type to find this setting
 #: settings/#series-links
 msgid "recurring series daily weekly delete cancel"
-msgstr "повтарящ се сериал всеки ден всяка седмица изтриване отказ"
+msgstr "повтарящ се сериал всеки ден всяка седмица изтриване отказ откажи спри автоматичен отмени"
 
 #: settings/#series-links
 msgid "Everything that <a>records again and again</a>, with the next date. “{Remove series link}” ends it."
@@ -5954,7 +5954,7 @@ msgstr "Намира канали, предавания в програмата,
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "скрити канали липсва не се намира"
+msgstr "скрити канали липсва не се намира изчезнал липсват търси покажи намери филми сериал предаване мога намеря search къде търсенето"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -5975,7 +5975,7 @@ msgstr "Скритото зад <a>{PIN}</a> остава извън резул�
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-by-voice
 msgid "microphone speech talk"
-msgstr "микрофон глас говор говорене гласово търсене"
+msgstr "микрофон глас говор говорене гласово търсене търси търсачка намери предаване управление къде"
 
 #: settings/#search-by-voice
 msgid "It is there if your device has speech recognition. The device does that part, not OpenTV."
@@ -6001,7 +6001,7 @@ msgstr "За домове, в които гледа повече от един �
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "потребител семейство деца акаунт отделна история профил"
+msgstr "потребител семейство деца акаунт отделна история профил добави нов детски смени изтрий как създай изтриване премахване смяна втори"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6034,7 +6034,7 @@ msgstr "Докато гледате"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-ok
 msgid "enter select centre"
-msgstr "enter ok избор център среден бутон потвърждаване"
+msgstr "enter ok избор център среден бутон потвърждаване ок нямам"
 
 #: settings/#key-ok
 msgid "Shows the bar with the buttons. When OpenTV offers a better copy of a channel, OK takes it."
@@ -6077,7 +6077,7 @@ msgstr "Напишете номера на канала и изчакайте м
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-info
 msgid "details epg"
-msgstr "подробности информация инфо info epg описание"
+msgstr "подробности информация инфо info epg описание предаването телевизията"
 
 #: settings/#key-info
 msgid "Info or Menu"
@@ -6129,7 +6129,7 @@ msgstr "Сменят канала, отварят списъка или прав
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-hold
 msgid "long press hold context menu"
-msgstr "задържане продължително натискане контекстно меню"
+msgstr "задържане продължително натискане контекстно меню задръж ок бутона опции на канала"
 
 #: settings/#key-hold
 msgid "Menu, Info or OK for longer"
@@ -6150,7 +6150,7 @@ msgstr "В мрежата на програмата и в опростения �
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "микрофон глас гласов асистент търсене лупа"
+msgstr "микрофон глас гласов асистент търсене лупа търси търсачка намери канал гласово филми сериал предаване как къде"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."
