@@ -253,7 +253,9 @@ fun HomeScreen(
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
     // Recording from the guide: what's capturing now, and a scope to kick a capture off.
-    val activeRecordings by graph.recordingRepository.observeActive().collectAsState(initial = emptyList())
+    // Null until the database has said.
+    val recordingsUnderWay by graph.recordingRepository.observeActive().collectAsState(initial = null)
+    val activeRecordings = recordingsUnderWay.orEmpty()
     // Settings → Recordings can switch the whole feature off; every Record action below asks.
     val recordingEnabled by settings.recordingEnabled.collectAsState()
     val recordScope = rememberCoroutineScope()
@@ -477,8 +479,8 @@ fun HomeScreen(
     // Watching a live channel while a recording runs on the same line opens a second stream on it,
     // which cuts the recording and can get a single-connection account banned. So every jump to
     // full-screen live is funnelled through [requestLive]: where that would happen it asks first.
-    val recordedSources = remember(activeRecordings) { activeRecordings.mapTo(HashSet()) { it.sourceId } }
-    val recordingGuard = remember(recordedSources, allSources) { RecordingGuard(recordedSources, allSources) }
+    val recordedSources = remember(recordingsUnderWay) { recordingsUnderWay?.mapTo(HashSet()) { it.sourceId } }
+    val recordingGuard = remember(recordedSources, allSources) { RecordingGuard(recordedSources.orEmpty(), allSources) }
     val externalDefault by settings.externalPlayerDefault.collectAsState()
     // inApp = true forces OpenTV's own player even when the "external player" setting is on (the
     // menu's "Watch in OpenTV"). Otherwise the setting decides.
@@ -622,6 +624,8 @@ fun HomeScreen(
             return@LaunchedEffect
         }
         if (noPreview || previewChannelId == null) return@LaunchedEffect
+        // Back from a recording that is still under way, a preview now would cut it before anything is known of it.
+        if (recordedSources == null) return@LaunchedEffect
         val channel = if (previewChannelId == highlightedChannel?.id) {
             highlightedChannel
         } else {

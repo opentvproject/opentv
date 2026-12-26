@@ -12,6 +12,14 @@
 - **A series records each episode once.** One that two guides have a few minutes apart was booked twice. And
   if the guide was updated while an episode was being recorded, a second recording of it began, and one that
   you had stopped began again. When the guide moves an episode by a few minutes, its booking now moves along.
+- **A recording of a locked channel asks for the PIN.** When a planned recording begins, OpenTV goes over to
+  it by itself, and it did so past the PIN, also for channels from a category that is hidden behind it. The
+  same goes for the recording's notification. Now the PIN comes first, and what you were watching stops
+  meanwhile, so that the recording has your provider's line to itself.
+- **OpenTV goes over to a recording every time.** While the guide was being updated, it sometimes stayed
+  where it was. And if it was opened for a recording, the channel you had watched last could come up on top.
+- **Leaving a recording that is still running no longer disturbs it.** Back in the guide, the small picture of
+  the last channel started for a moment. If your provider allows only one stream, that could end the recording.
 - **The subtitle file you picked last is the one that stays.** With two picked in quick succession, it could
   be the other one.
 
