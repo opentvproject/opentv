@@ -100,6 +100,10 @@
       .catch(function () { /* the line on the page is right without it */ });
   }
 
+  // ---- A link to one of the questions opens it ------------------------------------------------
+  var answer = function () { var e = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (e && e.tagName === "DETAILS") { e.open = true; e.scrollIntoView(); } };
+  answer(); window.addEventListener("hashchange", answer);
+
   // ---- Every setting: the search box, and links that open an entry ---------------------------
   // Without this script the entries are there all the same, and the browser's own search finds them.
   var finder = document.querySelector("[data-find]");
@@ -158,7 +162,7 @@
   var guide = document.querySelector(".guide");
   if (!guide) return;
   var wide = function () { return getComputedStyle(guide.querySelector(".g-now")).display !== "none"; };
-  var rows = [], now = null, pressed = null;
+  var rows = [], now = null, pressed = null, typed = "", typedAt = 0;
   var pic = guide.querySelector(".g-pic img"), of = guide.querySelector(".g-of"), title = guide.querySelector(".g-say h3"), about = guide.querySelector(".g-say p"), more = guide.querySelector(".g-say .more");
 
   function choose(cell, focus) {
@@ -214,7 +218,11 @@
     else if (e.key === "ArrowLeft") to = cell.row.cells[c - 1];
     else if (e.key === "ArrowDown") to = rows[r + 1] && beside(cell, rows[r + 1]);
     else if (e.key === "ArrowUp") to = rows[r - 1] && beside(cell, rows[r - 1]);
-    else if (/^[0-9]$/.test(e.key)) { var row = rows[e.key === "0" ? 9 : e.key - 1]; to = row && row.cells[0]; }
+    else if (/^[0-9]$/.test(e.key)) {   // like on a remote: 1 and then 0 is row 10
+      typed = Date.now() - typedAt < 1200 ? typed + e.key : e.key; typedAt = Date.now();
+      var row = rows[typed - 1] || rows[e.key === "0" ? 9 : e.key - 1];
+      to = row && row.cells[0];
+    }
     if (to) { e.preventDefault(); choose(to, true); }
   });
 })();

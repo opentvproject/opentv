@@ -128,6 +128,14 @@
   },
   {
    "@type": "Question",
+   "name": "How do I set up and edit OpenTV from my phone or laptop?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "<p><b>The first provider:</b> open OpenTV on the TV and scan the code with your phone’s camera. Type your login on the page that opens, enter the six digits from the TV and press “Send to TV”.</p><p><b>Later:</b> on the TV, choose Settings → Manage on phone or laptop and scan the new code, or type the address below it into any browser. There you can <a href=\"https://opentvproject.com/features/#by-phone\">rename, sort, hide and star your channels and add more providers</a>.</p><p>If the page doesn’t open:</p><ul><li>Phone and TV have to be in the same home network. A guest Wi-Fi or mobile data won’t do. The TV can be on a cable.</li><li>If a VPN is on, on the phone or on the TV, switch it off for the moment.</li><li>Leave the code on the TV’s screen: the page works only as long as it’s there. The one for the first provider also closes after five minutes or five wrong codes, the other one after half an hour without use. Then open it again on the TV.</li><li>If the camera doesn’t react, type the address into the browser yourself, with everything that belongs to it.</li><li>A browser may warn that the page isn’t encrypted. It comes straight from your TV and stays in your home network, so you can go on.</li></ul>"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Can I load a playlist from a file?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -372,7 +380,7 @@
     </div>
     <div>
       <ol class="do" style="margin-top:0">
-        <li><b class="t">Scan the code with your phone</b><p>OpenTV on the TV shows a square code and a six-digit number. Scan the code, enter the number, and type everything else on the phone. Both have to be on the same Wi-Fi. No phone at hand? Choose “Type it on the TV instead”.</p></li>
+        <li><b class="t">Scan the code with your phone</b><p>OpenTV on the TV shows a square code and a six-digit number. Scan the code, type everything on the phone, enter the number and send it. Both have to be on the same Wi-Fi. No phone at hand? Choose “Type it on the TV instead”. <a href="#phone-page">The page doesn’t open?</a></p></li>
         <li><b class="t">Choose what you have</b><p>Your provider’s e-mail or website tells you. If it gave you an address, a user name and a password, choose Xtream Codes login: it brings the most.</p></li>
         <li><b class="t">Choose “Save and load”</b><p>OpenTV fetches the channels and then the guide. With a very large service that takes a few minutes the first time.</p></li>
       </ol>
@@ -481,6 +489,7 @@
       <details><summary>Does OpenTV come with channels?</summary><div><p>No. OpenTV is a player. You add a service you already have, a playlist, or a media server or tuner at home. We don’t sell subscriptions, have nothing to do with any provider, and can’t recommend one.</p></div></details>
       <details><summary>What does it cost?</summary><div><p>Nothing on Android. There’s no trial, no subscription, no advertising and no paid extra. You can <a href="../#support">say thanks</a> if you like. The app for Apple’s devices is a separate one and costs money.</p></div></details>
       <details><summary>Why does the Apple app cost money?</summary><div><p>It’s a separate app, written from scratch for Apple’s devices. Apple charges developers every year and keeps part of every sale, and looking after a second app takes a lot of extra time. You pay once: no subscription, no ads, no tracking. The Android app is free and open source, and it stays that way.</p></div></details>
+      <details id="phone-page"><summary>How do I set up and edit OpenTV from my phone or laptop?</summary><div><p><b>The first provider:</b> open OpenTV on the TV and scan the code with your phone’s camera. Type your login on the page that opens, enter the six digits from the TV and press “Send to TV”.</p><p><b>Later:</b> on the TV, choose Settings → Manage on phone or laptop and scan the new code, or type the address below it into any browser. There you can <a href="../features/#by-phone">rename, sort, hide and star your channels and add more providers</a>.</p><p>If the page doesn’t open:</p><ul><li>Phone and TV have to be in the same home network. A guest Wi-Fi or mobile data won’t do. The TV can be on a cable.</li><li>If a VPN is on, on the phone or on the TV, switch it off for the moment.</li><li>Leave the code on the TV’s screen: the page works only as long as it’s there. The one for the first provider also closes after five minutes or five wrong codes, the other one after half an hour without use. Then open it again on the TV.</li><li>If the camera doesn’t react, type the address into the browser yourself, with everything that belongs to it.</li><li>A browser may warn that the page isn’t encrypted. It comes straight from your TV and stays in your home network, so you can go on.</li></ul></div></details>
       <details><summary>Can I load a playlist from a file?</summary><div><p>Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/<wbr>files/list.m3u</code>. OpenTV can’t read other folders.</p></div></details>
       <details><summary>My playlist has films and series. Why are they among the channels?</summary><div><p>A playlist is one long list, so OpenTV shows everything in it as channels. If your provider also gave you a user name and a password, add it as an Xtream Codes login instead. Then films and series get pages of their own.</p></div></details>
       <details><summary>Is OpenTV in Amazon’s Appstore?</summary><div><p>No. On a Firestick you <a href="../install/#fire-tv">install it with the Downloader app</a>. It takes a few minutes.</p></div></details>
