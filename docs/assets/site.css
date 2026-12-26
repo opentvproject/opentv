@@ -331,7 +331,7 @@ details ol, details ul { padding-left: 1.3em; }
    Our own letters are those of Western Europe. All others are the ones the device has. They are wider than Barlow
    Condensed, so the headings are smaller, and some need more room above and below. */
 [data-letters] { --body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; --head: var(--body); }
-[data-letters]:lang(ja) { --body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans CJK JP", "Noto Sans JP", Meiryo, sans-serif; }
+[data-letters]:lang(ja) { --body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans CJK JP", "Noto Sans JP", Meiryo, sans-serif; line-break: strict; }
 [data-letters]:lang(zh) { --body: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
 [data-letters]:lang(ko) { --body: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; word-break: keep-all; }
 [data-letters] h1 { font-size: 2.2rem; font-size: clamp(2rem, 1.45rem + 2.5vw, 3.3rem); font-weight: 700; line-height: 1.16; }
