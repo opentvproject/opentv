@@ -168,7 +168,10 @@
     var capital = function (s, w) { return /^[a-z0-9]{2,3}$/.test(w) && new RegExp("(^|[^A-Z0-9])" + w.toUpperCase() + "(?![A-Z0-9])").test(s.raw); };   // PIN, and PIN’i
     var find = function (words, short) {
       return sets.filter(function (s) {
-        return words.every(function (w) { return short && w.length < 4 && w !== "tv" ? s.own.indexOf(solid.test(w) ? w : " " + w + " ") >= 0 || capital(s, w) : s.text.indexOf(w) >= 0; });
+        return words.every(function (w) {
+          var alone = solid.test(w) ? w : w.length > 1 && " " + w + " ";
+          return short && alone && w.length < 4 && w !== "tv" ? s.own.indexOf(alone) >= 0 || capital(s, w) : s.text.indexOf(w) >= 0;
+        });
       });
     };
     // The entries that most of the words lead to. A rare word counts more than one that is everywhere, and one from the
