@@ -2900,7 +2900,7 @@ msgstr "Za svakog pružatelja"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "uključiti isključiti ugasiti pauzirati pružatelj provider lista disable"
+msgstr "uključiti isključiti ugasiti pauzirati pružatelj provider lista disable provajder operater dva više pružatelja"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "Poveznica na ovu postavku"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "sakriti filmove serije uživo vod pružatelj sadržaj sinkronizacija"
+msgstr "sakriti filmove serije uživo vod pružatelj sadržaj sinkronizacija bez nema nestali obrisati samo gdje"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "Playlista i TV tuner imaju samo kanale, pa se nema što birati."
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "hls ts mpegts mpeg-ts m3u8 format izlaza ne radi crni zaslon"
+msgstr "hls ts mpegts mpeg-ts m3u8 format izlaza ne radi crni zaslon nema slike ekran otvara prikazuje pušta neće ništa rade signala"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "Pojavljuje se samo kod Xtream prijave. U playlisti odlučuje adresa svak
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "brisanje obrisati pružatelja promijeniti lozinku korisničko ime nova prijava"
+msgstr "brisanje obrisati pružatelja promijeniti lozinku korisničko ime nova prijava listu izbrisati ukloniti provajdera šifra login kriva pogrešna uređivanje odjava"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "Ako vaš vlastiti poslužitelj više ne prihvaća prijavu, to ovdje piš
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream codes prijava dodati host port korisničko ime lozinka server url"
+msgstr "xtream codes prijava dodati host port korisničko ime lozinka server url login logirati ulogovati username password šifra provajder kanale prijaviti nalog"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "Prijava koju šalje većina pružatelja usluge: adresa poslužitelja, ko
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u m3u8 playlist lista datoteka url poveznica link dodati lokalna"
+msgstr "m3u m3u8 playlist lista datoteka url poveznica link dodati lokalna listu plejlista nova ubaciti učitati upisati kanale fajl učitava ne radi novi"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr "Adresa .m3u ili .m3u8 playliste ili file:// s putanjom playliste spremlj
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac adresa portal stalker ministra mag stb emu"
+msgstr "mac adresa portal stalker ministra mag stb emu prijava ne radi uređaja unijeti"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3019,7 +3019,7 @@ msgstr "Adresa portala i MAC adresa koju je vaš pružatelj usluge povezao s va�
 #. Not shown: words somebody may type to find this setting
 #: settings/#own-server
 msgid "plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"
-msgstr "plex jellyfin emby hdhomerun media server nas antena tuner quick connect"
+msgstr "plex jellyfin emby hdhomerun media server nas antena tuner quick connect moj kućni zemaljska dvb-t"
 
 #: settings/#own-server
 msgid "Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password."
@@ -3032,7 +3032,7 @@ msgstr "Vaša se lozinka ne čuva. Plex donosi samo filmove i serije, ne TV uži
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "istek ističe pretplata veze račun provjera testiranje"
+msgstr "istek ističe pretplata veze račun provjera testiranje produžiti istekao datum spaja spojiti ne se uređaja dva televizora iptv povezuje"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider} ili {Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "qr kod uparivanje upariti telefon mobitel tipkanje daljinski"
+msgstr "qr kod uparivanje upariti telefon mobitel tipkanje daljinski barkod pisati preko skenirati unos kamera tipkovnica kao"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3066,7 +3066,7 @@ msgstr "Stranicu poslužuje sam vaš TV: ništa što upišete ne napušta vašu 
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide-url
 msgid "epg url xmltv guide address"
-msgstr "epg url xmltv adresa vodiča tv program"
+msgstr "epg url xmltv adresa vodiča tv program link raspored upisati programa"
 
 #: settings/#provider-guide-url settings/#add-on-manifest-url settings/#tmdb-api-key
 msgid "Empty"
@@ -3087,7 +3087,7 @@ msgstr "Više vodiča možete dodati pod <a>{Settings} → {TV guide}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 forbidden zabranjeno blokiran user agent zaglavlje ne radi"
+msgstr "403 forbidden zabranjeno blokiran user agent zaglavlje ne radi kanali rade error greška izbacuje otvara neće mrtvi ništa iptv"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3104,7 +3104,7 @@ msgstr "Filmovi i serije uvijek se puštaju pod vlastitim imenom OpenTV-a. Ostav
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-timezone
 msgid "time zone catch-up catchup wrong time archive hours off"
-msgstr "vremenska zona catch-up catchup krivo vrijeme arhiva pomak sati"
+msgstr "vremenska zona catch-up catchup krivo vrijeme arhiva pomak sati pogrešno netočno ljetno podesiti namjestiti vreme zimsko računanje"
 
 #: settings/#provider-timezone
 msgid "Your device’s time"
@@ -3129,7 +3129,7 @@ msgstr "Filmovi i serije iz Stremio dodataka koje ste sami postavili. OpenTV ne 
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio addon dodatak manifest url plugin proširenje dodati"
+msgstr "stremio addon dodatak manifest url plugin proširenje dodati instalirati"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "Što je na programu i kada. Vodič vašeg pružatelja usluge koristi se 
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg ažuriranje interval osvježavanje automatski u pozadini"
+msgstr "epg ažuriranje interval osvježavanje automatski u pozadini ažurirati refresh listu kanale učestalost potrošnja interneta star stari"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3, 6, 12 ili 24 sata"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg osvježiti učitati prazan vodič ne radi nedostaje odmah"
+msgstr "epg osvježiti učitati prazan vodič ne radi nedostaje odmah refresh ažurirati nema podataka prikazuje program pokazuje raspored opisa star"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3184,7 +3184,7 @@ msgstr "U međuvremenu možete izaći sa stranice, nastavlja se samo."
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-one-guide
 msgid "epg download one single guide cancel stop"
-msgstr "epg preuzimanje jedan vodič odustati prekinuti zaustaviti"
+msgstr "epg preuzimanje jedan vodič odustati prekinuti zaustaviti ažurirati osvježiti"
 
 #: settings/#update-one-guide
 msgid "Next to each guide: fetches only this one, and shows how far it is. While it runs, the button says “{Cancel}”."
@@ -3201,7 +3201,7 @@ msgstr "Radi samo dok je vodič uključen."
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide
 msgid "epg provider guide disable xmltv stalker mac portal"
-msgstr "epg vodič pružatelja isključiti xmltv stalker mac portal"
+msgstr "epg vodič pružatelja isključiti xmltv stalker mac portal raspored programa emisija"
 
 #: settings/#provider-guide
 msgid "The guide of your provider"
@@ -3222,7 +3222,7 @@ msgstr "OpenTV ne može čitati vodič portala s MAC adresom. Takvom pružatelju
 #. Not shown: words somebody may type to find this setting
 #: settings/#free-guides
 msgid "free epg uk us usa canada australia xmltv no guide information"
-msgstr "besplatni epg vodič uk usa sad kanada australija xmltv nema programa"
+msgstr "besplatni epg vodič uk usa sad kanada australija xmltv nema programa podataka prikazuje program raspored opisa"
 
 #: settings/#free-guides
 msgid "The free guides"
@@ -3243,7 +3243,7 @@ msgstr "Dolaze s tuđih poslužitelja, pa ih OpenTV dohvaća tek kad ih uključi
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url dodati vlastiti xmltv xml gz adresa izvora iptv"
+msgstr "epg url dodati vlastiti xmltv xml gz adresa izvora iptv link dodavanje program hrvatski za hrvatsku"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3260,7 +3260,7 @@ msgstr "Dohvaća se odmah. „{Remove}” u njegovu retku ponovno ga uklanja."
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-guide-for
 msgid "epg provider assign"
-msgstr "epg pružatelj dodijeliti vodič pridružiti"
+msgstr "epg pružatelj dodijeliti vodič pridružiti promijeniti"
 
 #: settings/#use-this-guide-for
 msgid "Files a guide you add under one of your providers. If you remove that provider, the guide goes with it."
@@ -3281,7 +3281,7 @@ msgstr "Za svaki kanal"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "sakriti kanal ukloniti obrisati neželjene kanale"
+msgstr "sakriti kanal ukloniti obrisati neželjene kanale izbrisati maknuti izbaciti skrivanje brisanje nestao nepotrebni isključiti prikazati kako"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3298,7 +3298,7 @@ msgstr "Ako je kanal i u drugim kategorijama, isključite ga i ondje. Uz opciju 
 #. Not shown: words somebody may type to find this setting
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
-msgstr "favorit favoriti omiljeni zvjezdica dodati"
+msgstr "favorit favoriti omiljeni zvjezdica dodati najdraži zvezdica dodavanje staviti ukloniti iz spremiti moji gdje su obrisati"
 
 #: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
 msgid "Off"
@@ -3315,7 +3315,7 @@ msgstr "Može i drugačije: zadržite pritisak na kanalu u vodiču ili u playeru
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "zaključati kanal pin roditeljska zaštita blokirati djeca odrasli lozinka"
+msgstr "zaključati kanal pin roditeljska zaštita blokirati djeca odrasli lozinka šifra kontrola blokiranje postaviti staviti dijete deca kanale zabraniti djeci"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "Za svaku kategoriju"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "sakriti kategoriju grupu zemlju jezik ukloniti neželjeno"
+msgstr "sakriti kategoriju grupu zemlju jezik ukloniti neželjeno obrisati izbrisati hrvatski domaći strani srpski njemački države samo vratiti"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "U vodiču kategoriju možete isključiti tako da na njoj zadržite priti
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "skupno sakriti kategorije grupe zemlje označiti odabrati"
+msgstr "skupno sakriti kategorije grupe zemlje označiti odabrati obrisati brisanje hrvatski domaći strani države upravljanje previše"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "Sređivanje stotina kategorija odjednom."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "prefiks oznaka zemlje sakriti jezik skupno filtar usa arapski"
+msgstr "prefiks oznaka zemlje sakriti jezik skupno filtar usa arapski hrvatski domaći strani nepotrebni previše države yu balkan srbija bosna"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "Kategorije odjeljaka „{Live TV}”, „{Shows}” i „{Movies}”, sv
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "sakriti kategoriju grupu vod filmovi serije žanr za odrasle"
+msgstr "sakriti kategoriju grupu vod filmovi serije žanr za odrasle obrisati izbrisati vratiti nestala previše vide"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "Skriva kategoriju ili je ponovno prikazuje. Skrivena kategorija iz odjel
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "poredati redoslijed premjestiti kategorije grupe favoriti na vrh"
+msgstr "poredati redoslijed premjestiti kategorije grupe favoriti na vrh kanala sortirati pomaknuti prebaciti"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3446,7 +3446,7 @@ msgstr "Stranica koju vaš TV ili telefon prikazuje drugom uređaju na istoj Wi-
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "preimenovati kanal naziv redoslijed preglednik računalo laptop web"
+msgstr "preimenovati kanal naziv redoslijed preglednik računalo laptop web sortirati pomaknuti prebaciti promijeniti ime kompjuter browser kanala mjesto uređivanje"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3467,7 +3467,7 @@ msgstr "Samo ovdje kanal može dobiti drugi naziv. Ostaje i kad se popis ažurir
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-categories
 msgid "hide categories browser"
-msgstr "sakriti kategorije isključiti grupe preglednik računalo mobitel"
+msgstr "sakriti kategorije isključiti grupe preglednik računalo mobitel kompjuter preko browser"
 
 #: settings/#manager-categories
 msgid "Switch categories off"
@@ -3480,7 +3480,7 @@ msgstr "Oko pokraj kategorije isključuje je, kao u odjeljku <a>{Channels}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "dodati playlista lista m3u xtream preglednik telefon zalijepiti"
+msgstr "dodati playlista lista m3u xtream preglednik telefon zalijepiti kanale provajder operater dodavanje ubaciti kompjuter računalo laptop preko unijeti novi"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3518,7 +3518,7 @@ msgstr "Kako OpenTV izgleda, koje odjeljke ima i kako reproducira. Promjene vrij
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "raspored dodir daljinski fire stick krivo sučelje"
+msgstr "raspored dodir daljinski fire stick krivo sučelje rada upravljač interfejs prikaz za mobitel krivi touch"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "OpenTV pita Android je li ovo TV. To možete promijeniti kad god želite
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "tema noćni način dan svijetlo bijelo crno tamna"
+msgstr "tema noćni način dan svijetlo bijelo crno tamna dark mode mod svetla bijela pozadina promijeniti izgled"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback}, pod {Appearance}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "boja tema boje naglasak color theme skin"
+msgstr "boja tema boje naglasak color theme skin promijeniti aplikacije izgled temu"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3573,7 +3573,7 @@ msgstr "Opcija „{From your wallpaper}” postoji na telefonima i tabletima s A
 #. Not shown: words somebody may type to find this setting
 #: settings/#pure-black-background
 msgid "amoled dark night"
-msgstr "amoled oled crna pozadina tamno noć"
+msgstr "amoled oled crna pozadina tamno noć dark mode mod noćni tema"
 
 #: settings/#pure-black-background
 msgid "Makes the dark background fully black."
@@ -3590,7 +3590,7 @@ msgstr "Vrijedi samo dok je tema tamna."
 #. Not shown: words somebody may type to find this setting
 #: settings/#full-screen
 msgid "status bar navigation bar hide immersive fullscreen"
-msgstr "statusna traka navigacijska traka sakriti fullscreen cijeli zaslon"
+msgstr "statusna traka navigacijska traka sakriti fullscreen cijeli zaslon ekran puni ceo preko"
 
 #: settings/#full-screen
 msgid "{Full screen} <em>phone and tablet</em>"
@@ -3611,7 +3611,7 @@ msgstr "TV nema takve trake, pa ondje tog prekidača nema."
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "zum veličina slova font tekst veće manje premalo preveliko"
+msgstr "zum veličina slova font tekst veće manje premalo preveliko zoom uvećati povećati sitna ne vidim mali smanjiti sve je"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3628,7 +3628,7 @@ msgstr "od 70 % do 130 %, u koracima po 5"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-size
 msgid "zoom scale font text bigger smaller rows more channels"
-msgstr "zum veličina slova vodič redovi više kanala manje veće"
+msgstr "zum veličina slova vodič redovi više kanala manje veće ekranu uvećati povećati smanjiti"
 
 #: settings/#guide-size
 msgid "The same for the guide and the channel list only, on top of the interface size."
@@ -3641,7 +3641,7 @@ msgstr "Smanjite da na velikom zaslonu vidite više kanala odjednom."
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "gboard glasovno tipkanje slova tipkovnica na zaslonu jezik"
+msgstr "gboard glasovno tipkanje slova tipkovnica na zaslonu jezik tastatura pisanje drugačija android"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback}, pod {Typing}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "sakriti vod filmovi serije kartice izbornik ukloniti odjeljak"
+msgstr "sakriti vod filmovi serije kartice izbornik ukloniti odjeljak meni bez nema nestali obrisati samo gdje previše"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "OpenTV pita prije nego što sakrije odjeljak, a jedan uvijek ostaje uklj
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "prijevod jezik hrvatski engleski njemački promijeniti language"
+msgstr "prijevod jezik hrvatski engleski njemački promijeniti language promjena krivi srpski bosanski prebaciti prevod aplikacije jezici prevesti"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "Kad ga promijenite, stranica se ponovno učita. Nazivi kanala i vodič o
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "duplikati dupli kanali nedostaju spojiti kvaliteta hd sd fhd 4k lista"
+msgstr "duplikati dupli kanali nedostaju spojiti kvaliteta hd sd fhd 4k lista kanala isti više puta"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3725,7 +3725,7 @@ msgstr "{Original playlist}, Spojeno i očišćeno"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-layout
 msgid "epg timeline view rows"
-msgstr "epg vodič vremenska traka crta prikaz redovi popis mreža"
+msgstr "epg vodič vremenska traka crta prikaz redovi popis mreža lista kanala program raspored listu"
 
 #: settings/#channel-layout
 msgid "The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now."
@@ -3742,7 +3742,7 @@ msgstr "Telefon koji držite uspravno uvijek prikazuje popis."
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "više kanala manji redovi zbijeno gusto izbornik"
+msgstr "više kanala manji redovi zbijeno gusto izbornik meni ekranu"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "Na telefonu koji držite uspravno ništa ne mijenja."
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "brojevi redoslijed brojanje upisati broj tipke daljinski prebacivanje"
+msgstr "brojevi redoslijed brojanje upisati broj tipke daljinski prebacivanje redni numeracija bez"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3776,7 +3776,7 @@ msgstr "Broj koji OpenTV izbroji mjesto je kanala na popisu na kojem ste, pa u k
 #. Not shown: words somebody may type to find this setting
 #: settings/#jump-from-last-to-first
 msgid "loop wrap around endless circular scroll end top bottom"
-msgstr "petlja u krug beskonačno listanje kraj vrh dno popisa"
+msgstr "petlja u krug beskonačno listanje kraj vrh dno popisa scroll"
 
 #: settings/#jump-from-last-to-first
 msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
@@ -3797,7 +3797,7 @@ msgstr "Do gumba iznad vodiča dolazite pritiskom na Desno, a zatim na Gore. Ako
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-preview-channel
 msgid "pip small window mini player browse"
-msgstr "pip mali prozor mini player razgledavanje pregled"
+msgstr "pip mali prozor mini player razgledavanje pregled kanala"
 
 #: settings/#guide-preview-channel
 msgid "The channel you were watching"
@@ -3818,7 +3818,7 @@ msgstr "Koliko dugo oznaka mora mirovati prije nego što se slika prebaci, odre�
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "mala slika pip prozor mini sporo koči trzanje"
+msgstr "mala slika pip prozor mini sporo koči trzanje ugasiti malu isključiti potrošnja interneta kanala mobilni podaci štedjeti"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "Pregled se kod vašeg pružatelja računa kao veza. Uklanja se kad snima
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "nema zvuka isključen zvuk utišan vodič mala slika"
+msgstr "nema zvuka isključen zvuk utišan vodič mala slika bez ugasiti uključiti vodiču"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3856,7 +3856,7 @@ msgstr "Kad je ovo isključeno, kanal u maloj slici nema zvuka. To nije kvar: ot
 #. Not shown: words somebody may type to find this setting
 #: settings/#progress-bars-and-strength-marks
 msgid "signal bars green yellow red dots quality slow"
-msgstr "signal trake zelena žuta crvena točke kvaliteta sporo"
+msgstr "signal trake zelena žuta crvena točke kvaliteta sporo crte"
 
 #: settings/#progress-bars-and-strength-marks
 msgid "The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor."
@@ -3873,7 +3873,7 @@ msgstr "Oznaka se pojavi kad ste kanal već gledali ili testirali, pogledajte <a
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-the-description-first
 msgid "info details plot double press"
-msgstr "info detalji radnja opis dvostruki pritisak"
+msgstr "info detalji radnja opis dvostruki pritisak emisije"
 
 #: settings/#show-the-description-first
 msgid "A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it."
@@ -3886,7 +3886,7 @@ msgstr "Volite pročitati prije gledanja ili stalno slučajno otvarate kanale."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-history
 msgid "catch-up catchup archive past replay days back"
-msgstr "catch-up catchup arhiva prošle emisije unatrag dani povijest"
+msgstr "catch-up catchup arhiva prošle emisije unatrag dani povijest jučerašnji stare istorija historija sinoć"
 
 #: settings/#guide-history
 msgid "How long OpenTV keeps programmes that are over."
@@ -3899,7 +3899,7 @@ msgstr "U ovoj verziji vodič počinje s današnjim danom, pa vam dulja povijest
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "titlovi titlova cc subtitle captions isključiti uvijek uključeni"
+msgstr "titlovi titlova cc subtitle captions isključiti uvijek uključeni maknuti ugasiti upaliti ukloniti nema prijevoda prevoda podnaslovi gdje prikazuju"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3920,7 +3920,7 @@ msgstr "Za ono što upravo gledate koristite <a>gumb {Subtitles}</a> u playeru. 
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-devices-caption-style
 msgid "captions font accessibility android style"
-msgstr "titlovi font pristupačnost android stil izgled captions"
+msgstr "titlovi font pristupačnost android stil izgled captions fonta podešavanje"
 
 #: settings/#use-this-devices-caption-style
 msgid "Draws subtitles in the style that is set in Android itself. The rows below change it for OpenTV alone, and switch this off by themselves."
@@ -3929,7 +3929,7 @@ msgstr "Prikazuje titlove u stilu namještenom u samom Androidu. Redovi ispod mi
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "titlovi titlova veličina slova veći manji premali preveliki"
+msgstr "titlovi titlova veličina slova veći manji premali preveliki sitni povećati smanjiti prijevod"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3946,7 +3946,7 @@ msgstr "od 50 % do 250 %, u koracima po 10"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-colour
 msgid "captions color font subtitles"
-msgstr "titlovi boja slova font captions"
+msgstr "titlovi boja slova font captions žuti bijeli promijeniti boji"
 
 #: settings/#subtitle-colour
 msgid "“{As sent}” keeps the colours of the channel: some give every speaker a colour of their own."
@@ -3959,7 +3959,7 @@ msgstr "„{Yellow}” se lako čita na svijetloj slici, a „{Grey}” je ugodn
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-background
 msgid "captions box shade black bar subtitles hard to read"
-msgstr "titlovi pozadina okvir sjena crna traka teško čitljivi"
+msgstr "titlovi pozadina okvir sjena crna traka teško čitljivi podloga podlozi"
 
 #: settings/#subtitle-background
 msgid "What is behind the letters."
@@ -3981,7 +3981,7 @@ msgstr "Crta ili sjena oko slova, da se bolje ističu."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "titlovi položaj pomaknuti gore dolje visina"
+msgstr "titlovi položaj pomaknuti gore dolje visina pozicija podići sredini prenisko spustiti"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "Neki kanali šalju titlove kao slike ili sami određuju gdje stoje. Takv
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "uvod sažetak uvodna špica preskočiti intro automatski skip"
+msgstr "uvod sažetak uvodna špica preskočiti intro automatski skip špicu najavu"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4040,7 +4040,7 @@ msgstr "Šalje javni broj serije, sezonu i epizodu. Za serije od IPTV pružatelj
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "pokretanje automatska reprodukcija zadnji kanal paljenje boot"
+msgstr "pokretanje automatska reprodukcija zadnji kanal paljenje boot odmah otvori početni"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4057,7 +4057,7 @@ msgstr "{Settings} → {Display & playback}, pod {Playback}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-live-tv-on-favourites
 msgid "favorites start startup launch home"
-msgstr "favoriti omiljeni pokretanje početak početna"
+msgstr "favoriti omiljeni pokretanje početak početna ekran stranica otvoriti favorite prvi"
 
 #: settings/#open-live-tv-on-favourites
 msgid "Live TV opens on your favourites instead of the first category."
@@ -4070,7 +4070,7 @@ msgstr "Dok nemate favorita, otvara se na prvoj kategoriji."
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "izlaz zatvoriti napustiti potvrda tipka natrag"
+msgstr "izlaz zatvoriti napustiti potvrda tipka natrag izlazak pitaj kako ne slučajno izađem kod"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4079,7 +4079,7 @@ msgstr "Tipka Natrag na prvoj stranici pita želite li izaći. Kad je ovo isklju
 #. Not shown: words somebody may type to find this setting
 #: settings/#play-channels-in-an-external-player
 msgid "vlc mx player other app default player"
-msgstr "vlc mx player druga aplikacija vanjski zadani player"
+msgstr "vlc mx player druga aplikacija vanjski zadani player plejer eksterni drugi"
 
 #: settings/#play-channels-in-an-external-player
 msgid "A live channel opens in another video app on your device, such as VLC or MX Player."
@@ -4113,7 +4113,7 @@ msgstr "Tipke sa strelicama imaju <a>vlastitu stranicu</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "afr frame rate refresh rate trzanje trza zapinje 50hz 60hz 24p hz"
+msgstr "afr frame rate refresh rate trzanje trza zapinje 50hz 60hz 24p hz sličice slika fudbal preskače"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "Neki TV-i pri prebacivanju na trenutak potamne. Ako TV nema bolju frekve
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "zvuk kasni žuri nije usklađen usne bluetooth soundbar lip sync"
+msgstr "zvuk kasni žuri nije usklađen usne bluetooth soundbar lip sync ton sinhronizacija zvučnik zvučnici prati sinkroniziran prerano ispred podesiti odgoda"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "Pamti se za sve na ovom uređaju. Ima ga i player, pa ga možete namjest
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "buffering buffer međuspremnik zastajkuje koči šteka smrzava učitavanje spor internet"
+msgstr "buffering buffer međuspremnik zastajkuje koči šteka smrzava učitavanje spor internet zaleđuje zamrzava secka bafer laga vrti stalno prekida kočenje zastajkivanje iptv puca"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4184,7 +4184,7 @@ msgstr "Za filmove vrijedi od sljedećeg koji otvorite. Za TV uživo OpenTV mora
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "hardverski softverski dekoder zeleni crni zaslon kodek hevc h265 pikseli"
+msgstr "hardverski softverski dekoder zeleni crni zaslon kodek hevc h265 pikseli nema ekran ljubičasta kocka samo čuje zvuka bez radi raspada kvadratići"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "Sporiji je, a slabiji box ovako možda neće moći prikazati 4K. Kao i k
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb plakati omoti slike glumci radnja opis metapodaci"
+msgstr "tmdb plakati omoti slike glumci radnja opis metapodaci poster filma nema naslovnica ocjena sinopsis čemu"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "Ključ dobivate na TMDB-ovoj web-stranici nakon registracije. Kad ga zal
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "automatsko gašenje noć krevet isključivanje timer sleep"
+msgstr "automatsko gašenje noć krevet isključivanje timer sleep tajmer sam se gasi ugasi ugasiti nakon automatski"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4243,7 +4243,7 @@ msgstr "Prebacivanje kanala, pregled, pokretanje s TV-om i podsjetnici."
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-tuning
 msgid "zap zapping channel change speed slow fast delay"
-msgstr "zapping prebacivanje kanala brzina sporo brzo kašnjenje čekanje"
+msgstr "zapping prebacivanje kanala brzina sporo brzo kašnjenje čekanje mijenjati promijeniti prebaciti dugo odgoda otvara"
 
 #: settings/#wait-before-tuning
 msgid "350 ms"
@@ -4293,7 +4293,7 @@ msgstr "Vrijedi samo dok pregled <a>prati označeni kanal</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "autostart automatsko pokretanje paljenje boot upaliti TV"
+msgstr "autostart automatsko pokretanje paljenje boot upaliti TV sam se otvara televizora dozvola uključiti pokreće startati"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "Android za to traži dopuštenje „Prikaz iznad drugih aplikacija” (D
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "podsjetnik obavijest upozorenje alarm ranije reminder"
+msgstr "podsjetnik obavijest upozorenje alarm ranije reminder podsetnik obavještenje obaveštenje notifikacije javi postaviti za film utakmicu upozori"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "Podsjetnik koji <a>prebacuje kanal</a> to uvijek radi točno na početku
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "dopuštenje za obavijesti podsjetnici ne rade kasne"
+msgstr "dopuštenje za obavijesti podsjetnici ne rade kasne dozvola notifikacije obavještenje obaveštenje nema stižu radi dopustiti uključiti ugasiti"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4352,7 +4352,7 @@ msgstr "Podsjetnicima trebaju obavijesti i točni alarmi. Ako je nešto od toga 
 #. Not shown: words somebody may type to find this setting
 #: settings/#upcoming-reminders
 msgid "list cancel delete reminder"
-msgstr "popis podsjetnika otkazati izbrisati obrisati alarm"
+msgstr "popis podsjetnika otkazati izbrisati obrisati alarm podsetnik"
 
 #: settings/#upcoming-reminders
 msgid "The reminders that are still to come, with a button to cancel each."
@@ -4361,7 +4361,7 @@ msgstr "Podsjetnici koji tek dolaze, svaki s gumbom za otkazivanje."
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "tipke daljinskog strelice promijeniti funkcije prečac mapiranje dpad"
+msgstr "tipke daljinskog strelice promijeniti funkcije prečac mapiranje dpad dugmad dugmići podesiti namjestiti postaviti sam mijenja prebacuje levo dugme na daljinskom"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4398,7 +4398,7 @@ msgstr "Jedna datoteka sa svime što ste postavili: pružatelji usluge, vodiči,
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "izvoz spremiti postavke sigurnosna kopija backup datoteka usb"
+msgstr "izvoz spremiti postavke sigurnosna kopija backup datoteka usb sačuvati podešavanja export bekap napraviti cloud izvesti listu"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4428,7 +4428,7 @@ msgstr "U njoj su kao običan tekst: tko ima datoteku, može koristiti vašu pre
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "uvoz vratiti učitati kopiju novi uređaj prenijeti backup"
+msgstr "uvoz vratiti učitati kopiju novi uređaj prenijeti backup import uvesti restore bekap izgubio nestale mobitel telefon podešavanja reset"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4466,7 +4466,7 @@ msgstr "Kako OpenTV snima, kako pauzirate TV uživo i gdje završavaju datoteke.
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "optimizacija baterije mirovanje spavanje snimanje staje prekida"
+msgstr "optimizacija baterije mirovanje spavanje snimanje staje prekida ne snima neće prekinuta prazna nepotpuna dozvola stane snimka radi"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4491,7 +4491,7 @@ msgstr "Google TV nema takav prekidač i stranica to kaže. Ondje se snimanje na
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-about-this-when-i-record
 msgid "battery prompt question background"
-msgstr "baterija pitanje dopuštenje pozadina snimanje"
+msgstr "baterija pitanje dopuštenje pozadina snimanje dozvola"
 
 #: settings/#ask-about-this-when-i-record
 msgid "Asks for that permission when you start a recording and it is missing."
@@ -4525,7 +4525,7 @@ msgstr "Ništa se ne briše. Planirana snimanja ostaju, ali se pokreću tek kad 
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "početak ranije prije odrezan početak rezerva minute"
+msgstr "početak ranije prije odrezan početak rezerva minute nepotpuna snimka nema početka"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "od 0 do 30 minuta"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "kraj kasnije produljenje odrezan kraj nedostaje rezerva"
+msgstr "kraj kasnije produljenje odrezan kraj nedostaje rezerva nepotpuna snimka nema kraja duže kratka"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "od 0 do 60 minuta"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "prebacivanje kanala snimanje jedna veza prekid"
+msgstr "prebacivanje kanala snimanje jedna veza prekid sam mijenja istovremeno gledati dva"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "To radi samo za snimke koje se spremaju na sam uređaj, ne na NAS ili US
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "timeshift vremenski pomak pauza uživo premotavanje međuspremnik"
+msgstr "timeshift vremenski pomak pauza uživo premotavanje međuspremnik unazad pauzirati zaustaviti sliku vratiti program ne radi"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4614,7 +4614,7 @@ msgstr "Pojavljuje se samo dok je uključena opcija <a>{Pause & rewind live TV}<
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "pohrana interna memorija gdje su snimke slobodan prostor"
+msgstr "pohrana interna memorija gdje su snimke slobodan prostor nema mjesta puna sprema promijeniti mjesto malo isprazniti koliko premjestiti"
 
 #: settings/#save-to-device
 msgid "Chosen"
@@ -4635,7 +4635,7 @@ msgstr "Ako deinstalirate OpenTV, Android ih briše zajedno s njim."
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-smb
 msgid "nas synology windows share network folder smb samba"
-msgstr "nas synology windows dijeljena mapa mreža smb samba"
+msgstr "nas synology windows dijeljena mapa mreža smb samba mrežni disk mjesto snimanja"
 
 #: settings/#save-to-smb
 msgid "A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login."
@@ -4656,7 +4656,7 @@ msgstr "„{Test connection}” provjerava poslužitelj, dijeljenu mapu i prijav
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-nfs
 msgid "nas nfs linux truenas unraid network"
-msgstr "nas nfs linux truenas unraid mreža dijeljenje"
+msgstr "nas nfs linux truenas unraid mreža dijeljenje mrežni disk"
 
 #: settings/#save-to-nfs
 msgid "The same over NFS version 3, for a Synology, TrueNAS or Linux. “{Show its shared folders}” lists what the NAS has to offer."
@@ -4669,7 +4669,7 @@ msgstr "U postavkama samog NAS-a dopustite ovom uređaju zapisivanje i dopustite
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "usb stick tvrdi vanjski disk exfat fat32 sd kartica"
+msgstr "usb stick tvrdi vanjski disk exfat fat32 sd kartica eksterni hard hdd memorijska ne radi vidi snimke na prepoznaje"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "PIN i ono što on skriva od pogleda. To je obiteljska brava, a ne sef."
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "lozinka kod zaključavanje djeca roditeljska zaštita zaboravljen pin"
+msgstr "lozinka kod zaključavanje djeca roditeljska zaštita zaboravljen pin šifra zaboravio promijeniti postaviti staviti kontrola resetirati isključiti 4 radi"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "„{Change PIN}” i „{Remove PIN}” također su ovdje, nakon što ga
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "odrasli xxx 18+ sakriti kategoriju djeca blokirati"
+msgstr "odrasli xxx 18+ sakriti kategoriju djeca blokirati porno pornići erotika deca roditeljska kanali zabraniti djeci +18"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4733,7 +4733,7 @@ msgstr "Između vaših uređaja, preko vaše Wi-Fi mreže. Bez računa i ništa 
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "prijenos kopirati postavke drugi tv novi uređaj klonirati"
+msgstr "prijenos kopirati postavke drugi tv novi uređaj klonirati televizor mobitel telefon prebaciti preneti prenos podešavanja kanale na"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4754,7 +4754,7 @@ msgstr "Samo za vaše uređaje: tko ima kopiju, može koristiti vašu pretplatu.
 #. Not shown: words somebody may type to find this setting
 #: settings/#share-history
 msgid "watch history favourites resume another tv"
-msgstr "povijest gledanja favoriti nastaviti na drugom tv-u"
+msgstr "povijest gledanja favoriti nastaviti na drugom tv-u zadnje gledano televizor istorija historija"
 
 #: settings/#share-history
 msgid "Shares only what you have watched, your favourites and your hidden channels, for a few minutes and behind a code."
@@ -4767,7 +4767,7 @@ msgstr "Nastavak filma u drugoj sobi."
 #. Not shown: words somebody may type to find this setting
 #: settings/#receive
 msgid "code receive import from other device"
-msgstr "kod primiti uvesti s drugog uređaja"
+msgstr "kod primiti uvesti s drugog uređaja upisati"
 
 #: settings/#receive
 msgid "On the other device: choose the one that is sharing, and type its code. If the list stays empty, “{Type in its address}” lets you enter it by hand."
@@ -4784,7 +4784,7 @@ msgstr "Na novom uređaju ovo je na prvoj stranici, pod nazivom „{Copy from an
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas oblak sinkronizacija smb nfs svi uređaji sync"
+msgstr "nas oblak sinkronizacija smb nfs svi uređaji sync sinhronizacija sinhronizuj cloud više televizora sinkronizirati"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4801,7 +4801,7 @@ msgstr "Samo dodaje: favorit koji uklonite vraća se sve dok ga još ima neki dr
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-sync-when-the-app-opens
 msgid "automatic sync startup nas"
-msgstr "automatska sinkronizacija pri pokretanju nas"
+msgstr "automatska sinkronizacija pri pokretanju nas sinhronizacija cloud sync"
 
 #: settings/#auto-sync-when-the-app-opens
 msgid "Does this by itself each time OpenTV opens."
@@ -4814,7 +4814,7 @@ msgstr "Otkriva zašto kanal staje: zbog vaše veze, pružatelja usluge ili samo
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "smrzavanje zastajkuje koči šteka trza popraviti streamove automatski buffering"
+msgstr "smrzavanje zastajkuje koči šteka trza popraviti streamove automatski buffering zaleđuje zamrzava kocka puca prekida prekidi stalno vrti gubi seče stoji lagira"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "Ostanite na stranici dok ne završi. Ne radi tijekom snimanja."
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "test brzine interneta mbps veza wifi spor"
+msgstr "test brzine interneta mbps veza wifi spor slab slaba loša nema provjera testirati brzinu veze signal"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "Mjeri vašu vezu prema neutralnom poslužitelju i pokazuje je li dovoljn
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "poslužitelj pružatelja ne radi spor ping"
+msgstr "poslužitelj pružatelja ne radi spor ping server pao sporo"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4849,7 +4849,7 @@ msgstr "Koliko brzo odgovara poslužitelj svakog pružatelja. Uz to piše koliko
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-copies
 msgid "best copy quality compare fhd hd sd backup"
-msgstr "najbolja kopija kvaliteta usporedba fhd hd sd rezerva"
+msgstr "najbolja kopija kvaliteta usporedba fhd hd sd rezerva testirati test bolja rezervni zamjenski provjeriti"
 
 #: settings/#test-copies
 msgid "Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “{Choose a different channel}” picks another."
@@ -4858,7 +4858,7 @@ msgstr "Pušta po nekoliko sekundi svake kopije jednog kanala, najviše šest ko
 #. Not shown: words somebody may type to find this setting
 #: settings/#does-a-vpn-help
 msgid "vpn throttling isp slow down blocked"
-msgstr "vpn usporavanje davatelj interneta sporo blokirano"
+msgstr "vpn usporavanje davatelj interneta sporo blokirano radi operater"
 
 #: settings/#does-a-vpn-help
 msgid "Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer."
@@ -4871,7 +4871,7 @@ msgstr "Mislite da vaš davatelj interneta usporava kanale."
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "optimizirati streamove testirati najbolja kvaliteta kopija poslužitelj"
+msgstr "optimizirati streamove testirati najbolja kvaliteta kopija poslužitelj test testiranje mrtvi rade bolji server loša"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4892,7 +4892,7 @@ msgstr "Testira jedan po jedan stream i čeka dok gledate ili snimate, pa mu tre
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-scope
 msgid "optimise categories all channels"
-msgstr "optimizirati testirati favoriti kategorije svi kanali"
+msgstr "optimizirati testirati favoriti kategorije svi kanali testiranje test kanala"
 
 #: settings/#optimise-scope
 msgid "What to test"
@@ -4909,7 +4909,7 @@ msgstr "„{Everything}” može potrajati nekoliko noći. Vaši favoriti idu pr
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-every-night-at-3-am
 msgid "automatic night schedule optimise"
-msgstr "automatski noću po noći raspored testiranje optimizacija"
+msgstr "automatski noću po noći raspored testiranje optimizacija 3 ujutro"
 
 #: settings/#run-every-night-at-3-am
 msgid "Tests at night whatever has waited longest, and stops by morning."
@@ -4935,7 +4935,7 @@ msgstr "Ništa ne mijenja dok se nešto ne testira. „{Clear results}” sve za
 #. Not shown: words somebody may type to find this setting
 #: settings/#switch-streams-automatically
 msgid "automatic switch copy quality changes by itself buffering"
-msgstr "automatsko prebacivanje kopije kvaliteta mijenja se sam buffering"
+msgstr "automatsko prebacivanje kopije kvaliteta mijenja se sam buffering prebacuje promijeniti automatska rezolucija"
 
 #: settings/#switch-streams-automatically
 msgid "When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back."
@@ -4948,7 +4948,7 @@ msgstr "Isključite ako radije sami odlučujete: tada vas samo pita."
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-stream-stats-while-watching
 msgid "stats overlay bitrate fps codec info nerds debug"
-msgstr "statistika bitrate fps kodek info debug podaci na zaslonu"
+msgstr "statistika bitrate fps kodek info debug podaci na zaslonu brojevi ekranu tekst slici ugasiti"
 
 #: settings/#show-stream-stats-while-watching
 msgid "Figures in the corner while you watch: speed, buffer, pictures left out and more. “{Stats}” in the player switches the same thing."
@@ -4961,7 +4961,7 @@ msgstr "Želite vidjeti što nije u redu ili to nekome reći."
 #. Not shown: words somebody may type to find this setting
 #: settings/#clear-diagnostics-data
 msgid "reset delete data statistics"
-msgstr "resetirati izbrisati obrisati podatke statistika mjerenja"
+msgstr "resetirati izbrisati obrisati podatke statistika mjerenja resetovati"
 
 #: settings/#clear-diagnostics-data
 msgid "Forgets how your channels have played, and the results of the tests."
@@ -4978,7 +4978,7 @@ msgstr "Vaša verzija, licenca i poveznice na projekt."
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "ažuriranje verzija nadogradnja nova najnovija update"
+msgstr "ažuriranje verzija nadogradnja nova najnovija update instalirati apk koja zadnja apdejt updejt skinuti ažurirati aplikaciju novu"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "OpenTV s vremena na vrijeme traži i sam. Aplikaciju s Google Playa ažu
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github problem greška prijedlog funkcija licenca gpl"
+msgstr "github problem greška prijedlog funkcija licenca gpl aplikacija sruši gasi donacija donirati podrška kontakt cijena otvoreni se o puca"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5012,7 +5012,7 @@ msgstr "Što pita novi OpenTV. Na TV-u se otvara kao „{Set up from your phone}
 #. Not shown: words somebody may type to find this setting
 #: settings/#set-up-from-phone
 msgid "qr code pairing phone setup login remote typing"
-msgstr "qr kod uparivanje telefon postavljanje prijava daljinski tipkanje"
+msgstr "qr kod uparivanje telefon postavljanje prijava daljinski tipkanje mobitel barkod pisati preko skenirati prvo pokretanje kamera tipkovnica kao"
 
 #: settings/#set-up-from-phone
 msgid "Shown on a TV"
@@ -5037,7 +5037,7 @@ msgstr "Telefon i TV moraju biti na istoj Wi-Fi mreži. Tu je i „{Type it on t
 #. Not shown: words somebody may type to find this setting
 #: settings/#how-will-you-use-opentv
 msgid "tv phone mode remote touch"
-msgstr "tv telefon način daljinski dodir"
+msgstr "tv telefon način daljinski dodir prvo pokretanje rada"
 
 #: settings/#how-will-you-use-opentv
 msgid "The same choice as <a>{Interface mode}</a> in the settings: TV for a remote, or Phone / tablet for your fingers."
@@ -5050,7 +5050,7 @@ msgstr "Prva stranica"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "prijenos klonirati drugi tv novi box preseliti"
+msgstr "prijenos klonirati drugi tv novi box preseliti televizor mobitel telefon prebaciti preneti prenos podešavanja kanale na"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "Drugi TV ili novi box. Traje minutu."
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "uvoz sigurnosne kopije vratiti novi uređaj backup"
+msgstr "uvoz sigurnosne kopije vratiti novi uređaj backup import uvesti restore bekap izgubio nestale mobitel telefon podešavanja"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "Traka i popis"
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "ponovno učitati ažurirati kanali vodič nedostaje prazan"
+msgstr "ponovno učitati ažurirati kanali vodič nedostaje prazan osvježiti listu nestali prazna nema gdje fali fale refresh filmova serija kanala"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,7 +5101,7 @@ msgstr "TV uživo: iznad vodiča ili na popisu lijevo"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "sutra jučer datum vrijeme skok"
+msgstr "sutra jučer datum vrijeme skok jučerašnji sutrašnji današnji program drugi večeras"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
@@ -5114,7 +5114,7 @@ msgstr "Počinje s današnjim danom i ide do šest dana unaprijed, ako vaš pru�
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "pružatelj provider lista filtar promijeniti odabrati izvor"
+msgstr "pružatelj provider lista filtar promijeniti odabrati izvor druga dvije drugi"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5127,7 +5127,7 @@ msgstr "Pojavljuje se kad ih imate više od jednog."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hold-category
 msgid "hide category long press group"
-msgstr "sakriti kategoriju dugi pritisak grupa"
+msgstr "sakriti kategoriju dugi pritisak grupa obrisati izbrisati ukloniti"
 
 #: settings/#hold-category
 msgid "Hold a category"
@@ -5144,7 +5144,7 @@ msgstr "Zadržite pritisak na kanalu"
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-in-opentv
 msgid "long press menu external player"
-msgstr "dugi pritisak izbornik vanjski player"
+msgstr "dugi pritisak izbornik vanjski player dugo držati"
 
 #: settings/#watch-in-opentv
 msgid "Plays the channel here, when you normally use <a>another app</a> for it."
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → zadržite pritisak na kanalu, tipkom OK ili prstom"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "dugi pritisak zvjezdica poredati premjestiti favorite redoslijed"
+msgstr "dugi pritisak zvjezdica poredati premjestiti favorite redoslijed kanala sortirati pomaknuti izbrisati ukloniti najdraži zvezdica lista prvo mjesto obrisati"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5174,7 +5174,7 @@ msgstr "Kanali koje najviše gledate, vašim redoslijedom."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-external
 msgid "vlc mx player long press"
-msgstr "vlc mx player dugi pritisak"
+msgstr "vlc mx player dugi pritisak plejer eksterni drugi vanjski druga"
 
 #: settings/#guide-external
 msgid "Plays the channel in another video app, once."
@@ -5183,7 +5183,7 @@ msgstr "Pušta kanal u drugoj videoaplikaciji, samo ovaj put."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "epg krivo vrijeme sat ranije kasni pomak vremenska zona"
+msgstr "epg krivo vrijeme sat ranije kasni pomak vremenska zona pogrešno netočno podesiti namjestiti razlike program ljetno ide naprijed zimsko"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5204,7 +5204,7 @@ msgstr "Vrijedi za sve kanale koji koriste isti vodič."
 #. Not shown: words somebody may type to find this setting
 #: settings/#choose-this-channels-guide
 msgid "epg no information missing wrong guide assign map match long press"
-msgstr "epg nema informacija nedostaje krivi vodič dodijeliti povezati"
+msgstr "epg nema informacija nedostaje krivi vodič dodijeliti povezati pogrešne program promijeniti spojiti podataka prikazuje odabrati pokazuje raspored opisa"
 
 #: settings/#choose-this-channels-guide
 msgid "Picks the guide by hand. Search for the channel’s name and choose the entry that fits."
@@ -5221,7 +5221,7 @@ msgstr "„{Match automatically again}” vraća OpenTV-ov izbor. Ako je unos iz
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-to-multiview
 msgid "split screen several channels long press"
-msgstr "podijeljeni zaslon više kanala multiview dugi pritisak"
+msgstr "podijeljeni zaslon više kanala multiview dugi pritisak ekran odjednom istovremeno dva podeljen programa"
 
 #: settings/#add-to-multiview
 msgid "Puts the channel next to others on one screen, see <a>{Multiview}</a>."
@@ -5234,7 +5234,7 @@ msgstr "Pojavljuje se ako vaš uređaj može puštati dva kanala odjednom."
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-whats-on-now
 msgid "long press dvr record"
-msgstr "dugi pritisak snimiti snimanje odmah sada dvr"
+msgstr "dugi pritisak snimiti snimanje odmah sada dvr film prekinuti kako utakmicu utakmice"
 
 #: settings/#record-whats-on-now
 msgid "Record what’s on now"
@@ -5255,7 +5255,7 @@ msgstr "Pritisnite emisiju"
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-from
 msgid "quality provider recording source hd sd"
-msgstr "kvaliteta pružatelj izvor snimanja hd sd"
+msgstr "kvaliteta pružatelj izvor snimanja hd sd snimke"
 
 #: settings/#record-from
 msgid "Which provider and which quality a recording uses, when a channel is there more than once."
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → pritisnite emisiju u vodiču"
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "planirati timer snimiti kasnije dvr"
+msgstr "planirati timer snimiti kasnije dvr tajmer programirati automatsko film kako utakmicu sutra noću zakazati preko noći"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "<a1>{Start early}</a1> i <a2>{End late}</a2> dodaju nekoliko minuta prij
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "catch-up catchup ponovno gledanje prošle emisije propušteno"
+msgstr "catch-up catchup ponovno gledanje prošle emisije propušteno jučerašnji stare unazad vratiti početak unatrag pogledati propušteni film sinoć"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "Samo za kanale čiji pružatelj čuva arhivu i samo dok emisija još sto
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "podsjetnik podsjeti me obavijest upozorenje alarm"
+msgstr "podsjetnik podsjeti me obavijest upozorenje alarm podsetnik obavještenje obaveštenje notifikacije javi utakmicu postaviti za film upozori"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5316,7 +5316,7 @@ msgstr "Dok je na zaslonu druga aplikacija, možda ćete dobiti samo obavijest. 
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "snimanje serije ponavljajuće dnevno tjedno timer"
+msgstr "snimanje serije ponavljajuće dnevno tjedno timer seriju epizode automatsko tajmer sve sedmice snimiti"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "Nisu uvijek svi gumbi tu: neki ovise o kanalu, a drugi o vašem uređaju
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "timeshift pauza unatrag vratiti uživo"
+msgstr "timeshift pauza unatrag vratiti uživo unazad unaprijed pauzirati zaustaviti reklame preskočiti"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "„{Rewind}” i „{Forward}” rade uz opciju <a>{Pause & rewind live 
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "epg traka s opisom radnja detalji info"
+msgstr "epg traka s opisom radnja detalji info što šta je na trenutni emisije naziv sljedeća iduća večeras"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5367,7 +5367,7 @@ msgstr "Što je sada na programu, s opisom, i što slijedi. Nestaje samo od sebe
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-channels
 msgid "list zap overlay"
-msgstr "popis kanala prebacivanje preko slike zapping"
+msgstr "popis kanala prebacivanje preko slike zapping mijenjati promijeniti prebaciti lista listu"
 
 #: settings/#player-channels
 msgid "Your list of channels on top of the picture, so that you can pick one without leaving."
@@ -5376,7 +5376,7 @@ msgstr "Vaš popis kanala preko slike, da odaberete neki bez izlaska."
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "recall prethodni vratiti zadnji kanal zamjena last"
+msgstr "recall prethodni vratiti zadnji kanal zamjena last prošli se na"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5402,7 +5402,7 @@ msgstr "Brojčane tipke na daljinskom rade isto."
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-favourite
 msgid "star favorite"
-msgstr "zvjezdica favorit favoriti omiljeni kanal dodati"
+msgstr "zvjezdica favorit favoriti omiljeni kanal dodati lista moji"
 
 #: settings/#player-favourite
 msgid "Makes the channel a favourite, or takes it off the list."
@@ -5411,7 +5411,7 @@ msgstr "Dodaje kanal u favorite ili ga uklanja s popisa."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "titlovi titlova cc jezik isključiti uključiti subtitle"
+msgstr "titlovi titlova cc jezik isključiti uključiti subtitle nema hrvatski srpski engleski prijevod prevod filma podnaslovi promijeniti podešavanje"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "Vaš se izbor pamti kao <a>postavka</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "titlovi nisu usklađeni kašnjenje kasne žure pomak"
+msgstr "titlovi nisu usklađeni kašnjenje kasne žure pomak sinkronizirati prijevod prevod prebrzi prerano"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "Za sljedeće što gledate vraća se na 0."
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "zvučni zapis jezik sinkronizirano original kašnjenje zvuka audio"
+msgstr "zvučni zapis jezik sinkronizirano original kašnjenje zvuka audio nema ton tona radi bez tiho nestao ugasiti utišati mute ništa sinhronizovano"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "Bira drugi jezik ako ih kanal ima više ili isključuje zvuk. „{Sound 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "rezolucija sd hd fhd 4k stream varijanta kopija"
+msgstr "rezolucija sd hd fhd 4k stream varijanta kopija mutna nejasna oštrina loša bolja promijeniti smanjiti slike kocka najbolja"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "Pojavljuje se kad ih ima više od jedne."
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "omjer slike zum crne trake rastegnuto 16:9 4:3"
+msgstr "omjer slike zum crne trake rastegnuto 16:9 4:3 razvučena odrezana rubovi zoom veličina povećati ekran puni stane odnos premala prevelika"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5492,7 +5492,7 @@ msgstr "OpenTV to pamti za TV uživo."
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
-msgstr "statistika bitrate brzina info podaci o streamu"
+msgstr "statistika bitrate brzina info podaci o streamu ugasiti ekranu"
 
 #: settings/#stats
 msgid "Figures about the stream in the corner. The same switch as <a>{Show stream stats while watching}</a>."
@@ -5501,7 +5501,7 @@ msgstr "Brojke o streamu u kutu. Isti prekidač kao <a>{Show stream stats while 
 #. Not shown: words somebody may type to find this setting
 #: settings/#record
 msgid "dvr record button"
-msgstr "dvr gumb za snimanje snimiti"
+msgstr "dvr gumb za snimanje snimiti prekinuti"
 
 #: settings/#record
 msgid "Records what you’re watching, and stops with a second press."
@@ -5514,7 +5514,7 @@ msgstr "Traje dok ga ne zaustavite. <a>Isto to</a> u vodiču staje s krajem emis
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "podijeljeni zaslon više kanala multiview split screen"
+msgstr "podijeljeni zaslon više kanala multiview split screen dva dvije četiri istovremeno odjednom ekran podeljen slike programa utakmice"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "Stavlja ovaj kanal uz druge, pogledajte <a>{Multiview}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna airplay cast poslati prebaciti sliku s mobitela televizor"
+msgstr "chromecast google tv dlna airplay cast poslati prebaciti sliku s mobitela televizor pojačati zvuka spojiti povezati kromkast mirroring zrcaljenje ekran vidi ne radi castati"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5540,7 +5540,7 @@ msgstr "Ostavite telefon na Wi-Fi-ju: on prosljeđuje sliku."
 #. Not shown: words somebody may type to find this setting
 #: settings/#pop-out
 msgid "picture in picture pip small window floating"
-msgstr "slika u slici pip mali prozor lebdeći"
+msgstr "slika u slici pip mali prozor lebdeći prozorčić plutajući gledati pozadini minimizirati mala preko"
 
 #: settings/#pop-out
 msgid "Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing."
@@ -5557,7 +5557,7 @@ msgstr "Dva, tri ili četiri kanala na jednom zaslonu. Koliko, ovisi o uređaju:
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
 msgid "audio sound tile focus"
-msgstr "zvuk ton audio koji kanal se čuje okvir"
+msgstr "zvuk ton audio koji kanal se čuje okvir drugog kanala"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5578,7 +5578,7 @@ msgstr "Multiview u playeru ili „{Add to multiview}” kad zadržite pritisak 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
 msgid "grid tiles arrange large small swap"
-msgstr "mreža prozori raspored veliki mali zamjena"
+msgstr "mreža prozori raspored veliki mali zamjena slike slika 4 ukloniti"
 
 #: settings/#multiview-layout
 msgid "The layout"
@@ -5616,7 +5616,7 @@ msgstr "Iste utakmice ili informativni kanali svaki tjedan."
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "veze ograničenje odbijeno trzanje koči"
+msgstr "veze ograničenje odbijeno trzanje koči kanala odjednom istovremeno interneta uređaja potrošnja broj"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5641,7 +5641,7 @@ msgstr "Na popisima i stranicama"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-category
 msgid "genre filter movies shows source provider"
-msgstr "žanr filtar filmovi serije izvor pružatelj"
+msgstr "žanr filtar filmovi serije izvor pružatelj crtani crtići komedije hrvatski strani domaći horori drama dječji najnoviji filmova kategorije"
 
 #: settings/#film-category
 msgid "Category"
@@ -5658,7 +5658,7 @@ msgstr "Filmovi ili Serije"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "offline spremiti film epizodu sezonu preuzimanje"
+msgstr "offline spremiti film epizodu sezonu preuzimanje download skinuti skidanje daunlod sačuvati preuzeti mobitel kasnije gledati avion"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5675,7 +5675,7 @@ msgstr "Ide onamo kamo i <a1>snimke</a1>, a nalazite ga u odjeljku <a2>{Library}
 #. Not shown: words somebody may type to find this setting
 #: settings/#mark-watched
 msgid "tick mark seen unwatched episode season progress"
-msgstr "kvačica označiti pogledano nepogledano epizoda sezona napredak"
+msgstr "kvačica označiti pogledano nepogledano epizoda sezona napredak odgledano kao sezonu"
 
 #: settings/#mark-watched
 msgid "Watched or not"
@@ -5692,7 +5692,7 @@ msgstr "Epizoda koju ste pogledali do kraja sama se označi."
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "povijest nastavi gledati ukloniti očistiti izbrisati"
+msgstr "povijest nastavi gledati ukloniti očistiti izbrisati istorija historija obrisati moja lista zadnje odgledano nedavno maknuti filmovi"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5705,7 +5705,7 @@ msgstr "Svaki <a>profil</a> ima vlastitu povijest."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-sources
 msgid "stremio add-on streams"
-msgstr "stremio dodatak dodaci addon streamovi izvori"
+msgstr "stremio dodatak dodaci addon streamovi izvori gdje su"
 
 #: settings/#add-on-sources
 msgid "The streams your <a>add-ons</a> have for this film."
@@ -5722,7 +5722,7 @@ msgstr "Dok se film reproducira"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "premotati preskočiti skok natrag naprijed"
+msgstr "premotati preskočiti skok natrag naprijed unazad unaprijed reklame ubrzati brzo"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "Skok od 15 sekundi. Na daljinskom držite tipku pritisnutom da ide sve b
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "nastaviti gledati gdje je stalo ispočetka od početka"
+msgstr "nastaviti gledati gdje je stalo ispočetka od početka stao sam nastavak pamti filma"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "Kad sljedeća epizoda krene sama, čeka samo deset sekundi pa nastavlja 
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "srt vtt ass datoteka vlastiti titlovi dodati"
+msgstr "srt vtt ass datoteka vlastiti titlovi dodati hrvatski srpski engleski skinuti preuzeti dodavanje staviti ubaciti"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "Datoteke SRT, VTT, SSA, ASS i TTML"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "brzina reprodukcije sporo brzo tempo"
+msgstr "brzina reprodukcije sporo brzo tempo ubrzati usporiti filma 2x usporeno videa gledati brže ubrzano 1.5x"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5778,7 +5778,7 @@ msgstr "Reproducira brže ili sporije."
 #. Not shown: words somebody may type to find this setting
 #: settings/#intro-times
 msgid "intro skip mark credits recap season"
-msgstr "uvod preskočiti označiti odjavna špica sažetak sezona intro"
+msgstr "uvod preskočiti označiti odjavna špica sažetak sezona intro brže"
 
 #: settings/#intro-times
 msgid "Tell OpenTV where the intro of a series is: play the episode, and press “{Intro starts here}” and “{Intro ends here}” at the right moments. “{End credits start here}” says when the next episode may be offered."
@@ -5795,7 +5795,7 @@ msgstr "Jednom je dovoljno za cijelu sezonu. „{Forget these times}” ih uklan
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-in-another-player
 msgid "vlc mx player external app"
-msgstr "vlc mx player vanjska aplikacija"
+msgstr "vlc mx player vanjska aplikacija plejer eksterni drugi"
 
 #: settings/#open-in-another-player
 msgid "Hands the film to another video app on your device, at the point where you are."
@@ -5808,7 +5808,7 @@ msgstr "Datoteka s kojom se drugi player bolje nosi."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast-film
 msgid "chromecast dlna google tv"
-msgstr "chromecast dlna google tv poslati prebaciti film na televizor cast"
+msgstr "chromecast dlna google tv poslati prebaciti film na televizor cast spojiti povezati spajanje povezivanje pošalji smart prikaži streamati telefona mobitela strimati"
 
 #: settings/#cast-film
 msgid "{Cast to TV} <em>phone and tablet</em>"
@@ -5821,7 +5821,7 @@ msgstr "Šalje film na TV na vašoj Wi-Fi mreži, baš kao i <a>TV uživo</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "automatska reprodukcija sljedeća epizoda binge autoplay"
+msgstr "automatska reprodukcija sljedeća epizoda binge autoplay sledeća iduća sama pušta dio nastavak serija automatsku ugasiti"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5851,7 +5851,7 @@ msgstr "OpenTV u vašem vodiču traži sport za sljedeće dane. Stranica se poja
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "nogomet tenis sport filtar utakmica uživo danas"
+msgstr "nogomet tenis sport filtar utakmica uživo danas fudbal košarka rukomet formula 1 f1 tekma prijenos utakmice hokej vaterpolo raspored"
 
 #: settings/#sports-filter
 msgid "The row of sports"
@@ -5872,7 +5872,7 @@ msgstr "Ima svoju karticu kad vaš pružatelj šalje radijske postaje. Svira dal
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "radio postaje stanice favoriti zvjezdica sljedeća prethodna"
+msgstr "radio postaje stanice favoriti zvjezdica sljedeća prethodna muzika glazba slušati radiostanica domaći hrvatski kanali slušanje"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5885,7 +5885,7 @@ msgstr "Zadržite pritisak na postaji da je dodate u favorite. Na stranici posta
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-sleep-timer
 msgid "night bed turn off"
-msgstr "noć krevet isključiti radio timer"
+msgstr "noć krevet isključiti radio timer tajmer sam se gasi ugasi ugasiti nakon automatski"
 
 #: settings/#radio-sleep-timer
 msgid "Switches the radio off after a while."
@@ -5898,7 +5898,7 @@ msgstr "Isto je odbrojavanje kao <a>ono u postavkama</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-off
 msgid "stop quit close"
-msgstr "zaustaviti radio isključiti ugasiti izaći zatvoriti"
+msgstr "zaustaviti radio isključiti ugasiti izaći zatvoriti prestaje ne svira pozadini"
 
 #: settings/#radio-off
 msgid "Stops the radio altogether. Pause keeps the station ready."
@@ -5911,7 +5911,7 @@ msgstr "Sve što ste spremili, u tri dijela: {Films}, {TV Shows} i {Recordings}.
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "preuzimanja bez interneta izbrisati ukloniti prostor"
+msgstr "preuzimanja bez interneta izbrisati ukloniti prostor skinuti preuzeti obrisati download film gdje su ne radi skidanje stalo"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "Nakon prekida preuzimanje se nastavlja samo od sebe. Ako ipak ne uspije,
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "dvr planirano brisanje zaustaviti nije uspjelo preklapanje"
+msgstr "dvr planirano brisanje zaustaviti nije uspjelo preklapanje obrisati izbrisati pogledati nema prekinuti reproducirati snimka snimljeni otvoriti nestale popis zakazano"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5954,7 +5954,7 @@ msgstr "Nalazi kanale, emisije u vodiču, filmove i serije odjednom."
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "skriveni kanali nedostaju nije pronađeno"
+msgstr "skriveni kanali nedostaju nije pronađeno pronaći nestao nestali fali vidim gdje prikazati mogu kanala su program"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -5975,7 +5975,7 @@ msgstr "Ono što štiti <a>{PIN}</a> ne pojavljuje se u rezultatima, a ni katego
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-by-voice
 msgid "microphone speech talk"
-msgstr "mikrofon govor glas glasovno pretraživanje voice"
+msgstr "mikrofon govor glas glasovno pretraživanje voice search tražiti traženje potraži tražilica naredbe"
 
 #: settings/#search-by-voice
 msgid "It is there if your device has speech recognition. The device does that part, not OpenTV."
@@ -5984,7 +5984,7 @@ msgstr "Pojavljuje se ako vaš uređaj ima prepoznavanje govora. Taj dio obavlja
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-hold
 msgid "star favorite long press reminder"
-msgstr "zvjezdica favorit dugi pritisak podsjetnik"
+msgstr "zvjezdica favorit dugi pritisak podsjetnik dugo držati"
 
 #: settings/#search-hold
 msgid "Hold a result"
@@ -6001,7 +6001,7 @@ msgstr "Za domove u kojima gleda više ljudi."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "korisnik obitelj djeca kućanstvo račun odvojena povijest"
+msgstr "korisnik obitelj djeca kućanstvo račun odvojena povijest porodica novi izbrisati obrisati promijeniti više korisnici dijete nalog promjena dječji moj"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6034,7 +6034,7 @@ msgstr "Dok gledate"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-ok
 msgid "enter select centre"
-msgstr "enter odabir središnja tipka ok"
+msgstr "enter odabir središnja tipka ok dugme gumb"
 
 #: settings/#key-ok
 msgid "Shows the bar with the buttons. When OpenTV offers a better copy of a channel, OK takes it."
@@ -6047,7 +6047,7 @@ msgstr "Daljinski ili tipkovnica, dok gledate"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
 msgid "channel up down zap page"
-msgstr "kanal gore dolje prebacivanje stranica zapping"
+msgstr "kanal gore dolje prebacivanje stranica zapping mijenjati promijeniti prebaciti plus minus"
 
 #: settings/#key-channel
 msgid "CH+ and CH−"
@@ -6077,7 +6077,7 @@ msgstr "Upišite broj kanala i pričekajte trenutak."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-info
 msgid "details epg"
-msgstr "detalji epg informacije opis info menu"
+msgstr "detalji epg informacije opis info menu što šta je na trenutni emisije naziv"
 
 #: settings/#key-info
 msgid "Info or Menu"
@@ -6090,7 +6090,7 @@ msgstr "Što je sada na programu, s opisom. Drugi pritisak to smanjuje."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-media
 msgid "media keys transport"
-msgstr "medijske tipke play pauza premotati reprodukcija"
+msgstr "medijske tipke play pauza premotati reprodukcija pauzirati unaprijed tipka"
 
 #: settings/#key-media
 msgid "Play, pause, rewind and forward"
@@ -6103,7 +6103,7 @@ msgstr "Rade i bez trake, na TV-u uživo i u filmovima."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-last
 msgid "recall previous channel"
-msgstr "recall last prethodni zadnji kanal natrag"
+msgstr "recall last prethodni zadnji kanal natrag prošli se na"
 
 #: settings/#key-last
 msgid "Last"
@@ -6116,7 +6116,7 @@ msgstr "Vraća na prethodni kanal. Na nekim se daljinskim zove Recall (povratak)
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-arrows
 msgid "d-pad arrows"
-msgstr "strelice gore dolje lijevo desno dpad d-pad"
+msgstr "strelice gore dolje lijevo desno dpad d-pad levo"
 
 #: settings/#key-arrows
 msgid "Up, Down, Left and Right"
@@ -6129,7 +6129,7 @@ msgstr "Mijenjaju kanal, otvaraju popis ili rade ono što im zadate, pogledajte 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-hold
 msgid "long press hold context menu"
-msgstr "dugi pritisak držati kontekstni izbornik"
+msgstr "dugi pritisak držati kontekstni izbornik dugo meni opcije držim"
 
 #: settings/#key-hold
 msgid "Menu, Info or OK for longer"
@@ -6150,7 +6150,7 @@ msgstr "U mreži vodiča i na jednostavnom popisu. Prva stavka izbornika je ozna
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "mikrofon glasovni asistent govor pretraživanje tipka"
+msgstr "mikrofon glasovni asistent govor pretraživanje tipka search tražiti traženje potraži naći pronaći filmova kanal tražilica seriju"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."

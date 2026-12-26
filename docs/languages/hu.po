@@ -2900,7 +2900,7 @@ msgstr "Minden szolgáltatónál"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "szolgáltató kikapcsolás bekapcsolás letiltás engedélyezés szüneteltetés lejátszási lista"
+msgstr "szolgáltató kikapcsolás bekapcsolás letiltás engedélyezés szüneteltetés lejátszási lista kikapcsolása"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "Hivatkozás erre a beállításra"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "elrejtés vod filmek sorozatok élő tv szolgáltató tartalom szinkron"
+msgstr "elrejtés vod filmek sorozatok élő tv szolgáltató tartalom szinkron elrejtése kikapcsolása"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "Egy lejátszási listában és egy TV-tunerben csak csatornák vannak, �
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "hls ts mpegts mpeg-ts m3u8 formátum nem játssza le fekete képernyő"
+msgstr "hls ts mpegts mpeg-ts m3u8 formátum nem játssza le fekete képernyő megy jön jönnek be nincs kép adás adó töltődnek"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "Csak Xtream-bejelentkezésnél van. Lejátszási listánál az egyes csa
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "törlés szolgáltató jelszó módosítása felhasználónév új bejelentkezés csere"
+msgstr "törlés szolgáltató jelszó módosítása felhasználónév új bejelentkezés csere rossz kijelentkezés törlése lista fiók url megváltoztatása törölni"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "Ha a saját szervere már nem fogadja el a bejelentkezést, itt jelzi, �
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream codes bejelentkezés hozzáadás host port felhasználónév jelszó szerver url"
+msgstr "xtream codes bejelentkezés hozzáadás host port felhasználónév jelszó szerver url login belépés bejelenkezés új iptv hozzáadása beállítása"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "A legtöbb szolgáltató ezt küldi: szervercím, felhasználónév és 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u m3u8 lista lejátszási fájl url link hozzáadás helyi"
+msgstr "m3u m3u8 lista lejátszási fájl url link hozzáadás helyi playlist betöltése új hozzáadása nem tölti"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr "Egy .m3u vagy .m3u8 lejátszási lista címe, vagy file:// és az eszkö
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac portál ministra mag stb emulátor"
+msgstr "mac portál ministra mag stb emulátor cím"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3032,7 +3032,7 @@ msgstr "A jelszavát az OpenTV nem tárolja. A Plex csak filmeket és sorozatoka
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "lejárat mikor jár le maximális kapcsolatok ellenőrzés fiók előfizetés"
+msgstr "lejárat mikor jár le maximális kapcsolatok ellenőrzés fiók előfizetés nem tudok belépni csatlakozik meddig érvényes eszközön hosszabbítás"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider} vagy {Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "qr kód párosítás telefon gépelés távirányító"
+msgstr "qr kód párosítás telefon gépelés távirányító telefonról beolvasás"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3087,7 +3087,7 @@ msgstr "További műsorújságokat itt adhat hozzá: <a>{Settings} → {TV guide
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 tiltott blokkolt user agent fejléc nem játszik le"
+msgstr "403 tiltott blokkolt user agent fejléc nem játszik le megy mennek működik nincs adás letiltva hibaüzenet"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3104,7 +3104,7 @@ msgstr "A filmeket és sorozatokat az OpenTV mindig a saját nevén játssza le.
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-timezone
 msgid "time zone catch-up catchup wrong time archive hours off"
-msgstr "időzóna catch-up catchup visszanézés rossz időpont archívum órát csúszik"
+msgstr "időzóna catch-up catchup visszanézés rossz időpont archívum órát csúszik időeltolódás"
 
 #: settings/#provider-timezone
 msgid "Your device’s time"
@@ -3129,7 +3129,7 @@ msgstr "Filmek és sorozatok az Ön által beállított Stremio-bővítményekb�
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio bővítmény addon manifest url plugin kiegészítő hozzáadása"
+msgstr "stremio bővítmény addon manifest url plugin kiegészítő hozzáadása törlése"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "Mi megy, és mikor. A szolgáltató saját műsorújságát az OpenTV ma
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg frissítés időköz automatikus háttérben"
+msgstr "epg frissítés időköz automatikus háttérben mobilnet adathasználat"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3, 6, 12 vagy 24 óra"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg frissítés újratöltés üres műsorújság nem működik hiányzik most"
+msgstr "epg frissítés újratöltés üres műsorújság nem működik hiányzik most frissül betöltése"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3201,7 +3201,7 @@ msgstr "Csak bekapcsolt műsorújságnál működik."
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide
 msgid "epg provider guide disable xmltv stalker mac portal"
-msgstr "epg szolgáltató műsorújsága kikapcsolás xmltv stalker mac portál"
+msgstr "epg szolgáltató műsorújsága kikapcsolás xmltv stalker mac portál tévéújság tévéműsor beállítása"
 
 #: settings/#provider-guide
 msgid "The guide of your provider"
@@ -3243,7 +3243,7 @@ msgstr "Mások szervereiről jönnek, ezért az OpenTV csak azután tölti le, h
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url hozzáadás saját xmltv xml gz forrás cím iptv műsorújság"
+msgstr "epg url hozzáadás saját xmltv xml gz forrás cím iptv műsorújság magyar link betöltése beállítása"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3281,7 +3281,7 @@ msgstr "Minden csatornánál"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "csatorna elrejtése eltávolítás törlés felesleges nem kívánt csatornák"
+msgstr "csatorna elrejtése eltávolítás törlés felesleges nem kívánt csatornák törlése törölni adó adók fölösleges kikapcsolása"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3315,7 +3315,7 @@ msgstr "Másképp is megteheti: tartsa nyomva a csatornát a műsorújságban, v
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "csatorna zárolás pin szülői felügyelet gyerekzár gyerek felnőtt jelszó"
+msgstr "csatorna zárolás pin szülői felügyelet gyerekzár gyerek felnőtt jelszó letiltása lezárás lakat gyermekzár pinkód"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "Minden kategóriánál"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "kategória elrejtése csoport ország nyelv eltávolítás felesleges"
+msgstr "kategória elrejtése csoport ország nyelv eltávolítás felesleges magyar külföldi idegen nyelvű más csak törlése törölni"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "A műsorújságban a kategóriát nyomva tartva ki is kapcsolhatja."
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "tömeges elrejtés kategóriák csoportok országok pipa kijelölés"
+msgstr "tömeges elrejtés kategóriák csoportok országok pipa kijelölés törlése kiválasztása"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "Ha több száz kategóriát szeretne egyszerre rendbe tenni."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "előtag ország jelzés elrejtés nyelv tömeges szűrő usa arab"
+msgstr "előtag ország jelzés elrejtés nyelv tömeges szűrő usa arab külföldi idegen nyelvű magyar csak török német"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "Az {Live TV}, a {Shows} és a {Movies} kategóriái, mindegyik külön l
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "kategória elrejtése csoport vod filmek sorozatok műfaj felnőtt"
+msgstr "kategória elrejtése csoport vod filmek sorozatok műfaj felnőtt törlése"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "Elrejti vagy újra megjeleníti a kategóriát. Az {Live TV} elrejtett k
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "sorrend rendezés kategóriák mozgatása csoportok kedvencek előre"
+msgstr "sorrend rendezés kategóriák mozgatása csoportok kedvencek előre sorbarendezés"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3446,7 +3446,7 @@ msgstr "Egy oldal, amelyet a tévéje vagy a telefonja mutat meg egy másik eszk
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "csatorna átnevezése név szerkesztés sorrend böngésző számítógép laptop web"
+msgstr "csatorna átnevezése név szerkesztés sorrend böngésző számítógép laptop web adók sorrendje sorbarendezés áthelyezés megváltoztatása módosítása számítógépről"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3480,7 +3480,7 @@ msgstr "A kategória melletti szem ikon kikapcsolja a kategóriát, ugyanúgy, m
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "lejátszási lista hozzáadása m3u xtream böngésző telefon beillesztés"
+msgstr "lejátszási lista hozzáadása m3u xtream böngésző telefon beillesztés új betöltése playlist számítógépről webes felület"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3518,7 +3518,7 @@ msgstr "Hogyan néz ki az OpenTV, milyen részei vannak, és hogyan megy a lejá
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "elrendezés érintés távirányító fire stick rossz"
+msgstr "elrendezés érintés távirányító fire stick rossz telefonos nézet érintőképernyő"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "Az OpenTV megkérdezi az Androidot, tévé-e ez. Bármikor átállíthat
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "téma éjszakai mód nappali világos fehér fekete sötét"
+msgstr "téma éjszakai mód nappali világos fehér fekete sötét dark mode háttérszín dizájn kinézet"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback}, a {Appearance} alatt"
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "szín téma kiemelőszín kinézet skin"
+msgstr "szín téma kiemelőszín kinézet skin színek megváltoztatása dizájn háttérszín menü alkalmazás"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3611,7 +3611,7 @@ msgstr "A tévén nincsenek ilyen sávok, ezért ott hiányzik a kapcsoló."
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "nagyítás méret betű szöveg nagyobb kisebb túl kicsi túl nagy"
+msgstr "nagyítás méret betű szöveg nagyobb kisebb túl kicsi túl nagy betűméret szövegméret apró kissebb írás ikonok menü minden"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3641,7 +3641,7 @@ msgstr "Csökkentse, ha nagy képernyőn egyszerre több csatornát szeretne lá
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "gboard hangalapú keresés gépelés betűk képernyő-billentyűzet nyelv"
+msgstr "gboard hangalapú keresés gépelés betűk képernyő-billentyűzet nyelv klaviatúra ékezetek"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback}, a {Typing} alatt"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "elrejtés vod filmek sorozatok fülek menü eltávolítás rész"
+msgstr "elrejtés vod filmek sorozatok fülek menü eltávolítás rész elrejtése kikapcsolása eltüntetése"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "Az OpenTV rákérdez, mielőtt elrejt egy részt, és egy mindig bekapcs
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "nyelv fordítás magyar angol német francia spanyol"
+msgstr "nyelv fordítás magyar angol német francia spanyol nyelvváltás nyelvek módosítása magyarítás language megváltoztatása átállítása"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "Változtatáskor az oldal újra betöltődik. A csatornanevek és a műs
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "duplikált dupla hiányzó csatorna összevonás minőség hd sd fhd 4k sorrend lista"
+msgstr "duplikált dupla hiányzó csatorna összevonás minőség hd sd fhd 4k sorrend lista kétszer többször szerepel ismétlődő egyesítés"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3742,7 +3742,7 @@ msgstr "Az álló helyzetben tartott telefon mindig a listát mutatja."
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "több csatorna kisebb sorok sűrű menü"
+msgstr "több csatorna kisebb sorok sűrű menü elrejtése eltüntetése"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "Álló helyzetben tartott telefonon nem változtat semmit."
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "számozás sorrend számjegyek szám beírása gombok váltás távirányító"
+msgstr "számozás sorrend számjegyek szám beírása gombok váltás távirányító sorszám adók csatornakiosztás"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3818,7 +3818,7 @@ msgstr "Hogy a kijelölésnek mennyit kell pihennie, mielőtt a kép követi, az
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "kis kép ablak pip mini lassú akadozik előnézet"
+msgstr "kis kép ablak pip mini lassú akadozik előnézet kikapcsolása mobilnet adathasználat"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "Az előnézet egy kapcsolatnak számít a szolgáltatónál. Átadja a h
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "nincs hang némítás csendes műsorújság előnézet hangja"
+msgstr "nincs hang némítás csendes műsorújság előnézet hangja szól elnémítás nélkül"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3899,7 +3899,7 @@ msgstr "Ebben a verzióban a műsorújság a mai nappal kezdődik, ezért a hoss
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "felirat cc kikapcsolás bekapcsolás mindig subtitle"
+msgstr "felirat cc kikapcsolás bekapcsolás mindig subtitle nincs nem kell eltüntetése látszik"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3929,7 +3929,7 @@ msgstr "A feliratokat az Androidban beállított stílusban rajzolja ki. Az alá
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "felirat betűméret nagyobb kisebb túl kicsi túl nagy"
+msgstr "felirat betűméret nagyobb kisebb túl kicsi túl nagy mérete"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3972,7 +3972,7 @@ msgstr "Világos képen olvashatatlan feliratoknál."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-edge
 msgid "captions border stroke font subtitles"
-msgstr "felirat szegély körvonal betű árnyék"
+msgstr "felirat szegély körvonal betű árnyék keret"
 
 #: settings/#subtitle-edge
 msgid "A line or a shadow around the letters, so that they stand out."
@@ -3981,7 +3981,7 @@ msgstr "Vonal vagy árnyék a betűk körül, hogy jobban kiemelkedjenek."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "felirat helyzete mozgatás feljebb lejjebb"
+msgstr "felirat helyzete mozgatás feljebb lejjebb pozíció"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "Egyes csatornák képként küldik a feliratot, vagy megmondják, hová 
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "főcím összefoglaló stáblista intro átugrás automatikusan"
+msgstr "főcím összefoglaló stáblista intro átugrás automatikusan előző részek tartalmából"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4040,7 +4040,7 @@ msgstr "Elküldi a sorozat nyilvános azonosítóját, az évadot és az epizód
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "indítás automatikus lejátszás utolsó csatorna bekapcsolás"
+msgstr "indítás automatikus lejátszás utolsó csatorna bekapcsolás utoljára indulás"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4070,7 +4070,7 @@ msgstr "Amíg nincsenek kedvencei, az első kategóriával nyílik meg."
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "kilépés bezárás megerősítés vissza gomb"
+msgstr "kilépés bezárás megerősítés vissza gomb app bezárása"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4113,7 +4113,7 @@ msgstr "A nyílgomboknak <a>saját oldaluk van</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "afr automatikus képfrekvencia képfrissítés szaggat akadozó mozgás 50hz 60hz 24p hz"
+msgstr "afr automatikus képfrekvencia képfrissítés szaggat akadozó mozgás 50hz 60hz 24p hz kép foci meccs darabos ugrál rángat remeg szagat"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "Egyes tévék váltáskor egy pillanatra elsötétülnek. Ha a tévé ne
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "hang szájszinkron elcsúszás késés siet bluetooth hangprojektor"
+msgstr "hang szájszinkron elcsúszás késés siet bluetooth hangprojektor késik szájmozgás fejhallgató hangszóró soundbar aszinkron nincs"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "Az eszközön mindenre megmarad. A lejátszóban is megvan, így nézés
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "pufferel puffer mérete megakad akadozik lefagy töltődik lassú internet buffering"
+msgstr "pufferel puffer mérete megakad akadozik lefagy töltődik lassú internet buffering kép szaggat szakadozik kifagy lag csak pörög karika betöltés akad"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4179,12 +4179,12 @@ msgstr "{Default} (legfeljebb 60 másodperc), {Small} (15), {Medium} (30), {Larg
 
 #: settings/#playback-buffer
 msgid "For films it counts from the next one you open. For live TV OpenTV has to start afresh: switch the device off and on again, or press “Force stop” for OpenTV in Android’s settings. If it freezes just as often on Extra large, the line or the provider is the reason, see <a>{Optimise streams}</a>."
-msgstr "Filmeknél a következő megnyitott filmtől érvényes. Élő TV-nél az OpenTV-nek újra kell indulnia: kapcsolja ki, majd be az eszközt, vagy nyomja meg az Android beállításaiban az OpenTV-nél a „Force stop” (kényszerített leállítás) gombot. Ha Extra nagy mellett is ugyanolyan gyakran akad, a kapcsolat vagy a szolgáltató az oka, lásd: <a>{Optimise streams}</a>."
+msgstr "Filmeknél a következő megnyitott filmtől érvényes. Élő TV-nél az OpenTV-nek újra kell indulnia: kapcsolja ki, majd be az eszközt, vagy nyomja meg az Android beállításaiban az OpenTV-nél a „Kényszerített leállítás” (Force stop) gombot. Ha Extra nagy mellett is ugyanolyan gyakran akad, a kapcsolat vagy a szolgáltató az oka, lásd: <a>{Optimise streams}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "hardveres szoftveres dekóder zöld képernyő fekete kodek hevc h265 kockás kép"
+msgstr "hardveres szoftveres dekóder zöld képernyő fekete kodek hevc h265 kockás kép van hang nincs villog vibrál kockásodik szétesik gyorsítás"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "Lassabb, és egy gyengébb box így talán nem bírja a 4K-t. Ahogy a <a
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb poszter plakát borító szereplők történet metaadat"
+msgstr "tmdb poszter plakát borító szereplők történet metaadat borítókép"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "A kulcsot a TMDB weboldalán kapja meg, regisztráció után. Ha beilles
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "automatikus kikapcsolás éjszaka lefekvés időzítő alvás"
+msgstr "automatikus kikapcsolás éjszaka lefekvés időzítő alvás alvásidőzítő időzített magától kikapcsol sleep timer"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4293,7 +4293,7 @@ msgstr "Csak akkor számít, ha az előnézet <a>a kijelölt csatornát követi<
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "automatikus indítás bekapcsoláskor elindul magától autostart boot"
+msgstr "automatikus indítás bekapcsoláskor elindul magától autostart boot indulás induljon tv-vel"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "Ehhez az Android engedélyt kér: „Megjelenítés más alkalmazások f
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "emlékeztető értesítés riasztás korábban előre"
+msgstr "emlékeztető értesítés riasztás korábban előre figyelmeztetés jelezzen szóljon"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "A <a>csatornát átváltó</a> emlékeztető mindig pontosan a kezdésko
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "értesítés engedély emlékeztető nem működik késik"
+msgstr "értesítés engedély emlékeztető nem működik késik jön szól kikapcsolása"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4361,7 +4361,7 @@ msgstr "A még hátralévő emlékeztetők, mindegyiknél egy gombbal a törlés
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "gombok átállítása dpad d-pad nyílgombok testreszabás kiosztás parancs"
+msgstr "gombok átállítása dpad d-pad nyílgombok testreszabás kiosztás parancs távkapcsoló gombkiosztás"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4398,7 +4398,7 @@ msgstr "Egyetlen fájl mindennel, amit beállított: szolgáltatók, műsorújs�
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "exportálás mentés beállítások biztonsági másolat fájl usb"
+msgstr "exportálás mentés beállítások biztonsági másolat fájl usb backup mentése adatok"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4428,7 +4428,7 @@ msgstr "Titkosítatlan szövegként vannak benne: akinél a fájl van, az haszn�
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "importálás visszaállítás mentés betöltése új eszköz áthelyezés átvitel"
+msgstr "importálás visszaállítás mentés betöltése új eszköz áthelyezés átvitel backup visszatöltés telefon készülék"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4466,7 +4466,7 @@ msgstr "Hogyan vesz fel az OpenTV, hogyan állíthatja meg az élő TV-t, és ho
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "akkumulátor optimalizálás készenlét alvó mód leáll a felvétel"
+msgstr "akkumulátor optimalizálás készenlét alvó mód leáll a felvétel megszakad félbeszakad kikapcsolva"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4525,7 +4525,7 @@ msgstr "Semmi sem törlődik. A tervezett felvételek megmaradnak, de csak akkor
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "ráhagyás előtte korábban kezdés eleje lemarad"
+msgstr "ráhagyás előtte korábban kezdés eleje lemarad az hiányzik kezdete"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "0 és 30 perc között"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "ráhagyás utána későbbi befejezés vége lemarad csúszás"
+msgstr "ráhagyás utána későbbi befejezés vége lemarad csúszás nincs meg hiányzik hosszabbítás"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "0 és 60 perc között"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "csatornaváltás felvétel egy kapcsolat megszakad"
+msgstr "csatornaváltás felvétel egy kapcsolat megszakad közben másik"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "Ezt csak az eszközre mentett felvételeknél teszi, a NAS-ra vagy USB-m
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "timeshift time shift élő adás szüneteltetése visszatekerés puffer"
+msgstr "timeshift time shift élő adás szüneteltetése visszatekerés puffer közvetítés"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4614,7 +4614,7 @@ msgstr "Csak akkor látszik, ha az <a>{Pause & rewind live TV}</a> be van kapcso
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "tárhely belső hová menti a felvételeket szabad hely"
+msgstr "tárhely belső hová menti a felvételeket szabad hely hol vannak megtelt betelt nincs elég kevés"
 
 #: settings/#save-to-device
 msgid "Chosen"
@@ -4669,7 +4669,7 @@ msgstr "A NAS saját beállításaiban engedélyezze, hogy ez az eszköz írhass
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "usb pendrive merevlemez külső tárhely exfat fat32 sd kártya"
+msgstr "usb pendrive merevlemez külső tárhely exfat fat32 sd kártya usb-re winchester winyó hdd ssd memóriakártya"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "Egy PIN-kód, és amit elrejt. Ez családi zár, nem páncélszekrény."
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "jelszó kód zár gyerekzár szülői felügyelet elfelejtett"
+msgstr "jelszó kód zár gyerekzár szülői felügyelet elfelejtett gyermekzár pinkód elfelejtettem törlése kikapcsolása lezárás törölni pint"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "Itt van a „{Change PIN}” és a „{Remove PIN}” is, ha már beírt
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "felnőtt xxx 18+ kategória elrejtése gyerek tiltás"
+msgstr "felnőtt xxx 18+ kategória elrejtése gyerek tiltás tartalom szex pornó erotikus csatornák"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4733,7 +4733,7 @@ msgstr "A saját eszközei között, a saját Wi-Fi-jén. Nem kell fiók, és se
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "átvitel áthelyezés beállítások második tévé új eszköz klónozás másolás"
+msgstr "átvitel áthelyezés beállítások második tévé új eszköz klónozás másolás telefon készülék átköltözés átmásolás csere több"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4784,7 +4784,7 @@ msgstr "Új eszközön ez az első oldalon van, „{Copy from another device}”
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas felhő szinkron smb nfs minden eszköz"
+msgstr "nas felhő szinkron smb nfs minden eszköz több tévé készülék"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4814,7 +4814,7 @@ msgstr "Kideríti, miért áll meg egy csatorna: a kapcsolata, a szolgáltató v
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "lefagy megáll pufferel akadozik szaggat automatikus javítás"
+msgstr "lefagy megáll pufferel akadozik szaggat automatikus javítás kép szakadozik kifagy befagy laggol állandóan folyamatosan tölt mindig"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "Maradjon az oldalon, amíg el nem készül. Felvétel közben nem fut."
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "sebességteszt internet mbps kapcsolat wifi lassú"
+msgstr "sebességteszt internet mbps kapcsolat wifi lassú gyenge sebességmérés speedtest belassul nincs hálózati hiba"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "Egy semleges szerver segítségével megméri a kapcsolatát, és megmut
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "szolgáltató szerver nem elérhető lassú ping"
+msgstr "szolgáltató szerver nem elérhető lassú ping hiba csatlakozik sebesség"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4849,7 +4849,7 @@ msgstr "Milyen gyorsan válaszol az egyes szolgáltatók szervere. Mellette lát
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-copies
 msgid "best copy quality compare fhd hd sd backup"
-msgstr "legjobb példány minőség összehasonlítás fhd hd sd tartalék"
+msgstr "legjobb példány minőség összehasonlítás fhd hd sd tartalék szerver"
 
 #: settings/#test-copies
 msgid "Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “{Choose a different channel}” picks another."
@@ -4871,7 +4871,7 @@ msgstr "Ha úgy gondolja, az internetszolgáltatója lassítja a csatornákat."
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "optimalizálás adás teszt legjobb minőség példány szerver lefagy"
+msgstr "optimalizálás adás teszt legjobb minőség példány szerver lefagy csatornák tesztelése"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4948,7 +4948,7 @@ msgstr "Kapcsolja ki, ha inkább maga döntene: ekkor az OpenTV csak megkérdezi
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-stream-stats-while-watching
 msgid "stats overlay bitrate fps codec info nerds debug"
-msgstr "statisztika adatok bitráta fps kodek információ hibakeresés"
+msgstr "statisztika adatok bitráta fps kodek információ hibakeresés kikapcsolása képernyőn"
 
 #: settings/#show-stream-stats-while-watching
 msgid "Figures in the corner while you watch: speed, buffer, pictures left out and more. “{Stats}” in the player switches the same thing."
@@ -4978,7 +4978,7 @@ msgstr "Az Ön verziója, a licenc és a projekt linkjei."
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "frissítés verzió új legújabb update"
+msgstr "frissítés verzió új legújabb update app nem frissül telepítés"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "Az OpenTV időnként magától is megnézi. A Google Playről származó
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github hiba bejelentése funkció kérése licenc gpl"
+msgstr "github hiba bejelentése funkció kérése licenc gpl hibajelentés javaslat ötlet segítség ügyfélszolgálat adomány fejlesztő nyílt"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5012,7 +5012,7 @@ msgstr "Amit egy új OpenTV kérdez. Tévén „{Set up from your phone}” név
 #. Not shown: words somebody may type to find this setting
 #: settings/#set-up-from-phone
 msgid "qr code pairing phone setup login remote typing"
-msgstr "qr kód párosítás telefonos beállítás bejelentkezés távirányító gépelés"
+msgstr "qr kód párosítás telefonos beállítás bejelentkezés távirányító gépelés telefonról"
 
 #: settings/#set-up-from-phone
 msgid "Shown on a TV"
@@ -5050,7 +5050,7 @@ msgstr "Első oldal"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "átvitel klónozás második tévé új box áthelyezés"
+msgstr "átvitel klónozás második tévé új box áthelyezés telefon készülék átmásolás csere"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "Második tévéhez vagy új boxhoz. Egy percig tart."
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "importálás biztonsági mentés visszaállítás új eszköz"
+msgstr "importálás biztonsági mentés visszaállítás új eszköz backup visszatöltés"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "A sáv és a lista"
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "újratöltés frissítés csatornák műsorújság hiányzik üres"
+msgstr "újratöltés frissítés csatornák műsorújság hiányzik üres eltűntek adó hiányoznak nincsenek nem frissül lista frissítése"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,11 +5101,11 @@ msgstr "Élő TV: a műsorújság felett, vagy a bal oldali listában"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "holnap tegnap dátum idő ugrás"
+msgstr "holnap tegnap dátum idő ugrás esti másnap heti"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
-msgstr "A „{Today}” körüli nyilak egy nappal előre vagy vissza léptetik a műsorújságot."
+msgstr "A „{Today}” körüli nyilak egy nappal előre- vagy visszaléptetik a műsorújságot."
 
 #: settings/#guide-days
 msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
@@ -5114,7 +5114,7 @@ msgstr "A mai nappal kezdődik, és legfeljebb hat napig megy előre, ha a szolg
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "szolgáltató lejátszási lista szűrő váltás"
+msgstr "szolgáltató lejátszási lista szűrő váltás két listák közötti"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5127,7 +5127,7 @@ msgstr "Akkor jelenik meg, ha egynél több szolgáltatója van."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hold-category
 msgid "hide category long press group"
-msgstr "kategória elrejtése hosszú nyomás csoport"
+msgstr "kategória elrejtése hosszú nyomás csoport törlése"
 
 #: settings/#hold-category
 msgid "Hold a category"
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → tartsa nyomva a csatornát az OK gombbal vagy az ujjával"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "hosszú nyomás csillag sorrend rendezés kedvencek mozgatása"
+msgstr "hosszú nyomás csillag sorrend rendezés kedvencek mozgatása sorrendje áthelyezés törlése kivenni"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5183,7 +5183,7 @@ msgstr "Erre az egy alkalomra egy másik videóalkalmazásban játssza le a csat
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "epg rossz időpont óra korán késik eltolás időzóna"
+msgstr "epg rossz időpont óra korán késik eltolás időzóna ideje csúszik elcsúszott óraátállítás nyári téli időszámítás időeltolódás beállítása"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5234,7 +5234,7 @@ msgstr "Akkor látszik, ha az eszköze képes egyszerre két csatornát lejátsz
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-whats-on-now
 msgid "long press dvr record"
-msgstr "hosszú nyomás dvr felvétel rögzítés most"
+msgstr "hosszú nyomás dvr felvétel rögzítés most meccs"
 
 #: settings/#record-whats-on-now
 msgid "Record what’s on now"
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → nyomjon meg egy műsort a műsorújságban"
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "tervezés időzítő későbbi felvétel dvr"
+msgstr "tervezés időzítő későbbi felvétel dvr felvenni filmet előre beprogramozni meccs"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "A <a1>{Start early}</a1> és a <a2>{End late}</a2> néhány percet ad ho
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "catch-up catchup visszanézés múltbeli lemaradt archívum"
+msgstr "catch-up catchup visszanézés múltbeli lemaradt archívum visszanézni visszajátszás tegnapi film"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "Csak azoknál a csatornáknál, amelyekhez a szolgáltató archívumot t
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "emlékeztető értesítés riasztás szóljon műsor kezdete"
+msgstr "emlékeztető értesítés riasztás szóljon műsor kezdete figyelmeztetés jelezzen"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5316,7 +5316,7 @@ msgstr "Ha egy másik alkalmazás van a képernyőn, lehet, hogy csak értesít�
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "sorozat felvétel ismétlődő naponta hetente időzítő"
+msgstr "sorozat felvétel ismétlődő naponta hetente időzítő felvenni minden rész"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "Nem mindig látszik minden gomb: egyesek a csatornától, mások az eszk
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "timeshift szünet megállítás visszatekerés élő adás"
+msgstr "timeshift szünet megállítás visszatekerés élő adás élőhöz visszapörgetés"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "A {Rewind} és az {Forward} gombhoz az <a>{Pause & rewind live TV}</a> k
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "epg műsorinfó leírás történet részletek"
+msgstr "epg műsorinfó leírás történet részletek következő műsor most"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5376,7 +5376,7 @@ msgstr "A csatornák listája megjelenik a képen, így kilépés nélkül vála
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "recall előző csatorna visszaugrás váltás"
+msgstr "recall előző csatorna visszaugrás váltás utoljára"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5402,7 +5402,7 @@ msgstr "A távirányító számgombjai ugyanezt csinálják."
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-favourite
 msgid "star favorite"
-msgstr "csillag kedvenc kedvencek favorit megjelölés"
+msgstr "csillag kedvenc kedvencek favorit megjelölés törlése kivenni"
 
 #: settings/#player-favourite
 msgid "Makes the channel a favourite, or takes it off the list."
@@ -5411,7 +5411,7 @@ msgstr "Kedvenccé teszi a csatornát, vagy leveszi a listáról."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "felirat cc nyelv kikapcsolás bekapcsolás subtitle"
+msgstr "felirat cc nyelv kikapcsolás bekapcsolás subtitle nincs magyar angol más eltüntetése látszik"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "Az OpenTV megjegyzi a választását, ugyanúgy, mintha <a>a beállítá
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "felirat elcsúszás késleltetés korán késik időzítés"
+msgstr "felirat elcsúszás késleltetés korán késik időzítés szinkron siet csúszik"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "Amikor mást kezd nézni, visszaáll 0-ra."
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "hangsáv nyelv szinkron eredeti hang késleltetése szájszinkron"
+msgstr "hangsáv nyelv szinkron eredeti hang késleltetése szájszinkron audio nem szól néma magyar angol"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "Más nyelvet választ, ha a csatornán több is van, vagy kikapcsolja a 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "felbontás sd hd fhd 4k adatfolyam változat tartalék"
+msgstr "felbontás sd hd fhd 4k adatfolyam változat tartalék kép képminőség rossz homályos életlen pixeles másik szerver"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "Akkor látszik, ha egynél több van."
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "képarány zoom fekete sávok széles nyújtott 16:9 4:3"
+msgstr "képarány zoom fekete sávok széles nyújtott 16:9 4:3 kép kicsi csíkok tölti kilóg torz képmérete nagyítása szélesvásznú összenyomott"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5514,7 +5514,7 @@ msgstr "Addig tart, amíg le nem állítja. Ha <a>a műsorújságból indítja</
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "osztott képernyő több csatorna egyszerre"
+msgstr "osztott képernyő több csatorna egyszerre 4 négy két"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "Ezt a csatornát más csatornák mellé teszi, lásd: <a>{Multiview}</a>
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna okostévé airplay átküldés kivetítés képernyő"
+msgstr "chromecast google tv dlna okostévé airplay átküldés kivetítés képernyő képernyőtükrözés telefonról összekötése képernyőmegosztás"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5578,7 +5578,7 @@ msgstr "Multiview a lejátszóban, vagy csatorna nyomva tartásakor a „{Add to
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
 msgid "grid tiles arrange large small swap"
-msgstr "rács ablakok elrendezés nagy kicsi csere"
+msgstr "rács ablakok elrendezés nagy kicsi csere 4 négy"
 
 #: settings/#multiview-layout
 msgid "The layout"
@@ -5616,7 +5616,7 @@ msgstr "Ha minden héten ugyanazokat a meccseket vagy hírcsatornákat nézi."
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "kapcsolatok száma korlát elutasítva akadozik"
+msgstr "kapcsolatok száma korlát elutasítva akadozik túl sok eszközön"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5658,7 +5658,7 @@ msgstr "Filmek vagy Sorozatok"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "offline mentés film epizód évad letöltés"
+msgstr "offline mentés film epizód évad letöltés nélkül"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5675,7 +5675,7 @@ msgstr "Oda kerül, ahová a <a1>felvételek</a1>, és a <a2>{Library}</a2> alat
 #. Not shown: words somebody may type to find this setting
 #: settings/#mark-watched
 msgid "tick mark seen unwatched episode season progress"
-msgstr "pipa megnézve nem látott epizód évad előrehaladás"
+msgstr "pipa megnézve nem látott epizód évad előrehaladás megnézett film részek"
 
 #: settings/#mark-watched
 msgid "Watched or not"
@@ -5692,7 +5692,7 @@ msgstr "A végignézett epizód magától megjelölődik."
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "előzmények nézés folytatása eltávolítás törlés"
+msgstr "előzmények nézés folytatása eltávolítás törlés törlése folytatni megnézettek filmek törölni néztem"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5722,7 +5722,7 @@ msgstr "Film lejátszása közben"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "tekerés ugrás vissza előre seek"
+msgstr "tekerés ugrás vissza előre seek visszapörgetés előrepörgetés"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "15 másodpercet ugrik. Távirányítón tartsa lenyomva a gombot, és eg
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "folytatás elölről újrakezdés pozíció abbahagyott"
+msgstr "folytatás elölről újrakezdés pozíció abbahagyott folytatni előröl"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "Ha egy epizód magától következik, a kérdés csak tíz másodpercig 
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "srt vtt ass fájl saját felirat hozzáadása"
+msgstr "srt vtt ass fájl saját felirat hozzáadása magyar letöltés"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "SRT-, VTT-, SSA-, ASS- és TTML-fájlok"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "lejátszási sebesség lassú gyors tempó"
+msgstr "lejátszási sebesség lassú gyors tempó gyorsítás lassítás gyorsabban kétszeres"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5808,7 +5808,7 @@ msgstr "Olyan fájlnál, amelyet egy másik lejátszó jobban kezel."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast-film
 msgid "chromecast dlna google tv"
-msgstr "chromecast dlna google tv átküldés"
+msgstr "chromecast dlna google tv átküldés telefonról tükrözés kivetítés"
 
 #: settings/#cast-film
 msgid "{Cast to TV} <em>phone and tablet</em>"
@@ -5821,7 +5821,7 @@ msgstr "Átküldi a filmet egy tévére, amely ugyanazon a Wi-Fi-n van, ugyanúg
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "automatikus lejátszás következő epizód sorozatdaráló"
+msgstr "automatikus lejátszás következő epizód sorozatdaráló rész automatikusan kikapcsolása"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5851,7 +5851,7 @@ msgstr "Az OpenTV átnézi a műsorújságot, és összegyűjti a következő na
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "foci labdarúgás tenisz szűrő meccs élő ma sport"
+msgstr "foci labdarúgás tenisz szűrő meccs élő ma sport mérkőzés meccsek mai felvétele"
 
 #: settings/#sports-filter
 msgid "The row of sports"
@@ -5872,7 +5872,7 @@ msgstr "Saját lapot kap, ha a szolgáltatója rádióállomásokat is küld. To
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "rádió állomások csillag kedvenc léptetés"
+msgstr "rádió állomások csillag kedvenc léptetés zene"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5911,7 +5911,7 @@ msgstr "Minden, amit elmentett, három részben: {Films}, {TV Shows} és {Record
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "letöltések offline törlés eltávolítás tárhely"
+msgstr "letöltések offline törlés eltávolítás tárhely törlése film nem sikerült"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "A letöltés magától átvészeli a megszakadást. Ha mégis sikertelen
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "dvr ütemezett törlés leállítás újra sikertelen átfedés ütközés"
+msgstr "dvr ütemezett törlés leállítás újra sikertelen átfedés ütközés vannak felvett műsorok filmek lejátszása egyszerre nem sikerült törölni megtekintése"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5954,7 +5954,7 @@ msgstr "Egyszerre keres csatornákat, műsorokat a műsorújságban, filmeket é
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "rejtett csatornák hiányzik nem található"
+msgstr "rejtett csatornák hiányzik nem található eltűntek adó hiányoznak látom"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -5975,7 +5975,7 @@ msgstr "Ami a <a>{PIN}</a> mögött van, kimarad, ahogy az {Live TV} kikapcsolt 
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-by-voice
 msgid "microphone speech talk"
-msgstr "mikrofon beszéd hang hangutasítás bemondás"
+msgstr "mikrofon beszéd hang hangutasítás bemondás hangkeresés hangvezérlés diktálás beszédfelismerés"
 
 #: settings/#search-by-voice
 msgid "It is there if your device has speech recognition. The device does that part, not OpenTV."
@@ -6001,7 +6001,7 @@ msgstr "Olyan otthonokba, ahol többen is tévéznek."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "felhasználó család gyerekek háztartás fiók külön előzmények"
+msgstr "felhasználó család gyerekek háztartás fiók külön előzmények új törlése több profilváltás törölni"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6077,7 +6077,7 @@ msgstr "Írja be a csatorna számát, és várjon egy pillanatot."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-info
 msgid "details epg"
-msgstr "részletek leírás epg műsorinfó információ"
+msgstr "részletek leírás epg műsorinfó információ gomb"
 
 #: settings/#key-info
 msgid "Info or Menu"
@@ -6090,7 +6090,7 @@ msgstr "Ami most megy, a leírásával. Második megnyomásra kisebb lesz."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-media
 msgid "media keys transport"
-msgstr "médiagombok lejátszás szünet tekerés vezérlés"
+msgstr "médiagombok lejátszás szünet tekerés vezérlés play gomb"
 
 #: settings/#key-media
 msgid "Play, pause, rewind and forward"
@@ -6129,7 +6129,7 @@ msgstr "Csatornát váltanak, megnyitják a listát, vagy azt teszik, amit Ön b
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-hold
 msgid "long press hold context menu"
-msgstr "hosszú nyomás nyomva tartás helyi menü"
+msgstr "hosszú nyomás nyomva tartás helyi menü gomb"
 
 #: settings/#key-hold
 msgid "Menu, Info or OK for longer"
@@ -6150,7 +6150,7 @@ msgstr "A műsorújság rácsában és az egyszerű listában. A menü első pon
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "mikrofon hangasszisztens hangalapú keresés beszéd"
+msgstr "mikrofon hangasszisztens hangalapú keresés beszéd hangkeresés film csatorna keresése"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."
