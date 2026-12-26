@@ -4179,7 +4179,7 @@ msgstr "{Default} (تا ۶۰ ثانیه)، {Small} (۱۵)، {Medium} (۳۰)، {L
 
 #: settings/#playback-buffer
 msgid "For films it counts from the next one you open. For live TV OpenTV has to start afresh: switch the device off and on again, or press “Force stop” for OpenTV in Android’s settings. If it freezes just as often on Extra large, the line or the provider is the reason, see <a>{Optimise streams}</a>."
-msgstr "برای فیلم‌ها از فیلم بعدی که باز کنید اثر دارد. برای پخش زنده، OpenTV باید از نو شروع شود: دستگاه را خاموش و دوباره روشن کنید، یا در تنظیمات Android برای OpenTV گزینه «Force stop» (توقف اجباری) را بزنید. اگر با «خیلی بزرگ» هم همان‌قدر می‌ایستد، مشکل از اینترنت یا ارائه‌دهنده است، <a>«{Optimise streams}»</a> را ببینید."
+msgstr "برای فیلم‌ها از فیلم بعدی که باز کنید اثر دارد. برای پخش زنده، OpenTV باید از نو شروع شود: دستگاه را خاموش و دوباره روشن کنید، یا در تنظیمات Android برای OpenTV گزینه «توقف اجباری» (Force stop) را بزنید. اگر با «خیلی بزرگ» هم همان‌قدر می‌ایستد، مشکل از اینترنت یا ارائه‌دهنده است، <a>«{Optimise streams}»</a> را ببینید."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
@@ -4313,7 +4313,7 @@ msgstr "{Settings} ← {Live TV & reminders}، بخش {Start-up}"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "Android wants a permission for this, “Display over other apps”; the page takes you there. Newer Android versions don’t let an app from Google Play open itself. If yours is one of them, the page says so."
-msgstr "Android برای این کار مجوزی می‌خواهد، «Display over other apps» (نمایش روی برنامه‌های دیگر)؛ صفحه شما را به آنجا می‌برد. نسخه‌های تازه‌تر Android اجازه نمی‌دهند برنامه‌ای از Google Play خودش را باز کند. اگر دستگاه شما از آن‌ها باشد، صفحه همین را می‌گوید."
+msgstr "Android برای این کار مجوزی می‌خواهد، «نمایش روی برنامه‌های دیگر» (Display over other apps)؛ صفحه شما را به آنجا می‌برد. نسخه‌های تازه‌تر Android اجازه نمی‌دهند برنامه‌ای از Google Play خودش را باز کند. اگر دستگاه شما از آن‌ها باشد، صفحه همین را می‌گوید."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
