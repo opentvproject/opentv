@@ -358,6 +358,7 @@ def questions(body, where):
     """The questions and answers on a page, for search engines."""
     found = []
     for name, answer in re.findall(r'<details(?! class="set" id="(?!q-))[^>]*><summary>(.*?)</summary><div>(.*?)</div></details>', body, re.S):
+        answer = re.sub(r'<span class="uncut">(.*?)</span>', r"\1", answer)
         answer = re.sub(r'<a class="here".*?</a>|<wbr>|</?app\b[^>]*>| (?:lang|dir)="[^"]*"', "", answer)
         answer = re.sub(r'(<a )[^>]*?href="([^"]*)"[^>]*>', lambda m: f'<a href="{urljoin(where, m[2])}">', answer)
         found.append({"@type": "Question", "name": html.unescape(re.sub(r"<[^>]+>", "", name)), "acceptedAnswer": {"@type": "Answer", "text": answer}})
@@ -520,6 +521,28 @@ def address():
     return re.search(r'<link rel="canonical" href="([^"]+)"', source("index.html"))[1]
 
 
+PERSIAN = str.maketrans("0123456789,", "۰۱۲۳۴۵۶۷۸۹٬")
+# Loan words that browsers don't know: they would cut them anywhere at the end of a line, "สตรีม" into "สตรี" and "ม".
+UNCUT = re.compile("โอเพนซอร์ส|สตรีมมิง|สตรีม|เพลย์ลิสต์|เราเตอร์|ซีรีส์|สมาร์ททีวี|มัลติวิว|ซับไตเติล|อินโทร|แพ็กเกจ|จูนเนอร์")
+PIECES = re.compile(r"(<(script|style|code|kbd|svg)\b.*?</\2>|<[^>]+>)", re.S)
+
+
+def polish(body, language):
+    """What a sentence can't know: how its script behaves on a page."""
+    if language.address not in ("ar", "fa", "th"):
+        return body
+    out, last, end = [], "", 0
+    for m in list(PIECES.finditer(body)) + [None]:
+        text = body[end: m.start() if m else len(body)]
+        if language.address == "th":
+            text = UNCUT.sub(lambda w: f'<span class="uncut">{w[0]}</span>', text)
+        else:   # a list of names in Latin letters keeps its order from right to left
+            text = re.sub(r"(^|.)(?=[،؛])", lambda c: c[1] + ("\u200f" if re.match(r"[A-Za-z0-9)+%]", c[1] or last) else ""), text)
+        out += [text, m[0]] if m else [text]
+        last, end = (text.rstrip("\n") or last)[-1:], m.end() if m else end
+    return "".join(out)
+
+
 def pour(page, language, get, base, versions=None):
     """One page in one language, as a text."""
     s, english = source(page), language is ENGLISH
@@ -533,7 +556,7 @@ def pour(page, language, get, base, versions=None):
     cut, end = s.index("<body"), s.index("</html>")
     head = head_of(s[:cut], reader)
     head = re.sub(r'(<script type="application/ld\+json">\n)(.*?)(\n</script>)', lambda m: m[1] + data_of(m[2], reader, language, ours) + m[3], head, flags=re.S)
-    body = str(reader.walk(parse(s[cut:end])))
+    body = polish(str(reader.walk(parse(s[cut:end]))), language)
     head = head.replace(" data-questions></script>", ">\n" + questions(body, base + folder + path) + "\n</script>")
     s = re.sub(r"</?app\b[^>]*>", "", head + body + s[end:])
     if english:   # some lines are only there for a translation
@@ -545,7 +568,7 @@ def pour(page, language, get, base, versions=None):
         # Pictures, styles and scripts are one folder further up.
         s = re.sub(r'(="|, )(?:\./)?((?:\.\./)*)assets/', r"\1../\2assets/", s)
         s = re.sub(r'<base href="([^"]*)">', rf'<base href="\1{folder}">', s).replace('var folder = "";', f'var folder = "{folder}";')
-        s = re.sub(r"(<b data-(?:downloads|stars)>)([\d,]+)", lambda m: m[1] + m[2].replace(",", language.group), s)
+        s = re.sub(r"(<b data-(?:downloads|stars)>)([\d,]+)", lambda m: m[1] + (m[2].translate(PERSIAN) if language.address == "fa" else m[2].replace(",", language.group)), s)
         s = s.replace("assets/site.css", "assets/site-rtl.css") if language.rtl else s
         s = re.sub(r'(<link rel="canonical" href="|<meta property="og:url" content=")' + re.escape(base), lambda m: m[0] + folder, s)
 

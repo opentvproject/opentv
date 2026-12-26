@@ -13,6 +13,8 @@
   var each = function (list, f) { Array.prototype.forEach.call(list, f); };
   var all = function (what) { return document.querySelectorAll(what); };
   var page = document.documentElement, root = page.getAttribute("data-root") || "./", mirrored = page.dir === "rtl";
+  // Persian has digits of its own.
+  var digits = function (n) { return page.lang === "fa" ? String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".charAt(d); }) : String(n); };
   var put = function (text) { for (var i = 1; i < arguments.length; i++) text = text.replace("%" + i, arguments[i]); return text; };
 
   // ---- Whose site is this? ------------------------------------------------------------------
@@ -120,8 +122,8 @@
   if (places.length && window.fetch) {
     var show = function (r) {
       if (!r || !r.v || !r.d || !r.s) return;
-      var date = new Date(r.d).toLocaleDateString(page.lang === "en" ? "en-GB" : page.lang + (mirrored ? "-u-nu-latn" : ""), { day: "numeric", month: "long", year: "numeric" });
-      each(places, function (p) { p.textContent = put(p.getAttribute("data-version"), r.v, date, Math.round(r.s / 1048576)); });
+      var date = new Date(r.d).toLocaleDateString(page.lang === "en" ? "en-GB" : page.lang + (page.lang === "ar" ? "-u-nu-latn" : ""), { day: "numeric", month: "long", year: "numeric" });
+      each(places, function (p) { p.textContent = put(p.getAttribute("data-version"), r.v, date, digits(Math.round(r.s / 1048576))); });
     };
     var key = "newest:" + project.owner + "/" + project.repo, kept = null;
     try { kept = JSON.parse(sessionStorage.getItem(key)); } catch (e) { /* asked again */ }
@@ -150,7 +152,7 @@
     // Accents, Arabic vowel signs and letters that only look different don't matter: "senal" finds "señal".
     var same = { "ß": "ss", "ø": "o", "æ": "ae", "ł": "l", "đ": "d", "ı": "i", "ς": "σ", "ي": "ی", "ى": "ی", "ك": "ک", "ة": "ه" };
     var plain = function (t) {
-      t = t.toLowerCase().replace(/[’'\u00ad\u0640\u200c-\u200f]/g, "");
+      t = t.toLowerCase().replace(/[’'\u02bc\u00ad\u0640\u200c-\u200f]/g, "").replace(/[٠-٩۰-۹]/g, function (d) { return d.charCodeAt(0) & 15; });
       if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f]/g, "");
       return t.replace(/[ßøæłđıςيىكة]/g, function (c) { return same[c]; });
     };
@@ -169,7 +171,7 @@
       if (chips) chips.hidden = words.length > 0;
       var start = head.getBoundingClientRect().bottom + window.pageYOffset;
       if (words.length && window.pageYOffset > start) window.scrollTo(0, start);   // the hits begin under the box
-      count.textContent = words.length ? put(count.getAttribute("data-some"), hits.length, sets.length) : put(count.getAttribute("data-all"), sets.length);
+      count.textContent = words.length ? put(count.getAttribute("data-some"), digits(hits.length), digits(sets.length)) : put(count.getAttribute("data-all"), digits(sets.length));
       if (words.length && hits.length === 1) hits[0].el.open = true;
       say();
     };
