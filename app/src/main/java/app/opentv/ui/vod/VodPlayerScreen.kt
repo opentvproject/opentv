@@ -119,6 +119,7 @@ import androidx.media3.common.Tracks
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withStarted
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.PlayerView
 import app.opentv.R
@@ -147,6 +148,7 @@ import app.opentv.ui.player.SheetRow
 import app.opentv.ui.player.TuningPage
 import app.opentv.ui.player.TuningSheet
 import java.util.Locale
+import app.opentv.ui.TakesHighlight
 import app.opentv.ui.formatDuration
 import app.opentv.ui.isVolumeKey
 import kotlinx.coroutines.CoroutineScope
@@ -390,9 +392,8 @@ fun VodPlayerScreen(
     // A button that goes away with the focus on it leaves a remote with nothing to act on.
     var somethingFocused by remember { mutableStateOf(false) }
     val skipOnBar = controlsVisible && skip.showing(withControls = true)
-    LaunchedEffect(showNextEpisodePrompt, skipOnBar) {
-        delay(60)
-        if (controlsVisible && !sheetOpen && !somethingFocused) runCatching { barFocus.requestFocus() }
+    TakesHighlight(showNextEpisodePrompt, skipOnBar) {
+        if (controlsVisible && !sheetOpen && !somethingFocused) barFocus.requestFocus()
     }
 
     fun handlePickedSubtitleUri(uri: Uri?) {
@@ -669,12 +670,7 @@ fun VodPlayerScreen(
     }
 
     // Put focus on the resume prompt's default action when it appears.
-    LaunchedEffect(showResume) {
-        if (showResume) {
-            delay(60)
-            runCatching { resumeFocus.requestFocus() }
-        }
-    }
+    TakesHighlight(showResume) { if (showResume) resumeFocus.requestFocus() }
 
     // On a television, the box takes the screen away when the set is left alone — that is the
     // screensaver, and it is the television going dark. A television that keeps talking to an
@@ -788,17 +784,17 @@ fun VodPlayerScreen(
     LaunchedEffect(controlsVisible, vodPanel, showResume, sheetOpen) {
         // The sheet takes the focus itself; when it closes this hands it back.
         if (showResume || sheetOpen) return@LaunchedEffect
-        if (controlsVisible) {
-            delay(40)
+        if (controlsVisible) delay(40)
+        // Not on the way out, see [TakesHighlight].
+        lifecycleOwner.lifecycle.withStarted {
             runCatching {
                 when {
+                    !controlsVisible -> rootFocus
                     vodPanel != VodPanel.NONE -> panelFocus
                     showNextEpisodePrompt && promptFirst -> nextFocus
                     else -> barFocus
                 }.requestFocus()
             }
-        } else {
-            runCatching { rootFocus.requestFocus() }
         }
     }
 
