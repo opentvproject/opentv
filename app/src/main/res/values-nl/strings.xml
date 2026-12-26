@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Eenvoudige lijst</string>
     <string name="settings_compact_guide_title">Compacte gids</string>
     <string name="settings_compact_guide_subtitle">Voor tv\'s en andere brede schermen. Lagere rijen, zodat er meer zenders passen, en meer ruimte voor de beschrijving. Het zijmenu blijft verborgen tot je op de afstandsbediening naar links drukt of op ≡ tikt.</string>
+    <string name="settings_channel_numbers_title">Zendernummers</string>
+    <string name="settings_channel_numbers_subtitle">Een nummer voor elke zender. Geeft je provider er geen, dan telt OpenTV de zenders in de lijst. Typ tijdens het kijken een nummer op de afstandsbediening om naar die zender te gaan.</string>
+    <string name="settings_guide_goes_round_title">Van de laatste zender naar de eerste springen</string>
+    <string name="settings_guide_goes_round_subtitle">In de gids gaat Omlaag op de laatste zender naar de eerste, en Omhoog op de eerste naar de laatste. Voor de knoppen boven de gids druk je op Rechts en dan op Omhoog.</string>
     <string name="settings_live_preview_title">Live voorbeeld in de gids</string>
     <string name="settings_live_preview_subtitle">Speelt live tv af in het voorbeeldvenster. Zet dit uit als de gids hapert op een oudere box.</string>
     <string name="settings_preview_sound_title">Voorbeeldgeluid</string>

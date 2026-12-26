@@ -6,6 +6,7 @@
 package app.opentv.data.db
 
 import androidx.room.Dao
+import androidx.room.Embedded
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -275,6 +276,10 @@ interface ChannelDao {
         """
     )
     suspend fun variantsInGroup(groupKey: String): List<Channel>
+
+    /** Likewise for several, and whatever there is: hidden ones too, and those of a provider that is switched off. */
+    @Query("SELECT * FROM channels WHERE groupKey IN (:groupKeys) AND groupKey != ''")
+    suspend fun everyCopy(groupKeys: List<String>): List<Channel>
 
     @Query("SELECT COUNT(*) FROM channels WHERE sourceId = :sourceId")
     suspend fun countForSource(sourceId: Long): Int
@@ -625,6 +630,14 @@ data class StreamAddress(val id: Long, val streamUrl: String)
 
 /** Projection for [EpisodeDao.numbers]. */
 data class EpisodeNumber(val id: Long, val seriesId: String, val season: Int, val episodeNumber: Int)
+
+/** Projection for [PlaybackPositionDao.lastOfShows]: how far an episode was played, and which show it is of. */
+data class PlayedEpisode(
+    @Embedded val position: PlaybackPosition,
+    val episodeId: Long,
+    val sourceId: Long,
+    val seriesId: String,
+)
 
 /** Projection for [ChannelDao.channelCountsByCategory]. */
 data class CategoryChannelCount(val sourceId: Long, val categoryId: String, val count: Int)
@@ -1470,12 +1483,28 @@ interface PlaybackPositionDao {
     @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey = :key")
     suspend fun get(profileId: Long, key: String): PlaybackPosition?
 
-    /** What was played last. Leaves out plain ticks: hundreds can arrive at once from Trakt, and none can be resumed. */
+    /**
+     * Of each show that something was played of, the episode that was played last; the newest first.
+     * Leaves out plain ticks: hundreds can arrive at once from Trakt, and none of them was played here.
+     */
     @Query(
-        "SELECT * FROM playback_positions WHERE profileId = :profileId AND durationMillis != 1 " +
-            "ORDER BY updatedAtMillis DESC LIMIT :limit",
+        """
+        SELECT p.profileId, p.mediaKey, p.positionMillis, p.durationMillis, MAX(p.updatedAtMillis) AS updatedAtMillis,
+            e.id AS episodeId, e.sourceId, e.seriesId
+        FROM playback_positions p JOIN episodes e ON e.id = CAST(substr(p.mediaKey, 4) AS INTEGER)
+        WHERE p.profileId = :profileId AND p.mediaKey LIKE 'ep:%' AND p.durationMillis != 1
+        GROUP BY e.sourceId, e.seriesId
+        ORDER BY updatedAtMillis DESC
+        """
     )
-    fun observeRecent(profileId: Long, limit: Int = 30): Flow<List<PlaybackPosition>>
+    suspend fun lastOfShows(profileId: Long): List<PlayedEpisode>
+
+    /** What was played besides the shows of providers, so films and all from Stremio add-ons. No plain ticks here either. */
+    @Query(
+        "SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey NOT LIKE 'ep:%' AND durationMillis != 1 " +
+            "ORDER BY updatedAtMillis DESC",
+    )
+    suspend fun playedBesidesShows(profileId: Long): List<PlaybackPosition>
 
     /**
      * Recent profile history, newest activity first — bounded for My View. Plain ticks (a length of
@@ -1516,6 +1545,17 @@ interface PlaybackPositionDao {
     /** Every episode this profile has started or finished, for the ticks on a show's page. */
     @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey LIKE 'ep:%'")
     fun observeEpisodes(profileId: Long): Flow<List<PlaybackPosition>>
+
+    /** What a profile has seen and begun of these shows, for no more shows than SQLite takes in one question (999). */
+    @Query(
+        """
+        SELECT * FROM playback_positions
+        WHERE profileId = :profileId AND mediaKey IN (
+            SELECT 'ep:' || id FROM episodes WHERE sourceId = :sourceId AND seriesId IN (:seriesIds)
+        )
+        """
+    )
+    suspend fun ofShows(profileId: Long, sourceId: Long, seriesIds: List<String>): List<PlaybackPosition>
 
     /** Of what plays from Stremio add-ons. */
     @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey LIKE 'stremio:%'")

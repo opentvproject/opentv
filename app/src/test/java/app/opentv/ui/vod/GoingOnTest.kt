@@ -13,6 +13,7 @@ import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_DOWN
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
 import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+import android.view.KeyEvent.KEYCODE_DPAD_UP
 import android.view.KeyEvent.KEYCODE_MEDIA_PAUSE
 import android.view.KeyEvent.KEYCODE_MEDIA_PLAY
 import androidx.test.core.app.ApplicationProvider
@@ -82,23 +83,26 @@ class GoingOnTest {
     private val FakeHttpServer.Request.film get() = path.substringAfterLast('/').substringBefore('.').toInt()
     private val FakeHttpServer.Request.from get() = headers["range"]?.substringAfter("bytes=")?.substringBefore('-')?.toIntOrNull() ?: 0
 
+    /** What is in the file of each of them. */
+    private var file = SILENCE
+
     /** Some seconds of silence, from where they are wanted. */
     private fun film(request: FakeHttpServer.Request): FakeHttpServer.Response {
         val from = request.from
         val head = buildMap {
             put("Content-Type", "audio/mpeg")
             put("Accept-Ranges", "bytes")
-            put("Content-Length", "${SILENCE.size - from}")
-            if (from > 0) put("Content-Range", "bytes $from-${SILENCE.size - 1}/${SILENCE.size}")
+            put("Content-Length", "${file.size - from}")
+            if (from > 0) put("Content-Range", "bytes $from-${file.size - 1}/${file.size}")
         }
-        val end = if (request.film == incomplete) SILENCE.size * 9 / 10 else SILENCE.size
+        val end = if (request.film == incomplete) file.size * 9 / 10 else file.size
         return FakeHttpServer.Response(if (from == 0) 200 else 206, headers = head) {
             if (from == 0 && request.film == slow) {
                 for (at in 0 until end step FRAME) {
-                    it.write(SILENCE, at, minOf(FRAME, end - at))
+                    it.write(file, at, minOf(FRAME, end - at))
                     Thread.sleep(FRAME_MILLIS)
                 }
-            } else if (from < end) it.write(SILENCE, from, end - from)
+            } else if (from < end) it.write(file, from, end - from)
         }
     }
 
@@ -146,8 +150,8 @@ class GoingOnTest {
 
     private fun shows(what: String) = app.words.any { what in it }
 
-    /** Opens the show's page with the remote. */
-    private fun openShow() {
+    /** Goes to the page with the shows, with the remote. It stays on the menu. */
+    private fun openShows() {
         driver = AppDriver(remote = true)
         app.waitFor("the Shows tab") { "Shows" in app.words }
         app.reach("Bulletins", KEYCODE_DPAD_LEFT)
@@ -155,6 +159,21 @@ class GoingOnTest {
         app.reach("Shows", KEYCODE_DPAD_DOWN)
         app.press(KEYCODE_DPAD_CENTER)
         app.waitFor("the show") { shows("Tidewater") }
+    }
+
+    /**
+     * A page forgets which card was opened in its first second and a half, by the clock on the wall. After
+     * that, Back leads to the card again.
+     */
+    private fun lookAround() {
+        Thread.sleep(2_000)
+        app.settle()
+    }
+
+    /** Opens the show's page with the remote. */
+    private fun openShow(atOnce: Boolean = true) {
+        openShows()
+        if (!atOnce) lookAround()
         app.press(KEYCODE_DPAD_RIGHT)
         app.reach("Tidewater", KEYCODE_DPAD_RIGHT)
         app.press(KEYCODE_DPAD_CENTER)
@@ -254,6 +273,62 @@ class GoingOnTest {
         // The season has the word now, and no number.
         assertThat(app.words).contains("Watched")
         assertThat(app.words).doesNotContain("2/2")
+    }
+
+    @Test
+    fun `the show stays at hand with the episode that comes next, until there is none`() {
+        openShow(atOnce = false)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the second") { played().lastOrNull() == "Slack Water" }
+        app.press(KEYCODE_BACK)
+        app.waitFor("the page") { shows("Season 1") }
+        app.press(KEYCODE_BACK)
+        app.waitFor("the row") { cards() == listOf("Tidewater | S1E2 · Slack Water") }
+        assertThat(app.focused).isEqualTo("Tidewater | 2020")
+        app.reach("Tidewater | S1E2 · Slack Water", KEYCODE_DPAD_UP)
+
+        // It has hardly been seen, so nobody is asked where to start.
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the last one to end") { position("Landfall")?.isFinished == true }
+        assertThat(played()).containsExactly("Fog", "Slack Water", "Landfall").inOrder()
+        app.press(KEYCODE_BACK)
+        app.waitFor("the row to go") { "Tidewater" in app.words.joinToString() && !shows("Continue watching") }
+    }
+
+    @Test
+    fun `the highlight goes along with a card that comes to the front`() {
+        file = silence(60)
+        val now = System.currentTimeMillis()
+        runBlocking {
+            graph.catalogRepository.ensureEpisodes(graph.database.sources().byId(1)!!, "7")
+            graph.database.series().upsertAll(listOf(graph.database.series().byProviderId(1, "7")!!.copy(id = 6, seriesId = "8", name = "Ebb")))
+            val stored = graph.database.episodes()
+            stored.upsertAll(listOf(stored.all().first().copy(id = 900, seriesId = "8", episodeId = "900", title = "Low Water")))
+            val fog = stored.all().single { it.title == "Fog" }
+            graph.playbackPositions.upsert(PlaybackPosition(1, "ep:${fog.id}", 20_000, 20_000, now - 60_000))
+            graph.playbackPositions.upsert(PlaybackPosition(1, "ep:900", 10_000, 20_000, now - 30_000))
+        }
+        openShows()
+        app.waitFor("the posters") { shows("Ebb | 2020") }
+        repeat(9) {
+            if ("Tidewater | S1E2" !in app.focused) app.press(if ("| 2020" in app.focused) KEYCODE_DPAD_UP else KEYCODE_DPAD_RIGHT)
+        }
+        assertThat(app.focused).isEqualTo("Tidewater | S1E2 · Slack Water")
+        assertThat(cards()).containsExactly("Ebb | S1E1 · Low Water", "Tidewater | S1E2 · Slack Water").inOrder()
+
+        lookAround()
+        // One is enough for tonight.
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the next to be offered") { shows("Playing automatically in") }
+        app.tap("Dismiss")
+        app.waitFor("the end of it") { position("Slack Water")?.isFinished == true }
+        // By then the page has stopped following what is watched. It begins with how the row was.
+        app.settle(6_000)
+        app.press(KEYCODE_BACK)
+        app.waitFor("the row to have its new order") { cards().firstOrNull().orEmpty().startsWith("Tidewater") }
+        app.settle(1_000)
+        assertThat(cards()).containsExactly("Tidewater | S2E1 · Landfall", "Ebb | S1E1 · Low Water").inOrder()
+        assertThat(app.focused).isEqualTo("Tidewater | S2E1 · Landfall")
     }
 
     @Test
@@ -368,6 +443,9 @@ class GoingOnTest {
         folder.deleteRecursively()
     }
 
+    /** What there is to carry on with, on the page with the shows. */
+    private fun cards() = app.words.filter { " | S1E" in it || " | S2E" in it }
+
     /** The episodes on the page that are said to have been watched. */
     private fun watched() = app.words.filter { it.startsWith("S") && "| Watched" in it }
 
@@ -388,7 +466,9 @@ class GoingOnTest {
         const val FRAME = 384
         const val FRAME_MILLIS = 24L
         const val BYTES_PER_SECOND = 16_000
-        val SILENCE = ByteArray(SECONDS * BYTES_PER_SECOND).also { all ->
+        val SILENCE = silence(SECONDS)
+
+        fun silence(seconds: Int) = ByteArray(seconds * BYTES_PER_SECOND).also { all ->
             for (at in all.indices step FRAME) if (at + 4 <= all.size) byteArrayOf(-1, 0xFB.toByte(), 0x94.toByte(), 0).copyInto(all, at)
         }
     }

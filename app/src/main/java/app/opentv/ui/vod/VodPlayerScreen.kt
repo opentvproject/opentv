@@ -168,6 +168,7 @@ import kotlinx.coroutines.withContext
  * the live player, with a seek bar added since a film needs scrubbing.
  *
  * @param goingOn it follows the episode that was on until now, and nobody may be there to answer.
+ * @param isCovered whether another page of the app is on top of this one by now.
  */
 @OptIn(UnstableApi::class)
 @Composable
@@ -179,6 +180,7 @@ fun VodPlayerScreen(
     onPlayNext: (mediaKey: String, streamUrl: String, title: String) -> Unit,
     onBack: () -> Unit,
     goingOn: Boolean = false,
+    isCovered: () -> Boolean = { false },
 ) {
     // Full-screen video on a phone is watched sideways; rotation is handed back on the way out.
     app.opentv.ui.LandscapeOnPhones()
@@ -531,6 +533,9 @@ fun VodPlayerScreen(
     val isTelevision = appMode == AppSettings.AppMode.TV
     app.opentv.core.KeepScreenAwake()
     DisposableEffect(Unit) {
+        // A channel that is being left for the film keeps its stream open until its page has faded away,
+        // which would be one too many for an account that allows one.
+        graph.stopLiveVideo()
         onDispose {
             // Read first, and saved by something that outlives this screen.
             val position = controller.player.currentPosition
@@ -675,6 +680,8 @@ fun VodPlayerScreen(
     // screensaver, and it is the television going dark. A television that keeps talking to an
     // empty room is not a television, so the film stops with the picture, and starts again
     // where it was when the viewer comes back.
+    // On any device it stops for a channel that a reminder puts on top of it, and stops at once: the page
+    // itself only goes when the two have faded into each other, and an account may allow one stream.
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(showResume, answersItself) {
         if (!showResume || !answersItself) return@LaunchedEffect
@@ -695,21 +702,24 @@ fun VodPlayerScreen(
     var stoppedWithTheScreen by remember { mutableStateOf(false) }
     DisposableEffect(lifecycleOwner, isTelevision) {
         val observer = LifecycleEventObserver { _, event ->
+            val outOfSight = event == Lifecycle.Event.ON_STOP && isTelevision ||
+                event == Lifecycle.Event.ON_PAUSE && isCovered()
+            val inSight = event == Lifecycle.Event.ON_START || event == Lifecycle.Event.ON_RESUME
             when {
-                !isTelevision -> Unit
-                // With the "resume?" question still open there is nothing to stop.
-                event == Lifecycle.Event.ON_STOP && started -> {
+                // With the "resume?" question still open there is nothing to stop, nor while the film is
+                // on a television instead.
+                outOfSight && started && !stoppedWithTheScreen && castManager.state.value is app.opentv.cast.CastState.Idle -> {
                     // Read where the film was before the stop — stopping resets the
                     // position to zero, so the save has to come first.
                     val position = controller.player.currentPosition
                     val duration = controller.player.duration
                     stoppedAtMs = position
-                    scope.launch { savePositionAt(position, duration) }
+                    graph.scope.launch { savePositionAt(position, duration) }
                     viewing.stop(reached(position, duration), duration)
                     controller.stop()
                     stoppedWithTheScreen = true
                 }
-                event == Lifecycle.Event.ON_START && stoppedWithTheScreen -> {
+                inSight && stoppedWithTheScreen && !isCovered() -> {
                     stoppedWithTheScreen = false
                     // Wake up with the film still on, where it was left.
                     restartToken++

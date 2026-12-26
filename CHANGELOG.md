@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.17.3
+
+### New
+
+- **"Continue watching" keeps your show, with the next episode.** Until now a show was gone from there as
+  soon as an episode had ended, just when you would look for it the next evening. Now its next episode is
+  there, from its start, on Shows and in My Views. Each show is there once, the one you watched last comes
+  first, and after its last episode it goes. An episode that you only ticked off doesn't bring a show in.
+  Shows from Stremio add-ons are there while you are in the middle of an episode, as before.
+- **"Continue watching" on Shows says which show it is.** There was only the episode's name.
+- **Numbers in front of the channels, also when your provider gives none.** OpenTV then counts the channels in
+  the list. Type a number on the remote while you watch, and you are there. If you'd rather not see them,
+  switch off "Channel numbers" in Settings, Display & playback. Suggested by @usr20210909. (#175)
+- **Jump from the last channel to the first.** A new switch in the same place, off to begin with: in the
+  guide, Down on the last channel then goes to the first one, and Up on the first goes to the last. For the
+  buttons above the guide, press Right and then Up. Suggested by @usr20210909. (#174)
+
+### Fixed
+
+- **The remote's menu key (☰) opens a channel's menu that you can use at once.** Since 0.14.0 the menu came
+  up, but nothing in it could be reached until you had pressed OK. Now its first entry is highlighted, and
+  so it is after you have held OK. In the simple list the key works too, where it did nothing before.
+  Reported by @usr20210909. (#173)
+- **The PIN lock reaches every copy of a channel.** The same channel stayed open in another category, and
+  from another provider. Now all of them are locked and unlocked together. What you have locked already is
+  completed by itself.
+- **A reminder asks for the PIN too.** The way its notification opens a channel let one through from a
+  category that is hidden behind the PIN.
+- **After a restart, a channel from a hidden category doesn't come back without the PIN.** If you had
+  watched it last, the small picture in the guide went on with it.
+- **"Switch" in a reminder no longer leaves the picture black** when you are watching something else. The
+  channel changes, and Back leads to where you were before. A film stops, and Back leads you to it again.
+  If a recording would be cut short, OpenTV asks first.
+- **"Continue watching" no longer forgets what you left part-way.** A film or show was gone from there after
+  thirty others, finished ones included, which doesn't take long with short children's programmes; in My
+  Views after two hundred. Now only what you can carry on with counts: Movies and Shows have room for thirty
+  of those each, and My Views has all of them.
+- **"Continue watching" leaves out providers that you have switched off.** Their films and shows stayed
+  there. They are back when you switch the provider on again.
+- **"Watch now" on the page of a show no longer jumps over an episode you left part-way**, if you watched
+  a special in between. And if you watch a show again after you have seen all of it, it goes on with the
+  next episode instead of the very first.
+
 ## 0.17.2
 
 🎄 **Happy Christmas, and thank you for all your support!** To everyone who reported a fault, sent an idea, translated, wrote code or chipped in: you made OpenTV what it is today. Enjoy the holidays!

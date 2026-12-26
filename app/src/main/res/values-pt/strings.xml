@@ -173,6 +173,10 @@
     <string name="settings_channel_layout_list">Lista simples</string>
     <string name="settings_compact_guide_title">Guia compacto</string>
     <string name="settings_compact_guide_subtitle">Para televisores e outros ecrãs largos. Linhas mais baixas, para caberem mais canais, e mais espaço para a descrição. O menu lateral fica oculto até premir para a esquerda no comando ou tocar em ≡.</string>
+    <string name="settings_channel_numbers_title">Números dos canais</string>
+    <string name="settings_channel_numbers_subtitle">Um número à frente de cada canal. Se o seu fornecedor não der nenhum, o OpenTV conta os canais da lista. Enquanto vê televisão, escreva um número no comando para ir para esse canal.</string>
+    <string name="settings_guide_goes_round_title">Saltar do último canal para o primeiro</string>
+    <string name="settings_guide_goes_round_subtitle">No guia, Baixo no último canal leva ao primeiro, e Cima no primeiro leva ao último. Para chegar aos botões acima do guia, prima Direita e depois Cima.</string>
     <string name="settings_live_preview_title">Pré-visualização em direto no guia</string>
     <string name="settings_live_preview_subtitle">Reproduz a TV em direto no painel de pré-visualização. Desative se o guia engasgar numa box mais antiga.</string>
     <string name="settings_preview_sound_title">Som na pré-visualização</string>

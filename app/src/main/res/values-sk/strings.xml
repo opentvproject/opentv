@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Jednoduchý zoznam</string>
     <string name="settings_compact_guide_title">Kompaktný program</string>
     <string name="settings_compact_guide_subtitle">Pre televízory a iné široké obrazovky. Nižšie riadky, aby sa zmestilo viac kanálov, a viac miesta na popis. Bočná ponuka zostane skrytá, kým na diaľkovom ovládači nestlačíte doľava alebo neťuknete na ≡.</string>
+    <string name="settings_channel_numbers_title">Čísla kanálov</string>
+    <string name="settings_channel_numbers_subtitle">Číslo pred každým kanálom. Ak poskytovateľ žiadne neuvádza, OpenTV očísluje kanály v zozname podľa poradia. Pri sledovaní zadajte číslo na ovládači a prejdete na daný kanál.</string>
+    <string name="settings_guide_goes_round_title">Preskočiť z posledného kanála na prvý</string>
+    <string name="settings_guide_goes_round_subtitle">V programe vedie Dole na poslednom kanáli na prvý a Hore na prvom na posledný. K tlačidlám nad programom sa dostanete stlačením Doprava a potom Hore.</string>
     <string name="settings_live_preview_title">Živý náhľad v programe</string>
     <string name="settings_live_preview_subtitle">Prehráva živé vysielanie v paneli s náhľadom. Ak program na staršom zariadení sekáva, túto funkciu vypnite.</string>
     <string name="settings_preview_sound_title">Zvuk náhľadu</string>

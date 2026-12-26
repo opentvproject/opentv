@@ -259,6 +259,15 @@ class CatalogRepository(
         return channel(channelId)?.let(rules.over(everyLiveCategory())::lists) ?: false
     }
 
+    /**
+     * Whether [channel] is in a category that is hidden behind the PIN, and not being shown for this session.
+     * One that is only switched off isn't: anybody can switch it on again.
+     */
+    suspend fun isBehindPin(channel: Channel): Boolean {
+        val rules = ViewerRules.observe(settings).first().copy(off = emptySet())
+        return settings.pinIsSet.value && !rules.behindPin.isEmpty && !rules.over(everyLiveCategory()).lists(channel)
+    }
+
     private suspend fun listed(channels: Flow<List<Channel>>): List<Channel> {
         val visible = observeVisible().first()
         return channels.first().filter(visible::lists)
@@ -891,6 +900,30 @@ class CatalogRepository(
     suspend fun setChannelHidden(id: Long, hidden: Boolean) = channelDao.setHidden(id, hidden)
 
     /**
+     * [channels] with all their copies, in every category and from every provider: what a lock is put on and
+     * taken off (#126). In the provider's own list too, although each copy has a row of its own there. Whoever
+     * is to be kept from a channel would only have to go on to the next row.
+     */
+    suspend fun everyCopy(channels: Collection<Channel>): List<Channel> = withContext(Dispatchers.IO) {
+        val names = channels.map { it.groupKey }.filter { it.isNotEmpty() }.distinct()
+        (channels + names.chunked(500).flatMap { channelDao.everyCopy(it) }).distinctBy { it.id }
+    }
+
+    /**
+     * Locks the copies of locked channels that aren't locked themselves: up to 0.17.2 a lock left some out, and
+     * a provider can add one any day.
+     */
+    suspend fun lockEveryCopy() {
+        val locked = settings.lockedChannels.value
+        val channels = locked.groupBy({ it.substringBefore('|').toLongOrNull() ?: 0L }, { it.substringAfter('|') })
+            .flatMap { (sourceId, streamIds) -> streamIds.chunked(500).flatMap { channelDao.byStreamIds(sourceId, it) } }
+        if (channels.isEmpty()) return
+        val copies = everyCopy(channels)
+        // Unless one of them has been unlocked meanwhile. The next refresh sees to the rest.
+        if (settings.lockedChannels.value == locked) settings.setChannelsLocked(copies, locked = true)
+    }
+
+    /**
      * Every stored live channel of every enabled live source, hidden ones included: "Hide by prefix"
      * needs the hidden ones to know what to ignore, and the whole list to know which categories a hide
      * would empty. The channels table only holds live channels.
@@ -1199,6 +1232,7 @@ class CatalogRepository(
         val (stored, skipped) = channels.splitOffCategories(source.id)
         val rows = normalized(stored, categoryNames)
         channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
+        lockEveryCopy()
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
         return stored.size
     }

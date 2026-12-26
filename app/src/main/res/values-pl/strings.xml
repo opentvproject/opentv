@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Prosta lista</string>
     <string name="settings_compact_guide_title">Kompaktowy przewodnik</string>
     <string name="settings_compact_guide_subtitle">Dla telewizorów i innych szerokich ekranów. Niższe wiersze, aby zmieściło się więcej kanałów, i więcej miejsca na opis. Menu boczne pozostaje ukryte, dopóki nie naciśniesz w lewo na pilocie lub nie dotkniesz ≡.</string>
+    <string name="settings_channel_numbers_title">Numery kanałów</string>
+    <string name="settings_channel_numbers_subtitle">Numer przed każdym kanałem. Jeśli dostawca ich nie podaje, OpenTV liczy kanały na liście. Podczas oglądania wpisz numer na pilocie, aby przejść do tego kanału.</string>
+    <string name="settings_guide_goes_round_title">Przeskakuj z ostatniego kanału na pierwszy</string>
+    <string name="settings_guide_goes_round_subtitle">W przewodniku Dół na ostatnim kanale prowadzi do pierwszego, a Góra na pierwszym – do ostatniego. Aby przejść do przycisków nad przewodnikiem, naciśnij Prawo, a potem Góra.</string>
     <string name="settings_live_preview_title">Podgląd na żywo w przewodniku</string>
     <string name="settings_live_preview_subtitle">Odtwarza telewizję na żywo w panelu podglądu. Wyłącz tę opcję, jeśli przewodnik zacina się na starszym urządzeniu.</string>
     <string name="settings_preview_sound_title">Dźwięk podglądu</string>

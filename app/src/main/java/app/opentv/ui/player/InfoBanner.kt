@@ -68,6 +68,8 @@ import java.util.Locale
 @Composable
 internal fun InfoBanner(
     item: PlaybackQueue.Item,
+    /** What the channel goes by in its list, see [ZapPolicy.label]. Null for none. */
+    number: String?,
     now: Programme?,
     next: Programme?,
     expanded: Boolean,
@@ -89,9 +91,9 @@ internal fun InfoBanner(
         Row(verticalAlignment = Alignment.CenterVertically) {
             // Fixed-width number slot so the logo and name hold the same position as the banner
             // is replaced on each zap — a jittering banner is unreadable when surfing fast.
-            if (item.number != null) {
+            if (number != null) {
                 Text(
-                    item.number.toString(),
+                    number,
                     style = MaterialTheme.typography.displaySmall,
                     color = Color.White,
                     maxLines = 1,

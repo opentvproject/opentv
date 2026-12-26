@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Yksinkertainen lista</string>
     <string name="settings_compact_guide_title">Tiivis opas</string>
     <string name="settings_compact_guide_subtitle">Televisioille ja muille leveille näytöille. Matalammat rivit, joten kanavia mahtuu enemmän, ja enemmän tilaa kuvaukselle. Sivuvalikko pysyy piilossa, kunnes painat kaukosäätimestä vasemmalle tai napautat ≡.</string>
+    <string name="settings_channel_numbers_title">Kanavanumerot</string>
+    <string name="settings_channel_numbers_subtitle">Numero jokaisen kanavan edessä. Jos palveluntarjoajasi ei anna numeroita, OpenTV laskee luettelon kanavat. Kirjoita katsellessasi numero kaukosäätimellä, niin siirryt kyseiselle kanavalle.</string>
+    <string name="settings_guide_goes_round_title">Siirry viimeiseltä kanavalta ensimmäiselle</string>
+    <string name="settings_guide_goes_round_subtitle">Oppaassa Alas viimeisellä kanavalla vie ensimmäiselle ja Ylös ensimmäisellä vie viimeiselle. Oppaan yläpuolella oleviin painikkeisiin pääset painamalla Oikea ja sitten Ylös.</string>
     <string name="settings_live_preview_title">Live-esikatselu oppaassa</string>
     <string name="settings_live_preview_subtitle">Toista live-TV:tä esikatseluruudussa. Poista käytöstä, jos opas nykii vanhemmalla laitteella.</string>
     <string name="settings_preview_sound_title">Esikatselun ääni</string>

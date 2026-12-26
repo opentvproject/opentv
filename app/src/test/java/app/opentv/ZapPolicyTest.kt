@@ -51,6 +51,26 @@ class ZapPolicyTest {
         assertThat(typed(6)).isNull()
     }
 
+    /** Issue #175: whatever number a list has in front of a channel, typing it leads there. */
+    @Test
+    fun `the number to be seen is the one to be typed`() {
+        fun seen(vararg numbers: String?): List<String?> {
+            val list = numbered(*numbers)
+            val countsPlaces = ZapPolicy.countsPlaces(list) { it }
+            return list.mapIndexed { index, own ->
+                ZapPolicy.label(own, index, countsPlaces)?.also {
+                    assertThat(ZapPolicy.indexForNumber(list, it.replace(".", "").toInt())).isEqualTo(index)
+                }
+            }
+        }
+        assertThat(seen("101", "102", "105")).containsExactly("101", "102", "105").inOrder()
+        assertThat(seen("5.1", "5.2")).containsExactly("5.1", "5.2").inOrder()
+        assertThat(seen(null, null, null)).containsExactly("1", "2", "3").inOrder()
+        // 1 would lead nowhere here, so it isn't in front of the first channel.
+        assertThat(seen(null, "7", null)).containsExactly(null, "7", null).inOrder()
+        assertThat(seen()).isEmpty()
+    }
+
     private fun numbered(vararg numbers: String?) = numbers.map(ChannelNumber::parse)
 
     @Test

@@ -171,6 +171,8 @@ fun PlayerScreen(
     /** The channel to play, or one stepped to, is a radio station, which has a screen of its own. */
     onOpenStation: (Channel) -> Unit,
     onBack: () -> Unit,
+    /** Another value each time a reminder asks for [channelId], as the viewer may have gone on from it since. */
+    asked: Long = 0,
 ) {
     // Full-screen video on a phone is watched sideways; rotation is handed back on the way out.
     app.opentv.ui.LandscapeOnPhones()
@@ -320,6 +322,9 @@ fun PlayerScreen(
     // The channel list you were browsing, for channel up/down and the in-player list.
     // Reactive so it updates if loaded asynchronously or restored on boot.
     var queue by remember { mutableStateOf(PlaybackQueue.items) }
+    // The numbers to be shown are the ones that can be typed: see [ZapPolicy.label].
+    val channelNumbers by settings.channelNumbers.collectAsState()
+    val countsPlaces = remember(queue) { ZapPolicy.countsPlaces(queue) { it.number } }
 
     fun reveal() {
         // A PIN-locked channel has nothing to control, and its bar would offer Record (#126).
@@ -608,8 +613,14 @@ fun PlayerScreen(
         interaction++
     }
 
-    LaunchedEffect(channelId) {
+    LaunchedEffect(channelId, asked) {
         val id = channelId ?: return@LaunchedEffect
+        // For when a reminder leads here while another channel is on: nothing of that stays in the way.
+        tuneJob?.cancel()
+        (queueId ?: currentId)?.let { if (it != id) previousId = it }
+        channelListVisible = false
+        numberPadVisible = false
+        numberEntry = ""
         val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
         if (belongsToRadio(channel)) {
             onOpenStation(channel)
@@ -1036,8 +1047,11 @@ fun PlayerScreen(
                     onSubmit = { pin ->
                         settings.verifyPin(pin).also { ok ->
                             if (ok) {
-                                settings.unlockChannel(variants.map { it.id } + locked.id)
-                                tuneTo(locked)
+                                tuneJob = scope.launch {
+                                    // Every copy: the app may move on to one that isn't among the [variants].
+                                    settings.unlockChannel(graph.catalogRepository.everyCopy(variants + locked).map { it.id })
+                                    tuneTo(locked)
+                                }
                             }
                         }
                     },
@@ -1406,8 +1420,11 @@ fun PlayerScreen(
             modifier = Modifier.align(Alignment.BottomCenter),
         ) {
             if (bannerRow != null) {
+                val place = remember(bannerRow, queue) { queue.indexOfFirst { it.id == bannerRow.id } }
                 InfoBanner(
                     item = bannerRow,
+                    // Its own number is always there. "Channel numbers" is about the lists, and about counting.
+                    number = ZapPolicy.label(bannerRow.number, place, countsPlaces && channelNumbers && place >= 0),
                     now = bannerNow,
                     next = bannerNext,
                     expanded = infoExpanded,
@@ -1468,6 +1485,7 @@ fun PlayerScreen(
                     itemsIndexed(queue, key = { _, item -> item.id }) { index, item ->
                         ChannelListRow(
                             item = item,
+                            number = ZapPolicy.label(item.number, index, countsPlaces).takeIf { channelNumbers },
                             playing = item.id == (queueId ?: currentId),
                             focusRequester = if (index == currentIndex) listFocus else null,
                             onClick = {
@@ -1548,6 +1566,7 @@ private fun ChannelListRow(
     playing: Boolean,
     focusRequester: FocusRequester?,
     onClick: () -> Unit,
+    number: String? = null,
     leadingLabel: String? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -1567,10 +1586,10 @@ private fun ChannelListRow(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // A "Last" tag, or the channel number if the provider gives one — a fixed-width slot so
-        // the logos and names line up down the list.
+        // A "Last" tag, or the channel's number — a fixed-width slot so the logos and names line
+        // up down the list.
         Text(
-            leadingLabel ?: item.number?.toString().orEmpty(),
+            leadingLabel ?: number.orEmpty(),
             style = MaterialTheme.typography.labelMedium,
             color = fg.copy(alpha = 0.7f),
             maxLines = 1,

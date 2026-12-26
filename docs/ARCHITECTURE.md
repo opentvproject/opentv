@@ -198,10 +198,13 @@ and release points:
   selected category; it does not subscribe to the entire catalogue while home shelves are shown.
 
 The EPG index is intentionally a time-window working set, currently 12 hours across enabled
-feeds. My Views currently materializes all playback positions for the active profile and resolves
-catalogue rows while building its list; a very long history can therefore grow in memory and add
-database lookups. Pagination with a joined query is the next step if measured histories become
-large. Avoid adding arbitrary retention limits that silently discard a user's history.
+feeds.
+
+"Continue watching" goes by shows, not by episodes: `PlaybackPositionDao.lastOfShows` finds the episode
+of each show that was played last, and `carryOn` works out where that leads for as many shows as the
+row needs, with a few queries for each provider rather than for each show. So many episodes of one show
+push nothing else out. What has been watched, in My Views, is the last 200 played and the last 200 ticked
+off. Avoid adding arbitrary limits that silently discard a user's history.
 
 ### Errors say what to do
 

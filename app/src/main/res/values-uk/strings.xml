@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Простий список</string>
     <string name="settings_compact_guide_title">Компактна програма передач</string>
     <string name="settings_compact_guide_subtitle">Для телевізорів та інших широких екранів. Нижчі рядки, щоб вміщалося більше каналів, і більше місця для опису. Бічне меню приховане, доки ви не натиснете вліво на пульті або не торкнетеся ≡.</string>
+    <string name="settings_channel_numbers_title">Номери каналів</string>
+    <string name="settings_channel_numbers_subtitle">Номер перед кожним каналом. Якщо провайдер не дає номерів, OpenTV рахує канали у списку. Під час перегляду введіть номер на пульті, щоб перейти на цей канал.</string>
+    <string name="settings_guide_goes_round_title">Перехід з останнього каналу на перший</string>
+    <string name="settings_guide_goes_round_subtitle">У програмі передач Вниз на останньому каналі веде до першого, а Вгору на першому — до останнього. Щоб дістатися до кнопок над програмою передач, натисніть Вправо, а потім Вгору.</string>
     <string name="settings_live_preview_title">Попередній перегляд у програмі передач</string>
     <string name="settings_live_preview_subtitle">Відтворювати прямий ефір у панелі попереднього перегляду. Вимкніть, якщо програма передач гальмує на старішому пристрої.</string>
     <string name="settings_preview_sound_title">Звук попереднього перегляду</string>

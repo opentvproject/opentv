@@ -172,6 +172,10 @@
     <string name="settings_channel_layout_list">Daftar sederhana</string>
     <string name="settings_compact_guide_title">Panduan ringkas</string>
     <string name="settings_compact_guide_subtitle">Untuk TV dan layar lebar lainnya. Baris lebih rendah agar lebih banyak saluran muat, dan ruang lebih luas untuk deskripsi. Menu samping tetap tersembunyi sampai Anda menekan kiri di remote atau mengetuk ≡.</string>
+    <string name="settings_channel_numbers_title">Nomor saluran</string>
+    <string name="settings_channel_numbers_subtitle">Nomor di depan setiap saluran. Jika penyedia Anda tidak memberikannya, OpenTV menghitung saluran dalam daftar. Saat menonton, ketik nomor di remote untuk pindah ke saluran itu.</string>
+    <string name="settings_guide_goes_round_title">Lompat dari saluran terakhir ke pertama</string>
+    <string name="settings_guide_goes_round_subtitle">Di panduan, Bawah pada saluran terakhir menuju saluran pertama, dan Atas pada saluran pertama menuju yang terakhir. Untuk tombol di atas panduan, tekan Kanan lalu Atas.</string>
     <string name="settings_live_preview_title">Pratinjau langsung di panduan</string>
     <string name="settings_live_preview_subtitle">Putar TV langsung di panel pratinjau. Matikan jika panduan tersendat di perangkat lama.</string>
     <string name="settings_preview_sound_title">Suara pratinjau</string>

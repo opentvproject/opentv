@@ -143,6 +143,7 @@ class VodRowsTest {
         vm.loadHomeFeeds()
         screen.until("the genre rows leave it out") { genres() == setOf("s1", "s2") }
         screen.until("the newest leave it out") { vm.recentlyAddedMovies.value.map { it.streamId }.toSet() == setOf("s1", "s2") }
+        screen.until("nothing of it is there to carry on with") { vm.continueWatchingMovies.value.map { it.title } == listOf("Film s2") }
     }
 
     @Test

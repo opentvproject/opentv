@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -70,7 +69,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import app.opentv.R
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Programme
@@ -81,10 +79,10 @@ import app.opentv.radio.RadioSection
 import app.opentv.radio.RadioStation
 import app.opentv.recording.RecordingGuard
 import app.opentv.ui.LazyListDpadFocus
+import app.opentv.ui.RecordingQuestion
 import app.opentv.ui.ScreenHeader
 import app.opentv.ui.boundedDpadSteps
 import app.opentv.ui.channels.GuideClock
-import app.opentv.ui.channels.RecordActionRow
 import app.opentv.ui.channels.guideChannelActivation
 import app.opentv.ui.formatTime
 import app.opentv.ui.isCompactWidth
@@ -264,8 +262,9 @@ fun RadioPage(onOpenStation: (channelId: Long) -> Unit, onOpenSearch: () -> Unit
 
     asking?.let { (station, recording) ->
         RecordingQuestion(
-            recording = recording,
-            onListen = {
+            text = stringResource(R.string.radio_recording_body, recording.title),
+            goAhead = stringResource(R.string.radio_recording_listen),
+            onGoAhead = {
                 asking = null
                 cutShortBy(station).forEach { graph.recordingEngine.stop(it.id) }
                 onOpenStation(station.id)
@@ -396,40 +395,6 @@ private fun StationCard(
 @Composable
 private fun GuideLine(text: String, colour: Color) {
     Text(text, style = MaterialTheme.typography.bodyMedium, color = colour, maxLines = 1, overflow = TextOverflow.Ellipsis)
-}
-
-/** Most accounts allow one connection, and [recording] is using it. The same question Live TV asks. */
-@Composable
-private fun RecordingQuestion(recording: Recording, onListen: () -> Unit, onKeep: () -> Unit) {
-    Dialog(onDismissRequest = onKeep) {
-        val first = remember { FocusRequester() }
-        LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .widthIn(max = 480.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.surface)
-                .padding(20.dp),
-        ) {
-            Text(
-                stringResource(R.string.rec_live_warn_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                stringResource(R.string.radio_recording_body, recording.title),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(16.dp))
-            Column(Modifier.focusRequester(first)) {
-                RecordActionRow(stringResource(R.string.radio_recording_listen), onClick = onListen)
-                RecordActionRow(stringResource(R.string.rec_live_warn_keep), onClick = onKeep)
-            }
-        }
-    }
 }
 
 /** About as narrow as a card can be and still show a name and a programme. */
