@@ -2900,7 +2900,7 @@ msgstr "Per ogni provider"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "attivare disattivare provider spento pausa lista playlist escludere"
+msgstr "attivare disattivare provider spento pausa lista playlist escludere togliere abbonamento"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "Link a questa impostazione"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "nascondere vod film serie diretta contenuti del provider sincronizzare"
+msgstr "nascondere vod film serie diretta contenuti del provider sincronizzare togliere eliminare solo nascondi non"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "Una playlist e un sintonizzatore TV hanno solo canali, quindi non c’è
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "hls ts mpegts mpeg-ts m3u8 formato stream non parte schermo nero"
+msgstr "hls ts mpegts mpeg-ts m3u8 formato stream non parte schermo nero si vede vedono vanno aprono sente tutto niente funzionano apre"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "C’è solo per un accesso Xtream. In una playlist decide l’indirizzo 
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "eliminare provider cambiare password nome utente nuovo accesso"
+msgstr "eliminare provider cambiare password nome utente nuovo accesso lista modificare cancellare togliere abbonamento rinnovo playlist codici url sbagliata"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "Un tuo server che non accetta più l’accesso lo segnala qui, e “{Edi
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream codes accesso aggiungere host porta username password server url"
+msgstr "xtream codes accesso aggiungere host porta username password server url iptv dati di credenziali abbonamento nuovo login inserire codici attivazione attivare"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "L’accesso che manda la maggior parte dei provider: indirizzo del serve
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u m3u8 lista playlist file url link aggiungere locale"
+msgstr "m3u m3u8 lista playlist file url link aggiungere locale iptv inserire caricare nuova mettere una canali importare abbonamento"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr "L’indirizzo di una playlist .m3u o .m3u8, oppure file:// con il percor
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac portale ministra mag stb emu stalker"
+msgstr "mac portale ministra mag stb emu stalker aggiungere inserire address"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3019,7 +3019,7 @@ msgstr "L’indirizzo del portale e l’indirizzo MAC che il provider ha legato 
 #. Not shown: words somebody may type to find this setting
 #: settings/#own-server
 msgid "plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"
-msgstr "plex jellyfin emby hdhomerun server multimediale nas antenna sintonizzatore quick connect"
+msgstr "plex jellyfin emby hdhomerun server multimediale nas antenna sintonizzatore quick connect digitale terrestre dtt"
 
 #: settings/#own-server
 msgid "Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password."
@@ -3032,7 +3032,7 @@ msgstr "La password non viene conservata. Plex porta solo film e serie, niente T
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "scadenza scade connessioni massime controllare account abbonamento"
+msgstr "scadenza scade connessioni massime controllare account abbonamento valido data rinnovo errore rifiutata non collega problemi dispositivi numero"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider}, oppure {Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "codice qr abbinare telefono scrivere telecomando inquadrare"
+msgstr "codice qr abbinare telefono scrivere telecomando inquadrare qr-code scansionare tastiera usare"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3066,7 +3066,7 @@ msgstr "La pagina arriva dalla TV stessa: nulla di ciò che scrivi esce dalla tu
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide-url
 msgid "epg url xmltv guide address"
-msgstr "epg url xmltv indirizzo guida tv"
+msgstr "epg url xmltv indirizzo guida tv link aggiungere programmi"
 
 #: settings/#provider-guide-url settings/#add-on-manifest-url settings/#tmdb-api-key
 msgid "Empty"
@@ -3087,7 +3087,7 @@ msgstr "Si possono aggiungere altre guide in <a>{Settings} → {TV guide}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 forbidden bloccato user agent header non parte"
+msgstr "403 forbidden bloccato user agent header non parte errore canali funzionano rifiutata niente negato accesso"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3104,7 +3104,7 @@ msgstr "Film e serie si riproducono sempre col nome di OpenTV. Lascia il campo v
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-timezone
 msgid "time zone catch-up catchup wrong time archive hours off"
-msgstr "fuso orario catch-up catchup ora sbagliata archivio ore sfasate"
+msgstr "fuso orario catch-up catchup ora sbagliata archivio ore sfasate cambiare legale solare"
 
 #: settings/#provider-timezone
 msgid "Your device’s time"
@@ -3129,7 +3129,7 @@ msgstr "Film e serie dagli add-on Stremio che hai configurato tu. OpenTV non ne 
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio addon add-on manifest url plugin estensione aggiungere"
+msgstr "stremio addon add-on manifest url plugin estensione aggiungere estensioni installare componenti aggiuntivi"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "Cosa va in onda, e quando. La guida del tuo provider viene usata in auto
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg aggiornare intervallo aggiornamento automatico in background"
+msgstr "epg aggiornare intervallo aggiornamento automatico in background lista programmi mobili giga risparmiare traffico"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3, 6, 12 o 24 ore"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg aggiornare ricaricare guida vuota non funziona manca adesso"
+msgstr "epg aggiornare ricaricare guida vuota non funziona manca adesso programmi nessun informazioni problema si vede ci sono"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3184,7 +3184,7 @@ msgstr "Intanto puoi uscire dalla pagina, va avanti da solo."
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-one-guide
 msgid "epg download one single guide cancel stop"
-msgstr "epg scaricare una sola guida annullare fermare"
+msgstr "epg scaricare una sola guida annullare fermare aggiornare programmi refresh"
 
 #: settings/#update-one-guide
 msgid "Next to each guide: fetches only this one, and shows how far it is. While it runs, the button says “{Cancel}”."
@@ -3201,7 +3201,7 @@ msgstr "Funziona solo mentre la guida è attiva."
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide
 msgid "epg provider guide disable xmltv stalker mac portal"
-msgstr "epg guida del provider disattivare xmltv stalker mac portale"
+msgstr "epg guida del provider disattivare xmltv stalker mac portale programmi cambiare togliere palinsesto programmazione elettronica"
 
 #: settings/#provider-guide
 msgid "The guide of your provider"
@@ -3222,7 +3222,7 @@ msgstr "OpenTV non può leggere la guida di un portale con indirizzo MAC. A un p
 #. Not shown: words somebody may type to find this setting
 #: settings/#free-guides
 msgid "free epg uk us usa canada australia xmltv no guide information"
-msgstr "epg gratis guida tv xmltv uk inghilterra usa canada australia nessuna informazione"
+msgstr "epg gratis guida tv xmltv uk inghilterra usa canada australia nessuna informazione programmi niente vuota manca palinsesto incompleta disponibile non senza riserva"
 
 #: settings/#free-guides
 msgid "The free guides"
@@ -3243,7 +3243,7 @@ msgstr "Arrivano da server di altri, quindi OpenTV le scarica solo dopo che le a
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url aggiungere guida personalizzata xmltv xml gz indirizzo iptv"
+msgstr "epg url aggiungere guida personalizzata xmltv xml gz indirizzo iptv italia italiana link programmi inserire mettere palinsesto una"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3281,7 +3281,7 @@ msgstr "Per ogni canale"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "nascondere canale rimuovere eliminare canali indesiderati"
+msgstr "nascondere canale rimuovere eliminare canali indesiderati togliere cancellare disattivare un rimettere inutili abilitare"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3298,7 +3298,7 @@ msgstr "Se il canale è anche in altre categorie, disattivalo anche lì. <a>{Inc
 #. Not shown: words somebody may type to find this setting
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
-msgstr "preferito preferiti stella aggiungere favorite"
+msgstr "preferito preferiti stella aggiungere mettere nei togliere dai lista fare creare salvare eliminare cuore"
 
 #: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
 msgid "Off"
@@ -3315,7 +3315,7 @@ msgstr "Ci sono altri modi: tieni premuto sul canale nella guida, o premi “{Fa
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "blocco canale pin controllo genitori bambini adulti password"
+msgstr "blocco canale pin controllo genitori bambini adulti password bloccare parental-control parentale mettere codice proteggere figli sbloccare lucchetto protezione"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "Per ogni categoria"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "nascondere categoria gruppo paese lingua rimuovere indesiderati"
+msgstr "nascondere categoria gruppo paese lingua rimuovere indesiderati eliminare togliere bouquet stranieri esteri italiani arabi solo riattivare"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "Nella guida puoi tenere premuto su una categoria per disattivarla."
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "categorie gruppi paesi spunte nascondere in blocco molte insieme"
+msgstr "categorie gruppi paesi spunte nascondere in blocco molte insieme eliminare togliere bouquet pacchetti stranieri italiani canali troppi inutili"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "Sistemare centinaia di categorie in una volta."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "prefisso sigla paese nascondere lingua filtro in blocco usa arabic"
+msgstr "prefisso sigla paese nascondere lingua filtro in blocco usa arabo arabi stranieri esteri italiani togliere eliminare francesi turchi nazione"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "Le categorie di {Live TV}, {Shows} e {Movies}, ognuna nella sua scheda. 
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "nascondere categoria gruppo film serie genere adulti"
+msgstr "nascondere categoria gruppo film serie genere adulti eliminare togliere bouquet pacchetti"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "Nasconde una categoria o la mostra di nuovo. Una nascosta in {Live TV} n
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "ordinare riordinare spostare categorie gruppi preferite in cima"
+msgstr "ordinare riordinare spostare categorie gruppi preferite in cima cambiare organizzare sistemare mettere canali alfabetico ordinamento a-z"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3425,7 +3425,7 @@ msgstr "Metti in cima quello che guardi di più."
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-or-hide-all
 msgid "bulk hide show all categories"
-msgstr "nascondere mostrare tutte le categorie in blocco"
+msgstr "nascondere mostrare tutte le categorie in blocco eliminare togliere bouquet tutto"
 
 #: settings/#show-or-hide-all
 msgid "{Show all} and {Hide all}"
@@ -3446,7 +3446,7 @@ msgstr "Una pagina che la TV o il telefono mostra a un altro dispositivo sullo s
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "rinominare canale modificare nome ordinare browser pc computer portatile web"
+msgstr "rinominare canale modificare nome ordinare browser pc computer portatile web cambiare ordine spostare organizzare sistemare dal gestire alfabetico personalizzata lista"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3467,7 +3467,7 @@ msgstr "È l’unico posto in cui puoi dare un altro nome a un canale. Resta anc
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-categories
 msgid "hide categories browser"
-msgstr "nascondere categorie gruppi togliere browser computer telefono"
+msgstr "nascondere categorie gruppi togliere browser computer telefono pc gestire dal"
 
 #: settings/#manager-categories
 msgid "Switch categories off"
@@ -3480,7 +3480,7 @@ msgstr "L’occhio accanto a una categoria la disattiva, come in <a>{Channels}</
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "aggiungere lista m3u xtream browser telefono incollare playlist"
+msgstr "aggiungere lista m3u xtream browser telefono incollare playlist pc gestire dal inserire nuova una caricare codici"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3497,7 +3497,7 @@ msgstr "La sua guida arriva con il prossimo aggiornamento. <a>{Update all}</a> l
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-nas
 msgid "smb nas share browser"
-msgstr "smb nas condivisione browser disco di rete"
+msgstr "smb nas condivisione browser disco di rete pc dal gestire registrare sul"
 
 #: settings/#manager-nas
 msgid "Recording to NAS"
@@ -3518,7 +3518,7 @@ msgstr "Che aspetto ha OpenTV, quali sezioni ha e come riproduce. Ogni modifica 
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "layout touch telecomando fire stick interfaccia sbagliata"
+msgstr "layout touch telecomando fire stick interfaccia sbagliata versione cambiare cellulare non funziona smartphone"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "OpenTV chiede ad Android se questa è una TV. Puoi cambiarlo in qualsias
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "tema modalità notte giorno chiaro scuro bianco nero"
+msgstr "tema modalità notte giorno chiaro scuro bianco nero notturna dark mode sfondo cambiare luminosità troppo luminoso"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback}, in {Appearance}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "colore tema accento skin aspetto"
+msgstr "colore tema accento skin aspetto cambiare personalizzare app"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3573,7 +3573,7 @@ msgstr "“{From your wallpaper}” c’è su telefoni e tablet con Android 12 o
 #. Not shown: words somebody may type to find this setting
 #: settings/#pure-black-background
 msgid "amoled dark night"
-msgstr "amoled scuro notte nero pieno"
+msgstr "amoled scuro notte nero pieno modalità cambiare"
 
 #: settings/#pure-black-background
 msgid "Makes the dark background fully black."
@@ -3590,7 +3590,7 @@ msgstr "Vale solo con il tema scuro."
 #. Not shown: words somebody may type to find this setting
 #: settings/#full-screen
 msgid "status bar navigation bar hide immersive fullscreen"
-msgstr "barra di stato navigazione nascondere immersivo schermo intero fullscreen"
+msgstr "barra di stato navigazione nascondere immersivo schermo intero fullscreen togliere pieno tutto"
 
 #: settings/#full-screen
 msgid "{Full screen} <em>phone and tablet</em>"
@@ -3611,7 +3611,7 @@ msgstr "Una TV non ha queste barre, quindi lì la voce non c’è."
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "zoom scala carattere testo più grande piccolo scritte troppo piccole"
+msgstr "zoom scala carattere testo più grande piccolo scritte troppo piccole ingrandire lettere font rimpicciolire tutto piccoli icone non legge caratteri"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3628,7 +3628,7 @@ msgstr "Dal 70% al 130%, a passi di 5"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-size
 msgid "zoom scale font text bigger smaller rows more channels"
-msgstr "zoom scala carattere testo grande piccolo righe più canali"
+msgstr "zoom scala carattere testo grande piccolo righe più canali ingrandire rimpicciolire ridurre troppo scritte caratteri"
 
 #: settings/#guide-size
 msgid "The same for the guide and the channel list only, on top of the interface size."
@@ -3641,7 +3641,7 @@ msgstr "Diminuisci per vedere più canali insieme su uno schermo grande."
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "gboard ricerca vocale scrivere lettere tastiera su schermo lingua"
+msgstr "gboard ricerca vocale scrivere lettere tastiera su schermo lingua android cambiare telefono funziona la non"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback}, in {Typing}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "nascondere vod film serie schede menu togliere sezione"
+msgstr "nascondere vod film serie schede menu togliere sezione eliminare disattivare canali lenta app nascondi non voglio"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "OpenTV chiede conferma prima di nascondere una sezione, e una resta semp
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "tradurre traduzione lingua italiano inglese cambiare"
+msgstr "tradurre traduzione lingua italiano inglese cambiare mettere in menu la cambio impostare arabo rumeno tutto"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "La pagina si ricarica quando la cambi. I nomi dei canali e la guida rest
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "doppioni canali duplicati mancanti unire qualità hd sd fhd 4k ordine nomi"
+msgstr "doppioni canali duplicati mancanti unire qualità hd sd fhd 4k ordine nomi doppi ripetuti uguali separare raggruppare due volte"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3725,7 +3725,7 @@ msgstr "{Original playlist}, Uniti e ripuliti"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-layout
 msgid "epg timeline view rows"
-msgstr "epg linea del tempo griglia vista righe"
+msgstr "epg linea del tempo griglia vista righe tv lista cambiare lenta app palinsesto programmazione"
 
 #: settings/#channel-layout
 msgid "The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now."
@@ -3742,7 +3742,7 @@ msgstr "Un telefono tenuto in verticale mostra sempre l’elenco."
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "più canali righe piccole compatta menu"
+msgstr "più canali righe piccole compatta menu vedere nascondere ridurre barra"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "Non cambia nulla su un telefono tenuto in verticale."
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "numerazione ordine cifre digitare numero tasti zapping telecomando"
+msgstr "numerazione ordine cifre digitare numero tasti zapping telecomando togliere nascondere mostrare cambiare"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3797,7 +3797,7 @@ msgstr "Per i pulsanti sopra la guida, premi Destra e poi Su. Se tieni premuto i
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-preview-channel
 msgid "pip small window mini player browse"
-msgstr "pip finestrella piccola mini player sfogliare anteprima"
+msgstr "pip finestrella piccola mini player sfogliare anteprima finestra video"
 
 #: settings/#guide-preview-channel
 msgid "The channel you were watching"
@@ -3818,7 +3818,7 @@ msgstr "Quanto deve restare ferma la selezione prima che il riquadro la segua si
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "riquadro piccolo pip finestrella mini lento scatti"
+msgstr "riquadro piccolo pip finestrella mini lento scatti togliere video mobili giga risparmiare lenta app traffico"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "L’anteprima conta come una connessione presso il provider. Cede il pos
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "niente audio muto silenzioso guida senza suono"
+msgstr "niente audio muto silenzioso guida senza suono non sente nessun manca funziona sparito assente vede si"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3856,7 +3856,7 @@ msgstr "Se è disattivato, un canale nel riquadro è muto. Non è un guasto: apr
 #. Not shown: words somebody may type to find this setting
 #: settings/#progress-bars-and-strength-marks
 msgid "signal bars green yellow red dots quality slow"
-msgstr "barre segnale verde giallo rosso pallini qualità lento"
+msgstr "barre segnale verde giallo rosso pallini qualità lento colorate puntini togliere"
 
 #: settings/#progress-bars-and-strength-marks
 msgid "The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor."
@@ -3873,7 +3873,7 @@ msgstr "Un indicatore compare quando un canale è stato guardato o testato, vedi
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-the-description-first
 msgid "info details plot double press"
-msgstr "info dettagli trama doppia pressione descrizione"
+msgstr "info dettagli trama doppia pressione descrizione informazioni"
 
 #: settings/#show-the-description-first
 msgid "A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it."
@@ -3899,7 +3899,7 @@ msgstr "In questa versione la guida comincia da oggi, quindi una cronologia più
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "sottotitoli captions cc spegnere disattivare sempre accesi"
+msgstr "sottotitoli captions cc spegnere disattivare sempre accesi mettere i togliere eliminare udenti sordi automatici sub"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3920,7 +3920,7 @@ msgstr "Per quello che stai guardando ora, usa il <a>pulsante {Subtitles}</a> ne
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-devices-caption-style
 msgid "captions font accessibility android style"
-msgstr "sottotitoli carattere accessibilità android stile dispositivo"
+msgstr "sottotitoli carattere accessibilità android stile dispositivo cambiare"
 
 #: settings/#use-this-devices-caption-style
 msgid "Draws subtitles in the style that is set in Android itself. The rows below change it for OpenTV alone, and switch this off by themselves."
@@ -3929,7 +3929,7 @@ msgstr "Disegna i sottotitoli con lo stile impostato in Android. Le righe qui so
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "sottotitoli carattere grandezza più grandi piccoli dimensione testo"
+msgstr "sottotitoli carattere grandezza più grandi piccoli dimensione testo ingrandire troppo rimpicciolire caratteri minuscoli enormi"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3946,7 +3946,7 @@ msgstr "Dal 50% al 250%, a passi di 10"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-colour
 msgid "captions color font subtitles"
-msgstr "sottotitoli colore carattere giallo bianco"
+msgstr "sottotitoli colore carattere giallo bianco gialli bianchi cambiare"
 
 #: settings/#subtitle-colour
 msgid "“{As sent}” keeps the colours of the channel: some give every speaker a colour of their own."
@@ -3959,7 +3959,7 @@ msgstr "{Yellow} si legge bene su un’immagine chiara, {Grey} riposa gli occhi 
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-background
 msgid "captions box shade black bar subtitles hard to read"
-msgstr "sottotitoli riquadro sfondo ombra banda nera difficili da leggere"
+msgstr "sottotitoli riquadro sfondo ombra banda nera difficili da leggere illeggibili cambiare togliere con nero"
 
 #: settings/#subtitle-background
 msgid "What is behind the letters."
@@ -3972,7 +3972,7 @@ msgstr "Sottotitoli che non riesci a leggere su un’immagine chiara."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-edge
 msgid "captions border stroke font subtitles"
-msgstr "sottotitoli bordo contorno ombra carattere"
+msgstr "sottotitoli bordo contorno ombra carattere font"
 
 #: settings/#subtitle-edge
 msgid "A line or a shadow around the letters, so that they stand out."
@@ -3981,7 +3981,7 @@ msgstr "Un contorno o un’ombra intorno alle lettere, perché risaltino."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "sottotitoli posizione spostare su giù altezza"
+msgstr "sottotitoli posizione spostare su giù altezza troppo bassi alzare"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "Alcuni canali mandano i sottotitoli come immagini, o dicono dove metterl
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "intro riassunto sigla iniziale titoli saltare automaticamente"
+msgstr "intro riassunto sigla iniziale titoli saltare automaticamente skip togliere"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4040,7 +4040,7 @@ msgstr "Invia il numero pubblico della serie, la stagione e l’episodio. Le ser
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "avvio autoplay ultimo canale all’accensione partire"
+msgstr "avvio autoplay ultimo canale all’accensione partire visto aprire iniziale da"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4057,7 +4057,7 @@ msgstr "{Settings} → {Display & playback}, in {Playback}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-live-tv-on-favourites
 msgid "favorites start startup launch home"
-msgstr "preferiti avvio schermata iniziale home partire"
+msgstr "preferiti avvio schermata iniziale home partire pagina cambiare"
 
 #: settings/#open-live-tv-on-favourites
 msgid "Live TV opens on your favourites instead of the first category."
@@ -4070,7 +4070,7 @@ msgstr "Finché non hai preferiti, si apre sulla prima categoria."
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "uscire chiudere conferma tasto indietro exit"
+msgstr "uscire chiudere conferma tasto indietro exit dall’app senza applicazione esci"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4079,7 +4079,7 @@ msgstr "Indietro sulla prima pagina chiede se vuoi uscire. Se disattivata, chiud
 #. Not shown: words somebody may type to find this setting
 #: settings/#play-channels-in-an-external-player
 msgid "vlc mx player other app default player"
-msgstr "vlc mx player altra app player predefinito esterno"
+msgstr "vlc mx player altra app player predefinito esterno lettore altro aprire con"
 
 #: settings/#play-channels-in-an-external-player
 msgid "A live channel opens in another video app on your device, such as VLC or MX Player."
@@ -4096,7 +4096,7 @@ msgstr "Tieni premuto su un canale per “{Watch in OpenTV}” quando per una vo
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
 msgid "channel up down reverse remote ch+ ch- swap zap"
-msgstr "canale su giù invertire telecomando ch+ ch- scambiare zapping"
+msgstr "canale su giù invertire telecomando ch+ ch- scambiare zapping cambiare"
 
 #: settings/#invert-channel-change-buttons
 msgid "Swaps what CH+ and CH− do. At the start CH+ goes to the next channel in the list and CH− to the one before."
@@ -4113,7 +4113,7 @@ msgstr "I tasti freccia hanno <a>una pagina tutta loro</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "afr frame rate frequenza aggiornamento immagine a scatti 50hz 60hz 24p"
+msgstr "afr frame rate frequenza aggiornamento immagine a scatti 50hz 60hz 24p fps poco scatta"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "Alcune TV restano nere per un attimo durante il cambio. Se la TV non ha 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "audio fuori sincrono sincronizzato ritardo anticipo labiale lipsync bluetooth soundbar latenza"
+msgstr "audio fuori sincrono sincronizzato ritardo anticipo labiale lipsync bluetooth soundbar latenza sfasato sincronizzare desincronizzato voce problemi casse altoparlante"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "Il valore vale per tutto su questo dispositivo. Lo trovi anche nel playe
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "buffering buffer si blocca freeze a scatti lag caricamento internet lento"
+msgstr "buffering buffer si blocca freeze a scatti lag caricamento internet lento impalla lagga frizza singhiozzo bloccata caricare infinito rotellina bufer aumentare sempre segnale"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4184,7 +4184,7 @@ msgstr "Per i film vale dal prossimo che apri. Per la TV in diretta OpenTV deve 
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "decoder hardware software schermo verde schermo nero codec hevc h265 pixel"
+msgstr "decoder hardware software schermo verde schermo nero codec hevc h265 pixel accelerazione sgranata quadretti pixellato colori strani non vede male decodifica"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "È più lento, e un box debole potrebbe non farcela così con il 4K. Com
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb locandine copertine immagini cast trama metadati"
+msgstr "tmdb locandine copertine immagini cast trama metadati mancano le dei attori poster non si vedono"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "La chiave si ottiene sul sito di TMDB, dopo aver creato un account. Prem
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "spegnere automaticamente notte letto timer spegnimento sleep"
+msgstr "spegnere automaticamente notte letto timer spegnimento sleep autospegnimento si spegne da solo sonno"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4243,7 +4243,7 @@ msgstr "Cambio canale, anteprima, avvio insieme alla TV e promemoria."
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-tuning
 msgid "zap zapping channel change speed slow fast delay"
-msgstr "zapping cambio canale veloce lento ritardo"
+msgstr "zapping cambio canale veloce lento ritardo lenta app lenti"
 
 #: settings/#wait-before-tuning
 msgid "350 ms"
@@ -4293,7 +4293,7 @@ msgstr "Vale solo quando l’anteprima <a>segue il canale evidenziato</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "avvio automatico autostart boot accensione partire da solo"
+msgstr "avvio automatico autostart boot accensione partire da solo aprire disattivare automaticamente avviare con la"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "Android vuole un’autorizzazione per questo, “Mostra sopra altre app�
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "promemoria notifica avviso allarme in anticipo"
+msgstr "promemoria notifica avviso allarme in anticipo partita ricordare sveglia impostare reminder ricordarmi"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "Un promemoria che <a>cambia canale</a> lo fa sempre proprio all’inizio
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "notifiche autorizzazione promemoria non funzionano in ritardo"
+msgstr "notifiche autorizzazione promemoria non funzionano in ritardo arrivano funziona"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4352,7 +4352,7 @@ msgstr "I promemoria hanno bisogno di notifiche e sveglie esatte. Se una delle d
 #. Not shown: words somebody may type to find this setting
 #: settings/#upcoming-reminders
 msgid "list cancel delete reminder"
-msgstr "elenco lista annullare eliminare promemoria avvisi notifiche"
+msgstr "elenco lista annullare eliminare promemoria avvisi notifiche cancellare vedere"
 
 #: settings/#upcoming-reminders
 msgid "The reminders that are still to come, with a button to cancel each."
@@ -4361,7 +4361,7 @@ msgstr "I promemoria che devono ancora arrivare, con un pulsante per annullarli 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "rimappare tasti frecce dpad telecomando personalizzare scorciatoia"
+msgstr "rimappare tasti frecce dpad telecomando personalizzare scorciatoia configurare pulsanti programmare cambiare"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4398,7 +4398,7 @@ msgstr "Un unico file con tutto quello che hai configurato: provider, guide, pre
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "esportare salvare impostazioni backup file usb"
+msgstr "esportare salvare impostazioni backup file usb fare un copia di sicurezza tutto nuova tv salvataggio reinstallare"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4428,7 +4428,7 @@ msgstr "Nel file sono scritti in chiaro: chi ce l’ha può usare il tuo abbonam
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "importare ripristinare caricare backup nuovo dispositivo trasferire spostare"
+msgstr "importare ripristinare caricare backup nuovo dispositivo trasferire spostare recuperare perso copia di sicurezza nuova tv box telefono"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4466,7 +4466,7 @@ msgstr "Come registra OpenTV, come metti in pausa la TV in diretta e dove vanno 
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "ottimizzazione batteria standby sospensione registrazione si ferma"
+msgstr "ottimizzazione batteria standby sospensione registrazione si ferma interrotta in registrazioni non riuscita funziona parte incompleta registra"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4491,7 +4491,7 @@ msgstr "Google TV non ha un interruttore del genere, e la pagina lo dice. Lì un
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-about-this-when-i-record
 msgid "battery prompt question background"
-msgstr "batteria richiesta domanda background autorizzazione"
+msgstr "batteria richiesta domanda background autorizzazione in"
 
 #: settings/#ask-about-this-when-i-record
 msgid "Asks for that permission when you start a recording and it is missing."
@@ -4504,7 +4504,7 @@ msgstr "Non nell’app di Google Play, dove un’app non può chiederla."
 #. Not shown: words somebody may type to find this setting
 #: settings/#recording-on
 msgid "disable recording dvr pvr record button hide"
-msgstr "disattivare registrazione dvr pvr pulsante registra nascondere"
+msgstr "disattivare registrazione dvr pvr pulsante registra nascondere videoregistratore togliere"
 
 #: settings/#recording-on
 msgid "Switched off, every record button and the list of recordings disappear."
@@ -4525,7 +4525,7 @@ msgstr "Non si elimina nulla. Le registrazioni programmate restano, ma partono s
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "anticipo margine prima inizio tagliato"
+msgstr "anticipo margine prima inizio tagliato manca l’inizio"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "Da 0 a 30 minuti"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "ritardo margine dopo fine tagliato manca il finale"
+msgstr "ritardo margine dopo fine tagliato manca il finale partita film lungo più"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "Da 0 a 60 minuti"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "cambiare canale registrazione una connessione interrotta"
+msgstr "cambiare canale registrazione una connessione interrotta solo da"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "Lo fa solo per le registrazioni salvate sul dispositivo stesso, non su u
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "timeshift pausa diretta riavvolgere tornare indietro buffer"
+msgstr "timeshift pausa diretta riavvolgere tornare indietro buffer fermare bloccare la stop differita rewind"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4614,7 +4614,7 @@ msgstr "C’è solo mentre <a>{Pause & rewind live TV}</a> è attivo. Conta anch
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "memoria interna dove sono le registrazioni spazio libero"
+msgstr "memoria interna dove sono le registrazioni spazio libero piena esaurito cartella cambiare insufficiente salvare"
 
 #: settings/#save-to-device
 msgid "Chosen"
@@ -4635,7 +4635,7 @@ msgstr "Se disinstalli OpenTV, Android le elimina insieme all’app."
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-smb
 msgid "nas synology windows share network folder smb samba"
-msgstr "nas synology windows condivisione cartella di rete smb samba"
+msgstr "nas synology windows condivisione cartella di rete smb samba registrare su pc cambiare sul"
 
 #: settings/#save-to-smb
 msgid "A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login."
@@ -4669,7 +4669,7 @@ msgstr "Nelle impostazioni del NAS, permetti a questo dispositivo di scrivere, e
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "chiavetta usb disco rigido esterno exfat fat32 scheda sd"
+msgstr "chiavetta usb disco rigido esterno exfat fat32 scheda sd registrare pennetta hdd hard disk microsd memoria piena non riconosciuta"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "Un PIN, e quello che tiene nascosto. È un blocco per la famiglia, non u
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "password codice blocco bambini controllo genitori pin dimenticato"
+msgstr "password codice blocco bambini controllo genitori pin dimenticato cambiare togliere mettere parentale proteggere figli minori sbagliato predefinito disattivare recuperare"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "Ci sono anche “{Change PIN}” e “{Remove PIN}”, una volta digitat
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "adulti xxx 18+ nascondere categoria bambini bloccare"
+msgstr "adulti xxx 18+ nascondere categoria bambini bloccare canali porno erotici vietato ai minori parentale parental-control figli eliminare"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4733,7 +4733,7 @@ msgstr "Tra i tuoi dispositivi, tramite il tuo Wi-Fi. Nessun account, e nulla es
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "trasferire spostare impostazioni seconda tv nuovo dispositivo clonare copiare"
+msgstr "trasferire spostare impostazioni seconda tv nuovo dispositivo clonare copiare nuova altra cambiare cambio telefono televisore televisione due condividere passare"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4784,7 +4784,7 @@ msgstr "Su un dispositivo nuovo è nella prima pagina, come “{Copy from anothe
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas cloud sincronizzare smb nfs tutti i dispositivi"
+msgstr "nas cloud sincronizzare smb nfs tutti i dispositivi due tv stesse impostazioni"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4814,7 +4814,7 @@ msgstr "Scopre perché un canale si ferma: la tua linea, il provider o il canale
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "si blocca freeze buffering a scatti riparazione automatica sistemare stream"
+msgstr "si blocca freeze buffering a scatti riparazione automatica sistemare stream impalla lagga pianta interrompe sempre bloccata problemi risolvere aggiustare segnale app niente"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "Resta sulla pagina finché non ha finito. Non funziona durante una regis
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "test di velocità internet mbps connessione wifi lento"
+msgstr "test di velocità internet mbps connessione wifi lento speedtest lenta mega troppo scarsa debole iptv"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "Misura la tua linea con un server neutrale e mostra se basta per HD, Ful
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "server del provider non risponde lento ping"
+msgstr "server del provider non risponde lento ping offline down alto latenza funziona"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4849,7 +4849,7 @@ msgstr "Quanto in fretta risponde il server di ogni provider. Accanto c’è qua
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-copies
 msgid "best copy quality compare fhd hd sd backup"
-msgstr "copia migliore qualità confrontare fhd hd sd riserva"
+msgstr "copia migliore qualità confrontare fhd hd sd riserva sfocata male"
 
 #: settings/#test-copies
 msgid "Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “{Choose a different channel}” picks another."
@@ -4858,7 +4858,7 @@ msgstr "Riproduce qualche secondo di ogni copia di un canale, sei al massimo, e 
 #. Not shown: words somebody may type to find this setting
 #: settings/#does-a-vpn-help
 msgid "vpn throttling isp slow down blocked"
-msgstr "vpn limitazione operatore rallenta bloccato"
+msgstr "vpn limitazione operatore rallenta bloccato dns"
 
 #: settings/#does-a-vpn-help
 msgid "Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer."
@@ -4871,7 +4871,7 @@ msgstr "Pensi che il tuo operatore internet rallenti i canali."
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "ottimizzare stream test migliore qualità copia server blocchi"
+msgstr "ottimizzare stream test migliore qualità copia server blocchi migliorare instabile"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4892,7 +4892,7 @@ msgstr "Testa uno stream alla volta e aspetta mentre guardi o registri, quindi s
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-scope
 msgid "optimise categories all channels"
-msgstr "ottimizzare categorie tutti i canali"
+msgstr "ottimizzare categorie tutti i canali test dei"
 
 #: settings/#optimise-scope
 msgid "What to test"
@@ -4935,7 +4935,7 @@ msgstr "Non cambia nulla finché non è stato testato qualcosa. “{Clear result
 #. Not shown: words somebody may type to find this setting
 #: settings/#switch-streams-automatically
 msgid "automatic switch copy quality changes by itself buffering"
-msgstr "cambio automatico copia qualità cambia da solo buffering"
+msgstr "cambio automatico copia qualità cambia da solo buffering sola"
 
 #: settings/#switch-streams-automatically
 msgid "When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back."
@@ -4948,7 +4948,7 @@ msgstr "Disattivalo se preferisci decidere tu: allora OpenTV ti chiede soltanto 
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-stream-stats-while-watching
 msgid "stats overlay bitrate fps codec info nerds debug"
-msgstr "statistiche in sovrimpressione bitrate fps codec info debug"
+msgstr "statistiche in sovrimpressione bitrate fps codec info debug tecniche risoluzione informazioni video"
 
 #: settings/#show-stream-stats-while-watching
 msgid "Figures in the corner while you watch: speed, buffer, pictures left out and more. “{Stats}” in the player switches the same thing."
@@ -4961,7 +4961,7 @@ msgstr "Vuoi vedere cosa non va, o raccontarlo a qualcuno."
 #. Not shown: words somebody may type to find this setting
 #: settings/#clear-diagnostics-data
 msgid "reset delete data statistics"
-msgstr "azzerare eliminare dati statistiche reset svuotare"
+msgstr "azzerare eliminare dati statistiche reset svuotare resettare cancellare pulire"
 
 #: settings/#clear-diagnostics-data
 msgid "Forgets how your channels have played, and the results of the tests."
@@ -4978,7 +4978,7 @@ msgstr "La tua versione, la licenza e i link al progetto."
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "aggiornamento versione aggiornare nuova ultima"
+msgstr "aggiornamento versione aggiornare nuova ultima scaricare disponibile vecchia novità apk store"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "OpenTV controlla anche da solo ogni tanto. L’app di Google Play viene 
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github segnalazione bug funzione licenza gpl"
+msgstr "github segnalazione bug funzione licenza gpl contatti assistenza aiuto supporto sostenere donazione open source crash chiude sola email"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5012,7 +5012,7 @@ msgstr "Cosa chiede un OpenTV appena installato. Su una TV si apre come “{Set 
 #. Not shown: words somebody may type to find this setting
 #: settings/#set-up-from-phone
 msgid "qr code pairing phone setup login remote typing"
-msgstr "codice qr abbinare telefono configurazione accesso telecomando scrivere"
+msgstr "codice qr abbinare telefono configurazione accesso telecomando scrivere qr-code scansionare primo avvio tastiera"
 
 #: settings/#set-up-from-phone
 msgid "Shown on a TV"
@@ -5037,7 +5037,7 @@ msgstr "Telefono e TV devono essere sullo stesso Wi-Fi. C’è anche “{Type it
 #. Not shown: words somebody may type to find this setting
 #: settings/#how-will-you-use-opentv
 msgid "tv phone mode remote touch"
-msgstr "tv telefono modalità telecomando touch"
+msgstr "tv telefono modalità telecomando touch primo avvio versione iniziali"
 
 #: settings/#how-will-you-use-opentv
 msgid "The same choice as <a>{Interface mode}</a> in the settings: TV for a remote, or Phone / tablet for your fingers."
@@ -5050,7 +5050,7 @@ msgstr "Prima pagina"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "trasferire clonare seconda tv nuovo box spostare"
+msgstr "trasferire clonare seconda tv nuovo box spostare nuova altra cambiare cambio telefono televisore televisione due passare a"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "Una seconda TV o un box nuovo. Ci vuole un minuto."
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "importare backup ripristinare nuovo dispositivo"
+msgstr "importare backup ripristinare nuovo dispositivo recuperare ho perso tutto preferiti spariti copia sicurezza reinstallare installazione"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "La barra e l’elenco"
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "ricaricare aggiornare canali guida mancanti vuota"
+msgstr "ricaricare aggiornare canali guida mancanti vuota lista cancellare svuotare pulire cache nessun spariti non ci vedo trovato playlist"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,7 +5101,7 @@ msgstr "TV in diretta: sopra la guida, o nell’elenco a sinistra"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "domani ieri data orario saltare giorni"
+msgstr "domani ieri data orario saltare giorni programmi stasera sera settimana prossima dopo"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
@@ -5114,7 +5114,7 @@ msgstr "Comincia da oggi e arriva fino a sei giorni avanti, se il provider ne ma
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "provider lista filtro cambiare playlist sorgente scegliere"
+msgstr "provider lista filtro cambiare playlist sorgente scegliere due liste abbonamenti"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5127,7 +5127,7 @@ msgstr "C’è quando ne hai più di uno."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hold-category
 msgid "hide category long press group"
-msgstr "nascondere categoria pressione lunga gruppo"
+msgstr "nascondere categoria pressione lunga gruppo togliere eliminare bouquet pacchetti"
 
 #: settings/#hold-category
 msgid "Hold a category"
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → tieni premuto un canale, con OK o col dito"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "pressione lunga stella ordine spostare preferiti sistemare"
+msgstr "pressione lunga stella ordine spostare preferiti sistemare posizione cambiare ordinare riordinare organizzare mettere nei togliere dai alfabetico"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5174,7 +5174,7 @@ msgstr "I canali che guardi di più, nel tuo ordine."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-external
 msgid "vlc mx player long press"
-msgstr "vlc mx player pressione lunga"
+msgstr "vlc mx player pressione lunga lettore altro"
 
 #: settings/#guide-external
 msgid "Plays the channel in another video app, once."
@@ -5183,7 +5183,7 @@ msgstr "Riproduce il canale in un’altra app video, una volta."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "epg ora sbagliata avanti indietro sfasata fuso orario pressione lunga"
+msgstr "epg ora sbagliata avanti indietro sfasata fuso orario pressione lunga legale solare cambiare l’ora differenza di in ritardo"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5204,7 +5204,7 @@ msgstr "Vale per ogni canale che usa la stessa guida."
 #. Not shown: words somebody may type to find this setting
 #: settings/#choose-this-channels-guide
 msgid "epg no information missing wrong guide assign map match long press"
-msgstr "epg nessuna informazione guida mancante sbagliata assegnare abbinare canale"
+msgstr "epg nessuna informazione guida mancante sbagliata assegnare abbinare canale nessun programma manca niente vuota cambiare diversa corrisponde senza"
 
 #: settings/#choose-this-channels-guide
 msgid "Picks the guide by hand. Search for the channel’s name and choose the entry that fits."
@@ -5221,7 +5221,7 @@ msgstr "“{Match automatically again}” torna alla scelta di OpenTV. Se la voc
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-to-multiview
 msgid "split screen several channels long press"
-msgstr "schermo diviso più canali pressione lunga multiview"
+msgstr "schermo diviso più canali pressione lunga multiview dividere mosaico multischermo vedere guardare contemporaneamente"
 
 #: settings/#add-to-multiview
 msgid "Puts the channel next to others on one screen, see <a>{Multiview}</a>."
@@ -5234,7 +5234,7 @@ msgstr "C’è se il dispositivo può riprodurre due canali insieme."
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-whats-on-now
 msgid "long press dvr record"
-msgstr "pressione lunga tenere premuto dvr registrare rec adesso"
+msgstr "pressione lunga tenere premuto dvr registrare rec adesso film partita un trasmissione canale"
 
 #: settings/#record-whats-on-now
 msgid "Record what’s on now"
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → premi un programma nella guida"
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "programmare timer registrare dopo dvr"
+msgstr "programmare timer registrare dopo dvr film partita un videoregistratore stasera registrazione programmata trasmissione"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "<a1>{Start early}</a1> e <a2>{End late}</a2> aggiungono qualche minuto p
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "catch-up catchup replay rivedere programma perso"
+msgstr "catch-up catchup replay rivedere programma perso riguardare vedere da capo puntata persa recuperare ieri differita"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "Solo per i canali di provider che tengono un archivio, e solo finché il
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "promemoria notifica avviso ricordami avvisami ricordare"
+msgstr "promemoria notifica avviso ricordami avvisami ricordare partita film"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5303,7 +5303,7 @@ msgstr "Ti avvisa quando inizia il programma, ovunque tu sia in OpenTV o sul dis
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me-and-switch
 msgid "autotune switch channel reminder automatically"
-msgstr "cambio canale automatico promemoria ricordami passare"
+msgstr "cambio canale automatico promemoria ricordami passare solo da"
 
 #: settings/#remind-me-and-switch
 msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
@@ -5316,7 +5316,7 @@ msgstr "Mentre sullo schermo c’è un’altra app, potresti ricevere solo una n
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "serie ricorrente ogni giorno settimana ripetere timer"
+msgstr "serie ricorrente ogni giorno settimana ripetere timer registrare tutti gli episodi puntate nuova stagione registrazione automatica automatico"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "Non tutti i pulsanti ci sono sempre: alcuni dipendono dal canale, altri 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "timeshift pausa tornare indietro diretta"
+msgstr "timeshift pausa tornare indietro diretta mettere in mandare avanti veloce alla fermare rewind"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "{Rewind} e {Forward} richiedono <a>{Pause & rewind live TV}</a>, o un ca
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "epg banner trama dettagli info"
+msgstr "epg banner trama dettagli info film programma informazioni canale"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5376,7 +5376,7 @@ msgstr "Il tuo elenco dei canali sopra l’immagine, per sceglierne uno senza us
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "precedente tornare indietro richiamare scambiare canale"
+msgstr "precedente tornare indietro richiamare scambiare canale 2"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5402,7 +5402,7 @@ msgstr "I tasti numerici del telecomando fanno lo stesso."
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-favourite
 msgid "star favorite"
-msgstr "stella preferito preferiti aggiungere togliere"
+msgstr "stella preferito preferiti aggiungere togliere mettere nei ai dai lista eliminare cuore"
 
 #: settings/#player-favourite
 msgid "Makes the channel a favourite, or takes it off the list."
@@ -5411,7 +5411,7 @@ msgstr "Aggiunge il canale ai preferiti, o lo toglie."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "sottotitoli captions cc lingua spegnere accendere"
+msgstr "sottotitoli captions cc lingua spegnere accendere disattivare mettere togliere italiano inglese sub non si vedono funzionano mancano sotitoli"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "La tua scelta viene salvata nell’<a>impostazione</a> corrispondente."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "sottotitoli fuori sincrono ritardo anticipo tempi"
+msgstr "sottotitoli fuori sincrono ritardo anticipo tempi sfasati sincronizzati sincronizzare troppo veloci"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "Torna a 0 per la prossima cosa che guardi."
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "traccia audio lingua doppiato originale ritardo labiale"
+msgstr "traccia audio lingua doppiato originale ritardo labiale cambiare togliere del film italiano inglese doppiaggio non sente problemi"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "Sceglie un’altra lingua se il canale ne ha più di una, o spegne l’a
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "risoluzione sd hd fhd 4k stream variante riserva"
+msgstr "risoluzione sd hd fhd 4k stream variante riserva cambiare migliorare bassa scarsa full uhd video sfocata vede male tv"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "C’è quando ce n’è più di una."
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "formato proporzioni zoom bande nere largo allargato 16:9 4:3"
+msgstr "formato proporzioni zoom bande nere largo allargato 16:9 4:3 ingrandire allungata schiacciata deformata piccola tutto pieno togliere neri cambiare immaggine"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5492,7 +5492,7 @@ msgstr "OpenTV lo ricorda per la TV in diretta."
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
-msgstr "statistiche bitrate info fps codec risoluzione"
+msgstr "statistiche bitrate info fps codec risoluzione tecniche informazioni video"
 
 #: settings/#stats
 msgid "Figures about the stream in the corner. The same switch as <a>{Show stream stats while watching}</a>."
@@ -5501,7 +5501,7 @@ msgstr "Dati sullo stream in un angolo. La stessa voce di <a>{Show stream stats 
 #. Not shown: words somebody may type to find this setting
 #: settings/#record
 msgid "dvr record button"
-msgstr "dvr registra registrare registrazione rec pulsante"
+msgstr "dvr registra registrare registrazione rec pulsante film partita un videoregistratore"
 
 #: settings/#record
 msgid "Records what you’re watching, and stops with a second press."
@@ -5514,7 +5514,7 @@ msgstr "Continua finché non la fermi. <a>La stessa funzione</a> nella guida si 
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "schermo diviso multiview split screen più canali insieme"
+msgstr "schermo diviso multiview split screen più canali insieme dividere mosaico multischermo 4 due partite schermi vedere guardare contemporaneamente"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "Mette questo canale accanto ad altri, vedi <a>{Multiview}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna smart tv airplay trasmettere schermo"
+msgstr "chromecast google tv dlna smart tv airplay trasmettere schermo mandare duplicare condividere mirroring proiettare vedere sulla collegare alla televisione funziona"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5540,7 +5540,7 @@ msgstr "Tieni il telefono sul Wi-Fi: è lui che passa l’immagine."
 #. Not shown: words somebody may type to find this setting
 #: settings/#pop-out
 msgid "picture in picture pip small window floating"
-msgstr "picture in picture pip finestrella mobile galleggiante"
+msgstr "picture in picture pip finestrella mobile galleggiante piccola video fluttuante"
 
 #: settings/#pop-out
 msgid "Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing."
@@ -5557,7 +5557,7 @@ msgstr "Due, tre o quattro canali su un solo schermo. Quanti dipende dal disposi
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
 msgid "audio sound tile focus"
-msgstr "audio riquadro selezionato suono volume cornice"
+msgstr "audio riquadro selezionato suono volume cornice sentire altro"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5578,7 +5578,7 @@ msgstr "Multiview nel player, o “{Add to multiview}” quando tieni premuto un
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
 msgid "grid tiles arrange large small swap"
-msgstr "griglia riquadri disposizione grande piccolo scambiare"
+msgstr "griglia riquadri disposizione grande piccolo scambiare 4 mosaico"
 
 #: settings/#multiview-layout
 msgid "The layout"
@@ -5616,7 +5616,7 @@ msgstr "Le stesse partite o gli stessi canali di notizie ogni settimana."
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "connessioni limite rifiutato scatti massimo schermo nero"
+msgstr "connessioni limite rifiutato scatti massimo schermo nero numero troppe 4 mobili giga traffico"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5658,7 +5658,7 @@ msgstr "Film o Serie"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "offline salvare film episodio stagione scaricare"
+msgstr "offline salvare film episodio stagione scaricare serie puntate tutta sul telefono guardare funziona scaricamento non download"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5675,7 +5675,7 @@ msgstr "Va dove vanno le tue <a1>registrazioni</a1>, e lo trovi nella <a2>{Libra
 #. Not shown: words somebody may type to find this setting
 #: settings/#mark-watched
 msgid "tick mark seen unwatched episode season progress"
-msgstr "spunta visto non visto episodio stagione avanzamento"
+msgstr "spunta visto non visto episodio stagione avanzamento già segnare come episodi visti togliere"
 
 #: settings/#mark-watched
 msgid "Watched or not"
@@ -5692,7 +5692,7 @@ msgstr "Un episodio visto fino in fondo si segna da solo."
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "cronologia continua a guardare rimuovere cancellare riprendere"
+msgstr "cronologia continua a guardare rimuovere cancellare riprendere eliminare visti recente di continuare storico la lista film mia"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5722,7 +5722,7 @@ msgstr "Mentre un film è in riproduzione"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "saltare avanti indietro scorrere cercare"
+msgstr "saltare avanti indietro scorrere cercare mandare andare tornare rewind"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "Saltano di 15 secondi. Sul telecomando, tieni premuto il tasto per andar
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "continuare ricominciare posizione riprendere da capo"
+msgstr "continuare ricominciare posizione riprendere da capo vedere continua visione"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "Quando un episodio segue l’altro in automatico, aspetta la risposta so
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "srt vtt ass file sottotitoli propri aggiungere"
+msgstr "srt vtt ass file sottotitoli propri aggiungere scaricare"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "File SRT, VTT, SSA, ASS e TTML"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "velocità riproduzione lento veloce accelerare rallentare"
+msgstr "velocità riproduzione lento veloce accelerare rallentare di x2 velocizzare rallentatore 1.5x video"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5778,7 +5778,7 @@ msgstr "Riproduce più veloce o più lento."
 #. Not shown: words somebody may type to find this setting
 #: settings/#intro-times
 msgid "intro skip mark credits recap season"
-msgstr "intro sigla saltare segnare titoli di coda riassunto stagione"
+msgstr "intro sigla saltare segnare titoli di coda riassunto stagione skip"
 
 #: settings/#intro-times
 msgid "Tell OpenTV where the intro of a series is: play the episode, and press “{Intro starts here}” and “{Intro ends here}” at the right moments. “{End credits start here}” says when the next episode may be offered."
@@ -5795,7 +5795,7 @@ msgstr "Basta una volta per tutta la stagione. “{Forget these times}” li tog
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-in-another-player
 msgid "vlc mx player external app"
-msgstr "vlc mx player app esterna"
+msgstr "vlc mx player app esterna lettore altro non parte aprire con"
 
 #: settings/#open-in-another-player
 msgid "Hands the film to another video app on your device, at the point where you are."
@@ -5808,7 +5808,7 @@ msgstr "Un file che un altro player gestisce meglio."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast-film
 msgid "chromecast dlna google tv"
-msgstr "chromecast dlna google tv trasmettere"
+msgstr "chromecast dlna google tv trasmettere mandare televisione sulla"
 
 #: settings/#cast-film
 msgid "{Cast to TV} <em>phone and tablet</em>"
@@ -5821,7 +5821,7 @@ msgstr "Manda il film a una TV sul tuo Wi-Fi, proprio come con la <a>TV in diret
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "autoplay automatico episodio successivo maratona"
+msgstr "autoplay automatico episodio successivo maratona puntata successiva riproduzione automatica passare al"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5834,7 +5834,7 @@ msgstr "Nella <a>{Library}</a> prende il successivo dai tuoi download, finché c
 #. Not shown: words somebody may type to find this setting
 #: settings/#turn-off
 msgid "exit close stop power"
-msgstr "uscire chiudere fermare spegnere stop"
+msgstr "uscire chiudere fermare spegnere stop applicazione esci come"
 
 #: settings/#turn-off
 msgid "{Turn off} <em>TV</em>"
@@ -5851,7 +5851,7 @@ msgstr "OpenTV cerca nella guida lo sport dei prossimi giorni. La pagina c’è 
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "calcio tennis filtro partita in diretta oggi"
+msgstr "calcio tennis filtro partita in diretta oggi partite stasera rugby basket motori eventi sportivi"
 
 #: settings/#sports-filter
 msgid "The row of sports"
@@ -5872,7 +5872,7 @@ msgstr "Ha una sua scheda quando il provider invia stazioni radio. Continua ment
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "stazioni stella saltare radio preferite emittenti cambiare"
+msgstr "stazioni stella saltare radio preferite emittenti cambiare musica ascoltare"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5885,7 +5885,7 @@ msgstr "Tieni premuta una stazione per metterla tra i preferiti. Nella pagina de
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-sleep-timer
 msgid "night bed turn off"
-msgstr "notte letto spegnere radio dormire addormentarsi"
+msgstr "notte letto spegnere radio dormire addormentarsi autospegnimento sonno"
 
 #: settings/#radio-sleep-timer
 msgid "Switches the radio off after a while."
@@ -5911,7 +5911,7 @@ msgstr "Tutto quello che hai salvato, in tre parti: {Films}, {TV Shows} e {Recor
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "download offline eliminare rimuovere spazio"
+msgstr "download offline eliminare rimuovere spazio i miei cancellare scaricamento dove sono"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "Un download supera un’interruzione da solo. Se è comunque fallito, �
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "dvr programmata eliminare fermare riprova fallita sovrapposizione conflitto"
+msgstr "dvr programmata eliminare fermare riprova fallita sovrapposizione conflitto cancellare rivedere le mie annullare interrompere due canali"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5941,7 +5941,7 @@ msgstr "“{Overlaps another recording}” significa che ne sono programmate due
 #. Not shown: words somebody may type to find this setting
 #: settings/#series-links
 msgid "recurring series daily weekly delete cancel"
-msgstr "serie ricorrente ogni giorno settimana eliminare annullare"
+msgstr "serie ricorrente ogni giorno settimana eliminare annullare cancellare"
 
 #: settings/#series-links
 msgid "Everything that <a>records again and again</a>, with the next date. “{Remove series link}” ends it."
@@ -5954,7 +5954,7 @@ msgstr "Trova canali, programmi nella guida, film e serie in un colpo solo."
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "canali nascosti mancanti non trovati"
+msgstr "canali nascosti mancanti non trovati cercare spariti sparito scomparso mancante recuperare ricerca"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -5975,7 +5975,7 @@ msgstr "Quello che sta dietro il <a>{PIN}</a> resta fuori, e anche le categorie 
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-by-voice
 msgid "microphone speech talk"
-msgstr "microfono voce parlare ricerca vocale"
+msgstr "microfono voce parlare ricerca vocale cercare comando"
 
 #: settings/#search-by-voice
 msgid "It is there if your device has speech recognition. The device does that part, not OpenTV."
@@ -6001,7 +6001,7 @@ msgstr "Per le case in cui guarda più di una persona."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "utente famiglia bambini casa account cronologia separata profilo"
+msgstr "utente famiglia bambini casa account cronologia separata profilo creare cambiare eliminare più utenti figli nuovo togliere"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6047,7 +6047,7 @@ msgstr "Telecomando o tastiera, mentre guardi"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
 msgid "channel up down zap page"
-msgstr "canale su giù zapping pagina"
+msgstr "canale su giù zapping pagina prossimo"
 
 #: settings/#key-channel
 msgid "CH+ and CH−"
@@ -6077,7 +6077,7 @@ msgstr "Scrivi il numero di un canale e aspetta un momento."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-info
 msgid "details epg"
-msgstr "dettagli epg info trama descrizione programma"
+msgstr "dettagli epg info trama descrizione programma canale"
 
 #: settings/#key-info
 msgid "Info or Menu"
@@ -6090,7 +6090,7 @@ msgstr "Cosa c’è adesso, con la descrizione. Una seconda pressione lo rimpicc
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-media
 msgid "media keys transport"
-msgstr "tasti multimediali riproduzione play telecomando riavvolgere"
+msgstr "tasti multimediali riproduzione play telecomando riavvolgere tasto"
 
 #: settings/#key-media
 msgid "Play, pause, rewind and forward"
@@ -6150,7 +6150,7 @@ msgstr "Nella griglia della guida e nell’elenco semplice. La prima voce del me
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "microfono assistente vocale voce ricerca telecomando"
+msgstr "microfono assistente vocale voce ricerca telecomando cercare un film canale programma trovare"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."
