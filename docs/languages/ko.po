@@ -2667,7 +2667,7 @@ msgstr "IPTV 설정에 관한 흔한 질문과, 도움이 되는 스위치입니
 
 #: settings/#q-best
 msgid "What are the best IPTV settings?"
-msgstr "가장 좋은 IPTV 설정은 무엇인가요?"
+msgstr "IPTV 추천 설정은 무엇인가요?"
 
 #: settings/#q-best
 msgid "Leave them as they are, and change one when something bothers you. These make the biggest difference:"
@@ -2900,7 +2900,7 @@ msgstr "공급자마다"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "공급자 끄기 켜기 사용중지 일시정지 provider 재생목록"
+msgstr "공급자 끄기 켜기 사용중지 일시정지 provider 재생목록 공급자끄기 비활성화 잠시끄기 즐겨찾기사라짐 즐겨찾기없어짐"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "이 설정의 링크"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "영화 시리즈 실시간 숨기기 vod 공급자 콘텐츠 동기화"
+msgstr "영화 시리즈 실시간 숨기기 vod 공급자 콘텐츠 동기화 영화끄기 영화숨기기 영화없애기 영화안나옴 영화가안나와요 안보이게 드라마 채널이너무많아요"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "재생 목록과 TV 튜너에는 채널만 있어 고를 것이 없습�
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "hls ts mpegts m3u8 스트림 형식 재생안됨 검은화면"
+msgstr "hls ts mpegts m3u8 스트림 형식 재생안됨 검은화면 화면안나옴 까만화면 화면안보임 화면이안보여요 화면안켜짐 영상이안나와요 방송안나옴 채널안열림 티비가안나와요 재생이안돼요"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "Xtream 로그인에만 있습니다. 재생 목록에서는 각 채널�
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "공급자 삭제 비밀번호 변경 아이디 새 로그인"
+msgstr "공급자 삭제 비밀번호 변경 아이디 새 로그인 공급자수정 계정삭제 비번변경 비밀번호틀림 서버주소바꾸기 로그인안됨 로그인이안돼요 로그인풀림 로그아웃 공급자지우기"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "내 서버가 더 이상 로그인을 받아주지 않으면 여기에 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream codes 로그인 추가 서버 주소 포트 아이디 비밀번호 url"
+msgstr "xtream codes 로그인 추가 서버 주소 포트 아이디 비밀번호 url 엑스트림 iptv추가 공급자추가 채널추가방법 계정추가 비번 로그인안됨 로그인이안돼요 로그인하는법 주소입력"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "대부분의 공급자가 보내주는 로그인 정보입니다: 서버
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u8 재생목록 파일 url 링크 추가 로컬 playlist"
+msgstr "m3u8 재생목록 파일 url 링크 추가 로컬 playlist iptv등록 iptv연결방법 플레이리스트추가 재생목록안열림 채널추가하는법 공급자추가 채널리스트 url입력"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr ".m3u 또는 .m3u8 재생 목록의 주소, 또는 기기에 저장된 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac 포털 portal ministra mag stb 스토커 셋톱"
+msgstr "mac 포털 portal ministra mag stb 스토커 셋톱 맥주소확인 mac주소 맥어드레스 셋톱박스 셋탑박스"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3019,7 +3019,7 @@ msgstr "포털 주소와 공급자가 내 구독에 등록한 MAC 주소입니�
 #. Not shown: words somebody may type to find this setting
 #: settings/#own-server
 msgid "plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"
-msgstr "plex jellyfin emby hdhomerun 미디어서버 nas 안테나 튜너"
+msgstr "plex jellyfin emby hdhomerun 미디어서버 nas 안테나 튜너 지상파 공중파 안테나연결 홈서버 서버추가"
 
 #: settings/#own-server
 msgid "Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password."
@@ -3032,7 +3032,7 @@ msgstr "비밀번호는 저장되지 않습니다. Plex는 영화와 시리즈�
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "만료일 최대 접속수 계정 확인 연결 테스트 expiry"
+msgstr "만료일 최대 접속수 계정 확인 연결 테스트 expiry 연결안됨 접속이안돼요 로그인실패 로그인오류 동시접속수 몇대까지 두대에서보기 이용기간 남은기간 만료날짜"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider} 또는 {Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "qr 코드 페어링 휴대폰 연결 입력 리모컨"
+msgstr "qr 코드 페어링 휴대폰 연결 입력 리모컨 qr코드안됨 큐알코드 핸드폰으로입력 휴대폰으로입력 폰으로로그인 글자입력"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3066,7 +3066,7 @@ msgstr "페이지는 TV가 직접 제공하며, 입력한 내용은 홈 네트�
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide-url
 msgid "epg url xmltv guide address"
-msgstr "epg url xmltv 편성표 주소 가이드"
+msgstr "epg url xmltv 편성표 주소 가이드 편성표추가방법 편성표안나옴 편성표등록 편성표넣는법 이피지"
 
 #: settings/#provider-guide-url settings/#add-on-manifest-url settings/#tmdb-api-key
 msgid "Empty"
@@ -3087,7 +3087,7 @@ msgstr "편성표는 <a>{Settings} → {TV guide}</a>에서 더 추가할 수 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 차단 forbidden 사용자 에이전트 user agent 재생안됨"
+msgstr "403 차단 forbidden 사용자 에이전트 user agent 재생안됨 유저에이전트 재생오류 재생불가 재생할수없음 재생이안돼요 에러코드 채널안나옴"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3104,7 +3104,7 @@ msgstr "영화와 시리즈는 항상 OpenTV 이름으로 재생됩니다. 모�
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-timezone
 msgid "time zone catch-up catchup wrong time archive hours off"
-msgstr "시간대 다시보기 catchup 시간 틀림 아카이브 timezone"
+msgstr "시간대 다시보기 catchup 시간 틀림 아카이브 timezone 한국시간 시차 시간안맞음 시간이안맞아요 시간이달라요 시간변경 표준시 다시보기안됨"
 
 #: settings/#provider-timezone
 msgid "Your device’s time"
@@ -3129,7 +3129,7 @@ msgstr "직접 설정한 Stremio 애드온의 영화와 시리즈입니다. Open
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio 스트레미오 애드온 매니페스트 url 플러그인 추가"
+msgstr "stremio 스트레미오 애드온 매니페스트 url 플러그인 추가 애드온추가 애드온삭제 확장프로그램 설치"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "무엇이 언제 방송되는지 보여줍니다. 공급자의 편성표
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg 편성표 업데이트 주기 새로고침 자동 백그라운드"
+msgstr "epg 편성표 업데이트 주기 새로고침 자동 백그라운드 편성표갱신 자동업데이트 업데이트주기 데이터사용량 데이터절약 데이터많이먹음"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3, 6, 12, 24시간"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg 편성표 새로고침 빈편성표 안나옴 안나와요 업데이트 지금"
+msgstr "epg 편성표 새로고침 빈편성표 안나옴 안나와요 업데이트 지금 편성표안나옴 편성표가안나와요 편성표가없어요 편성표안보임 편성표안보여요 편성표안떠요 편성표가비어있음 편성표업데이트안됨 편성표받기 방송편성표"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3184,7 +3184,7 @@ msgstr "그동안 페이지를 벗어나도 알아서 계속됩니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-one-guide
 msgid "epg download one single guide cancel stop"
-msgstr "epg 편성표 하나만 다운로드 취소 중지"
+msgstr "epg 편성표 하나만 다운로드 취소 중지 편성표업데이트 편성표갱신 편성표새로고침 실패"
 
 #: settings/#update-one-guide
 msgid "Next to each guide: fetches only this one, and shows how far it is. While it runs, the button says “{Cancel}”."
@@ -3201,7 +3201,7 @@ msgstr "편성표가 켜져 있을 때만 작동합니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide
 msgid "epg provider guide disable xmltv stalker mac portal"
-msgstr "epg 공급자 편성표 끄기 xmltv stalker mac 포털"
+msgstr "epg 공급자 편성표 끄기 xmltv stalker mac 포털 편성표안나옴 편성표틀림 편성표이상함 편성표변경 편성표삭제 편성표숨기기 방송편성표"
 
 #: settings/#provider-guide
 msgid "The guide of your provider"
@@ -3222,7 +3222,7 @@ msgstr "OpenTV는 MAC 주소를 쓰는 포털의 편성표를 읽을 수 없습�
 #. Not shown: words somebody may type to find this setting
 #: settings/#free-guides
 msgid "free epg uk us usa canada australia xmltv no guide information"
-msgstr "무료 epg 영국 미국 캐나다 호주 xmltv 편성표 없음"
+msgstr "무료 epg 영국 미국 캐나다 호주 xmltv 편성표 없음 편성표안나옴 편성표가안나와요 편성표가없어요 편성표없음 편성표가비어있음 무료편성표"
 
 #: settings/#free-guides
 msgid "The free guides"
@@ -3243,7 +3243,7 @@ msgstr "다른 사람이 운영하는 서버에서 오므로, 직접 켠 뒤에�
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url 추가 직접 xmltv xml gz 편성표 주소 iptv"
+msgstr "epg url 추가 직접 xmltv xml gz 편성표 주소 iptv 편성표추가하는법 편성표등록방법 편성표넣기 한국편성표 국내편성표 tv편성표 티비편성표 이피지 url입력"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3281,7 +3281,7 @@ msgstr "채널마다"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "채널 숨기기 삭제 제거 안보는 채널 hide"
+msgstr "채널 숨기기 삭제 제거 안보는 채널 hide 채널삭제방법 채널삭제하는법 채널숨기기 채널숨기는법 채널지우기 채널빼기 채널안보이게 채널숨김해제 숨긴채널되돌리기 숨긴채널복구"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3298,7 +3298,7 @@ msgstr "채널이 다른 카테고리에도 있으면 거기서도 끄세요. {S
 #. Not shown: words somebody may type to find this setting
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
-msgstr "즐겨찾기 별표 favorite 추가 채널"
+msgstr "즐겨찾기 별표 favorite 추가 채널 즐겨찾기추가방법 즐겨찾기등록 즐겨찾기취소 즐겨찾기해제 즐찾 선호채널 자주보는채널 즐겨보는채널 북마크 찜하기"
 
 #: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
 msgid "Off"
@@ -3315,7 +3315,7 @@ msgstr "다른 방법도 있습니다. 편성표에서 채널을 길게 누르�
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "채널 잠금 pin 자녀보호 아이 성인 비밀번호 차단"
+msgstr "채널 잠금 pin 자녀보호 아이 성인 비밀번호 차단 채널잠금설정하는법 채널잠그기 잠금푸는법 잠금안됨 잠금해제 어린이보호 애들못보게 시청제한 키즈모드 비번"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "카테고리마다"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "카테고리 숨기기 그룹 국가 언어 필요없는 채널 제거"
+msgstr "카테고리 숨기기 그룹 국가 언어 필요없는 채널 제거 카테고리삭제 카테고리숨기기 카테고리없애기 카테고리지우기 카테고리안보임 외국채널 해외채널 한국채널만 채널이너무많아요 폴더"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "편성표에서 카테고리를 길게 눌러 끌 수도 있습니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "카테고리 일괄 숨기기 그룹 국가 체크 정리"
+msgstr "카테고리 일괄 숨기기 그룹 국가 체크 정리 카테고리삭제 카테고리숨기기 카테고리편집 채널정리 채널줄이기 한번에삭제 한꺼번에 채널이너무많아요 채널너무많음 폴더"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "수백 개의 카테고리를 한 번에 정리할 때."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "접두어 국가 태그 숨기기 언어 일괄 필터 prefix"
+msgstr "접두어 국가 태그 숨기기 언어 일괄 필터 prefix 외국채널 해외채널 영어채널 한국채널만보기 한국방송 일본 중국 나라별선택 한꺼번에"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "{Live TV}, {Shows}, {Movies}의 카테고리가 각각 탭으로 나뉘�
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "카테고리 숨기기 그룹 영화 시리즈 장르 성인 vod"
+msgstr "카테고리 숨기기 그룹 영화 시리즈 장르 성인 vod 카테고리삭제 카테고리숨기기 카테고리안보임 성인채널 안보이게"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "카테고리를 숨기거나 다시 표시합니다. {Live TV}에서 숨
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "카테고리 순서 정렬 이동 그룹 즐겨찾기 먼저"
+msgstr "카테고리 순서 정렬 이동 그룹 즐겨찾기 먼저 카테고리순서변경 순서바꾸기 맨위로 위로올리기"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3425,7 +3425,7 @@ msgstr "가장 많이 보는 것을 맨 위에 두세요."
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-or-hide-all
 msgid "bulk hide show all categories"
-msgstr "카테고리 전체 일괄 숨기기 모두 표시"
+msgstr "카테고리 전체 일괄 숨기기 모두 표시 전부 한꺼번에 카테고리숨기기"
 
 #: settings/#show-or-hide-all
 msgid "{Show all} and {Hide all}"
@@ -3446,7 +3446,7 @@ msgstr "TV나 휴대폰이 같은 Wi-Fi의 다른 기기에 보여주는 페이�
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "채널 이름 바꾸기 편집 정렬 순서 브라우저 pc 컴퓨터 노트북"
+msgstr "채널 이름 바꾸기 편집 정렬 순서 브라우저 pc 컴퓨터 노트북 채널순서변경 채널순서바꾸는법 채널정렬방법 채널위치변경 채널이동 채널편집 채널이름수정 채널번호변경 채널명 컴퓨터에서설정"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3467,7 +3467,7 @@ msgstr "채널에 다른 이름을 붙일 수 있는 곳은 여기뿐입니다. 
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-categories
 msgid "hide categories browser"
-msgstr "카테고리 그룹 숨기기 끄기 브라우저 컴퓨터"
+msgstr "카테고리 그룹 숨기기 끄기 브라우저 컴퓨터 카테고리삭제 카테고리숨기기 카테고리숨김 pc로설정 피씨"
 
 #: settings/#manager-categories
 msgid "Switch categories off"
@@ -3480,7 +3480,7 @@ msgstr "카테고리 옆의 눈 모양을 누르면 <a>{Channels}</a>에서처�
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "재생 목록 추가 m3u xtream 브라우저 휴대폰 붙여넣기"
+msgstr "재생 목록 추가 m3u xtream 브라우저 휴대폰 붙여넣기 공급자추가 iptv추가 채널추가 재생목록추가 플레이리스트 핸드폰으로입력 컴퓨터로입력 pc에서관리 피씨"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3497,7 +3497,7 @@ msgstr "편성표는 다음 업데이트 때 함께 옵니다. <a>{Update all}</
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-nas
 msgid "smb nas share browser"
-msgstr "smb nas 공유폴더 녹화 저장 브라우저"
+msgstr "smb nas 공유폴더 녹화 저장 브라우저 나스 녹화저장위치 컴퓨터 pc 피씨"
 
 #: settings/#manager-nas
 msgid "Recording to NAS"
@@ -3518,7 +3518,7 @@ msgstr "OpenTV의 모양, 표시되는 섹션, 재생 방식을 정합니다. �
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "레이아웃 터치 리모컨 firestick 화면 모드 잘못됨"
+msgstr "레이아웃 터치 리모컨 firestick 화면 모드 잘못됨 리모컨안됨 리모컨이안돼요 리모컨안먹힘 리모컨작동안함 리모컨반응없음 리모컨없이 마우스 터치안됨 티비모드 휴대폰모드"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "OpenTV는 Android에 이 기기가 TV인지 물어봅니다. 언제든 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "테마 다크모드 야간 주간 밝게 흰색 검정 theme"
+msgstr "테마 다크모드 야간 주간 밝게 흰색 검정 theme 야간모드 어두운화면 화면이너무밝아요 다크모드끄기 다크모드해제 검은배경 하얀화면 배경색 눈부심"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback}, {Appearance} 아래"
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "색상 테마 color theme 강조색 스킨"
+msgstr "색상 테마 color theme 강조색 스킨 색상변경 색바꾸기 테마변경 버튼색 색깔 디자인"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3573,7 +3573,7 @@ msgstr "‘{From your wallpaper}’은 Android 12 이상의 휴대폰과 태블�
 #. Not shown: words somebody may type to find this setting
 #: settings/#pure-black-background
 msgid "amoled dark night"
-msgstr "amoled 다크 검정 야간 oled"
+msgstr "amoled 다크 검정 야간 oled 검은배경 블랙 야간모드 다크모드 번인"
 
 #: settings/#pure-black-background
 msgid "Makes the dark background fully black."
@@ -3590,7 +3590,7 @@ msgstr "테마가 다크일 때만 적용됩니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#full-screen
 msgid "status bar navigation bar hide immersive fullscreen"
-msgstr "상태표시줄 내비게이션바 숨기기 전체화면 몰입"
+msgstr "상태표시줄 내비게이션바 숨기기 전체화면 몰입 풀스크린 전체화면으로 화면꽉차게보기 꽉찬화면 화면크게 화면작음 화면사이즈 상단바 하단바"
 
 #: settings/#full-screen
 msgid "{Full screen} <em>phone and tablet</em>"
@@ -3611,7 +3611,7 @@ msgstr "TV에는 이런 표시줄이 없어 스위치도 없습니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "확대 축소 글자크기 글꼴 크게 작게 글씨 안보임"
+msgstr "확대 축소 글자크기 글꼴 크게 작게 글씨 안보임 글씨크기조절 글씨크기변경 글씨크게하는법 글씨가너무작아요 글자키우기 폰트크기 화면이작아요 화면이커요 화면줄이기 메뉴글씨크기"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3628,7 +3628,7 @@ msgstr "70%~130%, 5% 단위"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-size
 msgid "zoom scale font text bigger smaller rows more channels"
-msgstr "편성표 크기 글자 확대 축소 행 채널 더 많이"
+msgstr "편성표 크기 글자 확대 축소 행 채널 더 많이 편성표글씨크기 편성표크게보기 편성표작음 글씨가작아요 큰글씨 키우기 한눈에"
 
 #: settings/#guide-size
 msgid "The same for the guide and the channel list only, on top of the interface size."
@@ -3641,7 +3641,7 @@ msgstr "큰 화면에서 한 번에 채널을 더 많이 보려면 줄이세요.
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "gboard 음성 입력 키보드 언어 화면 키보드 한글"
+msgstr "gboard 음성 입력 키보드 언어 화면 키보드 한글 한글입력안됨 한글안쳐짐 키보드변경 키보드바꾸기 키보드안나옴 글자입력 음성으로입력 자판 영어입력 한영전환"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback}, {Typing} 아래"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "영화 시리즈 탭 메뉴 숨기기 제거 섹션"
+msgstr "영화 시리즈 탭 메뉴 숨기기 제거 섹션 영화없애기 영화삭제 영화안나옴 영화가안나와요 안보이게 드라마"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "섹션을 숨기기 전에 OpenTV가 확인하며, 하나는 항상 켜�
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "번역 언어 설정 한글 한국어 영어 language"
+msgstr "번역 언어 설정 한글 한국어 영어 language 언어변경방법 언어바꾸는법 한국어로변경 한글로바꾸기 한글안나옴 한글깨짐 한국말로 한국어지원 언어가영어로나와요"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "언어를 바꾸면 페이지를 다시 불러옵니다. 채널 이름�
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "중복 채널 없어진 채널 병합 화질 hd sd fhd 4k 순서 이름"
+msgstr "중복 채널 없어진 채널 병합 화질 hd sd fhd 4k 순서 이름 중복채널 같은채널여러개 채널일부만나옴 채널이갑자기없어짐 채널사라짐 채널이안보임 원래채널이름 채널이름이상함"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3725,7 +3725,7 @@ msgstr "{Original playlist}, 병합 및 정리"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-layout
 msgid "epg timeline view rows"
-msgstr "epg 타임라인 보기 행 편성표 목록"
+msgstr "epg 타임라인 보기 행 편성표 목록 편성표보기 편성표보는법 편성표설정 편성표전체보기 채널목록 채널리스트 방송편성표 프로그램안내 앱이느려요"
 
 #: settings/#channel-layout
 msgid "The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now."
@@ -3742,7 +3742,7 @@ msgstr "세로로 든 휴대폰에는 항상 목록이 표시됩니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "채널 더 많이 작은 행 빽빽하게 메뉴 콤팩트"
+msgstr "채널 더 많이 작은 행 빽빽하게 메뉴 콤팩트 메뉴숨기기 편성표작게 촘촘하게 채널많이보이게 한눈에"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "세로로 든 휴대폰에서는 달라지는 것이 없습니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "채널 번호 순서 숫자 입력 리모컨 재핑"
+msgstr "채널 번호 순서 숫자 입력 리모컨 재핑 채널번호변경 번호로이동 번호안나옴 번호없애기 숫자버튼"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3797,7 +3797,7 @@ msgstr "편성표 위의 버튼으로 가려면 오른쪽을 누른 다음 위�
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-preview-channel
 msgid "pip small window mini player browse"
-msgstr "pip 작은 창 미니 플레이어 미리보기 채널"
+msgstr "pip 작은 창 미니 플레이어 미리보기 채널 작은화면 작은창 미리보기설정"
 
 #: settings/#guide-preview-channel
 msgid "The channel you were watching"
@@ -3818,7 +3818,7 @@ msgstr "선택 표시가 얼마나 머물러야 화면이 따라가는지는 <a>
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "작은 화면 pip 미리보기 끊김 느림 버벅임"
+msgstr "작은 화면 pip 미리보기 끊김 느림 버벅임 미리보기끄기 작은화면없애기 버벅거림 앱이느려요 앱이무거워요 앱느림 데이터사용량 데이터아끼기 데이터소모 lte"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "미리보기도 공급자 쪽에서는 접속 하나로 계산됩니다.
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "소리안남 소리안나옴 음소거 무음 편성표 미리보기"
+msgstr "소리안남 소리안나옴 음소거 무음 편성표 미리보기 소리가안나와요 소리안들려요 소리끄기 미리보기소리 작은화면소리"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3856,7 +3856,7 @@ msgstr "이 설정이 꺼져 있으면 작은 화면의 채널은 소리가 없�
 #. Not shown: words somebody may type to find this setting
 #: settings/#progress-bars-and-strength-marks
 msgid "signal bars green yellow red dots quality slow"
-msgstr "신호 막대 초록 노랑 빨강 점 화질 느림"
+msgstr "신호 막대 초록 노랑 빨강 점 화질 느림 신호세기 신호약함 빨간불 앱이느려요 앱느림"
 
 #: settings/#progress-bars-and-strength-marks
 msgid "The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor."
@@ -3873,7 +3873,7 @@ msgstr "표시는 채널을 시청했거나 테스트한 뒤에 나타납니다.
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-the-description-first
 msgid "info details plot double press"
-msgstr "정보 상세 줄거리 두번 누르기 설명"
+msgstr "정보 상세 줄거리 두번 누르기 설명 방송정보 프로그램정보 방송내용 지금방송 잘못누름"
 
 #: settings/#show-the-description-first
 msgid "A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it."
@@ -3886,7 +3886,7 @@ msgstr "보기 전에 읽고 싶거나, 자꾸 실수로 채널을 열 때."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-history
 msgid "catch-up catchup archive past replay days back"
-msgstr "다시보기 catchup 아카이브 지난방송 과거 며칠"
+msgstr "다시보기 catchup 아카이브 지난방송 과거 며칠 다시보기방법 다시보기기간 어제방송 지난방송보기 놓친방송 다시보기안됨"
 
 #: settings/#guide-history
 msgid "How long OpenTV keeps programmes that are over."
@@ -3899,7 +3899,7 @@ msgstr "이 버전의 편성표는 오늘부터 시작하므로 기록을 길게
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "자막 cc 캡션 끄기 켜기 항상"
+msgstr "자막 cc 캡션 끄기 켜기 항상 자막끄는법 자막켜는법 자막없애는법 자막안나옴 자막이안나와요 자막이안꺼져요 자막이자꾸나와요 자막안보이게 자막없음 자막설정방법"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3920,7 +3920,7 @@ msgstr "지금 보고 있는 것에는 플레이어의 <a>{Subtitles} 버튼</a>
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-devices-caption-style
 msgid "captions font accessibility android style"
-msgstr "자막 글꼴 접근성 android 스타일"
+msgstr "자막 글꼴 접근성 android 스타일 자막폰트 자막글꼴 자막스타일 자막설정 글씨체"
 
 #: settings/#use-this-devices-caption-style
 msgid "Draws subtitles in the style that is set in Android itself. The rows below change it for OpenTV alone, and switch this off by themselves."
@@ -3929,7 +3929,7 @@ msgstr "Android 자체에 설정된 스타일로 자막을 표시합니다. 아�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "자막 글자크기 크게 작게 너무 작음"
+msgstr "자막 글자크기 크게 작게 너무 작음 자막크기조절 자막크기변경 자막크게 자막작게 자막이너무작아요 자막이너무커요 자막글씨크기 자막키우기 줄이기 사이즈"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3946,7 +3946,7 @@ msgstr "50%~250%, 10% 단위"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-colour
 msgid "captions color font subtitles"
-msgstr "자막 색상 색깔 글자색 글꼴"
+msgstr "자막 색상 색깔 글자색 글꼴 자막색바꾸기 자막색깔 자막색상변경 자막안보임"
 
 #: settings/#subtitle-colour
 msgid "“{As sent}” keeps the colours of the channel: some give every speaker a colour of their own."
@@ -3959,7 +3959,7 @@ msgstr "{Yellow}은 밝은 화면에서 읽기 쉽고, {Grey}은 어두운 방�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-background
 msgid "captions box shade black bar subtitles hard to read"
-msgstr "자막 배경 상자 그림자 검은띠 안보임"
+msgstr "자막 배경 상자 그림자 검은띠 안보임 자막배경 자막안보임 자막이안보여요 자막안읽힘"
 
 #: settings/#subtitle-background
 msgid "What is behind the letters."
@@ -3972,7 +3972,7 @@ msgstr "밝은 화면에서 자막이 안 읽힐 때."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-edge
 msgid "captions border stroke font subtitles"
-msgstr "자막 테두리 외곽선 글꼴 효과"
+msgstr "자막 테두리 외곽선 글꼴 효과 자막테두리 자막그림자 자막안보임 가독성 굵게"
 
 #: settings/#subtitle-edge
 msgid "A line or a shadow around the letters, so that they stand out."
@@ -3981,7 +3981,7 @@ msgstr "글자가 잘 보이도록 둘레에 선이나 그림자를 넣습니다
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "자막 위치 위로 아래로 이동 높이"
+msgstr "자막 위치 위로 아래로 이동 높이 자막위치변경 자막위치조절 자막올리기 자막내리기 자막가림 자막짤림"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "자막을 그림으로 보내거나 위치를 지정하는 채널도 있
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "오프닝 지난줄거리 엔딩 건너뛰기 자동 skip intro"
+msgstr "오프닝 지난줄거리 엔딩 건너뛰기 자동 skip intro 오프닝건너뛰기 오프닝스킵 인트로스킵 자동스킵 넘기기"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4023,7 +4023,7 @@ msgstr "시간 정보는 파일 자체나 미디어 서버에서 옵니다. 플�
 #. Not shown: words somebody may type to find this setting
 #: settings/#look-up-intro-times
 msgid "introdb online internet intro"
-msgstr "introdb 온라인 인터넷 오프닝 시간"
+msgstr "introdb 온라인 인터넷 오프닝 시간 인트로 스킵버튼 건너뛰기안됨"
 
 #: settings/#look-up-intro-times
 msgid "Asks IntroDB, a free public list, where the intro of an episode is."
@@ -4040,7 +4040,7 @@ msgstr "시리즈의 공개 번호와 시즌, 에피소드 번호를 보냅니�
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "시작 자동재생 마지막 채널 실행 부팅"
+msgstr "시작 자동재생 마지막 채널 실행 부팅 마지막채널 시작채널 시작화면 전에보던채널 최근본채널 티비켜면 켜면바로방송나오게 앱"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4057,7 +4057,7 @@ msgstr "{Settings} → {Display & playback}, {Playback} 아래"
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-live-tv-on-favourites
 msgid "favorites start startup launch home"
-msgstr "즐겨찾기 시작 실행 첫화면 favorites"
+msgstr "즐겨찾기 시작 실행 첫화면 favorites 첫 화면 첫화면변경 시작화면 시작설정 즐겨찾기먼저나오게 즐겨찾기만보기 즐겨찾기화면으로시작"
 
 #: settings/#open-live-tv-on-favourites
 msgid "Live TV opens on your favourites instead of the first category."
@@ -4070,7 +4070,7 @@ msgstr "즐겨찾기가 없으면 첫 번째 카테고리로 열립니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "종료 닫기 확인 뒤로가기 버튼 나가기"
+msgstr "종료 닫기 확인 뒤로가기 버튼 나가기 앱 앱종료방법 앱완전종료 앱닫기 어플종료 종료안됨 앱안꺼짐 끄는법"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4079,7 +4079,7 @@ msgstr "첫 화면에서 뒤로를 누르면 나갈지 묻습니다. 끄면 바�
 #. Not shown: words somebody may type to find this setting
 #: settings/#play-channels-in-an-external-player
 msgid "vlc mx player other app default player"
-msgstr "vlc mx player 외부 플레이어 다른 앱 기본 플레이어"
+msgstr "vlc mx player 외부 플레이어 다른 앱 기본 플레이어 외부플레이어 다른앱으로재생 다른앱으로열기 다른플레이어 기본플레이어변경 연결프로그램"
 
 #: settings/#play-channels-in-an-external-player
 msgid "A live channel opens in another video app on your device, such as VLC or MX Player."
@@ -4096,7 +4096,7 @@ msgstr "한 번만 여기에서 보려면 채널을 길게 눌러 ‘{Watch in O
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
 msgid "channel up down reverse remote ch+ ch- swap zap"
-msgstr "채널 위아래 반대 리모컨 ch+ ch- 바꾸기 재핑"
+msgstr "채널 위아래 반대 리모컨 ch+ ch- 바꾸기 재핑 채널거꾸로 채널반대로 리모컨반대로 채널버튼"
 
 #: settings/#invert-channel-change-buttons
 msgid "Swaps what CH+ and CH− do. At the start CH+ goes to the next channel in the list and CH− to the one before."
@@ -4113,7 +4113,7 @@ msgstr "화살표 버튼은 <a>별도의 페이지</a>가 있습니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "afr 프레임 레이트 주사율 끊김 버벅임 50hz 60hz 24p"
+msgstr "afr 프레임 레이트 주사율 끊김 버벅임 50hz 60hz 24p 화면이뚝뚝끊겨요 축구볼때끊김 화면떨림 화면깜빡임 영상이버벅거림 부드럽게 60프레임 잔상 스포츠"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "일부 TV는 전환할 때 잠시 화면이 꺼집니다. TV에 더 맞�
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "오디오 싱크 립싱크 소리 늦음 빠름 블루투스 사운드바"
+msgstr "오디오 싱크 립싱크 소리 늦음 빠름 블루투스 사운드바 싱크안맞음 싱크가안맞아요 소리싱크조절 소리가이상해요 소리밀림 소리가늦어요 소리가먼저나옴 영상소리안맞음 입모양안맞음"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "이 기기에서 재생하는 모든 것에 적용됩니다. 플레이�
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "버퍼링 버퍼 크기 끊김 멈춤 렉 로딩 느린 인터넷"
+msgstr "버퍼링 버퍼 크기 끊김 멈춤 렉 로딩 느린 인터넷 화면이자꾸멈춰요 화면이자꾸끊겨요 끊기지않게 실시간방송끊김 화면멈춤 앱멈춤 소리끊김 버퍼링심함 버퍼늘리기 렉걸림"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4184,7 +4184,7 @@ msgstr "영화는 다음에 여는 것부터 적용됩니다. 실시간 TV는 Op
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "하드웨어 소프트웨어 디코더 녹색화면 검은화면 코덱 hevc h265 깨짐"
+msgstr "하드웨어 소프트웨어 디코더 녹색화면 검은화면 코덱 hevc h265 깨짐 화면이깨져요 화면이안나와요 검은색화면 블랙스크린 초록색화면 화면이이상해요 깍두기 모자이크 소리만나옴 하드웨어가속"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "더 느리며, 성능이 낮은 박스는 이 방식으로 4K를 처리�
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb 포스터 표지 이미지 출연진 줄거리 메타데이터"
+msgstr "tmdb 포스터 표지 이미지 출연진 줄거리 메타데이터 포스터안나옴 이미지안나옴 그림안나옴 썸네일 영화정보 영화설명 배우"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "키는 TMDB 웹사이트에 가입한 뒤 받습니다. 키를 붙여넣
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "자동 끄기 타이머 취침 수면 밤 잠"
+msgstr "자동 끄기 타이머 취침 수면 밤 잠 취침예약 취침모드 꺼짐예약 자동종료 티비자동꺼짐 자동으로꺼져요 자동으로안꺼지게 1시간후종료 자면서보기 잘때"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4243,7 +4243,7 @@ msgstr "채널 바꾸기, 미리보기, TV와 함께 시작하기, 알림."
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-tuning
 msgid "zap zapping channel change speed slow fast delay"
-msgstr "채널 전환 속도 느림 빠름 대기 지연 재핑"
+msgstr "채널 전환 속도 느림 빠름 대기 지연 재핑 채널전환이느려요 채널전환시간 채널변경 채널돌리기 채널바꾸는법 채널넘기기 반응느림"
 
 #: settings/#wait-before-tuning
 msgid "350 ms"
@@ -4268,7 +4268,7 @@ msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1.2초"
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
 msgid "delay small picture pip browse"
-msgstr "지연 작은 화면 pip 둘러보기 미리보기"
+msgstr "지연 작은 화면 pip 둘러보기 미리보기 미리보기느림"
 
 #: settings/#wait-before-previewing
 msgid "700 ms"
@@ -4293,7 +4293,7 @@ msgstr "미리보기가 <a>선택한 채널을 따라갈 때</a>만 적용됩니
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "자동실행 부팅 시작 전원 켤때 autostart"
+msgstr "자동실행 부팅 시작 전원 켤때 autostart 티비켜면자동실행 자동실행끄기 자동실행안됨 자동시작 자동켜기 자동으로켜져요 켜자마자 전원켜면 앱"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "Android는 ‘다른 앱 위에 표시’ 권한을 요구합니다. 페
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "알림 예약 알람 미리 알려주기"
+msgstr "알림 예약 알람 미리 알려주기 알림설정 알림시간 몇분전"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "<a>채널을 전환하는</a> 알림은 항상 시작 시각에 전환�
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "알림 권한 알림안옴 안울림 늦음"
+msgstr "알림 권한 알림안옴 안울림 늦음 알림이안와요 알림안뜸 알림끄는법 권한허용 알림허용"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4352,7 +4352,7 @@ msgstr "알림에는 알림 권한과 정확한 알람 권한이 필요합니다
 #. Not shown: words somebody may type to find this setting
 #: settings/#upcoming-reminders
 msgid "list cancel delete reminder"
-msgstr "목록 취소 삭제 알림 예약"
+msgstr "목록 취소 삭제 알림 예약 예약취소 예약확인 예약목록 예약한방송 알림취소 알림끄기 알림해제 알림삭제 시청예약"
 
 #: settings/#upcoming-reminders
 msgid "The reminders that are still to come, with a button to cancel each."
@@ -4361,7 +4361,7 @@ msgstr "앞으로 울릴 알림 목록이며, 하나씩 취소하는 버튼이 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "버튼 재설정 방향키 화살표 리모컨 매핑 단축키"
+msgstr "버튼 재설정 방향키 화살표 리모컨 매핑 단축키 리모컨버튼바꾸기 리모컨버튼안됨 리모컨설정 버튼변경 채널이저절로바뀜 채널이마음대로바뀜 채널이자꾸혼자바뀌어요 채널고정 잘못누름"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4398,7 +4398,7 @@ msgstr "공급자, 편성표, 즐겨찾기, 숨긴 채널과 이름 바꾼 채�
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "내보내기 저장 설정 백업 파일 usb"
+msgstr "내보내기 저장 설정 백업 파일 usb 백업하는법 백업방법 백업안됨 기기변경 핸드폰교체 재설치 앱삭제 공장초기화"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4411,7 +4411,7 @@ msgstr "기기를 바꾸거나 OpenTV를 삭제하기 전에, 그리고 가끔�
 #. Not shown: words somebody may type to find this setting
 #: settings/#include-provider-logins
 msgid "password username login backup secret"
-msgstr "비밀번호 아이디 로그인 백업 보안"
+msgstr "비밀번호 아이디 로그인 백업 보안 개인정보 비번"
 
 #: settings/#include-provider-logins
 msgid "Puts your usernames, passwords and MAC addresses in the file as well, the login of your NAS too."
@@ -4428,7 +4428,7 @@ msgstr "일반 텍스트로 들어가므로, 파일을 가진 사람은 누구�
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "가져오기 복원 불러오기 백업 새 기기 이전"
+msgstr "가져오기 복원 불러오기 백업 새 기기 이전 기기변경 새핸드폰 새휴대폰 새티비 휴대폰바꿨어요 복원방법 데이터복구 설정이사라졌어요 재설치"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4445,7 +4445,7 @@ msgstr "USB 드라이브에 녹화한다면 폴더를 다시 선택하세요. �
 #. Not shown: words somebody may type to find this setting
 #: settings/#backup-nas
 msgid "smb nfs network share backup"
-msgstr "smb nfs 네트워크 공유 백업 nas"
+msgstr "smb nfs 네트워크 공유 백업 nas 나스백업 나스"
 
 #: settings/#backup-nas
 msgid "To your NAS, from your NAS"
@@ -4466,7 +4466,7 @@ msgstr "OpenTV의 녹화 방식, 실시간 TV 일시정지, 파일이 저장되�
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "배터리 최적화 대기모드 절전 녹화 중단 doze"
+msgstr "배터리 최적화 대기모드 절전 녹화 중단 doze 녹화가안돼요 녹화안되는이유 예약녹화안됨 녹화끊김 녹화가중간에끊겨요 절전모드해제 화면끄고녹화 티비꺼도녹화 전원끄면 녹화중간에멈춤"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4491,7 +4491,7 @@ msgstr "Google TV에는 이런 스위치가 없으며, 페이지에도 그렇게
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-about-this-when-i-record
 msgid "battery prompt question background"
-msgstr "배터리 권한 묻기 질문 백그라운드"
+msgstr "배터리 권한 묻기 질문 백그라운드 권한허용 팝업"
 
 #: settings/#ask-about-this-when-i-record
 msgid "Asks for that permission when you start a recording and it is missing."
@@ -4504,7 +4504,7 @@ msgstr "Google Play에서 받은 앱에는 없습니다. 거기서는 앱이 이
 #. Not shown: words somebody may type to find this setting
 #: settings/#recording-on
 msgid "disable recording dvr pvr record button hide"
-msgstr "녹화 끄기 dvr pvr 녹화버튼 숨기기"
+msgstr "녹화 끄기 dvr pvr 녹화버튼 숨기기 녹화설정 녹화기능"
 
 #: settings/#recording-on
 msgid "Switched off, every record button and the list of recordings disappear."
@@ -4525,7 +4525,7 @@ msgstr "아무것도 삭제되지 않습니다. 예약한 녹화는 남지만, �
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "녹화 여유시간 미리 시작 앞부분 잘림 padding"
+msgstr "녹화 여유시간 미리 시작 앞부분 잘림 padding 앞부분잘림 녹화시간변경"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "0~30분"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "녹화 여유시간 늦게 종료 뒷부분 잘림 연장"
+msgstr "녹화 여유시간 늦게 종료 뒷부분 잘림 연장 뒷부분잘림 끝부분잘림 야구연장 녹화연장 끝까지녹화 녹화길게 녹화시간변경"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "0~60분"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "채널 전환 녹화 접속 1개 끊김"
+msgstr "채널 전환 녹화 접속 1개 끊김 녹화중다른채널 녹화하면서다른채널보기 녹화중채널변경 동시녹화 여러개녹화 채널이저절로바뀜"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "기기에 저장하는 녹화에만 해당하며, NAS나 USB 드라이�
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "타임시프트 일시정지 되감기 실시간 TV timeshift"
+msgstr "타임시프트 일시정지 되감기 실시간 TV timeshift 타임머신 생방송멈추기 생방송되감기 되감기안됨 일시정지안됨 뒤로돌리기"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4593,7 +4593,7 @@ msgstr "채널에 자체 되감기 구간이 있으면 OpenTV는 그것을 씁�
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
 msgid "timeshift buffer length storage space"
-msgstr "타임시프트 버퍼 길이 저장 공간"
+msgstr "타임시프트 버퍼 길이 저장 공간 타임머신 되감기시간 몇분"
 
 #: settings/#rewind-buffer
 msgid "30 minutes"
@@ -4614,7 +4614,7 @@ msgstr "<a>{Pause & rewind live TV}</a>가 켜져 있을 때만 표시됩니다.
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "저장공간 내부 녹화 저장 위치 남은 용량"
+msgstr "저장공간 내부 녹화 저장 위치 남은 용량 녹화저장위치변경 녹화파일위치 녹화어디에저장 저장경로 다운로드폴더 저장공간부족 용량부족 내장메모리"
 
 #: settings/#save-to-device
 msgid "Chosen"
@@ -4635,7 +4635,7 @@ msgstr "OpenTV를 삭제하면 Android가 함께 삭제합니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-smb
 msgid "nas synology windows share network folder smb samba"
-msgstr "nas synology 시놀로지 윈도우 공유폴더 네트워크 smb samba"
+msgstr "nas synology 시놀로지 윈도우 공유폴더 네트워크 smb samba 나스 나스연결안됨 녹화저장위치 용량부족 컴퓨터에저장 pc 피씨"
 
 #: settings/#save-to-smb
 msgid "A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login."
@@ -4656,7 +4656,7 @@ msgstr "‘{Test connection}’는 서버, 공유, 로그인 정보를 확인하
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-nfs
 msgid "nas nfs linux truenas unraid network"
-msgstr "nas nfs linux 리눅스 truenas unraid 네트워크"
+msgstr "nas nfs linux 리눅스 truenas unraid 네트워크 나스 나스연결안됨 녹화저장위치"
 
 #: settings/#save-to-nfs
 msgid "The same over NFS version 3, for a Synology, TrueNAS or Linux. “{Show its shared folders}” lists what the NAS has to offer."
@@ -4669,7 +4669,7 @@ msgstr "NAS 자체 설정에서 이 기기의 쓰기를 허용하고, ‘non-pri
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "usb 메모리 외장하드 저장장치 exfat fat32 sd카드"
+msgstr "usb 메모리 외장하드 저장장치 exfat fat32 sd카드 유에스비 외장하드녹화 외장하드연결 usb인식안됨 하드디스크 ssd 녹화저장위치변경 용량부족"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "PIN과, PIN으로 숨기는 항목입니다. 가족용 잠금일 뿐 금
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "비밀번호 암호 잠금 아이 자녀보호 pin 분실"
+msgstr "비밀번호 암호 잠금 아이 자녀보호 pin 분실 핀번호 비번까먹음 비밀번호찾기 비밀번호잊어버렸어요 비밀번호변경 비밀번호삭제 비밀번호초기화 어린이보호 시청제한 잠금해제"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "PIN을 입력하면 ‘{Change PIN}’과 ‘{Remove PIN}’도 여기�
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "성인 adult xxx 19+ 카테고리 숨기기 아이 차단"
+msgstr "성인 adult xxx 19+ 카테고리 숨기기 아이 차단 성인채널안나오게 성인채널잠금 성인채널차단 성인방송 성인인증 19금 19세 야한 청소년보호"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4720,7 +4720,7 @@ msgstr "영화와 시리즈는 <a>{Categories}</a>에서 카테고리를 숨기�
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-hidden-now-this-session
 msgid "unlock temporarily session show adult"
-msgstr "임시 잠금해제 세션 보기 성인"
+msgstr "임시 잠금해제 세션 보기 성인 숨긴채널보기 숨김해제 잠금풀기"
 
 #: settings/#show-hidden-now-this-session
 msgid "Shows the hidden categories for now. When OpenTV starts again, they are hidden again."
@@ -4733,7 +4733,7 @@ msgstr "내 기기끼리, 내 Wi-Fi를 통해 동기화합니다. 계정이 필�
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "설정 옮기기 이전 두번째 TV 새 기기 복제 복사"
+msgstr "설정 옮기기 이전 두번째 TV 새 기기 복제 복사 설정옮기기 설정복사 기기변경 데이터이전 새폰으로옮기기 새핸드폰 새티비 두번째티비 다른티비 티비연동"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4754,7 +4754,7 @@ msgstr "내 기기에만 쓰세요. 사본을 가진 사람은 내 구독을 쓸
 #. Not shown: words somebody may type to find this setting
 #: settings/#share-history
 msgid "watch history favourites resume another tv"
-msgstr "시청 기록 즐겨찾기 이어보기 다른 TV"
+msgstr "시청 기록 즐겨찾기 이어보기 다른 TV 시청기록 이어서보기 이어보기안됨 다른티비에서이어보기 티비두대"
 
 #: settings/#share-history
 msgid "Shares only what you have watched, your favourites and your hidden channels, for a few minutes and behind a code."
@@ -4767,7 +4767,7 @@ msgstr "다른 방에서 영화를 이어 보기."
 #. Not shown: words somebody may type to find this setting
 #: settings/#receive
 msgid "code receive import from other device"
-msgstr "코드 받기 가져오기 다른 기기에서"
+msgstr "코드 받기 가져오기 다른 기기에서 설정가져오기 새티비 다른티비 다른폰에서"
 
 #: settings/#receive
 msgid "On the other device: choose the one that is sharing, and type its code. If the list stays empty, “{Type in its address}” lets you enter it by hand."
@@ -4784,7 +4784,7 @@ msgstr "새 기기에서는 첫 화면에 ‘{Copy from another device}’로 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas 클라우드 동기화 smb nfs 모든 기기"
+msgstr "nas 클라우드 동기화 smb nfs 모든 기기 동기화방법 동기화하는법 동기화안됨 기기연동 나스 티비2대 티비두대 여러기기 티비랑폰같이"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4801,7 +4801,7 @@ msgstr "추가만 합니다. 즐겨찾기를 빼도 다른 기기에 남아 있�
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-sync-when-the-app-opens
 msgid "automatic sync startup nas"
-msgstr "자동 동기화 앱 시작 nas"
+msgstr "자동 동기화 앱 시작 nas 자동동기화 동기화안됨"
 
 #: settings/#auto-sync-when-the-app-opens
 msgid "Does this by itself each time OpenTV opens."
@@ -4814,7 +4814,7 @@ msgstr "채널이 왜 멈추는지 알아냅니다: 회선, 공급자, 채널 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "멈춤 버퍼링 끊김 자동 해결 스트림 문제"
+msgstr "멈춤 버퍼링 끊김 자동 해결 스트림 문제 방송이자꾸끊겨요 화면이자꾸멈춰요 계속끊겨요 중간에멈춤 끊김현상 iptv끊김 버퍼링없애기 무한로딩 뺑뺑이 고장"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "끝날 때까지 이 페이지에 머물러 주세요. 녹화 중에는 
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "속도 측정 인터넷 mbps 연결 와이파이 느림"
+msgstr "속도 측정 인터넷 mbps 연결 와이파이 느림 인터넷속도확인 속도측정 속도테스트 속도체크 인터넷이느려요 인터넷끊김 인터넷연결안됨 와이파이느림 와이파이끊김"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "중립 서버를 기준으로 회선을 측정해, HD, Full HD, 4K에 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "공급자 서버 다운 느림 핑 ping"
+msgstr "공급자 서버 다운 느림 핑 ping 서버다운 서버오류 서버연결안됨 접속안됨 접속이안돼요 접속불가 접속끊김 연결이끊겨요 네트워크오류 장애"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4849,7 +4849,7 @@ msgstr "각 공급자 서버의 응답 속도입니다. 옆에는 지난 일주�
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-copies
 msgid "best copy quality compare fhd hd sd backup"
-msgstr "최적 사본 화질 비교 fhd hd sd 백업"
+msgstr "최적 사본 화질 비교 fhd hd sd 백업 고화질 화질개선 선명하게"
 
 #: settings/#test-copies
 msgid "Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “{Choose a different channel}” picks another."
@@ -4858,7 +4858,7 @@ msgstr "한 채널의 사본을 몇 초씩, 최대 6개까지 재생하고 좋�
 #. Not shown: words somebody may type to find this setting
 #: settings/#does-a-vpn-help
 msgid "vpn throttling isp slow down blocked"
-msgstr "vpn 속도제한 통신사 느려짐 차단"
+msgstr "vpn 속도제한 통신사 느려짐 차단 브이피엔 vpn안됨 통신사차단 접속차단"
 
 #: settings/#does-a-vpn-help
 msgid "Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer."
@@ -4871,7 +4871,7 @@ msgstr "통신사가 채널을 느리게 하는 것 같을 때."
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "최적화 스트림 테스트 최고화질 사본 서버 멈춤"
+msgstr "최적화 스트림 테스트 최고화질 사본 서버 멈춤 최적화방법 특정채널만 일부채널만안나옴 한채널만끊김 채널멈춤 화질개선"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4935,7 +4935,7 @@ msgstr "테스트한 것이 없으면 아무것도 바뀌지 않습니다. ‘{C
 #. Not shown: words somebody may type to find this setting
 #: settings/#switch-streams-automatically
 msgid "automatic switch copy quality changes by itself buffering"
-msgstr "자동 전환 사본 화질 저절로 바뀜 버퍼링"
+msgstr "자동 전환 사본 화질 저절로 바뀜 버퍼링 화질저하 화질떨어짐 화질이자꾸바뀌어요 채널이저절로바뀜 채널자동변경"
 
 #: settings/#switch-streams-automatically
 msgid "When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back."
@@ -4948,7 +4948,7 @@ msgstr "직접 결정하고 싶으면 끄세요. 그러면 물어보기만 합�
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-stream-stats-while-watching
 msgid "stats overlay bitrate fps codec info nerds debug"
-msgstr "통계 오버레이 비트레이트 fps 코덱 정보 디버그"
+msgstr "통계 오버레이 비트레이트 fps 코덱 정보 디버그 화면숫자 화면에숫자나와요 숫자없애기 통계끄기"
 
 #: settings/#show-stream-stats-while-watching
 msgid "Figures in the corner while you watch: speed, buffer, pictures left out and more. “{Stats}” in the player switches the same thing."
@@ -4978,7 +4978,7 @@ msgstr "내 버전, 라이선스, 프로젝트 링크가 있습니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "업데이트 버전 새버전 최신 업그레이드"
+msgstr "업데이트 버전 새버전 최신 업그레이드 앱 앱업데이트방법 어플업데이트 업데이트하는법 업데이트안됨 업데이트오류 최신버전 버전확인 플레이스토어 새"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "OpenTV도 가끔 스스로 확인합니다. Google Play에서 받은 앱
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github 깃허브 문제 버그 기능요청 라이선스 gpl"
+msgstr "github 깃허브 문제 버그 기능요청 라이선스 gpl 앱 앱이튕겨요 앱이자꾸꺼져요 앱꺼짐 앱이안열려요 앱이안돼요 실행안됨 강제종료 오류신고 문의하기 연락처 건의사항 고객센터"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5012,7 +5012,7 @@ msgstr "새로 설치한 OpenTV가 묻는 것입니다. TV에서는 ‘{Set up f
 #. Not shown: words somebody may type to find this setting
 #: settings/#set-up-from-phone
 msgid "qr code pairing phone setup login remote typing"
-msgstr "qr 코드 페어링 휴대폰 설정 로그인 리모컨 입력"
+msgstr "qr 코드 페어링 휴대폰 설정 로그인 리모컨 입력 qr코드안됨 큐알코드 핸드폰으로입력 핸드폰으로설정 휴대폰으로입력 폰으로로그인"
 
 #: settings/#set-up-from-phone
 msgid "Shown on a TV"
@@ -5037,7 +5037,7 @@ msgstr "휴대폰과 TV가 같은 Wi-Fi에 있어야 합니다. ‘{Type it on t
 #. Not shown: words somebody may type to find this setting
 #: settings/#how-will-you-use-opentv
 msgid "tv phone mode remote touch"
-msgstr "tv 휴대폰 모드 리모컨 터치"
+msgstr "tv 휴대폰 모드 리모컨 터치 티비모드 휴대폰모드 처음설정"
 
 #: settings/#how-will-you-use-opentv
 msgid "The same choice as <a>{Interface mode}</a> in the settings: TV for a remote, or Phone / tablet for your fingers."
@@ -5050,7 +5050,7 @@ msgstr "첫 화면"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "이전 복제 두번째 TV 새 박스 옮기기"
+msgstr "이전 복제 두번째 TV 새 박스 옮기기 설정옮기기 기기변경 기기바꾸기 새폰으로옮기기 새핸드폰 새티비 휴대폰바꿨어요 두번째티비 티비교체"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "두 번째 TV나 새 박스. 1분 걸립니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "가져오기 백업 복원 새 기기"
+msgstr "가져오기 백업 복원 새 기기 기기변경 재설치 복원하는법 데이터복구 설정날아감 초기화 새티비"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "위쪽 바와 목록"
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "새로고침 업데이트 채널 편성표 안나옴 비어있음"
+msgstr "새로고침 업데이트 채널 편성표 안나옴 비어있음 채널안나옴 채널이안나와요 채널안떠요 채널이없어요 채널없음 채널이사라졌어요 채널갱신 재생목록업데이트 새로고침안됨 캐시삭제"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,7 +5101,7 @@ msgstr "실시간 TV: 편성표 위, 또는 왼쪽 목록"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "내일 어제 날짜 시간 이동"
+msgstr "내일 어제 날짜 시간 이동 내일방송보기 내일편성표 어제방송 다음날 주간편성표 주말 요일"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
@@ -5114,7 +5114,7 @@ msgstr "오늘부터 시작하며, 공급자가 보내주면 최대 6일 뒤까�
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "공급자 재생목록 필터 전환 하나만 보기"
+msgstr "공급자 재생목록 필터 전환 하나만 보기 공급자변경 공급자바꾸기 공급자여러개"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5127,7 +5127,7 @@ msgstr "공급자가 두 곳 이상일 때 나타납니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hold-category
 msgid "hide category long press group"
-msgstr "카테고리 숨기기 길게 누르기 그룹"
+msgstr "카테고리 숨기기 길게 누르기 그룹 카테고리삭제 카테고리숨기기 길게누르기"
 
 #: settings/#hold-category
 msgid "Hold a category"
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → 채널을 OK나 손가락으로 길게 누르기"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "길게 누르기 별표 순서 정렬 이동 즐겨찾기"
+msgstr "길게 누르기 별표 순서 정렬 이동 즐겨찾기 즐겨찾기순서변경 즐겨찾기순서바꾸기 즐겨찾기편집 즐겨찾기관리 즐겨찾기추가하기 즐겨찾기빼기 채널순서정하기 채널배열 좋아하는채널위로올리기 길게누르기"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5174,7 +5174,7 @@ msgstr "가장 많이 보는 채널을 원하는 순서로."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-external
 msgid "vlc mx player long press"
-msgstr "vlc mx player 길게 누르기 외부 플레이어"
+msgstr "vlc mx player 길게 누르기 외부 플레이어 외부플레이어 다른앱으로재생 다른앱으로열기 다른플레이어 길게누르기"
 
 #: settings/#guide-external
 msgid "Plays the channel in another video app, once."
@@ -5183,7 +5183,7 @@ msgstr "채널을 다른 동영상 앱에서 한 번만 재생합니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "epg 시간 틀림 빠름 느림 시간차 시간대 길게 누르기"
+msgstr "epg 시간 틀림 빠름 느림 시간차 시간대 길게 누르기 편성표시간안맞음 시간이안맞아요 시간이틀려요 시간이달라요 편성표시간변경 편성표시간수정 편성표시간조절 편성표시간이상함 9시간차이 한시간늦음"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5204,7 +5204,7 @@ msgstr "같은 편성표를 쓰는 모든 채널에 적용됩니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#choose-this-channels-guide
 msgid "epg no information missing wrong guide assign map match long press"
-msgstr "epg 정보 없음 잘못된 편성표 지정 연결 길게 누르기"
+msgstr "epg 정보 없음 잘못된 편성표 지정 연결 길게 누르기 편성표안나옴 편성표가안나와요 편성표정보없음 편성표없음 편성표틀림 편성표이상함 편성표가달라요 편성표바꾸기 편성표변경"
 
 #: settings/#choose-this-channels-guide
 msgid "Picks the guide by hand. Search for the channel’s name and choose the entry that fits."
@@ -5221,7 +5221,7 @@ msgstr "‘{Match automatically again}’을 누르면 OpenTV의 자동 선택�
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-to-multiview
 msgid "split screen several channels long press"
-msgstr "화면분할 여러 채널 멀티뷰 길게 누르기"
+msgstr "화면분할 여러 채널 멀티뷰 길게 누르기 분할화면 동시에두개보기 두채널동시에 다중화면"
 
 #: settings/#add-to-multiview
 msgid "Puts the channel next to others on one screen, see <a>{Multiview}</a>."
@@ -5234,7 +5234,7 @@ msgstr "기기가 채널 2개를 동시에 재생할 수 있을 때 표시됩니
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-whats-on-now
 msgid "long press dvr record"
-msgstr "길게 누르기 dvr 녹화 지금 바로"
+msgstr "길게 누르기 dvr 녹화 지금 바로 녹화방법 녹화하는법 녹화중지"
 
 #: settings/#record-whats-on-now
 msgid "Record what’s on now"
@@ -5255,7 +5255,7 @@ msgstr "프로그램 누르기"
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-from
 msgid "quality provider recording source hd sd"
-msgstr "화질 공급자 녹화 소스 hd sd"
+msgstr "화질 공급자 녹화 소스 hd sd 녹화화질 고화질녹화"
 
 #: settings/#record-from
 msgid "Which provider and which quality a recording uses, when a channel is there more than once."
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → 편성표의 프로그램 누르기"
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "녹화 예약 타이머 나중에 녹화 dvr"
+msgstr "녹화 예약 타이머 나중에 녹화 dvr 녹화예약하는법 녹화예약방법 예약녹화 녹화하는법"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "<a1>{Start early}</a1>과 <a2>{End late}</a2>로 앞뒤에 몇 분을 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "다시보기 catchup 지난방송 놓친 방송 replay"
+msgstr "다시보기 catchup 지난방송 놓친 방송 replay 다시보기방법 드라마다시보기 지난방송보기 지난회차 어제방송 못본방송 처음부터보기 다시보기안됨 돌려보기"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "공급자가 아카이브를 보관하는 채널에서만, 그리고 프
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "알림 예약 알람 미리 알려주기"
+msgstr "알림 예약 알람 미리 알려주기 시청예약 방송알림 알림설정 본방사수"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5303,7 +5303,7 @@ msgstr "OpenTV나 기기의 어디에 있든 프로그램이 시작하면 알려
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me-and-switch
 msgid "autotune switch channel reminder automatically"
-msgstr "자동 채널 전환 바꾸기 알림 예약"
+msgstr "자동 채널 전환 바꾸기 알림 예약 시청예약 채널예약 채널자동변경 채널이저절로바뀜 본방사수"
 
 #: settings/#remind-me-and-switch
 msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
@@ -5316,7 +5316,7 @@ msgstr "화면에 다른 앱이 떠 있으면 알림만 뜰 수 있습니다. �
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "시리즈 녹화 반복 매일 매주 타이머"
+msgstr "시리즈 녹화 반복 매일 매주 타이머 시리즈녹화 시리즈예약 드라마녹화 드라마전편녹화 연속녹화 매일녹화 매주녹화 자동녹화 요일"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "모든 버튼이 항상 있는 것은 아닙니다. 채널에 따라, �
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "타임시프트 일시정지 뒤로 실시간 pause"
+msgstr "타임시프트 일시정지 뒤로 실시간 pause 생방송되돌리기 되감기안됨 일시정지안됨 빨리감기안됨 뒤로감기 앞으로감기 뒤로돌리기"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "{Rewind}와 {Forward}를 쓰려면 <a>{Pause & rewind live TV}</a>가 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "epg 방송정보 줄거리 상세 정보"
+msgstr "epg 방송정보 줄거리 상세 정보 지금방송 프로그램정보 방송내용 제목"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5367,7 +5367,7 @@ msgstr "지금 방송 중인 프로그램과 설명, 다음 프로그램을 보�
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-channels
 msgid "list zap overlay"
-msgstr "채널 목록 재핑 오버레이 list"
+msgstr "채널 목록 재핑 오버레이 list 채널목록보기 채널목록나오게 채널리스트 채널표 채널바꾸는법"
 
 #: settings/#player-channels
 msgid "Your list of channels on top of the picture, so that you can pick one without leaving."
@@ -5376,7 +5376,7 @@ msgstr "화면 위에 채널 목록이 떠서, 나가지 않고 채널을 고를
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "이전 채널 돌아가기 recall 전환"
+msgstr "이전 채널 돌아가기 recall 전환 이전채널 바로전채널 직전채널 방금본채널 최근본채널"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5389,7 +5389,7 @@ msgstr "두 경기를 동시에 챙겨 볼 때."
 #. Not shown: words somebody may type to find this setting
 #: settings/#number
 msgid "channel number keypad dial"
-msgstr "채널 번호 입력 숫자 키패드"
+msgstr "채널 번호 입력 숫자 키패드 채널번호 번호로이동 번호입력안됨 숫자버튼"
 
 #: settings/#number
 msgid "Type a channel’s number on the screen."
@@ -5402,7 +5402,7 @@ msgstr "리모컨의 숫자 버튼도 같은 일을 합니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-favourite
 msgid "star favorite"
-msgstr "별표 별 즐겨찾기 추가 favorite"
+msgstr "별표 별 즐겨찾기 추가 favorite 즐겨찾기추가 즐겨찾기하는법 즐겨찾기등록 즐겨찾기삭제 즐겨찾기지우기 즐겨찾기제거 즐겨찾기안됨 즐찾 선호채널"
 
 #: settings/#player-favourite
 msgid "Makes the channel a favourite, or takes it off the list."
@@ -5411,7 +5411,7 @@ msgstr "채널을 즐겨찾기에 넣거나 뺍니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "자막 cc 캡션 언어 끄기 켜기"
+msgstr "자막 cc 캡션 언어 끄기 켜기 자막제거 자막숨기기 한글자막안나옴 자막이안나와요 자막안떠요 자막보기 자막언어변경 한국어자막 영어자막"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "선택한 값은 <a>설정 항목</a>으로 저장됩니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "자막 싱크 안맞음 지연 빠름 늦음"
+msgstr "자막 싱크 안맞음 지연 빠름 늦음 자막싱크안맞음 자막싱크맞추는법 자막싱크조절 자막시간조절 자막속도조절 자막밀림 자막딜레이 자막이안맞아요 자막이늦게나와요 자막이먼저나와요"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "다음 것을 볼 때는 0으로 돌아갑니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "음성 트랙 언어 더빙 원어 오디오 지연 립싱크"
+msgstr "음성 트랙 언어 더빙 원어 오디오 지연 립싱크 소리가안나와요 영화소리안나옴 소리안들려요 음소거 오디오변경 한국어더빙 한국어로듣기 외국어로나와요 영어음성 더빙으로보기"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "채널에 음성이 여러 개면 다른 언어를 고르거나 소리�
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "해상도 sd hd fhd 4k 스트림 화질 백업"
+msgstr "해상도 sd hd fhd 4k 스트림 화질 백업 화질변경 화질설정방법 화질바꾸기 화질높이기 화질낮추기 화질안좋음 화질나쁨 화질이흐려요 고화질 화질좋게"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "사본이 여러 개일 때 나타납니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "화면비 확대 검은띠 늘어남 16:9 4:3"
+msgstr "화면비 확대 검은띠 늘어남 16:9 4:3 화면비설정 화면비율바꾸는법 화면비율조정 화면비율변경 화면짤림 화면꽉차게보기 풀화면 레터박스 위아래검은줄 검은테두리"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5492,7 +5492,7 @@ msgstr "실시간 TV에서는 OpenTV가 선택을 기억합니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
-msgstr "통계 비트레이트 정보 해상도 fps stats"
+msgstr "통계 비트레이트 정보 해상도 fps stats 화면숫자 숫자없애기 통계끄기"
 
 #: settings/#stats
 msgid "Figures about the stream in the corner. The same switch as <a>{Show stream stats while watching}</a>."
@@ -5501,7 +5501,7 @@ msgstr "스트림 수치를 화면 구석에 표시합니다. <a>{Show stream st
 #. Not shown: words somebody may type to find this setting
 #: settings/#record
 msgid "dvr record button"
-msgstr "녹화 버튼 시작 dvr record"
+msgstr "녹화 버튼 시작 dvr record 녹화방법 녹화하는법 녹화중지 녹화멈추기"
 
 #: settings/#record
 msgid "Records what you’re watching, and stops with a second press."
@@ -5514,7 +5514,7 @@ msgstr "직접 멈출 때까지 계속됩니다. 편성표의 <a>같은 기능</
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "화면분할 분할화면 멀티뷰 여러 채널 동시 split screen"
+msgstr "화면분할 분할화면 멀티뷰 여러 채널 동시 split screen 화면나누기 두개같이보기 동시시청 두채널동시에 다중화면 2분할 4분할"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "이 채널을 다른 채널과 나란히 놓습니다. <a>{Multiview}</a
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna 스마트 TV airplay 화면 보내기"
+msgstr "chromecast google tv dlna 스마트 TV airplay 화면 보내기 화면미러링안됨 크롬캐스트안됨 화면공유 티비로보기 핸드폰티비연결 핸드폰에서티비로 티비로크게보기 티비에연결하기 티비못찾음 티비가안잡혀요"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5540,7 +5540,7 @@ msgstr "휴대폰은 Wi-Fi에 연결된 상태로 두세요. 휴대폰이 화면
 #. Not shown: words somebody may type to find this setting
 #: settings/#pop-out
 msgid "picture in picture pip small window floating"
-msgstr "pip 화면 속 화면 작은 창 팝업"
+msgstr "pip 화면 속 화면 작은 창 팝업 작은화면으로보기 작은창 팝업창 백그라운드재생 홈버튼"
 
 #: settings/#pop-out
 msgid "Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing."
@@ -5557,7 +5557,7 @@ msgstr "한 화면에 채널 2개, 3개, 4개를 띄웁니다. 몇 개까지 되
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
 msgid "audio sound tile focus"
-msgstr "오디오 소리 화면 선택 바꾸기"
+msgstr "오디오 소리 화면 선택 바꾸기 소리바꾸기 소리선택"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5578,7 +5578,7 @@ msgstr "플레이어의 멀티뷰, 또는 채널을 길게 눌러 ‘{Add to mul
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
 msgid "grid tiles arrange large small swap"
-msgstr "레이아웃 그리드 화면배치 크게 작게 바꾸기"
+msgstr "레이아웃 그리드 화면배치 크게 작게 바꾸기 4분할 4채널 화면분할 분할화면 멀티뷰끄기"
 
 #: settings/#multiview-layout
 msgid "The layout"
@@ -5616,7 +5616,7 @@ msgstr "매주 같은 경기나 뉴스 채널을 볼 때."
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "접속 제한 거부 끊김 동시 개수"
+msgstr "접속 제한 거부 끊김 동시 개수 멀티뷰안됨 동시접속 동시시청 몇개까지 최대 발열"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5641,7 +5641,7 @@ msgstr "목록과 페이지에서"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-category
 msgid "genre filter movies shows source provider"
-msgstr "장르 필터 영화 시리즈 소스 공급자"
+msgstr "장르 필터 영화 시리즈 소스 공급자 영화장르 영화찾기 드라마 애니"
 
 #: settings/#film-category
 msgid "Category"
@@ -5658,7 +5658,7 @@ msgstr "영화 또는 시리즈"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "오프라인 저장 영화 에피소드 시즌 download"
+msgstr "오프라인 저장 영화 에피소드 시즌 download 다운로드방법 다운로드안됨 다운받는법 영화다운 영화받기 드라마 오프라인재생 와이파이없이 인터넷없을때 비행기"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5675,7 +5675,7 @@ msgstr "<a1>녹화</a1>와 같은 곳에 저장되며, <a2>{Library}</a2>에서 
 #. Not shown: words somebody may type to find this setting
 #: settings/#mark-watched
 msgid "tick mark seen unwatched episode season progress"
-msgstr "체크 표시 시청함 안본 에피소드 시즌 진행"
+msgstr "체크 표시 시청함 안본 에피소드 시즌 진행 본영화 봤던영화 본거표시 안본거"
 
 #: settings/#mark-watched
 msgid "Watched or not"
@@ -5692,7 +5692,7 @@ msgstr "끝까지 본 에피소드는 자동으로 표시됩니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "기록 이어보기 삭제 초기화 history"
+msgstr "기록 이어보기 삭제 초기화 history 시청기록삭제 시청이력 봤던거삭제 최근에본거 최근본 이어서보기 이어보기안됨 보던영화 나중에보기 찜목록"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5705,7 +5705,7 @@ msgstr "<a>프로필</a>마다 기록이 따로 있습니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-sources
 msgid "stremio add-on streams"
-msgstr "stremio 스트레미오 애드온 스트림 소스"
+msgstr "stremio 스트레미오 애드온 스트림 소스 애드온안됨"
 
 #: settings/#add-on-sources
 msgid "The streams your <a>add-ons</a> have for this film."
@@ -5722,7 +5722,7 @@ msgstr "영화를 재생하는 중"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "탐색 건너뛰기 뒤로 앞으로 seek"
+msgstr "탐색 건너뛰기 뒤로 앞으로 seek 10초건너뛰기 10초뒤로 뒤로감기 앞으로감기 넘기기 스킵"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "15초씩 건너뜁니다. 리모컨에서는 버튼을 누르고 있으�
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "이어보기 처음부터 위치 계속 다시"
+msgstr "이어보기 처음부터 위치 계속 다시 이어서보기 이어보기안됨 보던거이어보기 보던영화 드라마이어보기 처음부터보기"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "에피소드가 자동으로 이어질 때는 10초만 기다린 뒤 멈
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "srt vtt ass 자막 파일 외부자막 추가"
+msgstr "srt vtt ass 자막 파일 외부자막 추가 자막추가 자막넣기 자막파일넣는법 자막받기 자막다운로드 자막가져오기 한글자막 한국어자막 영화자막 smi"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "SRT, VTT, SSA, ASS, TTML 파일"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "재생 속도 배속 느리게 빠르게"
+msgstr "재생 속도 배속 느리게 빠르게 1.25배속 1.5배속 2배속으로보기 0.5배속 배속재생 재생속도변경 속도조절 빨리보기 슬로우 천천히"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5778,7 +5778,7 @@ msgstr "더 빠르게 또는 느리게 재생합니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#intro-times
 msgid "intro skip mark credits recap season"
-msgstr "오프닝 건너뛰기 지정 엔딩 지난줄거리 시즌"
+msgstr "오프닝 건너뛰기 지정 엔딩 지난줄거리 시즌 오프닝건너뛰기 오프닝스킵 인트로스킵 엔딩크레딧 엔딩건너뛰기"
 
 #: settings/#intro-times
 msgid "Tell OpenTV where the intro of a series is: play the episode, and press “{Intro starts here}” and “{Intro ends here}” at the right moments. “{End credits start here}” says when the next episode may be offered."
@@ -5795,7 +5795,7 @@ msgstr "한 번만 하면 시즌 전체에 적용됩니다. ‘{Forget these tim
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-in-another-player
 msgid "vlc mx player external app"
-msgstr "vlc mx player 외부 앱 플레이어"
+msgstr "vlc mx player 외부 앱 플레이어 외부플레이어 다른앱으로재생 다른앱으로열기 다른플레이어"
 
 #: settings/#open-in-another-player
 msgid "Hands the film to another video app on your device, at the point where you are."
@@ -5808,7 +5808,7 @@ msgstr "다른 플레이어가 더 잘 재생하는 파일."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast-film
 msgid "chromecast dlna google tv"
-msgstr "chromecast dlna google tv 전송"
+msgstr "chromecast dlna google tv 전송 화면미러링안됨 크롬캐스트안됨 티비로보기 티비에서보기 tv로보기 핸드폰티비연결 핸드폰에서티비로 큰화면으로보기"
 
 #: settings/#cast-film
 msgid "{Cast to TV} <em>phone and tablet</em>"
@@ -5821,7 +5821,7 @@ msgstr "<a>실시간 TV</a>에서처럼 영화를 Wi-Fi의 TV로 보냅니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "자동재생 연속재생 다음화 정주행 에피소드"
+msgstr "자동재생 연속재생 다음화 정주행 에피소드 자동재생끄기 자동으로다음편 다음편자동재생 다음화안나옴 다음회 드라마몰아보기 연속으로보기"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5834,7 +5834,7 @@ msgstr "<a>{Library}</a>에서는 다운로드한 것 중에 다음 편이 있�
 #. Not shown: words somebody may type to find this setting
 #: settings/#turn-off
 msgid "exit close stop power"
-msgstr "종료 닫기 정지 끄기 나가기"
+msgstr "종료 닫기 정지 끄기 나가기 앱 앱종료방법 어플종료 끄는법"
 
 #: settings/#turn-off
 msgid "{Turn off} <em>TV</em>"
@@ -5851,7 +5851,7 @@ msgstr "OpenTV가 편성표에서 앞으로 며칠 동안의 스포츠를 찾습
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "축구 테니스 필터 경기 중계 오늘"
+msgstr "축구 테니스 필터 경기 중계 오늘 프로야구중계 축구중계 축구보기 농구 배구 골프 격투기 경기일정 스포츠중계 야구보기"
 
 #: settings/#sports-filter
 msgid "The row of sports"
@@ -5872,7 +5872,7 @@ msgstr "공급자가 라디오 방송국을 보내면 전용 탭이 생깁니다
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "라디오 방송국 별표 즐겨찾기 넘기기"
+msgstr "라디오 방송국 별표 즐겨찾기 넘기기 라디오채널 라디오듣기 라디오즐겨찾기"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5885,7 +5885,7 @@ msgstr "방송국을 길게 누르면 즐겨찾기가 됩니다. 방송국 페�
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-sleep-timer
 msgid "night bed turn off"
-msgstr "취침 밤 끄기 라디오 타이머"
+msgstr "취침 밤 끄기 라디오 타이머 취침예약 꺼짐예약 예약종료 자동꺼짐 자동종료 잘때"
 
 #: settings/#radio-sleep-timer
 msgid "Switches the radio off after a while."
@@ -5898,7 +5898,7 @@ msgstr "<a>설정의 타이머</a>와 같은 것입니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-off
 msgid "stop quit close"
-msgstr "정지 종료 닫기 라디오 끄기"
+msgstr "정지 종료 닫기 라디오 끄기 라디오끄기 라디오끄는법 라디오종료"
 
 #: settings/#radio-off
 msgid "Stops the radio altogether. Pause keeps the station ready."
@@ -5911,7 +5911,7 @@ msgstr "저장한 모든 것이 세 부분으로 나뉘어 있습니다: {Films}
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "다운로드 오프라인 저장 삭제 저장공간 용량"
+msgstr "다운로드 오프라인 저장 삭제 저장공간 용량 다운로드목록 다운로드삭제 다운로드취소 용량부족 보관함 다운받은영화 저장한영화 오프라인으로보기 인터넷없이보기"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "다운로드는 끊겨도 알아서 이어집니다. 그래도 실패했
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "예약 녹화 삭제 중지 다시시도 실패 겹침"
+msgstr "예약 녹화 삭제 중지 다시시도 실패 겹침 녹화목록 녹화리스트 녹화본 녹화한영상보기 녹화파일재생 녹화삭제방법 녹화취소하기 두개동시녹화 예약확인 보관함"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5941,7 +5941,7 @@ msgstr "‘{Overlaps another recording}’라는 표시는 두 녹화가 같은 
 #. Not shown: words somebody may type to find this setting
 #: settings/#series-links
 msgid "recurring series daily weekly delete cancel"
-msgstr "반복 녹화 매일 매주 삭제 취소"
+msgstr "반복 녹화 매일 매주 삭제 취소 시리즈녹화취소 드라마녹화 예약취소"
 
 #: settings/#series-links
 msgid "Everything that <a>records again and again</a>, with the next date. “{Remove series link}” ends it."
@@ -5954,7 +5954,7 @@ msgstr "채널, 편성표의 프로그램, 영화, 시리즈를 한 번에 찾�
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "숨긴 채널 없는 채널 안나옴 검색"
+msgstr "숨긴 채널 없는 채널 안나옴 검색 채널안나옴 채널이안나와요 채널없어짐 채널사라짐 채널이안보여요 채널찾기 못찾겠어요 검색안됨 검색결과없음 숨긴채널보기"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -5975,7 +5975,7 @@ msgstr "<a>{PIN}</a>으로 숨긴 것은 나오지 않으며, {Live TV}에서 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-by-voice
 msgid "microphone speech talk"
-msgstr "마이크 음성인식 음성검색 말하기 목소리"
+msgstr "마이크 음성인식 음성검색 말하기 목소리 말로검색 채널 음성검색안됨 마이크안됨"
 
 #: settings/#search-by-voice
 msgid "It is there if your device has speech recognition. The device does that part, not OpenTV."
@@ -6001,7 +6001,7 @@ msgstr "여러 사람이 함께 보는 집을 위해."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "사용자 가족 아이 계정 시청기록 분리"
+msgstr "사용자 가족 아이 계정 시청기록 분리 프로필추가 프로필만들기 프로필바꾸기 프로필여러개 사용자전환 가족공유 따로쓰기 키즈 어린이 가족이랑같이쓰기"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6034,7 +6034,7 @@ msgstr "시청하는 중"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-ok
 msgid "enter select centre"
-msgstr "확인 선택 가운데 버튼 enter"
+msgstr "확인 선택 가운데 버튼 enter 확인버튼 사용법 조작방법"
 
 #: settings/#key-ok
 msgid "Shows the bar with the buttons. When OpenTV offers a better copy of a channel, OK takes it."
@@ -6047,7 +6047,7 @@ msgstr "리모컨 또는 키보드, 시청 중"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
 msgid "channel up down zap page"
-msgstr "채널 위아래 바꾸기 재핑 page"
+msgstr "채널 위아래 바꾸기 재핑 page 채널버튼 채널변경 채널돌리기 채널바꾸는법 채널넘기기 채널올리기 채널내리기"
 
 #: settings/#key-channel
 msgid "CH+ and CH−"
@@ -6064,7 +6064,7 @@ msgstr "<a>서로 바꿀</a> 수도 있습니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-numbers
 msgid "digits number keypad"
-msgstr "숫자 번호 키패드 채널 입력"
+msgstr "숫자 번호 키패드 채널 입력 숫자버튼 채널번호 번호로이동"
 
 #: settings/#key-numbers
 msgid "0 to 9"
@@ -6077,7 +6077,7 @@ msgstr "채널 번호를 입력하고 잠시 기다리세요."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-info
 msgid "details epg"
-msgstr "상세정보 방송정보 줄거리 epg info"
+msgstr "상세정보 방송정보 줄거리 epg info 메뉴버튼 정보버튼 프로그램정보"
 
 #: settings/#key-info
 msgid "Info or Menu"
@@ -6090,7 +6090,7 @@ msgstr "지금 방송과 설명을 보여줍니다. 다시 누르면 작아집�
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-media
 msgid "media keys transport"
-msgstr "미디어 버튼 재생 일시정지 빨리감기 되감기"
+msgstr "미디어 버튼 재생 일시정지 빨리감기 되감기 정지버튼 재생버튼"
 
 #: settings/#key-media
 msgid "Play, pause, rewind and forward"
@@ -6103,7 +6103,7 @@ msgstr "실시간 TV와 영화에서 바 없이도 작동합니다."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-last
 msgid "recall previous channel"
-msgstr "이전 채널 돌아가기 recall last"
+msgstr "이전 채널 돌아가기 recall last 이전채널 바로전채널"
 
 #: settings/#key-last
 msgid "Last"
@@ -6129,7 +6129,7 @@ msgstr "채널을 바꾸거나 목록을 열거나, 직접 정한 기능을 합�
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-hold
 msgid "long press hold context menu"
-msgstr "길게 누르기 꾹 메뉴 옵션"
+msgstr "길게 누르기 꾹 메뉴 옵션 메뉴버튼 길게누르기 꾹누르기"
 
 #: settings/#key-hold
 msgid "Menu, Info or OK for longer"
@@ -6150,7 +6150,7 @@ msgstr "편성표 그리드와 간단한 목록에서 됩니다. 메뉴의 첫 �
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "마이크 음성 검색 어시스턴트 버튼"
+msgstr "마이크 음성 검색 어시스턴트 버튼 채널검색 채널찾기 영화검색 제목검색 프로그램찾기 방송찾기 검색방법"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."

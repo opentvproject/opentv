@@ -660,7 +660,7 @@ msgstr "インストール不要"
 
 #: start#whats-on
 msgid "The page comes from the TV itself, for your home network only."
-msgstr "ページはテレビ自体が出すもので、ご自宅のネットワーク内専用です。"
+msgstr "ページはテレビ自身が配信するもので、ご自宅のネットワーク内専用です。"
 
 #. Says what is in a picture
 #: start#whats-on
@@ -800,7 +800,7 @@ msgstr "設定で「{Manage on phone or laptop}」を選び、新しいコード
 
 #: start#by-phone
 msgid "The page comes from the TV itself. It works in your home network only, and only while the TV shows the code."
-msgstr "ページはテレビ自体が出します。使えるのはご自宅のネットワーク内で、テレビにコードが表示されている間だけです。"
+msgstr "ページはテレビ自身が配信します。使えるのはご自宅のネットワーク内で、テレビにコードが表示されている間だけです。"
 
 #: start#by-phone
 msgid "Everything you can do there"
@@ -2141,7 +2141,7 @@ msgstr "自宅の中だけ"
 
 #: features/#by-phone
 msgid "The TV itself serves the page, without an account or a server of ours. When you close the code on the TV, the page is gone too."
-msgstr "ページはテレビ自体が出します。アカウントも私たちのサーバーもありません。テレビでコードを閉じると、ページもなくなります。"
+msgstr "ページはテレビ自身が配信します。アカウントも私たちのサーバーもありません。テレビでコードを閉じると、ページもなくなります。"
 
 #. Says what is in a picture
 #: features/#by-phone
@@ -2859,7 +2859,7 @@ msgstr "はい。「<a1>{Open OpenTV when the TV starts}</a1>」と「<a2>{Resum
 
 #: settings/#q-arrows
 msgid "I keep changing channel by accident. Can I stop that?"
-msgstr "うっかりチャンネルが変わります。防げますか？"
+msgstr "うっかりチャンネルを変えてしまいます。防げますか？"
 
 #: settings/#q-arrows
 msgid "Yes. Under <a>{Remote buttons}</a> you choose what each arrow does while you watch. “{Do nothing}” is one of the choices."
@@ -2900,7 +2900,7 @@ msgstr "プロバイダーごと"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "プロバイダー 無効 有効 停止 一時停止 オフ プレイリスト provider"
+msgstr "プロバイダー 無効 有効 停止 一時停止 オフ プレイリスト provider 切り替え 使わない 消す お気に入りが消えた"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "この設定へのリンク"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "非表示 映画 ドラマ シリーズ ライブ プロバイダー 同期 vod"
+msgstr "非表示 映画 ドラマ シリーズ ライブ プロバイダー 同期 vod 映画を消す 映画が出ない 映画がない 消す いらない 多すぎる 映画だけ"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "プレイリストとTVチューナーはチャンネルだけなので�
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "ストリーム形式 出力形式 再生できない 映らない 黒い画面 hls ts mpeg-ts m3u8"
+msgstr "ストリーム形式 出力形式 再生できない 映らない 黒い画面 hls ts mpeg-ts m3u8 テレビが映らない 画面が映らない チャンネルが見れない 画面が真っ暗 真っ暗 映像が出ない 再生されない 再生出来ない"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "Xtreamログインの場合だけ表示されます。プレイリスト
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "プロバイダー 削除 変更 編集 パスワード ユーザー名 再ログイン"
+msgstr "プロバイダー 削除 変更 編集 パスワード ユーザー名 再ログイン プロバイダー削除 プロバイダー変更 プレイリストを削除 パスワード変更 ログインできない ログアウト アカウント 消す"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "ご自身のサーバーがログインを受け付けなくなった場
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream codes ログイン サーバー URL ユーザー名 パスワード ポート 追加"
+msgstr "xtream codes ログイン サーバー URL ユーザー名 パスワード ポート 追加 プロバイダー追加 チャンネル追加 ログインできない ログイン出来ない ログイン方法 アカウント登録 id url入力"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "多くのプロバイダーが送ってくるログイン情報で、サ
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u m3u8 プレイリスト ファイル URL リンク 追加 読み込み"
+msgstr "m3u m3u8 プレイリスト ファイル URL リンク 追加 読み込み チャンネル追加 プレイリスト追加 プレイリストを追加 プレイリストが読み込めない チャンネルリスト url入力 登録方法 m3uの入れ方"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr ".m3uや.m3u8プレイリストのアドレス、または端末内のフ
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac ポータル stalker ministra mag stb emu"
+msgstr "mac ポータル stalker ministra mag stb emu マックアドレス"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3019,7 +3019,7 @@ msgstr "ポータルのアドレスと、プロバイダーが契約に紐づけ
 #. Not shown: words somebody may type to find this setting
 #: settings/#own-server
 msgid "plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"
-msgstr "plex jellyfin emby hdhomerun メディアサーバー nas アンテナ チューナー クイックコネクト quick connect"
+msgstr "plex jellyfin emby hdhomerun メディアサーバー nas アンテナ チューナー クイックコネクト quick connect 自宅サーバー ホームサーバー 地デジ 地上波 テレビチューナー アンテナ接続"
 
 #: settings/#own-server
 msgid "Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password."
@@ -3032,7 +3032,7 @@ msgstr "パスワードは保存しません。Plexは映画とTV番組だけで
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "有効期限 期限切れ 最大接続数 確認 テスト アカウント 契約"
+msgstr "有効期限 期限切れ 最大接続数 確認 テスト アカウント 契約 接続できない つながらない 繋がらない 接続エラー ログインできない 契約期間 いつまで 何台まで"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider}、または{Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "qrコード ペアリング スマホ 入力 リモコン 面倒"
+msgstr "qrコード ペアリング スマホ 入力 リモコン 面倒 携帯 スマホ連携 文字入力 入力方法 二次元コード"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3061,12 +3061,12 @@ msgstr "QRコードを表示します。読み取れば、アドレスとパス�
 
 #: settings/#use-my-phone-instead
 msgid "The page comes from your TV itself: nothing you type leaves your home network."
-msgstr "ページはテレビ自体が出します。入力した内容は自宅のネットワークの外に出ません。"
+msgstr "ページはテレビ自身が配信します。入力した内容は自宅のネットワークの外に出ません。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide-url
 msgid "epg url xmltv guide address"
-msgstr "epg url xmltv 番組表 アドレス"
+msgstr "epg url xmltv 番組表 アドレス 番組表が出ない 番組表がない 番組表追加 番組表url url入力"
 
 #: settings/#provider-guide-url settings/#add-on-manifest-url settings/#tmdb-api-key
 msgid "Empty"
@@ -3087,7 +3087,7 @@ msgstr "番組表は「<a>{Settings} → {TV guide}</a>」でさらに追加で�
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 エラー ブロック 再生できない user-agent ユーザーエージェント ヘッダー"
+msgstr "403 エラー ブロック 再生できない user-agent ユーザーエージェント ヘッダー 見れない 見られない 何も映らない 再生されない 再生エラー エラーコード"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3104,7 +3104,7 @@ msgstr "映画とTV番組は常にOpenTVの名前で再生します。空欄に�
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-timezone
 msgid "time zone catch-up catchup wrong time archive hours off"
-msgstr "タイムゾーン 時差 見逃し配信 見逃し再生 時刻 ずれ アーカイブ catchup"
+msgstr "タイムゾーン 時差 見逃し配信 見逃し再生 時刻 ずれ アーカイブ catchup 時間がずれる 時間がおかしい 時間が違う 日本時間 時刻設定"
 
 #: settings/#provider-timezone
 msgid "Your device’s time"
@@ -3129,7 +3129,7 @@ msgstr "ご自身で設定したStremioアドオンの映画とTV番組です。
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio アドオン マニフェスト url プラグイン 拡張機能 追加"
+msgstr "stremio アドオン マニフェスト url プラグイン 拡張機能 追加 アドオン追加 追加方法"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "何がいつ放送されるかを表示します。プロバイダーの
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg 番組表 更新 間隔 自動 バックグラウンド"
+msgstr "epg 番組表 更新 間隔 自動 バックグラウンド 番組表更新 自動更新 更新頻度 更新されない 番組表が古い 通信量 ギガ"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3、6、12、24時間"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg 番組表 更新 再読み込み 空 出ない 表示されない"
+msgstr "epg 番組表 更新 再読み込み 空 出ない 表示されない 番組表が出ない 番組表がない 番組表が表示されない 番組表が更新されない 番組表が読み込めない 番組表が途中まで epgが表示されない 出てこない 空白"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3184,7 +3184,7 @@ msgstr "その間にページを離れても、処理は続きます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-one-guide
 msgid "epg download one single guide cancel stop"
-msgstr "epg 番組表 ダウンロード 1つ 個別 キャンセル 中止"
+msgstr "epg 番組表 ダウンロード 1つ 個別 キャンセル 中止 番組表更新 更新方法 更新できない 更新されない 取得できない 読み込めない"
 
 #: settings/#update-one-guide
 msgid "Next to each guide: fetches only this one, and shows how far it is. While it runs, the button says “{Cancel}”."
@@ -3201,7 +3201,7 @@ msgstr "番組表がオンの間だけ使えます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide
 msgid "epg provider guide disable xmltv stalker mac portal"
-msgstr "epg プロバイダー 番組表 無効 xmltv stalker mac ポータル"
+msgstr "epg プロバイダー 番組表 無効 xmltv stalker mac ポータル 番組表が出ない 番組表がない 番組が違う テレビ番組表 消す"
 
 #: settings/#provider-guide
 msgid "The guide of your provider"
@@ -3222,7 +3222,7 @@ msgstr "OpenTVはMACアドレス式ポータルの番組表を読めません。
 #. Not shown: words somebody may type to find this setting
 #: settings/#free-guides
 msgid "free epg uk us usa canada australia xmltv no guide information"
-msgstr "無料 番組表 epg イギリス アメリカ カナダ オーストラリア 番組情報なし"
+msgstr "無料 番組表 epg イギリス アメリカ カナダ オーストラリア 番組情報なし 番組表が出ない 番組表がない 番組情報がない 空白"
 
 #: settings/#free-guides
 msgid "The free guides"
@@ -3243,7 +3243,7 @@ msgstr "第三者のサーバーから取得するため、オンにした場合
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url 番組表 追加 xmltv xml gz アドレス"
+msgstr "epg url 番組表 追加 xmltv xml gz アドレス 番組表が出ない 番組表追加 番組表の入れ方 番組表の出し方 番組表url 番組表設定 日本の番組表 電子番組表 url入力"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3281,7 +3281,7 @@ msgstr "チャンネルごと"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "チャンネル 非表示 削除 消す 不要"
+msgstr "チャンネル 非表示 削除 消す 不要 チャンネル削除方法 チャンネルを消す チャンネル非表示 チャンネルを隠す いらないチャンネル 見ないチャンネル チャンネルが多すぎる 消したチャンネルを戻す 戻す"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3298,7 +3298,7 @@ msgstr "ほかのカテゴリにもあれば、そちらもオフにします。
 #. Not shown: words somebody may type to find this setting
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
-msgstr "お気に入り 星 スター 追加 favorite"
+msgstr "お気に入り 星 スター 追加 favorite お気に入り登録方法 お気に入り追加 お気に入り解除 お気に入り削除 消す よく見る ブックマーク おきにいり"
 
 #: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
 msgid "Off"
@@ -3315,7 +3315,7 @@ msgstr "番組表でチャンネルを長押しするか、プレーヤーで「
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "ロック チャンネル pin 暗証番号 ペアレンタル 子ども 成人向け パスワード"
+msgstr "ロック チャンネル pin 暗証番号 ペアレンタル 子ども 成人向け パスワード 子供 子供に見せない チャイルドロック 視聴制限 視聴年齢制限 パスコード pinコード ロック解除 鍵をかける"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "カテゴリごと"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "非表示 カテゴリ グループ 国 言語 削除 不要"
+msgstr "非表示 カテゴリ グループ 国 言語 削除 不要 カテゴリ削除 外国のチャンネル 海外チャンネル 日本のチャンネルだけ いらないチャンネル 多すぎる 減らす 消す 起動が遅い"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "番組表でカテゴリを長押しして、オフにすることもで
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "一括 非表示 カテゴリ グループ 国 チェック 整理"
+msgstr "一括 非表示 カテゴリ グループ 国 チェック 整理 まとめて 一括削除 全部 いらないチャンネル カテゴリが多すぎる チャンネルが多すぎる 多い 減らす 消す"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "何百ものカテゴリをまとめて整理するとき。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "プレフィックス 接頭辞 国名 タグ 非表示 言語 一括 フィルター"
+msgstr "プレフィックス 接頭辞 国名 タグ 非表示 言語 一括 フィルター 外国のチャンネル 海外チャンネル 日本だけ 国別 まとめて 消す"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "「{Live TV}」「{Shows}」「{Movies}」のカテゴリを、それぞ
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "カテゴリ 非表示 グループ 映画 ドラマ ジャンル アダルト vod"
+msgstr "カテゴリ 非表示 グループ 映画 ドラマ ジャンル アダルト vod カテゴリ削除 消す 隠す いらない 大人向け"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "カテゴリを非表示にしたり再表示したりします。「{Li
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "並べ替え 順番 移動 カテゴリ グループ お気に入り 上に"
+msgstr "並べ替え 順番 移動 カテゴリ グループ お気に入り 上に カテゴリ並び替え 順番変更 順番を変える 入れ替え ソート 一番上"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3425,7 +3425,7 @@ msgstr "よく見るものを一番上に置くとき。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-or-hide-all
 msgid "bulk hide show all categories"
-msgstr "一括 すべて 非表示 表示 カテゴリ"
+msgstr "一括 すべて 非表示 表示 カテゴリ 全部 全部非表示 全部消す まとめて"
 
 #: settings/#show-or-hide-all
 msgid "{Show all} and {Hide all}"
@@ -3446,7 +3446,7 @@ msgstr "テレビやスマホが、同じWi-Fiの別の端末にページを表�
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "チャンネル名 変更 編集 並べ替え ブラウザ パソコン pc web"
+msgstr "チャンネル名 変更 編集 並べ替え ブラウザ パソコン pc web チャンネル並び替え方法 チャンネル並べ替え チャンネルの順番 順番変更 順番を変える 入れ替え 名前変更 名前を変える チャンネル編集"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3467,7 +3467,7 @@ msgstr "チャンネル名を変えられるのはここだけです。リスト
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-categories
 msgid "hide categories browser"
-msgstr "カテゴリ 非表示 オフ グループ ブラウザ パソコン スマホ"
+msgstr "カテゴリ 非表示 オフ グループ ブラウザ パソコン スマホ カテゴリ削除 消す pc"
 
 #: settings/#manager-categories
 msgid "Switch categories off"
@@ -3480,7 +3480,7 @@ msgstr "カテゴリの横にある目のアイコンを押すとオフになり
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "プレイリスト 追加 m3u xtream ブラウザ スマホ 貼り付け"
+msgstr "プレイリスト 追加 m3u xtream ブラウザ スマホ 貼り付け プロバイダー追加 プロバイダーの追加 チャンネルを追加 プレイリスト追加 url入力 コピペ パソコン pc"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3497,7 +3497,7 @@ msgstr "番組表は次の更新で届きます。「<a>{Update all}</a>」で�
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-nas
 msgid "smb nas share browser"
-msgstr "smb nas 共有フォルダ 録画 保存先 ブラウザ パソコン"
+msgstr "smb nas 共有フォルダ 録画 保存先 ブラウザ パソコン 録画先 pc"
 
 #: settings/#manager-nas
 msgid "Recording to NAS"
@@ -3518,7 +3518,7 @@ msgstr "OpenTVの見た目、表示するセクション、再生方法の設定
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "画面配置 タッチ リモコン fire tv stick ファイヤースティック レイアウト 表示がおかしい"
+msgstr "画面配置 タッチ リモコン fire tv stick ファイヤースティック レイアウト 表示がおかしい リモコンが効かない リモコンが反応しない 操作できない 操作しにくい 操作方法 テレビモード スマホモード 画面がおかしい"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "OpenTVがAndroidに、テレビかどうかを確認します。いつ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "テーマ ダークモード 夜 昼 明るい 白 黒 ライトモード"
+msgstr "テーマ ダークモード 夜 昼 明るい 白 黒 ライトモード 夜間モード 白い画面 白くする 画面が暗い 暗くする 背景色 まぶしい 目に優しい 目が疲れる"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback}の「{Appearance}」"
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "カラー テーマ 色 アクセント 着せ替え"
+msgstr "カラー テーマ 色 アクセント 着せ替え 色を変える テーマ変更 画面の色 ボタンの色 デザイン 配色 見た目"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3573,7 +3573,7 @@ msgstr "「{From your wallpaper}」はAndroid 12以降のスマホとタブレ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#pure-black-background
 msgid "amoled dark night"
-msgstr "有機EL amoled 真っ黒 ダーク 夜"
+msgstr "有機EL amoled 真っ黒 ダーク 夜 夜間モード 黒背景 黒くする oled 焼き付き"
 
 #: settings/#pure-black-background
 msgid "Makes the dark background fully black."
@@ -3590,7 +3590,7 @@ msgstr "テーマがダークの間だけ有効です。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#full-screen
 msgid "status bar navigation bar hide immersive fullscreen"
-msgstr "全画面 ステータスバー ナビゲーションバー 隠す フルスクリーン"
+msgstr "全画面 ステータスバー ナビゲーションバー 隠す フルスクリーン 画面いっぱい 全画面にする 全画面にならない 最大化 画面が小さい"
 
 #: settings/#full-screen
 msgid "{Full screen} <em>phone and tablet</em>"
@@ -3611,7 +3611,7 @@ msgstr "テレビにはこのバーがないので、スイッチはありませ
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "拡大 縮小 文字サイズ フォント 大きく 小さく 小さすぎる ズーム"
+msgstr "拡大 縮小 文字サイズ フォント 大きく 小さく 小さすぎる ズーム 文字を大きくする 文字が小さい 文字の大きさ 文字サイズ変更 フォントサイズ 画面サイズ 画面設定 画面を大きく 表示が小さい ボタンが小さい"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3628,7 +3628,7 @@ msgstr "70～130%（5刻み）"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-size
 msgid "zoom scale font text bigger smaller rows more channels"
-msgstr "番組表 拡大 縮小 文字サイズ 行 チャンネル数を増やす"
+msgstr "番組表 拡大 縮小 文字サイズ 行 チャンネル数を増やす 番組表を大きく 番組表を小さく 番組表が見にくい 文字を大きくする 文字を小さくする 文字が小さい 文字の大きさ 見づらい"
 
 #: settings/#guide-size
 msgid "The same for the guide and the channel list only, on top of the interface size."
@@ -3641,7 +3641,7 @@ msgstr "大きな画面で一度に多くのチャンネルを見たいなら、
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "テレビ キーボード gboard 音声入力 文字入力 画面キーボード 言語"
+msgstr "テレビ キーボード gboard 音声入力 文字入力 画面キーボード 言語 日本語入力 漢字 ひらがな 変換 ローマ字 文字が打てない 入力できない 入力方法"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback}の「{Typing}」"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "非表示 映画 ドラマ シリーズ タブ メニュー 削除 vod"
+msgstr "非表示 映画 ドラマ シリーズ タブ メニュー 削除 vod 映画を消す 映画が出ない 映画がない 消す いらない 使わない 映画だけ"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "セクションを隠す前にOpenTVが確認し、必ず1つはオン�
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "言語 日本語 翻訳 英語 表示言語 language"
+msgstr "言語 日本語 翻訳 英語 表示言語 language 言語変更方法 言語切り替え 言語を変える 英語から日本語にする 日本語化 日本語にならない 日本語表示 英語になる"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "変更すると画面が読み込み直されます。チャンネル名
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "重複 チャンネルがない 統合 画質 hd sd fhd 4k 順番 名前 プレイリスト"
+msgstr "重複 チャンネルがない 統合 画質 hd sd fhd 4k 順番 名前 プレイリスト 同じチャンネルが複数 まとめる ダブり チャンネルが消えた チャンネルが足りない チャンネルが減った チャンネル設定"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3725,7 +3725,7 @@ msgstr "{Original playlist}、統合・整理"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-layout
 msgid "epg timeline view rows"
-msgstr "epg タイムライン 表示 リスト 一覧 レイアウト"
+msgstr "epg タイムライン 表示 リスト 一覧 レイアウト リスト表示 一覧表示 表示方法 番組表の見方 番組表設定 番組表が見にくい 番組表が重い アプリが重い 軽くする"
 
 #: settings/#channel-layout
 msgid "The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now."
@@ -3742,7 +3742,7 @@ msgstr "縦向きのスマホでは、常に一覧になります。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "チャンネル数 多く表示 行 小さく コンパクト メニュー"
+msgstr "チャンネル数 多く表示 行 小さく コンパクト メニュー メニューを隠す メニューが邪魔 番組表を小さく 詰める"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "縦向きのスマホでは何も変わりません。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "番号 チャンネル番号 数字入力 リモコン 選局 順番"
+msgstr "番号 チャンネル番号 数字入力 リモコン 選局 順番 番号で選局 番号入力 数字ボタン チャンネル番号を消す"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3776,7 +3776,7 @@ msgstr "数えた番号は、今の一覧内の順番なので、カテゴリや
 #. Not shown: words somebody may type to find this setting
 #: settings/#jump-from-last-to-first
 msgid "loop wrap around endless circular scroll end top bottom"
-msgstr "ループ 端 最後 最初 一周 スクロール"
+msgstr "ループ 端 最後 最初 一周 スクロール 一番下 一番上 巡回"
 
 #: settings/#jump-from-last-to-first
 msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
@@ -3797,7 +3797,7 @@ msgstr "番組表の上のボタンへは、右、次に上を押します。キ
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-preview-channel
 msgid "pip small window mini player browse"
-msgstr "小窓 プレビュー ワイプ ミニプレーヤー pip"
+msgstr "小窓 プレビュー ワイプ ミニプレーヤー pip 小さい画面 子画面 ミニプレイヤー プレビュー設定"
 
 #: settings/#guide-preview-channel
 msgid "The channel you were watching"
@@ -3818,7 +3818,7 @@ msgstr "選択してから映像が切り替わるまでの時間は、「<a>{Wa
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "小さい画面 ワイプ プレビュー pip 重い カクつく"
+msgstr "小さい画面 ワイプ プレビュー pip 重い カクつく プレビューを消す 小窓 子画面 カクカク 番組表が重い 動作が重い 通信量 ギガ"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "プレビューもプロバイダーの接続1つに数えられます�
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "音が出ない ミュート 無音 番組表 プレビュー 音声"
+msgstr "音が出ない ミュート 無音 番組表 プレビュー 音声 音出ない 音でない 音がでない 音がしない 音が聞こえない 音声が出ない 消音 音を消す"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3856,7 +3856,7 @@ msgstr "オフの間、小さな画面のチャンネルは無音です。故障
 #. Not shown: words somebody may type to find this setting
 #: settings/#progress-bars-and-strength-marks
 msgid "signal bars green yellow red dots quality slow"
-msgstr "進行バー 電波 緑 黄色 赤 ドット 品質 重い"
+msgstr "進行バー 電波 緑 黄色 赤 ドット 品質 重い 受信レベル 電波強度 アンテナレベル 番組表が重い 動作が重い アプリが重い 動きが遅い 軽くする サクサク"
 
 #: settings/#progress-bars-and-strength-marks
 msgid "The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor."
@@ -3873,7 +3873,7 @@ msgstr "マークは、チャンネルを視聴またはテストした後に表
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-the-description-first
 msgid "info details plot double press"
-msgstr "番組情報 詳細 あらすじ 2回押し 説明"
+msgstr "番組情報 詳細 あらすじ 2回押し 説明 番組内容 番組詳細 番組説明 誤操作 間違えて押す"
 
 #: settings/#show-the-description-first
 msgid "A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it."
@@ -3886,7 +3886,7 @@ msgstr "見る前に読みたい方や、うっかりチャンネルを開いて
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-history
 msgid "catch-up catchup archive past replay days back"
-msgstr "見逃し配信 見逃し再生 アーカイブ 過去 番組表 遡る 日数"
+msgstr "見逃し配信 見逃し再生 アーカイブ 過去 番組表 遡る 日数 昨日の番組 過去の番組 見逃した番組 さかのぼる"
 
 #: settings/#guide-history
 msgid "How long OpenTV keeps programmes that are over."
@@ -3899,7 +3899,7 @@ msgstr "このバージョンの番組表は今日から始まるため、長く
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "字幕 じまく cc キャプション オフ 常に表示"
+msgstr "字幕 じまく cc キャプション オフ 常に表示 字幕を消す方法 字幕の消し方 字幕が消えない 字幕が出ない 字幕の出し方 字幕のつけ方 字幕を付ける 字幕オフ 字幕が勝手に出る 字幕が邪魔"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3920,7 +3920,7 @@ msgstr "今見ているものには、プレーヤーの<a>{Subtitles}ボタン<
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-devices-caption-style
 msgid "captions font accessibility android style"
-msgstr "字幕 スタイル フォント アクセシビリティ android"
+msgstr "字幕 スタイル フォント アクセシビリティ android 字幕設定 字幕フォント フォント変更 書体"
 
 #: settings/#use-this-devices-caption-style
 msgid "Draws subtitles in the style that is set in Android itself. The rows below change it for OpenTV alone, and switch this off by themselves."
@@ -3929,7 +3929,7 @@ msgstr "Android本体で設定されたスタイルで字幕を表示します�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "字幕 文字サイズ 大きく 小さく 小さすぎる フォント"
+msgstr "字幕 文字サイズ 大きく 小さく 小さすぎる フォント 字幕サイズ 字幕の大きさ 字幕が小さい 字幕が大きい 字幕を大きくする 字幕を小さくする 文字が小さい フォントサイズ"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3946,7 +3946,7 @@ msgstr "50～250%（10刻み）"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-colour
 msgid "captions color font subtitles"
-msgstr "字幕 色 文字色 カラー 黄色 見やすく フォント"
+msgstr "字幕 色 文字色 カラー 黄色 見やすく フォント 字幕の色 字幕が見にくい 字幕が見えない 字幕が読めない 見づらい 色を変える"
 
 #: settings/#subtitle-colour
 msgid "“{As sent}” keeps the colours of the channel: some give every speaker a colour of their own."
@@ -3959,7 +3959,7 @@ msgstr "{Yellow}は明るい映像でも読みやすく、{Grey}は暗い部屋�
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-background
 msgid "captions box shade black bar subtitles hard to read"
-msgstr "字幕 背景 黒帯 影 読みにくい"
+msgstr "字幕 背景 黒帯 影 読みにくい 字幕の背景 字幕背景 字幕が見にくい 字幕が見えない 見づらい"
 
 #: settings/#subtitle-background
 msgid "What is behind the letters."
@@ -3972,7 +3972,7 @@ msgstr "明るい映像で字幕が読めないとき。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-edge
 msgid "captions border stroke font subtitles"
-msgstr "字幕 縁取り 枠 影 フォント"
+msgstr "字幕 縁取り 枠 影 フォント 字幕が見にくい ふちどり アウトライン"
 
 #: settings/#subtitle-edge
 msgid "A line or a shadow around the letters, so that they stand out."
@@ -3981,7 +3981,7 @@ msgstr "文字が目立つように、周りに線や影を付けます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "字幕 位置 高さ 上下 移動"
+msgstr "字幕 位置 高さ 上下 移動 字幕の位置 字幕位置 字幕が邪魔 字幕を上に 下げる かぶる 被る"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "画像として字幕を送るチャンネルや、位置を指定する
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "イントロ あらすじ オープニング スキップ 飛ばす 自動"
+msgstr "イントロ あらすじ オープニング スキップ 飛ばす 自動 オープニングを飛ばす オープニングスキップ イントロスキップ 自動スキップ op 主題歌"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4023,7 +4023,7 @@ msgstr "位置の情報は、ファイル自体かメディアサーバーから
 #. Not shown: words somebody may type to find this setting
 #: settings/#look-up-intro-times
 msgid "introdb online internet intro"
-msgstr "introdb オンライン インターネット イントロ オープニング 自動 スキップ"
+msgstr "introdb オンライン インターネット イントロ オープニング 自動 スキップ op スキップできない スキップボタンが出ない 飛ばせない"
 
 #: settings/#look-up-intro-times
 msgid "Asks IntroDB, a free public list, where the intro of an episode is."
@@ -4040,7 +4040,7 @@ msgstr "TV番組の公開番号、シーズン、エピソードを送ります�
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "起動 自動再生 前回のチャンネル 最後に見た 立ち上げ"
+msgstr "起動 自動再生 前回のチャンネル 最後に見た 立ち上げ 起動時のチャンネル 起動設定 最後のチャンネル 電源を入れたら すぐに再生"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4057,7 +4057,7 @@ msgstr "{Settings} → {Display & playback}の「{Playback}」"
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-live-tv-on-favourites
 msgid "favorites start startup launch home"
-msgstr "お気に入り 起動 ホーム 最初の画面 最初に表示 ライブtv"
+msgstr "お気に入り 起動 ホーム 最初の画面 最初に表示 ライブtv 起動時 起動画面 起動設定 ホーム画面 お気に入り一覧"
 
 #: settings/#open-live-tv-on-favourites
 msgid "Live TV opens on your favourites instead of the first category."
@@ -4070,7 +4070,7 @@ msgstr "お気に入りがない間は、最初のカテゴリで開きます。
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "終了 閉じる 確認 戻るボタン アプリを終了 終了確認"
+msgstr "終了 閉じる 確認 戻るボタン アプリを終了 終了確認 終了方法 アプリ終了 終了できない 閉じ方 終わる やめる"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4079,7 +4079,7 @@ msgstr "最初の画面で「戻る」を押すと、終了するか確認しま
 #. Not shown: words somebody may type to find this setting
 #: settings/#play-channels-in-an-external-player
 msgid "vlc mx player other app default player"
-msgstr "vlc mx player 外部プレーヤー 別のアプリ 既定"
+msgstr "vlc mx player 外部プレーヤー 別のアプリ 既定 外部プレイヤー 別のアプリで再生 他のアプリ 別のプレーヤー 外部アプリ デフォルト"
 
 #: settings/#play-channels-in-an-external-player
 msgid "A live channel opens in another video app on your device, such as VLC or MX Player."
@@ -4096,7 +4096,7 @@ msgstr "ここで一度だけ見たいときは、チャンネルを長押しし
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
 msgid "channel up down reverse remote ch+ ch- swap zap"
-msgstr "チャンネル 上下 逆 反転 リモコン ch+ ch- 入れ替え"
+msgstr "チャンネル 上下 逆 反転 リモコン ch+ ch- 入れ替え 上下が逆 逆になる 反対 チャンネル切替"
 
 #: settings/#invert-channel-change-buttons
 msgid "Swaps what CH+ and CH− do. At the start CH+ goes to the next channel in the list and CH− to the one before."
@@ -4113,7 +4113,7 @@ msgstr "矢印ボタンには<a>専用のページ</a>があります。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "フレームレート リフレッシュレート カクつき 映像がなめらか 50hz 60hz 24p afr"
+msgstr "フレームレート リフレッシュレート カクつき 映像がなめらか 50hz 60hz 24p afr 映像がカクカクする かくかく かくつく 滑らか ガクガク 残像 ぬるぬる スポーツ"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "切り替え時に一瞬画面が暗くなるテレビもあります。
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "音ズレ 音声の遅延 リップシンク 早い 遅い bluetooth サウンドバー"
+msgstr "音ズレ 音声の遅延 リップシンク 早い 遅い bluetooth サウンドバー 音ずれ 音づれ 音がずれる 音がズレる 音と映像が合わない 口と音が合わない イヤホン ヘッドフォン ブルートゥース スピーカー"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "この端末のすべての再生に適用されます。プレーヤー
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "バッファ バッファリング 止まる カクカク 重い 読み込み 回線が遅い buffering"
+msgstr "バッファ バッファリング 止まる カクカク 重い 読み込み 回線が遅い buffering 動画が止まる 画面が止まった 画面が固まる 音が途切れる ぐるぐる 読み込み中 読み込まない 読み込みが遅い ネットが遅い"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4184,7 +4184,7 @@ msgstr "映画は次に開くものから反映されます。ライブTVはOpen
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "ハードウェア ソフトウェア デコーダー 緑の画面 黒い画面 コーデック hevc h265 ノイズ"
+msgstr "ハードウェア ソフトウェア デコーダー 緑の画面 黒い画面 コーデック hevc h265 ノイズ 画面真っ暗 真っ暗 画面が黒い ブラックアウト 映像が映らない 音だけ 画面が緑 画面が乱れる ブロックノイズ ちらつく"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "処理は遅くなり、非力なボックスでは4Kが再生できな�
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb ポスター 画像 ジャケット 出演者 あらすじ メタデータ"
+msgstr "tmdb ポスター 画像 ジャケット 出演者 あらすじ メタデータ 画像が出ない ポスターが出ない 画像が表示されない サムネイル 俳優 映画の説明"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "キーは、TMDBのサイトで登録して取得します。貼り付�
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "スリープ 自動オフ 寝る前 タイマー 電源を切る"
+msgstr "スリープ 自動オフ 寝る前 タイマー 電源を切る オフタイマー 切タイマー おやすみタイマー タイマー設定 寝落ち 自動で消える 自動で切れる 自動電源オフ 1時間後に消える 寝ながら見る"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4243,7 +4243,7 @@ msgstr "チャンネル切り替え、プレビュー、テレビ起動時の動
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-tuning
 msgid "zap zapping channel change speed slow fast delay"
-msgstr "ザッピング チャンネル切り替え 速さ 遅い 速い 待ち時間"
+msgstr "ザッピング チャンネル切り替え 速さ 遅い 速い 待ち時間 切り替えが遅い 切り替わりが遅い 切り替わらない チャンネル切替 反応が遅い もっさり もたつく サクサク"
 
 #: settings/#wait-before-tuning
 msgid "350 ms"
@@ -4268,7 +4268,7 @@ msgstr "{Instant}、150ミリ秒、350ミリ秒、700ミリ秒、1.2秒"
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
 msgid "delay small picture pip browse"
-msgstr "プレビュー 小窓 遅延 待ち時間 pip"
+msgstr "プレビュー 小窓 遅延 待ち時間 pip プレビューが遅い"
 
 #: settings/#wait-before-previewing
 msgid "700 ms"
@@ -4293,7 +4293,7 @@ msgstr "プレビューが<a>選択中のチャンネルに追従する</a>場�
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "自動起動 起動時 電源オン 立ち上げ オートスタート"
+msgstr "自動起動 起動時 電源オン 立ち上げ オートスタート 自動で起動 起動設定 電源を入れたら テレビをつけたら 勝手に起動 ホーム画面"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "Androidではこれに「他のアプリの上に重ねて表示」の�
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "リマインダー 通知 お知らせ アラーム 早め"
+msgstr "リマインダー 通知 お知らせ アラーム 早め 通知設定 通知時間 何分前 5分前 リマインド"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "<a>チャンネルを切り替える</a>リマインダーは、常に�
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "通知 権限 許可 リマインダーが来ない 鳴らない 遅れる"
+msgstr "通知 権限 許可 リマインダーが来ない 鳴らない 遅れる 通知が来ない 通知されない 通知が出ない 通知オフ 通知を切る 通知設定"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4352,7 +4352,7 @@ msgstr "リマインダーには通知と正確なアラームが必要です。
 #. Not shown: words somebody may type to find this setting
 #: settings/#upcoming-reminders
 msgid "list cancel delete reminder"
-msgstr "一覧 キャンセル 削除 予約 リマインダー 通知"
+msgstr "一覧 キャンセル 削除 予約 リマインダー 通知 予約一覧 予約確認 確認 予約取り消し 予約取消 通知を消す 消す"
 
 #: settings/#upcoming-reminders
 msgid "The reminders that are still to come, with a button to cancel each."
@@ -4361,7 +4361,7 @@ msgstr "これから通知されるリマインダーの一覧で、それぞれ
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "ボタン割り当て 十字キー 矢印キー 方向キー カスタマイズ ショートカット"
+msgstr "ボタン割り当て 十字キー 矢印キー 方向キー カスタマイズ ショートカット チャンネルが勝手に変わる リモコン設定 ボタン設定 ボタン変更 キー設定 カーソルキー 誤操作 押し間違い"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4377,7 +4377,7 @@ msgstr "ライブチャンネルを全画面で表示中の、4つの矢印ボ�
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
-msgstr "うっかりチャンネルが変わる、または前のリモコンにあった機能がほしいとき。"
+msgstr "うっかりチャンネルを変えてしまう、または前のリモコンにあった機能がほしいとき。"
 
 #: settings/#remote-buttons
 msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Play / Pause, {Info}, {Do nothing}"
@@ -4398,7 +4398,7 @@ msgstr "プロバイダー、番組表、お気に入り、非表示や名前変
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "書き出し 保存 設定 バックアップ ファイル usb エクスポート"
+msgstr "書き出し 保存 設定 バックアップ ファイル usb エクスポート バックアップ方法 設定を保存 引き継ぎ データ移行 機種変更 スマホ買い替え 買い換え 初期化 再インストール"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4411,7 +4411,7 @@ msgstr "端末の買い替えやアンインストールの前、そしてとき
 #. Not shown: words somebody may type to find this setting
 #: settings/#include-provider-logins
 msgid "password username login backup secret"
-msgstr "パスワード ユーザー名 ログイン情報 バックアップ 秘密"
+msgstr "パスワード ユーザー名 ログイン情報 バックアップ 秘密 セキュリティ 個人情報"
 
 #: settings/#include-provider-logins
 msgid "Puts your usernames, passwords and MAC addresses in the file as well, the login of your NAS too."
@@ -4428,7 +4428,7 @@ msgstr "暗号化されず平文で入るため、ファイルを手に入れた
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "読み込み 復元 インポート バックアップ 新しい端末 移行 引っ越し"
+msgstr "読み込み 復元 インポート バックアップ 新しい端末 移行 引っ越し 引き継ぎ データ移行 機種変更 新しいテレビ 新しいスマホ スマホ買い替え 設定を戻す 設定が消えた 再インストール"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4466,7 +4466,7 @@ msgstr "OpenTVの録画、ライブTVの一時停止、保存先の設定です�
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "電池の最適化 スタンバイ スリープ 録画が止まる バッテリー doze"
+msgstr "電池の最適化 スタンバイ スリープ 録画が止まる バッテリー doze 予約録画できない 録画出来ない 録画されない 録画が始まらない 録画失敗 録画が途中で切れる 電源オフ テレビを消す 録画できません"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4491,7 +4491,7 @@ msgstr "Google TVにはこのスイッチがなく、ページにもそう表示
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-about-this-when-i-record
 msgid "battery prompt question background"
-msgstr "電池 確認 ダイアログ 質問 バックグラウンド"
+msgstr "電池 確認 ダイアログ 質問 バックグラウンド ポップアップ"
 
 #: settings/#ask-about-this-when-i-record
 msgid "Asks for that permission when you start a recording and it is missing."
@@ -4504,7 +4504,7 @@ msgstr "Google Play版にはありません。アプリからの確認が認め�
 #. Not shown: words somebody may type to find this setting
 #: settings/#recording-on
 msgid "disable recording dvr pvr record button hide"
-msgstr "録画 無効 オフ ボタン 非表示 dvr pvr"
+msgstr "録画 無効 オフ ボタン 非表示 dvr pvr 録画設定 録画機能 録画ボタン 使わない 消す"
 
 #: settings/#recording-on
 msgid "Switched off, every record button and the list of recordings disappear."
@@ -4525,7 +4525,7 @@ msgstr "何も削除されません。予約録画は残りますが、オンに
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "早めに開始 余白 録画開始 頭切れ 前倒し"
+msgstr "早めに開始 余白 録画開始 頭切れ 前倒し 最初が切れる 始まりが切れる 頭が切れる 冒頭"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "0～30分"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "遅めに終了 延長 最後が切れる 余白 録画終了"
+msgstr "遅めに終了 延長 最後が切れる 余白 録画終了 録画延長 野球中継延長 放送延長 最後まで録画 途中で切れる 終わりが切れる 録画時間変更"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "0～60分"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "チャンネル切り替え 録画 接続1つ 中断 自動"
+msgstr "チャンネル切り替え 録画 接続1つ 中断 自動 裏番組 裏番組録画 裏録 録画中に他のチャンネル 録画しながら別の番組 同時録画 ダブル録画 勝手に変わる"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "切り替えるのは本体に保存する録画だけで、NASやUSBド
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "タイムシフト 追っかけ再生 一時停止 巻き戻し ライブ timeshift"
+msgstr "タイムシフト 追っかけ再生 一時停止 巻き戻し ライブ timeshift 巻き戻しできない 一時停止できない 巻き戻す 巻戻し 早戻し 早送り 追いかけ再生 生放送を止める テレビを一時停止"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4593,7 +4593,7 @@ msgstr "チャンネル自体に巻き戻し機能があれば、それを使い
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
 msgid "timeshift buffer length storage space"
-msgstr "タイムシフト バッファ 長さ 容量 空き"
+msgstr "タイムシフト バッファ 長さ 容量 空き 巻き戻し時間 何分"
 
 #: settings/#rewind-buffer
 msgid "30 minutes"
@@ -4614,7 +4614,7 @@ msgstr "「<a>{Pause & rewind live TV}</a>」がオンの間だけ表示され�
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "内部ストレージ 録画の保存場所 どこ 容量 空き"
+msgstr "内部ストレージ 録画の保存場所 どこ 容量 空き 録画はどこ 録画先 録画保存先 録画設定 容量不足 容量いっぱい"
 
 #: settings/#save-to-device
 msgid "Chosen"
@@ -4635,7 +4635,7 @@ msgstr "OpenTVをアンインストールすると、Androidがそれらも削�
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-smb
 msgid "nas synology windows share network folder smb samba"
-msgstr "nas synology windows 共有 ネットワーク フォルダ smb samba"
+msgstr "nas synology windows 共有 ネットワーク フォルダ smb samba 録画先 録画保存先 接続できない 容量不足 パソコン pc"
 
 #: settings/#save-to-smb
 msgid "A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login."
@@ -4656,7 +4656,7 @@ msgstr "「{Test connection}」は、サーバー、共有、ログインを確�
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-nfs
 msgid "nas nfs linux truenas unraid network"
-msgstr "nas nfs linux truenas unraid ネットワーク"
+msgstr "nas nfs linux truenas unraid ネットワーク 録画先 録画保存先"
 
 #: settings/#save-to-nfs
 msgid "The same over NFS version 3, for a Synology, TrueNAS or Linux. “{Show its shared folders}” lists what the NAS has to offer."
@@ -4669,7 +4669,7 @@ msgstr "NAS側の設定で、この端末の書き込みと「non-privileged por
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "usbメモリ ハードディスク 外付け ストレージ exfat fat32 sdカード"
+msgstr "usbメモリ ハードディスク 外付け ストレージ exfat fat32 sdカード 外付けhdd 録画用ハードディスク ssd 録画 録画先 録画保存先 容量不足 認識しない 使えない"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "PINと、それで隠すものの設定です。家族向けのロック
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "暗証番号 パスワード ロック 子ども 保護者 忘れた ペアレンタル"
+msgstr "暗証番号 パスワード ロック 子ども 保護者 忘れた ペアレンタル 子供 こども チャイルドロック 視聴制限 視聴年齢制限 pinコード パスコード ロック解除 暗証番号を忘れた"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "PINを入力すると、「{Change PIN}」と「{Remove PIN}」もここ
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "アダルト 成人向け 18禁 非表示 カテゴリ 子ども ブロック"
+msgstr "アダルト 成人向け 18禁 非表示 カテゴリ 子ども ブロック 子供 大人向け r18 視聴制限 視聴年齢制限 アダルトチャンネル 見せたくない 隠す 消す"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4720,7 +4720,7 @@ msgstr "映画とTV番組は、「<a>{Categories}</a>」でカテゴリを非表
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-hidden-now-this-session
 msgid "unlock temporarily session show adult"
-msgstr "一時的に表示 解除 成人向け ロック解除 非表示 カテゴリ"
+msgstr "一時的に表示 解除 成人向け ロック解除 非表示 カテゴリ 隠したチャンネル 元に戻す 再表示 アダルト ロックを外す"
 
 #: settings/#show-hidden-now-this-session
 msgid "Shows the hidden categories for now. When OpenTV starts again, they are hidden again."
@@ -4733,7 +4733,7 @@ msgstr "自分の端末同士を、自宅のWi-Fiで同期します。アカウ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "移行 コピー 引っ越し 2台目 新しい端末 クローン 設定を移す"
+msgstr "移行 コピー 引っ越し 2台目 新しい端末 クローン 設定を移す 引き継ぎ 設定を引き継ぐ データ引継ぎ データ移行 機種変更 スマホ買い替え 新しいテレビ 別のテレビ 設定をコピー"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4754,7 +4754,7 @@ msgstr "自分の端末だけに使ってください。コピーした内容を
 #. Not shown: words somebody may type to find this setting
 #: settings/#share-history
 msgid "watch history favourites resume another tv"
-msgstr "視聴履歴 お気に入り 続きから 別のテレビ 共有"
+msgstr "視聴履歴 お気に入り 続きから 別のテレビ 共有 続きを見る 続きから見る 再生履歴 他のテレビ 引き継ぎ お気に入りが消えた お気に入りの移行"
 
 #: settings/#share-history
 msgid "Shares only what you have watched, your favourites and your hidden channels, for a few minutes and behind a code."
@@ -4767,7 +4767,7 @@ msgstr "別の部屋で映画の続きを見るときに。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#receive
 msgid "code receive import from other device"
-msgstr "コード 受信 受け取る 取り込み 別の端末"
+msgstr "コード 受信 受け取る 取り込み 別の端末 引き継ぎ 設定を引き継ぐ 移行 コード入力"
 
 #: settings/#receive
 msgid "On the other device: choose the one that is sharing, and type its code. If the list stays empty, “{Type in its address}” lets you enter it by hand."
@@ -4784,7 +4784,7 @@ msgstr "新しい端末では、最初の画面の「{Copy from another device}�
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas クラウド 同期 smb nfs 全端末"
+msgstr "nas クラウド 同期 smb nfs 全端末 同期されない 同期できない 複数のテレビ"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4801,7 +4801,7 @@ msgstr "追加するだけです。削除したお気に入りは、別の端末
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-sync-when-the-app-opens
 msgid "automatic sync startup nas"
-msgstr "自動同期 同期 起動時 自動 nas お気に入り 視聴履歴"
+msgstr "自動同期 同期 起動時 自動 nas お気に入り 視聴履歴 同期されない 複数のテレビ クラウド"
 
 #: settings/#auto-sync-when-the-app-opens
 msgid "Does this by itself each time OpenTV opens."
@@ -4814,7 +4814,7 @@ msgstr "チャンネルが止まる原因が回線、プロバイダー、チャ
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "止まる フリーズ バッファリング カクカク 自動修復 改善"
+msgstr "止まる フリーズ バッファリング カクカク 自動修復 改善 動画が止まる よく止まる 途中で止まる 画面が動かない 途切れ途切れ ぐるぐる くるくる ローディング ロード中 ラグ"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "終わるまでこのページのままにしてください。録画中
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "速度測定 スピードテスト ネット mbps 接続 wifi 遅い"
+msgstr "速度測定 スピードテスト ネット mbps 接続 wifi 遅い 回線速度 通信速度 ネット速度 ネットが遅い 回線が遅い 電波が悪い つながらない ワイファイ"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "中立のサーバーを使って回線の速度を測り、HD、フルH
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "プロバイダー サーバー 落ちている 遅い ping"
+msgstr "プロバイダー サーバー 落ちている 遅い ping 落ちてる サーバーダウン サーバーエラー 接続できない つながらない 繋がらない 障害"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4849,7 +4849,7 @@ msgstr "各プロバイダーのサーバーの応答の速さです。横には
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-copies
 msgid "best copy quality compare fhd hd sd backup"
-msgstr "最適なコピー 画質 比較 fhd hd sd 予備"
+msgstr "最適なコピー 画質 比較 fhd hd sd 予備 画質が悪い 高画質 きれい"
 
 #: settings/#test-copies
 msgid "Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “{Choose a different channel}” picks another."
@@ -4858,7 +4858,7 @@ msgstr "1つのチャンネルの各コピー（最大6つ）を数秒ずつ再�
 #. Not shown: words somebody may type to find this setting
 #: settings/#does-a-vpn-help
 msgid "vpn throttling isp slow down blocked"
-msgstr "vpn 速度制限 回線 遅くされる ブロック"
+msgstr "vpn 速度制限 回線 遅くされる ブロック 規制 通信制限"
 
 #: settings/#does-a-vpn-help
 msgid "Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer."
@@ -4871,7 +4871,7 @@ msgstr "インターネット会社がチャンネルを遅くしていると思
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "最適化 ストリーム テスト 画質 コピー サーバー 止まる"
+msgstr "最適化 ストリーム テスト 画質 コピー サーバー 止まる 特定のチャンネルだけ 途切れる 不安定 画質が悪い"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4909,7 +4909,7 @@ msgstr "「{Everything}」は数晩かかることがあります。お気に入
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-every-night-at-3-am
 msgid "automatic night schedule optimise"
-msgstr "自動 夜間 深夜 3時 スケジュール 最適化 テスト"
+msgstr "自動 夜間 深夜 3時 スケジュール 最適化 テスト 夜中 寝ている間"
 
 #: settings/#run-every-night-at-3-am
 msgid "Tests at night whatever has waited longest, and stops by morning."
@@ -4935,7 +4935,7 @@ msgstr "何かテストするまでは変わりません。「{Clear results}」
 #. Not shown: words somebody may type to find this setting
 #: settings/#switch-streams-automatically
 msgid "automatic switch copy quality changes by itself buffering"
-msgstr "自動切り替え コピー 画質が勝手に変わる 止まる バッファリング"
+msgstr "自動切り替え コピー 画質が勝手に変わる 止まる バッファリング 勝手に切り替わる 画質が落ちる 画質が悪くなる"
 
 #: settings/#switch-streams-automatically
 msgid "When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back."
@@ -4948,7 +4948,7 @@ msgstr "自分で決めたい場合はオフにします。その場合は、切
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-stream-stats-while-watching
 msgid "stats overlay bitrate fps codec info nerds debug"
-msgstr "統計 情報表示 ビットレート fps コーデック デバッグ"
+msgstr "統計 情報表示 ビットレート fps コーデック デバッグ 画面の数字 数字を消す 通信速度"
 
 #: settings/#show-stream-stats-while-watching
 msgid "Figures in the corner while you watch: speed, buffer, pictures left out and more. “{Stats}” in the player switches the same thing."
@@ -4978,7 +4978,7 @@ msgstr "バージョン、ライセンス、プロジェクトへのリンクで
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "アップデート 更新 バージョン 最新 アップグレード"
+msgstr "アップデート 更新 バージョン 最新 アップグレード アプデ バージョンアップ 最新版 アプリの更新 自動アップデート アップデート方法 アップデートできない 更新できない"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "OpenTVはときどき自動でも確認します。Google Play版はGoog
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github 不具合 機能要望 ライセンス gpl"
+msgstr "github 不具合 機能要望 ライセンス gpl バグ お問い合わせ サポート 連絡先 アプリが落ちる アプリが固まる 起動しない 強制終了 オープンソース"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5012,7 +5012,7 @@ msgstr "新しいOpenTVが最初にたずねることです。テレビでは「
 #. Not shown: words somebody may type to find this setting
 #: settings/#set-up-from-phone
 msgid "qr code pairing phone setup login remote typing"
-msgstr "qrコード ペアリング スマホで設定 ログイン リモコン 入力"
+msgstr "qrコード ペアリング スマホで設定 ログイン リモコン 入力 スマホで入力 url入力 携帯 スマホ連携 文字入力 二次元コード"
 
 #: settings/#set-up-from-phone
 msgid "Shown on a TV"
@@ -5037,7 +5037,7 @@ msgstr "スマホとテレビは同じWi-Fiに接続してください。「{Typ
 #. Not shown: words somebody may type to find this setting
 #: settings/#how-will-you-use-opentv
 msgid "tv phone mode remote touch"
-msgstr "テレビ スマホ モード リモコン タッチ"
+msgstr "テレビ スマホ モード リモコン タッチ テレビモード スマホモード 初期設定 最初の設定"
 
 #: settings/#how-will-you-use-opentv
 msgid "The same choice as <a>{Interface mode}</a> in the settings: TV for a remote, or Phone / tablet for your fingers."
@@ -5050,7 +5050,7 @@ msgstr "最初の画面"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "移行 クローン 2台目 新しいボックス 引っ越し"
+msgstr "移行 クローン 2台目 新しいボックス 引っ越し 引き継ぎ データ移行 機種変更 スマホ買い替え 新しいテレビ 新しいスマホ 別のテレビ 二台目"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "2台目のテレビや新しいボックスに。1分ほどで終わり�
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "バックアップ 復元 読み込み インポート 新しい端末 引っ越し"
+msgstr "バックアップ 復元 読み込み インポート 新しい端末 引っ越し 復元方法 引き継ぎ データ移行 機種変更 新しいテレビ 設定が消えた 元に戻す"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "バーと一覧"
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "再読み込み 更新 チャンネル 番組表 ない 空"
+msgstr "再読み込み 更新 チャンネル 番組表 ない 空 チャンネルがない チャンネルが出ない 出ない チャンネルが消えた チャンネルが表示されない プレイリスト更新 更新されない 最新 キャッシュ"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,7 +5101,7 @@ msgstr "ライブTV：番組表の上、または左の一覧内"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "明日 昨日 日付 時間 移動"
+msgstr "明日 昨日 日付 時間 移動 今日の番組 明日の番組 昨日の番組 来週 1週間 曜日 次の日 前の日"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
@@ -5114,7 +5114,7 @@ msgstr "今日から始まり、プロバイダーが配信していれば6日�
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "プロバイダー プレイリスト 絞り込み 切り替え フィルター 番組表"
+msgstr "プロバイダー プレイリスト 絞り込み 切り替え フィルター 番組表 プロバイダー切り替え プレイリスト切り替え"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5127,7 +5127,7 @@ msgstr "プロバイダーが複数ある場合に表示されます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#hold-category
 msgid "hide category long press group"
-msgstr "非表示 カテゴリ 長押し グループ 消す オフ"
+msgstr "非表示 カテゴリ 長押し グループ 消す オフ カテゴリ削除 カテゴリを消す いらない"
 
 #: settings/#hold-category
 msgid "Hold a category"
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → チャンネルをOKか指で長押し"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "長押し お気に入り 星 順番 並べ替え 移動"
+msgstr "長押し お気に入り 星 順番 並べ替え 移動 お気に入り並び替え お気に入りの順番 チャンネルの並び替え 順番変更 順番を変える お気に入り登録 お気に入り解除 お気に入り削除"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5174,7 +5174,7 @@ msgstr "よく見るチャンネルを好きな順に。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-external
 msgid "vlc mx player long press"
-msgstr "vlc mx player 長押し 外部アプリ"
+msgstr "vlc mx player 長押し 外部アプリ 外部プレイヤー 別のアプリで再生 別のプレーヤー 他のアプリ"
 
 #: settings/#guide-external
 msgid "Plays the channel in another video app, once."
@@ -5183,7 +5183,7 @@ msgstr "チャンネルを別の動画アプリで一度だけ再生します。
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "番組表 時刻がずれる 1時間 早い 遅い タイムゾーン 時差 長押し"
+msgstr "番組表 時刻がずれる 1時間 早い 遅い タイムゾーン 時差 長押し 番組表がずれる 番組表ずれ epgずれ 時間がずれる 1時間ずれる 9時間ずれる 日本時間 時間がおかしい 番組表の時間が違う"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5204,7 +5204,7 @@ msgstr "同じ番組表を使う全チャンネルに適用されます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#choose-this-channels-guide
 msgid "epg no information missing wrong guide assign map match long press"
-msgstr "番組情報なし 間違った番組表 割り当て 手動 照合 長押し epg"
+msgstr "番組情報なし 間違った番組表 割り当て 手動 照合 長押し epg 番組表が出ない 番組情報がない 番組名が出ない 番組が違う 違う番組 番組表が違う 空白"
 
 #: settings/#choose-this-channels-guide
 msgid "Picks the guide by hand. Search for the channel’s name and choose the entry that fits."
@@ -5221,7 +5221,7 @@ msgstr "「{Match automatically again}」でOpenTVの自動選択に戻ります
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-to-multiview
 msgid "split screen several channels long press"
-msgstr "画面分割 複数チャンネル 同時 マルチビュー 2画面 長押し"
+msgstr "画面分割 複数チャンネル 同時 マルチビュー 2画面 長押し 二画面 二つの画面 分割画面 同時に見る 同時視聴 並べて見る 4画面"
 
 #: settings/#add-to-multiview
 msgid "Puts the channel next to others on one screen, see <a>{Multiview}</a>."
@@ -5234,7 +5234,7 @@ msgstr "端末が2チャンネルを同時に再生できる場合に表示さ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-whats-on-now
 msgid "long press dvr record"
-msgstr "長押し 録画 今すぐ録画 放送中 番組 dvr"
+msgstr "長押し 録画 今すぐ録画 放送中 番組 dvr 録画方法 録画の仕方 今見てる番組"
 
 #: settings/#record-whats-on-now
 msgid "Record what’s on now"
@@ -5255,7 +5255,7 @@ msgstr "番組を押す"
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-from
 msgid "quality provider recording source hd sd"
-msgstr "画質 プロバイダー 録画元 hd sd"
+msgstr "画質 プロバイダー 録画元 hd sd 録画の画質 録画設定 高画質"
 
 #: settings/#record-from
 msgid "Which provider and which quality a recording uses, when a channel is there more than once."
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → 番組表の番組を押す"
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "録画予約 予約 タイマー録画 あとで 番組表から録画 dvr"
+msgstr "録画予約 予約 タイマー録画 あとで 番組表から録画 dvr 録画予約方法 番組予約 予約録画 予約の仕方 録画 録画方法 録画のやり方 裏番組"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "「<a1>{Start early}</a1>」と「<a2>{End late}</a2>」で、前後に�
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "見逃し配信 見逃し再生 追っかけ再生 過去の番組 最初から見る アーカイブ catchup"
+msgstr "見逃し配信 見逃し再生 追っかけ再生 過去の番組 最初から見る アーカイブ catchup 見逃した番組 昨日の番組 録画し忘れ 後から見る"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "プロバイダーがアーカイブを保持するチャンネルだけ
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "リマインダー 通知 お知らせ アラーム 番組開始 見忘れ"
+msgstr "リマインダー 通知 お知らせ アラーム 番組開始 見忘れ 視聴予約 番組予約 リマインド"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5303,7 +5303,7 @@ msgstr "OpenTVのどの画面を開いていても、ほかのアプリを使っ
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me-and-switch
 msgid "autotune switch channel reminder automatically"
-msgstr "自動切り替え チャンネル リマインダー 視聴予約 自動選局"
+msgstr "自動切り替え チャンネル リマインダー 視聴予約 自動選局 番組予約 勝手に変わる"
 
 #: settings/#remind-me-and-switch
 msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
@@ -5316,7 +5316,7 @@ msgstr "別のアプリが画面にある場合は、通知だけのこともあ
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "シリーズ録画 毎日 毎週 繰り返し録画 定期録画 連続ドラマ タイマー"
+msgstr "シリーズ録画 毎日 毎週 繰り返し録画 定期録画 連続ドラマ タイマー 毎週録画 毎週予約 毎日録画 連ドラ予約 自動録画 連続録画 ドラマ録画 アニメ録画 曜日指定"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "常にすべてのボタンが出るわけではありません。チャ
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "タイムシフト 一時停止 巻き戻し 早送り ライブに戻る timeshift"
+msgstr "タイムシフト 一時停止 巻き戻し 早送り ライブに戻る timeshift 巻き戻しできない 一時停止できない 早送りできない 巻き戻す 巻戻し 追いかけ再生 ポーズ 30秒戻る"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "「{Rewind}」と「{Forward}」には「<a>{Pause & rewind live TV}</a>
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "番組情報 あらすじ 詳細 番組説明 次の番組 epg"
+msgstr "番組情報 あらすじ 詳細 番組説明 次の番組 epg 番組内容 番組詳細 今やってる番組 番組名 画面表示"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5367,7 +5367,7 @@ msgstr "放送中の番組と説明、次の番組を表示します。自動で
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-channels
 msgid "list zap overlay"
-msgstr "チャンネル一覧 ザッピング 選局 重ねて表示 リスト 切り替え"
+msgstr "チャンネル一覧 ザッピング 選局 重ねて表示 リスト 切り替え チャンネルリスト チャンネル切り替え チャンネル表 裏番組 番組一覧"
 
 #: settings/#player-channels
 msgid "Your list of channels on top of the picture, so that you can pick one without leaving."
@@ -5376,7 +5376,7 @@ msgstr "映像の上にチャンネル一覧を出し、画面を離れずに選
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "前のチャンネル 戻る 切り替え recall last"
+msgstr "前のチャンネル 戻る 切り替え recall last リコール さっきのチャンネル"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5389,7 +5389,7 @@ msgstr "同じ時間の2試合を行き来しながら見たいとき。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#number
 msgid "channel number keypad dial"
-msgstr "番号 チャンネル番号 数字入力 テンキー 選局"
+msgstr "番号 チャンネル番号 数字入力 テンキー 選局 番号で選局 番号入力 数字ボタン ダイレクト選局"
 
 #: settings/#number
 msgid "Type a channel’s number on the screen."
@@ -5402,7 +5402,7 @@ msgstr "リモコンの数字キーでも同じです。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-favourite
 msgid "star favorite"
-msgstr "お気に入り 星 スター 登録 favorite"
+msgstr "お気に入り 星 スター 登録 favorite お気に入り登録方法 お気に入り追加 お気に入り解除 お気に入りから削除 消す"
 
 #: settings/#player-favourite
 msgid "Makes the channel a favourite, or takes it off the list."
@@ -5411,7 +5411,7 @@ msgstr "チャンネルをお気に入りに登録、または解除します。
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "字幕 じまく キャプション 言語 オフ オン cc"
+msgstr "字幕 じまく キャプション 言語 オフ オン cc 字幕を消す方法 字幕の消し方 字幕が出ない 字幕の出し方 字幕をつける 字幕オフ 字幕切り替え 日本語字幕 英語字幕"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "選んだ内容は<a>設定</a>として保存されます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "字幕 ずれる 遅い 早い タイミング 調整"
+msgstr "字幕 ずれる 遅い 早い タイミング 調整 字幕がずれる 字幕ズレ 字幕ずれ 字幕が遅れる 字幕が遅い 字幕が早い 字幕が合わない 字幕の遅延"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "次に何か見るときは0に戻ります。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "音声 言語 吹き替え 原語 音ズレ 音声の遅延"
+msgstr "音声 言語 吹き替え 原語 音ズレ 音声の遅延 音が出ない 音声設定 音声切り替え方法 音声切替 音声変更 主音声・副音声 日本語音声 英語音声 映画の吹替 声が聞こえない"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "チャンネルに複数の言語があれば選べます。音を消す
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "解像度 画質 sd hd fhd 4k 別のストリーム 予備"
+msgstr "解像度 画質 sd hd fhd 4k 別のストリーム 予備 画質が悪い 画質変更 画質設定 画質を上げる 高画質 画質が荒い 画面が荒い ぼやける フルhd"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "複数ある場合に表示されます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "アスペクト比 ズーム 黒帯 横長 引き伸ばし 16:9 4:3"
+msgstr "アスペクト比 ズーム 黒帯 横長 引き伸ばし 16:9 4:3 縦横比 画面サイズ 画面比率 はみ出る 黒い枠 横に伸びる 画面いっぱい 画面が小さい 黒い帯"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5492,7 +5492,7 @@ msgstr "ライブTVでは、選んだ表示方法をOpenTVが覚えます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
-msgstr "統計 ビットレート 情報 回線速度 バッファ デバッグ"
+msgstr "統計 ビットレート 情報 回線速度 バッファ デバッグ 画面の数字"
 
 #: settings/#stats
 msgid "Figures about the stream in the corner. The same switch as <a>{Show stream stats while watching}</a>."
@@ -5501,7 +5501,7 @@ msgstr "ストリームの数値を隅に表示します。「<a>{Show stream st
 #. Not shown: words somebody may type to find this setting
 #: settings/#record
 msgid "dvr record button"
-msgstr "録画 ボタン 今すぐ録画 録画開始 録画停止 dvr"
+msgstr "録画 ボタン 今すぐ録画 録画開始 録画停止 dvr 録画方法 録画の仕方 録画のやり方 録画を止める 録画をやめる 録画したい"
 
 #: settings/#record
 msgid "Records what you’re watching, and stops with a second press."
@@ -5514,7 +5514,7 @@ msgstr "停止するまで続きます。番組表の<a>同じ機能</a>は、�
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "画面分割 複数画面 同時視聴 2画面 4画面"
+msgstr "画面分割 複数画面 同時視聴 2画面 4画面 二画面 二つの画面 分割画面 同時に見る 複数チャンネル 並べて見る"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "このチャンネルを、ほかと並べて表示します。「<a>{Mu
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna テレビに映す キャスト ミラーリング airplay"
+msgstr "chromecast google tv dlna テレビに映す キャスト ミラーリング airplay スマホの画面をテレビに映す テレビに飛ばす テレビに出す テレビで見る クロームキャスト キャストできない キャストをやめる テレビが見つからない 大画面"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5540,7 +5540,7 @@ msgstr "スマホはWi-Fiにつないだままにしてください。映像を�
 #. Not shown: words somebody may type to find this setting
 #: settings/#pop-out
 msgid "picture in picture pip small window floating"
-msgstr "ピクチャーインピクチャー pip 小窓 ワイプ 小さい画面"
+msgstr "ピクチャーインピクチャー pip 小窓 ワイプ 小さい画面 子画面 ながら見 ミニプレイヤー バックグラウンド再生 ポップアップ"
 
 #: settings/#pop-out
 msgid "Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing."
@@ -5557,7 +5557,7 @@ msgstr "1画面に2～4チャンネル。数は端末のメモリと映像チッ
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
 msgid "audio sound tile focus"
-msgstr "音声 音 どれ 選択 フォーカス"
+msgstr "音声 音 どれ 選択 フォーカス 音を切り替え"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5578,7 +5578,7 @@ msgstr "プレーヤーの「マルチビュー」、またはチャンネル長
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
 msgid "grid tiles arrange large small swap"
-msgstr "グリッド 分割 配置 大きく 小さく 入れ替え"
+msgstr "グリッド 分割 配置 大きく 小さく 入れ替え 4画面 画面の配置"
 
 #: settings/#multiview-layout
 msgid "The layout"
@@ -5616,7 +5616,7 @@ msgstr "毎週同じ試合やニュースのチャンネルに。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "接続数 同時接続 制限 上限 拒否 カクつく 真っ暗"
+msgstr "接続数 同時接続 制限 上限 拒否 カクつく 真っ暗 何画面 何台まで 最大"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5641,7 +5641,7 @@ msgstr "一覧とページで"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-category
 msgid "genre filter movies shows source provider"
-msgstr "ジャンル 絞り込み 映画 ドラマ カテゴリ プロバイダー"
+msgstr "ジャンル 絞り込み 映画 ドラマ カテゴリ プロバイダー アニメ 洋画 映画を探す"
 
 #: settings/#film-category
 msgid "Category"
@@ -5658,7 +5658,7 @@ msgstr "映画かTV番組"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "オフライン 保存 映画 エピソード シーズン ダウンロード"
+msgstr "オフライン 保存 映画 エピソード シーズン ダウンロード ネットなしで見る ダウンロード方法 ダウンロードできない 飛行機 保存先 ドラマ"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5675,7 +5675,7 @@ msgstr "<a1>録画</a1>と同じ場所に保存され、「<a2>{Library}</a2>」
 #. Not shown: words somebody may type to find this setting
 #: settings/#mark-watched
 msgid "tick mark seen unwatched episode season progress"
-msgstr "視聴済み 印 チェック 未視聴 エピソード シーズン 進み具合"
+msgstr "視聴済み 印 チェック 未視聴 エピソード シーズン 進み具合 見終わった 見てない"
 
 #: settings/#mark-watched
 msgid "Watched or not"
@@ -5692,7 +5692,7 @@ msgstr "最後まで見たエピソードは自動で印が付きます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "履歴 続きから 削除 消去 再開"
+msgstr "履歴 続きから 削除 消去 再開 視聴履歴 再生履歴 履歴を消す 履歴削除 最近見た 続きを見る あとで見る"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5722,7 +5722,7 @@ msgstr "映画の再生中"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "シーク スキップ 飛ばす 戻る 早送り 巻き戻し"
+msgstr "シーク スキップ 飛ばす 戻る 早送り 巻き戻し 10秒スキップ 10秒戻る 巻戻し"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "15秒ずつ移動します。リモコンのボタンを長押しする�
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "続きから 最初から 再生位置 途中から レジューム 再開"
+msgstr "続きから 最初から 再生位置 途中から レジューム 再開 続きを見る 続きから見る 前回の続き"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "次のエピソードが自動で始まる場合は、10秒だけ待っ�
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "字幕ファイル srt vtt ass 追加 自分の字幕"
+msgstr "字幕ファイル srt vtt ass 追加 自分の字幕 字幕追加 字幕を追加 日本語字幕 映画の字幕 字幕読み込み 字幕ダウンロード"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "SRT、VTT、SSA、ASS、TTMLファイル"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "再生速度 倍速 遅く 速く テンポ"
+msgstr "再生速度 倍速 遅く 速く テンポ 倍速再生 1.5倍速 2倍速 スロー再生 ゆっくり 速度変更 スピード"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5778,7 +5778,7 @@ msgstr "速く、または遅く再生します。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#intro-times
 msgid "intro skip mark credits recap season"
-msgstr "イントロ スキップ 指定 エンドロール あらすじ シーズン"
+msgstr "イントロ スキップ 指定 エンドロール あらすじ シーズン オープニングを飛ばす op 飛ばす エンディング"
 
 #: settings/#intro-times
 msgid "Tell OpenTV where the intro of a series is: play the episode, and press “{Intro starts here}” and “{Intro ends here}” at the right moments. “{End credits start here}” says when the next episode may be offered."
@@ -5795,7 +5795,7 @@ msgstr "一度指定すれば、シーズン全体に使われます。「{Forge
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-in-another-player
 msgid "vlc mx player external app"
-msgstr "vlc mx player 外部プレーヤー 別のアプリ"
+msgstr "vlc mx player 外部プレーヤー 別のアプリ 外部プレイヤー 別のアプリで再生 別のプレーヤー 他のアプリ"
 
 #: settings/#open-in-another-player
 msgid "Hands the film to another video app on your device, at the point where you are."
@@ -5808,7 +5808,7 @@ msgstr "別のプレーヤーのほうがうまく再生できるファイルに
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast-film
 msgid "chromecast dlna google tv"
-msgstr "chromecast dlna google tv テレビに映す キャスト ミラーリング"
+msgstr "chromecast dlna google tv テレビに映す キャスト ミラーリング テレビに飛ばす テレビで見る クロームキャスト キャストできない 大画面"
 
 #: settings/#cast-film
 msgid "{Cast to TV} <em>phone and tablet</em>"
@@ -5821,7 +5821,7 @@ msgstr "<a>ライブTV</a>と同じように、同じWi-Fiのテレビに映画�
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "自動再生 次のエピソード 次の回 次の話 連続再生 一気見"
+msgstr "自動再生 次のエピソード 次の回 次の話 連続再生 一気見 自動再生オフ 自動再生を止める 勝手に次 ドラマ 自動で次の話"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5834,7 +5834,7 @@ msgstr "「<a>{Library}</a>」では、ダウンロード済みの中に次の�
 #. Not shown: words somebody may type to find this setting
 #: settings/#turn-off
 msgid "exit close stop power"
-msgstr "終了 閉じる 停止 電源 オフ アプリを終了"
+msgstr "終了 閉じる 停止 電源 オフ アプリを終了 終了方法 アプリ終了 閉じ方 終わる やめる"
 
 #: settings/#turn-off
 msgid "{Turn off} <em>TV</em>"
@@ -5851,7 +5851,7 @@ msgstr "OpenTVが番組表から、今後数日のスポーツを探します。
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "サッカー テニス スポーツ 絞り込み 試合 生中継 今日"
+msgstr "サッカー テニス スポーツ 絞り込み 試合 生中継 今日 プロ野球 バスケ ゴルフ 相撲 格闘技 今日の試合 スポーツ中継 通知 サッカーが見たい"
 
 #: settings/#sports-filter
 msgid "The row of sports"
@@ -5872,7 +5872,7 @@ msgstr "プロバイダーがラジオ局を配信すると、専用タブが出
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "ラジオ局 お気に入り 星 切り替え 次の局 前の局"
+msgstr "ラジオ局 お気に入り 星 切り替え 次の局 前の局 登録 ラジオ局を変える 選局 聞き方"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5885,7 +5885,7 @@ msgstr "局を長押しするとお気に入りになります。局のページ
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-sleep-timer
 msgid "night bed turn off"
-msgstr "就寝 寝る前 おやすみタイマー スリープ 自動オフ タイマー"
+msgstr "就寝 寝る前 おやすみタイマー スリープ 自動オフ タイマー オフタイマー 切タイマー 寝落ち 自動で消える"
 
 #: settings/#radio-sleep-timer
 msgid "Switches the radio off after a while."
@@ -5898,7 +5898,7 @@ msgstr "<a>設定のタイマー</a>と同じものです。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-off
 msgid "stop quit close"
-msgstr "停止 終了 閉じる ラジオを止める 消す"
+msgstr "停止 終了 閉じる ラジオを止める 消す ラジオを消す 止まらない"
 
 #: settings/#radio-off
 msgid "Stops the radio altogether. Pause keeps the station ready."
@@ -5911,7 +5911,7 @@ msgstr "保存したものを「{Films}」「{TV Shows}」「{Recordings}」の3
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "ダウンロード オフライン 保存した映画 削除 容量 空き"
+msgstr "ダウンロード オフライン 保存した映画 削除 容量 空き ネットなしで見る ダウンロード済み 容量不足 消す"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "ダウンロードは中断しても自動で再開します。それで
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "録画 予約 削除 停止 再試行 失敗 重複"
+msgstr "録画 予約 削除 停止 再試行 失敗 重複 録画した番組が見れない 録画を見る方法 録画再生 録画一覧 録画リスト 録画の削除 録画を全部消す 録画を止める 2番組同時録画 予約の取り消し"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5941,7 +5941,7 @@ msgstr "「{Overlaps another recording}」は、2つの予約が同じ時間と�
 #. Not shown: words somebody may type to find this setting
 #: settings/#series-links
 msgid "recurring series daily weekly delete cancel"
-msgstr "シリーズ録画 毎日 毎週 削除 キャンセル 定期"
+msgstr "シリーズ録画 毎日 毎週 削除 キャンセル 定期 毎週録画 毎週予約 連ドラ予約 自動録画 予約取り消し"
 
 #: settings/#series-links
 msgid "Everything that <a>records again and again</a>, with the next date. “{Remove series link}” ends it."
@@ -5954,7 +5954,7 @@ msgstr "チャンネル、番組表の番組、映画、TV番組をまとめて�
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "非表示 チャンネル 見つからない 検索に出ない 消えた"
+msgstr "非表示 チャンネル 見つからない 検索に出ない 消えた チャンネルがない チャンネルが消えた チャンネルが出ない 出ない チャンネルが表示されない なくなった 戻す 検索できない 出てこない"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -6001,7 +6001,7 @@ msgstr "複数の人が見る家庭向けです。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "ユーザー 家族 子ども アカウント 履歴を分ける プロフィール"
+msgstr "ユーザー 家族 子ども アカウント 履歴を分ける プロフィール 子供 子供用 子供向け ユーザー切り替え アカウント切り替え プロファイル 複数人 見られたくない キッズ"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6034,7 +6034,7 @@ msgstr "視聴中"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-ok
 msgid "enter select centre"
-msgstr "決定 決定ボタン 中央ボタン ok enter select"
+msgstr "決定 決定ボタン 中央ボタン ok enter select 操作方法 使い方 操作バー"
 
 #: settings/#key-ok
 msgid "Shows the bar with the buttons. When OpenTV offers a better copy of a channel, OK takes it."
@@ -6047,7 +6047,7 @@ msgstr "リモコンやキーボード、視聴中"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
 msgid "channel up down zap page"
-msgstr "チャンネル 上下 選局 ザッピング ch+ ch- ページ"
+msgstr "チャンネル 上下 選局 ザッピング ch+ ch- ページ チャンネルを変える チャンネルの変え方 チャンネル切り替え チャンネルボタン"
 
 #: settings/#key-channel
 msgid "CH+ and CH−"
@@ -6064,7 +6064,7 @@ msgstr "<a>入れ替え</a>できます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-numbers
 msgid "digits number keypad"
-msgstr "数字 番号 テンキー チャンネル番号 選局"
+msgstr "数字 番号 テンキー チャンネル番号 選局 番号で選局 番号入力 数字ボタン 数字キー ダイレクト選局 数字で選局"
 
 #: settings/#key-numbers
 msgid "0 to 9"
@@ -6077,7 +6077,7 @@ msgstr "チャンネル番号を入力して、少し待ちます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-info
 msgid "details epg"
-msgstr "詳細 番組情報 あらすじ 情報ボタン epg"
+msgstr "詳細 番組情報 あらすじ 情報ボタン epg メニューボタン 番組内容 番組詳細 画面表示"
 
 #: settings/#key-info
 msgid "Info or Menu"
@@ -6090,7 +6090,7 @@ msgstr "放送中の番組と説明を表示します。もう1回押すと小�
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-media
 msgid "media keys transport"
-msgstr "メディアキー 再生ボタン 一時停止 早送り 早戻し 巻き戻し"
+msgstr "メディアキー 再生ボタン 一時停止 早送り 早戻し 巻き戻し 一時停止ボタン 停止ボタン 巻戻し"
 
 #: settings/#key-media
 msgid "Play, pause, rewind and forward"
@@ -6103,7 +6103,7 @@ msgstr "バーなしで、ライブTVと映画で使えます。"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-last
 msgid "recall previous channel"
-msgstr "前のチャンネル 戻る 切り替え 直前 recall last"
+msgstr "前のチャンネル 戻る 切り替え 直前 recall last リコール さっきのチャンネル"
 
 #: settings/#key-last
 msgid "Last"
@@ -6116,7 +6116,7 @@ msgstr "直前のチャンネルに戻ります。リモコンによってはRec
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-arrows
 msgid "d-pad arrows"
-msgstr "十字キー 矢印キー 方向キー 上下左右 カーソル"
+msgstr "十字キー 矢印キー 方向キー 上下左右 カーソル チャンネルを変える カーソルキー"
 
 #: settings/#key-arrows
 msgid "Up, Down, Left and Right"
@@ -6129,7 +6129,7 @@ msgstr "チャンネル切り替え、一覧を開く、または割り当てた
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-hold
 msgid "long press hold context menu"
-msgstr "長押し 押し続ける ホールド メニュー 押しっぱなし"
+msgstr "長押し 押し続ける ホールド メニュー 押しっぱなし メニューボタン サブメニュー オプション"
 
 #: settings/#key-hold
 msgid "Menu, Info or OK for longer"
@@ -6150,7 +6150,7 @@ msgstr "番組表のグリッドとシンプルな一覧で使えます。メニ
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "マイク 音声アシスタント 音声検索 検索ボタン マイクボタン"
+msgstr "マイク 音声アシスタント 音声検索 検索ボタン マイクボタン 番組検索 番組を探す 検索方法"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."
