@@ -167,6 +167,9 @@
         return words.every(function (w) { return short && w.length < 4 && w !== "tv" ? s.raw.indexOf(w.toUpperCase()) >= 0 || s.own.indexOf(" " + w + " ") >= 0 : s.text.indexOf(w) >= 0; });
       });
     };
+    var capitals = function (w) {   // "nas" and "pin" are abbreviations, "how" and "the" are not
+      return /^[a-z0-9]{1,3}$/.test(w) && sets.some(function (s) { return new RegExp("(^|[^A-Z0-9])" + w.toUpperCase() + "(?![A-Z0-9])").test(s.raw); });
+    };
     // The entries that most of the words lead to; a rare word counts more than one that is everywhere.
     // Japanese, Chinese and Thai are written without spaces: there every two letters count as a word.
     var solid = /[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]{3,}/g;
@@ -174,7 +177,7 @@
       var points = sets.map(function () { return 0; }), top = 0;
       words = words.join(" ").replace(solid, function (t) { return t.split("").map(function (c, i) { return t.substr(i, 2); }).slice(0, -1).join(" "); }).split(" ");
       words.forEach(function (w) {
-        for (var cut = 0, seen = []; cut < 4 && !seen.length && (!cut || w.length > cut + 3); cut++) seen = find([cut ? w.slice(0, -cut) : w], /^[a-z0-9]{1,3}$/.test(w));
+        for (var cut = 0, seen = [], short = capitals(w); cut < 4 && !seen.length && (!cut || w.length > cut + 3); cut++) seen = find([cut ? w.slice(0, -cut) : w], short);
         seen.forEach(function (s) { var i = sets.indexOf(s); points[i] += Math.log(sets.length / seen.length); top = Math.max(top, points[i]); });
       });
       var hits = sets.filter(function (s, i) { return points[i] >= .65 * top; });
