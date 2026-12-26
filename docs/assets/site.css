@@ -335,6 +335,7 @@ details ol, details ul { padding-left: 1.3em; }
 [data-letters]:lang(zh) { --body: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
 [data-letters]:lang(ko) { --body: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; word-break: keep-all; }
 [data-letters] h1 { font-size: 2.2rem; font-size: clamp(2rem, 1.45rem + 2.5vw, 3.3rem); font-weight: 700; line-height: 1.16; }
+[data-letters] .hero h1 { font-size: 2.1rem; font-size: clamp(2rem, .95rem + 2.3vw, 3rem); }
 [data-letters] h2 { font-size: 1.8rem; font-size: clamp(1.65rem, 1.35rem + 1.3vw, 2.35rem); font-weight: 700; line-height: 1.2; }
 [data-letters] h3 { font-size: 1.28rem; line-height: 1.3; }
 [data-letters] .pair h2 { font-size: 1.6rem; }
@@ -418,11 +419,26 @@ details ol, details ul { padding-left: 1.3em; }
   .addr code { width: 100%; padding: 10px 12px; font-size: 13.4px; }
   .addr .btn { margin: 8px 0 0; }
 }
-/* Longer words than in English: on a phone the menu can be pushed sideways, like the list of parts on the settings page. */
+/* Longer words than in English: smaller gaps, and where that isn't enough the menu can be pushed sideways, like the list of
+   parts on the settings page. It never grows a second line. */
+html:not(:lang(en)) .top nav { flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+html:not(:lang(en)) .top nav a { flex: none; outline-offset: -3px; }
+.top nav::-webkit-scrollbar { display: none; }
+@media (min-width: 900px) { .top .wrap { flex-wrap: nowrap; } .brand, .langs { flex: none; } }
+@media (min-width: 900px) and (max-width: 1099px) {
+  html:not(:lang(en)) .top nav a { padding: 12px 9px; }
+  html:not(:lang(en)) .langs { margin-left: 8px; }
+  html:not(:lang(en)) .g-row { grid-template-columns: 200px minmax(0, 1fr); }
+  html:not(:lang(en)) .g-ps a { padding: 8px 10px; }
+  html:not(:lang(en)) .g-ps a > b { font-size: .97rem; }
+  html:not(:lang(en)) .group .aside h2 { font-size: 1.75rem; }
+  [data-letters] .group .aside h2 { font-size: 1.5rem; }
+}
+html:not(:lang(en)) h1, html:not(:lang(en)) h2 { overflow-wrap: break-word; }
+@media (min-width: 900px) and (max-width: 959px) { html:not(:lang(en)) .g-row { grid-template-columns: 180px minmax(0, 1fr); } html:not(:lang(en)) .g-ps a { padding: 8px 7px; } }
 @media (max-width: 680px) {
-  html:not(:lang(en)) .top nav { width: calc(100% + 40px); margin: 0 -20px; padding: 0 12px; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  html:not(:lang(en)) .top nav a { flex: none; padding: 10px 8px; }
-  .top nav::-webkit-scrollbar { display: none; }
+  html:not(:lang(en)) .top nav { width: calc(100% + 40px); margin: 0 -20px; padding: 0 12px; justify-content: flex-start; }
+  html:not(:lang(en)) .top nav a { padding: 10px 8px; }
 }
 @media (max-width: 380px) { .top nav a { padding: 10px 4px; font-size: .92rem; } .top nav { width: calc(100% + 8px); margin: 0 -4px; } }
 /* A low, wide window, such as a browser on a TV (960 x 540): the buttons have to be on the first screen. */
@@ -431,6 +447,7 @@ details ol, details ul { padding-left: 1.3em; }
   .hero { padding: 26px 0 56px; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: 0 40px; align-items: start; }
   .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); }
+  [data-letters] .hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
   .hero .lead { margin-top: 12px; font-size: 1.08rem; line-height: 1.45; }
   .hero .btns { margin-top: 14px; }
   .hero .ver { margin-top: 10px; }

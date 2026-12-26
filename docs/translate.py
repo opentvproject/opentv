@@ -111,10 +111,12 @@ class Words:
                     break
         for name in parts:
             self.keys.setdefault(name, parts[name])
+        self.parts = parts
 
     def get(self, name, key=None):
         """The app's word, or None. With two different words for one English one, the page has to say which."""
-        found = [(k, cut) for k, cut in self.keys.get(name.replace("’", "'"), []) if key in (None, k)]
+        name = name.replace("’", "'")
+        found = [(k, cut) for k, cut in self.keys.get(name, []) + (self.parts.get(name, []) if key else []) if key in (None, k)]
         texts = []
         for k, cut in found:
             text = self.own.get(k)
@@ -474,7 +476,7 @@ def gaps():
             else:
                 try:
                     whole[text].fill(e.text, words)
-                    if sorted(re.findall(r"%\d", e.text)) != sorted(re.findall(r"%\d", text)):
+                    if sorted(re.findall(r"%[1-9](?!\d)", e.text)) != sorted(re.findall(r"%[1-9](?!\d)", text)):
                         problem = "%1, %2 … are not the same as in English"
                 except ValueError as wrong:
                     problem = str(wrong)
