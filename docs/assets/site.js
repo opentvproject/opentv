@@ -56,6 +56,13 @@
     });
   });
 
+  // ---- A menu that is too long for a phone shows the page you are on --------------------------
+  var here = document.querySelector(".top nav [aria-current]");
+  if (here) {
+    var bar = here.parentNode, item = here.getBoundingClientRect(), edge = bar.getBoundingClientRect();
+    if (item.left < edge.left || item.right > edge.right) bar.scrollLeft += (item.left + item.right - edge.left - edge.right) / 2;
+  }
+
   // ---- The other languages --------------------------------------------------------------------
   // The menu leads to the same place on the page. And who comes from elsewhere and whose browser asks for another
   // language that is there gets a line that says so, nothing more.
@@ -151,13 +158,12 @@
       return { el: e, name: plain(e.querySelector("summary").textContent), text: plain(e.textContent + " " + (e.getAttribute("data-w") || "")) };
     });
     var parts = Array.prototype.map.call(all("[data-part]"), function (e) { return { el: e, sets: e.querySelectorAll(".set") }; });
+    var find = function (words) { return sets.filter(function (s) { return words.every(function (w) { return s.text.indexOf(w) >= 0; }); }); };
     var search = function () {
-      var words = plain(box.value).split(/[\s,;:!?"“”„«»()\/\\、。，؛،؟…]+/).filter(Boolean), hits = [];
-      sets.forEach(function (s) {
-        var hit = words.every(function (w) { return s.text.indexOf(w) >= 0; });
-        s.el.hidden = !hit;
-        if (hit) hits.push(s);
-      });
+      var words = plain(box.value).split(/[\s,;:!?"“”„«»()\/\\、。，؛،؟…]+/).filter(Boolean), hits = find(words);
+      // Nothing? Words change their endings: "subtitling" is nearly "subtitles".
+      for (var cut = 1; cut < 4 && !hits.length; cut++) hits = find(words.map(function (w) { return w.length > cut + 3 ? w.slice(0, -cut) : w; }));
+      sets.forEach(function (s) { s.el.hidden = hits.indexOf(s) < 0; });
       parts.forEach(function (p) { p.el.hidden = !Array.prototype.some.call(p.sets, function (e) { return !e.hidden; }); });
       if (none) none.hidden = hits.length > 0;
       if (chips) chips.hidden = words.length > 0;

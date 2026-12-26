@@ -418,7 +418,12 @@ details ol, details ul { padding-left: 1.3em; }
   .addr code { width: 100%; padding: 10px 12px; font-size: 13.4px; }
   .addr .btn { margin: 8px 0 0; }
 }
-@media (max-width: 680px) { html:not(:lang(en)) .top nav { justify-content: flex-start; } }
+/* Longer words than in English: on a phone the menu can be pushed sideways, like the list of parts on the settings page. */
+@media (max-width: 680px) {
+  html:not(:lang(en)) .top nav { width: calc(100% + 40px); margin: 0 -20px; padding: 0 12px; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html:not(:lang(en)) .top nav a { flex: none; padding: 10px 8px; }
+  .top nav::-webkit-scrollbar { display: none; }
+}
 @media (max-width: 380px) { .top nav a { padding: 10px 4px; font-size: .92rem; } .top nav { width: calc(100% + 8px); margin: 0 -4px; } }
 /* A low, wide window, such as a browser on a TV (960 x 540): the buttons have to be on the first screen. */
 @media (min-width: 900px) and (max-height: 640px) {
