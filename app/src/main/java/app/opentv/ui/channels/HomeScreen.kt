@@ -609,23 +609,19 @@ fun HomeScreen(
         sportsOpen,
     ) {
         if (!screenResumed) return@LaunchedEffect
-        // The Sports page has no preview pane. Where no preview is wanted, its stream ends before anything is
-        // looked up: what is on instead may need the connection.
-        val wanted = previewEnabled && !radioOn && !casting && !sportsOpen
-        if (!wanted) liveSession.stop()
+        // The Sports page has no preview pane.
+        val noPreview = !previewEnabled || radioOn || casting || sportsOpen
+        // At once, before anything is looked up: the account may allow one stream, and something else wants it.
+        if (noPreview || previewChannelId == null) liveSession.stop()
         // The channel that was last on may be in a category that has been hidden behind the PIN again since.
         // Then it is as if nothing had been watched yet.
-        val current = graph.catalogRepository.channel(currentChannelId)
+        val current = if (settings.pinIsSet.value) graph.catalogRepository.channel(currentChannelId) else null
         if (current != null && graph.catalogRepository.isBehindPin(current)) {
             liveSession.stop()
             currentChannelId = 0L
             return@LaunchedEffect
         }
-        if (!wanted) return@LaunchedEffect
-        if (previewChannelId == null) {
-            liveSession.stop()
-            return@LaunchedEffect
-        }
+        if (noPreview || previewChannelId == null) return@LaunchedEffect
         val channel = if (previewChannelId == highlightedChannel?.id) {
             highlightedChannel
         } else {
