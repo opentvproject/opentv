@@ -76,7 +76,7 @@ code { overflow-wrap: break-word; }
 .btn-small { min-height: 44px; padding: 8px 16px; font-size: 1rem; }
 
 /* ---- pictures of the app ---- */
-.tv { position: relative; padding: 10px; border-radius: 16px; background: #171a24; box-shadow: 0 0 0 1px #2d3344, 0 30px 70px -20px #000; }
+.tv { padding: 10px; border-radius: 16px; background: #171a24; box-shadow: 0 0 0 1px #2d3344, 0 30px 70px -20px #000; }
 .tv img { width: 100%; border-radius: 7px; background: #0d0f16; }
 .phone { padding: 8px; border-radius: 34px; background: #171a24; box-shadow: 0 0 0 1px #343b4f, 0 24px 60px -16px #000; }
 .phone img { width: 100%; border-radius: 27px; background: #0d0f16; }
@@ -103,7 +103,7 @@ figcaption { margin-top: 14px; color: var(--muted); font-size: .96rem; line-heig
 .addr code { flex: 0 1 auto; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: #fff; }
 .addr .btn { flex: none; margin-left: 10px; }
 .stage { position: relative; grid-column: 2; grid-row: 1; }
-.stage .tv { z-index: 1; width: calc(100% + 60px); }
+.stage .tv { position: relative; z-index: 1; width: calc(100% + 60px); }
 /* The light a television throws on the wall behind it. */
 .stage::before { content: ""; position: absolute; z-index: 0; left: -12%; right: -26%; top: -22%; bottom: -26%; background: url(img/glow.webp) center / 100% 100% no-repeat; pointer-events: none; }
 .stage .phone { position: absolute; z-index: 2; right: -38px; bottom: -58px; width: 22%; border-radius: 24px; padding: 6px; }
@@ -129,6 +129,21 @@ figcaption { margin-top: 14px; color: var(--muted); font-size: .96rem; line-heig
 .facts { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .facts li { padding: 12px 0; border-bottom: 1px solid var(--line); }
 
+/* ---- the TV's pages for a phone or a laptop ---- */
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) 290px; grid-gap: 40px 56px; align-items: end; }
+.duo .lead { margin-top: 16px; max-width: 42rem; }
+.duo .tv { margin-top: 36px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 0 40px; margin-top: 44px; border: 0; }
+.three li { align-content: start; border-top: 1px solid var(--line); border-bottom: 0; }
+.three + .split { margin-top: 84px; }
+.desk { position: relative; padding: 0 0 34px 10%; }
+.lap { position: relative; margin-right: 3%; padding: 9px 9px 13px; border-radius: 14px 14px 3px 3px; background: #171a24; box-shadow: 0 0 0 1px #343b4f, 0 30px 70px -20px #000; }
+.lap::after { content: ""; position: absolute; left: -3.4%; right: -3.4%; top: 100%; height: 14px; border-radius: 2px 2px 13px 13px; background: linear-gradient(#3a4157, #1d2130); }
+.lap img { width: 100%; border-radius: 6px; background: #0d0f16; }
+.desk .phone { position: absolute; z-index: 1; left: 0; bottom: 0; width: 21%; padding: 5px; border-radius: 22px; }
+.desk .phone img { border-radius: 17px; }
+.group .lap { margin: 0 3.4% 52px; }
+
 /* ---- the guide: what the app does, as a programme guide ---- */
 .guide { margin-top: 36px; }
 .g-now { display: none; }
@@ -145,8 +160,8 @@ figcaption { margin-top: 14px; color: var(--muted); font-size: .96rem; line-heig
   .guide { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
   .g-now { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); grid-gap: 36px; align-items: start; margin-bottom: 20px; min-height: 324px; }
   .no-js .g-now { display: none; }
-  .g-pic { border-radius: 10px; overflow: hidden; background: #000; }
-  .g-pic img { width: 100%; }
+  .g-pic { position: relative; padding-top: 56.25%; border-radius: 10px; overflow: hidden; background: #000; }
+  .g-pic img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .g-say { padding: 12px 16px 0 0; }
   .g-say .g-of { color: var(--accent-soft); font-weight: 600; }
   .g-say h3 { margin-top: 10px; font-size: 2.5rem; }
@@ -198,14 +213,16 @@ kbd { display: inline-block; min-width: 1.9em; padding: 1px 7px; border: 1px sol
 .group .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-gap: 32px 56px; align-items: start; }
 .group h2 i { display: block; margin-bottom: 8px; color: var(--accent); font-style: normal; font-size: 1.4rem; }
 .group .aside p { margin-top: 14px; color: var(--muted); }
-.fl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 26px 40px; }
+.fl { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 26px 40px; }
 .fl dt { font-weight: 600; }
 .fl dd { margin-top: 4px; color: var(--muted); font-size: 1.02rem; line-height: 1.5; }
 .group .tv { margin-bottom: 36px; }
 .group .also { margin: 44px 0 0; }
 .twos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: 32px; }
 .twos .tv { margin-bottom: 0; padding: 7px; border-radius: 13px; }
-.cap { margin-top: 14px; color: var(--muted); font-size: .96rem; line-height: 1.5; }
+.twos.ends { align-items: end; }
+.twos .lap { margin: 0 6% 28px; padding: 7px 7px 10px; }
+.cap { position: relative; margin-top: 14px; color: var(--muted); font-size: .96rem; line-height: 1.5; }
 .check { margin: 14px 0 0; padding: 0; list-style: none; }
 .check li { padding: 10px 0 10px 34px; border-top: 1px solid var(--line); position: relative; color: var(--muted); }
 .check li::before { content: "\2713"; position: absolute; left: 4px; color: #7ee2a8; font-weight: 600; }
@@ -312,6 +329,9 @@ details ol, details ul { padding-left: 1.3em; }
   .stage .tv { width: 100%; }
   .stage .phone { right: -26px; bottom: -34px; width: 22%; }
   .split-b .split-say { order: -1; }
+  .duo { grid-template-columns: minmax(0, 1fr) 27%; grid-gap: 32px; }
+  .three { grid-gap: 0 28px; margin-top: 36px; }
+  .three + .split { margin-top: 64px; }
   .sec { padding: 68px 0; }
   .pair { margin-top: 64px; }
   .foot .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -331,6 +351,11 @@ details ol, details ul { padding-left: 1.3em; }
   .phones { display: flex; margin: 0 -20px; padding: 2px 20px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .group .phones.also { margin: 40px -20px 0; }
   .phones > * { flex: 0 0 62%; margin-right: 18px; }
+  .duo, .three { grid-template-columns: minmax(0, 1fr); }
+  .duo .phone, .desk .phone { position: static; width: 62%; margin: 0 auto; padding: 8px; border-radius: 34px; }
+  .desk .phone img { border-radius: 27px; }
+  .desk { padding: 0; }
+  .desk .lap { display: none; }
   .links a { grid-template-columns: minmax(0, 1fr); }
   .tbl, .tbl tbody, .tbl tr, .tbl th, .tbl td { display: block; }
   .tbl thead { display: none; }

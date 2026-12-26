@@ -80,8 +80,14 @@ project. **Never use a picture with a real channel's logo, a film poster or a st
 somebody else. The same goes for store badges and other companies' logos. Name other products in plain text, and only
 to say what OpenTV works with.
 
-TV pictures are 1600 × 900 (and 960 wide for small screens), phone pictures 720 wide (and 360), both as WebP. The same
-views are in `docs/screenshots/` as PNG for the README.
+TV pictures are 1600 × 900 (and 960 wide for small screens), phone pictures 720 wide (and 360), laptop pictures
+1600 × 1000 (and 960), all as WebP. The same views are in `docs/screenshots/` as PNG for the README.
+
+`ph-setup`, `ph-code`, `ph-add`, `ph-channels`, `lap-channels` and `lap-cats` show the two pages that the TV serves to a
+phone or laptop: `pairing/PairingPage.kt` and `pairing/ManagerPage.kt` in the app. When one of them changes, take its
+pictures again, with made-up channels, an address such as `http://tv.example.com:8080` and no network numbers.
+`tv-setup` and `tv-manage` are the TV's side of it. Take them on the Android simulator: the address in them,
+`10.0.2.15`, is the same on every simulator and nobody's home.
 
 The letters are Barlow, under the SIL Open Font License (`assets/fonts/OFL.txt`).
 
