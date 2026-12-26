@@ -186,7 +186,9 @@
       if (short.length && hits.length > 2 * short.length) hits = short;
       // Nothing? Words change their endings: "subtitling" is nearly "subtitles".
       for (var cut = 1; cut < 4 && !hits.length; cut++) hits = find(words.map(function (w) { return w.length > cut + 3 ? w.slice(0, -cut) : w; }));
-      if (!hits.length) hits = near(words);
+      // Still nothing, or a whole sentence that only one entry has every word of, down to the "how" and the "my".
+      var only = hits.length === 1 && hits[0];
+      if (!hits.length || only && words.length > 2) hits = hits.concat(near(words).filter(function (s) { return s !== only; }));
       sets.forEach(function (s) { s.el.hidden = hits.indexOf(s) < 0; });
       parts.forEach(function (p) { p.el.hidden = !Array.prototype.some.call(p.sets, function (e) { return !e.hidden; }); });
       if (none) none.hidden = hits.length > 0;
@@ -194,7 +196,7 @@
       var start = head.getBoundingClientRect().bottom + window.pageYOffset;
       if (words.length && window.pageYOffset > start) window.scrollTo(0, start);   // the hits begin under the box
       count.textContent = words.length ? put(count.getAttribute("data-some"), digits(hits.length), digits(sets.length)) : put(count.getAttribute("data-all"), digits(sets.length));
-      if (words.length && hits.length === 1) hits[0].el.open = true;
+      if (words.length && (only || hits.length === 1)) (only || hits[0]).el.open = true;
       say();
     };
     var shown = function () { return sets.filter(function (s) { return !s.el.hidden; }); };
