@@ -2900,7 +2900,7 @@ msgstr "Untuk setiap penyedia"
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-on
 msgid "disable enable switch off pause provider playlist"
-msgstr "aktifkan nonaktifkan matikan jeda penyedia playlist provider iptv"
+msgstr "aktifkan nonaktifkan matikan jeda penyedia playlist provider iptv sementara akun"
 
 #: settings/#provider-on settings/#provider-guide settings/#show-channel settings/#category-in-live-tv
 msgid "On"
@@ -2929,7 +2929,7 @@ msgstr "Tautan ke pengaturan ini"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-from-this-provider
 msgid "hide vod movies series live provider content sync"
-msgstr "sembunyikan vod film series tv langsung penyedia konten sinkron"
+msgstr "sembunyikan vod film series tv langsung penyedia konten sinkron channel serial tanpa muncul live cuma"
 
 #: settings/#show-from-this-provider
 msgid "{Channels}, {Movies} and {Series}"
@@ -2954,7 +2954,7 @@ msgstr "Playlist dan tuner TV hanya punya saluran, jadi tidak ada yang perlu dip
 #. Not shown: words somebody may type to find this setting
 #: settings/#stream-format
 msgid "hls ts mpegts mpeg-ts m3u8 output format not playing black screen"
-msgstr "hls ts mpegts mpeg-ts m3u8 format output tidak bisa diputar layar hitam"
+msgstr "hls ts mpegts mpeg-ts m3u8 format output tidak bisa diputar layar hitam channel siaran dibuka menonton memutar error gagal nggak jalan ditonton"
 
 #: settings/#stream-format
 msgid "In which form OpenTV asks an Xtream provider for its live channels. Most send both."
@@ -2975,7 +2975,7 @@ msgstr "Hanya ada untuk login Xtream. Di playlist, alamat setiap saluran yang me
 #. Not shown: words somebody may type to find this setting
 #: settings/#edit-or-remove
 msgid "delete provider change password username new login"
-msgstr "hapus penyedia ganti kata sandi nama pengguna login baru provider"
+msgstr "hapus penyedia ganti kata sandi nama pengguna login baru provider playlist akun link url password logout keluar salah langganan iptv"
 
 #: settings/#edit-or-remove
 msgid "{Edit} and {Remove}"
@@ -2992,7 +2992,7 @@ msgstr "Server milik Anda yang tidak lagi menerima login akan memberitahukannya 
 #. Not shown: words somebody may type to find this setting
 #: settings/#xtream-login
 msgid "xtream codes login add host port username password server url"
-msgstr "xtream codes login tambah host port username password server url"
+msgstr "xtream codes login tambah host port username password server url cara iptv akun provider langganan memasukkan extreme xstream kode setting"
 
 #: settings/#xtream-login
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
@@ -3001,7 +3001,7 @@ msgstr "Login yang paling sering dikirim penyedia: alamat server, nama pengguna,
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local"
-msgstr "m3u8 playlist file url link tautan tambah lokal"
+msgstr "m3u8 playlist file url link tautan tambah lokal channel iptv daftar putar menambahkan memasukkan import paste siaran upload"
 
 #: settings/#m3u-playlist
 msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
@@ -3010,7 +3010,7 @@ msgstr "Alamat playlist .m3u atau .m3u8, atau file:// diikuti jalur playlist yan
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
 msgid "mac portal ministra mag stb emu"
-msgstr "mac portal ministra mag stb emu"
+msgstr "mac portal ministra mag stb emu address url akun memasukkan login"
 
 #: settings/#stalker-portal
 msgid "The address of the portal, and the MAC address your provider tied to your line, such as 00:1A:79:xx:xx:xx."
@@ -3019,7 +3019,7 @@ msgstr "Alamat portal, dan alamat MAC yang dikaitkan penyedia dengan langganan A
 #. Not shown: words somebody may type to find this setting
 #: settings/#own-server
 msgid "plex jellyfin emby hdhomerun media server nas antenna tuner quick connect"
-msgstr "plex jellyfin emby hdhomerun server media nas antena tuner quick connect"
+msgstr "plex jellyfin emby hdhomerun server media nas antena tuner quick connect digital kabel siaran video koleksi pribadi biasa"
 
 #: settings/#own-server
 msgid "Plex, Jellyfin, Emby or an HDHomeRun tuner at home. OpenTV looks for them on your network; if it finds none, type the address. With Plex you sign in on Plex’s own website, with Jellyfin by a code or a password, with Emby by a password."
@@ -3032,7 +3032,7 @@ msgstr "Kata sandi Anda tidak disimpan. Plex hanya membawa film dan series, tanp
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-connection
 msgid "expiry expires max connections check account"
-msgstr "masa aktif kedaluwarsa jumlah koneksi maksimal cek akun expired"
+msgstr "masa aktif kedaluwarsa jumlah koneksi maksimal cek akun expired iptv habis berlaku kadaluarsa gagal tidak nggak bisa masuk terhubung"
 
 #: settings/#test-connection
 msgid "Checks the details before you save them. With an Xtream login it also says how many connections you have and when the subscription ends."
@@ -3049,7 +3049,7 @@ msgstr "{Settings} → {Providers} → {Add provider}, atau {Edit}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-my-phone-instead
 msgid "qr code pairing pair phone typing remote"
-msgstr "qr code pairing sambungkan ponsel hp mengetik remote"
+msgstr "qr code pairing sambungkan ponsel hp mengetik remote scan barcode pakai lewat hubungkan susah jadi handphone"
 
 #: settings/#use-my-phone-instead
 msgid "{Use my phone instead} <em>TV</em>"
@@ -3066,7 +3066,7 @@ msgstr "Halamannya berasal dari TV Anda sendiri: tidak ada yang Anda ketik yang 
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide-url
 msgid "epg url xmltv guide address"
-msgstr "epg url xmltv alamat panduan tv"
+msgstr "epg url xmltv alamat panduan tv jadwal acara link provider"
 
 #: settings/#provider-guide-url settings/#add-on-manifest-url settings/#tmdb-api-key
 msgid "Empty"
@@ -3087,7 +3087,7 @@ msgstr "Panduan lain bisa ditambahkan di <a>{Settings} → {TV guide}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#user-agent
 msgid "403 forbidden blocked user agent header not playing"
-msgstr "403 forbidden diblokir user agent header tidak bisa diputar"
+msgstr "403 forbidden diblokir user agent header tidak bisa diputar channel akses ditolak terblokir useragent playback error offline rusak berfungsi"
 
 #: settings/#user-agent
 msgid "The name your device gives when it asks the provider for its lists, a live channel, a recording or a download."
@@ -3104,7 +3104,7 @@ msgstr "Film dan series selalu diputar dengan nama OpenTV sendiri. Kosongkan kot
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-timezone
 msgid "time zone catch-up catchup wrong time archive hours off"
-msgstr "zona waktu catch-up catchup jam salah arsip selisih jam"
+msgstr "zona waktu catch-up catchup jam salah arsip selisih jam mengatur mengubah ganti setting wib wita gmt utc timezone"
 
 #: settings/#provider-timezone
 msgid "Your device’s time"
@@ -3129,7 +3129,7 @@ msgstr "Film dan series dari add-on Stremio yang Anda siapkan sendiri. OpenTV ti
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-manifest-url
 msgid "stremio addon manifest url plugin extension add"
-msgstr "stremio addon manifest url plugin ekstensi tambah"
+msgstr "stremio addon manifest url plugin ekstensi tambah pasang install menambah pengaya"
 
 #: settings/#add-on-manifest-url
 msgid "Paste the address of the add-on’s manifest and press “{Add}”. OpenTV asks the add-on what it has, and then tells you on which page you can choose it."
@@ -3150,7 +3150,7 @@ msgstr "Acara apa, dan kapan. Panduan dari penyedia Anda dipakai otomatis. Kalau
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh-the-guide-every
 msgid "epg update interval refresh automatic background"
-msgstr "epg perbarui interval segarkan otomatis latar belakang update"
+msgstr "epg perbarui interval segarkan otomatis latar belakang update refresh pembaruan jadwal menghemat boros irit habis internet"
 
 #: settings/#refresh-the-guide-every
 msgid "6 hours"
@@ -3171,7 +3171,7 @@ msgstr "3, 6, 12, atau 24 jam"
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-all
 msgid "epg refresh reload empty guide not working missing now"
-msgstr "epg segarkan muat ulang panduan kosong tidak muncul hilang sekarang"
+msgstr "epg segarkan muat ulang panduan kosong tidak muncul hilang sekarang jadwal acara update refresh memperbarui nggak error tampil kenapa"
 
 #: settings/#update-all
 msgid "Fetches every guide that is switched on, one after the other. At the top you see which one is on its way, and at the end how many channels have found their guide."
@@ -3184,7 +3184,7 @@ msgstr "Sementara itu Anda boleh meninggalkan halaman ini, prosesnya jalan sendi
 #. Not shown: words somebody may type to find this setting
 #: settings/#update-one-guide
 msgid "epg download one single guide cancel stop"
-msgstr "epg unduh satu panduan saja batalkan hentikan"
+msgstr "epg unduh satu panduan saja batalkan hentikan jadwal update refresh download"
 
 #: settings/#update-one-guide
 msgid "Next to each guide: fetches only this one, and shows how far it is. While it runs, the button says “{Cancel}”."
@@ -3201,7 +3201,7 @@ msgstr "Hanya berfungsi selama panduannya dinyalakan."
 #. Not shown: words somebody may type to find this setting
 #: settings/#provider-guide
 msgid "epg provider guide disable xmltv stalker mac portal"
-msgstr "epg panduan penyedia matikan xmltv stalker mac portal"
+msgstr "epg panduan penyedia matikan xmltv stalker mac portal mengganti hapus nonaktifkan bawaan provider jadwal hubungkan"
 
 #: settings/#provider-guide
 msgid "The guide of your provider"
@@ -3222,7 +3222,7 @@ msgstr "OpenTV tidak bisa membaca panduan portal dengan alamat MAC. Penyedia sep
 #. Not shown: words somebody may type to find this setting
 #: settings/#free-guides
 msgid "free epg uk us usa canada australia xmltv no guide information"
-msgstr "epg gratis inggris amerika kanada australia uk usa xmltv tidak ada informasi"
+msgstr "epg gratis inggris amerika kanada australia uk usa xmltv tidak ada informasi jadwal information program"
 
 #: settings/#free-guides
 msgid "The free guides"
@@ -3243,7 +3243,7 @@ msgstr "Datanya dari server pihak lain, jadi OpenTV baru mengambilnya setelah An
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-your-own-guide-xmltv-url
 msgid "epg url add custom xmltv xml gz source address iptv epg"
-msgstr "epg url tambah custom xmltv xml gz alamat sumber iptv epg"
+msgstr "epg url tambah custom xmltv xml gz alamat sumber iptv epg jadwal acara siaran guide program pasang menambahkan indonesia eksternal televisi"
 
 #: settings/#add-your-own-guide-xmltv-url
 msgid "Any other guide in XMLTV form: paste its address, plain or packed (.gz, .xz or .zip). A name is optional."
@@ -3260,7 +3260,7 @@ msgstr "Panduan langsung diambil. “{Remove}” di barisnya menghapusnya lagi."
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-guide-for
 msgid "epg provider assign"
-msgstr "epg penyedia tetapkan kaitkan panduan"
+msgstr "epg penyedia tetapkan kaitkan panduan playlist khusus"
 
 #: settings/#use-this-guide-for
 msgid "Files a guide you add under one of your providers. If you remove that provider, the guide goes with it."
@@ -3281,7 +3281,7 @@ msgstr "Untuk setiap saluran"
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-channel
 msgid "hide channel remove delete unwanted channels"
-msgstr "sembunyikan saluran hapus buang channel tidak diinginkan"
+msgstr "sembunyikan saluran hapus buang channel tidak diinginkan cara siaran menghapus menghilangkan ngilangin menyembunyikan kembalikan hide setting berkurang"
 
 #: settings/#show-channel
 msgid "Switched off, the channel is gone from the guide. Here you still see it, in grey, to bring it back."
@@ -3298,7 +3298,7 @@ msgstr "Kalau saluran itu juga ada di kategori lain, matikan di sana juga. <a>{I
 #. Not shown: words somebody may type to find this setting
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
-msgstr "favorit favorite bintang tambah saluran kesukaan"
+msgstr "favorit favorite bintang tambah saluran kesukaan channel memasukkan tambahkan menghapus simpan tanda list pilihan"
 
 #: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
 msgid "Off"
@@ -3315,7 +3315,7 @@ msgstr "Ada cara lain: tekan lama saluran di panduan, atau tekan “{Favourite}�
 #. Not shown: words somebody may type to find this setting
 #: settings/#lock-channel
 msgid "lock channel pin parental block child kids adult password"
-msgstr "kunci saluran pin orang tua blokir anak dewasa kata sandi"
+msgstr "kunci saluran pin orang tua blokir anak dewasa kata sandi cara channel mengunci terkunci lock password gembok pasang lindungi kecil"
 
 #: settings/#lock-channel
 msgid "The channel asks for your PIN before it plays. If you have no PIN yet, you choose one here."
@@ -3336,7 +3336,7 @@ msgstr "Untuk setiap kategori"
 #. Not shown: words somebody may type to find this setting
 #: settings/#category-in-live-tv
 msgid "hide category group country language remove unwanted"
-msgstr "sembunyikan kategori grup negara bahasa hapus tidak diinginkan"
+msgstr "sembunyikan kategori grup negara bahasa hapus tidak diinginkan channel siaran indonesia luar negeri lokal asing malaysia jepang cina"
 
 #: settings/#category-in-live-tv
 msgid "Switched off, the category and its channels aren’t loaded at all: not in {Live TV}, not in {Search}, not among your favourites."
@@ -3353,7 +3353,7 @@ msgstr "Di panduan, Anda bisa menekan lama sebuah kategori untuk mematikannya."
 #. Not shown: words somebody may type to find this setting
 #: settings/#manage-categories
 msgid "bulk hide categories groups countries tick"
-msgstr "sembunyikan banyak kategori sekaligus grup negara centang"
+msgstr "sembunyikan banyak kategori sekaligus grup negara centang channel terlalu kebanyakan mengelola menghapus menghilangkan mengatur rapikan perlu dipakai"
 
 #: settings/#manage-categories
 msgid "All categories of {Live TV} in one list with ticks, a search box, “{Select all}” and “{Deselect all}”. Nothing changes until you press “{Save}”."
@@ -3366,7 +3366,7 @@ msgstr "Membereskan ratusan kategori sekaligus."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-by-prefix
 msgid "prefix country tag hide language bulk filter usa arabic"
-msgstr "prefiks awalan tag negara sembunyikan bahasa massal filter usa arab"
+msgstr "prefiks awalan tag negara sembunyikan bahasa massal filter usa arab channel kode saring luar negeri korea indonesia hanya saja"
 
 #: settings/#hide-by-prefix
 msgid "Nothing hidden"
@@ -3387,7 +3387,7 @@ msgstr "Kategori {Live TV}, {Shows}, dan {Movies}, masing-masing di tabnya sendi
 #. Not shown: words somebody may type to find this setting
 #: settings/#hide-category
 msgid "hide category group vod movies series genre adult"
-msgstr "sembunyikan kategori grup vod film series genre dewasa"
+msgstr "sembunyikan kategori grup vod film series genre dewasa channel menghapus menghilangkan memunculkan kembalikan group nonaktifkan kelompok kenapa delete"
 
 #: settings/#hide-category
 msgid "The eye"
@@ -3404,7 +3404,7 @@ msgstr "Menyembunyikan kategori atau menampilkannya lagi. Kategori {Live TV} yan
 #. Not shown: words somebody may type to find this setting
 #: settings/#move-category
 msgid "sort reorder order move categories groups favourites first"
-msgstr "urutkan susun ulang urutan pindah kategori grup favorit paling atas"
+msgstr "urutkan susun ulang urutan pindah kategori grup favorit paling atas channel mengurutkan abjad acak ubah geser sortir cara naikkan"
 
 #: settings/#move-category
 msgid "The arrows"
@@ -3425,7 +3425,7 @@ msgstr "Taruh yang paling sering ditonton di paling atas."
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-or-hide-all
 msgid "bulk hide show all categories"
-msgstr "sembunyikan tampilkan semua kategori sekaligus"
+msgstr "sembunyikan tampilkan semua kategori sekaligus aktifkan matikan centang hapus hilangkan memilih nyalakan hide"
 
 #: settings/#show-or-hide-all
 msgid "{Show all} and {Hide all}"
@@ -3446,7 +3446,7 @@ msgstr "Halaman yang ditampilkan TV atau HP Anda untuk perangkat lain di Wi-Fi y
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-channels
 msgid "rename channel edit name sort order browser pc computer laptop web"
-msgstr "ganti nama saluran urutkan browser pc komputer laptop web"
+msgstr "ganti nama saluran urutkan browser pc komputer laptop web channel kanal rename mengedit mengganti mengubah abjad cara berantakan salah"
 
 #: settings/#manager-channels
 msgid "Rename, hide, star and reorder channels"
@@ -3467,7 +3467,7 @@ msgstr "Hanya di sini saluran bisa diberi nama lain. Nama itu tetap dipakai saat
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-categories
 msgid "hide categories browser"
-msgstr "sembunyikan matikan kategori grup browser laptop hp web"
+msgstr "sembunyikan matikan kategori grup browser laptop hp web channel lewat komputer situs website buang paket lain negara"
 
 #: settings/#manager-categories
 msgid "Switch categories off"
@@ -3480,7 +3480,7 @@ msgstr "Ikon mata di samping kategori mematikannya, seperti di <a>{Channels}</a>
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-provider
 msgid "add playlist m3u xtream browser phone paste"
-msgstr "tambah playlist m3u xtream browser hp tempel"
+msgstr "tambah playlist m3u xtream browser hp tempel cara pasang iptv provider channel saluran akun menambahkan tambahkan memasukkan"
 
 #: settings/#manager-provider
 msgid "Add a provider"
@@ -3497,7 +3497,7 @@ msgstr "Panduannya datang pada pembaruan berikutnya. <a>{Update all}</a> langsun
 #. Not shown: words somebody may type to find this setting
 #: settings/#manager-nas
 msgid "smb nas share browser"
-msgstr "smb nas share folder browser"
+msgstr "smb nas share folder browser komputer pc lewat setting tambah hubungkan penyimpanan rumah server"
 
 #: settings/#manager-nas
 msgid "Recording to NAS"
@@ -3518,7 +3518,7 @@ msgstr "Tampilan OpenTV, bagian apa saja yang ada, dan cara memutarnya. Perubaha
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-mode
 msgid "layout touch remote fire stick wrong"
-msgstr "tata letak sentuh remote fire stick salah mode tv"
+msgstr "tata letak sentuh remote fire stick salah mode tv layar versi ganti ubah box"
 
 #: settings/#interface-mode settings/#how-will-you-use-opentv
 msgid "As your device says"
@@ -3543,7 +3543,7 @@ msgstr "OpenTV bertanya kepada Android apakah ini TV. Anda bisa mengubahnya kapa
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
 msgid "theme night mode day bright white black"
-msgstr "tema mode malam siang terang putih hitam gelap"
+msgstr "tema mode malam siang terang putih hitam gelap dark light night silau terlalu layar matikan ganti cara"
 
 #: settings/#dark-or-light
 msgid "{Follow system}, {Dark} or {Light}"
@@ -3560,7 +3560,7 @@ msgstr "{Settings} → {Display & playback}, di bagian {Appearance}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#colour-theme
 msgid "color theme accent skin"
-msgstr "warna tema aksen skin color theme"
+msgstr "warna tema aksen skin color theme mengganti mengubah pilih aplikasi menu pink kustom cara"
 
 #: settings/#colour-theme
 msgid "The colour of the buttons, the highlight and the bars."
@@ -3573,7 +3573,7 @@ msgstr "“{From your wallpaper}” tersedia di HP dan tablet dengan Android 12 
 #. Not shown: words somebody may type to find this setting
 #: settings/#pure-black-background
 msgid "amoled dark night"
-msgstr "amoled oled gelap malam hitam"
+msgstr "amoled oled gelap malam hitam background ganti warna"
 
 #: settings/#pure-black-background
 msgid "Makes the dark background fully black."
@@ -3590,7 +3590,7 @@ msgstr "Hanya berlaku selama temanya gelap."
 #. Not shown: words somebody may type to find this setting
 #: settings/#full-screen
 msgid "status bar navigation bar hide immersive fullscreen"
-msgstr "bilah status bilah navigasi sembunyikan layar penuh fullscreen"
+msgstr "bilah status bilah navigasi sembunyikan layar penuh fullscreen mode bar tombol hilangkan navigation cara"
 
 #: settings/#full-screen
 msgid "{Full screen} <em>phone and tablet</em>"
@@ -3611,7 +3611,7 @@ msgstr "TV tidak punya bilah seperti itu, jadi sakelarnya tidak ada di sana."
 #. Not shown: words somebody may type to find this setting
 #: settings/#interface-size
 msgid "zoom scale font text bigger smaller letters too small too big"
-msgstr "zoom skala huruf teks perbesar perkecil terlalu kecil terlalu besar"
+msgstr "zoom skala huruf teks perbesar perkecil terlalu kecil terlalu besar tulisan font besarkan gede kebesaran kekecilan layar ganti cara"
 
 #: settings/#interface-size
 msgid "Makes text and buttons larger or smaller in the whole app. The small picture below the two sizes shows how many channels will fit."
@@ -3628,7 +3628,7 @@ msgstr "70% sampai 130%, kelipatan 5"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-size
 msgid "zoom scale font text bigger smaller rows more channels"
-msgstr "zoom skala huruf teks perbesar perkecil baris lebih banyak saluran"
+msgstr "zoom skala huruf teks perbesar perkecil baris lebih banyak saluran channel epg jadwal terlalu memperbesar"
 
 #: settings/#guide-size
 msgid "The same for the guide and the channel list only, on top of the interface size."
@@ -3641,7 +3641,7 @@ msgstr "Turunkan untuk melihat lebih banyak saluran sekaligus di layar besar."
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-tvs-own-keyboard
 msgid "gboard voice search type letters onscreen language keyboard"
-msgstr "gboard pencarian suara ketik huruf keyboard layar bahasa"
+msgstr "gboard pencarian suara ketik huruf keyboard layar bahasa papan simbol kapital tidak nggak bisa muncul hilang mengganti susah"
 
 #: settings/#use-the-tvs-own-keyboard
 msgid "Search and the boxes for names open the keyboard of your TV instead of OpenTV’s."
@@ -3658,7 +3658,7 @@ msgstr "{Settings} → {Display & playback}, di bagian {Typing}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#sections
 msgid "hide vod movies series tabs menu remove films section"
-msgstr "sembunyikan film series vod tab menu hapus bagian"
+msgstr "sembunyikan film series vod tab menu hapus bagian hilangkan kosong ada aplikasi lemot berat mempercepat lelet utama"
 
 #: settings/#sections
 msgid "{Live TV}, {Movies} and {Shows}"
@@ -3683,7 +3683,7 @@ msgstr "OpenTV bertanya dulu sebelum menyembunyikan sebuah bagian, dan satu bagi
 #. Not shown: words somebody may type to find this setting
 #: settings/#language
 msgid "translate translation english spanish german french portuguese"
-msgstr "terjemahan bahasa indonesia inggris ganti bahasa language"
+msgstr "terjemahan bahasa indonesia inggris ganti bahasa language cara mengubah merubah pilih setting english salah menu ke setel"
 
 #: settings/#language
 msgid "As your device"
@@ -3704,7 +3704,7 @@ msgstr "Halaman dimuat ulang saat Anda menggantinya. Nama saluran dan panduan te
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-display-mode
 msgid "duplicate duplicates missing channels merge quality hd sd fhd 4k order names playlist"
-msgstr "duplikat saluran ganda hilang gabung kualitas hd sd fhd 4k urutan nama playlist"
+msgstr "duplikat saluran ganda hilang gabung kualitas hd sd fhd 4k urutan nama playlist channel dobel double kembar pisahkan uhd 1080p 720p full tergabung"
 
 #: settings/#channel-display-mode
 msgid "“{Merged & cleaned}” puts the SD, HD and FHD copies of a channel into one row and tidies up its name. All copies are still there under <a>{Quality}</a> in the player. “{Original playlist}” shows every channel, name and category just as your provider sends them, in the same order."
@@ -3725,7 +3725,7 @@ msgstr "{Original playlist}, Digabung & dirapikan"
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-layout
 msgid "epg timeline view rows"
-msgstr "epg garis waktu tampilan baris daftar"
+msgstr "epg garis waktu tampilan baris daftar channel mode grid list layout kotak mengubah ganti jadwal"
 
 #: settings/#channel-layout
 msgid "The grid has the time along the top and the programmes of each channel side by side. The simple list has a line for each channel with what’s on now."
@@ -3742,7 +3742,7 @@ msgstr "HP yang dipegang tegak selalu menampilkan daftar."
 #. Not shown: words somebody may type to find this setting
 #: settings/#compact-guide
 msgid "more channels smaller rows dense menu"
-msgstr "lebih banyak saluran baris kecil padat menu"
+msgstr "lebih banyak saluran baris kecil padat menu sidebar compact hilangkan sembunyikan channel mode tinggi jarak"
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
@@ -3759,7 +3759,7 @@ msgstr "Tidak mengubah apa pun di HP yang dipegang tegak."
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
 msgid "numbering order count digits type number keys zap remote"
-msgstr "penomoran urutan angka ketik nomor tombol ganti saluran remote"
+msgstr "penomoran urutan angka ketik nomor tombol ganti saluran remote channel hilangkan sembunyikan matikan muncul nomer salah cara"
 
 #: settings/#channel-numbers
 msgid "Puts a number in front of each channel. If your provider gives none, OpenTV counts the channels in the list."
@@ -3776,7 +3776,7 @@ msgstr "Nomor hasil hitungan adalah posisi saluran dalam daftar yang sedang Anda
 #. Not shown: words somebody may type to find this setting
 #: settings/#jump-from-last-to-first
 msgid "loop wrap around endless circular scroll end top bottom"
-msgstr "daftar berputar loop gulir mentok ujung akhir awal atas bawah"
+msgstr "daftar berputar loop gulir mentok ujung akhir awal atas bawah channel paling kembali loncat"
 
 #: settings/#jump-from-last-to-first
 msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
@@ -3797,7 +3797,7 @@ msgstr "Untuk tombol di atas panduan, tekan Kanan lalu Atas. Kalau tombolnya dit
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-preview-channel
 msgid "pip small window mini player browse"
-msgstr "pip jendela kecil pemutar mini jelajah pratinjau"
+msgstr "pip jendela kecil pemutar mini jelajah pratinjau preview video kotak layar pojok channel tayangan"
 
 #: settings/#guide-preview-channel
 msgid "The channel you were watching"
@@ -3818,7 +3818,7 @@ msgstr "Berapa lama sorotan harus diam sebelum gambar mengikutinya diatur lewat 
 #. Not shown: words somebody may type to find this setting
 #: settings/#live-preview
 msgid "small picture pip window mini slow lag"
-msgstr "gambar kecil pip jendela mini lambat lag pratinjau"
+msgstr "gambar kecil pip jendela mini lambat lag pratinjau preview video layar hilangkan boros penggunaan seluler lemot cara"
 
 #: settings/#live-preview
 msgid "On for a TV, off for a phone"
@@ -3839,7 +3839,7 @@ msgstr "Pratinjau dihitung sebagai satu koneksi di penyedia Anda. Pratinjau meng
 #. Not shown: words somebody may type to find this setting
 #: settings/#preview-sound
 msgid "no sound mute audio silent guide"
-msgstr "tidak ada suara bisu audio senyap panduan"
+msgstr "tidak ada suara bisu audio senyap panduan nggak hilang keluar muncul bunyi mute tanpa preview error menu"
 
 #: settings/#preview-sound
 msgid "Plays the sound of that small picture too."
@@ -3856,7 +3856,7 @@ msgstr "Kalau ini mati, saluran di gambar kecil tidak bersuara. Itu bukan kerusa
 #. Not shown: words somebody may type to find this setting
 #: settings/#progress-bars-and-strength-marks
 msgid "signal bars green yellow red dots quality slow"
-msgstr "sinyal bilah hijau kuning merah titik kualitas lambat"
+msgstr "sinyal bilah hijau kuning merah titik kualitas lambat bulatan indikator garis bar lemah jelek kekuatan channel arti warna"
 
 #: settings/#progress-bars-and-strength-marks
 msgid "The bars show how far each programme is. The marks show how well a channel plays on your device: green is good, yellow just about, red poor."
@@ -3873,7 +3873,7 @@ msgstr "Tanda muncul setelah saluran pernah ditonton atau diuji, lihat <a>{Optim
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-the-description-first
 msgid "info details plot double press"
-msgstr "info detail sinopsis tekan dua kali deskripsi"
+msgstr "info detail sinopsis tekan dua kali deskripsi langsung diputar terbuka keterangan penjelasan lihat kebuka tidak"
 
 #: settings/#show-the-description-first
 msgid "A tap or OK on a channel first shows what’s on and what it’s about. The second press plays it."
@@ -3886,7 +3886,7 @@ msgstr "Anda suka membaca sebelum menonton, atau sering membuka saluran tanpa se
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-history
 msgid "catch-up catchup archive past replay days back"
-msgstr "catch-up catchup arsip lewat tayang ulang hari ke belakang"
+msgstr "catch-up catchup arsip lewat tayang ulang hari ke belakang jadwal epg sebelumnya"
 
 #: settings/#guide-history
 msgid "How long OpenTV keeps programmes that are over."
@@ -3899,7 +3899,7 @@ msgstr "Di versi ini panduan dimulai dari hari ini, jadi riwayat yang lebih panj
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles
 msgid "captions cc closed caption turn off always on"
-msgstr "teks terjemahan cc closed caption matikan nyalakan subtitle selalu muncul"
+msgstr "teks terjemahan cc closed caption matikan nyalakan subtitle selalu muncul menampilkan menghilangkan hidupkan nonaktifkan takarir indonesia ganti nggak ada cara"
 
 #: settings/#subtitles
 msgid "If a live channel sends subtitles, they come on by themselves."
@@ -3920,7 +3920,7 @@ msgstr "Untuk yang sedang Anda tonton, pakai <a>tombol {Subtitles}</a> di pemuta
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-this-devices-caption-style
 msgid "captions font accessibility android style"
-msgstr "teks subtitle font aksesibilitas gaya android"
+msgstr "teks subtitle font aksesibilitas gaya android ganti mengatur setting model jenis huruf edit"
 
 #: settings/#use-this-devices-caption-style
 msgid "Draws subtitles in the style that is set in Android itself. The rows below change it for OpenTV alone, and switch this off by themselves."
@@ -3929,7 +3929,7 @@ msgstr "Menampilkan subtitel dengan gaya yang diatur di Android. Baris-baris di 
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-size
 msgid "captions font text bigger smaller subtitles too small too big"
-msgstr "subtitle font huruf perbesar perkecil terlalu kecil terlalu besar"
+msgstr "subtitle font huruf perbesar perkecil terlalu kecil terlalu besar terjemahan memperbesar memperkecil membesarkan gede kebesaran kekecilan tulisan teks"
 
 #: settings/#subtitle-size
 msgid "How large the subtitles are. The line above the rows shows the result."
@@ -3946,7 +3946,7 @@ msgstr "50% sampai 250%, kelipatan 10"
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-colour
 msgid "captions color font subtitles"
-msgstr "subtitle warna huruf teks color"
+msgstr "subtitle warna huruf teks color terjemahan mengubah ganti tulisan"
 
 #: settings/#subtitle-colour
 msgid "“{As sent}” keeps the colours of the channel: some give every speaker a colour of their own."
@@ -3959,7 +3959,7 @@ msgstr "{Yellow} mudah dibaca di gambar terang, {Grey} nyaman di mata saat ruang
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-background
 msgid "captions box shade black bar subtitles hard to read"
-msgstr "subtitle kotak bayangan bilah hitam susah dibaca latar"
+msgstr "subtitle kotak bayangan bilah hitam susah dibaca latar background jelas sulit hilangkan nggak"
 
 #: settings/#subtitle-background
 msgid "What is behind the letters."
@@ -3972,7 +3972,7 @@ msgstr "Subtitel yang tidak terbaca di gambar terang."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-edge
 msgid "captions border stroke font subtitles"
-msgstr "subtitle garis tepi huruf font bayangan"
+msgstr "subtitle garis tepi huruf font bayangan outline border pinggir"
 
 #: settings/#subtitle-edge
 msgid "A line or a shadow around the letters, so that they stand out."
@@ -3981,7 +3981,7 @@ msgstr "Garis atau bayangan di sekitar huruf, supaya lebih menonjol."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-height
 msgid "captions position move up down subtitles"
-msgstr "subtitle posisi geser naik turun ketinggian"
+msgstr "subtitle posisi geser naik turun ketinggian teks terjemahan naikkan pindahkan atas terlalu ubah"
 
 #: settings/#subtitle-height
 msgid "How far up from the bottom of the picture the subtitles sit."
@@ -4002,7 +4002,7 @@ msgstr "Beberapa saluran mengirim subtitel sebagai gambar, atau menentukan sendi
 #. Not shown: words somebody may type to find this setting
 #: settings/#skip-intros
 msgid "intro recap opening credits skip automatically"
-msgstr "intro rekap pembukaan kredit lewati otomatis skip"
+msgstr "intro rekap pembukaan kredit lewati otomatis skip opening lagu pembuka melewati hilangkan recap"
 
 #: settings/#skip-intros
 msgid "Show a Skip button, skip by itself, or never"
@@ -4023,7 +4023,7 @@ msgstr "Waktunya berasal dari file itu sendiri atau dari server media Anda. Anda
 #. Not shown: words somebody may type to find this setting
 #: settings/#look-up-intro-times
 msgid "introdb online internet intro"
-msgstr "introdb online internet intro waktu"
+msgstr "introdb online internet intro waktu skip tombol lewati muncul"
 
 #: settings/#look-up-intro-times
 msgid "Asks IntroDB, a free public list, where the intro of an episode is."
@@ -4040,7 +4040,7 @@ msgstr "Yang dikirim adalah nomor publik series, musim, dan episodenya. Series d
 #. Not shown: words somebody may type to find this setting
 #: settings/#resume-last-channel-on-startup
 msgid "start startup autoplay last channel launch boot"
-msgstr "mulai nyalakan putar otomatis saluran terakhir buka boot"
+msgstr "mulai nyalakan putar otomatis saluran terakhir buka boot channel siaran awal pertama ingat ditonton ke"
 
 #: settings/#resume-last-channel-on-startup
 msgid "OpenTV opens straight on the channel you watched last. Back takes you to the guide."
@@ -4057,7 +4057,7 @@ msgstr "{Settings} → {Display & playback}, di bagian {Playback}"
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-live-tv-on-favourites
 msgid "favorites start startup launch home"
-msgstr "favorit mulai buka beranda awal"
+msgstr "favorit mulai buka beranda awal halaman utama depan home menu dulu layar ke"
 
 #: settings/#open-live-tv-on-favourites
 msgid "Live TV opens on your favourites instead of the first category."
@@ -4070,7 +4070,7 @@ msgstr "Selama Anda belum punya favorit, yang terbuka kategori pertama."
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
 msgid "exit close quit confirm back button"
-msgstr "keluar tutup konfirmasi tombol kembali"
+msgstr "keluar tutup konfirmasi tombol kembali cara back mematikan sendiri tidak bisa"
 
 #: settings/#ask-before-leaving-opentv
 msgid "Back on the first page asks whether you want to leave. Switched off, it closes the app at once."
@@ -4079,7 +4079,7 @@ msgstr "Saat Anda menekan tombol kembali di halaman pertama, OpenTV bertanya apa
 #. Not shown: words somebody may type to find this setting
 #: settings/#play-channels-in-an-external-player
 msgid "vlc mx player other app default player"
-msgstr "vlc mx player aplikasi lain pemutar eksternal default"
+msgstr "vlc mx player aplikasi lain pemutar eksternal default mengganti external bawaan pakai"
 
 #: settings/#play-channels-in-an-external-player
 msgid "A live channel opens in another video app on your device, such as VLC or MX Player."
@@ -4096,7 +4096,7 @@ msgstr "Tekan lama saluran dan pilih “{Watch in OpenTV}” kalau sekali-sekali
 #. Not shown: words somebody may type to find this setting
 #: settings/#invert-channel-change-buttons
 msgid "channel up down reverse remote ch+ ch- swap zap"
-msgstr "ganti saluran atas bawah terbalik remote ch+ ch- tukar"
+msgstr "ganti saluran atas bawah terbalik remote ch+ ch- tukar channel kebalik arah siaran"
 
 #: settings/#invert-channel-change-buttons
 msgid "Swaps what CH+ and CH− do. At the start CH+ goes to the next channel in the list and CH− to the one before."
@@ -4113,7 +4113,7 @@ msgstr "Tombol panah punya <a>halaman sendiri</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#match-the-tvs-frame-rate
 msgid "afr auto frame rate refresh rate judder stutter jerky motion 50hz 60hz 24p hz"
-msgstr "afr auto frame rate refresh rate judder patah-patah tersendat gerakan 50hz 60hz 24p hz"
+msgstr "afr auto frame rate refresh rate judder patah-patah tersendat gerakan 50hz 60hz 24p hz framerate hertz ngelag macet olahraga menonton halus kurang goyang loncat"
 
 #: settings/#match-the-tvs-frame-rate
 msgid "{Match the TV’s frame rate} <em>TV</em>"
@@ -4134,7 +4134,7 @@ msgstr "Beberapa TV menjadi gelap sesaat saat beralih. Tidak terjadi apa-apa kal
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound-delay
 msgid "audio lip sync out of sync ahead behind bluetooth soundbar latency"
-msgstr "audio sinkron bibir tidak pas telat cepat bluetooth soundbar delay"
+msgstr "audio sinkron bibir tidak pas telat cepat bluetooth soundbar delay nggak terlambat duluan lipsync earphone headset speaker jeda"
 
 #: settings/#sound-delay
 msgid "0 ms"
@@ -4159,7 +4159,7 @@ msgstr "Berlaku untuk semua tontonan di perangkat ini. Pemutar juga punya pengat
 #. Not shown: words somebody may type to find this setting
 #: settings/#playback-buffer
 msgid "buffering buffer size freeze freezing stutter stuttering lag loading slow internet"
-msgstr "iptv buffering buffer macet lag putus-putus lemot loading internet lambat"
+msgstr "iptv buffering buffer macet lag putus-putus lemot loading internet lambat ngelag patah-patah ngehang ngefreeze muter-muter terputus-putus suara aplikasi stb lama"
 
 #: settings/#playback-buffer
 msgid "Default"
@@ -4184,7 +4184,7 @@ msgstr "Untuk film, berlaku mulai film berikutnya yang Anda buka. Untuk TV langs
 #. Not shown: words somebody may type to find this setting
 #: settings/#prefer-the-software-decoder
 msgid "hardware software decoder green screen black screen codec hevc h265 artefacts pixels"
-msgstr "dekoder hardware software layar hijau layar hitam codec hevc h265 kotak-kotak piksel"
+msgstr "dekoder hardware software layar hijau layar hitam codec hevc h265 kotak-kotak piksel blank gelap pecah-pecah bergaris muncul hilang nggak ada suara berkedip-kedip"
 
 #: settings/#prefer-the-software-decoder
 msgid "Lets the main processor work out the picture instead of the video chip."
@@ -4201,7 +4201,7 @@ msgstr "Lebih lambat, dan box yang lemah mungkin tidak sanggup 4K dengan cara in
 #. Not shown: words somebody may type to find this setting
 #: settings/#tmdb-api-key
 msgid "tmdb posters covers artwork cast plot metadata"
-msgstr "tmdb poster sampul gambar pemeran sinopsis metadata"
+msgstr "tmdb poster sampul gambar pemeran sinopsis metadata cover pemain aktor info key hilang tidak nggak muncul"
 
 #: settings/#tmdb-api-key
 msgid "Paste your own free key from TMDB, a public film database, to fill in missing posters, pictures, casts and descriptions of films and shows."
@@ -4222,7 +4222,7 @@ msgstr "Anda mendapat kuncinya di situs web TMDB setelah mendaftar di sana. Teka
 #. Not shown: words somebody may type to find this setting
 #: settings/#sleep-timer
 msgid "turn off automatically night bed switch off timer"
-msgstr "matikan otomatis malam tidur timer sleep"
+msgstr "matikan otomatis malam tidur timer sleep sendiri auto off berhenti mematikan cara"
 
 #: settings/#sleep-timer
 msgid "Stops what’s playing after the time you pick, live TV, films and radio alike. In a film your place is kept."
@@ -4243,7 +4243,7 @@ msgstr "Ganti saluran, pratinjau, menyala bersama TV, dan pengingat."
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-tuning
 msgid "zap zapping channel change speed slow fast delay"
-msgstr "ganti saluran zapping kecepatan lambat cepat jeda"
+msgstr "ganti saluran zapping kecepatan lambat cepat jeda channel siaran lama lemot percepat memindahkan pindah terbuka muncul"
 
 #: settings/#wait-before-tuning
 msgid "350 ms"
@@ -4268,7 +4268,7 @@ msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 dtk"
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
 msgid "delay small picture pip browse"
-msgstr "jeda gambar kecil pip jelajah pratinjau"
+msgstr "jeda gambar kecil pip jelajah pratinjau preview lambat delay"
 
 #: settings/#wait-before-previewing
 msgid "700 ms"
@@ -4293,7 +4293,7 @@ msgstr "Hanya berlaku selama pratinjau <a>mengikuti saluran yang disorot</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-opentv-when-the-tv-starts
 msgid "autostart auto start boot startup launch power on automatically"
-msgstr "autostart otomatis menyala boot buka saat tv dinyalakan"
+msgstr "autostart otomatis menyala boot buka saat tv dinyalakan terbuka hidup jalankan startup sendiri cara kebuka"
 
 #: settings/#open-opentv-when-the-tv-starts
 msgid "{Open OpenTV when the TV starts} <em>TV</em>"
@@ -4318,7 +4318,7 @@ msgstr "Android meminta izin untuk ini, “Tampilkan di atas aplikasi lain”; h
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me
 msgid "reminder notification alert notify alarm early"
-msgstr "pengingat notifikasi alarm beri tahu lebih awal reminder"
+msgstr "pengingat notifikasi alarm beri tahu lebih awal reminder pemberitahuan pasang membuat setel tidak muncul nggak bunyi"
 
 #: settings/#remind-me
 msgid "How early a reminder goes off. You set one by choosing a programme in the guide, on the {Sports} page or in {Search}."
@@ -4339,7 +4339,7 @@ msgstr "Pengingat yang <a>mengganti saluran</a> selalu melakukannya tepat saat a
 #. Not shown: words somebody may type to find this setting
 #: settings/#reminder-permissions
 msgid "notification permission reminders not working late"
-msgstr "izin notifikasi pengingat tidak jalan telat"
+msgstr "izin notifikasi pengingat tidak jalan telat pemberitahuan aktifkan nyalakan nggak muncul bunyi berfungsi"
 
 #: settings/#reminder-permissions
 msgid "Only there if something is missing"
@@ -4352,7 +4352,7 @@ msgstr "Pengingat memerlukan notifikasi dan alarm tepat waktu. Kalau salah satun
 #. Not shown: words somebody may type to find this setting
 #: settings/#upcoming-reminders
 msgid "list cancel delete reminder"
-msgstr "daftar lihat batalkan hapus pengingat reminder"
+msgstr "daftar lihat batalkan hapus pengingat reminder menghapus matikan alarm notifikasi saya"
 
 #: settings/#upcoming-reminders
 msgid "The reminders that are still to come, with a button to cancel each."
@@ -4361,7 +4361,7 @@ msgstr "Pengingat yang masih akan datang, masing-masing dengan tombol untuk memb
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
 msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut"
-msgstr "ubah fungsi tombol dpad d-pad tombol panah atur pintasan remote"
+msgstr "ubah fungsi tombol dpad d-pad tombol panah atur pintasan remote control channel mengatur mengubah setting shortcut pindah kepencet cara"
 
 #: settings/#remote-buttons
 msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
@@ -4398,7 +4398,7 @@ msgstr "Satu file berisi semua yang sudah Anda atur: penyedia, panduan, saluran 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-backup
 msgid "export save settings backup file usb"
-msgstr "ekspor simpan pengaturan cadangan backup file usb"
+msgstr "ekspor simpan pengaturan cadangan backup file usb cara mencadangkan membuat data setting export uninstall aplikasi ke ulang"
 
 #: settings/#save-backup
 msgid "Saves the file where you want it: on the device, on a USB stick or in a cloud folder. A box without a file picker saves it in a folder of its own and tells you which."
@@ -4411,7 +4411,7 @@ msgstr "Sebelum ganti perangkat atau menghapus instalan, dan sesekali."
 #. Not shown: words somebody may type to find this setting
 #: settings/#include-provider-logins
 msgid "password username login backup secret"
-msgstr "kata sandi nama pengguna login cadangan rahasia password"
+msgstr "kata sandi nama pengguna login cadangan rahasia password backup akun"
 
 #: settings/#include-provider-logins
 msgid "Puts your usernames, passwords and MAC addresses in the file as well, the login of your NAS too."
@@ -4428,7 +4428,7 @@ msgstr "Semuanya tersimpan sebagai teks biasa: siapa pun yang punya file itu bis
 #. Not shown: words somebody may type to find this setting
 #: settings/#restore-backup
 msgid "import restore load backup new device move transfer"
-msgstr "impor pulihkan muat cadangan perangkat baru pindah transfer restore"
+msgstr "impor pulihkan muat cadangan perangkat baru pindah transfer restore kembalikan mengembalikan import hilang backup pabrik data setting cara pemulihan"
 
 #: settings/#restore-backup
 msgid "Adds what is in a backup to this device. A provider you already have is kept, and the choices from the backup are added to yours. The settings become those of the backup. OpenTV starts anew afterwards."
@@ -4445,7 +4445,7 @@ msgstr "Kalau rekaman disimpan ke drive USB, pilih lagi foldernya. Cadangan dari
 #. Not shown: words somebody may type to find this setting
 #: settings/#backup-nas
 msgid "smb nfs network share backup"
-msgstr "smb nfs berbagi jaringan cadangan backup"
+msgstr "smb nfs berbagi jaringan cadangan backup pencadangan"
 
 #: settings/#backup-nas
 msgid "To your NAS, from your NAS"
@@ -4466,7 +4466,7 @@ msgstr "Cara OpenTV merekam, cara menjeda TV langsung, dan ke mana file-nya disi
 #. Not shown: words somebody may type to find this setting
 #: settings/#background-recording
 msgid "battery optimisation optimization standby sleep doze recording stops"
-msgstr "optimasi baterai siaga tidur doze rekaman berhenti"
+msgstr "optimasi baterai siaga tidur doze rekaman berhenti gagal error standby terputus sendiri nggak penghemat mode terhenti ketika"
 
 #: settings/#background-recording
 msgid "Only there if it’s needed"
@@ -4491,7 +4491,7 @@ msgstr "Google TV tidak punya sakelar seperti itu, dan halaman itu memberitahuka
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-about-this-when-i-record
 msgid "battery prompt question background"
-msgstr "izin baterai pertanyaan latar belakang rekam"
+msgstr "izin baterai pertanyaan latar belakang rekam terus jangan lagi"
 
 #: settings/#ask-about-this-when-i-record
 msgid "Asks for that permission when you start a recording and it is missing."
@@ -4504,7 +4504,7 @@ msgstr "Tidak ada di aplikasi dari Google Play, karena di sana aplikasi tidak bo
 #. Not shown: words somebody may type to find this setting
 #: settings/#recording-on
 msgid "disable recording dvr pvr record button hide"
-msgstr "matikan rekaman dvr pvr tombol rekam sembunyikan"
+msgstr "matikan rekaman dvr pvr tombol rekam sembunyikan nonaktifkan hilangkan nggak fitur menu"
 
 #: settings/#recording-on
 msgid "Switched off, every record button and the list of recordings disappear."
@@ -4525,7 +4525,7 @@ msgstr "Tidak ada yang dihapus. Rekaman terjadwal tetap disimpan, tetapi baru be
 #. Not shown: words somebody may type to find this setting
 #: settings/#start-early
 msgid "padding pre-roll before beginning cut off"
-msgstr "mulai lebih awal cadangan waktu sebelum terpotong awal"
+msgstr "mulai lebih awal cadangan waktu sebelum terpotong awal kepotong telat terlambat tidak terekam merekam hilang acara lengkap"
 
 #: settings/#start-early
 msgid "1 minute"
@@ -4542,7 +4542,7 @@ msgstr "0 sampai 30 menit"
 #. Not shown: words somebody may type to find this setting
 #: settings/#end-late
 msgid "padding post-roll overrun after end cut off missing"
-msgstr "selesai lebih lambat tambahan waktu molor terpotong akhir"
+msgstr "selesai lebih lambat tambahan waktu molor terpotong akhir kepotong kependekan perpanjang tidak terekam kurang sebelum berhenti"
 
 #: settings/#end-late
 msgid "5 minutes"
@@ -4563,7 +4563,7 @@ msgstr "0 sampai 60 menit"
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-switch-when-recording-starts
 msgid "switch channel recording one connection interrupted"
-msgstr "ganti saluran rekaman satu koneksi terputus"
+msgstr "ganti saluran rekaman satu koneksi terputus channel pindah berubah merekam sambil menonton lain saja 1"
 
 #: settings/#auto-switch-when-recording-starts
 msgid "If your provider allows only one connection, a recording that starts would cut off what you’re watching. OpenTV gives you 30 seconds’ notice and then takes you to the channel that is being recorded."
@@ -4576,7 +4576,7 @@ msgstr "Ini hanya berlaku untuk rekaman yang disimpan di perangkat itu sendiri, 
 #. Not shown: words somebody may type to find this setting
 #: settings/#pause-live-tv
 msgid "timeshift time shift pause live tv rewind buffer"
-msgstr "timeshift time shift jeda tv langsung mundur buffer"
+msgstr "timeshift time shift jeda tv langsung mundur buffer cara pause nggak bisa maju berhenti sebentar"
 
 #: settings/#pause-live-tv
 msgid "Lets you pause a live channel, go back in it and catch up again."
@@ -4593,7 +4593,7 @@ msgstr "Kalau salurannya sendiri sudah menyediakan putar mundur, OpenTV memakain
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
 msgid "timeshift buffer length storage space"
-msgstr "timeshift panjang buffer ruang penyimpanan"
+msgstr "timeshift panjang buffer ruang penyimpanan rewind tidak bisa memundurkan"
 
 #: settings/#rewind-buffer
 msgid "30 minutes"
@@ -4614,7 +4614,7 @@ msgstr "Hanya muncul selama <a>{Pause & rewind live TV}</a> menyala. Ruang koson
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-device
 msgid "storage internal where are recordings saved space free"
-msgstr "penyimpanan internal di mana rekaman disimpan ruang kosong"
+msgstr "penyimpanan internal di mana rekaman disimpan ruang kosong dimana lokasi tempat hasil folder memori storage penuh sisa cari"
 
 #: settings/#save-to-device
 msgid "Chosen"
@@ -4635,7 +4635,7 @@ msgstr "Kalau Anda menghapus instalan OpenTV, Android ikut menghapusnya."
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-smb
 msgid "nas synology windows share network folder smb samba"
-msgstr "nas synology windows folder bersama jaringan smb samba"
+msgstr "nas synology windows folder bersama jaringan smb samba komputer laptop penyimpanan lokasi ganti mengubah pindahkan kata sandi password"
 
 #: settings/#save-to-smb
 msgid "A shared folder on your network: a Synology, a Windows folder, or anything else that has SMB 2 or 3. Type the server, the name of the share, a folder, and the login."
@@ -4656,7 +4656,7 @@ msgstr "“{Test connection}” mengecek server, share, dan login, tetapi tidak 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-nfs
 msgid "nas nfs linux truenas unraid network"
-msgstr "nas nfs linux truenas unraid jaringan"
+msgstr "nas nfs linux truenas unraid jaringan komputer penyimpanan tidak nggak bisa terbaca terhubung sambungkan"
 
 #: settings/#save-to-nfs
 msgid "The same over NFS version 3, for a Synology, TrueNAS or Linux. “{Show its shared folders}” lists what the NAS has to offer."
@@ -4669,7 +4669,7 @@ msgstr "Di pengaturan NAS-nya, izinkan perangkat ini menulis, dan izinkan “non
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-to-usb
 msgid "usb stick hard drive external storage exfat fat32 sd card"
-msgstr "flashdisk usb harddisk eksternal penyimpanan exfat fat32 kartu sd"
+msgstr "flashdisk usb harddisk eksternal penyimpanan exfat fat32 kartu sd flasdisk memori sdcard hdd ssd terbaca terdeteksi nggak ke flashdrive"
 
 #: settings/#save-to-usb
 msgid "A drive in the device, formatted as exFAT or FAT32. “{Choose folder}” opens Android’s picker; every folder it shows will do, even one from a storage app."
@@ -4686,7 +4686,7 @@ msgstr "PIN, dan apa yang disembunyikannya. Ini kunci keluarga, bukan brankas."
 #. Not shown: words somebody may type to find this setting
 #: settings/#pin
 msgid "password code lock kids children parental forgot"
-msgstr "kata sandi kode kunci anak-anak orang tua lupa pin"
+msgstr "kata sandi kode kunci anak-anak orang tua lupa pin cara password ortu membuat mengganti mengubah menghapus matikan reset salah"
 
 #: settings/#pin
 msgid "Four digits. With a PIN this page is locked, and so are the channels you gave a <a>lock</a>."
@@ -4703,7 +4703,7 @@ msgstr "“{Change PIN}” dan “{Remove PIN}” juga ada di sini, setelah Anda
 #. Not shown: words somebody may type to find this setting
 #: settings/#hidden-categories
 msgid "adult xxx 18+ hide category kids block"
-msgstr "dewasa adult xxx 18+ sembunyikan kategori anak blokir"
+msgstr "dewasa adult xxx 18+ sembunyikan kategori anak blokir channel porno memblokir menghilangkan umur usia parental control"
 
 #: settings/#hidden-categories
 msgid "Every category of {Live TV} has a switch here. The ones you switch on disappear from {Live TV} and from {Search}."
@@ -4720,7 +4720,7 @@ msgstr "Untuk film dan series, sembunyikan kategorinya di <a>{Categories}</a>; i
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-hidden-now-this-session
 msgid "unlock temporarily session show adult"
-msgstr "buka kunci sementara sesi tampilkan dewasa"
+msgstr "buka kunci sementara sesi tampilkan dewasa channel disembunyikan munculkan melihat"
 
 #: settings/#show-hidden-now-this-session
 msgid "Shows the hidden categories for now. When OpenTV starts again, they are hidden again."
@@ -4733,7 +4733,7 @@ msgstr "Antarperangkat milik Anda sendiri, lewat Wi-Fi Anda sendiri. Tanpa akun,
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-everything
 msgid "transfer move settings second tv new device clone copy setup"
-msgstr "transfer pindah pengaturan tv kedua perangkat baru kloning salin"
+msgstr "transfer pindah pengaturan tv kedua perangkat baru kloning salin hp pindahkan menyalin samakan channel dua ke televisi cara"
 
 #: settings/#copy-everything
 msgid "Gives another device all that is set up here: providers with their logins, favourites, the order of channels, settings, reminders, the login of your NAS and what you have watched. Pick this device on the other one, and type there the code that is shown here."
@@ -4754,7 +4754,7 @@ msgstr "Hanya untuk perangkat Anda sendiri: siapa pun yang punya salinannya bisa
 #. Not shown: words somebody may type to find this setting
 #: settings/#share-history
 msgid "watch history favourites resume another tv"
-msgstr "riwayat tontonan favorit lanjutkan tv lain"
+msgstr "riwayat tontonan favorit lanjutkan tv lain berbagi share nonton hp serial"
 
 #: settings/#share-history
 msgid "Shares only what you have watched, your favourites and your hidden channels, for a few minutes and behind a code."
@@ -4767,7 +4767,7 @@ msgstr "Lanjutkan film di ruangan lain."
 #. Not shown: words somebody may type to find this setting
 #: settings/#receive
 msgid "code receive import from other device"
-msgstr "kode terima impor dari perangkat lain"
+msgstr "kode terima impor dari perangkat lain tidak nggak muncul ketemu ditemukan terdeteksi menerima data ambil tv"
 
 #: settings/#receive
 msgid "On the other device: choose the one that is sharing, and type its code. If the list stays empty, “{Type in its address}” lets you enter it by hand."
@@ -4784,7 +4784,7 @@ msgstr "Di perangkat baru, ini ada di halaman pertama sebagai “{Copy from anot
 #. Not shown: words somebody may type to find this setting
 #: settings/#sync-now
 msgid "nas cloud sync smb nfs all devices"
-msgstr "nas cloud sinkron smb nfs semua perangkat"
+msgstr "nas cloud sinkron smb nfs semua perangkat sinkronisasi singkronisasi sync antar hp samakan cara tv"
 
 #: settings/#sync-now
 msgid "Brings favourites, hidden channels, what you have watched and the recordings on the NAS to all your devices. Every device leaves a small file on the NAS and reads those of the others."
@@ -4801,7 +4801,7 @@ msgstr "Fitur ini hanya menambah: favorit yang Anda hapus akan muncul lagi selam
 #. Not shown: words somebody may type to find this setting
 #: settings/#auto-sync-when-the-app-opens
 msgid "automatic sync startup nas"
-msgstr "sinkron otomatis saat mulai nas"
+msgstr "sinkron otomatis saat mulai nas sinkronisasi sync menyinkronkan awan"
 
 #: settings/#auto-sync-when-the-app-opens
 msgid "Does this by itself each time OpenTV opens."
@@ -4814,7 +4814,7 @@ msgstr "Mencari tahu kenapa saluran berhenti: koneksi Anda, penyedia, atau salur
 #. Not shown: words somebody may type to find this setting
 #: settings/#fix-my-streams
 msgid "freeze freezing buffering stutter automatic repair fix my streams"
-msgstr "macet buffering tersendat otomatis perbaiki siaran putus-putus"
+msgstr "macet buffering tersendat otomatis perbaiki siaran putus-putus cara memperbaiki benerin mengatasi channel nggak bisa beku rusak berfungsi"
 
 #: settings/#fix-my-streams
 msgid "One press tests your internet, your provider’s server and the copies of the four channels you watch most. Then each of them opens on the copy that plays best."
@@ -4831,7 +4831,7 @@ msgstr "Tetap di halaman itu sampai selesai. Tidak berjalan selama ada rekaman."
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-speed-test
 msgid "speed test internet mbps connection wifi slow"
-msgstr "tes kecepatan internet mbps koneksi wifi lambat speed test"
+msgstr "tes kecepatan internet mbps koneksi wifi lambat speed test jaringan lemot jelek putus-putus sinyal mengecek speedtest uji berapa"
 
 #: settings/#run-speed-test
 msgid "Measures your line against a neutral server, and shows whether it is enough for HD, Full HD and 4K."
@@ -4840,7 +4840,7 @@ msgstr "Mengukur koneksi Anda terhadap server netral, dan menunjukkan apakah cuk
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-provider-servers
 msgid "provider server down slow ping"
-msgstr "server penyedia mati lambat ping"
+msgstr "server penyedia mati lambat ping iptv error gangguan down tidak bisa nggak jalan cek tes"
 
 #: settings/#test-provider-servers
 msgid "How quickly each provider’s server answers. Next to it stands how often its channels stopped in the last week."
@@ -4849,7 +4849,7 @@ msgstr "Seberapa cepat server setiap penyedia merespons. Di sampingnya tertulis 
 #. Not shown: words somebody may type to find this setting
 #: settings/#test-copies
 msgid "best copy quality compare fhd hd sd backup"
-msgstr "salinan terbaik kualitas bandingkan fhd hd sd cadangan"
+msgstr "salinan terbaik kualitas bandingkan fhd hd sd cadangan channel gambar stabil lancar bagus jernih kabur nggak jelas tajam"
 
 #: settings/#test-copies
 msgid "Plays a few seconds of each copy of one channel, six at most, and puts them in order, the best first. “{Choose a different channel}” picks another."
@@ -4858,7 +4858,7 @@ msgstr "Memutar beberapa detik dari setiap salinan satu saluran, paling banyak e
 #. Not shown: words somebody may type to find this setting
 #: settings/#does-a-vpn-help
 msgid "vpn throttling isp slow down blocked"
-msgstr "vpn throttling isp internet diperlambat diblokir"
+msgstr "vpn throttling isp internet diperlambat diblokir butuh harus pemerintah operator memblokir cek tes"
 
 #: settings/#does-a-vpn-help
 msgid "Measure with your VPN off, switch it on, and measure again. The numbers stand side by side and give the answer."
@@ -4871,7 +4871,7 @@ msgstr "Anda curiga penyedia internet memperlambat salurannya."
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-streams
 msgid "optimize stream test best quality copy server freeze"
-msgstr "optimalkan siaran tes kualitas terbaik salinan server macet"
+msgstr "optimalkan siaran tes kualitas terbaik salinan server macet channel hd bagus stabil optimasi tidak nggak nyendat tersendat-sendat stuck"
 
 #: settings/#optimise-streams
 msgid "Many providers have the same channel several times, on faster and slower servers. This tests the copies one by one and remembers which ones play well. From then on a channel opens on the best one."
@@ -4892,7 +4892,7 @@ msgstr "Siaran diuji satu per satu, dan pengujiannya menunggu selagi Anda menont
 #. Not shown: words somebody may type to find this setting
 #: settings/#optimise-scope
 msgid "optimise categories all channels"
-msgstr "optimalkan uji favorit kategori semua saluran channel"
+msgstr "optimalkan uji favorit kategori semua saluran channel cek tes mengetes menguji lancar stabil terbaik optimasi"
 
 #: settings/#optimise-scope
 msgid "What to test"
@@ -4909,7 +4909,7 @@ msgstr "“{Everything}” bisa memakan beberapa malam. Favorit Anda diuji dulua
 #. Not shown: words somebody may type to find this setting
 #: settings/#run-every-night-at-3-am
 msgid "automatic night schedule optimise"
-msgstr "otomatis tiap malam jadwal dini hari optimalkan tes"
+msgstr "otomatis tiap malam jadwal dini hari optimalkan tes jam"
 
 #: settings/#run-every-night-at-3-am
 msgid "Tests at night whatever has waited longest, and stops by morning."
@@ -4922,7 +4922,7 @@ msgstr "Perangkat harus menyala atau siaga, dengan koneksi."
 #. Not shown: words somebody may type to find this setting
 #: settings/#use-the-results
 msgid "optimise results quality"
-msgstr "optimalkan hasil tes kualitas terbaik salinan otomatis"
+msgstr "optimalkan hasil tes kualitas terbaik salinan otomatis rendah mengoptimalkan optimalisasi channel"
 
 #: settings/#use-the-results
 msgid "Opens a channel on the copy that tested best. Switched off, it always opens the highest quality."
@@ -4935,7 +4935,7 @@ msgstr "Tidak mengubah apa pun sampai ada yang diuji. “{Clear results}” meng
 #. Not shown: words somebody may type to find this setting
 #: settings/#switch-streams-automatically
 msgid "automatic switch copy quality changes by itself buffering"
-msgstr "ganti otomatis salinan kualitas berubah sendiri buffering"
+msgstr "ganti otomatis salinan kualitas berubah sendiri buffering server sumber turun channel gambar loading ngelag delay timbul hilang"
 
 #: settings/#switch-streams-automatically
 msgid "When a channel keeps stopping, OpenTV goes to the copy that plays best here. OK takes you back."
@@ -4948,7 +4948,7 @@ msgstr "Matikan kalau Anda lebih suka memutuskan sendiri: OpenTV hanya akan bert
 #. Not shown: words somebody may type to find this setting
 #: settings/#show-stream-stats-while-watching
 msgid "stats overlay bitrate fps codec info nerds debug"
-msgstr "statistik overlay bitrate fps codec info teknis debug"
+msgstr "statistik overlay bitrate fps codec info teknis debug data tulisan teks menghilangkan matikan layar di"
 
 #: settings/#show-stream-stats-while-watching
 msgid "Figures in the corner while you watch: speed, buffer, pictures left out and more. “{Stats}” in the player switches the same thing."
@@ -4961,7 +4961,7 @@ msgstr "Anda ingin tahu apa yang bermasalah, atau memberi tahu orang lain."
 #. Not shown: words somebody may type to find this setting
 #: settings/#clear-diagnostics-data
 msgid "reset delete data statistics"
-msgstr "atur ulang hapus data statistik"
+msgstr "atur ulang hapus data statistik cache bersihkan reset clear semua"
 
 #: settings/#clear-diagnostics-data
 msgid "Forgets how your channels have played, and the results of the tests."
@@ -4978,7 +4978,7 @@ msgstr "Versi Anda, lisensi, dan tautan ke proyek."
 #. Not shown: words somebody may type to find this setting
 #: settings/#check-for-updates
 msgid "update version upgrade new latest"
-msgstr "perbarui versi upgrade baru terbaru update"
+msgstr "perbarui versi upgrade baru terbaru update apk cara memperbarui mengupdate download gagal bisa berapa lama updet"
 
 #: settings/#check-for-updates
 msgid "Looks for a newer version on GitHub and offers to install it."
@@ -4991,7 +4991,7 @@ msgstr "OpenTV juga sesekali mengecek sendiri. Aplikasi dari Google Play diperba
 #. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
-msgstr "github masalah bug fitur lisensi gpl"
+msgstr "github masalah bug fitur lisensi gpl crash error mental berdonasi hubungi kontak bantuan saran keluar sendiri"
 
 #: settings/#links
 msgid "Source code, report a bug"
@@ -5012,7 +5012,7 @@ msgstr "Apa yang ditanyakan OpenTV yang baru dipasang. Di TV, terbuka sebagai �
 #. Not shown: words somebody may type to find this setting
 #: settings/#set-up-from-phone
 msgid "qr code pairing phone setup login remote typing"
-msgstr "qr code pairing atur lewat hp login remote mengetik"
+msgstr "qr code pairing atur lewat hp login remote mengetik scan barcode pakai tutorial petunjuk cara kali memakai menginstal"
 
 #: settings/#set-up-from-phone
 msgid "Shown on a TV"
@@ -5037,7 +5037,7 @@ msgstr "HP dan TV perlu Wi-Fi yang sama. “{Type it on the TV instead}” juga 
 #. Not shown: words somebody may type to find this setting
 #: settings/#how-will-you-use-opentv
 msgid "tv phone mode remote touch"
-msgstr "mode tv hp ponsel remote sentuh"
+msgstr "mode tv hp ponsel remote sentuh cara mulai awal setting install setup pemasangan baru pasang"
 
 #: settings/#how-will-you-use-opentv
 msgid "The same choice as <a>{Interface mode}</a> in the settings: TV for a remote, or Phone / tablet for your fingers."
@@ -5050,7 +5050,7 @@ msgstr "Halaman pertama"
 #. Not shown: words somebody may type to find this setting
 #: settings/#copy-from-another-device
 msgid "transfer clone second tv new box move"
-msgstr "transfer kloning tv kedua box baru pindah"
+msgstr "transfer kloning tv kedua box baru pindah hp copy setting pindahkan data ganti stb kirim 2 satunya"
 
 #: settings/#copy-from-another-device
 msgid "Takes everything over from an OpenTV that is already set up: providers, favourites, order and settings. On the other device it is <a>{Copy everything}</a>."
@@ -5063,7 +5063,7 @@ msgstr "TV kedua atau box baru. Hanya butuh semenit."
 #. Not shown: words somebody may type to find this setting
 #: settings/#first-restore
 msgid "import backup restore new device"
-msgstr "impor cadangan pulihkan perangkat baru restore"
+msgstr "impor cadangan pulihkan perangkat baru restore cara kembalikan memulihkan hilang backup setelan awal pencadangan pengaturan buka"
 
 #: settings/#first-restore
 msgid "Reads a backup you saved before."
@@ -5084,7 +5084,7 @@ msgstr "Bilah dan daftar"
 #. Not shown: words somebody may type to find this setting
 #: settings/#refresh
 msgid "reload update channels guide missing empty"
-msgstr "muat ulang perbarui saluran panduan hilang kosong"
+msgstr "muat ulang perbarui saluran panduan hilang kosong channel siaran playlist refresh memperbarui update nggak muncul menyegarkan memuat"
 
 #: settings/#refresh
 msgid "Fetches everything from your providers again: channels, films, shows and the guide."
@@ -5101,11 +5101,11 @@ msgstr "TV Langsung: di atas panduan, atau di daftar sebelah kiri"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-days
 msgid "tomorrow yesterday date time jump"
-msgstr "besok kemarin tanggal jam lompat hari"
+msgstr "besok kemarin tanggal jam lompat hari jadwal acara siaran ganti nanti malam lusa seminggu ini"
 
 #: settings/#guide-days
 msgid "The arrows around “{Today}” move the guide on by a day, and back again."
-msgstr "Panah di sekitar “{Today}” menggeser panduan sehari ke depan, dan kembali lagi."
+msgstr "Panah di kiri dan kanan “{Today}” menggeser panduan sehari ke depan, dan kembali lagi."
 
 #: settings/#guide-days
 msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
@@ -5114,7 +5114,7 @@ msgstr "Dimulai dari hari ini sampai enam hari ke depan, kalau penyedia Anda men
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
 msgid "provider playlist filter switch"
-msgstr "pilih ganti penyedia provider playlist filter sumber"
+msgstr "pilih ganti penyedia provider playlist filter sumber pindah channel"
 
 #: settings/#guide-source
 msgid "Shows the channels of one provider only."
@@ -5127,7 +5127,7 @@ msgstr "Muncul kalau Anda punya lebih dari satu."
 #. Not shown: words somebody may type to find this setting
 #: settings/#hold-category
 msgid "hide category long press group"
-msgstr "sembunyikan kategori tekan lama grup"
+msgstr "sembunyikan kategori tekan lama grup channel menghapus menyembunyikan terus folder category"
 
 #: settings/#hold-category
 msgid "Hold a category"
@@ -5144,7 +5144,7 @@ msgstr "Tekan lama saluran"
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-in-opentv
 msgid "long press menu external player"
-msgstr "tekan lama menu pemutar eksternal"
+msgstr "tekan lama menu pemutar eksternal channel aplikasi lain"
 
 #: settings/#watch-in-opentv
 msgid "Plays the channel here, when you normally use <a>another app</a> for it."
@@ -5157,7 +5157,7 @@ msgstr "{Live TV} → tekan lama saluran, dengan OK atau jari"
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-favourite
 msgid "long press star order sort move favorites arrange"
-msgstr "tekan lama bintang urutan pindah favorit susun"
+msgstr "tekan lama bintang urutan pindah favorit susun channel mengurutkan mengatur menyusun acak-acakan susunan cara tidak berubah tukar"
 
 #: settings/#guide-favourite
 msgid "Favourite, and its place"
@@ -5174,7 +5174,7 @@ msgstr "Saluran yang paling sering ditonton, sesuai urutan Anda sendiri."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-external
 msgid "vlc mx player long press"
-msgstr "vlc mx player tekan lama"
+msgstr "vlc mx player tekan lama ganti external bawaan pindah"
 
 #: settings/#guide-external
 msgid "Plays the channel in another video app, once."
@@ -5183,7 +5183,7 @@ msgstr "Memutar saluran di aplikasi video lain, sekali saja."
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-times-are-wrong
 msgid "epg wrong time hour early late shift offset timezone long press"
-msgstr "epg jam salah lebih awal telat geser zona waktu tekan lama"
+msgstr "epg jam salah lebih awal telat geser zona waktu tekan lama jadwal beda tidak nggak sesuai cocok terlambat ngaco kecepatan"
 
 #: settings/#guide-times-are-wrong
 msgid "Moves the guide of this channel, by an hour or a quarter of an hour at a time."
@@ -5204,7 +5204,7 @@ msgstr "Berlaku untuk semua saluran yang memakai panduan yang sama."
 #. Not shown: words somebody may type to find this setting
 #: settings/#choose-this-channels-guide
 msgid "epg no information missing wrong guide assign map match long press"
-msgstr "epg tidak ada informasi panduan salah hilang cocokkan tekan lama"
+msgstr "epg tidak ada informasi panduan salah hilang cocokkan tekan lama jadwal channel sesuai tertukar mencocokkan error nggak muncul"
 
 #: settings/#choose-this-channels-guide
 msgid "Picks the guide by hand. Search for the channel’s name and choose the entry that fits."
@@ -5221,7 +5221,7 @@ msgstr "“{Match automatically again}” kembali ke pilihan OpenTV sendiri. Kal
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-to-multiview
 msgid "split screen several channels long press"
-msgstr "layar terbagi beberapa saluran tekan lama multiview"
+msgstr "layar terbagi beberapa saluran tekan lama multiview channel dua membagi ganda pertandingan multi-view tonton"
 
 #: settings/#add-to-multiview
 msgid "Puts the channel next to others on one screen, see <a>{Multiview}</a>."
@@ -5234,7 +5234,7 @@ msgstr "Muncul kalau perangkat Anda bisa memutar dua saluran sekaligus."
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-whats-on-now
 msgid "long press dvr record"
-msgstr "tekan lama rekam sekarang langsung dvr record"
+msgstr "tekan lama rekam sekarang langsung dvr record siaran channel film bola perekaman pvr cara ngerekam pertandingan"
 
 #: settings/#record-whats-on-now
 msgid "Record what’s on now"
@@ -5255,7 +5255,7 @@ msgstr "Tekan sebuah acara"
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-from
 msgid "quality provider recording source hd sd"
-msgstr "kualitas penyedia sumber rekaman hd sd"
+msgstr "kualitas penyedia sumber rekaman hd sd durasi menit"
 
 #: settings/#record-from
 msgid "Which provider and which quality a recording uses, when a channel is there more than once."
@@ -5268,7 +5268,7 @@ msgstr "{Live TV} → tekan acara di panduan"
 #. Not shown: words somebody may type to find this setting
 #: settings/#schedule-recording
 msgid "plan timer record later dvr"
-msgstr "jadwal timer rekam nanti dvr"
+msgstr "jadwal timer rekam nanti dvr terjadwal otomatis besok malam menjadwalkan atur"
 
 #: settings/#schedule-recording
 msgid "Records a programme that is still to come. For one that is on, it says “{Record now}”."
@@ -5281,7 +5281,7 @@ msgstr "<a1>{Start early}</a1> dan <a2>{End late}</a2> menambahkan beberapa meni
 #. Not shown: words somebody may type to find this setting
 #: settings/#watch-from-start-catch-up
 msgid "catch-up catchup replay past missed"
-msgstr "catch-up catchup tayang ulang lewat terlewat"
+msgstr "catch-up catchup tayang ulang lewat terlewat menonton siaran kemarin kelewatan ketinggalan replay putar tayangan lihat tadi"
 
 #: settings/#watch-from-start-catch-up
 msgid "Plays a programme that has just ended from the beginning, out of the archive of your provider."
@@ -5294,7 +5294,7 @@ msgstr "Hanya untuk saluran yang penyedianya menyimpan arsip, dan hanya selama a
 #. Not shown: words somebody may type to find this setting
 #: settings/#in-the-guide-remind-me
 msgid "reminder notification alert"
-msgstr "pengingat ingatkan notifikasi alarm reminder acara"
+msgstr "pengingat ingatkan notifikasi alarm reminder acara pemberitahuan pasang tambah membuat setel ingetin mengingatkan bola pertandingan"
 
 #: settings/#in-the-guide-remind-me
 msgid "Tells you when the programme begins, wherever you are in OpenTV or on your device. How early is up to <a>the settings</a>."
@@ -5303,7 +5303,7 @@ msgstr "Memberi tahu Anda saat acara mulai, di mana pun Anda berada di OpenTV at
 #. Not shown: words somebody may type to find this setting
 #: settings/#remind-me-and-switch
 msgid "autotune switch channel reminder automatically"
-msgstr "autotune pindah saluran otomatis pengingat"
+msgstr "autotune pindah saluran otomatis pengingat channel ganti auto siaran"
 
 #: settings/#remind-me-and-switch
 msgid "Goes to the channel by itself when the programme begins. A box counts down 10 seconds first, and “{Stay here}” stops it."
@@ -5316,7 +5316,7 @@ msgstr "Kalau aplikasi lain sedang tampil di layar, mungkin Anda hanya mendapat 
 #. Not shown: words somebody may type to find this setting
 #: settings/#record-series
 msgid "series link recurring daily weekly repeat timer"
-msgstr "tautan series rekaman berulang harian mingguan timer"
+msgstr "tautan series rekaman berulang harian mingguan timer episode sinetron drama season satu musim drakor"
 
 #: settings/#record-series
 msgid "{Record whole series}, every day, every week"
@@ -5341,7 +5341,7 @@ msgstr "Tidak semua tombol selalu ada: sebagian bergantung pada saluran, sebagia
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-pause
 msgid "timeshift pause go back live"
-msgstr "timeshift jeda mundur kembali ke siaran langsung live"
+msgstr "timeshift jeda mundur kembali ke siaran langsung live pause rewind melewati iklan percepat sebentar sementara balik stop"
 
 #: settings/#player-pause
 msgid "{Pause} stops the picture. {Rewind} and {Forward} jump by 30 seconds, and “{Live}” takes you back to now."
@@ -5358,7 +5358,7 @@ msgstr "{Rewind} dan {Forward} memerlukan <a>{Pause & rewind live TV}</a>, atau 
 #. Not shown: words somebody may type to find this setting
 #: settings/#info
 msgid "epg banner plot details"
-msgstr "epg info banner sinopsis detail acara"
+msgstr "epg info banner sinopsis detail acara informasi judul nama apa ini sekarang selanjutnya lihat film"
 
 #: settings/#info
 msgid "What is on now, with its description, and what comes next. It goes away by itself."
@@ -5376,7 +5376,7 @@ msgstr "Daftar saluran Anda di atas gambar, jadi bisa memilih tanpa keluar."
 #. Not shown: words somebody may type to find this setting
 #: settings/#last-channel
 msgid "recall previous jump back swap"
-msgstr "saluran sebelumnya kembali tukar recall last"
+msgstr "saluran sebelumnya kembali tukar recall last channel bolak-balik tombol siaran"
 
 #: settings/#last-channel
 msgid "Goes back to the channel before, and with the next press back again."
@@ -5389,7 +5389,7 @@ msgstr "Dua pertandingan sekaligus."
 #. Not shown: words somebody may type to find this setting
 #: settings/#number
 msgid "channel number keypad dial"
-msgstr "nomor saluran keypad angka tekan"
+msgstr "nomor saluran keypad angka tekan channel nomer pencet siaran pakai ganti pindah"
 
 #: settings/#number
 msgid "Type a channel’s number on the screen."
@@ -5402,7 +5402,7 @@ msgstr "Tombol angka di remote Anda berfungsi sama."
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-favourite
 msgid "star favorite"
-msgstr "bintang favorit favorite tambah hapus saluran kesukaan"
+msgstr "bintang favorit favorite tambah hapus saluran kesukaan cara channel favourite memasukkan menambahkan simpan siaran tandai"
 
 #: settings/#player-favourite
 msgid "Makes the channel a favourite, or takes it off the list."
@@ -5411,7 +5411,7 @@ msgstr "Menjadikan saluran favorit, atau mengeluarkannya dari daftar."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitles-in-the-player
 msgid "captions cc language turn off on"
-msgstr "subtitel subtitle cc bahasa matikan nyalakan"
+msgstr "subtitel subtitle cc bahasa matikan nyalakan teks terjemahan ganti mengubah indonesia inggris hapus menghilangkan memunculkan otomatis"
 
 #: settings/#subtitles-in-the-player
 msgid "Switches subtitles off, or picks a language if the channel sends several. “{Subtitle timing and style}” opens their looks."
@@ -5424,7 +5424,7 @@ msgstr "Pilihan Anda disimpan sebagai <a>pengaturan</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#subtitle-timing
 msgid "subtitles out of sync delay early late timing"
-msgstr "subtitle tidak pas sinkron telat kecepatan waktu delay"
+msgstr "subtitle tidak pas sinkron telat kecepatan waktu delay terlambat duluan percepat kecepetan geser nggak jeda atur"
 
 #: settings/#subtitle-timing
 msgid "0 s"
@@ -5453,7 +5453,7 @@ msgstr "Kembali ke 0 untuk tontonan berikutnya."
 #. Not shown: words somebody may type to find this setting
 #: settings/#sound
 msgid "audio track language dubbed original sound delay lip sync"
-msgstr "trek audio bahasa dubbing suara asli tunda sinkron bibir"
+msgstr "trek audio bahasa dubbing suara asli tunda sinkron bibir ganti ubah indonesia inggris film hilang nggak hidupkan sulih sound"
 
 #: settings/#sound
 msgid "Picks another language if the channel has several, or switches the sound off. “{Sound delay}” sets sound and picture right while you watch."
@@ -5462,7 +5462,7 @@ msgstr "Memilih bahasa lain kalau saluran punya beberapa, atau mematikan suara. 
 #. Not shown: words somebody may type to find this setting
 #: settings/#quality
 msgid "resolution sd hd fhd 4k stream variant backup"
-msgstr "resolusi sd hd fhd 4k kualitas stream varian cadangan"
+msgstr "resolusi sd hd fhd 4k kualitas stream varian cadangan buram burem blur jelek tidak jelas ganti turunkan video cara"
 
 #: settings/#quality
 msgid "The copies your provider has of this channel, such as SD, HD, FHD and 4K. Pick another one if the picture stops."
@@ -5475,7 +5475,7 @@ msgstr "Muncul kalau ada lebih dari satu."
 #. Not shown: words somebody may type to find this setting
 #: settings/#picture
 msgid "aspect ratio zoom black bars wide stretched 16:9 4:3"
-msgstr "rasio aspek zoom garis hitam lebar melar 16:9 4:3"
+msgstr "rasio aspek zoom garis hitam lebar melar 16:9 4:3 gepeng penuh full terpotong kepotong memperbesar kekecilan kebesaran ukuran ubah"
 
 #: settings/#picture
 msgid "How the picture fills the screen. “{Fit}” shows all of it, “{Fill}” cuts off the edges, “{Stretch}” pulls it wide."
@@ -5492,7 +5492,7 @@ msgstr "OpenTV mengingatnya untuk TV langsung."
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
-msgstr "statistik info teknis bitrate fps resolusi codec"
+msgstr "statistik info teknis bitrate fps resolusi codec tulisan hilangkan hapus data"
 
 #: settings/#stats
 msgid "Figures about the stream in the corner. The same switch as <a>{Show stream stats while watching}</a>."
@@ -5501,7 +5501,7 @@ msgstr "Angka-angka tentang siaran di pojok layar. Sakelar yang sama dengan <a>{
 #. Not shown: words somebody may type to find this setting
 #: settings/#record
 msgid "dvr record button"
-msgstr "rekam sekarang tombol record dvr merekam"
+msgstr "rekam sekarang tombol record dvr merekam siaran channel film bola live video simpan perekam pertandingan"
 
 #: settings/#record
 msgid "Records what you’re watching, and stops with a second press."
@@ -5514,7 +5514,7 @@ msgstr "Merekam terus sampai Anda menghentikannya. <a>Rekaman</a> dari panduan b
 #. Not shown: words somebody may type to find this setting
 #: settings/#player-multiview
 msgid "split screen"
-msgstr "layar terbagi split screen beberapa saluran sekaligus"
+msgstr "layar terbagi split screen beberapa saluran sekaligus channel siaran dua 2 4 menonton dibagi banyak bola pertandingan"
 
 #: settings/#player-multiview
 msgid "Puts this channel next to others, see <a>{Multiview}</a>."
@@ -5523,7 +5523,7 @@ msgstr "Menaruh saluran ini di samping saluran lain, lihat <a>{Multiview}</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast
 msgid "chromecast google tv dlna smart tv airplay send screen"
-msgstr "chromecast google tv dlna smart tv airplay kirim layar cast"
+msgstr "chromecast google tv dlna smart tv airplay kirim layar cast sambungkan menghubungkan screen mirroring nggak bisa muncul terdeteksi televisi streaming"
 
 #: settings/#cast
 msgid "{Cast} <em>phone and tablet</em>"
@@ -5540,7 +5540,7 @@ msgstr "Biarkan HP tetap di Wi-Fi: HP yang meneruskan gambarnya."
 #. Not shown: words somebody may type to find this setting
 #: settings/#pop-out
 msgid "picture in picture pip small window floating"
-msgstr "gambar dalam gambar pip jendela kecil mengambang"
+msgstr "gambar dalam gambar pip jendela kecil mengambang picture floating melayang popup sambil buka minimize cara kecilkan layar"
 
 #: settings/#pop-out
 msgid "Shrinks the picture to a small window that stays on top of other apps. The home button does the same while something is playing."
@@ -5557,7 +5557,7 @@ msgstr "Dua, tiga, atau empat saluran di satu layar. Berapa jumlahnya tergantung
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
 msgid "audio sound tile focus"
-msgstr "audio suara kotak pindah fokus bisu multiview"
+msgstr "audio suara kotak pindah fokus bisu multiview channel ganti pilih dua"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5578,7 +5578,7 @@ msgstr "Multiview di pemutar, atau “{Add to multiview}” saat Anda menekan la
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
 msgid "grid tiles arrange large small swap"
-msgstr "kisi kotak susun besar kecil tukar"
+msgstr "kisi kotak susun besar kecil tukar layout posisi ukuran channel belah multiscreen atur"
 
 #: settings/#multiview-layout
 msgid "The layout"
@@ -5603,7 +5603,7 @@ msgstr "OK membuka menunya, atau di HP tekan lama sebuah gambar. Di menu yang sa
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
 msgid "preset name store"
-msgstr "simpan susunan favorit preset nama multiview"
+msgstr "simpan susunan favorit preset nama multiview layout tampilan"
 
 #: settings/#save-this-multiview
 msgid "Keeps the channels and their layout under a name. “{Saved multiviews}” opens them again."
@@ -5616,7 +5616,7 @@ msgstr "Pertandingan atau saluran berita yang sama setiap minggu."
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-limit
 msgid "connections limit refused stutter"
-msgstr "batas koneksi ditolak maksimal tersendat penyedia multiview"
+msgstr "batas koneksi ditolak maksimal tersendat penyedia multiview perangkat channel dua beberapa terlalu banyak limit orang panas"
 
 #: settings/#multiview-limit
 msgid "How many can run"
@@ -5641,7 +5641,7 @@ msgstr "Di daftar dan halaman"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-category
 msgid "genre filter movies shows source provider"
-msgstr "genre filter film series sumber penyedia"
+msgstr "genre filter film series sumber penyedia kartun anak jenis saring indonesia korea drakor horor barat aksi"
 
 #: settings/#film-category
 msgid "Category"
@@ -5658,7 +5658,7 @@ msgstr "Film atau Acara TV"
 #. Not shown: words somebody may type to find this setting
 #: settings/#download
 msgid "offline save movie episode season"
-msgstr "offline simpan film episode musim download unduh"
+msgstr "offline simpan film episode musim download unduh mendownload mengunduh menonton video series kuota donlot ke hp pesawat"
 
 #: settings/#download
 msgid "Saves a film or an episode, just as your provider has it. For a film you see how large it is and how much space is left, and pick the quality if there are several. “{Download season}” takes all the episodes at once."
@@ -5675,7 +5675,7 @@ msgstr "Disimpan di tempat yang sama dengan <a1>rekaman</a1> Anda, dan bisa dite
 #. Not shown: words somebody may type to find this setting
 #: settings/#mark-watched
 msgid "tick mark seen unwatched episode season progress"
-msgstr "tandai sudah ditonton belum episode musim progres"
+msgstr "tandai sudah ditonton belum episode musim progres berapa menandai"
 
 #: settings/#mark-watched
 msgid "Watched or not"
@@ -5692,7 +5692,7 @@ msgstr "Episode yang ditonton sampai habis otomatis ditandai."
 #. Not shown: words somebody may type to find this setting
 #: settings/#my-views
 msgid "history continue watching remove clear resume delete"
-msgstr "riwayat lanjutkan menonton hapus bersihkan"
+msgstr "riwayat lanjutkan menonton hapus bersihkan history tontonan terakhir film histori watchlist cara"
 
 #: settings/#my-views
 msgid "What you have begun, your favourites and what you have watched. The ✕ next to a title takes it out, and the button at the top clears everything you have begun or watched. Your favourites stay."
@@ -5705,7 +5705,7 @@ msgstr "Setiap <a>profil</a> punya riwayat sendiri."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-on-sources
 msgid "stremio add-on streams"
-msgstr "stremio add-on addon stream sumber link film"
+msgstr "stremio add-on addon stream sumber link film pasang install"
 
 #: settings/#add-on-sources
 msgid "The streams your <a>add-ons</a> have for this film."
@@ -5722,7 +5722,7 @@ msgstr "Saat film diputar"
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-seek
 msgid "seek skip jump back scrub"
-msgstr "lompat maju mundur geser skip"
+msgstr "lompat maju mundur geser skip film iklan mempercepat rewind memajukan loncat melewati 10 fast forward"
 
 #: settings/#film-seek
 msgid "{Rewind} and {Forward}"
@@ -5735,7 +5735,7 @@ msgstr "Melompat 15 detik. Di remote, tahan tombolnya supaya makin lama makin ce
 #. Not shown: words somebody may type to find this setting
 #: settings/#film-resume
 msgid "continue start over position"
-msgstr "lanjutkan mulai dari awal posisi terakhir resume"
+msgstr "lanjutkan mulai dari awal posisi terakhir resume menonton mengulang putar lagi cara selalu menit"
 
 #: settings/#film-resume
 msgid "Resume or start from the beginning"
@@ -5752,7 +5752,7 @@ msgstr "Kalau sebuah episode menyusul otomatis, OpenTV hanya menunggu sepuluh de
 #. Not shown: words somebody may type to find this setting
 #: settings/#load-external-subtitle
 msgid "srt vtt ass file own subtitles add"
-msgstr "srt vtt ass file subtitle sendiri tambah"
+msgstr "srt vtt ass file subtitle sendiri tambah download unduh cari memasukkan import pasang upload film cara"
 
 #: settings/#load-external-subtitle
 msgid "Adds subtitles from a file on your device. If the device has no app to choose files, you can type a web address instead."
@@ -5769,7 +5769,7 @@ msgstr "File SRT, VTT, SSA, ASS, dan TTML"
 #. Not shown: words somebody may type to find this setting
 #: settings/#speed
 msgid "playback speed slow fast tempo"
-msgstr "kecepatan putar lambat cepat tempo"
+msgstr "kecepatan putar lambat cepat tempo video film mempercepat memperlambat speed slow motion 2x mengubah mengatur"
 
 #: settings/#speed
 msgid "Plays faster or slower."
@@ -5778,7 +5778,7 @@ msgstr "Memutar lebih cepat atau lebih lambat."
 #. Not shown: words somebody may type to find this setting
 #: settings/#intro-times
 msgid "intro skip mark credits recap season"
-msgstr "intro lewati tandai kredit rekap musim"
+msgstr "intro lewati tandai kredit rekap musim opening lagu pembuka melewati recap muncul"
 
 #: settings/#intro-times
 msgid "Tell OpenTV where the intro of a series is: play the episode, and press “{Intro starts here}” and “{Intro ends here}” at the right moments. “{End credits start here}” says when the next episode may be offered."
@@ -5795,7 +5795,7 @@ msgstr "Cukup sekali untuk seluruh musim. “{Forget these times}” menghapusny
 #. Not shown: words somebody may type to find this setting
 #: settings/#open-in-another-player
 msgid "vlc mx player external app"
-msgstr "vlc mx player aplikasi eksternal"
+msgstr "vlc mx player aplikasi eksternal ganti external bawaan"
 
 #: settings/#open-in-another-player
 msgid "Hands the film to another video app on your device, at the point where you are."
@@ -5808,7 +5808,7 @@ msgstr "File yang lebih lancar di pemutar lain."
 #. Not shown: words somebody may type to find this setting
 #: settings/#cast-film
 msgid "chromecast dlna google tv"
-msgstr "chromecast dlna google tv kirim ke tv"
+msgstr "chromecast dlna google tv kirim ke tv cara menyambungkan menampilkan tampilkan dari nonton pindah ponsel televisi di"
 
 #: settings/#cast-film
 msgid "{Cast to TV} <em>phone and tablet</em>"
@@ -5821,7 +5821,7 @@ msgstr "Mengirim film ke TV di Wi-Fi Anda, sama seperti <a>TV langsung</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
 msgid "autoplay automatically binge following episode"
-msgstr "putar otomatis episode berikutnya maraton"
+msgstr "putar otomatis episode berikutnya maraton selanjutnya lanjut sendiri autoplay next eps ending matikan lewati"
 
 #: settings/#next-episode
 msgid "When the credits begin, or in the last minute, the next episode is offered. “{Play next}” starts it at once, “{Dismiss}” leaves it. If you do nothing, it starts when this one is over."
@@ -5834,7 +5834,7 @@ msgstr "Di <a>{Library}</a>, episode berikutnya diambil dari unduhan Anda, selam
 #. Not shown: words somebody may type to find this setting
 #: settings/#turn-off
 msgid "exit close stop power"
-msgstr "keluar tutup berhenti matikan aplikasi exit"
+msgstr "keluar tutup berhenti matikan aplikasi exit mematikan cara kembali tombol back dua kali"
 
 #: settings/#turn-off
 msgid "{Turn off} <em>TV</em>"
@@ -5851,7 +5851,7 @@ msgstr "OpenTV menelusuri panduan Anda untuk mencari acara olahraga beberapa har
 #. Not shown: words somebody may type to find this setting
 #: settings/#sports-filter
 msgid "football soccer tennis filter match live today"
-msgstr "sepak bola tenis olahraga filter pertandingan live hari ini"
+msgstr "sepak bola tenis olahraga filter pertandingan live hari ini jadwal siaran channel nonton sepakbola basket bulutangkis badminton voli balapan"
 
 #: settings/#sports-filter
 msgid "The row of sports"
@@ -5872,7 +5872,7 @@ msgstr "Punya tab sendiri setelah penyedia Anda mengirim stasiun radio. Tetap di
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-favourites
 msgid "stations star skip"
-msgstr "stasiun radio favorit bintang pindah ganti"
+msgstr "stasiun radio favorit bintang pindah ganti channel siaran musik lagu online mendengarkan tambah indonesia fm"
 
 #: settings/#radio-favourites
 msgid "{Favourites}, previous and next"
@@ -5885,7 +5885,7 @@ msgstr "Tekan lama sebuah stasiun untuk menjadikannya favorit. Di halaman stasiu
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-sleep-timer
 msgid "night bed turn off"
-msgstr "matikan radio otomatis malam tidur timer"
+msgstr "matikan radio otomatis malam tidur timer sendiri auto sleep cara"
 
 #: settings/#radio-sleep-timer
 msgid "Switches the radio off after a while."
@@ -5898,7 +5898,7 @@ msgstr "Pewaktunya sama dengan <a>yang ada di pengaturan</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#radio-off
 msgid "stop quit close"
-msgstr "matikan hentikan tutup keluar radio stop"
+msgstr "matikan hentikan tutup keluar radio stop mematikan bunyi terus masih tidak latar belakang"
 
 #: settings/#radio-off
 msgid "Stops the radio altogether. Pause keeps the station ready."
@@ -5911,7 +5911,7 @@ msgstr "Semua yang Anda simpan, dalam tiga bagian: {Films}, {TV Shows}, dan {Rec
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-downloads
 msgid "downloads offline delete remove space"
-msgstr "unduhan offline hapus film ruang penyimpanan penuh"
+msgstr "unduhan offline hapus film ruang penyimpanan penuh didownload hasil dimana lokasi tidak nggak hilang cara berhenti mengunduh"
 
 #: settings/#library-downloads
 msgid "{Films} and {TV Shows}"
@@ -5928,7 +5928,7 @@ msgstr "Unduhan yang terputus bisa lanjut sendiri. Kalau tetap gagal, “{Retry}
 #. Not shown: words somebody may type to find this setting
 #: settings/#library-recordings
 msgid "dvr scheduled delete stop retry failed overlap conflict"
-msgstr "dvr terjadwal hapus berhenti ulang gagal bentrok"
+msgstr "dvr terjadwal hapus berhenti ulang gagal bentrok cara daftar menghapus membatalkan menghentikan stop hilang melihat membuka tonton"
 
 #: settings/#library-recordings
 msgid "What is recorded, what is being recorded and what is planned. You can watch a recording while it is still running. “{Stop}” ends it and keeps what is there."
@@ -5941,7 +5941,7 @@ msgstr "“{Overlaps another recording}” berarti ada dua yang dijadwalkan bers
 #. Not shown: words somebody may type to find this setting
 #: settings/#series-links
 msgid "recurring series daily weekly delete cancel"
-msgstr "rekaman berulang series harian mingguan hapus batalkan"
+msgstr "rekaman berulang series harian mingguan hapus batalkan sinetron hentikan stop daftar episode link berhenti merekam"
 
 #: settings/#series-links
 msgid "Everything that <a>records again and again</a>, with the next date. “{Remove series link}” ends it."
@@ -5954,7 +5954,7 @@ msgstr "Mencari saluran, acara di panduan, film, dan series sekaligus."
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-include-hidden
 msgid "hidden channels missing not found"
-msgstr "saluran tersembunyi hilang tidak ketemu"
+msgstr "saluran tersembunyi hilang tidak ketemu channel siaran film mencari mengembalikan ditemukan pencarian ada cara lengkap"
 
 #: settings/#search-include-hidden
 msgid "Also shows channels and categories you have hidden."
@@ -5975,7 +5975,7 @@ msgstr "Yang ada di balik <a>{PIN}</a> tetap tidak muncul, begitu juga kategori 
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-by-voice
 msgid "microphone speech talk"
-msgstr "mikrofon suara bicara ucapkan voice search"
+msgstr "mikrofon suara bicara ucapkan voice search mic pakai lewat mencari perintah tidak bisa berfungsi ngomong"
 
 #: settings/#search-by-voice
 msgid "It is there if your device has speech recognition. The device does that part, not OpenTV."
@@ -5984,7 +5984,7 @@ msgstr "Muncul kalau perangkat Anda punya pengenalan suara. Perangkat yang menge
 #. Not shown: words somebody may type to find this setting
 #: settings/#search-hold
 msgid "star favorite long press reminder"
-msgstr "bintang favorit tekan lama pengingat"
+msgstr "bintang favorit tekan lama pengingat channel"
 
 #: settings/#search-hold
 msgid "Hold a result"
@@ -6001,7 +6001,7 @@ msgstr "Untuk rumah yang penontonnya lebih dari satu orang."
 #. Not shown: words somebody may type to find this setting
 #: settings/#add-profile
 msgid "user family kids household account separate history"
-msgstr "pengguna keluarga anak akun terpisah riwayat profil"
+msgstr "pengguna keluarga anak akun terpisah riwayat profil membuat beberapa user baru mengganti mengubah menghapus menambah cara dua"
 
 #: settings/#add-profile
 msgid "One profile"
@@ -6047,7 +6047,7 @@ msgstr "Remote atau keyboard, saat menonton"
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
 msgid "channel up down zap page"
-msgstr "ganti saluran naik turun zapping page"
+msgstr "ganti saluran naik turun zapping page cara channel siaran mengganti pindah"
 
 #: settings/#key-channel
 msgid "CH+ and CH−"
@@ -6064,7 +6064,7 @@ msgstr "Fungsinya bisa <a>ditukar</a>."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-numbers
 msgid "digits number keypad"
-msgstr "angka nomor saluran keypad tombol remote"
+msgstr "angka nomor saluran keypad tombol remote channel nomer pencet pakai siaran"
 
 #: settings/#key-numbers
 msgid "0 to 9"
@@ -6077,7 +6077,7 @@ msgstr "Ketik nomor saluran lalu tunggu sebentar."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-info
 msgid "details epg"
-msgstr "detail info epg menu sinopsis acara"
+msgstr "detail info epg menu sinopsis acara informasi judul nama apa lihat tombol channel main"
 
 #: settings/#key-info
 msgid "Info or Menu"
@@ -6090,7 +6090,7 @@ msgstr "Acara yang sedang tayang beserta deskripsinya. Tekan lagi untuk memperke
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-media
 msgid "media keys transport"
-msgstr "tombol media play pause putar jeda remote"
+msgstr "tombol media play pause putar jeda remote rewind iklan percepat live"
 
 #: settings/#key-media
 msgid "Play, pause, rewind and forward"
@@ -6103,7 +6103,7 @@ msgstr "Berfungsi tanpa bilah, di TV langsung dan di film."
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-last
 msgid "recall previous channel"
-msgstr "saluran sebelumnya terakhir kembali recall last"
+msgstr "saluran sebelumnya terakhir kembali recall last channel siaran tombol bolak-balik tadi"
 
 #: settings/#key-last
 msgid "Last"
@@ -6116,7 +6116,7 @@ msgstr "Kembali ke saluran sebelumnya. Di beberapa remote namanya Recall (panggi
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-arrows
 msgid "d-pad arrows"
-msgstr "d-pad dpad tombol panah remote arah"
+msgstr "d-pad dpad tombol panah remote arah cara setting nggak tidak bisa berfungsi jalan rusak pakai"
 
 #: settings/#key-arrows
 msgid "Up, Down, Left and Right"
@@ -6129,7 +6129,7 @@ msgstr "Ganti saluran, buka daftar, atau fungsi yang Anda pilih sendiri, lihat <
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-hold
 msgid "long press hold context menu"
-msgstr "tekan lama tahan menu konteks"
+msgstr "tekan lama tahan menu konteks channel opsi tombol dan pencet tidak muncul titik tiga lainnya"
 
 #: settings/#key-hold
 msgid "Menu, Info or OK for longer"
@@ -6150,7 +6150,7 @@ msgstr "Di kisi panduan dan di daftar sederhana. Pilihan pertama di menu sudah t
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-search
 msgid "microphone voice assistant"
-msgstr "mikrofon asisten suara tombol cari voice search"
+msgstr "mikrofon asisten suara tombol cari voice search mic channel film serial judul mencari acara siaran saluran nyari"
 
 #: settings/#key-search
 msgid "The search or microphone key opens OpenTV’s search, if your remote passes it on to apps."
