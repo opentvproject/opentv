@@ -525,7 +525,7 @@ def address():
 
 PERSIAN = str.maketrans("0123456789,", "۰۱۲۳۴۵۶۷۸۹٬")
 # Loan words that browsers don't know: they would cut them anywhere at the end of a line, "สตรีม" into "สตรี" and "ม".
-UNCUT = re.compile("โอเพนซอร์ส|สตรีมมิง|สตรีม|เพลย์ลิสต์|เราเตอร์|ซีรีส์|สมาร์ททีวี|มัลติวิว|ซับไตเติล|อินโทร|แพ็กเกจ|จูนเนอร์")
+UNCUT = re.compile("โอเพนซอร์ส|สตรีมมิง|สตรีม|เพลย์ลิสต์|เราเตอร์|ซีรีส์|สมาร์ททีวี|มัลติวิว|ซับไตเติล|อินโทร|แพ็กเกจ|จูนเนอร์|แคสต์|ซีซัน|แอดออน|โปรเจกต์|คลาวด์|คิวอาร์|ไทม์ไลน์|รีลีส|ฟอรัม|(?<=ทั้ง)ทีวี|(?<=นั้น)พร้อมกัน")
 # Between Arabic letters a sign at the end of a Latin word jumps to its other side: "CH+" would read "+CH", ".m3u" "m3u.".
 SIGNS = re.compile(r"(?<![A-Za-z0-9./])\.[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*|(?<![A-Za-z0-9.,])(?:[A-Za-z]+://|[A-Za-z0-9]+(?:[.,][0-9]+)*[+−|×])(?![A-Za-z0-9])")
 PIECES = re.compile(r"(<(script|style|code|kbd|svg)\b.*?</\2>|<[^>]+>)", re.S)
