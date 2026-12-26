@@ -349,6 +349,7 @@ details ol, details ul { padding-left: 1.3em; }
 [data-letters]:lang(th) h2, [data-letters]:lang(hi) h2, [data-letters]:lang(ar) h2, [data-letters]:lang(fa) h2, [data-letters]:lang(vi) h2 { line-height: 1.38; }
 [data-letters]:lang(ja) h1, [data-letters]:lang(zh) h1, [data-letters]:lang(ko) h1, [data-letters]:lang(ja) h2, [data-letters]:lang(zh) h2, [data-letters]:lang(ko) h2 { line-height: 1.32; }
 [data-letters]:lang(ja) h1, [data-letters]:lang(ja) h2, [data-letters]:lang(ja) h3 { word-break: auto-phrase; }
+[data-letters]:lang(zh) h1, [data-letters]:lang(zh) h2, [data-letters]:lang(zh) h3 { word-break: keep-all; }
 /* From right to left, addresses and keys still read from left to right. */
 [dir="rtl"] code, [dir="rtl"] kbd, [dir="rtl"] .code { direction: ltr; unicode-bidi: isolate; }
 

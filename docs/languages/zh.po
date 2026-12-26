@@ -792,7 +792,7 @@ msgstr "这能证明是你本人在电视前。之后频道会自动加载。"
 
 #: start#by-phone
 msgid "Then tidy up your channels"
-msgstr "然后整理你的频道"
+msgstr "然后整理频道"
 
 #: start#by-phone
 msgid "Choose “{Manage on phone or laptop}” in the settings and scan the new code, or type its address into a browser. Rename, hide, star and sort your channels there, switch off whole categories, or add another provider. The TV follows at once."
@@ -823,7 +823,7 @@ msgstr "电视上的电影页面：三部可继续观看的电影，以及一排
 
 #: start#main
 msgid "Films and series get a shelf of their own"
-msgstr "电影和剧集有自己的专区"
+msgstr "电影、剧集，各有专区"
 
 #: start#main
 msgid "Posters, cast, director and story, whatever your service sends. Stop on the sofa and go on in bed: OpenTV keeps your place, for everybody in the family."
@@ -6846,7 +6846,7 @@ msgstr "本页是为方便阅读的翻译。如果与<a>英文原文</a>有出�
 
 #: privacy/#device
 msgid "What stays on your device"
-msgstr "保存在你设备上的内容"
+msgstr "保存在设备上的内容"
 
 #: privacy/#device
 msgid "Everything you enter and everything you do in OpenTV is kept in the app’s own storage, on your device only:"

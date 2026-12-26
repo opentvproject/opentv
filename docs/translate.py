@@ -526,6 +526,7 @@ def address():
 PERSIAN = str.maketrans("0123456789,", "۰۱۲۳۴۵۶۷۸۹٬")
 # Loan words that browsers don't know: they would cut them anywhere at the end of a line, "สตรีม" into "สตรี" and "ม".
 UNCUT = re.compile("โอเพนซอร์ส|สตรีมมิง|สตรีม|เพลย์ลิสต์|เราเตอร์|ซีรีส์|สมาร์ททีวี|มัลติวิว|ซับไตเติล|อินโทร|แพ็กเกจ|จูนเนอร์|แคสต์|ซีซัน|แอดออน|โปรเจกต์|คลาวด์|คิวอาร์|ไทม์ไลน์|รีลีส|ฟอรัม|(?<=ทั้ง)ทีวี|(?<=นั้น)พร้อมกัน")
+WHOLE = re.compile(UNCUT.pattern + "|ผังรายการ")   # in headings
 # Between Arabic letters a sign at the end of a Latin word jumps to its other side: "CH+" would read "+CH", ".m3u" "m3u.".
 SIGNS = re.compile(r"(?<![A-Za-z0-9./])\.[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*|(?<![A-Za-z0-9.,])(?:[A-Za-z]+://|[A-Za-z0-9]+(?:[.,][0-9]+)*[+−|×])(?![A-Za-z0-9])")
 PIECES = re.compile(r"(<(script|style|code|kbd|svg)\b.*?</\2>|<[^>]+>)", re.S)
@@ -535,15 +536,17 @@ def polish(body, language):
     """What a sentence can't know: how its script behaves on a page."""
     if language.address not in ("ar", "fa", "th"):
         return body
-    out, last, end = [], "", 0
+    out, last, end, heading = [], "", 0, False
     for m in list(PIECES.finditer(body)) + [None]:
         text = body[end: m.start() if m else len(body)]
         if language.address == "th":
-            text = UNCUT.sub(lambda w: f'<span class="uncut">{w[0]}</span>', text)
+            text = (WHOLE if heading else UNCUT).sub(lambda w: f'<span class="uncut">{w[0]}</span>', text)
         else:   # a list of names in Latin letters keeps its order from right to left
             text = SIGNS.sub("\u200e\\g<0>\u200e", text)
             text = re.sub(r"(^|.)(?=[،؛])", lambda c: c[1] + ("\u200f" if re.match("[A-Za-z0-9)+%\u200e]", c[1] or last) else ""), text)
         out += [text, m[0]] if m else [text]
+        if m and re.match("</?h[123]", m[0]):
+            heading = m[0][1] != "/"
         last, end = (text.rstrip("\n") or last)[-1:], m.end() if m else end
     return "".join(out)
 
