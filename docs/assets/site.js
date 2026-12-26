@@ -167,12 +167,26 @@
         return words.every(function (w) { return short && w.length < 4 && w !== "tv" ? s.raw.indexOf(w.toUpperCase()) >= 0 || s.own.indexOf(" " + w + " ") >= 0 : s.text.indexOf(w) >= 0; });
       });
     };
+    // The entries that most of the words lead to; a rare word counts more than one that is everywhere.
+    // Japanese, Chinese and Thai are written without spaces: there every two letters count as a word.
+    var solid = /[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]{3,}/g;
+    var near = function (words) {
+      var points = sets.map(function () { return 0; }), top = 0;
+      words = words.join(" ").replace(solid, function (t) { return t.split("").map(function (c, i) { return t.substr(i, 2); }).slice(0, -1).join(" "); }).split(" ");
+      words.forEach(function (w) {
+        for (var cut = 0, seen = []; cut < 4 && !seen.length && (!cut || w.length > cut + 3); cut++) seen = find([cut ? w.slice(0, -cut) : w], /^[a-z0-9]{1,3}$/.test(w));
+        seen.forEach(function (s) { var i = sets.indexOf(s); points[i] += Math.log(sets.length / seen.length); top = Math.max(top, points[i]); });
+      });
+      var hits = sets.filter(function (s, i) { return points[i] >= .65 * top; });
+      return top > 1 && hits.length < 41 ? hits : [];
+    };
     var search = function () {
       var words = split(box.value), hits = find(words), short = find(words, true);
       // "nas" is a NAS, and not the beginning of "Nastavenia"; "hd" isn't the middle of "yhdessä".
       if (short.length && hits.length > 2 * short.length) hits = short;
       // Nothing? Words change their endings: "subtitling" is nearly "subtitles".
       for (var cut = 1; cut < 4 && !hits.length; cut++) hits = find(words.map(function (w) { return w.length > cut + 3 ? w.slice(0, -cut) : w; }));
+      if (!hits.length) hits = near(words);
       sets.forEach(function (s) { s.el.hidden = hits.indexOf(s) < 0; });
       parts.forEach(function (p) { p.el.hidden = !Array.prototype.some.call(p.sets, function (e) { return !e.hidden; }); });
       if (none) none.hidden = hits.length > 0;
