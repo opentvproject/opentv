@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.17.4
+
+### Fixed
+
+- **Two guides for the same channels no longer show every programme twice.** That happened with two accounts
+  from one provider, or with a guide of your own that uses the provider's channel ids. The second copy was
+  also at the wrong hour, one after the other as they stood. Now each channel goes by one guide: your own
+  first, then your provider's, then the free ones. Where that one has nothing, the next one fills in. It is
+  the same in the player, in the search and on the Sports page.
+- **The subtitle file you picked last is the one that stays.** With two picked in quick succession, it could
+  be the other one.
+
 ## 0.17.3
 
 ### New

@@ -50,9 +50,11 @@ import okhttp3.Request
  *
  * Guide data can come from three places at once — the provider's own XMLTV (usually thin or
  * empty), the curated free sources shipped with the app, and URLs the user adds. Each is an
- * [EpgFeed] row; every enabled feed is downloaded and merged into one guide. After a sync,
- * [EpgMatcher] joins provider channels to guide channels by normalised name, which is what
- * makes a free national guide light up channels named `UK| BBC ONE FHD`.
+ * [EpgFeed] row; every enabled feed is downloaded and merged into one guide. Two that have a
+ * channel under the same id don't show it twice: the viewer's own goes first, then the
+ * provider's, then the free ones, and the next only fills in where the one before has nothing.
+ * After a sync, [EpgMatcher] joins provider channels to guide channels by normalised name, which
+ * is what makes a free national guide light up channels named `UK| BBC ONE FHD`.
  *
  * ## The failure this class exists to prevent
  *
