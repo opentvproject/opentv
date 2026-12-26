@@ -9,6 +9,9 @@
   also at the wrong hour, one after the other as they stood. Now each channel goes by one guide: your own
   first, then your provider's, then the free ones. Where that one has nothing, the next one fills in. It is
   the same in the player, in the search and on the Sports page.
+- **A series records each episode once.** One that two guides have a few minutes apart was booked twice. And
+  if the guide was updated while an episode was being recorded, a second recording of it began, and one that
+  you had stopped began again. When the guide moves an episode by a few minutes, its booking now moves along.
 - **The subtitle file you picked last is the one that stays.** With two picked in quick succession, it could
   be the other one.
 

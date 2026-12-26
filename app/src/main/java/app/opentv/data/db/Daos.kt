@@ -1689,6 +1689,10 @@ interface RecordingDao {
     )
     suspend fun countForRuleAt(ruleId: Long, channelId: Long, startMillis: Long): Int
 
+    /** Everything a series link has booked or recorded on a channel, and what is being recorded there anyway. */
+    @Query("SELECT * FROM recordings WHERE channelId = :channelId AND (seriesRuleId = :ruleId OR status = 'RECORDING')")
+    suspend fun ofRule(ruleId: Long, channelId: Long): List<Recording>
+
     /** Any live/scheduled booking for this exact airing (same channel + start) — for manual de-dup. */
     @Query(
         """
