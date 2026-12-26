@@ -435,6 +435,8 @@ html:not(:lang(en)) .top nav a { flex: none; outline-offset: -3px; }
   [data-letters] .group .aside h2 { font-size: 1.5rem; }
 }
 html:not(:lang(en)) h1, html:not(:lang(en)) h2 { overflow-wrap: break-word; }
+/* Many languages need more letters than English: with this the start page still has its buttons on the first screen of a laptop. */
+@media (min-width: 900px) and (min-height: 641px) { html:not(:lang(en)):not([data-letters]) .hero h1 { font-size: clamp(2.8rem, .4rem + 3.9vw, 3.7rem); } }
 @media (min-width: 900px) and (max-width: 959px) { html:not(:lang(en)) .g-row { grid-template-columns: 180px minmax(0, 1fr); } html:not(:lang(en)) .g-ps a { padding: 8px 7px; } }
 @media (max-width: 680px) {
   html:not(:lang(en)) .top nav { width: calc(100% + 40px); margin: 0 -20px; padding: 0 12px; justify-content: flex-start; }
