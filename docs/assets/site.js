@@ -158,17 +158,17 @@
     };
     var split = function (t) { return plain(t).split(/[\s,;:!?"“”„«»()\/\\、。，؛،؟…]+/).filter(Boolean); };
     var sets = Array.prototype.map.call(all(".set"), function (e) {
-      var more = " " + (e.getAttribute("data-w") || "");
-      return { el: e, raw: e.textContent, own: " " + split(e.querySelector("summary").textContent + more).join(" ") + " ", text: plain(e.textContent + more) };
+      var more = " " + (e.getAttribute("data-w") || ""), copy = e.cloneNode(true);
+      each(copy.querySelectorAll("dt, .here"), function (t) { t.parentNode.removeChild(t); });   // "When it helps" stands in half of them
+      var name = Array.prototype.map.call(copy.querySelector("summary").childNodes, function (n) { return n.textContent; }).join(" ");
+      return { el: e, raw: copy.textContent, own: " " + split(name + more).join(" ") + " ", text: plain(copy.textContent + more) };
     });
     var parts = Array.prototype.map.call(all("[data-part]"), function (e) { return { el: e, sets: e.querySelectorAll(".set") }; });
+    var capital = function (s, w) { return /^[a-z0-9]{2,3}$/.test(w) && new RegExp("(^|[^A-Z0-9])" + w.toUpperCase() + "(?![A-Z0-9])").test(s.raw); };   // PIN, and PIN’i
     var find = function (words, short) {
       return sets.filter(function (s) {
-        return words.every(function (w) { return short && w.length < 4 && w !== "tv" ? s.raw.indexOf(w.toUpperCase()) >= 0 || s.own.indexOf(" " + w + " ") >= 0 : s.text.indexOf(w) >= 0; });
+        return words.every(function (w) { return short && w.length < 4 && w !== "tv" ? s.own.indexOf(" " + w + " ") >= 0 || capital(s, w) : s.text.indexOf(w) >= 0; });
       });
-    };
-    var capitals = function (w) {   // "nas" and "pin" are abbreviations, "how" and "the" are not
-      return /^[a-z0-9]{1,3}$/.test(w) && sets.some(function (s) { return new RegExp("(^|[^A-Z0-9])" + w.toUpperCase() + "(?![A-Z0-9])").test(s.raw); });
     };
     // The entries that most of the words lead to; a rare word counts more than one that is everywhere.
     // Japanese, Chinese and Thai are written without spaces: there every two letters count as a word.
@@ -177,7 +177,8 @@
       var points = sets.map(function () { return 0; }), top = 0;
       words = words.join(" ").replace(solid, function (t) { return t.split("").map(function (c, i) { return t.substr(i, 2); }).slice(0, -1).join(" "); }).split(" ");
       words.forEach(function (w) {
-        for (var cut = 0, seen = [], short = capitals(w); cut < 4 && !seen.length && (!cut || w.length > cut + 3); cut++) seen = find([cut ? w.slice(0, -cut) : w], short);
+        // "nas" and "pin" are abbreviations, "how" and "the" are not
+        for (var cut = 0, seen = [], short = sets.some(function (s) { return capital(s, w); }); cut < 4 && !seen.length && (!cut || w.length > cut + 3); cut++) seen = find([cut ? w.slice(0, -cut) : w], short);
         seen.forEach(function (s) { var i = sets.indexOf(s); points[i] += Math.log(sets.length / seen.length); top = Math.max(top, points[i]); });
       });
       var hits = sets.filter(function (s, i) { return points[i] >= .65 * top; });
