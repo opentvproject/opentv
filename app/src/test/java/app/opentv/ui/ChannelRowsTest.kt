@@ -88,11 +88,11 @@ class ChannelRowsTest {
     }
 
     /** What the provider says about the channels' numbers. */
-    private fun number(number: (Int) -> Int?) = runBlocking {
+    private fun number(firstId: Long = 1L, number: (Int) -> Int?) = runBlocking {
         graph.database.channels().upsertAll(
             NAMES.mapIndexed { at, name ->
                 Channel(
-                    id = at + 1L, sourceId = 1, streamId = "$at", name = name, categoryId = "b", logoUrl = null,
+                    id = firstId + at, sourceId = 1, streamId = "$at", name = name, categoryId = "b", logoUrl = null,
                     epgChannelId = "g$at", number = number(at), streamUrl = "http://127.0.0.1:9/$at", sortIndex = at,
                 )
             },
@@ -238,15 +238,18 @@ class ChannelRowsTest {
     // ---- The preview's Watch card ----
 
     private fun watchPreview(mode: GuidePreviewMode, video: Boolean, lastChannel: Long, expected: Long) {
+        // Playback diagnostics outlive the catalogue, so these streams must not share other tests' channel ids.
+        runBlocking { graph.database.channels().deleteForSource(1) }
+        number(firstId = PREVIEW_FIRST_ID) { null }
         settings.setGuidePreviewMode(mode)
         settings.setGuidePreviewVideo(video)
-        settings.lastChannelId = lastChannel
+        settings.lastChannelId = if (lastChannel == 0L) 0L else PREVIEW_FIRST_ID + lastChannel - 1
         launch(ChannelLayout.LIST)
         app.press(KEYCODE_DPAD_DOWN)
         assertThat(app.focused).contains("Quay")
         app.tap("Watch")
         app.waitFor("the player") { !shows("Tides 1") }
-        assertThat(settings.lastChannelId).isEqualTo(expected)
+        assertThat(settings.lastChannelId).isEqualTo(PREVIEW_FIRST_ID + expected - 1)
     }
 
     @Test
@@ -365,5 +368,6 @@ class ChannelRowsTest {
         /** Where the remote gets to from the guide, to the buttons above it. */
         const val ABOVE = "Next day"
         const val MINUTE = 60_000L
+        const val PREVIEW_FIRST_ID = 182_001L
     }
 }
