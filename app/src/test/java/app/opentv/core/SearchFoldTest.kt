@@ -31,6 +31,16 @@ class SearchFoldTest {
     }
 
     @Test
+    fun `prepared matcher works across ASCII and accented candidates`() {
+        val matches = SearchFold.matcher(" POKÉMON ")
+        assertTrue(matches("Pokemon"))
+        assertTrue(matches("New Pokémon Movie"))
+        assertFalse(matches("Poker"))
+        assertFalse(matches(null))
+        assertEquals("bbc one 4k", SearchFold.fold("BBC One 4K"))
+    }
+
+    @Test
     fun `the loose pattern keeps only letters that have no relatives`() {
         assertEquals("bb_", SearchFold.likePattern("bbc"))
         assertEquals("___m_ 4_", SearchFold.likePattern("Örümc 4k"))
