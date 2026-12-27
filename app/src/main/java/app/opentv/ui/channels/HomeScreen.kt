@@ -1001,7 +1001,17 @@ fun HomeScreen(
                 if (!compact) GuidePreview(
                     row = highlightedRow,
                     nowMillis = nowMillis,
-                    onWatch = { highlightedRow?.let { goFullscreen(it.primary) } },
+                    onWatch = {
+                        recordScope.launch {
+                            val channel = if (previewVisible && previewChannelId != null) {
+                                graph.catalogRepository.channel(previewChannelId)
+                                    ?.takeUnless { graph.catalogRepository.isBehindPin(it) }
+                            } else {
+                                highlightedChannel
+                            }
+                            (channel ?: highlightedChannel)?.let(::goFullscreen)
+                        }
+                    },
                     onRefresh = onRefresh,
                     onAddSource = onAddSource,
                     previewPlayer = if (previewVisible && screenResumed) previewController.player else null,

@@ -19,6 +19,7 @@ import android.view.KeyEvent.KEYCODE_MENU
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings.AppMode
 import app.opentv.core.AppSettings.ChannelLayout
+import app.opentv.core.AppSettings.GuidePreviewMode
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -49,6 +50,8 @@ class ChannelRowsTest {
     private val settings get() = graph.settings
     private val modeAsBefore = settings.appMode.value
     private val layoutAsBefore = settings.channelLayout.value
+    private val previewModeAsBefore = settings.guidePreviewMode.value
+    private val previewVideoAsBefore = settings.guidePreviewVideo.value
     private var driver: AppDriver? = null
     private val app get() = driver!!
 
@@ -76,6 +79,8 @@ class ChannelRowsTest {
         driver?.close()
         settings.setAppMode(modeAsBefore)
         settings.setChannelLayout(layoutAsBefore)
+        settings.setGuidePreviewMode(previewModeAsBefore)
+        settings.setGuidePreviewVideo(previewVideoAsBefore)
         settings.setChannelNumbers(true)
         settings.setGuideGoesRound(false)
         settings.lastChannelId = 0
@@ -229,6 +234,36 @@ class ChannelRowsTest {
         app.press(KEYCODE_DPAD_UP)
         assertThat(NAMES.none { it in app.focused }).isTrue()
     }
+
+    // ---- The preview's Watch card ----
+
+    private fun watchPreview(mode: GuidePreviewMode, video: Boolean, lastChannel: Long, expected: Long) {
+        settings.setGuidePreviewMode(mode)
+        settings.setGuidePreviewVideo(video)
+        settings.lastChannelId = lastChannel
+        launch(ChannelLayout.LIST)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains("Quay")
+        app.tap("Watch")
+        app.waitFor("the player") { !shows("Tides 1") }
+        assertThat(settings.lastChannelId).isEqualTo(expected)
+    }
+
+    @Test
+    fun `Watch opens the last watched preview rather than the highlighted list channel`() =
+        watchPreview(GuidePreviewMode.CURRENT_CHANNEL, video = true, lastChannel = 1, expected = 1)
+
+    @Test
+    fun `Watch follows the highlighted channel when that is the preview mode`() =
+        watchPreview(GuidePreviewMode.HIGHLIGHTED_CHANNEL, video = true, lastChannel = 1, expected = 2)
+
+    @Test
+    fun `Watch opens the highlighted channel when preview video is off`() =
+        watchPreview(GuidePreviewMode.CURRENT_CHANNEL, video = false, lastChannel = 1, expected = 2)
+
+    @Test
+    fun `Watch follows the highlight before any channel has been watched`() =
+        watchPreview(GuidePreviewMode.CURRENT_CHANNEL, video = true, lastChannel = 0, expected = 2)
 
     // ---- The numbers ----
 
