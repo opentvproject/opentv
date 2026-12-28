@@ -1071,6 +1071,8 @@
     <string name="livetv_title">التلفزيون المباشر والتذكيرات</string>
     <string name="livetv_subtitle">تغيير القنوات ومعاينة الدليل وبدء التشغيل والتذكيرات</string>
     <string name="livetv_section_zapping">تغيير القناة</string>
+    <string name="live_toolbar_title">شريط أدوات البث المباشر</string>
+    <string name="live_toolbar_hint">موافق للاختيار · ↑ ↓ للنقل · موافق للحفظ · رجوع للإلغاء</string>
     <string name="livetv_zap_delay_title">الانتظار قبل الضبط</string>
     <string name="livetv_zap_delay_note">يتغيّر اسم القناة فورًا، أما الصورة فتنتظر هذه المدة تحسّبًا لضغطة أخرى، لذا فإن الاستمرار في الضغط على CH+ عبر عشر قنوات لا يفتح إلا القناة التي تتوقف عندها. المدة الأقصر أسرع استجابة، والأطول أرفق بالجهاز البطيء.</string>
     <string name="livetv_zap_keys_note">في وضع ملء الشاشة: يغيّر زرّا أعلى/أسفل (ما لم تُغيَّر وظيفتهما) أو CH+/CH− القناة، وتُدخل أزرار الأرقام رقم قناة، ويعيدك زر Last في جهاز التحكم (أو زر «القناة السابقة» في الشريط) إلى القناة السابقة. يفتح زر «رقم» لوحة أرقام.</string>

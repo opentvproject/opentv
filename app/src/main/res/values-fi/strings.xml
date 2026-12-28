@@ -1007,6 +1007,8 @@
     <string name="livetv_title">Live-TV ja muistutukset</string>
     <string name="livetv_subtitle">Kanavanvaihto, oppaan esikatselu, käynnistys ja muistutukset</string>
     <string name="livetv_section_zapping">Kanavanvaihto</string>
+    <string name="live_toolbar_title">Suoran TV-lähetyksen työkalurivi</string>
+    <string name="live_toolbar_hint">OK valitsee · ↑ ↓ siirtää · OK tallentaa · Takaisin peruu</string>
     <string name="livetv_zap_delay_title">Odotus ennen viritystä</string>
     <string name="livetv_zap_delay_note">Kanavan nimi vaihtuu heti; kuva odottaa näin kauan seuraavaa painallusta, joten jos pidät CH+:aa pohjassa kymmenen kanavan yli, vain se kanava avautuu, johon pysähdyt. Lyhyempi tuntuu nopeammalta, pidempi säästää hidasta laitetta.</string>
     <string name="livetv_zap_keys_note">Koko näytössä: Ylös/Alas (ellei niille ole annettu muuta toimintoa) tai CH+/CH− vaihtaa kanavaa, numeronäppäimillä kirjoitat kanavanumeron, ja kaukosäätimen Last-näppäin (tai palkin Edellinen kanava -painike) palaa edelliselle kanavalle. Numero-painike avaa numeronäppäimistön.</string>

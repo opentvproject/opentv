@@ -1006,6 +1006,8 @@
     <string name="livetv_title">Live-tv &amp; påminnelser</string>
     <string name="livetv_subtitle">Kanalbyte, guideförhandsvisning, start och påminnelser</string>
     <string name="livetv_section_zapping">Byta kanal</string>
+    <string name="live_toolbar_title">Verktygsfält för direktsänd tv</string>
+    <string name="live_toolbar_hint">OK välj · ↑ ↓ flytta · OK spara · Tillbaka avbryt</string>
     <string name="livetv_zap_delay_title">Vänta innan inställning</string>
     <string name="livetv_zap_delay_note">Kanalnamnet byts direkt; bilden väntar så här länge på ett nytt tryck, så om du håller in CH+ genom tio kanaler öppnas bara den du stannar på. Kortare känns kvickare; längre är snällare mot en långsam box.</string>
     <string name="livetv_zap_keys_note">I helskärm: Upp/Ned (om de inte har fått en annan funktion) eller CH+/CH− byter kanal, siffertangenterna skriver ett kanalnummer och fjärrkontrollens Last-knapp (eller knappen Föregående kanal i fältet) går tillbaka till kanalen innan. Knappen Nummer öppnar en sifferknappsats.</string>

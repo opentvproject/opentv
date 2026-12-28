@@ -1006,6 +1006,8 @@
     <string name="livetv_title">TV in diretta e promemoria</string>
     <string name="livetv_subtitle">Cambio canale, anteprima nella guida, avvio e promemoria</string>
     <string name="livetv_section_zapping">Cambio canale</string>
+    <string name="live_toolbar_title">Barra dei comandi TV in diretta</string>
+    <string name="live_toolbar_hint">OK seleziona · ↑ ↓ sposta · OK salva · Indietro annulla</string>
     <string name="livetv_zap_delay_title">Attesa prima di sintonizzare</string>
     <string name="livetv_zap_delay_note">Il nome del canale cambia subito; l\'immagine aspetta questo tempo nel caso tu prema di nuovo, così tenendo premuto CH+ per dieci canali si apre solo quello su cui ti fermi. Più breve è più reattivo; più lungo aiuta un box lento.</string>
     <string name="livetv_zap_keys_note">A schermo intero: Su/Giù (se non hanno un\'altra funzione assegnata) o CH+/CH− cambiano canale, i tasti numerici digitano un numero di canale e il tasto “canale precedente” del telecomando (o il pulsante Canale precedente nella barra) torna al canale di prima. Il pulsante Numero apre un tastierino numerico.</string>

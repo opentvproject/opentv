@@ -1039,6 +1039,8 @@
     <string name="livetv_title">Živé TV &amp; pripomienky</string>
     <string name="livetv_subtitle">Prepínanie kanálov, náhľad v programe, spustenie a pripomienky</string>
     <string name="livetv_section_zapping">Prepínanie kanálov</string>
+    <string name="live_toolbar_title">Panel živého vysielania</string>
+    <string name="live_toolbar_hint">OK vybrať · ↑ ↓ presunúť · OK uložiť · Späť zrušiť</string>
     <string name="livetv_zap_delay_title">Čakanie pred naladením</string>
     <string name="livetv_zap_delay_note">Názov kanála sa zmení hneď; obraz počká takto dlho na ďalšie stlačenie, takže keď podržíte CH+ cez desať kanálov, otvorí sa iba ten, na ktorom skončíte. Kratšie pôsobí svižnejšie, dlhšie je šetrnejšie k pomalému boxu.</string>
     <string name="livetv_zap_keys_note">Na celej obrazovke: Hore/Dole (ak nemajú inú funkciu) alebo CH+/CH− prepínajú kanál, číselné tlačidlá zadávajú číslo kanála a tlačidlo Last na ovládači (alebo tlačidlo Posledný kanál na lište) vráti predchádzajúci kanál. Tlačidlo Číslo otvorí číselnú klávesnicu.</string>

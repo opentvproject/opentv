@@ -1007,6 +1007,8 @@
     <string name="livetv_title">लाइव टीवी &amp; रिमाइंडर</string>
     <string name="livetv_subtitle">चैनल बदलना, गाइड पूर्वावलोकन, स्टार्टअप और रिमाइंडर</string>
     <string name="livetv_section_zapping">चैनल बदलना</string>
+    <string name="live_toolbar_title">लाइव टीवी टूलबार</string>
+    <string name="live_toolbar_hint">OK चुनें · ↑ ↓ खिसकाएँ · OK सहेजें · वापस रद्द करें</string>
     <string name="livetv_zap_delay_title">ट्यून करने से पहले रुकें</string>
     <string name="livetv_zap_delay_note">चैनल का नाम तुरंत बदल जाता है; तस्वीर इतनी देर अगले बटन दबाने का इंतज़ार करती है, इसलिए CH+ दबाए रखकर दस चैनल पार करने पर सिर्फ़ वही चैनल खुलता है जिस पर आप रुकते हैं। कम समय तेज़ लगता है; ज़्यादा समय धीमे बॉक्स के लिए बेहतर है।</string>
     <string name="livetv_zap_keys_note">फ़ुल स्क्रीन में: ऊपर/नीचे (जब तक उन्हें कोई दूसरा काम न दिया गया हो) या CH+/CH− चैनल बदलते हैं, नंबर बटन चैनल नंबर टाइप करते हैं, और रिमोट का Last बटन (या बार पर “पिछला चैनल” बटन) पिछले चैनल पर ले जाता है। “नंबर” बटन नंबर पैड खोलता है।</string>

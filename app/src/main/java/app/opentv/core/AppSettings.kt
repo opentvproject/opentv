@@ -754,6 +754,14 @@ class AppSettings private constructor(context: Context) {
         get() = prefs.getLong(KEY_SPORTS_UNTIL, 0)
         set(value) { prefs.edit().putLong(KEY_SPORTS_UNTIL, value).apply() }
 
+    private val _liveToolbar = MutableStateFlow(LiveToolbarOrder.decode(prefs.getString(KEY_LIVE_TOOLBAR, null)))
+    val liveToolbar = _liveToolbar.asStateFlow()
+
+    fun setLiveToolbar(layout: LiveToolbarOrder) {
+        prefs.edit().putString(KEY_LIVE_TOOLBAR, layout.encode()).apply()
+        _liveToolbar.value = layout
+    }
+
     // ---- Zapping, preview timing, start-up --------------------------------------------------
 
     /**
@@ -1519,6 +1527,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_REC_AUTOSWITCH = "rec_auto_switch"
         private const val KEY_REC_ENABLED = "recording_enabled"
         private const val KEY_LIVE_PAUSE = "live_pause_enabled"
+        private const val KEY_LIVE_TOOLBAR = "live_toolbar"
         private const val KEY_ZAP_DELAY = "zap_delay_millis"
         private const val KEY_PREVIEW_DELAY = "guide_preview_delay_millis"
         private const val KEY_START_ON_BOOT = "start_on_boot"

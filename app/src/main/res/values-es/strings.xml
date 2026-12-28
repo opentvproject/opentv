@@ -1006,6 +1006,8 @@
     <string name="livetv_title">TV en vivo y recordatorios</string>
     <string name="livetv_subtitle">Cambio de canal, vista previa en la guía, inicio y recordatorios</string>
     <string name="livetv_section_zapping">Cambio de canal</string>
+    <string name="live_toolbar_title">Barra de TV en directo</string>
+    <string name="live_toolbar_hint">OK para elegir · ↑ ↓ mover · OK guardar · Atrás cancelar</string>
     <string name="livetv_zap_delay_title">Espera antes de sintonizar</string>
     <string name="livetv_zap_delay_note">El nombre del canal cambia al momento; la imagen espera este tiempo por si vuelves a presionar, así que mantener CH+ durante diez canales solo abre aquel en el que te detienes. Más corto se siente más ágil; más largo le facilita las cosas a un dispositivo lento.</string>
     <string name="livetv_zap_keys_note">En pantalla completa: Arriba/Abajo (salvo que tengan otra función asignada) o CH+/CH− cambian de canal, las teclas numéricas escriben un número de canal y la tecla «canal anterior» del control remoto (o el botón Canal anterior de la barra) vuelve al canal de antes. El botón Número abre un teclado numérico.</string>

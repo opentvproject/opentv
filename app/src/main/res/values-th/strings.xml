@@ -991,6 +991,8 @@
     <string name="livetv_title">ทีวีสดและการแจ้งเตือน</string>
     <string name="livetv_subtitle">การเปลี่ยนช่อง ตัวอย่างในผังรายการ การเริ่มต้น และการแจ้งเตือน</string>
     <string name="livetv_section_zapping">การเปลี่ยนช่อง</string>
+    <string name="live_toolbar_title">แถบเครื่องมือทีวีสด</string>
+    <string name="live_toolbar_hint">OK เลือก · ↑ ↓ ย้าย · OK บันทึก · กลับเพื่อยกเลิก</string>
     <string name="livetv_zap_delay_title">รอก่อนจูนช่อง</string>
     <string name="livetv_zap_delay_note">ชื่อช่องจะเปลี่ยนทันที ส่วนภาพจะรอการกดครั้งถัดไปตามเวลานี้ ดังนั้นการกด CH+ ค้างผ่านสิบช่องจะเปิดเฉพาะช่องที่คุณหยุด ค่าสั้นจะตอบสนองไวกว่า ค่ายาวจะช่วยกล่องที่ทำงานช้า</string>
     <string name="livetv_zap_keys_note">ในโหมดเต็มจอ: ขึ้น/ลง (หากไม่ได้กำหนดหน้าที่อื่น) หรือ CH+/CH− ใช้เปลี่ยนช่อง ปุ่มตัวเลขใช้พิมพ์หมายเลขช่อง และปุ่ม Last บนรีโมต (หรือปุ่ม “ช่องก่อนหน้า” บนแถบ) จะกลับไปยังช่องก่อนหน้า ปุ่ม “หมายเลข” จะเปิดแป้นตัวเลข</string>

@@ -1006,6 +1006,8 @@
     <string name="livetv_title">Live-TV &amp; Erinnerungen</string>
     <string name="livetv_subtitle">Umschalten, Guide-Vorschau, Start und Erinnerungen</string>
     <string name="livetv_section_zapping">Sender wechseln</string>
+    <string name="live_toolbar_title">Live-TV-Symbolleiste</string>
+    <string name="live_toolbar_hint">OK auswählen · ↑ ↓ verschieben · OK speichern · Zurück abbrechen</string>
     <string name="livetv_zap_delay_title">Warten vor dem Umschalten</string>
     <string name="livetv_zap_delay_note">Der Sendername wechselt sofort; das Bild wartet so lange auf einen weiteren Tastendruck. Hältst du CH+ über zehn Sender gedrückt, wird nur der geöffnet, bei dem du aufhörst. Kürzer fühlt sich flotter an; länger schont eine langsame Box.</string>
     <string name="livetv_zap_keys_note">Im Vollbild: Hoch/Runter (sofern nicht anders belegt) oder CH+/CH− wechseln den Sender, Zifferntasten geben eine Sendernummer ein, und die Taste „Last“ der Fernbedienung (oder die Schaltfläche „Letzter Sender“ in der Leiste) springt zum vorherigen Sender zurück. Die Schaltfläche „Nummer“ öffnet ein Ziffernfeld.</string>
