@@ -39,6 +39,10 @@ import kotlinx.coroutines.flow.Flow
 /** Rows per upsert statement. Keeps a 40,000-channel playlist from building one huge query. */
 private const val UPSERT_CHUNK = 500
 
+/** Search candidates carry no posters, plots, stream URLs or guide metadata. */
+data class ChannelSearchCandidate(val id: Long, val sourceId: Long, val categoryId: String?, val name: String, val displayName: String)
+data class TitleSearchCandidate(val id: Long, val name: String)
+
 /*
  * Rows belonging to a provider the user has switched off, or whose channels / movies / series they
  * have left out, stay on disk (favourites and renames intact) but are kept out of every list and
@@ -268,7 +272,7 @@ interface ChannelDao {
      */
     @Query(
         """
-        SELECT * FROM channels
+        SELECT id, sourceId, categoryId, name, displayName FROM channels
         WHERE (:includeHidden = 1 OR hidden = 0) AND $LIVE_ON
           AND (displayName LIKE '%' || :pattern || '%' OR name LIKE '%' || :pattern || '%')
         ORDER BY (displayName LIKE '%' || :typed || '%' OR name LIKE '%' || :typed || '%') DESC,
@@ -276,7 +280,7 @@ interface ChannelDao {
         LIMIT :limit
         """
     )
-    fun searchLoose(pattern: String, typed: String, includeHidden: Boolean, limit: Int): Flow<List<Channel>>
+    fun searchLoose(pattern: String, typed: String, includeHidden: Boolean, limit: Int): Flow<List<ChannelSearchCandidate>>
 
     /** Like [search] but keeps hidden channels in — the channel manager needs them to unhide. */
     @Query(
@@ -438,6 +442,9 @@ interface ChannelDao {
 
     @Query("SELECT * FROM channels WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<Channel>
+
+    @Query("SELECT * FROM channels WHERE id IN (:ids) AND (:includeHidden = 1 OR hidden = 0) AND $LIVE_ON")
+    suspend fun searchByIds(ids: List<Long>, includeHidden: Boolean): List<Channel>
 
     /** Which guide each visible television channel could go by; see [GuideLinkRow]. */
     @Query(
@@ -1084,12 +1091,12 @@ interface MovieDao {
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_OPEN
+        SELECT id, name FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_OPEN
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """
     )
-    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<Movie>>
+    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<TitleSearchCandidate>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query(
@@ -1183,6 +1190,9 @@ interface MovieDao {
     @Query("SELECT * FROM movies WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<Movie>
 
+    @Query("SELECT * FROM movies WHERE id IN (:ids) AND $MOVIES_OPEN")
+    suspend fun searchByIds(ids: List<Long>, closed: String): List<Movie>
+
     /** Stream URL is the cross-device key: the same film has the same URL on the same provider. */
     @Query("SELECT * FROM movies WHERE streamUrl = :url LIMIT 1")
     suspend fun byStreamUrl(url: String): Movie?
@@ -1269,6 +1279,9 @@ interface SeriesDao {
     @Query("SELECT * FROM series WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<Series>
 
+    @Query("SELECT * FROM series WHERE id IN (:ids) AND $SERIES_OPEN")
+    suspend fun searchByIds(ids: List<Long>, closed: String): List<Series>
+
     @Query(
         """
         SELECT * FROM series
@@ -1285,12 +1298,12 @@ interface SeriesDao {
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT * FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_OPEN
+        SELECT id, name FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_OPEN
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """
     )
-    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<Series>>
+    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<TitleSearchCandidate>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query(
