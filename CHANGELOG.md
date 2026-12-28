@@ -2,8 +2,19 @@
 
 ## 0.17.4
 
+### Changed
+
+- **On a TV, the buttons of the live player are as big as the ones in films.** They used to shrink until all of
+  them fitted in with their names, and that was too small to read from the sofa. Now the icons have their full
+  size. Names are there as far as there is room, and every button says its own while the remote is on it.
+  Asked for by @usr20210909. (#179)
+
 ### Fixed
 
+- **On a TV in Vietnamese or Arabic, opening the categories no longer closes OpenTV.**
+- **In Arabic and Persian, Left and Right on the remote go the way the screen does.** It is a mirror image there:
+  the categories are on the right, and the programmes run to the left. Yet Left opened the categories, and the
+  programmes were out of reach. The same goes for the Sports page, the channel manager and Multiview.
 - **Two guides for the same channels no longer show every programme twice.** That happened with two accounts
   from one provider, or with a guide of your own that uses the provider's channel ids. The second copy was
   also at the wrong hour, one after the other as they stood. Now each channel goes by one guide: your own
