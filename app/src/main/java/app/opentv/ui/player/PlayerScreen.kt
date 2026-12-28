@@ -14,6 +14,7 @@ import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -1239,12 +1240,7 @@ fun PlayerScreen(
                     Spacer(Modifier.height(8.dp))
                 }
 
-                // One row, never wrapped. Every chip is measured at its natural size, then the whole
-                // row is scaled down by a single factor to fit the available width (see barScale).
-                // No per-label font switching: all icons, text and gaps shrink together, and the
-                // factor is computed from the longest label each chip can show so toggling a state
-                // (e.g. Favourite -> Remove favourite) never resizes the bar.
-                val labelStyle = MaterialTheme.typography.labelLarge
+                val appMode by settings.appMode.collectAsState()
                 val chips = buildList {
                     val canShift = timeshiftEnabled || controller.isSeekable
                     if (canShift) {
@@ -1365,27 +1361,7 @@ fun PlayerScreen(
                     }
                 }
 
-                BoxWithConstraints {
-                    val scale = barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
-                    Row(
-                        // Only moves when the bar is too long even at its smallest readable size.
-                        modifier = Modifier.horizontalScroll(barScroll),
-                        horizontalArrangement = Arrangement.spacedBy(BAR_GAP_BETWEEN * scale),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        chips.forEach { spec ->
-                            BarChip(
-                                icon = spec.icon,
-                                label = spec.label,
-                                selected = spec.selected,
-                                focusRequester = if (spec.focus) barFocus else null,
-                                iconTint = spec.tint,
-                                scale = scale,
-                                onClick = spec.onClick,
-                            )
-                        }
-                    }
-                }
+                LiveToolbar(chips, barFocus, barScroll, television = appMode == AppSettings.AppMode.TV)
             }
         }
 
@@ -1773,7 +1749,7 @@ private fun OptionRow(
 }
 
 /** One control-bar button. [measureLabel] is the longest text this button may ever show. */
-private data class ChipSpec(
+internal data class ChipSpec(
     val icon: ImageVector,
     val label: String,
     val selected: Boolean,
@@ -1783,21 +1759,56 @@ private data class ChipSpec(
     val onClick: () -> Unit,
 )
 
+@Composable
+internal fun LiveToolbar(
+    chips: List<ChipSpec>,
+    barFocus: FocusRequester,
+    barScroll: ScrollState,
+    television: Boolean,
+) {
+    BoxWithConstraints {
+        // On a TV, keep the same icon and text sizes as Films. If the labels
+        // cannot all fit, show the focused one and let the row scroll as needed.
+        val iconSize = if (television) 24.dp else BAR_ICON
+        val fit = barScale(chips.map { it.measureLabel }, maxWidth, MaterialTheme.typography.labelLarge, iconSize)
+        val scale = if (television) 1f else fit
+        Row(
+            modifier = Modifier.horizontalScroll(barScroll),
+            horizontalArrangement = Arrangement.spacedBy(BAR_GAP_BETWEEN * scale),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            chips.forEach { spec ->
+                BarChip(
+                    icon = spec.icon,
+                    label = spec.label,
+                    selected = spec.selected,
+                    focusRequester = if (spec.focus) barFocus else null,
+                    iconTint = spec.tint,
+                    iconSize = iconSize,
+                    labelOnlyWhenFocused = television && fit < 1f,
+                    scale = scale,
+                    onClick = spec.onClick,
+                )
+            }
+        }
+    }
+}
+
 /**
  * Uniform scale for the whole control bar: text widths are measured at the base style, fixed
  * overhead (icon, padding, icon/text gap, gap between buttons) is added, and the resulting natural
- * width is compared with what's available. Every button then uses the same factor, so no single
- * label gets a special font size. It stops at half size, past which the bar scrolls instead.
+ * width is compared with what's available. TV uses this to decide whether labels fit. On a
+ * touch screen all buttons scale together, down to half size before the bar scrolls.
  * Measuring the longest possible label keeps the factor stable across state changes (favourite,
  * record).
  */
 @Composable
-private fun barScale(labels: List<String>, maxWidth: Dp, style: TextStyle): Float {
+private fun barScale(labels: List<String>, maxWidth: Dp, style: TextStyle, iconSize: Dp): Float {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    return remember(labels, maxWidth, style, density) {
+    return remember(labels, maxWidth, style, density, iconSize) {
         val textPx = labels.sumOf { measurer.measure(it, style).size.width }.toFloat()
-        val perChipPx = with(density) { (BAR_PAD_HORIZONTAL * 2f + BAR_ICON + BAR_ICON_GAP).toPx() }
+        val perChipPx = with(density) { (BAR_PAD_HORIZONTAL * 2f + iconSize + BAR_ICON_GAP).toPx() }
         val gapsPx = with(density) { (BAR_GAP_BETWEEN * (labels.size - 1).coerceAtLeast(0).toFloat()).toPx() }
         val naturalPx = textPx + labels.size.toFloat() * perChipPx + gapsPx
         if (naturalPx <= 0f) 1f else (with(density) { maxWidth.toPx() } / naturalPx).coerceIn(0.5f, 1f)
@@ -1811,7 +1822,9 @@ private fun BarChip(
     selected: Boolean,
     focusRequester: FocusRequester? = null,
     iconTint: Color? = null,
-    scale: Float = 1f,
+    iconSize: Dp,
+    labelOnlyWhenFocused: Boolean,
+    scale: Float,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -1826,20 +1839,31 @@ private fun BarChip(
     Row(
         modifier = Modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
-            .onFocusChanged { focused = it.isFocused }
+            .onFocusChanged { focused = it.hasFocus }
             .clip(RoundedCornerShape(12.dp))
             .background(container)
-            .then(
-                if (focused) Modifier.border(2.dp * scale, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
-                else Modifier,
+            // Keep the focus target in the same modifier chain as the label appears.
+            .border(
+                2.dp * scale,
+                if (focused) MaterialTheme.colorScheme.primary else Color.Transparent,
+                RoundedCornerShape(12.dp),
             )
             .clickable(onClick = onClick)
+            // A remote must be able to reveal a label even when the last input was touch.
+            .focusable(enabled = labelOnlyWhenFocused)
             .padding(horizontal = BAR_PAD_HORIZONTAL * scale, vertical = BAR_PAD_VERTICAL * scale),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = label, modifier = Modifier.size(BAR_ICON * scale), tint = if (focused) content else (iconTint ?: content))
-        Spacer(Modifier.width(BAR_ICON_GAP * scale))
-        Text(label, style = style, color = content, maxLines = 1, softWrap = false)
+        Icon(
+            icon,
+            contentDescription = label,
+            modifier = Modifier.size(iconSize * scale),
+            tint = if (focused) content else (iconTint ?: content),
+        )
+        if (!labelOnlyWhenFocused || focused) {
+            Spacer(Modifier.width(BAR_ICON_GAP * scale))
+            Text(label, style = style, color = content, maxLines = 1, softWrap = false)
+        }
     }
 }
 
