@@ -224,7 +224,7 @@ fun CastOverlay(state: CastState) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xF2101418))
+            .background(Color(0xFF101418))
             // Swallows touches so the hidden player's gestures don't fire underneath.
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
             .testTag("cast-overlay"),

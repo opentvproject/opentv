@@ -21,6 +21,7 @@ import app.opentv.data.repo.ViewerRules
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import org.junit.After
@@ -102,7 +103,7 @@ class SameGuideTwiceTest {
         "now and next" to epg.nowNext(listOf(ID), now).toList().filterNotNull(),
         "upcoming" to epg.upcoming(ID, now),
         "catch-up" to epg.finished(listOf(ID), now),
-        "search" to epg.searchProgrammes("guide", now, ViewerRules().over(emptyList())).map { it.programme },
+        "search" to epg.searchProgrammes("guide", now, ViewerRules().over(emptyList())).last().map { it.programme },
     ).mapValues { (_, programmes) -> programmes.map { it.title } }
 
     private fun assertShows(shown: Map<String, List<String>>, toCome: List<String>, over: List<String>) {

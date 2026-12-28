@@ -57,6 +57,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -386,7 +387,9 @@ fun MultiviewScreen(
                     showLabels = !zoomed,
                     onTap = { activate(index) },
                     onLongPress = { state = state.copy(focused = index); dialog = MvDialog.TileMenu },
+                    // From the left in every language: the arrow keys go by these places.
                     modifier = Modifier
+                        .align(AbsoluteAlignment.TopLeft)
                         .absoluteOffset(x = maxWidth * rect.left, y = maxHeight * rect.top)
                         .size(maxWidth * rect.width, maxHeight * rect.height),
                 )

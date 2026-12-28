@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.17.5
+
+### Fixed
+
+- **Search is much quicker with a large guide.** It went through the titles and the descriptions of all programmes
+  in one go, and that takes seconds on a weak box. Now the titles come first, in a tenth of the time, and
+  programmes with your words in their description only follow. For channels, films and shows it no longer
+  fetches thousands of complete entries, but only those that it shows, and so needs less memory. Reported by
+  @eugeneogongo, who made the second part as well. (#181)
+- **Multiview shows all its pictures again in Arabic and Persian.** In 0.17.4 only the large one was there, and
+  the small ones were outside the screen. Two texts that said left for right there, or right for left, are
+  corrected as well.
+- **"Watch" on the small picture opens the channel in the picture.** It opened the one that was highlighted in
+  the list, which can be another. Reported and fixed by @eugeneogongo. (#182)
+- **Page up and page down take the highlight along,** in the guide and in the categories. Until now the next
+  arrow key threw you back to where you had come from. Reported by @Voyager-III, fixed by @KingHavok. (#193)
+- **The guide opens on the group of the channel you watched last.** It began with the first group, whatever
+  the small picture showed. If you start with your favourites, that stays. By @KingHavok. (#209)
+- **Back from Multiview brings the channel you were watching.** If you had changed channels before, it brought
+  the one you had begun with. By @KingHavok. (#208)
+- **A channel that stalls no longer gives way to another country's channel of the same name.** OpenTV looks for
+  a better copy then, and took a `DE| Movies` for one of `UK| Movies`. The country counts now, and so does
+  the region where the guide tells it. By @KingHavok. (#208)
+- **A guide that can't be downloaded is not tried again at every start,** but after a quarter of an hour at the
+  earliest. And if OpenTV opens straight into your last channel, the guide waits for half a minute, so that a
+  large one doesn't get in the way of the picture. By @KingHavok. (#215)
+- **Multiview blames your provider only when your provider refused.** It said so for other faults too. And a channel
+  that sends something else than its address promises is now tried the other way, and plays. By @KingHavok. (#216)
+- **A film you open while casting goes to the TV as well,** just like another channel does. Until now you had to
+  stop casting and begin again. If you have started the film before, OpenTV asks where to go on first, and the
+  channel stays on the TV until you have answered. Reported by @jwvary. (#132)
+- **A recording you play on the phone while casting is no longer hidden behind the casting page.**
+
 ## 0.17.4
 
 ### Changed

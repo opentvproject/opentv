@@ -902,20 +902,34 @@ interface ProgrammeDao {
     suspend fun finished(channelId: String, nowUtcMillis: Long, sinceUtcMillis: Long, limit: Int): List<Programme>
 
     /**
-     * Guide search: programmes not yet over whose title or description contains the pattern,
-     * soonest first. A LIKE scan rather than an index: it runs once per settled query, over a
-     * table pruned to the retention window, and full-text search would double the guide's size.
+     * Guide search: programmes not yet over whose title contains the pattern, soonest first. A LIKE
+     * scan rather than an index: it runs once per settled query, over a table pruned to the
+     * retention window, and full-text search would double the guide's size.
+     *
+     * The titles have a pass of their own, for in a guide of 400,000 programmes that takes a tenth of
+     * the time that the descriptions take. The `+` makes it one pass over the file; see below.
      */
     @Query(
         """
         SELECT * FROM programmes
-        WHERE endUtcMillis > :afterUtcMillis
-          AND (title LIKE :pattern ESCAPE '\' OR description LIKE :pattern ESCAPE '\') AND $GUIDE_ON AND $GUIDE_BEST
+        WHERE +endUtcMillis > :afterUtcMillis AND title LIKE :pattern ESCAPE '\' AND $GUIDE_ON AND $GUIDE_BEST
         ORDER BY startUtcMillis
         LIMIT :limit
         """
     )
-    suspend fun search(pattern: String, afterUtcMillis: Long, limit: Int): List<Programme>
+    suspend fun searchTitles(pattern: String, afterUtcMillis: Long, limit: Int): List<Programme>
+
+    /** The rest of what a search finds: programmes that have the pattern in their description only. */
+    @Query(
+        """
+        SELECT * FROM programmes
+        WHERE +endUtcMillis > :afterUtcMillis
+          AND description LIKE :pattern ESCAPE '\' AND title NOT LIKE :pattern ESCAPE '\' AND $GUIDE_ON AND $GUIDE_BEST
+        ORDER BY startUtcMillis
+        LIMIT :limit
+        """
+    )
+    suspend fun searchDescriptions(pattern: String, afterUtcMillis: Long, limit: Int): List<Programme>
 
     // ---- Reading through the whole guide (the Sports page) ----
     //

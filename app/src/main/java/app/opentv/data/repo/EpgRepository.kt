@@ -35,7 +35,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -759,27 +761,39 @@ class EpgRepository(
      * Programmes whose title or description mentions [query], not yet finished, each paired with
      * the channels it airs on, as far as [visible] has them. See [GuideSearch] for the ranking.
      * [includeHidden] also pairs them with channels hidden one by one, for Search's "Include hidden".
+     *
+     * Those with the words in their title are there at once. The others follow, for a large guide has
+     * a lot of descriptions to go through; they come last in the list anyway.
      */
-    suspend fun searchProgrammes(
+    fun searchProgrammes(
         query: String,
         nowUtcMillis: Long,
         visible: VisibleChannels,
         limit: Int = GuideSearch.RESULT_LIMIT,
         includeHidden: Boolean = false,
-    ): List<GuideSearch.Hit> = withContext(Dispatchers.IO) {
+    ): Flow<List<GuideSearch.Hit>> = flow {
         // The guide belongs to Live TV: with that section switched off, Search finds no programmes.
-        if (!settings.liveEnabled.value) return@withContext emptyList()
-        val pattern = GuideSearch.likePattern(query) ?: return@withContext emptyList()
+        val pattern = if (settings.liveEnabled.value) GuideSearch.likePattern(query) else null
+        if (pattern == null) {
+            emit(emptyList())
+            return@flow
+        }
         val offsets = settings.epgOffsets.value
-        val spread = EpgOffsets.maxSpreadMillis(offsets)
-        val found = programmeDao.search(pattern, nowUtcMillis - spread, GuideSearch.SCAN_LIMIT)
-            .map { EpgOffsets.shift(it, offsets) }
-            .filter { it.endUtcMillis > nowUtcMillis }
-        if (found.isEmpty()) return@withContext emptyList()
-        val ids = found.map { it.epgChannelId }.distinct()
-        val channels = ids.chunked(ID_CHUNK / 3).flatMap { channelDao.byEpgIds(it, includeHidden) }.filter(visible::lists)
-        GuideSearch.rank(query, found, channels, nowUtcMillis, limit)
-    }
+        val after = nowUtcMillis - EpgOffsets.maxSpreadMillis(offsets)
+        suspend fun hits(programmes: List<Programme>): List<GuideSearch.Hit> {
+            val found = programmes.map { EpgOffsets.shift(it, offsets) }.filter { it.endUtcMillis > nowUtcMillis }
+            if (found.isEmpty()) return emptyList()
+            val ids = found.map { it.epgChannelId }.distinct()
+            val channels = ids.chunked(ID_CHUNK / 3).flatMap { channelDao.byEpgIds(it, includeHidden) }.filter(visible::lists)
+            return GuideSearch.rank(query, found, channels, nowUtcMillis, limit)
+        }
+
+        val titles = programmeDao.searchTitles(pattern, after, GuideSearch.SCAN_LIMIT)
+        val first = hits(titles)
+        if (first.isNotEmpty()) emit(first)
+        // A list that the titles fill has no room for the others.
+        if (first.size < limit) emit(hits(titles + programmeDao.searchDescriptions(pattern, after, GuideSearch.SCAN_LIMIT)))
+    }.flowOn(Dispatchers.IO)
 
     /**
      * Turns on the free guide for the user's region, once, on a pristine install.
