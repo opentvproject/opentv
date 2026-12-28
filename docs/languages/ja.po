@@ -1166,6 +1166,10 @@ msgstr "OpenTVは無料で、これからも無料です。お金や手間の節
 msgid "Write a review"
 msgstr "レビューを書く"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "これまでに多くの方がOpenTVに協力してくださいました。<a>皆さんのお名前はこちら</a>。"
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "ホーム"
@@ -1217,6 +1221,10 @@ msgstr "協力の方法"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "アイデアと未解決の報告"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "協力してくださった皆さん"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "お気に入り 起動 ホーム 最初の画面 最初に表示 ライブtv 起動時 起動画面 起動設定 ホーム画面 お気に入り一覧"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "ライブTVが、最初のカテゴリではなくお気に入りで開きます。"
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "ライブTVが、最後に見たチャンネルのカテゴリではなくお気に入りで開きます。"
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "お気に入りがない間は、最初のカテゴリで開きます。"
+msgid "As long as you have no favourites, nothing changes."
+msgstr "お気に入りがない間は、何も変わりません。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "間違いや不足がありますか？<a>GitHubでお知らせくださ
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Apple端末向けは別のアプリで、詳細はApp Storeに載っています。"
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "協力してくださった皆さんに感謝します | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "OpenTVのコードを書く人、翻訳する人、不具合を報告する人、アイデアを寄せる人、お金で応援する人。協力してくださる皆さんに感謝します。"
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "協力してくださった皆さんに感謝します"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTVは無料で、多くの人の協力のおかげでよくなり続けています。こちらがその皆さんのお名前です。"
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "コードと翻訳"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "OpenTVのコードを書いたり、翻訳したりしてくださった方々です。"
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "報告とアイデア"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "動かないところや足りないところを教えてくださった方々です。OpenTVの変更の多くは、そうして生まれました。"
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "応援してくださる方々"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "OpenTVをお金で応援してくださっている方々です。名字は載せていません。"
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "あなたも協力しませんか？"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "お名前が見当たらない方や、このページに載りたくない方は、<a>GitHubで教えてください</a>。"
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

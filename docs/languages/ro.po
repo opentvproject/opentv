@@ -1166,6 +1166,10 @@ msgstr "OpenTV este gratuit și rămâne așa. Dacă te-a ajutat să economiseș
 msgid "Write a review"
 msgstr "Scrie o recenzie"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Mulți oameni au ajutat deja OpenTV. <a>Acestea sunt numele lor</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Start"
@@ -1217,6 +1221,10 @@ msgstr "Cum poți ajuta"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Idei și sesizări deschise"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Toți cei care au ajutat"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "favorite pornire lansare ecran de start pagina principal pornește începe acasă favoritele cu"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "TV Live se deschide pe favorite în loc de prima categorie."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "TV Live se deschide pe favorite în loc de categoria ultimului canal urmărit."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Cât timp nu ai favorite, se deschide pe prima categorie."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Cât timp nu ai favorite, nu se schimbă nimic."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "E ceva greșit sau lipsește ceva? <a>Spune-ne pe GitHub</a>. Dacă e ce
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Aplicația pentru dispozitivele Apple este separată și are propriile detalii în App Store."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Mulțumim tuturor celor care au ajutat | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "Oamenii care scriu cod pentru OpenTV, îl traduc, semnalează probleme, vin cu idei sau îl susțin cu bani. Vă mulțumim tuturor."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Mulțumim tuturor celor care au ajutat"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV este gratuit și devine tot mai bun pentru că sunt oameni care ajută. Acestea sunt numele lor."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Cod și traduceri"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "Au scris cod pentru OpenTV sau l-au tradus."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Sesizări și idei"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "Au spus ce nu mergea sau ce lipsea. Multe schimbări din OpenTV așa au început."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Susținători"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "Acești oameni susțin OpenTV cu bani. Aici apar doar prenumele lor."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Vrei să ajuți și tu?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Lipsește numele tău sau preferi să nu apari pe pagina asta? <a>Spune-ne pe GitHub</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

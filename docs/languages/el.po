@@ -1166,6 +1166,10 @@ msgstr "Το OpenTV είναι δωρεάν και θα μείνει δωρεά�
 msgid "Write a review"
 msgstr "Γράψτε μια κριτική"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Πολλοί έχουν ήδη βοηθήσει το OpenTV. <a>Αυτά είναι τα ονόματά τους</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Αρχική"
@@ -1217,6 +1221,10 @@ msgstr "Πώς να βοηθήσετε"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Ιδέες και ανοιχτές αναφορές"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Όσοι βοήθησαν"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "αγαπημένα εκκίνηση άνοιγμα αρχική favourites σελίδα οθόνη favorites ξεκινάει"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "Η ζωντανή TV ανοίγει στα αγαπημένα σας αντί για την πρώτη κατηγορία."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "Η ζωντανή TV ανοίγει στα αγαπημένα σας αντί για την κατηγορία του καναλιού που είδατε τελευταία."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Όσο δεν έχετε αγαπημένα, ανοίγει στην πρώτη κατηγορία."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Όσο δεν έχετε αγαπημένα, δεν αλλάζει τίποτα."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "Είναι κάτι λάθος ή λείπει; <a>Πείτε μας σ�
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Η εφαρμογή για συσκευές Apple είναι ξεχωριστή, με τα δικά της στοιχεία στο App Store."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Ευχαριστούμε όσους βοήθησαν | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "Εδώ είναι όσοι γράφουν κώδικα για το OpenTV, το μεταφράζουν, αναφέρουν προβλήματα, φέρνουν ιδέες ή το στηρίζουν με χρήματα. Σας ευχαριστούμε όλους."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Ευχαριστούμε όσους βοήθησαν"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "Το OpenTV είναι δωρεάν και γίνεται όλο και καλύτερο, επειδή κάποιοι βοηθούν. Αυτά είναι τα ονόματά τους."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Κώδικας και μεταφράσεις"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "Έγραψαν κώδικα για το OpenTV ή το μετέφρασαν."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Αναφορές και ιδέες"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "Είπαν τι δεν δούλευε ή τι έλειπε. Πολλές αλλαγές στο OpenTV ξεκίνησαν έτσι."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Υποστηρικτές"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "Στηρίζουν το OpenTV με χρήματα. Εδώ υπάρχουν μόνο τα μικρά τους ονόματα."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Θέλετε να βοηθήσετε κι εσείς;"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Λείπει το όνομά σας ή προτιμάτε να μην είστε σε αυτή τη σελίδα; <a>Πείτε μας το στο GitHub</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

@@ -1166,6 +1166,10 @@ msgstr "OpenTV는 무료이고 앞으로도 무료입니다. 돈이나 수고를
 msgid "Write a review"
 msgstr "리뷰 쓰기"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "이미 많은 분이 OpenTV를 도와주셨습니다. <a>그분들의 이름을 보세요</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "홈"
@@ -1217,6 +1221,10 @@ msgstr "돕는 방법"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "아이디어와 처리 중인 제보"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "도와주신 모든 분"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "즐겨찾기 시작 실행 첫화면 favorites 첫 화면 첫화면변경 시작화면 시작설정 즐겨찾기먼저나오게 즐겨찾기만보기 즐겨찾기화면으로시작"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "실시간 TV가 첫 번째 카테고리 대신 즐겨찾기로 열립니다."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "실시간 TV를 열면 마지막으로 본 채널의 카테고리 대신 즐겨찾기가 나옵니다."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "즐겨찾기가 없으면 첫 번째 카테고리로 열립니다."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "즐겨찾기가 없으면 아무것도 바뀌지 않습니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "틀리거나 빠진 것이 있나요? <a>GitHub에서 알려주세요</a
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Apple 기기용 앱은 별개의 앱이며, 자세한 내용은 App Store에 따로 있습니다."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "도와주신 모든 분께 감사드립니다 | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "OpenTV의 코드를 작성하고, 앱을 번역하고, 문제를 제보하고, 아이디어를 내고, 후원해 주신 분들입니다. 모든 분께 감사드립니다."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "도와주신 모든 분께 감사드립니다"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV는 무료이고, 많은 분의 도움 덕분에 계속 좋아지고 있습니다. 다음은 그분들의 이름입니다."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "코드와 번역"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "OpenTV의 코드를 작성하거나 앱을 번역해 주신 분들입니다."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "제보와 아이디어"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "무엇이 안 되는지, 무엇이 부족한지 알려주신 분들입니다. OpenTV의 많은 변화가 그렇게 시작되었습니다."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "후원해 주신 분들"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "OpenTV를 후원해 주신 분들입니다. 여기에는 성을 뺀 이름만 있습니다."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "함께 돕고 싶으신가요?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "이름이 빠졌거나 이 페이지에 실리고 싶지 않으신가요? <a>GitHub에서 알려주세요</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

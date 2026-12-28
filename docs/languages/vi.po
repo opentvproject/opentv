@@ -1166,6 +1166,10 @@ msgstr "OpenTV miễn phí và sẽ luôn miễn phí. Nếu nó giúp bạn đ�
 msgid "Write a review"
 msgstr "Viết đánh giá"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Nhiều người đã giúp đỡ OpenTV. <a>Đây là tên của họ</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Trang chủ"
@@ -1217,6 +1221,10 @@ msgstr "Cách giúp đỡ"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Ý tưởng và báo lỗi chưa xử lý xong"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Những người đã giúp đỡ"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "yêu thích khởi động mở đầu trang chủ yeu thich vào trước bằng"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "Truyền hình trực tiếp mở vào mục yêu thích thay vì danh mục đầu tiên."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "Truyền hình trực tiếp mở vào mục yêu thích thay vì danh mục của kênh bạn xem gần nhất."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Khi chưa có mục yêu thích, nó mở vào danh mục đầu tiên."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Khi chưa có mục yêu thích, không có gì thay đổi."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "Có gì sai hoặc thiếu? <a>Báo cho chúng tôi trên GitHub</a>. N�
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Ứng dụng cho thiết bị Apple là ứng dụng riêng, có thông tin riêng trên App Store."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Cảm ơn tất cả những người đã giúp đỡ | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "Những người viết mã cho OpenTV, dịch ứng dụng, báo lỗi, góp ý tưởng hoặc ủng hộ bằng tiền. Xin cảm ơn tất cả các bạn."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Cảm ơn tất cả những người đã giúp đỡ"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV miễn phí và ngày càng tốt hơn nhờ có nhiều người giúp đỡ. Đây là tên của họ."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Mã nguồn và bản dịch"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "Họ đã viết mã cho OpenTV hoặc dịch ứng dụng."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Báo lỗi và ý tưởng"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "Họ cho biết chỗ nào bị lỗi hoặc còn thiếu gì. Nhiều thay đổi trong OpenTV bắt đầu từ đó."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Người ủng hộ"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "Họ ủng hộ OpenTV bằng tiền. Ở đây chỉ ghi tên, không ghi họ tên đầy đủ."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Bạn cũng muốn giúp?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Thiếu tên bạn, hoặc bạn không muốn có tên trên trang này? <a>Hãy cho chúng tôi biết trên GitHub</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

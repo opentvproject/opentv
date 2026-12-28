@@ -1166,6 +1166,10 @@ msgstr "OpenTV फ़्री है और फ़्री रहेगा। 
 msgid "Write a review"
 msgstr "रिव्यू लिखें"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "कई लोग OpenTV की मदद कर चुके हैं। <a>ये रहे उनके नाम</a>।"
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "शुरुआत"
@@ -1217,6 +1221,10 @@ msgstr "मदद कैसे करें"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "आइडिया और खुली रिपोर्ट"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "मदद करने वाले सभी लोग"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "पसंदीदा favourites स्टार्ट होम पर खोलना khule फेवरेट शुरू खुले"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "लाइव टीवी पहली श्रेणी की जगह आपके पसंदीदा पर खुलता है।"
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "लाइव टीवी आपके देखे हुए आखिरी चैनल की श्रेणी की जगह आपके पसंदीदा पर खुलता है।"
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "जब तक आपके पास कोई पसंदीदा नहीं, वह पहली श्रेणी पर खुलता है।"
+msgid "As long as you have no favourites, nothing changes."
+msgstr "जब तक आपके पास कोई पसंदीदा नहीं, कुछ नहीं बदलता।"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "कुछ गलत या छूटा हुआ है? <a>GitHub प�
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Apple के डिवाइसों वाला ऐप अलग है, और उसकी अपनी जानकारी App Store में है।"
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "मदद करने वाले सभी लोगों का धन्यवाद | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "ये वे लोग हैं जो OpenTV के लिए कोड लिखते हैं, अनुवाद करते हैं, दिक्कतें बताते हैं, आइडिया देते हैं या पैसों से सहयोग करते हैं। आप सभी का धन्यवाद।"
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "मदद करने वाले सभी लोगों का धन्यवाद"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV फ़्री है और लगातार बेहतर हो रहा है, क्योंकि लोग मदद करते हैं। ये रहे उनके नाम।"
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "कोड और अनुवाद"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "इन्होंने OpenTV के लिए कोड लिखा या ऐप का अनुवाद किया।"
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "रिपोर्ट और आइडिया"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "इन्होंने बताया कि क्या ठीक से नहीं चल रहा था या क्या कमी थी। OpenTV के कई बदलाव ऐसे ही शुरू हुए।"
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "सहयोग करने वाले"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "ये पैसों से OpenTV का सहयोग करते हैं। यहाँ सिर्फ़ इनका पहला नाम लिखा है।"
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "क्या आप भी मदद करना चाहेंगे?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "आपका नाम छूट गया है, या आप नहीं चाहते कि वह इस पेज पर रहे? <a>हमें GitHub पर बताएँ</a>।"
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

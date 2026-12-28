@@ -225,8 +225,9 @@ kbd { display: inline-block; min-width: 1.9em; padding: 1px 7px; border: 1px sol
 .head { padding: 64px 0 40px; }
 .head .lead { margin-top: 18px; max-width: 44rem; }
 .jump { display: flex; flex-wrap: wrap; margin: 28px -4px 0; padding: 0; list-style: none; }
-.jump a { display: block; margin: 4px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); text-decoration: none; }
-.jump a:hover { border-color: var(--accent); }
+.names { display: flex; flex-wrap: wrap; margin: -4px; padding: 0; list-style: none; }
+.jump a, .names a, .names span { display: block; margin: 4px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); text-decoration: none; }
+.jump a:hover, .names a:hover { border-color: var(--accent); }
 .group { padding: 64px 0; border-top: 1px solid var(--line); }
 .group .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-gap: 32px 56px; align-items: start; }
 .group h2 i { display: block; margin-bottom: 8px; color: var(--accent); font-style: normal; font-size: 1.4rem; }

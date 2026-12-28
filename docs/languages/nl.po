@@ -1166,6 +1166,10 @@ msgstr "OpenTV is gratis en blijft gratis. Heeft het je wat geld of gedoe bespaa
 msgid "Write a review"
 msgstr "Schrijf een review"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Veel mensen hebben OpenTV al geholpen. <a>Dit zijn hun namen</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Start"
@@ -1217,6 +1221,10 @@ msgstr "Zo kun je helpen"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Ideeën en open meldingen"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Iedereen die heeft geholpen"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "favorieten starten opstarten startscherm begin startpagina beginscherm bij als"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "Live tv opent met je favorieten in plaats van de eerste categorie."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "Live tv opent met je favorieten in plaats van de categorie van de laatst bekeken zender."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Zolang je geen favorieten hebt, opent het met de eerste categorie."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Zolang je geen favorieten hebt, verandert er niets."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "Klopt er iets niet of ontbreekt er iets? <a>Vertel het ons op GitHub</a>
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "De app voor Apple-apparaten is een aparte app, met eigen informatie in de App Store."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Dank aan iedereen die heeft geholpen | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "De mensen die code voor OpenTV schrijven, de app vertalen, problemen melden, ideeën aandragen of OpenTV met geld steunen. Dank jullie wel, allemaal."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Dank aan iedereen die heeft geholpen"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV is gratis en wordt steeds beter doordat mensen meehelpen. Dit zijn hun namen."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Code en vertalingen"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "Zij schreven code voor OpenTV of vertaalden de app."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Meldingen en ideeën"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "Zij vertelden wat er misging of wat er ontbrak. Veel veranderingen in OpenTV zijn zo begonnen."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Steun"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "Zij steunen OpenTV met geld. Hier staan alleen hun voornamen."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Wil je ook helpen?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Ontbreekt je naam, of sta je liever niet op deze pagina? <a>Laat het ons weten op GitHub</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

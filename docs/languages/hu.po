@@ -1166,6 +1166,10 @@ msgstr "Az OpenTV ingyenes, és az is marad. Ha megspórolt Önnek egy kis pénz
 msgid "Write a review"
 msgstr "Értékelés írása"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Már sokan segítettek az OpenTV-nek. <a>Itt vannak a neveik</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Kezdőlap"
@@ -1217,6 +1221,10 @@ msgstr "Hogyan segíthet"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Ötletek és nyitott bejelentések"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Mindenki, aki segített"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "kedvencek indítás induláskor kezdőképernyő kezdőlap favorit"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "Az élő TV az első kategória helyett a kedvenceivel nyílik meg."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "Az élő TV az utoljára nézett csatorna kategóriája helyett a kedvenceivel nyílik meg."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Amíg nincsenek kedvencei, az első kategóriával nyílik meg."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Amíg nincsenek kedvencei, semmi sem változik."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "Valami hibás vagy hiányzik? <a>Írja meg nekünk a GitHubon</a>. Ha ol
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Az Apple-eszközökre készült alkalmazás külön app, az adatvédelmi tudnivalóit az App Store-ban találja."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Köszönet mindenkinek, aki segített | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "Ők azok, akik kódot írnak az OpenTV-hez, lefordítják más nyelvekre, hibákat jelentenek be, ötleteket adnak, vagy pénzzel támogatják. Köszönjük mindannyiuknak."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Köszönet mindenkinek, aki segített"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "Az OpenTV ingyenes, és egyre jobb, mert sokan segítenek. Itt vannak a neveik."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Kód és fordítások"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "Kódot írtak az OpenTV-hez, vagy lefordították más nyelvekre."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Hibabejelentések és ötletek"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "Elmondták, mi nem működött, vagy mi hiányzott. Az OpenTV sok újdonsága így kezdődött."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Támogatók"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "Pénzzel támogatják az OpenTV-t. Itt csak a keresztnevük szerepel."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Ön is szeretne segíteni?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Hiányzik a neve, vagy inkább nem szerepelne ezen az oldalon? <a>Írja meg nekünk a GitHubon</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

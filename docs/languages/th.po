@@ -1166,6 +1166,10 @@ msgstr "OpenTV ฟรีและจะฟรีต่อไป ถ้าช่�
 msgid "Write a review"
 msgstr "เขียนรีวิว"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "มีคนช่วย OpenTV มาแล้วมากมาย <a>ดูรายชื่อได้ที่นี่</a>"
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "เริ่มต้น"
@@ -1217,6 +1221,10 @@ msgstr "ช่วยได้อย่างไร"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "ไอเดียและรายงานที่เปิดอยู่"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "ทุกคนที่ช่วยเหลือ"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "รายการโปรด favorites เปิดแอป หน้าแรก เริ่มต้น ตั้งหน้าแรก เปิดมาเจอช่องโปรด เริ่มที่รายการโปรด"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "ทีวีสดเปิดที่รายการโปรดแทนหมวดหมู่แรก"
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "ทีวีสดเปิดที่รายการโปรดแทนหมวดหมู่ของช่องที่คุณดูล่าสุด"
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "ถ้ายังไม่มีรายการโปรด จะเปิดที่หมวดหมู่แรก"
+msgid "As long as you have no favourites, nothing changes."
+msgstr "ถ้ายังไม่มีรายการโปรด จะไม่มีอะไรเปลี่ยน"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "มีอะไรผิดหรือขาดไปไหม <a>บ�
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "แอปสำหรับอุปกรณ์ Apple เป็นอีกตัว มีรายละเอียดของตัวเองใน App Store"
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "ขอบคุณทุกคนที่ช่วยเหลือ | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "ผู้ที่ช่วย OpenTV ด้วยการเขียนโค้ด แปลแอปเป็นภาษาต่าง ๆ แจ้งปัญหา เสนอไอเดีย หรือสนับสนุนด้วยเงิน ขอบคุณทุกคนจากใจ"
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "ขอบคุณทุกคนที่ช่วยเหลือ"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV ฟรีและดีขึ้นเรื่อย ๆ เพราะมีคนช่วยกัน นี่คือชื่อของพวกเขา"
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "โค้ดและการแปล"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "พวกเขาเขียนโค้ดให้ OpenTV หรือแปลแอป"
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "การแจ้งปัญหาและไอเดีย"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "พวกเขาบอกเราว่าอะไรใช้ไม่ได้หรือยังขาดอะไร หลายอย่างที่เปลี่ยนไปใน OpenTV ก็เริ่มจากตรงนั้น"
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "ผู้สนับสนุน"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "พวกเขาสนับสนุน OpenTV ด้วยเงิน ที่นี่มีเฉพาะชื่อต้น ไม่มีนามสกุล"
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "อยากช่วยด้วยไหม"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "ถ้าไม่มีชื่อของคุณ หรือคุณไม่อยากให้มีชื่ออยู่ในหน้านี้ <a>บอกเราได้บน GitHub</a>"
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

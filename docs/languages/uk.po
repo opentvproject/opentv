@@ -1166,6 +1166,10 @@ msgstr "OpenTV безкоштовний і таким залишиться. Як
 msgid "Write a review"
 msgstr "Написати відгук"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Багато людей уже допомогли OpenTV. <a>Ось їхні імена</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Головна"
@@ -1217,6 +1221,10 @@ msgstr "Як допомогти"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Ідеї та відкриті повідомлення"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Усі, хто допоміг"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "улюблені запуск головний екран favorites одразу починати обране відкрити при"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "Ефір відкривається з улюблених замість першої категорії."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "Ефір відкривається з улюблених замість категорії каналу, який ви дивилися останнім."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Поки улюблених немає, відкривається перша категорія."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Поки улюблених немає, нічого не змінюється."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "Щось неправильно чи чогось бракує? <a>На�
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Застосунок для пристроїв Apple окремий, зі своїми відомостями в App Store."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Дякуємо всім, хто допоміг | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "Це люди, які пишуть код для OpenTV, перекладають застосунок, повідомляють про проблеми, діляться ідеями або підтримують проєкт грошима. Дякуємо вам усім."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Дякуємо всім, хто допоміг"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV безкоштовний і стає дедалі кращим, бо люди допомагають. Ось їхні імена."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Код і переклади"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "Вони написали код для OpenTV або переклали застосунок."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Повідомлення про проблеми та ідеї"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "Вони розповіли, що не працювало або чого бракувало. Багато змін в OpenTV почалися саме так."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Фінансова підтримка"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "Вони підтримують OpenTV грошима. Тут лише їхні імена, без прізвищ."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Хочете теж допомогти?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Тут немає вашого імені або ви не хочете бути на цій сторінці? <a>Напишіть нам на GitHub</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

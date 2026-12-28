@@ -1166,6 +1166,10 @@ msgstr "OpenTV est gratuit et le restera. S’il vous a fait économiser un peu 
 msgid "Write a review"
 msgstr "Donner un avis"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Beaucoup de gens ont déjà aidé OpenTV. <a>Voici leurs noms</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Accueil"
@@ -1217,6 +1221,10 @@ msgstr "Comment aider"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Idées et signalements en cours"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Les personnes qui ont aidé"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "favoris démarrage lancement accueil page d’accueil démarrer écran changer acceuil"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "La TV en direct s’ouvre sur vos favoris plutôt que sur la première catégorie."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "La TV en direct s’ouvre sur vos favoris plutôt que sur la catégorie de la dernière chaîne regardée."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Tant que vous n’avez pas de favoris, elle s’ouvre sur la première catégorie."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Tant que vous n’avez pas de favoris, rien ne change."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "Quelque chose est faux ou manque ? <a>Dites-le-nous sur GitHub</a>. Si
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "L’application pour les appareils Apple est à part, avec ses propres informations dans l’App Store."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Merci à toutes les personnes qui ont aidé | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "Les personnes qui écrivent du code pour OpenTV, le traduisent, signalent des problèmes, apportent des idées ou le soutiennent financièrement. Merci !"
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Merci à toutes les personnes qui ont aidé"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV est gratuit et s’améliore sans cesse parce que des gens y contribuent. Voici leurs noms."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Code et traductions"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "Ces personnes ont écrit du code pour OpenTV ou l’ont traduit."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Signalements et idées"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "Ces personnes ont dit ce qui n’allait pas ou ce qui manquait. Beaucoup de changements dans OpenTV ont commencé comme ça."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Soutiens"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "Ces personnes soutiennent OpenTV financièrement. Seuls leurs prénoms figurent ici."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Vous voulez aider aussi ?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Il manque votre nom, ou vous préférez ne pas figurer sur cette page ? <a>Dites-le-nous sur GitHub</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

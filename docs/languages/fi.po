@@ -1166,6 +1166,10 @@ msgstr "OpenTV on ilmainen ja pysyy ilmaisena. Jos se säästi sinulta vähän r
 msgid "Write a review"
 msgstr "Kirjoita arvostelu"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Moni on jo auttanut OpenTV:tä. <a>Tässä ovat heidän nimensä</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Etusivu"
@@ -1217,6 +1221,10 @@ msgstr "Näin voit auttaa"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Ideat ja avoimet ilmoitukset"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Kaikki auttaneet"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "suosikit aloitus käynnistys koti favorites aloitussivuksi aloitusnäkymä aloitusruutu etusivu kotinäkymä ensin käynnistyksessä"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "Live-TV avautuu suosikkeihisi ensimmäisen kategorian sijaan."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "Live-TV avautuu suosikkeihisi viimeksi katsomasi kanavan kategorian sijaan."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Niin kauan kuin sinulla ei ole suosikkeja, se avautuu ensimmäiseen kategoriaan."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Niin kauan kuin sinulla ei ole suosikkeja, mikään ei muutu."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "Onko jokin väärin tai puuttuuko jotakin? <a>Kerro meille GitHubissa</a
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Applen laitteiden sovellus on erillinen, ja sen omat tiedot ovat App Storessa."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Kiitos kaikille auttaneille | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "Tässä ovat he, jotka kirjoittavat OpenTV:n koodia, kääntävät sovellusta, ilmoittavat ongelmista, tuovat ideoita tai tukevat rahalla. Kiitos teille kaikille."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Kiitos kaikille auttaneille"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV on ilmainen ja paranee koko ajan, koska ihmiset auttavat. Tässä ovat heidän nimensä."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Koodi ja käännökset"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "He ovat kirjoittaneet OpenTV:n koodia tai kääntäneet sovellusta."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Vikailmoitukset ja ideat"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "He kertoivat, mikä ei toiminut tai mitä puuttui. Moni OpenTV:n muutos on saanut alkunsa niin."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Tukijat"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "He tukevat OpenTV:tä rahallisesti. Tässä ovat vain heidän etunimensä."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Haluatko sinäkin auttaa?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Puuttuuko nimesi, tai etkö halua olla tällä sivulla? <a>Kerro meille GitHubissa</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

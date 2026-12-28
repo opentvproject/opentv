@@ -1166,6 +1166,10 @@ msgstr "OpenTV ücretsizdir ve öyle kalacak. Sizi masraftan veya dertten kurtar
 msgid "Write a review"
 msgstr "Yorum yazın"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Pek çok kişi OpenTV’ye yardım etti. <a>İşte adları</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Başlangıç"
@@ -1217,6 +1221,10 @@ msgstr "Nasıl yardım edilir"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Fikirler ve açık bildirimler"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Yardım eden herkes"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "favoriler açılış başlangıç ana sayfa canlı tv anasayfa ekranı ilk değiştirme"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "Canlı TV ilk kategori yerine favorilerinizle açılır."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "Canlı TV, en son izlediğiniz kanalın kategorisi yerine favorilerinizle açılır."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Favoriniz olmadığı sürece ilk kategoriyle açılır."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Favoriniz olmadığı sürece hiçbir şey değişmez."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "Yanlış veya eksik bir şey mi var? <a>GitHub’da bize yazın</a>. Her
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Apple cihazları için olan uygulama ayrı bir uygulamadır; kendi ayrıntıları App Store’dadır."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Yardım eden herkese teşekkürler | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "OpenTV için kod yazan, uygulamayı çeviren, sorun bildiren, fikir veren ya da parayla destek olan kişiler. Hepinize teşekkür ederiz."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Yardım eden herkese teşekkürler"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV ücretsizdir ve insanlar yardım ettiği için giderek daha iyi oluyor. İşte onların adları."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Kod ve çeviriler"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "OpenTV için kod yazdılar ya da uygulamayı çevirdiler."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Sorun bildirimleri ve fikirler"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "Neyin çalışmadığını ya da neyin eksik olduğunu söylediler. OpenTV’deki pek çok değişiklik böyle başladı."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Destekçiler"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "OpenTV’yi parayla destekliyorlar. Burada yalnızca adları var, soyadları yok."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Siz de yardım etmek ister misiniz?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Adınız eksik mi, yoksa bu sayfada yer almak istemiyor musunuz? <a>Bize GitHub’da yazın</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

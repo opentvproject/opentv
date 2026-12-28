@@ -12,6 +12,7 @@ one small script, and a text file for each of the other languages. When a change
 | Help, questions and answers | `help/index.html` |
 | Every setting, explained | `settings/index.html` |
 | Privacy (the short version of [PRIVACY.md](PRIVACY.md)) | `privacy/index.html` |
+| Everyone who helped | `thanks/index.html` |
 | The short address for TVs, `opentvproject.com/apk` | `apk/index.html` |
 | Page not found | `404.html` |
 | Look, script, letters, pictures | `assets/` |
@@ -45,6 +46,10 @@ one differs.
 newest APK. If the release brings something new, add it to `features/index.html` and, if it matters to many people, to
 the guide on the start page. If a setting is new, gone, or starts out differently, change `settings/index.html`. If the
 app contacts a new address, add it to `PRIVACY.md` and `privacy/index.html`.
+
+**A new name on the thank-you page** is one more line in a list in `thanks/index.html`, in the order of the alphabet; the
+other languages get it by themselves. People from GitHub are a link to their page there. Supporters are there with their
+first name only, without an amount or a date.
 
 **An entry on the settings page** is a `<details class="set">` like its neighbours: the name, how it is set on a new
 installation, what it does, and rows such as "When it helps", "Where" and "Choices". Leave out a row that has nothing

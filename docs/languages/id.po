@@ -1166,6 +1166,10 @@ msgstr "OpenTV gratis dan akan tetap gratis. Kalau aplikasi ini sudah menghemat 
 msgid "Write a review"
 msgstr "Tulis ulasan"
 
+#: start#support
+msgid "Many people have helped OpenTV along. <a>Here are their names</a>."
+msgstr "Banyak orang sudah membantu OpenTV. <a>Inilah nama mereka</a>."
+
 #: start features/ install/ settings/
 msgid "Start"
 msgstr "Mulai"
@@ -1217,6 +1221,10 @@ msgstr "Cara membantu"
 #: start features/ install/ settings/
 msgid "Ideas and open reports"
 msgstr "Ide dan laporan terbuka"
+
+#: start features/ install/ settings/
+msgid "Everyone who helped"
+msgstr "Semua yang sudah membantu"
 
 #: start features/ install/ settings/
 msgid "Review it on Google Play"
@@ -4060,12 +4068,12 @@ msgid "favorites start startup launch home"
 msgstr "favorit mulai buka beranda awal halaman utama depan home menu dulu layar ke"
 
 #: settings/#open-live-tv-on-favourites
-msgid "Live TV opens on your favourites instead of the first category."
-msgstr "TV Langsung terbuka di favorit Anda, bukan di kategori pertama."
+msgid "Live TV opens on your favourites instead of the category of the channel you watched last."
+msgstr "TV Langsung terbuka di favorit Anda, bukan di kategori saluran yang terakhir Anda tonton."
 
 #: settings/#open-live-tv-on-favourites
-msgid "As long as you have no favourites, it opens on the first category."
-msgstr "Selama Anda belum punya favorit, yang terbuka kategori pertama."
+msgid "As long as you have no favourites, nothing changes."
+msgstr "Selama Anda belum punya favorit, tidak ada yang berubah."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#ask-before-leaving-opentv
@@ -7175,6 +7183,56 @@ msgstr "Ada yang salah atau kurang? <a>Beri tahu kami di GitHub</a>. Kalau Anda 
 #: privacy/#more
 msgid "The app for Apple’s devices is a separate one, with its own details in the App Store."
 msgstr "Aplikasi untuk perangkat Apple terpisah, dengan keterangannya sendiri di App Store."
+
+#. Title of the page, for search engines: at most 60 letters
+#: thanks/
+msgid "Thank you to everyone who helped | OpenTV"
+msgstr "Terima kasih untuk semua yang sudah membantu | OpenTV"
+
+#. For search engines: 110 to 160 letters
+#: thanks/
+msgid "The people who write code for OpenTV, translate it, report what goes wrong, bring ideas or support it with money. Thank you, all of you."
+msgstr "Mereka yang menulis kode OpenTV, menerjemahkan aplikasinya, melaporkan masalah, memberi ide, atau mendukung dengan uang. Terima kasih untuk Anda semua."
+
+#: thanks/#main
+msgid "Thank you to everyone who helped"
+msgstr "Terima kasih untuk semua yang sudah membantu"
+
+#: thanks/#main
+msgid "OpenTV is free, and it keeps getting better because people help. These are their names."
+msgstr "OpenTV gratis dan terus membaik karena ada orang-orang yang membantu. Inilah nama mereka."
+
+#: thanks/#code
+msgid "Code and translations"
+msgstr "Kode dan terjemahan"
+
+#: thanks/#code
+msgid "They wrote code for OpenTV or translated it."
+msgstr "Mereka menulis kode untuk OpenTV atau menerjemahkan aplikasinya."
+
+#: thanks/#reports
+msgid "Reports and ideas"
+msgstr "Laporan dan ide"
+
+#: thanks/#reports
+msgid "They said what went wrong or what was missing. Many changes in OpenTV began that way."
+msgstr "Mereka memberi tahu apa yang bermasalah atau apa yang kurang. Banyak perubahan di OpenTV berawal dari situ."
+
+#: thanks/#supporters
+msgid "Supporters"
+msgstr "Pendukung"
+
+#: thanks/#supporters
+msgid "They support OpenTV with money. Only their first names are here."
+msgstr "Mereka mendukung OpenTV dengan uang. Di sini hanya ada nama depan mereka."
+
+#: thanks/#main
+msgid "Would you like to help too?"
+msgstr "Anda juga ingin membantu?"
+
+#: thanks/#main
+msgid "Is your name missing, or would you rather not be on this page? <a>Tell us on GitHub</a>."
+msgstr "Nama Anda belum ada, atau Anda lebih suka tidak tercantum di halaman ini? <a>Beri tahu kami di GitHub</a>."
 
 #. Title of the page, for search engines: at most 60 letters
 #: 404.html

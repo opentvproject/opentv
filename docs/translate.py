@@ -27,7 +27,7 @@ from urllib.parse import urljoin
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(HERE, "..", "app", "src", "main", "res")
 PAGES = ["index.html", "features/index.html", "install/index.html", "settings/index.html", "help/index.html",
-         "privacy/index.html", "404.html"]
+         "privacy/index.html", "thanks/index.html", "404.html"]
 
 # address: where it is on the site, and the name of its .po file; app: where the app has its texts; tag: for browsers and
 # search engines; group: between the thousands of a number. barlow: do our own letters have all that it needs?
@@ -286,7 +286,7 @@ class Reader:
         return re.sub(rf'\s({WORDS})="([^"]*)"', change, node.open)
 
     def walk(self, node):
-        if node.open and not node.tag:   # a comment, a script, a drawing
+        if node.open and (not node.tag or ' translate="no"' in node.open):   # a comment, a script, a drawing; a list of names
             return node
         before, anchor = self.place, re.search(r'\sid="([^"]+)"', node.open)
         if anchor and node.tag not in ("input", "code", "p"):

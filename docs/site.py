@@ -201,7 +201,7 @@ def look(top):
             up = "../" * page.count("/") or "./"
             frame = "".join(re.findall(r"<header.*?</header>|<footer.*?</footer>", s, re.S))
             frame = re.sub(r'\s+aria-current="page"|<div class="langs".*?</div>', "", frame, flags=re.S)
-            frames.setdefault(language.address, {})[page] = re.sub(r'"(?:\.\./|\./)*(features|install|help|settings|privacy)/"', r'"\1/"', re.sub(r'"(?:\.\./|\./)+"', '"/"', frame))
+            frames.setdefault(language.address, {})[page] = re.sub(r'"(?:\.\./|\./)*(features|install|help|settings|privacy|thanks)/"', r'"\1/"', re.sub(r'"(?:\.\./|\./)+"', '"/"', frame))
 
     for same in frames.values():
         if len(set(same.values())) > 1:
