@@ -118,5 +118,5 @@ object MultiviewErrors {
      * kind panels use for that, while other tiles from the same provider are already playing.
      */
     fun likelyConnectionLimit(httpCode: Int?, otherTilesPlayingFromSameSource: Int): Boolean =
-        otherTilesPlayingFromSameSource > 0 && (httpCode == null || httpCode in LIMIT_CODES)
+        otherTilesPlayingFromSameSource > 0 && httpCode in LIMIT_CODES
 }

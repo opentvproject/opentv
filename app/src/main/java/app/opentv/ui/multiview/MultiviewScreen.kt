@@ -585,7 +585,7 @@ private fun Tile(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        if (tileState.refused) tileState.message
+                        if (tileState.refused || tileState.formatError) tileState.message
                         else stringResource(if (connectionLimit) R.string.mv_tile_limit else R.string.mv_tile_failed),
                         color = Color.White,
                         style = MaterialTheme.typography.bodyMedium,
