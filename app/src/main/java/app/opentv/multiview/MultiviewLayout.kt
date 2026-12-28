@@ -5,7 +5,9 @@
  */
 package app.opentv.multiview
 
+import kotlinx.serialization.Serializable
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 /** A tile's place on screen, as fractions of the screen's width and height. */
 data class TileRect(val left: Float, val top: Float, val width: Float, val height: Float) {
@@ -19,6 +21,16 @@ data class TileRect(val left: Float, val top: Float, val width: Float, val heigh
 data class VideoCap(val maxWidth: Int, val maxHeight: Int)
 
 enum class MoveDirection { UP, DOWN, LEFT, RIGHT }
+
+/** Fraction of the available travel on each axis, so an edge stays flush after resizing. */
+@Serializable
+data class InsetPosition(val x: Float, val y: Float) {
+    fun bounded() = InsetPosition(x.coerceIn(0f, 1f), y.coerceIn(0f, 1f))
+
+    fun rect(size: Float) = TileRect(x * (1f - size), y * (1f - size), size, size)
+
+    fun nearestCorner() = InsetCorner.entries.first { it.right == (x >= 0.5f) && it.top == (y < 0.5f) }
+}
 
 /** Physical corners in clockwise order. The main picture stays put when the inset moves. */
 enum class InsetCorner(val right: Boolean, val top: Boolean) {
@@ -61,6 +73,7 @@ enum class MultiviewLayout(val capacity: Int, val insetSize: Float? = null) {
     LEFT_70(2),
     RIGHT_70(2),
     STACKED(2),
+    THREE_EQUAL(3),
     ONE_PLUS_TWO(3),
     ONE_PLUS_THREE(4),
     GRID_2X2(4),
@@ -78,6 +91,11 @@ enum class MultiviewLayout(val capacity: Int, val insetSize: Float? = null) {
         RIGHT_70 -> split(0.3f)
         STACKED -> listOf(
             TileRect(0.25f, 0f, 0.5f, 0.5f),
+            TileRect(0.25f, 0.5f, 0.5f, 0.5f),
+        )
+        THREE_EQUAL -> listOf(
+            TileRect(0f, 0f, 0.5f, 0.5f),
+            TileRect(0.5f, 0f, 0.5f, 0.5f),
             TileRect(0.25f, 0.5f, 0.5f, 0.5f),
         )
         ONE_PLUS_TWO -> {
@@ -124,7 +142,7 @@ enum class MultiviewLayout(val capacity: Int, val insetSize: Float? = null) {
         fun forCount(count: Int, preferred: MultiviewLayout? = null): MultiviewLayout? = when {
             count < 2 -> null
             preferred != null && preferred.capacity == count -> preferred
-            count == 2 -> SIDE_BY_SIDE
+            count == 2 -> PIP_SMALL
             count == 3 -> ONE_PLUS_TWO
             else -> GRID_2X2
         }
@@ -215,6 +233,7 @@ data class MultiviewState(
     val layout: MultiviewLayout?,
     val focused: Int = 0,
     val corner: InsetCorner = InsetCorner.TOP_RIGHT,
+    val position: InsetPosition? = null,
 ) {
     val count: Int get() = channelIds.size
 
@@ -275,6 +294,71 @@ data class MultiviewState(
             else -> focused
         }
         return copy(channelIds = ids, focused = focus)
+    }
+
+    fun rectangles(): List<TileRect> {
+        val shape = layout ?: return listOf(TileRect(0f, 0f, 1f, 1f))
+        val size = shape.insetSize
+        if (size == null || position == null) return shape.tiles(corner)
+        return listOf(TileRect(0f, 0f, 1f, 1f), position.rect(size))
+    }
+
+    /** Only the inset moves. Measure in pixels so a single press is precise at either size. */
+    fun nudge(direction: MoveDirection, width: Int, height: Int, pixels: Int): MultiviewState {
+        val size = layout?.insetSize ?: return this
+        if (width <= 0 || height <= 0) return this
+        val rect = position?.rect(size) ?: corner.rect(size)
+        fun shift(at: Float, span: Int, delta: Int): Float {
+            val max = (span - (size * span).roundToInt()).coerceAtLeast(1)
+            return ((at * span).roundToInt() + delta).coerceIn(0, max).toFloat() / max
+        }
+        val dx = when (direction) { MoveDirection.LEFT -> -pixels; MoveDirection.RIGHT -> pixels; else -> 0 }
+        val dy = when (direction) { MoveDirection.UP -> -pixels; MoveDirection.DOWN -> pixels; else -> 0 }
+        val next = InsetPosition(shift(rect.left, width, dx), shift(rect.top, height, dy))
+        return copy(position = next, corner = next.nearestCorner())
+    }
+
+    /** The large slot is independent of both remote focus and the channel with a sound pin. */
+    val mainSlot: Int? get() = when (layout) {
+        MultiviewLayout.RIGHT_60, MultiviewLayout.RIGHT_70 -> 1
+        MultiviewLayout.LEFT_60, MultiviewLayout.LEFT_70, MultiviewLayout.PIP_SMALL,
+        MultiviewLayout.PIP_LARGE, MultiviewLayout.ONE_PLUS_TWO, MultiviewLayout.ONE_PLUS_THREE -> 0
+        else -> null
+    }
+
+    fun toggleMain(preferSeventy: Boolean = false): MultiviewState {
+        if (count < 2) return this
+        val main = mainSlot
+        if (main == focused) return withLayout(
+            when (count) {
+                2 -> MultiviewLayout.SIDE_BY_SIDE
+                3 -> MultiviewLayout.THREE_EQUAL
+                else -> MultiviewLayout.GRID_2X2
+            },
+        )
+        if (main != null) return swap(focused, main)
+        if (count == 2) return withLayout(emphasis(preferSeventy))
+        return swap(focused, 0).withLayout(
+            if (count == 3) MultiviewLayout.ONE_PLUS_TWO else MultiviewLayout.ONE_PLUS_THREE,
+        )
+    }
+
+    private fun emphasis(seventy: Boolean) = when {
+        focused == 0 && seventy -> MultiviewLayout.LEFT_70
+        focused == 0 -> MultiviewLayout.LEFT_60
+        seventy -> MultiviewLayout.RIGHT_70
+        else -> MultiviewLayout.RIGHT_60
+    }
+
+    fun arrangements(): List<MultiviewLayout> = if (count == 2) listOf(
+        MultiviewLayout.SIDE_BY_SIDE, emphasis(false), emphasis(true),
+        MultiviewLayout.STACKED, MultiviewLayout.PIP_SMALL, MultiviewLayout.PIP_LARGE,
+    ) else MultiviewLayout.optionsFor(count)
+
+    fun resizePip(): MultiviewState = when (layout) {
+        MultiviewLayout.PIP_SMALL -> withLayout(MultiviewLayout.PIP_LARGE)
+        MultiviewLayout.PIP_LARGE -> withLayout(MultiviewLayout.PIP_SMALL)
+        else -> this
     }
 
     fun move(direction: MoveDirection): MultiviewState {

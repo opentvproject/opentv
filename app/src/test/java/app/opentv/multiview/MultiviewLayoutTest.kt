@@ -40,6 +40,8 @@ class MultiviewLayoutTest {
     fun `insets cover one quarter or one third of each dimension without shrinking the main channel`() {
         assertThat(MultiviewLayout.optionsFor(2)).containsExactly(
             MultiviewLayout.SIDE_BY_SIDE, MultiviewLayout.PIP_SMALL, MultiviewLayout.PIP_LARGE,
+            MultiviewLayout.LEFT_60, MultiviewLayout.RIGHT_60, MultiviewLayout.LEFT_70, MultiviewLayout.RIGHT_70,
+            MultiviewLayout.STACKED,
         ).inOrder()
         for ((layout, width) in listOf(MultiviewLayout.PIP_SMALL to 480, MultiviewLayout.PIP_LARGE to 640)) {
             for (corner in InsetCorner.entries) {
@@ -114,7 +116,7 @@ class MultiviewLayoutTest {
     @Test
     fun `the shape follows the channel count`() {
         assertThat(MultiviewLayout.forCount(1)).isNull()
-        assertThat(MultiviewLayout.forCount(2)).isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
+        assertThat(MultiviewLayout.forCount(2)).isEqualTo(MultiviewLayout.PIP_SMALL)
         assertThat(MultiviewLayout.forCount(3)).isEqualTo(MultiviewLayout.ONE_PLUS_TWO)
         assertThat(MultiviewLayout.forCount(4)).isEqualTo(MultiviewLayout.GRID_2X2)
         assertThat(MultiviewLayout.forCount(4, MultiviewLayout.ONE_PLUS_THREE)).isEqualTo(MultiviewLayout.ONE_PLUS_THREE)
@@ -175,6 +177,62 @@ class MultiviewLayoutTest {
 }
 
 class MultiviewStateTest {
+    @Test
+    fun `a new pair uses a small top right inset with a margin and a saved split takes precedence`() {
+        val fresh = MultiviewState.EMPTY.add(1, 4).add(2, 4)
+        assertThat(fresh.layout).isEqualTo(MultiviewLayout.PIP_SMALL)
+        assertThat(fresh.rectangles()[1]).isEqualTo(InsetCorner.TOP_RIGHT.rect(0.25f))
+        val split = fresh.withLayout(MultiviewLayout.LEFT_60)
+        assertThat(MultiviewSnapshot.of(split).toState().fittedTo(2)).isEqualTo(split)
+    }
+
+    @Test
+    fun `one pixel adjustment and all four edges survive saving and changing size`() {
+        val start = MultiviewState(listOf(1, 2), MultiviewLayout.PIP_SMALL, focused = 1)
+        val step = start.nudge(MoveDirection.LEFT, 1920, 1080, 1)
+        assertThat(kotlin.math.round(step.rectangles()[1].left * 1920)).isEqualTo(1381f)
+        for (corner in InsetCorner.entries) {
+            val moved = start.nudge(if (corner.right) MoveDirection.RIGHT else MoveDirection.LEFT, 1920, 1080, 3000)
+                .nudge(if (corner.top) MoveDirection.UP else MoveDirection.DOWN, 1920, 1080, 3000)
+            val saved = MultiviewSnapshot.of(moved).toState()
+            assertThat(saved).isEqualTo(moved)
+            assertThat(saved.corner).isEqualTo(corner)
+            for (pair in listOf(saved, saved.resizePip())) {
+                val box = pair.rectangles()[1]
+                assertThat(if (corner.right) box.right else box.left).isEqualTo(if (corner.right) 1f else 0f)
+                assertThat(if (corner.top) box.top else box.bottom).isEqualTo(if (corner.top) 0f else 1f)
+                assertThat(pair.soundChannel(null)).isEqualTo(2L)
+            }
+        }
+    }
+
+    @Test
+    fun `holding OK promotes the focused channel or restores equal tiles without switching sound`() {
+        for (layout in MultiviewLayout.entries) {
+            for (index in 0 until layout.capacity) {
+                val pair = MultiviewState((1L..layout.capacity.toLong()).toList(), layout, index)
+                val next = pair.toggleMain()
+                assertThat(next.soundChannel(null)).isEqualTo(pair.soundChannel(null))
+                assertThat(next.soundChannel(1L)).isEqualTo(1L)
+                if (index == pair.mainSlot) {
+                    assertThat(next.mainSlot).isNull()
+                } else {
+                    assertThat(next.mainSlot).isEqualTo(next.focused)
+                    assertThat(next.toggleMain().mainSlot).isNull()
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `the selected side receives the preferred ratio and PiP swaps keep size and position`() {
+        val pair = MultiviewState(listOf(1, 2), MultiviewLayout.STACKED, focused = 1)
+        assertThat(pair.toggleMain().layout).isEqualTo(MultiviewLayout.RIGHT_60)
+        assertThat(pair.toggleMain(true).layout).isEqualTo(MultiviewLayout.RIGHT_70)
+        val pip = pair.withLayout(MultiviewLayout.PIP_LARGE).nudge(MoveDirection.LEFT, 1920, 1080, 32)
+        assertThat(pip.toggleMain()).isEqualTo(pip.copy(channelIds = listOf(2L, 1L), focused = 0))
+        assertThat(pip.toggleMain().toggleMain().layout).isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
+    }
 
     @Test
     fun `sound can stay with a channel while focus and pictures move`() {
@@ -195,7 +253,7 @@ class MultiviewStateTest {
         state = state.add(10, maxTiles = 4)
         assertThat(state.layout).isNull()
         state = state.add(20, 4)
-        assertThat(state.layout).isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
+        assertThat(state.layout).isEqualTo(MultiviewLayout.PIP_SMALL)
         state = state.add(30, 4)
         assertThat(state.layout).isEqualTo(MultiviewLayout.ONE_PLUS_TWO)
         assertThat(state.focused).isEqualTo(2)
@@ -247,7 +305,7 @@ class MultiviewStateTest {
         val saved = MultiviewState(listOf(1, 2, 3, 4), MultiviewLayout.ONE_PLUS_THREE, focused = 3)
         val phone = saved.fittedTo(2)
         assertThat(phone.channelIds).containsExactly(1L, 2L).inOrder()
-        assertThat(phone.layout).isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
+        assertThat(phone.layout).isEqualTo(MultiviewLayout.PIP_SMALL)
         assertThat(phone.focused).isEqualTo(1)
         assertThat(saved.fittedTo(4).layout).isEqualTo(MultiviewLayout.ONE_PLUS_THREE)
     }
@@ -264,7 +322,7 @@ class MultiviewStateTest {
         val state = MultiviewState(listOf(5, 6, 7), MultiviewLayout.ONE_PLUS_TWO, focused = 1)
         assertThat(MultiviewSnapshot.of(state).toState()).isEqualTo(state)
         assertThat(MultiviewSnapshot(layout = "NO_SUCH_SHAPE", channelIds = listOf(1, 2)).toState().fittedTo(4).layout)
-            .isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
+            .isEqualTo(MultiviewLayout.PIP_SMALL)
     }
 
     @Test
