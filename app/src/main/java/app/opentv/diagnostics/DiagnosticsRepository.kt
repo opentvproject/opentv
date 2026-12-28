@@ -354,9 +354,7 @@ class DiagnosticsRepository(
         val all = if (channel.groupKey.isEmpty()) listOf(channel) else channelDao.variantsInGroup(channel.groupKey)
         (listOf(channel) + all)
             .filter { it.sourceId in enabled }
-            // The group key ignores punctuation, so "V Sport" and "V Sport+" share one. They are
-            // different channels; a "+" has to be on both names or neither.
-            .filter { it.name.count { c -> c == '+' } == channel.name.count { c -> c == '+' } }
+            .filter { sameStation(channel, it) }
             .distinctBy { it.id }
             .distinctBy { it.sourceId to it.streamUrl }
             .take(limit)
@@ -514,12 +512,22 @@ class DiagnosticsRepository(
         private const val VIEWING_STALLED = 0.8
         private const val VIEWING_CLEAN = 1.6
 
+        // Normalisation drops country prefixes and punctuation. A name match alone can
+        // switch the programme. Guide IDs and category IDs are scoped to one provider.
+        internal fun sameStation(channel: Channel, other: Channel): Boolean {
+            if (channel.groupKey != other.groupKey || channel.name.count { it == '+' } != other.name.count { it == '+' }) return false
+            if (channel.sourceId != other.sourceId) return true
+            val first = channel.epgChannelId?.trim()
+            val second = other.epgChannelId?.trim()
+            return if (!first.isNullOrEmpty() && !second.isNullOrEmpty()) {
+                first.equals(second, ignoreCase = true)
+            } else channel.categoryId == other.categoryId
+        }
+
         /** See [preferredCopy]. Pure, so the rule can be tested without a database. */
         fun preferredAmong(channel: Channel, copies: List<Channel>, strength: Map<Long, StreamStrength>): Channel {
-            val plus = channel.name.count { it == '+' }
             val candidates = copies
-                // "V Sport" and "V Sport+" share a group key but are different channels.
-                .filter { it.sourceId == channel.sourceId && it.name.count { c -> c == '+' } == plus }
+                .filter { it.sourceId == channel.sourceId && sameStation(channel, it) }
                 .sortedWith(
                     compareByDescending<Channel> { it.qualityRank }
                         .thenByDescending { CopyPicker.sortWeight(strength[it.id]) },
