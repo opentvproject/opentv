@@ -1125,6 +1125,11 @@
     <string name="mv_layout_one_plus_two">लेआउट: एक बड़ी, दो छोटी</string>
     <string name="mv_layout_one_plus_three">लेआउट: एक बड़ी, तीन छोटी</string>
     <string name="mv_layout_grid">लेआउट: चार का ग्रिड</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">ऊपर-नीचे</string>
     <string name="mv_save">यह मल्टीव्यू सेव करें</string>
     <string name="mv_saved">सेव किए गए मल्टीव्यू</string>
     <string name="mv_name">नाम</string>

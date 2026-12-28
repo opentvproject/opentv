@@ -1105,6 +1105,11 @@
     <string name="mv_layout_one_plus_two">Tata letak: satu besar, dua kecil</string>
     <string name="mv_layout_one_plus_three">Tata letak: satu besar, tiga kecil</string>
     <string name="mv_layout_grid">Tata letak: kisi empat</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Atas dan bawah</string>
     <string name="mv_save">Simpan multiview ini</string>
     <string name="mv_saved">Multiview tersimpan</string>
     <string name="mv_name">Nama</string>

@@ -1124,6 +1124,11 @@
     <string name="mv_layout_one_plus_two">Indeling: één groot, twee klein</string>
     <string name="mv_layout_one_plus_three">Indeling: één groot, drie klein</string>
     <string name="mv_layout_grid">Indeling: raster van vier</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Boven elkaar</string>
     <string name="mv_save">Deze multiview opslaan</string>
     <string name="mv_saved">Opgeslagen multiviews</string>
     <string name="mv_name">Naam</string>

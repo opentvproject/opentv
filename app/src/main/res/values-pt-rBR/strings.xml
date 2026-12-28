@@ -1182,6 +1182,11 @@
     <string name="mv_layout_one_plus_two">Layout: um grande, dois pequenos</string>
     <string name="mv_layout_one_plus_three">Layout: um grande, três pequenos</string>
     <string name="mv_layout_grid">Layout: grade de quatro</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Um sobre o outro</string>
     <string name="mv_save">Salvar esta multitela</string>
     <string name="mv_saved">Multitelas salvas</string>
     <string name="mv_name">Nome</string>

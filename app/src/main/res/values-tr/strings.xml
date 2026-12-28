@@ -1124,6 +1124,11 @@
     <string name="mv_layout_one_plus_two">Düzen: bir büyük, iki küçük</string>
     <string name="mv_layout_one_plus_three">Düzen: bir büyük, üç küçük</string>
     <string name="mv_layout_grid">Düzen: dörtlü ızgara</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Alt alta</string>
     <string name="mv_save">Bu çoklu izlemeyi kaydet</string>
     <string name="mv_saved">Kayıtlı çoklu izlemeler</string>
     <string name="mv_name">Ad</string>

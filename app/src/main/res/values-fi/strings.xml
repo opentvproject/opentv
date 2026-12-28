@@ -1125,6 +1125,11 @@
     <string name="mv_layout_one_plus_two">Asettelu: yksi iso, kaksi pientä</string>
     <string name="mv_layout_one_plus_three">Asettelu: yksi iso, kolme pientä</string>
     <string name="mv_layout_grid">Asettelu: 2 × 2 -ruudukko</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Päällekkäin</string>
     <string name="mv_save">Tallenna tämä Multiview</string>
     <string name="mv_saved">Tallennetut Multiview-näkymät</string>
     <string name="mv_name">Nimi</string>

@@ -144,6 +144,7 @@ fun MultiviewScreen(
     val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient, graph.sound) }
     val playlistMode by settings.playlistMode.collectAsState()
     val savedLayouts by store.saved.collectAsState()
+    val invertChannelKeys by settings.invertChannelKeys.collectAsState()
     val rawNames = playlistMode == AppSettings.PlaylistMode.ORIGINAL
 
     var state by remember { mutableStateOf(store.last().fittedTo(maxTiles)) }
@@ -282,6 +283,27 @@ fun MultiviewScreen(
         if (dialog == MvDialog.None) runCatching { rootFocus.requestFocus() }
     }
 
+    // Only load a fallback queue when a channel key is used outside a guide session.
+    var stepping by remember { mutableStateOf(false) }
+    fun stepChannel(forward: Boolean) {
+        if (stepping || swapFrom != null || state.count == 0) return
+        val before = state
+        stepping = true
+        scope.launch {
+            try {
+                val queue = PlaybackQueue.items.map { it.id }.ifEmpty {
+                    graph.catalogRepository.listedChannels().map { it.id }
+                }
+                val next = before.stepChannel(queue, forward)
+                if (next != before && started && state == before && dialog == MvDialog.None && swapFrom == null) {
+                    update(next)
+                }
+            } finally {
+                stepping = false
+            }
+        }
+    }
+
     fun handleBack() {
         when {
             swapFrom != null -> swapFrom = null
@@ -324,6 +346,12 @@ fun MultiviewScreen(
                     else -> null
                 }
                 when {
+                    event.key == Key.ChannelUp || event.key == Key.PageUp ||
+                        event.key == Key.ChannelDown || event.key == Key.PageDown -> {
+                        val up = event.key == Key.ChannelUp || event.key == Key.PageUp
+                        if (event.nativeKeyEvent.repeatCount == 0) stepChannel(up != invertChannelKeys)
+                        true
+                    }
                     direction != null -> {
                         if (!zoomed) state = state.move(direction)
                         true
@@ -712,6 +740,11 @@ private fun TileMenu(
 private fun layoutLabel(layout: MultiviewLayout): String = stringResource(
     when (layout) {
         MultiviewLayout.SIDE_BY_SIDE -> R.string.mv_layout_side_by_side
+        MultiviewLayout.LEFT_60 -> R.string.mv_split_60
+        MultiviewLayout.RIGHT_60 -> R.string.mv_split_40
+        MultiviewLayout.LEFT_70 -> R.string.mv_split_70
+        MultiviewLayout.RIGHT_70 -> R.string.mv_split_30
+        MultiviewLayout.STACKED -> R.string.mv_layout_stacked
         MultiviewLayout.ONE_PLUS_TWO -> R.string.mv_layout_one_plus_two
         MultiviewLayout.ONE_PLUS_THREE -> R.string.mv_layout_one_plus_three
         MultiviewLayout.GRID_2X2 -> R.string.mv_layout_grid

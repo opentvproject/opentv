@@ -1144,6 +1144,11 @@
     <string name="mv_layout_one_plus_two">Raspored: jedan veliki, dva mala</string>
     <string name="mv_layout_one_plus_three">Raspored: jedan veliki, tri mala</string>
     <string name="mv_layout_grid">Raspored: mreža 2 × 2</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Jedan iznad drugog</string>
     <string name="mv_save">Spremi ovaj Multiview</string>
     <string name="mv_saved">Spremljeni Multiview prikazi</string>
     <string name="mv_name">Naziv</string>

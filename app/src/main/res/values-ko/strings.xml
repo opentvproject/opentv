@@ -1106,6 +1106,11 @@
     <string name="mv_layout_one_plus_two">레이아웃: 큰 화면 1개, 작은 화면 2개</string>
     <string name="mv_layout_one_plus_three">레이아웃: 큰 화면 1개, 작은 화면 3개</string>
     <string name="mv_layout_grid">레이아웃: 4분할</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">위아래로</string>
     <string name="mv_save">이 멀티뷰 저장</string>
     <string name="mv_saved">저장된 멀티뷰</string>
     <string name="mv_name">이름</string>

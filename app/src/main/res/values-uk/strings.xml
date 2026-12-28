@@ -1162,6 +1162,11 @@
     <string name="mv_layout_one_plus_two">Розкладка: одне велике, два малих</string>
     <string name="mv_layout_one_plus_three">Розкладка: одне велике, три малих</string>
     <string name="mv_layout_grid">Розкладка: сітка з чотирьох</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Один над одним</string>
     <string name="mv_save">Зберегти цей мультиекран</string>
     <string name="mv_saved">Збережені мультиекрани</string>
     <string name="mv_name">Назва</string>

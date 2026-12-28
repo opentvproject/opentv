@@ -1124,6 +1124,11 @@
     <string name="mv_layout_one_plus_two">Diseño: uno grande, dos pequeños</string>
     <string name="mv_layout_one_plus_three">Diseño: uno grande, tres pequeños</string>
     <string name="mv_layout_grid">Diseño: cuadrícula de cuatro</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Uno encima del otro</string>
     <string name="mv_save">Guardar este Multiview</string>
     <string name="mv_saved">Multiview guardados</string>
     <string name="mv_name">Nombre</string>
