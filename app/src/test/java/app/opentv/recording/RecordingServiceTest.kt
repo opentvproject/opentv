@@ -205,23 +205,68 @@ class RecordingServiceTest {
     }
 
     @Test
+    fun `a temporary web page between two parts of a recording is never written to the file`() {
+        val first = picture(1)
+        val second = picture(2)
+        answer = { n, _ ->
+            when (n) {
+                1 -> FakeHttpServer.Response(200, first, cutOff = true)
+                2 -> FakeHttpServer.Response(200, "<html>Back soon</html>", "text/html")
+                3 -> FakeHttpServer.Response(200, second)
+                else -> FakeHttpServer.Response(503)
+            }
+        }
+        record("${server.url}/live/7.ts")
+        until("the connection after both pictures") { asked >= 4 }
+        val recording = stop()
+        assertThat(recording.status).isEqualTo(RecordingStatus.COMPLETED)
+        assertThat(recording.sizeBytes).isEqualTo(1_200_000L)
+        assertThat(file.readBytes()).isEqualTo(first + second)
+    }
+
+    private fun playlist(from: Int, to: Int, over: Boolean = false) = FakeHttpServer.Response(
+        200,
+        "#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:$from\n" + (from..to).joinToString("") { "#EXTINF:1,\np$it.ts\n" } +
+            if (over) "#EXT-X-ENDLIST\n" else "",
+        "application/vnd.apple.mpegurl",
+    )
+
+    @Test
+    fun `an overlapping live playlist after a break does not duplicate saved segments`() {
+        var lists = 0
+        answer = { _, request ->
+            when {
+                request.path.endsWith(".ts") -> FakeHttpServer.Response(
+                    200, picture(request.path.substringAfterLast("/p").removeSuffix(".ts").toInt()),
+                )
+                else -> when (++lists) {
+                    1 -> playlist(41, 43)
+                    2 -> playlist(41, 44, over = true)
+                    3 -> FakeHttpServer.Response(503)
+                    else -> playlist(43, 46)
+                }
+            }
+        }
+        record("${server.url}/live/7.m3u8", booked = true)
+        until("the resumed stream") { file.length() >= 6 * 600_000L }
+        val recording = stop()
+        assertThat(recording.status).isEqualTo(RecordingStatus.COMPLETED)
+        assertThat(recording.sizeBytes).isEqualTo(6 * 600_000L)
+        assertThat(saved()).containsExactly(41, 42, 43, 44, 45, 46).inOrder()
+    }
+
+    @Test
     fun `a channel in pieces goes on after a break, booked or not`() = listOf(true, false).forEach { booked ->
         var lists = 0
-        fun list(from: Int, to: Int, over: Boolean = false) = FakeHttpServer.Response(
-            200,
-            "#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:$from\n" + (from..to).joinToString("") { "#EXTINF:1,\np$it.ts\n" } +
-                if (over) "#EXT-X-ENDLIST\n" else "",
-            "application/vnd.apple.mpegurl",
-        )
         answer = { _, request ->
             when {
                 request.path.endsWith(".ts") -> FakeHttpServer.Response(200, picture(request.path.substringAfterLast("/p").removeSuffix(".ts").toInt()))
                 else -> when (++lists) {
-                    1 -> list(41, 43)
-                    2 -> list(41, 44, over = true)
+                    1 -> playlist(41, 43)
+                    2 -> playlist(41, 44, over = true)
                     3 -> FakeHttpServer.Response(503)
                     // The provider has started the channel again.
-                    else -> list(1, 2)
+                    else -> playlist(1, 2)
                 }
             }
         }
