@@ -11,6 +11,7 @@ import android.media.AudioManager
 import android.media.AudioManager.AUDIOFOCUS_GAIN
 import android.media.AudioManager.AUDIOFOCUS_LOSS
 import android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
 import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
 import androidx.test.core.app.ApplicationProvider
@@ -130,6 +131,21 @@ class SharedSoundInFilmsTest {
         assertThat(server.open.get()).isEqualTo(2)
         screen.key(KEYCODE_DPAD_LEFT)
         assertThat(android.lastAudioFocusRequest).isNotSameInstanceAs(asked)
+
+        // Pinning keeps sound with the original channel while the cursor visits the other one.
+        val regained = android.lastAudioFocusRequest
+        screen.key(KEYCODE_DPAD_CENTER)
+        screen.press("Pin sound to this channel")
+        val first = screen.boundsOf("Sound pinned").center.x
+        screen.key(KEYCODE_DPAD_RIGHT)
+        assertThat(screen.boundsOf("Sound pinned").center.x).isEqualTo(first)
+        assertThat(android.lastAudioFocusRequest).isSameInstanceAs(regained)
+        screen.key(KEYCODE_DPAD_CENTER)
+        screen.press("Let sound follow focus")
+        screen.key(KEYCODE_DPAD_CENTER)
+        screen.press("Pin sound to this channel")
+        assertThat(screen.boundsOf("Sound pinned").center.x).isGreaterThan(first)
+        assertThat(server.open.get()).isEqualTo(2)
 
         screen.show {}
         assertThat(android.lastAbandonedAudioFocusRequest).isNotNull()

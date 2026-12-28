@@ -1175,6 +1175,9 @@
     <string name="mv_remove">Remover da multitela</string>
     <string name="mv_swap">Trocar com outro quadro</string>
     <string name="mv_swap_hint">Vá até o quadro com que quer trocar e pressione OK. Voltar cancela.</string>
+    <string name="mv_pin_audio">Fixar o áudio deste canal</string>
+    <string name="mv_follow_focus">Ouvir o canal selecionado</string>
+    <string name="mv_audio_pinned">Áudio fixado</string>
     <string name="mv_full_screen">Tela cheia</string>
     <string name="mv_exit_full_screen">Voltar à multitela</string>
     <string name="mv_open_player">Abrir no player</string>

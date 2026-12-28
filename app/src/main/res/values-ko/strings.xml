@@ -1099,6 +1099,9 @@
     <string name="mv_remove">멀티뷰에서 제거</string>
     <string name="mv_swap">다른 화면과 바꾸기</string>
     <string name="mv_swap_hint">바꿀 화면으로 이동해 OK를 누르세요. 뒤로 버튼을 누르면 취소됩니다.</string>
+    <string name="mv_pin_audio">이 채널의 소리 고정</string>
+    <string name="mv_follow_focus">선택한 채널의 소리 듣기</string>
+    <string name="mv_audio_pinned">소리 고정됨</string>
     <string name="mv_full_screen">전체 화면</string>
     <string name="mv_exit_full_screen">멀티뷰로 돌아가기</string>
     <string name="mv_open_player">플레이어에서 열기</string>

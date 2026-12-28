@@ -1118,6 +1118,9 @@
     <string name="mv_remove">Poista Multiview-näkymästä</string>
     <string name="mv_swap">Vaihda toisen ruudun kanssa</string>
     <string name="mv_swap_hint">Siirry ruutuun, jonka kanssa haluat vaihtaa, ja paina OK. Takaisin peruuttaa.</string>
+    <string name="mv_pin_audio">Kiinnitä tämän kanavan ääni</string>
+    <string name="mv_follow_focus">Ääni seuraa valintaa</string>
+    <string name="mv_audio_pinned">Ääni kiinnitetty</string>
     <string name="mv_full_screen">Koko näyttö</string>
     <string name="mv_exit_full_screen">Takaisin Multiview-näkymään</string>
     <string name="mv_open_player">Avaa soittimessa</string>

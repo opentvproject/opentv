@@ -1287,6 +1287,9 @@
     <string name="mv_remove">Remove from multiview</string>
     <string name="mv_swap">Swap with another tile</string>
     <string name="mv_swap_hint">Move to the tile to swap with and press OK. Back cancels.</string>
+    <string name="mv_pin_audio">Pin sound to this channel</string>
+    <string name="mv_follow_focus">Let sound follow focus</string>
+    <string name="mv_audio_pinned">Sound pinned</string>
     <string name="mv_full_screen">Full screen</string>
     <string name="mv_exit_full_screen">Back to multiview</string>
     <string name="mv_open_player">Open in the player</string>

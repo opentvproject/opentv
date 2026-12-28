@@ -38,6 +38,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -120,7 +121,7 @@ import okhttp3.OkHttpClient
  * tiles: swapping two tiles moves their pictures without re-tuning either, so a swap is instant
  * and costs the provider nothing.
  *
- * Only the focused tile has sound; the D-pad moves the focus and the sound with it. OK opens that
+ * Sound follows focus unless pinned to a channel for this session. OK opens the focused
  * tile's actions. The screen remembers what it was showing, so it comes back as it was left, and
  * any arrangement can be saved under a name.
  */
@@ -148,6 +149,9 @@ fun MultiviewScreen(
 
     var state by remember { mutableStateOf(store.last().fittedTo(maxTiles)) }
     var zoomed by remember { mutableStateOf(false) }
+    // Keep a channel ID, not a tile number. A pin belongs to this viewing session.
+    var pinnedSound by remember { mutableStateOf<Long?>(null) }
+    val soundId = state.soundChannel(pinnedSound)
     var swapFrom by remember { mutableStateOf<Int?>(null) }
     var dialog by remember { mutableStateOf<MvDialog>(MvDialog.None) }
     // The first time a phone goes past two tiles, however they got there (the picker here, or
@@ -196,6 +200,7 @@ fun MultiviewScreen(
 
     fun update(next: MultiviewState) {
         state = next
+        if (next.count < 2 || pinnedSound !in next.channelIds) pinnedSound = null
         store.saveLast(next)
         if (next.count < 2) zoomed = false
     }
@@ -213,7 +218,7 @@ fun MultiviewScreen(
     }
 
     fun applyAudio() {
-        val heard = state.channelIds.getOrNull(state.focused)?.let(pool::get)
+        val heard = state.soundChannel(pinnedSound)?.let(pool::get)
         // First, so that the sound isn't let go of between two tiles.
         heard?.audible = true
         state.channelIds.mapNotNull(pool::get).forEach { if (it !== heard) it.audible = false }
@@ -276,7 +281,7 @@ fun MultiviewScreen(
         }
         applyAudio()
     }
-    LaunchedEffect(state.focused) { applyAudio() }
+    LaunchedEffect(soundId) { applyAudio() }
 
     LaunchedEffect(dialog) {
         if (dialog == MvDialog.None) runCatching { rootFocus.requestFocus() }
@@ -298,7 +303,7 @@ fun MultiviewScreen(
             swapFrom = null
         } else if (index == state.focused) {
             // Another app may have taken the sound in the meantime, and this tile has no pause button to get it back.
-            pool.get(state.channelIds[index])?.askForSound()
+            state.soundChannel(pinnedSound)?.let(pool::get)?.askForSound()
             dialog = MvDialog.TileMenu
         } else {
             state = state.copy(focused = index)
@@ -378,6 +383,8 @@ fun MultiviewScreen(
                 Tile(
                     controller = controller,
                     name = channel?.shownName(rawNames).orEmpty(),
+                    hasSound = id == soundId,
+                    pinned = id == pinnedSound,
                     tileState = tileState,
                     connectionLimit = tileState is PlayerController.State.Error &&
                         MultiviewErrors.likelyConnectionLimit(httpCode, othersPlaying),
@@ -424,6 +431,11 @@ fun MultiviewScreen(
                 hasSaved = savedLayouts.isNotEmpty(),
                 onZoom = { zoomed = !zoomed; dialog = MvDialog.None },
                 onOpenPlayer = { focusedId?.let(onOpenChannel); dialog = MvDialog.None },
+                pinned = pinnedSound != null,
+                onTogglePin = {
+                    pinnedSound = if (pinnedSound == null) focusedId else null
+                    dialog = MvDialog.None
+                },
                 onSwap = { swapFrom = state.focused; dialog = MvDialog.None },
                 onChange = { dialog = MvDialog.Picker(replaceIndex = state.focused) },
                 onRemove = { update(state.remove(state.focused)); dialog = MvDialog.None },
@@ -460,6 +472,7 @@ fun MultiviewScreen(
         MvDialog.Saved -> SavedDialog(
             store = store,
             onLoad = { saved ->
+                pinnedSound = null
                 update(saved.snapshot.toState().fittedTo(maxTiles))
                 dialog = MvDialog.None
             },
@@ -533,6 +546,8 @@ private class TilePlayers(
 private fun Tile(
     controller: PlayerController?,
     name: String,
+    hasSound: Boolean,
+    pinned: Boolean,
     tileState: PlayerController.State,
     connectionLimit: Boolean,
     focused: Boolean,
@@ -613,7 +628,15 @@ private fun Tile(
                     .padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (focused) {
+                if (pinned) {
+                    Icon(
+                        Icons.Filled.PushPin,
+                        contentDescription = stringResource(R.string.mv_audio_pinned),
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+                if (hasSound) {
                     Icon(
                         Icons.AutoMirrored.Filled.VolumeUp,
                         contentDescription = null,
@@ -681,6 +704,8 @@ private fun TileMenu(
     hasSaved: Boolean,
     onZoom: () -> Unit,
     onOpenPlayer: () -> Unit,
+    pinned: Boolean,
+    onTogglePin: () -> Unit,
     onSwap: () -> Unit,
     onChange: () -> Unit,
     onRemove: () -> Unit,
@@ -695,6 +720,9 @@ private fun TileMenu(
             MenuRow(stringResource(if (zoomed) R.string.mv_exit_full_screen else R.string.mv_full_screen), first, onClick = onZoom)
         }
         MenuRow(stringResource(R.string.mv_open_player), if (state.count < 2) first else null, onClick = onOpenPlayer)
+        if (state.count >= 2) {
+            MenuRow(stringResource(if (pinned) R.string.mv_follow_focus else R.string.mv_pin_audio), onClick = onTogglePin)
+        }
         if (state.count >= 2 && !zoomed) MenuRow(stringResource(R.string.mv_swap), onClick = onSwap)
         MenuRow(stringResource(R.string.mv_change_channel), onClick = onChange)
         MenuRow(stringResource(R.string.mv_remove), onClick = onRemove)

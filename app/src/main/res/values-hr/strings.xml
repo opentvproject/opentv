@@ -1137,6 +1137,9 @@
     <string name="mv_remove">Ukloni iz Multiviewa</string>
     <string name="mv_swap">Zamijeni s drugim prozorom</string>
     <string name="mv_swap_hint">Prijeđite na prozor s kojim želite zamjenu i pritisnite OK. Natrag poništava.</string>
+    <string name="mv_pin_audio">Prikvači zvuk ovog kanala</string>
+    <string name="mv_follow_focus">Zvuk prati odabir</string>
+    <string name="mv_audio_pinned">Zvuk je prikvačen</string>
     <string name="mv_full_screen">Cijeli zaslon</string>
     <string name="mv_exit_full_screen">Natrag na Multiview</string>
     <string name="mv_open_player">Otvori u playeru</string>

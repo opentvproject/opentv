@@ -1118,6 +1118,9 @@
     <string name="mv_remove">Αφαίρεση από πολλαπλή προβολή</string>
     <string name="mv_swap">Αντιμετάθεση με άλλο πλαίσιο</string>
     <string name="mv_swap_hint">Μεταβείτε στο πλαίσιο που θέλετε να αντιμεταθέσετε και πατήστε OK. Το Πίσω ακυρώνει.</string>
+    <string name="mv_pin_audio">Καρφίτσωμα ήχου σε αυτό το κανάλι</string>
+    <string name="mv_follow_focus">Ο ήχος ακολουθεί την επιλογή</string>
+    <string name="mv_audio_pinned">Καρφιτσωμένος ήχος</string>
     <string name="mv_full_screen">Πλήρης οθόνη</string>
     <string name="mv_exit_full_screen">Πίσω στην πολλαπλή προβολή</string>
     <string name="mv_open_player">Άνοιγμα στον player</string>

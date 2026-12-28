@@ -1137,6 +1137,9 @@
     <string name="mv_remove">Elimină din multiview</string>
     <string name="mv_swap">Schimbă cu altă fereastră</string>
     <string name="mv_swap_hint">Mergi la fereastra cu care vrei să schimbi și apasă OK. Înapoi anulează.</string>
+    <string name="mv_pin_audio">Fixează sunetul pe acest canal</string>
+    <string name="mv_follow_focus">Sunetul urmează selecția</string>
+    <string name="mv_audio_pinned">Sunet fixat</string>
     <string name="mv_full_screen">Ecran complet</string>
     <string name="mv_exit_full_screen">Înapoi la multiview</string>
     <string name="mv_open_player">Deschide în player</string>

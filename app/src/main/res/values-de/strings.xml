@@ -1117,6 +1117,9 @@
     <string name="mv_remove">Aus Multiview entfernen</string>
     <string name="mv_swap">Mit anderer Kachel tauschen</string>
     <string name="mv_swap_hint">Gehe zur Kachel, mit der getauscht werden soll, und drücke OK. Zurück bricht ab.</string>
+    <string name="mv_pin_audio">Ton dieses Senders beibehalten</string>
+    <string name="mv_follow_focus">Ton folgt der Auswahl</string>
+    <string name="mv_audio_pinned">Ton fixiert</string>
     <string name="mv_full_screen">Vollbild</string>
     <string name="mv_exit_full_screen">Zurück zu Multiview</string>
     <string name="mv_open_player">Im Player öffnen</string>

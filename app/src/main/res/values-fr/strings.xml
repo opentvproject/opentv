@@ -1117,6 +1117,9 @@
     <string name="mv_remove">Retirer du Multiview</string>
     <string name="mv_swap">Échanger avec une autre vignette</string>
     <string name="mv_swap_hint">Placez-vous sur la vignette à échanger et appuyez sur OK. Retour pour annuler.</string>
+    <string name="mv_pin_audio">Garder le son de cette chaîne</string>
+    <string name="mv_follow_focus">Suivre la sélection pour le son</string>
+    <string name="mv_audio_pinned">Son épinglé</string>
     <string name="mv_full_screen">Plein écran</string>
     <string name="mv_exit_full_screen">Retour au Multiview</string>
     <string name="mv_open_player">Ouvrir dans le lecteur</string>

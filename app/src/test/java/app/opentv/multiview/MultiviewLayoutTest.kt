@@ -99,6 +99,19 @@ class MultiviewLayoutTest {
 class MultiviewStateTest {
 
     @Test
+    fun `sound can stay with a channel while focus and pictures move`() {
+        val pair = MultiviewState(listOf(7, 8), MultiviewLayout.SIDE_BY_SIDE)
+        val moved = pair.move(MoveDirection.RIGHT)
+        assertThat(moved.soundChannel(null)).isEqualTo(8L)
+        assertThat(moved.soundChannel(7)).isEqualTo(7L)
+        assertThat(moved.swap(0, 1).soundChannel(7)).isEqualTo(7L)
+        assertThat(moved.add(9, 4).soundChannel(7)).isEqualTo(7L)
+        assertThat(moved.remove(0).soundChannel(7)).isEqualTo(8L)
+        assertThat(moved.replace(0, 9).soundChannel(7)).isEqualTo(9L)
+        assertThat(MultiviewState.EMPTY.soundChannel(7)).isNull()
+    }
+
+    @Test
     fun `adding grows the layout and moves the sound to the new tile`() {
         var state = MultiviewState.EMPTY
         state = state.add(10, maxTiles = 4)

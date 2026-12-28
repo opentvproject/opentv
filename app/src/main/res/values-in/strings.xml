@@ -1098,6 +1098,9 @@
     <string name="mv_remove">Hapus dari multiview</string>
     <string name="mv_swap">Tukar dengan kotak lain</string>
     <string name="mv_swap_hint">Pindah ke kotak yang ingin ditukar, lalu tekan OK. Kembali untuk membatalkan.</string>
+    <string name="mv_pin_audio">Sematkan suara saluran ini</string>
+    <string name="mv_follow_focus">Suara mengikuti pilihan</string>
+    <string name="mv_audio_pinned">Suara disematkan</string>
     <string name="mv_full_screen">Layar penuh</string>
     <string name="mv_exit_full_screen">Kembali ke multiview</string>
     <string name="mv_open_player">Buka di pemutar</string>
