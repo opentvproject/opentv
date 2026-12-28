@@ -14,6 +14,7 @@ import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,6 +41,8 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -85,6 +88,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -308,6 +312,8 @@ fun PlayerScreen(
     val multiviewAvailable = remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }
     // Casting is for phones and tablets: a television is already the big screen.
     val castAvailable = remember { !context.isTelevisionDevice() }
+    val appMode by settings.appMode.collectAsState()
+    val isTelevision = appMode == AppSettings.AppMode.TV
     val castManager = remember { graph.castManager }
     val castState by castManager.state.collectAsState()
     var castPickerVisible by remember { mutableStateOf(false) }
@@ -1240,16 +1246,20 @@ fun PlayerScreen(
                     Spacer(Modifier.height(8.dp))
                 }
 
-                // One row, never wrapped. Every chip is measured at its natural size, then the whole
-                // row is scaled down by a single factor to fit the available width (see barScale).
-                // No per-label font switching: all icons, text and gaps shrink together, and the
-                // factor is computed from the longest label each chip can show so toggling a state
-                // (e.g. Favourite -> Remove favourite) never resizes the bar.
+                // One row, never wrapped: UP and DOWN change channels while it is open, so a remote
+                // could not get to a second one.
+                //
+                // On a television every chip has its full size, and the names that don't fit wait for
+                // the remote (see BarNames). In the hand, the whole row is scaled down by a single
+                // factor to fit the available width (see barScale). No per-label font switching: all
+                // icons, text and gaps shrink together, and the factor is computed from the longest
+                // label each chip can show so toggling a state (e.g. Favourite -> Remove favourite)
+                // never resizes the bar.
                 val labelStyle = MaterialTheme.typography.labelLarge
                 val chips = buildList {
                     val canShift = timeshiftEnabled || controller.isSeekable
                     if (canShift) {
-                        add(ChipSpec(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false) {
+                        add(ChipSpec(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false, plain = true) {
                             timeshift.seekBy(-TIMESHIFT_STEP_MILLIS); interaction++
                         })
                     }
@@ -1259,13 +1269,14 @@ fun PlayerScreen(
                             label = if (paused) stringResource(R.string.common_play) else stringResource(R.string.player_pause),
                             selected = false,
                             focus = true,
+                            plain = true,
                         ) {
                             togglePause()
                             interaction++
                         },
                     )
                     if (canShift) {
-                        add(ChipSpec(Icons.Filled.FastForward, stringResource(R.string.player_forward), false) {
+                        add(ChipSpec(Icons.Filled.FastForward, stringResource(R.string.player_forward), false, plain = true) {
                             timeshift.seekBy(TIMESHIFT_STEP_MILLIS); interaction++
                         })
                     }
@@ -1367,21 +1378,25 @@ fun PlayerScreen(
                 }
 
                 BoxWithConstraints {
-                    val scale = barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
+                    val scale = if (isTelevision) 1f else barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
+                    val named = if (isTelevision) barNames(chips, maxWidth, labelStyle) else chips.indices.toSet()
                     Row(
-                        // Only moves when the bar is too long even at its smallest readable size.
+                        // Only moves when the bar is too long even at its smallest readable size, or
+                        // on a television without any names.
                         modifier = Modifier.horizontalScroll(barScroll),
-                        horizontalArrangement = Arrangement.spacedBy(BAR_GAP_BETWEEN * scale),
+                        horizontalArrangement = Arrangement.spacedBy(if (isTelevision) BAR_GAP_TELEVISION else BAR_GAP_BETWEEN * scale),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        chips.forEach { spec ->
+                        chips.forEachIndexed { index, spec ->
                             BarChip(
                                 icon = spec.icon,
                                 label = spec.label,
                                 selected = spec.selected,
                                 focusRequester = if (spec.focus) barFocus else null,
                                 iconTint = spec.tint,
+                                iconSize = if (isTelevision) BAR_ICON_TELEVISION else BAR_ICON * scale,
                                 scale = scale,
+                                named = index in named,
                                 onClick = spec.onClick,
                             )
                         }
@@ -1806,7 +1821,10 @@ private fun OptionRow(
     }
 }
 
-/** One control-bar button. [measureLabel] is the longest text this button may ever show. */
+/**
+ * One control-bar button. [measureLabel] is the longest text this button may ever show. [plain]: an icon
+ * that says it all, see [BarNames.Button.plain].
+ */
 private data class ChipSpec(
     val icon: ImageVector,
     val label: String,
@@ -1814,6 +1832,7 @@ private data class ChipSpec(
     val measureLabel: String = label,
     val tint: Color? = null,
     val focus: Boolean = false,
+    val plain: Boolean = false,
     val onClick: () -> Unit,
 )
 
@@ -1838,6 +1857,26 @@ private fun barScale(labels: List<String>, maxWidth: Dp, style: TextStyle): Floa
     }
 }
 
+/** The buttons that have their name beside them on a television, see [BarNames]. */
+@Composable
+private fun barNames(chips: List<ChipSpec>, maxWidth: Dp, style: TextStyle): Set<Int> {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val buttons = chips.map { it.label to it.plain }
+    return remember(buttons, maxWidth, style, density) {
+        with(density) {
+            // A name brings its own space along, and makes a button out of what was a square.
+            val besides = BAR_ICON_GAP + (BAR_PAD_HORIZONTAL - BAR_PAD_VERTICAL) * 2f
+            val icons = (BAR_PAD_VERTICAL * 2f + BAR_ICON_TELEVISION) * chips.size.toFloat() + BAR_GAP_TELEVISION * (chips.size - 1).toFloat()
+            BarNames.shown(
+                buttons.map { (label, plain) -> BarNames.Button(measurer.measure(label, style).size.width + besides.toPx(), plain) },
+                room = (maxWidth - icons).toPx(),
+            )
+        }
+    }
+}
+
+@kotlin.OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BarChip(
     icon: ImageVector,
@@ -1845,10 +1884,22 @@ private fun BarChip(
     selected: Boolean,
     focusRequester: FocusRequester? = null,
     iconTint: Color? = null,
+    iconSize: Dp = BAR_ICON,
     scale: Float = 1f,
+    /** Has its name beside the icon. Without, it is there for as long as the remote is on the button. */
+    named: Boolean = true,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val whole = remember { BringIntoViewRequester() }
+    // In a bar that is longer than the screen, a button that has just got its name is wider than what was
+    // brought into view when the remote came to it.
+    LaunchedEffect(focused) {
+        if (focused && !named) {
+            withFrameNanos {}
+            whole.bringIntoView()
+        }
+    }
     val container = when {
         focused -> MaterialTheme.colorScheme.primary
         selected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
@@ -1859,6 +1910,7 @@ private fun BarChip(
 
     Row(
         modifier = Modifier
+            .bringIntoViewRequester(whole)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(12.dp))
@@ -1868,16 +1920,25 @@ private fun BarChip(
                 else Modifier,
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = BAR_PAD_HORIZONTAL * scale, vertical = BAR_PAD_VERTICAL * scale),
+            .padding(
+                horizontal = (if (named || focused) BAR_PAD_HORIZONTAL else BAR_PAD_VERTICAL) * scale,
+                vertical = BAR_PAD_VERTICAL * scale,
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = label, modifier = Modifier.size(BAR_ICON * scale), tint = if (focused) content else (iconTint ?: content))
-        Spacer(Modifier.width(BAR_ICON_GAP * scale))
-        Text(label, style = style, color = content, maxLines = 1, softWrap = false)
+        Icon(icon, contentDescription = label, modifier = Modifier.size(iconSize), tint = if (focused) content else (iconTint ?: content))
+        if (named || focused) {
+            Spacer(Modifier.width(BAR_ICON_GAP * scale))
+            Text(label, style = style, color = content, maxLines = 1, softWrap = false)
+        }
     }
 }
 
 private val BAR_ICON = 18.dp
+
+/** As under a film. The buttons are closer together, since there are more of them. */
+private val BAR_ICON_TELEVISION = 24.dp
+private val BAR_GAP_TELEVISION = 8.dp
 private val BAR_PAD_HORIZONTAL = 14.dp
 private val BAR_PAD_VERTICAL = 10.dp
 private val BAR_ICON_GAP = 6.dp
