@@ -170,6 +170,11 @@
     <string name="settings_channel_layout_title">Raspored kanala</string>
     <string name="settings_channel_layout_grid">Mreža vodiča (s vremenskom trakom)</string>
     <string name="settings_channel_layout_list">Jednostavan popis</string>
+    <string name="settings_guide_logos">Prikaži logotipe kanala</string>
+    <string name="settings_guide_two_lines">Dopusti dva retka za naslove emisija</string>
+    <string name="settings_guide_highlight">Istakni trenutačne emisije</string>
+    <string name="settings_guide_span">Vremenski raspon mreže</string>
+    <string name="settings_guide_span_auto">Automatski</string>
     <string name="settings_compact_guide_title">Kompaktni vodič</string>
     <string name="settings_compact_guide_subtitle">Za televizore i druge široke zaslone. Niži redci, da stane više kanala, i više mjesta za opis. Bočni izbornik ostaje skriven dok na daljinskom upravljaču ne pritisnete lijevo ili ne dodirnete ≡.</string>
     <string name="settings_channel_numbers_title">Brojevi kanala</string>

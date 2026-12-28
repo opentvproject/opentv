@@ -309,6 +309,16 @@ class AppSettings private constructor(context: Context) {
     private val _guideIndicators = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_INDICATORS, true))
     val guideIndicators: StateFlow<Boolean> = _guideIndicators.asStateFlow()
 
+    private val _guideAppearance = MutableStateFlow(
+        GuideAppearance(
+            hours = prefs.getInt(KEY_GUIDE_HOURS, 0).takeIf { it in 2..4 } ?: 0,
+            logos = prefs.getBoolean(KEY_GUIDE_LOGOS, true),
+            twoLines = prefs.getBoolean(KEY_GUIDE_TWO_LINES, true),
+            highlight = prefs.getBoolean(KEY_GUIDE_HIGHLIGHT, true),
+        ),
+    )
+    val guideAppearance = _guideAppearance.asStateFlow()
+
     /** Whether choosing a channel in the guide first shows what is on there, and only the second time plays it (issue #152). */
     private val _guideDescriptionFirst = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_DESCRIPTION_FIRST, false))
     val guideDescriptionFirst: StateFlow<Boolean> = _guideDescriptionFirst.asStateFlow()
@@ -627,6 +637,17 @@ class AppSettings private constructor(context: Context) {
     fun setGuideDescriptionFirst(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_GUIDE_DESCRIPTION_FIRST, enabled).apply()
         _guideDescriptionFirst.value = enabled
+    }
+
+    fun setGuideAppearance(value: GuideAppearance) {
+        val choice = if (value.hours in 2..4) value else value.copy(hours = 0)
+        prefs.edit()
+            .putInt(KEY_GUIDE_HOURS, choice.hours)
+            .putBoolean(KEY_GUIDE_LOGOS, choice.logos)
+            .putBoolean(KEY_GUIDE_TWO_LINES, choice.twoLines)
+            .putBoolean(KEY_GUIDE_HIGHLIGHT, choice.highlight)
+            .apply()
+        _guideAppearance.value = choice
     }
 
     fun setCompactGuide(enabled: Boolean) {
@@ -1453,6 +1474,10 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
         private const val KEY_GUIDE_INDICATORS = "guide_indicators"
         private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
+        private const val KEY_GUIDE_HOURS = "guide_hours"
+        private const val KEY_GUIDE_LOGOS = "guide_logos"
+        private const val KEY_GUIDE_TWO_LINES = "guide_two_lines"
+        private const val KEY_GUIDE_HIGHLIGHT = "guide_highlight"
         private const val KEY_COMPACT_GUIDE = "compact_guide"
         private const val KEY_CHANNEL_NUMBERS = "channel_numbers"
         private const val KEY_GUIDE_GOES_ROUND = "guide_goes_round"

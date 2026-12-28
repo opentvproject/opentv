@@ -170,6 +170,11 @@
     <string name="settings_channel_layout_title">Layout dei canali</string>
     <string name="settings_channel_layout_grid">Griglia guida (con timeline)</string>
     <string name="settings_channel_layout_list">Elenco semplice</string>
+    <string name="settings_guide_logos">Mostra loghi dei canali</string>
+    <string name="settings_guide_two_lines">Consenti due righe per i titoli</string>
+    <string name="settings_guide_highlight">Evidenzia i programmi in corso</string>
+    <string name="settings_guide_span">Durata visibile nella griglia</string>
+    <string name="settings_guide_span_auto">Automatica</string>
     <string name="settings_compact_guide_title">Guida compatta</string>
     <string name="settings_compact_guide_subtitle">Per TV e altri schermi larghi. Righe più basse, così ci stanno più canali, e più spazio per la descrizione. Il menu laterale resta nascosto finché non premi sinistra sul telecomando o non tocchi ≡.</string>
     <string name="settings_channel_numbers_title">Numeri dei canali</string>

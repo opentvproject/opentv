@@ -170,6 +170,11 @@
     <string name="settings_channel_layout_title">频道布局</string>
     <string name="settings_channel_layout_grid">节目单网格（含时间轴）</string>
     <string name="settings_channel_layout_list">简单列表</string>
+    <string name="settings_guide_logos">显示频道标志</string>
+    <string name="settings_guide_two_lines">允许节目标题显示两行</string>
+    <string name="settings_guide_highlight">突出显示正在播出的节目</string>
+    <string name="settings_guide_span">网格显示时长</string>
+    <string name="settings_guide_span_auto">自动</string>
     <string name="settings_compact_guide_title">紧凑节目单</string>
     <string name="settings_compact_guide_subtitle">适用于电视和其他宽屏幕。降低行高以显示更多频道，并为简介留出更多空间。侧边菜单会一直隐藏，直到你按遥控器上的左键或点按 ≡。</string>
     <string name="settings_channel_numbers_title">频道号</string>

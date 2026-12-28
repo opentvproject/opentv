@@ -287,6 +287,11 @@
     <string name="settings_channel_layout_title">Diseño de canales</string>
     <string name="settings_channel_layout_grid">Cuadrícula de guía (con línea de tiempo)</string>
     <string name="settings_channel_layout_list">Lista simple</string>
+    <string name="settings_guide_logos">Mostrar logotipos de canales</string>
+    <string name="settings_guide_two_lines">Permitir dos líneas para los títulos</string>
+    <string name="settings_guide_highlight">Resaltar los programas actuales</string>
+    <string name="settings_guide_span">Tiempo visible en la cuadrícula</string>
+    <string name="settings_guide_span_auto">Automático</string>
     <string name="settings_compact_guide_title">Guía compacta</string>
     <string name="settings_compact_guide_subtitle">Para televisores y otras pantallas anchas. Filas más bajas, para que quepan más canales, y más espacio para la descripción. El menú lateral permanece oculto hasta que pulsas izquierda en el control remoto o tocas ≡.</string>
     <string name="settings_channel_numbers_title">Números de canal</string>

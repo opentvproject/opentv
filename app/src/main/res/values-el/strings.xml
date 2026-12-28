@@ -170,6 +170,11 @@
     <string name="settings_channel_layout_title">Διάταξη καναλιών</string>
     <string name="settings_channel_layout_grid">Πλέγμα οδηγού (με χρονογραμμή)</string>
     <string name="settings_channel_layout_list">Απλή λίστα</string>
+    <string name="settings_guide_logos">Εμφάνιση λογότυπων καναλιών</string>
+    <string name="settings_guide_two_lines">Δύο γραμμές για τίτλους εκπομπών</string>
+    <string name="settings_guide_highlight">Επισήμανση τρεχουσών εκπομπών</string>
+    <string name="settings_guide_span">Χρονικό εύρος πλέγματος</string>
+    <string name="settings_guide_span_auto">Αυτόματα</string>
     <string name="settings_compact_guide_title">Συμπαγής οδηγός</string>
     <string name="settings_compact_guide_subtitle">Για τηλεοράσεις και άλλες πλατιές οθόνες. Χαμηλότερες γραμμές, για να χωρούν περισσότερα κανάλια, και περισσότερος χώρος για την περιγραφή. Το πλευρικό μενού μένει κρυφό μέχρι να πατήσετε αριστερά στο τηλεχειριστήριο ή να αγγίξετε το ≡.</string>
     <string name="settings_channel_numbers_title">Αριθμοί καναλιών</string>

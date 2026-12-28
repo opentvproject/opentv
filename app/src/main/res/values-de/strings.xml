@@ -170,6 +170,11 @@
     <string name="settings_channel_layout_title">Senderlayout</string>
     <string name="settings_channel_layout_grid">Guide-Raster (mit Zeitleiste)</string>
     <string name="settings_channel_layout_list">Einfache Liste</string>
+    <string name="settings_guide_logos">Senderlogos anzeigen</string>
+    <string name="settings_guide_two_lines">Zwei Zeilen für Sendungstitel zulassen</string>
+    <string name="settings_guide_highlight">Laufende Sendungen hervorheben</string>
+    <string name="settings_guide_span">Zeitraum im Raster</string>
+    <string name="settings_guide_span_auto">Automatisch</string>
     <string name="settings_compact_guide_title">Kompakter Guide</string>
     <string name="settings_compact_guide_subtitle">Für Fernseher und andere breite Bildschirme. Niedrigere Zeilen, damit mehr Sender passen, und mehr Platz für die Beschreibung. Das Seitenmenü bleibt ausgeblendet, bis du auf der Fernbedienung nach links drückst oder auf ≡ tippst.</string>
     <string name="settings_channel_numbers_title">Sendernummern</string>

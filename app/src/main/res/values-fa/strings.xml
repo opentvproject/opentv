@@ -170,6 +170,11 @@
     <string name="settings_channel_layout_title">چیدمان کانال‌ها</string>
     <string name="settings_channel_layout_grid">شبکه راهنما (با خط زمانی)</string>
     <string name="settings_channel_layout_list">فهرست ساده</string>
+    <string name="settings_guide_logos">نمایش نشان کانال‌ها</string>
+    <string name="settings_guide_two_lines">عنوان برنامه‌ها در دو خط</string>
+    <string name="settings_guide_highlight">برجسته کردن برنامه‌های فعلی</string>
+    <string name="settings_guide_span">بازه زمانی جدول</string>
+    <string name="settings_guide_span_auto">خودکار</string>
     <string name="settings_compact_guide_title">راهنمای فشرده</string>
     <string name="settings_compact_guide_subtitle">برای تلویزیون و دیگر صفحه‌های عریض. ردیف‌های کوتاه‌تر تا کانال‌های بیشتری جا شوند، و جای بیشتر برای توضیحات. منوی کناری پنهان می‌ماند تا وقتی که دکمه راست را روی کنترل از راه دور بزنید یا روی ≡ ضربه بزنید.</string>
     <string name="settings_channel_numbers_title">شماره کانال‌ها</string>

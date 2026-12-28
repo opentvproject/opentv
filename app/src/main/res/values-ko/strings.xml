@@ -170,6 +170,11 @@
     <string name="settings_channel_layout_title">채널 레이아웃</string>
     <string name="settings_channel_layout_grid">편성표 그리드(타임라인 포함)</string>
     <string name="settings_channel_layout_list">간단한 목록</string>
+    <string name="settings_guide_logos">채널 로고 표시</string>
+    <string name="settings_guide_two_lines">프로그램 제목을 두 줄까지 표시</string>
+    <string name="settings_guide_highlight">방송 중인 프로그램 강조</string>
+    <string name="settings_guide_span">편성표 표시 시간 범위</string>
+    <string name="settings_guide_span_auto">자동</string>
     <string name="settings_compact_guide_title">콤팩트 편성표</string>
     <string name="settings_compact_guide_subtitle">TV와 그 밖의 넓은 화면용입니다. 행 높이를 줄여 더 많은 채널을 표시하고 설명 공간을 넓힙니다. 사이드 메뉴는 리모컨의 왼쪽을 누르거나 ≡를 탭할 때까지 숨겨집니다.</string>
     <string name="settings_channel_numbers_title">채널 번호</string>

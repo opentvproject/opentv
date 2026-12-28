@@ -170,6 +170,11 @@
     <string name="settings_channel_layout_title">Вид списка каналов</string>
     <string name="settings_channel_layout_grid">Сетка телегида (с временной шкалой)</string>
     <string name="settings_channel_layout_list">Простой список</string>
+    <string name="settings_guide_logos">Показывать логотипы каналов</string>
+    <string name="settings_guide_two_lines">Разрешить две строки для названий передач</string>
+    <string name="settings_guide_highlight">Выделять текущие передачи</string>
+    <string name="settings_guide_span">Интервал времени в сетке</string>
+    <string name="settings_guide_span_auto">Автоматически</string>
     <string name="settings_compact_guide_title">Компактный телегид</string>
     <string name="settings_compact_guide_subtitle">Для телевизоров и других широких экранов. Строки ниже, чтобы помещалось больше каналов, и больше места для описания. Боковое меню скрыто, пока вы не нажмёте влево на пульте или не коснётесь ≡.</string>
     <string name="settings_channel_numbers_title">Номера каналов</string>

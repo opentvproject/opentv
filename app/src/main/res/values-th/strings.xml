@@ -170,6 +170,11 @@
     <string name="settings_channel_layout_title">รูปแบบช่อง</string>
     <string name="settings_channel_layout_grid">ตารางผังรายการ (พร้อมไทม์ไลน์)</string>
     <string name="settings_channel_layout_list">รายการแบบง่าย</string>
+    <string name="settings_guide_logos">แสดงโลโก้ช่อง</string>
+    <string name="settings_guide_two_lines">อนุญาตให้ชื่อรายการแสดงสองบรรทัด</string>
+    <string name="settings_guide_highlight">เน้นรายการที่กำลังออกอากาศ</string>
+    <string name="settings_guide_span">ช่วงเวลาในตาราง</string>
+    <string name="settings_guide_span_auto">อัตโนมัติ</string>
     <string name="settings_compact_guide_title">ผังรายการแบบกะทัดรัด</string>
     <string name="settings_compact_guide_subtitle">สำหรับทีวีและจอกว้างอื่น ๆ แถวเตี้ยลงเพื่อให้แสดงช่องได้มากขึ้น และมีพื้นที่สำหรับคำอธิบายมากขึ้น เมนูด้านข้างจะซ่อนอยู่จนกว่าคุณจะกดซ้ายบนรีโมตหรือแตะ ≡</string>
     <string name="settings_channel_numbers_title">หมายเลขช่อง</string>

@@ -16,6 +16,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -88,6 +89,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.opentv.R
+import app.opentv.core.GuideAppearance
 import app.opentv.core.GuideFit
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Channel
@@ -120,7 +122,7 @@ import kotlinx.coroutines.launch
  *
  * Every row and the time header share one [horizontalScroll] state, so scrolling any of them
  * scrolls all of them in lock-step and the columns stay time-aligned. Within a row, each block
- * sits at its own pixel offset from the window's start, [MINUTE_DP] per minute, inside a strip
+ * sits at its own pixel offset from the window's start, at the chosen scale, inside a strip
  * as wide as the whole window; the offsets come from [GuideStrip.layout]. No measuring pass —
  * just fixed sizes and offsets, which is cheap enough for a lazy list of hundreds of channels
  * on a weak TV box — and blocks well off screen are not composed at all
@@ -166,6 +168,7 @@ fun GuideGrid(
     showIndicators: Boolean = true,
     /** "Compact guide": lower rows with the text as big as ever. */
     compactGuide: Boolean = false,
+    appearance: GuideAppearance = GuideAppearance(),
     /** "Channel numbers": each channel's own, or its place in the list. See [ZapPolicy.label]. */
     showNumbers: Boolean = true,
     /** "Jump from the last channel to the first", and the other way round. See [wayRound]. */
@@ -213,54 +216,59 @@ fun GuideGrid(
     val countsPlaces = remember(rows) { ZapPolicy.countsPlaces(rows) { it.primary.number } }
     val goTo = if (goesRound) wayRound(entryFocus, listState, dpadScope) { focusedRowKey } else null
 
-    Column(modifier.fillMaxSize()) {
-        // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
-        // scrolls the whole timeline (header and every row in lock-step) on its own.
-        TimeHeader(windowStartMillis, scroll, heights.timeHeaderDp.dp)
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val minuteDp = appearance.minuteDp(maxWidth.value)
+        Column(Modifier.fillMaxSize()) {
+            // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
+            // scrolls the whole timeline (header and every row in lock-step) on its own.
+            TimeHeader(windowStartMillis, scroll, heights.timeHeaderDp.dp, minuteDp)
 
-        LazyColumn(
-            state = listState,
-            contentPadding = PaddingValues(bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(heights.rowGapDp.dp),
-            modifier = Modifier.boundedDpadSteps(listState, dpad, dpadScope, focusManager),
-        ) {
-            itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
-                val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
-                entryFocus?.let { HoldGuideEntryRow(it, index) }
-                GuideRow(
-                    row = row,
-                    isFirstRow = index == 0,
-                    isLastRow = index == rows.lastIndex,
-                    windowStartMillis = windowStartMillis,
-                    nowMillis = nowMillis,
-                    scroll = scroll,
-                    span = stripSpan.value,
-                    showProgress = showIndicators,
-                    compactGuide = compactGuide,
-                    isSelected = row.key == selectedKey,
-                    strength = rowStrength,
-                    focusRequester = if (row.key == focusRequestKey) returnFocus else null,
-                    entryRequester = entryFocus?.requester(index),
-                    number = if (showNumbers) ZapPolicy.label(row.primary.channelNumber, index, countsPlaces) else null,
-                    upExit = if (index == 0) upExit else null,
-                    onGoRound = roundFrom(index, rows.lastIndex, goTo),
-                    // UP doesn't lead to the pane's buttons then, so RIGHT does, where there is nothing
-                    // else on that side: no programmes, or a language that has them on the left.
-                    rightExit = if (goTo != null && (row.programmes.isEmpty() || mirrored)) upExit else null,
-                    onSelect = { onSelectRow(row) },
-                    onTap = { onTapRow(row) },
-                    onOpenOptions = { onOpenRowOptions(row) },
-                    onMenuKey = { onMenuKeyRow(row) },
-                    onOptionsRelease = onRowOptionsRelease,
-                    onFocus = {
-                        focusedRowKey = row.key
-                        onFocusRow(row)
-                    },
-                    onProgramme = { programme -> onProgramme(row, programme) },
-                    onProgrammeFocus = { programme -> onFocusProgramme(row, programme) },
-                    onExitLeft = onExitLeftFromChannel,
-                    modifier = Modifier.trackDpadItem(dpad, index),
-                )
+            LazyColumn(
+                state = listState,
+                contentPadding = PaddingValues(bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(heights.rowGapDp.dp),
+                modifier = Modifier.boundedDpadSteps(listState, dpad, dpadScope, focusManager),
+            ) {
+                itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
+                    val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
+                    entryFocus?.let { HoldGuideEntryRow(it, index) }
+                    GuideRow(
+                        row = row,
+                        isFirstRow = index == 0,
+                        isLastRow = index == rows.lastIndex,
+                        windowStartMillis = windowStartMillis,
+                        nowMillis = nowMillis,
+                        scroll = scroll,
+                        span = stripSpan.value,
+                        minuteDp = minuteDp,
+                        appearance = appearance,
+                        showProgress = showIndicators,
+                        compactGuide = compactGuide,
+                        isSelected = row.key == selectedKey,
+                        strength = rowStrength,
+                        focusRequester = if (row.key == focusRequestKey) returnFocus else null,
+                        entryRequester = entryFocus?.requester(index),
+                        number = if (showNumbers) ZapPolicy.label(row.primary.channelNumber, index, countsPlaces) else null,
+                        upExit = if (index == 0) upExit else null,
+                        onGoRound = roundFrom(index, rows.lastIndex, goTo),
+                        // UP doesn't lead to the pane's buttons then, so RIGHT does, where there is nothing
+                        // else on that side: no programmes, or a language that has them on the left.
+                        rightExit = if (goTo != null && (row.programmes.isEmpty() || mirrored)) upExit else null,
+                        onSelect = { onSelectRow(row) },
+                        onTap = { onTapRow(row) },
+                        onOpenOptions = { onOpenRowOptions(row) },
+                        onMenuKey = { onMenuKeyRow(row) },
+                        onOptionsRelease = onRowOptionsRelease,
+                        onFocus = {
+                            focusedRowKey = row.key
+                            onFocusRow(row)
+                        },
+                        onProgramme = { programme -> onProgramme(row, programme) },
+                        onProgrammeFocus = { programme -> onFocusProgramme(row, programme) },
+                        onExitLeft = onExitLeftFromChannel,
+                        modifier = Modifier.trackDpadItem(dpad, index),
+                    )
+                }
             }
         }
     }
@@ -294,6 +302,7 @@ fun ChannelList(
     showIndicators: Boolean = true,
     /** "Compact guide": rows as low as the grid's, with what is on and what is next beside the name. */
     compactGuide: Boolean = false,
+    appearance: GuideAppearance = GuideAppearance(),
     /** "Channel numbers": each channel's own, or its place in the list. See [ZapPolicy.label]. */
     showNumbers: Boolean = true,
     /** "Jump from the last channel to the first", and the other way round. See [wayRound]. */
@@ -338,6 +347,7 @@ fun ChannelList(
             val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
             entryFocus?.let { HoldGuideEntryRow(it, index) }
             ChannelListRow(
+                showLogos = appearance.logos,
                 row = row,
                 isFirstRow = index == 0,
                 isLastRow = index == rows.lastIndex,
@@ -451,6 +461,7 @@ private fun StrengthMark(strength: StreamStrength?) {
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun ChannelListRow(
+    showLogos: Boolean,
     row: ChannelsViewModel.Row,
     isFirstRow: Boolean,
     isLastRow: Boolean,
@@ -540,14 +551,16 @@ private fun ChannelListRow(
                 modifier = Modifier.widthIn(min = 30.dp).padding(end = 2.dp),
             )
         }
-        AsyncImage(
-            model = row.primary.logoUrl,
-            contentDescription = null,
-            modifier = Modifier
-                .size(if (compactGuide) GuideFit.heights(true).logoDp.dp else 40.dp)
-                .clip(RoundedCornerShape(4.dp)),
-        )
-        Spacer(Modifier.width(12.dp))
+        if (showLogos) {
+            AsyncImage(
+                model = row.primary.logoUrl,
+                contentDescription = null,
+                modifier = Modifier
+                    .size(if (compactGuide) GuideFit.heights(true).logoDp.dp else 40.dp)
+                    .clip(RoundedCornerShape(4.dp)),
+            )
+            Spacer(Modifier.width(12.dp))
+        }
         if (compactGuide) {
             ListRowName(row, strength, Modifier.weight(1f))
             ListRowProgrammes(row, nowMillis, showProgress, Modifier.weight(2f))
@@ -707,10 +720,11 @@ private fun FavouriteMarker() {
 }
 
 @Composable
-private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundation.ScrollState, height: Dp) {
+private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundation.ScrollState, height: Dp, minuteDp: Float) {
+    val halfHour = 30 * minuteDp
     Row(Modifier.fillMaxWidth().height(height)) {
         // Empty corner above the channel column.
-        Box(Modifier.width(CHANNEL_COLUMN))
+        Box(Modifier.width(CHANNEL_COLUMN + GuideFit.COLUMN_GAP_DP.dp))
         Row(
             Modifier
                 .horizontalScroll(scroll)
@@ -722,8 +736,8 @@ private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundat
             val density = LocalDensity.current.density
             repeat(HOURS_IN_WINDOW * 2) { i ->
                 val slotStart = windowStartMillis + i * HALF_HOUR_MS
-                val fromPx = GuideStrip.px(i * HALF_HOUR_WIDTH.value, density)
-                val toPx = GuideStrip.px((i + 1) * HALF_HOUR_WIDTH.value, density)
+                val fromPx = GuideStrip.px(i * halfHour, density)
+                val toPx = GuideStrip.px((i + 1) * halfHour, density)
                 Box(
                     Modifier.widthPx(toPx - fromPx).height(height).padding(start = 6.dp),
                     contentAlignment = Alignment.CenterStart,
@@ -741,6 +755,8 @@ private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundat
 
 @Composable
 private fun GuideRow(
+    minuteDp: Float,
+    appearance: GuideAppearance,
     row: ChannelsViewModel.Row,
     isFirstRow: Boolean,
     isLastRow: Boolean,
@@ -852,12 +868,14 @@ private fun GuideRow(
                     modifier = Modifier.widthIn(min = 28.dp).padding(end = 2.dp),
                 )
             }
-            AsyncImage(
-                model = row.primary.logoUrl,
-                contentDescription = null,
-                modifier = Modifier.size(heights.logoDp.dp).clip(RoundedCornerShape(4.dp)),
-            )
-            Spacer(Modifier.width(8.dp))
+            if (appearance.logos) {
+                AsyncImage(
+                    model = row.primary.logoUrl,
+                    contentDescription = null,
+                    modifier = Modifier.size(heights.logoDp.dp).clip(RoundedCornerShape(4.dp)),
+                )
+                Spacer(Modifier.width(8.dp))
+            }
             Column(
                 Modifier.weight(1f),
                 // Lines have some empty space above and below their letters. A low row can't spare all of it.
@@ -888,7 +906,7 @@ private fun GuideRow(
             if (row.primary.favourite) FavouriteMarker()
         }
 
-        Spacer(Modifier.width(3.dp))
+        Spacer(Modifier.width(GuideFit.COLUMN_GAP_DP.dp))
 
         // ---- Scrolling programme strip -------------------------------------------------
         Row(Modifier.horizontalScroll(scroll)) {
@@ -898,7 +916,7 @@ private fun GuideRow(
                 // "no guide" rather than as a suspiciously empty gap.
                 Box(
                     Modifier
-                        .width(HALF_HOUR_WIDTH * HOURS_IN_WINDOW.toFloat() * 2)
+                        .width((minuteDp * HOURS_IN_WINDOW * 60).dp)
                         .fillMaxSize()
                         .padding(end = 3.dp)
                         .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.4f), BLOCK_SHAPE),
@@ -923,12 +941,12 @@ private fun GuideRow(
                 // would drop focus out of the strip.
                 val density = LocalDensity.current.density
                 var focusedBlock by remember { mutableIntStateOf(-1) }
-                val slots = remember(programmes, windowStartMillis, density) {
+                val slots = remember(programmes, windowStartMillis, density, minuteDp) {
                     GuideStrip.layout(
                         starts = programmes.map { it.startUtcMillis },
                         ends = programmes.map { it.endUtcMillis },
                         windowStartMillis = windowStartMillis,
-                        minuteDp = MINUTE_DP,
+                        minuteDp = minuteDp,
                         minBlockDp = MIN_BLOCK_WIDTH.value,
                         density = density,
                     )
@@ -942,7 +960,8 @@ private fun GuideRow(
                             ProgrammeBlock(
                                 title = programme.title,
                                 widthPx = block.widthPx,
-                                isNow = isNow,
+                                highlight = isNow && appearance.highlight,
+                                twoLines = appearance.twoLines,
                                 progress = if (isNow && showProgress) programme.progressAt(nowMillis) else 0f,
                                 compactGuide = compactGuide,
                                 onClick = { onProgramme(programme) },
@@ -968,7 +987,8 @@ private fun GuideRow(
 private fun ProgrammeBlock(
     title: String,
     widthPx: Int,
-    isNow: Boolean,
+    highlight: Boolean,
+    twoLines: Boolean,
     progress: Float,
     compactGuide: Boolean,
     onClick: () -> Unit,
@@ -976,7 +996,7 @@ private fun ProgrammeBlock(
     modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val hasBar = isNow && progress > 0f
+    val hasBar = progress > 0f
     // Performance on TV boxes: a guide screen holds hundreds of these, so no `clip()` (each one
     // would get its own render layer) - the shape is drawn by background/border instead - and a
     // single focus node via `clickable` (an extra `focusable()` doubled the focus tree).
@@ -988,13 +1008,13 @@ private fun ProgrammeBlock(
             .background(
                 when {
                     focused -> MaterialTheme.colorScheme.primary
-                    isNow -> MaterialTheme.colorScheme.primaryContainer
+                    highlight -> MaterialTheme.colorScheme.primaryContainer
                     else -> MaterialTheme.colorScheme.surfaceVariant
                 },
                 BLOCK_SHAPE,
             )
             .then(
-                if (focused || isNow) Modifier.border(
+                if (focused || highlight) Modifier.border(
                     if (focused) 2.dp else 1.dp,
                     MaterialTheme.colorScheme.primary,
                     BLOCK_SHAPE,
@@ -1011,11 +1031,11 @@ private fun ProgrammeBlock(
             style = MaterialTheme.typography.bodyMedium,
             color = when {
                 focused -> MaterialTheme.colorScheme.onPrimary
-                isNow -> MaterialTheme.colorScheme.onPrimaryContainer
+                highlight -> MaterialTheme.colorScheme.onPrimaryContainer
                 else -> MaterialTheme.colorScheme.onSurface
             },
             // Two lines if there is the height for them, or else one.
-            maxLines = 2,
+            maxLines = if (twoLines) 2 else 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .align(Alignment.CenterStart)
@@ -1070,9 +1090,6 @@ private fun handleChannelKey(
         else -> false
     }
 }
-
-// The whole strip is 24h * 60 * 4dp = 5760dp wide; only the part near the screen is composed.
-private const val MINUTE_DP = GuideFit.MINUTE_DP
 
 /**
  * "Jump from the last channel to the first" (issue #174): what takes the highlight to a row at the other
@@ -1236,7 +1253,6 @@ private val BAR_HEIGHT = 3.dp
 private val MIN_BLOCK_WIDTH = 72.dp
 private val BLOCK_SHAPE = RoundedCornerShape(6.dp)
 private val CELL_SHAPE = RoundedCornerShape(8.dp)
-private val HALF_HOUR_WIDTH: Dp = (30 * MINUTE_DP).dp
 
 private val clockFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
 

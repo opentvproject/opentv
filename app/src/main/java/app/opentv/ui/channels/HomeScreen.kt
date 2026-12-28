@@ -1069,6 +1069,7 @@ fun HomeScreen(
                         fontScale = outerDensity.fontScale,
                     ),
                 ) {
+                    val appearance by settings.guideAppearance.collectAsState()
                     val channelNumbers by settings.channelNumbers.collectAsState()
                     val guideGoesRound by settings.guideGoesRound.collectAsState()
                     // With the remote's Menu key, OK isn't being held: there is nothing for the menu to wait
@@ -1099,6 +1100,7 @@ fun HomeScreen(
                             },
                             nowMillis = nowMillis,
                             showIndicators = guideIndicators,
+                            appearance = appearance,
                             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                             onViewport = viewModel::setGuideViewport,
                         )
@@ -1121,6 +1123,7 @@ fun HomeScreen(
                             nowMillis = nowMillis,
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
+                            appearance = appearance,
                             compactGuide = compactGuide,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                             entryFocus = guideEntry,
@@ -1157,6 +1160,7 @@ fun HomeScreen(
                             },
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
+                            appearance = appearance,
                             compactGuide = compactGuide,
                             entryFocus = guideEntry,
                             upExit = previewTopBar,
