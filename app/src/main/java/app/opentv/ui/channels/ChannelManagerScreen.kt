@@ -59,11 +59,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -76,6 +76,7 @@ import app.opentv.data.model.shownName
 import app.opentv.ui.ChannelsViewModel
 import app.opentv.ui.RemoteTextField
 import app.opentv.ui.isCompactWidth
+import app.opentv.ui.isTowardsStart
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 
@@ -497,6 +498,7 @@ private fun BrowsePane(
     onToggleHidden: (ChannelsViewModel.Row, Boolean) -> Unit,
     onToggleFavourite: (ChannelsViewModel.Row) -> Unit,
 ) {
+    val layoutDirection = LocalLayoutDirection.current
     when {
         !hasCategories -> Hint(stringResource(R.string.channels_manager_no_channels))
         !categorySelected -> Hint(stringResource(R.string.channels_manager_pick_category))
@@ -513,9 +515,10 @@ private fun BrowsePane(
                     onToggleHidden = { onToggleHidden(row, hidden) },
                     onToggleFavourite = { onToggleFavourite(row) },
                     // LEFT from the row's leftmost control (the star) hops back to the category
-                    // rail; from the switch it first steps left to the star, as usual.
+                    // rail; from the switch it first steps left to the star, as usual. On a mirrored
+                    // screen that is RIGHT.
                     leftEdgeModifier = Modifier.onPreviewKeyEvent { e ->
-                        if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft) onExitLeft()
+                        if (e.type == KeyEventType.KeyDown && e.key.isTowardsStart(layoutDirection)) onExitLeft()
                         else false
                     },
                 )

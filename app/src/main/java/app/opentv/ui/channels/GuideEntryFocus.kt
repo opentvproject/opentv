@@ -16,7 +16,7 @@ import androidx.compose.ui.focus.FocusRequester
 
 /**
  * The way into the guide from outside it, for explicit focus routes:
- * `focusProperties { right = entry.target() }` on the category rail and the side rail, and
+ * `focusProperties { end = entry.target() }` on the category rail and the side rail, and
  * `down = entry.target()` on the preview pane's buttons. [target] picks the row by
  * [GuideEntryPolicy] each time it is asked, so it follows the highlight and the scroll.
  *

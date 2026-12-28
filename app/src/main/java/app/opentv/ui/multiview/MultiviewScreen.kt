@@ -21,11 +21,11 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -387,7 +387,7 @@ fun MultiviewScreen(
                     onTap = { activate(index) },
                     onLongPress = { state = state.copy(focused = index); dialog = MvDialog.TileMenu },
                     modifier = Modifier
-                        .offset(x = maxWidth * rect.left, y = maxHeight * rect.top)
+                        .absoluteOffset(x = maxWidth * rect.left, y = maxHeight * rect.top)
                         .size(maxWidth * rect.width, maxHeight * rect.height),
                 )
             }

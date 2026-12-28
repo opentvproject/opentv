@@ -38,8 +38,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * The channels of the guide and of the list, in the real app: their menu (issue #173), the way from the
- * last one to the first (issue #174) and their numbers (issue #175).
+ * The channels of the guide, of the simple list and of the player's own list, in the real app: their menu
+ * (issue #173), the way from the last one to the first (issue #174) and their numbers (issue #175).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [33], qualifiers = "w960dp-h540dp-land-television-xhdpi")
@@ -294,6 +294,65 @@ class ChannelRowsTest {
         app.press(KEYCODE_3)
         app.waitFor("the third channel") { shows(NAMES[2]) }
         assertThat(app.words).contains("3")
+    }
+
+    // ---- The list that Left opens while a channel is on ----
+
+    /** Watches the first channel and opens the player's own list of channels. */
+    private fun openThePlayersList() {
+        launch(ChannelLayout.LIST)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the player") { !shows("Tides 1") }
+        app.press(KEYCODE_DPAD_LEFT)
+        app.waitFor("the player's list") { FIRST in app.focused }
+        assertThat(shows("Channels")).isTrue()
+    }
+
+    @Test
+    fun `the player's list has two ends`() {
+        openThePlayersList()
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).contains(FIRST)
+        app.reach(LAST, KEYCODE_DPAD_DOWN)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains(LAST)
+    }
+
+    @Test
+    fun `switched on, the player's list goes round like the guide`() {
+        settings.setGuideGoesRound(true)
+        openThePlayersList()
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).contains(LAST)
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).contains(NAMES[NAMES.lastIndex - 1])
+
+        // Held down, the key stops at the end. It takes a press of its own to go on.
+        app.hold(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains(LAST)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains(FIRST)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains(NAMES[1])
+    }
+
+    @Test
+    fun `the channel watched before keeps its place on top of the player's list`() {
+        settings.setGuideGoesRound(true)
+        openThePlayersList()
+        app.press(KEYCODE_DPAD_DOWN, KEYCODE_DPAD_DOWN, KEYCODE_DPAD_CENTER)
+        app.waitFor("the third channel") { !shows("Channels") }
+        app.press(KEYCODE_BACK, KEYCODE_DPAD_LEFT)
+        app.waitFor("the player's list") { NAMES[2] in app.focused }
+
+        app.press(KEYCODE_DPAD_UP, KEYCODE_DPAD_UP)
+        assertThat(app.focused).isEqualTo("1 | $FIRST")
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).isEqualTo("Last | $FIRST")
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).contains(LAST)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).isEqualTo("1 | $FIRST")
     }
 
     // ---- The switches ----

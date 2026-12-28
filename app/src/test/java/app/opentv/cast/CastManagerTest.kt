@@ -15,6 +15,7 @@ import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import java.io.IOException
 import java.net.ConnectException
+import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.CopyOnWriteArrayList
@@ -294,7 +295,7 @@ class CastManagerTest {
 
     @Test
     fun `a television that answers and hangs up is not asked a second time`() {
-        val silent = ServerSocket(0)
+        val silent = ServerSocket(0, 5, InetAddress.getByName("127.0.0.1"))
         val caller = scope.async(Dispatchers.IO) { silent.accept() }
         runBlocking {
             withContext(main) {

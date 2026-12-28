@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.17.4
+
+### Changed
+
+- **On a TV, the buttons of the live player are as big as the ones in films.** They used to shrink until all of
+  them fitted in with their names, and that was too small to read from the sofa. Now the icons have their full
+  size. Names are there as far as there is room, and every button says its own while the remote is on it.
+  Asked for by @usr20210909. (#179)
+
+### Fixed
+
+- **On a TV in Vietnamese or Arabic, opening the categories no longer closes OpenTV.**
+- **In Arabic and Persian, Left and Right on the remote go the way the screen does.** It is a mirror image there:
+  the categories are on the right, and the programmes run to the left. Yet Left opened the categories, and the
+  programmes were out of reach. The same goes for the Sports page, the channel manager and Multiview.
+- **Two guides for the same channels no longer show every programme twice.** That happened with two accounts
+  from one provider, or with a guide of your own that uses the provider's channel ids. The second copy was
+  also at the wrong hour, one after the other as they stood. Now each channel goes by one guide: your own
+  first, then your provider's, then the free ones. Where that one has nothing, the next one fills in. It is
+  the same in the player, in the search and on the Sports page.
+- **A series records each episode once.** One that two guides have a few minutes apart was booked twice. And
+  if the guide was updated while an episode was being recorded, a second recording of it began, and one that
+  you had stopped began again. When the guide moves an episode by a few minutes, its booking now moves along.
+- **A recording of a locked channel asks for the PIN.** When a planned recording begins, OpenTV goes over to
+  it by itself, and it did so past the PIN, also for channels from a category that is hidden behind it. The
+  same goes for the recording's notification. Now the PIN comes first, and what you were watching stops
+  meanwhile, so that the recording has your provider's line to itself.
+- **OpenTV goes over to a recording every time.** While the guide was being updated, it sometimes stayed
+  where it was. And if it was opened for a recording, the channel you had watched last could come up on top.
+- **Leaving a recording that is still running no longer disturbs it.** Back in the guide, the small picture of
+  the last channel started for a moment. If your provider allows only one stream, that could end the recording.
+- **"Jump from the last channel to the first" works in the player's channel list too,** the one that Left
+  opens while you watch. Until now it did so in the guide only. If the channel you watched before is on top
+  of that list, Up leads there first, and then to the last channel. Reported by @usr20210909. (#174)
+- **The subtitle file you picked last is the one that stays.** With two picked in quick succession, it could
+  be the other one.
+
 ## 0.17.3
 
 ### New

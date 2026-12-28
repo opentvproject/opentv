@@ -129,9 +129,9 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
 @Stable
 internal class NavRailNeighbour {
     /**
-     * Where d-pad RIGHT from the rail goes. Null (the default) leaves it to Compose's spatial
-     * search. Live TV sets it while its category rail is shut, so RIGHT lands on a guide row
-     * rather than on whatever the search finds nearest (a preview-pane button).
+     * Where d-pad RIGHT from the rail goes (LEFT, where the screen is mirrored). Null (the default)
+     * leaves it to Compose's spatial search. Live TV sets it while its category rail is shut, so RIGHT
+     * lands on a guide row rather than on whatever the search finds nearest (a preview-pane button).
      */
     var right: (() -> FocusRequester)? = null
 
@@ -689,7 +689,7 @@ private fun RailItem(
     val neighbour = LocalNavRailNeighbour.current
     // Read when the key is pressed, so it follows whatever the screen beside the rail says then.
     val exits = Modifier.focusProperties {
-        neighbour.right?.let { right = it() }
+        neighbour.right?.let { end = it() }
         below?.let { down = it() }
     }
     val bg = when {

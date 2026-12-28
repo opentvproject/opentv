@@ -28,7 +28,9 @@ import app.opentv.radio.FakeStation
 import app.opentv.testing.AppDriver
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
+import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -236,6 +238,30 @@ class SportsScreensTest {
         app.press(KEYCODE_DPAD_LEFT, KEYCODE_BACK)
         app.waitFor("the guide") { !shows("On now") && "News One" in app.focused }
         app.waitFor("the preview again") { server.paths.toList() == listOf("/1", "/1") }
+    }
+
+    @Test
+    @Config(qualifiers = TELEVISION)
+    fun `the preview stops for the page at once, however busy the database is`() {
+        settings.setAppMode(AppSettings.AppMode.TV)
+        // With one, the guide looks up whether it may still show the channel that was last on.
+        settings.setPin("2468")
+        driver = AppDriver(remote = true)
+        app.waitFor("the preview") { server.open.get() == 1 }
+        app.reach("Bulletins", KEYCODE_DPAD_LEFT)
+        app.reach("Sports", KEYCODE_DPAD_UP)
+        val done = CountDownLatch(1)
+        // It answers on a few threads, and all of them have something else to do now.
+        repeat(100) { graph.database.queryExecutor.execute { done.await() } }
+        val lookup = graph.scope.async { graph.catalogRepository.channel(1) }
+        try {
+            app.press(KEYCODE_DPAD_CENTER)
+            app.waitFor("the connection back") { server.open.get() == 0 }
+            assertWithMessage("something was looked up meanwhile").that(lookup.isCompleted).isFalse()
+        } finally {
+            done.countDown()
+        }
+        app.waitFor("the page") { shows("Shoreline Open Tennis") }
     }
 
     @Test

@@ -24,6 +24,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.IntSize
 import androidx.test.platform.app.InstrumentationRegistry
 import app.opentv.MainActivity
+import app.opentv.core.AppSettings
 import java.io.Closeable
 import java.io.IOException
 import java.net.InetSocketAddress
@@ -59,7 +60,8 @@ internal class AppDriver(private val remote: Boolean, start: Intent = Intent()) 
         activity = Robolectric.buildActivity(MainActivity::class.java, start)
         // Out of touch mode, buttons take the focus, as they do with a remote.
         InstrumentationRegistry.getInstrumentation().setInTouchMode(!remote)
-        if (start.data == null && start.extras == null) activity.setup() else setUpWithoutFrames()
+        val opensAtOnce = start.data != null || start.extras != null || AppSettings.get(activity.get()).resumeLastChannel.value
+        if (opensAtOnce) setUpWithoutFrames() else activity.setup()
         settle()
         // What Android does itself when it gives the window to somebody holding a remote.
         if (remote) roots().first().view.requestFocus()

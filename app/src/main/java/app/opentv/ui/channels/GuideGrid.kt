@@ -100,6 +100,8 @@ import app.opentv.diagnostics.score
 import app.opentv.ui.ChannelsViewModel
 import app.opentv.ui.LazyListDpadFocus
 import app.opentv.ui.boundedDpadSteps
+import app.opentv.ui.isTowardsEnd
+import app.opentv.ui.isTowardsStart
 import app.opentv.ui.player.ZapPolicy
 import app.opentv.ui.trackDpadItem
 import coil3.compose.AsyncImage
@@ -188,7 +190,6 @@ fun GuideGrid(
     val dpad = remember { LazyListDpadFocus() }
     val dpadScope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
-    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
     val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     // Which part of the strip to compose. derivedStateOf only signals when the snapped span
     // changes, and it is read inside each row's item scope, not here, so scrolling never
@@ -244,9 +245,9 @@ fun GuideGrid(
                     number = if (showNumbers) ZapPolicy.label(row.primary.channelNumber, index, countsPlaces) else null,
                     upExit = if (index == 0) upExit else null,
                     onGoRound = roundFrom(index, rows.lastIndex, goTo),
-                    // UP doesn't lead to the pane's buttons then, so RIGHT does, where there is nothing
-                    // else on that side: no programmes, or a language that has them on the left.
-                    rightExit = if (goTo != null && (row.programmes.isEmpty() || mirrored)) upExit else null,
+                    // UP doesn't lead to the pane's buttons then, so RIGHT does, where there are no
+                    // programmes on that side.
+                    rightExit = if (goTo != null && row.programmes.isEmpty()) upExit else null,
                     onSelect = { onSelectRow(row) },
                     onTap = { onTapRow(row) },
                     onOpenOptions = { onOpenRowOptions(row) },
@@ -479,6 +480,7 @@ private fun ChannelListRow(
     modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val layoutDirection = LocalLayoutDirection.current
     Row(
         modifier
             .fillMaxWidth()
@@ -511,7 +513,7 @@ private fun ChannelListRow(
                         }
                         true
                     }
-                    else -> handleChannelKey(e, onExitLeft, rightExit, onMenuKey)
+                    else -> handleChannelKey(e, layoutDirection, onExitLeft, rightExit, onMenuKey)
                 }
             }
             .onFocusChanged {
@@ -775,6 +777,7 @@ private fun GuideRow(
     // channel the preview is playing — it only changes when you press OK.
     var focused by remember { mutableStateOf(false) }
     val heights = GuideFit.heights(compactGuide)
+    val layoutDirection = LocalLayoutDirection.current
 
     Row(
         modifier
@@ -828,7 +831,7 @@ private fun GuideRow(
                 // moving left onto programme blocks and into an already-visible rail still works.
                 // The remote's Menu / Info key opens the channel menu too, for remotes (Fire TV)
                 // where holding OK is awkward.
-                .onPreviewKeyEvent { e -> handleChannelKey(e, onExitLeft, rightExit, onMenuKey) }
+                .onPreviewKeyEvent { e -> handleChannelKey(e, layoutDirection, onExitLeft, rightExit, onMenuKey) }
                 .onFocusChanged {
                     focused = it.isFocused
                     if (it.isFocused) onFocus()
@@ -1054,19 +1057,20 @@ private fun Modifier.widthPx(px: Int): Modifier = layout { measurable, constrain
 /**
  * Shared key handling for a channel cell/row: LEFT may reopen the category rail (consumed only
  * when [onExitLeft] handled it); RIGHT may leave for [rightExit]; the remote's Menu or Info key
- * opens the channel menu.
+ * opens the channel menu. On a mirrored screen LEFT and RIGHT change places (see [isTowardsStart]).
  */
 private fun handleChannelKey(
     e: androidx.compose.ui.input.key.KeyEvent,
+    direction: LayoutDirection,
     onExitLeft: () -> Boolean,
     rightExit: FocusRequester?,
     onMenu: () -> Unit,
 ): Boolean {
     if (e.type != KeyEventType.KeyDown) return false
-    return when (e.key) {
-        Key.DirectionLeft -> onExitLeft()
-        Key.DirectionRight -> rightExit != null && runCatching { rightExit.requestFocus() }.isSuccess
-        Key.Menu, Key.Info -> { onMenu(); true }
+    return when {
+        e.key.isTowardsStart(direction) -> onExitLeft()
+        e.key.isTowardsEnd(direction) -> rightExit != null && runCatching { rightExit.requestFocus() }.isSuccess
+        e.key == Key.Menu || e.key == Key.Info -> { onMenu(); true }
         else -> false
     }
 }

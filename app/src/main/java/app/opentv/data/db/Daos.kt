@@ -57,6 +57,31 @@ private const val SERIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled
  */
 private const val GUIDE_ON = "feedId NOT IN (SELECT id FROM epg_feeds WHERE enabled = 0)"
 
+/** The lowest goes first: the viewer's own guides, then the providers', the built-in ones last, and the older of two alike. */
+private const val GUIDE_RANK = "builtIn * 2000000 + (url IS NULL) * 1000000 + id"
+
+/**
+ * Two guides can have the same channel under the same id, as the guides of two accounts with one provider
+ * do. Shown together, everything would be there twice, one after the other. So a programme counts only where
+ * no guide that goes before its own ([GUIDE_RANK]) has anything on the channel at that time. Where that one
+ * has nothing, the others fill in.
+ *
+ * It looks something up for every programme that is read, so it stands after every other condition.
+ */
+private const val GUIDE_BEST = """
+    ((SELECT COUNT(*) FROM epg_feeds WHERE enabled = 1) < 2 OR NOT EXISTS (
+        SELECT 1 FROM epg_feeds AS better
+        WHERE id IN (SELECT id FROM epg_feeds WHERE enabled = 1)
+          AND $GUIDE_RANK < (SELECT $GUIDE_RANK FROM epg_feeds WHERE id = programmes.feedId)
+          AND (
+            SELECT other.endUtcMillis FROM programmes AS other
+            WHERE other.feedId = better.id AND other.epgChannelId = programmes.epgChannelId
+              AND other.startUtcMillis < programmes.endUtcMillis
+            ORDER BY other.startUtcMillis DESC LIMIT 1
+          ) > programmes.startUtcMillis
+    ))
+"""
+
 /**
  * Not in a category the viewer has hidden either: `:closed` holds those, as
  * [app.opentv.data.repo.closedTitles] writes them. SQLite works the list out once per query, so hiding
@@ -809,7 +834,7 @@ interface ProgrammeDao {
         """
         SELECT * FROM programmes
         WHERE endUtcMillis > :fromUtcMillis
-          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON
+          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         ORDER BY epgChannelId, startUtcMillis
         """
     )
@@ -826,7 +851,7 @@ interface ProgrammeDao {
         SELECT * FROM programmes
         WHERE epgChannelId IN (:channelIds)
           AND endUtcMillis > :fromUtcMillis
-          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON
+          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         """
     )
     fun observeWindowFor(channelIds: List<String>, fromUtcMillis: Long, toUtcMillis: Long): Flow<List<Programme>>
@@ -835,7 +860,7 @@ interface ProgrammeDao {
     @Query(
         """
         SELECT * FROM programmes
-        WHERE startUtcMillis <= :nowUtcMillis AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON
+        WHERE startUtcMillis <= :nowUtcMillis AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         """
     )
     fun observeNow(nowUtcMillis: Long): Flow<List<Programme>>
@@ -843,7 +868,7 @@ interface ProgrammeDao {
     @Query(
         """
         SELECT * FROM programmes
-        WHERE epgChannelId = :channelId AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON
+        WHERE epgChannelId = :channelId AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         ORDER BY startUtcMillis LIMIT :limit
         """
     )
@@ -862,7 +887,7 @@ interface ProgrammeDao {
         SELECT * FROM programmes
         WHERE epgChannelId = :channelId
           AND endUtcMillis <= :nowUtcMillis
-          AND endUtcMillis > :sinceUtcMillis AND $GUIDE_ON
+          AND endUtcMillis > :sinceUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         ORDER BY startUtcMillis DESC
         LIMIT :limit
         """
@@ -878,7 +903,7 @@ interface ProgrammeDao {
         """
         SELECT * FROM programmes
         WHERE endUtcMillis > :afterUtcMillis
-          AND (title LIKE :pattern ESCAPE '\' OR description LIKE :pattern ESCAPE '\') AND $GUIDE_ON
+          AND (title LIKE :pattern ESCAPE '\' OR description LIKE :pattern ESCAPE '\') AND $GUIDE_ON AND $GUIDE_BEST
         ORDER BY startUtcMillis
         LIMIT :limit
         """
@@ -907,7 +932,7 @@ interface ProgrammeDao {
         FROM programmes
         WHERE id >= :fromId AND id <= :upToId AND category NOT IN (:categories)
           AND +endUtcMillis > :endsAfter AND startUtcMillis >= :startsFrom AND startUtcMillis < :startsBefore
-          AND $GUIDE_ON
+          AND $GUIDE_ON AND $GUIDE_BEST
         """
     )
     suspend fun airingsNotFiledUnder(
@@ -938,11 +963,14 @@ interface ProgrammeDao {
         startsBefore: Long,
     ): List<TitleRow>
 
-    /** Callers chunk [ids], which come from the queries above and so from guides that are on. */
+    /**
+     * Callers chunk [ids], which come from the queries above and so from guides that are on. The bare titles
+     * can be from any of those: only the few that are picked out are worth the look at the better guides.
+     */
     @Query(
         """
         SELECT id, epgChannelId, startUtcMillis, endUtcMillis, title, category, substr(description, 1, :aboutLength) AS about
-        FROM programmes WHERE id IN (:ids)
+        FROM programmes WHERE id IN (:ids) AND $GUIDE_BEST
         """
     )
     suspend fun airings(ids: List<Long>, aboutLength: Int): List<AiringRow>
@@ -1660,6 +1688,10 @@ interface RecordingDao {
         """
     )
     suspend fun countForRuleAt(ruleId: Long, channelId: Long, startMillis: Long): Int
+
+    /** Everything a series link has booked or recorded on a channel, and what is being recorded there anyway. */
+    @Query("SELECT * FROM recordings WHERE channelId = :channelId AND (seriesRuleId = :ruleId OR status = 'RECORDING')")
+    suspend fun ofRule(ruleId: Long, channelId: Long): List<Recording>
 
     /** Any live/scheduled booking for this exact airing (same channel + start) — for manual de-dup. */
     @Query(

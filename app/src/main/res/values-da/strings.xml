@@ -175,7 +175,7 @@
     <string name="settings_channel_numbers_title">Kanalnumre</string>
     <string name="settings_channel_numbers_subtitle">Et nummer foran hver kanal. Hvis din udbyder ikke giver nogen, tæller OpenTV kanalerne på listen. Indtast et nummer på fjernbetjeningen, mens du ser tv, for at gå til den kanal.</string>
     <string name="settings_guide_goes_round_title">Spring fra den sidste kanal til den første</string>
-    <string name="settings_guide_goes_round_subtitle">I guiden går Ned på den sidste kanal til den første, og Op på den første går til den sidste. Tryk på Højre og derefter Op for at komme til knapperne over guiden.</string>
+    <string name="settings_guide_goes_round_subtitle">I guiden og i afspillerens kanalliste går Ned på den sidste kanal til den første, og Op på den første går til den sidste. Tryk på Højre og derefter Op for at komme til knapperne over guiden.</string>
     <string name="settings_live_preview_title">Livevisning i guiden</string>
     <string name="settings_live_preview_subtitle">Afspil live-tv i forhåndsvisningsruden. Slå dette fra, hvis guiden hakker på en ældre boks.</string>
     <string name="settings_preview_sound_title">Forhåndslyd</string>
