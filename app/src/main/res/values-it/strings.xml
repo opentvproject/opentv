@@ -1487,4 +1487,7 @@
     <string name="guide_tap_again">Tocca di nuovo per guardare</string>
     <string name="settings_description_first_title">Mostra prima la descrizione</string>
     <string name="settings_description_first_subtitle">Quando tocchi un canale nella guida, o premi OK su di esso, vedi prima cosa va in onda e di cosa parla. Toccalo o premi OK di nuovo per guardarlo.</string>
+    <string name="settings_vod_clock">Orologio durante film e serie</string>
+    <string name="vod_clock_left">In alto a sinistra</string>
+    <string name="vod_clock_right">In alto a destra</string>
 </resources>

@@ -1488,4 +1488,7 @@
     <string name="guide_tap_again">A lejátszáshoz koppintson újra</string>
     <string name="settings_description_first_title">Először a leírás megjelenítése</string>
     <string name="settings_description_first_subtitle">Ha a műsorújságban egy csatornára koppint, vagy megnyomja rajta az OK gombot, először azt látja, mi megy éppen, és miről szól. A lejátszáshoz koppintson rá, vagy nyomja meg az OK gombot még egyszer.</string>
+    <string name="settings_vod_clock">Óra filmek és sorozatok közben</string>
+    <string name="vod_clock_left">Bal felső sarok</string>
+    <string name="vod_clock_right">Jobb felső sarok</string>
 </resources>

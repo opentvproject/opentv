@@ -1507,4 +1507,7 @@
     <string name="guide_tap_again">Atinge din nou pentru a urmări</string>
     <string name="settings_description_first_title">Arată mai întâi descrierea</string>
     <string name="settings_description_first_subtitle">Când atingi un canal din ghid sau apeși OK pe el, vezi mai întâi ce rulează și despre ce este vorba. Atinge-l sau apasă OK din nou pentru a-l urmări.</string>
+    <string name="settings_vod_clock">Ceas în timpul filmelor și serialelor</string>
+    <string name="vod_clock_left">Stânga sus</string>
+    <string name="vod_clock_right">Dreapta sus</string>
 </resources>

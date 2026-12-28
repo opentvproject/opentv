@@ -1526,4 +1526,7 @@
     <string name="guide_tap_again">Ďalším ťuknutím prehráte</string>
     <string name="settings_description_first_title">Najprv zobraziť popis</string>
     <string name="settings_description_first_subtitle">Keď v programe ťuknete na kanál alebo na ňom stlačíte OK, najprv uvidíte, čo sa práve vysiela a o čom to je. Ďalším ťuknutím alebo stlačením OK ho prehráte.</string>
+    <string name="settings_vod_clock">Hodiny pri sledovaní filmov a seriálov</string>
+    <string name="vod_clock_left">Vľavo hore</string>
+    <string name="vod_clock_right">Vpravo hore</string>
 </resources>

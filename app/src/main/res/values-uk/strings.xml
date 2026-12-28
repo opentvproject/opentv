@@ -1525,4 +1525,7 @@
     <string name="guide_tap_again">Торкніться ще раз, щоб дивитися</string>
     <string name="settings_description_first_title">Спочатку показувати опис</string>
     <string name="settings_description_first_subtitle">Якщо торкнутися каналу в програмі передач або натиснути на ньому OK, спочатку буде видно, що йде і про що це. Щоб дивитися, торкніться каналу або натисніть OK ще раз.</string>
+    <string name="settings_vod_clock">Годинник під час перегляду фільмів і серіалів</string>
+    <string name="vod_clock_left">Угорі ліворуч</string>
+    <string name="vod_clock_right">Угорі праворуч</string>
 </resources>

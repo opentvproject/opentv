@@ -1468,4 +1468,7 @@
     <string name="guide_tap_again">Chạm lần nữa để phát</string>
     <string name="settings_description_first_title">Hiện mô tả trước</string>
     <string name="settings_description_first_subtitle">Khi bạn chạm vào một kênh trong lịch phát, hoặc nhấn OK trên kênh đó, trước tiên bạn sẽ thấy chương trình đang chiếu và nội dung của nó. Chạm hoặc nhấn OK lần nữa để phát kênh.</string>
+    <string name="settings_vod_clock">Đồng hồ khi xem phim và phim bộ</string>
+    <string name="vod_clock_left">Trên cùng bên trái</string>
+    <string name="vod_clock_right">Trên cùng bên phải</string>
 </resources>

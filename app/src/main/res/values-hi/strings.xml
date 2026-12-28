@@ -1488,4 +1488,7 @@
     <string name="guide_tap_again">चलाने के लिए फिर से टैप करें</string>
     <string name="settings_description_first_title">पहले विवरण दिखाएं</string>
     <string name="settings_description_first_subtitle">जब आप गाइड में किसी चैनल पर टैप करते हैं या OK दबाते हैं, तो पहले दिखता है कि क्या चल रहा है और वह किस बारे में है। चैनल चलाने के लिए फिर से टैप करें या OK दबाएं।</string>
+    <string name="settings_vod_clock">फ़िल्मों और सीरीज़ में घड़ी</string>
+    <string name="vod_clock_left">ऊपर बाईं ओर</string>
+    <string name="vod_clock_right">ऊपर दाईं ओर</string>
 </resources>

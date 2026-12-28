@@ -1564,4 +1564,7 @@
     <string name="guide_tap_again">انقر مرة أخرى للتشغيل</string>
     <string name="settings_description_first_title">عرض الوصف أولًا</string>
     <string name="settings_description_first_subtitle">عند النقر على قناة في الدليل أو الضغط على OK عليها، ترى أولًا ما يُعرض الآن وما موضوعه. انقر عليها أو اضغط OK مرة أخرى لتشغيلها.</string>
+    <string name="settings_vod_clock">الساعة أثناء مشاهدة الأفلام والمسلسلات</string>
+    <string name="vod_clock_left">أعلى اليسار</string>
+    <string name="vod_clock_right">أعلى اليمين</string>
 </resources>

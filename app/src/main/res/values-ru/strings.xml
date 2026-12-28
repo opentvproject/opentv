@@ -1525,4 +1525,7 @@
     <string name="guide_tap_again">Коснитесь ещё раз, чтобы смотреть</string>
     <string name="settings_description_first_title">Сначала показывать описание</string>
     <string name="settings_description_first_subtitle">Если коснуться канала в телегиде или нажать на нём OK, сначала будет видно, что идёт в эфире и о чём передача. Чтобы смотреть, коснитесь канала или нажмите OK ещё раз.</string>
+    <string name="settings_vod_clock">Часы при просмотре фильмов и сериалов</string>
+    <string name="vod_clock_left">Слева вверху</string>
+    <string name="vod_clock_right">Справа вверху</string>
 </resources>

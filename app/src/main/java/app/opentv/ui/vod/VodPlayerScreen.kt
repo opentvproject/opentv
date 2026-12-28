@@ -14,6 +14,7 @@ import android.provider.OpenableColumns
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.view.WindowManager
+import android.widget.TextClock
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -29,6 +30,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -87,6 +89,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -105,11 +108,13 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
@@ -921,9 +926,13 @@ fun VodPlayerScreen(
             else -> Unit
         }
 
-        if (controlsVisible && !showResume && vodPanel == VodPanel.NONE &&
-            !showExternalSubtitleDialog
+        val showBack = controlsVisible && !showResume && vodPanel == VodPanel.NONE && !showExternalSubtitleDialog
+        if (state is PlayerController.State.Playing && remoteDrives &&
+            !showExternalSubtitleDialog && vodPanel == VodPanel.NONE
         ) {
+            PlaybackClock(settings, mediaKey, showBack)
+        }
+        if (showBack) {
             VodBackButton(
                 modifier = Modifier
                     .align(Alignment.TopStart)
@@ -1283,6 +1292,38 @@ fun VodPlayerScreen(
             )
         }
     }
+}
+
+@Composable
+internal fun BoxScope.PlaybackClock(settings: AppSettings, mediaKey: String, showBack: Boolean) {
+    val clock by settings.vodClock.collectAsState()
+    if (clock == AppSettings.VodClock.OFF) return
+
+    // Recordings, catch-up and live add-on channels also use this player.
+    val movieOrEpisode = mediaKey.startsWith("movie:") || mediaKey.startsWith("ep:") ||
+        (Addons.isKey(mediaKey) && !Addons.isLive(mediaKey))
+    if (!movieOrEpisode) return
+
+    // The chosen corner is physical. The back button follows the reading direction.
+    val left = clock == AppSettings.VodClock.TOP_LEFT
+    val besideBack = showBack && left == (LocalLayoutDirection.current == LayoutDirection.Ltr)
+    AndroidView(
+        factory = { ctx ->
+            // Android handles minute ticks, time zone changes and the user's 12/24-hour preference.
+            TextClock(ctx).apply {
+                setTextColor(android.graphics.Color.WHITE)
+                textSize = 18f
+            }
+        },
+        modifier = Modifier
+            .align(if (left) AbsoluteAlignment.TopLeft else AbsoluteAlignment.TopRight)
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+            )
+            .padding(top = 24.dp, start = if (besideBack) 84.dp else 24.dp, end = 24.dp)
+            .background(Color.Black.copy(alpha = 0.65f), RoundedCornerShape(8.dp))
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    )
 }
 
 /** Explicit exit, styled like the Live TV back button. */
