@@ -227,6 +227,8 @@ fun PlayerScreen(
         onDispose {
             timeshift.release()
             liveSession.detach(LivePlaybackSession.Surface.PLAYER)
+            // Why it didn't work on a television is nothing for the next page to say.
+            graph.castManager.dismissFailure()
             scope.cancel()
         }
     }

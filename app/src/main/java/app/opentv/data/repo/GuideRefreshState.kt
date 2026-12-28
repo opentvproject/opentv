@@ -6,6 +6,7 @@
 package app.opentv.data.repo
 
 import android.content.SharedPreferences
+import app.opentv.BuildConfig
 import app.opentv.data.model.Channel
 import app.opentv.data.model.EpgChannelAlias
 import app.opentv.data.model.EpgFeed
@@ -58,8 +59,8 @@ internal class GuideMatchSnapshot(
             for (shift in 24 downTo 0 step 8) digest.update((size ushr shift).toByte())
             if (bytes != null) digest.update(bytes)
         }
-        // Bump this version when the matching rules change.
-        field("v1:$merged")
+        // Another version of the app may have other rules, so each matches anew once.
+        field("${BuildConfig.VERSION_CODE}:$merged")
         for (feed in feeds) {
             field("${feed.id}:${feed.enabled}:${feed.builtIn}:${feed.url == null}:${feed.providerSourceId}:${feed.providerSourceId in homes}")
         }

@@ -8,6 +8,7 @@ package app.opentv.ui
 import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.view.KeyEvent.KEYCODE_DPAD_DOWN
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
 import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
@@ -25,6 +26,7 @@ import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
 import app.opentv.testing.AppDriver
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -104,11 +106,12 @@ class RightToLeftTest {
         app.settle(1_000)
     }
 
-    private fun words(language: String): List<String> {
+    private fun texts(language: String): Resources {
         val configuration = Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(language)) }
-        val resources = context.createConfigurationContext(configuration).resources
-        return WORDS.map(resources::getString)
+        return context.createConfigurationContext(configuration).resources
     }
+
+    private fun words(language: String): List<String> = WORDS.map(texts(language)::getString)
 
     /** What the remote is on after each key of [ROUND], in English. */
     private fun walk(language: String, layout: ChannelLayout, turned: Boolean): List<String> {
@@ -134,6 +137,24 @@ class RightToLeftTest {
         val places = listOf("Bulletins", "My Views", "Watch") + if (layout == ChannelLayout.GRID) listOf("Nets 1") else emptyList()
         for (place in places) assertThat(asEverywhere.any { place in it }).isTrue()
         assertThat(walk("ar", layout, turned = true)).isEqualTo(asEverywhere)
+    }
+
+    /** The categories are on the right there, and the programmes, with the buttons above them, on the left. */
+    @Test
+    fun `texts that say where something is say it the way the screen is in Arabic and Persian`() {
+        for (language in listOf("ar", "fa")) {
+            val texts = texts(language)
+            val left = texts.getString(R.string.buttons_left)
+            val right = texts.getString(R.string.buttons_right)
+            for ((text, side, other) in listOf(
+                Triple(R.string.settings_guide_goes_round_subtitle, left, right),
+                Triple(R.string.channels_manager_pick_category, right, left),
+                Triple(R.string.settings_compact_guide_subtitle, right, left),
+            )) {
+                assertWithMessage(language).that(texts.getString(text)).contains(side)
+                assertWithMessage(language).that(texts.getString(text)).doesNotContain(other)
+            }
+        }
     }
 
     @Test

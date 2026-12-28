@@ -134,6 +134,12 @@ class CastManager(
         else -> null
     }
 
+    /** The stream it was last asked to show, before the television has been reached too. */
+    private var wanted: String? = null
+
+    /** Whether [rawUrl] is what is on the television, or on its way there. */
+    fun isShowing(rawUrl: String): Boolean = activeDevice != null && wanted == rawUrl
+
     // Each cast and each stop is a new generation. A cast that has been replaced or stopped may
     // still be winding down, and must not write its ending over what came after it.
     private var generation = 0
@@ -148,6 +154,7 @@ class CastManager(
         app.opentv.player.VideoStarting.announce()
         val mine = ++generation
         val previous = job
+        wanted = request.rawUrl
         turnedAt = null
         dropOpening()
         // Straight away, not when the coroutine gets going: callers look at the state next.

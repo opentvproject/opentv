@@ -337,6 +337,16 @@ fun VodPlayerScreen(
     // share that only OpenTV can read.
     val fromProvider = remember(streamUrl) { streamUrl.startsWith("http", ignoreCase = true) || PortalTitle.of(streamUrl) != null }
 
+    // Casting: phones and tablets only.
+    val castAvailable = fromProvider && remember { !context.isTelevisionDevice() }
+    val castManager = remember { graph.castManager }
+    // Whether this is what has been given to the television. Something else may be on there until then, or all
+    // the time while a recording plays here, and is no business of this page.
+    var givenAway by remember(mediaKey) { mutableStateOf(false) }
+    val onTelevision by castManager.state.collectAsState()
+    val castState = if (givenAway) onTelevision else app.opentv.cast.CastState.Idle
+    fun isAway() = givenAway && castManager.state.value !is app.opentv.cast.CastState.Idle
+
     // An episode, of a provider or an add-on. It has a season to mark an intro for, and one after it.
     var isEpisode by remember(mediaKey) { mutableStateOf(mediaKey.startsWith("ep:")) }
     LaunchedEffect(mediaKey) {
@@ -542,11 +552,10 @@ fun VodPlayerScreen(
             val position = controller.player.currentPosition
             val duration = controller.player.duration
             graph.scope.launch { savePositionAt(position, duration) }
-            when (graph.castManager.state.value) {
-                // It hasn't stopped but plays on, on the television: see castTo.
-                is app.opentv.cast.CastState.Connecting, is app.opentv.cast.CastState.Casting -> Unit
-                else -> viewing.stop(reached(position, duration), duration)
-            }
+            // On the television it hasn't stopped but plays on: see castTo.
+            if (!givenAway || castManager.activeDevice == null) viewing.stop(reached(position, duration), duration)
+            // Why it didn't work there is nothing for the next page to say.
+            castManager.dismissFailure()
             controller.release()
             scope.cancel()
         }
@@ -554,6 +563,7 @@ fun VodPlayerScreen(
 
     fun begin(fromMillis: Long) {
         if (started) served = served?.anew()
+        givenAway = false
         paused = false
         controller.play(
             PlayerController.Request(
@@ -570,10 +580,6 @@ fun VodPlayerScreen(
         started = true
     }
 
-    // Casting: phones and tablets only.
-    val castAvailable = fromProvider && remember { !context.isTelevisionDevice() }
-    val castManager = remember { graph.castManager }
-    val castState by castManager.state.collectAsState()
     var castPickerVisible by remember { mutableStateOf(false) }
     // Where the film is on the television, so it carries on from there when it comes back.
     var castAtMs by remember(mediaKey) { mutableLongStateOf(0L) }
@@ -589,11 +595,10 @@ fun VodPlayerScreen(
         }
     }
 
-    fun castTo(device: app.opentv.cast.CastDevice) {
-        val player = controller.player
-        val at = if (started) player.currentPosition.coerceAtLeast(0L) else resumeMs
-        val duration = player.duration
+    fun castTo(device: app.opentv.cast.CastDevice, at: Long) {
+        val duration = controller.player.duration
         castAtMs = at
+        givenAway = true
         showResume = false
         scope.launch { savePositionAt(at, duration) }
         controller.stop()
@@ -632,6 +637,12 @@ fun VodPlayerScreen(
         )
     }
 
+    /** Plays it from [fromMillis]: on the television, if there is something on it already, as with a change of channel. */
+    fun start(fromMillis: Long) {
+        val television = castManager.activeDevice
+        if (castAvailable && television != null) castTo(television, fromMillis) else begin(fromMillis)
+    }
+
     // Decide how to start: a live recording never resumes; otherwise, if there's a meaningful saved
     // position, show the resume prompt and wait for the choice. No saved position → just play.
     LaunchedEffect(mediaKey) {
@@ -641,11 +652,14 @@ fun VodPlayerScreen(
         added.restore()
         val saved = graph.playbackPositions.get(settings.activeProfileId.value, mediaKey)
             ?.takeIf { !it.isFinished }?.positionMillis ?: 0L
-        if (!growingRec && saved > RESUME_MIN_MILLIS) {
-            resumeMs = saved
-            showResume = true
-        } else {
-            begin(0L)
+        when {
+            // It has been on the television all the while that this page was closed.
+            castAvailable && castManager.isShowing(streamUrl) -> givenAway = true
+            !growingRec && saved > RESUME_MIN_MILLIS -> {
+                resumeMs = saved
+                showResume = true
+            }
+            else -> start(0L)
         }
     }
 
@@ -692,7 +706,7 @@ fun VodPlayerScreen(
                 }
             }
             showResume = false
-            begin(resumeMs)
+            start(resumeMs)
         }
     }
     var stoppedWithTheScreen by remember { mutableStateOf(false) }
@@ -704,7 +718,7 @@ fun VodPlayerScreen(
             when {
                 // With the "resume?" question still open there is nothing to stop, nor while the film is
                 // on a television instead.
-                outOfSight && started && !stoppedWithTheScreen && castManager.state.value is app.opentv.cast.CastState.Idle -> {
+                outOfSight && started && !stoppedWithTheScreen && !isAway() -> {
                     // Read where the film was before the stop — stopping resets the
                     // position to zero, so the save has to come first.
                     val position = controller.player.currentPosition
@@ -748,7 +762,7 @@ fun VodPlayerScreen(
                 else controller.player.duration.takeIf { it > 0 } ?: 0
                 // Not before there is a picture: the button's few seconds would be spent behind the
                 // "resume?" question.
-                if (!showResume && durationMs > 0 && castManager.state.value is app.opentv.cast.CastState.Idle) {
+                if (!showResume && durationMs > 0 && !isAway()) {
                     skip.update(
                         positionMs, SystemClock.elapsedRealtime(), skipMode,
                         playing = state is PlayerController.State.Playing && !paused,
@@ -1250,7 +1264,10 @@ fun VodPlayerScreen(
         app.opentv.ui.cast.CastReturn(castState) { begin(castAtMs) }
         if (castPickerVisible) {
             app.opentv.ui.cast.CastPickerDialog(
-                onPick = { device -> castPickerVisible = false; castTo(device) },
+                onPick = { device ->
+                    castPickerVisible = false
+                    castTo(device, if (started) controller.player.currentPosition.coerceAtLeast(0L) else resumeMs)
+                },
                 onDismiss = { castPickerVisible = false },
             )
         }
@@ -1262,8 +1279,8 @@ fun VodPlayerScreen(
                 positionMs = resumeMs,
                 answersInMs = answersInMs.takeIf { answersItself },
                 firstFocus = resumeFocus,
-                onResume = { showResume = false; begin(resumeMs) },
-                onStartOver = { showResume = false; begin(0L) },
+                onResume = { showResume = false; start(resumeMs) },
+                onStartOver = { showResume = false; start(0L) },
             )
         }
 
