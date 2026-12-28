@@ -19,6 +19,7 @@ import android.view.KeyEvent.KEYCODE_MENU
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings.AppMode
 import app.opentv.core.AppSettings.ChannelLayout
+import app.opentv.core.AppSettings.GuidePreviewMode
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -49,6 +50,8 @@ class ChannelRowsTest {
     private val settings get() = graph.settings
     private val modeAsBefore = settings.appMode.value
     private val layoutAsBefore = settings.channelLayout.value
+    private val previewModeAsBefore = settings.guidePreviewMode.value
+    private val previewVideoAsBefore = settings.guidePreviewVideo.value
     private var driver: AppDriver? = null
     private val app get() = driver!!
 
@@ -76,6 +79,8 @@ class ChannelRowsTest {
         driver?.close()
         settings.setAppMode(modeAsBefore)
         settings.setChannelLayout(layoutAsBefore)
+        settings.setGuidePreviewMode(previewModeAsBefore)
+        settings.setGuidePreviewVideo(previewVideoAsBefore)
         settings.setChannelNumbers(true)
         settings.setGuideGoesRound(false)
         settings.lastChannelId = 0
@@ -83,11 +88,11 @@ class ChannelRowsTest {
     }
 
     /** What the provider says about the channels' numbers. */
-    private fun number(number: (Int) -> Int?) = runBlocking {
+    private fun number(firstId: Long = 1L, number: (Int) -> Int?) = runBlocking {
         graph.database.channels().upsertAll(
             NAMES.mapIndexed { at, name ->
                 Channel(
-                    id = at + 1L, sourceId = 1, streamId = "$at", name = name, categoryId = "b", logoUrl = null,
+                    id = firstId + at, sourceId = 1, streamId = "$at", name = name, categoryId = "b", logoUrl = null,
                     epgChannelId = "g$at", number = number(at), streamUrl = "http://127.0.0.1:9/$at", sortIndex = at,
                 )
             },
@@ -229,6 +234,39 @@ class ChannelRowsTest {
         app.press(KEYCODE_DPAD_UP)
         assertThat(NAMES.none { it in app.focused }).isTrue()
     }
+
+    // ---- The preview's Watch card ----
+
+    private fun watchPreview(mode: GuidePreviewMode, video: Boolean, lastChannel: Long, expected: Long) {
+        // Playback diagnostics outlive the catalogue, so these streams must not share other tests' channel ids.
+        runBlocking { graph.database.channels().deleteForSource(1) }
+        number(firstId = PREVIEW_FIRST_ID) { null }
+        settings.setGuidePreviewMode(mode)
+        settings.setGuidePreviewVideo(video)
+        settings.lastChannelId = if (lastChannel == 0L) 0L else PREVIEW_FIRST_ID + lastChannel - 1
+        launch(ChannelLayout.LIST)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains("Quay")
+        app.tap("Watch")
+        app.waitFor("the player") { !shows("Tides 1") }
+        assertThat(settings.lastChannelId).isEqualTo(PREVIEW_FIRST_ID + expected - 1)
+    }
+
+    @Test
+    fun `Watch opens the last watched preview rather than the highlighted list channel`() =
+        watchPreview(GuidePreviewMode.CURRENT_CHANNEL, video = true, lastChannel = 1, expected = 1)
+
+    @Test
+    fun `Watch follows the highlighted channel when that is the preview mode`() =
+        watchPreview(GuidePreviewMode.HIGHLIGHTED_CHANNEL, video = true, lastChannel = 1, expected = 2)
+
+    @Test
+    fun `Watch opens the highlighted channel when preview video is off`() =
+        watchPreview(GuidePreviewMode.CURRENT_CHANNEL, video = false, lastChannel = 1, expected = 2)
+
+    @Test
+    fun `Watch follows the highlight before any channel has been watched`() =
+        watchPreview(GuidePreviewMode.CURRENT_CHANNEL, video = true, lastChannel = 0, expected = 2)
 
     // ---- The numbers ----
 
@@ -389,5 +427,6 @@ class ChannelRowsTest {
         /** Where the remote gets to from the guide, to the buttons above it. */
         const val ABOVE = "Next day"
         const val MINUTE = 60_000L
+        const val PREVIEW_FIRST_ID = 182_001L
     }
 }
