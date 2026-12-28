@@ -426,7 +426,7 @@ fun HomeScreen(
             val filterActive = selectedSource != null || selectedCategory != null || favouritesOnly
             if (currentChannelId > 0L && currentIndex == null && filterActive && !returnFilterResetAttempted) {
                 returnFilterResetAttempted = true
-                viewModel.selectSource(null)
+                viewModel.selectSource(null, preferredChannel = currentChannelId)
                 return@LaunchedEffect
             }
             val target = currentIndex?.let(rows::get)

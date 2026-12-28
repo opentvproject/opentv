@@ -118,6 +118,31 @@ class ChannelRowsTest {
 
     private val favourites get() = runBlocking { graph.database.channels().favouriteUrls().map { NAMES[it.substringAfterLast('/').toInt()] } }
 
+    @Test
+    fun `cold launch focuses the last channel inside a later group`() {
+        runBlocking {
+            graph.database.categories().upsertAll(listOf(Category("z", 1, "World sport", StreamKind.LIVE)))
+            graph.database.channels().upsertAll(
+                listOf("First match", "Final match").mapIndexed { index, name ->
+                    Channel(
+                        id = 501L + index, sourceId = 1, streamId = "match$index", name = name,
+                        categoryId = "z", logoUrl = null, epgChannelId = null, number = null,
+                        streamUrl = "http://127.0.0.1:9/match$index", sortIndex = 501 + index,
+                    )
+                },
+            )
+        }
+        settings.setAppMode(AppMode.TV)
+        settings.setChannelLayout(ChannelLayout.GRID)
+        settings.lastChannelId = 502L
+        driver = AppDriver(true)
+        app.waitFor("the last match in World sport") { "Final match" in app.focused }
+        app.settle(1000)
+        assertThat(app.focused).contains("Final match")
+        assertThat(shows("First match")).isTrue()
+        assertThat(shows("Tides 0")).isFalse()
+    }
+
     // ---- The menu of a channel ----
 
     /** Up to 0.17.2 the menu that this key opened was shut to the remote. */
