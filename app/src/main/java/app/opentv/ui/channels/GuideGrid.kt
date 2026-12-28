@@ -103,7 +103,7 @@ import app.opentv.ui.boundedDpadSteps
 import app.opentv.ui.isTowardsEnd
 import app.opentv.ui.isTowardsStart
 import app.opentv.ui.player.ZapPolicy
-import app.opentv.ui.trackDpadItem
+import app.opentv.ui.ownedDpadItem
 import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -223,7 +223,7 @@ fun GuideGrid(
             state = listState,
             contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(heights.rowGapDp.dp),
-            modifier = Modifier.boundedDpadSteps(listState, dpad, dpadScope, focusManager),
+            modifier = Modifier.boundedDpadSteps(listState, dpad, dpadScope, focusManager, pageKeys = true),
         ) {
             itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
                 val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
@@ -260,7 +260,7 @@ fun GuideGrid(
                     onProgramme = { programme -> onProgramme(row, programme) },
                     onProgrammeFocus = { programme -> onFocusProgramme(row, programme) },
                     onExitLeft = onExitLeftFromChannel,
-                    modifier = Modifier.trackDpadItem(dpad, index),
+                    modifier = Modifier.ownedDpadItem(dpad, index),
                 )
             }
         }
@@ -330,7 +330,7 @@ fun ChannelList(
     val countsPlaces = remember(rows) { ZapPolicy.countsPlaces(rows) { it.primary.number } }
     val goTo = if (goesRound) wayRound(entryFocus, listState, dpadScope) { focusedRowKey } else null
     LazyColumn(
-        modifier = modifier.fillMaxSize().boundedDpadSteps(listState, dpad, dpadScope, focusManager),
+        modifier = modifier.fillMaxSize().boundedDpadSteps(listState, dpad, dpadScope, focusManager, pageKeys = true),
         state = listState,
         contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(GuideFit.heights(compactGuide).rowGapDp.dp),
@@ -365,7 +365,7 @@ fun ChannelList(
                 },
                 onExitLeft = onExitLeftFromChannel,
                 onLongPress = onLongPressRow?.let { { it(row) } },
-                modifier = Modifier.trackDpadItem(dpad, index),
+                modifier = Modifier.ownedDpadItem(dpad, index),
             )
         }
     }
