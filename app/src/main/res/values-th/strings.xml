@@ -1103,6 +1103,9 @@
     <string name="mv_exit_full_screen">กลับไปที่มัลติวิว</string>
     <string name="mv_open_player">เปิดในเครื่องเล่น</string>
     <string name="mv_layout_side_by_side">เลย์เอาต์: เคียงข้างกัน</string>
+    <string name="mv_pip_small">ภาพซ้อนภาพ · เล็ก</string>
+    <string name="mv_pip_large">ภาพซ้อนภาพ · ใหญ่</string>
+    <string name="mv_move_inset">ย้ายภาพไปมุมถัดไป</string>
     <string name="mv_layout_one_plus_two">เลย์เอาต์: ใหญ่หนึ่ง เล็กสอง</string>
     <string name="mv_layout_one_plus_three">เลย์เอาต์: ใหญ่หนึ่ง เล็กสาม</string>
     <string name="mv_layout_grid">เลย์เอาต์: ตาราง 4 ช่อง</string>

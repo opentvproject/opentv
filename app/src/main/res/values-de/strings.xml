@@ -1121,6 +1121,9 @@
     <string name="mv_exit_full_screen">Zurück zu Multiview</string>
     <string name="mv_open_player">Im Player öffnen</string>
     <string name="mv_layout_side_by_side">Layout: nebeneinander</string>
+    <string name="mv_pip_small">Bild im Bild · Klein</string>
+    <string name="mv_pip_large">Bild im Bild · Groß</string>
+    <string name="mv_move_inset">Bild in die nächste Ecke verschieben</string>
     <string name="mv_layout_one_plus_two">Layout: eins groß, zwei klein</string>
     <string name="mv_layout_one_plus_three">Layout: eins groß, drei klein</string>
     <string name="mv_layout_grid">Layout: Raster aus vier</string>

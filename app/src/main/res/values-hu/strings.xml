@@ -1122,6 +1122,9 @@
     <string name="mv_exit_full_screen">Vissza a Multiview-hoz</string>
     <string name="mv_open_player">Megnyitás a lejátszóban</string>
     <string name="mv_layout_side_by_side">Elrendezés: egymás mellett</string>
+    <string name="mv_pip_small">Kép a képben · Kicsi</string>
+    <string name="mv_pip_large">Kép a képben · Nagy</string>
+    <string name="mv_move_inset">Kép áthelyezése a következő sarokba</string>
     <string name="mv_layout_one_plus_two">Elrendezés: egy nagy, két kicsi</string>
     <string name="mv_layout_one_plus_three">Elrendezés: egy nagy, három kicsi</string>
     <string name="mv_layout_grid">Elrendezés: 2 × 2 rács</string>

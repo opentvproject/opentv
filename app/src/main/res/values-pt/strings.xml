@@ -1121,6 +1121,9 @@
     <string name="mv_exit_full_screen">Voltar ao Multiview</string>
     <string name="mv_open_player">Abrir no leitor</string>
     <string name="mv_layout_side_by_side">Disposição: lado a lado</string>
+    <string name="mv_pip_small">Imagem na imagem · Pequena</string>
+    <string name="mv_pip_large">Imagem na imagem · Grande</string>
+    <string name="mv_move_inset">Mover a imagem para o canto seguinte</string>
     <string name="mv_layout_one_plus_two">Disposição: um grande, dois pequenos</string>
     <string name="mv_layout_one_plus_three">Disposição: um grande, três pequenos</string>
     <string name="mv_layout_grid">Disposição: grelha de quatro</string>

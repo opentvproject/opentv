@@ -1103,6 +1103,9 @@
     <string name="mv_exit_full_screen">返回多画面</string>
     <string name="mv_open_player">在播放器中打开</string>
     <string name="mv_layout_side_by_side">布局：左右并排</string>
+    <string name="mv_pip_small">画中画 · 小</string>
+    <string name="mv_pip_large">画中画 · 大</string>
+    <string name="mv_move_inset">将小窗移至下一个角落</string>
     <string name="mv_layout_one_plus_two">布局：一大两小</string>
     <string name="mv_layout_one_plus_three">布局：一大三小</string>
     <string name="mv_layout_grid">布局：四宫格</string>

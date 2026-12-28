@@ -1121,6 +1121,9 @@
     <string name="mv_exit_full_screen">Tillbaka till multiview</string>
     <string name="mv_open_player">Öppna i spelaren</string>
     <string name="mv_layout_side_by_side">Layout: sida vid sida</string>
+    <string name="mv_pip_small">Bild i bild · Liten</string>
+    <string name="mv_pip_large">Bild i bild · Stor</string>
+    <string name="mv_move_inset">Flytta bilden till nästa hörn</string>
     <string name="mv_layout_one_plus_two">Layout: en stor, två små</string>
     <string name="mv_layout_one_plus_three">Layout: en stor, tre små</string>
     <string name="mv_layout_grid">Layout: rutnät med fyra</string>

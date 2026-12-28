@@ -20,22 +20,49 @@ data class VideoCap(val maxWidth: Int, val maxHeight: Int)
 
 enum class MoveDirection { UP, DOWN, LEFT, RIGHT }
 
+/** Physical corners in clockwise order. The main picture stays put when the inset moves. */
+enum class InsetCorner(val right: Boolean, val top: Boolean) {
+    TOP_RIGHT(true, true), BOTTOM_RIGHT(true, false), BOTTOM_LEFT(false, false), TOP_LEFT(false, true);
+
+    fun next(): InsetCorner = entries[(ordinal + 1) % entries.size]
+
+    fun rect(size: Float): TileRect {
+        val margin = 0.03f
+        val far = 1f - margin - size
+        return TileRect(if (right) far else margin, if (top) margin else far, size, size)
+    }
+
+    /** Press towards the inset for its sound, or away for the main channel. */
+    fun focus(direction: MoveDirection): Int {
+        val towards = when (direction) {
+            MoveDirection.LEFT -> !right
+            MoveDirection.RIGHT -> right
+            MoveDirection.UP -> top
+            MoveDirection.DOWN -> !top
+        }
+        return if (towards) 1 else 0
+    }
+}
+
 /**
  * The ways two to four channels share the screen.
  *
  * Every tile is 16:9 on a 16:9 screen, so a channel is never stretched or cropped to fit its slot;
  * the price is some black around the side-by-side pair, which is what a television does too. Tile 0
- * is always the "main" slot: the big one in 1+2 and 1+3, top-left otherwise. Swapping a channel into
- * tile 0 is how a viewer promotes it.
+ * is always the main slot. In picture-in-picture it fills the screen behind the inset. In 1+2
+ * and 1+3 it is the largest tile. Swapping a channel into tile 0 promotes it.
  */
-enum class MultiviewLayout(val capacity: Int) {
+enum class MultiviewLayout(val capacity: Int, val insetSize: Float? = null) {
     SIDE_BY_SIDE(2),
+    PIP_SMALL(2, 0.25f),
+    PIP_LARGE(2, 1f / 3f),
     ONE_PLUS_TWO(3),
     ONE_PLUS_THREE(4),
     GRID_2X2(4),
     ;
 
-    fun tiles(): List<TileRect> = when (this) {
+    fun tiles(corner: InsetCorner = InsetCorner.TOP_RIGHT): List<TileRect> = when (this) {
+        PIP_SMALL, PIP_LARGE -> listOf(TileRect(0f, 0f, 1f, 1f), corner.rect(checkNotNull(insetSize)))
         SIDE_BY_SIDE -> listOf(
             TileRect(0f, 0.25f, 0.5f, 0.5f),
             TileRect(0.5f, 0.25f, 0.5f, 0.5f),
@@ -69,15 +96,15 @@ enum class MultiviewLayout(val capacity: Int) {
 
     companion object {
         /**
-         * The layout for [count] channels. Four channels have two shapes; [preferred] keeps the one
-         * the viewer picked, so adding a fourth channel to a 1+3 screen doesn't jump to a grid.
+         * Two and four channels have multiple shapes. Keep [preferred] when its capacity
+         * matches [count], including when reopening a saved picture-in-picture layout.
          * Null below two: one channel is the ordinary player, not multiview.
          */
         fun forCount(count: Int, preferred: MultiviewLayout? = null): MultiviewLayout? = when {
             count < 2 -> null
+            preferred != null && preferred.capacity == count -> preferred
             count == 2 -> SIDE_BY_SIDE
             count == 3 -> ONE_PLUS_TWO
-            preferred != null && preferred.capacity == 4 -> preferred
             else -> GRID_2X2
         }
 
@@ -95,7 +122,13 @@ enum class MultiviewLayout(val capacity: Int) {
          * viewer expects from the 1+3 shape, where Right from the big tile should land on the small
          * tile beside its middle, not the one in the corner.
          */
-        fun neighbour(layout: MultiviewLayout, from: Int, direction: MoveDirection): Int {
+        fun neighbour(
+            layout: MultiviewLayout,
+            from: Int,
+            direction: MoveDirection,
+            corner: InsetCorner = InsetCorner.TOP_RIGHT,
+        ): Int {
+            if (layout.insetSize != null && from in 0..1) return corner.focus(direction)
             val tiles = layout.tiles()
             val here = tiles.getOrNull(from) ?: return from
             var best = from
@@ -160,6 +193,7 @@ data class MultiviewState(
     val channelIds: List<Long>,
     val layout: MultiviewLayout?,
     val focused: Int = 0,
+    val corner: InsetCorner = InsetCorner.TOP_RIGHT,
 ) {
     val count: Int get() = channelIds.size
 
@@ -207,7 +241,7 @@ data class MultiviewState(
 
     fun move(direction: MoveDirection): MultiviewState {
         val shape = layout ?: return this
-        return copy(focused = MultiviewLayout.neighbour(shape, focused, direction))
+        return copy(focused = MultiviewLayout.neighbour(shape, focused, direction, corner))
     }
 
     /** A different shape for the same channels; ignored when it doesn't hold exactly that many. */
@@ -220,7 +254,7 @@ data class MultiviewState(
      */
     fun fittedTo(maxTiles: Int): MultiviewState {
         val ids = channelIds.distinct().take(maxTiles.coerceIn(0, MAX_TILES))
-        return MultiviewState(
+        return copy(
             channelIds = ids,
             layout = MultiviewLayout.forCount(ids.size, layout),
             focused = focused.coerceIn(0, (ids.size - 1).coerceAtLeast(0)),

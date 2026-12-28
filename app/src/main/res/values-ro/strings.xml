@@ -1141,6 +1141,9 @@
     <string name="mv_exit_full_screen">Înapoi la multiview</string>
     <string name="mv_open_player">Deschide în player</string>
     <string name="mv_layout_side_by_side">Aranjare: unul lângă altul</string>
+    <string name="mv_pip_small">Imagine în imagine · Mică</string>
+    <string name="mv_pip_large">Imagine în imagine · Mare</string>
+    <string name="mv_move_inset">Mută imaginea în colțul următor</string>
     <string name="mv_layout_one_plus_two">Aranjare: una mare, două mici</string>
     <string name="mv_layout_one_plus_three">Aranjare: una mare, trei mici</string>
     <string name="mv_layout_grid">Aranjare: grilă de patru</string>

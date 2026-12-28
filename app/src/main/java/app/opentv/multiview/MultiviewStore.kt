@@ -18,12 +18,19 @@ data class MultiviewSnapshot(
     val layout: String? = null,
     val channelIds: List<Long> = emptyList(),
     val focused: Int = 0,
+    val corner: String? = null,
 ) {
     fun toState(): MultiviewState =
-        MultiviewState(channelIds, MultiviewLayout.parse(layout), focused)
+        MultiviewState(
+            channelIds, MultiviewLayout.parse(layout), focused,
+            InsetCorner.entries.firstOrNull { it.name == corner } ?: InsetCorner.TOP_RIGHT,
+        )
 
     companion object {
-        fun of(state: MultiviewState) = MultiviewSnapshot(state.layout?.name, state.channelIds, state.focused)
+        fun of(state: MultiviewState) = MultiviewSnapshot(
+            state.layout?.name, state.channelIds, state.focused,
+            state.corner.takeUnless { it == InsetCorner.TOP_RIGHT }?.name,
+        )
     }
 }
 

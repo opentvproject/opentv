@@ -1102,6 +1102,9 @@
     <string name="mv_exit_full_screen">Quay lại đa màn hình</string>
     <string name="mv_open_player">Mở trong trình phát</string>
     <string name="mv_layout_side_by_side">Bố cục: cạnh nhau</string>
+    <string name="mv_pip_small">Hình trong hình · Nhỏ</string>
+    <string name="mv_pip_large">Hình trong hình · Lớn</string>
+    <string name="mv_move_inset">Chuyển hình sang góc tiếp theo</string>
     <string name="mv_layout_one_plus_two">Bố cục: một lớn, hai nhỏ</string>
     <string name="mv_layout_one_plus_three">Bố cục: một lớn, ba nhỏ</string>
     <string name="mv_layout_grid">Bố cục: lưới bốn ô</string>

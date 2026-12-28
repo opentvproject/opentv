@@ -5,6 +5,7 @@
  */
 package app.opentv.ui.multiview
 
+import android.view.SurfaceView
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Toast
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -56,7 +58,9 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -108,6 +112,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
@@ -183,7 +188,7 @@ fun MultiviewScreen(
     // The largest picture a tile's player should ask for, or null for no limit: small tiles ask
     // for small pictures; a full-screen or zoomed tile may have the full picture.
     fun capFor(index: Int): VideoCap? {
-        val rect = state.layout?.tiles()?.getOrNull(index) ?: FULL
+        val rect = state.layout?.tiles(state.corner)?.getOrNull(index) ?: FULL
         if ((zoomed && index == state.focused) || rect == FULL) return null
         if (screenPx.width <= 0 || screenPx.height <= 0) return null
         return MultiviewLayout.videoCapFor(rect, screenPx.width, screenPx.height)
@@ -272,7 +277,7 @@ fun MultiviewScreen(
             }
         }
         if (gone.isNotEmpty()) {
-            update(MultiviewState(state.channelIds - gone.toSet(), state.layout, state.focused).fittedTo(maxTiles))
+            update(state.copy(channelIds = state.channelIds - gone.toSet()).fittedTo(maxTiles))
         }
         applyAudio()
     }
@@ -302,6 +307,18 @@ fun MultiviewScreen(
             dialog = MvDialog.TileMenu
         } else {
             state = state.copy(focused = index)
+        }
+    }
+
+    val hasInset = state.layout?.insetSize != null
+    val pip = hasInset && !zoomed
+    // Leave the full picture unobstructed once the viewer has picked a channel.
+    var showPipLabels by remember { mutableStateOf(true) }
+    LaunchedEffect(pip, state, dialog, swapFrom) {
+        showPipLabels = true
+        if (pip && dialog == MvDialog.None && swapFrom == null) {
+            delay(3_000)
+            showPipLabels = false
         }
     }
 
@@ -347,7 +364,7 @@ fun MultiviewScreen(
         val screenWidthPx = with(density) { maxWidth.roundToPx() }
         val screenHeightPx = with(density) { maxHeight.roundToPx() }
         val rects: List<TileRect> = when {
-            state.layout != null -> state.layout!!.tiles()
+            state.layout != null -> state.layout!!.tiles(state.corner)
             else -> listOf(FULL)
         }
         SideEffect { screenPx = IntSize(screenWidthPx, screenHeightPx) }
@@ -366,7 +383,10 @@ fun MultiviewScreen(
             if (zoomed && index != state.focused) return@forEachIndexed
             val rect = if (zoomed) FULL else rects.getOrNull(index) ?: return@forEachIndexed
             val controller = pool.get(id)
-            key(id) {
+            // Surface order must be chosen before attachment. Keep the same surface when
+            // zooming the inset so playback can continue while the other tile is hidden.
+            val inset = hasInset && index == 1
+            key(id, inset) {
                 val tileState = controller?.state?.collectAsState()?.value ?: PlayerController.State.Idle
                 val httpCode = controller?.lastErrorHttpCode?.collectAsState()?.value
                 SideEffect { tileStates[id] = tileState }
@@ -383,11 +403,19 @@ fun MultiviewScreen(
                         MultiviewErrors.likelyConnectionLimit(httpCode, othersPlaying),
                     focused = index == state.focused,
                     swapSource = swapFrom == index,
-                    showLabels = !zoomed,
+                    showLabels = !zoomed && (!pip || showPipLabels),
+                    pip = pip,
+                    inset = inset,
+                    // Keep even long channel names clear of either lower corner.
+                    labelAtTop = pip && !inset && !state.corner.top,
                     onTap = { activate(index) },
                     onLongPress = { state = state.copy(focused = index); dialog = MvDialog.TileMenu },
-                    modifier = Modifier
-                        .offset(x = maxWidth * rect.left, y = maxHeight * rect.top)
+                    modifier = (if (pip) {
+                        Modifier.align(AbsoluteAlignment.TopLeft)
+                            .absoluteOffset(maxWidth * rect.left, maxHeight * rect.top)
+                    } else {
+                        Modifier.offset(maxWidth * rect.left, maxHeight * rect.top)
+                    })
                         .size(maxWidth * rect.width, maxHeight * rect.height),
                 )
             }
@@ -428,7 +456,8 @@ fun MultiviewScreen(
                 onChange = { dialog = MvDialog.Picker(replaceIndex = state.focused) },
                 onRemove = { update(state.remove(state.focused)); dialog = MvDialog.None },
                 onAdd = { dialog = MvDialog.Picker(null) },
-                onLayout = { update(state.withLayout(it)); dialog = MvDialog.None },
+                onLayout = { update(state.withLayout(it)); zoomed = false; dialog = MvDialog.None },
+                onMoveInset = { update(state.copy(corner = state.corner.next())); dialog = MvDialog.None },
                 onSave = { dialog = MvDialog.Save },
                 onOpenSaved = { dialog = MvDialog.Saved },
                 onDismiss = { dialog = MvDialog.None },
@@ -538,29 +567,37 @@ private fun Tile(
     focused: Boolean,
     swapSource: Boolean,
     showLabels: Boolean,
+    pip: Boolean,
+    inset: Boolean,
+    labelAtTop: Boolean,
     onTap: () -> Unit,
     onLongPress: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val accent = MaterialTheme.colorScheme.primary
+    val tap by rememberUpdatedState(onTap)
+    val longPress by rememberUpdatedState(onLongPress)
     Box(
         modifier
-            .padding(2.dp)
+            .padding(if (pip) 0.dp else 2.dp)
             .background(Color.Black)
             .then(
                 when {
                     swapSource -> Modifier.border(3.dp, Color(0xFFFFC107))
                     focused && showLabels -> Modifier.border(3.dp, accent)
+                    pip && inset -> Modifier.border(1.dp, Color.White.copy(alpha = 0.7f))
                     else -> Modifier
                 },
             )
-            .pointerInput(Unit) { detectTapGestures(onTap = { onTap() }, onLongPress = { onLongPress() }) },
+            .pointerInput(Unit) { detectTapGestures(onTap = { tap() }, onLongPress = { longPress() }) },
     ) {
         AndroidView(
-            modifier = Modifier.fillMaxSize().padding(3.dp),
+            modifier = Modifier.fillMaxSize().padding(if (pip) 0.dp else 3.dp),
             factory = { ctx ->
                 PlayerView(ctx).apply {
                     useController = false
+                    // Keep the inset above the main video but below the app's menus.
+                    if (inset) (videoSurfaceView as? SurfaceView)?.setZOrderMediaOverlay(true)
                     layoutParams = ViewGroup.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -606,7 +643,7 @@ private fun Tile(
         if (showLabels && name.isNotEmpty()) {
             Row(
                 Modifier
-                    .align(Alignment.BottomStart)
+                    .align(if (labelAtTop) Alignment.TopStart else Alignment.BottomStart)
                     .padding(8.dp)
                     .clip(RoundedCornerShape(6.dp))
                     .background(Color.Black.copy(alpha = 0.6f))
@@ -686,6 +723,7 @@ private fun TileMenu(
     onRemove: () -> Unit,
     onAdd: () -> Unit,
     onLayout: (MultiviewLayout) -> Unit,
+    onMoveInset: () -> Unit,
     onSave: () -> Unit,
     onOpenSaved: () -> Unit,
     onDismiss: () -> Unit,
@@ -702,6 +740,9 @@ private fun TileMenu(
         MultiviewLayout.optionsFor(state.count).takeIf { it.size > 1 }?.forEach { layout ->
             MenuRow(layoutLabel(layout), selected = layout == state.layout) { onLayout(layout) }
         }
+        if (!zoomed && state.layout?.insetSize != null) {
+            MenuRow(stringResource(R.string.mv_move_inset), onClick = onMoveInset)
+        }
         MenuRow(stringResource(R.string.mv_save), onClick = onSave)
         if (hasSaved) MenuRow(stringResource(R.string.mv_saved), onClick = onOpenSaved)
         MenuRow(stringResource(R.string.common_cancel), onClick = onDismiss)
@@ -711,6 +752,8 @@ private fun TileMenu(
 @Composable
 private fun layoutLabel(layout: MultiviewLayout): String = stringResource(
     when (layout) {
+        MultiviewLayout.PIP_SMALL -> R.string.mv_pip_small
+        MultiviewLayout.PIP_LARGE -> R.string.mv_pip_large
         MultiviewLayout.SIDE_BY_SIDE -> R.string.mv_layout_side_by_side
         MultiviewLayout.ONE_PLUS_TWO -> R.string.mv_layout_one_plus_two
         MultiviewLayout.ONE_PLUS_THREE -> R.string.mv_layout_one_plus_three

@@ -16,7 +16,7 @@ class MultiviewLayoutTest {
     }
 
     @Test
-    fun `tiles stay on screen and never overlap`() {
+    fun `tiles stay on screen and only picture in picture overlaps`() {
         MultiviewLayout.entries.forEach { layout ->
             val tiles = layout.tiles()
             tiles.forEach { t ->
@@ -31,8 +31,68 @@ class MultiviewLayoutTest {
                 val b = tiles[j]
                 val overlap = a.left < b.right - 0.001f && b.left < a.right - 0.001f &&
                     a.top < b.bottom - 0.001f && b.top < a.bottom - 0.001f
-                assertThat(overlap).isFalse()
+                assertThat(overlap).isEqualTo(layout.insetSize != null)
             }
+        }
+    }
+
+    @Test
+    fun `insets cover one quarter or one third of each dimension without shrinking the main channel`() {
+        assertThat(MultiviewLayout.optionsFor(2)).containsExactly(
+            MultiviewLayout.SIDE_BY_SIDE, MultiviewLayout.PIP_SMALL, MultiviewLayout.PIP_LARGE,
+        ).inOrder()
+        for ((layout, width) in listOf(MultiviewLayout.PIP_SMALL to 480, MultiviewLayout.PIP_LARGE to 640)) {
+            for (corner in InsetCorner.entries) {
+                val (main, inset) = layout.tiles(corner)
+                assertThat(main).isEqualTo(TileRect(0f, 0f, 1f, 1f))
+                assertThat(inset.width * 1920).isWithin(0.01f).of(width.toFloat())
+                assertThat(inset.height).isEqualTo(inset.width)
+                assertThat(inset.left).isGreaterThan(0f)
+                assertThat(inset.top).isGreaterThan(0f)
+                assertThat(inset.right).isLessThan(1f)
+                assertThat(inset.bottom).isLessThan(1f)
+                assertThat(inset.centerX > 0.5f).isEqualTo(corner.right)
+                assertThat(inset.centerY < 0.5f).isEqualTo(corner.top)
+                assertThat(MultiviewLayout.videoCapFor(inset, 1920, 1080)).isEqualTo(VideoCap(640, 360))
+            }
+        }
+    }
+
+    @Test
+    fun `pointing at the inset selects it and pointing away returns to the full picture`() {
+        val pair = MultiviewState(listOf(7, 8), MultiviewLayout.PIP_SMALL)
+        var corner = InsetCorner.TOP_RIGHT
+        val seen = mutableSetOf<InsetCorner>()
+        repeat(4) {
+            seen += corner
+            val state = pair.copy(corner = corner)
+            val horizontal = if (corner.right) MoveDirection.RIGHT else MoveDirection.LEFT
+            val vertical = if (corner.top) MoveDirection.UP else MoveDirection.DOWN
+            for (direction in MoveDirection.entries) {
+                val target = if (direction == horizontal || direction == vertical) 1 else 0
+                assertThat(state.move(direction).focused).isEqualTo(target)
+                assertThat(state.copy(focused = 1).move(direction).focused).isEqualTo(target)
+            }
+            corner = corner.next()
+        }
+        assertThat(corner).isEqualTo(InsetCorner.TOP_RIGHT)
+        assertThat(seen).hasSize(4)
+    }
+
+    @Test
+    fun `resizing, swapping, saving and reopening keep the corner and the channel with sound`() {
+        val pair = MultiviewState(listOf(7, 8), MultiviewLayout.PIP_SMALL, 1, InsetCorner.BOTTOM_LEFT)
+        val large = pair.withLayout(MultiviewLayout.PIP_LARGE)
+        assertThat(large).isEqualTo(pair.copy(layout = MultiviewLayout.PIP_LARGE))
+        val swapped = large.swap(0, 1)
+        assertThat(swapped.channelIds).containsExactly(8L, 7L).inOrder()
+        assertThat(swapped.focused).isEqualTo(0)
+        for (state in listOf(pair, swapped)) {
+            val saved = MultiviewSnapshot.of(state)
+            assertThat(saved.toState().fittedTo(4)).isEqualTo(state)
+            assertThat(saved.copy(corner = "UNKNOWN").toState().corner).isEqualTo(InsetCorner.TOP_RIGHT)
+            assertThat(state.add(9, 4).layout).isEqualTo(MultiviewLayout.ONE_PLUS_TWO)
+            assertThat(state.remove(1).layout).isNull()
         }
     }
 

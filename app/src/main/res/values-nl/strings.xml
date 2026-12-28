@@ -1121,6 +1121,9 @@
     <string name="mv_exit_full_screen">Terug naar multiview</string>
     <string name="mv_open_player">Openen in de speler</string>
     <string name="mv_layout_side_by_side">Indeling: naast elkaar</string>
+    <string name="mv_pip_small">Beeld in beeld · Klein</string>
+    <string name="mv_pip_large">Beeld in beeld · Groot</string>
+    <string name="mv_move_inset">Verplaats het beeld naar de volgende hoek</string>
     <string name="mv_layout_one_plus_two">Indeling: één groot, twee klein</string>
     <string name="mv_layout_one_plus_three">Indeling: één groot, drie klein</string>
     <string name="mv_layout_grid">Indeling: raster van vier</string>

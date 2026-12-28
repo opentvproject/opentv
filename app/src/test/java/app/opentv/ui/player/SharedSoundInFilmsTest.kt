@@ -104,6 +104,15 @@ class SharedSoundInFilmsTest {
 
     @Test
     fun `in Multiview the sound moves from tile to tile without being let go of`() {
+        checkMultiviewSound(MultiviewLayout.SIDE_BY_SIDE)
+    }
+
+    @Test
+    fun `switching sound between main picture and inset keeps both streams open`() {
+        checkMultiviewSound(MultiviewLayout.PIP_LARGE)
+    }
+
+    private fun checkMultiviewSound(layout: MultiviewLayout) {
         runBlocking {
             graph.database.sources().insert(Source(id = 1, name = "Test", kind = SourceKind.M3U, url = server.url))
             graph.database.categories().upsertAll(listOf(Category("b", 1, "Bulletins", StreamKind.LIVE)))
@@ -116,7 +125,7 @@ class SharedSoundInFilmsTest {
                 },
             )
         }
-        MultiviewStore.get(context).saveLast(MultiviewState(listOf(1, 2), MultiviewLayout.SIDE_BY_SIDE, focused = 0))
+        MultiviewStore.get(context).saveLast(MultiviewState(listOf(1, 2), layout, focused = 0))
         screen.show { MultiviewScreen(onOpenChannel = {}, onBack = {}) }
         screen.until("both channels") { server.open.get() == 2 && android.lastAudioFocusRequest != null }
         val asked = android.lastAudioFocusRequest

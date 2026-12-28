@@ -157,7 +157,9 @@ class BackupRoundTripTest {
         )
         multiviews.save(
             "Sport",
-            MultiviewSnapshot(layout = null, channelIds = listOf(c("s3").id, c("s1").id), focused = 1).toState(),
+            MultiviewSnapshot(
+                layout = "PIP_LARGE", channelIds = listOf(c("s3").id, c("s1").id), focused = 1, corner = "BOTTOM_LEFT",
+            ).toState(),
         )
         epg(db).addCustomFeed("Extra", "http://guide.example.invalid/extra.xml", sourceId)
         settings.writeRawPreferences(
@@ -232,6 +234,8 @@ class BackupRoundTripTest {
         assertThat(sport.name).isEqualTo("Sport")
         assertThat(sport.snapshot.channelIds).containsExactly(s3.id, s1.id).inOrder()
         assertThat(sport.snapshot.focused).isEqualTo(1)
+        assertThat(sport.snapshot.layout).isEqualTo("PIP_LARGE")
+        assertThat(sport.snapshot.corner).isEqualTo("BOTTOM_LEFT")
 
         val feed = b.epgFeeds().byUrl("http://guide.example.invalid/extra.xml")!!
         assertThat(feed.providerSourceId).isEqualTo(source.id)
