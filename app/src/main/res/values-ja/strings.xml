@@ -176,6 +176,9 @@
     <string name="settings_channel_numbers_subtitle">各チャンネルの前に番号を表示します。プロバイダーが番号を提供していない場合は、OpenTVがリストのチャンネルを順に数えます。視聴中にリモコンで番号を入力すると、そのチャンネルに移動します。</string>
     <string name="settings_guide_goes_round_title">最後のチャンネルから最初へ移動</string>
     <string name="settings_guide_goes_round_subtitle">番組表の最後のチャンネルで下を押すと最初のチャンネルへ、最初のチャンネルで上を押すと最後のチャンネルへ移動します。番組表の上にあるボタンへは、右、上の順に押します。</string>
+    <string name="grid_time_line">現在時刻の線を上下いっぱいに表示</string>
+    <string name="grid_wrap_names">チャンネル名を2行で表示</string>
+    <string name="grid_outline">高コントラストの選択枠</string>
     <string name="settings_live_preview_title">番組表内のライブプレビュー</string>
     <string name="settings_live_preview_subtitle">ライブTVをプレビュー枠で再生します。古い機器で番組表がカクつく場合はオフにしてください。</string>
     <string name="settings_preview_sound_title">プレビュー音声</string>

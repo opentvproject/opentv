@@ -63,6 +63,8 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -88,6 +90,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.opentv.R
+import app.opentv.core.AppSettings
 import app.opentv.core.GuideFit
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Channel
@@ -162,6 +165,7 @@ fun GuideGrid(
     // left-navigation carry focus into the already-visible rail.
     onExitLeftFromChannel: () -> Boolean = { false },
     dayOffset: Int = 0,
+    cues: AppSettings.GridCues = AppSettings.GridCues(),
     /** Progress bars and strength marks; off in Settings for a lighter guide (issue #72). */
     showIndicators: Boolean = true,
     /** "Compact guide": lower rows with the text as big as ever. */
@@ -213,7 +217,18 @@ fun GuideGrid(
     val countsPlaces = remember(rows) { ZapPolicy.countsPlaces(rows) { it.primary.number } }
     val goTo = if (goesRound) wayRound(entryFocus, listState, dpadScope) { focusedRowKey } else null
 
-    Column(modifier.fillMaxSize()) {
+    // Read scroll only when drawing, not in composition. The marker never takes focus or touches.
+    val marker = if (!cues.timeLine) Modifier else Modifier.drawWithContent {
+        drawContent()
+        val column = CHANNEL_COLUMN.roundToPx() + 3.dp.roundToPx()
+        val offset = GuideStrip.nowOffset(
+            nowMillis, windowStartMillis, MINUTE_DP, density, scroll.value, size.width.toInt() - column,
+        ) ?: return@drawWithContent
+        val leading = (column + offset).toFloat()
+        val x = if (mirrored) size.width - leading else leading
+        drawLine(Color(0xFFFF5252), Offset(x, 0f), Offset(x, size.height), strokeWidth = 2.dp.toPx())
+    }
+    Column(modifier.fillMaxSize().then(marker)) {
         // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
         // scrolls the whole timeline (header and every row in lock-step) on its own.
         TimeHeader(windowStartMillis, scroll, heights.timeHeaderDp.dp)
@@ -228,6 +243,7 @@ fun GuideGrid(
                 val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
                 entryFocus?.let { HoldGuideEntryRow(it, index) }
                 GuideRow(
+                    cues = cues,
                     row = row,
                     isFirstRow = index == 0,
                     isLastRow = index == rows.lastIndex,
@@ -741,6 +757,7 @@ private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundat
 
 @Composable
 private fun GuideRow(
+    cues: AppSettings.GridCues,
     row: ChannelsViewModel.Row,
     isFirstRow: Boolean,
     isLastRow: Boolean,
@@ -818,7 +835,9 @@ private fun GuideRow(
                 )
                 .then(
                     if (focused) Modifier.border(
-                        2.dp, MaterialTheme.colorScheme.primary, CELL_SHAPE,
+                        if (cues.outline) 3.dp else 2.dp,
+                        if (cues.outline) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
+                        CELL_SHAPE,
                     ) else Modifier,
                 )
                 .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
@@ -867,7 +886,7 @@ private fun GuideRow(
                     Text(
                         row.shownName,
                         style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
+                        maxLines = if (cues.wrapNames) 2 else 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
@@ -940,6 +959,7 @@ private fun GuideRow(
                             val programme = programmes[block.index]
                             val isNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
                             ProgrammeBlock(
+                                strongFocus = cues.outline,
                                 title = programme.title,
                                 widthPx = block.widthPx,
                                 isNow = isNow,
@@ -966,6 +986,7 @@ private fun GuideRow(
 
 @Composable
 private fun ProgrammeBlock(
+    strongFocus: Boolean,
     title: String,
     widthPx: Int,
     isNow: Boolean,
@@ -995,8 +1016,8 @@ private fun ProgrammeBlock(
             )
             .then(
                 if (focused || isNow) Modifier.border(
-                    if (focused) 2.dp else 1.dp,
-                    MaterialTheme.colorScheme.primary,
+                    if (focused && strongFocus) 3.dp else if (focused) 2.dp else 1.dp,
+                    if (focused && strongFocus) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
                     BLOCK_SHAPE,
                 ) else Modifier,
             )

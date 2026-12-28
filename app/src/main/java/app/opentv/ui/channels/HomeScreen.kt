@@ -1129,6 +1129,7 @@ fun HomeScreen(
                         )
                     } else {
                         GuideGrid(
+                            cues = settings.gridCues.collectAsState().value,
                             rows = rows,
                             windowStartMillis = windowStart,
                             nowMillis = nowMillis,

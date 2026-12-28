@@ -176,6 +176,9 @@
     <string name="settings_channel_numbers_subtitle">رقم أمام كل قناة. إذا لم يوفّر مزوّدك أرقامًا، يعدّ OpenTV القنوات في القائمة. أثناء المشاهدة، أدخل رقمًا بجهاز التحكم للانتقال إلى تلك القناة.</string>
     <string name="settings_guide_goes_round_title">الانتقال من آخر قناة إلى الأولى</string>
     <string name="settings_guide_goes_round_subtitle">في الدليل، ينقلك زر أسفل عند آخر قناة إلى القناة الأولى، وزر أعلى عند الأولى إلى الأخيرة. للوصول إلى الأزرار فوق الدليل، اضغط يمين ثم أعلى.</string>
+    <string name="grid_time_line">مؤشر الوقت بارتفاع الجدول</string>
+    <string name="grid_wrap_names">أسماء القنوات على سطرين</string>
+    <string name="grid_outline">إطار تركيز عالي التباين</string>
     <string name="settings_live_preview_title">المعاينة المباشرة في الدليل</string>
     <string name="settings_live_preview_subtitle">تشغيل البث المباشر في لوحة المعاينة. أوقف هذا الخيار إذا كان الدليل يتقطع على جهاز أقدم.</string>
     <string name="settings_preview_sound_title">صوت المعاينة</string>

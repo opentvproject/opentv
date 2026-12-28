@@ -176,6 +176,9 @@
     <string name="settings_channel_numbers_subtitle">Ένας αριθμός μπροστά από κάθε κανάλι. Αν ο πάροχός σας δεν δίνει αριθμούς, το OpenTV μετρά τα κανάλια της λίστας. Ενώ παρακολουθείτε, πληκτρολογήστε έναν αριθμό στο τηλεχειριστήριο για να πάτε σε αυτό το κανάλι.</string>
     <string name="settings_guide_goes_round_title">Μετάβαση από το τελευταίο κανάλι στο πρώτο</string>
     <string name="settings_guide_goes_round_subtitle">Στον οδηγό, το Κάτω στο τελευταίο κανάλι οδηγεί στο πρώτο και το Πάνω στο πρώτο οδηγεί στο τελευταίο. Για τα κουμπιά πάνω από τον οδηγό, πατήστε Δεξιά και μετά Πάνω.</string>
+    <string name="grid_time_line">Δείκτης ώρας σε όλο το ύψος</string>
+    <string name="grid_wrap_names">Ονόματα καναλιών σε δύο γραμμές</string>
+    <string name="grid_outline">Περίγραμμα εστίασης υψηλής αντίθεσης</string>
     <string name="settings_live_preview_title">Ζωντανή προεπισκόπηση στον οδηγό</string>
     <string name="settings_live_preview_subtitle">Αναπαραγωγή ζωντανής τηλεόρασης στο παράθυρο προεπισκόπησης. Απενεργοποιήστε το αν ο οδηγός κολλάει σε παλαιότερη συσκευή.</string>
     <string name="settings_preview_sound_title">Ήχος προεπισκόπησης</string>

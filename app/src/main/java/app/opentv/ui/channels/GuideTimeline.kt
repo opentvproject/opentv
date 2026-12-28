@@ -63,6 +63,14 @@ data class StripSpan(val fromPx: Int, val toPx: Int)
  */
 object GuideStrip {
 
+    /** Position from the leading edge of the programme viewport, before RTL mirroring. */
+    fun nowOffset(now: Long, start: Long, minuteDp: Float, density: Float, scroll: Int, width: Int): Int? {
+        val elapsed = now - start
+        if (elapsed !in 0 until 24 * 60 * GuideClock.MINUTE_MILLIS) return null
+        val offset = px(elapsed.toFloat() / GuideClock.MINUTE_MILLIS * minuteDp, density) - scroll
+        return offset.takeIf { it in 0 until width }
+    }
+
     /** Extra blocks kept either side of the visible span. */
     const val SPAN_NEIGHBOURS = 1
 
