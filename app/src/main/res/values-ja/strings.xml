@@ -151,6 +151,9 @@
     <string name="settings_theme_light">ライト</string>
     <string name="settings_theme_note">テレビ機器では「システムに従う」を選んでもダークのままです。強制するには「ダーク」または「ライト」を選んでください。</string>
     <string name="settings_section_content">コンテンツ</string>
+    <string name="settings_live_clock">ライブ TV の時計</string>
+    <string name="live_clock_left">左上</string>
+    <string name="live_clock_right">右上</string>
     <string name="settings_content_note">見ないものは非表示にできます。非表示のセクションは同期されないため、更新が速くなります。</string>
     <string name="settings_content_hide_title">%1$sを非表示にしますか？</string>
     <string name="settings_content_hide_body">タブと検索結果が非表示になり、同期もされなくなります。設定 → コンテンツからいつでも再表示できます。</string>

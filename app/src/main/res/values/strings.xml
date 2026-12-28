@@ -432,6 +432,9 @@
     <string name="settings_size_preview_sport">Live Football</string>
     <string name="settings_size_preview_rotate">Turn the screen sideways to see a preview of the guide at these sizes.</string>
     <string name="settings_section_content">Content</string>
+    <string name="settings_live_clock">Clock in live TV</string>
+    <string name="live_clock_left">Top left</string>
+    <string name="live_clock_right">Top right</string>
     <string name="settings_content_note">Hide what you don\'t watch. Hidden sections aren\'t synced, so updates are faster.</string>
     <string name="settings_content_hide_title">Hide %1$s?</string>
     <string name="settings_content_hide_body">Its tab and its results in Search will be hidden, and it won\'t sync. You can turn it back on in Settings → Content.</string>

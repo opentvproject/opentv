@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_note">Les boîtiers TV restent en mode sombre avec « Suivre le système ». Choisissez Sombre ou Clair pour forcer un mode.</string>
     <string name="settings_section_content">Contenu</string>
+    <string name="settings_live_clock">Horloge en direct</string>
+    <string name="live_clock_left">En haut à gauche</string>
+    <string name="live_clock_right">En haut à droite</string>
     <string name="settings_content_note">Masquez ce que vous ne regardez pas. Les sections masquées ne sont pas synchronisées, les mises à jour sont donc plus rapides.</string>
     <string name="settings_content_hide_title">Masquer %1$s ?</string>
     <string name="settings_content_hide_body">Son onglet et ses résultats dans Recherche seront masqués, et la section ne sera plus synchronisée. Vous pourrez la réactiver dans Paramètres → Contenu.</string>

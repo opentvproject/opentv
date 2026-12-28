@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Jasny</string>
     <string name="settings_theme_note">Dekodery TV pozostają ciemne przy opcji \"Zgodnie z systemem\". Wybierz Ciemny lub Jasny, aby to wymusić.</string>
     <string name="settings_section_content">Zawartość</string>
+    <string name="settings_live_clock">Zegar w telewizji na żywo</string>
+    <string name="live_clock_left">Lewy górny róg</string>
+    <string name="live_clock_right">Prawy górny róg</string>
     <string name="settings_content_note">Ukryj to, czego nie oglądasz. Ukryte sekcje nie są synchronizowane, więc aktualizacja jest szybsza.</string>
     <string name="settings_content_hide_title">Ukryć: %1$s?</string>
     <string name="settings_content_hide_body">Karta i jej wyniki w Wyszukiwaniu zostaną ukryte, a sekcja nie będzie synchronizowana. Możesz ją z powrotem włączyć w Ustawienia → Zawartość.</string>

@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Світла</string>
     <string name="settings_theme_note">На ТВ-приставках тема залишається темною при виборі «Як у системі». Виберіть «Темна» або «Світла», щоб задати примусово.</string>
     <string name="settings_section_content">Вміст</string>
+    <string name="settings_live_clock">Годинник під час прямого ефіру</string>
+    <string name="live_clock_left">Угорі ліворуч</string>
+    <string name="live_clock_right">Угорі праворуч</string>
     <string name="settings_content_note">Сховайте те, що не дивитеся. Приховані розділи не синхронізуються, тож оновлення швидше.</string>
     <string name="settings_content_hide_title">Сховати розділ «%1$s»?</string>
     <string name="settings_content_hide_body">Його вкладку та результати в Пошуку буде приховано, і він не синхронізуватиметься. Увімкнути його знову можна в Налаштування → Вміст.</string>

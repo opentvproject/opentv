@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Vaalea</string>
     <string name="settings_theme_note">TV-laitteet pysyvät tummina asetuksella ”Järjestelmän mukaan”. Valitse Tumma tai Vaalea pakottaaksesi sen.</string>
     <string name="settings_section_content">Sisältö</string>
+    <string name="settings_live_clock">Kello suorassa lähetyksessä</string>
+    <string name="live_clock_left">Vasemmassa yläkulmassa</string>
+    <string name="live_clock_right">Oikeassa yläkulmassa</string>
     <string name="settings_content_note">Piilota se, mitä et katso. Piilotettuja osioita ei synkronoida, joten päivitykset ovat nopeampia.</string>
     <string name="settings_content_hide_title">Piilotetaanko %1$s?</string>
     <string name="settings_content_hide_body">Sen välilehti ja tulokset Haussa piilotetaan, eikä sitä synkronoida. Voit ottaa sen takaisin käyttöön kohdassa Asetukset → Sisältö.</string>

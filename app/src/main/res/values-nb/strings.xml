@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Lys</string>
     <string name="settings_theme_note">TV-bokser forblir mørke ved \"Følg systemet\". Velg Mørk eller Lys for å tvinge det.</string>
     <string name="settings_section_content">Innhold</string>
+    <string name="settings_live_clock">Klokke på direkte-TV</string>
+    <string name="live_clock_left">Øverst til venstre</string>
+    <string name="live_clock_right">Øverst til høyre</string>
     <string name="settings_content_note">Skjul det du ikke ser på. Skjulte seksjoner synkroniseres ikke, så oppdateringer går raskere.</string>
     <string name="settings_content_hide_title">Skjule %1$s?</string>
     <string name="settings_content_hide_body">Fanen og resultatene i Søk blir skjult, og den synkroniseres ikke. Du kan slå den på igjen under Innstillinger → Innhold.</string>

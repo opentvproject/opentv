@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Licht</string>
     <string name="settings_theme_note">Tv-boxen blijven donker bij \"Systeem volgen\". Kies Donker of Licht om het te forceren.</string>
     <string name="settings_section_content">Inhoud</string>
+    <string name="settings_live_clock">Klok bij live-tv</string>
+    <string name="live_clock_left">Linksboven</string>
+    <string name="live_clock_right">Rechtsboven</string>
     <string name="settings_content_note">Verberg wat je niet kijkt. Verborgen onderdelen worden niet gesynchroniseerd, dus bijwerken gaat sneller.</string>
     <string name="settings_content_hide_title">%1$s verbergen?</string>
     <string name="settings_content_hide_body">Het tabblad en de resultaten in Zoeken worden verborgen en het wordt niet meer gesynchroniseerd. Je kunt het weer aanzetten via Instellingen → Inhoud.</string>

@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Sáng</string>
     <string name="settings_theme_note">Đầu thu TV luôn ở giao diện tối khi chọn “Theo hệ thống”. Chọn Tối hoặc Sáng để đặt cố định.</string>
     <string name="settings_section_content">Nội dung</string>
+    <string name="settings_live_clock">Đồng hồ khi xem truyền hình trực tiếp</string>
+    <string name="live_clock_left">Trên cùng bên trái</string>
+    <string name="live_clock_right">Trên cùng bên phải</string>
     <string name="settings_content_note">Ẩn những gì bạn không xem. Các mục bị ẩn sẽ không được đồng bộ, nên cập nhật nhanh hơn.</string>
     <string name="settings_content_hide_title">Ẩn %1$s?</string>
     <string name="settings_content_hide_body">Thẻ và kết quả của mục này trong Tìm kiếm sẽ bị ẩn, và mục này sẽ không được đồng bộ. Bạn có thể bật lại trong Cài đặt → Nội dung.</string>

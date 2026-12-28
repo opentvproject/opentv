@@ -186,6 +186,18 @@ class AppSettings private constructor(context: Context) {
     private val _searchIncludeHidden = MutableStateFlow(prefs.getBoolean(KEY_SEARCH_INCLUDE_HIDDEN, false))
     val searchIncludeHidden: StateFlow<Boolean> = _searchIncludeHidden.asStateFlow()
 
+    enum class LiveClock { OFF, TOP_LEFT, TOP_RIGHT }
+
+    private val _liveClock = MutableStateFlow(
+        LiveClock.entries.firstOrNull { it.name == prefs.getString(KEY_LIVE_CLOCK, null) } ?: LiveClock.OFF,
+    )
+    val liveClock: StateFlow<LiveClock> = _liveClock.asStateFlow()
+
+    fun setLiveClock(position: LiveClock) {
+        prefs.edit().putString(KEY_LIVE_CLOCK, position.name).apply()
+        _liveClock.value = position
+    }
+
     /** The live stream-health readout over the picture. Off until asked for. */
     private val _statsOverlayEnabled = MutableStateFlow(prefs.getBoolean(KEY_STATS_OVERLAY, false))
     val statsOverlayEnabled: StateFlow<Boolean> = _statsOverlayEnabled.asStateFlow()
@@ -1438,6 +1450,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_CHANNEL_LAYOUT = "channel_layout"
         private const val KEY_PLAYLIST_MODE = "playlist_mode"
         private const val KEY_SUBTITLES = "subtitles_enabled"
+        private const val KEY_LIVE_CLOCK = "live_clock"
         private const val KEY_STATS_OVERLAY = "stats_overlay_enabled"
         private const val KEY_SYSTEM_KEYBOARD = "system_keyboard"
         private const val KEY_SEARCH_INCLUDE_HIDDEN = "search_include_hidden"

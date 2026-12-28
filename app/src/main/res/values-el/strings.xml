@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Φωτεινό</string>
     <string name="settings_theme_note">Οι συσκευές τηλεόρασης παραμένουν σκούρες στην επιλογή «Ακολούθηση συστήματος». Επιλέξτε Σκούρο ή Φωτεινό για να το ορίσετε.</string>
     <string name="settings_section_content">Περιεχόμενο</string>
+    <string name="settings_live_clock">Ρολόι στη ζωντανή τηλεόραση</string>
+    <string name="live_clock_left">Πάνω αριστερά</string>
+    <string name="live_clock_right">Πάνω δεξιά</string>
     <string name="settings_content_note">Αποκρύψτε ό,τι δεν παρακολουθείτε. Οι κρυφές ενότητες δεν συγχρονίζονται, οπότε οι ενημερώσεις γίνονται πιο γρήγορα.</string>
     <string name="settings_content_hide_title">Απόκρυψη: %1$s;</string>
     <string name="settings_content_hide_body">Η καρτέλα και τα αποτελέσματά της στην Αναζήτηση θα κρυφτούν και δεν θα συγχρονίζεται. Μπορείτε να την ενεργοποιήσετε ξανά από Ρυθμίσεις → Περιεχόμενο.</string>

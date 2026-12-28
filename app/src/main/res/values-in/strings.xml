@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Terang</string>
     <string name="settings_theme_note">Perangkat TV tetap gelap pada \"Ikuti sistem\". Pilih Gelap atau Terang untuk memaksanya.</string>
     <string name="settings_section_content">Konten</string>
+    <string name="settings_live_clock">Jam di TV langsung</string>
+    <string name="live_clock_left">Kiri atas</string>
+    <string name="live_clock_right">Kanan atas</string>
     <string name="settings_content_note">Sembunyikan yang tidak Anda tonton. Bagian yang disembunyikan tidak disinkronkan, jadi pembaruan lebih cepat.</string>
     <string name="settings_content_hide_title">Sembunyikan %1$s?</string>
     <string name="settings_content_hide_body">Tab dan hasilnya di Cari akan disembunyikan, dan tidak akan disinkronkan. Anda bisa menyalakannya lagi di Pengaturan → Konten.</string>

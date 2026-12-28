@@ -151,6 +151,9 @@
     <string name="settings_theme_light">Luminos</string>
     <string name="settings_theme_note">Dispozitivele TV rămân în temă întunecată la „Urmează sistemul”. Alege Întunecat sau Luminos pentru a forța tema.</string>
     <string name="settings_section_content">Conținut</string>
+    <string name="settings_live_clock">Ceas la TV în direct</string>
+    <string name="live_clock_left">Stânga sus</string>
+    <string name="live_clock_right">Dreapta sus</string>
     <string name="settings_content_note">Ascunde ce nu urmărești. Secțiunile ascunse nu se sincronizează, așa că actualizările sunt mai rapide.</string>
     <string name="settings_content_hide_title">Ascunzi %1$s?</string>
     <string name="settings_content_hide_body">Fila și rezultatele ei din Căutare vor fi ascunse și nu se va mai sincroniza. O poți reactiva din Setări → Conținut.</string>
