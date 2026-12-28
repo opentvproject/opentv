@@ -1168,6 +1168,11 @@
     <string name="mv_layout_one_plus_two">Rozložení: jedno velké, dvě malá</string>
     <string name="mv_layout_one_plus_three">Rozložení: jedno velké, tři malá</string>
     <string name="mv_layout_grid">Rozložení: mřížka čtyř</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Nad sebou</string>
     <string name="mv_save">Uložit toto rozložení Multiview</string>
     <string name="mv_saved">Uložená rozložení Multiview</string>
     <string name="mv_name">Název</string>

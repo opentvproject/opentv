@@ -1300,6 +1300,11 @@
     <string name="mv_layout_one_plus_two">Layout: one large, two small</string>
     <string name="mv_layout_one_plus_three">Layout: one large, three small</string>
     <string name="mv_layout_grid">Layout: grid of four</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Stacked</string>
     <string name="mv_save">Save this multiview</string>
     <string name="mv_saved">Saved multiviews</string>
     <string name="mv_name">Name</string>

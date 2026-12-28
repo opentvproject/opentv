@@ -1168,6 +1168,11 @@
     <string name="mv_layout_one_plus_two">Układ: jedno duże, dwa małe</string>
     <string name="mv_layout_one_plus_three">Układ: jedno duże, trzy małe</string>
     <string name="mv_layout_grid">Układ: siatka czterech</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Jeden nad drugim</string>
     <string name="mv_save">Zapisz ten widok Multiview</string>
     <string name="mv_saved">Zapisane widoki Multiview</string>
     <string name="mv_name">Nazwa</string>

@@ -1112,6 +1112,11 @@
     <string name="mv_layout_one_plus_two">レイアウト：大1・小2</string>
     <string name="mv_layout_one_plus_three">レイアウト：大1・小3</string>
     <string name="mv_layout_grid">レイアウト：4分割</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">上下に配置</string>
     <string name="mv_save">このマルチビューを保存</string>
     <string name="mv_saved">保存したマルチビュー</string>
     <string name="mv_name">名前</string>

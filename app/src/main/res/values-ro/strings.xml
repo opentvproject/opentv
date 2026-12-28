@@ -1150,6 +1150,11 @@
     <string name="mv_layout_one_plus_two">Aranjare: una mare, două mici</string>
     <string name="mv_layout_one_plus_three">Aranjare: una mare, trei mici</string>
     <string name="mv_layout_grid">Aranjare: grilă de patru</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Unul deasupra celuilalt</string>
     <string name="mv_save">Salvează acest multiview</string>
     <string name="mv_saved">Multiview-uri salvate</string>
     <string name="mv_name">Nume</string>

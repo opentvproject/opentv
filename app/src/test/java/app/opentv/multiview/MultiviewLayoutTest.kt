@@ -154,6 +154,24 @@ class MultiviewLayoutTest {
         // Never asks for more than full HD, whatever the screen.
         assertThat(MultiviewLayout.videoCapFor(TileRect(0f, 0f, 1f, 1f), 3840, 2160)).isEqualTo(VideoCap(1920, 1080))
     }
+
+    @Test
+    fun `split ratios leave both pictures centred and stacked uses vertical navigation`() {
+        val shapes = listOf(
+            MultiviewLayout.LEFT_60 to 0.6f, MultiviewLayout.RIGHT_60 to 0.4f,
+            MultiviewLayout.LEFT_70 to 0.7f, MultiviewLayout.RIGHT_70 to 0.3f,
+        )
+        for ((shape, width) in shapes) {
+            val (left, right) = shape.tiles()
+            assertThat(left.width).isEqualTo(width)
+            assertThat(left.right).isEqualTo(right.left)
+            assertThat(right.right).isWithin(0.001f).of(1f)
+            assertThat(left.centerY).isWithin(0.001f).of(right.centerY)
+            assertThat(MultiviewLayout.neighbour(shape, 0, MoveDirection.RIGHT)).isEqualTo(1)
+        }
+        assertThat(MultiviewLayout.neighbour(MultiviewLayout.STACKED, 0, MoveDirection.DOWN)).isEqualTo(1)
+        assertThat(MultiviewLayout.neighbour(MultiviewLayout.STACKED, 1, MoveDirection.UP)).isEqualTo(0)
+    }
 }
 
 class MultiviewStateTest {
@@ -247,6 +265,29 @@ class MultiviewStateTest {
         assertThat(MultiviewSnapshot.of(state).toState()).isEqualTo(state)
         assertThat(MultiviewSnapshot(layout = "NO_SUCH_SHAPE", channelIds = listOf(1, 2)).toState().fittedTo(4).layout)
             .isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
+    }
+
+    @Test
+    fun `two channel shapes survive saving without changing the focused channel`() {
+        val pair = MultiviewState(listOf(1L, 2L), MultiviewLayout.SIDE_BY_SIDE, focused = 1)
+        for (shape in MultiviewLayout.optionsFor(2)) {
+            val chosen = pair.withLayout(shape)
+            assertThat(MultiviewSnapshot.of(chosen).toState().fittedTo(2)).isEqualTo(chosen)
+            assertThat(chosen.channelIds[chosen.focused]).isEqualTo(2L)
+        }
+    }
+
+    @Test
+    fun `channel keys replace just the focused tile and skip channels already on screen`() {
+        val pair = MultiviewState(listOf(3L, 2L), MultiviewLayout.LEFT_60, focused = 1)
+        val queue = listOf(1L, 2L, 3L, 4L)
+        val next = pair.stepChannel(queue, forward = true)
+        assertThat(next).isEqualTo(pair.copy(channelIds = listOf(3L, 4L)))
+        assertThat(next.stepChannel(queue, forward = false)).isEqualTo(pair)
+        assertThat(next.stepChannel(queue, forward = true).channelIds).containsExactly(3L, 1L).inOrder()
+        assertThat(pair.stepChannel(listOf(2L, 3L), forward = false)).isEqualTo(pair)
+        assertThat(pair.stepChannel(emptyList(), forward = true)).isEqualTo(pair)
+        assertThat(pair.stepChannel(listOf(5L, 6L), forward = false).channelIds).containsExactly(3L, 6L).inOrder()
     }
 }
 

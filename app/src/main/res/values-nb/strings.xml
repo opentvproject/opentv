@@ -1130,6 +1130,11 @@
     <string name="mv_layout_one_plus_two">Oppsett: én stor, to små</string>
     <string name="mv_layout_one_plus_three">Oppsett: én stor, tre små</string>
     <string name="mv_layout_grid">Oppsett: rutenett med fire</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Over hverandre</string>
     <string name="mv_save">Lagre dette multiview-oppsettet</string>
     <string name="mv_saved">Lagrede multiview-oppsett</string>
     <string name="mv_name">Navn</string>

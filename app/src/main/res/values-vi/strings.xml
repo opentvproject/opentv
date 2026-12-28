@@ -1111,6 +1111,11 @@
     <string name="mv_layout_one_plus_two">Bố cục: một lớn, hai nhỏ</string>
     <string name="mv_layout_one_plus_three">Bố cục: một lớn, ba nhỏ</string>
     <string name="mv_layout_grid">Bố cục: lưới bốn ô</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Trên dưới</string>
     <string name="mv_save">Lưu bố cục đa màn hình này</string>
     <string name="mv_saved">Bố cục đa màn hình đã lưu</string>
     <string name="mv_name">Tên</string>

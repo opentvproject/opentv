@@ -1130,6 +1130,11 @@
     <string name="mv_layout_one_plus_two">Layout: en stor, två små</string>
     <string name="mv_layout_one_plus_three">Layout: en stor, tre små</string>
     <string name="mv_layout_grid">Layout: rutnät med fyra</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">Ovanför varandra</string>
     <string name="mv_save">Spara den här multiview</string>
     <string name="mv_saved">Sparade multiviews</string>
     <string name="mv_name">Namn</string>

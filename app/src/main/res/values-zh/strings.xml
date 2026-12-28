@@ -1112,6 +1112,11 @@
     <string name="mv_layout_one_plus_two">布局：一大两小</string>
     <string name="mv_layout_one_plus_three">布局：一大三小</string>
     <string name="mv_layout_grid">布局：四宫格</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">上下排列</string>
     <string name="mv_save">保存此多画面</string>
     <string name="mv_saved">已保存的多画面</string>
     <string name="mv_name">名称</string>

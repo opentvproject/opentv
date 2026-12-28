@@ -56,6 +56,11 @@ enum class MultiviewLayout(val capacity: Int, val insetSize: Float? = null) {
     SIDE_BY_SIDE(2),
     PIP_SMALL(2, 0.25f),
     PIP_LARGE(2, 1f / 3f),
+    LEFT_60(2),
+    RIGHT_60(2),
+    LEFT_70(2),
+    RIGHT_70(2),
+    STACKED(2),
     ONE_PLUS_TWO(3),
     ONE_PLUS_THREE(4),
     GRID_2X2(4),
@@ -66,6 +71,14 @@ enum class MultiviewLayout(val capacity: Int, val insetSize: Float? = null) {
         SIDE_BY_SIDE -> listOf(
             TileRect(0f, 0.25f, 0.5f, 0.5f),
             TileRect(0.5f, 0.25f, 0.5f, 0.5f),
+        )
+        LEFT_60 -> split(0.6f)
+        RIGHT_60 -> split(0.4f)
+        LEFT_70 -> split(0.7f)
+        RIGHT_70 -> split(0.3f)
+        STACKED -> listOf(
+            TileRect(0.25f, 0f, 0.5f, 0.5f),
+            TileRect(0.25f, 0.5f, 0.5f, 0.5f),
         )
         ONE_PLUS_TWO -> {
             val big = 2f / 3f
@@ -91,6 +104,14 @@ enum class MultiviewLayout(val capacity: Int, val insetSize: Float? = null) {
             TileRect(0.5f, 0f, 0.5f, 0.5f),
             TileRect(0f, 0.5f, 0.5f, 0.5f),
             TileRect(0.5f, 0.5f, 0.5f, 0.5f),
+        )
+    }
+
+    private fun split(left: Float): List<TileRect> {
+        val right = 1f - left
+        return listOf(
+            TileRect(0f, right / 2, left, left),
+            TileRect(left, left / 2, right, right),
         )
     }
 
@@ -216,6 +237,19 @@ data class MultiviewState(
         val existing = channelIds.indexOf(channelId)
         if (existing >= 0) return swap(index, existing)
         return copy(channelIds = channelIds.toMutableList().also { it[index] = channelId }, focused = index)
+    }
+
+    /** Advance only the selected tile. Never swap it with a channel already in another tile. */
+    fun stepChannel(queue: List<Long>, forward: Boolean): MultiviewState {
+        val current = channelIds.getOrNull(focused) ?: return this
+        val start = queue.indexOf(current)
+        val at = if (start < 0 && !forward) 0 else start
+        for (distance in 1..queue.size) {
+            val offset = if (forward) distance else -distance
+            val next = queue[Math.floorMod(at + offset, queue.size)]
+            if (next !in channelIds) return replace(focused, next)
+        }
+        return this
     }
 
     fun remove(index: Int): MultiviewState {

@@ -1112,6 +1112,11 @@
     <string name="mv_layout_one_plus_two">เลย์เอาต์: ใหญ่หนึ่ง เล็กสอง</string>
     <string name="mv_layout_one_plus_three">เลย์เอาต์: ใหญ่หนึ่ง เล็กสาม</string>
     <string name="mv_layout_grid">เลย์เอาต์: ตาราง 4 ช่อง</string>
+    <string name="mv_split_60">60 / 40</string>
+    <string name="mv_split_40">40 / 60</string>
+    <string name="mv_split_70">70 / 30</string>
+    <string name="mv_split_30">30 / 70</string>
+    <string name="mv_layout_stacked">เรียงบนล่าง</string>
     <string name="mv_save">บันทึกมัลติวิวนี้</string>
     <string name="mv_saved">มัลติวิวที่บันทึกไว้</string>
     <string name="mv_name">ชื่อ</string>
