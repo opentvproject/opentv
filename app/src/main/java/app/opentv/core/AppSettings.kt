@@ -30,6 +30,9 @@ class AppSettings private constructor(context: Context) {
     private val prefs =
         context.applicationContext.getSharedPreferences("opentv_settings", Context.MODE_PRIVATE)
 
+    // Local bookkeeping only. These values do not belong in a settings backup.
+    internal val guideCache = context.applicationContext.getSharedPreferences("guide_cache", Context.MODE_PRIVATE)
+
     private val addonJson = Json { ignoreUnknownKeys = true }
 
     /** How the app chooses light vs dark. TV defaults to dark under [ThemeMode.SYSTEM]. */
