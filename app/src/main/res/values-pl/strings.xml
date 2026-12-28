@@ -1155,6 +1155,9 @@
     <string name="mv_remove">Usuń z Multiview</string>
     <string name="mv_swap">Zamień z innym oknem</string>
     <string name="mv_swap_hint">Przejdź do okna, z którym chcesz zamienić, i naciśnij OK. Wstecz anuluje.</string>
+    <string name="mv_pin_audio">Przypnij dźwięk tego kanału</string>
+    <string name="mv_follow_focus">Odtwarzaj dźwięk wybranego kanału</string>
+    <string name="mv_audio_pinned">Przypięty dźwięk</string>
     <string name="mv_full_screen">Pełny ekran</string>
     <string name="mv_exit_full_screen">Wróć do Multiview</string>
     <string name="mv_open_player">Otwórz w odtwarzaczu</string>

@@ -1155,6 +1155,9 @@
     <string name="mv_remove">Odebrat z Multiview</string>
     <string name="mv_swap">Prohodit s jiným oknem</string>
     <string name="mv_swap_hint">Přejděte na okno, se kterým chcete prohodit, a stiskněte OK. Zpět akci zruší.</string>
+    <string name="mv_pin_audio">Připnout zvuk tohoto kanálu</string>
+    <string name="mv_follow_focus">Zvuk podle výběru</string>
+    <string name="mv_audio_pinned">Připnutý zvuk</string>
     <string name="mv_full_screen">Celá obrazovka</string>
     <string name="mv_exit_full_screen">Zpět do Multiview</string>
     <string name="mv_open_player">Otevřít v přehrávači</string>

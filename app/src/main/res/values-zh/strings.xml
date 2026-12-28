@@ -1099,6 +1099,9 @@
     <string name="mv_remove">从多画面中移除</string>
     <string name="mv_swap">与其他画面交换</string>
     <string name="mv_swap_hint">移到要交换的画面上并按 OK。按返回键取消。</string>
+    <string name="mv_pin_audio">固定此频道的声音</string>
+    <string name="mv_follow_focus">声音跟随焦点</string>
+    <string name="mv_audio_pinned">已固定声音</string>
     <string name="mv_full_screen">全屏</string>
     <string name="mv_exit_full_screen">返回多画面</string>
     <string name="mv_open_player">在播放器中打开</string>

@@ -1118,6 +1118,9 @@
     <string name="mv_remove">Премахни от мултиекрана</string>
     <string name="mv_swap">Размени с друг прозорец</string>
     <string name="mv_swap_hint">Отидете на прозореца, с който да размените, и натиснете OK. Назад отменя.</string>
+    <string name="mv_pin_audio">Закрепване на звука към този канал</string>
+    <string name="mv_follow_focus">Звукът следва фокуса</string>
+    <string name="mv_audio_pinned">Звукът е закрепен</string>
     <string name="mv_full_screen">Цял екран</string>
     <string name="mv_exit_full_screen">Обратно към мултиекрана</string>
     <string name="mv_open_player">Отвори в плейъра</string>

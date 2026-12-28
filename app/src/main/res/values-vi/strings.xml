@@ -1098,6 +1098,9 @@
     <string name="mv_remove">Xóa khỏi đa màn hình</string>
     <string name="mv_swap">Đổi chỗ với ô khác</string>
     <string name="mv_swap_hint">Di chuyển đến ô muốn đổi chỗ rồi nhấn OK. Nhấn Quay lại để hủy.</string>
+    <string name="mv_pin_audio">Ghim âm thanh của kênh này</string>
+    <string name="mv_follow_focus">Phát âm thanh của kênh đã chọn</string>
+    <string name="mv_audio_pinned">Đã ghim âm thanh</string>
     <string name="mv_full_screen">Toàn màn hình</string>
     <string name="mv_exit_full_screen">Quay lại đa màn hình</string>
     <string name="mv_open_player">Mở trong trình phát</string>

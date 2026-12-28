@@ -1117,6 +1117,9 @@
     <string name="mv_remove">Remover do Multiview</string>
     <string name="mv_swap">Trocar com outro quadro</string>
     <string name="mv_swap_hint">Vá até ao quadro com que quer trocar e prima OK. Voltar cancela.</string>
+    <string name="mv_pin_audio">Fixar o som deste canal</string>
+    <string name="mv_follow_focus">Ouvir o canal selecionado</string>
+    <string name="mv_audio_pinned">Som fixado</string>
     <string name="mv_full_screen">Ecrã inteiro</string>
     <string name="mv_exit_full_screen">Voltar ao Multiview</string>
     <string name="mv_open_player">Abrir no leitor</string>

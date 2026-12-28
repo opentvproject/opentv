@@ -1117,6 +1117,9 @@
     <string name="mv_remove">Fjern fra multiview</string>
     <string name="mv_swap">Byt med et andet felt</string>
     <string name="mv_swap_hint">Gå til det felt, der skal byttes med, og tryk på OK. Tilbage annullerer.</string>
+    <string name="mv_pin_audio">Fastgør lyden til denne kanal</string>
+    <string name="mv_follow_focus">Lad lyden følge fokus</string>
+    <string name="mv_audio_pinned">Fastgjort lyd</string>
     <string name="mv_full_screen">Fuld skærm</string>
     <string name="mv_exit_full_screen">Tilbage til multiview</string>
     <string name="mv_open_player">Åbn i afspilleren</string>

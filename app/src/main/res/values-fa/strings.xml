@@ -1118,6 +1118,9 @@
     <string name="mv_remove">حذف از نمای چندگانه</string>
     <string name="mv_swap">جابه‌جایی با کاشی دیگر</string>
     <string name="mv_swap_hint">به کاشی‌ای که می‌خواهید با آن جابه‌جا شود بروید و OK را بزنید. بازگشت لغو می‌کند.</string>
+    <string name="mv_pin_audio">ثابت کردن صدا روی این کانال</string>
+    <string name="mv_follow_focus">پخش صدای کانال انتخابی</string>
+    <string name="mv_audio_pinned">صدای ثابت</string>
     <string name="mv_full_screen">تمام‌صفحه</string>
     <string name="mv_exit_full_screen">بازگشت به نمای چندگانه</string>
     <string name="mv_open_player">باز کردن در پخش‌کننده</string>

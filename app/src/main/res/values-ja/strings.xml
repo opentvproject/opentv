@@ -1099,6 +1099,9 @@
     <string name="mv_remove">マルチビューから削除</string>
     <string name="mv_swap">別の画面と入れ替え</string>
     <string name="mv_swap_hint">入れ替える画面に移動してOKを押してください。戻るでキャンセルします。</string>
+    <string name="mv_pin_audio">このチャンネルの音声に固定</string>
+    <string name="mv_follow_focus">選択したチャンネルの音声に切り替える</string>
+    <string name="mv_audio_pinned">音声を固定中</string>
     <string name="mv_full_screen">全画面</string>
     <string name="mv_exit_full_screen">マルチビューに戻る</string>
     <string name="mv_open_player">プレーヤーで開く</string>

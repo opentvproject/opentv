@@ -163,6 +163,10 @@ data class MultiviewState(
 ) {
     val count: Int get() = channelIds.size
 
+    /** Sound follows the pinned channel through a swap, or the cursor when there is no pin. */
+    fun soundChannel(pinned: Long?): Long? =
+        pinned?.takeIf { it in channelIds } ?: channelIds.getOrNull(focused)
+
     fun canAdd(maxTiles: Int): Boolean = count < maxTiles.coerceAtMost(MAX_TILES)
 
     /** Adds [channelId] in the next free tile and moves the sound to it. Unchanged when full or a repeat. */

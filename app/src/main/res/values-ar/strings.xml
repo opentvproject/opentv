@@ -1194,6 +1194,9 @@
     <string name="mv_remove">إزالة من العرض المتعدد</string>
     <string name="mv_swap">تبديل مع مربع آخر</string>
     <string name="mv_swap_hint">انتقل إلى المربع المراد التبديل معه واضغط OK. يلغي «رجوع» العملية.</string>
+    <string name="mv_pin_audio">تثبيت الصوت على هذه القناة</string>
+    <string name="mv_follow_focus">جعل الصوت يتبع التحديد</string>
+    <string name="mv_audio_pinned">الصوت مثبّت</string>
     <string name="mv_full_screen">ملء الشاشة</string>
     <string name="mv_exit_full_screen">العودة إلى العرض المتعدد</string>
     <string name="mv_open_player">فتح في المشغّل</string>

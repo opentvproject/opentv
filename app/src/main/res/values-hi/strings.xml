@@ -1118,6 +1118,9 @@
     <string name="mv_remove">मल्टीव्यू से हटाएं</string>
     <string name="mv_swap">दूसरी टाइल से अदला-बदली करें</string>
     <string name="mv_swap_hint">जिस टाइल से बदलना है उस पर जाएं और OK दबाएं। Back से रद्द होता है।</string>
+    <string name="mv_pin_audio">इस चैनल की आवाज़ पिन करें</string>
+    <string name="mv_follow_focus">चुने हुए चैनल की आवाज़ चलाएँ</string>
+    <string name="mv_audio_pinned">आवाज़ पिन की गई</string>
     <string name="mv_full_screen">फ़ुल स्क्रीन</string>
     <string name="mv_exit_full_screen">मल्टीव्यू पर वापस</string>
     <string name="mv_open_player">प्लेयर में खोलें</string>

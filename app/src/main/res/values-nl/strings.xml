@@ -1117,6 +1117,9 @@
     <string name="mv_remove">Verwijderen uit multiview</string>
     <string name="mv_swap">Wisselen met andere tegel</string>
     <string name="mv_swap_hint">Ga naar de tegel om mee te wisselen en druk op OK. Terug annuleert.</string>
+    <string name="mv_pin_audio">Geluid van deze zender vastzetten</string>
+    <string name="mv_follow_focus">Geluid volgt de selectie</string>
+    <string name="mv_audio_pinned">Geluid vastgezet</string>
     <string name="mv_full_screen">Volledig scherm</string>
     <string name="mv_exit_full_screen">Terug naar multiview</string>
     <string name="mv_open_player">Openen in de speler</string>

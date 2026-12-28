@@ -1117,6 +1117,9 @@
     <string name="mv_remove">Ta bort från multiview</string>
     <string name="mv_swap">Byt plats med en annan ruta</string>
     <string name="mv_swap_hint">Gå till rutan du vill byta med och tryck på OK. Tillbaka avbryter.</string>
+    <string name="mv_pin_audio">Fäst ljudet på den här kanalen</string>
+    <string name="mv_follow_focus">Låt ljudet följa fokus</string>
+    <string name="mv_audio_pinned">Ljudet är fäst</string>
     <string name="mv_full_screen">Helskärm</string>
     <string name="mv_exit_full_screen">Tillbaka till multiview</string>
     <string name="mv_open_player">Öppna i spelaren</string>

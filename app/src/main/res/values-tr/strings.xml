@@ -1117,6 +1117,9 @@
     <string name="mv_remove">Çoklu izlemeden kaldır</string>
     <string name="mv_swap">Başka bir kutuyla yer değiştir</string>
     <string name="mv_swap_hint">Yer değiştirilecek kutuya gidip OK\'ye basın. Geri tuşu iptal eder.</string>
+    <string name="mv_pin_audio">Sesi bu kanala sabitle</string>
+    <string name="mv_follow_focus">Seçili kanalın sesini çal</string>
+    <string name="mv_audio_pinned">Ses sabitlendi</string>
     <string name="mv_full_screen">Tam ekran</string>
     <string name="mv_exit_full_screen">Çoklu izlemeye dön</string>
     <string name="mv_open_player">Oynatıcıda aç</string>

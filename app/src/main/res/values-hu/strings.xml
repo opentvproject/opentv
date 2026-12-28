@@ -1118,6 +1118,9 @@
     <string name="mv_remove">Eltávolítás a Multiview-ból</string>
     <string name="mv_swap">Csere egy másik ablakkal</string>
     <string name="mv_swap_hint">Lépjen arra az ablakra, amellyel cserélni szeretne, és nyomja meg az OK gombot. A Vissza megszakítja.</string>
+    <string name="mv_pin_audio">Hang rögzítése ehhez a csatornához</string>
+    <string name="mv_follow_focus">A hang kövesse a kijelölést</string>
+    <string name="mv_audio_pinned">Rögzített hang</string>
     <string name="mv_full_screen">Teljes képernyő</string>
     <string name="mv_exit_full_screen">Vissza a Multiview-hoz</string>
     <string name="mv_open_player">Megnyitás a lejátszóban</string>

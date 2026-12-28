@@ -1117,6 +1117,9 @@
     <string name="mv_remove">Rimuovi dal Multiview</string>
     <string name="mv_swap">Scambia con un altro riquadro</string>
     <string name="mv_swap_hint">Spostati sul riquadro con cui scambiare e premi OK. Indietro annulla.</string>
+    <string name="mv_pin_audio">Mantieni l’audio di questo canale</string>
+    <string name="mv_follow_focus">Segui la selezione per l’audio</string>
+    <string name="mv_audio_pinned">Audio fissato</string>
     <string name="mv_full_screen">Schermo intero</string>
     <string name="mv_exit_full_screen">Torna al Multiview</string>
     <string name="mv_open_player">Apri nel player</string>

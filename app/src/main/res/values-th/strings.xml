@@ -1099,6 +1099,9 @@
     <string name="mv_remove">นำออกจากมัลติวิว</string>
     <string name="mv_swap">สลับกับช่องจออื่น</string>
     <string name="mv_swap_hint">ไปที่ช่องจอที่ต้องการสลับแล้วกด OK กดย้อนกลับเพื่อยกเลิก</string>
+    <string name="mv_pin_audio">ตรึงเสียงไว้ที่ช่องนี้</string>
+    <string name="mv_follow_focus">ใช้เสียงจากช่องที่เลือก</string>
+    <string name="mv_audio_pinned">ตรึงเสียงแล้ว</string>
     <string name="mv_full_screen">เต็มจอ</string>
     <string name="mv_exit_full_screen">กลับไปที่มัลติวิว</string>
     <string name="mv_open_player">เปิดในเครื่องเล่น</string>

@@ -1155,6 +1155,9 @@
     <string name="mv_remove">Убрать из мультиэкрана</string>
     <string name="mv_swap">Поменять местами с другим окном</string>
     <string name="mv_swap_hint">Перейдите к окну, с которым нужно поменяться, и нажмите OK. «Назад» — отмена.</string>
+    <string name="mv_pin_audio">Закрепить звук этого канала</string>
+    <string name="mv_follow_focus">Слушать выбранный канал</string>
+    <string name="mv_audio_pinned">Звук закреплён</string>
     <string name="mv_full_screen">На весь экран</string>
     <string name="mv_exit_full_screen">Вернуться в мультиэкран</string>
     <string name="mv_open_player">Открыть в плеере</string>
