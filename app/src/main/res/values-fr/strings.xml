@@ -1011,13 +1011,17 @@
     <string name="livetv_zap_keys_note">En plein écran : Haut/Bas (sauf si une autre fonction leur est attribuée) ou CH+/CH− changent de chaîne, les touches numériques saisissent un numéro de chaîne, et la touche « chaîne précédente » de la télécommande (ou le bouton Chaîne précédente de la barre) revient à la chaîne d\'avant. Le bouton Numéro ouvre un pavé numérique.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Touches de la télécommande</string>
-    <string name="buttons_entry_note">Haut, Bas, Gauche et Droite peuvent recevoir d\'autres fonctions quand une chaîne est en plein écran.</string>
+    <string name="buttons_entry_note">Choisissez les actions des appuis courts et longs en direct en plein écran.</string>
     <string name="buttons_note">Uniquement pour les chaînes en direct en plein écran. Partout ailleurs, les touches fonctionnent comme avant.</string>
     <string name="buttons_controls_note">OK affiche toujours les commandes et Retour revient toujours en arrière. Quand les commandes sont affichées, Gauche et Droite s\'y déplacent.</string>
     <string name="buttons_up">Haut</string>
     <string name="buttons_down">Bas</string>
     <string name="buttons_left">Gauche</string>
     <string name="buttons_right">Droite</string>
+    <string name="buttons_ok">OK</string>
+    <string name="buttons_menu">Menu</string>
+    <string name="buttons_hold">Appui long sur %1$s</string>
+    <string name="buttons_normal">Fonctionnement habituel</string>
     <string name="buttons_action_previous">Précédente dans la liste</string>
     <string name="buttons_action_next">Suivante dans la liste</string>
     <string name="buttons_action_controls">Afficher les commandes</string>

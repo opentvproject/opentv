@@ -1044,13 +1044,17 @@
     <string name="livetv_zap_keys_note">Na celej obrazovke: Hore/Dole (ak nemajú inú funkciu) alebo CH+/CH− prepínajú kanál, číselné tlačidlá zadávajú číslo kanála a tlačidlo Last na ovládači (alebo tlačidlo Posledný kanál na lište) vráti predchádzajúci kanál. Tlačidlo Číslo otvorí číselnú klávesnicu.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tlačidlá ovládača</string>
-    <string name="buttons_entry_note">Tlačidlám Hore, Dole, Doľava a Doprava možno priradiť iné funkcie, kým je kanál na celej obrazovke.</string>
+    <string name="buttons_entry_note">Vyberte akcie pre krátke a dlhé stlačenia pri živom vysielaní na celej obrazovke.</string>
     <string name="buttons_note">Len pre živé kanály na celej obrazovke. Všade inde fungujú tlačidlá ako doteraz.</string>
     <string name="buttons_controls_note">OK vždy zobrazí ovládacie prvky a Späť sa vždy vráti o krok. Kým sú ovládacie prvky zobrazené, Doľava a Doprava sa medzi nimi pohybujú.</string>
     <string name="buttons_up">Hore</string>
     <string name="buttons_down">Dole</string>
     <string name="buttons_left">Doľava</string>
     <string name="buttons_right">Doprava</string>
+    <string name="buttons_ok">OK</string>
+    <string name="buttons_menu">Ponuka</string>
+    <string name="buttons_hold">Podržanie %1$s</string>
+    <string name="buttons_normal">Bežné správanie</string>
     <string name="buttons_action_previous">Predchádzajúci v zozname</string>
     <string name="buttons_action_next">Ďalší v zozname</string>
     <string name="buttons_action_controls">Zobraziť ovládacie prvky</string>

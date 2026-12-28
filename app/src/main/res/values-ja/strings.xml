@@ -996,13 +996,17 @@
     <string name="livetv_zap_keys_note">全画面表示中：上下キー（別の操作を割り当てていない場合）またはCH+／CH−でチャンネル切り替え、数字キーでチャンネル番号を入力、リモコンの「Last」キー（またはバーの「前のチャンネル」ボタン）で直前のチャンネルに戻ります。「番号」ボタンでテンキーが開きます。</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">リモコンのボタン</string>
-    <string name="buttons_entry_note">チャンネルの全画面表示中に、上・下・左・右ボタンへ別の操作を割り当てられます。</string>
+    <string name="buttons_entry_note">ライブ TV の全画面表示で短押しと長押しの操作を選びます。</string>
     <string name="buttons_note">全画面のライブチャンネルでのみ有効です。それ以外の画面では、ボタンはこれまでどおり動作します。</string>
     <string name="buttons_controls_note">OKは常に操作バーを表示し、戻るは常に前に戻ります。操作バーの表示中は、左・右でバーの中を移動します。</string>
     <string name="buttons_up">上</string>
     <string name="buttons_down">下</string>
     <string name="buttons_left">左</string>
     <string name="buttons_right">右</string>
+    <string name="buttons_ok">決定</string>
+    <string name="buttons_menu">メニュー</string>
+    <string name="buttons_hold">%1$s を長押し</string>
+    <string name="buttons_normal">通常の動作</string>
     <string name="buttons_action_previous">リストの前のチャンネル</string>
     <string name="buttons_action_next">リストの次のチャンネル</string>
     <string name="buttons_action_controls">操作バーを表示</string>

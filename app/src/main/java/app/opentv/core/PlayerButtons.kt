@@ -39,7 +39,7 @@ enum class PlayerAction(val repeats: Boolean = false, val needsPicture: Boolean 
 
 /**
  * The remote buttons whose job in the full-screen live player can be chosen, and what each does
- * until it is. OK and Back are left out on purpose: OK is the way to the control bar and answers
+ * until it is. A short OK is reserved: it opens the control bar and answers
  * the player's prompts, and Back is the way out.
  *
  * @property worksWithControls whether it keeps its job while the control bar is up. Left and right
@@ -53,9 +53,39 @@ enum class PlayerButton(
     UP("player_button_up", PlayerAction.PREVIOUS_CHANNEL, worksWithControls = true),
     DOWN("player_button_down", PlayerAction.NEXT_CHANNEL, worksWithControls = true),
     LEFT("player_button_left", PlayerAction.CHANNEL_LIST, worksWithControls = false),
-    RIGHT("player_button_right", PlayerAction.QUALITY, worksWithControls = false);
+    RIGHT("player_button_right", PlayerAction.QUALITY, worksWithControls = false),
+    MENU("player_button_menu", PlayerAction.INFO, worksWithControls = true),
+    OK("player_button_ok", PlayerAction.SHOW_CONTROLS, worksWithControls = false);
+
+    internal val holdKey get() = "${storageKey}_hold"
 
     /** The stored choice, or the default when there is none or it is not one this version knows. */
     fun actionFromStoredValue(value: String?): PlayerAction =
         PlayerAction.entries.firstOrNull { it.name == value } ?: defaultAction
+}
+
+/**
+ * Only an explicit hold binding delays the normal action. Some remotes send repeats early,
+ * others send no repeats at all. Use the event timestamps on release as a fallback, and
+ * consume the rest of a hold even if its action just opened a list.
+ */
+internal class PlayerPress(
+    val button: PlayerButton,
+    private val tap: PlayerAction,
+    private val hold: PlayerAction,
+    private val timeoutMillis: Long,
+) {
+    private var handled = false
+
+    fun resolve(elapsedMillis: Long, released: Boolean, longPress: Boolean, cancelled: Boolean): PlayerAction? {
+        if (handled) return null
+        val held = longPress || elapsedMillis >= timeoutMillis
+        if (!cancelled && !held && !released) return null
+        handled = true
+        return when {
+            cancelled -> null
+            held -> hold
+            else -> tap
+        }
+    }
 }

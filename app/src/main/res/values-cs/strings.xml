@@ -1043,13 +1043,17 @@
     <string name="livetv_zap_keys_note">Na celé obrazovce: Nahoru/Dolů (pokud nemají jinou funkci) nebo CH+/CH− přepínají kanál, číselná tlačítka zadávají číslo kanálu a tlačítko Last na ovladači (nebo tlačítko „Předchozí kanál“ na liště) vrátí předchozí kanál. Tlačítko „Číslo“ otevře číselnou klávesnici.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tlačítka ovladače</string>
-    <string name="buttons_entry_note">Tlačítkům Nahoru, Dolů, Doleva a Doprava lze při sledování kanálu na celou obrazovku přiřadit jiné funkce.</string>
+    <string name="buttons_entry_note">Vyberte akce pro krátký a dlouhý stisk při živém vysílání na celé obrazovce.</string>
     <string name="buttons_note">Pouze pro živé kanály na celé obrazovce. Všude jinde fungují tlačítka jako dosud.</string>
     <string name="buttons_controls_note">OK vždy zobrazí ovládací prvky a Zpět se vždy vrátí o krok. Když jsou ovládací prvky zobrazené, Doleva a Doprava se mezi nimi pohybují.</string>
     <string name="buttons_up">Nahoru</string>
     <string name="buttons_down">Dolů</string>
     <string name="buttons_left">Doleva</string>
     <string name="buttons_right">Doprava</string>
+    <string name="buttons_ok">OK</string>
+    <string name="buttons_menu">Nabídka</string>
+    <string name="buttons_hold">Podržení %1$s</string>
+    <string name="buttons_normal">Běžné chování</string>
     <string name="buttons_action_previous">Předchozí v seznamu</string>
     <string name="buttons_action_next">Další v seznamu</string>
     <string name="buttons_action_controls">Zobrazit ovládací prvky</string>

@@ -1012,13 +1012,17 @@
     <string name="livetv_zap_keys_note">Σε πλήρη οθόνη: τα Πάνω/Κάτω (εκτός αν τους έχει οριστεί άλλη λειτουργία) ή CH+/CH− αλλάζουν κανάλι, τα αριθμητικά πλήκτρα πληκτρολογούν αριθμό καναλιού και το πλήκτρο Last του τηλεχειριστηρίου (ή το κουμπί Προηγούμενο κανάλι στη γραμμή) επιστρέφει στο προηγούμενο κανάλι. Το κουμπί Αριθμός ανοίγει αριθμητικό πληκτρολόγιο.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Κουμπιά τηλεχειριστηρίου</string>
-    <string name="buttons_entry_note">Στα κουμπιά Πάνω, Κάτω, Αριστερά και Δεξιά μπορούν να οριστούν άλλες λειτουργίες όσο ένα κανάλι είναι σε πλήρη οθόνη.</string>
+    <string name="buttons_entry_note">Επιλέξτε ενέργειες για σύντομο και παρατεταμένο πάτημα στη ζωντανή τηλεόραση σε πλήρη οθόνη.</string>
     <string name="buttons_note">Μόνο για ζωντανά κανάλια σε πλήρη οθόνη. Παντού αλλού τα κουμπιά λειτουργούν όπως πριν.</string>
     <string name="buttons_controls_note">Το OK εμφανίζει πάντα τα χειριστήρια και το Πίσω επιστρέφει πάντα πίσω. Όσο εμφανίζονται τα χειριστήρια, το Αριστερά και το Δεξιά μετακινούνται σε αυτά.</string>
     <string name="buttons_up">Πάνω</string>
     <string name="buttons_down">Κάτω</string>
     <string name="buttons_left">Αριστερά</string>
     <string name="buttons_right">Δεξιά</string>
+    <string name="buttons_ok">OK</string>
+    <string name="buttons_menu">Μενού</string>
+    <string name="buttons_hold">Παρατεταμένο πάτημα %1$s</string>
+    <string name="buttons_normal">Κανονική λειτουργία</string>
     <string name="buttons_action_previous">Προηγούμενο στη λίστα</string>
     <string name="buttons_action_next">Επόμενο στη λίστα</string>
     <string name="buttons_action_controls">Εμφάνιση χειριστηρίων</string>
