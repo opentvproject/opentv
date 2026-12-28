@@ -107,6 +107,8 @@ class EpgRepository(
         val ownFeedsFailed: Int = 0,
     )
 
+    private val refresh = GuideRefreshState(settings.guideCache)
+
     // ---- Reads -----------------------------------------------------------------------------
 
     fun observeFeeds(): Flow<List<EpgFeed>> = feedDao.observeAll()
@@ -262,6 +264,7 @@ class EpgRepository(
     suspend fun removeFeed(feed: EpgFeed) {
         deleteGuideData(feed.id)
         feedDao.delete(feed.id)
+        refresh.clearFailure(feed.id)
     }
 
     /**
@@ -352,7 +355,9 @@ class EpgRepository(
     suspend fun planUpdate(nowUtcMillis: Long, force: Boolean): UpdatePlan = withContext(Dispatchers.IO) {
         ensureFeeds()
         maybeAutoEnableRegionalFeed()
-        val (due, fresh) = feedDao.enabled().partition { force || isDue(it, nowUtcMillis) }
+        // Skip failures in their retry interval without counting them as successful refreshes.
+        val eligible = feedDao.enabled().filterNot { !force && refresh.waiting(it, nowUtcMillis) }
+        val (due, fresh) = eligible.partition { force || isDue(it, nowUtcMillis) }
         UpdatePlan(due.map { it.id }, fresh.size)
     }
 
@@ -373,6 +378,7 @@ class EpgRepository(
     ): FeedUpdate? = withContext(Dispatchers.IO) {
         val feed = feedDao.byId(id)?.takeIf { it.enabled } ?: return@withContext null
         val own = feed.url == null && feed.providerSourceId?.let { sourceDao.byId(it) }?.kind?.isOwn == true
+        val started = SystemClock.elapsedRealtime()
         val result = try {
             syncFeed(feed, nowUtcMillis, onProgress)
         } finally {
@@ -382,6 +388,7 @@ class EpgRepository(
         val reason = when (result) {
             is FeedResult.Success -> {
                 feedDao.markSynced(feed.id, nowUtcMillis, result.programmes, result.channels)
+                refresh.clearFailure(id)
                 return@withContext FeedUpdate(result.programmes, failed = false, own = own)
             }
             // Every window came back empty: the panel holds a guide for a window it was never
@@ -390,6 +397,7 @@ class EpgRepository(
             is FeedResult.Failed -> result.reason
         }
         feedDao.markFailed(feed.id, reason)
+        refresh.failed(id, nowUtcMillis + (SystemClock.elapsedRealtime() - started))
         Log.w(TAG, "Feed '${feed.name}' failed: $reason")
         FeedUpdate(0, failed = true, own = own)
     }
@@ -404,7 +412,7 @@ class EpgRepository(
                 // Nobody misses these, and with every guide off no update would ever clear them.
                 programmeDao.deleteHiddenEndedBefore(nowUtcMillis - retentionMillis)
             }
-            val (matched, total) = runMatcher()
+            val (matched, total) = matching.withLock { matchChannels(reuse = updates.isEmpty()) }
             SyncSummary(
                 feedsSucceeded = succeeded,
                 feedsFailed = updates.count { it.failed },
@@ -647,9 +655,10 @@ class EpgRepository(
      */
     suspend fun runMatcher(): Pair<Int, Int> = withContext(Dispatchers.IO) { matching.withLock { matchChannels() } }
 
-    private suspend fun matchChannels(): Pair<Int, Int> {
+    private suspend fun matchChannels(reuse: Boolean = false): Pair<Int, Int> {
         val startedAt = SystemClock.elapsedRealtime()
-        if (copiesAreOne) channelDao.shareEpgOverrides()
+        val merged = copiesAreOne
+        if (merged) channelDao.shareEpgOverrides()
         val aliases = aliasDao.allSwitchedOn()
         // The guide of a server or tuner at home names the same channels as a provider's does, and
         // two answers to one name count as none. So each of those is asked by itself, and last.
@@ -660,6 +669,12 @@ class EpgRepository(
         // Only ids that actually have programmes count as "working" — a match against a
         // channel the guide lists but never fills is a guide that looks broken.
         val populated = programmeDao.channelIdsWithProgrammes().toHashSet()
+        val channels = channelDao.allForMatching()
+        // Check after pruning. A channel may have lost its last listing even without a download.
+        val snapshot = GuideMatchSnapshot(merged, feeds.values, homes, aliases, populated, channels)
+        if (reuse) {
+            refresh.previous(snapshot)?.let { return it to channels.size }
+        }
         // The viewer's own guides go first, then the providers', and the built-in ones last.
         val together = others
             .sortedWith(compareBy({ (feed, _) -> feeds[feed]?.builtIn == true }, { (feed, _) -> feeds[feed]?.url == null }, { it.first }))
@@ -679,11 +694,10 @@ class EpgRepository(
         // What a tuner's guide has is filed under the tuner's own names, so those need no guessing.
         val filed = fromHome.flatMap { it.second }.associate { (homeOf[it.feedId] to it.name) to it.epgId }
 
-        val channels = channelDao.allForMatching()
         val listed = channels.mapTo(HashSet()) { it.groupKey }
         // Copies that are one row in the list go by one guide, the one for the best of them.
         val best = HashMap<String, Int>()
-        if (copiesAreOne) for (channel in channels) best.merge(channel.groupKey, channel.qualityRank, ::maxOf)
+        if (merged) for (channel in channels) best.merge(channel.groupKey, channel.qualityRank, ::maxOf)
         var matched = 0
         val changed = ArrayList<Pair<Long, String?>>()
 
@@ -694,12 +708,12 @@ class EpgRepository(
             if (newMatch != channel.matchedEpgId) {
                 changed += channel.id to newMatch
             }
-            val works = channel.epgCandidates.any { it in populated } ||
-                (newMatch != null && newMatch in populated)
+            val works = channel.epgOverrideId in populated || channel.epgChannelId in populated || newMatch in populated
             if (works) matched++
         }
         // Batched, so the guide hears about the new matches a few times rather than per channel.
         changed.chunked(BATCH_SIZE).forEach { channelDao.setMatchedEpgIds(it) }
+        refresh.remember(snapshot, changed.toMap(), matched)
 
         Log.i(
             TAG,

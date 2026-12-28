@@ -167,11 +167,9 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
                 prefs.edit().putInt("normalizer_version", CatalogRepository.NORMALIZER_VERSION).apply()
             }
             graph.catalogRepository.lockEveryCopy()
-            // Runs on every launch. It is cheap when nothing is stale (feeds within their
-            // refresh window are skipped), but it is what makes the free regional guide turn
-            // itself on and download the first time — without waiting for the user to find
-            // the refresh button. ensureFeeds + auto-enable-by-region + matcher all live here.
-            // Not with Live TV switched off in Settings → Content: the guide is part of it.
+            // Give a resumed channel a head start over a large guide import. Manual updates
+            // and the initial guide for a new viewer can still start immediately.
+            if (graph.settings.resumeLastChannel.value && graph.settings.lastChannelId > 0) delay(30_000)
             if (graph.settings.liveEnabled.value) {
                 graph.guideUpdates.updateAll(System.currentTimeMillis())
             }
