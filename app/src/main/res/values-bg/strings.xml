@@ -1125,6 +1125,9 @@
     <string name="mv_exit_full_screen">Обратно към мултиекрана</string>
     <string name="mv_open_player">Отвори в плейъра</string>
     <string name="mv_layout_side_by_side">Изглед: един до друг</string>
+    <string name="mv_pip_small">Картина в картината · Малка</string>
+    <string name="mv_pip_large">Картина в картината · Голяма</string>
+    <string name="mv_move_inset">Преместване в следващия ъгъл</string>
     <string name="mv_layout_one_plus_two">Изглед: един голям, два малки</string>
     <string name="mv_layout_one_plus_three">Изглед: един голям, три малки</string>
     <string name="mv_layout_grid">Изглед: мрежа от четири</string>

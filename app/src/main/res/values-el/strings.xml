@@ -1125,6 +1125,9 @@
     <string name="mv_exit_full_screen">Πίσω στην πολλαπλή προβολή</string>
     <string name="mv_open_player">Άνοιγμα στον player</string>
     <string name="mv_layout_side_by_side">Διάταξη: δίπλα-δίπλα</string>
+    <string name="mv_pip_small">Εικόνα σε εικόνα · Μικρή</string>
+    <string name="mv_pip_large">Εικόνα σε εικόνα · Μεγάλη</string>
+    <string name="mv_move_inset">Μετακίνηση στην επόμενη γωνία</string>
     <string name="mv_layout_one_plus_two">Διάταξη: ένα μεγάλο, δύο μικρά</string>
     <string name="mv_layout_one_plus_three">Διάταξη: ένα μεγάλο, τρία μικρά</string>
     <string name="mv_layout_grid">Διάταξη: πλέγμα τεσσάρων</string>

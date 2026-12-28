@@ -1124,6 +1124,9 @@
     <string name="mv_exit_full_screen">Çoklu izlemeye dön</string>
     <string name="mv_open_player">Oynatıcıda aç</string>
     <string name="mv_layout_side_by_side">Düzen: yan yana</string>
+    <string name="mv_pip_small">Resim içinde resim · Küçük</string>
+    <string name="mv_pip_large">Resim içinde resim · Büyük</string>
+    <string name="mv_move_inset">Görüntüyü sonraki köşeye taşı</string>
     <string name="mv_layout_one_plus_two">Düzen: bir büyük, iki küçük</string>
     <string name="mv_layout_one_plus_three">Düzen: bir büyük, üç küçük</string>
     <string name="mv_layout_grid">Düzen: dörtlü ızgara</string>

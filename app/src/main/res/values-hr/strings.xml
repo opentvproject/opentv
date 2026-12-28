@@ -1144,6 +1144,9 @@
     <string name="mv_exit_full_screen">Natrag na Multiview</string>
     <string name="mv_open_player">Otvori u playeru</string>
     <string name="mv_layout_side_by_side">Raspored: jedan pokraj drugog</string>
+    <string name="mv_pip_small">Slika u slici · Mala</string>
+    <string name="mv_pip_large">Slika u slici · Velika</string>
+    <string name="mv_move_inset">Premjesti sliku u sljedeći kut</string>
     <string name="mv_layout_one_plus_two">Raspored: jedan veliki, dva mala</string>
     <string name="mv_layout_one_plus_three">Raspored: jedan veliki, tri mala</string>
     <string name="mv_layout_grid">Raspored: mreža 2 × 2</string>

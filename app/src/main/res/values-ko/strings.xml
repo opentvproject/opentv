@@ -1106,6 +1106,9 @@
     <string name="mv_exit_full_screen">멀티뷰로 돌아가기</string>
     <string name="mv_open_player">플레이어에서 열기</string>
     <string name="mv_layout_side_by_side">레이아웃: 좌우 나란히</string>
+    <string name="mv_pip_small">화면 속 화면 · 작게</string>
+    <string name="mv_pip_large">화면 속 화면 · 크게</string>
+    <string name="mv_move_inset">작은 화면을 다음 모서리로 이동</string>
     <string name="mv_layout_one_plus_two">레이아웃: 큰 화면 1개, 작은 화면 2개</string>
     <string name="mv_layout_one_plus_three">레이아웃: 큰 화면 1개, 작은 화면 3개</string>
     <string name="mv_layout_grid">레이아웃: 4분할</string>

@@ -1105,6 +1105,9 @@
     <string name="mv_exit_full_screen">Kembali ke multiview</string>
     <string name="mv_open_player">Buka di pemutar</string>
     <string name="mv_layout_side_by_side">Tata letak: berdampingan</string>
+    <string name="mv_pip_small">Gambar dalam gambar · Kecil</string>
+    <string name="mv_pip_large">Gambar dalam gambar · Besar</string>
+    <string name="mv_move_inset">Pindahkan gambar ke sudut berikutnya</string>
     <string name="mv_layout_one_plus_two">Tata letak: satu besar, dua kecil</string>
     <string name="mv_layout_one_plus_three">Tata letak: satu besar, tiga kecil</string>
     <string name="mv_layout_grid">Tata letak: kisi empat</string>

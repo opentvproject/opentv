@@ -1125,6 +1125,9 @@
     <string name="mv_exit_full_screen">मल्टीव्यू पर वापस</string>
     <string name="mv_open_player">प्लेयर में खोलें</string>
     <string name="mv_layout_side_by_side">लेआउट: अगल-बगल</string>
+    <string name="mv_pip_small">पिक्चर इन पिक्चर · छोटा</string>
+    <string name="mv_pip_large">पिक्चर इन पिक्चर · बड़ा</string>
+    <string name="mv_move_inset">चित्र अगले कोने में ले जाएँ</string>
     <string name="mv_layout_one_plus_two">लेआउट: एक बड़ी, दो छोटी</string>
     <string name="mv_layout_one_plus_three">लेआउट: एक बड़ी, तीन छोटी</string>
     <string name="mv_layout_grid">लेआउट: चार का ग्रिड</string>

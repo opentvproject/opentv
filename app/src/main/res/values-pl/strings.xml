@@ -1162,6 +1162,9 @@
     <string name="mv_exit_full_screen">Wróć do Multiview</string>
     <string name="mv_open_player">Otwórz w odtwarzaczu</string>
     <string name="mv_layout_side_by_side">Układ: obok siebie</string>
+    <string name="mv_pip_small">Obraz w obrazie · Mały</string>
+    <string name="mv_pip_large">Obraz w obrazie · Duży</string>
+    <string name="mv_move_inset">Przenieś obraz do następnego rogu</string>
     <string name="mv_layout_one_plus_two">Układ: jedno duże, dwa małe</string>
     <string name="mv_layout_one_plus_three">Układ: jedno duże, trzy małe</string>
     <string name="mv_layout_grid">Układ: siatka czterech</string>

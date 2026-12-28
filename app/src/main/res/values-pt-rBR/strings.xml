@@ -1182,6 +1182,9 @@
     <string name="mv_exit_full_screen">Voltar à multitela</string>
     <string name="mv_open_player">Abrir no player</string>
     <string name="mv_layout_side_by_side">Layout: lado a lado</string>
+    <string name="mv_pip_small">Imagem na imagem · Pequena</string>
+    <string name="mv_pip_large">Imagem na imagem · Grande</string>
+    <string name="mv_move_inset">Mover a imagem para o próximo canto</string>
     <string name="mv_layout_one_plus_two">Layout: um grande, dois pequenos</string>
     <string name="mv_layout_one_plus_three">Layout: um grande, três pequenos</string>
     <string name="mv_layout_grid">Layout: grade de quatro</string>

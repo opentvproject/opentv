@@ -1163,6 +1163,9 @@
     <string name="mv_exit_full_screen">Späť do Multiview</string>
     <string name="mv_open_player">Otvoriť v prehrávači</string>
     <string name="mv_layout_side_by_side">Rozloženie: vedľa seba</string>
+    <string name="mv_pip_small">Obraz v obraze · Malý</string>
+    <string name="mv_pip_large">Obraz v obraze · Veľký</string>
+    <string name="mv_move_inset">Presunúť obraz do ďalšieho rohu</string>
     <string name="mv_layout_one_plus_two">Rozloženie: jedno veľké, dve malé</string>
     <string name="mv_layout_one_plus_three">Rozloženie: jedno veľké, tri malé</string>
     <string name="mv_layout_grid">Rozloženie: mriežka 2 × 2</string>

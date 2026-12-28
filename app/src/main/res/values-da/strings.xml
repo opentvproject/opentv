@@ -1124,6 +1124,9 @@
     <string name="mv_exit_full_screen">Tilbage til multiview</string>
     <string name="mv_open_player">Åbn i afspilleren</string>
     <string name="mv_layout_side_by_side">Layout: side om side</string>
+    <string name="mv_pip_small">Billede i billede · Lille</string>
+    <string name="mv_pip_large">Billede i billede · Stort</string>
+    <string name="mv_move_inset">Flyt billedet til næste hjørne</string>
     <string name="mv_layout_one_plus_two">Layout: én stor, to små</string>
     <string name="mv_layout_one_plus_three">Layout: én stor, tre små</string>
     <string name="mv_layout_grid">Layout: gitter med fire</string>

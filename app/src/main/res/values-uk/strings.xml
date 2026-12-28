@@ -1162,6 +1162,9 @@
     <string name="mv_exit_full_screen">Повернутися до мультиекрана</string>
     <string name="mv_open_player">Відкрити в плеєрі</string>
     <string name="mv_layout_side_by_side">Розкладка: поруч</string>
+    <string name="mv_pip_small">Картинка в картинці · Мала</string>
+    <string name="mv_pip_large">Картинка в картинці · Велика</string>
+    <string name="mv_move_inset">Перемістити вікно в наступний кут</string>
     <string name="mv_layout_one_plus_two">Розкладка: одне велике, два малих</string>
     <string name="mv_layout_one_plus_three">Розкладка: одне велике, три малих</string>
     <string name="mv_layout_grid">Розкладка: сітка з чотирьох</string>

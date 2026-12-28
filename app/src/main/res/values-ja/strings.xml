@@ -1106,6 +1106,9 @@
     <string name="mv_exit_full_screen">マルチビューに戻る</string>
     <string name="mv_open_player">プレーヤーで開く</string>
     <string name="mv_layout_side_by_side">レイアウト：横並び</string>
+    <string name="mv_pip_small">ピクチャー イン ピクチャー（小）</string>
+    <string name="mv_pip_large">ピクチャー イン ピクチャー（大）</string>
+    <string name="mv_move_inset">子画面を次の隅に移動</string>
     <string name="mv_layout_one_plus_two">レイアウト：大1・小2</string>
     <string name="mv_layout_one_plus_three">レイアウト：大1・小3</string>
     <string name="mv_layout_grid">レイアウト：4分割</string>

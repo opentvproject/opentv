@@ -1294,6 +1294,9 @@
     <string name="mv_exit_full_screen">Back to multiview</string>
     <string name="mv_open_player">Open in the player</string>
     <string name="mv_layout_side_by_side">Layout: side by side</string>
+    <string name="mv_pip_small">Picture in picture · Small</string>
+    <string name="mv_pip_large">Picture in picture · Large</string>
+    <string name="mv_move_inset">Move inset to next corner</string>
     <string name="mv_layout_one_plus_two">Layout: one large, two small</string>
     <string name="mv_layout_one_plus_three">Layout: one large, three small</string>
     <string name="mv_layout_grid">Layout: grid of four</string>

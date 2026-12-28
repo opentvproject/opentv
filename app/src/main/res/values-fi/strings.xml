@@ -1125,6 +1125,9 @@
     <string name="mv_exit_full_screen">Takaisin Multiview-näkymään</string>
     <string name="mv_open_player">Avaa soittimessa</string>
     <string name="mv_layout_side_by_side">Asettelu: rinnakkain</string>
+    <string name="mv_pip_small">Kuva kuvassa · Pieni</string>
+    <string name="mv_pip_large">Kuva kuvassa · Suuri</string>
+    <string name="mv_move_inset">Siirrä kuva seuraavaan kulmaan</string>
     <string name="mv_layout_one_plus_two">Asettelu: yksi iso, kaksi pientä</string>
     <string name="mv_layout_one_plus_three">Asettelu: yksi iso, kolme pientä</string>
     <string name="mv_layout_grid">Asettelu: 2 × 2 -ruudukko</string>

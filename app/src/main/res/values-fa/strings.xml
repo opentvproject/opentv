@@ -1125,6 +1125,9 @@
     <string name="mv_exit_full_screen">بازگشت به نمای چندگانه</string>
     <string name="mv_open_player">باز کردن در پخش‌کننده</string>
     <string name="mv_layout_side_by_side">چیدمان: کنار هم</string>
+    <string name="mv_pip_small">تصویر در تصویر · کوچک</string>
+    <string name="mv_pip_large">تصویر در تصویر · بزرگ</string>
+    <string name="mv_move_inset">انتقال تصویر به گوشه بعدی</string>
     <string name="mv_layout_one_plus_two">چیدمان: یکی بزرگ، دو تا کوچک</string>
     <string name="mv_layout_one_plus_three">چیدمان: یکی بزرگ، سه تا کوچک</string>
     <string name="mv_layout_grid">چیدمان: شبکه چهارتایی</string>
