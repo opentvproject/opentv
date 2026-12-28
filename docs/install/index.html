@@ -74,6 +74,7 @@
       <a href="../privacy/">Privacy</a>
       <a href="https://github.com/opentvproject/opentv">GitHub</a>
     </nav>
+    <div class="langs" role="navigation" aria-label="Languages" data-hint="Read this page in English"></div>
   </div>
 </header>
 <main id="main">
@@ -104,7 +105,7 @@
       <ol class="do">
         <li><b class="t">Get the Downloader app</b><p>Search for “Downloader” in the Play Store on your TV. It’s an orange icon, by <a href='https://www.aftvnews.com/downloader/'>AFTVnews</a>.</p></li>
         <li><b class="t">Let it install apps</b><p>Go to Settings → System → Apps → Security &amp; restrictions → Unknown sources and switch Downloader on. On older TVs it’s Settings → Device Preferences → Security &amp; restrictions. Can’t find it? Carry on: the TV asks when it’s needed and takes you there.</p></li>
-        <li><b class="t">Fetch OpenTV</b><p>Open Downloader and enter the Downloader code <b class="code">6398449</b>, or type this address:</p><div class="addr"><code id="a1" data-short>opentvproject.com/apk</code><button class="btn btn-small" type="button" data-copy="#a1" hidden>Copy</button></div><p>Both always lead to the newest version. Choose Go.</p></li>
+        <li><b class="t">Fetch OpenTV</b><p>Open Downloader and enter the Downloader code <b class="code">6398449</b>, or type this address:</p><div class="addr"><code id="a1" data-short>opentvproject.com/apk</code><button class="btn btn-small" type="button" data-copy="#a1" data-done="Copied" data-failed="Not possible here" hidden>Copy</button></div><p>Both always lead to the newest version. Choose Go.</p></li>
         <li><b class="t">Install it</b><p>When the download is finished, choose Install, then Done. Downloader offers to delete the file: go ahead, it isn’t needed any more.</p></li>
         <li><b class="t">Find it again</b><p>OpenTV is under Apps. If it isn’t on the home screen, look in Settings → Apps → See all apps.</p></li>
       </ol>
@@ -122,7 +123,7 @@
       <ol class="do">
         <li><b class="t">Get the Downloader app</b><p>Install <a href='https://www.aftvnews.com/downloader/'>Downloader</a> from Amazon’s Appstore.</p></li>
         <li><b class="t">Let it install apps</b><p>Go to Settings → My Fire TV → About and press OK on the name of your device seven times. Go back one page, open Developer options, then Install unknown apps, and switch Downloader on. On older sticks the switch is called Apps from Unknown Sources.</p></li>
-        <li><b class="t">Fetch OpenTV</b><p>Open Downloader and enter the Downloader code <b class="code">6398449</b>, or type this address:</p><div class="addr"><code id="a2" data-short>opentvproject.com/apk</code><button class="btn btn-small" type="button" data-copy="#a2" hidden>Copy</button></div><p>Both always lead to the newest version. Choose Go.</p></li>
+        <li><b class="t">Fetch OpenTV</b><p>Open Downloader and enter the Downloader code <b class="code">6398449</b>, or type this address:</p><div class="addr"><code id="a2" data-short>opentvproject.com/apk</code><button class="btn btn-small" type="button" data-copy="#a2" data-done="Copied" data-failed="Not possible here" hidden>Copy</button></div><p>Both always lead to the newest version. Choose Go.</p></li>
         <li><b class="t">Install it</b><p>When the download is finished, choose Install, then Done. Downloader offers to delete the file: go ahead, it isn’t needed any more.</p></li>
       </ol>
       <p class="note" style="margin-top:26px"><b>An older or smaller stick?</b> It takes its time with thousands of channels, above all the first time. <a href="../help/#slow">How to make it faster</a></p>
@@ -131,7 +132,7 @@
         <h2>Other TV boxes</h2>
         <p>Boxes that run Android but have no Play Store, or an old one.</p>
       <ol class="do">
-        <li><b class="t">Get the file onto the box</b><p>Open this address in the box’s browser, or in the Downloader app if you have it:</p><div class="addr"><code id="a3" data-short>opentvproject.com/apk</code><button class="btn btn-small" type="button" data-copy="#a3" hidden>Copy</button></div><p>You can also download the <a href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">APK</a> on a computer and carry it over on a USB stick.</p></li>
+        <li><b class="t">Get the file onto the box</b><p>Open this address in the box’s browser, or in the Downloader app if you have it:</p><div class="addr"><code id="a3" data-short>opentvproject.com/apk</code><button class="btn btn-small" type="button" data-copy="#a3" data-done="Copied" data-failed="Not possible here" hidden>Copy</button></div><p>You can also download the <a href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">APK</a> on a computer and carry it over on a USB stick.</p></li>
         <li><b class="t">Open it</b><p>Start the file from the browser’s downloads or from the box’s file manager. Android asks whether this app may install others. Allow it and choose Install.</p></li>
       </ol>
       <h3 style="margin-top:44px">If you know adb</h3>
@@ -142,7 +143,7 @@
         <h2>Phone or tablet</h2>
         <p>Any Android phone or tablet with Android 6.0 or newer.</p>
       <div class="btns" style="margin-top:20px"><a class="btn btn-main" href="https://play.google.com/store/apps/details?id=app.opentv">Open it on Google Play</a><a class="btn" href="https://github.com/opentvproject/opentv/releases/latest/download/opentv.apk">Download the APK</a></div>
-      <p class="ver"><span data-version>The APK is always the newest version</span></p>
+      <p class="ver"><span data-version="Version %1, %2 · %3 MB">The APK is always the newest version</span></p>
       <h3 style="margin-top:44px">With the APK</h3>
       <ol class="do">
         <li><b class="t">Download it</b><p>Your browser may warn you about the kind of file. It does that for every app that doesn’t come from the Play Store.</p></li>
@@ -227,6 +228,7 @@
           <li><a href="https://www.reddit.com/r/OpenTVProject/">Reddit: r/OpenTVProject</a></li>
           <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">How to help</a></li>
           <li><a href="https://github.com/opentvproject/opentv/issues">Ideas and open reports</a></li>
+          <li><a href="../thanks/">Everyone who helped</a></li>
         </ul>
       </div>
       <div>
@@ -242,6 +244,7 @@
       <p>OpenTV is a player. It comes without channels, playlists or films, has nothing to do with any provider, and can’t help you find one.</p>
       <p>OpenTV is free software under the <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. All channels, programmes, films and logos in the pictures are made up.</p>
       <p>The names of other products and services belong to their owners. They’re only here to say what OpenTV works with.</p>
+      <p data-translated>This translation was made with the help of a computer. If something reads oddly, <a href="https://github.com/opentvproject/opentv/issues/new/choose">tell us how to say it better</a>.</p>
     </div>
   </div>
 </footer>
