@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "pętla zapętlanie przewijanie w kółko koniec listy góra dół"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "W przewodniku Dół na ostatnim kanale prowadzi do pierwszego, a Góra na pierwszym do ostatniego."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "W przewodniku i na liście kanałów w odtwarzaczu Dół na ostatnim kanale prowadzi do pierwszego, a Góra na pierwszym do ostatniego."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

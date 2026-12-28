@@ -3526,7 +3526,7 @@ msgstr "حسب جهازك"
 
 #: settings/#interface-mode
 msgid "{TV} is laid out for a remote and a sofa, {Phone / tablet} for your fingers. In TV mode the list of categories stays out of the way until you press left, a text box waits until you press OK, and a new provider can be set up from your phone."
-msgstr "صُمّم وضع «{TV}» لجهاز التحكم والأريكة، ووضع «{Phone / tablet}» لأصابعك. في وضع التلفزيون تبقى قائمة الفئات مخفية حتى تضغط يسار، وتنتظر خانة الكتابة حتى تضغط OK، ويمكن إعداد مزوّد جديد من هاتفك."
+msgstr "صُمّم وضع «{TV}» لجهاز التحكم والأريكة، ووضع «{Phone / tablet}» لأصابعك. في وضع التلفزيون تبقى قائمة الفئات مخفية حتى تضغط يمين، وتنتظر خانة الكتابة حتى تضغط OK، ويمكن إعداد مزوّد جديد من هاتفك."
 
 #: settings/#interface-mode
 msgid "A box or stick that tells its apps it is a phone."
@@ -3746,7 +3746,7 @@ msgstr "قنوات أكثر على الشاشة تصغير الدليل صفوف
 
 #: settings/#compact-guide
 msgid "Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡."
-msgstr "صفوف أقصر لتتسع قنوات أكثر، ومساحة أكبر للوصف. وتبقى القائمة الجانبية مخفية حتى تضغط يسار على جهاز التحكم أو تلمس ≡."
+msgstr "صفوف أقصر لتتسع قنوات أكثر، ومساحة أكبر للوصف. وتبقى القائمة الجانبية مخفية حتى تضغط يمين على جهاز التحكم أو تلمس ≡."
 
 #: settings/#compact-guide
 msgid "TVs and other wide screens."
@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "من آخر قناة إلى أول قناة تكرار القائمة نهاية القائمة الرجوع للأعلى يرجع"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "في الدليل، ينقلك زر أسفل عند آخر قناة إلى الأولى، وزر أعلى عند الأولى إلى الأخيرة."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "في الدليل وفي قائمة القنوات في المشغّل، ينقلك زر أسفل عند آخر قناة إلى الأولى، وزر أعلى عند الأولى إلى الأخيرة."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."
@@ -3792,7 +3792,7 @@ msgstr "{Settings} ← {Display & playback}، ضمن {Guide}. على التلف�
 
 #: settings/#jump-from-last-to-first
 msgid "For the buttons above the guide, press Right and then Up. Hold the key down, and it stops at the end of the list."
-msgstr "للوصول إلى الأزرار فوق الدليل، اضغط يمين ثم أعلى. وإذا أبقيت الزر مضغوطًا، توقف عند نهاية القائمة."
+msgstr "للوصول إلى الأزرار فوق الدليل، اضغط يسار ثم أعلى. وإذا أبقيت الزر مضغوطًا، توقف عند نهاية القائمة."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-preview-channel

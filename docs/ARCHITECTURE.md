@@ -81,6 +81,10 @@ scratch. It fixes nothing. The next refresh fails the same way.
    download. Every query that reads listings or guide channels to show or match them carries
    `GUIDE_ON` (in `Daos.kt`); a new one needs it too. Channels are matched again after each switch.
    What is hidden is still pruned by age, on every sync, even one in which nothing succeeds.
+5. **Two guides that have a channel under the same id show it once.** The guides of two accounts with
+   one provider do. The viewer's own guide goes first, then the providers', then the built-in ones, and
+   the next one only fills in where the one before has nothing. That is `GUIDE_BEST`, and a query that
+   reads programmes to show or record them needs it as well.
 
 Guides are updated in one place, `GuideUpdates`: the refresh at launch, the one in the background and
 the buttons in Settings → TV guide all put guides in its queue. They are downloaded one at a time, so

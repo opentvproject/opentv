@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "ループ 端 最後 最初 一周 スクロール 一番下 一番上 巡回"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "番組表で、最後のチャンネルで下を押すと最初へ、最初で上を押すと最後へ移動します。"
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "番組表とプレーヤーのチャンネルリストでは、最後のチャンネルで下を押すと最初へ、最初で上を押すと最後へ移動します。"
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

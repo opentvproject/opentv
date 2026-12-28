@@ -39,6 +39,10 @@ import kotlinx.coroutines.flow.Flow
 /** Rows per upsert statement. Keeps a 40,000-channel playlist from building one huge query. */
 private const val UPSERT_CHUNK = 500
 
+/** Search candidates carry no posters, plots, stream URLs or guide metadata. */
+data class ChannelSearchCandidate(val id: Long, val sourceId: Long, val categoryId: String?, val name: String, val displayName: String)
+data class TitleSearchCandidate(val id: Long, val name: String)
+
 /*
  * Rows belonging to a provider the user has switched off, or whose channels / movies / series they
  * have left out, stay on disk (favourites and renames intact) but are kept out of every list and
@@ -56,6 +60,31 @@ private const val SERIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled
  * SQLite goes on using the time and channel indexes, which these queries depend on.
  */
 private const val GUIDE_ON = "feedId NOT IN (SELECT id FROM epg_feeds WHERE enabled = 0)"
+
+/** The lowest goes first: the viewer's own guides, then the providers', the built-in ones last, and the older of two alike. */
+private const val GUIDE_RANK = "builtIn * 2000000 + (url IS NULL) * 1000000 + id"
+
+/**
+ * Two guides can have the same channel under the same id, as the guides of two accounts with one provider
+ * do. Shown together, everything would be there twice, one after the other. So a programme counts only where
+ * no guide that goes before its own ([GUIDE_RANK]) has anything on the channel at that time. Where that one
+ * has nothing, the others fill in.
+ *
+ * It looks something up for every programme that is read, so it stands after every other condition.
+ */
+private const val GUIDE_BEST = """
+    ((SELECT COUNT(*) FROM epg_feeds WHERE enabled = 1) < 2 OR NOT EXISTS (
+        SELECT 1 FROM epg_feeds AS better
+        WHERE id IN (SELECT id FROM epg_feeds WHERE enabled = 1)
+          AND $GUIDE_RANK < (SELECT $GUIDE_RANK FROM epg_feeds WHERE id = programmes.feedId)
+          AND (
+            SELECT other.endUtcMillis FROM programmes AS other
+            WHERE other.feedId = better.id AND other.epgChannelId = programmes.epgChannelId
+              AND other.startUtcMillis < programmes.endUtcMillis
+            ORDER BY other.startUtcMillis DESC LIMIT 1
+          ) > programmes.startUtcMillis
+    ))
+"""
 
 /**
  * Not in a category the viewer has hidden either: `:closed` holds those, as
@@ -243,7 +272,7 @@ interface ChannelDao {
      */
     @Query(
         """
-        SELECT * FROM channels
+        SELECT id, sourceId, categoryId, name, displayName FROM channels
         WHERE (:includeHidden = 1 OR hidden = 0) AND $LIVE_ON
           AND (displayName LIKE '%' || :pattern || '%' OR name LIKE '%' || :pattern || '%')
         ORDER BY (displayName LIKE '%' || :typed || '%' OR name LIKE '%' || :typed || '%') DESC,
@@ -251,7 +280,7 @@ interface ChannelDao {
         LIMIT :limit
         """
     )
-    fun searchLoose(pattern: String, typed: String, includeHidden: Boolean, limit: Int): Flow<List<Channel>>
+    fun searchLoose(pattern: String, typed: String, includeHidden: Boolean, limit: Int): Flow<List<ChannelSearchCandidate>>
 
     /** Like [search] but keeps hidden channels in — the channel manager needs them to unhide. */
     @Query(
@@ -413,6 +442,9 @@ interface ChannelDao {
 
     @Query("SELECT * FROM channels WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<Channel>
+
+    @Query("SELECT * FROM channels WHERE id IN (:ids) AND (:includeHidden = 1 OR hidden = 0) AND $LIVE_ON")
+    suspend fun searchByIds(ids: List<Long>, includeHidden: Boolean): List<Channel>
 
     /** Which guide each visible television channel could go by; see [GuideLinkRow]. */
     @Query(
@@ -809,7 +841,7 @@ interface ProgrammeDao {
         """
         SELECT * FROM programmes
         WHERE endUtcMillis > :fromUtcMillis
-          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON
+          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         ORDER BY epgChannelId, startUtcMillis
         """
     )
@@ -826,7 +858,7 @@ interface ProgrammeDao {
         SELECT * FROM programmes
         WHERE epgChannelId IN (:channelIds)
           AND endUtcMillis > :fromUtcMillis
-          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON
+          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         """
     )
     fun observeWindowFor(channelIds: List<String>, fromUtcMillis: Long, toUtcMillis: Long): Flow<List<Programme>>
@@ -835,7 +867,7 @@ interface ProgrammeDao {
     @Query(
         """
         SELECT * FROM programmes
-        WHERE startUtcMillis <= :nowUtcMillis AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON
+        WHERE startUtcMillis <= :nowUtcMillis AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         """
     )
     fun observeNow(nowUtcMillis: Long): Flow<List<Programme>>
@@ -843,7 +875,7 @@ interface ProgrammeDao {
     @Query(
         """
         SELECT * FROM programmes
-        WHERE epgChannelId = :channelId AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON
+        WHERE epgChannelId = :channelId AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         ORDER BY startUtcMillis LIMIT :limit
         """
     )
@@ -862,7 +894,7 @@ interface ProgrammeDao {
         SELECT * FROM programmes
         WHERE epgChannelId = :channelId
           AND endUtcMillis <= :nowUtcMillis
-          AND endUtcMillis > :sinceUtcMillis AND $GUIDE_ON
+          AND endUtcMillis > :sinceUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
         ORDER BY startUtcMillis DESC
         LIMIT :limit
         """
@@ -870,20 +902,34 @@ interface ProgrammeDao {
     suspend fun finished(channelId: String, nowUtcMillis: Long, sinceUtcMillis: Long, limit: Int): List<Programme>
 
     /**
-     * Guide search: programmes not yet over whose title or description contains the pattern,
-     * soonest first. A LIKE scan rather than an index: it runs once per settled query, over a
-     * table pruned to the retention window, and full-text search would double the guide's size.
+     * Guide search: programmes not yet over whose title contains the pattern, soonest first. A LIKE
+     * scan rather than an index: it runs once per settled query, over a table pruned to the
+     * retention window, and full-text search would double the guide's size.
+     *
+     * The titles have a pass of their own, for in a guide of 400,000 programmes that takes a tenth of
+     * the time that the descriptions take. The `+` makes it one pass over the file; see below.
      */
     @Query(
         """
         SELECT * FROM programmes
-        WHERE endUtcMillis > :afterUtcMillis
-          AND (title LIKE :pattern ESCAPE '\' OR description LIKE :pattern ESCAPE '\') AND $GUIDE_ON
+        WHERE +endUtcMillis > :afterUtcMillis AND title LIKE :pattern ESCAPE '\' AND $GUIDE_ON AND $GUIDE_BEST
         ORDER BY startUtcMillis
         LIMIT :limit
         """
     )
-    suspend fun search(pattern: String, afterUtcMillis: Long, limit: Int): List<Programme>
+    suspend fun searchTitles(pattern: String, afterUtcMillis: Long, limit: Int): List<Programme>
+
+    /** The rest of what a search finds: programmes that have the pattern in their description only. */
+    @Query(
+        """
+        SELECT * FROM programmes
+        WHERE +endUtcMillis > :afterUtcMillis
+          AND description LIKE :pattern ESCAPE '\' AND title NOT LIKE :pattern ESCAPE '\' AND $GUIDE_ON AND $GUIDE_BEST
+        ORDER BY startUtcMillis
+        LIMIT :limit
+        """
+    )
+    suspend fun searchDescriptions(pattern: String, afterUtcMillis: Long, limit: Int): List<Programme>
 
     // ---- Reading through the whole guide (the Sports page) ----
     //
@@ -907,7 +953,7 @@ interface ProgrammeDao {
         FROM programmes
         WHERE id >= :fromId AND id <= :upToId AND category NOT IN (:categories)
           AND +endUtcMillis > :endsAfter AND startUtcMillis >= :startsFrom AND startUtcMillis < :startsBefore
-          AND $GUIDE_ON
+          AND $GUIDE_ON AND $GUIDE_BEST
         """
     )
     suspend fun airingsNotFiledUnder(
@@ -938,11 +984,14 @@ interface ProgrammeDao {
         startsBefore: Long,
     ): List<TitleRow>
 
-    /** Callers chunk [ids], which come from the queries above and so from guides that are on. */
+    /**
+     * Callers chunk [ids], which come from the queries above and so from guides that are on. The bare titles
+     * can be from any of those: only the few that are picked out are worth the look at the better guides.
+     */
     @Query(
         """
         SELECT id, epgChannelId, startUtcMillis, endUtcMillis, title, category, substr(description, 1, :aboutLength) AS about
-        FROM programmes WHERE id IN (:ids)
+        FROM programmes WHERE id IN (:ids) AND $GUIDE_BEST
         """
     )
     suspend fun airings(ids: List<Long>, aboutLength: Int): List<AiringRow>
@@ -1056,12 +1105,12 @@ interface MovieDao {
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT * FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_OPEN
+        SELECT id, name FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_OPEN
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """
     )
-    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<Movie>>
+    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<TitleSearchCandidate>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query(
@@ -1155,6 +1204,9 @@ interface MovieDao {
     @Query("SELECT * FROM movies WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<Movie>
 
+    @Query("SELECT * FROM movies WHERE id IN (:ids) AND $MOVIES_OPEN")
+    suspend fun searchByIds(ids: List<Long>, closed: String): List<Movie>
+
     /** Stream URL is the cross-device key: the same film has the same URL on the same provider. */
     @Query("SELECT * FROM movies WHERE streamUrl = :url LIMIT 1")
     suspend fun byStreamUrl(url: String): Movie?
@@ -1241,6 +1293,9 @@ interface SeriesDao {
     @Query("SELECT * FROM series WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<Series>
 
+    @Query("SELECT * FROM series WHERE id IN (:ids) AND $SERIES_OPEN")
+    suspend fun searchByIds(ids: List<Long>, closed: String): List<Series>
+
     @Query(
         """
         SELECT * FROM series
@@ -1257,12 +1312,12 @@ interface SeriesDao {
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT * FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_OPEN
+        SELECT id, name FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_OPEN
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """
     )
-    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<Series>>
+    fun searchLoose(pattern: String, typed: String, closed: String, limit: Int): Flow<List<TitleSearchCandidate>>
 
     /** Newest-first, for the "Recently Added" home row. Reactive so it fills in as VOD sync lands. */
     @Query(
@@ -1660,6 +1715,10 @@ interface RecordingDao {
         """
     )
     suspend fun countForRuleAt(ruleId: Long, channelId: Long, startMillis: Long): Int
+
+    /** Everything a series link has booked or recorded on a channel, and what is being recorded there anyway. */
+    @Query("SELECT * FROM recordings WHERE channelId = :channelId AND (seriesRuleId = :ruleId OR status = 'RECORDING')")
+    suspend fun ofRule(ruleId: Long, channelId: Long): List<Recording>
 
     /** Any live/scheduled booking for this exact airing (same channel + start) — for manual de-dup. */
     @Query(

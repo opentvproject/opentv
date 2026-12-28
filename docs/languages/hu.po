@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "körbe körkörös végtelen görgetés vége eleje alja teteje"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "A műsorújságban az utolsó csatornán a Le az elsőre, az elsőn a Fel az utolsóra visz."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "A műsorújságban és a lejátszó csatornalistájában az utolsó csatornán a Le az elsőre, az elsőn a Fel az utolsóra visz."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

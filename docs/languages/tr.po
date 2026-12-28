@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "döngü başa sar sonsuz kaydırma en üst en alt dönme dönsün sonra"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "Rehberde son kanaldayken Aşağı ilk kanala, ilk kanaldayken Yukarı son kanala gider."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "Rehberde ve oynatıcının kanal listesinde, son kanaldayken Aşağı ilk kanala, ilk kanaldayken Yukarı son kanala gider."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

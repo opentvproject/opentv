@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "loopa varva runt ändlös rulla slut början sista första hoppar börjar om"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "I guiden går Ned på den sista kanalen till den första, och Upp på den första går till den sista."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "I guiden och i spelarens kanallista går Ned på den sista kanalen till den första, och Upp på den första går till den sista."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

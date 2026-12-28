@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "วนรอบ เลื่อนต่อ บนสุด ล่างสุด ช่องสุดท้าย ช่องแรก loop วนช่อง วนกลับ"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "ในผังรายการ กดลงที่ช่องสุดท้ายจะไปช่องแรก และกดขึ้นที่ช่องแรกจะไปช่องสุดท้าย"
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "ในผังรายการและในรายชื่อช่องของเครื่องเล่น กดลงที่ช่องสุดท้ายจะไปช่องแรก และกดขึ้นที่ช่องแรกจะไปช่องสุดท้าย"
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

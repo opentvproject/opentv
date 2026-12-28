@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "schleife umlaufend endlos scrollen ende anfang unten oben"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "Im Guide führt Runter auf dem letzten Sender zum ersten und Hoch auf dem ersten zum letzten."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "Im Guide und in der Senderliste im Player führt Runter auf dem letzten Sender zum ersten und Hoch auf dem ersten zum letzten."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

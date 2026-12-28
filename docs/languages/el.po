@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "κυκλική κύλιση από το τέλος στην αρχή λίστα πάνω κάτω"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "Στον οδηγό, το Κάτω στο τελευταίο κανάλι οδηγεί στο πρώτο και το Πάνω στο πρώτο οδηγεί στο τελευταίο."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "Στον οδηγό και στη λίστα καναλιών στον player, το Κάτω στο τελευταίο κανάλι οδηγεί στο πρώτο και το Πάνω στο πρώτο οδηγεί στο τελευταίο."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

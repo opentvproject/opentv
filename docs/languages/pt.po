@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "circular deslocar sem fim dar a volta primeiro último topo fundo"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "No guia, Baixo no último canal leva ao primeiro, e Cima no primeiro leva ao último."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "No guia e na lista de canais do leitor, Baixo no último canal leva ao primeiro, e Cima no primeiro leva ao último."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

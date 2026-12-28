@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "buclă circular derulare la nesfârșit capăt sus jos început infinită revine salt"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "În ghid, Jos pe ultimul canal duce la primul, iar Sus pe primul duce la ultimul."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "În ghid și în lista de canale din player, Jos pe ultimul canal duce la primul, iar Sus pe primul duce la ultimul."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

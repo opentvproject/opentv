@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "dokola slučka posledný prvý kanál začiatok koniec zoznamu loop"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "V programe vedie Dole na poslednom kanáli na prvý a Hore na prvom na posledný."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "V programe a v zozname kanálov v prehrávači vedie Dole na poslednom kanáli na prvý a Hore na prvom na posledný."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

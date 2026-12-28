@@ -21,11 +21,11 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -57,6 +57,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -386,8 +387,10 @@ fun MultiviewScreen(
                     showLabels = !zoomed,
                     onTap = { activate(index) },
                     onLongPress = { state = state.copy(focused = index); dialog = MvDialog.TileMenu },
+                    // From the left in every language: the arrow keys go by these places.
                     modifier = Modifier
-                        .offset(x = maxWidth * rect.left, y = maxHeight * rect.top)
+                        .align(AbsoluteAlignment.TopLeft)
+                        .absoluteOffset(x = maxWidth * rect.left, y = maxHeight * rect.top)
                         .size(maxWidth * rect.width, maxHeight * rect.height),
                 )
             }
@@ -585,7 +588,7 @@ private fun Tile(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        if (tileState.refused) tileState.message
+                        if (tileState.refused || tileState.formatError) tileState.message
                         else stringResource(if (connectionLimit) R.string.mv_tile_limit else R.string.mv_tile_failed),
                         color = Color.White,
                         style = MaterialTheme.typography.bodyMedium,

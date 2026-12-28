@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "по кругу зациклить список листать с конца в начало конец списка прокрутка"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "В телегиде Вниз на последнем канале ведёт к первому, а Вверх на первом — к последнему."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "В телегиде и в списке каналов плеера Вниз на последнем канале ведёт к первому, а Вверх на первом — к последнему."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

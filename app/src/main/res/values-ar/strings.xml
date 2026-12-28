@@ -175,7 +175,7 @@
     <string name="settings_channel_numbers_title">أرقام القنوات</string>
     <string name="settings_channel_numbers_subtitle">رقم أمام كل قناة. إذا لم يوفّر مزوّدك أرقامًا، يعدّ OpenTV القنوات في القائمة. أثناء المشاهدة، أدخل رقمًا بجهاز التحكم للانتقال إلى تلك القناة.</string>
     <string name="settings_guide_goes_round_title">الانتقال من آخر قناة إلى الأولى</string>
-    <string name="settings_guide_goes_round_subtitle">في الدليل، ينقلك زر أسفل عند آخر قناة إلى القناة الأولى، وزر أعلى عند الأولى إلى الأخيرة. للوصول إلى الأزرار فوق الدليل، اضغط يمين ثم أعلى.</string>
+    <string name="settings_guide_goes_round_subtitle">في الدليل وفي قائمة القنوات في المشغّل، ينقلك زر أسفل عند آخر قناة إلى القناة الأولى، وزر أعلى عند الأولى إلى الأخيرة. للوصول إلى الأزرار فوق الدليل، اضغط يسار ثم أعلى.</string>
     <string name="settings_live_preview_title">المعاينة المباشرة في الدليل</string>
     <string name="settings_live_preview_subtitle">تشغيل البث المباشر في لوحة المعاينة. أوقف هذا الخيار إذا كان الدليل يتقطع على جهاز أقدم.</string>
     <string name="settings_preview_sound_title">صوت المعاينة</string>
@@ -410,7 +410,7 @@
     <string name="channels_manager_all_sources">جميع المصادر</string>
     <string name="channels_manager_source_header">المصدر</string>
     <string name="channels_manager_categories_header">الفئات</string>
-    <string name="channels_manager_pick_category">اختر فئة من اليسار لعرض قنواتها.</string>
+    <string name="channels_manager_pick_category">اختر فئة من اليمين لعرض قنواتها.</string>
     <string name="channels_manager_empty_category">لا توجد قنوات في هذه الفئة.</string>
     <string name="channels_manager_no_channels">لا توجد قنوات بعد. أضف مزوّد خدمة أولًا.</string>
     <string name="channels_hidden">مخفي</string>

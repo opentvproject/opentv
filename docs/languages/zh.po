@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "循环 首尾相接 滚动到头 最后一个 第一个 回到顶部 翻到底"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "节目单里，在最后一个频道按“下”键会跳到第一个，在第一个频道按“上”键会跳到最后一个。"
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "在节目单和播放器的频道列表里，在最后一个频道按“下”键会跳到第一个，在第一个频道按“上”键会跳到最后一个。"
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

@@ -149,6 +149,7 @@ class PlayerController(
             val message: String,
             val canRetry: Boolean,
             val refused: Boolean = false,
+            val formatError: Boolean = false,
         ) : State
     }
 
@@ -321,6 +322,9 @@ class PlayerController(
      * channel stays tuned, so a reconnect or a manual retry goes straight to what worked.
      */
     private var hlsFallbackUrl: String? = null
+
+    // Reconnect a mislabelled live channel as raw media until the viewer retries or retunes.
+    private var progressiveFallbackUrl: String? = null
 
     private val liveTargetPreferences = context.getSharedPreferences(
         LIVE_TARGET_PREFERENCES,
@@ -589,18 +593,23 @@ class PlayerController(
                         playConverted(request, PlaybackErrors.describe(appContext, error))
                         return
                     }
+                    val item = player.currentMediaItem?.localConfiguration
                     val asHlsFallback = request != null && hlsFallbackUrl == request.url
                     val recovery = StreamFormat.recoveryFor(
                         errorCode = error.errorCode,
                         cause = error.cause,
-                        declaredMimeType = player.currentMediaItem?.localConfiguration?.mimeType,
+                        declaredMimeType = item?.mimeType,
                         isHlsFallback = asHlsFallback,
                         wasOn = wasOn,
+                        allowProgressive = request != null && loaded?.url == request.url && request.isLive &&
+                            request.bufferOf == null && request.served == null && !audioOnly &&
+                            !currentReachedReady && item?.drmConfiguration == null,
                     )
-                    if (recovery == StreamFormat.Recovery.RETRY_AS_HLS && request != null) {
-                        // Not a failure the viewer needs to see yet: the same address, read as
-                        // what it most likely is. The spinner stays up.
-                        hlsFallbackUrl = request.url
+                    val retryAsHls = recovery == StreamFormat.Recovery.RETRY_AS_HLS
+                    if (request != null && (retryAsHls || recovery == StreamFormat.Recovery.RETRY_AS_PROGRESSIVE)) {
+                        // Keep the spinner up and reuse the original address and headers.
+                        if (retryAsHls) hlsFallbackUrl = request.url
+                        else progressiveFallbackUrl = request.url
                         this@PlayerController.play(request, debounce = false, null, restart = true, afresh = false)
                         return
                     }
@@ -613,7 +622,10 @@ class PlayerController(
                         else -> PlaybackErrors.describe(appContext, error)
                     }
                     if (request != null && recovery == StreamFormat.Recovery.RESTART && restart(request, message)) return
-                    _state.value = State.Error(request?.title.orEmpty(), message, canRetry = false)
+                    _state.value = State.Error(
+                        request?.title.orEmpty(), message, canRetry = false,
+                        formatError = !wasOn && StreamFormat.isParsingError(error.errorCode, error.cause),
+                    )
                 }
             })
         }
@@ -722,6 +734,7 @@ class PlayerController(
             currentReachedReady = false
             linkWorked = false
             if (hlsFallbackUrl != request.url) hlsFallbackUrl = null
+            if (!restart || progressiveFallbackUrl != request.url) progressiveFallbackUrl = null
             val opened = open(request, afresh) ?: return@launch
             diagnostics?.onOpened(opened.url)
             loaded = Loaded(request.url, opened.url)
@@ -740,10 +753,13 @@ class PlayerController(
             val mediaItem = MediaItem.Builder()
                 .setUri(spec.url)
                 .apply {
-                    // Declared when the address says HLS without ending in `.m3u8`, or after it
-                    // failed as a plain file; otherwise Media3 works it out from the address.
-                    val mimeType = if (hlsFallbackUrl == request.url) MimeTypes.APPLICATION_M3U8
-                    else StreamFormat.declaredMimeType(spec.url)
+                    // An explicit progressive type overrides the .m3u8 suffix. The extractors
+                    // still sniff the response, including after an HTTP redirect.
+                    val mimeType = when (request.url) {
+                        progressiveFallbackUrl -> MimeTypes.VIDEO_MP2T
+                        hlsFallbackUrl -> MimeTypes.APPLICATION_M3U8
+                        else -> StreamFormat.declaredMimeType(spec.url)
+                    }
                     mimeType?.let(::setMimeType)
                     drmConfigurationFor(spec)?.let(::setDrmConfiguration)
                     if (spec.isClearKey && !spec.licenseIsUrl) spec.clearKeyJson()?.let { setTag(ClearKeySet(it)) }
@@ -1096,8 +1112,9 @@ class PlayerController(
     private fun liveTargetKey(channelId: Long): String = "channel_$channelId"
 
     private fun usesAdaptiveHlsPolicy(request: Request): Boolean =
-        AdaptiveLivePolicy.appliesTo(request.isLive, StreamSpec.parse(address ?: request.url).url) ||
-            (request.isLive && hlsFallbackUrl == request.url)
+        progressiveFallbackUrl != request.url &&
+            (AdaptiveLivePolicy.appliesTo(request.isLive, StreamSpec.parse(address ?: request.url).url) ||
+                (request.isLive && hlsFallbackUrl == request.url))
 
     /**
      * What Media3 needs to know about a protected stream. ClearKey keys in the playlist still

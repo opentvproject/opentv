@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "loputon selaus kierrä ympäri alusta loppuun viimeinen ensimmäinen listan alkuun"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "Kun painat oppaassa alas viimeisen kanavan kohdalla, pääset ensimmäiselle, ja kun painat ylös ensimmäisen kohdalla, pääset viimeiselle."
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "Kun painat oppaassa tai soittimen kanavalistassa alas viimeisen kanavan kohdalla, pääset ensimmäiselle, ja kun painat ylös ensimmäisen kohdalla, pääset viimeiselle."
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."

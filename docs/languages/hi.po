@@ -3779,8 +3779,8 @@ msgid "loop wrap around endless circular scroll end top bottom"
 msgstr "लूप आखिरी से पहले चैनल गोल घूमना scroll wrap around loop last start"
 
 #: settings/#jump-from-last-to-first
-msgid "In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last."
-msgstr "गाइड में आखिरी चैनल पर नीचे दबाने से पहला चैनल आता है, और पहले पर ऊपर दबाने से आखिरी।"
+msgid "In the guide and in the player’s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last."
+msgstr "गाइड में और प्लेयर की चैनल सूची में आखिरी चैनल पर नीचे दबाने से पहला चैनल आता है, और पहले पर ऊपर दबाने से आखिरी।"
 
 #: settings/#jump-from-last-to-first
 msgid "Long lists: the last channels are one press away."
