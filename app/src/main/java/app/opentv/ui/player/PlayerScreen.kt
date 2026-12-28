@@ -84,6 +84,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -232,6 +233,9 @@ fun PlayerScreen(
     // the buffering rescue) has moved to another copy of the channel, which has its own id and no
     // row of its own — channel up/down must still step from the row they were on.
     var queueId by remember { mutableStateOf<Long?>(null) }
+    // The route still names the first channel even if the viewer has since zapped.
+    // Keep the actual stream and its queue row on this back-stack entry only.
+    var multiviewReturn by rememberSaveable(channelId, asked) { mutableStateOf<LongArray?>(null) }
     // A better copy of the struggling channel, on offer until taken, dismissed or timed out.
     var suggestion by remember { mutableStateOf<StreamSuggestion?>(null) }
     // Set briefly after the app changed copy by itself, so the change is explained.
@@ -614,19 +618,24 @@ fun PlayerScreen(
     }
 
     LaunchedEffect(channelId, asked) {
-        val id = channelId ?: return@LaunchedEffect
+        val route = channelId ?: return@LaunchedEffect
+        val saved = multiviewReturn?.takeIf { it[0] == route && it[1] == asked }
+        multiviewReturn = null
+        val returning = saved?.get(2)?.takeIf { graph.catalogRepository.mayList(it) }
+            ?.let { graph.catalogRepository.channel(it) }
+        val id = if (returning != null) saved[3] else route
         // For when a reminder leads here while another channel is on: nothing of that stays in the way.
         tuneJob?.cancel()
         (queueId ?: currentId)?.let { if (it != id) previousId = it }
         channelListVisible = false
         numberPadVisible = false
         numberEntry = ""
-        val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
+        val channel = returning ?: graph.catalogRepository.channel(id) ?: return@LaunchedEffect
         if (belongsToRadio(channel)) {
             onOpenStation(channel)
             return@LaunchedEffect
         }
-        val pick = graph.diagnostics.preferredCopy(channel)
+        val pick = returning ?: graph.diagnostics.preferredCopy(channel)
         val list = graph.catalogRepository.variants(pick)
         variants = if (list.none { it.id == pick.id }) list + pick else list
         queueId = id
@@ -1348,7 +1357,9 @@ fun PlayerScreen(
                             // tiles never compete with it for the provider's connections.
                             timeshift.leave()
                             liveSession.stop()
-                            app.opentv.multiview.MultiviewRequests.add(context, currentId ?: queueId ?: 0L)
+                            val playing = currentId ?: queueId ?: channelId ?: return@ChipSpec
+                            multiviewReturn = longArrayOf(channelId ?: playing, asked, playing, queueId ?: playing)
+                            app.opentv.multiview.MultiviewRequests.add(context, playing)
                         })
                     }
                     if (castAvailable) {

@@ -90,6 +90,24 @@ class CopyPickerTest {
     }
 
     @Test
+    fun `a stalled regional feed cannot switch to another region with the same normalized name`() {
+        val local = hd.copy(epgChannelId = "Sport1.nz", categoryId = "local")
+        val foreign = fhd.copy(epgChannelId = "Sport1.de", categoryId = "foreign")
+        val scores = listOf(tested(3, 0.3), tested(2, 2.5)).associateBy { it.channelId }
+        assertThat(DiagnosticsRepository.preferredAmong(local, listOf(local, foreign), scores)).isEqualTo(local)
+        val better = foreign.copy(epgChannelId = " sport1.NZ ")
+        assertThat(DiagnosticsRepository.preferredAmong(local, listOf(local, better), scores)).isEqualTo(better)
+    }
+
+    @Test
+    fun `a missing guide ID does not establish a match between unrelated categories`() {
+        val local = hd.copy(categoryId = "local")
+        val foreign = fhd.copy(categoryId = "foreign")
+        val scores = listOf(tested(3, 0.3), tested(2, 2.5)).associateBy { it.channelId }
+        assertThat(DiagnosticsRepository.preferredAmong(local, listOf(local, foreign), scores)).isEqualTo(local)
+    }
+
+    @Test
     fun `another provider and the plus channel are never substituted`() {
         val plus = copy(5, 30, name = "Sky Sports+")
         val other = copy(6, 30, sourceId = 2)

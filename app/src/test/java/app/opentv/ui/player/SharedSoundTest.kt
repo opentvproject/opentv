@@ -159,6 +159,21 @@ class SharedSoundTest {
     }
 
     @Test
+    fun `back from multiview keeps the stream selected after opening the player`() {
+        openGuide()
+        openFullScreen()
+        app.press(KEYCODE_CHANNEL_DOWN)
+        app.waitFor("the second channel") { settings.lastChannelId == 2L && player.isPlaying && "/2" in server.paths }
+        app.press(KEYCODE_DPAD_CENTER)
+        app.tap("Multiview")
+        app.waitFor("the tile") { !player.isPlaying && shows("Quay") }
+        app.press(KEYCODE_BACK)
+        app.waitFor("the player again") { player.isPlaying }
+        assertThat(settings.lastChannelId).isEqualTo(2)
+        assertThat(server.paths.last()).isEqualTo("/2")
+    }
+
+    @Test
     fun `a channel pauses for a call and goes on after it`() {
         openGuide()
         openFullScreen()
