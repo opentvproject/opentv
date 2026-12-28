@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.width
 import app.opentv.ui.isCompactWidth
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -96,6 +97,7 @@ import androidx.compose.ui.window.Dialog
 import app.opentv.R
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import app.opentv.core.AppSettings
 import app.opentv.core.GuideFit
@@ -121,6 +123,7 @@ import app.opentv.ui.RecordingBackgroundPrompt
 import app.opentv.ui.KeepInView
 import app.opentv.ui.LazyListDpadFocus
 import app.opentv.ui.LocalNavRailNeighbour
+import app.opentv.ui.isTowardsStart
 import app.opentv.ui.ownedDpadItem
 import app.opentv.ui.ownedDpadSteps
 import app.opentv.ui.sports.SportsPage
@@ -353,6 +356,7 @@ fun HomeScreen(
     }
 
     val directionRepeatGate = remember { GuideDirectionRepeatGate() }
+    val layoutDirection = LocalLayoutDirection.current
 
     // ---- Explicit d-pad routes into the guide ------------------------------------------------
     // Left to Compose's spatial search, RIGHT from the category rail and DOWN from the preview
@@ -365,7 +369,7 @@ fun HomeScreen(
     // focusable either, so LEFT from the preview pane reaches the side rail instead of an entry
     // nobody can see; LEFT from the guide's channel column reopens the rail first, as before.
     val railRightIntoGuide = Modifier.focusProperties {
-        right = guideEntry.target()
+        end = guideEntry.target()
         canFocus = railExpanded || !isTelevision
     }
     val previewDownIntoGuide = Modifier.focusProperties { down = guideEntry.target() }
@@ -699,7 +703,7 @@ fun HomeScreen(
                     // Consume both halves of LEFT while the inner rail is taking focus. This is
                     // the containment boundary that prevents fallback focus search from reaching
                     // MainScreen's OpenTV / Live TV / Recordings rail.
-                    pendingRailFocus && event.key == Key.DirectionLeft -> true
+                    pendingRailFocus && event.key.isTowardsStart(layoutDirection) -> true
                     sportsOpen && (event.key == Key.Back || event.key == Key.Escape) -> {
                         if (event.type == KeyEventType.KeyUp) closeSports(intoGuide = true)
                         true
@@ -730,7 +734,13 @@ fun HomeScreen(
                 .width(railWidth)
                 .fillMaxHeight()
                 .background(MaterialTheme.colorScheme.surface)
+                // Always as wide as it gets inside: on its way out of sight it slides past the edge, as the
+                // side menu does. In no width at all the heading took a line for every letter. In a language
+                // where it is long that was the whole height, and a list without any room crashes as soon as
+                // something in it takes the focus.
                 .clipToBounds()
+                .wrapContentWidth(Alignment.End, unbounded = true)
+                .width(GuideFit.CATEGORY_RAIL_DP.dp)
                 .focusGroup()
                 .onFocusChanged {
                     railHasFocus = it.hasFocus
