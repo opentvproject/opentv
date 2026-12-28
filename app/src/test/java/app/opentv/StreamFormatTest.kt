@@ -18,6 +18,43 @@ import org.junit.Test
 class StreamFormatTest {
 
     @Test
+    fun `a direct live playlist that fails to parse gets one progressive attempt`() {
+        val bad = PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED
+        val hls = MimeTypes.APPLICATION_M3U8
+        assertThat(StreamFormat.recoveryFor(bad, null, hls, allowProgressive = true))
+            .isEqualTo(Recovery.RETRY_AS_PROGRESSIVE)
+        assertThat(StreamFormat.recoveryFor(bad, null, hls, isHlsFallback = true, allowProgressive = true))
+            .isEqualTo(Recovery.GIVE_UP)
+        val parseErrors = listOf(
+            bad,
+            PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED,
+            PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED,
+        )
+        for (code in parseErrors) {
+            assertThat(StreamFormat.recoveryFor(code, null, MimeTypes.VIDEO_MP2T, allowProgressive = true))
+                .isEqualTo(Recovery.GIVE_UP)
+        }
+    }
+
+    @Test
+    fun `a refusal or a channel that was already playing keeps its normal recovery`() {
+        val bad = PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED
+        val hls = MimeTypes.APPLICATION_M3U8
+        assertThat(StreamFormat.recoveryFor(bad, null, hls)).isEqualTo(Recovery.RESTART)
+        assertThat(StreamFormat.recoveryFor(bad, null, hls, wasOn = true, allowProgressive = true))
+            .isEqualTo(Recovery.RESTART)
+        val transientErrors = listOf(
+            PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
+            PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW,
+            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
+        )
+        for (code in transientErrors) {
+            assertThat(StreamFormat.recoveryFor(code, null, hls, allowProgressive = true))
+                .isEqualTo(Recovery.RESTART)
+        }
+    }
+
+    @Test
     fun `an m3u8 path or an explicit format parameter declares HLS`() {
         assertThat(StreamFormat.declaredMimeType("http://h/live/1.m3u8")).isEqualTo(MimeTypes.APPLICATION_M3U8)
         assertThat(StreamFormat.declaredMimeType("http://h/live/1.M3U8?token=x")).isEqualTo(MimeTypes.APPLICATION_M3U8)
