@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nije instaliran vanjski player</string>
     <string name="guide_record_now_playing">●  Snimi ono što je sada na programu</string>
     <string name="guide_later_header">Kasnije — snimi ili postavi podsjetnik</string>
+    <string name="guide_hide_channel">Sakrij kanal</string>
+    <string name="guide_hide_confirm_title">Sakriti %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Ovo je jedan od vaših favorita, pa će nestati i iz Favorita.</string>
+    <string name="guide_hide_confirm_recording">Upravo ga snimate. Skrivanje ne zaustavlja snimanje.</string>
+    <string name="guide_hide_confirm_action">Svejedno sakrij</string>
+    <string name="guide_channel_hidden">%1$s skriven iz kategorije %2$s. Sada ste na %3$s. Vratite ga u Postavke → Kanali.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skriven. Sada ste na %2$s. Vratite ga u Postavke → Kanali.</string>
+    <string name="guide_channel_hidden_last">%1$s skriven. Vratite ga u Postavke → Kanali.</string>
     <string name="guide_no_info">Nema podataka vodiča</string>
     <string name="guide_next_prefix">Sljedeće  %1$s  %2$s</string>
     <string name="guide_loading_channels">Učitavanje vaših kanala</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Brojevi kanala</string>
     <string name="settings_channel_numbers_subtitle">Broj ispred svakog kanala. Ako ih pružatelj usluge ne navodi, OpenTV broji kanale na popisu. Dok gledate, upišite broj na daljinskom da biste prešli na taj kanal.</string>
     <string name="settings_guide_goes_round_title">Skoči s posljednjeg kanala na prvi</string>
-    <string name="settings_guide_goes_round_subtitle">U vodiču Dolje na posljednjem kanalu vodi na prvi, a Gore na prvom vodi na posljednji. Do gumba iznad vodiča dolazite pritiskom na Desno, a zatim na Gore.</string>
+    <string name="settings_guide_goes_round_subtitle">U vodiču i na popisu kanala u playeru Dolje na posljednjem kanalu vodi na prvi, a Gore na prvom vodi na posljednji. Do gumba iznad vodiča dolazite pritiskom na Desno, a zatim na Gore.</string>
     <string name="settings_live_preview_title">Pregled uživo u vodiču</string>
     <string name="settings_live_preview_subtitle">Reproducira TV uživo u prozoru pregleda. Isključite ovo ako vodič trza na starijem uređaju.</string>
     <string name="settings_preview_sound_title">Zvuk pregleda</string>
@@ -1510,4 +1518,7 @@
     <string name="guide_tap_again">Dodirnite ponovno za gledanje</string>
     <string name="settings_description_first_title">Najprije prikaži opis</string>
     <string name="settings_description_first_subtitle">Kad u vodiču dodirnete kanal ili na njemu pritisnete OK, najprije vidite što je na programu i o čemu je riječ. Dodirnite ga ili pritisnite OK još jednom za gledanje.</string>
+    <string name="settings_vod_clock">Sat tijekom filmova i serija</string>
+    <string name="vod_clock_left">Gore lijevo</string>
+    <string name="vod_clock_right">Gore desno</string>
 </resources>

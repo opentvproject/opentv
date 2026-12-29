@@ -28,7 +28,9 @@ object RecordingSignals {
 
     /** A recording that just started capturing and the UI should switch to watching, plus when the
      *  request was made so a long-backgrounded app can ignore a stale one. */
-    data class Watch(val recordingId: Long, val requestedAtMillis: Long)
+    data class Watch(val recordingId: Long, val requestedAtMillis: Long) {
+        fun isStale(nowMillis: Long): Boolean = nowMillis - requestedAtMillis >= 10 * 60_000L
+    }
 
     private val _watch = MutableStateFlow<Watch?>(null)
     val watch: StateFlow<Watch?> = _watch.asStateFlow()
@@ -53,6 +55,12 @@ object RecordingSignals {
         }
     }
 
+    /** [watch] has been dealt with. One that has come in meanwhile stays. */
+    fun done(watch: Watch) {
+        _watch.compareAndSet(watch, null)
+    }
+
+    /** Recording has been switched off: there is nothing left to switch to. */
     fun consumeWatch() {
         _watch.value = null
     }

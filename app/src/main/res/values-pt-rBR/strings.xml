@@ -130,6 +130,14 @@
     <string name="guide_favourite_removed">“%1$s” removido dos favoritos</string>
     <string name="guide_record_now_playing">●  Gravar o programa atual</string>
     <string name="guide_later_header">Mais tarde — gravar ou lembrar</string>
+    <string name="guide_hide_channel">Ocultar canal</string>
+    <string name="guide_hide_confirm_title">Ocultar %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Ele é um dos seus favoritos, então também vai sair dos Favoritos.</string>
+    <string name="guide_hide_confirm_recording">Você está gravando este canal agora. Ocultá-lo não interrompe a gravação.</string>
+    <string name="guide_hide_confirm_action">Ocultar mesmo assim</string>
+    <string name="guide_channel_hidden">%1$s ocultado de %2$s. Agora em %3$s. Restaure-o em Configurações → Canais.</string>
+    <string name="guide_channel_hidden_no_category">%1$s ocultado. Agora em %2$s. Restaure-o em Configurações → Canais.</string>
+    <string name="guide_channel_hidden_last">%1$s ocultado. Restaure-o em Configurações → Canais.</string>
     <string name="guide_catchup_earlier">Anteriores — assistir desde o início</string>
     <string name="catchup_yesterday">Ontem %1$s</string>
     <string name="guide_no_info">Sem informações de programação</string>
@@ -388,7 +396,7 @@
     <string name="settings_channel_numbers_title">Números dos canais</string>
     <string name="settings_channel_numbers_subtitle">Um número na frente de cada canal. Se o seu provedor não informar nenhum, o OpenTV conta os canais da lista. Enquanto assiste, digite um número no controle remoto para ir a esse canal.</string>
     <string name="settings_guide_goes_round_title">Pular do último canal para o primeiro</string>
-    <string name="settings_guide_goes_round_subtitle">No guia, Baixo no último canal leva ao primeiro, e Cima no primeiro leva ao último. Para chegar aos botões acima do guia, pressione Direita e depois Cima.</string>
+    <string name="settings_guide_goes_round_subtitle">No guia e na lista de canais do player, Baixo no último canal leva ao primeiro, e Cima no primeiro leva ao último. Para chegar aos botões acima do guia, pressione Direita e depois Cima.</string>
     <string name="settings_live_preview_title">Prévia ao vivo no guia</string>
     <string name="settings_live_preview_subtitle">Reproduz a TV ao vivo no painel de prévia. Desative esta opção se o guia apresentar travamentos em dispositivos mais antigos.</string>
     <string name="settings_preview_sound_title">Áudio da prévia</string>
@@ -1548,4 +1556,7 @@
     <string name="guide_tap_again">Toque de novo para assistir</string>
     <string name="settings_description_first_title">Mostrar a descrição primeiro</string>
     <string name="settings_description_first_subtitle">Ao tocar em um canal no guia, ou pressionar OK nele, você vê primeiro o que está passando e do que se trata. Toque nele ou pressione OK de novo para assistir.</string>
+    <string name="settings_vod_clock">Relógio durante filmes e séries</string>
+    <string name="vod_clock_left">Canto superior esquerdo</string>
+    <string name="vod_clock_right">Canto superior direito</string>
 </resources>

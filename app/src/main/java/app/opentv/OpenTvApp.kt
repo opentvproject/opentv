@@ -167,6 +167,9 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
                 prefs.edit().putInt("normalizer_version", CatalogRepository.NORMALIZER_VERSION).apply()
             }
             graph.catalogRepository.lockEveryCopy()
+            // A channel that opens with the app gets a head start over a large guide. A new viewer's
+            // first guide, and an update asked for by hand, start at once.
+            if (graph.settings.resumeLastChannel.value && graph.settings.lastChannelId > 0) delay(30_000)
             // Runs on every launch. It is cheap when nothing is stale (feeds within their
             // refresh window are skipped), but it is what makes the free regional guide turn
             // itself on and download the first time — without waiting for the user to find

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Chưa cài trình phát ngoài</string>
     <string name="guide_record_now_playing">●  Ghi lại chương trình đang chiếu</string>
     <string name="guide_later_header">Sắp tới — ghi hoặc nhắc hẹn</string>
+    <string name="guide_hide_channel">Ẩn kênh</string>
+    <string name="guide_hide_confirm_title">Ẩn %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Đây là một trong các kênh yêu thích của bạn, nên kênh cũng sẽ bị bỏ khỏi Yêu thích.</string>
+    <string name="guide_hide_confirm_recording">Bạn đang ghi hình kênh này. Ẩn kênh không dừng việc ghi hình.</string>
+    <string name="guide_hide_confirm_action">Vẫn ẩn</string>
+    <string name="guide_channel_hidden">Đã ẩn %1$s khỏi %2$s. Hiện ở %3$s. Khôi phục trong Cài đặt → Kênh.</string>
+    <string name="guide_channel_hidden_no_category">Đã ẩn %1$s. Hiện ở %2$s. Khôi phục trong Cài đặt → Kênh.</string>
+    <string name="guide_channel_hidden_last">Đã ẩn %1$s. Khôi phục trong Cài đặt → Kênh.</string>
     <string name="guide_no_info">Không có thông tin chương trình</string>
     <string name="guide_next_prefix">Tiếp theo  %1$s  %2$s</string>
     <string name="guide_loading_channels">Đang tải kênh của bạn</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Số kênh</string>
     <string name="settings_channel_numbers_subtitle">Một số đứng trước mỗi kênh. Nếu nhà cung cấp không đưa số, OpenTV sẽ đếm các kênh trong danh sách. Khi đang xem, nhập số trên điều khiển để chuyển đến kênh đó.</string>
     <string name="settings_guide_goes_round_title">Nhảy từ kênh cuối về kênh đầu</string>
-    <string name="settings_guide_goes_round_subtitle">Trong lịch phát, Xuống ở kênh cuối sẽ về kênh đầu, và Lên ở kênh đầu sẽ đến kênh cuối. Để đến các nút phía trên lịch phát, nhấn Phải rồi Lên.</string>
+    <string name="settings_guide_goes_round_subtitle">Trong lịch phát và trong danh sách kênh của trình phát, Xuống ở kênh cuối sẽ về kênh đầu, và Lên ở kênh đầu sẽ đến kênh cuối. Để đến các nút phía trên lịch phát, nhấn Phải rồi Lên.</string>
     <string name="settings_live_preview_title">Xem trước trực tiếp trong lịch phát</string>
     <string name="settings_live_preview_subtitle">Phát truyền hình trực tiếp trong khung xem trước. Tắt tính năng này nếu lịch phát bị giật trên thiết bị cũ.</string>
     <string name="settings_preview_sound_title">Âm thanh xem trước</string>
@@ -1471,4 +1479,7 @@
     <string name="guide_tap_again">Chạm lần nữa để phát</string>
     <string name="settings_description_first_title">Hiện mô tả trước</string>
     <string name="settings_description_first_subtitle">Khi bạn chạm vào một kênh trong lịch phát, hoặc nhấn OK trên kênh đó, trước tiên bạn sẽ thấy chương trình đang chiếu và nội dung của nó. Chạm hoặc nhấn OK lần nữa để phát kênh.</string>
+    <string name="settings_vod_clock">Đồng hồ khi xem phim và phim bộ</string>
+    <string name="vod_clock_left">Trên cùng bên trái</string>
+    <string name="vod_clock_right">Trên cùng bên phải</string>
 </resources>

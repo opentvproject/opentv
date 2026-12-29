@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Δεν έχει εγκατασταθεί εξωτερικός player</string>
     <string name="guide_record_now_playing">●  Εγγραφή του τρέχοντος προγράμματος</string>
     <string name="guide_later_header">Αργότερα — εγγραφή ή υπενθύμιση</string>
+    <string name="guide_hide_channel">Απόκρυψη καναλιού</string>
+    <string name="guide_hide_confirm_title">Απόκρυψη του %1$s;</string>
+    <string name="guide_hide_confirm_favourite">Είναι ένα από τα αγαπημένα σας, οπότε θα αφαιρεθεί και από τα Αγαπημένα.</string>
+    <string name="guide_hide_confirm_recording">Το εγγράφετε αυτή τη στιγμή. Η απόκρυψη δεν σταματά την εγγραφή.</string>
+    <string name="guide_hide_confirm_action">Απόκρυψη ούτως ή άλλως</string>
+    <string name="guide_channel_hidden">Το %1$s αποκρύφτηκε από την κατηγορία %2$s. Τώρα στο %3$s. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
+    <string name="guide_channel_hidden_no_category">Το %1$s αποκρύφτηκε. Τώρα στο %2$s. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
+    <string name="guide_channel_hidden_last">Το %1$s αποκρύφτηκε. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
     <string name="guide_no_info">Δεν υπάρχουν πληροφορίες οδηγού</string>
     <string name="guide_next_prefix">Επόμενο  %1$s  %2$s</string>
     <string name="guide_loading_channels">Φόρτωση των καναλιών σας</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Αριθμοί καναλιών</string>
     <string name="settings_channel_numbers_subtitle">Ένας αριθμός μπροστά από κάθε κανάλι. Αν ο πάροχός σας δεν δίνει αριθμούς, το OpenTV μετρά τα κανάλια της λίστας. Ενώ παρακολουθείτε, πληκτρολογήστε έναν αριθμό στο τηλεχειριστήριο για να πάτε σε αυτό το κανάλι.</string>
     <string name="settings_guide_goes_round_title">Μετάβαση από το τελευταίο κανάλι στο πρώτο</string>
-    <string name="settings_guide_goes_round_subtitle">Στον οδηγό, το Κάτω στο τελευταίο κανάλι οδηγεί στο πρώτο και το Πάνω στο πρώτο οδηγεί στο τελευταίο. Για τα κουμπιά πάνω από τον οδηγό, πατήστε Δεξιά και μετά Πάνω.</string>
+    <string name="settings_guide_goes_round_subtitle">Στον οδηγό και στη λίστα καναλιών στον player, το Κάτω στο τελευταίο κανάλι οδηγεί στο πρώτο και το Πάνω στο πρώτο οδηγεί στο τελευταίο. Για τα κουμπιά πάνω από τον οδηγό, πατήστε Δεξιά και μετά Πάνω.</string>
     <string name="settings_live_preview_title">Ζωντανή προεπισκόπηση στον οδηγό</string>
     <string name="settings_live_preview_subtitle">Αναπαραγωγή ζωντανής τηλεόρασης στο παράθυρο προεπισκόπησης. Απενεργοποιήστε το αν ο οδηγός κολλάει σε παλαιότερη συσκευή.</string>
     <string name="settings_preview_sound_title">Ήχος προεπισκόπησης</string>
@@ -1491,4 +1499,7 @@
     <string name="guide_tap_again">Πατήστε ξανά για αναπαραγωγή</string>
     <string name="settings_description_first_title">Πρώτα η περιγραφή</string>
     <string name="settings_description_first_subtitle">Όταν αγγίζετε ένα κανάλι στον οδηγό ή πατάτε OK πάνω του, βλέπετε πρώτα τι παίζει και τι αφορά. Αγγίξτε το ή πατήστε OK ξανά για αναπαραγωγή.</string>
+    <string name="settings_vod_clock">Ρολόι σε ταινίες και σειρές</string>
+    <string name="vod_clock_left">Πάνω αριστερά</string>
+    <string name="vod_clock_right">Πάνω δεξιά</string>
 </resources>

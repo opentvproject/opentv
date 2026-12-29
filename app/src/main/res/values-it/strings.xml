@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nessun player esterno installato</string>
     <string name="guide_record_now_playing">●  Registra il programma in onda</string>
     <string name="guide_later_header">Più tardi — registra o imposta un promemoria</string>
+    <string name="guide_hide_channel">Nascondi canale</string>
+    <string name="guide_hide_confirm_title">Nascondere %1$s?</string>
+    <string name="guide_hide_confirm_favourite">È uno dei tuoi preferiti, quindi uscirà anche dai Preferiti.</string>
+    <string name="guide_hide_confirm_recording">Lo stai registrando adesso. Nasconderlo non interrompe la registrazione.</string>
+    <string name="guide_hide_confirm_action">Nascondi comunque</string>
+    <string name="guide_channel_hidden">%1$s nascosto da %2$s. Ora su %3$s. Puoi ripristinarlo in Impostazioni → Canali.</string>
+    <string name="guide_channel_hidden_no_category">%1$s nascosto. Ora su %2$s. Puoi ripristinarlo in Impostazioni → Canali.</string>
+    <string name="guide_channel_hidden_last">%1$s nascosto. Puoi ripristinarlo in Impostazioni → Canali.</string>
     <string name="guide_no_info">Nessuna informazione sul programma</string>
     <string name="guide_next_prefix">Poi  %1$s  %2$s</string>
     <string name="guide_loading_channels">Caricamento dei tuoi canali</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Numeri dei canali</string>
     <string name="settings_channel_numbers_subtitle">Un numero davanti a ogni canale. Se il tuo provider non ne dà, OpenTV conta i canali dell\'elenco. Mentre guardi, digita un numero sul telecomando per andare a quel canale.</string>
     <string name="settings_guide_goes_round_title">Passa dall\'ultimo canale al primo</string>
-    <string name="settings_guide_goes_round_subtitle">Nella guida, Giù sull\'ultimo canale porta al primo e Su sul primo porta all\'ultimo. Per i pulsanti sopra la guida, premi Destra e poi Su.</string>
+    <string name="settings_guide_goes_round_subtitle">Nella guida e nell\'elenco canali del player, Giù sull\'ultimo canale porta al primo e Su sul primo porta all\'ultimo. Per i pulsanti sopra la guida, premi Destra e poi Su.</string>
     <string name="settings_live_preview_title">Anteprima in diretta nella guida</string>
     <string name="settings_live_preview_subtitle">Riproduce la TV in diretta nel riquadro di anteprima. Disattiva questa opzione se la guida è scattosa su un box datato.</string>
     <string name="settings_preview_sound_title">Audio anteprima</string>
@@ -1490,4 +1498,7 @@
     <string name="guide_tap_again">Tocca di nuovo per guardare</string>
     <string name="settings_description_first_title">Mostra prima la descrizione</string>
     <string name="settings_description_first_subtitle">Quando tocchi un canale nella guida, o premi OK su di esso, vedi prima cosa va in onda e di cosa parla. Toccalo o premi OK di nuovo per guardarlo.</string>
+    <string name="settings_vod_clock">Orologio durante film e serie</string>
+    <string name="vod_clock_left">In alto a sinistra</string>
+    <string name="vod_clock_right">In alto a destra</string>
 </resources>

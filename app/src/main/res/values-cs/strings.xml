@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Není nainstalován žádný externí přehrávač</string>
     <string name="guide_record_now_playing">●  Nahrát právě vysílaný pořad</string>
     <string name="guide_later_header">Později — nahrát nebo připomenout</string>
+    <string name="guide_hide_channel">Skrýt kanál</string>
+    <string name="guide_hide_confirm_title">Skrýt %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Je to jeden z vašich oblíbených kanálů, takže zmizí i z Oblíbených.</string>
+    <string name="guide_hide_confirm_recording">Tento kanál právě nahráváte. Skrytí nahrávání nezastaví.</string>
+    <string name="guide_hide_confirm_action">Přesto skrýt</string>
+    <string name="guide_channel_hidden">%1$s skryto z kategorie %2$s. Nyní jste na %3$s. Obnovíte ho v Nastavení → Kanály.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skryto. Nyní jste na %2$s. Obnovíte ho v Nastavení → Kanály.</string>
+    <string name="guide_channel_hidden_last">%1$s skryto. Obnovíte ho v Nastavení → Kanály.</string>
     <string name="guide_no_info">Žádné informace o programu</string>
     <string name="guide_next_prefix">Další  %1$s  %2$s</string>
     <string name="guide_loading_channels">Načítání vašich kanálů</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Čísla kanálů</string>
     <string name="settings_channel_numbers_subtitle">Číslo před každým kanálem. Pokud poskytovatel žádná neuvádí, OpenTV očísluje kanály v seznamu podle pořadí. Při sledování zadejte číslo na ovladači a přejdete na daný kanál.</string>
     <string name="settings_guide_goes_round_title">Přeskočit z posledního kanálu na první</string>
-    <string name="settings_guide_goes_round_subtitle">V průvodci vede Dolů na posledním kanálu na první a Nahoru na prvním na poslední. K tlačítkům nad průvodcem se dostanete stisknutím Doprava a potom Nahoru.</string>
+    <string name="settings_guide_goes_round_subtitle">V průvodci a v seznamu kanálů v přehrávači vede Dolů na posledním kanálu na první a Nahoru na prvním na poslední. K tlačítkům nad průvodcem se dostanete stisknutím Doprava a potom Nahoru.</string>
     <string name="settings_live_preview_title">Živý náhled v průvodci</string>
     <string name="settings_live_preview_subtitle">Přehrávat živé vysílání v panelu náhledu. Pokud průvodce na starším zařízení seká, tuto možnost vypněte.</string>
     <string name="settings_preview_sound_title">Zvuk náhledu</string>
@@ -1528,4 +1536,7 @@
     <string name="guide_tap_again">Dalším klepnutím přehrajete</string>
     <string name="settings_description_first_title">Nejdřív zobrazit popis</string>
     <string name="settings_description_first_subtitle">Když v průvodci klepnete na kanál nebo na něm stisknete OK, nejdřív uvidíte, co se právě vysílá a o čem to je. Dalším klepnutím nebo stisknutím OK ho přehrajete.</string>
+    <string name="settings_vod_clock">Hodiny při sledování filmů a seriálů</string>
+    <string name="vod_clock_left">Vlevo nahoře</string>
+    <string name="vod_clock_right">Vpravo nahoře</string>
 </resources>

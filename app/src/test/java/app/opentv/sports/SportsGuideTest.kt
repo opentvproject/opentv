@@ -133,6 +133,22 @@ class SportsGuideTest {
     }
 
     @Test
+    fun `what two guides have at the same time counts once`() = runBlocking<Unit> {
+        val mine = db.epgFeeds().insert(EpgFeed(name = "Mine", url = "http://example.test/mine"))
+        val free = db.epgFeeds().insert(EpgFeed(name = "Free", url = "http://example.test/free", builtIn = true))
+        guide(
+            programme("harbour", "Northport v Southbay", 0, 120, feed = mine),
+            programme("harbour", "Cooking on the Quay", 120, 180, category = null, feed = mine),
+            programme("harbour", "Northport v Southbay", 5, 120, feed = free),
+            // An hour out, or the viewer's own guide is: in Live TV it is cooking at that time.
+            programme("harbour", "Tennis: Shoreline Open", 120, 180, feed = free),
+            programme("harbour", "Golf: The Links Cup", 130, 170, category = null, feed = free),
+            programme("harbour", "Rugby: Cape v Bay", 180, 280, feed = free),
+        )
+        assertThat(read().map { it.title to it.showings.size }).containsExactly("Northport v Southbay" to 1, "Rugby: Cape v Bay" to 1)
+    }
+
+    @Test
     fun `a guide correction moves the times and what is still on`() = runBlocking<Unit> {
         guide(
             programme("harbour", "Northport v Southbay", -90, -10),

@@ -33,6 +33,8 @@ import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
@@ -103,7 +105,10 @@ internal class AddedSubtitles(
         scope.launch { nowOn(null) }
     }
 
-    private suspend fun nowOn(file: File?) {
+    /** One after the other: the one that was picked last is to stay on, however quickly it went. */
+    private val picks = Mutex()
+
+    private suspend fun nowOn(file: File?) = picks.withLock {
         subtitles.show(mediaKey, file)
         kept = subtitles.kept(mediaKey)
     }

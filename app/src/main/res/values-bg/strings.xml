@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Няма инсталиран външен плейър</string>
     <string name="guide_record_now_playing">●  Запиши текущото предаване</string>
     <string name="guide_later_header">По-късно — запис или напомняне</string>
+    <string name="guide_hide_channel">Скриване на канала</string>
+    <string name="guide_hide_confirm_title">Да се скрие ли %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Каналът е сред любимите ви, затова ще бъде премахнат и от Любими.</string>
+    <string name="guide_hide_confirm_recording">В момента записвате този канал. Скриването му не спира записа.</string>
+    <string name="guide_hide_confirm_action">Скриване въпреки това</string>
+    <string name="guide_channel_hidden">%1$s е скрит от %2$s. Сега сте на %3$s. Можете да го възстановите от Настройки → Канали.</string>
+    <string name="guide_channel_hidden_no_category">%1$s е скрит. Сега сте на %2$s. Можете да го възстановите от Настройки → Канали.</string>
+    <string name="guide_channel_hidden_last">%1$s е скрит. Можете да го възстановите от Настройки → Канали.</string>
     <string name="guide_no_info">Няма информация за програмата</string>
     <string name="guide_next_prefix">Следва  %1$s  %2$s</string>
     <string name="guide_loading_channels">Зареждане на вашите канали</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Номера на каналите</string>
     <string name="settings_channel_numbers_subtitle">Номер пред всеки канал. Ако доставчикът не дава номера, OpenTV брои каналите в списъка. Докато гледате, въведете номер с дистанционното, за да отидете на този канал.</string>
     <string name="settings_guide_goes_round_title">Преминаване от последния канал към първия</string>
-    <string name="settings_guide_goes_round_subtitle">В програмата Надолу на последния канал води към първия, а Нагоре на първия – към последния. За бутоните над програмата натиснете Надясно и после Нагоре.</string>
+    <string name="settings_guide_goes_round_subtitle">В програмата и в списъка с канали в плейъра Надолу на последния канал води към първия, а Нагоре на първия – към последния. За бутоните над програмата натиснете Надясно и после Нагоре.</string>
     <string name="settings_live_preview_title">Преглед на живо в програмата</string>
     <string name="settings_live_preview_subtitle">Възпроизвежда телевизия на живо в панела за преглед. Изключете това, ако програмата забива на по-стара приставка.</string>
     <string name="settings_preview_sound_title">Звук при преглед</string>
@@ -1491,4 +1499,7 @@
     <string name="guide_tap_again">Докоснете отново, за да гледате</string>
     <string name="settings_description_first_title">Първо показвай описанието</string>
     <string name="settings_description_first_subtitle">Когато докоснете канал в програмата или натиснете OK върху него, първо виждате какво се излъчва и за какво става дума. Докоснете го или натиснете OK още веднъж, за да го гледате.</string>
+    <string name="settings_vod_clock">Часовник при филми и сериали</string>
+    <string name="vod_clock_left">Горе вляво</string>
+    <string name="vod_clock_right">Горе вдясно</string>
 </resources>

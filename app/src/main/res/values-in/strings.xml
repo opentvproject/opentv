@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Tidak ada pemutar eksternal terpasang</string>
     <string name="guide_record_now_playing">●  Rekam yang sedang tayang</string>
     <string name="guide_later_header">Nanti — rekam atau ingatkan</string>
+    <string name="guide_hide_channel">Sembunyikan saluran</string>
+    <string name="guide_hide_confirm_title">Sembunyikan %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Saluran ini salah satu favorit Anda, jadi juga akan keluar dari Favorit.</string>
+    <string name="guide_hide_confirm_recording">Anda sedang merekamnya. Menyembunyikannya tidak menghentikan rekaman.</string>
+    <string name="guide_hide_confirm_action">Tetap sembunyikan</string>
+    <string name="guide_channel_hidden">%1$s disembunyikan dari %2$s. Sekarang di %3$s. Pulihkan di Pengaturan → Saluran.</string>
+    <string name="guide_channel_hidden_no_category">%1$s disembunyikan. Sekarang di %2$s. Pulihkan di Pengaturan → Saluran.</string>
+    <string name="guide_channel_hidden_last">%1$s disembunyikan. Pulihkan di Pengaturan → Saluran.</string>
     <string name="guide_no_info">Tidak ada info panduan</string>
     <string name="guide_next_prefix">Berikutnya  %1$s  %2$s</string>
     <string name="guide_loading_channels">Memuat saluran Anda</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Nomor saluran</string>
     <string name="settings_channel_numbers_subtitle">Nomor di depan setiap saluran. Jika penyedia Anda tidak memberikannya, OpenTV menghitung saluran dalam daftar. Saat menonton, ketik nomor di remote untuk pindah ke saluran itu.</string>
     <string name="settings_guide_goes_round_title">Lompat dari saluran terakhir ke pertama</string>
-    <string name="settings_guide_goes_round_subtitle">Di panduan, Bawah pada saluran terakhir menuju saluran pertama, dan Atas pada saluran pertama menuju yang terakhir. Untuk tombol di atas panduan, tekan Kanan lalu Atas.</string>
+    <string name="settings_guide_goes_round_subtitle">Di panduan dan di daftar saluran pemutar, Bawah pada saluran terakhir menuju saluran pertama, dan Atas pada saluran pertama menuju yang terakhir. Untuk tombol di atas panduan, tekan Kanan lalu Atas.</string>
     <string name="settings_live_preview_title">Pratinjau langsung di panduan</string>
     <string name="settings_live_preview_subtitle">Putar TV langsung di panel pratinjau. Matikan jika panduan tersendat di perangkat lama.</string>
     <string name="settings_preview_sound_title">Suara pratinjau</string>
@@ -1471,4 +1479,7 @@
     <string name="guide_tap_again">Ketuk lagi untuk memutar</string>
     <string name="settings_description_first_title">Tampilkan deskripsi dahulu</string>
     <string name="settings_description_first_subtitle">Saat Anda mengetuk saluran di panduan, atau menekan OK, Anda melihat dahulu acara yang sedang tayang dan isinya. Ketuk atau tekan OK sekali lagi untuk memutarnya.</string>
+    <string name="settings_vod_clock">Jam saat menonton film dan serial</string>
+    <string name="vod_clock_left">Kiri atas</string>
+    <string name="vod_clock_right">Kanan atas</string>
 </resources>

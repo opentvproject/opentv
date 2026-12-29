@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Зовнішній плеєр не встановлено</string>
     <string name="guide_record_now_playing">●  Записати поточну передачу</string>
     <string name="guide_later_header">Пізніше — запис або нагадування</string>
+    <string name="guide_hide_channel">Приховати канал</string>
+    <string name="guide_hide_confirm_title">Приховати %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Це один з ваших улюблених каналів, тому він зникне і з Улюблених.</string>
+    <string name="guide_hide_confirm_recording">Ви зараз записуєте цей канал. Приховування не зупиняє запис.</string>
+    <string name="guide_hide_confirm_action">Усе одно приховати</string>
+    <string name="guide_channel_hidden">%1$s приховано з категорії %2$s. Тепер вибрано %3$s. Відновити його можна в Налаштування → Канали.</string>
+    <string name="guide_channel_hidden_no_category">%1$s приховано. Тепер вибрано %2$s. Відновити його можна в Налаштування → Канали.</string>
+    <string name="guide_channel_hidden_last">%1$s приховано. Відновити його можна в Налаштування → Канали.</string>
     <string name="guide_no_info">Немає інформації програми передач</string>
     <string name="guide_next_prefix">Далі  %1$s  %2$s</string>
     <string name="guide_loading_channels">Завантаження ваших каналів</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Номери каналів</string>
     <string name="settings_channel_numbers_subtitle">Номер перед кожним каналом. Якщо провайдер не дає номерів, OpenTV рахує канали у списку. Під час перегляду введіть номер на пульті, щоб перейти на цей канал.</string>
     <string name="settings_guide_goes_round_title">Перехід з останнього каналу на перший</string>
-    <string name="settings_guide_goes_round_subtitle">У програмі передач Вниз на останньому каналі веде до першого, а Вгору на першому — до останнього. Щоб дістатися до кнопок над програмою передач, натисніть Вправо, а потім Вгору.</string>
+    <string name="settings_guide_goes_round_subtitle">У програмі передач і в списку каналів плеєра Вниз на останньому каналі веде до першого, а Вгору на першому — до останнього. Щоб дістатися до кнопок над програмою передач, натисніть Вправо, а потім Вгору.</string>
     <string name="settings_live_preview_title">Попередній перегляд у програмі передач</string>
     <string name="settings_live_preview_subtitle">Відтворювати прямий ефір у панелі попереднього перегляду. Вимкніть, якщо програма передач гальмує на старішому пристрої.</string>
     <string name="settings_preview_sound_title">Звук попереднього перегляду</string>
@@ -1528,4 +1536,7 @@
     <string name="guide_tap_again">Торкніться ще раз, щоб дивитися</string>
     <string name="settings_description_first_title">Спочатку показувати опис</string>
     <string name="settings_description_first_subtitle">Якщо торкнутися каналу в програмі передач або натиснути на ньому OK, спочатку буде видно, що йде і про що це. Щоб дивитися, торкніться каналу або натисніть OK ще раз.</string>
+    <string name="settings_vod_clock">Годинник під час перегляду фільмів і серіалів</string>
+    <string name="vod_clock_left">Угорі ліворуч</string>
+    <string name="vod_clock_right">Угорі праворуч</string>
 </resources>

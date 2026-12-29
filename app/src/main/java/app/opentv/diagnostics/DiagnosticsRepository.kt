@@ -12,6 +12,7 @@ import app.opentv.data.model.Channel
 import app.opentv.data.model.Source
 import app.opentv.data.model.shownName
 import app.opentv.data.repo.CatalogRepository
+import app.opentv.data.repo.EpgMatcher
 import app.opentv.data.repo.SourceRepository
 import app.opentv.player.StreamsInUse
 import kotlinx.coroutines.CancellationException
@@ -354,9 +355,7 @@ class DiagnosticsRepository(
         val all = if (channel.groupKey.isEmpty()) listOf(channel) else channelDao.variantsInGroup(channel.groupKey)
         (listOf(channel) + all)
             .filter { it.sourceId in enabled }
-            // The group key ignores punctuation, so "V Sport" and "V Sport+" share one. They are
-            // different channels; a "+" has to be on both names or neither.
-            .filter { it.name.count { c -> c == '+' } == channel.name.count { c -> c == '+' } }
+            .filter { sameStation(channel, it) }
             .distinctBy { it.id }
             .distinctBy { it.sourceId to it.streamUrl }
             .take(limit)
@@ -514,12 +513,44 @@ class DiagnosticsRepository(
         private const val VIEWING_STALLED = 0.8
         private const val VIEWING_CLEAN = 1.6
 
+        /**
+         * Whether [other] is the same station as [channel], so that one may take the other's place. That
+         * their names make the same key doesn't say so by itself: a key leaves out the country and the plus, and a
+         * provider may list the `Sport 1` of two countries, or a station's feeds for two regions. When in doubt they
+         * are two: staying with a poor copy does less harm than another programme.
+         */
+        internal fun sameStation(channel: Channel, other: Channel): Boolean {
+            if (channel.id == other.id) return true
+            if (channel.groupKey != other.groupKey || channel.name.count { it == '+' } != other.name.count { it == '+' }) return false
+            // Ids and categories only compare within one provider.
+            val sameProvider = channel.sourceId == other.sourceId
+            if (sameProvider) {
+                val station = stationInId(channel)
+                val otherStation = stationInId(other)
+                if (station != null && otherStation != null) return station == otherStation
+            }
+            val country = EpgMatcher.countryOf(channel.name, channel.epgChannelId)
+            val otherCountry = EpgMatcher.countryOf(other.name, other.epgChannelId)
+            if (country != null && otherCountry != null) return country == otherCountry
+            return !sameProvider || channel.categoryId == other.categoryId
+        }
+
+        /**
+         * Which station the guide's id says it is: the same for `Sport.1.HD.uk` and `Sport1.uk`, as many guides
+         * have an id for each quality. Null if it has nothing of the channel's name: a mere number doesn't tell.
+         */
+        private fun stationInId(channel: Channel): String? = channel.epgChannelId?.lowercase()
+            ?.replace(QUALITY_IN_ID, "")?.filter { it.isLetterOrDigit() }
+            ?.takeIf { channel.groupKey.take(3) in it }
+
+        private val QUALITY_IN_ID = Regex("(?:fhd|uhd|hd|sd|4k|8k|hevc|1080p?|720p?)+(?![a-z0-9])")
+
         /** See [preferredCopy]. Pure, so the rule can be tested without a database. */
         fun preferredAmong(channel: Channel, copies: List<Channel>, strength: Map<Long, StreamStrength>): Channel {
-            val plus = channel.name.count { it == '+' }
+            // Asked for every row of the guide, and few have been measured.
+            if (copies.none { it.id in strength }) return channel
             val candidates = copies
-                // "V Sport" and "V Sport+" share a group key but are different channels.
-                .filter { it.sourceId == channel.sourceId && it.name.count { c -> c == '+' } == plus }
+                .filter { it.sourceId == channel.sourceId && sameStation(channel, it) }
                 .sortedWith(
                     compareByDescending<Channel> { it.qualityRank }
                         .thenByDescending { CopyPicker.sortWeight(strength[it.id]) },

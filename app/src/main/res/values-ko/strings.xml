@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">설치된 외부 플레이어가 없습니다</string>
     <string name="guide_record_now_playing">●  지금 방송 중인 프로그램 녹화</string>
     <string name="guide_later_header">나중에 - 녹화 또는 알림</string>
+    <string name="guide_hide_channel">채널 숨기기</string>
+    <string name="guide_hide_confirm_title">%1$s 채널을 숨길까요?</string>
+    <string name="guide_hide_confirm_favourite">즐겨찾기에 있는 채널이므로 즐겨찾기에서도 빠집니다.</string>
+    <string name="guide_hide_confirm_recording">지금 이 채널을 녹화하고 있습니다. 숨겨도 녹화는 멈추지 않습니다.</string>
+    <string name="guide_hide_confirm_action">그래도 숨기기</string>
+    <string name="guide_channel_hidden">%2$s에서 %1$s 채널을 숨겼습니다. 지금은 %3$s에 있습니다. 설정 → 채널에서 복원할 수 있습니다.</string>
+    <string name="guide_channel_hidden_no_category">%1$s 채널을 숨겼습니다. 지금은 %2$s에 있습니다. 설정 → 채널에서 복원할 수 있습니다.</string>
+    <string name="guide_channel_hidden_last">%1$s 채널을 숨겼습니다. 설정 → 채널에서 복원할 수 있습니다.</string>
     <string name="guide_no_info">편성표 정보 없음</string>
     <string name="guide_next_prefix">다음  %1$s  %2$s</string>
     <string name="guide_loading_channels">채널을 불러오는 중</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">채널 번호</string>
     <string name="settings_channel_numbers_subtitle">각 채널 앞에 번호를 표시합니다. 공급자가 번호를 제공하지 않으면 OpenTV가 목록의 채널을 순서대로 셉니다. 시청 중에 리모컨으로 번호를 입력하면 그 채널로 이동합니다.</string>
     <string name="settings_guide_goes_round_title">마지막 채널에서 첫 채널로 이동</string>
-    <string name="settings_guide_goes_round_subtitle">편성표의 마지막 채널에서 아래를 누르면 첫 채널로, 첫 채널에서 위를 누르면 마지막 채널로 이동합니다. 편성표 위의 버튼으로 가려면 오른쪽을 누른 다음 위를 누르세요.</string>
+    <string name="settings_guide_goes_round_subtitle">편성표와 플레이어 채널 목록의 마지막 채널에서 아래를 누르면 첫 채널로, 첫 채널에서 위를 누르면 마지막 채널로 이동합니다. 편성표 위의 버튼으로 가려면 오른쪽을 누른 다음 위를 누르세요.</string>
     <string name="settings_live_preview_title">편성표 내 실시간 미리보기</string>
     <string name="settings_live_preview_subtitle">미리보기 창에서 실시간 TV를 재생합니다. 구형 기기에서 편성표가 끊기면 이 기능을 꺼주세요.</string>
     <string name="settings_preview_sound_title">미리보기 소리</string>
@@ -1472,4 +1480,7 @@
     <string name="guide_tap_again">한 번 더 탭하면 재생됩니다</string>
     <string name="settings_description_first_title">설명 먼저 표시</string>
     <string name="settings_description_first_subtitle">편성표에서 채널을 탭하거나 OK를 누르면 방송 중인 프로그램과 그 내용이 먼저 표시됩니다. 한 번 더 탭하거나 OK를 누르면 재생됩니다.</string>
+    <string name="settings_vod_clock">영화 및 시리즈 재생 중 시계</string>
+    <string name="vod_clock_left">왼쪽 상단</string>
+    <string name="vod_clock_right">오른쪽 상단</string>
 </resources>

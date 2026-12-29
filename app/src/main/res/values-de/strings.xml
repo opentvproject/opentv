@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Kein externer Player installiert</string>
     <string name="guide_record_now_playing">●  Aktuelle Sendung aufnehmen</string>
     <string name="guide_later_header">Später — aufnehmen oder erinnern</string>
+    <string name="guide_hide_channel">Sender ausblenden</string>
+    <string name="guide_hide_confirm_title">%1$s ausblenden?</string>
+    <string name="guide_hide_confirm_favourite">Er gehört zu deinen Favoriten und verschwindet deshalb auch aus den Favoriten.</string>
+    <string name="guide_hide_confirm_recording">Du nimmst ihn gerade auf. Das Ausblenden stoppt die Aufnahme nicht.</string>
+    <string name="guide_hide_confirm_action">Trotzdem ausblenden</string>
+    <string name="guide_channel_hidden">%1$s aus %2$s ausgeblendet. Jetzt auf %3$s. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
+    <string name="guide_channel_hidden_no_category">%1$s ausgeblendet. Jetzt auf %2$s. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
+    <string name="guide_channel_hidden_last">%1$s ausgeblendet. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
     <string name="guide_no_info">Keine Programminformationen</string>
     <string name="guide_next_prefix">Danach  %1$s  %2$s</string>
     <string name="guide_loading_channels">Deine Sender werden geladen</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Sendernummern</string>
     <string name="settings_channel_numbers_subtitle">Vor jedem Sender steht eine Nummer. Gibt dein Anbieter keine an, zählt OpenTV die Sender der Liste durch. Tippst du beim Fernsehen eine Nummer auf der Fernbedienung, kommst du zu diesem Sender.</string>
     <string name="settings_guide_goes_round_title">Vom letzten Sender zum ersten springen</string>
-    <string name="settings_guide_goes_round_subtitle">Im Guide führt Runter auf dem letzten Sender zum ersten und Hoch auf dem ersten zum letzten. Zu den Schaltflächen über dem Guide kommst du mit Rechts und dann Hoch.</string>
+    <string name="settings_guide_goes_round_subtitle">Im Guide und in der Senderliste im Player führt Runter auf dem letzten Sender zum ersten und Hoch auf dem ersten zum letzten. Zu den Schaltflächen über dem Guide kommst du mit Rechts und dann Hoch.</string>
     <string name="settings_live_preview_title">Live-Vorschau im Guide</string>
     <string name="settings_live_preview_subtitle">Spielt Live-TV im Vorschaubereich ab. Schalte dies aus, wenn der Guide auf einer älteren Box ruckelt.</string>
     <string name="settings_preview_sound_title">Vorschauton</string>
@@ -1490,4 +1498,7 @@
     <string name="guide_tap_again">Zum Ansehen noch einmal tippen</string>
     <string name="settings_description_first_title">Zuerst die Beschreibung zeigen</string>
     <string name="settings_description_first_subtitle">Wenn du im Guide auf einen Sender tippst oder OK drückst, siehst du zuerst, was läuft und worum es geht. Tippe noch einmal darauf oder drücke noch einmal OK, um ihn anzusehen.</string>
+    <string name="settings_vod_clock">Uhr bei Filmen und Serien</string>
+    <string name="vod_clock_left">Oben links</string>
+    <string name="vod_clock_right">Oben rechts</string>
 </resources>

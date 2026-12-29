@@ -20,4 +20,25 @@ object PlaybackQueue {
 
     @Volatile
     var items: List<Item> = emptyList()
+
+    fun <T> lazyItems(navigation: List<T>, id: (T) -> Long, item: (T) -> Item): List<Item> =
+        NavigationItems(navigation, id, item)
+
+    fun indexOf(items: List<Item>, id: Long?): Int =
+        if (items is NavigationItems<*>) items.indexOfId { it == id } else items.indexOfFirst { it.id == id }
+
+    fun indexOfAny(items: List<Item>, ids: Set<Long>): Int =
+        if (items is NavigationItems<*>) items.indexOfId { it in ids } else items.indexOfFirst { it.id in ids }
+
+    fun itemOf(items: List<Item>, id: Long?): Item? = indexOf(items, id).takeIf { it >= 0 }?.let(items::get)
+
+    private class NavigationItems<T>(
+        private val navigation: List<T>,
+        private val id: (T) -> Long,
+        private val item: (T) -> Item,
+    ) : AbstractList<Item>() {
+        override val size: Int get() = navigation.size
+        override fun get(index: Int): Item = item(navigation[index])
+        fun indexOfId(wanted: (Long) -> Boolean): Int = navigation.indexOfFirst { wanted(id(it)) }
+    }
 }

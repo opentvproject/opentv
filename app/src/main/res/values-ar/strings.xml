@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">لا يوجد مشغل خارجي مثبت</string>
     <string name="guide_record_now_playing">●  تسجيل ما يُعرض الآن</string>
     <string name="guide_later_header">لاحقًا — تسجيل أو تذكير</string>
+    <string name="guide_hide_channel">إخفاء القناة</string>
+    <string name="guide_hide_confirm_title">إخفاء %1$s؟</string>
+    <string name="guide_hide_confirm_favourite">إنها من قنواتك المفضلة، لذا ستُزال من المفضلة أيضًا.</string>
+    <string name="guide_hide_confirm_recording">أنت تسجّل هذه القناة الآن. إخفاؤها لا يوقف التسجيل.</string>
+    <string name="guide_hide_confirm_action">إخفاء على أي حال</string>
+    <string name="guide_channel_hidden">تم إخفاء %1$s من %2$s. التحديد الآن على %3$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
+    <string name="guide_channel_hidden_no_category">تم إخفاء %1$s. التحديد الآن على %2$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
+    <string name="guide_channel_hidden_last">تم إخفاء %1$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
     <string name="guide_no_info">لا توجد معلومات دليل البرامج</string>
     <string name="guide_next_prefix">التالي  %1$s  %2$s</string>
     <string name="guide_loading_channels">جارٍ تحميل قنواتك</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">أرقام القنوات</string>
     <string name="settings_channel_numbers_subtitle">رقم أمام كل قناة. إذا لم يوفّر مزوّدك أرقامًا، يعدّ OpenTV القنوات في القائمة. أثناء المشاهدة، أدخل رقمًا بجهاز التحكم للانتقال إلى تلك القناة.</string>
     <string name="settings_guide_goes_round_title">الانتقال من آخر قناة إلى الأولى</string>
-    <string name="settings_guide_goes_round_subtitle">في الدليل، ينقلك زر أسفل عند آخر قناة إلى القناة الأولى، وزر أعلى عند الأولى إلى الأخيرة. للوصول إلى الأزرار فوق الدليل، اضغط يمين ثم أعلى.</string>
+    <string name="settings_guide_goes_round_subtitle">في الدليل وفي قائمة القنوات في المشغّل، ينقلك زر أسفل عند آخر قناة إلى القناة الأولى، وزر أعلى عند الأولى إلى الأخيرة. للوصول إلى الأزرار فوق الدليل، اضغط يسار ثم أعلى.</string>
     <string name="settings_live_preview_title">المعاينة المباشرة في الدليل</string>
     <string name="settings_live_preview_subtitle">تشغيل البث المباشر في لوحة المعاينة. أوقف هذا الخيار إذا كان الدليل يتقطع على جهاز أقدم.</string>
     <string name="settings_preview_sound_title">صوت المعاينة</string>
@@ -413,7 +421,7 @@
     <string name="channels_manager_all_sources">جميع المصادر</string>
     <string name="channels_manager_source_header">المصدر</string>
     <string name="channels_manager_categories_header">الفئات</string>
-    <string name="channels_manager_pick_category">اختر فئة من اليسار لعرض قنواتها.</string>
+    <string name="channels_manager_pick_category">اختر فئة من اليمين لعرض قنواتها.</string>
     <string name="channels_manager_empty_category">لا توجد قنوات في هذه الفئة.</string>
     <string name="channels_manager_no_channels">لا توجد قنوات بعد. أضف مزوّد خدمة أولًا.</string>
     <string name="channels_hidden">مخفي</string>
@@ -1567,4 +1575,7 @@
     <string name="guide_tap_again">انقر مرة أخرى للتشغيل</string>
     <string name="settings_description_first_title">عرض الوصف أولًا</string>
     <string name="settings_description_first_subtitle">عند النقر على قناة في الدليل أو الضغط على OK عليها، ترى أولًا ما يُعرض الآن وما موضوعه. انقر عليها أو اضغط OK مرة أخرى لتشغيلها.</string>
+    <string name="settings_vod_clock">الساعة أثناء مشاهدة الأفلام والمسلسلات</string>
+    <string name="vod_clock_left">أعلى اليسار</string>
+    <string name="vod_clock_right">أعلى اليمين</string>
 </resources>

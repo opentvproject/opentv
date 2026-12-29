@@ -63,6 +63,7 @@
       <a href="../privacy/">Privacy</a>
       <a href="https://github.com/opentvproject/opentv">GitHub</a>
     </nav>
+    <div class="langs" role="navigation" aria-label="Languages" data-hint="Read this page in English"></div>
   </div>
 </header>
 <main id="main">
@@ -102,7 +103,7 @@
         <div><dt>Live preview</dt><dd>The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off.</dd></div>
         <div><dt>Description first</dt><dd>If you like to read before you watch, the first press shows what a programme is about and the second one plays it.</dd></div>
         <div><dt>Your guide, or any other</dt><dd>OpenTV uses your provider’s guide by itself and takes any XMLTV address on top, packed as .gz, .xz or .zip as well. Each guide can be updated or switched off by itself.</dd></div>
-        <div><dt>A free guide for your country</dt><dd>If your provider sends none, you can switch on a free one. It comes from somebody else’s server, so it’s only loaded if you say so.</dd></div>
+        <div><dt>Free guides for some countries</dt><dd>If your provider sends none, you can switch on a free one for the UK, the USA, Canada or Australia. It comes from somebody else’s server, so it’s only loaded if you say so.</dd></div>
         <div><dt>Put a wrong guide right</dt><dd>Hold a channel to pick its guide by hand, or to move its times forwards or back.</dd></div>
         <div><dt>Guide search</dt><dd>Find a programme by name and see each time it’s on. Watch, record or be reminded from there.</dd></div>
         <div><dt>Reminders</dt><dd>A message before the programme starts, as early as you like, or OpenTV changes the channel for you.</dd></div>
@@ -160,7 +161,7 @@
         <div><dt>Continue watching</dt><dd>Stop anywhere and carry on later, on this device or another. A show stays there with its next episode.</dd></div>
         <div><dt>My Views</dt><dd>All the films and series you’ve started, on a page of their own.</dd></div>
         <div><dt>Who’s watching?</dt><dd>A profile for everybody at home, with their own history.</dd></div>
-        <div><dt>What you’ve seen</dt><dd>Finished episodes say “Watched”, and each season shows how many you’ve seen, such as 3/8. A line shows how far you got in the others. You can set and remove the ticks yourself.</dd></div>
+        <div><dt>What you’ve seen</dt><dd>Finished episodes say “<app s="vod_watched">Watched</app>”, and each season shows how many you’ve seen, such as 3/8. A line shows how far you got in the others. You can set and remove the ticks yourself.</dd></div>
         <div><dt>Next episode</dt><dd>When the credits begin, the next one is offered. Do nothing, and it starts by itself.</dd></div>
         <div><dt>Skip intro and recap</dt><dd>With a button, by itself or never. If the times aren’t known, mark them once and they count for the whole season.</dd></div>
         <div><dt>Download</dt><dd>A film, an episode or a whole season. If a film comes in several sizes, you choose. If the connection breaks off, it carries on where it was.</dd></div>
@@ -310,7 +311,7 @@
       <dl class="fl">
         <div><dt>Set up without the remote</dt><dd>Scan the code on the TV, type your login on the phone, enter the six digits and press “Send to TV”. The TV does the rest.</dd></div>
         <div><dt>Type or paste</dt><dd>An Xtream login, an M3U playlist, Jellyfin, Emby or an HDHomeRun. Paste the whole address your provider sent you: what isn’t needed is left out.</dd></div>
-        <div><dt>Edit whenever you like</dt><dd>“Manage on phone or laptop” in the settings shows a new code. It opens the page for everything that follows.</dd></div>
+        <div><dt>Edit whenever you like</dt><dd>“<app>Manage on phone or laptop</app>” in the settings shows a new code. It opens the page for everything that follows.</dd></div>
         <div><dt>Rename channels</dt><dd>Tap a name and type a better one. It stays when the list is updated. This page is the only place where you can do that.</dd></div>
         <div><dt>Star, hide and sort</dt><dd>The star makes a favourite, the eye hides a channel, the arrows move it up or down.</dd></div>
         <div><dt>Whole categories off</dt><dd>One press on the eye, and a category is gone from the TV. If you have hundreds, type a few letters to find the right one.</dd></div>
@@ -322,7 +323,7 @@
         <div><dt>It stays at home</dt><dd>The TV itself serves the page, without an account or a server of ours. When you close the code on the TV, the page is gone too.</dd></div>
       </dl>
       <div class="twos also ends">
-        <div><figure class="tv"><img src="../assets/img/tv-manage.webp" srcset="../assets/img/tv-manage-960.webp 960w, ../assets/img/tv-manage.webp 1600w" sizes="(max-width: 680px) 92vw, 380px" width="1600" height="900" alt="A TV with a square code and an address, under the heading Manage on your phone or laptop" loading="lazy"></figure><p class="cap">On the TV: Settings → Manage on phone or laptop</p></div>
+        <div><figure class="tv"><img src="../assets/img/tv-manage.webp" srcset="../assets/img/tv-manage-960.webp 960w, ../assets/img/tv-manage.webp 1600w" sizes="(max-width: 680px) 92vw, 380px" width="1600" height="900" alt="A TV with a square code and an address, under the heading Manage on your phone or laptop" loading="lazy"></figure><p class="cap">On the TV: <app>Settings</app> → <app>Manage on phone or laptop</app></p></div>
         <div><figure class="lap"><img src="../assets/img/lap-channels.webp" srcset="../assets/img/lap-channels-960.webp 960w, ../assets/img/lap-channels.webp 1600w" sizes="(max-width: 680px) 92vw, 380px" width="1600" height="1000" alt="The page that the code opens, on a laptop: one channel is just getting another name" loading="lazy"></figure><p class="cap">On the laptop: the page that the code opens</p></div>
       </div>
       <div class="phones also">
@@ -427,6 +428,7 @@
           <li><a href="https://www.reddit.com/r/OpenTVProject/">Reddit: r/OpenTVProject</a></li>
           <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">How to help</a></li>
           <li><a href="https://github.com/opentvproject/opentv/issues">Ideas and open reports</a></li>
+          <li><a href="../thanks/">Everyone who helped</a></li>
         </ul>
       </div>
       <div>
@@ -442,6 +444,7 @@
       <p>OpenTV is a player. It comes without channels, playlists or films, has nothing to do with any provider, and can’t help you find one.</p>
       <p>OpenTV is free software under the <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. All channels, programmes, films and logos in the pictures are made up.</p>
       <p>The names of other products and services belong to their owners. They’re only here to say what OpenTV works with.</p>
+      <p data-translated>This translation was made with the help of a computer. If something reads oddly, <a href="https://github.com/opentvproject/opentv/issues/new/choose">tell us how to say it better</a>.</p>
     </div>
   </div>
 </footer>

@@ -115,6 +115,7 @@ fun AppSettingsScreen(
     val channelNumbers by settings.channelNumbers.collectAsState()
     val guideGoesRound by settings.guideGoesRound.collectAsState()
     val captions by settings.subtitlesEnabled.collectAsState()
+    val vodClock by settings.vodClock.collectAsState()
     val systemKeyboard by settings.systemKeyboard.collectAsState()
     val decoder by settings.decoderPreference.collectAsState()
     val guideHistory by settings.guideHistory.collectAsState()
@@ -531,6 +532,18 @@ fun AppSettingsScreen(
         Spacer(Modifier.height(16.dp))
 
         OnlineSubtitlesSection(settings)
+
+        SettingsSection(stringResource(R.string.settings_vod_clock)) {
+            AppSettings.VodClock.entries.forEach { position ->
+                val label = when (position) {
+                    AppSettings.VodClock.OFF -> R.string.settings_sleep_off
+                    AppSettings.VodClock.TOP_LEFT -> R.string.vod_clock_left
+                    AppSettings.VodClock.TOP_RIGHT -> R.string.vod_clock_right
+                }
+                ThemeOption(stringResource(label), vodClock == position) { settings.setVodClock(position) }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
 
         SkipSection(settings)
 

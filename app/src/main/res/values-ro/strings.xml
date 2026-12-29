@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nu este instalat niciun player extern</string>
     <string name="guide_record_now_playing">●  Înregistrează ce rulează acum</string>
     <string name="guide_later_header">Mai târziu — înregistrare sau memento</string>
+    <string name="guide_hide_channel">Ascunde canalul</string>
+    <string name="guide_hide_confirm_title">Ascunzi %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Este unul dintre favoritele tale, deci va dispărea și din Favorite.</string>
+    <string name="guide_hide_confirm_recording">Îl înregistrezi chiar acum. Ascunderea lui nu oprește înregistrarea.</string>
+    <string name="guide_hide_confirm_action">Ascunde oricum</string>
+    <string name="guide_channel_hidden">%1$s a fost ascuns din %2$s. Acum pe %3$s. Îl poți restabili din Setări → Canale.</string>
+    <string name="guide_channel_hidden_no_category">%1$s a fost ascuns. Acum pe %2$s. Îl poți restabili din Setări → Canale.</string>
+    <string name="guide_channel_hidden_last">%1$s a fost ascuns. Îl poți restabili din Setări → Canale.</string>
     <string name="guide_no_info">Nu există informații despre ghid</string>
     <string name="guide_next_prefix">Următorul  %1$s  %2$s</string>
     <string name="guide_loading_channels">Se încarcă canalele tale</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Numerele canalelor</string>
     <string name="settings_channel_numbers_subtitle">Un număr în fața fiecărui canal. Dacă furnizorul tău nu dă niciunul, OpenTV numără canalele din listă. În timp ce te uiți, introdu un număr de la telecomandă ca să ajungi la acel canal.</string>
     <string name="settings_guide_goes_round_title">Sari de la ultimul canal la primul</string>
-    <string name="settings_guide_goes_round_subtitle">În ghid, Jos pe ultimul canal duce la primul, iar Sus pe primul duce la ultimul. Pentru butoanele de deasupra ghidului, apasă Dreapta și apoi Sus.</string>
+    <string name="settings_guide_goes_round_subtitle">În ghid și în lista de canale din player, Jos pe ultimul canal duce la primul, iar Sus pe primul duce la ultimul. Pentru butoanele de deasupra ghidului, apasă Dreapta și apoi Sus.</string>
     <string name="settings_live_preview_title">Previzualizare live în ghid</string>
     <string name="settings_live_preview_subtitle">Redă TV în direct în panoul de previzualizare. Dezactivează dacă ghidul are sacadări pe un dispozitiv mai vechi.</string>
     <string name="settings_preview_sound_title">Sunet previzualizare</string>
@@ -1510,4 +1518,7 @@
     <string name="guide_tap_again">Atinge din nou pentru a urmări</string>
     <string name="settings_description_first_title">Arată mai întâi descrierea</string>
     <string name="settings_description_first_subtitle">Când atingi un canal din ghid sau apeși OK pe el, vezi mai întâi ce rulează și despre ce este vorba. Atinge-l sau apasă OK din nou pentru a-l urmări.</string>
+    <string name="settings_vod_clock">Ceas în timpul filmelor și serialelor</string>
+    <string name="vod_clock_left">Stânga sus</string>
+    <string name="vod_clock_right">Dreapta sus</string>
 </resources>

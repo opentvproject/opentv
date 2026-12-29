@@ -131,6 +131,14 @@
     <string name="guide_favourite_removed">Removed “%1$s” from favourites</string>
     <string name="guide_record_now_playing">●  Record what\'s on now</string>
     <string name="guide_later_header">Later — record or remind</string>
+    <string name="guide_hide_channel">Hide channel</string>
+    <string name="guide_hide_confirm_title">Hide %1$s?</string>
+    <string name="guide_hide_confirm_favourite">It is one of your favourites, so it will leave Favourites too.</string>
+    <string name="guide_hide_confirm_recording">You are recording it right now. Hiding it does not stop the recording.</string>
+    <string name="guide_hide_confirm_action">Hide anyway</string>
+    <string name="guide_channel_hidden">%1$s hidden from %2$s. Now on %3$s. Restore it in Settings → Channels.</string>
+    <string name="guide_channel_hidden_no_category">%1$s hidden. Now on %2$s. Restore it in Settings → Channels.</string>
+    <string name="guide_channel_hidden_last">%1$s hidden. Restore it in Settings → Channels.</string>
     <string name="guide_catchup_earlier">Earlier — watch from start</string>
     <string name="catchup_yesterday">Yesterday %1$s</string>
     <string name="guide_no_info">No guide information</string>
@@ -463,7 +471,7 @@
     <string name="settings_channel_numbers_title">Channel numbers</string>
     <string name="settings_channel_numbers_subtitle">A number in front of each channel. If your provider gives none, OpenTV counts the channels in the list. While you watch, type a number on the remote to go to that channel.</string>
     <string name="settings_guide_goes_round_title">Jump from the last channel to the first</string>
-    <string name="settings_guide_goes_round_subtitle">In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last. For the buttons above the guide, press Right and then Up.</string>
+    <string name="settings_guide_goes_round_subtitle">In the guide and in the player\'s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last. For the buttons above the guide, press Right and then Up.</string>
     <string name="settings_preview_channel_title">Guide preview channel</string>
     <string name="settings_preview_channel_current">Keep playing the current channel</string>
     <string name="settings_preview_channel_highlighted">Follow the highlighted channel</string>
@@ -1568,4 +1576,7 @@
     <string name="backup_nas_save">Save to your NAS</string>
     <string name="backup_nas_choose">From your NAS…</string>
     <string name="backup_nas_saved">Saved on your NAS: %1$s</string>
+    <string name="settings_vod_clock">Clock in movies and shows</string>
+    <string name="vod_clock_left">Top left</string>
+    <string name="vod_clock_right">Top right</string>
 </resources>

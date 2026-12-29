@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Geen externe speler geïnstalleerd</string>
     <string name="guide_record_now_playing">●  Opnemen wat er nu is</string>
     <string name="guide_later_header">Later — opnemen of herinneren</string>
+    <string name="guide_hide_channel">Zender verbergen</string>
+    <string name="guide_hide_confirm_title">%1$s verbergen?</string>
+    <string name="guide_hide_confirm_favourite">Het is een van je favorieten, dus hij verdwijnt ook uit Favorieten.</string>
+    <string name="guide_hide_confirm_recording">Je neemt hem nu op. Verbergen stopt de opname niet.</string>
+    <string name="guide_hide_confirm_action">Toch verbergen</string>
+    <string name="guide_channel_hidden">%1$s verborgen in %2$s. Nu op %3$s. Herstel hem via Instellingen → Zenders.</string>
+    <string name="guide_channel_hidden_no_category">%1$s verborgen. Nu op %2$s. Herstel hem via Instellingen → Zenders.</string>
+    <string name="guide_channel_hidden_last">%1$s verborgen. Herstel hem via Instellingen → Zenders.</string>
     <string name="guide_no_info">Geen gidsinformatie</string>
     <string name="guide_next_prefix">Volgende  %1$s  %2$s</string>
     <string name="guide_loading_channels">Je zenders laden</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Zendernummers</string>
     <string name="settings_channel_numbers_subtitle">Een nummer voor elke zender. Geeft je provider er geen, dan telt OpenTV de zenders in de lijst. Typ tijdens het kijken een nummer op de afstandsbediening om naar die zender te gaan.</string>
     <string name="settings_guide_goes_round_title">Van de laatste zender naar de eerste springen</string>
-    <string name="settings_guide_goes_round_subtitle">In de gids gaat Omlaag op de laatste zender naar de eerste, en Omhoog op de eerste naar de laatste. Voor de knoppen boven de gids druk je op Rechts en dan op Omhoog.</string>
+    <string name="settings_guide_goes_round_subtitle">In de gids en in de zenderlijst van de speler gaat Omlaag op de laatste zender naar de eerste, en Omhoog op de eerste naar de laatste. Voor de knoppen boven de gids druk je op Rechts en dan op Omhoog.</string>
     <string name="settings_live_preview_title">Live voorbeeld in de gids</string>
     <string name="settings_live_preview_subtitle">Speelt live tv af in het voorbeeldvenster. Zet dit uit als de gids hapert op een oudere box.</string>
     <string name="settings_preview_sound_title">Voorbeeldgeluid</string>
@@ -1490,4 +1498,7 @@
     <string name="guide_tap_again">Tik nog eens om te kijken</string>
     <string name="settings_description_first_title">Eerst de beschrijving tonen</string>
     <string name="settings_description_first_subtitle">Als je in de gids op een zender tikt of op OK drukt, zie je eerst wat erop is en waar het over gaat. Tik nog eens of druk nog eens op OK om te kijken.</string>
+    <string name="settings_vod_clock">Klok tijdens films en series</string>
+    <string name="vod_clock_left">Linksboven</string>
+    <string name="vod_clock_right">Rechtsboven</string>
 </resources>

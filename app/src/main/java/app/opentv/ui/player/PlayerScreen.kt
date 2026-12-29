@@ -15,6 +15,7 @@ import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,6 +43,8 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -86,7 +89,9 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -227,6 +232,8 @@ fun PlayerScreen(
         onDispose {
             timeshift.release()
             liveSession.detach(LivePlaybackSession.Surface.PLAYER)
+            // Why it didn't work on a television is nothing for the next page to say.
+            graph.castManager.dismissFailure()
             scope.cancel()
         }
     }
@@ -237,6 +244,9 @@ fun PlayerScreen(
     // the buffering rescue) has moved to another copy of the channel, which has its own id and no
     // row of its own — channel up/down must still step from the row they were on.
     var queueId by remember { mutableStateOf<Long?>(null) }
+    // The route still names the first channel even if the viewer has since zapped.
+    // Keep the actual stream and its queue row on this back-stack entry only.
+    var multiviewReturn by rememberSaveable(channelId, asked) { mutableStateOf<LongArray?>(null) }
     // A better copy of the struggling channel, on offer until taken, dismissed or timed out.
     var suggestion by remember { mutableStateOf<StreamSuggestion?>(null) }
     // Set briefly after the app changed copy by itself, so the change is explained.
@@ -275,6 +285,8 @@ fun PlayerScreen(
     var bannerItem by remember { mutableStateOf<PlaybackQueue.Item?>(null) }
     var bannerNow by remember { mutableStateOf<Programme?>(null) }
     var bannerNext by remember { mutableStateOf<Programme?>(null) }
+    var bannerResolvedChannel by remember { mutableStateOf<Long?>(null) }
+    var bannerResolvedMinute by remember { mutableLongStateOf(Long.MIN_VALUE) }
     var bannerVisible by remember { mutableStateOf(false) }
     var infoExpanded by remember { mutableStateOf(false) }
     var bannerInteraction by remember { mutableIntStateOf(0) }
@@ -313,6 +325,8 @@ fun PlayerScreen(
     val multiviewAvailable = remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }
     // Casting is for phones and tablets: a television is already the big screen.
     val castAvailable = remember { !context.isTelevisionDevice() }
+    val appMode by settings.appMode.collectAsState()
+    val isTelevision = appMode == AppSettings.AppMode.TV
     val castManager = remember { graph.castManager }
     val castState by castManager.state.collectAsState()
     var castPickerVisible by remember { mutableStateOf(false) }
@@ -329,6 +343,7 @@ fun PlayerScreen(
     var queue by remember { mutableStateOf(PlaybackQueue.items) }
     // The numbers to be shown are the ones that can be typed: see [ZapPolicy.label].
     val channelNumbers by settings.channelNumbers.collectAsState()
+    val goesRound by settings.guideGoesRound.collectAsState()
     val countsPlaces = remember(queue) { ZapPolicy.countsPlaces(queue) { it.number } }
 
     fun reveal() {
@@ -354,6 +369,7 @@ fun PlayerScreen(
         // Clear stale programme text when the channel actually changes, so the banner never shows
         // the previous channel's programme against the new channel's name.
         if (bannerChannelId != id) {
+            bannerResolvedChannel = null
             bannerNow = null
             bannerNext = null
         }
@@ -456,12 +472,12 @@ fun PlayerScreen(
         if (queue.isEmpty()) return -1
         val targetId = queueId ?: currentId ?: channelId
         // 1. Direct ID match
-        val direct = queue.indexOfFirst { it.id == targetId }
+        val direct = PlaybackQueue.indexOf(queue, targetId)
         if (direct >= 0) return direct
 
         // 2. Match against any quality variant of the current channel
         val variantIds = variants.map { it.id }.toSet()
-        val variantMatch = queue.indexOfFirst { it.id in variantIds }
+        val variantMatch = PlaybackQueue.indexOfAny(queue, variantIds)
         if (variantMatch >= 0) return variantMatch
 
         // 3. Fallback: match by channel number or name
@@ -514,7 +530,7 @@ fun PlayerScreen(
                     }
                     queue = newItems
                     PlaybackQueue.items = newItems
-                    val newCur = newItems.indexOfFirst { it.id == channel.id }
+                    val newCur = PlaybackQueue.indexOf(newItems, channel.id)
                     if (newCur >= 0) {
                         val next = (newCur + delta).mod(newItems.size)
                         showBanner(newItems[next].id)
@@ -619,19 +635,24 @@ fun PlayerScreen(
     }
 
     LaunchedEffect(channelId, asked) {
-        val id = channelId ?: return@LaunchedEffect
+        val route = channelId ?: return@LaunchedEffect
+        val saved = multiviewReturn?.takeIf { it[0] == route && it[1] == asked }
+        multiviewReturn = null
+        val returning = saved?.get(2)?.takeIf { graph.catalogRepository.mayList(it) }
+            ?.let { graph.catalogRepository.channel(it) }
+        val id = if (returning != null) saved[3] else route
         // For when a reminder leads here while another channel is on: nothing of that stays in the way.
         tuneJob?.cancel()
         (queueId ?: currentId)?.let { if (it != id) previousId = it }
         channelListVisible = false
         numberPadVisible = false
         numberEntry = ""
-        val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
+        val channel = returning ?: graph.catalogRepository.channel(id) ?: return@LaunchedEffect
         if (belongsToRadio(channel)) {
             onOpenStation(channel)
             return@LaunchedEffect
         }
-        val pick = graph.diagnostics.preferredCopy(channel)
+        val pick = returning ?: graph.diagnostics.preferredCopy(channel)
         val list = graph.catalogRepository.variants(pick)
         variants = if (list.none { it.id == pick.id }) list + pick else list
         queueId = id
@@ -722,9 +743,19 @@ fun PlayerScreen(
     // Resolve the banner's channel row and its guide data. The queue is checked first because
     // it is already in memory, so the compact row needs no I/O at all; the database is only
     // consulted for a channel that isn't in the list being browsed.
-    LaunchedEffect(bannerChannelId) {
+    LaunchedEffect(bannerChannelId, bannerVisible) {
+        if (bannerResolvedChannel != bannerChannelId) {
+            bannerResolvedChannel = null
+            bannerItem = PlaybackQueue.itemOf(queue, bannerChannelId)
+            bannerNow = null
+            bannerNext = null
+        }
+        if (!bannerVisible) return@LaunchedEffect
         val id = bannerChannelId ?: return@LaunchedEffect
-        val fromQueue = queue.firstOrNull { it.id == id }
+        val now = System.currentTimeMillis()
+        val minute = now / 60_000
+        if (bannerResolvedChannel == id && bannerResolvedMinute == minute) return@LaunchedEffect
+        val fromQueue = PlaybackQueue.itemOf(queue, id)
         if (fromQueue != null) bannerItem = fromQueue
         val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
         if (fromQueue == null) {
@@ -735,9 +766,11 @@ fun PlayerScreen(
         // channel itself goes first because the grid may have been showing one provider only, while
         // the variants come from them all.
         val epgIds = (listOf(channel) + graph.catalogRepository.variants(channel)).flatMap { it.epgCandidates }.distinct()
-        val (live, upNext) = graph.epgRepository.nowNext(epgIds, System.currentTimeMillis())
+        val (live, upNext) = graph.epgRepository.nowNext(epgIds, now)
         bannerNow = live
         bannerNext = upNext
+        bannerResolvedChannel = id
+        bannerResolvedMinute = minute
     }
 
     // Banner auto-hide. Expanded gets longer, because reading a synopsis takes longer than
@@ -1251,16 +1284,20 @@ fun PlayerScreen(
                     Spacer(Modifier.height(8.dp))
                 }
 
-                // One row, never wrapped. Every chip is measured at its natural size, then the whole
-                // row is scaled down by a single factor to fit the available width (see barScale).
-                // No per-label font switching: all icons, text and gaps shrink together, and the
-                // factor is computed from the longest label each chip can show so toggling a state
-                // (e.g. Favourite -> Remove favourite) never resizes the bar.
+                // One row, never wrapped: UP and DOWN change channels while it is open, so a remote
+                // could not get to a second one.
+                //
+                // On a television every chip has its full size, and the names that don't fit wait for
+                // the remote (see BarNames). In the hand, the whole row is scaled down by a single
+                // factor to fit the available width (see barScale). No per-label font switching: all
+                // icons, text and gaps shrink together, and the factor is computed from the longest
+                // label each chip can show so toggling a state (e.g. Favourite -> Remove favourite)
+                // never resizes the bar.
                 val labelStyle = MaterialTheme.typography.labelLarge
                 val chips = buildList {
                     val canShift = timeshiftEnabled || controller.isSeekable
                     if (canShift) {
-                        add(ChipSpec(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false) {
+                        add(ChipSpec(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false, plain = true) {
                             timeshift.seekBy(-TIMESHIFT_STEP_MILLIS); interaction++
                         })
                     }
@@ -1270,13 +1307,14 @@ fun PlayerScreen(
                             label = if (paused) stringResource(R.string.common_play) else stringResource(R.string.player_pause),
                             selected = false,
                             focus = true,
+                            plain = true,
                         ) {
                             togglePause()
                             interaction++
                         },
                     )
                     if (canShift) {
-                        add(ChipSpec(Icons.Filled.FastForward, stringResource(R.string.player_forward), false) {
+                        add(ChipSpec(Icons.Filled.FastForward, stringResource(R.string.player_forward), false, plain = true) {
                             timeshift.seekBy(TIMESHIFT_STEP_MILLIS); interaction++
                         })
                     }
@@ -1360,7 +1398,9 @@ fun PlayerScreen(
                             // tiles never compete with it for the provider's connections.
                             timeshift.leave()
                             liveSession.stop()
-                            app.opentv.multiview.MultiviewRequests.add(context, currentId ?: queueId ?: 0L)
+                            val playing = currentId ?: queueId ?: channelId ?: return@ChipSpec
+                            multiviewReturn = longArrayOf(channelId ?: playing, asked, playing, queueId ?: playing)
+                            app.opentv.multiview.MultiviewRequests.add(context, playing)
                         })
                     }
                     if (castAvailable) {
@@ -1378,21 +1418,25 @@ fun PlayerScreen(
                 }
 
                 BoxWithConstraints {
-                    val scale = barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
+                    val scale = if (isTelevision) 1f else barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
+                    val named = if (isTelevision) barNames(chips, maxWidth, labelStyle) else chips.indices.toSet()
                     Row(
-                        // Only moves when the bar is too long even at its smallest readable size.
+                        // Only moves when the bar is too long even at its smallest readable size, or
+                        // on a television without any names.
                         modifier = Modifier.horizontalScroll(barScroll),
-                        horizontalArrangement = Arrangement.spacedBy(BAR_GAP_BETWEEN * scale),
+                        horizontalArrangement = Arrangement.spacedBy(if (isTelevision) BAR_GAP_TELEVISION else BAR_GAP_BETWEEN * scale),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        chips.forEach { spec ->
+                        chips.forEachIndexed { index, spec ->
                             BarChip(
                                 icon = spec.icon,
                                 label = spec.label,
                                 selected = spec.selected,
                                 focusRequester = if (spec.focus) barFocus else null,
                                 iconTint = spec.tint,
+                                iconSize = if (isTelevision) BAR_ICON_TELEVISION else BAR_ICON * scale,
                                 scale = scale,
+                                named = index in named,
                                 onClick = spec.onClick,
                             )
                         }
@@ -1432,7 +1476,7 @@ fun PlayerScreen(
             modifier = Modifier.align(Alignment.BottomCenter),
         ) {
             if (bannerRow != null) {
-                val place = remember(bannerRow, queue) { queue.indexOfFirst { it.id == bannerRow.id } }
+                val place = remember(bannerRow, queue) { PlaybackQueue.indexOf(queue, bannerRow.id) }
                 InfoBanner(
                     item = bannerRow,
                     // Its own number is always there. "Channel numbers" is about the lists, and about counting.
@@ -1460,6 +1504,19 @@ fun PlayerScreen(
             val currentIndex = findCurrentIndex().coerceAtLeast(0)
             val listState = rememberLazyListState()
             LaunchedEffect(Unit) { runCatching { listState.scrollToItem(currentIndex) } }
+            // "Jump from the last channel to the first" (issue #174), as in the guide. A row at the other
+            // end is only there once the list has scrolled to it.
+            val firstRow = remember { FocusRequester() }
+            val lastRow = remember { FocusRequester() }
+            fun jump(index: Int, row: FocusRequester): () -> Unit = {
+                scope.launch {
+                    listState.scrollToItem(index)
+                    runCatching { row.requestFocus() }
+                }
+            }
+            val round = goesRound && queue.size > 1
+            val toFirst = if (round) jump(0, firstRow) else null
+            val toLast = if (round) jump(queue.lastIndex, lastRow) else null
             Column(
                 Modifier
                     .fillMaxHeight()
@@ -1480,11 +1537,13 @@ fun PlayerScreen(
                 Spacer(Modifier.height(8.dp))
                 // A quick "jump back to the channel you just left" pin, TiviMate-style.
                 val lastItem = previousId?.let { pid -> queue.firstOrNull { it.id == pid } }
-                if (lastItem != null && lastItem.id != (queueId ?: currentId)) {
+                    ?.takeIf { it.id != (queueId ?: currentId) }
+                if (lastItem != null) {
                     ChannelListRow(
                         item = lastItem,
                         playing = false,
-                        focusRequester = null,
+                        // It is above the first channel, so it has its place on the way round.
+                        modifier = Modifier.atTheEnd(Key.DirectionUp, toLast),
                         leadingLabel = stringResource(R.string.player_last),
                         onClick = {
                             playChannelId(lastItem.id)
@@ -1499,7 +1558,16 @@ fun PlayerScreen(
                             item = item,
                             number = ZapPolicy.label(item.number, index, countsPlaces).takeIf { channelNumbers },
                             playing = item.id == (queueId ?: currentId),
-                            focusRequester = if (index == currentIndex) listFocus else null,
+                            modifier = Modifier
+                                .then(if (index == currentIndex) Modifier.focusRequester(listFocus) else Modifier)
+                                .then(
+                                    when (index) {
+                                        0 -> Modifier.focusRequester(firstRow)
+                                            .atTheEnd(Key.DirectionUp, toLast.takeIf { lastItem == null })
+                                        queue.lastIndex -> Modifier.focusRequester(lastRow).atTheEnd(Key.DirectionDown, toFirst)
+                                        else -> Modifier
+                                    },
+                                ),
                             onClick = {
                                 playChannelId(item.id)
                                 channelListVisible = false
@@ -1576,8 +1644,8 @@ private fun PlayerBackButton(
 private fun ChannelListRow(
     item: PlaybackQueue.Item,
     playing: Boolean,
-    focusRequester: FocusRequester?,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     number: String? = null,
     leadingLabel: String? = null,
 ) {
@@ -1589,9 +1657,8 @@ private fun ChannelListRow(
     }
     val fg = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
-            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .background(bg)
             .clickable(onClick = onClick)
@@ -1615,6 +1682,16 @@ private fun ChannelListRow(
         Spacer(Modifier.width(12.dp))
         Text(item.name, style = MaterialTheme.typography.titleMedium, color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
+}
+
+/**
+ * What [key] does at the end of the channel list, if anything. By a press of its own, as in the guide:
+ * held down, the key stops there.
+ */
+private fun Modifier.atTheEnd(key: Key, jump: (() -> Unit)?): Modifier = if (jump == null) this else onPreviewKeyEvent { event ->
+    val here = event.type == KeyEventType.KeyDown && event.key == key
+    if (here && event.nativeKeyEvent.repeatCount == 0) jump()
+    here
 }
 
 private enum class Panel { NONE, SUBTITLES, AUDIO, QUALITY, ASPECT }
@@ -1784,7 +1861,10 @@ private fun OptionRow(
     }
 }
 
-/** One control-bar button. [measureLabel] is the longest text this button may ever show. */
+/**
+ * One control-bar button. [measureLabel] is the longest text this button may ever show. [plain]: an icon
+ * that says it all, see [BarNames.Button.plain].
+ */
 private data class ChipSpec(
     val icon: ImageVector,
     val label: String,
@@ -1792,6 +1872,7 @@ private data class ChipSpec(
     val measureLabel: String = label,
     val tint: Color? = null,
     val focus: Boolean = false,
+    val plain: Boolean = false,
     val onClick: () -> Unit,
 )
 
@@ -1816,6 +1897,26 @@ private fun barScale(labels: List<String>, maxWidth: Dp, style: TextStyle): Floa
     }
 }
 
+/** The buttons that have their name beside them on a television, see [BarNames]. */
+@Composable
+private fun barNames(chips: List<ChipSpec>, maxWidth: Dp, style: TextStyle): Set<Int> {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val buttons = chips.map { it.label to it.plain }
+    return remember(buttons, maxWidth, style, density) {
+        with(density) {
+            // A name brings its own space along, and makes a button out of what was a square.
+            val besides = BAR_ICON_GAP + (BAR_PAD_HORIZONTAL - BAR_PAD_VERTICAL) * 2f
+            val icons = (BAR_PAD_VERTICAL * 2f + BAR_ICON_TELEVISION) * chips.size.toFloat() + BAR_GAP_TELEVISION * (chips.size - 1).toFloat()
+            BarNames.shown(
+                buttons.map { (label, plain) -> BarNames.Button(measurer.measure(label, style).size.width + besides.toPx(), plain) },
+                room = (maxWidth - icons).toPx(),
+            )
+        }
+    }
+}
+
+@kotlin.OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BarChip(
     icon: ImageVector,
@@ -1823,10 +1924,22 @@ private fun BarChip(
     selected: Boolean,
     focusRequester: FocusRequester? = null,
     iconTint: Color? = null,
+    iconSize: Dp = BAR_ICON,
     scale: Float = 1f,
+    /** Has its name beside the icon. Without, it is there for as long as the remote is on the button. */
+    named: Boolean = true,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val whole = remember { BringIntoViewRequester() }
+    // In a bar that is longer than the screen, a button that has just got its name is wider than what was
+    // brought into view when the remote came to it.
+    LaunchedEffect(focused) {
+        if (focused && !named) {
+            withFrameNanos {}
+            whole.bringIntoView()
+        }
+    }
     val container = when {
         focused -> MaterialTheme.colorScheme.primary
         selected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
@@ -1837,6 +1950,7 @@ private fun BarChip(
 
     Row(
         modifier = Modifier
+            .bringIntoViewRequester(whole)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(12.dp))
@@ -1846,16 +1960,25 @@ private fun BarChip(
                 else Modifier,
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = BAR_PAD_HORIZONTAL * scale, vertical = BAR_PAD_VERTICAL * scale),
+            .padding(
+                horizontal = (if (named || focused) BAR_PAD_HORIZONTAL else BAR_PAD_VERTICAL) * scale,
+                vertical = BAR_PAD_VERTICAL * scale,
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = label, modifier = Modifier.size(BAR_ICON * scale), tint = if (focused) content else (iconTint ?: content))
-        Spacer(Modifier.width(BAR_ICON_GAP * scale))
-        Text(label, style = style, color = content, maxLines = 1, softWrap = false)
+        Icon(icon, contentDescription = label, modifier = Modifier.size(iconSize), tint = if (focused) content else (iconTint ?: content))
+        if (named || focused) {
+            Spacer(Modifier.width(BAR_ICON_GAP * scale))
+            Text(label, style = style, color = content, maxLines = 1, softWrap = false)
+        }
     }
 }
 
 private val BAR_ICON = 18.dp
+
+/** As under a film. The buttons are closer together, since there are more of them. */
+private val BAR_ICON_TELEVISION = 24.dp
+private val BAR_GAP_TELEVISION = 8.dp
 private val BAR_PAD_HORIZONTAL = 14.dp
 private val BAR_PAD_VERTICAL = 10.dp
 private val BAR_ICON_GAP = 6.dp

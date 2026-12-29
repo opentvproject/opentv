@@ -129,6 +129,20 @@ class AddedSubtitlesTest {
         assertThat(bed.downloads).isEqualTo(2)
     }
 
+    @Test fun `whatever was picked last is on, however quickly it went`() {
+        val added = open()
+        fetch(added, 7)
+        fetch(added, 8)
+        repeat(40) {
+            val other = added.others.single()
+            added.passOver()
+            added.backOn()
+            added.show(other)
+            idle()
+            assertThat(added.kept.filter { it.shown }).containsExactly(other.copy(shown = true))
+        }
+    }
+
     @Test fun `a file from this device is kept too`() {
         val file = File(bed.folder.parentFile, "mine.srt").apply { writeText("1\n00:00:01,000 --> 00:00:02,000\nMine\n") }
         val added = open("rec:4")

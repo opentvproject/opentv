@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Внешний плеер не установлен</string>
     <string name="guide_record_now_playing">●  Записать текущую передачу</string>
     <string name="guide_later_header">Позже — запись или напоминание</string>
+    <string name="guide_hide_channel">Скрыть канал</string>
+    <string name="guide_hide_confirm_title">Скрыть %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Это один из ваших избранных каналов, поэтому он исчезнет и из Избранного.</string>
+    <string name="guide_hide_confirm_recording">Вы сейчас записываете этот канал. Скрытие не остановит запись.</string>
+    <string name="guide_hide_confirm_action">Всё равно скрыть</string>
+    <string name="guide_channel_hidden">%1$s скрыт из категории %2$s. Теперь выбран %3$s. Вернуть его можно в Настройки → Каналы.</string>
+    <string name="guide_channel_hidden_no_category">%1$s скрыт. Теперь выбран %2$s. Вернуть его можно в Настройки → Каналы.</string>
+    <string name="guide_channel_hidden_last">%1$s скрыт. Вернуть его можно в Настройки → Каналы.</string>
     <string name="guide_no_info">Нет данных телегида</string>
     <string name="guide_next_prefix">Далее  %1$s  %2$s</string>
     <string name="guide_loading_channels">Загрузка ваших каналов</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Номера каналов</string>
     <string name="settings_channel_numbers_subtitle">Номер перед каждым каналом. Если провайдер не даёт номеров, OpenTV считает каналы в списке. Во время просмотра введите номер на пульте, чтобы перейти на этот канал.</string>
     <string name="settings_guide_goes_round_title">Переход с последнего канала на первый</string>
-    <string name="settings_guide_goes_round_subtitle">В телегиде Вниз на последнем канале ведёт к первому, а Вверх на первом — к последнему. Чтобы попасть к кнопкам над телегидом, нажмите Вправо, а затем Вверх.</string>
+    <string name="settings_guide_goes_round_subtitle">В телегиде и в списке каналов плеера Вниз на последнем канале ведёт к первому, а Вверх на первом — к последнему. Чтобы попасть к кнопкам над телегидом, нажмите Вправо, а затем Вверх.</string>
     <string name="settings_live_preview_title">Предпросмотр эфира в телегиде</string>
     <string name="settings_live_preview_subtitle">Воспроизводить прямой эфир в окне предпросмотра. Отключите, если телегид подтормаживает на старом устройстве.</string>
     <string name="settings_preview_sound_title">Звук предпросмотра</string>
@@ -1528,4 +1536,7 @@
     <string name="guide_tap_again">Коснитесь ещё раз, чтобы смотреть</string>
     <string name="settings_description_first_title">Сначала показывать описание</string>
     <string name="settings_description_first_subtitle">Если коснуться канала в телегиде или нажать на нём OK, сначала будет видно, что идёт в эфире и о чём передача. Чтобы смотреть, коснитесь канала или нажмите OK ещё раз.</string>
+    <string name="settings_vod_clock">Часы при просмотре фильмов и сериалов</string>
+    <string name="vod_clock_left">Слева вверху</string>
+    <string name="vod_clock_right">Справа вверху</string>
 </resources>

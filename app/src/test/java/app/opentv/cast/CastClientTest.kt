@@ -223,7 +223,7 @@ class CastClientTest {
 
     @Test
     fun `nothing listening fails the connect`() = runBlocking {
-        val port = ServerSocket(0).use { it.localPort }
+        val port = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { it.localPort }
         val client = CastClient(CastDevice("Gone", "127.0.0.1", port), openSocket = { Socket(it.host, it.port) })
         assertThat(runCatching { client.connect() }.exceptionOrNull()).isInstanceOf(IOException::class.java)
     }

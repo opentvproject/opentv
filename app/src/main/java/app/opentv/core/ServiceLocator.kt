@@ -340,6 +340,7 @@ object ServiceLocator {
                     mediaServers.ask(source) { programmes(it, feedId, from, to) }
                 },
                 tunerGuide = { hdHomeRun.guideAddress(it) },
+                programmeChanges = database.invalidationTracker.createFlow("programmes", "epg_feeds"),
             )
         }
 

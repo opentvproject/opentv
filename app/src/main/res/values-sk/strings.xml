@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nie je nainštalovaný žiadny externý prehrávač</string>
     <string name="guide_record_now_playing">●  Nahrať, čo práve beží</string>
     <string name="guide_later_header">Neskôr — nahrať alebo pripomenúť</string>
+    <string name="guide_hide_channel">Skryť kanál</string>
+    <string name="guide_hide_confirm_title">Skryť %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Je to jeden z vašich obľúbených kanálov, takže zmizne aj z Obľúbených.</string>
+    <string name="guide_hide_confirm_recording">Tento kanál práve nahrávate. Skrytie nahrávanie nezastaví.</string>
+    <string name="guide_hide_confirm_action">Napriek tomu skryť</string>
+    <string name="guide_channel_hidden">%1$s skryté z kategórie %2$s. Teraz ste na %3$s. Obnovíte ho v Nastavenia → Kanály.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skryté. Teraz ste na %2$s. Obnovíte ho v Nastavenia → Kanály.</string>
+    <string name="guide_channel_hidden_last">%1$s skryté. Obnovíte ho v Nastavenia → Kanály.</string>
     <string name="guide_no_info">Žiadne informácie o programe</string>
     <string name="guide_next_prefix">Ďalej  %1$s  %2$s</string>
     <string name="guide_loading_channels">Načítavajú sa vaše kanály</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Čísla kanálov</string>
     <string name="settings_channel_numbers_subtitle">Číslo pred každým kanálom. Ak poskytovateľ žiadne neuvádza, OpenTV očísluje kanály v zozname podľa poradia. Pri sledovaní zadajte číslo na ovládači a prejdete na daný kanál.</string>
     <string name="settings_guide_goes_round_title">Preskočiť z posledného kanála na prvý</string>
-    <string name="settings_guide_goes_round_subtitle">V programe vedie Dole na poslednom kanáli na prvý a Hore na prvom na posledný. K tlačidlám nad programom sa dostanete stlačením Doprava a potom Hore.</string>
+    <string name="settings_guide_goes_round_subtitle">V programe a v zozname kanálov v prehrávači vedie Dole na poslednom kanáli na prvý a Hore na prvom na posledný. K tlačidlám nad programom sa dostanete stlačením Doprava a potom Hore.</string>
     <string name="settings_live_preview_title">Živý náhľad v programe</string>
     <string name="settings_live_preview_subtitle">Prehráva živé vysielanie v paneli s náhľadom. Ak program na staršom zariadení sekáva, túto funkciu vypnite.</string>
     <string name="settings_preview_sound_title">Zvuk náhľadu</string>
@@ -1529,4 +1537,7 @@
     <string name="guide_tap_again">Ďalším ťuknutím prehráte</string>
     <string name="settings_description_first_title">Najprv zobraziť popis</string>
     <string name="settings_description_first_subtitle">Keď v programe ťuknete na kanál alebo na ňom stlačíte OK, najprv uvidíte, čo sa práve vysiela a o čom to je. Ďalším ťuknutím alebo stlačením OK ho prehráte.</string>
+    <string name="settings_vod_clock">Hodiny pri sledovaní filmov a seriálov</string>
+    <string name="vod_clock_left">Vľavo hore</string>
+    <string name="vod_clock_right">Vpravo hore</string>
 </resources>

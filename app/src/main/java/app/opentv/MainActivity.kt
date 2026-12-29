@@ -78,6 +78,7 @@ import app.opentv.core.isTelevisionDevice
 import app.opentv.data.model.AddonTitle
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Recording
+import app.opentv.data.model.shownName
 import app.opentv.data.parser.displayTitle
 import app.opentv.data.repo.Addons
 import app.opentv.recording.RecordingGuard
@@ -335,7 +336,7 @@ object Routes {
 
     // VOD plays carry the stream inline; a movie/episode is a one-off URL, not a stored id
     // the player can look up the way a channel is.
-    const val VOD_PLAYER = "vod?key={key}&url={url}&title={title}&ua={ua}&on={on}"
+    const val VOD_PLAYER = "vod?key={key}&url={url}&title={title}&ua={ua}&on={on}&locked={locked}"
 
     fun player(channelId: Long) = "player/$channelId"
     fun radio(channelId: Long? = null) = if (channelId == null) "radio" else "radio?id=$channelId"
@@ -349,9 +350,12 @@ object Routes {
             "&poster=${part(title.poster.orEmpty())}&whole=${title.posterIsWhole}&years=${part(title.years.orEmpty())}"
     fun person(name: String) = "person?name=${part(name)}"
 
-    /** @param goingOn it follows the episode that was on until now. */
-    fun vodPlayer(key: String, url: String, title: String, ua: String, goingOn: Boolean = false) =
-        "vod?key=${part(key)}&url=${part(url)}&title=${part(title)}&ua=${part(ua)}&on=$goingOn"
+    /**
+     * @param goingOn it follows the episode that was on until now.
+     * @param locked what the viewer is told who has to give the PIN first. Empty if nobody has to.
+     */
+    fun vodPlayer(key: String, url: String, title: String, ua: String, goingOn: Boolean = false, locked: String = "") =
+        "vod?key=${part(key)}&url=${part(url)}&title=${part(title)}&ua=${part(ua)}&on=$goingOn&locked=${part(locked)}"
 
     /** [text] as it has to stand in a route. [text] of the entry that the route leads to is the way back. */
     private fun part(text: String): String = android.net.Uri.encode(text)
@@ -441,8 +445,9 @@ private fun OpenTvApp(isTelevision: Boolean) {
         val bookmarked = bootSettings.resumeOnNextLaunch
         // The bookmark is for this one launch; the standing preference is the user's own.
         if (bookmarked) bootSettings.resumeOnNextLaunch = false
-        // Started by a reminder, the app goes where that leads.
+        // Started by a reminder, or for a recording, the app goes where that leads.
         if (PlayRequests.channelId.value != null) return@LaunchedEffect
+        if (app.opentv.core.RecordingSignals.watch.value?.isStale(System.currentTimeMillis()) == false) return@LaunchedEffect
         if (!bookmarked && !bootSettings.resumeLastChannel.value) return@LaunchedEffect
         // Not one from a category behind the PIN, watched while those were being shown.
         if (graph.catalogRepository.mayList(bootSettings.lastChannelId)) {
@@ -584,17 +589,15 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
     // Auto-switch: a scheduled recording started, so move the live view onto the recording file
     // (single-connection safe). Ignore a stale request a long-backgrounded app only now sees.
+    // Its notification asks for the same, and so can any other app: see [lockOn].
     val watchRequest by app.opentv.core.RecordingSignals.watch.collectAsState()
     LaunchedEffect(watchRequest) {
         val req = watchRequest ?: return@LaunchedEffect
-        app.opentv.core.RecordingSignals.consumeWatch()
-        // Recording switched off since the request was made: nothing to switch to.
-        if (!bootSettings.recordingEnabled.value) return@LaunchedEffect
-        val fresh = System.currentTimeMillis() - req.requestedAtMillis < 10 * 60_000L
-        if (req.recordingId != 0L && fresh) {
-            val rec = runCatching {
-                ServiceLocator.get(bootContext).recordingRepository.byId(req.recordingId)
-            }.getOrNull() ?: return@LaunchedEffect
+        // With recording switched off since the request was made there is nothing to switch to.
+        val still = !req.isStale(System.currentTimeMillis()) && bootSettings.recordingEnabled.value
+        val rec = if (still) graph.recordingRepository.byId(req.recordingId) else null
+        if (rec != null) {
+            val locked = graph.lockOn(rec, bootContext)
             runCatching {
                 navController.navigate(
                     Routes.vodPlayer(
@@ -602,6 +605,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                         url = "optvrec://${rec.id}",
                         title = rec.title,
                         ua = rec.userAgent,
+                        locked = locked,
                     ),
                 ) {
                     launchSingleTop = true
@@ -613,6 +617,8 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 }
             }
         }
+        // Last, as it ends this effect.
+        app.opentv.core.RecordingSignals.done(req)
     }
 
     RestoreDialogs(graph.restores)
@@ -992,26 +998,32 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
             composable(Routes.VOD_PLAYER) { entry ->
                 val userAgent = entry.text("ua").ifEmpty { "OpenTV/0.1 (Android)" }
-                VodPlayerScreen(
-                    mediaKey = entry.text("key"),
-                    streamUrl = entry.text("url"),
-                    title = entry.text("title"),
-                    userAgent = userAgent,
-                    goingOn = entry.text("on") == "true",
-                    isCovered = { navController.previousBackStackEntry == entry },
-                    onPlayNext = { key, url, nextTitle ->
-                        // Not over a channel that a reminder has put on top meanwhile.
-                        if (navController.currentBackStackEntry == entry) {
-                            navController.navigate(
-                                Routes.vodPlayer(key, url, nextTitle, userAgent, goingOn = true),
-                            ) {
-                                popUpTo(Routes.VOD_PLAYER) { inclusive = true }
-                                launchSingleTop = true
+                app.opentv.ui.player.PinFirst(
+                    lock = entry.text("locked"),
+                    key = entry.text("key"),
+                    onCancel = { navController.popScreen() },
+                ) {
+                    VodPlayerScreen(
+                        mediaKey = entry.text("key"),
+                        streamUrl = entry.text("url"),
+                        title = entry.text("title"),
+                        userAgent = userAgent,
+                        goingOn = entry.text("on") == "true",
+                        isCovered = { navController.previousBackStackEntry == entry },
+                        onPlayNext = { key, url, nextTitle ->
+                            // Not over a channel that a reminder has put on top meanwhile.
+                            if (navController.currentBackStackEntry == entry) {
+                                navController.navigate(
+                                    Routes.vodPlayer(key, url, nextTitle, userAgent, goingOn = true),
+                                ) {
+                                    popUpTo(Routes.VOD_PLAYER) { inclusive = true }
+                                    launchSingleTop = true
+                                }
                             }
-                        }
-                    },
-                    onBack = { navController.popScreen() },
-                )
+                        },
+                        onBack = { navController.popScreen() },
+                    )
+                }
             }
         }
 
@@ -1022,6 +1034,20 @@ private fun OpenTvApp(isTelevision: Boolean) {
         // "About to switch to a recording" banner — shows 30s before an auto-switch fires. Not at
         // all with recording switched off in Settings → Recordings.
         if (bootSettings.recordingEnabled.collectAsState().value) RecordingSwitchBanner()
+    }
+}
+
+/**
+ * What the viewer is told who has to give the PIN before [recording] is shown to them, or nothing if nobody
+ * has to: a recording is as locked as the channel it is of. From a category that is hidden behind the PIN it
+ * is without the channel's name, which nobody is to learn this way.
+ */
+private suspend fun ServiceLocator.Graph.lockOn(recording: Recording, context: Context): String {
+    val channel = catalogRepository.channel(recording.channelId) ?: return ""
+    return when {
+        catalogRepository.isBehindPin(channel) -> context.getString(R.string.parental_enter_pin)
+        settings.needsPin(channel) -> context.getString(R.string.channel_locked_title, channel.shownName)
+        else -> ""
     }
 }
 

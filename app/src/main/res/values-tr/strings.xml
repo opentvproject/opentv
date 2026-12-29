@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Harici oynatıcı yüklü değil</string>
     <string name="guide_record_now_playing">●  Şu an oynananı kaydet</string>
     <string name="guide_later_header">Daha sonra — kaydet veya hatırlat</string>
+    <string name="guide_hide_channel">Kanalı gizle</string>
+    <string name="guide_hide_confirm_title">%1$s gizlensin mi?</string>
+    <string name="guide_hide_confirm_favourite">Bu kanal favorilerinizden biri, bu yüzden Favoriler\'den de çıkacak.</string>
+    <string name="guide_hide_confirm_recording">Bu kanalı şu anda kaydediyorsunuz. Gizlemek kaydı durdurmaz.</string>
+    <string name="guide_hide_confirm_action">Yine de gizle</string>
+    <string name="guide_channel_hidden">%1$s, %2$s kategorisinden gizlendi. Şimdi %3$s kanalındasınız. Ayarlar → Kanallar bölümünden geri getirebilirsiniz.</string>
+    <string name="guide_channel_hidden_no_category">%1$s gizlendi. Şimdi %2$s kanalındasınız. Ayarlar → Kanallar bölümünden geri getirebilirsiniz.</string>
+    <string name="guide_channel_hidden_last">%1$s gizlendi. Ayarlar → Kanallar bölümünden geri getirebilirsiniz.</string>
     <string name="guide_no_info">Rehber bilgisi yok</string>
     <string name="guide_next_prefix">Sıradaki  %1$s  %2$s</string>
     <string name="guide_loading_channels">Kanallarınız yükleniyor</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Kanal numaraları</string>
     <string name="settings_channel_numbers_subtitle">Her kanalın önünde bir numara. Sağlayıcınız numara vermiyorsa OpenTV listedeki kanalları sayar. İzlerken bir kanala gitmek için kumandadan numarasını yazın.</string>
     <string name="settings_guide_goes_round_title">Son kanaldan ilk kanala atla</string>
-    <string name="settings_guide_goes_round_subtitle">Rehberde son kanaldayken Aşağı ilk kanala, ilk kanaldayken Yukarı son kanala gider. Rehberin üstündeki düğmeler için Sağ, ardından Yukarı tuşuna basın.</string>
+    <string name="settings_guide_goes_round_subtitle">Rehberde ve oynatıcının kanal listesinde, son kanaldayken Aşağı ilk kanala, ilk kanaldayken Yukarı son kanala gider. Rehberin üstündeki düğmeler için Sağ, ardından Yukarı tuşuna basın.</string>
     <string name="settings_live_preview_title">Rehberde canlı önizleme</string>
     <string name="settings_live_preview_subtitle">Canlı TV\'yi önizleme bölmesinde oynatır. Eski bir cihazda rehber takılıyorsa bunu kapatın.</string>
     <string name="settings_preview_sound_title">Önizleme sesi</string>
@@ -1490,4 +1498,7 @@
     <string name="guide_tap_again">Oynatmak için tekrar dokunun</string>
     <string name="settings_description_first_title">Önce açıklamayı göster</string>
     <string name="settings_description_first_subtitle">Rehberde bir kanala dokunduğunuzda veya kanalın üzerindeyken OK\'a bastığınızda önce ne oynadığını ve konusunu görürsünüz. Oynatmak için tekrar dokunun veya OK\'a basın.</string>
+    <string name="settings_vod_clock">Film ve dizilerde saat</string>
+    <string name="vod_clock_left">Sol üst</string>
+    <string name="vod_clock_right">Sağ üst</string>
 </resources>

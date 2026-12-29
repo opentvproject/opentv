@@ -6,6 +6,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.CopyOnWriteArrayList
@@ -16,7 +17,9 @@ internal class FakeReceiver(
     @Volatile var acceptsMedia: Boolean = true,
     private val answersPings: Boolean = true,
 ) {
-    val server = ServerSocket(0)
+    // On this address only. macOS gives one that listens everywhere a port that another pretend server
+    // already has on this address, and then the calls go there.
+    val server = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
     val received = CopyOnWriteArrayList<Pair<CastMessage, JsonObject>>()
     @Volatile var socket: Socket? = null
     @Volatile var sender = ""

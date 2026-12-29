@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Ingen ekstern spiller installert</string>
     <string name="guide_record_now_playing">●  Ta opp det som vises nå</string>
     <string name="guide_later_header">Senere — ta opp eller påminn</string>
+    <string name="guide_hide_channel">Skjul kanal</string>
+    <string name="guide_hide_confirm_title">Skjule %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Den er en av favorittene dine, så den forsvinner også fra Favoritter.</string>
+    <string name="guide_hide_confirm_recording">Du tar den opp akkurat nå. Å skjule den stopper ikke opptaket.</string>
+    <string name="guide_hide_confirm_action">Skjul likevel</string>
+    <string name="guide_channel_hidden">%1$s skjult fra %2$s. Nå på %3$s. Gjenopprett den under Innstillinger → Kanaler.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skjult. Nå på %2$s. Gjenopprett den under Innstillinger → Kanaler.</string>
+    <string name="guide_channel_hidden_last">%1$s skjult. Gjenopprett den under Innstillinger → Kanaler.</string>
     <string name="guide_no_info">Ingen programinformasjon</string>
     <string name="guide_next_prefix">Neste  %1$s  %2$s</string>
     <string name="guide_loading_channels">Laster kanalene dine</string>
@@ -178,7 +186,7 @@
     <string name="settings_channel_numbers_title">Kanalnumre</string>
     <string name="settings_channel_numbers_subtitle">Et nummer foran hver kanal. Hvis leverandøren din ikke oppgir noen, teller OpenTV kanalene på listen. Skriv et nummer på fjernkontrollen mens du ser på, for å gå til den kanalen.</string>
     <string name="settings_guide_goes_round_title">Hopp fra den siste kanalen til den første</string>
-    <string name="settings_guide_goes_round_subtitle">I guiden går Ned på den siste kanalen til den første, og Opp på den første går til den siste. Trykk på Høyre og deretter Opp for å komme til knappene over guiden.</string>
+    <string name="settings_guide_goes_round_subtitle">I guiden og i kanallisten i spilleren går Ned på den siste kanalen til den første, og Opp på den første går til den siste. Trykk på Høyre og deretter Opp for å komme til knappene over guiden.</string>
     <string name="settings_live_preview_title">Direkte forhåndsvisning i guiden</string>
     <string name="settings_live_preview_subtitle">Spill av live-TV i forhåndsvisningsruten. Slå dette av hvis guiden hakker på en eldre boks.</string>
     <string name="settings_preview_sound_title">Lyd i forhåndsvisning</string>
@@ -1490,4 +1498,7 @@
     <string name="guide_tap_again">Trykk igjen for å spille av</string>
     <string name="settings_description_first_title">Vis beskrivelsen først</string>
     <string name="settings_description_first_subtitle">Når du trykker på en kanal i guiden, på skjermen eller med OK, ser du først hva som vises, og hva det handler om. Trykk en gang til for å spille av kanalen.</string>
+    <string name="settings_vod_clock">Klokke under filmer og serier</string>
+    <string name="vod_clock_left">Øverst til venstre</string>
+    <string name="vod_clock_right">Øverst til høyre</string>
 </resources>
