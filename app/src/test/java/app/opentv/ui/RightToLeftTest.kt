@@ -96,7 +96,7 @@ class RightToLeftTest {
     private fun launch(language: String, layout: ChannelLayout) {
         driver?.close()
         driver = null
-        RuntimeEnvironment.setQualifiers("+$language")
+        RuntimeEnvironment.setQualifiers("$language-w960dp-h540dp-land-television-xhdpi")
         settings.setAppMode(AppMode.TV)
         settings.setChannelLayout(layout)
         driver = AppDriver(remote = true)

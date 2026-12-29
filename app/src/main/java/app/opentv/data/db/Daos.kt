@@ -847,6 +847,16 @@ interface ProgrammeDao {
     )
     fun observeWindow(fromUtcMillis: Long, toUtcMillis: Long): Flow<List<Programme>>
 
+    @Query(
+        """
+        SELECT * FROM programmes
+        WHERE endUtcMillis > :fromUtcMillis
+          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
+        ORDER BY epgChannelId, startUtcMillis
+        """
+    )
+    suspend fun window(fromUtcMillis: Long, toUtcMillis: Long): List<Programme>
+
     /**
      * The guide window for a *bounded* set of guide channel ids — one category's worth. Callers
      * must keep [channelIds] under SQLite's bound-variable cap (see [EpgRepository.observeWindowFor],
@@ -863,6 +873,16 @@ interface ProgrammeDao {
     )
     fun observeWindowFor(channelIds: List<String>, fromUtcMillis: Long, toUtcMillis: Long): Flow<List<Programme>>
 
+    @Query(
+        """
+        SELECT * FROM programmes
+        WHERE epgChannelId IN (:channelIds)
+          AND endUtcMillis > :fromUtcMillis
+          AND startUtcMillis < :toUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
+        """
+    )
+    suspend fun windowFor(channelIds: List<String>, fromUtcMillis: Long, toUtcMillis: Long): List<Programme>
+
     /** What is on right now, for the channel list's "now playing" line. */
     @Query(
         """
@@ -871,6 +891,14 @@ interface ProgrammeDao {
         """
     )
     fun observeNow(nowUtcMillis: Long): Flow<List<Programme>>
+
+    @Query(
+        """
+        SELECT * FROM programmes
+        WHERE startUtcMillis <= :nowUtcMillis AND endUtcMillis > :nowUtcMillis AND $GUIDE_ON AND $GUIDE_BEST
+        """
+    )
+    suspend fun now(nowUtcMillis: Long): List<Programme>
 
     @Query(
         """

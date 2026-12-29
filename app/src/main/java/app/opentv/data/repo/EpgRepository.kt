@@ -89,6 +89,8 @@ class EpgRepository(
         { _, _, _, _ -> emptyList() },
     /** Where the guide for a tuner's channels is. Asked every time, because the address holds a key that changes daily. */
     private val tunerGuide: suspend (Source) -> String = { error("No guide for tuners here.") },
+    /** Table invalidations without Room executing a guide query for every imported batch. */
+    private val programmeChanges: Flow<*>? = null,
 ) {
 
     /**
@@ -123,7 +125,11 @@ class EpgRepository(
     fun observeWindow(fromUtcMillis: Long, toUtcMillis: Long): Flow<List<Programme>> =
         withOffsets { offsets ->
             val spread = EpgOffsets.maxSpreadMillis(offsets)
-            programmeDao.observeWindow(fromUtcMillis - spread, toUtcMillis + spread)
+            val from = fromUtcMillis - spread
+            val to = toUtcMillis + spread
+            val raw = programmeChanges?.coalescedReads { programmeDao.window(from, to) }
+                ?: programmeDao.observeWindow(from, to)
+            raw
                 .map { EpgOffsets.shiftIntoWindow(it, offsets, fromUtcMillis, toUtcMillis) }
         }
 
@@ -144,7 +150,11 @@ class EpgRepository(
             val from = fromUtcMillis - spread
             val to = toUtcMillis + spread
             val chunks = channelIds.toList().chunked(ID_CHUNK)
-            val raw = if (chunks.size == 1) {
+            val raw = if (programmeChanges != null) {
+                programmeChanges.coalescedReads {
+                    chunks.flatMap { programmeDao.windowFor(it, from, to) }
+                }
+            } else if (chunks.size == 1) {
                 programmeDao.observeWindowFor(chunks[0], from, to)
             } else {
                 combine(chunks.map { programmeDao.observeWindowFor(it, from, to) }) { parts ->
@@ -158,7 +168,8 @@ class EpgRepository(
     fun observeNow(nowUtcMillis: Long): Flow<List<Programme>> =
         withOffsets { offsets ->
             if (offsets.isEmpty()) {
-                programmeDao.observeNow(nowUtcMillis)
+                programmeChanges?.coalescedReads { programmeDao.now(nowUtcMillis) }
+                    ?: programmeDao.observeNow(nowUtcMillis)
             } else {
                 observeWindow(nowUtcMillis, nowUtcMillis + 1).map { list ->
                     list.filter { it.isLiveAt(nowUtcMillis) }
