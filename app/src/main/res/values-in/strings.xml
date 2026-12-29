@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Isi</string>
     <string name="player_aspect_stretch">Regangkan</string>
     <string name="player_aspect_ratio_title">Rasio aspek</string>
+    <string name="player_skipped_title">%1$s dilewati</string>
+    <string name="player_skipped_body">Saluran tidak mau mulai.</string>
+    <string name="player_skipped_copy_title">Beralih ke salinan lain</string>
+    <string name="player_skipped_copy_body">Yang sebelumnya tidak mau mulai.</string>
+    <string name="player_decoder_title">Decoder untuk saluran ini</string>
+    <string name="player_decoder_default">Seperti di pengaturan</string>
+    <string name="player_decoder_hardware">Perangkat keras</string>
+    <string name="player_decoder_software">Perangkat lunak</string>
+    <string name="player_decoder_note">Untuk saluran yang tersendat atau gambarnya salah. Saluran dimulai ulang saat Anda mengubah ini. Jika perangkat Anda tidak bisa memutarnya dengan cara itu, yang lain akan digunakan.</string>
+    <string name="player_decoder_now">Sedang digunakan: %1$s</string>
     <string name="player_none_available">Tidak ada yang tersedia</string>
     <string name="player_subtitles_off">Nonaktif</string>
     <string name="player_audio_off">Nonaktif</string>
@@ -344,6 +354,9 @@
     <string name="about_up_to_date">Anda menggunakan versi terbaru.</string>
     <string name="about_checking">Memeriksa…</string>
     <string name="about_check_updates">Periksa pembaruan</string>
+    <string name="about_tell_updates_title">Beri tahu saya tentang versi baru</string>
+    <string name="about_tell_updates_note">Jika dimatikan, OpenTV hanya memberi tahu Anda tentang pembaruan penting, misalnya perbaikan keamanan. Anda selalu bisa memeriksanya sendiri di sini.</string>
+    <string name="update_important_note">Pembaruan ini penting, misalnya untuk keamanan. Karena itu Anda melihatnya meskipun tidak ingin diberi tahu tentang versi baru.</string>
     <string name="about_what_is_title">Apa ini</string>
     <string name="about_what_is_body">Pemutar IPTV gratis dan sumber terbuka untuk Android TV, Fire TV, dan ponsel. Ini hanya pemutar — tidak menyediakan saluran; Anda menghubungkan layanan yang sudah Anda bayar. Tidak ada yang Anda masukkan yang keluar dari perangkat Anda kecuali untuk berkomunikasi dengan penyedia Anda sendiri.</string>
     <string name="about_built_open_title">Dibangun secara terbuka</string>
@@ -1003,6 +1016,8 @@
     <string name="livetv_section_zapping">Ganti saluran</string>
     <string name="livetv_zap_delay_title">Jeda sebelum memutar</string>
     <string name="livetv_zap_delay_note">Nama saluran langsung berubah; gambar menunggu selama ini untuk tekanan berikutnya, jadi menahan CH+ melewati sepuluh saluran hanya membuka saluran tempat Anda berhenti. Lebih singkat terasa lebih gesit; lebih lama lebih ramah untuk perangkat yang lambat.</string>
+    <string name="livetv_skip_dead_title">Lewati saluran yang tidak mau mulai</string>
+    <string name="livetv_skip_dead_note">Saat suatu saluran tidak mau mulai, OpenTV mencoba salinan lainnya jika Anda punya, lalu lanjut ke saluran berikutnya. Berhenti setelah 10 kali berturut-turut, dan lebih cepat jika penyedia Anda tidak dapat dijangkau.</string>
     <string name="livetv_zap_keys_note">Dalam layar penuh: Atas/Bawah (kecuali diberi fungsi lain) atau CH+/CH− mengganti saluran, tombol angka mengetik nomor saluran, dan tombol Last di remote (atau tombol Saluran sebelumnya di bilah) kembali ke saluran sebelumnya. Tombol Nomor membuka papan angka.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tombol remote</string>
@@ -1182,6 +1197,8 @@
     <string name="cast_playing_on">Diputar di %1$s</string>
     <string name="cast_stop">Hentikan transmisi</string>
     <string name="cast_watch_here">Tonton di sini</string>
+    <string name="cast_subtitles_failed">Subtitel itu tidak dapat ditampilkan di %1$s.</string>
+    <string name="cast_subtitles_inside">Subtitel di dalam file filmnya sendiri tidak bisa dinyalakan dari sini. Muat file subtitel sebagai gantinya.</string>
     <string name="cast_keep_phone">Biarkan ponsel ini tetap di Wi-Fi. Ponsel meneruskan streaming ke TV Anda.</string>
     <string name="cast_fail_unreachable">Tidak dapat terhubung ke %1$s.</string>
     <string name="cast_fail_provider">Penyedia Anda tidak mengirim streaming.</string>

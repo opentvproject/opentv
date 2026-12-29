@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">フィル</string>
     <string name="player_aspect_stretch">ストレッチ</string>
     <string name="player_aspect_ratio_title">アスペクト比</string>
+    <string name="player_skipped_title">%1$s をスキップしました</string>
+    <string name="player_skipped_body">チャンネルが始まりませんでした。</string>
+    <string name="player_skipped_copy_title">別のコピーに切り替えました</string>
+    <string name="player_skipped_copy_body">前のコピーは始まりませんでした。</string>
+    <string name="player_decoder_title">このチャンネルのデコーダー</string>
+    <string name="player_decoder_default">設定のとおり</string>
+    <string name="player_decoder_hardware">ハードウェア</string>
+    <string name="player_decoder_software">ソフトウェア</string>
+    <string name="player_decoder_note">カクついたり映像がおかしかったりするチャンネル向けです。変更するとチャンネルが再スタートします。お使いの機器がその方法で再生できない場合は、もう一方を使います。</string>
+    <string name="player_decoder_now">現在使用中: %1$s</string>
     <string name="player_none_available">利用可能な項目はありません</string>
     <string name="player_subtitles_off">オフ</string>
     <string name="player_audio_off">オフ</string>
@@ -344,6 +354,9 @@
     <string name="about_up_to_date">最新バージョンをご利用中です。</string>
     <string name="about_checking">確認中…</string>
     <string name="about_check_updates">アップデートを確認</string>
+    <string name="about_tell_updates_title">新しいバージョンを知らせる</string>
+    <string name="about_tell_updates_note">オフにすると、OpenTV はセキュリティ修正などの重要なアップデートだけをお知らせします。ここからいつでもご自分で確認できます。</string>
+    <string name="update_important_note">これはセキュリティなどに関わる重要なアップデートです。そのため、新しいバージョンのお知らせがオフでも表示しています。</string>
     <string name="about_what_is_title">これは何か</string>
     <string name="about_what_is_body">Android TV、Fire TV、スマートフォン向けの無料オープンソースIPTVプレーヤーです。これは再生専用アプリであり、チャンネルは提供しません——すでに契約しているサービスに接続してご利用ください。入力した情報は、ご自身のプロバイダーとの通信を除き、端末の外に出ることはありません。</string>
     <string name="about_built_open_title">オープンな開発</string>
@@ -1004,6 +1017,8 @@
     <string name="livetv_section_zapping">チャンネル切り替え</string>
     <string name="livetv_zap_delay_title">選局までの待ち時間</string>
     <string name="livetv_zap_delay_note">チャンネル名はすぐに変わりますが、映像は次のボタン操作をこの時間だけ待ってから切り替わります。そのためCH+を押し続けて10チャンネル進めても、止めたチャンネルだけが開きます。短いほど軽快に、長いほど処理の遅い機器にやさしくなります。</string>
+    <string name="livetv_skip_dead_title">始まらないチャンネルをスキップ</string>
+    <string name="livetv_skip_dead_note">チャンネルが始まらないとき、OpenTV は別のコピーがあればそれを試し、そのあと次のチャンネルに進みます。10 回続くと止まり、プロバイダーに接続できない場合はもっと早く止まります。</string>
     <string name="livetv_zap_keys_note">全画面表示中：上下キー（別の操作を割り当てていない場合）またはCH+／CH−でチャンネル切り替え、数字キーでチャンネル番号を入力、リモコンの「Last」キー（またはバーの「前のチャンネル」ボタン）で直前のチャンネルに戻ります。「番号」ボタンでテンキーが開きます。</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">リモコンのボタン</string>
@@ -1183,6 +1198,8 @@
     <string name="cast_playing_on">%1$s で再生中</string>
     <string name="cast_stop">キャストを停止</string>
     <string name="cast_watch_here">ここで見る</string>
+    <string name="cast_subtitles_failed">その字幕を %1$s に表示できませんでした。</string>
+    <string name="cast_subtitles_inside">映画ファイル自体に含まれる字幕は、ここからはオンにできません。代わりに字幕ファイルを読み込んでください。</string>
     <string name="cast_keep_phone">このスマートフォンを Wi-Fi に接続したままにしてください。ストリームをテレビに中継しています。</string>
     <string name="cast_fail_unreachable">%1$s に接続できませんでした。</string>
     <string name="cast_fail_provider">プロバイダからストリームが送られてきませんでした。</string>

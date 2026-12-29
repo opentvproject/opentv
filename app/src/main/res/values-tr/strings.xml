@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Doldur</string>
     <string name="player_aspect_stretch">Uzat</string>
     <string name="player_aspect_ratio_title">En-boy oranı</string>
+    <string name="player_skipped_title">%1$s atlandı</string>
+    <string name="player_skipped_body">Kanal başlamadı.</string>
+    <string name="player_skipped_copy_title">Başka bir kopyaya geçildi</string>
+    <string name="player_skipped_copy_body">Önceki kopya başlamadı.</string>
+    <string name="player_decoder_title">Bu kanalın kod çözücüsü</string>
+    <string name="player_decoder_default">Ayarlardaki gibi</string>
+    <string name="player_decoder_hardware">Donanım</string>
+    <string name="player_decoder_software">Yazılım</string>
+    <string name="player_decoder_note">Takılan veya görüntüsü yanlış olan bir kanal için. Bunu değiştirdiğinizde kanal yeniden başlar. Cihazınız kanalı bu şekilde oynatamazsa diğerini kullanır.</string>
+    <string name="player_decoder_now">Şu anda kullanılan: %1$s</string>
     <string name="player_none_available">Kullanılabilir seçenek yok</string>
     <string name="player_subtitles_off">Kapalı</string>
     <string name="player_audio_off">Kapalı</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">En son sürümü kullanıyorsunuz.</string>
     <string name="about_checking">Kontrol ediliyor…</string>
     <string name="about_check_updates">Güncellemeleri denetle</string>
+    <string name="about_tell_updates_title">Yeni sürümleri bana bildir</string>
+    <string name="about_tell_updates_note">Bu kapalıyken OpenTV yalnızca güvenlik düzeltmeleri gibi önemli güncellemeleri bildirir. Buradan istediğiniz zaman kendiniz denetleyebilirsiniz.</string>
+    <string name="update_important_note">Bu güncelleme önemli, örneğin güvenlik açısından. Bu yüzden yeni sürüm bildirimlerini istemeseniz de görüyorsunuz.</string>
     <string name="about_what_is_title">Bu nedir</string>
     <string name="about_what_is_body">Android TV, Fire TV ve telefonlar için ücretsiz, açık kaynaklı bir IPTV oynatıcısı. Yalnızca bir oynatıcıdır — kanal sağlamaz; zaten ödeme yaptığınız hizmete bağlanırsınız. Girdiğiniz hiçbir bilgi, kendi sağlayıcınızla konuşmak dışında cihazınızdan çıkmaz.</string>
     <string name="about_built_open_title">Açık şekilde geliştirildi</string>
@@ -1019,6 +1032,8 @@
     <string name="livetv_section_zapping">Kanal değiştirme</string>
     <string name="livetv_zap_delay_title">Kanalı açmadan önce bekle</string>
     <string name="livetv_zap_delay_note">Kanal adı hemen değişir; görüntü başka bir basış için bu kadar bekler, böylece CH+ tuşunu on kanal boyunca basılı tutarsanız yalnızca durduğunuz kanal açılır. Kısa süre daha çevik hissettirir; uzun süre yavaş bir cihazı daha az zorlar.</string>
+    <string name="livetv_skip_dead_title">Başlamayan kanalları atla</string>
+    <string name="livetv_skip_dead_note">Bir kanal başlamadığında OpenTV varsa başka bir kopyasını dener, ardından bir sonraki kanala geçer. Art arda 10 kanaldan sonra durur, sağlayıcınıza ulaşılamıyorsa daha erken durur.</string>
     <string name="livetv_zap_keys_note">Tam ekranda: Yukarı/Aşağı (başka bir işlev atanmadıysa) veya CH+/CH− kanal değiştirir, sayı tuşları kanal numarası yazar, kumandanın Last tuşu (veya çubuktaki Önceki kanal düğmesi) bir önceki kanala döner. Numara düğmesi bir sayı tuş takımı açar.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Kumanda tuşları</string>
@@ -1201,6 +1216,8 @@
     <string name="cast_playing_on">%1$s cihazında oynatılıyor</string>
     <string name="cast_stop">Yayını durdur</string>
     <string name="cast_watch_here">Burada izle</string>
+    <string name="cast_subtitles_failed">Bu altyazılar %1$s üzerinde gösterilemedi.</string>
+    <string name="cast_subtitles_inside">Filmin kendi dosyasının içindeki altyazılar buradan açılamaz. Bunun yerine bir altyazı dosyası yükleyin.</string>
     <string name="cast_keep_phone">Bu telefonu Wi-Fi\'de tutun. Yayını TV\'nize aktarıyor.</string>
     <string name="cast_fail_unreachable">%1$s cihazına bağlanılamadı.</string>
     <string name="cast_fail_provider">Sağlayıcınız yayını göndermedi.</string>

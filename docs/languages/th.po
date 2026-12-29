@@ -4283,13 +4283,18 @@ msgstr "เมื่อเปลี่ยนช่อง ชื่อจะเ�
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "ยิ่งสั้นยิ่งรู้สึกไว ยิ่งยาวยิ่งดีกับกล่องที่ช้า และกับผู้ให้บริการที่ให้ใช้ได้แค่การเชื่อมต่อเดียว"
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders} หัวข้อ “{Changing channel}”"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 มิลลิวินาที, 350 มิลลิวินาที, 700 มิลลิวินาที, 1.2 วินาที"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "ข้าม ช่องถัดไป อัตโนมัติ ช่องเสีย ดูไม่ได้ ไม่เล่น เปิดไม่ได้ โหลดไม่ขึ้น ข้อผิดพลาด ออฟไลน์"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV ตรวจเองเป็นครั้งคราวด้วย ส่วนแอปจาก Google Play อัปเดตผ่าน Google Play จึงไม่มีปุ่มนี้"
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "แจ้งเตือน ข้อความ หน้าต่าง ป๊อปอัป ตรวจอัตโนมัติ ปิด หยุด อัปเดต รบกวน"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "เมื่อมีเวอร์ชันใหม่กว่า OpenTV จะเสนอให้ติดตั้งเมื่อเปิดแอปครั้งถัดไป หากปิดไว้ แอปยังคงตรวจหาอยู่ แต่จะแจ้งเฉพาะการอัปเดตที่สำคัญ เช่น การแก้ไขด้านความปลอดภัย"
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "บนทีวีของคนที่จะสับสนเมื่อเจอหน้าต่างแบบนี้"
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "“{Check for updates}” ใช้ได้ทั้งสองกรณี ส่วนแอปจาก Google Play อัปเดตผ่าน Google Play จึงไม่มีสวิตช์นี้"
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "แอปเด้ง ปิดเอง หลุด ค้าง ใช้งานไม่ได้ ข้อผิดพลาด รายงาน crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "ลูกศรสองข้างของ “{Today}” เลื่อนผังรายการไปข้างหน้าทีละวัน และเลื่อนกลับ"
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "เริ่มจากวันนี้และไปได้ล่วงหน้าสูงสุดหกวัน ถ้าผู้ให้บริการส่งข้อมูลมาถึง"
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "เริ่มจากวันนี้และไปได้ล่วงหน้าสูงสุดหกวัน ถ้าผู้ให้บริการส่งข้อมูลมาถึง ในแบบตาราง เวลาที่ไม่ใช่ของวันนี้จะมีวันที่กำกับอยู่ข้างๆ"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV จำค่านี้ไว้สำหรับทีวีสด"
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "โคเดก ฮาร์ดแวร์ ซอฟต์แวร์ ตัวถอดรหัส กระตุก ค้าง จอเขียว ภาพผิดเพี้ยน hd เฉพาะช่อง"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "แถบในเครื่องเล่น → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>” ทำแบบเดียวกันกับทุกช่อง"
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "สถิติ บิตเรต ข้อมูลสตรีม เฟรม fps stats bitrate ตัวเลขบนจอ"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>โทรศัพท์และแท็บเล็�
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "ส่งภาพยนตร์ไปยังทีวีใน Wi-Fi ของคุณ เช่นเดียวกับ <a>ทีวีสด</a>"
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "โทรศัพท์จะเป็นรีโมต: หยุดชั่วคราว ย้อนกลับและไปข้างหน้า และเลือกคำบรรยายหรือปรับเวลาของคำบรรยาย"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

@@ -71,6 +71,8 @@ class CastRelay(
     private val tv: DlnaControls? = null,
     /** Where to begin in a film that comes in pieces, for a television that gets those as one stream. */
     private val startSeconds: Double = 0.0,
+    /** The subtitle files that the television may want to have with it. */
+    private val texts: CastTexts? = null,
 ) {
     enum class Kind { TS_LIVE, HLS, FILE }
 
@@ -147,6 +149,26 @@ class CastRelay(
         private set
 
     private val base: String get() = "http://$advertisedHost:${server?.localPort ?: port}/$token"
+
+    /** Where a Chromecast gets subtitle file [number], to be shown [delayMillis] later than it says in there. */
+    fun textAddress(number: Int, delayMillis: Int): String = "$base/text${number}_$delayMillis.vtt"
+
+    /** The subtitle files that a television with DLNA has been told of, and their delays, by the name they share with the film. */
+    private val beside = ConcurrentHashMap<String, Pair<Int, Int>>()
+
+    /**
+     * Where a television with DLNA gets the film that it was going to get at [url], and subtitle file
+     * [number] with it. They have a name in common, because some look for the one beside the other, and
+     * a new one each time: it may not ask again for what it has had already.
+     */
+    fun together(url: String, number: Int, delayMillis: Int): Pair<String, String> {
+        val name = "film${beside.size + 2}"
+        beside[name] = number to delayMillis
+        return "$base/$name.${url.substringAfterLast('.')}" to "$base/$name.srt"
+    }
+
+    /** How far into the film the television is when it has only just begun. It counts from there. */
+    @Volatile private var beginsAtMillis = 0L
 
     /**
      * Opens the stream, works out what it is, and starts serving. Blocking: call it off the main
@@ -315,6 +337,7 @@ class CastRelay(
         var from = 0.0
         val before = if (!media.ended || startSeconds < 1) null else media.segments
             .takeWhile { piece -> (from + piece.seconds <= startSeconds).also { if (it) from += piece.seconds } }.lastOrNull()?.sequence
+        beginsAtMillis = (from * 1000).toLong()
         workers.execute { joinLoop(list, before) }
         val asked = System.nanoTime()
         while (segmenter.producedCount == 0L && !isOver) {
@@ -488,7 +511,7 @@ class CastRelay(
                 val playlist = awaitPlaylist() ?: return respond(output, 503, "text/plain", ByteArray(0))
                 respond(output, 200, HLS_TYPE, playlist.toByteArray(Charsets.UTF_8), head)
             }
-            name == "live.ts" && kind == Kind.TS_LIVE && tv != null -> stream(output, tv, head)
+            tv != null && kind == Kind.TS_LIVE && FILM_NAME.matches(name) -> stream(output, tv, head, captions(name, headers))
             name.startsWith("seg") && name.endsWith(".ts") && kind == Kind.TS_LIVE -> {
                 val number = name.substring(3, name.length - 3).toLongOrNull() ?: return respond(output, 404, "text/plain", ByteArray(0))
                 val segment = segmenter.handOut(number) ?: return respond(output, 404, "text/plain", ByteArray(0))
@@ -496,11 +519,35 @@ class CastRelay(
             }
             name == "hls" && kind == Kind.HLS -> hls(addresses.open(query["u"]), output, head)
             name == "p" && kind == Kind.HLS -> passThrough(addresses.open(query["u"]), headers["range"], null, output, head)
-            (name == "file" || tv != null && name.startsWith("film.")) && kind == Kind.FILE ->
+            (name == "file" || tv != null && FILM_NAME.matches(name)) && kind == Kind.FILE -> {
+                val more = captions(name, headers)
                 // Asked first what it is, as many televisions do: that is known, and the provider may only allow one connection.
-                if (head) respondAbout(output) else passThrough(upstream.url, headers["range"], tv?.nameFor(fileContentType) ?: fileContentType, output, false)
-            else -> respond(output, 404, "text/plain", ByteArray(0))
+                if (head) respondAbout(output, more)
+                else passThrough(upstream.url, headers["range"], tv?.nameFor(fileContentType) ?: fileContentType, output, false, more)
+            }
+            tv != null && name.endsWith(".srt") -> {
+                val (number, delay) = beside[name.removeSuffix(".srt")] ?: return respond(output, 404, "text/plain", ByteArray(0))
+                text(number, "text/srt; charset=utf-8", output, head, "transferMode.dlna.org: Interactive\r\n") { it.srt(delay - beginsAtMillis) }
+            }
+            else -> TEXT_NAME.matchEntire(name)?.destructured?.let { (number, delay) ->
+                text(number.toInt(), "text/vtt; charset=utf-8", output, head) { it.webVtt(delay.toLong() - beginsAtMillis) }
+            } ?: respond(output, 404, "text/plain", ByteArray(0))
         }
+    }
+
+    private fun text(number: Int, type: String, output: OutputStream, head: Boolean, more: String = "", written: (SubtitleLines) -> String) {
+        val lines = try {
+            texts?.lines(number)
+        } catch (_: IOException) {
+            null
+        } ?: return respond(output, 404, "text/plain", ByteArray(0))
+        respond(output, 200, type, written(lines).toByteArray(Charsets.UTF_8), head, more)
+    }
+
+    /** Samsung's asks for the subtitles as it asks for the film. */
+    private fun captions(name: String, headers: Map<String, String>): String {
+        val film = name.substringBeforeLast('.')
+        return if ("getcaptioninfo.sec" in headers && beside.containsKey(film)) "CaptionInfo.sec: $base/$film.srt\r\n" else ""
     }
 
     /**
@@ -508,9 +555,9 @@ class CastRelay(
      * a few times before it settles; each time it gets the last few seconds first, so that it has
      * something in hand.
      */
-    private fun stream(output: OutputStream, tv: DlnaControls, head: Boolean) {
+    private fun stream(output: OutputStream, tv: DlnaControls, head: Boolean, more: String) {
         val first = (if (head) 0 else awaitStart()) ?: return respond(output, 503, "text/plain", ByteArray(0))
-        output.write("HTTP/1.1 200 OK\r\n${COMMON_HEADERS}${dlnaHeaders(seekable = false)}Content-Type: ${tv.nameFor(TS_TYPE)}\r\nAccept-Ranges: none\r\nCache-Control: no-cache\r\n\r\n".toByteArray(Charsets.ISO_8859_1))
+        output.write("HTTP/1.1 200 OK\r\n${COMMON_HEADERS}${dlnaHeaders(seekable = false)}${more}Content-Type: ${tv.nameFor(TS_TYPE)}\r\nAccept-Ranges: none\r\nCache-Control: no-cache\r\n\r\n".toByteArray(Charsets.ISO_8859_1))
         output.flush()
         if (head) return
         val splice = TsSplice()
@@ -567,10 +614,10 @@ class CastRelay(
     private fun dlnaHeaders(seekable: Boolean): String =
         if (tv == null) "" else "transferMode.dlna.org: Streaming\r\ncontentFeatures.dlna.org: ${Didl.features(seekable)}\r\n"
 
-    private fun respondAbout(output: OutputStream) {
+    private fun respondAbout(output: OutputStream, more: String) {
         val length = if (fileLength >= 0) "Content-Length: $fileLength\r\n" else ""
         output.write(
-            ("HTTP/1.1 200 OK\r\n$COMMON_HEADERS${dlnaHeaders(fileRanges)}Content-Type: ${tv?.nameFor(fileContentType) ?: fileContentType}\r\n$length" +
+            ("HTTP/1.1 200 OK\r\n$COMMON_HEADERS${dlnaHeaders(fileRanges)}${more}Content-Type: ${tv?.nameFor(fileContentType) ?: fileContentType}\r\n$length" +
                 "Accept-Ranges: ${if (fileRanges) "bytes" else "none"}\r\n\r\n").toByteArray(Charsets.ISO_8859_1),
         )
         output.flush()
@@ -617,7 +664,7 @@ class CastRelay(
         }
     }
 
-    private fun passThrough(url: String?, range: String?, forcedType: String?, output: OutputStream, head: Boolean) {
+    private fun passThrough(url: String?, range: String?, forcedType: String?, output: OutputStream, head: Boolean, more: String = "") {
         if (url == null) return respond(output, 400, "text/plain", ByteArray(0))
         open(url, range).use { response ->
             val body = response.body
@@ -633,7 +680,7 @@ class CastRelay(
             val type = forcedType ?: body?.contentType()?.toString() ?: "application/octet-stream"
             val header = StringBuilder()
             header.append("HTTP/1.1 ").append(response.code).append(' ').append(reason(response.code)).append("\r\n")
-            header.append(COMMON_HEADERS).append(dlnaHeaders(fileRanges))
+            header.append(COMMON_HEADERS).append(dlnaHeaders(fileRanges)).append(more)
             header.append("Content-Type: ").append(type).append("\r\n")
             val length = body?.contentLength() ?: -1L
             if (length >= 0) header.append("Content-Length: ").append(length).append("\r\n")
@@ -656,8 +703,8 @@ class CastRelay(
         }
     }
 
-    private fun respond(output: OutputStream, code: Int, type: String, body: ByteArray, head: Boolean = false) {
-        val header = "HTTP/1.1 $code ${reason(code)}\r\n" + COMMON_HEADERS +
+    private fun respond(output: OutputStream, code: Int, type: String, body: ByteArray, head: Boolean = false, more: String = "") {
+        val header = "HTTP/1.1 $code ${reason(code)}\r\n" + COMMON_HEADERS + more +
             "Content-Type: $type\r\nContent-Length: ${body.size}\r\nCache-Control: no-cache\r\n\r\n"
         output.write(header.toByteArray(Charsets.ISO_8859_1))
         if (!head) {
@@ -719,6 +766,12 @@ class CastRelay(
             "Access-Control-Allow-Methods: GET, HEAD, OPTIONS\r\n" +
             "Access-Control-Expose-Headers: Content-Length, Content-Range, Accept-Ranges\r\n" +
             "Connection: close\r\n"
+
+        /** A film, or a stream made of pieces, for a television that has DLNA; with a number when there are subtitles beside it. */
+        private val FILM_NAME = Regex("(film|live)\\d*\\.(?!srt)\\w+")
+
+        /** Subtitles for a Chromecast: which file, and by how much later. */
+        private val TEXT_NAME = Regex("text(\\d{1,9})_(-?\\d{1,9})\\.vtt")
 
         /** MPEG-TS packets are 188 bytes, each starting 0x47. */
         fun looksLikeTs(bytes: ByteArray, least: Int = 4): Boolean {

@@ -4283,13 +4283,18 @@ msgstr "चैनल बदलते ही नाम तुरंत बदल�
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "कम समय ज़्यादा फ़ुर्तीला लगता है। ज़्यादा समय धीमे बॉक्स और एक ही कनेक्शन देने वाले प्रदाता के लिए अच्छा है।"
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, {Changing channel} के नीचे"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "छोड़ें अगला अपने आप ऑटो बंद खराब चैनल नहीं चल रहा काम नहीं कर रहा लोड एरर ऑफ़लाइन"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV बीच-बीच में खुद भी देखता है। Google Play वाले ऐप को Google Play अपडेट करता है, इसलिए वहाँ यह बटन नहीं होता।"
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "सूचना संदेश विंडो पॉपअप अपने आप जांच बंद करें अपडेट मैसेज notification popup band kare"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "जब कोई नया वर्शन आता है, तो OpenTV अगली बार खुलने पर उसे इंस्टॉल करने का विकल्प देता है। बंद होने पर भी वह देखता रहता है, लेकिन सिर्फ़ ज़रूरी अपडेट के बारे में बताता है, जैसे सुरक्षा से जुड़े सुधार।"
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "किसी ऐसे व्यक्ति के टीवी पर, जिसे ऐसी विंडो सिर्फ़ उलझन में डालेगी।"
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "“{Check for updates}” दोनों हालत में काम करता है। Google Play वाले ऐप को Google Play अपडेट करता है, इसलिए वहाँ यह स्विच नहीं होता।"
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "क्रैश अपने आप बंद ऐप बंद हो जाता है काम नहीं कर रहा गड़बड़ी रिपोर्ट crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "“{Today}” के दोनों ओर के ऐरो गाइड को एक दिन आगे और वापस ले जाते हैं।"
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "यह आज से शुरू होती है और छह दिन आगे तक जाती है, अगर आपका प्रदाता इतना भेजता है।"
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "यह आज से शुरू होती है और छह दिन आगे तक जाती है, अगर आपका प्रदाता इतना भेजता है। ग्रिड में, जो समय आज का नहीं है, उसके बगल में उसकी तारीख होती है।"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV इसे लाइव टीवी के लिए याद रखता है।"
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "कोडेक हार्डवेयर सॉफ़्टवेयर डिकोडर अटकता रुक रुक लैग हरी गलत तस्वीर hd हर चैनल"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "प्लेयर की पट्टी → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>” यही काम सभी चैनलों के लिए करता है।"
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "आँकड़े बिटरेट जानकारी stats bitrate statistics"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>फ़ोन और टैबलेट</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "फ़िल्म आपके Wi-Fi वाले टीवी पर भेजता है, ठीक <a>लाइव टीवी</a> की तरह।"
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "तब फ़ोन ही रिमोट है: रोकना, पीछे और आगे जाना, और सबटाइटल चुनना या उनका समय ठीक करना।"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

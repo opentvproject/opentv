@@ -87,6 +87,24 @@ object PlaybackErrors {
         contentType?.trimStart()?.startsWith("text/html", ignoreCase = true) == true &&
             beginning.none { it in 0..31 && !it.toInt().toChar().isWhitespace() }
 
+    /** Whether the other channels are likely to have the same trouble. */
+    enum class Reach { CHANNEL, PERHAPS_ALL, ALL }
+
+    fun reachOf(error: PlaybackException): Reach {
+        val answer = error.cause as? HttpDataSource.InvalidResponseCodeException
+        return when {
+            isTunerTaken(tunerReason(answer)) -> Reach.ALL
+            // Some panels also give these for a channel that is merely off.
+            answer != null -> if (answer.responseCode in LIMIT_CODES) Reach.PERHAPS_ALL else Reach.CHANNEL
+            error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
+                error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> Reach.PERHAPS_ALL
+            else -> Reach.CHANNEL
+        }
+    }
+
+    /** HTTP answers panels give a client over its stream allowance. */
+    val LIMIT_CODES = setOf(401, 403, 429, 456, 458, 503, 509)
+
     /** What went wrong on the way to the server, or null if [error] doesn't tell. */
     fun describeNetwork(error: Throwable?): String? = when (error) {
         is UnknownHostException -> "Can't reach the server. Check this device is online and the address is right."

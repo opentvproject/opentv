@@ -4283,13 +4283,18 @@ msgstr "عندما تغيّر القناة، يتغيّر الاسم فورًا�
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "المدة الأقصر تبدو أسرع استجابة. والأطول ألطف على جهاز بطيء، وعلى مزوّد يسمح باتصال واحد فقط."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} ← {Live TV & reminders}، ضمن {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}، ‏150 ms، ‏350 ms، ‏700 ms، ‏1.2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "تخطي تجاوز القناة التالية تلقائيًا قناة لا تعمل معطلة متوقفة لا تفتح خطأ تحميل فشل"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "يبحث OpenTV بنفسه أيضًا من حين إلى آخر. أما التطبيق المأخوذ من Google Play فيحدّثه Google Play، لذلك لا يوجد الزر هناك."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "إشعار تحديث رسالة نافذة منبثقة إيقاف تعطيل تلقائي إزعاج تذكير إلغاء منع"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "عند توفر إصدار أحدث، يعرض OpenTV تثبيته عند التشغيل التالي. وعند إيقاف هذا الخيار يواصل البحث، لكنه لا يخبرك إلا بالتحديثات المهمة، مثل إصلاحات الأمان."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "على تلفاز شخص لن تفعل نافذة كهذه سوى إرباكه."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "يعمل «{Check for updates}» في الحالتين. أما التطبيق المأخوذ من Google Play فيحدّثه Google Play، لذلك لا يوجد هذا الخيار هناك."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "يغلق لحاله ينغلق فجأة توقف التطبيق خروج مفاجئ خطأ مشكلة تقرير بلاغ crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "ينقل السهمان حول «{Today}» الدليل يومًا إلى الأمام أو إلى الخلف."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "يبدأ من اليوم ويمتد حتى ستة أيام قادمة، إذا كان مزوّدك يرسل هذا القدر."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "يبدأ من اليوم ويمتد حتى ستة أيام قادمة، إذا كان مزوّدك يرسل هذا القدر. في الشبكة يظهر التاريخ بجانب كل وقت لا يخصّ اليوم."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "يتذكّر OpenTV ذلك للبث المباشر."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "ترميز كوديك عتادي برمجي هاردوير سوفتوير تقطيع تقطع تعليق شاشة خضراء صورة خاطئة hd لكل قناة"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "الشريط في المشغّل ← {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "«<a>{Prefer the software decoder}</a>» يفعل الشيء نفسه لكل القنوات."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "إحصائيات معدل البت معلومات البث bitrate fps بتريت الإحصائيات"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>الهاتف والجهاز اللوحي</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "يرسل الفيلم إلى تلفزيون على شبكة Wi-Fi لديك، تمامًا كما في <a>البث المباشر</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "يصبح الهاتف عندئذ جهاز التحكم: إيقاف مؤقت، ورجوع وتقديم، واختيار الترجمة أو ضبط توقيتها."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

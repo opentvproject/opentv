@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.19.0
+
+### New
+
+- **While you cast, the phone is a proper remote control.** It has buttons to go back and forward, and for subtitles:
+  load a file, or pick one that your media server has for the film, and correct their timing if they are early or
+  late. Subtitles that were on when you started casting come along. Two limits: subtitles inside the film's own file
+  can't be switched on from the phone, and on a TV with DLNA their look is up to the TV. Reported by @jwvary. (#132)
+- **Skip channels that don't start,** if you like. OpenTV then tries another copy of the channel, and if there is none,
+  goes on to the next channel by itself. It stops after ten in a row, and sooner if your provider can't be reached. It
+  is off until you switch it on: Settings → Live TV & reminders. Suggested by @nasifmuhammed2000-bot. (#112)
+- **A decoder for each channel.** If one channel stutters or has a wrong picture, choose the hardware or the software
+  decoder for it alone: press Aspect while you watch, then "Decoder for this channel". It also says which decoder is in
+  use. Suggested by @SileC. (#156)
+- **The guide says which day it is.** Above the channels you now see today's date and the time. On the time line, every
+  time that isn't today's has its date beside it, so you know where you are past midnight or a few days ahead.
+  Suggested by @usr20210909. (#233)
+- **Choose whether OpenTV tells you about new versions.** Until now it always offered them when you opened the app. If
+  you'd rather look yourself, switch that off: Settings → About → "Tell me about new versions". Important versions,
+  such as security fixes, are still announced. Suggested by @usr20210909. (#232)
+
+### Changed
+
+- **OpenTV spends less time looking for sport.** After each update of the guide it checks whether there is any sport in
+  it, for the Sports entry in Live TV. It now stops at the first match, which takes less than half as long with a large
+  guide and leaves a slow box more room for everything else. It also goes by the guide times you corrected. By
+  @eugeneogongo. (#230)
+
+### Fixed
+
+- **HD channels that come straight from a TV tuner run more smoothly.** Many broadcasters send each picture in two
+  halves. On channels that arrive just as they are broadcast, for example from Tvheadend or an HDHomeRun, OpenTV could
+  lose the second half or show the picture at the wrong moment, which looks like a stutter. It now puts both halves
+  together first. If a channel still stutters, please tell us. Reported by @SileC. (#156)
+
 ## 0.18.0
 
 ### New

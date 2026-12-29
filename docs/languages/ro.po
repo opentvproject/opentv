@@ -4283,13 +4283,18 @@ msgstr "Când schimbi canalul, numele se schimbă imediat, dar imaginea așteapt
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Cu o valoare mai mică, totul pare mai rapid. Una mai mare e mai blândă cu un dispozitiv lent și cu un furnizor care permite o singură conexiune."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, la {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "sari peste următorul automat mort nu merge nu funcționează nu se încarcă eroare offline canal"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV caută și singur din când în când. Aplicația din Google Play este actualizată de Google Play, așa că acolo butonul lipsește."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "notificare mesaj fereastră pop-up verificare automată dezactivare oprire actualizare reamintire"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Când există o versiune mai nouă, OpenTV propune să o instaleze la următoarea pornire. Dezactivat, caută în continuare, dar te anunță doar despre actualizările importante, cum ar fi cele de securitate."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Pe televizorul cuiva pe care o astfel de fereastră doar l-ar încurca."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "„{Check for updates}” funcționează în ambele cazuri. Aplicația din Google Play este actualizată de Google Play, așa că acolo comutatorul lipsește."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "se închide singură crapă se blochează nu mai merge eroare raport crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Săgețile de lângă „{Today}” mută ghidul cu o zi înainte și înapoi."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Începe cu ziua de azi și merge până la șase zile înainte, dacă furnizorul trimite atât."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Începe cu ziua de azi și merge până la șase zile înainte, dacă furnizorul trimite atât. În grilă, fiecare oră care nu este de azi are data alături."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV ține minte alegerea pentru TV în direct."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "codec hardware software decodor sacadează se blochează lag verde imagine greșită hd pe canal"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Bara din player → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "„<a>{Prefer the software decoder}</a>” face același lucru pentru toate canalele."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "statistici bitrate fps codec informații"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>telefon și tabletă</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Trimite filmul pe un televizor din Wi-Fi, la fel ca la <a>TV în direct</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Telefonul este atunci telecomanda: pauză, înapoi și înainte, alegerea subtitrărilor sau corectarea sincronizării lor."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

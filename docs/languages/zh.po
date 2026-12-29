@@ -4283,13 +4283,18 @@ msgstr "换台时频道名立即改变，画面则会等上这段时间，看你
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "时间短感觉更灵敏。时间长对慢盒子和只允许一个连接的提供商更友好。"
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}，在“{Changing channel}”下"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}、150 毫秒、350 毫秒、700 毫秒、1.2 秒"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "跳过 下一个 自动 失效 打不开 无法播放 不能看 加载失败 错误 离线 死链 频道"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV 也会不时自己检查。Google Play 版由 Google Play 更新，所以没有这个按钮。"
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "通知 提醒 消息 弹窗 窗口 自动检查 关闭 停止 更新提示 不再提醒"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "有新版本时，OpenTV 会在下次启动时提示安装。关闭后，它仍会检查，但只告知重要更新，例如安全修复。"
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "适合那些看到这种窗口只会感到困惑的人的电视。"
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "“{Check for updates}”在两种情况下都能使用。Google Play 版由 Google Play 更新，所以没有这个开关。"
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "闪退 崩溃 自动关闭 自己退出 停止运行 错误 报告 crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "“{Today}”两侧的箭头让节目单往后翻一天，也能再翻回来。"
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "从今天开始，最多往后六天，前提是提供商提供这么多。"
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "从今天开始，最多往后六天，前提是提供商提供这么多。在网格视图中，不是今天的时间旁边会显示日期。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "直播时 OpenTV 会记住这项。"
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "编解码器 硬解 软解 硬件 软件 解码 卡顿 卡 绿屏 花屏 画面异常 高清 单个频道"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "播放器里的操作栏 → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>”对所有频道都起同样的作用。"
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "统计信息 码率 丢帧 fps 播放信息 比特率 日志"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>手机和平板</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "把电影发到同一 Wi-Fi 下的电视，和<a>直播</a>一样。"
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "这时手机就是遥控器：可以暂停、后退和前进，选择字幕或调整字幕时间。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

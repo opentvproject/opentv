@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Vullen</string>
     <string name="player_aspect_stretch">Uitrekken</string>
     <string name="player_aspect_ratio_title">Beeldverhouding</string>
+    <string name="player_skipped_title">%1$s overgeslagen</string>
+    <string name="player_skipped_body">De zender startte niet.</string>
+    <string name="player_skipped_copy_title">Overgeschakeld naar een andere kopie</string>
+    <string name="player_skipped_copy_body">De vorige startte niet.</string>
+    <string name="player_decoder_title">Decoder voor deze zender</string>
+    <string name="player_decoder_default">Zoals in de instellingen</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Voor een zender die hapert of een verkeerd beeld geeft. De zender begint opnieuw als je dit wijzigt. Kan je apparaat hem zo niet afspelen, dan gebruikt het de andere.</string>
+    <string name="player_decoder_now">Nu in gebruik: %1$s</string>
     <string name="player_none_available">Geen beschikbaar</string>
     <string name="player_subtitles_off">Uit</string>
     <string name="player_audio_off">Uit</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">Je hebt de nieuwste versie.</string>
     <string name="about_checking">Controleren…</string>
     <string name="about_check_updates">Controleren op updates</string>
+    <string name="about_tell_updates_title">Nieuwe versies melden</string>
+    <string name="about_tell_updates_note">Als dit uit staat, meldt OpenTV alleen belangrijke updates, zoals beveiligingsupdates. Je kunt hier altijd zelf controleren.</string>
+    <string name="update_important_note">Deze update is belangrijk, bijvoorbeeld voor de beveiliging. Daarom zie je deze melding, ook al wil je geen berichten over nieuwe versies.</string>
     <string name="about_what_is_title">Wat het is</string>
     <string name="about_what_is_body">Een gratis, open-source IPTV-speler voor Android TV, Fire TV en telefoons. Het is alleen een speler — het levert geen zenders; je verbindt de dienst waarvoor je al betaalt. Niets wat je invoert verlaat je apparaat, behalve om met je eigen provider te communiceren.</string>
     <string name="about_built_open_title">In alle openheid gebouwd</string>
@@ -1019,6 +1032,8 @@
     <string name="livetv_section_zapping">Van zender wisselen</string>
     <string name="livetv_zap_delay_title">Wachten voor afstemmen</string>
     <string name="livetv_zap_delay_note">De zendernaam verandert meteen; het beeld wacht zo lang op een volgende druk, dus als je CH+ ingedrukt houdt over tien zenders, opent alleen de zender waar je stopt. Korter voelt vlotter; langer is vriendelijker voor een trage box.</string>
+    <string name="livetv_skip_dead_title">Zenders overslaan die niet starten</string>
+    <string name="livetv_skip_dead_note">Als een zender niet start, probeert OpenTV er een andere kopie van als je die hebt, en gaat dan door naar de volgende zender. Na 10 achter elkaar stopt het, en eerder als je provider niet bereikbaar is.</string>
     <string name="livetv_zap_keys_note">In volledig scherm: Omhoog/Omlaag (tenzij ze een andere functie hebben) of CH+/CH− wisselen van zender, cijfertoetsen typen een zendernummer en de Last-toets van de afstandsbediening (of de knop Vorige zender in de balk) gaat terug naar de vorige zender. De knop Nummer opent een cijferblok.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Knoppen van de afstandsbediening</string>
@@ -1201,6 +1216,8 @@
     <string name="cast_playing_on">Speelt af op %1$s</string>
     <string name="cast_stop">Casten stoppen</string>
     <string name="cast_watch_here">Hier kijken</string>
+    <string name="cast_subtitles_failed">Kon die ondertitels niet tonen op %1$s.</string>
+    <string name="cast_subtitles_inside">Ondertitels die in het filmbestand zelf zitten, kun je hier niet aanzetten. Laad in plaats daarvan een ondertitelbestand.</string>
     <string name="cast_keep_phone">Houd deze telefoon op wifi. Hij geeft de stream door aan je tv.</string>
     <string name="cast_fail_unreachable">Kan geen verbinding maken met %1$s.</string>
     <string name="cast_fail_provider">Je provider heeft de stream niet gestuurd.</string>

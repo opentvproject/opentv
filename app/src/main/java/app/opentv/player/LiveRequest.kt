@@ -5,12 +5,13 @@
  */
 package app.opentv.player
 
+import app.opentv.core.ChannelDecoder
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Source
 import app.opentv.data.repo.CatalogRepository
 
-/** What the player needs to play [channel]. [source] is its provider. */
-fun CatalogRepository.liveRequest(channel: Channel, source: Source?, title: String) = PlayerController.Request(
+/** What the player needs to play [channel]. [source] is its provider, and [decoder] what the viewer wants for its picture. */
+fun CatalogRepository.liveRequest(channel: Channel, source: Source?, title: String, decoder: ChannelDecoder? = null) = PlayerController.Request(
     url = channel.streamUrl,
     title = title,
     userAgent = source?.userAgent ?: Source.DEFAULT_USER_AGENT,
@@ -19,4 +20,5 @@ fun CatalogRepository.liveRequest(channel: Channel, source: Source?, title: Stri
     sourceId = channel.sourceId,
     groupKey = channel.groupKey,
     served = served(channel, source),
+    decoder = decoder,
 )

@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Vyplnit</string>
     <string name="player_aspect_stretch">Roztáhnout</string>
     <string name="player_aspect_ratio_title">Poměr stran</string>
+    <string name="player_skipped_title">Přeskočeno: %1$s</string>
+    <string name="player_skipped_body">Kanál se nespustil.</string>
+    <string name="player_skipped_copy_title">Přepnuto na jinou kopii</string>
+    <string name="player_skipped_copy_body">Předchozí se nespustila.</string>
+    <string name="player_decoder_title">Dekodér pro tento kanál</string>
+    <string name="player_decoder_default">Jako v nastavení</string>
+    <string name="player_decoder_hardware">Hardwarový</string>
+    <string name="player_decoder_software">Softwarový</string>
+    <string name="player_decoder_note">Pro kanál, který se trhá nebo má špatný obraz. Když volbu změníte, kanál se spustí znovu. Pokud ho vaše zařízení takto nepřehraje, použije ten druhý.</string>
+    <string name="player_decoder_now">Právě se používá: %1$s</string>
     <string name="player_none_available">Nic k dispozici</string>
     <string name="player_subtitles_off">Vypnuto</string>
     <string name="player_audio_off">Vypnuto</string>
@@ -356,6 +366,9 @@
     <string name="about_up_to_date">Máte nejnovější verzi.</string>
     <string name="about_checking">Kontrola…</string>
     <string name="about_check_updates">Zkontrolovat aktualizace</string>
+    <string name="about_tell_updates_title">Informovat o nových verzích</string>
+    <string name="about_tell_updates_note">Když je to vypnuté, OpenTV vás upozorní jen na důležité aktualizace, například na bezpečnostní opravy. Sami to zde můžete zkontrolovat kdykoli.</string>
+    <string name="update_important_note">Tato aktualizace je důležitá, například kvůli bezpečnosti. Proto ji vidíte, i když o nových verzích nechcete být informováni.</string>
     <string name="about_what_is_title">Co to je</string>
     <string name="about_what_is_body">Bezplatný přehrávač IPTV s otevřeným zdrojovým kódem pro Android TV, Fire TV a telefony. Je to pouze přehrávač — nedodává kanály; připojíte službu, kterou už platíte. Nic, co zadáte, neopustí vaše zařízení, kromě komunikace s vaším vlastním poskytovatelem.</string>
     <string name="about_built_open_title">Vyvíjeno otevřeně</string>
@@ -1051,6 +1064,8 @@
     <string name="livetv_section_zapping">Přepínání kanálů</string>
     <string name="livetv_zap_delay_title">Prodleva před naladěním</string>
     <string name="livetv_zap_delay_note">Název kanálu se změní hned; obraz počká tak dlouho na další stisk, takže když podržíte CH+ přes deset kanálů, otevře se jen ten, na kterém skončíte. Kratší je svižnější; delší šetří pomalý přijímač.</string>
+    <string name="livetv_skip_dead_title">Přeskakovat kanály, které se nespustí</string>
+    <string name="livetv_skip_dead_note">Když se kanál nespustí, OpenTV zkusí jeho jinou kopii, pokud ji máte, a pak přejde na další kanál. Po 10 za sebou přestane, a dříve, když není poskytovatel dostupný.</string>
     <string name="livetv_zap_keys_note">Na celé obrazovce: Nahoru/Dolů (pokud nemají jinou funkci) nebo CH+/CH− přepínají kanál, číselná tlačítka zadávají číslo kanálu a tlačítko Last na ovladači (nebo tlačítko „Předchozí kanál“ na liště) vrátí předchozí kanál. Tlačítko „Číslo“ otevře číselnou klávesnici.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tlačítka ovladače</string>
@@ -1239,6 +1254,8 @@
     <string name="cast_playing_on">Přehrává se na %1$s</string>
     <string name="cast_stop">Ukončit odesílání</string>
     <string name="cast_watch_here">Sledovat zde</string>
+    <string name="cast_subtitles_failed">Tyto titulky se na %1$s nepodařilo zobrazit.</string>
+    <string name="cast_subtitles_inside">Titulky uvnitř samotného souboru filmu odsud zapnout nejde. Místo nich načtěte soubor s titulky.</string>
     <string name="cast_keep_phone">Nechte telefon připojený k Wi-Fi. Předává stream do televizoru.</string>
     <string name="cast_fail_unreachable">Nepodařilo se připojit k %1$s.</string>
     <string name="cast_fail_provider">Poskytovatel stream neposlal.</string>

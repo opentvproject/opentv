@@ -693,7 +693,7 @@ fun HomeScreen(
         // scrolling past twenty channels opens one stream, not twenty.
         val followHighlight = previewFollows == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL
         liveSession.play(
-            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName),
+            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName, decoder = settings.decoderFor(channel)),
             debounce = followHighlight,
             debounceMillis = if (followHighlight) settings.previewDelayMillis.value.toLong() else null,
         )

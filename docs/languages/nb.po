@@ -4283,13 +4283,18 @@ msgstr "Når du bytter kanal, skifter navnet med en gang, men bildet venter den 
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Kortere føles kvikkere. Lengre er snillere mot en treg boks, og mot en leverandør som bare tillater én tilkobling."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, under {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "hopp over neste automatisk død virker ikke laster ikke starter ikke feil offline kanal"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV ser også etter selv av og til. Appen fra Google Play oppdateres av Google Play, så der finnes ikke knappen."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "varsel melding vindu popup automatisk søk slå av stoppe oppdatering påminnelse"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Når det finnes en nyere versjon, tilbyr OpenTV å installere den ved neste start. Slått av ser den fortsatt etter, men forteller deg bare om viktige oppdateringer, for eksempel sikkerhetsrettelser."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "På en TV hos noen som bare ville blitt forvirret av et slikt vindu."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "«{Check for updates}» virker uansett. Appen fra Google Play oppdateres av Google Play, så der finnes ikke denne bryteren."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "krasjer krasj lukker seg selv slutter å virke feil rapport crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Pilene rundt «{Today}» flytter guiden en dag fram og tilbake."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Den starter med i dag og går opptil seks dager fram, hvis leverandøren din sender så mye."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Den starter med i dag og går opptil seks dager fram, hvis leverandøren din sender så mye. I rutenettet har hvert klokkeslett som ikke er i dag, datoen ved siden av."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV husker det for live-TV."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "kodek maskinvare programvare hardware software dekoder hakker lagger grønt feil bilde hd per kanal"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Linjen i spilleren → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "«<a>{Prefer the software decoder}</a>» gjør det samme for alle kanaler."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "statistikk bitrate bithastighet fps oppløsning info teknisk"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>mobil og nettbrett</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Sender filmen til en TV på Wi-Fi-nettet, akkurat som med <a>live-TV</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Telefonen er da fjernkontrollen: pause, gå tilbake og fram, og velg undertekster eller juster tiden deres."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

@@ -4283,13 +4283,18 @@ msgstr "Kun vaihdat kanavaa, nimi vaihtuu heti, mutta kuva odottaa tämän ajan 
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Lyhyempi tuntuu näpsäkämmältä. Pidempi on armeliaampi hitaalle boksille ja palveluntarjoajalle, joka sallii vain yhden yhteyden."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, kohdassa {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "ohita seuraava automaattisesti kuollut rikki ei toimi ei lataudu ei aukea virhe offline kanava"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV etsii myös itse silloin tällöin. Google Playsta asennetun sovelluksen päivittää Google Play, joten siinä ei ole painiketta."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "ilmoitus viesti ikkuna ponnahdusikkuna automaattinen tarkistus pois päältä poista päivitys muistutus"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Kun uudempi versio on saatavilla, OpenTV tarjoutuu asentamaan sen seuraavalla käynnistyskerralla. Kun asetus on pois päältä, sovellus etsii edelleen mutta ilmoittaa vain tärkeistä päivityksistä, kuten tietoturvakorjauksista."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Televisiossa, jonka käyttäjää tällainen ikkuna vain hämmentäisi."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "”{Check for updates}” toimii kummassakin tapauksessa. Google Playsta asennetun sovelluksen päivittää Google Play, joten siinä ei ole tätä kytkintä."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "kaatuu kaatui sulkeutuu itsestään lakkaa toimimasta virhe raportti crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Nuolet kohdan ”{Today}” molemmin puolin siirtävät opasta päivän eteenpäin ja takaisin."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Se alkaa tästä päivästä ja ulottuu enintään kuusi päivää eteenpäin, jos palveluntarjoajasi lähettää niin paljon."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Se alkaa tästä päivästä ja ulottuu enintään kuusi päivää eteenpäin, jos palveluntarjoajasi lähettää niin paljon. Ruudukossa jokaisen muun kuin tämän päivän kellonajan vieressä on päivämäärä."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV muistaa sen live-TV:ssä."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "koodekki dekooderi laitteisto ohjelmisto nykii pätkii jumittaa vihreä väärä kuva hd kanavakohtainen"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Soittimen palkki → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "”<a>{Prefer the software decoder}</a>” tekee saman kaikille kanaville."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "tilastot bittinopeus puskuri fps tiedot stats numerot ruudulla teksti tekniset statistiikka bitrate"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>puhelin ja tabletti</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Lähettää elokuvan samassa Wi-Fi-verkossa olevaan televisioon, aivan kuten <a>live-TV:n</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Puhelin on silloin kaukosäädin: tauko, taakse- ja eteenpäin kelaus sekä tekstitysten valinta tai niiden ajoituksen korjaus."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

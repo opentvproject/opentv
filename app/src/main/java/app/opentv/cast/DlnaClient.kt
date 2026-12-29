@@ -74,6 +74,9 @@ class DlnaClient(
         var startAt = media.startSeconds.takeIf { it >= 1 }
         var seeks = 0
 
+        /** To be left standing once it is there. */
+        var halts = media.paused
+
         var stirred = false
         var playing = 0
         var stopped = 0
@@ -160,12 +163,14 @@ class DlnaClient(
             order("Stop")
             withTimeoutOrNull(QUIET_MILLIS) { while (state() in BUSY) delay(LOOK_AGAIN_MILLIS) }
         }
-        // It may ask its viewers first whether this phone is allowed to, and look at the stream before it answers.
-        try {
-            transport("SetAVTransportURI", "CurrentURI" to media.url, "CurrentURIMetaData" to Didl.describe(media), seconds = PATIENT_SECONDS)
-        } catch (_: Soap.Fault) {
-            // Some have no use for a description, and one that they don't understand puts them off.
-            transport("SetAVTransportURI", "CurrentURI" to media.url, "CurrentURIMetaData" to "", seconds = PATIENT_SECONDS)
+        // Some have no use for a description, and one that they don't understand puts them off.
+        val descriptions = listOfNotNull(Didl.describe(media), media.textOn?.let { Didl.describe(media.copy(textOn = null)) }, "")
+        for ((attempt, description) in descriptions.withIndex()) try {
+            // It may ask its viewers first whether this phone is allowed to, and look at the stream before it answers.
+            transport("SetAVTransportURI", "CurrentURI" to media.url, "CurrentURIMetaData" to description, seconds = PATIENT_SECONDS)
+            break
+        } catch (e: Soap.Fault) {
+            if (attempt == descriptions.lastIndex) throw e
         }
         var tries = 0
         while (true) {
@@ -300,8 +305,12 @@ class DlnaClient(
         val waiting = now.startAt != null
         if (state == CastPlayerState.PLAYING) {
             now.playing++
-            now.startAt?.let { to -> takeTo(now, to) }
-        }
+            val to = now.startAt
+            if (to != null) takeTo(now, to) else if (now.halts) {
+                now.halts = false
+                order("Pause")
+            }
+        } else if (state == CastPlayerState.PAUSED && now.media.paused) now.playing++
         _status.update {
             it.copy(
                 playerState = state,

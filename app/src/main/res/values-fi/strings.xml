@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Täytä</string>
     <string name="player_aspect_stretch">Venytä</string>
     <string name="player_aspect_ratio_title">Kuvasuhde</string>
+    <string name="player_skipped_title">Ohitettiin %1$s</string>
+    <string name="player_skipped_body">Kanava ei käynnistynyt.</string>
+    <string name="player_skipped_copy_title">Vaihdettu toiseen kopioon</string>
+    <string name="player_skipped_copy_body">Edellinen ei käynnistynyt.</string>
+    <string name="player_decoder_title">Tämän kanavan dekooderi</string>
+    <string name="player_decoder_default">Kuten asetuksissa</string>
+    <string name="player_decoder_hardware">Laitteisto</string>
+    <string name="player_decoder_software">Ohjelmisto</string>
+    <string name="player_decoder_note">Kanavalle, joka nykii tai jonka kuva on väärä. Kanava käynnistyy uudelleen, kun muutat tätä. Jos laitteesi ei pysty toistamaan sitä näin, se käyttää toista dekooderia.</string>
+    <string name="player_decoder_now">Käytössä nyt: %1$s</string>
     <string name="player_none_available">Ei saatavilla</string>
     <string name="player_subtitles_off">Pois</string>
     <string name="player_audio_off">Pois</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">Sinulla on uusin versio.</string>
     <string name="about_checking">Tarkistetaan…</string>
     <string name="about_check_updates">Tarkista päivitykset</string>
+    <string name="about_tell_updates_title">Ilmoita uusista versioista</string>
+    <string name="about_tell_updates_note">Kun tämä on pois päältä, OpenTV ilmoittaa vain tärkeistä päivityksistä, kuten tietoturvakorjauksista. Voit aina tarkistaa tilanteen itse täällä.</string>
+    <string name="update_important_note">Tämä päivitys on tärkeä, esimerkiksi tietoturvan vuoksi. Siksi näet sen, vaikka et halua ilmoituksia uusista versioista.</string>
     <string name="about_what_is_title">Mikä tämä on</string>
     <string name="about_what_is_body">Ilmainen, avoimen lähdekoodin IPTV-soitin Android TV:lle, Fire TV:lle ja puhelimille. Se on vain soitin — se ei tarjoa kanavia; yhdistät palvelun, josta jo maksat. Mikään syöttämäsi ei poistu laitteeltasi paitsi kommunikoidessaan omaan palveluntarjoajaasi.</string>
     <string name="about_built_open_title">Kehitetty avoimesti</string>
@@ -1020,6 +1033,8 @@
     <string name="livetv_section_zapping">Kanavanvaihto</string>
     <string name="livetv_zap_delay_title">Odotus ennen viritystä</string>
     <string name="livetv_zap_delay_note">Kanavan nimi vaihtuu heti; kuva odottaa näin kauan seuraavaa painallusta, joten jos pidät CH+:aa pohjassa kymmenen kanavan yli, vain se kanava avautuu, johon pysähdyt. Lyhyempi tuntuu nopeammalta, pidempi säästää hidasta laitetta.</string>
+    <string name="livetv_skip_dead_title">Ohita kanavat, jotka eivät käynnisty</string>
+    <string name="livetv_skip_dead_note">Kun kanava ei käynnisty, OpenTV kokeilee sen toista kopiota, jos sinulla on sellainen, ja siirtyy sitten seuraavaan kanavaan. Se lopettaa 10 peräkkäisen jälkeen, ja aiemmin, jos palveluntarjoajaasi ei tavoiteta.</string>
     <string name="livetv_zap_keys_note">Koko näytössä: Ylös/Alas (ellei niille ole annettu muuta toimintoa) tai CH+/CH− vaihtaa kanavaa, numeronäppäimillä kirjoitat kanavanumeron, ja kaukosäätimen Last-näppäin (tai palkin Edellinen kanava -painike) palaa edelliselle kanavalle. Numero-painike avaa numeronäppäimistön.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Kaukosäätimen painikkeet</string>
@@ -1202,6 +1217,8 @@
     <string name="cast_playing_on">Toistetaan laitteessa %1$s</string>
     <string name="cast_stop">Lopeta suoratoisto</string>
     <string name="cast_watch_here">Katso tässä</string>
+    <string name="cast_subtitles_failed">Näitä tekstityksiä ei voitu näyttää laitteessa %1$s.</string>
+    <string name="cast_subtitles_inside">Elokuvatiedoston sisällä olevia tekstityksiä ei voi ottaa käyttöön täältä. Lataa sen sijaan tekstitystiedosto.</string>
     <string name="cast_keep_phone">Pidä puhelin Wi-Fi-verkossa. Se välittää lähetyksen televisioosi.</string>
     <string name="cast_fail_unreachable">Yhteyttä laitteeseen %1$s ei saatu.</string>
     <string name="cast_fail_provider">Palveluntarjoajasi ei lähettänyt lähetystä.</string>

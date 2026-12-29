@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Remplir</string>
     <string name="player_aspect_stretch">Étiré</string>
     <string name="player_aspect_ratio_title">Format d\'image</string>
+    <string name="player_skipped_title">%1$s ignorée</string>
+    <string name="player_skipped_body">La chaîne n\'a pas démarré.</string>
+    <string name="player_skipped_copy_title">Passage à une autre copie</string>
+    <string name="player_skipped_copy_body">La précédente n\'a pas démarré.</string>
+    <string name="player_decoder_title">Décodeur pour cette chaîne</string>
+    <string name="player_decoder_default">Comme dans les réglages</string>
+    <string name="player_decoder_hardware">Matériel</string>
+    <string name="player_decoder_software">Logiciel</string>
+    <string name="player_decoder_note">Pour une chaîne qui saccade ou dont l\'image est mauvaise. La chaîne redémarre quand vous changez ce réglage. Si votre appareil ne peut pas la lire ainsi, il utilise l\'autre.</string>
+    <string name="player_decoder_now">Utilisé en ce moment : %1$s</string>
     <string name="player_none_available">Aucun disponible</string>
     <string name="player_subtitles_off">Désactivés</string>
     <string name="player_audio_off">Désactivés</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">Vous utilisez la dernière version.</string>
     <string name="about_checking">Vérification…</string>
     <string name="about_check_updates">Vérifier les mises à jour</string>
+    <string name="about_tell_updates_title">M\'informer des nouvelles versions</string>
+    <string name="about_tell_updates_note">Si cette option est désactivée, OpenTV ne vous signale que les mises à jour importantes, par exemple pour la sécurité. Vous pouvez toujours vérifier ici vous-même.</string>
+    <string name="update_important_note">Cette mise à jour est importante, par exemple pour la sécurité. C\'est pourquoi vous la voyez, même si vous ne souhaitez pas de messages sur les nouvelles versions.</string>
     <string name="about_what_is_title">Ce que c\'est</string>
     <string name="about_what_is_body">Un lecteur IPTV gratuit et open source pour Android TV, Fire TV et smartphones. Ce n\'est qu\'un lecteur — il ne fournit aucune chaîne ; vous y connectez le service que vous payez déjà. Rien de ce que vous saisissez ne quitte votre appareil, si ce n\'est pour dialoguer avec votre propre fournisseur.</string>
     <string name="about_built_open_title">Développé en toute transparence</string>
@@ -1019,6 +1032,8 @@
     <string name="livetv_section_zapping">Changement de chaîne</string>
     <string name="livetv_zap_delay_title">Délai avant de changer</string>
     <string name="livetv_zap_delay_note">Le nom de la chaîne change aussitôt ; l\'image attend ce délai au cas où vous appuieriez de nouveau, si bien que maintenir CH+ sur dix chaînes n\'ouvre que celle où vous vous arrêtez. Plus court, c\'est plus réactif ; plus long ménage un boîtier lent.</string>
+    <string name="livetv_skip_dead_title">Passer les chaînes qui ne démarrent pas</string>
+    <string name="livetv_skip_dead_note">Quand une chaîne ne démarre pas, OpenTV essaie une autre copie si vous en avez une, puis passe à la chaîne suivante. Il s\'arrête après 10 de suite, et plus tôt si votre fournisseur est injoignable.</string>
     <string name="livetv_zap_keys_note">En plein écran : Haut/Bas (sauf si une autre fonction leur est attribuée) ou CH+/CH− changent de chaîne, les touches numériques saisissent un numéro de chaîne, et la touche « chaîne précédente » de la télécommande (ou le bouton Chaîne précédente de la barre) revient à la chaîne d\'avant. Le bouton Numéro ouvre un pavé numérique.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Touches de la télécommande</string>
@@ -1201,6 +1216,8 @@
     <string name="cast_playing_on">Lecture sur %1$s</string>
     <string name="cast_stop">Arrêter la diffusion</string>
     <string name="cast_watch_here">Regarder ici</string>
+    <string name="cast_subtitles_failed">Impossible d\'afficher ces sous-titres sur %1$s.</string>
+    <string name="cast_subtitles_inside">Les sous-titres contenus dans le fichier du film ne peuvent pas être activés d\'ici. Chargez plutôt un fichier de sous-titres.</string>
     <string name="cast_keep_phone">Gardez ce téléphone sur le Wi-Fi. Il transmet le flux à votre TV.</string>
     <string name="cast_fail_unreachable">Connexion à %1$s impossible.</string>
     <string name="cast_fail_provider">Votre fournisseur n\'a pas envoyé le flux.</string>

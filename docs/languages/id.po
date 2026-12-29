@@ -4283,13 +4283,18 @@ msgstr "Saat Anda mengganti saluran, namanya langsung berubah, tetapi gambarnya 
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Lebih pendek terasa lebih gesit. Lebih panjang lebih ramah untuk box yang lambat, dan untuk penyedia yang hanya mengizinkan satu koneksi."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, di bagian {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 dtk"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "lewati berikutnya otomatis mati rusak tidak jalan tidak bisa dibuka gagal memuat error offline channel"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV juga sesekali mengecek sendiri. Aplikasi dari Google Play diperbarui oleh Google Play, jadi tombol ini tidak ada di sana."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "pemberitahuan pesan jendela popup otomatis matikan nonaktifkan hentikan pembaruan notifikasi update pengingat"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Saat ada versi yang lebih baru, OpenTV menawarkan untuk memasangnya saat dibuka berikutnya. Jika dimatikan, OpenTV tetap mengecek, tetapi hanya memberi tahu Anda tentang pembaruan penting, misalnya perbaikan keamanan."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Di TV milik seseorang yang hanya akan bingung oleh jendela seperti itu."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "“{Check for updates}” berfungsi dalam kedua keadaan. Aplikasi dari Google Play diperbarui oleh Google Play, jadi sakelar ini tidak ada di sana."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "crash tertutup sendiri keluar sendiri berhenti error laporan"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Panah di kiri dan kanan “{Today}” menggeser panduan sehari ke depan, dan kembali lagi."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Dimulai dari hari ini sampai enam hari ke depan, kalau penyedia Anda mengirim sebanyak itu."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Dimulai dari hari ini sampai enam hari ke depan, kalau penyedia Anda mengirim sebanyak itu. Di kisi, setiap jam yang bukan hari ini disertai tanggalnya."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV mengingatnya untuk TV langsung."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "codec kodek hardware software dekoder patah patah tersendat lag hijau gambar salah hd per channel"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Bilah di pemutar → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>” melakukan hal yang sama untuk semua saluran."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "statistik info teknis bitrate fps resolusi codec tulisan hilangkan hapus data"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>HP dan tablet</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Mengirim film ke TV di Wi-Fi Anda, sama seperti <a>TV langsung</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Ponsel lalu menjadi remote: jeda, mundur dan maju, serta memilih subtitel atau memperbaiki waktunya."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

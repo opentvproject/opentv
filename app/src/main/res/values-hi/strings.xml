@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">फ़िल</string>
     <string name="player_aspect_stretch">स्ट्रेच</string>
     <string name="player_aspect_ratio_title">आकार अनुपात</string>
+    <string name="player_skipped_title">%1$s छोड़ा गया</string>
+    <string name="player_skipped_body">चैनल शुरू नहीं हुआ।</string>
+    <string name="player_skipped_copy_title">दूसरी कॉपी पर स्विच किया गया</string>
+    <string name="player_skipped_copy_body">पिछली वाली शुरू नहीं हुई।</string>
+    <string name="player_decoder_title">इस चैनल का डिकोडर</string>
+    <string name="player_decoder_default">जैसा सेटिंग्स में है</string>
+    <string name="player_decoder_hardware">हार्डवेयर</string>
+    <string name="player_decoder_software">सॉफ़्टवेयर</string>
+    <string name="player_decoder_note">ऐसे चैनल के लिए जो अटकता है या जिसकी तस्वीर ग़लत दिखती है। इसे बदलने पर चैनल फिर से शुरू होता है। अगर आपका डिवाइस उसे इस तरह नहीं चला सकता, तो वह दूसरा इस्तेमाल करता है।</string>
+    <string name="player_decoder_now">अभी इस्तेमाल में: %1$s</string>
     <string name="player_none_available">कोई उपलब्ध नहीं</string>
     <string name="player_subtitles_off">बंद</string>
     <string name="player_audio_off">बंद</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">आप नवीनतम वर्शन पर हैं।</string>
     <string name="about_checking">जांच हो रही है…</string>
     <string name="about_check_updates">अपडेट के लिए जांचें</string>
+    <string name="about_tell_updates_title">नए वर्शन के बारे में बताएं</string>
+    <string name="about_tell_updates_note">यह बंद होने पर OpenTV आपको सिर्फ़ ज़रूरी अपडेट के बारे में बताता है, जैसे सुरक्षा से जुड़े सुधार। आप यहां कभी भी खुद जांच सकते हैं।</string>
+    <string name="update_important_note">यह अपडेट ज़रूरी है, जैसे सुरक्षा के लिए। इसलिए यह आपको दिख रहा है, भले ही आप नए वर्शन की सूचना नहीं चाहते।</string>
     <string name="about_what_is_title">यह क्या है</string>
     <string name="about_what_is_body">Android TV, Fire TV और फ़ोन के लिए एक मुफ़्त, ओपन-सोर्स IPTV प्लेयर। यह सिर्फ़ एक प्लेयर है — यह चैनल उपलब्ध नहीं कराता; आप उस सेवा को कनेक्ट करते हैं जिसके लिए आप पहले से भुगतान करते हैं। आप जो कुछ भी दर्ज करते हैं वह आपके डिवाइस से बाहर नहीं जाता, सिवाय आपके अपने प्रदाता से बात करने के।</string>
     <string name="about_built_open_title">खुले में बनाया गया</string>
@@ -1020,6 +1033,8 @@
     <string name="livetv_section_zapping">चैनल बदलना</string>
     <string name="livetv_zap_delay_title">ट्यून करने से पहले रुकें</string>
     <string name="livetv_zap_delay_note">चैनल का नाम तुरंत बदल जाता है; तस्वीर इतनी देर अगले बटन दबाने का इंतज़ार करती है, इसलिए CH+ दबाए रखकर दस चैनल पार करने पर सिर्फ़ वही चैनल खुलता है जिस पर आप रुकते हैं। कम समय तेज़ लगता है; ज़्यादा समय धीमे बॉक्स के लिए बेहतर है।</string>
+    <string name="livetv_skip_dead_title">शुरू न होने वाले चैनल छोड़ें</string>
+    <string name="livetv_skip_dead_note">जब कोई चैनल शुरू नहीं होता, तो OpenTV उसकी दूसरी कॉपी आज़माता है, अगर आपके पास हो, और फिर अगले चैनल पर जाता है। लगातार 10 के बाद यह रुक जाता है, और आपके प्रदाता तक न पहुंच पाने पर उससे पहले।</string>
     <string name="livetv_zap_keys_note">फ़ुल स्क्रीन में: ऊपर/नीचे (जब तक उन्हें कोई दूसरा काम न दिया गया हो) या CH+/CH− चैनल बदलते हैं, नंबर बटन चैनल नंबर टाइप करते हैं, और रिमोट का Last बटन (या बार पर “पिछला चैनल” बटन) पिछले चैनल पर ले जाता है। “नंबर” बटन नंबर पैड खोलता है।</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">रिमोट के बटन</string>
@@ -1202,6 +1217,8 @@
     <string name="cast_playing_on">%1$s पर चल रहा है</string>
     <string name="cast_stop">कास्ट करना बंद करें</string>
     <string name="cast_watch_here">यहाँ देखें</string>
+    <string name="cast_subtitles_failed">%1$s पर ये सबटाइटल नहीं दिखाए जा सके।</string>
+    <string name="cast_subtitles_inside">फ़िल्म की अपनी फ़ाइल के अंदर के सबटाइटल यहां से चालू नहीं किए जा सकते। इसके बजाय कोई सबटाइटल फ़ाइल लोड करें।</string>
     <string name="cast_keep_phone">इस फ़ोन को Wi-Fi पर रखें। यह स्ट्रीम को आपके टीवी तक पहुँचा रहा है।</string>
     <string name="cast_fail_unreachable">%1$s से कनेक्ट नहीं हो सका।</string>
     <string name="cast_fail_provider">आपके प्रदाता ने स्ट्रीम नहीं भेजी।</string>

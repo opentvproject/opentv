@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">เต็มจอ</string>
     <string name="player_aspect_stretch">ยืดภาพ</string>
     <string name="player_aspect_ratio_title">สัดส่วนภาพ</string>
+    <string name="player_skipped_title">ข้าม %1$s แล้ว</string>
+    <string name="player_skipped_body">ช่องไม่เริ่มเล่น</string>
+    <string name="player_skipped_copy_title">สลับไปยังสำเนาอื่นแล้ว</string>
+    <string name="player_skipped_copy_body">สำเนาก่อนหน้าไม่เริ่มเล่น</string>
+    <string name="player_decoder_title">ตัวถอดรหัสสำหรับช่องนี้</string>
+    <string name="player_decoder_default">ตามการตั้งค่า</string>
+    <string name="player_decoder_hardware">ฮาร์ดแวร์</string>
+    <string name="player_decoder_software">ซอฟต์แวร์</string>
+    <string name="player_decoder_note">สำหรับช่องที่กระตุกหรือภาพผิดเพี้ยน ช่องจะเริ่มใหม่เมื่อคุณเปลี่ยนค่านี้ หากอุปกรณ์ของคุณเล่นด้วยวิธีนั้นไม่ได้ จะใช้อีกตัวแทน</string>
+    <string name="player_decoder_now">กำลังใช้อยู่: %1$s</string>
     <string name="player_none_available">ไม่มีตัวเลือก</string>
     <string name="player_subtitles_off">ปิด</string>
     <string name="player_audio_off">ปิด</string>
@@ -344,6 +354,9 @@
     <string name="about_up_to_date">คุณใช้เวอร์ชันล่าสุดอยู่แล้ว</string>
     <string name="about_checking">กำลังตรวจสอบ…</string>
     <string name="about_check_updates">ตรวจสอบการอัปเดต</string>
+    <string name="about_tell_updates_title">แจ้งฉันเมื่อมีเวอร์ชันใหม่</string>
+    <string name="about_tell_updates_note">เมื่อปิดตัวเลือกนี้ OpenTV จะแจ้งเฉพาะการอัปเดตที่สำคัญ เช่น การแก้ไขด้านความปลอดภัย คุณตรวจสอบเองที่นี่ได้ทุกเมื่อ</string>
+    <string name="update_important_note">การอัปเดตนี้สำคัญ เช่น ด้านความปลอดภัย คุณจึงเห็นข้อความนี้แม้ไม่ต้องการให้แจ้งเวอร์ชันใหม่</string>
     <string name="about_what_is_title">แอปนี้คืออะไร</string>
     <string name="about_what_is_body">เครื่องเล่น IPTV ฟรีและโอเพนซอร์สสำหรับ Android TV, Fire TV และโทรศัพท์ เป็นเพียงเครื่องเล่นเท่านั้น — ไม่มีช่องให้ในตัว คุณต้องเชื่อมต่อบริการที่คุณจ่ายเงินอยู่แล้ว ไม่มีสิ่งใดที่คุณป้อนออกจากอุปกรณ์ของคุณ ยกเว้นเพื่อติดต่อกับผู้ให้บริการของคุณเอง</string>
     <string name="about_built_open_title">พัฒนาอย่างเปิดเผย</string>
@@ -1004,6 +1017,8 @@
     <string name="livetv_section_zapping">การเปลี่ยนช่อง</string>
     <string name="livetv_zap_delay_title">รอก่อนจูนช่อง</string>
     <string name="livetv_zap_delay_note">ชื่อช่องจะเปลี่ยนทันที ส่วนภาพจะรอการกดครั้งถัดไปตามเวลานี้ ดังนั้นการกด CH+ ค้างผ่านสิบช่องจะเปิดเฉพาะช่องที่คุณหยุด ค่าสั้นจะตอบสนองไวกว่า ค่ายาวจะช่วยกล่องที่ทำงานช้า</string>
+    <string name="livetv_skip_dead_title">ข้ามช่องที่ไม่เริ่มเล่น</string>
+    <string name="livetv_skip_dead_note">เมื่อช่องไม่เริ่มเล่น OpenTV จะลองสำเนาอื่นของช่องนั้นหากคุณมี แล้วไปยังช่องถัดไป จะหยุดหลังจาก 10 ช่องติดต่อกัน และหยุดเร็วกว่านั้นหากเชื่อมต่อผู้ให้บริการของคุณไม่ได้</string>
     <string name="livetv_zap_keys_note">ในโหมดเต็มจอ: ขึ้น/ลง (หากไม่ได้กำหนดหน้าที่อื่น) หรือ CH+/CH− ใช้เปลี่ยนช่อง ปุ่มตัวเลขใช้พิมพ์หมายเลขช่อง และปุ่ม Last บนรีโมต (หรือปุ่ม “ช่องก่อนหน้า” บนแถบ) จะกลับไปยังช่องก่อนหน้า ปุ่ม “หมายเลข” จะเปิดแป้นตัวเลข</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">ปุ่มรีโมต</string>
@@ -1183,6 +1198,8 @@
     <string name="cast_playing_on">กำลังเล่นบน %1$s</string>
     <string name="cast_stop">หยุดแคสต์</string>
     <string name="cast_watch_here">ดูที่นี่</string>
+    <string name="cast_subtitles_failed">ไม่สามารถแสดงคำบรรยายนั้นบน %1$s</string>
+    <string name="cast_subtitles_inside">คำบรรยายที่อยู่ในไฟล์ภาพยนตร์เองเปิดจากตรงนี้ไม่ได้ ให้โหลดไฟล์คำบรรยายแทน</string>
     <string name="cast_keep_phone">ให้โทรศัพท์เครื่องนี้เชื่อมต่อ Wi-Fi ไว้ เพราะกำลังส่งต่อสตรีมไปยังทีวีของคุณ</string>
     <string name="cast_fail_unreachable">เชื่อมต่อกับ %1$s ไม่ได้</string>
     <string name="cast_fail_provider">ผู้ให้บริการของคุณไม่ได้ส่งสตรีมมา</string>
