@@ -398,8 +398,8 @@ class CastFilmTest {
         until("heard") { casting!!.status.tracksOn == setOf(1) }
         val german = casting!!.status.ownTexts.last()
         onMain { manager.showSubtitle(german) }
-        until("on") { chromecast.active == listOf(1, 3) }
-        assertThat(casting!!.status.tracksOn).containsExactly(1, 3)
+        // The device has it a moment before the phone has noted it.
+        until("on") { chromecast.active == listOf(1, 3) && casting!!.status.tracksOn == setOf(1, 3) }
         // The channel breaks off and is put back.
         chromecast.finds = chromecast.finds.replace("\"trackId\":3", "\"trackId\":7")
         chromecast.say("IDLE", "ERROR")

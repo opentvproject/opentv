@@ -52,7 +52,6 @@ class LivePlaybackSession(
         httpClient = httpClient,
         sound = sound,
         subtitlesEnabled = settings.subtitlesEnabled.value,
-        // Opt-in shallow DVR so the transport's pause/rewind actually holds on a live stream.
         dvr = settings.livePauseEnabled.value,
         diagnostics = recorder,
     )

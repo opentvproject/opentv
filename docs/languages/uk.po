@@ -4618,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "Подзвонили у двері або хочете ще раз побачити гол."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "Якщо канал має власне вікно перемотки, OpenTV користується ним. Якщо ні, він зберігає копію на пристрої з моменту паузи й видаляє її, коли ви перемикаєте канал. Поки це ввімкнено, для прямого ефіру не використовується вибраний вами <a>буфер</a>."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "Якщо канал має власне вікно перемотки, OpenTV користується ним. Якщо ні, він зберігає копію на пристрої з моменту паузи й видаляє її, коли ви перемикаєте канал."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer

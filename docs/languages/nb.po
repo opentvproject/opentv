@@ -4618,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "Det ringer på døren, eller det kom et mål du vil se igjen."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "Har kanalen et eget tilbakespolingsvindu, bruker OpenTV det. Hvis ikke, lagrer den en kopi på enheten fra du trykker pause, og sletter den når du bytter kanal. Mens dette er på, bruker ikke live-TV <a>bufferen</a> du har valgt."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "Har kanalen et eget tilbakespolingsvindu, bruker OpenTV det. Hvis ikke, lagrer den en kopi på enheten fra du trykker pause, og sletter den når du bytter kanal."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer

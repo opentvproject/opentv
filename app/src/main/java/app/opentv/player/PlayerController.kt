@@ -78,9 +78,10 @@ class PlayerController(
     private val sound: SoundKeeper?,
     subtitlesEnabled: Boolean = true,
     /**
-     * Turns the live player into a shallow DVR: a retained back-buffer so the viewer can pause and
-     * rewind live TV within the last few minutes. Off by default because holding minutes of video
-     * in memory is a real cost on a cheap box; the recording player and tiles never set it.
+     * Whether the viewer can pause and rewind live TV. [app.opentv.player.timeshift.TimeshiftController] sees
+     * to that, in the channel's own window or with a copy on the device's disk, so nothing is kept for it in
+     * here. It used to be: two minutes of an HD channel are more than the player may hold, and every eighty
+     * seconds or so its reserve ran all but dry (#236).
      */
     private val dvr: Boolean = false,
     /**
@@ -451,12 +452,33 @@ class PlayerController(
     /**
      * The buffer this player uses.
      *
-     * Multiview, the DVR window and a recording still being written keep their own
-     * tuning: each of those is measured for what it does, and a user-chosen buffer would
-     * make the tiles hoard memory or the DVR lose the headroom it rides on.
+     * Multiview and a recording still being written keep their own tuning: each of those is
+     * measured for what it does, and a user-chosen buffer would make the tiles hoard memory.
      */
     private val playbackBuffer =
-        if (tile != null || dvr || liveRecording) BufferPreset.DEFAULT else bufferPreset
+        if (tile != null || liveRecording) BufferPreset.DEFAULT else bufferPreset
+
+    internal val loadControl: DefaultLoadControl = DefaultLoadControl.Builder()
+        .setBufferDurationsMs(
+            tile?.minMillis ?: playbackBuffer.minBufferMillis,
+            when {
+                tile != null -> tile.maxMillis
+                liveRecording -> LIVE_REC_MAX_BUFFER_MILLIS
+                else -> playbackBuffer.maxBufferMillis
+            },
+            when {
+                tile != null -> tile.startMillis
+                liveRecording -> LIVE_REC_BUFFER_FOR_PLAYBACK_MILLIS
+                else -> playbackBuffer.playbackBufferMillis
+            },
+            when {
+                tile != null -> tile.resumeMillis
+                liveRecording -> LIVE_REC_BUFFER_AFTER_REBUFFER_MILLIS
+                else -> playbackBuffer.rebufferMillis
+            },
+        )
+        .apply { if (tile != null) setTargetBufferBytes(tile.targetBytes) }
+        .build()
 
     /**
      * The renderers factory, and with it the decoder choice.
@@ -487,32 +509,7 @@ class PlayerController(
         .setTrackSelector(trackSelector)
         .setLivePlaybackSpeedControl(livePlaybackSpeedControl)
         .setRenderersFactory(renderersFactory)
-        .setLoadControl(
-            DefaultLoadControl.Builder()
-                .setBufferDurationsMs(
-                    tile?.minMillis ?: playbackBuffer.minBufferMillis,
-                    when {
-                        tile != null -> tile.maxMillis
-                        dvr -> DVR_MAX_BUFFER_MILLIS
-                        liveRecording -> LIVE_REC_MAX_BUFFER_MILLIS
-                        else -> playbackBuffer.maxBufferMillis
-                    },
-                    when {
-                        tile != null -> tile.startMillis
-                        liveRecording -> LIVE_REC_BUFFER_FOR_PLAYBACK_MILLIS
-                        else -> playbackBuffer.playbackBufferMillis
-                    },
-                    when {
-                        tile != null -> tile.resumeMillis
-                        liveRecording -> LIVE_REC_BUFFER_AFTER_REBUFFER_MILLIS
-                        else -> playbackBuffer.rebufferMillis
-                    },
-                )
-                .apply { if (tile != null) setTargetBufferBytes(tile.targetBytes) }
-                // Retain the last few minutes so pause/rewind of live TV has something to seek into.
-                .apply { if (dvr) setBackBuffer(DVR_BACK_BUFFER_MILLIS, true) }
-                .build(),
-        )
+        .setLoadControl(loadControl)
         .build()
         .apply {
             if (audioOnly) {
@@ -1032,16 +1029,6 @@ class PlayerController(
     val isSeekable: Boolean get() = player.isCurrentMediaItemSeekable
 
     /**
-     * How far back live TV can be rewound: the retained back buffer, zero when the shallow
-     * DVR is off.
-     *
-     * This is the *client-side* window — ExoPlayer holds the last couple of minutes of
-     * live TV in memory so a paused picture can be scrubbed. It is not the provider's
-     * archive: that is a different thing entirely, reached through the catch-up URL.
-     */
-    val backBufferMillis: Long get() = if (dvr) DVR_BACK_BUFFER_MILLIS.toLong() else 0L
-
-    /**
      * Back to the live edge.
      *
      * The edge is where the stream is being produced, not where playback is: a live player
@@ -1101,12 +1088,6 @@ class PlayerController(
         const val MAX_BUFFER_MILLIS = 60_000
         const val BUFFER_FOR_PLAYBACK_MILLIS = 2_500
         const val BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MILLIS = 5_000
-
-        // DVR mode (pause & rewind live TV): keep a couple of minutes behind the live edge to seek
-        // into, and let the forward buffer grow to match so a pause of up to a couple of minutes
-        // resumes cleanly. Deliberately bounded — this is memory the box has to find.
-        const val DVR_BACK_BUFFER_MILLIS = 120_000
-        const val DVR_MAX_BUFFER_MILLIS = 120_000
 
         // Watch-while-recording: hold playback a cushion *behind* the file's growing edge rather than
         // right on it. IPTV sources arrive in bursts, so a shallow buffer drains to nothing between

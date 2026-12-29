@@ -4618,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "A campainha, ou um gol que você quer ver de novo."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "Se o canal tiver um recurso próprio de voltar, o OpenTV usa esse. Se não, ele guarda uma cópia no aparelho a partir do momento em que você pausa, e apaga quando você muda de canal. Enquanto isto está ligado, a TV ao vivo não usa o <a>buffer</a> que você escolheu."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "Se o canal tiver um recurso próprio de voltar, o OpenTV usa esse. Se não, ele guarda uma cópia no aparelho a partir do momento em que você pausa, e apaga quando você muda de canal."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer

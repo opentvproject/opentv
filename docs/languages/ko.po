@@ -4618,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "초인종이 울리거나 골 장면을 다시 보고 싶을 때."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "채널에 자체 되감기 구간이 있으면 OpenTV는 그것을 씁니다. 없으면 일시정지한 순간부터 기기에 사본을 저장하고, 채널을 바꾸면 삭제합니다. 이 기능을 켜 두면 실시간 TV는 선택한 <a>버퍼</a>를 쓰지 않습니다."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "채널에 자체 되감기 구간이 있으면 OpenTV는 그것을 씁니다. 없으면 일시정지한 순간부터 기기에 사본을 저장하고, 채널을 바꾸면 삭제합니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer

@@ -4618,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "زنگ در، یا گلی که می‌خواهید دوباره ببینید."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "اگر کانال خودش امکان برگشت به عقب دارد، OpenTV از همان استفاده می‌کند. اگر نه، از لحظه‌ای که توقف می‌کنید یک کپی روی دستگاه نگه می‌دارد و وقتی کانال را عوض کنید پاکش می‌کند. تا وقتی روشن است، پخش زنده از <a>بافری</a> که انتخاب کرده‌اید استفاده نمی‌کند."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "اگر کانال خودش امکان برگشت به عقب دارد، OpenTV از همان استفاده می‌کند. اگر نه، از لحظه‌ای که توقف می‌کنید یک کپی روی دستگاه نگه می‌دارد و وقتی کانال را عوض کنید پاکش می‌کند."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
