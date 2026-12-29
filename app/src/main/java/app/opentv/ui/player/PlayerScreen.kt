@@ -467,12 +467,12 @@ fun PlayerScreen(
         if (queue.isEmpty()) return -1
         val targetId = queueId ?: currentId ?: channelId
         // 1. Direct ID match
-        val direct = queue.indexOfFirst { it.id == targetId }
+        val direct = PlaybackQueue.indexOf(queue, targetId)
         if (direct >= 0) return direct
 
         // 2. Match against any quality variant of the current channel
         val variantIds = variants.map { it.id }.toSet()
-        val variantMatch = queue.indexOfFirst { it.id in variantIds }
+        val variantMatch = PlaybackQueue.indexOfAny(queue, variantIds)
         if (variantMatch >= 0) return variantMatch
 
         // 3. Fallback: match by channel number or name
@@ -525,7 +525,7 @@ fun PlayerScreen(
                     }
                     queue = newItems
                     PlaybackQueue.items = newItems
-                    val newCur = newItems.indexOfFirst { it.id == channel.id }
+                    val newCur = PlaybackQueue.indexOf(newItems, channel.id)
                     if (newCur >= 0) {
                         val next = (newCur + delta).mod(newItems.size)
                         showBanner(newItems[next].id)
@@ -1464,7 +1464,7 @@ fun PlayerScreen(
             modifier = Modifier.align(Alignment.BottomCenter),
         ) {
             if (bannerRow != null) {
-                val place = remember(bannerRow, queue) { queue.indexOfFirst { it.id == bannerRow.id } }
+                val place = remember(bannerRow, queue) { PlaybackQueue.indexOf(queue, bannerRow.id) }
                 InfoBanner(
                     item = bannerRow,
                     // Its own number is always there. "Channel numbers" is about the lists, and about counting.
