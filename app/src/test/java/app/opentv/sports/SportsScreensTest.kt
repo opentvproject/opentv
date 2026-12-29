@@ -81,17 +81,21 @@ class SportsScreensTest {
 
     @After
     fun tearDown() {
-        driver?.close()
-        server.close()
-        settings.setAppMode(modeAsBefore)
-        settings.setChannelsLocked(runBlocking(Dispatchers.IO) { graph.database.channels().byIds(listOf(11, 12)) }, locked = false)
-        settings.clearPin()
-        settings.setCategoriesOff(settings.offCategories.value, off = false)
-        settings.lastChannelId = 0
-        settings.sportsUntilMillis = 0
-        PlaybackQueue.items = emptyList()
-        runBlocking(Dispatchers.IO) { graph.database.clearAllTables() }
-        assertWithMessage("streams open at once").that(server.mostOpen.get()).isAtMost(1)
+        try {
+            driver?.close()
+            server.close()
+            settings.setAppMode(modeAsBefore)
+            settings.setChannelsLocked(runBlocking(Dispatchers.IO) { graph.database.channels().byIds(listOf(11, 12)) }, locked = false)
+            settings.clearPin()
+            settings.setCategoriesOff(settings.offCategories.value, off = false)
+            settings.lastChannelId = 0
+            settings.sportsUntilMillis = 0
+            PlaybackQueue.items = emptyList()
+            runBlocking(Dispatchers.IO) { graph.database.clearAllTables() }
+            assertWithMessage("streams open at once").that(server.mostOpen.get()).isAtMost(1)
+        } finally {
+            ServiceLocator.resetForTests()
+        }
     }
 
     private fun channel(id: Long, name: String, category: String) = Channel(
@@ -109,11 +113,13 @@ class SportsScreensTest {
         settings.setAppMode(AppSettings.AppMode.TV)
         driver = AppDriver(remote = true)
         // The guide's preview is there and gone again before anything else is played, as it is for a viewer.
-        app.waitFor("the guide, and its preview") { "News One" in app.focused && server.open.get() == 1 }
+        app.waitFor("the guide, and its preview") { "News One" in app.focused && shows("Sports") && server.open.get() == 1 }
         app.reach("Bulletins", KEYCODE_DPAD_LEFT)
         app.reach("Sports", KEYCODE_DPAD_UP)
         app.press(KEYCODE_DPAD_CENTER)
-        app.waitFor("the page, and the connection back") { shows("On now") && server.open.get() == 0 }
+        app.waitFor("the page, and the connection back") {
+            shows("On now") && shows("Shoreline Open Tennis") && server.open.get() == 0
+        }
         app.press(KEYCODE_DPAD_RIGHT)
         app.waitFor("the first line") { "Shoreline Open Tennis" in app.focused }
     }
@@ -226,7 +232,7 @@ class SportsScreensTest {
     fun `the guide's preview stops for the page and comes back after it`() {
         settings.setAppMode(AppSettings.AppMode.TV)
         driver = AppDriver(remote = true)
-        app.waitFor("the preview") { server.paths.toList() == listOf("/1") && server.open.get() == 1 }
+        app.waitFor("the preview") { server.paths.toList() == listOf("/1") && shows("Sports") && server.open.get() == 1 }
         app.reach("Bulletins", KEYCODE_DPAD_LEFT)
         app.reach("Sports", KEYCODE_DPAD_UP)
         app.press(KEYCODE_DPAD_CENTER)
@@ -247,7 +253,7 @@ class SportsScreensTest {
         // With one, the guide looks up whether it may still show the channel that was last on.
         settings.setPin("2468")
         driver = AppDriver(remote = true)
-        app.waitFor("the preview") { server.open.get() == 1 }
+        app.waitFor("the preview") { shows("Sports") && server.open.get() == 1 }
         app.reach("Bulletins", KEYCODE_DPAD_LEFT)
         app.reach("Sports", KEYCODE_DPAD_UP)
         val done = CountDownLatch(1)
@@ -329,7 +335,7 @@ class SportsScreensTest {
     fun `on a phone it is a chip beside the favourites`() {
         settings.setAppMode(AppSettings.AppMode.PHONE)
         driver = AppDriver(remote = false)
-        app.waitFor("the list") { shows("News One") }
+        app.waitFor("the list") { shows("News One") && shows("Sports") }
         app.tap("Sports")
         app.waitFor("the page") { shows("On now") && shows("Shoreline Open Tennis") }
         app.tap("Northport v Southbay")
