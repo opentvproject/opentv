@@ -68,3 +68,24 @@ Both belong to an account, so like the keystore they should not hang on one pers
 
 Bump `versionCode` and `versionName` in `app/build.gradle.kts`. `versionCode` must increase on
 every release; Android uses it, not `versionName`, to decide what counts as an upgrade.
+
+## Reading a note about a crash
+
+If OpenTV closes unexpectedly it makes a note, and whoever has it can send it as a bug report. The classes and
+functions in it go by their real names, but the line numbers are those of R8, which makes the app small. The list
+that translates them back belongs to that one build. The release workflow keeps it for 90 days, as the artifact
+`opentv-mapping-v0.18.0` of its run. With it and `retrace` from Android's command-line tools:
+
+```bash
+retrace mapping.txt note.txt
+```
+
+A report sent from a television tells the places in a shorter form, so that they fit into a QR code:
+
+```bash
+retrace --regex '%c\.%m:%l' mapping.txt note.txt
+```
+
+After the 90 days, build the tag again: `./gradlew assembleGithubRelease` leaves the list in
+`app/build/outputs/mapping/githubRelease/`. It is the same one if its `pg_map_id` is that of the APK, which
+`strings classes.dex | grep pg-map-id` shows.

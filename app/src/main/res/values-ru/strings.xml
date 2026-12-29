@@ -721,7 +721,7 @@
     <string name="settings_external_player_title">Воспроизводить каналы во внешнем плеере</string>
     <string name="settings_external_player_subtitle">Выбранный канал прямого эфира открывается в видеоприложении по умолчанию (VLC, MX Player…) вместо встроенного плеера. Долгое нажатие на канал — «Смотреть в OpenTV».</string>
     <string name="settings_start_favourites_title">Открывать прямой эфир на избранном</string>
-    <string name="settings_start_favourites_subtitle">Начинать со списка избранного, а не с первой категории. Если приложение открывается сразу на избранном канале, список каналов в плеере тоже показывает избранное.</string>
+    <string name="settings_start_favourites_subtitle">Прямой эфир открывается на избранном, а не на категории последнего канала, который вы смотрели. Если приложение открывается сразу на избранном канале, список каналов в плеере тоже показывает избранное.</string>
     <string name="settings_invert_channel_keys_title">Инвертировать кнопки переключения каналов</string>
     <string name="settings_invert_channel_keys_subtitle">Поменять направление кнопок CH+ и CH- на пульте.</string>
     <string name="settings_buffer_title">Буфер воспроизведения</string>
@@ -1539,4 +1539,20 @@
     <string name="settings_vod_clock">Часы при просмотре фильмов и сериалов</string>
     <string name="vod_clock_left">Слева вверху</string>
     <string name="vod_clock_right">Справа вверху</string>
+    <string name="lite_mode_title">Облегчённый режим</string>
+    <string name="lite_mode_subtitle">Для устройства с небольшим объёмом памяти. Телегид не показывает движущуюся картинку, обновления ждут, пока вы смотрите, а в Мультиэкране не больше двух каналов.</string>
+    <string name="lite_mode_guide_note">Пока включён облегчённый режим, телегид не показывает движущуюся картинку.</string>
+    <string name="lite_mode_notice_title">Облегчённый режим включён</string>
+    <string name="lite_mode_notice_body">На этом устройстве мало памяти. Чтобы OpenTV работал быстро, телегид здесь не показывает движущуюся картинку, а обновления ждут, пока вы смотрите. Это можно изменить в любое время в настройках, в разделе «%1$s».</string>
+    <string name="lite_mode_notice_off">Выключить</string>
+    <string name="crash_notice_title">OpenTV неожиданно закрылся</string>
+    <string name="crash_notice_body">На этом устройстве есть запись о том, что произошло. Если отправить её проекту, ошибку можно будет найти. Само по себе ничего не отправляется.</string>
+    <string name="crash_notice_show">Показать запись</string>
+    <string name="crash_about_title">Если OpenTV неожиданно закроется</string>
+    <string name="crash_about_body">Приложение записывает, что произошло. Запись остаётся на этом устройстве, пока вы её не отправите или не удалите.</string>
+    <string name="crash_about_none">Сейчас записей нет.</string>
+    <string name="crash_report_title">Что произошло</string>
+    <string name="crash_report_hint">Адреса, имена и пароли удалены. Прочитайте запись, прежде чем отправить.</string>
+    <string name="crash_report_scan">Отсканируйте это телефоном: GitHub откроет сообщение об ошибке, в котором запись уже есть. Ничего не отправится, пока вы не отправите это там.</string>
+    <string name="crash_report_github">Сообщить на GitHub</string>
 </resources>

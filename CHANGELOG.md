@@ -1,11 +1,35 @@
 # Changelog
 
-## Unreleased
+## 0.18.0
 
-- **Hide a channel from the guide.** Open a channel's menu (options key or hold OK) and choose
-  Hide channel. Focus moves to the row above (or below, for the first row) and a message names
-  the category, so you know where to restore it in Settings → Channels. Hiding a favourite, or a
-  channel you are recording, asks first.
+### New
+
+- **Lite mode, for devices with little memory.** The guide shows no moving picture, updates of the channels and the
+  guide wait while you watch, and Multiview stops at two channels. Where there is little memory it switches itself
+  on, and says so once. Anywhere else you can switch it on yourself: Settings → Display & playback.
+- **If OpenTV closes unexpectedly, it makes a note of what happened.** It tells you at the next start. You can read
+  the note, delete it, or send it: on a TV by scanning a code with your phone, on a phone with a button. GitHub then
+  opens a bug report with the note already in it. Nothing is sent by itself, and addresses, names and passwords are
+  taken out. You also find the note in Settings → About.
+- **A clock while you watch,** if you want one, in the top left or the top right corner. There is a setting for live
+  TV and one for films and episodes, both in Settings → Display & playback. By @KingHavok. (#184, #199)
+- **Hide a channel right in the guide.** Hold it and choose "Hide channel". The highlight goes to the one above, and
+  a message says where you can bring the channel back: in Settings → Channels. For one of your favourites, or a
+  channel that is being recorded, OpenTV asks first. By @elsimer-flvs. (#222)
+
+### Fixed
+
+- **The bar in the player names what is on now.** If you stayed on a channel, it went on showing the programme
+  that had ended meanwhile. By @eugeneogongo. (#229)
+- **Changing channel hangs up on the old one first.** OpenTV asked for the next channel while the connection to the
+  last one was still open for a moment. A provider that allows only one could refuse it. A stricter test by
+  @eugeneogongo brought this to light. (#227)
+- **Two sports channels in Multiview stop less often.** Each picture fetches more, and earlier, and all of them
+  share the memory there is. They may take a little longer to appear. By @KingHavok. (#207)
+- **The guide is lighter while it is being updated.** Every few programmes that came in made OpenTV read the whole
+  page again, which kept a weak box busy. By @eugeneogongo. (#225)
+- **In Arabic and Persian, the arrows beside "Today" point the right way.**
+- **"Open Live TV on Favourites" says what it does.** The old text was out of date.
 
 ## 0.17.5
 

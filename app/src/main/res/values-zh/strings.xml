@@ -688,7 +688,7 @@
     <string name="settings_external_player_title">在外部播放器中播放频道</string>
     <string name="settings_external_player_subtitle">选择直播频道时，将使用你的默认视频应用（VLC、MX Player…）而不是内置播放器打开。长按频道可选择“在 OpenTV 中观看”。</string>
     <string name="settings_start_favourites_title">打开直播时显示收藏</string>
-    <string name="settings_start_favourites_subtitle">从你的收藏列表开始，而不是第一个分类。当应用直接打开某个收藏频道时，播放器中的频道列表也会显示你的收藏。</string>
+    <string name="settings_start_favourites_subtitle">直播打开时显示收藏，而不是你上次观看的频道所在的分类。当应用直接打开某个收藏频道时，播放器中的频道列表也会显示你的收藏。</string>
     <string name="settings_invert_channel_keys_title">反转换台按键</string>
     <string name="settings_invert_channel_keys_subtitle">交换电视遥控器上 CH+ 和 CH- 按键的方向。</string>
     <string name="settings_buffer_title">播放缓冲</string>
@@ -1483,4 +1483,20 @@
     <string name="settings_vod_clock">播放电影和剧集时显示时钟</string>
     <string name="vod_clock_left">左上角</string>
     <string name="vod_clock_right">右上角</string>
+    <string name="lite_mode_title">轻量模式</string>
+    <string name="lite_mode_subtitle">适合内存较小的设备。节目单不显示动态画面，观看时更新会等待，多画面最多两个频道。</string>
+    <string name="lite_mode_guide_note">轻量模式开启时，节目单不显示动态画面。</string>
+    <string name="lite_mode_notice_title">轻量模式已开启</string>
+    <string name="lite_mode_notice_body">此设备内存较小。为了让 OpenTV 保持流畅，这里的节目单不显示动态画面，观看时更新会等待。你可以随时在设置的“%1$s”中更改。</string>
+    <string name="lite_mode_notice_off">关闭此模式</string>
+    <string name="crash_notice_title">OpenTV 意外关闭</string>
+    <string name="crash_notice_body">此设备上有一份记录，说明发生了什么。如果你把它发给项目，就能找到问题所在。不会自动发送任何内容。</string>
+    <string name="crash_notice_show">查看记录</string>
+    <string name="crash_about_title">如果 OpenTV 意外关闭</string>
+    <string name="crash_about_body">应用会记录发生了什么。记录会保留在此设备上，直到你发送或删除它。</string>
+    <string name="crash_about_none">目前没有记录。</string>
+    <string name="crash_report_title">发生了什么</string>
+    <string name="crash_report_hint">地址、名称和密码已去除。发送前请先看一遍。</string>
+    <string name="crash_report_scan">用手机扫描：GitHub 会打开一份已填入这份记录的问题报告。在你于那里提交之前，不会发送任何内容。</string>
+    <string name="crash_report_github">在 GitHub 上报告</string>
 </resources>

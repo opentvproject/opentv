@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">Kanalları harici oynatıcıda oynat</string>
     <string name="settings_external_player_subtitle">Bir canlı kanal seçildiğinde yerleşik oynatıcı yerine varsayılan video uygulamanızda (VLC, MX Player…) açılır. “OpenTV\'de izle” için kanala uzun basın.</string>
     <string name="settings_start_favourites_title">Canlı TV\'yi Favorilerde aç</string>
-    <string name="settings_start_favourites_subtitle">İlk kategori yerine Favoriler listenizle başlayın. Uygulama doğrudan bir favori kanalla açıldığında, oynatıcıdaki kanal listesi de favorilerinizi gösterir.</string>
+    <string name="settings_start_favourites_subtitle">Canlı TV, en son izlediğiniz kanalın kategorisi yerine favorilerinizle açılır. Uygulama doğrudan bir favori kanalla açıldığında, oynatıcıdaki kanal listesi de favorilerinizi gösterir.</string>
     <string name="settings_invert_channel_keys_title">Kanal değiştirme tuşlarını ters çevir</string>
     <string name="settings_invert_channel_keys_subtitle">TV kumandasındaki CH+ ve CH- tuşlarının yönünü değiştirir.</string>
     <string name="settings_buffer_title">Oynatma arabelleği</string>
@@ -1501,4 +1501,20 @@
     <string name="settings_vod_clock">Film ve dizilerde saat</string>
     <string name="vod_clock_left">Sol üst</string>
     <string name="vod_clock_right">Sağ üst</string>
+    <string name="lite_mode_title">Hafif mod</string>
+    <string name="lite_mode_subtitle">Belleği az olan cihazlar için. Rehber hareketli görüntü göstermez, güncellemeler siz izlerken bekler ve Çoklu izleme iki kanalda durur.</string>
+    <string name="lite_mode_guide_note">Hafif mod açıkken rehber hareketli görüntü göstermez.</string>
+    <string name="lite_mode_notice_title">Hafif mod açık</string>
+    <string name="lite_mode_notice_body">Bu cihazın belleği az. OpenTV hızlı kalsın diye rehber burada hareketli görüntü göstermez, güncellemeler de siz izlerken bekler. Bunu istediğiniz zaman ayarlarda, “%1$s” altında değiştirebilirsiniz.</string>
+    <string name="lite_mode_notice_off">Modu kapat</string>
+    <string name="crash_notice_title">OpenTV beklenmedik şekilde kapandı</string>
+    <string name="crash_notice_body">Bu cihazda ne olduğuna dair bir not var. Projeye gönderirseniz hata bulunabilir. Hiçbir şey kendiliğinden gönderilmez.</string>
+    <string name="crash_notice_show">Notu göster</string>
+    <string name="crash_about_title">OpenTV beklenmedik şekilde kapanırsa</string>
+    <string name="crash_about_body">Uygulama ne olduğunu not eder. Not, siz gönderene ya da silene kadar bu cihazda kalır.</string>
+    <string name="crash_about_none">Şu anda not yok.</string>
+    <string name="crash_report_title">Ne oldu</string>
+    <string name="crash_report_hint">Adresler, adlar ve parolalar çıkarıldı. Göndermeden önce notu okuyun.</string>
+    <string name="crash_report_scan">Bunu telefonunuzla tarayın: GitHub, notun hazır olduğu bir hata bildirimi açar. Siz orada göndermeden hiçbir şey gönderilmez.</string>
+    <string name="crash_report_github">GitHub\'da bildir</string>
 </resources>

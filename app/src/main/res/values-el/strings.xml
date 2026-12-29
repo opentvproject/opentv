@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">Αναπαραγωγή καναλιών σε εξωτερικό player</string>
     <string name="settings_external_player_subtitle">Η επιλογή ενός ζωντανού καναλιού το ανοίγει στην προεπιλεγμένη εφαρμογή βίντεο (VLC, MX Player…) αντί για τον ενσωματωμένο player. Πατήστε παρατεταμένα ένα κανάλι για «Παρακολούθηση στο OpenTV».</string>
     <string name="settings_start_favourites_title">Άνοιγμα Ζωντανής TV στα Αγαπημένα</string>
-    <string name="settings_start_favourites_subtitle">Ξεκινήστε από τη λίστα Αγαπημένων αντί για την πρώτη κατηγορία. Όταν η εφαρμογή ανοίγει απευθείας σε ένα αγαπημένο κανάλι, η λίστα καναλιών στον player δείχνει επίσης τα αγαπημένα σας.</string>
+    <string name="settings_start_favourites_subtitle">Η ζωντανή TV ανοίγει στα αγαπημένα σας αντί για την κατηγορία του καναλιού που είδατε τελευταία. Όταν η εφαρμογή ανοίγει απευθείας σε ένα αγαπημένο κανάλι, η λίστα καναλιών στον player δείχνει επίσης τα αγαπημένα σας.</string>
     <string name="settings_invert_channel_keys_title">Αντιστροφή κουμπιών αλλαγής καναλιού</string>
     <string name="settings_invert_channel_keys_subtitle">Αντιστρέφει την κατεύθυνση των κουμπιών CH+ και CH- στο τηλεχειριστήριο.</string>
     <string name="settings_buffer_title">Buffer αναπαραγωγής</string>
@@ -1502,4 +1502,20 @@
     <string name="settings_vod_clock">Ρολόι σε ταινίες και σειρές</string>
     <string name="vod_clock_left">Πάνω αριστερά</string>
     <string name="vod_clock_right">Πάνω δεξιά</string>
+    <string name="lite_mode_title">Ελαφριά λειτουργία</string>
+    <string name="lite_mode_subtitle">Για συσκευή με λίγη μνήμη. Ο οδηγός δεν δείχνει κινούμενη εικόνα, οι ενημερώσεις περιμένουν όσο παρακολουθείτε και η Πολλαπλή προβολή σταματά στα δύο κανάλια.</string>
+    <string name="lite_mode_guide_note">Όσο είναι ενεργή η ελαφριά λειτουργία, ο οδηγός δεν δείχνει κινούμενη εικόνα.</string>
+    <string name="lite_mode_notice_title">Η ελαφριά λειτουργία είναι ενεργή</string>
+    <string name="lite_mode_notice_body">Αυτή η συσκευή έχει λίγη μνήμη. Για να μένει γρήγορο το OpenTV, ο οδηγός δεν δείχνει εδώ κινούμενη εικόνα και οι ενημερώσεις περιμένουν όσο παρακολουθείτε. Μπορείτε να το αλλάξετε όποτε θέλετε στις ρυθμίσεις, στο «%1$s».</string>
+    <string name="lite_mode_notice_off">Απενεργοποίηση</string>
+    <string name="crash_notice_title">Το OpenTV έκλεισε απροσδόκητα</string>
+    <string name="crash_notice_body">Σε αυτή τη συσκευή υπάρχει μια σημείωση για το τι συνέβη. Αν τη στείλετε στο έργο, το σφάλμα μπορεί να βρεθεί. Τίποτα δεν στέλνεται από μόνο του.</string>
+    <string name="crash_notice_show">Εμφάνιση σημείωσης</string>
+    <string name="crash_about_title">Αν το OpenTV κλείσει απροσδόκητα</string>
+    <string name="crash_about_body">Η εφαρμογή σημειώνει τι συνέβη. Η σημείωση μένει σε αυτή τη συσκευή μέχρι να τη στείλετε ή να τη διαγράψετε.</string>
+    <string name="crash_about_none">Αυτή τη στιγμή δεν υπάρχει σημείωση.</string>
+    <string name="crash_report_title">Τι συνέβη</string>
+    <string name="crash_report_hint">Οι διευθύνσεις, τα ονόματα και οι κωδικοί έχουν αφαιρεθεί. Διαβάστε τη σημείωση πριν τη στείλετε.</string>
+    <string name="crash_report_scan">Σαρώστε το με το τηλέφωνό σας: το GitHub ανοίγει μια αναφορά σφάλματος με τη σημείωση ήδη μέσα. Τίποτα δεν στέλνεται μέχρι να το στείλετε εκεί.</string>
+    <string name="crash_report_github">Αναφορά στο GitHub</string>
 </resources>

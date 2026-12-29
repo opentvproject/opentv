@@ -5,7 +5,7 @@ network call to any domain the project controls — because the project controls
 
 This page lists **every** network destination the app can reach and what triggers each one, so
 "it collects nothing" is checkable rather than a claim. It was last reconciled against the code
-in `app/src/main/java/app/opentv/` for v0.16.0.
+in `app/src/main/java/app/opentv/` for v0.18.0.
 
 ## What is stored, and where
 
@@ -19,6 +19,10 @@ Everything lives in this app's private storage on your device:
 - The guide (EPG)
 - Your favourites, hidden channels, resume positions and what you have watched
 - A hashed parental PIN (never the PIN itself)
+- If the app closes unexpectedly: a note of what happened, the last three at most. Nothing sends it. You can read it,
+  send it or delete it under Settings → About. If you choose to report it, your own browser (on a TV, your phone's)
+  opens a bug report on GitHub with the note filled in, and nothing leaves before you press the button there. The
+  addresses, names and passwords OpenTV knows are taken out of what you are shown
 - If you sign in to OpenSubtitles: your user name and password there and its token, in a private
   file of their own; and up to 200 subtitle files you have added to films and episodes
 - For each profile signed in to Trakt: its access and refresh token, user name and two switches, in

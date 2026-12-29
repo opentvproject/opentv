@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">Zenders afspelen in een externe speler</string>
     <string name="settings_external_player_subtitle">Een live zender openen opent hem in je standaard video-app (VLC, MX Player…) in plaats van de ingebouwde speler. Houd een zender lang ingedrukt voor “Kijken in OpenTV”.</string>
     <string name="settings_start_favourites_title">Live tv openen op Favorieten</string>
-    <string name="settings_start_favourites_subtitle">Begin met je lijst Favorieten in plaats van de eerste categorie. Als de app direct in een favoriete zender opent, toont de zenderlijst in de speler ook je favorieten.</string>
+    <string name="settings_start_favourites_subtitle">Live tv opent met je favorieten in plaats van de categorie van de laatst bekeken zender. Als de app direct in een favoriete zender opent, toont de zenderlijst in de speler ook je favorieten.</string>
     <string name="settings_invert_channel_keys_title">Zenderknoppen omdraaien</string>
     <string name="settings_invert_channel_keys_subtitle">Wissel de richting van de knoppen CH+ en CH- op de afstandsbediening.</string>
     <string name="settings_buffer_title">Afspeelbuffer</string>
@@ -1501,4 +1501,20 @@
     <string name="settings_vod_clock">Klok tijdens films en series</string>
     <string name="vod_clock_left">Linksboven</string>
     <string name="vod_clock_right">Rechtsboven</string>
+    <string name="lite_mode_title">Lite-modus</string>
+    <string name="lite_mode_subtitle">Voor een apparaat met weinig geheugen. De gids toont geen bewegend beeld, updates wachten terwijl je kijkt en Multiview stopt bij twee zenders.</string>
+    <string name="lite_mode_guide_note">Zolang de Lite-modus aan staat, toont de gids geen bewegend beeld.</string>
+    <string name="lite_mode_notice_title">De Lite-modus staat aan</string>
+    <string name="lite_mode_notice_body">Dit apparaat heeft weinig geheugen. Om OpenTV snel te houden, toont de gids hier geen bewegend beeld en wachten updates terwijl je kijkt. Je kunt dit altijd wijzigen in de instellingen, onder “%1$s”.</string>
+    <string name="lite_mode_notice_off">Uitzetten</string>
+    <string name="crash_notice_title">OpenTV is onverwacht gesloten</string>
+    <string name="crash_notice_body">Op dit apparaat staat een notitie over wat er gebeurde. Stuur je die naar het project, dan kan de fout worden gevonden. Er wordt niets vanzelf verstuurd.</string>
+    <string name="crash_notice_show">Notitie tonen</string>
+    <string name="crash_about_title">Als OpenTV onverwacht sluit</string>
+    <string name="crash_about_body">Dan noteert de app wat er gebeurde. De notitie blijft op dit apparaat tot je haar verstuurt of verwijdert.</string>
+    <string name="crash_about_none">Er is nu geen notitie.</string>
+    <string name="crash_report_title">Wat er gebeurde</string>
+    <string name="crash_report_hint">Adressen, namen en wachtwoorden zijn verwijderd. Lees de notitie door voordat je haar verstuurt.</string>
+    <string name="crash_report_scan">Scan dit met je telefoon: GitHub opent een foutmelding waar de notitie al in staat. Er wordt niets verstuurd tot je dat daar doet.</string>
+    <string name="crash_report_github">Melden op GitHub</string>
 </resources>

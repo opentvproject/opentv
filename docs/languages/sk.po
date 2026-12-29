@@ -1118,10 +1118,6 @@ msgstr "Pýtajte sa, hláste chyby, pridajte sa"
 msgid "Most of what’s new in OpenTV began with somebody’s report or idea."
 msgstr "Na začiatku väčšiny noviniek v OpenTV bolo niečie hlásenie alebo nápad."
 
-#: start#community
-msgid "Questions, ideas and news in r/OpenTVProject"
-msgstr "Otázky, nápady a novinky v r/OpenTVProject"
-
 #: start#community start features/ install/
 msgid "Report a problem"
 msgstr "Nahlásiť problém"
@@ -2972,7 +2968,7 @@ msgstr "V akej podobe OpenTV žiada od poskytovateľa Xtream živé kanály. Vä
 msgid "Try MPEG-TS if channels don’t play or keep stopping: some providers only send that one."
 msgstr "Ak kanály nehrajú alebo sa stále zastavujú, skúste MPEG-TS: niektorí poskytovatelia posielajú len tento."
 
-#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#colour-theme
+#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#clock-in-live-tv
 msgid "Choices"
 msgstr "Možnosti"
 
@@ -3287,7 +3283,7 @@ msgid "For each channel"
 msgstr "Pre každý kanál"
 
 #. Not shown: words somebody may type to find this setting
-#: settings/#show-channel
+#: settings/#show-channel settings/#guide-hide-channel
 msgid "hide channel remove delete unwanted channels"
 msgstr "skryť kanál odstrániť vymazať nechcené kanály zmazať zrušiť schovať vypnúť zapnúť stanicu programy odobrať ako skrytie odstránenie kanála nepotrebné"
 
@@ -3308,7 +3304,7 @@ msgstr "Ak je kanál aj v iných kategóriách, vypnite ho aj tam. <a>{Include h
 msgid "favorite favourites favorites star add"
 msgstr "obľúbené obľúbený kanál hviezdička pridať favorite obľúbených odobrať vymazať favority zoznam ako moje odstrániť medzi kde zmizli"
 
-#: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
+#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
 msgid "Off"
 msgstr "Vypnuté"
 
@@ -3547,6 +3543,28 @@ msgstr "Na začiatku"
 #: settings/#interface-mode
 msgid "OpenTV asks Android whether this is a TV. You can change it at any time."
 msgstr "OpenTV sa opýta Androidu, či je toto televízor. Kedykoľvek to môžete zmeniť."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#lite-mode
+msgid "light slow weak old box stick memory lag laggy stutter performance speed fire stick faster"
+msgstr "ľahký režim pomalé slabé zariadenie starý box málo pamäte seká sa zasekáva rýchlejšie stick lite"
+
+#: settings/#lite-mode
+msgid "On if the device has little memory"
+msgstr "Zapnuté, ak má zariadenie málo pamäte"
+
+#: settings/#lite-mode
+msgid "OpenTV is slow on an older box or stick, or closes by itself."
+msgstr "OpenTV je na staršom boxe alebo sticku pomalá, alebo sa sama zatvára."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "clock time hour watch corner overlay"
+msgstr "hodiny čas koľko je hodín roh zobraziť clock"
+
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "Shows the time in a corner of the picture while you watch."
+msgstr "Počas sledovania ukazuje čas v rohu obrazu."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
@@ -4997,6 +5015,15 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV sa občas pozrie aj samo. Aplikáciu z Google Play aktualizuje Google Play, preto tam tlačidlo nie je."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#if-opentv-closes-unexpectedly
+msgid "crash crashes crashed crashing closes itself stops working error bug report log"
+msgstr "pád padá spadla zatvára sa sama prestala fungovať chyba hlásenie crash"
+
+#: settings/#if-opentv-closes-unexpectedly
+msgid "OpenTV shows it at the next start. On a TV you scan a code with your phone, on a phone you press “{Report on GitHub}”."
+msgstr "OpenTV ju ukáže pri ďalšom spustení. Na televízore naskenujete kód telefónom, v telefóne stlačíte „{Report on GitHub}“."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
 msgstr "github hlásenie chyby nápad funkcia licencia gpl kontakt podpora pomoc padá nefunguje napísať návrh appka"
@@ -5255,6 +5282,10 @@ msgstr "Nahrá to, čo kanál práve vysiela, až do konca relácie. Počas nahr
 #: settings/#record-whats-on-now
 msgid "“{Record whole series}” and the next eight programmes are below it, each to record or to be reminded of."
 msgstr "Pod tým je „{Record whole series}“ a nasledujúcich osem relácií, každú môžete nahrať alebo si ju dať pripomenúť."
+
+#: settings/#guide-hide-channel
+msgid "Takes the channel out of the guide. {Settings} → {Channels} brings it back."
+msgstr "Odoberie kanál z programu. Vrátite ho cez {Settings} → {Channels}."
 
 #: settings/#in-the-guide
 msgid "Press a programme"
@@ -6181,10 +6212,6 @@ msgid "This page describes version {version} of OpenTV for Android. An older ver
 msgstr "Táto stránka popisuje verziu {version} OpenTV pre Android. V staršej verzii môže niečo chýbať: tú svoju nájdete v časti {Settings} → {About}."
 
 #: settings/#main help/#stuck
-msgid "Ask on Reddit"
-msgstr "Opýtajte sa na Reddite"
-
-#: settings/#main help/#stuck
 msgid "Report a problem on GitHub"
 msgstr "Nahláste problém na GitHube"
 
@@ -6819,8 +6846,8 @@ msgid "Is there a Discord or a forum?"
 msgstr "Existuje Discord alebo fórum?"
 
 #: help/#faq
-msgid "There’s a community on Reddit: <a1>r/OpenTVProject</a1>. Problems and ideas are best kept <a2>on GitHub</a2>, where they don’t get lost."
-msgstr "Komunita je na Reddite: <a1>r/OpenTVProject</a1>. Problémy a nápady je najlepšie nechávať <a2>na GitHube</a2>, kde sa nestratia."
+msgid "No. Problems and ideas are best kept <a>on GitHub</a>, where they don’t get lost."
+msgstr "Nie. Problémy a nápady je najlepšie nechávať <a>na GitHube</a>, kde sa nestratia."
 
 #: help/#stuck
 msgid "Tell us. Most bugs are fixed because somebody took five minutes to describe one."
@@ -6883,6 +6910,10 @@ msgstr "obľúbené, skryté kanály, kde ste skončili a čo ste videli"
 #: privacy/#device
 msgid "your PIN, as a check value and not as the number itself"
 msgstr "váš PIN, ako kontrolná hodnota, nie ako samotné číslo"
+
+#: privacy/#device
+msgid "a note of what happened if the app closed unexpectedly, until you send it or delete it"
+msgstr "poznámka o tom, čo sa stalo, ak sa aplikácia nečakane zatvorila, kým ju neodošlete alebo nevymažete"
 
 #: privacy/#device
 msgid "Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud."

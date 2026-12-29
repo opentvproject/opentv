@@ -28,6 +28,7 @@ import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
 import app.opentv.radio.FakeStation
 import app.opentv.testing.AppDriver
+import app.opentv.testing.stopAndWait
 import com.google.common.truth.Truth.assertThat
 import java.net.ServerSocket
 import kotlinx.coroutines.runBlocking
@@ -71,7 +72,7 @@ class SharedSoundTest {
 
     @After
     fun tearDown() {
-        graph.castManager.stop()
+        graph.castManager.stopAndWait()
         driver?.close()
         graph.livePlaybackSession.controller.release()
         server.close()

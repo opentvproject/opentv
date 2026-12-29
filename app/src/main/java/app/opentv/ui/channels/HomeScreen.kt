@@ -5,6 +5,7 @@
  */
 package app.opentv.ui.channels
 
+import android.os.Build
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -205,7 +206,7 @@ fun HomeScreen(
     val context = LocalContext.current
     val graph = remember { ServiceLocator.get(context) }
     val settings = remember { graph.settings }
-    val previewSetting by settings.guidePreviewVideo.collectAsState()
+    val previewSetting by settings.guideVideo.collectAsState()
     // A phone held upright gets a single-column layout: categories as a strip of chips, channels
     // as a list, tap to watch. No preview pane there — it has nowhere to go, and a preview is a
     // second stream a phone on mobile data should not be opening unasked.
@@ -323,7 +324,9 @@ fun HomeScreen(
                 .firstOrNull { it.sourceId == row.primary.sourceId && it.id == row.primary.categoryId }
                 ?.name
             val message = when {
-                neighbour == null -> context.getString(R.string.guide_channel_hidden_last, name)
+                // From Android 12 on, only two lines of a message are shown, and where to find the channel stands last.
+                neighbour == null || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+                    context.getString(R.string.guide_channel_hidden_last, name)
                 category == null -> context.getString(R.string.guide_channel_hidden_no_category, name, neighbour.primary.shownName)
                 else -> context.getString(R.string.guide_channel_hidden, name, category, neighbour.primary.shownName)
             }

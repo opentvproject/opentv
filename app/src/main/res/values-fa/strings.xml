@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">پخش کانال‌ها در پخش‌کننده خارجی</string>
     <string name="settings_external_player_subtitle">انتخاب یک کانال زنده آن را به‌جای پخش‌کننده داخلی، در برنامه ویدیوی پیش‌فرض شما (VLC، MX Player…) باز می‌کند. برای «تماشا در OpenTV»، روی کانال فشار طولانی دهید.</string>
     <string name="settings_start_favourites_title">باز کردن پخش زنده روی علاقه‌مندی‌ها</string>
-    <string name="settings_start_favourites_subtitle">به‌جای اولین دسته، با فهرست علاقه‌مندی‌های شما شروع می‌شود. وقتی برنامه مستقیماً روی یک کانال مورد علاقه باز شود، فهرست کانال‌ها در پخش‌کننده هم علاقه‌مندی‌های شما را نشان می‌دهد.</string>
+    <string name="settings_start_favourites_subtitle">پخش زنده به‌جای دسته آخرین کانالی که دیده‌اید، روی علاقه‌مندی‌های شما باز می‌شود. وقتی برنامه مستقیماً روی یک کانال مورد علاقه باز شود، فهرست کانال‌ها در پخش‌کننده هم علاقه‌مندی‌های شما را نشان می‌دهد.</string>
     <string name="settings_invert_channel_keys_title">وارونه کردن دکمه‌های تعویض کانال</string>
     <string name="settings_invert_channel_keys_subtitle">جهت دکمه‌های CH+ و CH- را روی کنترل تلویزیون جابه‌جا می‌کند.</string>
     <string name="settings_buffer_title">بافر پخش</string>
@@ -1502,4 +1502,20 @@
     <string name="settings_vod_clock">ساعت هنگام پخش فیلم و سریال</string>
     <string name="vod_clock_left">بالا سمت چپ</string>
     <string name="vod_clock_right">بالا سمت راست</string>
+    <string name="lite_mode_title">حالت سبک</string>
+    <string name="lite_mode_subtitle">برای دستگاهی با حافظه کم. راهنما تصویر متحرک نشان نمی‌دهد، به‌روزرسانی‌ها هنگام تماشا منتظر می‌مانند و نمای چندگانه به دو کانال محدود می‌شود.</string>
+    <string name="lite_mode_guide_note">تا وقتی حالت سبک روشن است، راهنما تصویر متحرک نشان نمی‌دهد.</string>
+    <string name="lite_mode_notice_title">حالت سبک روشن است</string>
+    <string name="lite_mode_notice_body">حافظه این دستگاه کم است. برای اینکه OpenTV سریع بماند، راهنما اینجا تصویر متحرک نشان نمی‌دهد و به‌روزرسانی‌ها هنگام تماشا منتظر می‌مانند. هر وقت خواستید می‌توانید آن را در تنظیمات، بخش «%1$s»، تغییر دهید.</string>
+    <string name="lite_mode_notice_off">خاموش کردن</string>
+    <string name="crash_notice_title">OpenTV ناگهان بسته شد</string>
+    <string name="crash_notice_body">یادداشتی از آنچه رخ داده روی این دستگاه هست. اگر آن را برای پروژه بفرستید، اشکال پیدا می‌شود. هیچ چیز خودبه‌خود فرستاده نمی‌شود.</string>
+    <string name="crash_notice_show">نمایش یادداشت</string>
+    <string name="crash_about_title">اگر OpenTV ناگهان بسته شود</string>
+    <string name="crash_about_body">برنامه آنچه را رخ داده یادداشت می‌کند. یادداشت روی این دستگاه می‌ماند تا آن را بفرستید یا حذف کنید.</string>
+    <string name="crash_about_none">فعلاً یادداشتی وجود ندارد.</string>
+    <string name="crash_report_title">چه اتفاقی افتاد</string>
+    <string name="crash_report_hint">نشانی‌ها، نام‌ها و گذرواژه‌ها حذف شده‌اند. پیش از فرستادن، یادداشت را بخوانید.</string>
+    <string name="crash_report_scan">این را با گوشی خود اسکن کنید: GitHub یک گزارش اشکال باز می‌کند که یادداشت از قبل در آن هست. تا وقتی آنجا ارسال نکنید، چیزی فرستاده نمی‌شود.</string>
+    <string name="crash_report_github">گزارش در GitHub</string>
 </resources>

@@ -721,7 +721,7 @@
     <string name="settings_external_player_title">Відтворювати канали в зовнішньому плеєрі</string>
     <string name="settings_external_player_subtitle">Вибраний канал ефіру відкривається у вашому відеозастосунку за замовчуванням (VLC, MX Player…) замість вбудованого плеєра. Довго натисніть канал, щоб вибрати «Дивитися в OpenTV».</string>
     <string name="settings_start_favourites_title">Відкривати ефір з улюблених</string>
-    <string name="settings_start_favourites_subtitle">Починати зі списку улюблених замість першої категорії. Коли застосунок відкривається одразу на улюбленому каналі, список каналів у плеєрі теж показує ваші улюблені.</string>
+    <string name="settings_start_favourites_subtitle">Ефір відкривається з улюблених замість категорії каналу, який ви дивилися останнім. Коли застосунок відкривається одразу на улюбленому каналі, список каналів у плеєрі теж показує ваші улюблені.</string>
     <string name="settings_invert_channel_keys_title">Інвертувати кнопки перемикання каналів</string>
     <string name="settings_invert_channel_keys_subtitle">Поміняти напрямки кнопок CH+ і CH- на пульті телевізора.</string>
     <string name="settings_buffer_title">Буфер відтворення</string>
@@ -1539,4 +1539,20 @@
     <string name="settings_vod_clock">Годинник під час перегляду фільмів і серіалів</string>
     <string name="vod_clock_left">Угорі ліворуч</string>
     <string name="vod_clock_right">Угорі праворуч</string>
+    <string name="lite_mode_title">Полегшений режим</string>
+    <string name="lite_mode_subtitle">Для пристрою з малим обсягом пам\'яті. Програма передач не показує рухоме зображення, оновлення чекають, поки ви дивитеся, а в Мультиекрані не більше двох каналів.</string>
+    <string name="lite_mode_guide_note">Поки ввімкнено полегшений режим, програма передач не показує рухоме зображення.</string>
+    <string name="lite_mode_notice_title">Полегшений режим увімкнено</string>
+    <string name="lite_mode_notice_body">На цьому пристрої мало пам\'яті. Щоб OpenTV працював швидко, програма передач тут не показує рухоме зображення, а оновлення чекають, поки ви дивитеся. Це можна змінити будь-коли в налаштуваннях, у розділі «%1$s».</string>
+    <string name="lite_mode_notice_off">Вимкнути</string>
+    <string name="crash_notice_title">OpenTV несподівано закрився</string>
+    <string name="crash_notice_body">На цьому пристрої є запис про те, що сталося. Якщо надіслати його проєкту, помилку можна буде знайти. Саме по собі нічого не надсилається.</string>
+    <string name="crash_notice_show">Показати запис</string>
+    <string name="crash_about_title">Якщо OpenTV несподівано закриється</string>
+    <string name="crash_about_body">Застосунок записує, що сталося. Запис залишається на цьому пристрої, доки ви його не надішлете або не видалите.</string>
+    <string name="crash_about_none">Зараз записів немає.</string>
+    <string name="crash_report_title">Що сталося</string>
+    <string name="crash_report_hint">Адреси, імена та паролі вилучено. Прочитайте запис, перш ніж надіслати.</string>
+    <string name="crash_report_scan">Відскануйте це телефоном: GitHub відкриє повідомлення про помилку, у якому запис уже є. Нічого не надішлеться, доки ви не надішлете це там.</string>
+    <string name="crash_report_github">Повідомити на GitHub</string>
 </resources>

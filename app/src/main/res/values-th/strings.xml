@@ -688,7 +688,7 @@
     <string name="settings_external_player_title">เล่นช่องในเครื่องเล่นภายนอก</string>
     <string name="settings_external_player_subtitle">การเลือกช่องสดจะเปิดในแอปวิดีโอเริ่มต้นของคุณ (VLC, MX Player…) แทนเครื่องเล่นในตัว กดช่องค้างไว้เพื่อเลือก “ดูใน OpenTV”</string>
     <string name="settings_start_favourites_title">เปิดทีวีสดที่รายการโปรด</string>
-    <string name="settings_start_favourites_subtitle">เริ่มที่รายการโปรดของคุณแทนหมวดหมู่แรก เมื่อแอปเปิดเข้าสู่ช่องโปรดทันที รายชื่อช่องในเครื่องเล่นจะแสดงรายการโปรดของคุณด้วย</string>
+    <string name="settings_start_favourites_subtitle">ทีวีสดเปิดที่รายการโปรดแทนหมวดหมู่ของช่องที่คุณดูล่าสุด เมื่อแอปเปิดเข้าสู่ช่องโปรดทันที รายชื่อช่องในเครื่องเล่นจะแสดงรายการโปรดของคุณด้วย</string>
     <string name="settings_invert_channel_keys_title">สลับทิศทางปุ่มเปลี่ยนช่อง</string>
     <string name="settings_invert_channel_keys_subtitle">สลับทิศทางปุ่ม CH+ และ CH- บนรีโมตทีวี</string>
     <string name="settings_buffer_title">บัฟเฟอร์การเล่น</string>
@@ -1483,4 +1483,20 @@
     <string name="settings_vod_clock">นาฬิการะหว่างดูภาพยนตร์และซีรีส์</string>
     <string name="vod_clock_left">ซ้ายบน</string>
     <string name="vod_clock_right">ขวาบน</string>
+    <string name="lite_mode_title">โหมดเบา</string>
+    <string name="lite_mode_subtitle">สำหรับอุปกรณ์ที่มีหน่วยความจำน้อย ผังรายการจะไม่แสดงภาพเคลื่อนไหว การอัปเดตจะรอระหว่างที่คุณรับชม และมัลติวิวดูได้สูงสุดสองช่อง</string>
+    <string name="lite_mode_guide_note">ขณะเปิดโหมดเบา ผังรายการจะไม่แสดงภาพเคลื่อนไหว</string>
+    <string name="lite_mode_notice_title">เปิดโหมดเบาอยู่</string>
+    <string name="lite_mode_notice_body">อุปกรณ์นี้มีหน่วยความจำน้อย เพื่อให้ OpenTV ทำงานได้รวดเร็ว ผังรายการที่นี่จะไม่แสดงภาพเคลื่อนไหว และการอัปเดตจะรอระหว่างที่คุณรับชม คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า ที่ “%1$s”</string>
+    <string name="lite_mode_notice_off">ปิดโหมดนี้</string>
+    <string name="crash_notice_title">OpenTV ปิดตัวลงโดยไม่คาดคิด</string>
+    <string name="crash_notice_body">มีบันทึกบนอุปกรณ์นี้ว่าเกิดอะไรขึ้น หากคุณส่งให้โครงการ ก็จะหาข้อผิดพลาดได้ ไม่มีการส่งสิ่งใดโดยอัตโนมัติ</string>
+    <string name="crash_notice_show">แสดงบันทึก</string>
+    <string name="crash_about_title">หาก OpenTV ปิดตัวลงโดยไม่คาดคิด</string>
+    <string name="crash_about_body">แอปจะบันทึกสิ่งที่เกิดขึ้น บันทึกจะอยู่บนอุปกรณ์นี้จนกว่าคุณจะส่งหรือลบ</string>
+    <string name="crash_about_none">ขณะนี้ไม่มีบันทึก</string>
+    <string name="crash_report_title">เกิดอะไรขึ้น</string>
+    <string name="crash_report_hint">ที่อยู่ ชื่อ และรหัสผ่านถูกลบออกแล้ว โปรดอ่านบันทึกก่อนส่ง</string>
+    <string name="crash_report_scan">สแกนด้วยโทรศัพท์ของคุณ: GitHub จะเปิดรายงานข้อบกพร่องที่มีบันทึกนี้อยู่แล้ว จะไม่มีการส่งสิ่งใดจนกว่าคุณจะส่งที่นั่น</string>
+    <string name="crash_report_github">รายงานบน GitHub</string>
 </resources>

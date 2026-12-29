@@ -710,7 +710,7 @@
     <string name="settings_external_player_title">Redă canalele într-un player extern</string>
     <string name="settings_external_player_subtitle">Selectarea unui canal live îl deschide în aplicația video implicită (VLC, MX Player…) în locul playerului integrat. Apasă lung pe un canal pentru „Urmărește în OpenTV”.</string>
     <string name="settings_start_favourites_title">Deschide TV Live pe Favorite</string>
-    <string name="settings_start_favourites_subtitle">Pornește pe lista ta de Favorite în loc de prima categorie. Când aplicația se deschide direct pe un canal favorit, lista de canale din player îți afișează și ea favoritele.</string>
+    <string name="settings_start_favourites_subtitle">TV Live se deschide pe favorite în loc de categoria ultimului canal urmărit. Când aplicația se deschide direct pe un canal favorit, lista de canale din player îți afișează și ea favoritele.</string>
     <string name="settings_invert_channel_keys_title">Inversează butoanele de schimbare a canalului</string>
     <string name="settings_invert_channel_keys_subtitle">Inversează direcția butoanelor CH+ și CH- de pe telecomandă.</string>
     <string name="settings_buffer_title">Buffer de redare</string>
@@ -1521,4 +1521,20 @@
     <string name="settings_vod_clock">Ceas în timpul filmelor și serialelor</string>
     <string name="vod_clock_left">Stânga sus</string>
     <string name="vod_clock_right">Dreapta sus</string>
+    <string name="lite_mode_title">Mod ușor</string>
+    <string name="lite_mode_subtitle">Pentru un dispozitiv cu puțină memorie. Ghidul nu arată imagine în mișcare, actualizările așteaptă cât timp te uiți, iar Multiview se oprește la două canale.</string>
+    <string name="lite_mode_guide_note">Cât timp modul ușor este activ, ghidul nu arată imagine în mișcare.</string>
+    <string name="lite_mode_notice_title">Modul ușor este activ</string>
+    <string name="lite_mode_notice_body">Acest dispozitiv are puțină memorie. Ca OpenTV să rămână rapid, ghidul nu arată aici imagine în mișcare, iar actualizările așteaptă cât timp te uiți. Poți schimba asta oricând în setări, la „%1$s”.</string>
+    <string name="lite_mode_notice_off">Dezactivează</string>
+    <string name="crash_notice_title">OpenTV s-a închis neașteptat</string>
+    <string name="crash_notice_body">Pe acest dispozitiv există o notă despre ce s-a întâmplat. Dacă o trimiți proiectului, eroarea poate fi găsită. Nimic nu se trimite de la sine.</string>
+    <string name="crash_notice_show">Arată nota</string>
+    <string name="crash_about_title">Dacă OpenTV se închide neașteptat</string>
+    <string name="crash_about_body">Aplicația notează ce s-a întâmplat. Nota rămâne pe acest dispozitiv până când o trimiți sau o ștergi.</string>
+    <string name="crash_about_none">Momentan nu există nicio notă.</string>
+    <string name="crash_report_title">Ce s-a întâmplat</string>
+    <string name="crash_report_hint">Adresele, numele și parolele au fost scoase. Citește nota înainte să o trimiți.</string>
+    <string name="crash_report_scan">Scanează acest cod cu telefonul: GitHub deschide un raport de eroare în care nota este deja completată. Nimic nu se trimite până nu îl trimiți acolo.</string>
+    <string name="crash_report_github">Raportează pe GitHub</string>
 </resources>

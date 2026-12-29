@@ -688,7 +688,7 @@
     <string name="settings_external_player_title">外部プレーヤーでチャンネルを再生</string>
     <string name="settings_external_player_subtitle">ライブチャンネルを選ぶと、内蔵プレーヤーではなくデフォルトの動画アプリ（VLC、MX Player…）で開きます。チャンネルを長押しすると「OpenTVで視聴」を選べます。</string>
     <string name="settings_start_favourites_title">ライブTVをお気に入りで開く</string>
-    <string name="settings_start_favourites_subtitle">最初のカテゴリではなく、お気に入りリストから始めます。アプリがお気に入りのチャンネルで直接開いた場合、プレーヤー内のチャンネルリストにもお気に入りが表示されます。</string>
+    <string name="settings_start_favourites_subtitle">ライブTVが、最後に見たチャンネルのカテゴリではなくお気に入りで開きます。アプリがお気に入りのチャンネルで直接開いた場合、プレーヤー内のチャンネルリストにもお気に入りが表示されます。</string>
     <string name="settings_invert_channel_keys_title">チャンネル切り替えボタンを反転</string>
     <string name="settings_invert_channel_keys_subtitle">テレビのリモコンのCH+とCH-ボタンの方向を入れ替えます。</string>
     <string name="settings_buffer_title">再生バッファ</string>
@@ -1483,4 +1483,20 @@
     <string name="settings_vod_clock">映画・シリーズ再生中の時計</string>
     <string name="vod_clock_left">左上</string>
     <string name="vod_clock_right">右上</string>
+    <string name="lite_mode_title">軽量モード</string>
+    <string name="lite_mode_subtitle">メモリの少ない機器向けです。番組表に動く映像を表示せず、視聴中は更新を待機し、マルチビューは2チャンネルまでになります。</string>
+    <string name="lite_mode_guide_note">軽量モードがオンの間、番組表に動く映像は表示されません。</string>
+    <string name="lite_mode_notice_title">軽量モードがオンです</string>
+    <string name="lite_mode_notice_body">この機器はメモリが少なめです。OpenTVを快適に使えるように、ここでは番組表に動く映像を表示せず、視聴中は更新を待機します。設定の「%1$s」でいつでも変更できます。</string>
+    <string name="lite_mode_notice_off">オフにする</string>
+    <string name="crash_notice_title">OpenTVが予期せず終了しました</string>
+    <string name="crash_notice_body">何が起きたかのメモがこの機器に残っています。プロジェクトに送ると、不具合を見つけられます。自動で送信されることはありません。</string>
+    <string name="crash_notice_show">メモを表示</string>
+    <string name="crash_about_title">OpenTVが予期せず終了したとき</string>
+    <string name="crash_about_body">何が起きたかをアプリがメモします。送信または削除するまで、メモはこの機器に残ります。</string>
+    <string name="crash_about_none">現在、メモはありません。</string>
+    <string name="crash_report_title">何が起きたか</string>
+    <string name="crash_report_hint">アドレス、名前、パスワードは取り除かれています。送る前に内容を確認してください。</string>
+    <string name="crash_report_scan">スマートフォンで読み取ると、このメモが入った不具合報告がGitHubで開きます。そこで送信するまで、何も送られません。</string>
+    <string name="crash_report_github">GitHubで報告</string>
 </resources>

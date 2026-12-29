@@ -223,8 +223,11 @@ class DlnaClient(
 
     override suspend fun close(stopPlayer: Boolean) {
         showing = null
-        withContext(Dispatchers.IO) { if (stopPlayer && _status.value.ended == null) withTimeoutOrNull(STOP_WAIT_MILLIS) { order("Stop") } }
-        end(CastStatus.EndReason.CLOSED)
+        withContext(Dispatchers.IO) {
+            if (stopPlayer && _status.value.ended == null) withTimeoutOrNull(STOP_WAIT_MILLIS) { order("Stop") }
+            // Here, and not once whoever wants it closed has time again: it is asked how loud it is until then.
+            end(CastStatus.EndReason.CLOSED)
+        }
     }
 
     /** An order that it may refuse without anything having to be done about it. */

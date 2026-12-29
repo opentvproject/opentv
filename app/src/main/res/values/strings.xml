@@ -496,7 +496,7 @@
     <string name="settings_external_player_title">Play channels in an external player</string>
     <string name="settings_external_player_subtitle">Selecting a live channel opens it in your default video app (VLC, MX Player…) instead of the built-in player. Long-press a channel for “Watch in OpenTV”.</string>
     <string name="settings_start_favourites_title">Open Live TV on Favourites</string>
-    <string name="settings_start_favourites_subtitle">Start on your Favourites list instead of the first category. When the app opens straight into a favourite channel, the channel list in the player shows your favourites too.</string>
+    <string name="settings_start_favourites_subtitle">Live TV opens on your favourites instead of the category of the channel you watched last. When the app opens straight into a favourite channel, the channel list in the player shows your favourites too.</string>
     <string name="settings_ask_leaving_title">Ask before leaving OpenTV</string>
     <string name="settings_ask_leaving_subtitle">With this off, Back on the first page closes the app straight away.</string>
     <string name="settings_resume_subtitle">Open the app straight into the channel you were last watching, instead of the guide. Press Back to reach the guide.</string>
@@ -1579,4 +1579,20 @@
     <string name="settings_vod_clock">Clock in movies and shows</string>
     <string name="vod_clock_left">Top left</string>
     <string name="vod_clock_right">Top right</string>
+    <string name="lite_mode_title">Lite mode</string>
+    <string name="lite_mode_subtitle">For a device with little memory. The guide shows no moving picture, updates wait while you watch, and Multiview stops at two channels.</string>
+    <string name="lite_mode_guide_note">The guide shows no moving picture while Lite mode is on.</string>
+    <string name="lite_mode_notice_title">Lite mode is on</string>
+    <string name="lite_mode_notice_body">This device has little memory. To keep OpenTV quick, the guide shows no moving picture here, and updates wait while you watch. You can change this at any time in the settings, under “%1$s”.</string>
+    <string name="lite_mode_notice_off">Switch it off</string>
+    <string name="crash_notice_title">OpenTV closed unexpectedly</string>
+    <string name="crash_notice_body">There is a note on this device of what happened. If you send it to the project, the fault can be found. Nothing is sent by itself.</string>
+    <string name="crash_notice_show">Show the note</string>
+    <string name="crash_about_title">If OpenTV closes unexpectedly</string>
+    <string name="crash_about_body">It makes a note of what happened. The note stays on this device until you send it or delete it.</string>
+    <string name="crash_about_none">There is no note at the moment.</string>
+    <string name="crash_report_title">What happened</string>
+    <string name="crash_report_hint">Addresses, names and passwords have been taken out. Read the note through before you send it.</string>
+    <string name="crash_report_scan">Scan this with your phone: GitHub opens a bug report with the note already in it. Nothing is sent until you send it there.</string>
+    <string name="crash_report_github">Report on GitHub</string>
 </resources>

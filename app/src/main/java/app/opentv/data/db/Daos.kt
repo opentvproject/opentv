@@ -829,6 +829,10 @@ data class AiringRow(
 
 @Dao
 interface ProgrammeDao {
+    /** Whether the guide has anything on after [utcMillis]. */
+    @Query("SELECT EXISTS (SELECT 1 FROM programmes WHERE endUtcMillis > :utcMillis)")
+    suspend fun reachesBeyond(utcMillis: Long): Boolean
+
     /**
      * The guide grid: everything overlapping the visible window.
      *

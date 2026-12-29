@@ -721,7 +721,7 @@
     <string name="settings_external_player_title">Přehrávat kanály v externím přehrávači</string>
     <string name="settings_external_player_subtitle">Výběr živého kanálu ho otevře ve výchozí video aplikaci (VLC, MX Player…) místo vestavěného přehrávače. Dlouhým stiskem kanálu zvolíte „Sledovat v OpenTV“.</string>
     <string name="settings_start_favourites_title">Otevírat Živé TV na Oblíbených</string>
-    <string name="settings_start_favourites_subtitle">Začínat na seznamu Oblíbené místo první kategorie. Když se aplikace otevře rovnou na oblíbeném kanálu, seznam kanálů v přehrávači také zobrazí vaše oblíbené.</string>
+    <string name="settings_start_favourites_subtitle">Živé TV se otevře na oblíbených místo na kategorii kanálu, který jste sledovali naposledy. Když se aplikace otevře rovnou na oblíbeném kanálu, seznam kanálů v přehrávači také zobrazí vaše oblíbené.</string>
     <string name="settings_invert_channel_keys_title">Obrátit tlačítka přepínání kanálů</string>
     <string name="settings_invert_channel_keys_subtitle">Prohodí směr tlačítek CH+ a CH- na dálkovém ovladači.</string>
     <string name="settings_buffer_title">Vyrovnávací paměť přehrávání</string>
@@ -1539,4 +1539,20 @@
     <string name="settings_vod_clock">Hodiny při sledování filmů a seriálů</string>
     <string name="vod_clock_left">Vlevo nahoře</string>
     <string name="vod_clock_right">Vpravo nahoře</string>
+    <string name="lite_mode_title">Odlehčený režim</string>
+    <string name="lite_mode_subtitle">Pro zařízení s malou pamětí. Průvodce neukazuje pohyblivý obraz, aktualizace během sledování čekají a Multiview končí u dvou kanálů.</string>
+    <string name="lite_mode_guide_note">Když je zapnutý odlehčený režim, průvodce neukazuje pohyblivý obraz.</string>
+    <string name="lite_mode_notice_title">Odlehčený režim je zapnutý</string>
+    <string name="lite_mode_notice_body">Toto zařízení má málo paměti. Aby aplikace OpenTV zůstala rychlá, průvodce tu neukazuje pohyblivý obraz a aktualizace během sledování čekají. Kdykoli to můžete změnit v nastavení v části „%1$s“.</string>
+    <string name="lite_mode_notice_off">Vypnout</string>
+    <string name="crash_notice_title">Aplikace OpenTV se nečekaně zavřela</string>
+    <string name="crash_notice_body">V tomto zařízení je poznámka o tom, co se stalo. Pokud ji pošlete projektu, půjde chybu najít. Nic se neodesílá samo.</string>
+    <string name="crash_notice_show">Zobrazit poznámku</string>
+    <string name="crash_about_title">Když se OpenTV nečekaně zavře</string>
+    <string name="crash_about_body">Aplikace si poznamená, co se stalo. Poznámka zůstane v tomto zařízení, dokud ji neodešlete nebo nesmažete.</string>
+    <string name="crash_about_none">Teď tu žádná poznámka není.</string>
+    <string name="crash_report_title">Co se stalo</string>
+    <string name="crash_report_hint">Adresy, jména a hesla byly odstraněny. Než poznámku odešlete, přečtěte si ji.</string>
+    <string name="crash_report_scan">Naskenujte to telefonem: GitHub otevře hlášení chyby, ve kterém už poznámka je. Nic se neodešle, dokud to neodešlete tam.</string>
+    <string name="crash_report_github">Nahlásit na GitHubu</string>
 </resources>
