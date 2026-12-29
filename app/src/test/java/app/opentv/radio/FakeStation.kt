@@ -16,6 +16,7 @@ import java.nio.channels.SelectionKey
 import java.nio.channels.Selector
 import java.nio.channels.ServerSocketChannel
 import java.nio.channels.SocketChannel
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
@@ -26,6 +27,8 @@ import org.robolectric.shadows.ShadowMediaCodecList
 /** Sends silent MP3 for as long as anybody listens, with a song title in between as stations do. */
 internal class FakeStation : Closeable {
     val paths = CopyOnWriteArrayList<String>()
+    /** What is answered instead for some paths: an HTTP status, or nothing at all for 0. */
+    val refuses = ConcurrentHashMap<String, Int>()
     val open = AtomicInteger()
     val mostOpen = AtomicInteger()
     private val selector = Selector.open()
@@ -45,6 +48,7 @@ internal class FakeStation : Closeable {
         var path: String? = null
         var playing = false
         var pending: ByteBuffer? = null
+        var refusal: Int? = null
     }
 
     private fun serve() {
@@ -63,7 +67,10 @@ internal class FakeStation : Closeable {
                         listener.playing = true
                         mostOpen.accumulateAndGet(open.incrementAndGet(), ::maxOf)
                         paths += path
-                        listener.pending = ByteBuffer.wrap(RESPONSE)
+                        listener.refusal = refuses[path]
+                        listener.pending = ByteBuffer.wrap(
+                            listener.refusal?.let { "HTTP/1.1 $it No\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray() } ?: RESPONSE,
+                        )
                     }
                     if (listener.playing) write(listener)
                 }
@@ -108,10 +115,12 @@ internal class FakeStation : Closeable {
     }
 
     private fun write(listener: Listener) {
+        if (listener.refusal == 0) return
         try {
             val pending = listener.pending ?: ByteBuffer.wrap(SOUND).also { listener.pending = it }
             listener.channel.write(pending)
             if (!pending.hasRemaining()) listener.pending = null
+            if (listener.pending == null && listener.refusal != null) end(listener)
         } catch (_: IOException) {
             end(listener)
         }

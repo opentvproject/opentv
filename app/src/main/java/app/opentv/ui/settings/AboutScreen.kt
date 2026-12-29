@@ -33,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -112,6 +113,16 @@ fun AboutScreen(onBack: () -> Unit, onOpenCrashReport: () -> Unit = {}) {
                     Spacer(Modifier.width(16.dp))
                     Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                 }
+            }
+            if (!BuildConfig.PLAY_STORE) {
+                val settings = remember { ServiceLocator.get(context).settings }
+                val tells by settings.tellsOfUpdates.collectAsState()
+                ToggleRow(
+                    title = stringResource(R.string.about_tell_updates_title),
+                    subtitle = stringResource(R.string.about_tell_updates_note),
+                    checked = tells,
+                    onToggle = settings::setTellsOfUpdates,
+                )
             }
         }
 

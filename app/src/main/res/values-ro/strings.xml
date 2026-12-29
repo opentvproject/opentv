@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Umplere</string>
     <string name="player_aspect_stretch">Întindere</string>
     <string name="player_aspect_ratio_title">Raport de aspect</string>
+    <string name="player_skipped_title">%1$s a fost sărit</string>
+    <string name="player_skipped_body">Canalul nu a pornit.</string>
+    <string name="player_skipped_copy_title">Comutat pe altă copie</string>
+    <string name="player_skipped_copy_body">Cea anterioară nu a pornit.</string>
+    <string name="player_decoder_title">Decodor pentru acest canal</string>
+    <string name="player_decoder_default">Ca în setări</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Pentru un canal care sacadează sau are o imagine greșită. Canalul pornește din nou când schimbi asta. Dacă dispozitivul tău nu îl poate reda așa, îl folosește pe celălalt.</string>
+    <string name="player_decoder_now">Folosit acum: %1$s</string>
     <string name="player_none_available">Niciuna disponibilă</string>
     <string name="player_subtitles_off">Dezactivate</string>
     <string name="player_audio_off">Dezactivate</string>
@@ -352,6 +362,9 @@
     <string name="about_up_to_date">Ai cea mai recentă versiune.</string>
     <string name="about_checking">Se verifică…</string>
     <string name="about_check_updates">Verifică actualizările</string>
+    <string name="about_tell_updates_title">Anunță-mă despre versiunile noi</string>
+    <string name="about_tell_updates_note">Dacă este dezactivat, OpenTV te anunță doar despre actualizările importante, cum ar fi cele de securitate. Aici poți verifica oricând și tu.</string>
+    <string name="update_important_note">Această actualizare este importantă, de exemplu pentru securitate. De aceea o vezi, chiar dacă nu vrei anunțuri despre versiunile noi.</string>
     <string name="about_what_is_title">Ce este</string>
     <string name="about_what_is_body">Un player IPTV gratuit, open-source, pentru Android TV, Fire TV și telefoane. Este doar un player — nu furnizează canale; conectezi serviciul pe care îl plătești deja. Nimic din ce introduci nu iese de pe dispozitiv, decât pentru a comunica cu furnizorul tău.</string>
     <string name="about_built_open_title">Construit în mod deschis</string>
@@ -1036,6 +1049,8 @@
     <string name="livetv_section_zapping">Schimbarea canalului</string>
     <string name="livetv_zap_delay_title">Așteptare înainte de comutare</string>
     <string name="livetv_zap_delay_note">Numele canalului se schimbă imediat; imaginea așteaptă atât pentru o nouă apăsare, așa că dacă ții apăsat CH+ peste zece canale se deschide doar cel la care te oprești. Mai scurt pare mai rapid; mai lung menajează un dispozitiv lent.</string>
+    <string name="livetv_skip_dead_title">Sari peste canalele care nu pornesc</string>
+    <string name="livetv_skip_dead_note">Când un canal nu pornește, OpenTV încearcă altă copie a lui, dacă ai una, apoi trece la canalul următor. Se oprește după 10 la rând, și mai devreme dacă furnizorul tău nu poate fi contactat.</string>
     <string name="livetv_zap_keys_note">Pe ecran complet: Sus/Jos (dacă nu li s-a atribuit altă funcție) sau CH+/CH− schimbă canalul, tastele numerice introduc un număr de canal, iar tasta Last a telecomenzii (sau butonul Ultimul canal din bară) revine la canalul anterior. Butonul Număr deschide o tastatură numerică.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Butoanele telecomenzii</string>
@@ -1221,6 +1236,8 @@
     <string name="cast_playing_on">Se redă pe %1$s</string>
     <string name="cast_stop">Oprește proiectarea</string>
     <string name="cast_watch_here">Vizionează aici</string>
+    <string name="cast_subtitles_failed">Nu s-au putut afișa acele subtitrări pe %1$s.</string>
+    <string name="cast_subtitles_inside">Subtitrările din fișierul propriu al filmului nu pot fi activate de aici. Încarcă în schimb un fișier de subtitrare.</string>
     <string name="cast_keep_phone">Ține telefonul conectat la Wi-Fi. Acesta transmite fluxul către televizor.</string>
     <string name="cast_fail_unreachable">Conectarea la %1$s nu a reușit.</string>
     <string name="cast_fail_provider">Furnizorul tău nu a trimis fluxul.</string>

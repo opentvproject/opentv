@@ -77,13 +77,15 @@ keep it alive. That is the entire point.
   providers at once
 - **Your own server and tuner too** — films, shows and live TV from Plex, Jellyfin and Emby, and the
   channels of an HDHomeRun tuner, found on your network
-- **Cast to a Chromecast, a Google TV or a TV with DLNA** from your phone, channels included
+- **Cast to a Chromecast, a Google TV or a TV with DLNA** from your phone, channels included; the phone is
+  then the remote control, subtitles and all
 - **A guide that stays put** — XMLTV EPG that survives restarts and refreshes incrementally, with
   a live preview of the highlighted channel, guide search, extra XMLTV guides and time offsets
 - **Multiview** — watch up to 4 channels at once, and save your layouts
 - **Pause and rewind live TV** (timeshift), plus **catch-up / archive** where your provider offers it
 - **Zapping made for a remote** — type a channel number, jump back to the last channel, zap delay,
-  and choose what the arrow buttons do in full screen (rewind and forward included)
+  skip channels that don't start, and choose what the arrow buttons do in full screen (rewind and
+  forward included)
 - **Recording (DVR)** — record to the box, a USB drive or your NAS (SMB or NFS); schedule from the
   guide; repeating time slots; series-link a whole show; play back in-app with full seeking
 - **Programme reminders**, auto frame rate and playback speed

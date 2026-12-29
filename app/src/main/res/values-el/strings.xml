@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Γέμισμα</string>
     <string name="player_aspect_stretch">Τέντωμα</string>
     <string name="player_aspect_ratio_title">Αναλογία διαστάσεων</string>
+    <string name="player_skipped_title">Παραλείφθηκε: %1$s</string>
+    <string name="player_skipped_body">Το κανάλι δεν ξεκίνησε.</string>
+    <string name="player_skipped_copy_title">Έγινε εναλλαγή σε άλλο αντίγραφο</string>
+    <string name="player_skipped_copy_body">Το προηγούμενο δεν ξεκίνησε.</string>
+    <string name="player_decoder_title">Αποκωδικοποιητής για αυτό το κανάλι</string>
+    <string name="player_decoder_default">Όπως στις ρυθμίσεις</string>
+    <string name="player_decoder_hardware">Υλικού</string>
+    <string name="player_decoder_software">Λογισμικού</string>
+    <string name="player_decoder_note">Για κανάλι που κολλάει ή δείχνει λάθος εικόνα. Το κανάλι ξεκινά ξανά όταν το αλλάξετε. Αν η συσκευή σας δεν μπορεί να το παίξει έτσι, χρησιμοποιεί τον άλλον.</string>
+    <string name="player_decoder_now">Σε χρήση τώρα: %1$s</string>
     <string name="player_none_available">Καμία διαθέσιμη</string>
     <string name="player_subtitles_off">Απενεργοποιημένοι</string>
     <string name="player_audio_off">Απενεργοποιημένοι</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">Χρησιμοποιείτε την πιο πρόσφατη έκδοση.</string>
     <string name="about_checking">Έλεγχος…</string>
     <string name="about_check_updates">Έλεγχος για ενημερώσεις</string>
+    <string name="about_tell_updates_title">Να ενημερώνομαι για νέες εκδόσεις</string>
+    <string name="about_tell_updates_note">Όταν είναι ανενεργό, το OpenTV σάς ειδοποιεί μόνο για σημαντικές ενημερώσεις, όπως διορθώσεις ασφαλείας. Μπορείτε πάντα να ελέγξετε εδώ μόνοι σας.</string>
+    <string name="update_important_note">Αυτή η ενημέρωση είναι σημαντική, για παράδειγμα για την ασφάλεια. Γι\' αυτό τη βλέπετε, παρόλο που δεν θέλετε να ενημερώνεστε για νέες εκδόσεις.</string>
     <string name="about_what_is_title">Τι είναι</string>
     <string name="about_what_is_body">Ένας δωρεάν, ανοιχτού κώδικα player IPTV για Android TV, Fire TV και κινητά. Είναι μόνο player — δεν παρέχει κανάλια· συνδέετε την υπηρεσία που ήδη πληρώνετε. Τίποτα από όσα εισάγετε δεν φεύγει από τη συσκευή σας, παρά μόνο για να επικοινωνήσει με τον δικό σας πάροχο.</string>
     <string name="about_built_open_title">Χτισμένο στα ανοιχτά</string>
@@ -1020,6 +1033,8 @@
     <string name="livetv_section_zapping">Αλλαγή καναλιού</string>
     <string name="livetv_zap_delay_title">Αναμονή πριν τον συντονισμό</string>
     <string name="livetv_zap_delay_note">Το όνομα του καναλιού αλλάζει αμέσως· η εικόνα περιμένει τόσο για επόμενο πάτημα, οπότε αν κρατήσετε πατημένο το CH+ για δέκα κανάλια ανοίγει μόνο αυτό στο οποίο σταματάτε. Μικρότερη τιμή δίνει πιο γρήγορη αίσθηση· μεγαλύτερη βοηθά μια αργή συσκευή.</string>
+    <string name="livetv_skip_dead_title">Παράλειψη καναλιών που δεν ξεκινούν</string>
+    <string name="livetv_skip_dead_note">Όταν ένα κανάλι δεν ξεκινά, το OpenTV δοκιμάζει άλλο αντίγραφό του, αν έχετε, και μετά πηγαίνει στο επόμενο κανάλι. Σταματά μετά από 10 στη σειρά, και νωρίτερα αν ο πάροχός σας δεν είναι προσβάσιμος.</string>
     <string name="livetv_zap_keys_note">Σε πλήρη οθόνη: τα Πάνω/Κάτω (εκτός αν τους έχει οριστεί άλλη λειτουργία) ή CH+/CH− αλλάζουν κανάλι, τα αριθμητικά πλήκτρα πληκτρολογούν αριθμό καναλιού και το πλήκτρο Last του τηλεχειριστηρίου (ή το κουμπί Προηγούμενο κανάλι στη γραμμή) επιστρέφει στο προηγούμενο κανάλι. Το κουμπί Αριθμός ανοίγει αριθμητικό πληκτρολόγιο.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Κουμπιά τηλεχειριστηρίου</string>
@@ -1202,6 +1217,8 @@
     <string name="cast_playing_on">Αναπαραγωγή σε %1$s</string>
     <string name="cast_stop">Διακοπή μετάδοσης</string>
     <string name="cast_watch_here">Προβολή εδώ</string>
+    <string name="cast_subtitles_failed">Δεν ήταν δυνατή η εμφάνιση αυτών των υποτίτλων στο %1$s.</string>
+    <string name="cast_subtitles_inside">Οι υπότιτλοι μέσα στο ίδιο το αρχείο της ταινίας δεν ενεργοποιούνται από εδώ. Φορτώστε στη θέση τους ένα αρχείο υποτίτλων.</string>
     <string name="cast_keep_phone">Κρατήστε το τηλέφωνο στο Wi-Fi. Προωθεί τη ροή στην τηλεόρασή σας.</string>
     <string name="cast_fail_unreachable">Δεν ήταν δυνατή η σύνδεση με %1$s.</string>
     <string name="cast_fail_provider">Ο πάροχός σας δεν έστειλε τη ροή.</string>

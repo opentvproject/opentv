@@ -455,6 +455,29 @@ class AppSettings private constructor(context: Context) {
         if (channelId !in unlockedChannelIds) unlockedChannelIds = emptySet()
     }
 
+    // ---- A decoder of their own for some channels (issue #156) --------------------------------
+
+    /**
+     * Channels whose picture is to come from a certain decoder, whatever [decoderPreference] says, as
+     * [channelLockKey]s with the [ChannelDecoder] behind them. Each copy of a channel has its own: what
+     * a box gets wrong is that one stream.
+     */
+    private var channelDecoders: Set<String> = prefs.getStringSet(KEY_CHANNEL_DECODERS, emptySet())!!.toSet()
+
+    /** The decoder the viewer wants for [channel], or null if that is as in the settings. */
+    @Synchronized
+    fun decoderFor(channel: Channel): ChannelDecoder? =
+        if (channelDecoders.isEmpty()) null else ChannelDecoder.entries.firstOrNull { decoderKey(channel, it) in channelDecoders }
+
+    @Synchronized
+    fun setDecoderFor(channel: Channel, decoder: ChannelDecoder?) {
+        channelDecoders = channelDecoders - ChannelDecoder.entries.map { decoderKey(channel, it) }.toSet() +
+            listOfNotNull(decoder?.let { decoderKey(channel, it) })
+        prefs.edit().putStringSet(KEY_CHANNEL_DECODERS, channelDecoders).apply()
+    }
+
+    private fun decoderKey(channel: Channel, decoder: ChannelDecoder) = "${channelLockKey(channel.sourceId, channel.streamId)}|${decoder.name}"
+
     // ---- Decluttered (switched-off) categories -----------------------------------------------
 
     /**
@@ -812,6 +835,24 @@ class AppSettings private constructor(context: Context) {
         val value = millis.coerceIn(0, MAX_DELAY_MILLIS)
         prefs.edit().putInt(KEY_ZAP_DELAY, value).apply()
         _zapDelayMillis.value = value
+    }
+
+    /** Going on to another copy, or to the next channel, by itself when one doesn't start. */
+    private val _skipsDeadChannels = MutableStateFlow(prefs.getBoolean(KEY_SKIP_DEAD_CHANNELS, false))
+    val skipsDeadChannels: StateFlow<Boolean> = _skipsDeadChannels.asStateFlow()
+
+    fun setSkipsDeadChannels(skips: Boolean) {
+        prefs.edit().putBoolean(KEY_SKIP_DEAD_CHANNELS, skips).apply()
+        _skipsDeadChannels.value = skips
+    }
+
+    /** Whether OpenTV speaks up by itself when there is a new version. The important ones are announced either way. */
+    private val _tellsOfUpdates = MutableStateFlow(prefs.getBoolean(KEY_TELL_OF_UPDATES, true))
+    val tellsOfUpdates: StateFlow<Boolean> = _tellsOfUpdates.asStateFlow()
+
+    fun setTellsOfUpdates(tells: Boolean) {
+        prefs.edit().putBoolean(KEY_TELL_OF_UPDATES, tells).apply()
+        _tellsOfUpdates.value = tells
     }
 
     /** How long the highlight has to rest on a channel before the guide's preview tunes to it. */
@@ -1534,6 +1575,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_HIDDEN_CATS = "hidden_categories"
         private const val KEY_OFF_CATS = "off_categories"
         private const val KEY_LOCKED_CHANNELS = "locked_channels"
+        private const val KEY_CHANNEL_DECODERS = "channel_decoders"
 
         /** The [lockedChannels] key for one channel copy. */
         fun channelLockKey(sourceId: Long, streamId: String): String = "$sourceId|$streamId"
@@ -1593,6 +1635,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_REC_ENABLED = "recording_enabled"
         private const val KEY_LIVE_PAUSE = "live_pause_enabled"
         private const val KEY_ZAP_DELAY = "zap_delay_millis"
+        private const val KEY_SKIP_DEAD_CHANNELS = "skip_dead_channels"
+        private const val KEY_TELL_OF_UPDATES = "tell_of_updates"
         private const val KEY_PREVIEW_DELAY = "guide_preview_delay_millis"
         private const val KEY_START_ON_BOOT = "start_on_boot"
         private const val KEY_REMINDER_LEAD = "reminder_lead_minutes"
@@ -1652,7 +1696,7 @@ class AppSettings private constructor(context: Context) {
         }
 
         /** String-set keys whose entries begin `sourceId|`, which a restore has to renumber. */
-        val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS, KEY_LOCKED_CHANNELS)
+        val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS, KEY_LOCKED_CHANNELS, KEY_CHANNEL_DECODERS)
 
         private const val KEY_TIMESHIFT_MINUTES = "timeshift_minutes"
         private const val KEY_AUTO_FRAME_RATE = "auto_frame_rate"

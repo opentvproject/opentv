@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">پر کردن</string>
     <string name="player_aspect_stretch">کشیده</string>
     <string name="player_aspect_ratio_title">نسبت تصویر</string>
+    <string name="player_skipped_title">از %1$s گذشت</string>
+    <string name="player_skipped_body">کانال شروع نشد.</string>
+    <string name="player_skipped_copy_title">به نسخه دیگری تغییر کرد</string>
+    <string name="player_skipped_copy_body">نسخه قبلی شروع نشد.</string>
+    <string name="player_decoder_title">رمزگشای این کانال</string>
+    <string name="player_decoder_default">مطابق تنظیمات</string>
+    <string name="player_decoder_hardware">سخت‌افزاری</string>
+    <string name="player_decoder_software">نرم‌افزاری</string>
+    <string name="player_decoder_note">برای کانالی که تکه‌تکه پخش می‌شود یا تصویر نادرستی دارد. وقتی این گزینه را تغییر دهید کانال دوباره شروع می‌شود. اگر دستگاه شما نتواند آن را این‌گونه پخش کند، از دیگری استفاده می‌کند.</string>
+    <string name="player_decoder_now">اکنون در حال استفاده: %1$s</string>
     <string name="player_none_available">چیزی موجود نیست</string>
     <string name="player_subtitles_off">خاموش</string>
     <string name="player_audio_off">خاموش</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">شما از جدیدترین نسخه استفاده می‌کنید.</string>
     <string name="about_checking">در حال بررسی…</string>
     <string name="about_check_updates">بررسی به‌روزرسانی‌ها</string>
+    <string name="about_tell_updates_title">اطلاع‌رسانی درباره نسخه‌های جدید</string>
+    <string name="about_tell_updates_note">اگر این گزینه خاموش باشد، OpenTV فقط درباره به‌روزرسانی‌های مهم، مانند اصلاحات امنیتی، به شما خبر می‌دهد. همیشه می‌توانید خودتان اینجا بررسی کنید.</string>
+    <string name="update_important_note">این به‌روزرسانی مهم است، مثلاً از نظر امنیتی. به همین دلیل آن را می‌بینید، با اینکه نمی‌خواهید از نسخه‌های جدید باخبر شوید.</string>
     <string name="about_what_is_title">این برنامه چیست</string>
     <string name="about_what_is_body">یک پخش‌کننده IPTV رایگان و متن‌باز برای Android TV، Fire TV و گوشی‌ها. این برنامه فقط یک پخش‌کننده است — کانالی ارائه نمی‌دهد؛ شما به سرویسی که از قبل هزینه آن را می‌پردازید متصل می‌شوید. هیچ‌چیزی که وارد می‌کنید از دستگاه شما خارج نمی‌شود، مگر برای ارتباط با ارائه‌دهنده خودتان.</string>
     <string name="about_built_open_title">ساخته‌شده به‌صورت باز</string>
@@ -1020,6 +1033,8 @@
     <string name="livetv_section_zapping">تعویض کانال</string>
     <string name="livetv_zap_delay_title">مکث پیش از تنظیم کانال</string>
     <string name="livetv_zap_delay_note">نام کانال فوراً عوض می‌شود؛ تصویر به همین اندازه منتظر فشار بعدی می‌ماند، پس اگر CH+ را نگه دارید و از ده کانال بگذرید، فقط کانالی که روی آن می‌ایستید باز می‌شود. کوتاه‌تر سریع‌تر به نظر می‌رسد؛ بلندتر با دستگاه کند مهربان‌تر است.</string>
+    <string name="livetv_skip_dead_title">گذشتن از کانال‌هایی که شروع نمی‌شوند</string>
+    <string name="livetv_skip_dead_note">وقتی کانالی شروع نشود، OpenTV نسخه دیگری از آن را، اگر داشته باشید، امتحان می‌کند و سپس به کانال بعدی می‌رود. پس از ۱۰ کانال پیاپی متوقف می‌شود، و اگر ارائه‌دهنده شما در دسترس نباشد زودتر.</string>
     <string name="livetv_zap_keys_note">در حالت تمام‌صفحه: بالا/پایین (مگر اینکه کار دیگری برایشان تعیین شده باشد) یا CH+/CH− کانال را عوض می‌کنند، دکمه‌های عددی شماره کانال را وارد می‌کنند، و دکمه Last کنترل (یا دکمه «کانال قبلی» در نوار) به کانال قبلی برمی‌گردد. دکمه «شماره» صفحه‌کلید عددی را باز می‌کند.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">دکمه‌های کنترل</string>
@@ -1202,6 +1217,8 @@
     <string name="cast_playing_on">در حال پخش روی %1$s</string>
     <string name="cast_stop">توقف ارسال</string>
     <string name="cast_watch_here">تماشا در اینجا</string>
+    <string name="cast_subtitles_failed">نمایش آن زیرنویس‌ها در %1$s ممکن نشد.</string>
+    <string name="cast_subtitles_inside">زیرنویس‌های داخل خود فایل فیلم را نمی‌توان از اینجا روشن کرد. به‌جای آن یک فایل زیرنویس بارگذاری کنید.</string>
     <string name="cast_keep_phone">این گوشی را روی Wi-Fi نگه دارید. پخش را به تلویزیون شما می‌رساند.</string>
     <string name="cast_fail_unreachable">اتصال به %1$s ممکن نشد.</string>
     <string name="cast_fail_provider">ارائه‌دهنده شما پخش را نفرستاد.</string>

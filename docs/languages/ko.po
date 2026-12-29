@@ -4283,13 +4283,18 @@ msgstr "채널을 바꾸면 이름은 바로 바뀌지만, 화면은 다음 입�
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "짧으면 더 빠르게 느껴집니다. 길면 느린 박스와, 접속을 1개만 허용하는 공급자에게 부담이 덜합니다."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, {Changing channel} 아래"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1.2초"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "건너뛰기 다음 채널 자동 안 나옴 재생 안 됨 죽은 채널 로딩 실패 오류 에러 오프라인"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV도 가끔 스스로 확인합니다. Google Play에서 받은 앱은 Google Play가 업데이트하므로 이 버튼이 없습니다."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "알림 메시지 창 팝업 자동 확인 끄기 해제 업데이트알림 안뜨게"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "새 버전이 있으면 OpenTV가 다음에 시작할 때 설치를 제안합니다. 꺼 두어도 계속 확인하지만 보안 수정과 같은 중요한 업데이트만 알려 줍니다."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "이런 창이 뜨면 혼란스러워할 사람의 TV에서 유용합니다."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "‘{Check for updates}’는 어느 쪽이든 작동합니다. Google Play에서 받은 앱은 Google Play가 업데이트하므로 이 스위치가 없습니다."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "튕김 튕겨요 저절로 종료 강제 종료 멈춤 오류 신고 크래시 crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "‘{Today}’ 양옆의 화살표로 편성표를 하루씩 앞뒤로 넘깁니다."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "오늘부터 시작하며, 공급자가 보내주면 최대 6일 뒤까지 볼 수 있습니다."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "오늘부터 시작하며, 공급자가 보내주면 최대 6일 뒤까지 볼 수 있습니다. 그리드에서는 오늘이 아닌 시간 옆에 날짜가 표시됩니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "실시간 TV에서는 OpenTV가 선택을 기억합니다."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "코덱 하드웨어 소프트웨어 디코더 끊김 버벅임 렉 녹색 화면 이상 hd 채널별"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "플레이어 바 → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>”는 모든 채널에 똑같이 적용됩니다."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "통계 비트레이트 정보 해상도 fps stats 화면숫자 숫자없애기 통계끄기"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>휴대폰, 태블릿</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "<a>실시간 TV</a>에서처럼 영화를 Wi-Fi의 TV로 보냅니다."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "이때 휴대전화가 리모컨이 됩니다. 일시정지, 뒤로 및 앞으로 이동, 자막 선택이나 싱크 조절을 할 수 있습니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

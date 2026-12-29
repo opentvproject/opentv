@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">ملء</string>
     <string name="player_aspect_stretch">تمديد</string>
     <string name="player_aspect_ratio_title">نسبة العرض إلى الارتفاع</string>
+    <string name="player_skipped_title">تم تخطي %1$s</string>
+    <string name="player_skipped_body">لم تبدأ القناة.</string>
+    <string name="player_skipped_copy_title">تم التبديل إلى نسخة أخرى</string>
+    <string name="player_skipped_copy_body">النسخة السابقة لم تبدأ.</string>
+    <string name="player_decoder_title">فك الترميز لهذه القناة</string>
+    <string name="player_decoder_default">كما في الإعدادات</string>
+    <string name="player_decoder_hardware">عتادي</string>
+    <string name="player_decoder_software">برمجي</string>
+    <string name="player_decoder_note">لقناة تتقطع أو تظهر صورتها بشكل خاطئ. تبدأ القناة من جديد عند تغيير هذا الخيار. إذا لم يتمكن جهازك من تشغيلها بهذه الطريقة، فسيستخدم الطريقة الأخرى.</string>
+    <string name="player_decoder_now">المستخدم الآن: %1$s</string>
     <string name="player_none_available">لا يوجد متاح</string>
     <string name="player_subtitles_off">إيقاف</string>
     <string name="player_audio_off">إيقاف</string>
@@ -364,6 +374,9 @@
     <string name="about_up_to_date">أنت تستخدم أحدث إصدار.</string>
     <string name="about_checking">جارٍ التحقق…</string>
     <string name="about_check_updates">التحقق من التحديثات</string>
+    <string name="about_tell_updates_title">إعلامي بالإصدارات الجديدة</string>
+    <string name="about_tell_updates_note">عند إيقاف هذا الخيار، لا يخبرك OpenTV إلا بالتحديثات المهمة، مثل إصلاحات الأمان. ويمكنك التحقق هنا بنفسك في أي وقت.</string>
+    <string name="update_important_note">هذا التحديث مهم، لأسباب أمنية مثلًا. لذلك تراه رغم أنك لا تريد إعلامك بالإصدارات الجديدة.</string>
     <string name="about_what_is_title">ما هو التطبيق</string>
     <string name="about_what_is_body">مشغّل IPTV مجاني ومفتوح المصدر لأجهزة Android TV وFire TV والهواتف. إنه مشغّل فقط — لا يوفر قنوات؛ أنت تربطه بالخدمة التي تدفع مقابلها بالفعل. لا يغادر أي شيء تُدخله جهازك إلا للتواصل مع مزوّدك الخاص.</string>
     <string name="about_built_open_title">تطوير مفتوح وشفاف</string>
@@ -1084,6 +1097,8 @@
     <string name="livetv_section_zapping">تغيير القناة</string>
     <string name="livetv_zap_delay_title">الانتظار قبل الضبط</string>
     <string name="livetv_zap_delay_note">يتغيّر اسم القناة فورًا، أما الصورة فتنتظر هذه المدة تحسّبًا لضغطة أخرى، لذا فإن الاستمرار في الضغط على CH+ عبر عشر قنوات لا يفتح إلا القناة التي تتوقف عندها. المدة الأقصر أسرع استجابة، والأطول أرفق بالجهاز البطيء.</string>
+    <string name="livetv_skip_dead_title">تخطي القنوات التي لا تبدأ</string>
+    <string name="livetv_skip_dead_note">عندما لا تبدأ قناة، يجرّب OpenTV نسخة أخرى منها إن وُجدت لديك، ثم ينتقل إلى القناة التالية. يتوقف بعد 10 قنوات متتالية، وقبل ذلك إذا تعذّر الوصول إلى مزوّدك.</string>
     <string name="livetv_zap_keys_note">في وضع ملء الشاشة: يغيّر زرّا أعلى/أسفل (ما لم تُغيَّر وظيفتهما) أو CH+/CH− القناة، وتُدخل أزرار الأرقام رقم قناة، ويعيدك زر Last في جهاز التحكم (أو زر «القناة السابقة» في الشريط) إلى القناة السابقة. يفتح زر «رقم» لوحة أرقام.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">أزرار جهاز التحكم</string>
@@ -1278,6 +1293,8 @@
     <string name="cast_playing_on">يُعرض على %1$s</string>
     <string name="cast_stop">إيقاف الإرسال</string>
     <string name="cast_watch_here">المشاهدة هنا</string>
+    <string name="cast_subtitles_failed">تعذّر عرض هذه الترجمة على %1$s.</string>
+    <string name="cast_subtitles_inside">لا يمكن تشغيل الترجمة الموجودة داخل ملف الفيلم نفسه من هنا. حمّل ملف ترجمة بدلًا منها.</string>
     <string name="cast_keep_phone">أبقِ هذا الهاتف متصلًا بشبكة Wi-Fi. فهو يمرّر البث إلى التلفزيون.</string>
     <string name="cast_fail_unreachable">تعذّر الاتصال بـ %1$s.</string>
     <string name="cast_fail_provider">لم يرسل مزوّد الخدمة البث.</string>

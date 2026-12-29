@@ -21,6 +21,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultLivePlaybackSpeedControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
@@ -32,16 +33,14 @@ import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.LocalMediaDrmCallback
 import androidx.media3.exoplayer.hls.playlist.HlsPlaylistTracker
-import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
-import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
-import app.opentv.core.DecoderPreference
+import app.opentv.core.ChannelDecoder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -138,6 +137,7 @@ class PlayerController(
         /**
          * Playback stopped and retries are exhausted. [message] is written for humans.
          * [refused] when a server was asked for the stream and wouldn't give it; the message is its reason.
+         * [channelId] is the channel that has the trouble, as in its [Request].
          */
         data class Error(
             val title: String,
@@ -145,6 +145,8 @@ class PlayerController(
             val canRetry: Boolean,
             val refused: Boolean = false,
             val formatError: Boolean = false,
+            val channelId: Long = 0,
+            val reach: PlaybackErrors.Reach = PlaybackErrors.Reach.CHANNEL,
         ) : State
     }
 
@@ -171,6 +173,8 @@ class PlayerController(
         val served: ServedStream? = null,
         /** For the local timeshift buffer: the [url] of the channel that is in it. */
         val bufferOf: String? = null,
+        /** What the viewer wants the picture decoded with. Null if that is as in the settings. */
+        val decoder: ChannelDecoder? = null,
     ) {
         /** What the viewer has chosen. A channel's buffer is still that channel. */
         internal val chosen: String get() = bufferOf ?: url
@@ -189,6 +193,10 @@ class PlayerController(
      */
     private val _lastErrorHttpCode = MutableStateFlow<Int?>(null)
     val lastErrorHttpCode: StateFlow<Int?> = _lastErrorHttpCode.asStateFlow()
+
+    /** The decoder that makes the picture, as the device calls it. Null while there is none. */
+    private val _videoDecoder = MutableStateFlow<String?>(null)
+    val videoDecoder: StateFlow<String?> = _videoDecoder.asStateFlow()
 
     /** A subtitle file was added and is to be shown, as soon as the player has it among its tracks. */
     private var showExternalSubtitle = false
@@ -303,6 +311,8 @@ class PlayerController(
     var hasPlayed = false
         private set
 
+    fun hasPlayed(channelId: Long): Boolean = hasPlayed && current?.channelId == channelId
+
     /** This connection has been playing, and from an address that had to be asked for. Read while loading. */
     @Volatile
     private var linkWorked = false
@@ -414,9 +424,10 @@ class PlayerController(
      * FLAG_DETECT_ACCESS_UNITS is deliberately not set: Media3 says to leave it off for streams
      * that carry access-unit delimiters, which broadcast H.264 does, and with it on such a stream
      * froze on its first frame.
+     *
+     * [InterlacedExtractors] is Media3's own factory with interlaced channels put right.
      */
-    private val extractorsFactory = DefaultExtractorsFactory()
-        .setTsExtractorFlags(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES)
+    private val extractorsFactory = InterlacedExtractors(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES)
 
     /**
      * Held so captions can be turned on and off at runtime. Prefer the device language when
@@ -432,10 +443,10 @@ class PlayerController(
     }
 
     /**
-     * Which decoder the player reaches for. Read once per playback session, so changing it
-     * never tears down a player that is running.
+     * Which decoder the player reaches for. The setting is read once per playback session, so changing
+     * it never tears down a player that is running. A channel can have a choice of its own: see [Request.decoder].
      */
-    private val decoderPreference: DecoderPreference = AppSettings.get(context).decoderPreference.value
+    private val decoders = DecoderOrder(AppSettings.get(context).decoderPreference.value)
 
     /**
      * The buffer this player uses.
@@ -450,27 +461,20 @@ class PlayerController(
     /**
      * The renderers factory, and with it the decoder choice.
      *
-     * The software-decoder preference puts the software decoder first and keeps the decoder
-     * fallback on, so a codec that refuses to start is not the end of the road. Otherwise this
-     * is ExoPlayer's default factory. Either way the emulator's decoders lose seamless
-     * resolution switching, which they get wrong (see [EmulatorDecoderWorkaround]).
+     * With a preference for one kind of decoder the fallback is on, so a codec that refuses to
+     * start is not the end of the road. Otherwise this is ExoPlayer's default factory. Either
+     * way the emulator's decoders lose seamless resolution switching, which they get wrong
+     * (see [EmulatorDecoderWorkaround]).
      *
-     * Both carry the bundled FFmpeg audio decoder behind the device's own ones (issue #125): a box
+     * It carries the bundled FFmpeg audio decoder behind the device's own ones (issue #125): a box
      * with no decoder for a channel's Dolby Digital, DTS or TrueHD sound, and no amplifier to pass it
      * through to, would otherwise play the picture in silence. The device's decoders, and passthrough,
      * still come first.
      */
-    private val renderersFactory: DefaultRenderersFactory =
-        if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
-            TunableRenderersFactory(context, tuning)
-                .setMediaCodecSelector(EmulatorDecoderWorkaround(SoftwareFirstCodecSelector()))
-                .setEnableDecoderFallback(true)
-                .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
-        } else {
-            TunableRenderersFactory(context, tuning)
-                .setMediaCodecSelector(EmulatorDecoderWorkaround(MediaCodecSelector.DEFAULT))
-                .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
-        }
+    private val renderersFactory: DefaultRenderersFactory = TunableRenderersFactory(context, tuning, decoders)
+        .setMediaCodecSelector(EmulatorDecoderWorkaround(decoders))
+        .setEnableDecoderFallback(decoders.fallsBack)
+        .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
 
     val player: ExoPlayer = ExoPlayer.Builder(context)
         .setSeekBackIncrementMs(SEEK_INCREMENT_MILLIS)
@@ -518,6 +522,17 @@ class PlayerController(
                 setHandleAudioBecomingNoisy(true)
                 setWakeMode(C.WAKE_MODE_NETWORK)
             }
+            addAnalyticsListener(object : AnalyticsListener {
+                override fun onVideoDecoderInitialized(
+                    eventTime: AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long,
+                ) {
+                    _videoDecoder.value = decoderName
+                }
+
+                override fun onVideoDecoderReleased(eventTime: AnalyticsListener.EventTime, decoderName: String) {
+                    _videoDecoder.value = null
+                }
+            })
             addListener(object : Player.Listener {
                 override fun onTracksChanged(tracks: Tracks) {
                     _tracks.value = tracks
@@ -621,6 +636,9 @@ class PlayerController(
                     _state.value = State.Error(
                         request?.title.orEmpty(), message, canRetry = false,
                         formatError = !wasOn && StreamFormat.isParsingError(error.errorCode, error.cause),
+                        // While the next channel is on its way, this is still about the last one.
+                        channelId = request?.channelId?.takeIf { loaded?.url == request.url } ?: 0,
+                        reach = PlaybackErrors.reachOf(error),
                     )
                 }
             })
@@ -793,8 +811,10 @@ class PlayerController(
                 }
                 .build()
 
+            // Asked for as the decoder starts, which is after this.
+            decoders.forChannel = request.decoder
             with(player) {
-                // stop() rather than release(): keeps the codec and the surface alive.
+                // stop() rather than release(): keeps the player and the surface alive.
                 stop()
                 clearMediaItems()
                 streamCalls.hangUp()
@@ -818,6 +838,7 @@ class PlayerController(
                     message = "This channel didn't start. It may be offline, or protected in a way " +
                         "this device can't play.",
                     canRetry = true,
+                    channelId = request.channelId,
                 )
             }
         }
@@ -856,7 +877,10 @@ class PlayerController(
         }
         val why = refusal ?: PlaybackErrors.notOpened()
         if (!isBroadcastThatWasOn(request) || !restart(request, why)) {
-            _state.value = State.Error(request.title, why, canRetry = false, refused = true)
+            _state.value = State.Error(
+                request.title, why, canRetry = false, refused = true,
+                channelId = request.channelId, reach = PlaybackErrors.Reach.PERHAPS_ALL,
+            )
         }
         return null
     }
@@ -892,7 +916,7 @@ class PlayerController(
 
     /** Whether [request] is what this player is playing, or about to. */
     fun canReuse(request: Request): Boolean =
-        current?.url == request.url &&
+        current?.url == request.url && current?.decoder == request.decoder &&
             // Asking for the address a second time would only start that over.
             (asking || loaded?.url == request.url) &&
             (_state.value is State.Buffering || _state.value is State.Playing)
@@ -1066,7 +1090,6 @@ class PlayerController(
         const val DEFAULT_USER_AGENT = "OpenTV/0.1 (Android)"
 
         const val SWITCH_DEBOUNCE_MILLIS = 350L
-        const val SEEK_INCREMENT_MILLIS = 15_000L
         const val STARTUP_TIMEOUT_MILLIS = 30_000L
         const val LIVE_TARGET_PREFERENCES = "adaptive_live_targets_v1"
 
@@ -1125,6 +1148,9 @@ class PlayerController(
             .build()
     }
 }
+
+/** How far the buttons for back and forward go. */
+internal const val SEEK_INCREMENT_MILLIS = 15_000L
 
 /** A subtitle file that isn't part of the film or episode it is shown with. */
 data class ExternalSubtitle(

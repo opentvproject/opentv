@@ -4283,13 +4283,18 @@ msgstr "Kad promijenite kanal, naziv se mijenja odmah, a slika ovoliko čeka na 
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Kraće djeluje brže. Dulje je blaže prema sporom boxu i prema pružatelju koji dopušta samo jednu vezu."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, pod {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "preskoči sljedeći automatski mrtav ne radi ne učitava se greška pokvaren offline kanal"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV s vremena na vrijeme traži i sam. Aplikaciju s Google Playa ažurira Google Play, pa ondje tog gumba nema."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "obavijest poruka prozor skočni automatska provjera isključiti ugasiti ažuriranje podsjetnik smeta"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Kad postoji novija verzija, OpenTV pri sljedećem pokretanju nudi da je instalira. Kad je isključeno, i dalje traži, ali vas obavještava samo o važnim ažuriranjima, poput sigurnosnih ispravaka."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Na televizoru nekoga koga bi takav prozor samo zbunio."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "„{Check for updates}” radi u oba slučaja. Aplikaciju s Google Playa ažurira Google Play, pa ondje ovog prekidača nema."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "ruši se srušila se sama se zatvara prestaje raditi greška prijava crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Strelice oko „{Today}” pomiču vodič za dan naprijed i natrag."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Počinje s današnjim danom i ide do šest dana unaprijed, ako vaš pružatelj šalje toliko."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Počinje s današnjim danom i ide do šest dana unaprijed, ako vaš pružatelj šalje toliko. U mreži uz svako vrijeme koje nije današnje stoji datum."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV to pamti za TV uživo."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "kodek hardverski softverski dekoder trza secka šteka zelena pogrešna slika hd po kanalu"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Traka u playeru → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "„<a>{Prefer the software decoder}</a>” čini isto za sve kanale."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "statistika bitrate brzina info podaci o streamu ugasiti ekranu"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>telefon i tablet</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Šalje film na TV na vašoj Wi-Fi mreži, baš kao i <a>TV uživo</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Telefon je tada daljinski upravljač: pauza, natrag i naprijed, odabir titlova ili ispravak njihova vremena."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

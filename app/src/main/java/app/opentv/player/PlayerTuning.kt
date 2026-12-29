@@ -6,6 +6,7 @@
 package app.opentv.player
 
 import android.content.Context
+import android.os.Handler
 import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
@@ -14,7 +15,10 @@ import androidx.media3.exoplayer.ForwardingRenderer
 import androidx.media3.exoplayer.Renderer
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.text.TextOutput
+import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
+import androidx.media3.exoplayer.video.VideoRendererEventListener
 import java.util.ArrayList
 
 /**
@@ -92,12 +96,35 @@ internal class ShiftedTextRenderer(
     override fun isEnded(): Boolean = true
 }
 
-/** Media3's own renderers, with the viewer's sound and subtitle timing applied. */
+/** Media3's own renderers, with the viewer's sound and subtitle timing applied, and their choice of [decoders]. */
 @OptIn(UnstableApi::class)
 internal class TunableRenderersFactory(
     context: Context,
     private val tuning: PlayerTuning,
+    private val decoders: DecoderOrder,
 ) : DefaultRenderersFactory(context) {
+
+    override fun buildVideoRenderers(
+        context: Context,
+        extensionRendererMode: Int,
+        mediaCodecSelector: MediaCodecSelector,
+        enableDecoderFallback: Boolean,
+        eventHandler: Handler,
+        eventListener: VideoRendererEventListener,
+        allowedVideoJoiningTimeMs: Long,
+        out: ArrayList<Renderer>,
+    ) {
+        val first = out.size
+        super.buildVideoRenderers(
+            context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs, out,
+        )
+        for (i in first until out.size) {
+            if (out[i] !is MediaCodecVideoRenderer) continue
+            out[i] = OrderedVideoRenderer(
+                context, codecAdapterFactory, mediaCodecSelector, eventHandler, eventListener, allowedVideoJoiningTimeMs, decoders,
+            )
+        }
+    }
 
     override fun buildAudioSink(
         context: Context,

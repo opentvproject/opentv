@@ -236,6 +236,16 @@
     <string name="player_aspect_fill">Preencher</string>
     <string name="player_aspect_stretch">Esticar</string>
     <string name="player_aspect_ratio_title">Proporção da imagem</string>
+    <string name="player_skipped_title">%1$s foi pulado</string>
+    <string name="player_skipped_body">O canal não iniciou.</string>
+    <string name="player_skipped_copy_title">Alterado para outra versão</string>
+    <string name="player_skipped_copy_body">A anterior não iniciou.</string>
+    <string name="player_decoder_title">Decodificador deste canal</string>
+    <string name="player_decoder_default">Como nas configurações</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Para um canal que trava ou mostra a imagem errada. O canal recomeça quando você muda isso. Se o seu dispositivo não conseguir reproduzi-lo assim, ele usa o outro.</string>
+    <string name="player_decoder_now">Em uso agora: %1$s</string>
     <string name="player_none_available">Nenhum disponível</string>
     <string name="player_subtitles_off">Desativadas</string>
     <string name="player_audio_off">Desativado</string>
@@ -608,6 +618,9 @@
     <string name="about_up_to_date">Você está utilizando a versão mais recente.</string>
     <string name="about_checking">Verificando…</string>
     <string name="about_check_updates">Verificar atualizações</string>
+    <string name="about_tell_updates_title">Avisar sobre novas versões</string>
+    <string name="about_tell_updates_note">Se isto estiver desativado, o OpenTV só avisa sobre atualizações importantes, como correções de segurança. Você sempre pode verificar aqui por conta própria.</string>
+    <string name="update_important_note">Esta atualização é importante, por exemplo, para a segurança. Por isso você a vê, mesmo sem querer avisos sobre novas versões.</string>
     <string name="about_what_is_title">O que é o OpenTV</string>
     <string name="about_tmdb_credit">As imagens e informações de filmes e séries são fornecidas pelo TMDB. Este produto utiliza a API do TMDB, mas não é endossado nem certificado pelo TMDB.</string>
     <string name="about_what_is_body">Um player de IPTV gratuito e de código aberto para Android TV, Fire TV e celulares. É apenas um player — não fornece canais; você conecta o serviço que já assina. Nenhuma informação inserida sai do seu dispositivo, exceto para comunicação com seu próprio provedor.</string>
@@ -1077,6 +1090,8 @@
     <string name="livetv_section_zapping">Troca de canal</string>
     <string name="livetv_zap_delay_title">Espera antes de sintonizar</string>
     <string name="livetv_zap_delay_note">O nome do canal muda na hora; a imagem espera esse tempo por outro toque, então segurar CH+ por dez canais abre só aquele em que você parar. Mais curto parece mais ágil; mais longo poupa um aparelho lento.</string>
+    <string name="livetv_skip_dead_title">Pular canais que não iniciam</string>
+    <string name="livetv_skip_dead_note">Quando um canal não inicia, o OpenTV tenta outra versão dele, se você tiver uma, e depois passa para o próximo canal. Ele para depois de 10 seguidos, e antes disso se não for possível acessar o seu provedor.</string>
     <string name="livetv_zap_keys_note">Em tela cheia: Cima/Baixo (a menos que tenham outra função atribuída) ou CH+/CH− trocam de canal, as teclas numéricas digitam o número de um canal e a tecla Último do controle remoto (ou o botão Último canal na barra) volta ao canal anterior. O botão Número abre um teclado numérico.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Botões do controle remoto</string>
@@ -1259,6 +1274,8 @@
     <string name="cast_playing_on">Reproduzindo em %1$s</string>
     <string name="cast_stop">Parar transmissão</string>
     <string name="cast_watch_here">Assistir aqui</string>
+    <string name="cast_subtitles_failed">Não foi possível mostrar essas legendas em %1$s.</string>
+    <string name="cast_subtitles_inside">As legendas dentro do próprio arquivo do filme não podem ser ativadas daqui. Em vez disso, carregue um arquivo de legenda.</string>
     <string name="cast_keep_phone">Mantenha este celular no Wi-Fi. Ele está passando a transmissão para a TV.</string>
     <string name="cast_fail_unreachable">Não foi possível conectar a %1$s.</string>
     <string name="cast_fail_provider">Seu provedor não enviou a transmissão.</string>

@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">채우기</string>
     <string name="player_aspect_stretch">늘리기</string>
     <string name="player_aspect_ratio_title">화면 비율</string>
+    <string name="player_skipped_title">%1$s 건너뜀</string>
+    <string name="player_skipped_body">채널이 시작되지 않았습니다.</string>
+    <string name="player_skipped_copy_title">다른 사본으로 전환했습니다</string>
+    <string name="player_skipped_copy_body">이전 사본은 시작되지 않았습니다.</string>
+    <string name="player_decoder_title">이 채널의 디코더</string>
+    <string name="player_decoder_default">설정과 같게</string>
+    <string name="player_decoder_hardware">하드웨어</string>
+    <string name="player_decoder_software">소프트웨어</string>
+    <string name="player_decoder_note">끊기거나 화면이 잘못 나오는 채널용입니다. 변경하면 채널이 다시 시작됩니다. 기기가 그 방식으로 재생할 수 없으면 다른 디코더를 사용합니다.</string>
+    <string name="player_decoder_now">현재 사용 중: %1$s</string>
     <string name="player_none_available">사용 가능한 항목 없음</string>
     <string name="player_subtitles_off">끄기</string>
     <string name="player_audio_off">끄기</string>
@@ -344,6 +354,9 @@
     <string name="about_up_to_date">최신 버전을 사용 중입니다.</string>
     <string name="about_checking">확인 중…</string>
     <string name="about_check_updates">업데이트 확인</string>
+    <string name="about_tell_updates_title">새 버전 알림</string>
+    <string name="about_tell_updates_note">이 기능을 끄면 OpenTV는 보안 수정과 같은 중요한 업데이트만 알려 줍니다. 언제든지 여기에서 직접 확인할 수 있습니다.</string>
+    <string name="update_important_note">이 업데이트는 보안 등의 이유로 중요합니다. 그래서 새 버전 알림을 꺼 두셨어도 표시됩니다.</string>
     <string name="about_what_is_title">소개</string>
     <string name="about_what_is_body">Android TV, Fire TV, 휴대폰용 무료 오픈소스 IPTV 플레이어입니다. 이 앱은 플레이어일 뿐 채널을 제공하지 않습니다. 이미 이용 중인 서비스에 연결하여 사용하세요. 입력한 정보는 사용자의 공급자와 통신하는 경우를 제외하고는 기기 밖으로 나가지 않습니다.</string>
     <string name="about_built_open_title">공개 개발</string>
@@ -1004,6 +1017,8 @@
     <string name="livetv_section_zapping">채널 전환</string>
     <string name="livetv_zap_delay_title">채널 전환 대기 시간</string>
     <string name="livetv_zap_delay_note">채널 이름은 바로 바뀌지만, 화면은 다음 입력을 이 시간만큼 기다린 뒤 전환됩니다. 그래서 CH+를 누른 채 채널 10개를 넘겨도 멈춘 채널만 열립니다. 짧을수록 빠릿하고, 길수록 느린 기기에 부담이 적습니다.</string>
+    <string name="livetv_skip_dead_title">시작되지 않는 채널 건너뛰기</string>
+    <string name="livetv_skip_dead_note">채널이 시작되지 않으면 OpenTV가 다른 사본이 있을 경우 그것을 시도한 다음, 다음 채널로 넘어갑니다. 연속 10개 후에 멈추며, 공급자에 연결할 수 없으면 더 일찍 멈춥니다.</string>
     <string name="livetv_zap_keys_note">전체 화면에서: 위/아래(다른 기능을 지정하지 않은 경우) 또는 CH+/CH−로 채널을 바꾸고, 숫자 키로 채널 번호를 입력하며, 리모컨의 Last 키(또는 바의 ‘이전 채널’ 버튼)로 직전 채널로 돌아갑니다. ‘번호’ 버튼을 누르면 숫자 패드가 열립니다.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">리모컨 버튼</string>
@@ -1183,6 +1198,8 @@
     <string name="cast_playing_on">%1$s에서 재생 중</string>
     <string name="cast_stop">전송 중지</string>
     <string name="cast_watch_here">여기서 보기</string>
+    <string name="cast_subtitles_failed">%1$s에 해당 자막을 표시할 수 없습니다.</string>
+    <string name="cast_subtitles_inside">영화 파일 자체에 들어 있는 자막은 여기서 켤 수 없습니다. 대신 자막 파일을 불러오세요.</string>
     <string name="cast_keep_phone">이 휴대폰을 Wi-Fi에 연결해 두세요. 스트림을 TV로 전달하고 있습니다.</string>
     <string name="cast_fail_unreachable">%1$s에 연결할 수 없습니다.</string>
     <string name="cast_fail_provider">제공업체가 스트림을 보내지 않았습니다.</string>

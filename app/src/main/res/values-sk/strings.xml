@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Vyplniť</string>
     <string name="player_aspect_stretch">Roztiahnuť</string>
     <string name="player_aspect_ratio_title">Pomer strán</string>
+    <string name="player_skipped_title">Preskočené: %1$s</string>
+    <string name="player_skipped_body">Kanál sa nespustil.</string>
+    <string name="player_skipped_copy_title">Prepnuté na inú kópiu</string>
+    <string name="player_skipped_copy_body">Predchádzajúca sa nespustila.</string>
+    <string name="player_decoder_title">Dekodér pre tento kanál</string>
+    <string name="player_decoder_default">Ako v nastaveniach</string>
+    <string name="player_decoder_hardware">Hardvérový</string>
+    <string name="player_decoder_software">Softvérový</string>
+    <string name="player_decoder_note">Pre kanál, ktorý seká alebo má zlý obraz. Keď to zmeníte, kanál sa spustí odznova. Ak ho vaše zariadenie takto neprehrá, použije ten druhý.</string>
+    <string name="player_decoder_now">Práve sa používa: %1$s</string>
     <string name="player_none_available">Žiadne k dispozícii</string>
     <string name="player_subtitles_off">Vypnuté</string>
     <string name="player_audio_off">Vypnuté</string>
@@ -356,6 +366,9 @@
     <string name="about_up_to_date">Používate najnovšiu verziu.</string>
     <string name="about_checking">Kontroluje sa…</string>
     <string name="about_check_updates">Skontrolovať aktualizácie</string>
+    <string name="about_tell_updates_title">Informovať o nových verziách</string>
+    <string name="about_tell_updates_note">Keď je to vypnuté, OpenTV vás upozorní len na dôležité aktualizácie, napríklad na bezpečnostné opravy. Sami to tu môžete skontrolovať kedykoľvek.</string>
+    <string name="update_important_note">Táto aktualizácia je dôležitá, napríklad kvôli bezpečnosti. Preto ju vidíte, aj keď o nových verziách nechcete byť informovaní.</string>
     <string name="about_what_is_title">Čo to je</string>
     <string name="about_what_is_body">Bezplatný IPTV prehrávač s otvoreným zdrojovým kódom pre Android TV, Fire TV a telefóny. Je to iba prehrávač — neposkytuje kanály; pripájate sa k službe, za ktorú už platíte. Nič, čo zadáte, neopustí vaše zariadenie okrem komunikácie s vaším poskytovateľom.</string>
     <string name="about_built_open_title">Vyvíjané otvorene</string>
@@ -1052,6 +1065,8 @@
     <string name="livetv_section_zapping">Prepínanie kanálov</string>
     <string name="livetv_zap_delay_title">Čakanie pred naladením</string>
     <string name="livetv_zap_delay_note">Názov kanála sa zmení hneď; obraz počká takto dlho na ďalšie stlačenie, takže keď podržíte CH+ cez desať kanálov, otvorí sa iba ten, na ktorom skončíte. Kratšie pôsobí svižnejšie, dlhšie je šetrnejšie k pomalému boxu.</string>
+    <string name="livetv_skip_dead_title">Preskakovať kanály, ktoré sa nespustia</string>
+    <string name="livetv_skip_dead_note">Keď sa kanál nespustí, OpenTV vyskúša jeho inú kópiu, ak ju máte, a potom prejde na ďalší kanál. Po 10 za sebou prestane, a skôr, ak poskytovateľ nie je dostupný.</string>
     <string name="livetv_zap_keys_note">Na celej obrazovke: Hore/Dole (ak nemajú inú funkciu) alebo CH+/CH− prepínajú kanál, číselné tlačidlá zadávajú číslo kanála a tlačidlo Last na ovládači (alebo tlačidlo Posledný kanál na lište) vráti predchádzajúci kanál. Tlačidlo Číslo otvorí číselnú klávesnicu.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tlačidlá ovládača</string>
@@ -1240,6 +1255,8 @@
     <string name="cast_playing_on">Prehráva sa na %1$s</string>
     <string name="cast_stop">Ukončiť odosielanie</string>
     <string name="cast_watch_here">Pozerať tu</string>
+    <string name="cast_subtitles_failed">Tieto titulky sa na %1$s nepodarilo zobraziť.</string>
+    <string name="cast_subtitles_inside">Titulky vnútri samotného súboru filmu sa odtiaľto nedajú zapnúť. Namiesto nich načítajte súbor s titulkami.</string>
     <string name="cast_keep_phone">Nechajte telefón pripojený k Wi-Fi. Odovzdáva stream do televízora.</string>
     <string name="cast_fail_unreachable">Nepodarilo sa pripojiť k %1$s.</string>
     <string name="cast_fail_provider">Poskytovateľ stream neposlal.</string>

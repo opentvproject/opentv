@@ -447,11 +447,20 @@ class DiagnosticsRepository(
      * The copy of [channel] most likely to play well right now, or null when there is no other copy
      * or none looks better than a coin toss.
      */
-    suspend fun bestAlternative(channel: Channel): StreamSuggestion? = withContext(Dispatchers.IO) {
-        if (channel.groupKey.isEmpty()) return@withContext null
+    suspend fun bestAlternative(channel: Channel): StreamSuggestion? =
+        ranked(channel) { current, others -> listOfNotNull(StreamMatcher.best(current, others)) }.firstOrNull()
+
+    /** Every other copy of [channel] that may play, the most promising first, for when it doesn't play at all. */
+    suspend fun alternatives(channel: Channel): List<StreamSuggestion> = ranked(channel, StreamMatcher::rank)
+
+    private suspend fun ranked(
+        channel: Channel,
+        rank: (StreamMatcher.Candidate, List<StreamMatcher.Candidate>) -> List<StreamMatcher.Ranked>,
+    ): List<StreamSuggestion> = withContext(Dispatchers.IO) {
+        if (channel.groupKey.isEmpty()) return@withContext emptyList()
         // Uncapped: on a channel with a dozen copies the strong one may well be the ninth.
         val copies = copiesOf(channel, Int.MAX_VALUE).filter { it.first.id != channel.id }
-        if (copies.isEmpty()) return@withContext null
+        if (copies.isEmpty()) return@withContext emptyList()
 
         val history = database.sessions().since(System.currentTimeMillis() - SCORE_WINDOW_MILLIS)
         val byChannel = history.groupBy { it.channelId }
@@ -473,18 +482,16 @@ class DiagnosticsRepository(
             provider = HealthSummary.of(byProvider[c.sourceId].orEmpty()),
             strength = strength[c.id]?.grade,
         )
-        val best = StreamMatcher.best(
-            current = candidate(channel),
-            alternatives = copies.map { it.first }.filter { it.id !in recentlyDead }.map(::candidate),
-        ) ?: return@withContext null
-        val (picked, source) = copies.first { it.first.id == best.candidate.channelId }
-        StreamSuggestion(
-            channel = picked,
-            sourceName = source?.name.orEmpty(),
-            score = best.score,
-            measured = best.measured,
-            otherProvider = picked.sourceId != channel.sourceId,
-        )
+        rank(candidate(channel), copies.map { it.first }.filter { it.id !in recentlyDead }.map(::candidate)).map { ranked ->
+            val (picked, source) = copies.first { it.first.id == ranked.candidate.channelId }
+            StreamSuggestion(
+                channel = picked,
+                sourceName = source?.name.orEmpty(),
+                score = ranked.score,
+                measured = ranked.measured,
+                otherProvider = picked.sourceId != channel.sourceId,
+            )
+        }
     }
 
     private suspend fun save(result: ProbeResult) = withContext(Dispatchers.IO) {

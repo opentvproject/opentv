@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">填充</string>
     <string name="player_aspect_stretch">拉伸</string>
     <string name="player_aspect_ratio_title">画面比例</string>
+    <string name="player_skipped_title">已跳过 %1$s</string>
+    <string name="player_skipped_body">该频道未能开始播放。</string>
+    <string name="player_skipped_copy_title">已切换到另一个版本</string>
+    <string name="player_skipped_copy_body">上一个版本未能开始播放。</string>
+    <string name="player_decoder_title">此频道的解码器</string>
+    <string name="player_decoder_default">按设置</string>
+    <string name="player_decoder_hardware">硬件</string>
+    <string name="player_decoder_software">软件</string>
+    <string name="player_decoder_note">适用于卡顿或画面异常的频道。更改后频道会重新开始播放。如果您的设备无法以这种方式播放，则会使用另一种。</string>
+    <string name="player_decoder_now">当前使用：%1$s</string>
     <string name="player_none_available">无可用项</string>
     <string name="player_subtitles_off">关闭</string>
     <string name="player_audio_off">关闭</string>
@@ -344,6 +354,9 @@
     <string name="about_up_to_date">你使用的已是最新版本。</string>
     <string name="about_checking">检查中…</string>
     <string name="about_check_updates">检查更新</string>
+    <string name="about_tell_updates_title">有新版本时通知我</string>
+    <string name="about_tell_updates_note">关闭后，OpenTV 只会告知重要更新，例如安全修复。你随时可以在这里自行检查。</string>
+    <string name="update_important_note">这是一项重要更新，例如涉及安全。因此即使你不想收到新版本通知，也会看到它。</string>
     <string name="about_what_is_title">这是什么</string>
     <string name="about_what_is_body">一款适用于 Android TV、Fire TV 和手机的免费开源 IPTV 播放器。它只是一个播放器——不提供频道内容，你需要连接自己已付费订阅的服务。你输入的任何信息都不会离开你的设备，除非是与你自己的提供商通信。</string>
     <string name="about_built_open_title">公开开发</string>
@@ -1004,6 +1017,8 @@
     <string name="livetv_section_zapping">换台</string>
     <string name="livetv_zap_delay_title">换台前等待</string>
     <string name="livetv_zap_delay_note">频道名称会立即变化；画面则等待这么久，看你是否继续按键。所以按住 CH+ 连跳十个频道，也只会打开你最后停下的那个。时间越短越灵敏，越长对性能较弱的盒子越友好。</string>
+    <string name="livetv_skip_dead_title">跳过无法开始播放的频道</string>
+    <string name="livetv_skip_dead_note">当某个频道无法开始播放时，OpenTV 会先尝试它的其他版本（如果有），然后转到下一个频道。连续 10 个后停止；如果无法连接到您的提供商，则会更早停止。</string>
     <string name="livetv_zap_keys_note">全屏时：上/下键（未指定其他功能时）或 CH+/CH− 换台，数字键输入频道号，遥控器的 Last 键（或操作栏上的“上一台”按钮）返回之前的频道。“数字”按钮会打开数字键盘。</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">遥控器按键</string>
@@ -1183,6 +1198,8 @@
     <string name="cast_playing_on">正在 %1$s 上播放</string>
     <string name="cast_stop">停止投屏</string>
     <string name="cast_watch_here">在此观看</string>
+    <string name="cast_subtitles_failed">无法在 %1$s 上显示这些字幕。</string>
+    <string name="cast_subtitles_inside">影片文件自带的字幕无法从这里打开。请改为加载字幕文件。</string>
     <string name="cast_keep_phone">请让这部手机保持连接 Wi-Fi。它正在把视频流转发到电视。</string>
     <string name="cast_fail_unreachable">无法连接到 %1$s。</string>
     <string name="cast_fail_provider">你的服务商没有发送视频流。</string>

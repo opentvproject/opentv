@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Riempi</string>
     <string name="player_aspect_stretch">Estendi</string>
     <string name="player_aspect_ratio_title">Proporzioni</string>
+    <string name="player_skipped_title">%1$s saltato</string>
+    <string name="player_skipped_body">Il canale non è partito.</string>
+    <string name="player_skipped_copy_title">Passato a un\'altra copia</string>
+    <string name="player_skipped_copy_body">La precedente non è partita.</string>
+    <string name="player_decoder_title">Decoder per questo canale</string>
+    <string name="player_decoder_default">Come nelle impostazioni</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Per un canale che scatta o ha un\'immagine sbagliata. Il canale riparte quando cambi questa scelta. Se il tuo dispositivo non riesce a riprodurlo così, usa l\'altro.</string>
+    <string name="player_decoder_now">In uso adesso: %1$s</string>
     <string name="player_none_available">Nessuno disponibile</string>
     <string name="player_subtitles_off">Disattivati</string>
     <string name="player_audio_off">Disattivati</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">Stai usando l\'ultima versione.</string>
     <string name="about_checking">Verifica in corso…</string>
     <string name="about_check_updates">Controlla aggiornamenti</string>
+    <string name="about_tell_updates_title">Avvisami delle nuove versioni</string>
+    <string name="about_tell_updates_note">Se è disattivato, OpenTV ti avvisa solo degli aggiornamenti importanti, come quelli di sicurezza. Puoi sempre controllare qui da te.</string>
+    <string name="update_important_note">Questo aggiornamento è importante, ad esempio per la sicurezza. Per questo lo vedi anche se non vuoi avvisi sulle nuove versioni.</string>
     <string name="about_what_is_title">Cos\'è</string>
     <string name="about_what_is_body">Un player IPTV gratuito e open source per Android TV, Fire TV e smartphone. È solo un player — non fornisce canali; colleghi il servizio che già paghi. Nulla di ciò che inserisci lascia il tuo dispositivo, se non per comunicare con il tuo provider.</string>
     <string name="about_built_open_title">Sviluppato in modo aperto</string>
@@ -1019,6 +1032,8 @@
     <string name="livetv_section_zapping">Cambio canale</string>
     <string name="livetv_zap_delay_title">Attesa prima di sintonizzare</string>
     <string name="livetv_zap_delay_note">Il nome del canale cambia subito; l\'immagine aspetta questo tempo nel caso tu prema di nuovo, così tenendo premuto CH+ per dieci canali si apre solo quello su cui ti fermi. Più breve è più reattivo; più lungo aiuta un box lento.</string>
+    <string name="livetv_skip_dead_title">Salta i canali che non partono</string>
+    <string name="livetv_skip_dead_note">Quando un canale non parte, OpenTV prova un\'altra sua copia, se ne hai una, e poi passa al canale successivo. Si ferma dopo 10 di fila, e prima se il tuo provider non è raggiungibile.</string>
     <string name="livetv_zap_keys_note">A schermo intero: Su/Giù (se non hanno un\'altra funzione assegnata) o CH+/CH− cambiano canale, i tasti numerici digitano un numero di canale e il tasto “canale precedente” del telecomando (o il pulsante Canale precedente nella barra) torna al canale di prima. Il pulsante Numero apre un tastierino numerico.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tasti del telecomando</string>
@@ -1201,6 +1216,8 @@
     <string name="cast_playing_on">In riproduzione su %1$s</string>
     <string name="cast_stop">Interrompi trasmissione</string>
     <string name="cast_watch_here">Guarda qui</string>
+    <string name="cast_subtitles_failed">Impossibile mostrare quei sottotitoli su %1$s.</string>
+    <string name="cast_subtitles_inside">I sottotitoli dentro il file stesso del film non si possono attivare da qui. Carica invece un file di sottotitoli.</string>
     <string name="cast_keep_phone">Tieni il telefono sul Wi-Fi. Sta passando il flusso alla TV.</string>
     <string name="cast_fail_unreachable">Impossibile connettersi a %1$s.</string>
     <string name="cast_fail_provider">Il tuo fornitore non ha inviato il flusso.</string>

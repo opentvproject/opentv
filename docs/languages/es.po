@@ -4283,13 +4283,18 @@ msgstr "Al cambiar de canal, el nombre cambia al instante, pero la imagen espera
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Una espera corta responde más rápido. Una larga les viene mejor a un dispositivo lento y a un proveedor que solo permite una conexión."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, en {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "saltar omitir siguiente automático automáticamente caído muerto no funciona no carga no abre error fallo offline"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV también busca por su cuenta de vez en cuando. La app de Google Play la actualiza Google Play, así que ahí no está el botón."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "aviso mensaje ventana emergente notificación comprobación automática desactivar quitar actualización recordatorio"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Cuando hay una versión más reciente, OpenTV propone instalarla en el siguiente inicio. Si lo desactivas, sigue buscando, pero solo te avisa de actualizaciones importantes, como las de seguridad."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "En la tele de alguien a quien una ventana así solo confundiría."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "«{Check for updates}» funciona en ambos casos. La app de Google Play la actualiza Google Play, así que ahí no está este interruptor."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "se cierra solo se cierra sola fallo bloqueo deja de funcionar error informe crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Las flechas junto a «{Today}» adelantan la guía un día, y la hacen volver."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Empieza con el día de hoy y llega hasta seis días más adelante, si tu proveedor envía tantos."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Empieza con el día de hoy y llega hasta seis días más adelante, si tu proveedor envía tantos. En la cuadrícula, cada hora que no es de hoy lleva su fecha al lado."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV lo recuerda para la TV en vivo."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "códec codec hardware software decodificador se traba tirones entrecortado verde imagen mal hd por canal"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "La barra del reproductor → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "«<a>{Prefer the software decoder}</a>» hace lo mismo para todos los canales."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "estadísticas bitrate información fps búfer velocidad datos"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>teléfono y tableta</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Envía la película a una TV de tu Wi-Fi, igual que con la <a>TV en vivo</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "El teléfono es entonces el mando a distancia: pausar, retroceder y avanzar, y elegir subtítulos o corregir sus tiempos."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

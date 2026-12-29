@@ -225,7 +225,7 @@ fun MultiviewScreen(
         if (graph.settings.needsPin(channel)) return
         val source = graph.sourceRepository.byId(channel.sourceId)
         controller.play(
-            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName(rawNames)),
+            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName(rawNames), decoder = graph.settings.decoderFor(channel)),
             debounce = false,
         )
     }

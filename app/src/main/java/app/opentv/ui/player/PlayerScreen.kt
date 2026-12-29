@@ -330,6 +330,7 @@ fun PlayerScreen(
     val castManager = remember { graph.castManager }
     val castState by castManager.state.collectAsState()
     var castPickerVisible by remember { mutableStateOf(false) }
+    val castSheet = remember { app.opentv.ui.cast.CastSheet() }
     val barFocus = remember { FocusRequester() }
     val panelFocus = remember { FocusRequester() }
     val rootFocus = remember { FocusRequester() }
@@ -408,6 +409,7 @@ fun PlayerScreen(
             val request = graph.catalogRepository.liveRequest(
                 channel, source,
                 title = channel.shownName(settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL),
+                decoder = settings.decoderFor(channel),
             )
             // While casting, changing channel changes it on the television, not here. This player
             // stays off so the two never compete for the provider's connections.
@@ -513,8 +515,11 @@ fun PlayerScreen(
         startupFavourites(channel) ?: graph.catalogRepository.run { onceEach(listedChannels(channel.sourceId), channel) }
     }
 
-    fun zapBy(delta: Int) {
+    val dead = remember { DeadChannels() }
+
+    fun zapBy(delta: Int, debounce: Boolean = true) {
         if (queue.isEmpty()) return
+        dead.walks(delta)
         val cur = findCurrentIndex()
         if (cur < 0) {
             // Channel not in current queue (e.g. queue was for another category or empty).
@@ -534,7 +539,7 @@ fun PlayerScreen(
                     if (newCur >= 0) {
                         val next = (newCur + delta).mod(newItems.size)
                         showBanner(newItems[next].id)
-                        playChannelId(newItems[next].id, debounce = true)
+                        playChannelId(newItems[next].id, debounce)
                     }
                 }
             }
@@ -549,7 +554,7 @@ fun PlayerScreen(
         // Debounced tune: hold channel-up through ten channels and only the one you settle on is
         // actually opened. Without this, fast zapping starts (and abandons) a stream per channel,
         // which is what makes surfing feel like wading on a cheap box.
-        playChannelId(queue[next].id, debounce = true)
+        playChannelId(queue[next].id, debounce)
     }
 
     /** Moves to another copy of the channel that is on, keeping the viewer's place in the list. */
@@ -569,6 +574,26 @@ fun PlayerScreen(
         switchedFrom = null
         switchedTo = null
         tuneTo(back)
+    }
+
+    SkipsDeadChannels(
+        dead, graph, controller, currentId,
+        // Not from under a list or a picker that is open.
+        active = !paused && lockedChannel == null && castState is app.opentv.cast.CastState.Idle &&
+            panel == Panel.NONE && tuning == null && !channelListVisible && !numberPadVisible,
+    ) { move ->
+        when (move) {
+            is DeadChannels.Move.Copy -> {
+                if (variants.none { it.id == move.channel.id }) variants = variants + move.channel
+                tuneTo(move.channel)
+            }
+            is DeadChannels.Move.Step -> {
+                // "Last channel" still leads to one that the viewer has seen.
+                val seen = previousId
+                zapBy(move.by, debounce = false)
+                previousId = seen
+            }
+        }
     }
 
     fun zapChannel(up: Boolean) {
@@ -675,13 +700,13 @@ fun PlayerScreen(
 
     // The buffering rescue. When the stream on screen keeps stalling, look for another copy of the
     // same channel with a better record on this device and offer it — or take it, if the viewer
-    // has asked for that in settings.
+    // has asked for that in settings. One that never started is left to SkipsDeadChannels, if that is on.
     val struggling = liveStats?.let { it.struggling && it.channelId == currentId } == true
-    LaunchedEffect(struggling, currentId) {
+    LaunchedEffect(struggling, currentId, dead.minds) {
         val id = currentId ?: return@LaunchedEffect
         // Keyed on the place in the channel list, not the copy: after a switch the new copy must
         // not earn a fresh offer, or two bad copies would bounce the viewer back and forth.
-        if (!struggling || paused || !offered.add(queueId ?: id)) return@LaunchedEffect
+        if (!struggling || paused || dead.minds || !offered.add(queueId ?: id)) return@LaunchedEffect
         val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
         val best = graph.diagnostics.bestAlternative(channel) ?: return@LaunchedEffect
         if (currentId != id) return@LaunchedEffect
@@ -847,6 +872,7 @@ fun PlayerScreen(
     // rather than reloading it.
     fun handleBack() {
         when {
+            castSheet.close() -> Unit
             // Nothing of the player is on show while its picture is on the television.
             castState !is app.opentv.cast.CastState.Idle -> {
                 liveSession.stop()
@@ -1152,8 +1178,10 @@ fun PlayerScreen(
         // switch was made.
         val offer = suggestion
         val switched = switchedTo
+        val skipped = dead.notice
         if (!inPip && !channelListVisible) {
             when {
+                skipped != null -> SkippedCard(skipped, Modifier.align(Alignment.TopCenter).padding(top = 28.dp))
                 switched != null ->
                     StreamSwitchedCard(
                         switched,
@@ -1181,7 +1209,7 @@ fun PlayerScreen(
                 }
             }
 
-            is PlayerController.State.Error -> {
+            is PlayerController.State.Error -> if (!dead.goesOn) {
                 Box(
                     Modifier
                         .fillMaxSize()
@@ -1490,7 +1518,9 @@ fun PlayerScreen(
         }
 
         tuning?.takeIf { !inPip }?.let { page ->
-            TuningSheet(page, controller, settings, Modifier.align(Alignment.CenterEnd))
+            val channel = variants.firstOrNull { it.id == currentId }
+            if (page != TuningPage.DECODER) TuningSheet(page, controller, settings, Modifier.align(Alignment.CenterEnd))
+            else if (channel != null) DecoderSheet(channel, controller, settings, Modifier.align(Alignment.CenterEnd)) { tuneTo(channel) }
         }
 
         // Left-side transparent channel list, opened with d-pad Left (unless remapped) or from the
@@ -1580,7 +1610,7 @@ fun PlayerScreen(
     }
 
     // The picture is on the television: this covers the (stopped) player until it comes back.
-    app.opentv.ui.cast.CastOverlay(castState)
+    app.opentv.ui.cast.CastOverlay(castState, castSheet)
     app.opentv.ui.cast.CastReturn(castState) {
         val channel = variants.firstOrNull { it.id == currentId }
         when {
@@ -1720,6 +1750,7 @@ private fun OptionPanel(
     val fitLabel = stringResource(R.string.player_aspect_fit)
     val fillLabel = stringResource(R.string.player_aspect_fill)
     val stretchLabel = stringResource(R.string.player_aspect_stretch)
+    val decoderLabel = stringResource(R.string.player_decoder_title)
     val options: List<Option> = when (panel) {
         // The adjustments go second: after "Off", ahead of what can be a long list of tracks.
         Panel.SUBTITLES -> buildSubtitleOptions(controller, settings, tracks, offLabel, onDone).toMutableList()
@@ -1739,6 +1770,7 @@ private fun OptionPanel(
             Option(stretchLabel, resizeMode == AspectRatioFrameLayout.RESIZE_MODE_FILL) {
                 onResize(AspectRatioFrameLayout.RESIZE_MODE_FILL); onDone()
             },
+            Option(decoderLabel, false) { onAdjust(TuningPage.DECODER) },
         )
         Panel.NONE -> emptyList()
     }

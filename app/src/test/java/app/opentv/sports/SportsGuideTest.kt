@@ -27,6 +27,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -103,11 +104,20 @@ class SportsGuideTest {
     private fun sports(settledMillis: Long = 50) =
         SportsGuide(db.programmes(), db.channels(), catalog, settings, scope, clock = { now }, settledMillis = settledMillis)
 
-    private suspend fun read(): List<SportEvent> = withTimeout(60_000) {
-        sports().apply { loadThroughDays(14) }.schedule.first { it?.complete == true }!!.events
-    }
+    private suspend fun read(): List<SportEvent> = withTimeout(60_000) { sports().schedule.first { it?.complete == true }!!.events }
 
     private suspend fun titles() = read().map { it.title }
+
+    /** What a first start with this guide finds out. */
+    private suspend fun hasEntry(): Boolean = withTimeout(20_000) {
+        settings.sportsGuideMark = ""
+        settings.sportsUntilMillis = 0
+        val sports = sports()
+        val watching = scope.launch { sports.offered.collect { } }
+        while (settings.sportsGuideMark.isEmpty()) delay(5)
+        watching.cancel()
+        settings.sportsUntilMillis > now
+    }
 
     @Test
     fun `an empty sports schedule reads only the near days and one remaining range`() = runBlocking<Unit> {
@@ -117,21 +127,6 @@ class SportsGuideTest {
             assertThat(sports().schedule.first { it?.complete == true }!!.events).isEmpty()
         }
         assertThat(queries.count { "category NOT IN" in it }).isAtMost(2)
-    }
-
-    @Test
-    fun `later sports days wait until the page asks for them`() = runBlocking<Unit> {
-        guide(programme("harbour", "Northport v Southbay", 0, 90),
-            programme("bay", "Rugby: Cape v Bay", 3 * 24 * 60, 3 * 24 * 60 + 90))
-        val sports = sports()
-        withTimeout(20_000) {
-            val near = sports.schedule.first { it != null }!!
-            assertThat(near.events.map { it.title }).containsExactly("Northport v Southbay")
-            assertThat(near.complete).isFalse()
-            sports.loadThroughDays(4)
-            val later = sports.schedule.first { it?.throughDays == 4 }!!
-            assertThat(later.events.map { it.title }).containsExactly("Northport v Southbay", "Rugby: Cape v Bay")
-        }
     }
 
     /** Whether the guide itself has been read, and not only asked whether it has changed. */
@@ -242,7 +237,6 @@ class SportsGuideTest {
         )
         val sports = sports()
         withTimeout(20_000) {
-            sports.loadThroughDays(14)
             assertThat(sports.schedule.first { it?.complete == true }!!.events).hasSize(3)
             feeds.setEnabled(off, false)
             assertThat(sports.schedule.first { it!!.events.size == 1 }!!.events.single().title).isEqualTo("Northport v Southbay")
@@ -285,8 +279,7 @@ class SportsGuideTest {
             val first = sports()
             assertThat(first.offered.value).isFalse()
             assertThat(first.offered.first { it }).isTrue()
-            assertThat(first.schedule.value).isNull()
-            assertThat(queries.any { it.startsWith("SELECT * FROM channels") }).isFalse()
+            assertWithMessage("read for the page").that(first.schedule.value).isNull()
             assertThat(guideWasRead()).isTrue()
             assertThat(settings.sportsUntilMillis).isEqualTo(now + 90 * 60_000L)
 
@@ -295,7 +288,7 @@ class SportsGuideTest {
             val second = sports()
             assertThat(second.offered.value).isTrue()
             val watching = scope.launch { second.offered.collect { } }
-            kotlinx.coroutines.delay(400)
+            delay(400)
             assertThat(second.offered.value).isTrue()
             assertWithMessage("read again").that(guideWasRead()).isFalse()
 
@@ -309,11 +302,36 @@ class SportsGuideTest {
             queries.clear()
             val third = sports()
             val watchingNone = scope.launch { third.offered.collect { } }
-            kotlinx.coroutines.delay(400)
+            delay(400)
             assertThat(third.offered.value).isFalse()
             assertWithMessage("empty guide read again").that(guideWasRead()).isFalse()
             watchingNone.cancel()
         }
+    }
+
+    @Test
+    fun `once the sport that was found is over, the same guide is searched for more, and at once`() = runBlocking<Unit> {
+        guide(programme("harbour", "Northport v Southbay", 0, 90))
+        assertThat(hasEntry()).isTrue()
+        settings.sportsUntilMillis = now - 1
+        withTimeout(20_000) {
+            val next = sports(settledMillis = 60_000)
+            assertThat(next.offered.value).isFalse()
+            assertThat(next.offered.first { it }).isTrue()
+        }
+        assertThat(settings.sportsUntilMillis).isEqualTo(now + 90 * 60_000L)
+    }
+
+    @Test
+    fun `a channel goes by the first of its guides that has anything on, and so do the page and its entry`() = runBlocking<Unit> {
+        db.channels().upsertAll(listOf(channel(6, "Coast", "s", "coast").copy(matchedEpgId = "other")))
+        guide(programme("coast", "The News", -60, -30, category = "News"), programme("other", "Northport v Southbay", 0, 90))
+        assertThat(titles()).containsExactly("Northport v Southbay")
+        assertThat(hasEntry()).isTrue()
+        // That guide is an hour early, so the news is still on.
+        settings.setEpgOffset("coast", 60)
+        assertThat(titles()).isEmpty()
+        assertThat(hasEntry()).isFalse()
     }
 
     @Test
@@ -373,7 +391,6 @@ class SportsGuideTest {
         var near = 0
         var events = emptyList<SportEvent>()
         val soon = measureTimeMillis { near = sports.schedule.first { it != null }!!.events.size }
-        sports.loadThroughDays(14)
         val millis = soon + measureTimeMillis { events = sports.schedule.first { it?.complete == true }!!.events }
         println("$near events in $soon ms, all ${events.size} in $millis ms, ${queries.size} queries")
 
@@ -396,5 +413,10 @@ class SportsGuideTest {
                 assertWithMessage(sql).that(steps.any { "programmes USING INTEGER PRIMARY KEY" in it }).isTrue()
             }
         }
+
+        // The entry only needs to know that there is any.
+        queries.clear()
+        assertThat(hasEntry()).isTrue()
+        assertThat(queries.count { "category NOT IN" in it }).isEqualTo(1)
     }
 }

@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Udfyld</string>
     <string name="player_aspect_stretch">Stræk</string>
     <string name="player_aspect_ratio_title">Billedformat</string>
+    <string name="player_skipped_title">Sprang %1$s over</string>
+    <string name="player_skipped_body">Kanalen startede ikke.</string>
+    <string name="player_skipped_copy_title">Skiftede til en anden kopi</string>
+    <string name="player_skipped_copy_body">Den forrige startede ikke.</string>
+    <string name="player_decoder_title">Dekoder til denne kanal</string>
+    <string name="player_decoder_default">Som i indstillingerne</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Til en kanal, der hakker eller har et forkert billede. Kanalen starter forfra, når du ændrer det. Kan din enhed ikke afspille den på den måde, bruger den den anden.</string>
+    <string name="player_decoder_now">I brug nu: %1$s</string>
     <string name="player_none_available">Intet tilgængeligt</string>
     <string name="player_subtitles_off">Fra</string>
     <string name="player_audio_off">Fra</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">Du har den nyeste version.</string>
     <string name="about_checking">Kontrollerer…</string>
     <string name="about_check_updates">Søg efter opdateringer</string>
+    <string name="about_tell_updates_title">Fortæl mig om nye versioner</string>
+    <string name="about_tell_updates_note">Når dette er slået fra, fortæller OpenTV dig kun om vigtige opdateringer, f.eks. sikkerhedsrettelser. Du kan altid selv søge her.</string>
+    <string name="update_important_note">Denne opdatering er vigtig, f.eks. af hensyn til sikkerheden. Derfor ser du den, selvom du ikke vil have besked om nye versioner.</string>
     <string name="about_what_is_title">Hvad det er</string>
     <string name="about_what_is_body">En gratis IPTV-afspiller med åben kildekode til Android TV, Fire TV og telefoner. Det er kun en afspiller – den leverer ikke kanaler; du forbinder den tjeneste, du allerede betaler for. Intet, du indtaster, forlader din enhed, bortset fra for at kommunikere med din egen udbyder.</string>
     <string name="about_built_open_title">Bygget i åbenhed</string>
@@ -1019,6 +1032,8 @@
     <string name="livetv_section_zapping">Kanalskift</string>
     <string name="livetv_zap_delay_title">Vent før indstilling</string>
     <string name="livetv_zap_delay_note">Kanalnavnet skifter med det samme; billedet venter så længe på et nyt tryk, så hvis du holder CH+ nede gennem ti kanaler, åbnes kun den, du stopper på. Kortere føles kvikkere; længere er mere skånsomt for en langsom boks.</string>
+    <string name="livetv_skip_dead_title">Spring kanaler over, der ikke starter</string>
+    <string name="livetv_skip_dead_note">Når en kanal ikke vil starte, prøver OpenTV en anden kopi af den, hvis du har en, og går derefter videre til næste kanal. Den stopper efter 10 i træk, og før, hvis din udbyder ikke kan nås.</string>
     <string name="livetv_zap_keys_note">I fuld skærm: Op/Ned (medmindre de har fået en anden funktion) eller CH+/CH− skifter kanal, taltasterne indtaster et kanalnummer, og fjernbetjeningens Last-tast (eller knappen Forrige kanal på bjælken) går tilbage til den forrige kanal. Knappen Nummer åbner et taltastatur.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Knapper på fjernbetjeningen</string>
@@ -1201,6 +1216,8 @@
     <string name="cast_playing_on">Afspilles på %1$s</string>
     <string name="cast_stop">Stop casting</string>
     <string name="cast_watch_here">Se her</string>
+    <string name="cast_subtitles_failed">Kunne ikke vise de undertekster på %1$s.</string>
+    <string name="cast_subtitles_inside">Undertekster i selve filmens fil kan ikke slås til herfra. Indlæs en undertekstfil i stedet.</string>
     <string name="cast_keep_phone">Hold telefonen på Wi-Fi. Den sender streamen videre til dit tv.</string>
     <string name="cast_fail_unreachable">Kunne ikke forbinde til %1$s.</string>
     <string name="cast_fail_provider">Din udbyder sendte ikke streamen.</string>

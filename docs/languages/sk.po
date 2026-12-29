@@ -4283,13 +4283,18 @@ msgstr "Keď prepnete kanál, názov sa zmení hneď, ale obraz takto dlho čak�
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Kratšie pôsobí svižnejšie. Dlhšie je šetrnejšie k pomalému boxu a k poskytovateľovi, ktorý povoľuje len jedno pripojenie."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, časť „{Changing channel}“"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "preskočiť ďalší automaticky nefunguje nefunkčný mŕtvy kanál nejde chyba načítanie offline nespustí"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV sa občas pozrie aj samo. Aplikáciu z Google Play aktualizuje Google Play, preto tam tlačidlo nie je."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "oznámenie upozornenie okno vyskakovacie správa automatická kontrola vypnúť zrušiť aktualizácia"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Keď vyjde novšia verzia, OpenTV pri ďalšom spustení ponúkne jej inštaláciu. Keď je to vypnuté, pozerá sa ďalej, ale upozorní vás len na dôležité aktualizácie, napríklad na bezpečnostné opravy."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Na televízore u niekoho, koho by takéto okno len zmiatlo."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "„{Check for updates}“ funguje tak či tak. Aplikáciu z Google Play aktualizuje Google Play, preto tam tento prepínač nie je."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "pád padá spadla zatvára sa sama prestala fungovať chyba hlásenie crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Šípky okolo „{Today}“ posúvajú program o deň dopredu a zase späť."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Začína sa dneškom a siaha až šesť dní dopredu, ak poskytovateľ toľko posiela."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Začína sa dneškom a siaha až šesť dní dopredu, ak poskytovateľ toľko posiela. V mriežke má každý čas, ktorý nie je dnešný, vedľa seba dátum."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "Pri živom TV si to OpenTV zapamätá."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "kodek hardvérový softvérový dekodér seká trhá zelený zlý obraz hd pre jeden kanál"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Lišta v prehrávači → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "„<a>{Prefer the software decoder}</a>“ robí to isté pre všetky kanály."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "štatistiky bitrate bitová rýchlosť dátový tok fps informácie"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>telefón a tablet</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Pošle film do televízora vo vašej Wi-Fi, rovnako ako pri <a>živom TV</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Telefón je potom diaľkovým ovládačom: pozastaviť, prejsť späť a dopredu a vybrať titulky alebo opraviť ich načasovanie."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

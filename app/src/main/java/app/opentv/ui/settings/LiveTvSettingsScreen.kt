@@ -68,6 +68,7 @@ fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
     val settings = graph.settings
     val scope = rememberCoroutineScope()
     val zapDelay by settings.zapDelayMillis.collectAsState()
+    val skipsDeadChannels by settings.skipsDeadChannels.collectAsState()
     val previewDelay by settings.previewDelayMillis.collectAsState()
     val previewVideo by settings.guidePreviewVideo.collectAsState()
     val liteMode by settings.liteMode.collectAsState()
@@ -109,6 +110,13 @@ fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
                     options = ZAP_DELAYS.map { it to delayLabel(it) },
                     selected = zapDelay,
                     onSelect = settings::setZapDelayMillis,
+                )
+                Spacer(Modifier.height(4.dp))
+                ToggleLine(
+                    title = stringResource(R.string.livetv_skip_dead_title),
+                    subtitle = stringResource(R.string.livetv_skip_dead_note),
+                    checked = skipsDeadChannels,
+                    onToggle = settings::setSkipsDeadChannels,
                 )
                 Spacer(Modifier.height(4.dp))
                 Note(stringResource(R.string.livetv_zap_keys_note))

@@ -4283,13 +4283,18 @@ msgstr "وقتی کانال را عوض می‌کنید، اسم فوراً عو
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "مکث کوتاه‌تر یعنی کانال‌ها تندتر عوض می‌شوند. مکث بلندتر برای باکس کند، و برای ارائه‌دهنده‌ای که فقط یک اتصال اجازه می‌دهد، بهتر است."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} ← {Live TV & reminders}، بخش {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}، ۱۵۰، ۳۵۰ یا ۷۰۰ میلی‌ثانیه، یا ۱٫۲ ثانیه"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "رد کردن بعدی خودکار کانال خراب کار نمی‌کند باز نمی‌شود قطع خطا بارگذاری آفلاین"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV گاهی خودش هم نگاه می‌کند. نسخه Google Play را خود Google Play به‌روز می‌کند، برای همین این دکمه آنجا نیست."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "اعلان پیام پنجره بازشو خودکار خاموش غیرفعال به‌روزرسانی آپدیت مزاحم یادآوری"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "وقتی نسخه جدیدتری باشد، OpenTV در اجرای بعدی پیشنهاد نصب آن را می‌دهد. اگر خاموش باشد، همچنان نگاه می‌کند، اما فقط درباره به‌روزرسانی‌های مهم، مانند اصلاحات امنیتی، خبر می‌دهد."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "روی تلویزیون کسی که چنین پنجره‌ای فقط گیجش می‌کند."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "«{Check for updates}» در هر دو حالت کار می‌کند. نسخه Google Play را خود Google Play به‌روز می‌کند، برای همین این گزینه آنجا نیست."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "بسته می‌شود خودبه‌خود می‌پرد کرش خطا گزارش مشکل از کار می‌افتد crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "پیکان‌های کنار «{Today}» راهنما را یک روز جلو می‌برند و برمی‌گردانند."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "از امروز شروع می‌شود و تا شش روز جلو می‌رود، اگر ارائه‌دهنده شما این‌قدر بفرستد."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "از امروز شروع می‌شود و تا شش روز جلو می‌رود، اگر ارائه‌دهنده شما این‌قدر بفرستد. در شبکه راهنما، کنار هر ساعتی که برای امروز نیست، تاریخ آن نوشته می‌شود."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV آن را برای پخش زنده به خاطر می‌سپارد."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "کدک رمزگشا سخت‌افزاری نرم‌افزاری گیر می‌کند تکه‌تکه لگ سبز تصویر خراب hd برای هر کانال"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "نوار پخش‌کننده ← {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "«<a>{Prefer the software decoder}</a>» همین کار را برای همه کانال‌ها می‌کند."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "آمار بیت‌ریت اطلاعات پخش کیفیت stats نوشته عدد"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>گوشی و تبلت</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "فیلم را به تلویزیونی روی Wi-Fi شما می‌فرستد، مثل <a>پخش زنده</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "در این حالت گوشی کنترل از راه دور است: مکث، عقب و جلو رفتن، و انتخاب زیرنویس یا تنظیم زمان آن."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

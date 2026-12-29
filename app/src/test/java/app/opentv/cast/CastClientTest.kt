@@ -99,7 +99,8 @@ class CastClientTest {
         client.await { it.playerState == CastPlayerState.PLAYING }
         client.seek(90.0)
         assertThat(client.await { it.positionSeconds == 90.0 }.positionSeconds).isEqualTo(90.0)
-        assertThat(receiver.last("SEEK").second["resumeState"]!!.jsonPrimitive.content).isEqualTo("PLAYBACK_START")
+        // Nothing about playing: a film that is paused stays paused.
+        assertThat(receiver.last("SEEK").second["resumeState"]).isNull()
         client.setVolume(0.25)
         assertThat(client.await { it.volume == 0.25 }.volume).isEqualTo(0.25)
         assertThat(receiver.last("SET_VOLUME").first.destination).isEqualTo("receiver-0")

@@ -4283,13 +4283,18 @@ msgstr "Khi bạn đổi kênh, tên đổi ngay, còn hình chờ chừng này 
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Ngắn thì có cảm giác nhanh nhạy hơn. Dài thì đỡ cho box chậm, và cho nhà cung cấp chỉ cho một kết nối."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, trong {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 giây"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "bỏ qua kênh tiếp theo tự động kênh hỏng không xem được không chạy không tải lỗi ngoại tuyến"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV thỉnh thoảng cũng tự tìm. Ứng dụng từ Google Play do Google Play cập nhật, nên không có nút này."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "thông báo tin nhắn cửa sổ bật lên tự động kiểm tra tắt dừng cập nhật làm phiền nhắc nhở"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Khi có phiên bản mới hơn, OpenTV đề nghị cài đặt ở lần mở tiếp theo. Khi tắt, ứng dụng vẫn tìm, nhưng chỉ báo cho bạn các bản cập nhật quan trọng, chẳng hạn bản vá bảo mật."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Trên TV của người chỉ thấy bối rối trước một cửa sổ như vậy."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "“{Check for updates}” hoạt động trong cả hai trường hợp. Ứng dụng từ Google Play do Google Play cập nhật, nên không có công tắc này."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "bị văng tự thoát tự đóng ngừng hoạt động lỗi báo lỗi crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Mũi tên ở hai bên “{Today}” dời lịch phát tới một ngày, hoặc lùi lại một ngày."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Lịch bắt đầu từ hôm nay và kéo dài tối đa sáu ngày tới, nếu nhà cung cấp gửi đến chừng đó."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Lịch bắt đầu từ hôm nay và kéo dài tối đa sáu ngày tới, nếu nhà cung cấp gửi đến chừng đó. Trong dạng lưới, mỗi giờ không thuộc hôm nay đều có ngày bên cạnh."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV ghi nhớ cho truyền hình trực tiếp."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "codec phần cứng phần mềm bộ giải mã giật lag đứng hình xanh lá sai hình hd từng kênh"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Thanh trong trình phát → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>” cũng làm như vậy cho mọi kênh."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "thống kê bitrate thông tin thong ke tắt ẩn"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>điện thoại và máy tính bảng</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Gửi phim lên TV cùng Wi-Fi, giống như với <a>truyền hình trực tiếp</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Khi đó điện thoại là điều khiển từ xa: tạm dừng, tua lại và tua tới, chọn phụ đề hoặc chỉnh thời gian của phụ đề."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

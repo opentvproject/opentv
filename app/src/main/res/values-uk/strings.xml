@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Заповнити</string>
     <string name="player_aspect_stretch">Розтягнути</string>
     <string name="player_aspect_ratio_title">Співвідношення сторін</string>
+    <string name="player_skipped_title">Пропущено: %1$s</string>
+    <string name="player_skipped_body">Канал не запустився.</string>
+    <string name="player_skipped_copy_title">Перемкнено на іншу копію</string>
+    <string name="player_skipped_copy_body">Попередня не запустилася.</string>
+    <string name="player_decoder_title">Декодер для цього каналу</string>
+    <string name="player_decoder_default">Як у налаштуваннях</string>
+    <string name="player_decoder_hardware">Апаратний</string>
+    <string name="player_decoder_software">Програмний</string>
+    <string name="player_decoder_note">Для каналу, який підвисає або показує неправильне зображення. Після зміни канал запускається заново. Якщо ваш пристрій не може відтворити його так, він використовує інший.</string>
+    <string name="player_decoder_now">Зараз використовується: %1$s</string>
     <string name="player_none_available">Немає доступних</string>
     <string name="player_subtitles_off">Вимкнено</string>
     <string name="player_audio_off">Вимкнено</string>
@@ -356,6 +366,9 @@
     <string name="about_up_to_date">У вас найновіша версія.</string>
     <string name="about_checking">Перевірка…</string>
     <string name="about_check_updates">Перевірити оновлення</string>
+    <string name="about_tell_updates_title">Повідомляти про нові версії</string>
+    <string name="about_tell_updates_note">Якщо вимкнено, OpenTV повідомляє лише про важливі оновлення, наприклад виправлення безпеки. Тут ви завжди можете перевірити самі.</string>
+    <string name="update_important_note">Це оновлення важливе, наприклад для безпеки. Тому ви бачите його, хоча не хочете повідомлень про нові версії.</string>
     <string name="about_what_is_title">Що це таке</string>
     <string name="about_what_is_body">Безкоштовний IPTV-плеєр з відкритим кодом для Android TV, Fire TV та телефонів. Це лише плеєр — він не надає канали; ви підключаєте службу, за яку вже платите. Ніщо з введеного вами не залишає ваш пристрій, окрім зв\'язку з вашим провайдером.</string>
     <string name="about_built_open_title">Створюється відкрито</string>
@@ -1051,6 +1064,8 @@
     <string name="livetv_section_zapping">Перемикання каналів</string>
     <string name="livetv_zap_delay_title">Затримка перед увімкненням</string>
     <string name="livetv_zap_delay_note">Назва каналу змінюється одразу, а зображення чекає стільки часу на наступне натискання — тож якщо утримувати CH+ на десяти каналах, відкриється лише той, на якому ви зупинитеся. Коротше — швидший відгук; довше — легше для повільної приставки.</string>
+    <string name="livetv_skip_dead_title">Пропускати канали, які не запускаються</string>
+    <string name="livetv_skip_dead_note">Коли канал не запускається, OpenTV пробує іншу його копію, якщо вона у вас є, а потім переходить до наступного каналу. Після 10 поспіль він зупиняється, а якщо провайдер недоступний, то раніше.</string>
     <string name="livetv_zap_keys_note">У повноекранному режимі: Вгору/Вниз (якщо їм не призначено іншу дію) або CH+/CH− перемикають канал, цифрові кнопки вводять номер каналу, а кнопка Last на пульті (або кнопка «Попередній канал» на панелі) повертає до попереднього каналу. Кнопка «Номер» відкриває цифрову панель.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Кнопки пульта</string>
@@ -1239,6 +1254,8 @@
     <string name="cast_playing_on">Відтворюється на %1$s</string>
     <string name="cast_stop">Зупинити трансляцію</string>
     <string name="cast_watch_here">Дивитися тут</string>
+    <string name="cast_subtitles_failed">Не вдалося показати ці субтитри на %1$s.</string>
+    <string name="cast_subtitles_inside">Субтитри всередині самого файлу фільму звідси не ввімкнути. Натомість завантажте файл субтитрів.</string>
     <string name="cast_keep_phone">Не вимикайте Wi-Fi на телефоні. Він передає потік на телевізор.</string>
     <string name="cast_fail_unreachable">Не вдалося підключитися до %1$s.</string>
     <string name="cast_fail_provider">Провайдер не надіслав потік.</string>

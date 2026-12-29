@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Ausfüllen</string>
     <string name="player_aspect_stretch">Strecken</string>
     <string name="player_aspect_ratio_title">Seitenverhältnis</string>
+    <string name="player_skipped_title">%1$s übersprungen</string>
+    <string name="player_skipped_body">Der Sender ist nicht gestartet.</string>
+    <string name="player_skipped_copy_title">Zu einer anderen Kopie gewechselt</string>
+    <string name="player_skipped_copy_body">Die vorherige ist nicht gestartet.</string>
+    <string name="player_decoder_title">Decoder für diesen Sender</string>
+    <string name="player_decoder_default">Wie in den Einstellungen</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Für einen Sender, der ruckelt oder ein falsches Bild zeigt. Der Sender startet neu, wenn du das änderst. Kann dein Gerät ihn so nicht abspielen, nimmt es den anderen Decoder.</string>
+    <string name="player_decoder_now">Gerade in Gebrauch: %1$s</string>
     <string name="player_none_available">Keine verfügbar</string>
     <string name="player_subtitles_off">Aus</string>
     <string name="player_audio_off">Aus</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">Du hast die neueste Version.</string>
     <string name="about_checking">Wird geprüft…</string>
     <string name="about_check_updates">Nach Updates suchen</string>
+    <string name="about_tell_updates_title">Über neue Versionen informieren</string>
+    <string name="about_tell_updates_note">Ist das aus, meldet OpenTV dir nur wichtige Updates, zum Beispiel für die Sicherheit. Selbst nachsehen kannst du hier jederzeit.</string>
+    <string name="update_important_note">Dieses Update ist wichtig, zum Beispiel für die Sicherheit. Deshalb siehst du es, obwohl du nicht über neue Versionen informiert werden möchtest.</string>
     <string name="about_what_is_title">Was es ist</string>
     <string name="about_what_is_body">Ein kostenloser Open-Source-IPTV-Player für Android TV, Fire TV und Smartphones. Er ist nur ein Player — er liefert keine Sender; du verbindest den Dienst, den du bereits bezahlst. Nichts, was du eingibst, verlässt dein Gerät, außer um mit deinem eigenen Anbieter zu kommunizieren.</string>
     <string name="about_built_open_title">Offen entwickelt</string>
@@ -1019,6 +1032,8 @@
     <string name="livetv_section_zapping">Sender wechseln</string>
     <string name="livetv_zap_delay_title">Warten vor dem Umschalten</string>
     <string name="livetv_zap_delay_note">Der Sendername wechselt sofort; das Bild wartet so lange auf einen weiteren Tastendruck. Hältst du CH+ über zehn Sender gedrückt, wird nur der geöffnet, bei dem du aufhörst. Kürzer fühlt sich flotter an; länger schont eine langsame Box.</string>
+    <string name="livetv_skip_dead_title">Sender überspringen, die nicht starten</string>
+    <string name="livetv_skip_dead_note">Startet ein Sender nicht, versucht OpenTV eine andere Kopie davon, falls du eine hast, und geht dann zum nächsten Sender weiter. Nach 10 hintereinander hört es auf, und früher, wenn dein Anbieter nicht erreichbar ist.</string>
     <string name="livetv_zap_keys_note">Im Vollbild: Hoch/Runter (sofern nicht anders belegt) oder CH+/CH− wechseln den Sender, Zifferntasten geben eine Sendernummer ein, und die Taste „Last“ der Fernbedienung (oder die Schaltfläche „Letzter Sender“ in der Leiste) springt zum vorherigen Sender zurück. Die Schaltfläche „Nummer“ öffnet ein Ziffernfeld.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tasten der Fernbedienung</string>
@@ -1201,6 +1216,8 @@
     <string name="cast_playing_on">Läuft auf %1$s</string>
     <string name="cast_stop">Streamen beenden</string>
     <string name="cast_watch_here">Hier ansehen</string>
+    <string name="cast_subtitles_failed">Diese Untertitel konnten auf %1$s nicht angezeigt werden.</string>
+    <string name="cast_subtitles_inside">Untertitel, die in der Filmdatei selbst stecken, lassen sich von hier aus nicht einschalten. Lade stattdessen eine Untertiteldatei.</string>
     <string name="cast_keep_phone">Lass dieses Handy im WLAN. Es reicht den Stream an deinen Fernseher weiter.</string>
     <string name="cast_fail_unreachable">Verbindung zu %1$s nicht möglich.</string>
     <string name="cast_fail_provider">Dein Anbieter hat den Stream nicht gesendet.</string>

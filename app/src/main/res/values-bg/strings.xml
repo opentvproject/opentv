@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Запълване</string>
     <string name="player_aspect_stretch">Разтягане</string>
     <string name="player_aspect_ratio_title">Съотношение на страните</string>
+    <string name="player_skipped_title">Пропуснат: %1$s</string>
+    <string name="player_skipped_body">Каналът не тръгна.</string>
+    <string name="player_skipped_copy_title">Превключено към друго копие</string>
+    <string name="player_skipped_copy_body">Предишното не тръгна.</string>
+    <string name="player_decoder_title">Декодер за този канал</string>
+    <string name="player_decoder_default">Както в настройките</string>
+    <string name="player_decoder_hardware">Хардуерен</string>
+    <string name="player_decoder_software">Софтуерен</string>
+    <string name="player_decoder_note">За канал, който насича или показва грешна картина. Каналът започва отначало, когато промените това. Ако устройството ви не може да го възпроизведе така, използва другия.</string>
+    <string name="player_decoder_now">Използва се в момента: %1$s</string>
     <string name="player_none_available">Няма налични</string>
     <string name="player_subtitles_off">Изключени</string>
     <string name="player_audio_off">Изключени</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">Използвате най-новата версия.</string>
     <string name="about_checking">Проверка…</string>
     <string name="about_check_updates">Проверка за актуализации</string>
+    <string name="about_tell_updates_title">Съобщаване за нови версии</string>
+    <string name="about_tell_updates_note">Ако е изключено, OpenTV ви съобщава само за важни актуализации, например свързани със сигурността. Винаги можете да проверите сами тук.</string>
+    <string name="update_important_note">Тази актуализация е важна, например за сигурността. Затова я виждате, въпреки че не искате да ви се съобщава за нови версии.</string>
     <string name="about_what_is_title">Какво представлява</string>
     <string name="about_what_is_body">Безплатен, с отворен код IPTV плейър за Android TV, Fire TV и телефони. Той е само плейър — не предоставя канали; вие свързвате услугата, за която вече плащате. Нищо, което въвеждате, не напуска устройството ви, освен за да комуникира с вашия доставчик.</string>
     <string name="about_built_open_title">Изграден публично</string>
@@ -1020,6 +1033,8 @@
     <string name="livetv_section_zapping">Смяна на канал</string>
     <string name="livetv_zap_delay_title">Изчакване преди превключване</string>
     <string name="livetv_zap_delay_note">Името на канала се сменя веднага; картината изчаква толкова за следващо натискане, така че ако задържите CH+ през десет канала, се отваря само този, на който спрете. По-кратко е по-бързо; по-дълго щади бавна приставка.</string>
+    <string name="livetv_skip_dead_title">Пропускане на канали, които не тръгват</string>
+    <string name="livetv_skip_dead_note">Когато някой канал не тръгне, OpenTV опитва друго негово копие, ако имате такова, и след това преминава към следващия канал. Спира след 10 поредни, а и по-рано, ако доставчикът ви е недостъпен.</string>
     <string name="livetv_zap_keys_note">На цял екран: Нагоре/Надолу (освен ако не са пренастроени) или CH+/CH− сменят канала, цифровите бутони въвеждат номер на канал, а бутонът Last на дистанционното (или бутонът Предишен канал в лентата) връща към предишния канал. Бутонът Номер отваря цифрова клавиатура.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Бутони на дистанционното</string>
@@ -1202,6 +1217,8 @@
     <string name="cast_playing_on">Възпроизвежда се на %1$s</string>
     <string name="cast_stop">Спиране на предаването</string>
     <string name="cast_watch_here">Гледай тук</string>
+    <string name="cast_subtitles_failed">Тези субтитри не можаха да се покажат на %1$s.</string>
+    <string name="cast_subtitles_inside">Субтитрите в самия файл на филма не могат да се включат оттук. Вместо това заредете файл със субтитри.</string>
     <string name="cast_keep_phone">Дръжте телефона свързан с Wi-Fi. Той препраща потока към телевизора.</string>
     <string name="cast_fail_unreachable">Неуспешно свързване с %1$s.</string>
     <string name="cast_fail_provider">Доставчикът не изпрати потока.</string>

@@ -11,6 +11,7 @@ import android.media.MediaCodecList
 import android.os.Build
 import app.opentv.core.AppSettings
 import app.opentv.core.DeviceMemory
+import app.opentv.player.PlaybackErrors
 import app.opentv.ui.COMPACT_WIDTH_DP
 
 /**
@@ -111,13 +112,10 @@ object MultiviewCapability {
  * rather than a generic "this channel didn't start" that sends them hunting for a broken channel.
  */
 object MultiviewErrors {
-    /** HTTP answers panels give a client over its stream allowance. */
-    private val LIMIT_CODES = setOf(401, 403, 429, 456, 458, 503, 509)
-
     /**
      * True when a tile's failure is most likely the account's connection limit: a refusal of the
      * kind panels use for that, while other tiles from the same provider are already playing.
      */
     fun likelyConnectionLimit(httpCode: Int?, otherTilesPlayingFromSameSource: Int): Boolean =
-        otherTilesPlayingFromSameSource > 0 && httpCode in LIMIT_CODES
+        otherTilesPlayingFromSameSource > 0 && httpCode in PlaybackErrors.LIMIT_CODES
 }

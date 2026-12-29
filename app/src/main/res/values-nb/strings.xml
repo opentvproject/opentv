@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Fyll</string>
     <string name="player_aspect_stretch">Strekk</string>
     <string name="player_aspect_ratio_title">Bildeforhold</string>
+    <string name="player_skipped_title">Hoppet over %1$s</string>
+    <string name="player_skipped_body">Kanalen startet ikke.</string>
+    <string name="player_skipped_copy_title">Byttet til en annen kopi</string>
+    <string name="player_skipped_copy_body">Den forrige startet ikke.</string>
+    <string name="player_decoder_title">Dekoder for denne kanalen</string>
+    <string name="player_decoder_default">Som i innstillingene</string>
+    <string name="player_decoder_hardware">Maskinvare</string>
+    <string name="player_decoder_software">Programvare</string>
+    <string name="player_decoder_note">For en kanal som hakker eller har feil bilde. Kanalen starter på nytt når du endrer dette. Kan ikke enheten din spille den slik, bruker den den andre.</string>
+    <string name="player_decoder_now">I bruk nå: %1$s</string>
     <string name="player_none_available">Ingen tilgjengelig</string>
     <string name="player_subtitles_off">Av</string>
     <string name="player_audio_off">Av</string>
@@ -348,6 +358,9 @@
     <string name="about_up_to_date">Du har den nyeste versjonen.</string>
     <string name="about_checking">Sjekker…</string>
     <string name="about_check_updates">Se etter oppdateringer</string>
+    <string name="about_tell_updates_title">Fortell meg om nye versjoner</string>
+    <string name="about_tell_updates_note">Når dette er av, forteller OpenTV deg bare om viktige oppdateringer, for eksempel sikkerhetsrettelser. Du kan alltid se etter selv her.</string>
+    <string name="update_important_note">Denne oppdateringen er viktig, for eksempel for sikkerheten. Derfor ser du den selv om du ikke vil ha beskjed om nye versjoner.</string>
     <string name="about_what_is_title">Hva det er</string>
     <string name="about_what_is_body">En gratis IPTV-spiller med åpen kildekode for Android TV, Fire TV og mobiler. Det er bare en spiller — den leverer ikke kanaler; du kobler til tjenesten du allerede betaler for. Ingenting du skriver inn forlater enheten din, bortsett fra for å snakke med din egen leverandør.</string>
     <string name="about_built_open_title">Bygget i åpenhet</string>
@@ -1019,6 +1032,8 @@
     <string name="livetv_section_zapping">Kanalbytte</string>
     <string name="livetv_zap_delay_title">Vent før kanalen åpnes</string>
     <string name="livetv_zap_delay_note">Kanalnavnet endres med en gang; bildet venter så lenge på et nytt trykk, så holder du inne CH+ gjennom ti kanaler, åpnes bare den du stopper på. Kortere føles kvikkere; lengre er snillere mot en treg boks.</string>
+    <string name="livetv_skip_dead_title">Hopp over kanaler som ikke starter</string>
+    <string name="livetv_skip_dead_note">Når en kanal ikke vil starte, prøver OpenTV en annen kopi av den hvis du har en, og går så videre til neste kanal. Den stopper etter 10 på rad, og før det hvis leverandøren din ikke kan nås.</string>
     <string name="livetv_zap_keys_note">I fullskjerm: Opp/Ned (med mindre de har fått en annen funksjon) eller CH+/CH− bytter kanal, talltastene skriver et kanalnummer, og Last-tasten på fjernkontrollen (eller Forrige kanal-knappen på linjen) går tilbake til kanalen før. Nummer-knappen åpner et talltastatur.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Knapper på fjernkontrollen</string>
@@ -1201,6 +1216,8 @@
     <string name="cast_playing_on">Spilles av på %1$s</string>
     <string name="cast_stop">Stopp casting</string>
     <string name="cast_watch_here">Se her</string>
+    <string name="cast_subtitles_failed">Kunne ikke vise de undertekstene på %1$s.</string>
+    <string name="cast_subtitles_inside">Undertekster inne i selve filmfilen kan ikke slås på herfra. Last inn en undertekstfil i stedet.</string>
     <string name="cast_keep_phone">Hold telefonen på Wi-Fi. Den sender strømmen videre til TV-en.</string>
     <string name="cast_fail_unreachable">Kunne ikke koble til %1$s.</string>
     <string name="cast_fail_provider">Leverandøren din sendte ikke strømmen.</string>

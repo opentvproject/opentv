@@ -127,6 +127,16 @@
     <string name="player_aspect_fill">Ispuni</string>
     <string name="player_aspect_stretch">Rastegni</string>
     <string name="player_aspect_ratio_title">Format slike</string>
+    <string name="player_skipped_title">Preskočeno: %1$s</string>
+    <string name="player_skipped_body">Kanal se nije pokrenuo.</string>
+    <string name="player_skipped_copy_title">Prebačeno na drugu kopiju</string>
+    <string name="player_skipped_copy_body">Prethodna se nije pokrenula.</string>
+    <string name="player_decoder_title">Dekoder za ovaj kanal</string>
+    <string name="player_decoder_default">Kao u postavkama</string>
+    <string name="player_decoder_hardware">Hardverski</string>
+    <string name="player_decoder_software">Softverski</string>
+    <string name="player_decoder_note">Za kanal koji trza ili ima pogrešnu sliku. Kanal se pokreće ispočetka kad ovo promijenite. Ako ga vaš uređaj ne može tako reproducirati, koristi onaj drugi.</string>
+    <string name="player_decoder_now">Trenutačno u upotrebi: %1$s</string>
     <string name="player_none_available">Ništa dostupno</string>
     <string name="player_subtitles_off">Isključeno</string>
     <string name="player_audio_off">Isključeno</string>
@@ -352,6 +362,9 @@
     <string name="about_up_to_date">Koristite najnoviju verziju.</string>
     <string name="about_checking">Provjera…</string>
     <string name="about_check_updates">Provjeri ažuriranja</string>
+    <string name="about_tell_updates_title">Obavijesti me o novim verzijama</string>
+    <string name="about_tell_updates_note">Kad je ovo isključeno, OpenTV vas obavještava samo o važnim ažuriranjima, poput sigurnosnih ispravaka. Ovdje uvijek možete provjeriti i sami.</string>
+    <string name="update_important_note">Ovo je ažuriranje važno, primjerice zbog sigurnosti. Zato ga vidite iako ne želite obavijesti o novim verzijama.</string>
     <string name="about_what_is_title">Što je ovo</string>
     <string name="about_what_is_body">Besplatan, open-source IPTV player za Android TV, Fire TV i telefone. To je samo player — ne isporučuje kanale; povezujete uslugu koju već plaćate. Ništa što unesete ne napušta vaš uređaj, osim za komunikaciju s vašim pružateljem usluge.</string>
     <string name="about_built_open_title">Razvijen otvoreno</string>
@@ -1036,6 +1049,8 @@
     <string name="livetv_section_zapping">Promjena kanala</string>
     <string name="livetv_zap_delay_title">Čekanje prije ugađanja</string>
     <string name="livetv_zap_delay_note">Naziv kanala mijenja se odmah; slika ovoliko čeka na sljedeći pritisak, pa ako držite CH+ kroz deset kanala, otvara se samo onaj na kojem stanete. Kraće djeluje brže, a duže je blaže prema sporom uređaju.</string>
+    <string name="livetv_skip_dead_title">Preskoči kanale koji se ne pokreću</string>
+    <string name="livetv_skip_dead_note">Kad se kanal ne pokrene, OpenTV isprobava drugu njegovu kopiju ako je imate, a zatim prelazi na sljedeći kanal. Staje nakon 10 zaredom, a i ranije ako pružatelj usluge nije dostupan.</string>
     <string name="livetv_zap_keys_note">Na cijelom zaslonu: Gore/Dolje (osim ako im nije dodijeljena druga radnja) ili CH+/CH− mijenjaju kanal, brojčane tipke upisuju broj kanala, a tipka Last na daljinskom (ili gumb Prethodni kanal na traci) vraća na prethodni kanal. Gumb Broj otvara brojčanu tipkovnicu.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tipke daljinskog</string>
@@ -1221,6 +1236,8 @@
     <string name="cast_playing_on">Reproducira se na %1$s</string>
     <string name="cast_stop">Zaustavi emitiranje</string>
     <string name="cast_watch_here">Gledaj ovdje</string>
+    <string name="cast_subtitles_failed">Te titlove nije bilo moguće prikazati na uređaju %1$s.</string>
+    <string name="cast_subtitles_inside">Titlovi unutar same datoteke filma ne mogu se uključiti odavde. Umjesto toga učitajte datoteku s titlovima.</string>
     <string name="cast_keep_phone">Ostavite telefon na Wi-Fi-ju. On prosljeđuje stream vašem TV-u.</string>
     <string name="cast_fail_unreachable">Povezivanje s %1$s nije uspjelo.</string>
     <string name="cast_fail_provider">Vaš pružatelj nije poslao stream.</string>

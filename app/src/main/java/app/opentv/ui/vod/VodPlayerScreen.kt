@@ -149,6 +149,10 @@ import app.opentv.player.ServedStream
 import app.opentv.player.Standstill
 import app.opentv.player.applyLook
 import app.opentv.player.isExternalSubtitle
+import app.opentv.ui.cast.CastOverlay
+import app.opentv.ui.cast.CastSheet
+import app.opentv.ui.cast.SubtitlesAway
+import app.opentv.ui.cast.forCast
 import app.opentv.ui.player.SheetRow
 import app.opentv.ui.player.TuningPage
 import app.opentv.ui.player.TuningSheet
@@ -246,9 +250,21 @@ fun VodPlayerScreen(
     var skipTimesOpen by remember { mutableStateOf(false) }
     var markedIntroStart by remember(mediaKey) { mutableStateOf<Long?>(null) }
     var skipRevision by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val castManager = remember { graph.castManager }
+    // Whether this is what has been given to the television. Something else may be on there until then, or all
+    // the time while a recording plays here, and is no business of this page.
+    var givenAway by remember(mediaKey) { mutableStateOf(false) }
+    val onTelevision by castManager.state.collectAsState()
+    val castState = if (givenAway) onTelevision else app.opentv.cast.CastState.Idle
+    fun isAway() = givenAway && castManager.state.value !is app.opentv.cast.CastState.Idle
+
     // Subtitle files added to the title, and looking for some online.
     val added = remember(mediaKey) {
-        AddedSubtitles(context, graph.subtitles, scope, mediaKey, controller::setExternalSubtitle, controller::selectTrack)
+        AddedSubtitles(
+            context, graph.subtitles, scope, mediaKey,
+            showFile = { if (isAway()) castManager.showSubtitle(it.forCast()) else controller.setExternalSubtitle(it) },
+            showTrack = controller::selectTrack,
+        )
     }
     var findingSubtitles by remember { mutableStateOf(false) }
     val subtitleSearch = remember(mediaKey) {
@@ -258,9 +274,11 @@ fun VodPlayerScreen(
             onDone = { findingSubtitles = false },
         )
     }
-    fun isSheetOpen() = tuning != null || skipTimesOpen || findingSubtitles
+    val castSheet = remember { CastSheet() }
+    fun isSheetOpen() = tuning != null || skipTimesOpen || findingSubtitles || castSheet.page != null
     val sheetOpen = isSheetOpen()
-    fun closeSheet() { tuning = null; skipTimesOpen = false; findingSubtitles = false }
+    fun closeSheet() { tuning = null; skipTimesOpen = false; findingSubtitles = false; castSheet.close() }
+    fun findSubtitles() { findingSubtitles = true; subtitleSearch.open() }
     val panelFocus = remember { FocusRequester() }
     var positionMs by remember { mutableLongStateOf(0L) }
     var durationMs by remember { mutableLongStateOf(0L) }
@@ -344,13 +362,6 @@ fun VodPlayerScreen(
 
     // Casting: phones and tablets only.
     val castAvailable = fromProvider && remember { !context.isTelevisionDevice() }
-    val castManager = remember { graph.castManager }
-    // Whether this is what has been given to the television. Something else may be on there until then, or all
-    // the time while a recording plays here, and is no business of this page.
-    var givenAway by remember(mediaKey) { mutableStateOf(false) }
-    val onTelevision by castManager.state.collectAsState()
-    val castState = if (givenAway) onTelevision else app.opentv.cast.CastState.Idle
-    fun isAway() = givenAway && castManager.state.value !is app.opentv.cast.CastState.Idle
 
     // An episode, of a provider or an add-on. It has a season to mark an intro for, and one after it.
     var isEpisode by remember(mediaKey) { mutableStateOf(mediaKey.startsWith("ep:")) }
@@ -470,6 +481,9 @@ fun VodPlayerScreen(
             else -> showExternalSubtitleDialog = true
         }
     }
+
+    // The same for as long as it is on a television. A channel only has what is in it.
+    val away = remember(mediaKey) { SubtitlesAway(castManager, controller, added, ::findSubtitles, ::launchExternalSubtitlePicker).takeIf { !isChannel } }
 
     /** How far somebody has got who leaves at [positionMillis]: nobody has to carry on with the credits. */
     fun reached(positionMillis: Long, durationMillis: Long): Long =
@@ -604,6 +618,7 @@ fun VodPlayerScreen(
 
     fun castTo(device: app.opentv.cast.CastDevice, at: Long) {
         val duration = controller.player.duration
+        val subtitles = away?.going()
         castAtMs = at
         givenAway = true
         showResume = false
@@ -624,6 +639,8 @@ fun VodPlayerScreen(
                 startMillis = at,
                 lengthMillis = duration.coerceAtLeast(0L),
                 served = served?.anew(),
+                subtitles = subtitles?.first ?: app.opentv.cast.CastSubtitles(),
+                subtitleOfItsOwn = subtitles?.second,
                 // Runs even if this screen has gone: the place reached on the television is kept.
                 onStopped = { positionMillis, durationMillis ->
                     val reached = plan.reached(positionMillis)
@@ -675,6 +692,7 @@ fun VodPlayerScreen(
 
     val tracksKnown = tracks.groups.isNotEmpty()
     LaunchedEffect(mediaKey, tracksKnown) {
+        away?.known(tracks)
         if (tracksKnown && settings.subtitlesByItself.value) added.switchOn(tracks)
     }
 
@@ -998,8 +1016,7 @@ fun VodPlayerScreen(
                         onFindSubtitles = {
                             vodPanel = VodPanel.NONE
                             controlsVisible = false
-                            findingSubtitles = true
-                            subtitleSearch.open()
+                            findSubtitles()
                         },
                         onAddExternalSubtitle = {
                             vodPanel = VodPanel.NONE
@@ -1254,6 +1271,13 @@ fun VodPlayerScreen(
             )
         }
 
+        // The picture is on the television: this covers the (stopped) player until it comes back.
+        CastOverlay(castState, castSheet, away, onTap = ::closeSheet)
+        app.opentv.ui.cast.CastReturn(castState) {
+            begin(castAtMs)
+            away?.back()
+        }
+
         tuning?.let { page ->
             TuningSheet(page, controller, settings, Modifier.align(Alignment.CenterEnd))
         }
@@ -1273,9 +1297,6 @@ fun VodPlayerScreen(
             SubtitleSearchSheet(subtitleSearch, account, Modifier.align(Alignment.CenterEnd))
         }
 
-        // The picture is on the television: this covers the (stopped) player until it comes back.
-        app.opentv.ui.cast.CastOverlay(castState)
-        app.opentv.ui.cast.CastReturn(castState) { begin(castAtMs) }
         if (castPickerVisible) {
             app.opentv.ui.cast.CastPickerDialog(
                 onPick = { device ->

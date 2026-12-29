@@ -4283,13 +4283,18 @@ msgstr "Csatornaváltáskor a név azonnal változik, a kép viszont ennyit vár
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "A rövidebb pörgősebbnek érződik. A hosszabb kíméletesebb egy lassú boxhoz és az egyetlen kapcsolatot engedő szolgáltatóhoz."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, a {Changing channel} alatt"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "kihagyás átugrás következő automatikus halott nem működik nem indul nem tölt be hiba offline csatorna"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "Az OpenTV időnként magától is megnézi. A Google Playről származó alkalmazást a Google Play frissíti, ezért ott nincs ilyen gomb."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "értesítés üzenet ablak felugró automatikus ellenőrzés kikapcsolás letiltás frissítés emlékeztető"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Ha van újabb verzió, az OpenTV a következő indításkor felajánlja a telepítését. Kikapcsolva is megnézi, de csak a fontos frissítésekről szól, például a biztonsági javításokról."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Olyasvalaki tévéjén, akit egy ilyen ablak csak összezavarna."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "A „{Check for updates}” mindkét esetben működik. A Google Playről származó alkalmazást a Google Play frissíti, ezért ott nincs ilyen kapcsoló."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "összeomlik magától bezárul leáll kilép hiba jelentés crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "A „{Today}” körüli nyilak egy nappal előre- vagy visszaléptetik a műsorújságot."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "A mai nappal kezdődik, és legfeljebb hat napig megy előre, ha a szolgáltatója küld ennyit."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "A mai nappal kezdődik, és legfeljebb hat napig megy előre, ha a szolgáltatója küld ennyit. A rácson minden nem mai időpont mellett ott áll a dátuma."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "Élő TV-nél az OpenTV megjegyzi."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "kodek hardveres szoftveres dekóder akadozik szaggat lagg zöld rossz kép hd csatornánként"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "A lejátszó sávja → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "A „<a>{Prefer the software decoder}</a>” ugyanezt teszi minden csatornával."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "statisztika bitráta információ adatok felbontás"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>telefonon és táblagépen</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Átküldi a filmet egy tévére, amely ugyanazon a Wi-Fi-n van, ugyanúgy, mint az <a>élő TV-nél</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "A telefon ilyenkor a távirányító: szünet, vissza- és előreugrás, felirat kiválasztása vagy az időzítésének javítása."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode

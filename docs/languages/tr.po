@@ -4283,13 +4283,18 @@ msgstr "Kanal değiştirdiğinizde ad hemen değişir, ama görüntü yeni bir b
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Kısa süre daha çevik hissettirir. Uzun süre yavaş bir TV kutusunu ve tek bağlantıya izin veren sağlayıcıyı daha az yorar."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, “{Changing channel}” altında"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 sn"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "atla geç sonraki otomatik ölü çalışmıyor açılmıyor yüklenmiyor hata çevrimdışı kanal"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -5015,6 +5020,23 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV ara sıra kendisi de bakar. Google Play’den alınan uygulamayı Google Play günceller, bu yüzden orada bu düğme yoktur."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "bildirim mesaj pencere açılır otomatik denetim kapatma durdurma güncelleme uyarısı hatırlatma"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Daha yeni bir sürüm olduğunda OpenTV bir sonraki açılışta onu yüklemeyi önerir. Kapalıyken yine bakar, ama yalnızca güvenlik düzeltmeleri gibi önemli güncellemeleri bildirir."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Böyle bir pencerenin yalnızca kafasını karıştıracağı birinin TV’sinde."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "“{Check for updates}” her iki durumda da çalışır. Google Play’den alınan uygulamayı Google Play günceller, bu yüzden orada bu anahtar yoktur."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#if-opentv-closes-unexpectedly
 msgid "crash crashes crashed crashing closes itself stops working error bug report log"
 msgstr "çöküyor çöktü kendi kendine kapanıyor durdu çalışmıyor hata bildirim crash"
@@ -5143,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "“{Today}” düğmesinin iki yanındaki oklar rehberi birer gün ileri veya geri alır."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Bugünden başlar ve sağlayıcınız gönderiyorsa altı gün ilerisine kadar gider."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Bugünden başlar ve sağlayıcınız gönderiyorsa altı gün ilerisine kadar gider. Izgarada, bugüne ait olmayan her saatin yanında tarihi yazar."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5529,6 +5551,19 @@ msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV bunu canlı TV için aklında tutar."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "codec donanım yazılım kod çözücü takılıyor donuyor kasıyor yeşil yanlış görüntü hd kanal başına"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Oynatıcıdaki çubuk → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>” aynısını tüm kanallar için yapar."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#stats
 msgid "statistics bitrate info"
 msgstr "istatistik bit hızı bilgi bitrate fps stats ekrandaki yazıları rakamlar kaldırma"
@@ -5856,6 +5891,10 @@ msgstr "{Cast to TV} <em>telefon ve tablet</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Filmi <a>canlı TV’de</a> olduğu gibi Wi-Fi’nizdeki bir TV’ye gönderir."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Telefon o zaman kumandadır: duraklatma, geri ve ileri gitme, altyazı seçme veya zamanlamasını düzeltme."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
