@@ -31,8 +31,12 @@ class OwnSecretsTest {
     @Before
     fun setUp() = forgetOtherTests()
 
+    /** The settings as well: on GitHub every test after this one runs in the same process. */
     @After
-    fun tearDown() = ServiceLocator.resetForTests()
+    fun tearDown() {
+        ServiceLocator.resetForTests()
+        forgetOtherTests()
+    }
 
     @Test
     fun `whatever the viewer has typed in is known, and what comes with the app isn't theirs`() = runBlocking<Unit> {

@@ -46,9 +46,11 @@ class StartNoticesTest {
     @Before
     fun setUp() = forgetOtherTests()
 
+    /** The settings as well: on GitHub every test after this one runs in the same process. */
     @After
     fun tearDown() {
         ServiceLocator.resetForTests()
+        forgetOtherTests()
         CrashNotes.page = null
     }
 

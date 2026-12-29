@@ -39,8 +39,12 @@ class LiteModeSettingsTest {
         settings.setAppMode(AppMode.TV)
     }
 
+    /** The settings as well: on GitHub every test after this one runs in the same process. */
     @After
-    fun tearDown() = ServiceLocator.resetForTests()
+    fun tearDown() {
+        ServiceLocator.resetForTests()
+        forgetOtherTests()
+    }
 
     private fun word(id: Int) = app.getString(id)
     private fun says(id: Int) = word(id) in screen.texts()

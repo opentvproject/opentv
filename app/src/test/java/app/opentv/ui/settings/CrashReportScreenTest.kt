@@ -41,8 +41,12 @@ class CrashReportScreenTest {
     @Before
     fun setUp() = forgetOtherTests()
 
+    /** The settings as well: on GitHub every test after this one runs in the same process. */
     @After
-    fun tearDown() = ServiceLocator.resetForTests()
+    fun tearDown() {
+        ServiceLocator.resetForTests()
+        forgetOtherTests()
+    }
 
     private fun open(mode: AppMode) {
         graph.settings.setAppMode(mode)
