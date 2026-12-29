@@ -29,6 +29,8 @@
 - **The guide is lighter while it is being updated.** Every few programmes that came in made OpenTV read the whole
   page again, which kept a weak box busy. By @eugeneogongo. (#225)
 - **In Arabic and Persian, the arrows beside "Today" point the right way.**
+- **Pause works from the first moment of a film.** While OpenTV was still looking up where you had left off, a press
+  on Pause was forgotten, and the film began anyway.
 - **"Open Live TV on Favourites" says what it does.** The old text was out of date.
 
 ## 0.17.5
