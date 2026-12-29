@@ -1515,4 +1515,7 @@
     <string name="guide_tap_again">Dodirnite ponovno za gledanje</string>
     <string name="settings_description_first_title">Najprije prikaži opis</string>
     <string name="settings_description_first_subtitle">Kad u vodiču dodirnete kanal ili na njemu pritisnete OK, najprije vidite što je na programu i o čemu je riječ. Dodirnite ga ili pritisnite OK još jednom za gledanje.</string>
+    <string name="settings_vod_clock">Sat tijekom filmova i serija</string>
+    <string name="vod_clock_left">Gore lijevo</string>
+    <string name="vod_clock_right">Gore desno</string>
 </resources>

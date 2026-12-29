@@ -1495,4 +1495,7 @@
     <string name="guide_tap_again">Zum Ansehen noch einmal tippen</string>
     <string name="settings_description_first_title">Zuerst die Beschreibung zeigen</string>
     <string name="settings_description_first_subtitle">Wenn du im Guide auf einen Sender tippst oder OK drückst, siehst du zuerst, was läuft und worum es geht. Tippe noch einmal darauf oder drücke noch einmal OK, um ihn anzusehen.</string>
+    <string name="settings_vod_clock">Uhr bei Filmen und Serien</string>
+    <string name="vod_clock_left">Oben links</string>
+    <string name="vod_clock_right">Oben rechts</string>
 </resources>

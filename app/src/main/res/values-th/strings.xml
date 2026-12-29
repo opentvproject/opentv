@@ -1477,4 +1477,7 @@
     <string name="guide_tap_again">แตะอีกครั้งเพื่อเล่น</string>
     <string name="settings_description_first_title">แสดงคำอธิบายก่อน</string>
     <string name="settings_description_first_subtitle">เมื่อแตะช่องในผังรายการ หรือกด OK ที่ช่องนั้น คุณจะเห็นก่อนว่ากำลังฉายอะไรและเกี่ยวกับอะไร แตะหรือกด OK อีกครั้งเพื่อเล่น</string>
+    <string name="settings_vod_clock">นาฬิการะหว่างดูภาพยนตร์และซีรีส์</string>
+    <string name="vod_clock_left">ซ้ายบน</string>
+    <string name="vod_clock_right">ขวาบน</string>
 </resources>

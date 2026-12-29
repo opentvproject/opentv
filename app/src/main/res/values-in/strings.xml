@@ -1476,4 +1476,7 @@
     <string name="guide_tap_again">Ketuk lagi untuk memutar</string>
     <string name="settings_description_first_title">Tampilkan deskripsi dahulu</string>
     <string name="settings_description_first_subtitle">Saat Anda mengetuk saluran di panduan, atau menekan OK, Anda melihat dahulu acara yang sedang tayang dan isinya. Ketuk atau tekan OK sekali lagi untuk memutarnya.</string>
+    <string name="settings_vod_clock">Jam saat menonton film dan serial</string>
+    <string name="vod_clock_left">Kiri atas</string>
+    <string name="vod_clock_right">Kanan atas</string>
 </resources>

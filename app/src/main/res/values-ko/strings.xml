@@ -1477,4 +1477,7 @@
     <string name="guide_tap_again">한 번 더 탭하면 재생됩니다</string>
     <string name="settings_description_first_title">설명 먼저 표시</string>
     <string name="settings_description_first_subtitle">편성표에서 채널을 탭하거나 OK를 누르면 방송 중인 프로그램과 그 내용이 먼저 표시됩니다. 한 번 더 탭하거나 OK를 누르면 재생됩니다.</string>
+    <string name="settings_vod_clock">영화 및 시리즈 재생 중 시계</string>
+    <string name="vod_clock_left">왼쪽 상단</string>
+    <string name="vod_clock_right">오른쪽 상단</string>
 </resources>

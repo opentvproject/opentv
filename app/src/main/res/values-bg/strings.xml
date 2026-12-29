@@ -1496,4 +1496,7 @@
     <string name="guide_tap_again">Докоснете отново, за да гледате</string>
     <string name="settings_description_first_title">Първо показвай описанието</string>
     <string name="settings_description_first_subtitle">Когато докоснете канал в програмата или натиснете OK върху него, първо виждате какво се излъчва и за какво става дума. Докоснете го или натиснете OK още веднъж, за да го гледате.</string>
+    <string name="settings_vod_clock">Часовник при филми и сериали</string>
+    <string name="vod_clock_left">Горе вляво</string>
+    <string name="vod_clock_right">Горе вдясно</string>
 </resources>

@@ -1026,6 +1026,18 @@ class AppSettings private constructor(context: Context) {
         _subtitlesForHardOfHearing.value = enabled
     }
 
+    enum class VodClock { OFF, TOP_LEFT, TOP_RIGHT }
+
+    private val _vodClock = MutableStateFlow(
+        VodClock.entries.firstOrNull { it.name == prefs.getString(KEY_VOD_CLOCK, null) } ?: VodClock.OFF,
+    )
+    val vodClock: StateFlow<VodClock> = _vodClock.asStateFlow()
+
+    fun setVodClock(position: VodClock) {
+        prefs.edit().putString(KEY_VOD_CLOCK, position.name).apply()
+        _vodClock.value = position
+    }
+
     /** What to do when an episode reaches its recap or intro. */
     enum class SkipMode { ASK, AUTOMATIC, OFF }
 
@@ -1593,6 +1605,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_SUBTITLE_LANGUAGE = "subtitle_language"
         private const val KEY_AUTO_SUBTITLES = "auto_fetch_subtitles"
         private const val KEY_SUBTITLES_HARD_OF_HEARING = "subtitles_hard_of_hearing"
+        private const val KEY_VOD_CLOCK = "vod_clock"
         private const val KEY_SKIP_MODE = "skip_mode"
         private const val KEY_SKIP_LOOKUP = "skip_lookup"
         const val DEFAULT_TIMESHIFT_MINUTES = 30

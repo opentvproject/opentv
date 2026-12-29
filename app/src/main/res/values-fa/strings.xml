@@ -1496,4 +1496,7 @@
     <string name="guide_tap_again">برای پخش، یک بار دیگر ضربه بزنید</string>
     <string name="settings_description_first_title">ابتدا نمایش توضیحات</string>
     <string name="settings_description_first_subtitle">وقتی در راهنما روی کانالی ضربه می‌زنید یا روی آن OK را می‌زنید، ابتدا می‌بینید چه برنامه‌ای در حال پخش است و درباره چیست. برای پخش، یک بار دیگر ضربه بزنید یا OK را بزنید.</string>
+    <string name="settings_vod_clock">ساعت هنگام پخش فیلم و سریال</string>
+    <string name="vod_clock_left">بالا سمت چپ</string>
+    <string name="vod_clock_right">بالا سمت راست</string>
 </resources>

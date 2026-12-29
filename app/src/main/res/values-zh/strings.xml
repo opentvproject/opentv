@@ -1477,4 +1477,7 @@
     <string name="guide_tap_again">再次点按即可播放</string>
     <string name="settings_description_first_title">先显示节目简介</string>
     <string name="settings_description_first_subtitle">在节目单中点按频道，或在频道上按 OK 时，会先显示正在播出的节目及其简介。再次点按或再按一次 OK 即可播放。</string>
+    <string name="settings_vod_clock">播放电影和剧集时显示时钟</string>
+    <string name="vod_clock_left">左上角</string>
+    <string name="vod_clock_right">右上角</string>
 </resources>

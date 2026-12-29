@@ -1496,4 +1496,7 @@
     <string name="guide_tap_again">Πατήστε ξανά για αναπαραγωγή</string>
     <string name="settings_description_first_title">Πρώτα η περιγραφή</string>
     <string name="settings_description_first_subtitle">Όταν αγγίζετε ένα κανάλι στον οδηγό ή πατάτε OK πάνω του, βλέπετε πρώτα τι παίζει και τι αφορά. Αγγίξτε το ή πατήστε OK ξανά για αναπαραγωγή.</string>
+    <string name="settings_vod_clock">Ρολόι σε ταινίες και σειρές</string>
+    <string name="vod_clock_left">Πάνω αριστερά</string>
+    <string name="vod_clock_right">Πάνω δεξιά</string>
 </resources>

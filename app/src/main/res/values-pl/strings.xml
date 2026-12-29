@@ -1533,4 +1533,7 @@
     <string name="guide_tap_again">Dotknij ponownie, aby oglądać</string>
     <string name="settings_description_first_title">Najpierw pokazuj opis</string>
     <string name="settings_description_first_subtitle">Gdy dotkniesz kanału w przewodniku lub naciśniesz na nim OK, najpierw zobaczysz, co jest emitowane i o czym to jest. Dotknij go lub naciśnij OK jeszcze raz, aby oglądać.</string>
+    <string name="settings_vod_clock">Zegar podczas filmów i seriali</string>
+    <string name="vod_clock_left">Lewy górny róg</string>
+    <string name="vod_clock_right">Prawy górny róg</string>
 </resources>

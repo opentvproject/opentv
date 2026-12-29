@@ -1495,4 +1495,7 @@
     <string name="guide_tap_again">Tik nog eens om te kijken</string>
     <string name="settings_description_first_title">Eerst de beschrijving tonen</string>
     <string name="settings_description_first_subtitle">Als je in de gids op een zender tikt of op OK drukt, zie je eerst wat erop is en waar het over gaat. Tik nog eens of druk nog eens op OK om te kijken.</string>
+    <string name="settings_vod_clock">Klok tijdens films en series</string>
+    <string name="vod_clock_left">Linksboven</string>
+    <string name="vod_clock_right">Rechtsboven</string>
 </resources>

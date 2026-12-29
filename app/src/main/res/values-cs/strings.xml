@@ -1533,4 +1533,7 @@
     <string name="guide_tap_again">Dalším klepnutím přehrajete</string>
     <string name="settings_description_first_title">Nejdřív zobrazit popis</string>
     <string name="settings_description_first_subtitle">Když v průvodci klepnete na kanál nebo na něm stisknete OK, nejdřív uvidíte, co se právě vysílá a o čem to je. Dalším klepnutím nebo stisknutím OK ho přehrajete.</string>
+    <string name="settings_vod_clock">Hodiny při sledování filmů a seriálů</string>
+    <string name="vod_clock_left">Vlevo nahoře</string>
+    <string name="vod_clock_right">Vpravo nahoře</string>
 </resources>

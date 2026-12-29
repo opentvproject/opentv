@@ -1573,4 +1573,7 @@
     <string name="backup_nas_save">Save to your NAS</string>
     <string name="backup_nas_choose">From your NAS…</string>
     <string name="backup_nas_saved">Saved on your NAS: %1$s</string>
+    <string name="settings_vod_clock">Clock in movies and shows</string>
+    <string name="vod_clock_left">Top left</string>
+    <string name="vod_clock_right">Top right</string>
 </resources>

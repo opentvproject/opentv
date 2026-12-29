@@ -1495,4 +1495,7 @@
     <string name="guide_tap_again">Tryck igen för att spela</string>
     <string name="settings_description_first_title">Visa beskrivningen först</string>
     <string name="settings_description_first_subtitle">När du trycker på en kanal i guiden, på skärmen eller med OK, ser du först vad som visas och vad det handlar om. Tryck en gång till för att spela kanalen.</string>
+    <string name="settings_vod_clock">Klocka under filmer och serier</string>
+    <string name="vod_clock_left">Överst till vänster</string>
+    <string name="vod_clock_right">Överst till höger</string>
 </resources>
