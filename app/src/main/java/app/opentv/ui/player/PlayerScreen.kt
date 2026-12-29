@@ -280,6 +280,8 @@ fun PlayerScreen(
     var bannerItem by remember { mutableStateOf<PlaybackQueue.Item?>(null) }
     var bannerNow by remember { mutableStateOf<Programme?>(null) }
     var bannerNext by remember { mutableStateOf<Programme?>(null) }
+    var bannerResolvedChannel by remember { mutableStateOf<Long?>(null) }
+    var bannerResolvedMinute by remember { mutableLongStateOf(Long.MIN_VALUE) }
     var bannerVisible by remember { mutableStateOf(false) }
     var infoExpanded by remember { mutableStateOf(false) }
     var bannerInteraction by remember { mutableIntStateOf(0) }
@@ -362,6 +364,7 @@ fun PlayerScreen(
         // Clear stale programme text when the channel actually changes, so the banner never shows
         // the previous channel's programme against the new channel's name.
         if (bannerChannelId != id) {
+            bannerResolvedChannel = null
             bannerNow = null
             bannerNext = null
         }
@@ -464,12 +467,12 @@ fun PlayerScreen(
         if (queue.isEmpty()) return -1
         val targetId = queueId ?: currentId ?: channelId
         // 1. Direct ID match
-        val direct = queue.indexOfFirst { it.id == targetId }
+        val direct = PlaybackQueue.indexOf(queue, targetId)
         if (direct >= 0) return direct
 
         // 2. Match against any quality variant of the current channel
         val variantIds = variants.map { it.id }.toSet()
-        val variantMatch = queue.indexOfFirst { it.id in variantIds }
+        val variantMatch = PlaybackQueue.indexOfAny(queue, variantIds)
         if (variantMatch >= 0) return variantMatch
 
         // 3. Fallback: match by channel number or name
@@ -522,7 +525,7 @@ fun PlayerScreen(
                     }
                     queue = newItems
                     PlaybackQueue.items = newItems
-                    val newCur = newItems.indexOfFirst { it.id == channel.id }
+                    val newCur = PlaybackQueue.indexOf(newItems, channel.id)
                     if (newCur >= 0) {
                         val next = (newCur + delta).mod(newItems.size)
                         showBanner(newItems[next].id)
@@ -735,9 +738,19 @@ fun PlayerScreen(
     // Resolve the banner's channel row and its guide data. The queue is checked first because
     // it is already in memory, so the compact row needs no I/O at all; the database is only
     // consulted for a channel that isn't in the list being browsed.
-    LaunchedEffect(bannerChannelId) {
+    LaunchedEffect(bannerChannelId, bannerVisible) {
+        if (bannerResolvedChannel != bannerChannelId) {
+            bannerResolvedChannel = null
+            bannerItem = PlaybackQueue.itemOf(queue, bannerChannelId)
+            bannerNow = null
+            bannerNext = null
+        }
+        if (!bannerVisible) return@LaunchedEffect
         val id = bannerChannelId ?: return@LaunchedEffect
-        val fromQueue = queue.firstOrNull { it.id == id }
+        val now = System.currentTimeMillis()
+        val minute = now / 60_000
+        if (bannerResolvedChannel == id && bannerResolvedMinute == minute) return@LaunchedEffect
+        val fromQueue = PlaybackQueue.itemOf(queue, id)
         if (fromQueue != null) bannerItem = fromQueue
         val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
         if (fromQueue == null) {
@@ -748,9 +761,11 @@ fun PlayerScreen(
         // channel itself goes first because the grid may have been showing one provider only, while
         // the variants come from them all.
         val epgIds = (listOf(channel) + graph.catalogRepository.variants(channel)).flatMap { it.epgCandidates }.distinct()
-        val (live, upNext) = graph.epgRepository.nowNext(epgIds, System.currentTimeMillis())
+        val (live, upNext) = graph.epgRepository.nowNext(epgIds, now)
         bannerNow = live
         bannerNext = upNext
+        bannerResolvedChannel = id
+        bannerResolvedMinute = minute
     }
 
     // Banner auto-hide. Expanded gets longer, because reading a synopsis takes longer than
@@ -1449,7 +1464,7 @@ fun PlayerScreen(
             modifier = Modifier.align(Alignment.BottomCenter),
         ) {
             if (bannerRow != null) {
-                val place = remember(bannerRow, queue) { queue.indexOfFirst { it.id == bannerRow.id } }
+                val place = remember(bannerRow, queue) { PlaybackQueue.indexOf(queue, bannerRow.id) }
                 InfoBanner(
                     item = bannerRow,
                     // Its own number is always there. "Channel numbers" is about the lists, and about counting.
