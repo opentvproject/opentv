@@ -159,6 +159,9 @@
     <string name="settings_theme_light">สว่าง</string>
     <string name="settings_theme_note">กล่องทีวีจะยังคงเป็นธีมมืดเมื่อเลือก \"ตามระบบ\" เลือกมืดหรือสว่างเพื่อบังคับใช้ธีมนั้น</string>
     <string name="settings_section_content">เนื้อหา</string>
+    <string name="settings_live_clock">นาฬิกาในทีวีสด</string>
+    <string name="live_clock_left">ซ้ายบน</string>
+    <string name="live_clock_right">ขวาบน</string>
     <string name="settings_content_note">ซ่อนสิ่งที่คุณไม่ได้ดู ส่วนที่ซ่อนจะไม่ถูกซิงค์ การอัปเดตจึงเร็วขึ้น</string>
     <string name="settings_content_hide_title">ซ่อน%1$sไหม</string>
     <string name="settings_content_hide_body">แท็บและผลลัพธ์ในการค้นหาจะถูกซ่อน และจะไม่ถูกซิงค์ คุณเปิดกลับได้ที่ การตั้งค่า → เนื้อหา</string>

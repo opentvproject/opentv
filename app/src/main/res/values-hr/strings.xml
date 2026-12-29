@@ -159,6 +159,9 @@
     <string name="settings_theme_light">Svijetla</string>
     <string name="settings_theme_note">TV uređaji ostaju u tamnoj temi kod postavke \"Prati sustav\". Odaberite Tamna ili Svijetla da to prisilite.</string>
     <string name="settings_section_content">Sadržaj</string>
+    <string name="settings_live_clock">Sat na TV-u uživo</string>
+    <string name="live_clock_left">Gore lijevo</string>
+    <string name="live_clock_right">Gore desno</string>
     <string name="settings_content_note">Sakrijte ono što ne gledate. Skriveni odjeljci se ne sinkroniziraju, pa je ažuriranje brže.</string>
     <string name="settings_content_hide_title">Sakriti %1$s?</string>
     <string name="settings_content_hide_body">Njegova kartica i rezultati u Pretraživanju bit će skriveni i neće se sinkronizirati. Možete ga ponovno uključiti u Postavke → Sadržaj.</string>

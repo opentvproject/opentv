@@ -159,6 +159,9 @@
     <string name="settings_theme_light">Светлая</string>
     <string name="settings_theme_note">ТВ-приставки остаются тёмными при выборе «Как в системе». Выберите «Тёмная» или «Светлая», чтобы задать тему принудительно.</string>
     <string name="settings_section_content">Контент</string>
+    <string name="settings_live_clock">Часы в прямом эфире</string>
+    <string name="live_clock_left">Слева вверху</string>
+    <string name="live_clock_right">Справа вверху</string>
     <string name="settings_content_note">Скройте то, что не смотрите. Скрытые разделы не синхронизируются, поэтому обновление идёт быстрее.</string>
     <string name="settings_content_hide_title">Скрыть раздел «%1$s»?</string>
     <string name="settings_content_hide_body">Его вкладка и результаты в Поиске будут скрыты, и он не будет синхронизироваться. Включить его снова можно в Настройки → Контент.</string>

@@ -310,6 +310,19 @@ fun AppSettingsScreen(
 
         Spacer(Modifier.height(16.dp))
 
+        SettingsSection(stringResource(R.string.settings_live_clock)) {
+            val liveClock by settings.liveClock.collectAsState()
+            AppSettings.LiveClock.entries.forEach { position ->
+                val label = when (position) {
+                    AppSettings.LiveClock.OFF -> R.string.settings_sleep_off
+                    AppSettings.LiveClock.TOP_LEFT -> R.string.live_clock_left
+                    AppSettings.LiveClock.TOP_RIGHT -> R.string.live_clock_right
+                }
+                ThemeOption(stringResource(label), liveClock == position) { settings.setLiveClock(position) }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+
         SettingsSection(stringResource(R.string.settings_section_content)) {
             Text(
                 stringResource(R.string.settings_content_note),

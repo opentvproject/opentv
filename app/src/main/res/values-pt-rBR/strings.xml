@@ -365,6 +365,9 @@
     <string name="settings_size_preview_sport">Futebol ao vivo</string>
     <string name="settings_size_preview_rotate">Gire a tela na horizontal para ver uma prévia do guia nesses tamanhos.</string>
     <string name="settings_section_content">Conteúdo</string>
+    <string name="settings_live_clock">Relógio na TV ao vivo</string>
+    <string name="live_clock_left">Canto superior esquerdo</string>
+    <string name="live_clock_right">Canto superior direito</string>
     <string name="settings_content_note">Oculte o que você não assiste. Seções ocultas não são sincronizadas, então as atualizações ficam mais rápidas.</string>
     <string name="settings_content_hide_title">Ocultar %1$s?</string>
     <string name="settings_content_hide_body">A aba e os resultados na Busca serão ocultados, e ela não será sincronizada. Você pode ativá-la de novo em Configurações → Conteúdo.</string>

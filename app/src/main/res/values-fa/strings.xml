@@ -159,6 +159,9 @@
     <string name="settings_theme_light">روشن</string>
     <string name="settings_theme_note">در حالت \"پیروی از سیستم\"، دستگاه‌های تلویزیون تیره باقی می‌مانند. برای اعمال اجباری، تیره یا روشن را انتخاب کنید.</string>
     <string name="settings_section_content">محتوا</string>
+    <string name="settings_live_clock">ساعت در پخش زنده</string>
+    <string name="live_clock_left">بالا سمت چپ</string>
+    <string name="live_clock_right">بالا سمت راست</string>
     <string name="settings_content_note">آنچه را تماشا نمی‌کنید پنهان کنید. بخش‌های پنهان همگام‌سازی نمی‌شوند، پس به‌روزرسانی سریع‌تر است.</string>
     <string name="settings_content_hide_title">%1$s پنهان شود؟</string>
     <string name="settings_content_hide_body">زبانه و نتایج آن در جستجو پنهان می‌شوند و همگام‌سازی نمی‌شود. می‌توانید دوباره آن را از تنظیمات ← محتوا روشن کنید.</string>

@@ -159,6 +159,9 @@
     <string name="settings_theme_light">Světlý</string>
     <string name="settings_theme_note">TV zařízení zůstávají u volby \"Podle systému\" tmavá. Vynuťte režim volbou Tmavý nebo Světlý.</string>
     <string name="settings_section_content">Obsah</string>
+    <string name="settings_live_clock">Hodiny při živém vysílání</string>
+    <string name="live_clock_left">Vlevo nahoře</string>
+    <string name="live_clock_right">Vpravo nahoře</string>
     <string name="settings_content_note">Skryjte, co nesledujete. Skryté sekce se nesynchronizují, takže aktualizace jsou rychlejší.</string>
     <string name="settings_content_hide_title">Skrýt %1$s?</string>
     <string name="settings_content_hide_body">Jeho karta i výsledky ve Vyhledávání budou skryty a nebude se synchronizovat. Znovu ho zapnete v Nastavení → Obsah.</string>

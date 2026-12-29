@@ -159,6 +159,9 @@
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_note">تبقى أجهزة التلفاز داكنة عند اختيار «اتباع النظام». اختر داكن أو فاتح لفرض أحدهما.</string>
     <string name="settings_section_content">المحتوى</string>
+    <string name="settings_live_clock">الساعة في البث المباشر</string>
+    <string name="live_clock_left">أعلى اليسار</string>
+    <string name="live_clock_right">أعلى اليمين</string>
     <string name="settings_content_note">أخفِ ما لا تشاهده. الأقسام المخفية لا تتم مزامنتها، لذا تصبح التحديثات أسرع.</string>
     <string name="settings_content_hide_title">إخفاء %1$s؟</string>
     <string name="settings_content_hide_body">سيتم إخفاء علامة التبويب الخاصة به ونتائجه في البحث، ولن تتم مزامنته. يمكنك إعادة تشغيله من الإعدادات ← المحتوى.</string>

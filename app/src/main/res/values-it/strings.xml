@@ -159,6 +159,9 @@
     <string name="settings_theme_light">Chiaro</string>
     <string name="settings_theme_note">Con “Segui sistema” i box TV restano scuri. Scegli Scuro o Chiaro per forzarlo.</string>
     <string name="settings_section_content">Contenuti</string>
+    <string name="settings_live_clock">Orologio nella TV in diretta</string>
+    <string name="live_clock_left">In alto a sinistra</string>
+    <string name="live_clock_right">In alto a destra</string>
     <string name="settings_content_note">Nascondi ciò che non guardi. Le sezioni nascoste non vengono sincronizzate, quindi gli aggiornamenti sono più veloci.</string>
     <string name="settings_content_hide_title">Nascondere %1$s?</string>
     <string name="settings_content_hide_body">La scheda e i suoi risultati in Cerca verranno nascosti e non sarà più sincronizzata. Puoi riattivarla in Impostazioni → Contenuti.</string>

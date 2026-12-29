@@ -276,6 +276,9 @@
     <string name="settings_ui_size_title">Tamaño de la interfaz</string>
     <string name="settings_ui_size_note">Escala el texto y los elementos de la interfaz en toda la aplicación.</string>
     <string name="settings_section_content">Contenido</string>
+    <string name="settings_live_clock">Reloj en TV en directo</string>
+    <string name="live_clock_left">Arriba a la izquierda</string>
+    <string name="live_clock_right">Arriba a la derecha</string>
     <string name="settings_content_note">Oculta lo que no ves. Las secciones ocultas no se sincronizan, así que las actualizaciones son más rápidas.</string>
     <string name="settings_content_hide_title">¿Ocultar %1$s?</string>
     <string name="settings_content_hide_body">Su pestaña y sus resultados en Buscar se ocultarán y no se sincronizará. Puedes volver a activarla en Ajustes → Contenido.</string>

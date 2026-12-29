@@ -159,6 +159,9 @@
     <string name="settings_theme_light">Ljust</string>
     <string name="settings_theme_note">TV-boxar förblir mörka vid ”Följ systemet”. Välj Mörkt eller Ljust för att tvinga fram det.</string>
     <string name="settings_section_content">Innehåll</string>
+    <string name="settings_live_clock">Klocka i direktsänd tv</string>
+    <string name="live_clock_left">Överst till vänster</string>
+    <string name="live_clock_right">Överst till höger</string>
     <string name="settings_content_note">Dölj det du inte tittar på. Dolda avsnitt synkas inte, så uppdateringar går snabbare.</string>
     <string name="settings_content_hide_title">Dölja %1$s?</string>
     <string name="settings_content_hide_body">Fliken och dess resultat i Sök döljs, och den synkas inte. Du kan slå på den igen under Inställningar → Innehåll.</string>

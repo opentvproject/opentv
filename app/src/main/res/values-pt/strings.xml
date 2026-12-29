@@ -160,6 +160,9 @@
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_note">As TV boxes mantêm-se escuras em \"Seguir o sistema\". Escolha Escuro ou Claro para forçar.</string>
     <string name="settings_section_content">Conteúdo</string>
+    <string name="settings_live_clock">Relógio na TV em direto</string>
+    <string name="live_clock_left">Canto superior esquerdo</string>
+    <string name="live_clock_right">Canto superior direito</string>
     <string name="settings_content_note">Oculte o que não vê. As secções ocultas não são sincronizadas, por isso as atualizações são mais rápidas.</string>
     <string name="settings_content_hide_title">Ocultar %1$s?</string>
     <string name="settings_content_hide_body">O separador e os resultados na Pesquisa ficam ocultos e deixa de sincronizar. Pode voltar a ativá-lo em Definições → Conteúdo.</string>

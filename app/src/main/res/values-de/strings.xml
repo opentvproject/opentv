@@ -159,6 +159,9 @@
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_note">TV-Boxen bleiben bei „Systemeinstellung folgen“ dunkel. Wähle Dunkel oder Hell, um es zu erzwingen.</string>
     <string name="settings_section_content">Inhalt</string>
+    <string name="settings_live_clock">Uhr bei Live-TV</string>
+    <string name="live_clock_left">Oben links</string>
+    <string name="live_clock_right">Oben rechts</string>
     <string name="settings_content_note">Blende aus, was du nicht schaust. Ausgeblendete Bereiche werden nicht synchronisiert, so geht die Aktualisierung schneller.</string>
     <string name="settings_content_hide_title">%1$s ausblenden?</string>
     <string name="settings_content_hide_body">Der Tab und seine Ergebnisse in der Suche werden ausgeblendet und nicht mehr synchronisiert. Du kannst ihn unter Einstellungen → Inhalt wieder einschalten.</string>

@@ -159,6 +159,9 @@
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_note">电视盒子在“跟随系统”下会保持深色。选择“深色”或“浅色”可强制指定。</string>
     <string name="settings_section_content">内容</string>
+    <string name="settings_live_clock">直播时钟</string>
+    <string name="live_clock_left">左上角</string>
+    <string name="live_clock_right">右上角</string>
     <string name="settings_content_note">隐藏你不看的内容。隐藏的部分不会同步，因此更新更快。</string>
     <string name="settings_content_hide_title">隐藏%1$s？</string>
     <string name="settings_content_hide_body">它的标签页和搜索结果将被隐藏，并且不再同步。你可以在 设置 → 内容 中重新打开。</string>

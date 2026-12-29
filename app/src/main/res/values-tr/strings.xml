@@ -159,6 +159,9 @@
     <string name="settings_theme_light">Açık</string>
     <string name="settings_theme_note">TV kutuları \"Sistemi izle\" seçeneğinde koyu kalır. Zorlamak için Koyu veya Açık\'ı seçin.</string>
     <string name="settings_section_content">İçerik</string>
+    <string name="settings_live_clock">Canlı TV saati</string>
+    <string name="live_clock_left">Sol üst</string>
+    <string name="live_clock_right">Sağ üst</string>
     <string name="settings_content_note">İzlemediklerinizi gizleyin. Gizli bölümler eşitlenmez, bu yüzden güncellemeler daha hızlı olur.</string>
     <string name="settings_content_hide_title">%1$s gizlensin mi?</string>
     <string name="settings_content_hide_body">Sekmesi ve Arama\'daki sonuçları gizlenir ve eşitlenmez. Ayarlar → İçerik bölümünden yeniden açabilirsiniz.</string>

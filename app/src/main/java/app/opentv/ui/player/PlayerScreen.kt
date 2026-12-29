@@ -9,6 +9,7 @@ package app.opentv.ui.player
 
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.TextClock
 import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
@@ -23,6 +24,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -90,6 +92,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -107,6 +110,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -116,6 +120,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.C
@@ -1136,6 +1141,13 @@ fun PlayerScreen(
             StreamStatsOverlay(stats, Modifier.align(Alignment.TopStart).then(statsModifier))
         }
 
+        if (state is PlayerController.State.Playing && !inPip && lockedChannel == null &&
+            !channelListVisible && panel == Panel.NONE && tuning == null && !numberPadVisible &&
+            numberEntry.isEmpty() && !showBackgroundPrompt && suggestion == null && switchedTo == null
+        ) {
+            LiveClockOverlay(settings, backButtonVisible, statsOverlay && stats != null)
+        }
+
         // The buffering rescue: an offer while the screen is otherwise clear, or a note that the
         // switch was made.
         val offer = suggestion
@@ -2038,4 +2050,32 @@ private fun keyToDigit(key: Key): Char? = when (key) {
     Key.Eight, Key.NumPad8 -> '8'
     Key.Nine, Key.NumPad9 -> '9'
     else -> null
+}
+
+@Composable
+internal fun BoxScope.LiveClockOverlay(settings: AppSettings, showBack: Boolean, statsVisible: Boolean) {
+    val clock by settings.liveClock.collectAsState()
+    if (clock == AppSettings.LiveClock.OFF) return
+    // The chosen corner is physical. The back button follows the reading direction.
+    val left = clock == AppSettings.LiveClock.TOP_LEFT
+    val atStart = left == (LocalLayoutDirection.current == LayoutDirection.Ltr)
+    if (statsVisible && atStart) return
+    val besideBack = showBack && atStart
+    AndroidView(
+        factory = { ctx ->
+            // Android handles minute ticks, time zone changes and the user's 12/24-hour preference.
+            TextClock(ctx).apply {
+                setTextColor(android.graphics.Color.WHITE)
+                textSize = 18f
+            }
+        },
+        modifier = Modifier
+            .align(if (left) AbsoluteAlignment.TopLeft else AbsoluteAlignment.TopRight)
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+            )
+            .padding(top = 24.dp, start = if (besideBack) 84.dp else 24.dp, end = 24.dp)
+            .background(Color.Black.copy(alpha = 0.65f), RoundedCornerShape(8.dp))
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    )
 }
