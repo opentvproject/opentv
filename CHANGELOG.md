@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.19.1
+
+### Fixed
+
+- **"Pause & rewind live TV" no longer fills the memory.** With that switch on, OpenTV kept the last two minutes of the
+  channel in memory, although nothing used them any more. With an HD channel, that could be up to 140 MB, and time and
+  again the player had next to nothing left in reserve. On a box with little memory, the picture could freeze and OpenTV
+  could close. Pausing and going back work as before, and the playback buffer you choose in the settings now counts for
+  these channels too. Found after a report by @branses. (#236)
+
 ## 0.19.0
 
 ### New

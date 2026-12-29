@@ -4618,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "玄関のチャイムが鳴ったとき、ゴールをもう一度見たいとき。"
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "チャンネル自体に巻き戻し機能があれば、それを使います。なければ、一時停止した時点から映像を端末に一時保存し、チャンネルを変えると削除します。オンの間、ライブTVは選んだ<a>バッファ</a>を使いません。"
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "チャンネル自体に巻き戻し機能があれば、それを使います。なければ、一時停止した時点から映像を端末に一時保存し、チャンネルを変えると削除します。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer

@@ -4618,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "Tocam à porta, ou há um golo que quer voltar a ver."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "Se o canal tiver a sua própria janela de retrocesso, o OpenTV usa essa. Se não, guarda uma cópia no dispositivo a partir do momento em que faz pausa e elimina-a quando muda de canal. Com isto ligado, a TV em direto não usa o <a>buffer</a> que escolheu."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "Se o canal tiver a sua própria janela de retrocesso, o OpenTV usa essa. Se não, guarda uma cópia no dispositivo a partir do momento em que faz pausa e elimina-a quando muda de canal."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
