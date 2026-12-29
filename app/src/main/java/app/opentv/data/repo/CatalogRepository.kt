@@ -211,6 +211,13 @@ class CatalogRepository(
     /** Every radio station that isn't hidden, whatever its category. */
     fun observeRadioStations(): Flow<List<Channel>> = channelDao.observeRadio()
 
+    internal fun observeRadioStationIndex(): Flow<List<Channel>> =
+        channelDao.observeRadioIndex().map { rows -> rows.map { it.navigationChannel() } }
+
+    internal suspend fun radioStationIndex(): List<Channel> = channelDao.radioIndex().map { it.navigationChannel() }
+    internal fun observeRadioRefs() = channelDao.observeRadioRefs()
+    internal suspend fun radioRefs() = channelDao.radioRefs()
+
     fun observeFavouriteMovies(): Flow<List<Movie>> = movieDao.observeFavourites()
 
     fun observeFavouriteSeries(): Flow<List<Series>> = seriesDao.observeFavourites()
@@ -242,6 +249,31 @@ class CatalogRepository(
 
     /** The favourites to list now, likewise. */
     suspend fun listedFavourites(): List<Channel> = listed(observeFavouriteChannels())
+
+    suspend fun listedNavigationChannels(sourceId: Long? = null, limit: Int = Int.MAX_VALUE): List<Channel> =
+        navigationChannels(sourceId, favourites = false, limit)
+
+    suspend fun listedNavigationFavourites(): List<Channel> =
+        navigationChannels(null, favourites = true, Int.MAX_VALUE)
+
+    private suspend fun navigationChannels(sourceId: Long?, favourites: Boolean, limit: Int): List<Channel> {
+        val visible = observeVisible().first()
+        val navigation = channelDao.guideIndex(sourceId, favourites, true, emptyList())
+            .filter { visible.lists(it.sourceId, it.categoryId) }
+        val ordered = if (favourites) {
+            val order = settings.favouriteOrder.value.withIndex().associate { it.value to it.index }
+            navigation.sortedBy { order[it.id] ?: Int.MAX_VALUE }
+        } else navigation
+        return ordered.take(limit.coerceAtLeast(0)).map {
+            Channel(
+                id = it.id, sourceId = it.sourceId, streamId = "", categoryId = it.categoryId,
+                name = it.name, displayName = it.displayName, customName = it.customName, groupKey = it.groupKey,
+                qualityRank = it.qualityRank, qualityLabel = it.qualityLabel, logoUrl = it.logoUrl,
+                number = it.number, numberMinor = it.numberMinor, favourite = it.favourite,
+                epgChannelId = null, streamUrl = "",
+            )
+        }
+    }
 
     /**
      * [channels] the way a list shows them: once each, however many copies the provider has, unless the
