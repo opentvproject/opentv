@@ -352,14 +352,19 @@ class SportsScreensTest {
     @Test
     @Config(qualifiers = PHONE)
     fun `the entry comes with the first sport in the guide and goes with the last`() = runBlocking<Unit> {
-        // A guide that nobody has looked through yet.
         settings.sportsUntilMillis = 0
-        graph.database.programmes().upsertAll(listOf(programme(2, -10, 20, "The Weather", "Weather")))
+        graph.database.programmes().deleteForFeed(1)
+        graph.database.programmes().upsertAll(
+            listOf(
+                programme(1, -30, 60, "The News", "News"),
+                programme(2, -10, 20, "The Weather", "Weather"),
+            ),
+        )
         settings.setAppMode(AppSettings.AppMode.PHONE)
         driver = AppDriver(remote = false)
         app.waitFor("the list") { shows("News One") }
         app.waitFor("no entry") { "Sports" !in app.words }
-        // That happens once it has been left alone for a while.
+        graph.database.programmes().upsertAll(listOf(programme(11, -40, 80, "Northport v Southbay", "Football")))
         app.waitFor("the entry") { "Sports" in app.words }
         app.tap("Sports")
         app.waitFor("the page") { shows("On now") }
