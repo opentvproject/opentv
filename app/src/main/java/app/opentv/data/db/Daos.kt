@@ -449,7 +449,8 @@ interface ChannelDao {
     /** Which guide each visible television channel could go by; see [GuideLinkRow]. */
     @Query(
         """
-        SELECT id, sourceId, streamId, categoryId, groupKey, epgOverrideId, epgChannelId, matchedEpgId
+        SELECT id, sourceId, streamId, categoryId, groupKey, epgOverrideId, epgChannelId, matchedEpgId,
+               name, displayName, qualityRank, qualityLabel, sortIndex
         FROM channels WHERE hidden = 0 AND radio = 0 AND $LIVE_ON
         """
     )
@@ -809,7 +810,19 @@ data class GuideLinkRow(
     val epgOverrideId: String?,
     val epgChannelId: String?,
     val matchedEpgId: String?,
+    val name: String = "",
+    val displayName: String = "",
+    val qualityRank: Int = 0,
+    val qualityLabel: String = "",
+    val sortIndex: Int = 0,
 ) {
+    fun navigationChannel() = Channel(
+        id = id, sourceId = sourceId, streamId = streamId, name = name, displayName = displayName,
+        categoryId = categoryId, groupKey = groupKey, qualityRank = qualityRank, qualityLabel = qualityLabel,
+        sortIndex = sortIndex, epgOverrideId = epgOverrideId, epgChannelId = epgChannelId,
+        matchedEpgId = matchedEpgId, logoUrl = null, number = null, streamUrl = "",
+    )
+
     /** The same as [Channel.epgCandidates]. */
     val epgCandidates: List<String> get() = listOfNotNull(epgOverrideId, epgChannelId, matchedEpgId)
 }

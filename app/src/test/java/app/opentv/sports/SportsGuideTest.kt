@@ -103,9 +103,36 @@ class SportsGuideTest {
     private fun sports(settledMillis: Long = 50) =
         SportsGuide(db.programmes(), db.channels(), catalog, settings, scope, clock = { now }, settledMillis = settledMillis)
 
-    private suspend fun read(): List<SportEvent> = withTimeout(60_000) { sports().schedule.first { it?.complete == true }!!.events }
+    private suspend fun read(): List<SportEvent> = withTimeout(60_000) {
+        sports().apply { loadThroughDays(14) }.schedule.first { it?.complete == true }!!.events
+    }
 
     private suspend fun titles() = read().map { it.title }
+
+    @Test
+    fun `an empty sports schedule reads only the near days and one remaining range`() = runBlocking<Unit> {
+        guide(programme("harbour", "Evening news", 0, 90, category = "News"))
+        queries.clear()
+        withTimeout(20_000) {
+            assertThat(sports().schedule.first { it?.complete == true }!!.events).isEmpty()
+        }
+        assertThat(queries.count { "category NOT IN" in it }).isAtMost(2)
+    }
+
+    @Test
+    fun `later sports days wait until the page asks for them`() = runBlocking<Unit> {
+        guide(programme("harbour", "Northport v Southbay", 0, 90),
+            programme("bay", "Rugby: Cape v Bay", 3 * 24 * 60, 3 * 24 * 60 + 90))
+        val sports = sports()
+        withTimeout(20_000) {
+            val near = sports.schedule.first { it != null }!!
+            assertThat(near.events.map { it.title }).containsExactly("Northport v Southbay")
+            assertThat(near.complete).isFalse()
+            sports.loadThroughDays(4)
+            val later = sports.schedule.first { it?.throughDays == 4 }!!
+            assertThat(later.events.map { it.title }).containsExactly("Northport v Southbay", "Rugby: Cape v Bay")
+        }
+    }
 
     /** Whether the guide itself has been read, and not only asked whether it has changed. */
     private fun guideWasRead() = queries.any { "category NOT IN" in it }
@@ -215,6 +242,7 @@ class SportsGuideTest {
         )
         val sports = sports()
         withTimeout(20_000) {
+            sports.loadThroughDays(14)
             assertThat(sports.schedule.first { it?.complete == true }!!.events).hasSize(3)
             feeds.setEnabled(off, false)
             assertThat(sports.schedule.first { it!!.events.size == 1 }!!.events.single().title).isEqualTo("Northport v Southbay")
@@ -257,6 +285,8 @@ class SportsGuideTest {
             val first = sports()
             assertThat(first.offered.value).isFalse()
             assertThat(first.offered.first { it }).isTrue()
+            assertThat(first.schedule.value).isNull()
+            assertThat(queries.any { it.startsWith("SELECT * FROM channels") }).isFalse()
             assertThat(guideWasRead()).isTrue()
             assertThat(settings.sportsUntilMillis).isEqualTo(now + 90 * 60_000L)
 
@@ -275,6 +305,14 @@ class SportsGuideTest {
             assertThat(second.offered.first { !it }).isFalse()
             assertThat(guideWasRead()).isTrue()
             watching.cancel()
+
+            queries.clear()
+            val third = sports()
+            val watchingNone = scope.launch { third.offered.collect { } }
+            kotlinx.coroutines.delay(400)
+            assertThat(third.offered.value).isFalse()
+            assertWithMessage("empty guide read again").that(guideWasRead()).isFalse()
+            watchingNone.cancel()
         }
     }
 
@@ -335,6 +373,7 @@ class SportsGuideTest {
         var near = 0
         var events = emptyList<SportEvent>()
         val soon = measureTimeMillis { near = sports.schedule.first { it != null }!!.events.size }
+        sports.loadThroughDays(14)
         val millis = soon + measureTimeMillis { events = sports.schedule.first { it?.complete == true }!!.events }
         println("$near events in $soon ms, all ${events.size} in $millis ms, ${queries.size} queries")
 

@@ -97,6 +97,14 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import app.opentv.sports.SportsSchedule
+
+private class ComputedSportsList(
+    val schedule: SportsSchedule,
+    val sourceId: Long?,
+    val sport: Sport?,
+    val list: SportsList,
+)
 
 /**
  * The Sports page of Live TV: what the guide has on now and for the days to come, each event once
@@ -131,16 +139,25 @@ internal fun SportsPage(
     val graph = remember { ServiceLocator.get(context) }
     val schedule by graph.sports.schedule.collectAsState()
     var sport by rememberSaveable { mutableStateOf<Sport?>(null) }
-    val list by produceState<SportsList?>(null, schedule, sourceId, sport, nowMillis) {
-        val all = schedule?.events ?: return@produceState
+    val computed by produceState<ComputedSportsList?>(null, schedule, sourceId, sport, nowMillis) {
+        val reading = schedule ?: return@produceState
+        val all = reading.events
         // Thousands of events on a big provider, and once a minute.
-        value = withContext(Dispatchers.Default) {
+        val list = withContext(Dispatchers.Default) {
             val events = if (sourceId == null) all else all.mapNotNull { event -> event.on { it.sourceId == sourceId } }
             sportsList(events, sport, nowMillis, ZoneId.systemDefault())
         }
+        value = ComputedSportsList(reading, sourceId, sport, list)
     }
+    val list = computed?.list
+    val current = computed?.schedule === schedule && computed?.sourceId == sourceId && computed?.sport == sport
 
     var choosing by remember { mutableStateOf<Pair<SportEvent, List<SportShowing>>?>(null) }
+    LaunchedEffect(computed, schedule, current) {
+        if (current && list?.rows?.isEmpty() == true && schedule?.complete == false) {
+            graph.sports.loadThroughDays(14)
+        }
+    }
 
     fun onNow(): List<SportEvent> = list?.rows.orEmpty().map { it.event }.filter { it.isOnAt(nowMillis) }
 
@@ -207,6 +224,11 @@ internal fun SportsPage(
                 onExitLeft = onExitLeft,
                 onOpen = ::open,
                 onAsk = ::ask,
+                throughDays = computed?.schedule?.throughDays ?: 2,
+                ready = current,
+                onLoadMore = {
+                    if (current) graph.sports.loadThroughDays((computed?.schedule?.throughDays ?: 2) + 2)
+                },
             )
             shown == null || schedule?.complete != true -> Notice(stringResource(R.string.sports_looking), busy = true)
             else -> Notice(stringResource(R.string.sports_none), busy = false)
@@ -277,13 +299,23 @@ private fun EventList(
     onExitLeft: () -> Boolean,
     onOpen: (SportEvent) -> Unit,
     onAsk: (SportEvent) -> Unit,
+    throughDays: Int,
+    ready: Boolean,
+    onLoadMore: () -> Unit,
 ) {
     val context = LocalContext.current
     val radio = remember { ServiceLocator.get(context).radio }
     val rows by rememberUpdatedState(list.rows)
     val scope = rememberCoroutineScope()
+    val loadMore by rememberUpdatedState(onLoadMore)
     // Another sport is another list, and begins at the top.
     val listState = rememberSaveable(list.sport, saver = LazyListState.Saver) { LazyListState() }
+    LaunchedEffect(listState, list.rows.size, throughDays, ready) {
+        if (!ready) return@LaunchedEffect
+        androidx.compose.runtime.snapshotFlow {
+            listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it >= list.rows.lastIndex - 5 } == true
+        }.collect { nearEnd -> if (nearEnd && throughDays < 14) loadMore() }
+    }
     val dpad = remember { LazyListDpadFocus() }
     // The event the remote was on last, to come back to from the rail, the player or another screen.
     var lastFocused by rememberSaveable { mutableStateOf<String?>(null) }
