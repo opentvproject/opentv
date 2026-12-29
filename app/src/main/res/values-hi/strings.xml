@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">चैनल बाहरी प्लेयर में चलाएं</string>
     <string name="settings_external_player_subtitle">लाइव चैनल चुनने पर वह बिल्ट-इन प्लेयर के बजाय आपके डिफ़ॉल्ट वीडियो ऐप (VLC, MX Player…) में खुलता है। “OpenTV में देखें” के लिए किसी चैनल को देर तक दबाएं।</string>
     <string name="settings_start_favourites_title">लाइव टीवी पसंदीदा पर खोलें</string>
-    <string name="settings_start_favourites_subtitle">पहली श्रेणी के बजाय अपनी पसंदीदा सूची से शुरू करें। जब ऐप सीधे किसी पसंदीदा चैनल पर खुलता है, तो प्लेयर की चैनल सूची में भी आपके पसंदीदा दिखते हैं।</string>
+    <string name="settings_start_favourites_subtitle">लाइव टीवी आपके देखे हुए आखिरी चैनल की श्रेणी की जगह आपके पसंदीदा पर खुलता है। जब ऐप सीधे किसी पसंदीदा चैनल पर खुलता है, तो प्लेयर की चैनल सूची में भी आपके पसंदीदा दिखते हैं।</string>
     <string name="settings_invert_channel_keys_title">चैनल बदलने के बटन उलटें</string>
     <string name="settings_invert_channel_keys_subtitle">टीवी रिमोट पर CH+ और CH- बटन की दिशा आपस में बदलें।</string>
     <string name="settings_buffer_title">प्लेबैक बफ़र</string>
@@ -1502,4 +1502,20 @@
     <string name="settings_vod_clock">फ़िल्मों और सीरीज़ में घड़ी</string>
     <string name="vod_clock_left">ऊपर बाईं ओर</string>
     <string name="vod_clock_right">ऊपर दाईं ओर</string>
+    <string name="lite_mode_title">हल्का मोड</string>
+    <string name="lite_mode_subtitle">कम मेमोरी वाले डिवाइस के लिए। गाइड में चलती तस्वीर नहीं दिखती, देखते समय अपडेट रुके रहते हैं और मल्टीव्यू दो चैनलों तक सीमित रहता है।</string>
+    <string name="lite_mode_guide_note">हल्का मोड चालू रहने पर गाइड में चलती तस्वीर नहीं दिखती।</string>
+    <string name="lite_mode_notice_title">हल्का मोड चालू है</string>
+    <string name="lite_mode_notice_body">इस डिवाइस में मेमोरी कम है। OpenTV तेज़ बना रहे, इसलिए यहां गाइड में चलती तस्वीर नहीं दिखती और देखते समय अपडेट रुके रहते हैं। आप इसे कभी भी सेटिंग में “%1$s” के अंतर्गत बदल सकते हैं।</string>
+    <string name="lite_mode_notice_off">इसे बंद करें</string>
+    <string name="crash_notice_title">OpenTV अचानक बंद हो गया</string>
+    <string name="crash_notice_body">क्या हुआ था, इसका नोट इस डिवाइस पर है। आप इसे प्रोजेक्ट को भेजें, तो गड़बड़ी ढूंढी जा सकती है। अपने आप कुछ नहीं भेजा जाता।</string>
+    <string name="crash_notice_show">नोट दिखाएं</string>
+    <string name="crash_about_title">अगर OpenTV अचानक बंद हो जाए</string>
+    <string name="crash_about_body">ऐप नोट कर लेता है कि क्या हुआ। नोट इस डिवाइस पर तब तक रहता है, जब तक आप उसे भेज या मिटा न दें।</string>
+    <string name="crash_about_none">अभी कोई नोट नहीं है।</string>
+    <string name="crash_report_title">क्या हुआ था</string>
+    <string name="crash_report_hint">पते, नाम और पासवर्ड हटा दिए गए हैं। भेजने से पहले नोट पढ़ लें।</string>
+    <string name="crash_report_scan">इसे अपने फ़ोन से स्कैन करें: GitHub पर एक बग रिपोर्ट खुलती है, जिसमें नोट पहले से होता है। जब तक आप वहां से न भेजें, कुछ नहीं भेजा जाता।</string>
+    <string name="crash_report_github">GitHub पर रिपोर्ट करें</string>
 </resources>

@@ -141,6 +141,7 @@ class AppSettings private constructor(context: Context) {
         _appMode.value = mode
         // The guide's live preview follows the surface until the viewer picks for themselves.
         if (!prefs.contains(KEY_PREVIEW_VIDEO)) _guidePreviewVideo.value = mode == AppMode.TV
+        _guideVideo.value = guideHasVideo()
     }
 
     /**
@@ -312,6 +313,19 @@ class AppSettings private constructor(context: Context) {
     private val _guidePreviewVideo =
         MutableStateFlow(prefs.getBoolean(KEY_PREVIEW_VIDEO, _appMode.value == AppMode.TV))
     val guidePreviewVideo: StateFlow<Boolean> = _guidePreviewVideo.asStateFlow()
+
+    /**
+     * Lite mode, for a device with little memory: the guide shows no moving picture, whatever updates by
+     * itself waits while something plays (see [app.opentv.data.work.QuietTime]), and Multiview stops at two.
+     */
+    private val _liteMode = MutableStateFlow(readLiteMode(context))
+    val liteMode: StateFlow<Boolean> = _liteMode.asStateFlow()
+
+    /** Whether the guide does show a moving picture: as chosen in [guidePreviewVideo], but never in Lite mode. */
+    private val _guideVideo = MutableStateFlow(guideHasVideo())
+    val guideVideo: StateFlow<Boolean> = _guideVideo.asStateFlow()
+
+    private fun guideHasVideo() = _guidePreviewVideo.value && !_liteMode.value
 
     /** Whether the guide preview plays sound (off by default — quieter while browsing). */
     private val _guidePreviewSound = MutableStateFlow(prefs.getBoolean(KEY_PREVIEW_SOUND, false))
@@ -627,7 +641,20 @@ class AppSettings private constructor(context: Context) {
     fun setGuidePreviewVideo(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_PREVIEW_VIDEO, enabled).apply()
         _guidePreviewVideo.value = enabled
+        _guideVideo.value = guideHasVideo()
     }
+
+    fun setLiteMode(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_LITE_MODE, enabled).apply()
+        _liteMode.value = enabled
+        _guideVideo.value = guideHasVideo()
+        liteModeUntold = false
+    }
+
+    /** Whether the viewer has yet to be told why their guide has lost its moving picture. */
+    var liteModeUntold: Boolean
+        get() = prefs.getBoolean(KEY_LITE_MODE_UNTOLD, false)
+        set(value) = prefs.edit().putBoolean(KEY_LITE_MODE_UNTOLD, value).apply()
 
     fun setGuidePreviewSound(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_PREVIEW_SOUND, enabled).apply()
@@ -1225,6 +1252,22 @@ class AppSettings private constructor(context: Context) {
         runCatching { AppMode.valueOf(prefs.getString(KEY_APP_MODE, null) ?: "") }
             .getOrElse { if (context.isTelevisionDevice()) AppMode.TV else AppMode.PHONE }
 
+    /**
+     * A device that is short of memory is in Lite mode from the first start on, unless its viewer had asked
+     * for the moving picture before there was one. That is settled once: a backup from another device may
+     * bring along what was asked for there.
+     */
+    private fun readLiteMode(context: Context): Boolean {
+        if (prefs.contains(KEY_LITE_MODE)) return prefs.getBoolean(KEY_LITE_MODE, false)
+        val lite = DeviceMemory.isShort(context) && !prefs.getBoolean(KEY_PREVIEW_VIDEO, false)
+        prefs.edit()
+            .putBoolean(KEY_LITE_MODE, lite)
+            // Whoever is new to the app has lost nothing.
+            .putBoolean(KEY_LITE_MODE_UNTOLD, lite && _guidePreviewVideo.value && context.hasBeenUpdated())
+            .apply()
+        return lite
+    }
+
     private fun readChannelLayout(): ChannelLayout =
         runCatching { ChannelLayout.valueOf(prefs.getString(KEY_CHANNEL_LAYOUT, null) ?: "") }
             .getOrDefault(ChannelLayout.GRID)
@@ -1478,6 +1521,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_DECODER = "decoder_preference"
         private const val KEY_GUIDE_HISTORY = "guide_history"
         private const val KEY_PREVIEW_VIDEO = "guide_preview_video"
+        private const val KEY_LITE_MODE = "lite_mode"
+        private const val KEY_LITE_MODE_UNTOLD = "lite_mode_untold"
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
         private const val KEY_GUIDE_INDICATORS = "guide_indicators"
         private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
@@ -1574,6 +1619,8 @@ class AppSettings private constructor(context: Context) {
             KEY_APP_MODE,
             // So are the bars Android shows on it, and what it allows.
             KEY_FULL_SCREEN, KEY_ASK_ABOUT_BACKGROUND,
+            // How much memory it has, too.
+            KEY_LITE_MODE, KEY_LITE_MODE_UNTOLD,
             // It corrects this room's speakers.
             KEY_AUDIO_DELAY,
             KEY_RADIO_NOTIFICATION_ASKED,

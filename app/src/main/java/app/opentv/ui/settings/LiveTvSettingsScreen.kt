@@ -70,6 +70,7 @@ fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
     val zapDelay by settings.zapDelayMillis.collectAsState()
     val previewDelay by settings.previewDelayMillis.collectAsState()
     val previewVideo by settings.guidePreviewVideo.collectAsState()
+    val liteMode by settings.liteMode.collectAsState()
     val startOnBoot by settings.startOnBoot.collectAsState()
     val leadMinutes by settings.reminderLeadMinutes.collectAsState()
     val reminders by graph.reminderRepository.observeAll().collectAsState(initial = emptyList())
@@ -117,19 +118,23 @@ fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
             }
 
             Section(stringResource(R.string.livetv_section_preview)) {
-                ToggleLine(
-                    title = stringResource(R.string.settings_live_preview_title),
-                    subtitle = stringResource(R.string.livetv_preview_default_note),
-                    checked = previewVideo,
-                    onToggle = settings::setGuidePreviewVideo,
-                )
-                Text(stringResource(R.string.livetv_preview_delay_title), style = MaterialTheme.typography.titleMedium)
-                Note(stringResource(R.string.livetv_preview_delay_note))
-                ChoiceChips(
-                    options = PREVIEW_DELAYS.map { it to delayLabel(it) },
-                    selected = previewDelay,
-                    onSelect = settings::setPreviewDelayMillis,
-                )
+                if (liteMode) {
+                    Note(stringResource(R.string.lite_mode_guide_note))
+                } else {
+                    ToggleLine(
+                        title = stringResource(R.string.settings_live_preview_title),
+                        subtitle = stringResource(R.string.livetv_preview_default_note),
+                        checked = previewVideo,
+                        onToggle = settings::setGuidePreviewVideo,
+                    )
+                    Text(stringResource(R.string.livetv_preview_delay_title), style = MaterialTheme.typography.titleMedium)
+                    Note(stringResource(R.string.livetv_preview_delay_note))
+                    ChoiceChips(
+                        options = PREVIEW_DELAYS.map { it to delayLabel(it) },
+                        selected = previewDelay,
+                        onSelect = settings::setPreviewDelayMillis,
+                    )
+                }
             }
 
             if (isTelevision) {

@@ -102,6 +102,14 @@ jobs:
           name: opentv-play-${{ github.ref_name }}.aab
           path: app/build/outputs/bundle/playRelease/*.aab
 
+      # The line numbers in a note about a crash are R8's own. This is what translates them back:
+      # see "Reading a note about a crash" in docs/RELEASING.md.
+      - name: Keep the list for reading crash notes
+        uses: actions/upload-artifact@v4
+        with:
+          name: opentv-mapping-${{ github.ref_name }}
+          path: app/build/outputs/mapping/*Release/mapping.txt
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:

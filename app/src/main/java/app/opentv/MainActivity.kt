@@ -81,11 +81,13 @@ import app.opentv.data.model.Recording
 import app.opentv.data.model.shownName
 import app.opentv.data.parser.displayTitle
 import app.opentv.data.repo.Addons
+import app.opentv.diagnostics.CrashNotes
 import app.opentv.recording.RecordingGuard
 import app.opentv.ui.MainScreen
 import app.opentv.ui.ProfilesViewModel
 import app.opentv.ui.RecordingQuestion
 import app.opentv.ui.SourcesViewModel
+import app.opentv.ui.StartNotices
 import app.opentv.ui.channels.ChannelManagerScreen
 import app.opentv.ui.channels.SearchScreen
 import app.opentv.ui.VodViewModel
@@ -95,6 +97,7 @@ import app.opentv.ui.radio.RadioScreen
 import app.opentv.ui.settings.AboutScreen
 import app.opentv.ui.settings.AppSettingsScreen
 import app.opentv.ui.settings.CategorySettingsScreen
+import app.opentv.ui.settings.CrashReportScreen
 import app.opentv.ui.settings.PrefixFilterScreen
 import app.opentv.ui.settings.DiagnosticsScreen
 import app.opentv.ui.settings.EpgSettingsScreen
@@ -322,6 +325,9 @@ object Routes {
     const val REMOTE_BUTTONS = "remote-buttons"
     const val BACKUP = "backup"
     const val ABOUT = "about"
+
+    /** What was noted down when the app ended unexpectedly. */
+    const val CRASH_REPORT = "crash-report"
     const val DIAGNOSTICS = "diagnostics"
     const val OPTIMISE = "optimise"
     const val SERIES_DETAIL = "series/{seriesId}"
@@ -623,6 +629,11 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
     RestoreDialogs(graph.restores)
 
+    // So that a note about a crash can say where it was, without saying what was on.
+    LaunchedEffect(navController) {
+        navController.currentBackStackEntryFlow.collect { CrashNotes.page = it.destination.route?.substringBefore('?') }
+    }
+
     Box(Modifier.fillMaxSize()) {
         NavHost(navController = navController, startDestination = start) {
             page(Routes.ADD_SOURCE) {
@@ -872,7 +883,14 @@ private fun OpenTvApp(isTelevision: Boolean) {
             }
 
             page(Routes.ABOUT) {
-                AboutScreen(onBack = { navController.popScreen() })
+                AboutScreen(
+                    onBack = { navController.popScreen() },
+                    onOpenCrashReport = { navController.navigate(Routes.CRASH_REPORT) },
+                )
+            }
+
+            page(Routes.CRASH_REPORT) {
+                CrashReportScreen(onBack = { navController.popScreen() })
             }
 
             page(Routes.EPG_SETTINGS) {
@@ -1029,7 +1047,16 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
         // Sits above the whole nav graph so a found update can prompt from any screen. The Play
         // build is updated by Play itself, so it never looks for one.
-        if (!BuildConfig.PLAY_STORE) UpdateGate()
+        val update: @Composable () -> Unit = { if (!BuildConfig.PLAY_STORE) UpdateGate() }
+        if (start == Routes.HOME) {
+            StartNotices(
+                bootSettings,
+                onShowNote = { navController.navigate(Routes.CRASH_REPORT) { launchSingleTop = true } },
+                next = update,
+            )
+        } else {
+            update()
+        }
 
         // "About to switch to a recording" banner — shows 30s before an auto-switch fires. Not at
         // all with recording switched off in Settings → Recordings.

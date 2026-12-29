@@ -106,9 +106,7 @@ fun AppSettingsScreen(
     val askBeforeLeaving by settings.askBeforeLeaving.collectAsState()
     val appMode by settings.appMode.collectAsState()
     val channelLayout by settings.channelLayout.collectAsState()
-    val previewMode by settings.guidePreviewMode.collectAsState()
-    val previewVideo by settings.guidePreviewVideo.collectAsState()
-    val previewSound by settings.guidePreviewSound.collectAsState()
+    val liteMode by settings.liteMode.collectAsState()
     val guideIndicators by settings.guideIndicators.collectAsState()
     val descriptionFirst by settings.guideDescriptionFirst.collectAsState()
     val compactGuide by settings.compactGuide.collectAsState()
@@ -218,6 +216,13 @@ fun AppSettingsScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            Spacer(Modifier.height(8.dp))
+            ToggleRow(
+                title = stringResource(R.string.lite_mode_title),
+                subtitle = stringResource(R.string.lite_mode_subtitle),
+                checked = liteMode,
+                onToggle = settings::setLiteMode,
+            )
         }
 
         Spacer(Modifier.height(16.dp))
@@ -319,6 +324,18 @@ fun AppSettingsScreen(
                     AppSettings.LiveClock.TOP_RIGHT -> R.string.live_clock_right
                 }
                 ThemeOption(stringResource(label), liveClock == position) { settings.setLiveClock(position) }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+
+        SettingsSection(stringResource(R.string.settings_vod_clock)) {
+            AppSettings.VodClock.entries.forEach { position ->
+                val label = when (position) {
+                    AppSettings.VodClock.OFF -> R.string.settings_sleep_off
+                    AppSettings.VodClock.TOP_LEFT -> R.string.vod_clock_left
+                    AppSettings.VodClock.TOP_RIGHT -> R.string.vod_clock_right
+                }
+                ThemeOption(stringResource(label), vodClock == position) { settings.setVodClock(position) }
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -451,36 +468,7 @@ fun AppSettingsScreen(
                 onToggle = settings::setGuideGoesRound,
             )
             Spacer(Modifier.height(8.dp))
-            Text(
-                stringResource(R.string.settings_preview_channel_title),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            ThemeOption(
-                stringResource(R.string.settings_preview_channel_current),
-                previewMode == AppSettings.GuidePreviewMode.CURRENT_CHANNEL,
-            ) { settings.setGuidePreviewMode(AppSettings.GuidePreviewMode.CURRENT_CHANNEL) }
-            ThemeOption(
-                stringResource(R.string.settings_preview_channel_highlighted),
-                previewMode == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL,
-            ) { settings.setGuidePreviewMode(AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL) }
-            Text(
-                stringResource(R.string.settings_preview_channel_note),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(8.dp))
-            ToggleRow(
-                title = stringResource(R.string.settings_live_preview_title),
-                subtitle = stringResource(R.string.settings_live_preview_subtitle),
-                checked = previewVideo,
-                onToggle = settings::setGuidePreviewVideo,
-            )
-            ToggleRow(
-                title = stringResource(R.string.settings_preview_sound_title),
-                subtitle = stringResource(R.string.settings_preview_sound_subtitle),
-                checked = previewSound,
-                onToggle = settings::setGuidePreviewSound,
-            )
+            GuidePictureRows(settings)
             ToggleRow(
                 title = stringResource(R.string.settings_guide_indicators_title),
                 subtitle = stringResource(R.string.settings_guide_indicators_subtitle),
@@ -532,18 +520,6 @@ fun AppSettingsScreen(
         Spacer(Modifier.height(16.dp))
 
         OnlineSubtitlesSection(settings)
-
-        SettingsSection(stringResource(R.string.settings_vod_clock)) {
-            AppSettings.VodClock.entries.forEach { position ->
-                val label = when (position) {
-                    AppSettings.VodClock.OFF -> R.string.settings_sleep_off
-                    AppSettings.VodClock.TOP_LEFT -> R.string.vod_clock_left
-                    AppSettings.VodClock.TOP_RIGHT -> R.string.vod_clock_right
-                }
-                ThemeOption(stringResource(label), vodClock == position) { settings.setVodClock(position) }
-            }
-        }
-        Spacer(Modifier.height(16.dp))
 
         SkipSection(settings)
 
@@ -938,6 +914,53 @@ private suspend fun keepSizePreviewInView(scroll: ScrollState, spots: SizeSpots,
 }
 
 private const val SIZE_RELAYOUT_DELAY_MILLIS = 120L
+
+/** Which picture moves in the guide, if there is to be one. In Lite mode there is nothing to choose. */
+@Composable
+private fun GuidePictureRows(settings: AppSettings) {
+    val liteMode by settings.liteMode.collectAsState()
+    val previewMode by settings.guidePreviewMode.collectAsState()
+    val previewVideo by settings.guidePreviewVideo.collectAsState()
+    val previewSound by settings.guidePreviewSound.collectAsState()
+    if (liteMode) {
+        Text(
+            stringResource(R.string.lite_mode_guide_note),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+    Text(
+        stringResource(R.string.settings_preview_channel_title),
+        style = MaterialTheme.typography.titleMedium,
+    )
+    ThemeOption(
+        stringResource(R.string.settings_preview_channel_current),
+        previewMode == AppSettings.GuidePreviewMode.CURRENT_CHANNEL,
+    ) { settings.setGuidePreviewMode(AppSettings.GuidePreviewMode.CURRENT_CHANNEL) }
+    ThemeOption(
+        stringResource(R.string.settings_preview_channel_highlighted),
+        previewMode == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL,
+    ) { settings.setGuidePreviewMode(AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL) }
+    Text(
+        stringResource(R.string.settings_preview_channel_note),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(Modifier.height(8.dp))
+    ToggleRow(
+        title = stringResource(R.string.settings_live_preview_title),
+        subtitle = stringResource(R.string.settings_live_preview_subtitle),
+        checked = previewVideo,
+        onToggle = settings::setGuidePreviewVideo,
+    )
+    ToggleRow(
+        title = stringResource(R.string.settings_preview_sound_title),
+        subtitle = stringResource(R.string.settings_preview_sound_subtitle),
+        checked = previewSound,
+        onToggle = settings::setGuidePreviewSound,
+    )
+}
 
 @Composable
 internal fun ToggleRow(

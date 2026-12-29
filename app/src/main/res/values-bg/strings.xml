@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">Пускане на каналите във външен плейър</string>
     <string name="settings_external_player_subtitle">Изборът на канал на живо го отваря във видео приложението ви по подразбиране (VLC, MX Player…) вместо във вградения плейър. Задръжте върху канал за „Гледай в OpenTV“.</string>
     <string name="settings_start_favourites_title">Отваряне на На живо в Любими</string>
-    <string name="settings_start_favourites_subtitle">Започване от списъка с любими вместо от първата категория. Когато приложението се отваря направо в любим канал, списъкът с канали в плейъра също показва любимите ви.</string>
+    <string name="settings_start_favourites_subtitle">„На живо“ се отваря в любимите ви вместо в категорията на последния канал, който сте гледали. Когато приложението се отваря направо в любим канал, списъкът с канали в плейъра също показва любимите ви.</string>
     <string name="settings_invert_channel_keys_title">Обръщане на бутоните за смяна на канал</string>
     <string name="settings_invert_channel_keys_subtitle">Разменя посоките на бутоните CH+ и CH- на дистанционното.</string>
     <string name="settings_buffer_title">Буфер за възпроизвеждане</string>
@@ -1502,4 +1502,20 @@
     <string name="settings_vod_clock">Часовник при филми и сериали</string>
     <string name="vod_clock_left">Горе вляво</string>
     <string name="vod_clock_right">Горе вдясно</string>
+    <string name="lite_mode_title">Олекотен режим</string>
+    <string name="lite_mode_subtitle">За устройство с малко памет. Програмата не показва движеща се картина, обновяванията изчакват, докато гледате, а Мултиекранът спира на два канала.</string>
+    <string name="lite_mode_guide_note">Докато олекотеният режим е включен, програмата не показва движеща се картина.</string>
+    <string name="lite_mode_notice_title">Олекотеният режим е включен</string>
+    <string name="lite_mode_notice_body">Това устройство има малко памет. За да остане OpenTV бърз, тук програмата не показва движеща се картина, а обновяванията изчакват, докато гледате. Можете да промените това по всяко време в настройките, в „%1$s“.</string>
+    <string name="lite_mode_notice_off">Изключване</string>
+    <string name="crash_notice_title">OpenTV се затвори неочаквано</string>
+    <string name="crash_notice_body">На това устройство има бележка за случилото се. Ако я изпратите на проекта, грешката може да бъде открита. Нищо не се изпраща от само себе си.</string>
+    <string name="crash_notice_show">Показване на бележката</string>
+    <string name="crash_about_title">Ако OpenTV се затвори неочаквано</string>
+    <string name="crash_about_body">Приложението записва в бележка какво се е случило. Тя остава на това устройство, докато не я изпратите или изтриете.</string>
+    <string name="crash_about_none">В момента няма бележка.</string>
+    <string name="crash_report_title">Какво се случи</string>
+    <string name="crash_report_hint">Адресите, имената и паролите са премахнати. Прочетете бележката, преди да я изпратите.</string>
+    <string name="crash_report_scan">Сканирайте това с телефона си: GitHub отваря доклад за грешка, в който бележката вече е попълнена. Нищо не се изпраща, докато не го изпратите там.</string>
+    <string name="crash_report_github">Докладване в GitHub</string>
 </resources>

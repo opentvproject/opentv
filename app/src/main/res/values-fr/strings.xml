@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">Lire les chaînes dans un lecteur externe</string>
     <string name="settings_external_player_subtitle">Sélectionner une chaîne en direct l\'ouvre dans votre application vidéo par défaut (VLC, MX Player…) au lieu du lecteur intégré. Appui long sur une chaîne pour « Regarder dans OpenTV ».</string>
     <string name="settings_start_favourites_title">Ouvrir la TV en direct sur les favoris</string>
-    <string name="settings_start_favourites_subtitle">Démarre sur votre liste de favoris au lieu de la première catégorie. Quand l\'application s\'ouvre directement sur une chaîne favorite, la liste des chaînes du lecteur affiche aussi vos favoris.</string>
+    <string name="settings_start_favourites_subtitle">La TV en direct s\'ouvre sur vos favoris plutôt que sur la catégorie de la dernière chaîne regardée. Quand l\'application s\'ouvre directement sur une chaîne favorite, la liste des chaînes du lecteur affiche aussi vos favoris.</string>
     <string name="settings_invert_channel_keys_title">Inverser les boutons de changement de chaîne</string>
     <string name="settings_invert_channel_keys_subtitle">Inverse le sens des boutons CH+ et CH- de la télécommande.</string>
     <string name="settings_buffer_title">Mémoire tampon de lecture</string>
@@ -1501,4 +1501,20 @@
     <string name="settings_vod_clock">Horloge pendant les films et les séries</string>
     <string name="vod_clock_left">En haut à gauche</string>
     <string name="vod_clock_right">En haut à droite</string>
+    <string name="lite_mode_title">Mode allégé</string>
+    <string name="lite_mode_subtitle">Pour un appareil avec peu de mémoire. Le guide n\'affiche pas d\'image animée, les mises à jour attendent pendant que vous regardez et Multiview s\'arrête à deux chaînes.</string>
+    <string name="lite_mode_guide_note">Tant que le mode allégé est activé, le guide n\'affiche pas d\'image animée.</string>
+    <string name="lite_mode_notice_title">Le mode allégé est activé</string>
+    <string name="lite_mode_notice_body">Cet appareil a peu de mémoire. Pour qu\'OpenTV reste rapide, le guide n\'affiche pas d\'image animée ici et les mises à jour attendent pendant que vous regardez. Vous pouvez changer cela à tout moment dans les réglages, sous « %1$s ».</string>
+    <string name="lite_mode_notice_off">Le désactiver</string>
+    <string name="crash_notice_title">OpenTV s\'est fermé de façon inattendue</string>
+    <string name="crash_notice_body">Une note sur ce qui s\'est passé se trouve sur cet appareil. Si vous l\'envoyez au projet, le défaut pourra être trouvé. Rien n\'est envoyé tout seul.</string>
+    <string name="crash_notice_show">Afficher la note</string>
+    <string name="crash_about_title">Si OpenTV se ferme de façon inattendue</string>
+    <string name="crash_about_body">L\'application note ce qui s\'est passé. La note reste sur cet appareil jusqu\'à ce que vous l\'envoyiez ou la supprimiez.</string>
+    <string name="crash_about_none">Il n\'y a pas de note pour le moment.</string>
+    <string name="crash_report_title">Ce qui s\'est passé</string>
+    <string name="crash_report_hint">Les adresses, les noms et les mots de passe ont été retirés. Relisez la note avant de l\'envoyer.</string>
+    <string name="crash_report_scan">Scannez ceci avec votre téléphone : GitHub ouvre un rapport de bug où la note figure déjà. Rien n\'est envoyé tant que vous ne l\'envoyez pas là-bas.</string>
+    <string name="crash_report_github">Signaler sur GitHub</string>
 </resources>

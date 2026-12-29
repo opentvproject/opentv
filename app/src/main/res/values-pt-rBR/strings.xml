@@ -415,7 +415,7 @@
     <string name="settings_external_player_title">Reproduzir canais em um player externo</string>
     <string name="settings_external_player_subtitle">Ao selecionar um canal ao vivo, ele será aberto no seu aplicativo de vídeo padrão (VLC, MX Player…) em vez do player integrado. Mantenha um canal pressionado para selecionar “Assistir no OpenTV”.</string>
     <string name="settings_start_favourites_title">Abrir TV ao vivo nos favoritos</string>
-    <string name="settings_start_favourites_subtitle">Inicia na lista de favoritos em vez da primeira categoria. Quando o aplicativo abre diretamente em um canal favorito, a lista de canais do player também exibe seus favoritos.</string>
+    <string name="settings_start_favourites_subtitle">A TV ao vivo abre nos seus favoritos em vez da categoria do último canal que você viu. Quando o aplicativo abre diretamente em um canal favorito, a lista de canais do player também exibe seus favoritos.</string>
     <string name="settings_resume_subtitle">Abre o aplicativo diretamente no último canal assistido, em vez do guia. Pressione Voltar para acessar o guia.</string>
     <string name="settings_invert_channel_keys_title">Inverter botões de mudança de canal</string>
     <string name="settings_invert_channel_keys_subtitle">Inverte as funções dos botões CH+ e CH- do controle remoto da TV.</string>
@@ -1559,4 +1559,20 @@
     <string name="settings_vod_clock">Relógio durante filmes e séries</string>
     <string name="vod_clock_left">Canto superior esquerdo</string>
     <string name="vod_clock_right">Canto superior direito</string>
+    <string name="lite_mode_title">Modo leve</string>
+    <string name="lite_mode_subtitle">Para um dispositivo com pouca memória. O guia não mostra imagem em movimento, as atualizações esperam enquanto você assiste e a Multitela para em dois canais.</string>
+    <string name="lite_mode_guide_note">Com o modo leve ativado, o guia não mostra imagem em movimento.</string>
+    <string name="lite_mode_notice_title">O modo leve está ativado</string>
+    <string name="lite_mode_notice_body">Este dispositivo tem pouca memória. Para o OpenTV continuar rápido, o guia não mostra imagem em movimento aqui e as atualizações esperam enquanto você assiste. Você pode mudar isso quando quiser nas configurações, em “%1$s”.</string>
+    <string name="lite_mode_notice_off">Desativar</string>
+    <string name="crash_notice_title">O OpenTV fechou de forma inesperada</string>
+    <string name="crash_notice_body">Há neste dispositivo uma nota sobre o que aconteceu. Se você a enviar ao projeto, a falha poderá ser encontrada. Nada é enviado sozinho.</string>
+    <string name="crash_notice_show">Mostrar a nota</string>
+    <string name="crash_about_title">Se o OpenTV fechar de forma inesperada</string>
+    <string name="crash_about_body">O aplicativo anota o que aconteceu. A nota fica neste dispositivo até você enviá-la ou excluí-la.</string>
+    <string name="crash_about_none">No momento não há nenhuma nota.</string>
+    <string name="crash_report_title">O que aconteceu</string>
+    <string name="crash_report_hint">Endereços, nomes e senhas foram retirados. Leia a nota antes de enviá-la.</string>
+    <string name="crash_report_scan">Escaneie isto com o celular: o GitHub abre um relato de bug com a nota já preenchida. Nada é enviado até você enviar por lá.</string>
+    <string name="crash_report_github">Relatar no GitHub</string>
 </resources>

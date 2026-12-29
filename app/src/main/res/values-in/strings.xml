@@ -688,7 +688,7 @@
     <string name="settings_external_player_title">Putar saluran di pemutar eksternal</string>
     <string name="settings_external_player_subtitle">Memilih saluran langsung akan membukanya di aplikasi video default Anda (VLC, MX Player…) alih-alih pemutar bawaan. Tekan lama saluran untuk \"Tonton di OpenTV\".</string>
     <string name="settings_start_favourites_title">Buka TV Langsung di Favorit</string>
-    <string name="settings_start_favourites_subtitle">Mulai di daftar Favorit Anda, bukan di kategori pertama. Saat aplikasi langsung membuka saluran favorit, daftar saluran di pemutar juga menampilkan favorit Anda.</string>
+    <string name="settings_start_favourites_subtitle">TV Langsung terbuka di favorit Anda, bukan di kategori saluran yang terakhir Anda tonton. Saat aplikasi langsung membuka saluran favorit, daftar saluran di pemutar juga menampilkan favorit Anda.</string>
     <string name="settings_invert_channel_keys_title">Balik tombol ganti saluran</string>
     <string name="settings_invert_channel_keys_subtitle">Tukar arah tombol CH+ dan CH- pada remote TV.</string>
     <string name="settings_buffer_title">Buffer pemutaran</string>
@@ -1482,4 +1482,20 @@
     <string name="settings_vod_clock">Jam saat menonton film dan serial</string>
     <string name="vod_clock_left">Kiri atas</string>
     <string name="vod_clock_right">Kanan atas</string>
+    <string name="lite_mode_title">Mode ringan</string>
+    <string name="lite_mode_subtitle">Untuk perangkat dengan memori kecil. Panduan tidak menampilkan gambar bergerak, pembaruan menunggu selama Anda menonton, dan Multiview berhenti di dua saluran.</string>
+    <string name="lite_mode_guide_note">Selama mode ringan aktif, panduan tidak menampilkan gambar bergerak.</string>
+    <string name="lite_mode_notice_title">Mode ringan aktif</string>
+    <string name="lite_mode_notice_body">Memori perangkat ini kecil. Agar OpenTV tetap cepat, panduan tidak menampilkan gambar bergerak di sini, dan pembaruan menunggu selama Anda menonton. Anda bisa mengubahnya kapan saja di setelan, di bagian “%1$s”.</string>
+    <string name="lite_mode_notice_off">Nonaktifkan</string>
+    <string name="crash_notice_title">OpenTV tertutup tiba-tiba</string>
+    <string name="crash_notice_body">Di perangkat ini ada catatan tentang apa yang terjadi. Jika Anda mengirimkannya ke proyek, kesalahannya bisa ditemukan. Tidak ada yang dikirim dengan sendirinya.</string>
+    <string name="crash_notice_show">Tampilkan catatan</string>
+    <string name="crash_about_title">Jika OpenTV tertutup tiba-tiba</string>
+    <string name="crash_about_body">Aplikasi mencatat apa yang terjadi. Catatan itu tetap di perangkat ini sampai Anda mengirim atau menghapusnya.</string>
+    <string name="crash_about_none">Saat ini tidak ada catatan.</string>
+    <string name="crash_report_title">Apa yang terjadi</string>
+    <string name="crash_report_hint">Alamat, nama, dan kata sandi sudah dihapus. Baca dulu catatannya sebelum mengirim.</string>
+    <string name="crash_report_scan">Pindai ini dengan ponsel Anda: GitHub membuka laporan bug yang sudah berisi catatan ini. Tidak ada yang dikirim sampai Anda mengirimnya di sana.</string>
+    <string name="crash_report_github">Laporkan di GitHub</string>
 </resources>

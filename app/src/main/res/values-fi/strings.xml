@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">Toista kanavat ulkoisessa soittimessa</string>
     <string name="settings_external_player_subtitle">Live-kanavan valitseminen avaa sen oletusvideosovelluksessasi (VLC, MX Player…) sisäänrakennetun soittimen sijaan. Paina kanavaa pitkään valitaksesi ”Katso OpenTV:ssä”.</string>
     <string name="settings_start_favourites_title">Avaa Live-TV Suosikeissa</string>
-    <string name="settings_start_favourites_subtitle">Aloita Suosikit-listastasi ensimmäisen kategorian sijaan. Kun sovellus avautuu suoraan suosikkikanavalle, myös soittimen kanavalista näyttää suosikkisi.</string>
+    <string name="settings_start_favourites_subtitle">Live-TV avautuu suosikkeihisi viimeksi katsomasi kanavan kategorian sijaan. Kun sovellus avautuu suoraan suosikkikanavalle, myös soittimen kanavalista näyttää suosikkisi.</string>
     <string name="settings_invert_channel_keys_title">Käännä kanavanvaihtopainikkeet</string>
     <string name="settings_invert_channel_keys_subtitle">Vaihda TV:n kaukosäätimen CH+- ja CH--painikkeiden suunnat keskenään.</string>
     <string name="settings_buffer_title">Toistopuskuri</string>
@@ -1502,4 +1502,20 @@
     <string name="settings_vod_clock">Kello elokuvissa ja sarjoissa</string>
     <string name="vod_clock_left">Vasemmassa yläkulmassa</string>
     <string name="vod_clock_right">Oikeassa yläkulmassa</string>
+    <string name="lite_mode_title">Kevyt tila</string>
+    <string name="lite_mode_subtitle">Laitteelle, jossa on vähän muistia. Opas ei näytä liikkuvaa kuvaa, päivitykset odottavat katselun ajan ja Multiview pysähtyy kahteen kanavaan.</string>
+    <string name="lite_mode_guide_note">Opas ei näytä liikkuvaa kuvaa, kun kevyt tila on käytössä.</string>
+    <string name="lite_mode_notice_title">Kevyt tila on käytössä</string>
+    <string name="lite_mode_notice_body">Tässä laitteessa on vähän muistia. Jotta OpenTV pysyy nopeana, opas ei näytä täällä liikkuvaa kuvaa ja päivitykset odottavat katselun ajan. Voit muuttaa tämän milloin tahansa asetuksissa kohdassa ”%1$s”.</string>
+    <string name="lite_mode_notice_off">Poista käytöstä</string>
+    <string name="crash_notice_title">OpenTV sulkeutui yllättäen</string>
+    <string name="crash_notice_body">Tässä laitteessa on muistiinpano siitä, mitä tapahtui. Jos lähetät sen projektille, vika voidaan löytää. Mitään ei lähetetä itsestään.</string>
+    <string name="crash_notice_show">Näytä muistiinpano</string>
+    <string name="crash_about_title">Jos OpenTV sulkeutuu yllättäen</string>
+    <string name="crash_about_body">Sovellus kirjaa muistiin, mitä tapahtui. Muistiinpano pysyy tässä laitteessa, kunnes lähetät tai poistat sen.</string>
+    <string name="crash_about_none">Muistiinpanoa ei ole tällä hetkellä.</string>
+    <string name="crash_report_title">Mitä tapahtui</string>
+    <string name="crash_report_hint">Osoitteet, nimet ja salasanat on poistettu. Lue muistiinpano läpi ennen kuin lähetät sen.</string>
+    <string name="crash_report_scan">Skannaa tämä puhelimellasi: GitHub avaa vikailmoituksen, jossa muistiinpano on jo valmiina. Mitään ei lähetetä ennen kuin lähetät sen siellä.</string>
+    <string name="crash_report_github">Ilmoita GitHubissa</string>
 </resources>

@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">Csatornák lejátszása külső lejátszóval</string>
     <string name="settings_external_player_subtitle">Egy élő csatorna kiválasztásakor az az alapértelmezett videóalkalmazásban (VLC, MX Player…) nyílik meg a beépített lejátszó helyett. Nyomja meg hosszan a csatornát a „Nézés az OpenTV-ben” lehetőséghez.</string>
     <string name="settings_start_favourites_title">Élő TV megnyitása a Kedvencekkel</string>
-    <string name="settings_start_favourites_subtitle">A Kedvencek listájával induljon az első kategória helyett. Ha az alkalmazás közvetlenül egy kedvenc csatornával nyílik meg, a lejátszó csatornalistája is a kedvenceit mutatja.</string>
+    <string name="settings_start_favourites_subtitle">Az élő TV az utoljára nézett csatorna kategóriája helyett a kedvenceivel nyílik meg. Ha az alkalmazás közvetlenül egy kedvenc csatornával nyílik meg, a lejátszó csatornalistája is a kedvenceit mutatja.</string>
     <string name="settings_invert_channel_keys_title">Csatornaváltó gombok megfordítása</string>
     <string name="settings_invert_channel_keys_subtitle">Felcseréli a CH+ és CH- gombok irányát a TV-távirányítón.</string>
     <string name="settings_buffer_title">Lejátszási puffer</string>
@@ -1502,4 +1502,20 @@
     <string name="settings_vod_clock">Óra filmek és sorozatok közben</string>
     <string name="vod_clock_left">Bal felső sarok</string>
     <string name="vod_clock_right">Jobb felső sarok</string>
+    <string name="lite_mode_title">Könnyített mód</string>
+    <string name="lite_mode_subtitle">Kevés memóriával rendelkező eszközhöz. A műsorújság nem mutat mozgóképet, a frissítések tévénézés közben várnak, a Multiview pedig két csatornánál megáll.</string>
+    <string name="lite_mode_guide_note">Amíg a könnyített mód be van kapcsolva, a műsorújság nem mutat mozgóképet.</string>
+    <string name="lite_mode_notice_title">A könnyített mód be van kapcsolva</string>
+    <string name="lite_mode_notice_body">Ennek az eszköznek kevés a memóriája. Hogy az OpenTV gyors maradjon, a műsorújság itt nem mutat mozgóképet, és a frissítések tévénézés közben várnak. Ezt bármikor módosíthatja a beállításokban, a „%1$s” részben.</string>
+    <string name="lite_mode_notice_off">Kikapcsolás</string>
+    <string name="crash_notice_title">Az OpenTV váratlanul bezárult</string>
+    <string name="crash_notice_body">Ezen az eszközön van egy feljegyzés arról, mi történt. Ha elküldi a projektnek, a hiba megtalálható. Magától semmi sem kerül elküldésre.</string>
+    <string name="crash_notice_show">Feljegyzés megjelenítése</string>
+    <string name="crash_about_title">Ha az OpenTV váratlanul bezárul</string>
+    <string name="crash_about_body">Az alkalmazás feljegyzi, mi történt. A feljegyzés ezen az eszközön marad, amíg el nem küldi vagy nem törli.</string>
+    <string name="crash_about_none">Jelenleg nincs feljegyzés.</string>
+    <string name="crash_report_title">Mi történt</string>
+    <string name="crash_report_hint">A címeket, neveket és jelszavakat eltávolítottuk. Küldés előtt olvassa át a feljegyzést.</string>
+    <string name="crash_report_scan">Olvassa be ezt a telefonjával: a GitHub megnyit egy hibajelentést, amelyben a feljegyzés már benne van. Semmi sem kerül elküldésre, amíg ott el nem küldi.</string>
+    <string name="crash_report_github">Jelentés a GitHubon</string>
 </resources>

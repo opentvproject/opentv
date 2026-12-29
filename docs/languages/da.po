@@ -1118,10 +1118,6 @@ msgstr "Spørg, meld fejl, vær med"
 msgid "Most of what’s new in OpenTV began with somebody’s report or idea."
 msgstr "Det meste af det nye i OpenTV er begyndt med en brugers fejlmelding eller idé."
 
-#: start#community
-msgid "Questions, ideas and news in r/OpenTVProject"
-msgstr "Spørgsmål, idéer og nyheder i r/OpenTVProject"
-
 #: start#community start features/ install/
 msgid "Report a problem"
 msgstr "Meld et problem"
@@ -2972,7 +2968,7 @@ msgstr "I hvilken form OpenTV beder en Xtream-udbyder om dens livekanaler. De fl
 msgid "Try MPEG-TS if channels don’t play or keep stopping: some providers only send that one."
 msgstr "Prøv MPEG-TS, hvis kanaler ikke spiller eller bliver ved med at stoppe: nogle udbydere sender kun den."
 
-#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#colour-theme
+#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#clock-in-live-tv
 msgid "Choices"
 msgstr "Valg"
 
@@ -3287,7 +3283,7 @@ msgid "For each channel"
 msgstr "For hver kanal"
 
 #. Not shown: words somebody may type to find this setting
-#: settings/#show-channel
+#: settings/#show-channel settings/#guide-hide-channel
 msgid "hide channel remove delete unwanted channels"
 msgstr "skjul kanal fjern slet uønskede kanaler skjuler sletter fjerner reklamekanaler en få"
 
@@ -3308,7 +3304,7 @@ msgstr "Ligger kanalen også i andre kategorier, så slå den også fra dér. <a
 msgid "favorite favourites favorites star add"
 msgstr "favorit favoritter stjerne tilføj yndlingskanal favoritkanaler favoritliste yndlingskanaler fjerner mine fra gemmer hjerte"
 
-#: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
+#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
 msgid "Off"
 msgstr "Fra"
 
@@ -3547,6 +3543,28 @@ msgstr "Fra start"
 #: settings/#interface-mode
 msgid "OpenTV asks Android whether this is a TV. You can change it at any time."
 msgstr "OpenTV spørger Android, om dette er et tv. Du kan altid ændre det."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#lite-mode
+msgid "light slow weak old box stick memory lag laggy stutter performance speed fire stick faster"
+msgstr "let tilstand langsom svag gammel boks lidt hukommelse hakker lagger ydelse hurtigere stick lite"
+
+#: settings/#lite-mode
+msgid "On if the device has little memory"
+msgstr "Til, hvis enheden har lidt hukommelse"
+
+#: settings/#lite-mode
+msgid "OpenTV is slow on an older box or stick, or closes by itself."
+msgstr "OpenTV er langsom på en ældre boks eller stick, eller lukker af sig selv."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "clock time hour watch corner overlay"
+msgstr "ur klokken tid klokkeslæt hjørne clock"
+
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "Shows the time in a corner of the picture while you watch."
+msgstr "Viser klokken i et hjørne af billedet, mens du ser."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
@@ -4997,6 +5015,15 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV leder også selv en gang imellem. Appen fra Google Play opdateres af Google Play, så dér findes knappen ikke."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#if-opentv-closes-unexpectedly
+msgid "crash crashes crashed crashing closes itself stops working error bug report log"
+msgstr "crash går ned lukker af sig selv stopper virker ikke fejl rapport log"
+
+#: settings/#if-opentv-closes-unexpectedly
+msgid "OpenTV shows it at the next start. On a TV you scan a code with your phone, on a phone you press “{Report on GitHub}”."
+msgstr "OpenTV viser den ved næste start. På et tv scanner du en kode med telefonen, på en telefon trykker du på “{Report on GitHub}”."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
 msgstr "github fejl funktion licens gpl rapporterer kontakt support donerer forslag bug crasher lukker virker ikke fejlmelding ned hjælp"
@@ -5255,6 +5282,10 @@ msgstr "Optager det, kanalen viser lige nu, til programmet slutter. Under en opt
 #: settings/#record-whats-on-now
 msgid "“{Record whole series}” and the next eight programmes are below it, each to record or to be reminded of."
 msgstr "“{Record whole series}” og de næste otte programmer står nedenunder, og hvert af dem kan du optage eller få en påmindelse om."
+
+#: settings/#guide-hide-channel
+msgid "Takes the channel out of the guide. {Settings} → {Channels} brings it back."
+msgstr "Fjerner kanalen fra guiden. {Settings} → {Channels} henter den tilbage."
 
 #: settings/#in-the-guide
 msgid "Press a programme"
@@ -6181,10 +6212,6 @@ msgid "This page describes version {version} of OpenTV for Android. An older ver
 msgstr "Denne side beskriver version {version} af OpenTV til Android. En ældre version mangler måske noget af det: {Settings} → {About} viser din."
 
 #: settings/#main help/#stuck
-msgid "Ask on Reddit"
-msgstr "Spørg på Reddit"
-
-#: settings/#main help/#stuck
 msgid "Report a problem on GitHub"
 msgstr "Meld et problem på GitHub"
 
@@ -6819,8 +6846,8 @@ msgid "Is there a Discord or a forum?"
 msgstr "Findes der en Discord eller et forum?"
 
 #: help/#faq
-msgid "There’s a community on Reddit: <a1>r/OpenTVProject</a1>. Problems and ideas are best kept <a2>on GitHub</a2>, where they don’t get lost."
-msgstr "Der er et fællesskab på Reddit: <a1>r/OpenTVProject</a1>. Problemer og idéer hører bedst hjemme <a2>på GitHub</a2>, hvor de ikke forsvinder."
+msgid "No. Problems and ideas are best kept <a>on GitHub</a>, where they don’t get lost."
+msgstr "Nej. Problemer og idéer hører bedst hjemme <a>på GitHub</a>, hvor de ikke forsvinder."
 
 #: help/#stuck
 msgid "Tell us. Most bugs are fixed because somebody took five minutes to describe one."
@@ -6883,6 +6910,10 @@ msgstr "favoritter, skjulte kanaler, hvor du stoppede, og hvad du har set"
 #: privacy/#device
 msgid "your PIN, as a check value and not as the number itself"
 msgstr "din PIN-kode, gemt som en kontrolværdi og ikke som selve tallet"
+
+#: privacy/#device
+msgid "a note of what happened if the app closed unexpectedly, until you send it or delete it"
+msgstr "en note om, hvad der skete, hvis appen lukkede uventet, indtil du sender eller sletter den"
 
 #: privacy/#device
 msgid "Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud."

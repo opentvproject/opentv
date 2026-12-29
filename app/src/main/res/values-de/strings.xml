@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">Sender in externem Player abspielen</string>
     <string name="settings_external_player_subtitle">Ein Live-Sender öffnet sich in deiner Standard-Video-App (VLC, MX Player…) statt im integrierten Player. Halte einen Sender gedrückt für „In OpenTV ansehen“.</string>
     <string name="settings_start_favourites_title">Live-TV mit Favoriten öffnen</string>
-    <string name="settings_start_favourites_subtitle">Startet mit deiner Favoritenliste statt mit der ersten Kategorie. Öffnet die App direkt einen Favoritensender, zeigt auch die Senderliste im Player deine Favoriten.</string>
+    <string name="settings_start_favourites_subtitle">Live-TV öffnet mit deinen Favoriten statt mit der Kategorie des zuletzt gesehenen Senders. Öffnet die App direkt einen Favoritensender, zeigt auch die Senderliste im Player deine Favoriten.</string>
     <string name="settings_invert_channel_keys_title">Sendertasten umkehren</string>
     <string name="settings_invert_channel_keys_subtitle">Vertauscht die Richtung von CH+ und CH- auf der Fernbedienung.</string>
     <string name="settings_buffer_title">Wiedergabepuffer</string>
@@ -1501,4 +1501,20 @@
     <string name="settings_vod_clock">Uhr bei Filmen und Serien</string>
     <string name="vod_clock_left">Oben links</string>
     <string name="vod_clock_right">Oben rechts</string>
+    <string name="lite_mode_title">Lite-Modus</string>
+    <string name="lite_mode_subtitle">Für Geräte mit wenig Speicher. Der Guide zeigt kein bewegtes Bild, Aktualisierungen warten, solange du schaust, und Multiview endet bei zwei Sendern.</string>
+    <string name="lite_mode_guide_note">Im Lite-Modus zeigt der Guide kein bewegtes Bild.</string>
+    <string name="lite_mode_notice_title">Der Lite-Modus ist an</string>
+    <string name="lite_mode_notice_body">Dieses Gerät hat wenig Speicher. Damit OpenTV schnell bleibt, zeigt der Guide hier kein bewegtes Bild, und Aktualisierungen warten, solange du schaust. Ändern kannst du das jederzeit in den Einstellungen unter „%1$s“.</string>
+    <string name="lite_mode_notice_off">Ausschalten</string>
+    <string name="crash_notice_title">OpenTV wurde unerwartet beendet</string>
+    <string name="crash_notice_body">Was passiert ist, steht in einer Notiz auf diesem Gerät. Schickst du sie dem Projekt, lässt sich der Fehler finden. Von selbst wird nichts gesendet.</string>
+    <string name="crash_notice_show">Notiz anzeigen</string>
+    <string name="crash_about_title">Wenn OpenTV unerwartet beendet wird</string>
+    <string name="crash_about_body">Dann hält die App in einer Notiz fest, was passiert ist. Sie bleibt auf diesem Gerät, bis du sie verschickst oder löschst.</string>
+    <string name="crash_about_none">Zurzeit gibt es keine Notiz.</string>
+    <string name="crash_report_title">Was passiert ist</string>
+    <string name="crash_report_hint">Adressen, Namen und Passwörter wurden entfernt. Lies die Notiz durch, bevor du sie verschickst.</string>
+    <string name="crash_report_scan">Scanne das mit deinem Handy: GitHub öffnet eine Fehlermeldung, in der die Notiz schon steht. Gesendet wird erst, wenn du sie dort abschickst.</string>
+    <string name="crash_report_github">Auf GitHub melden</string>
 </resources>

@@ -169,16 +169,17 @@ class CastManager(
         }
     }
 
-    fun stop() {
+    /** Gives what is still to be done after that: the television has to be told, which takes a moment. */
+    fun stop(): Job {
         ++generation
         val previous = job
         dropOpening()
         _state.value = CastState.Idle
         address = null
-        job = scope.launch {
+        return scope.launch {
             previous?.cancelAndJoin()
             teardown(stopPlayer = true, report = true)
-        }
+        }.also { job = it }
     }
 
     /** Nobody wants the stream any more that a provider has been asked for and hasn't given yet. */

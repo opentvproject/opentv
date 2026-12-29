@@ -688,7 +688,7 @@
     <string name="settings_external_player_title">Phát kênh bằng trình phát ngoài</string>
     <string name="settings_external_player_subtitle">Chọn một kênh trực tiếp sẽ mở nó trong ứng dụng video mặc định (VLC, MX Player…) thay vì trình phát tích hợp. Nhấn giữ một kênh để chọn “Xem trong OpenTV”.</string>
     <string name="settings_start_favourites_title">Mở Truyền hình trực tiếp ở Yêu thích</string>
-    <string name="settings_start_favourites_subtitle">Bắt đầu ở danh sách Yêu thích thay vì danh mục đầu tiên. Khi ứng dụng mở thẳng vào một kênh yêu thích, danh sách kênh trong trình phát cũng hiện các kênh yêu thích của bạn.</string>
+    <string name="settings_start_favourites_subtitle">Truyền hình trực tiếp mở vào mục yêu thích thay vì danh mục của kênh bạn xem gần nhất. Khi ứng dụng mở thẳng vào một kênh yêu thích, danh sách kênh trong trình phát cũng hiện các kênh yêu thích của bạn.</string>
     <string name="settings_invert_channel_keys_title">Đảo nút chuyển kênh</string>
     <string name="settings_invert_channel_keys_subtitle">Đảo chiều nút CH+ và CH- trên điều khiển TV.</string>
     <string name="settings_buffer_title">Bộ đệm phát</string>
@@ -1482,4 +1482,20 @@
     <string name="settings_vod_clock">Đồng hồ khi xem phim và phim bộ</string>
     <string name="vod_clock_left">Trên cùng bên trái</string>
     <string name="vod_clock_right">Trên cùng bên phải</string>
+    <string name="lite_mode_title">Chế độ nhẹ</string>
+    <string name="lite_mode_subtitle">Dành cho thiết bị ít bộ nhớ. Lịch phát không hiện hình động, việc cập nhật sẽ chờ trong lúc bạn xem, và Đa màn hình dừng ở hai kênh.</string>
+    <string name="lite_mode_guide_note">Khi bật chế độ nhẹ, lịch phát không hiện hình động.</string>
+    <string name="lite_mode_notice_title">Chế độ nhẹ đang bật</string>
+    <string name="lite_mode_notice_body">Thiết bị này có ít bộ nhớ. Để OpenTV luôn nhanh, lịch phát ở đây không hiện hình động và việc cập nhật sẽ chờ trong lúc bạn xem. Bạn có thể thay đổi bất cứ lúc nào trong phần cài đặt, mục “%1$s”.</string>
+    <string name="lite_mode_notice_off">Tắt chế độ này</string>
+    <string name="crash_notice_title">OpenTV đã đóng đột ngột</string>
+    <string name="crash_notice_body">Trên thiết bị này có ghi chú về những gì đã xảy ra. Nếu bạn gửi cho dự án, lỗi có thể được tìm ra. Không có gì tự động được gửi đi.</string>
+    <string name="crash_notice_show">Xem ghi chú</string>
+    <string name="crash_about_title">Nếu OpenTV đóng đột ngột</string>
+    <string name="crash_about_body">Ứng dụng ghi lại những gì đã xảy ra. Ghi chú ở lại trên thiết bị này cho đến khi bạn gửi hoặc xóa.</string>
+    <string name="crash_about_none">Hiện không có ghi chú nào.</string>
+    <string name="crash_report_title">Điều đã xảy ra</string>
+    <string name="crash_report_hint">Địa chỉ, tên và mật khẩu đã được loại bỏ. Hãy đọc lại ghi chú trước khi gửi.</string>
+    <string name="crash_report_scan">Quét mã này bằng điện thoại: GitHub mở một báo cáo lỗi đã có sẵn ghi chú. Không có gì được gửi cho đến khi bạn gửi ở đó.</string>
+    <string name="crash_report_github">Báo lỗi trên GitHub</string>
 </resources>

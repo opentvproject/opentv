@@ -70,7 +70,7 @@ ENGLISH = next(x for x in LANGUAGES if x.address == "en")
 OTHERS = [x for x in LANGUAGES if x is not ENGLISH]
 
 # The same in every language.
-NAMES = {"OpenTV", "GitHub", "GitHub Sponsors", "Google Play", "PayPal", "Reddit", "Reddit: r/OpenTVProject", "Android",
+NAMES = {"OpenTV", "GitHub", "GitHub Sponsors", "Google Play", "PayPal", "Android",
          "Plex", "Tvheadend", "Plex, Jellyfin, Emby", "HDHomeRun, Tvheadend", "IntroDB", "TMDB", "Trakt", "OpenSubtitles",
          "OK", "PIN", "User-Agent", "Xtream Codes", "HDHomeRun", "Apple TV", "App Store", "HLS", "MPEG-TS"}
 SPLIT = {"ar": "، ", "fa": "، ", "ja": "、", "zh": "、"}   # between the parts of a list; elsewhere a comma

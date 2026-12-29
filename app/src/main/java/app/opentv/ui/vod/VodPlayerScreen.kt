@@ -566,10 +566,11 @@ fun VodPlayerScreen(
         }
     }
 
-    fun begin(fromMillis: Long) {
+    /** @param standing opens it, and leaves it standing at its first picture. */
+    fun begin(fromMillis: Long, standing: Boolean = false) {
         if (started) served = served?.anew()
         givenAway = false
-        paused = false
+        paused = standing
         controller.play(
             PlayerController.Request(
                 url = streamUrl,
@@ -581,6 +582,7 @@ fun VodPlayerScreen(
                 served = served,
             ),
             debounce = false,
+            paused = standing,
         )
         started = true
     }
@@ -643,14 +645,17 @@ fun VodPlayerScreen(
     }
 
     /** Plays it from [fromMillis]: on the television, if there is something on it already, as with a change of channel. */
-    fun start(fromMillis: Long) {
+    fun start(fromMillis: Long, standing: Boolean = false) {
         val television = castManager.activeDevice
-        if (castAvailable && television != null) castTo(television, fromMillis) else begin(fromMillis)
+        if (castAvailable && television != null) castTo(television, fromMillis) else begin(fromMillis, standing)
     }
 
     // Decide how to start: a live recording never resumes; otherwise, if there's a meaningful saved
     // position, show the resume prompt and wait for the choice. No saved position → just play.
     LaunchedEffect(mediaKey) {
+        // Whoever presses pause from here on means this one, even if it has yet to begin: on a box that is
+        // busy with its guide, all of this can take a moment.
+        paused = false
         served = graph.mediaServers.stream(mediaKey, streamUrl)
             ?: graph.addons.served(mediaKey, streamUrl)
             ?: graph.catalogRepository.served(streamUrl)
@@ -664,7 +669,7 @@ fun VodPlayerScreen(
                 resumeMs = saved
                 showResume = true
             }
-            else -> start(0L)
+            else -> start(0L, standing = paused)
         }
     }
 

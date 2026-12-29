@@ -721,7 +721,7 @@
     <string name="settings_external_player_title">Odtwarzaj kanały w zewnętrznym odtwarzaczu</string>
     <string name="settings_external_player_subtitle">Wybranie kanału na żywo otwiera go w domyślnej aplikacji wideo (VLC, MX Player…) zamiast we wbudowanym odtwarzaczu. Przytrzymaj kanał, aby wybrać „Oglądaj w OpenTV”.</string>
     <string name="settings_start_favourites_title">Otwieraj TV na żywo w Ulubionych</string>
-    <string name="settings_start_favourites_subtitle">Zaczynaj od listy Ulubionych zamiast od pierwszej kategorii. Gdy aplikacja otwiera się od razu na ulubionym kanale, lista kanałów w odtwarzaczu również pokazuje ulubione.</string>
+    <string name="settings_start_favourites_subtitle">TV na żywo otwiera się w ulubionych zamiast w kategorii ostatnio oglądanego kanału. Gdy aplikacja otwiera się od razu na ulubionym kanale, lista kanałów w odtwarzaczu również pokazuje ulubione.</string>
     <string name="settings_invert_channel_keys_title">Odwróć przyciski zmiany kanału</string>
     <string name="settings_invert_channel_keys_subtitle">Zamienia kierunki przycisków CH+ i CH- na pilocie TV.</string>
     <string name="settings_buffer_title">Bufor odtwarzania</string>
@@ -1539,4 +1539,20 @@
     <string name="settings_vod_clock">Zegar podczas filmów i seriali</string>
     <string name="vod_clock_left">Lewy górny róg</string>
     <string name="vod_clock_right">Prawy górny róg</string>
+    <string name="lite_mode_title">Tryb lekki</string>
+    <string name="lite_mode_subtitle">Dla urządzenia z małą ilością pamięci. Przewodnik nie pokazuje ruchomego obrazu, aktualizacje czekają, gdy oglądasz, a Multiview kończy się na dwóch kanałach.</string>
+    <string name="lite_mode_guide_note">Gdy tryb lekki jest włączony, przewodnik nie pokazuje ruchomego obrazu.</string>
+    <string name="lite_mode_notice_title">Tryb lekki jest włączony</string>
+    <string name="lite_mode_notice_body">To urządzenie ma mało pamięci. Aby OpenTV działał szybko, przewodnik nie pokazuje tu ruchomego obrazu, a aktualizacje czekają, gdy oglądasz. Możesz to zmienić w każdej chwili w ustawieniach, w sekcji „%1$s”.</string>
+    <string name="lite_mode_notice_off">Wyłącz</string>
+    <string name="crash_notice_title">OpenTV nieoczekiwanie się zamknął</string>
+    <string name="crash_notice_body">Na tym urządzeniu jest notatka o tym, co się stało. Jeśli wyślesz ją do projektu, błąd będzie można znaleźć. Nic nie wysyła się samo.</string>
+    <string name="crash_notice_show">Pokaż notatkę</string>
+    <string name="crash_about_title">Gdy OpenTV nieoczekiwanie się zamknie</string>
+    <string name="crash_about_body">Aplikacja zapisuje, co się stało. Notatka zostaje na tym urządzeniu, dopóki jej nie wyślesz lub nie usuniesz.</string>
+    <string name="crash_about_none">Teraz nie ma żadnej notatki.</string>
+    <string name="crash_report_title">Co się stało</string>
+    <string name="crash_report_hint">Adresy, nazwy i hasła zostały usunięte. Przeczytaj notatkę, zanim ją wyślesz.</string>
+    <string name="crash_report_scan">Zeskanuj to telefonem: GitHub otworzy zgłoszenie błędu z gotową notatką. Nic nie zostanie wysłane, dopóki nie wyślesz tego tam.</string>
+    <string name="crash_report_github">Zgłoś na GitHubie</string>
 </resources>

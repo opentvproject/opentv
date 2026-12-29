@@ -797,6 +797,7 @@ class PlayerController(
                 // stop() rather than release(): keeps the codec and the surface alive.
                 stop()
                 clearMediaItems()
+                streamCalls.hangUp()
                 setMediaItem(mediaItem)
                 if (!request.isLive && request.startPositionMillis > 0) {
                     seekTo(request.startPositionMillis)
@@ -832,6 +833,7 @@ class PlayerController(
         // What was on has to go first: it may be holding the only tuner its server has.
         player.stop()
         player.clearMediaItems()
+        streamCalls.hangUp()
         loaded = null
         asking = true
         var refusal: String? = null

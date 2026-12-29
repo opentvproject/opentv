@@ -15,8 +15,8 @@ import okhttp3.EventListener
  * The connections one player has open, so that they can be let go of the moment it stops.
  *
  * Left alone, the player closes its stream on a thread of its own, a little after it was told to stop.
- * By then the radio or the next screen may be asking for a stream, and a provider that allows one
- * connection refuses the second.
+ * By then the radio, the next screen or the next channel may be asking for a stream, and a provider that
+ * allows one connection refuses the second.
  */
 internal class StreamCalls : EventListener() {
     private val open: MutableSet<Call> = Collections.newSetFromMap(ConcurrentHashMap())

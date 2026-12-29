@@ -743,7 +743,7 @@
     <string name="settings_external_player_title">تشغيل القنوات في مشغّل خارجي</string>
     <string name="settings_external_player_subtitle">يؤدي اختيار قناة مباشرة إلى فتحها في تطبيق الفيديو الافتراضي (VLC، MX Player…) بدلًا من المشغّل المدمج. اضغط مطولًا على قناة لاختيار «المشاهدة في OpenTV».</string>
     <string name="settings_start_favourites_title">فتح البث المباشر على المفضلة</string>
-    <string name="settings_start_favourites_subtitle">البدء بقائمة المفضلة بدلًا من الفئة الأولى. عندما يُفتح التطبيق مباشرة على قناة مفضلة، تعرض قائمة القنوات في المشغّل مفضلتك أيضًا.</string>
+    <string name="settings_start_favourites_subtitle">يُفتح البث المباشر على المفضلة بدلًا من فئة آخر قناة شاهدتها. عندما يُفتح التطبيق مباشرة على قناة مفضلة، تعرض قائمة القنوات في المشغّل مفضلتك أيضًا.</string>
     <string name="settings_invert_channel_keys_title">عكس أزرار تغيير القناة</string>
     <string name="settings_invert_channel_keys_subtitle">تبديل اتجاه زرّي CH+ وCH- في جهاز التحكم عن بُعد.</string>
     <string name="settings_buffer_title">ذاكرة التشغيل المؤقتة</string>
@@ -1578,4 +1578,20 @@
     <string name="settings_vod_clock">الساعة أثناء مشاهدة الأفلام والمسلسلات</string>
     <string name="vod_clock_left">أعلى اليسار</string>
     <string name="vod_clock_right">أعلى اليمين</string>
+    <string name="lite_mode_title">الوضع الخفيف</string>
+    <string name="lite_mode_subtitle">لجهاز ذاكرته قليلة. لا يعرض الدليل صورة متحركة، وتنتظر التحديثات أثناء المشاهدة، ويتوقف العرض المتعدد عند قناتين.</string>
+    <string name="lite_mode_guide_note">لا يعرض الدليل صورة متحركة ما دام الوضع الخفيف قيد التشغيل.</string>
+    <string name="lite_mode_notice_title">الوضع الخفيف قيد التشغيل</string>
+    <string name="lite_mode_notice_body">ذاكرة هذا الجهاز قليلة. وليبقى OpenTV سريعًا، لا يعرض الدليل صورة متحركة هنا، وتنتظر التحديثات أثناء المشاهدة. يمكنك تغيير ذلك في أي وقت من الإعدادات ضمن «%1$s».</string>
+    <string name="lite_mode_notice_off">إيقافه</string>
+    <string name="crash_notice_title">أُغلق OpenTV بشكل غير متوقع</string>
+    <string name="crash_notice_body">توجد على هذا الجهاز ملاحظة بما حدث. إذا أرسلتها إلى المشروع أمكن العثور على الخطأ. لا يُرسل شيء من تلقاء نفسه.</string>
+    <string name="crash_notice_show">عرض الملاحظة</string>
+    <string name="crash_about_title">إذا أُغلق OpenTV بشكل غير متوقع</string>
+    <string name="crash_about_body">يدوّن التطبيق ما حدث في ملاحظة تبقى على هذا الجهاز إلى أن ترسلها أو تحذفها.</string>
+    <string name="crash_about_none">لا توجد ملاحظة حاليًا.</string>
+    <string name="crash_report_title">ماذا حدث</string>
+    <string name="crash_report_hint">أُزيلت العناوين والأسماء وكلمات المرور. اقرأ الملاحظة قبل إرسالها.</string>
+    <string name="crash_report_scan">امسح هذا الرمز بهاتفك: يفتح GitHub بلاغًا عن خطأ وفيه الملاحظة جاهزة. ولا يُرسل شيء حتى ترسله أنت هناك.</string>
+    <string name="crash_report_github">الإبلاغ على GitHub</string>
 </resources>

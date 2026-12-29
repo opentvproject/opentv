@@ -699,7 +699,7 @@
     <string name="settings_external_player_title">Spill av kanaler i en ekstern spiller</string>
     <string name="settings_external_player_subtitle">Når du velger en direktekanal, åpnes den i standard videoapp (VLC, MX Player…) i stedet for den innebygde spilleren. Trykk lenge på en kanal for «Se i OpenTV».</string>
     <string name="settings_start_favourites_title">Åpne Live-TV på Favoritter</string>
-    <string name="settings_start_favourites_subtitle">Start på favorittlisten din i stedet for den første kategorien. Når appen åpner rett på en favorittkanal, viser kanallisten i spilleren også favorittene dine.</string>
+    <string name="settings_start_favourites_subtitle">Live-TV åpner på favorittene dine i stedet for kategorien til kanalen du så sist. Når appen åpner rett på en favorittkanal, viser kanallisten i spilleren også favorittene dine.</string>
     <string name="settings_invert_channel_keys_title">Snu kanalbytteknappene</string>
     <string name="settings_invert_channel_keys_subtitle">Bytt retningen på CH+ og CH- på TV-fjernkontrollen.</string>
     <string name="settings_buffer_title">Avspillingsbuffer</string>
@@ -1501,4 +1501,20 @@
     <string name="settings_vod_clock">Klokke under filmer og serier</string>
     <string name="vod_clock_left">Øverst til venstre</string>
     <string name="vod_clock_right">Øverst til høyre</string>
+    <string name="lite_mode_title">Lett modus</string>
+    <string name="lite_mode_subtitle">For en enhet med lite minne. Guiden viser ikke levende bilder, oppdateringer venter mens du ser på, og Multiview stopper ved to kanaler.</string>
+    <string name="lite_mode_guide_note">Guiden viser ikke levende bilder så lenge lett modus er på.</string>
+    <string name="lite_mode_notice_title">Lett modus er på</string>
+    <string name="lite_mode_notice_body">Denne enheten har lite minne. For at OpenTV skal holde seg rask, viser ikke guiden levende bilder her, og oppdateringer venter mens du ser på. Du kan endre dette når som helst i innstillingene, under «%1$s».</string>
+    <string name="lite_mode_notice_off">Slå av</string>
+    <string name="crash_notice_title">OpenTV lukket seg uventet</string>
+    <string name="crash_notice_body">Det ligger et notat på denne enheten om hva som skjedde. Sender du det til prosjektet, kan feilen finnes. Ingenting sendes av seg selv.</string>
+    <string name="crash_notice_show">Vis notatet</string>
+    <string name="crash_about_title">Hvis OpenTV lukker seg uventet</string>
+    <string name="crash_about_body">Da noterer appen hva som skjedde. Notatet blir på denne enheten til du sender eller sletter det.</string>
+    <string name="crash_about_none">Det er ikke noe notat akkurat nå.</string>
+    <string name="crash_report_title">Hva som skjedde</string>
+    <string name="crash_report_hint">Adresser, navn og passord er fjernet. Les gjennom notatet før du sender det.</string>
+    <string name="crash_report_scan">Skann dette med telefonen: GitHub åpner en feilrapport der notatet allerede er fylt inn. Ingenting sendes før du sender det der.</string>
+    <string name="crash_report_github">Rapporter på GitHub</string>
 </resources>
