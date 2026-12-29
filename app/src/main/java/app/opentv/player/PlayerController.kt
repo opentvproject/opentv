@@ -79,16 +79,9 @@ class PlayerController(
     private val sound: SoundKeeper?,
     subtitlesEnabled: Boolean = true,
     /**
-     * Tunes the player for the guide's muted preview pane: a shallow start buffer so a highlighted
-     * channel shows a frame quickly, and a longer switch debounce so scrolling the channel list
-     * does not tune to every channel passed over. The full-screen players leave this false and keep
-     * the deep buffer that rides out a twitchy IPTV source.
-     */
-    private val preview: Boolean = false,
-    /**
      * Turns the live player into a shallow DVR: a retained back-buffer so the viewer can pause and
      * rewind live TV within the last few minutes. Off by default because holding minutes of video
-     * in memory is a real cost on a cheap box; the recording player and preview never set it.
+     * in memory is a real cost on a cheap box; the recording player and tiles never set it.
      */
     private val dvr: Boolean = false,
     /**
@@ -127,10 +120,12 @@ class PlayerController(
      * playback session opens.
      */
     bufferPreset: BufferPreset = AppSettings.get(context).bufferPreset.value,
+    /** Zero outside Multiview. All players in the pool use the same memory budget. */
+    multiviewSlots: Int = 0,
 ) {
 
-    /** Channel-surf debounce for this controller — longer for the preview so browsing is calm. */
-    private val switchDebounceMillis = if (preview) PREVIEW_SWITCH_DEBOUNCE_MILLIS else SWITCH_DEBOUNCE_MILLIS
+    private val tile = MultiviewBuffer.forPool(multiviewSlots, Runtime.getRuntime().maxMemory())
+    private val switchDebounceMillis = if (tile != null) TILE_SWITCH_DEBOUNCE_MILLIS else SWITCH_DEBOUNCE_MILLIS
 
     /** For the error messages; the application context, so the player never holds an Activity. */
     private val appContext: Context = context.applicationContext
@@ -445,12 +440,12 @@ class PlayerController(
     /**
      * The buffer this player uses.
      *
-     * The guide preview, the DVR window and a recording still being written keep their own
+     * Multiview, the DVR window and a recording still being written keep their own
      * tuning: each of those is measured for what it does, and a user-chosen buffer would
-     * make the preview hoard memory or the DVR lose the headroom it rides on.
+     * make the tiles hoard memory or the DVR lose the headroom it rides on.
      */
     private val playbackBuffer =
-        if (preview || dvr || liveRecording) BufferPreset.DEFAULT else bufferPreset
+        if (tile != null || dvr || liveRecording) BufferPreset.DEFAULT else bufferPreset
 
     /**
      * The renderers factory, and with it the decoder choice.
@@ -491,24 +486,25 @@ class PlayerController(
         .setLoadControl(
             DefaultLoadControl.Builder()
                 .setBufferDurationsMs(
-                    if (preview) PREVIEW_MIN_BUFFER_MILLIS else playbackBuffer.minBufferMillis,
+                    tile?.minMillis ?: playbackBuffer.minBufferMillis,
                     when {
-                        preview -> PREVIEW_MAX_BUFFER_MILLIS
+                        tile != null -> tile.maxMillis
                         dvr -> DVR_MAX_BUFFER_MILLIS
                         liveRecording -> LIVE_REC_MAX_BUFFER_MILLIS
                         else -> playbackBuffer.maxBufferMillis
                     },
                     when {
-                        preview -> PREVIEW_BUFFER_FOR_PLAYBACK_MILLIS
+                        tile != null -> tile.startMillis
                         liveRecording -> LIVE_REC_BUFFER_FOR_PLAYBACK_MILLIS
                         else -> playbackBuffer.playbackBufferMillis
                     },
                     when {
-                        preview -> PREVIEW_BUFFER_AFTER_REBUFFER_MILLIS
+                        tile != null -> tile.resumeMillis
                         liveRecording -> LIVE_REC_BUFFER_AFTER_REBUFFER_MILLIS
                         else -> playbackBuffer.rebufferMillis
                     },
                 )
+                .apply { if (tile != null) setTargetBufferBytes(tile.targetBytes) }
                 // Retain the last few minutes so pause/rewind of live TV has something to seek into.
                 .apply { if (dvr) setBackBuffer(DVR_BACK_BUFFER_MILLIS, true) }
                 .build(),
@@ -537,7 +533,7 @@ class PlayerController(
                     if (
                         playbackState == Player.STATE_BUFFERING &&
                         currentReachedReady &&
-                        !preview &&
+                        tile == null &&
                         !dvr &&
                         current?.let(::usesAdaptiveHlsPolicy) == true
                     ) {
@@ -659,7 +655,7 @@ class PlayerController(
                 else -> Long.MAX_VALUE
             },
             // One picture among four isn't worth taking the line from the others again and again.
-            patient = isBroadcastThatWasOn(request) && !preview,
+            patient = isBroadcastThatWasOn(request) && tile == null,
         ) ?: return false
         _state.value = if (wait < Restarts.NOTICEABLE_MILLIS) State.Buffering(request.title)
         else State.Error(request.title, why, canRetry = true)
@@ -1097,16 +1093,7 @@ class PlayerController(
         const val LIVE_REC_BUFFER_FOR_PLAYBACK_MILLIS = 8_000
         const val LIVE_REC_BUFFER_AFTER_REBUFFER_MILLIS = 8_000
 
-        // Guide-preview tuning: start fast and don't hoard buffer (the preview is muted and
-        // low-stakes), and debounce channel-surfing harder so scrolling the list doesn't tune to
-        // every channel in passing. Kept within DefaultLoadControl's constraints: min >= both
-        // playback thresholds, max >= min.
-        const val PREVIEW_MIN_BUFFER_MILLIS = 5_000
-        const val PREVIEW_MAX_BUFFER_MILLIS = 15_000
-        const val PREVIEW_BUFFER_FOR_PLAYBACK_MILLIS = 1_000
-        const val PREVIEW_BUFFER_AFTER_REBUFFER_MILLIS = 1_500
-        const val PREVIEW_SWITCH_DEBOUNCE_MILLIS = 700L
-
+        const val TILE_SWITCH_DEBOUNCE_MILLIS = 700L
     }
 
     private fun liveTargetKey(channelId: Long): String = "channel_$channelId"

@@ -142,7 +142,7 @@ fun MultiviewScreen(
     val device = remember { MultiviewCapability.probe(context) }
     val maxTiles = remember { MultiviewCapability.maxTiles(device) }
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
-    val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient, graph.sound) }
+    val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient, graph.sound, maxTiles) }
     val playlistMode by settings.playlistMode.collectAsState()
     val savedLayouts by store.saved.collectAsState()
     val rawNames = playlistMode == AppSettings.PlaylistMode.ORIGINAL
@@ -492,6 +492,7 @@ private class TilePlayers(
     private val scope: CoroutineScope,
     private val httpClient: OkHttpClient,
     private val sound: SoundKeeper,
+    private val maxTiles: Int,
 ) {
     private val byChannel = mutableStateMapOf<Long, PlayerController>()
     private val free = ArrayDeque<PlayerController>()
@@ -508,9 +509,7 @@ private class TilePlayers(
                 httpClient = httpClient,
                 sound = sound,
                 subtitlesEnabled = false,
-                // Short buffers: four deep live buffers is more memory than a TV box has to spare,
-                // and a tile is not where a viewer notices the odd stall.
-                preview = true,
+                multiviewSlots = maxTiles,
             )
             ).also { byChannel[channelId] = it }
 
