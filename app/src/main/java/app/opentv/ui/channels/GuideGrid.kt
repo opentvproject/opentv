@@ -38,6 +38,8 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.SettingsInputAntenna
+import app.opentv.data.antenna.isAntenna
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
@@ -888,6 +890,8 @@ private fun GuideRow(
                 }
             }
             // Favouriting lives in the long-press menu now; the cell only shows a small marker.
+            if (row.primary.isAntenna) Icon(Icons.Filled.SettingsInputAntenna, stringResource(R.string.antenna_title),
+                Modifier.size(17.dp), tint = MaterialTheme.colorScheme.primary)
             if (row.primary.favourite) FavouriteMarker()
         }
 

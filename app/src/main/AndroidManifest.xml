@@ -8,6 +8,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Optional, requested only from Antenna TV to list the device's terrestrial channels. -->
+    <uses-permission android:name="android.permission.READ_TV_LISTINGS" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Casting: finding Chromecasts on the Wi-Fi (multicast) and keeping the Wi-Fi awake meanwhile. -->
@@ -68,6 +70,10 @@
 
     <!-- So the app can tell whether the device has a real battery-optimisation screen. -->
     <queries>
+        <!-- Prefer the system setup flow over a direct scan that may leave channels hidden. -->
+        <intent>
+            <action android:name="android.media.tv.action.SETUP_INPUTS" />
+        </intent>
         <intent>
             <action android:name="android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
             <data android:scheme="package" />

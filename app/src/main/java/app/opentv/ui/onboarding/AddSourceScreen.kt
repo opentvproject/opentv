@@ -33,6 +33,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import app.opentv.ui.focusWhenReady
 import app.opentv.ui.ChoiceChip
 import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.Text
@@ -76,6 +77,7 @@ fun AddSourceScreen(
     editingSourceId: Long? = null,
     /** Get everything from another device instead, or from a backup. Null where something is set up already. */
     onCopy: (() -> Unit)? = null,
+    onTunerSetup: (Boolean) -> Unit = {},
 ) {
     val context = LocalContext.current
     // The QR "set it up from your phone" flow only makes sense on a TV — it serves a setup page
@@ -108,6 +110,23 @@ fun AddSourceScreen(
         }
     }
 
+    var antenna by rememberSaveable { mutableStateOf(false) }
+    var returning by rememberSaveable { mutableStateOf(false) }
+    fun startTuner() {
+        onTunerSetup(true)
+        antenna = true
+    }
+    if (antenna) {
+        app.opentv.ui.settings.AntennaScreen(onLiveTv = {
+            onTunerSetup(false)
+            onFinished()
+        }) {
+            onTunerSetup(false)
+            returning = true
+            antenna = false
+        }
+        return
+    }
     if (usePhone) {
         PhonePairingScreen(
             // Even on a failed sync, leave the pairing screen: the source is already saved, so the
@@ -127,8 +146,14 @@ fun AddSourceScreen(
                     }
                 }
             },
-            onCancel = { usePhone = false },
+            onAntenna = ::startTuner,
+            returnToAntenna = returning,
+            onCancel = {
+                returning = false
+                usePhone = false
+            },
             onOwnServer = {
+                returning = false
                 sent = null
                 sentError = null
                 startKind = SourceKind.PLEX
@@ -241,7 +266,7 @@ fun AddSourceScreen(
                         SourceKind.STALKER to stringResource(R.string.onboarding_stalker_portal),
                     ),
                     selected = kind,
-                    takeFocus = isTelevision && existing == null,
+                    takeFocus = isTelevision && existing == null && !returning,
                     onSelect = { kind = it },
                 )
                 if (editingSourceId == null) {
@@ -251,9 +276,28 @@ fun AddSourceScreen(
                         kinds = listOf(SourceKind.PLEX, SourceKind.JELLYFIN, SourceKind.EMBY, SourceKind.HDHOMERUN)
                             .map { it to it.productName },
                         selected = kind,
-                        takeFocus = isTelevision,
+                        takeFocus = isTelevision && !returning,
                         onSelect = { kind = it },
-                    )
+                    ) {
+                        if (isTelevision) {
+                            val antennaFocus = remember { FocusRequester() }
+                            LaunchedEffect(Unit) {
+                                if (returning) {
+                                    antennaFocus.focusWhenReady()
+                                    returning = false
+                                }
+                            }
+                            ChoiceChip(
+                                selected = false,
+                                onClick = {
+                                    startKind = kind
+                                    startTuner()
+                                },
+                                label = stringResource(R.string.antenna_title) + " · DVB / USB",
+                                modifier = Modifier.focusRequester(antennaFocus),
+                            )
+                        }
+                    }
                 }
                 Spacer(Modifier.height(20.dp))
             }
@@ -469,6 +513,7 @@ private fun KindChips(
     selected: SourceKind,
     takeFocus: Boolean,
     onSelect: (SourceKind) -> Unit,
+    trailing: @Composable () -> Unit = {},
 ) {
     val focus = remember { FocusRequester() }
     // With a remote there has to be somewhere to start from.
@@ -485,6 +530,7 @@ private fun KindChips(
                 modifier = if (kind == selected) Modifier.focusRequester(focus) else Modifier,
             )
         }
+        trailing()
     }
 }
 

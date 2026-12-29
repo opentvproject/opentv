@@ -5,6 +5,7 @@
  */
 package app.opentv.recording
 
+import app.opentv.data.antenna.isAntenna
 import android.content.Context
 import app.opentv.core.AppSettings
 import app.opentv.data.model.Channel
@@ -68,7 +69,7 @@ class RecordingEngine(
         profileId: Long = settings.activeProfileId.value,
     ): Long {
         // A Record press that was already on its way when recording was switched off.
-        if (!settings.recordingEnabled.value) return -1L
+        if (channel.isAntenna || !settings.recordingEnabled.value) return -1L
         val source = sources.byId(channel.sourceId)
         val ua = source?.userAgent ?: Source.DEFAULT_USER_AGENT
         val now = System.currentTimeMillis()
@@ -171,7 +172,7 @@ class RecordingEngine(
         ruleId: Long? = null,
         profileId: Long = settings.activeProfileId.value,
     ): Long {
-        if (!settings.recordingEnabled.value) return -1L
+        if (channel.isAntenna || !settings.recordingEnabled.value) return -1L
         // Padding: start early and keep going past the listed end, so a late start or an overrun
         // (sport, news) isn't clipped — the Sky-Q behaviour.
         val padStart = settings.recordPadStartMinutes.value.coerceAtLeast(0) * 60_000L
@@ -340,7 +341,7 @@ class RecordingEngine(
      * picked up by [scheduleMatching] on the next guide refresh.
      */
     suspend fun recordSeries(channel: Channel, programme: Programme, windowProgrammes: List<Programme>): Long {
-        if (!settings.recordingEnabled.value) return -1L
+        if (channel.isAntenna || !settings.recordingEnabled.value) return -1L
         val key = titleKeyOf(programme.title)
         // A title with no letters or digits would match every such title on the channel.
         if (key.isEmpty()) return -1L
@@ -421,7 +422,7 @@ class RecordingEngine(
         weekly: Boolean,
         windowProgrammes: List<Programme>,
     ): Long {
-        if (!settings.recordingEnabled.value) return -1L
+        if (channel.isAntenna || !settings.recordingEnabled.value) return -1L
         val slot = RecurringRules.slotFor(programme, java.time.ZoneId.systemDefault(), weekly)
         val rule = repo.ruleForChannelSlot(channel.id, slot.startMinute, slot.days) ?: SeriesRule(
             channelId = channel.id,

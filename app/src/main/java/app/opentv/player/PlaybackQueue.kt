@@ -16,7 +16,7 @@ import app.opentv.data.model.ChannelNumber
  * and it only needs to survive the hop from the guide to the player.
  */
 object PlaybackQueue {
-    data class Item(val id: Long, val name: String, val logoUrl: String?, val number: ChannelNumber? = null)
+    data class Item(val id: Long, val name: String, val logoUrl: String?, val number: ChannelNumber? = null, val antenna: Boolean = false)
 
     @Volatile
     var items: List<Item> = emptyList()

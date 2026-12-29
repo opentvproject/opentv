@@ -7,6 +7,8 @@
 
 package app.opentv.ui.player
 
+import app.opentv.data.antenna.ANTENNA_ID
+import app.opentv.data.antenna.isAntenna
 import android.view.ViewGroup
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
@@ -195,7 +197,10 @@ fun PlayerScreen(
     val liveStats by recorder.live.collectAsState()
     val statsOverlay by settings.statsOverlayEnabled.collectAsState()
     val autoSwitch by settings.autoSwitchOnBuffering.collectAsState()
-    val state by controller.state.collectAsState()
+    val networkState by controller.state.collectAsState()
+    var antennaChannel by remember { mutableStateOf<Channel?>(null) }
+    var playbackJob by remember { mutableStateOf<Job?>(null) }
+    val state = antennaChannel?.let { PlayerController.State.Playing(it.shownName) } ?: networkState
     val tracks by controller.tracks.collectAsState()
     // What's recording right now, so the Record button can show as armed for this channel.
     val activeRecordings by graph.recordingRepository.observeActive().collectAsState(initial = emptyList())
@@ -379,6 +384,8 @@ fun PlayerScreen(
     var castTarget by remember { mutableStateOf<app.opentv.cast.CastDevice?>(null) }
 
     fun tuneTo(channel: Channel, debounce: Boolean = false) {
+        playbackJob?.cancel()
+        antennaChannel = null
         currentId = channel.id
         paused = false
         settings.lastChannelId = channel.id
@@ -395,7 +402,15 @@ fun PlayerScreen(
         }
         lockedChannel = null
         pinPromptVisible = false
-        scope.launch {
+        playbackJob = scope.launch {
+            if (channel.isAntenna) {
+                timeshift.leave()
+                liveSession.stop()
+                castTarget = null
+                if (debounce) delay(settings.zapDelayMillis.value.toLong())
+                antennaChannel = channel
+                return@launch
+            }
             val source = graph.sourceRepository.byId(channel.sourceId)
             val request = graph.catalogRepository.liveRequest(
                 channel, source,
@@ -502,7 +517,11 @@ fun PlayerScreen(
 
     /** What up and down go through when the player was opened without a list. */
     suspend fun channelsAround(channel: Channel): List<Channel> = withContext(Dispatchers.IO) {
-        startupFavourites(channel) ?: graph.catalogRepository.run { onceEach(listedChannels(channel.sourceId), channel) }
+        startupFavourites(channel) ?: graph.catalogRepository.run {
+            // A cold start has no guide queue. Include both sources even when IPTV was on last.
+            val combined = channel.isAntenna || graph.database.channels().countForSource(ANTENNA_ID) > 0
+            onceEach(listedChannels(if (combined) null else channel.sourceId), channel)
+        }
     }
 
     fun zapBy(delta: Int) {
@@ -518,7 +537,7 @@ fun PlayerScreen(
                 val channels = channelsAround(channel)
                 if (channels.isNotEmpty()) {
                     val newItems = channels.map {
-                        PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber)
+                        PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber, it.isAntenna)
                     }
                     queue = newItems
                     PlaybackQueue.items = newItems
@@ -582,7 +601,7 @@ fun PlayerScreen(
 
     fun togglePause(forOthers: Boolean = false) {
         // Behind the PIN pad this would start the previous channel up again.
-        if (lockedChannel != null) return
+        if (lockedChannel != null || antennaChannel != null) return
         paused = !paused
         if (paused) timeshift.pause(forOthers) else timeshift.resume()
     }
@@ -657,7 +676,7 @@ fun PlayerScreen(
             val channels = channelsAround(channel)
             if (channels.isNotEmpty()) {
                 val newItems = channels.map {
-                    PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber)
+                    PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber, it.isAntenna)
                 }
                 queue = newItems
                 PlaybackQueue.items = newItems
@@ -741,7 +760,7 @@ fun PlayerScreen(
         if (fromQueue != null) bannerItem = fromQueue
         val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
         if (fromQueue == null) {
-            bannerItem = PlaybackQueue.Item(channel.id, channel.shownName, channel.logoUrl, channel.channelNumber)
+            bannerItem = PlaybackQueue.Item(channel.id, channel.shownName, channel.logoUrl, channel.channelNumber, channel.isAntenna)
         }
         // This channel's candidates and then every variant's, in trust order: the same resolution
         // the guide grid uses, so the player and the guide never disagree about what's on. The
@@ -897,7 +916,7 @@ fun PlayerScreen(
      * skips again instead of moving along the bar; a line says how far behind live that leaves you.
      */
     fun skip(deltaMillis: Long) {
-        if (lockedChannel != null) return
+        if (lockedChannel != null || antennaChannel != null) return
         timeshift.seekBy(deltaMillis)
         when {
             controlsVisible -> interaction++
@@ -1026,7 +1045,10 @@ fun PlayerScreen(
                 }
             },
     ) {
-        AndroidView(
+        val tuner = antennaChannel
+        if (tuner != null) {
+            AntennaVideo(tuner, audible = true)
+        } else AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
                 PlayerView(ctx).apply {
@@ -1268,36 +1290,38 @@ fun PlayerScreen(
                 // never resizes the bar.
                 val labelStyle = MaterialTheme.typography.labelLarge
                 val chips = buildList {
-                    val canShift = timeshiftEnabled || controller.isSeekable
-                    if (canShift) {
-                        add(ChipSpec(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false, plain = true) {
-                            timeshift.seekBy(-TIMESHIFT_STEP_MILLIS); interaction++
-                        })
-                    }
-                    add(
-                        ChipSpec(
-                            icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
-                            label = if (paused) stringResource(R.string.common_play) else stringResource(R.string.player_pause),
-                            selected = false,
-                            focus = true,
-                            plain = true,
-                        ) {
-                            togglePause()
-                            interaction++
-                        },
-                    )
-                    if (canShift) {
-                        add(ChipSpec(Icons.Filled.FastForward, stringResource(R.string.player_forward), false, plain = true) {
-                            timeshift.seekBy(TIMESHIFT_STEP_MILLIS); interaction++
-                        })
-                    }
-                    if (timeshiftStatus.timeshifted && !timeshiftStatus.preparing) {
-                        add(ChipSpec(Icons.Filled.SkipNext, stringResource(R.string.ts_live), false, tint = Color(0xFFE53935)) {
-                            timeshift.goLive(); paused = false; interaction++
-                        })
-                    }
+                    if (tuner == null) {
+                        val canShift = timeshiftEnabled || controller.isSeekable
+                        if (canShift) {
+                            add(ChipSpec(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false, plain = true) {
+                                timeshift.seekBy(-TIMESHIFT_STEP_MILLIS); interaction++
+                            })
+                        }
+                        add(
+                            ChipSpec(
+                                icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                                label = if (paused) stringResource(R.string.common_play) else stringResource(R.string.player_pause),
+                                selected = false,
+                                focus = true,
+                                plain = true,
+                            ) {
+                                togglePause()
+                                interaction++
+                            },
+                        )
+                        if (canShift) {
+                            add(ChipSpec(Icons.Filled.FastForward, stringResource(R.string.player_forward), false, plain = true) {
+                                timeshift.seekBy(TIMESHIFT_STEP_MILLIS); interaction++
+                            })
+                        }
+                        if (timeshiftStatus.timeshifted && !timeshiftStatus.preparing) {
+                            add(ChipSpec(Icons.Filled.SkipNext, stringResource(R.string.ts_live), false, tint = Color(0xFFE53935)) {
+                                timeshift.goLive(); paused = false; interaction++
+                            })
+                        }
 
-                    add(ChipSpec(Icons.Filled.Info, stringResource(R.string.player_info), false) {
+                    }
+                    add(ChipSpec(Icons.Filled.Info, stringResource(R.string.player_info), false, focus = tuner != null) {
                         showBanner(currentId, expand = true)
                     })
                     if (queue.isNotEmpty()) {
@@ -1330,63 +1354,65 @@ fun PlayerScreen(
                         ) { toggleFavourite() },
                     )
 
-                    add(ChipSpec(Icons.Filled.Subtitles, stringResource(R.string.player_subtitles), panel == Panel.SUBTITLES) {
-                        panel = if (panel == Panel.SUBTITLES) Panel.NONE else Panel.SUBTITLES; interaction++
-                    })
-                    add(ChipSpec(Icons.Filled.Audiotrack, stringResource(R.string.player_audio), panel == Panel.AUDIO) {
-                        panel = if (panel == Panel.AUDIO) Panel.NONE else Panel.AUDIO; interaction++
-                    })
-                    if (variants.size > 1) {
-                        add(ChipSpec(Icons.Filled.HighQuality, stringResource(R.string.player_quality), panel == Panel.QUALITY) {
-                            panel = if (panel == Panel.QUALITY) Panel.NONE else Panel.QUALITY; interaction++
+                    if (tuner == null) {
+                        add(ChipSpec(Icons.Filled.Subtitles, stringResource(R.string.player_subtitles), panel == Panel.SUBTITLES) {
+                            panel = if (panel == Panel.SUBTITLES) Panel.NONE else Panel.SUBTITLES; interaction++
                         })
-                    }
-                    add(ChipSpec(Icons.Filled.AspectRatio, stringResource(R.string.player_aspect), panel == Panel.ASPECT) {
-                        panel = if (panel == Panel.ASPECT) Panel.NONE else Panel.ASPECT; interaction++
-                    })
-                    add(
-                        ChipSpec(
-                            icon = Icons.Filled.Speed,
-                            label = stringResource(R.string.player_stats),
-                            selected = statsOverlay,
-                            tint = liveStats?.let { gradeColor(it.grade) },
-                        ) { settings.setStatsOverlayEnabled(!statsOverlay); interaction++ },
-                    )
-                    val recordingThis = activeRecordings.any { it.channelId == currentId }
-                    if (app.opentv.ui.channels.RecordActionPolicy.showsRecordButton(recordingEnabled, recordingThis)) {
+                        add(ChipSpec(Icons.Filled.Audiotrack, stringResource(R.string.player_audio), panel == Panel.AUDIO) {
+                            panel = if (panel == Panel.AUDIO) Panel.NONE else Panel.AUDIO; interaction++
+                        })
+                        if (variants.size > 1) {
+                            add(ChipSpec(Icons.Filled.HighQuality, stringResource(R.string.player_quality), panel == Panel.QUALITY) {
+                                panel = if (panel == Panel.QUALITY) Panel.NONE else Panel.QUALITY; interaction++
+                            })
+                        }
+                        add(ChipSpec(Icons.Filled.AspectRatio, stringResource(R.string.player_aspect), panel == Panel.ASPECT) {
+                            panel = if (panel == Panel.ASPECT) Panel.NONE else Panel.ASPECT; interaction++
+                        })
                         add(
                             ChipSpec(
-                                icon = Icons.Filled.FiberManualRecord,
-                                label = if (recordingThis) stringResource(R.string.common_stop) else stringResource(R.string.player_record),
-                                measureLabel = stringResource(R.string.player_record),
-                                selected = recordingThis,
-                                tint = Color(0xFFE53935),
-                            ) { toggleRecord() },
+                                icon = Icons.Filled.Speed,
+                                label = stringResource(R.string.player_stats),
+                                selected = statsOverlay,
+                                tint = liveStats?.let { gradeColor(it.grade) },
+                            ) { settings.setStatsOverlayEnabled(!statsOverlay); interaction++ },
                         )
-                    }
-                    if (multiviewAvailable) {
-                        add(ChipSpec(Icons.Filled.GridView, stringResource(R.string.mv_title), false) {
-                            // The channel on screen becomes a tile; the others are the last multiview's.
-                            // This player lets go of its stream (and any pause buffer) first, so the
-                            // tiles never compete with it for the provider's connections.
-                            timeshift.leave()
-                            liveSession.stop()
-                            val playing = currentId ?: queueId ?: channelId ?: return@ChipSpec
-                            multiviewReturn = longArrayOf(channelId ?: playing, asked, playing, queueId ?: playing)
-                            app.opentv.multiview.MultiviewRequests.add(context, playing)
-                        })
-                    }
-                    if (castAvailable) {
-                        add(ChipSpec(Icons.Filled.Cast, stringResource(R.string.cast_title), false) {
-                            castPickerVisible = true
-                            interaction++
-                        })
-                    }
-                    if (pipSupported) {
-                        add(ChipSpec(Icons.Filled.PictureInPictureAlt, stringResource(R.string.player_pop_out), false) {
-                            (context.findActivity() as? app.opentv.MainActivity)?.enterPipNow()
-                            interaction++
-                        })
+                        val recordingThis = activeRecordings.any { it.channelId == currentId }
+                        if (app.opentv.ui.channels.RecordActionPolicy.showsRecordButton(recordingEnabled, recordingThis)) {
+                            add(
+                                ChipSpec(
+                                    icon = Icons.Filled.FiberManualRecord,
+                                    label = if (recordingThis) stringResource(R.string.common_stop) else stringResource(R.string.player_record),
+                                    measureLabel = stringResource(R.string.player_record),
+                                    selected = recordingThis,
+                                    tint = Color(0xFFE53935),
+                                ) { toggleRecord() },
+                            )
+                        }
+                        if (multiviewAvailable) {
+                            add(ChipSpec(Icons.Filled.GridView, stringResource(R.string.mv_title), false) {
+                                // The channel on screen becomes a tile; the others are the last multiview's.
+                                // This player lets go of its stream (and any pause buffer) first, so the
+                                // tiles never compete with it for the provider's connections.
+                                timeshift.leave()
+                                liveSession.stop()
+                                val playing = currentId ?: queueId ?: channelId ?: return@ChipSpec
+                                multiviewReturn = longArrayOf(channelId ?: playing, asked, playing, queueId ?: playing)
+                                app.opentv.multiview.MultiviewRequests.add(context, playing)
+                            })
+                        }
+                        if (castAvailable) {
+                            add(ChipSpec(Icons.Filled.Cast, stringResource(R.string.cast_title), false) {
+                                castPickerVisible = true
+                                interaction++
+                            })
+                        }
+                        if (pipSupported) {
+                            add(ChipSpec(Icons.Filled.PictureInPictureAlt, stringResource(R.string.player_pop_out), false) {
+                                (context.findActivity() as? app.opentv.MainActivity)?.enterPipNow()
+                                interaction++
+                            })
+                        }
                     }
                 }
 

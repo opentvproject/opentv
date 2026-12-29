@@ -5,6 +5,8 @@
  */
 package app.opentv.ui
 
+import app.opentv.data.antenna.ANTENNA_ID
+import app.opentv.data.antenna.Antenna
 import androidx.annotation.VisibleForTesting
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -119,6 +121,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
         val loaded: Boolean = false,
         /** False when everything comes from media servers that have no channels. */
         val hasLiveTv: Boolean = true,
+        val hasAntenna: Boolean = false,
         val testing: Boolean = false,
         val testResult: String? = null,
         val testError: String? = null,
@@ -141,10 +144,12 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
             combine(
                 graph.sourceRepository.observeAll(),
                 graph.sourceRepository.observeHasLiveTv(),
-                ::Pair,
-            ).collect { (sources, live) ->
-                _ui.value = _ui.value.copy(sources = sources, loaded = true, hasLiveTv = live)
-            }
+                graph.catalogRepository.observeCategories(StreamKind.LIVE)
+                    .map { groups -> groups.any { it.sourceId == ANTENNA_ID } }.distinctUntilChanged(),
+            ) { sources, live, antenna -> Triple(sources, live, antenna) }
+                .collect { (sources, live, antenna) ->
+                    _ui.value = _ui.value.copy(sources = sources, loaded = true, hasLiveTv = live, hasAntenna = antenna)
+                }
         }
     }
 
@@ -289,6 +294,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun refreshAll() {
+        viewModelScope.launch { Antenna.refresh(getApplication(), graph.database) }
         viewModelScope.launch {
             _ui.value = _ui.value.copy(syncing = true, syncMessage = "Refreshing…")
             val now = System.currentTimeMillis()
@@ -408,7 +414,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      */
     suspend fun liveCategoryOptions(): List<LiveCategoryOption> {
         val catalog = graph.catalogRepository
-        val sourceIds = catalog.enabledSources().map { it.id }.toSet()
+        val sourceIds = catalog.enabledSources().map { it.id }.toSet() + ANTENNA_ID
         val source = managerSelectedSource.value
         val counts = catalog.categoryChannelCounts().associate { (it.sourceId to it.categoryId) to it.count }
         val off = settings.offCategories.value
@@ -520,7 +526,12 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             if (startupPending.value) {
-                selectedCategory.value = (preferred ?: groups.firstOrNull())?.key
+                // With a tuner and a playlist, open the combined guide. An explicit source or
+                // favourites choice still opens its own channel list.
+                val antennaKey = AppSettings.categoryKey(ANTENNA_ID, Antenna.CATEGORY)
+                val combined = appStart && groups.any { antennaKey in it.categoryKeys } &&
+                    groups.any { group -> group.categoryKeys.any { it != antennaKey } }
+                selectedCategory.value = if (combined) null else (preferred ?: groups.firstOrNull())?.key
                 favouritesOnly.value = false
                 startupPending.value = false
             }
@@ -1032,8 +1043,13 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** The ones to choose from on Live TV and in the manager, each of which offers that when there's more than one. */
-    val liveSources: StateFlow<List<Source>> =
-        graph.sourceRepository.observeWithLiveTv()
+    data class LiveSource(val id: Long, val name: String)
+
+    val liveSources: StateFlow<List<LiveSource>> =
+        combine(graph.sourceRepository.observeWithLiveTv(), graph.catalogRepository.observeCategories(StreamKind.LIVE)) { sources, groups ->
+            val antenna = groups.firstOrNull { it.sourceId == ANTENNA_ID }
+            sources.map { LiveSource(it.id, it.name) } + listOfNotNull(antenna?.let { LiveSource(it.sourceId, it.name) })
+        }.distinctUntilChanged()
             .onEach { live ->
                 // A choice that was removed or switched off since would leave the page empty.
                 fun isGone(chosen: Long?) = chosen != null && live.none { it.id == chosen }

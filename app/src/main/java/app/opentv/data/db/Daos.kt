@@ -5,6 +5,7 @@
  */
 package app.opentv.data.db
 
+import app.opentv.data.antenna.ANTENNA_ID
 import androidx.room.Dao
 import androidx.room.Embedded
 import androidx.room.Insert
@@ -49,7 +50,7 @@ data class TitleSearchCandidate(val id: Long, val name: String)
  * search by these conditions. Room re-runs the queries when `sources` changes, so flipping a switch
  * shows or hides the content at once.
  */
-private const val LIVE_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncLive = 1)"
+private const val LIVE_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncLive = 1 UNION ALL SELECT $ANTENNA_ID)"
 private const val MOVIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncMovies = 1)"
 private const val SERIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncSeries = 1)"
 
@@ -98,7 +99,7 @@ private const val SERIES_OPEN = "$SERIES_ON AND (:closed = '' OR sourceId || ':'
 
 private const val CATEGORY_ON =
     "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND " +
-        "CASE categories.kind WHEN 'LIVE' THEN syncLive WHEN 'MOVIE' THEN syncMovies ELSE syncSeries END = 1)"
+        "CASE categories.kind WHEN 'LIVE' THEN syncLive WHEN 'MOVIE' THEN syncMovies ELSE syncSeries END = 1 UNION ALL SELECT $ANTENNA_ID)"
 
 @Dao
 interface SourceDao {
@@ -757,6 +758,10 @@ interface EpgFeedDao {
 
 @Dao
 interface EpgChannelAliasDao {
+    @Query("SELECT * FROM epg_channels WHERE feedId = :feedId")
+    suspend fun forFeed(feedId: Long): List<EpgChannelAlias>
+
+
     @Query("SELECT * FROM epg_channels")
     suspend fun all(): List<EpgChannelAlias>
 
@@ -829,6 +834,18 @@ data class AiringRow(
 
 @Dao
 interface ProgrammeDao {
+    @Query("SELECT DISTINCT epgChannelId FROM programmes WHERE feedId = :feed AND endUtcMillis > :now")
+    suspend fun upcomingGuideIds(feed: Long, now: Long): List<String>
+
+    @Query("""
+        SELECT * FROM programmes
+        WHERE feedId = :feedId AND epgChannelId IN (:channelIds)
+          AND endUtcMillis > :fromMillis AND startUtcMillis <= :toMillis
+          AND EXISTS (SELECT 1 FROM epg_feeds WHERE id = :feedId AND enabled = 1)
+    """)
+    suspend fun forGuideChannels(feedId: Long, channelIds: List<String>, fromMillis: Long, toMillis: Long): List<Programme>
+
+
     /**
      * The guide grid: everything overlapping the visible window.
      *

@@ -5,6 +5,8 @@
  */
 package app.opentv.ui.multiview
 
+import app.opentv.data.antenna.isAntenna
+import android.view.SurfaceView
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Toast
@@ -259,7 +261,7 @@ fun MultiviewScreen(
         val gone = mutableListOf<Long>()
         for (id in state.channelIds) {
             val channel = channels[id] ?: graph.catalogRepository.channel(id)?.also { channels[id] = it }
-            if (channel == null) {
+            if (channel == null || channel.isAntenna) {
                 gone += id
                 continue
             }
@@ -734,10 +736,10 @@ private fun ChannelPickerDialog(
     LaunchedEffect(Unit) {
         // The list being browsed in the guide, when there is one, otherwise favourites — the same
         // lists the player zaps through, so the order is familiar — then every other channel.
-        val all = graph.catalogRepository.listedChannels()
+        val all = graph.catalogRepository.listedChannels().filterNot { it.isAntenna }
             .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber) }
-        val first = PlaybackQueue.items.ifEmpty {
-            graph.catalogRepository.listedFavourites()
+        val first = PlaybackQueue.items.filterNot { it.antenna }.ifEmpty {
+            graph.catalogRepository.listedFavourites().filterNot { it.isAntenna }
                 .map { PlaybackQueue.Item(it.id, it.shownName(rawNames), it.logoUrl, it.channelNumber) }
         }
         val firstIds = first.mapTo(HashSet()) { it.id }

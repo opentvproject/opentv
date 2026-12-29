@@ -5,6 +5,7 @@
  */
 package app.opentv.ui.channels
 
+import app.opentv.data.antenna.isAntenna
 import android.app.Activity
 import android.speech.RecognizerIntent
 import androidx.activity.compose.BackHandler
@@ -185,7 +186,7 @@ fun SearchScreen(
                             row = row,
                             onClick = {
                                 // The "external player" setting applies here too.
-                                if (externalDefault) scope.launch { ExternalPlayer.play(context, row.primary, chooser = false) }
+                                if (!row.primary.isAntenna && externalDefault) scope.launch { ExternalPlayer.play(context, row.primary, chooser = false) }
                                 else onPlayChannel(row.primary)
                             },
                             onToggleFavourite = toggleFavourite,
@@ -197,7 +198,7 @@ fun SearchScreen(
                     item { SectionHeader(stringResource(R.string.guide_search_section)) }
                     items(programmeResults, key = { "p${it.programme.epgChannelId}:${it.programme.startUtcMillis}" }) { hit ->
                         GuideSearchRow(hit) { channel ->
-                            if (externalDefault) scope.launch { ExternalPlayer.play(context, channel, chooser = false) }
+                            if (!channel.isAntenna && externalDefault) scope.launch { ExternalPlayer.play(context, channel, chooser = false) }
                             else onPlayChannel(channel)
                         }
                     }

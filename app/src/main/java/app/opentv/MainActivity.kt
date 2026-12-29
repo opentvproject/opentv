@@ -5,8 +5,14 @@
  */
 package app.opentv
 
+import app.opentv.data.antenna.isAntenna
+import androidx.lifecycle.lifecycleScope
+import app.opentv.data.antenna.Antenna
+import app.opentv.core.findActivity
 import android.app.PictureInPictureParams
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import android.content.Context
 import android.content.Intent
@@ -194,17 +200,63 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // While the app is on screen a due reminder is shown as its own alert rather than a
-    // notification; the alarm receiver reads this to decide which.
+    internal val idleGuide = app.opentv.data.antenna.IdleGuide(this)
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        idleGuide.restart()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) idleGuide.restart() else idleGuide.stop()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        idleGuide.restart()
+    }
+
+    override fun onPause() {
+        idleGuide.stop()
+        super.onPause()
+    }
+
+    private var antennaRefresh: kotlinx.coroutines.Job? = null
+
     override fun onStart() {
         super.onStart()
         ExternalPlayer.returned()
+        // Foreground reminders are shown in the app instead of in a notification.
         app.opentv.reminders.ReminderAlerts.appInForeground = true
         val graph = ServiceLocator.get(this)
         graph.scope.launch { graph.trakt?.appOpened() }
+        antennaRefresh = lifecycleScope.launch {
+            // Clear stale rows after permission revocation. Only re-query Android with access.
+            // Rebuild confirmed station schedules after a TV Guide sync, switch or removal.
+            launch {
+                // Keep changes alive when the viewer switches a delayed guide and immediately presses Back.
+                var previousDelays: Set<String>? = null
+                combine(graph.epgRepository.observeFeeds(), graph.settings.epgOffsets,
+                    graph.settings.delayedGuides) { feeds, offsets, delays ->
+                    Triple(feeds.filter { it.enabled }.map { it.id to it.lastSyncMillis }, offsets, delays)
+                }.distinctUntilChanged().collect { (_, _, delays) ->
+                    if (previousDelays != delays || delays.isNotEmpty() ||
+                        app.opentv.data.antenna.StationMap.installed(applicationContext)) {
+                        Antenna.refresh(applicationContext, graph.database)
+                    }
+                    previousDelays = delays
+                }
+            }
+            while (true) {
+                kotlinx.coroutines.delay(15 * 60_000L)
+                if (Antenna.allowed(applicationContext)) Antenna.refresh(applicationContext, graph.database)
+            }
+        }
     }
 
     override fun onStop() {
+        antennaRefresh?.cancel()
         app.opentv.reminders.ReminderAlerts.appInForeground = false
         super.onStop()
     }
@@ -371,6 +423,13 @@ internal fun NavBackStackEntry.text(name: String): String = arguments?.getString
 private fun OpenTvApp(isTelevision: Boolean) {
     val navController = rememberNavController()
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
+    val idleGuide = (androidx.compose.ui.platform.LocalContext.current.findActivity() as? MainActivity)?.idleGuide
+    val route = currentBackStackEntry?.destination?.route
+    val refreshIdle by ServiceLocator.get(androidx.compose.ui.platform.LocalContext.current).settings.idleAntennaGuide.collectAsState()
+    androidx.compose.runtime.DisposableEffect(route, idleGuide, refreshIdle) {
+        idleGuide?.menu(refreshIdle && route in setOf(Routes.HOME, Routes.SETTINGS_HUB, Routes.EPG_SETTINGS, Routes.APP_SETTINGS))
+        onDispose { idleGuide?.menu(false) }
+    }
     val sourcesViewModel: SourcesViewModel = viewModel()
     val vodViewModel: VodViewModel = viewModel()
     val profilesViewModel: ProfilesViewModel = viewModel()
@@ -401,8 +460,13 @@ private fun OpenTvApp(isTelevision: Boolean) {
     // end the app starts again with all of them.
     val restore by graph.restores.state.collectAsState()
     val settled = restore !is Restores.State.Running && restore !is Restores.State.Done
-    val start = remember(if (settled) sourcesUi.sources.isEmpty() else null) {
-        if (sourcesUi.sources.isEmpty()) Routes.ADD_SOURCE else Routes.HOME
+    val needsSetup = sourcesUi.sources.isEmpty() && !sourcesUi.hasAntenna
+    // Importing tuner rows can finish during the permission dialog or while
+    // Android TV setup is in front. Keep the result and guide choices visible.
+    var firstTunerSetup by rememberSaveable { mutableStateOf(false) }
+    val showSetup = needsSetup || (firstTunerSetup && sourcesUi.sources.isEmpty())
+    val start = remember(if (settled) showSetup else null) {
+        if (showSetup) Routes.ADD_SOURCE else Routes.HOME
     }
 
     // Boot to last channel: if enabled and we have one, jump straight into the player on launch.
@@ -450,8 +514,10 @@ private fun OpenTvApp(isTelevision: Boolean) {
         if (app.opentv.core.RecordingSignals.watch.value?.isStale(System.currentTimeMillis()) == false) return@LaunchedEffect
         if (!bookmarked && !bootSettings.resumeLastChannel.value) return@LaunchedEffect
         // Not one from a category behind the PIN, watched while those were being shown.
-        if (graph.catalogRepository.mayList(bootSettings.lastChannelId)) {
-            navController.navigate(Routes.player(bootSettings.lastChannelId))
+        val last = graph.catalogRepository.channel(bootSettings.lastChannelId) ?: return@LaunchedEffect
+        if (last.isAntenna && !Antenna.allowed(bootContext)) return@LaunchedEffect
+        if (graph.catalogRepository.mayList(last.id)) {
+            navController.navigate(Routes.player(last.id))
         }
     }
 
@@ -460,7 +526,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
      * where the viewer was before. A film stays underneath, and Back goes on with it.
      */
     fun openAsked(channel: Channel) {
-        if (bootSettings.externalPlayerDefault.value) {
+        if (!channel.isAntenna && bootSettings.externalPlayerDefault.value) {
             // It turns down a channel that is locked, and then what is on stays on.
             if (!bootSettings.needsPin(channel)) graph.stopLiveVideo()
             appScope.launch { ExternalPlayer.play(bootContext, channel, chooser = false) }
@@ -628,6 +694,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
             page(Routes.ADD_SOURCE) {
                 AddSourceScreen(
                     viewModel = sourcesViewModel,
+                    onTunerSetup = { active -> firstTunerSetup = active && needsSetup },
                     onCopy = if (sourcesUi.sources.isEmpty()) ({ navController.navigate(Routes.COPY) }) else null,
                     onFinished = {
                         // The first provider of all has opened Home already: [start] changed when it
@@ -658,7 +725,7 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 MainScreen(
                     isCurrentDestination = currentBackStackEntry?.destination?.route == Routes.HOME,
                     isTelevision = isTelevision,
-                    hasSources = sourcesUi.sources.isNotEmpty(),
+                    hasSources = !needsSetup,
                     hasLiveTv = sourcesUi.hasLiveTv,
                     loadError = sourcesUi.loadError,
                     added = added,

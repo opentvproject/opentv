@@ -109,7 +109,7 @@ internal fun InfoBanner(
                 Spacer(Modifier.width(16.dp))
             }
             Text(
-                item.name,
+                if (item.antenna) item.name + "  ·  " + stringResource(R.string.antenna_title) else item.name,
                 style = MaterialTheme.typography.headlineSmall,
                 color = Color.White,
                 fontWeight = FontWeight.SemiBold,
