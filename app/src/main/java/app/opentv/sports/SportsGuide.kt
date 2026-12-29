@@ -22,6 +22,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -34,6 +35,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 
@@ -42,7 +44,12 @@ import kotlinx.coroutines.flow.transformLatest
  *
  * @property complete false while only the nearest days have been read.
  */
-class SportsSchedule internal constructor(internal val mark: String, val events: List<SportEvent>, val complete: Boolean)
+class SportsSchedule internal constructor(
+    internal val mark: String,
+    val events: List<SportEvent>,
+    val complete: Boolean,
+    val throughDays: Int = 14,
+)
 
 /**
  * The sport in the guide, on the channels the viewer may see.
@@ -88,6 +95,12 @@ class SportsGuide(
         }
     }
 
+    private val requestedDays = MutableStateFlow(NEAR_DAYS)
+
+    fun loadThroughDays(days: Int) {
+        requestedDays.value = maxOf(requestedDays.value, days.coerceIn(NEAR_DAYS, DAYS_AHEAD))
+    }
+
     /** Null until the guide has been read. The last answer is kept for a while after the page is closed. */
     val schedule: StateFlow<SportsSchedule?> = combine(
         flow {
@@ -101,33 +114,61 @@ class SportsGuide(
         // What has just been locked has to go at once, not when the guide has been read again.
         visible,
     ) { schedule, (_, visible) ->
-        SportsSchedule(schedule.mark, schedule.events.mapNotNull { it.on(visible::shows) }, schedule.complete)
+        SportsSchedule(schedule.mark, schedule.events.mapNotNull { it.on(visible::shows) },
+            schedule.complete, schedule.throughDays)
+    }.onEach { answer ->
+        if (answer.complete && answer.mark.isNotEmpty()) {
+            settings.sportsUntilMillis = answer.events.maxOfOrNull { it.endMillis } ?: 0
+            settings.sportsGuideMark = answer.mark
+        }
     }.stateIn(scope, SharingStarted.WhileSubscribed(STOP_AFTER_MILLIS, FORGET_AFTER_MILLIS), null)
 
     /** Whether there is any sport to show, which decides whether Live TV has an entry for it. */
-    val offered: StateFlow<Boolean> = questions.map { it?.mark }.distinctUntilChanged().transformLatest { mark ->
+    val offered: StateFlow<Boolean> = questions.distinctUntilChanged { old, new -> old?.mark == new?.mark }.transformLatest { question ->
+        val mark = question?.mark
         // Until there is a new answer the last one stands: the entry shouldn't come and go with every start.
         emit(mark != null && lastKnown())
-        if (mark == null || mark == settings.sportsGuideMark) return@transformLatest
+        if (question == null || (mark == settings.sportsGuideMark &&
+                (settings.sportsUntilMillis == 0L || lastKnown()))) return@transformLatest
         delay(settledMillis)
-        val events = schedule.first { it?.mark == mark && it.complete }!!.events
-        settings.sportsUntilMillis = events.maxOfOrNull { it.endMillis } ?: 0
-        settings.sportsGuideMark = mark
+        settings.sportsUntilMillis = availability(question)
+        settings.sportsGuideMark = question.mark
         emit(lastKnown())
-    }.stateIn(scope, SharingStarted.WhileSubscribed(STOP_AFTER_MILLIS), settings.liveEnabled.value && lastKnown())
+    }.flowOn(Dispatchers.Default)
+        .stateIn(scope, SharingStarted.WhileSubscribed(STOP_AFTER_MILLIS), settings.liveEnabled.value && lastKnown())
 
     private fun lastKnown(): Boolean = clock() < settings.sportsUntilMillis
+
+    private suspend fun withFutureProgrammes(ids: Set<String>, offsets: Map<String, Int>): Set<String> = buildSet {
+        for ((shift, guides) in ids.groupBy { EpgOffsets.millisFor(offsets, it) }) {
+            for (some in guides.chunked(VALUES_AT_ONCE)) addAll(programmes.withProgrammes(some, clock() - shift))
+        }
+    }
+
+    private suspend fun availability(question: Question): Long {
+        val links = channels.guideLinks().filter { question.visible.shows(it.sourceId, it.categoryId, it.streamId) }
+        val populated = withFutureProgrammes(links.flatMapTo(HashSet()) { it.epgCandidates }, question.offsets)
+        val carriers = carriersOf(links.map { it.navigationChannel() }, populated, question.merged)
+        val airings = Airings(carriers.keys, question.offsets, aboutLength = 0)
+        airings.readUntil(DAYS_AHEAD, stopAtFirst = true)
+        return airings.found.maxOfOrNull { it.endMillis } ?: 0
+    }
 
     private fun read(question: Question): Flow<SportsSchedule> = flow {
         val links = channels.guideLinks().filter { question.visible.shows(it.sourceId, it.categoryId, it.streamId) }
         val airings = Airings(wanted = links.flatMapTo(HashSet()) { it.epgCandidates }, question.offsets)
-        airings.readUntil(NEAR_DAYS)
-        // An older answer stands until the new one is whole, or the later days would go and come back.
-        if (schedule.value == null) {
-            emit(SportsSchedule(question.mark, eventsOf(airings, links, question.merged), complete = false))
+        var through = 0
+        requestedDays.collect { wanted ->
+            var days = maxOf(wanted, through)
+            while (days > through) {
+                airings.readUntil(days)
+                through = days
+                val events = eventsOf(airings, links, question.merged)
+                emit(SportsSchedule(question.mark, events, complete = days == DAYS_AHEAD, throughDays = days))
+                if (events.isNotEmpty() || days == DAYS_AHEAD) break
+                days = DAYS_AHEAD
+            }
         }
-        airings.readUntil(DAYS_AHEAD)
-        emit(SportsSchedule(question.mark, eventsOf(airings, links, question.merged), complete = true))
     }.flowOn(Dispatchers.Default)
 
     private suspend fun eventsOf(airings: Airings, links: List<GuideLinkRow>, merged: Boolean): List<SportEvent> {
@@ -139,13 +180,17 @@ class SportsGuide(
         // A channel goes by the first of its guides that has anything on, sport or not.
         val others = all.flatMapTo(HashSet()) { it.epgCandidates } - sporting
         val withProgrammes = HashSet(sporting)
-        for (some in others.chunked(VALUES_AT_ONCE)) withProgrammes += programmes.withProgrammes(some, clock())
+        withProgrammes += withFutureProgrammes(others, airings.offsets)
         val rows = all.map { it.id }.chunked(VALUES_AT_ONCE).flatMap { channels.byIds(it) }
         return sportEvents(airings.found, carriersOf(rows, withProgrammes, merged), rawNames = !merged)
     }
 
     /** One reading of the guide for the sport on the [wanted] guide channels. */
-    private inner class Airings(private val wanted: Set<String>, private val offsets: Map<String, Int>) {
+    private inner class Airings(
+        private val wanted: Set<String>,
+        val offsets: Map<String, Int>,
+        private val aboutLength: Int = ABOUT_LENGTH,
+    ) {
         var found = ArrayList<SportAiring>()
             private set
 
@@ -156,7 +201,7 @@ class SportsGuide(
         private var readUntil = Long.MIN_VALUE
 
         /** Reads on from where it got to, to [days] from now. */
-        suspend fun readUntil(days: Int) {
+        suspend fun readUntil(days: Int, stopAtFirst: Boolean = false) {
             val from = readUntil
             var until = now + days * DAY_MILLIS + spread
             readUntil = until
@@ -165,6 +210,7 @@ class SportsGuide(
                 val start = programmes.nextId(next - 1) ?: break
                 next = start + ROWS_AT_ONCE
                 readPart(start, next - 1, from, until)
+                if (stopAtFirst && found.isNotEmpty()) return
                 if (found.size > MOST_AIRINGS * 3 / 2) until = minOf(until, keepSoonest())
             }
             keepSoonest()
@@ -172,13 +218,13 @@ class SportsGuide(
 
         private suspend fun readPart(first: Long, last: Long, from: Long, until: Long) {
             // Which categories are sport shows as they turn up. From then on the others stay on the disk.
-            for (row in programmes.airingsNotFiledUnder(notSport, first, last, now - spread, from, until, ABOUT_LENGTH)) {
+            for (row in programmes.airingsNotFiledUnder(notSport, first, last, now - spread, from, until, aboutLength)) {
                 val filing = filingOf(row.category)
                 if (filing.kind == Filing.Kind.SPORT) add(row, filing)
             }
             val ids = programmes.unfiledTitles(sayNothing, first, last, now - spread, from, until)
                 .filter { SportsDetector.spot(Filing.UNFILED, it.title) != null }.map { it.id }
-            for (some in ids.chunked(VALUES_AT_ONCE)) programmes.airings(some, ABOUT_LENGTH).forEach { add(it, Filing.UNFILED) }
+            for (some in ids.chunked(VALUES_AT_ONCE)) programmes.airings(some, aboutLength).forEach { add(it, Filing.UNFILED) }
         }
 
         private val filings = HashMap<String?, Filing>()
