@@ -9,9 +9,9 @@ on:
       # The pages call every setting what the app calls it, in every language.
       - 'app/src/main/res/values*/strings.xml'
   workflow_dispatch:
-  # Once a day, so that the number of downloads and stars on the first page keeps up.
+  # Every hour, so that the number of downloads and stars on the first page keeps up.
   schedule:
-    - cron: '23 4 * * *'
+    - cron: '23 * * * *'
 
 permissions:
   contents: read

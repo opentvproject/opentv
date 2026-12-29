@@ -260,7 +260,7 @@ def rename(new):
 
 
 def numbers(downloads, stars):
-    """Counted by .github/workflows/pages.yml every day, just before it publishes the pages."""
+    """Counted by .github/workflows/pages.yml every hour, just before it publishes the pages."""
     if not (downloads.isdigit() and stars.isdigit() and int(downloads) and int(stars)):
         sys.exit(f"These are no numbers to show: {downloads!r}, {stars!r}")
     s = read("index.html")
