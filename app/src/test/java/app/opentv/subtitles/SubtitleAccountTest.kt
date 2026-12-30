@@ -135,10 +135,13 @@ class SubtitleAccountTest {
 
     /** A backup and the device sync carry the app's settings, and nothing from any other file. */
     @Test fun `the password stays out of the settings`() = runBlocking<Unit> {
-        account.signIn("ada", "right")
+        // Nothing that could be in there by chance: "ada" was, once, in the random number that a device goes by.
+        password = "correct horse"
+        account.signIn("ada lovelace", password)
+        assertThat(account.viewer.value?.userName).isEqualTo("ada lovelace")
         val settings = AppSettings.get(context).rawPreferences().toString()
-        assertThat(settings).doesNotContain("ada")
-        assertThat(settings).doesNotContain("right")
+        assertThat(settings).doesNotContain("ada lovelace")
+        assertThat(settings).doesNotContain("correct horse")
         assertThat(SubtitleAccount.FILE).isNotEqualTo("opentv_settings")
     }
 }

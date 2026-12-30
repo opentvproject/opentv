@@ -14,6 +14,7 @@ import app.opentv.data.model.Programme
 import app.opentv.player.StreamsInUse
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.TestScope
@@ -61,7 +62,7 @@ class QuietTimeTest {
     private fun play(what: String? = "http://127.0.0.1:9/1") = StreamsInUse.set(player, what)
 
     @Test
-    fun `an update waits while something plays, and in Lite mode only`() = runBlocking<Unit> {
+    fun `an update waits while something plays, and in Lite mode only`() = runTest {
         guideFor(hours = 30)
         assertThat(QuietTime.isBusy(graph)).isFalse()
         play()
@@ -84,7 +85,7 @@ class QuietTimeTest {
     }
 
     @Test
-    fun `the job in the background waits four times at most, and never for somebody who asked for it`() = runBlocking<Unit> {
+    fun `the job in the background waits four times at most, and never for somebody who asked for it`() = runTest {
         guideFor(hours = 30)
         val none = workDataOf()
         assertThat(SyncWorker.hadBetterWait(graph, 0, none)).isFalse()
@@ -100,6 +101,17 @@ class QuietTimeTest {
         if (done()) return
         Thread.sleep(5)
         runCurrent()
+    }
+
+    @Test
+    fun `a job that is due when the app opens lets the channel start first`() = runTest {
+        guideFor(hours = 30)
+        val waits = backgroundScope.async { SyncWorker.hadBetterWait(graph, 0, workDataOf()) }
+        letItAsk()
+        advanceTimeBy(QuietTime.QUIET_MILLIS - 1_000)
+        assertThat(waits.isCompleted).isFalse()
+        play()
+        assertThat(waits.await()).isTrue()
     }
 
     @Test

@@ -57,6 +57,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
@@ -135,6 +136,7 @@ import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
@@ -234,9 +236,7 @@ fun HomeScreen(
     val windowStart by viewModel.windowStartMillis.collectAsState()
     // How many days ahead the guide is scrolled (0 = live now). Drives the ‹ Today › nav.
     val guideDayOffset by viewModel.guideDayOffset.collectAsState()
-    // Tri-state: null = still checking the catalogue, true = channels on disk, false = confirmed
-    // empty. Drives the choice between the loading spinner and a recoverable error below.
-    val channelsPresent by viewModel.channelsPresent.collectAsState()
+    val channelsPresent = channelPresence(selectedSource, isSyncing, viewModel::channelsPresent)
     val nothingHere by viewModel.nothingHere.collectAsState()
 
     // The highlight is where the d-pad is in the grid. The preview stream is selected separately:
@@ -470,6 +470,9 @@ fun HomeScreen(
                 ?: rows.firstOrNull()
             highlightedRow = target
             pendingGuideReturnSelection = false
+            // A slow first load must not take the remote back from somebody on the way to Settings.
+            // OK on Live TV in the menu does lead in here.
+            if (!cameBackFromPlayer && navRail.leadsAway) return@LaunchedEffect
             target?.let {
                 railExpanded = false
                 guideFocusTargetKey = it.key
@@ -2074,6 +2077,16 @@ private fun ChannelRow(
                 contentDescription = if (row.primary.favourite) stringResource(R.string.common_remove_favourite) else stringResource(R.string.common_favourite),
             )
         }
+    }
+}
+
+// A pre-sync "empty" result can outlive the write. Discard the collector and its answer
+// during sync and on provider changes. Null means the current query has yet to answer.
+@Composable
+internal fun channelPresence(source: Long?, syncing: Boolean, observe: (Long?) -> Flow<Boolean>): Boolean? {
+    if (syncing) return null
+    return key(source) {
+        remember { observe(source) }.collectAsState(initial = null).value
     }
 }
 

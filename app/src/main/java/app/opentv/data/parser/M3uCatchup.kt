@@ -5,6 +5,7 @@
  */
 package app.opentv.data.parser
 
+import app.opentv.core.ReusedRegex
 import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
@@ -245,9 +246,9 @@ object M3uCatchup {
         "S" to (Calendar.SECOND to 2),
     )
 
-    private val NESTED_FLUSSONIC = Regex("""^(https?://[^/]+)/(.*)/([^/]*)(mpegts|\.m3u8)(\?.+=.+)?${'$'}""")
-    private val ANY_FLUSSONIC = Regex("""^(https?://[^/]+)/(.*)/([^?]*)(\?.+=.+)?${'$'}""")
-    private val XTREAM_STREAM = Regex("""^(https?://[^/]+)/(?:live/)?([^/]+)/([^/]+)/([^/.]+)(\.m3u8?)?${'$'}""")
+    private val NESTED_FLUSSONIC = ReusedRegex("""^(https?://[^/]+)/(.*)/([^/]*)(mpegts|\.m3u8)(\?.+=.+)?${'$'}""")
+    private val ANY_FLUSSONIC = ReusedRegex("""^(https?://[^/]+)/(.*)/([^?]*)(\?.+=.+)?${'$'}""")
+    private val XTREAM_STREAM = ReusedRegex("""^(https?://[^/]+)/(?:live/)?([^/]+)/([^/]+)/([^/.]+)(\.m3u8?)?${'$'}""")
 }
 
 /**

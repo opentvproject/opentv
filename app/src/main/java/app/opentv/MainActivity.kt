@@ -6,8 +6,10 @@
 package app.opentv
 
 import android.app.PictureInPictureParams
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -631,7 +633,10 @@ private fun OpenTvApp(isTelevision: Boolean) {
 
     // So that a note about a crash can say where it was, without saying what was on.
     LaunchedEffect(navController) {
-        navController.currentBackStackEntryFlow.collect { CrashNotes.page = it.destination.route?.substringBefore('?') }
+        navController.currentBackStackEntryFlow.collect {
+            CrashNotes.page = it.destination.route?.substringBefore('?')
+            withContext(Dispatchers.IO) { CrashNotes.leaveWord(bootContext) }
+        }
     }
 
     Box(Modifier.fillMaxSize()) {

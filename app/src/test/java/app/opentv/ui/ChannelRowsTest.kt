@@ -111,6 +111,64 @@ class ChannelRowsTest {
         app.settle(1_000)
     }
 
+    @Test
+    fun `the first channels arriving leave Settings in focus`() {
+        runBlocking { graph.database.channels().deleteForSource(1) }
+        settings.setAppMode(AppMode.TV)
+        settings.setChannelLayout(ChannelLayout.GRID)
+        driver = AppDriver(remote = true)
+        app.waitFor("an empty provider") { shows("Try again") }
+        app.press(KEYCODE_DPAD_LEFT)
+        app.reach("Settings", KEYCODE_DPAD_DOWN)
+
+        number { null }
+        app.waitFor("the first channel") { shows("Tides 0") }
+        app.settle(1_000)
+        assertThat(app.focused).contains("Settings")
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("Settings to open") { shows("Providers") }
+    }
+
+    @Test
+    fun `OK on Live TV in the menu leads into the guide`() {
+        launch(ChannelLayout.GRID)
+        repeat(2) { app.press(KEYCODE_DPAD_LEFT) }
+        app.reach("Library", KEYCODE_DPAD_DOWN)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the library") { !shows("Tides 0") }
+        app.settle(1_000)
+        if ("Library" !in app.focused) app.press(KEYCODE_DPAD_LEFT)
+        app.reach("Live TV", KEYCODE_DPAD_UP)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the first channel to have the remote") { FIRST in app.focused }
+    }
+
+    @Test
+    fun `Down follows a focused group when an entry appears above it`() {
+        fun addGroup(id: Long, name: String, position: Int) = runBlocking {
+            val db = graph.database
+            db.categories().upsertAll(listOf(Category(id.toString(), 1, name, StreamKind.LIVE, sortIndex = position)))
+            val channel = db.channels().byId(1)!!.copy(
+                id = id, streamId = id.toString(), categoryId = id.toString(), name = "$name news",
+                streamUrl = "http://127.0.0.1:9/$id", epgChannelId = null,
+            )
+            db.channels().upsertAll(listOf(channel))
+        }
+
+        addGroup(401, "Weather", 1)
+        settings.lastChannelId = 1
+        launch(ChannelLayout.GRID)
+        app.press(KEYCODE_DPAD_LEFT)
+        app.waitFor("Bulletins") { "Bulletins" in app.focused }
+
+        // The same shift as when Sports appears after the programme guide has loaded.
+        addGroup(402, "Arts", -1)
+        app.waitFor("the new group") { shows("Arts") }
+        assertThat(app.focused).contains("Bulletins")
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains("Weather")
+    }
+
     private fun shows(what: String) = app.words.any { what in it }
 
     /** The channel called [name] as its row has it: the number if there is one, and what else is told. */

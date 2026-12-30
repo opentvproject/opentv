@@ -779,6 +779,7 @@
     <string name="diag_transport_other">ネットワーク</string>
     <string name="diag_vpn_on">VPNオン</string>
     <string name="diag_stat_server">サーバー</string>
+    <string name="diag_stat_video">映像</string>
     <string name="diag_stat_needs">必要な速度</string>
     <string name="diag_stat_arriving">受信速度</string>
     <string name="diag_stat_link">回線の上限 %s</string>
@@ -1143,6 +1144,7 @@
     <string name="mv_tile_limit">プロバイダーがこれ以上のストリームを拒否しました。ご契約のプランで同時に視聴できるチャンネル数が、マルチビューで再生中の数より少ない可能性があります。</string>
     <string name="mv_tile_hint">OKでオプション</string>
     <string name="mv_limit">この端末では%1$dチャンネルを同時に再生できます。</string>
+    <string name="mv_too_much">この端末ではすべての映像を同時に再生しきれません。1つ減らすか、画質の低いチャンネルを選んでください。</string>
     <string name="mv_menu_title">画面%1$d・%2$s</string>
     <string name="mv_no_channels">選択できるチャンネルがまだありません。</string>
     <string name="mv_unavailable">この端末では一度に1チャンネルしか再生できません。</string>

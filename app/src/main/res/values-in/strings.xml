@@ -779,6 +779,7 @@
     <string name="diag_transport_other">Jaringan</string>
     <string name="diag_vpn_on">VPN aktif</string>
     <string name="diag_stat_server">Server</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Kebutuhan siaran</string>
     <string name="diag_stat_arriving">Tiba dengan</string>
     <string name="diag_stat_link">koneksi mampu %s</string>
@@ -1142,6 +1143,7 @@
     <string name="mv_tile_limit">Penyedia Anda menolak siaran tambahan. Paket Anda mungkin mengizinkan lebih sedikit saluran sekaligus daripada yang sedang diputar multiview.</string>
     <string name="mv_tile_hint">OK untuk opsi</string>
     <string name="mv_limit">Perangkat ini dapat memutar %1$d saluran sekaligus.</string>
+    <string name="mv_too_much">Perangkat ini tidak sanggup memutar semua gambar sekaligus. Hapus satu, atau pilih saluran dengan kualitas lebih rendah.</string>
     <string name="mv_menu_title">Kotak %1$d · %2$s</string>
     <string name="mv_no_channels">Belum ada saluran untuk dipilih.</string>
     <string name="mv_unavailable">Perangkat ini hanya dapat memutar satu saluran dalam satu waktu.</string>

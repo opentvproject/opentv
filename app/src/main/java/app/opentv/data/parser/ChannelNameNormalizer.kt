@@ -5,6 +5,7 @@
  */
 package app.opentv.data.parser
 
+import app.opentv.core.ReusedRegex
 import java.text.Normalizer
 
 /**
@@ -104,7 +105,7 @@ object ChannelNameNormalizer {
      * needs no separator after them; a bare code **must** have one, or `BBC ONE` would
      * lose its BBC.
      */
-    private val COUNTRY_PREFIX = Regex(
+    private val COUNTRY_PREFIX = ReusedRegex(
         """^\s*(?:[\[(]((?!XXX\b)[A-Z]{2,3})[\])]\s*[|:\-–—]?|((?!XXX\b)[A-Z]{2,3})\s*[|:\-–—])\s*"""
     )
 
@@ -113,7 +114,7 @@ object ChannelNameNormalizer {
      * Deliberately only unambiguous generic markers, not brand names: the parental PIN covers
      * categories, and this exists for what happens *before* that: merging and guide matching.
      */
-    private val ADULT_MARKER = Regex(
+    private val ADULT_MARKER = ReusedRegex(
         """(?<![\p{L}\p{Nd}])(?:xxx|porn|adults?|erotic[a]?|18\s?\+|18\s?plus)(?![\p{L}\p{Nd}])""",
         RegexOption.IGNORE_CASE,
     )
@@ -137,13 +138,13 @@ object ChannelNameNormalizer {
      * they follow a letter.
      */
     private val DECORATION =
-        Regex("""(?:[^\p{L}\p{M}\p{Nd} &+.\-/:|()']|(?<![\p{L}\p{M}])\p{M}+|[$LOOSE_MARKS])+""")
+        ReusedRegex("""(?:[^\p{L}\p{M}\p{Nd} &+.\-/:|()']|(?<![\p{L}\p{M}])\p{M}+|[$LOOSE_MARKS])+""")
 
     /** Marks that can sit on any character: accents that found no letter, strokes, the frames of emoji. */
     private const val LOOSE_MARKS =
         """\u0300-\u036F\u0483-\u0489\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE00-\uFE0F\uFE20-\uFE2F"""
 
-    private val MULTI_SPACE = Regex("""\s+""")
+    private val MULTI_SPACE = ReusedRegex("""\s+""")
 
     /**
      * Folds unicode superscript/modifier decorations to ASCII (`ᴴᴰ` → `HD`, `ᴿᴬᵂ` → `RAW`).
@@ -177,10 +178,10 @@ object ChannelNameNormalizer {
     private const val BANNER_CHAR = """[^\p{L}\p{Nd}\s.+&()'/:\[\]]"""
 
     /** At least three banner characters at the start AND at the end: `==== UK ====`. */
-    private val BANNER_BOTH_ENDS = Regex("""^\s*$BANNER_CHAR{3,}.*$BANNER_CHAR{3,}\s*$""")
+    private val BANNER_BOTH_ENDS = ReusedRegex("""^\s*$BANNER_CHAR{3,}.*$BANNER_CHAR{3,}\s*$""")
 
     /** Not one letter or digit, in any script: `------`, `*****`. */
-    private val NO_LETTER_OR_DIGIT = Regex("""[\p{L}\p{N}]""")
+    private val NO_LETTER_OR_DIGIT = ReusedRegex("""[\p{L}\p{N}]""")
 
     /**
      * Whether [raw] is a divider row rather than a channel: `###### ROMANIA ######`,
@@ -319,7 +320,7 @@ object ChannelNameNormalizer {
     }
 
     /** Accents of Greek and Cyrillic, the vowel points of Hebrew and Arabic, and the stroke that stretches Arabic. */
-    private val OPTIONAL_MARKS = Regex(
+    private val OPTIONAL_MARKS = ReusedRegex(
         """[\u0300-\u036F\u0483-\u0489\u0591-\u05C7\u0610-\u061A\u0640\u064B-\u065F\u0670\u06D6-\u06ED]"""
     )
 
@@ -337,7 +338,7 @@ object ChannelNameNormalizer {
         '\uAB30'..'\uAB6F', '\uFB00'..'\uFB06', '\uFE00'..'\uFE2F', '\uFF00'..'\uFF60',
     )
 
-    private val CAMEL_BOUNDARY = Regex("""([a-z])([A-Z])""")
+    private val CAMEL_BOUNDARY = ReusedRegex("""([a-z])([A-Z])""")
     private val NUMBER_WORDS = mapOf(
         "one" to "1", "two" to "2", "three" to "3", "four" to "4", "five" to "5",
         "six" to "6", "seven" to "7", "eight" to "8", "nine" to "9",

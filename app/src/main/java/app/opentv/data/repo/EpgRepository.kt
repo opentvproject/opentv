@@ -684,7 +684,7 @@ class EpgRepository(
         // Only ids that actually have programmes count as "working" — a match against a
         // channel the guide lists but never fills is a guide that looks broken.
         val populated = programmeDao.channelIdsWithProgrammes().toHashSet()
-        val channels = channelDao.allForMatching()
+        val channels = channelDao.toMatch()
         // Check after pruning. A channel may have lost its last listing even without a download.
         val snapshot = GuideMatchSnapshot(merged, feeds.values, homes, aliases, populated, channels)
         if (reuse) {
@@ -839,7 +839,7 @@ class EpgRepository(
         if (!pristine) return
 
         val regionCounts = HashMap<String, Int>()
-        for (channel in channelDao.allForMatching()) {
+        for (channel in channelDao.toMatch()) {
             val region = ChannelNameNormalizer.normalize(channel.name).region ?: continue
             regionCounts.merge(region, 1, Int::plus)
         }

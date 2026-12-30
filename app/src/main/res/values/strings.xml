@@ -959,6 +959,7 @@
     <string name="diag_transport_other">Network</string>
     <string name="diag_vpn_on">VPN on</string>
     <string name="diag_stat_server">Server</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Stream needs</string>
     <string name="diag_stat_arriving">Arriving at</string>
     <string name="diag_stat_link">link can do %s</string>
@@ -1331,6 +1332,7 @@
     <string name="mv_tile_limit">Your provider refused another stream. Your plan may allow fewer channels at once than multiview is playing.</string>
     <string name="mv_tile_hint">OK for options</string>
     <string name="mv_limit">This device can play %1$d channels at once.</string>
+    <string name="mv_too_much">This device can\'t keep up with all the pictures. Remove one, or choose channels in a lower quality.</string>
     <string name="mv_menu_title">Tile %1$d · %2$s</string>
     <string name="mv_no_channels">No channels to choose from yet.</string>
     <string name="mv_unavailable">This device can only play one channel at a time.</string>

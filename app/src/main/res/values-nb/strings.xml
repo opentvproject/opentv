@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Nettverk</string>
     <string name="diag_vpn_on">VPN på</string>
     <string name="diag_stat_server">Server</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Strømmen trenger</string>
     <string name="diag_stat_arriving">Kommer inn med</string>
     <string name="diag_stat_link">linjen klarer %s</string>
@@ -1161,6 +1162,7 @@
     <string name="mv_tile_limit">Leverandøren din avviste en strøm til. Abonnementet ditt tillater kanskje færre kanaler samtidig enn multiview spiller nå.</string>
     <string name="mv_tile_hint">OK for valg</string>
     <string name="mv_limit">Denne enheten kan spille %1$d kanaler samtidig.</string>
+    <string name="mv_too_much">Enheten klarer ikke å holde følge med alle bildene. Fjern ett, eller velg kanaler med lavere kvalitet.</string>
     <string name="mv_menu_title">Rute %1$d · %2$s</string>
     <string name="mv_no_channels">Ingen kanaler å velge mellom ennå.</string>
     <string name="mv_unavailable">Denne enheten kan bare spille én kanal om gangen.</string>
