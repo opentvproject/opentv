@@ -179,6 +179,7 @@ class StreamHealthRecorder(
             startedAtWall = System.currentTimeMillis(),
             requestedAt = now,
         )
+        privateSession = privateViewing
         networkBytes.set(0)
         startTicker()
     }
@@ -335,6 +336,15 @@ class StreamHealthRecorder(
         )
     }
 
+    private var privateSession = false
+
+    /** Once a session becomes private it stays excluded even if the viewer opts back in. */
+    internal var privateViewing = false
+        set(value) {
+            field = value
+            if (value) privateSession = true
+        }
+
     private fun finish() {
         val s = session ?: return
         session = null
@@ -347,7 +357,7 @@ class StreamHealthRecorder(
             s.firstReadyAt != 0L -> result.watchedMillis >= MIN_SESSION_MILLIS || s.fatalErrors > 0
             else -> now - s.requestedAt >= MIN_FAILED_START_MILLIS
         }
-        if (worthKeeping) onSessionFinished(result)
+        if (worthKeeping && !privateSession && !privateViewing) onSessionFinished(result)
     }
 
     // ---- Player events ---------------------------------------------------------------------
