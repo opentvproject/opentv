@@ -306,6 +306,10 @@ interface ChannelDao {
     )
     suspend fun variantsInGroup(groupKey: String): List<Channel>
 
+    /** Same visibility rules as variantsInGroup, in one query for a page of search results. */
+    @Query("SELECT * FROM channels WHERE groupKey IN (:keys) AND groupKey != '' AND hidden = 0 AND $LIVE_ON")
+    suspend fun visibleVariants(keys: List<String>): List<Channel>
+
     /** Likewise for several, and whatever there is: hidden ones too, and those of a provider that is switched off. */
     @Query("SELECT * FROM channels WHERE groupKey IN (:groupKeys) AND groupKey != ''")
     suspend fun everyCopy(groupKeys: List<String>): List<Channel>
