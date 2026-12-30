@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Δίκτυο</string>
     <string name="diag_vpn_on">VPN ενεργό</string>
     <string name="diag_stat_server">Διακομιστής</string>
+    <string name="diag_stat_video">Βίντεο</string>
     <string name="diag_stat_needs">Η ροή χρειάζεται</string>
     <string name="diag_stat_arriving">Φτάνει με</string>
     <string name="diag_stat_link">η σύνδεση αντέχει %s</string>
@@ -1162,6 +1163,7 @@
     <string name="mv_tile_limit">Ο πάροχός σας αρνήθηκε άλλη ροή. Η συνδρομή σας ίσως επιτρέπει λιγότερα ταυτόχρονα κανάλια από όσα παίζει η πολλαπλή προβολή.</string>
     <string name="mv_tile_hint">OK για επιλογές</string>
     <string name="mv_limit">Αυτή η συσκευή μπορεί να παίξει %1$d κανάλια ταυτόχρονα.</string>
+    <string name="mv_too_much">Αυτή η συσκευή δεν προλαβαίνει όλες τις εικόνες. Αφαιρέστε μία ή επιλέξτε κανάλια σε χαμηλότερη ποιότητα.</string>
     <string name="mv_menu_title">Πλαίσιο %1$d · %2$s</string>
     <string name="mv_no_channels">Δεν υπάρχουν ακόμη κανάλια για επιλογή.</string>
     <string name="mv_unavailable">Αυτή η συσκευή μπορεί να παίξει μόνο ένα κανάλι κάθε φορά.</string>

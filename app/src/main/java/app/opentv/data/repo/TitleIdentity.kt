@@ -5,6 +5,7 @@
  */
 package app.opentv.data.repo
 
+import app.opentv.core.ReusedRegex
 import app.opentv.data.parser.VodTitleCleaner
 
 /**
@@ -23,8 +24,8 @@ data class TitleIdentity(
     val episode: Int? = null,
 ) {
     companion object {
-        private val YEAR = Regex("""[(\[]((?:19|20)\d{2})[)\]]\s*$""")
-        private val IMDB = Regex("""tt\d{5,}""")
+        private val YEAR = ReusedRegex("""[(\[]((?:19|20)\d{2})[)\]]\s*$""")
+        private val IMDB = ReusedRegex("""tt\d{5,}""")
 
         /** From what a provider says of a film, or of an episode's show, in its own untidy [name]. */
         fun of(
@@ -43,7 +44,7 @@ data class TitleIdentity(
         /** A year written at the end of a name, "Dune (2021)", when the provider sent none of its own. */
         fun yearIn(name: String): Int? = YEAR.find(name.trim())?.groupValues?.get(1)?.toIntOrNull()
 
-        fun withoutYear(name: String): String = name.trim().replace(YEAR, "").trim().ifEmpty { name.trim() }
+        fun withoutYear(name: String): String = YEAR.replace(name.trim(), "").trim().ifEmpty { name.trim() }
 
         /** `tt0944947`, or null for the empty strings and zeros panels put in the same field. */
         fun imdb(raw: String?): String? = raw?.trim()?.takeIf { IMDB.matches(it) }

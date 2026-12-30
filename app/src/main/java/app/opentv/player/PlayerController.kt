@@ -41,6 +41,7 @@ import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
 import app.opentv.core.ChannelDecoder
+import app.opentv.diagnostics.PicturePace
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -198,6 +199,9 @@ class PlayerController(
     /** The decoder that makes the picture, as the device calls it. Null while there is none. */
     private val _videoDecoder = MutableStateFlow<String?>(null)
     val videoDecoder: StateFlow<String?> = _videoDecoder.asStateFlow()
+
+    /** How evenly the picture moves, which the player's own state says nothing about. */
+    private val pace = PicturePace()
 
     /** A subtitle file was added and is to be shown, as soon as the player has it among its tracks. */
     private var showExternalSubtitle = false
@@ -477,7 +481,11 @@ class PlayerController(
                 else -> playbackBuffer.rebufferMillis
             },
         )
-        .apply { if (tile != null) setTargetBufferBytes(tile.targetBytes) }
+        .apply {
+            // Otherwise the player takes up to 144 MB, whatever the device. A channel in 4K gets there.
+            val most = tile?.targetBytes ?: LITE_RESERVE_BYTES.takeIf { AppSettings.get(context).liteMode.value }
+            if (most != null) setTargetBufferBytes(most)
+        }
         .build()
 
     /**
@@ -493,7 +501,7 @@ class PlayerController(
      * through to, would otherwise play the picture in silence. The device's decoders, and passthrough,
      * still come first.
      */
-    private val renderersFactory: DefaultRenderersFactory = TunableRenderersFactory(context, tuning, decoders)
+    private val renderersFactory: DefaultRenderersFactory = TunableRenderersFactory(context, tuning, decoders, pace)
         .setMediaCodecSelector(EmulatorDecoderWorkaround(decoders))
         .setEnableDecoderFallback(decoders.fallsBack)
         .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
@@ -531,6 +539,10 @@ class PlayerController(
                 }
             })
             addListener(object : Player.Listener {
+                override fun onIsPlayingChanged(isPlaying: Boolean) {
+                    if (isPlaying) pace.startAfresh()
+                }
+
                 override fun onTracksChanged(tracks: Tracks) {
                     _tracks.value = tracks
                     if (showExternalSubtitle) {
@@ -642,7 +654,7 @@ class PlayerController(
         }
 
     init {
-        diagnostics?.attach(player)
+        diagnostics?.attach(player, pace)
     }
 
     // The sound delay belongs to the room (a soundbar, a Bluetooth speaker), not to the stream, so
@@ -1060,6 +1072,15 @@ class PlayerController(
         _state.value = State.Idle
     }
 
+    /**
+     * How long the picture has been standing still although its stream is there: this device can't keep up.
+     * Zero as long as all is well, and for a stream without a picture.
+     */
+    fun standingMillis(): Long {
+        val hasEnough = player.isPlaying && player.videoFormat != null && player.totalBufferedDuration >= ENOUGH_TO_PLAY_MILLIS
+        return if (hasEnough) pace.lately().standingMillis else 0
+    }
+
     fun release() {
         switchJob?.cancel()
         loaded = null
@@ -1074,6 +1095,9 @@ class PlayerController(
     }
 
     private companion object {
+        /** With less than this in store, a picture that stands still is waiting for its stream. */
+        const val ENOUGH_TO_PLAY_MILLIS = 1_000L
+
         const val DEFAULT_USER_AGENT = "OpenTV/0.1 (Android)"
 
         const val SWITCH_DEBOUNCE_MILLIS = 350L
@@ -1096,6 +1120,9 @@ class PlayerController(
         // it after any stall) rides straight over those gaps; because playback and the recorder both
         // advance at 1x, that cushion holds without ever catching the edge again.
         const val LIVE_REC_MAX_BUFFER_MILLIS = 60_000
+
+        /** What the player keeps ready in Lite mode at most: 50 seconds of a channel in HD with 8 Mbit/s. */
+        const val LITE_RESERVE_BYTES = 48 * 1024 * 1024
         const val LIVE_REC_BUFFER_FOR_PLAYBACK_MILLIS = 8_000
         const val LIVE_REC_BUFFER_AFTER_REBUFFER_MILLIS = 8_000
 

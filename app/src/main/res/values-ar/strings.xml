@@ -834,6 +834,7 @@
     <string name="diag_transport_other">الشبكة</string>
     <string name="diag_vpn_on">VPN مفعّل</string>
     <string name="diag_stat_server">الخادم</string>
+    <string name="diag_stat_video">الفيديو</string>
     <string name="diag_stat_needs">يحتاج البث</string>
     <string name="diag_stat_arriving">يصل بسرعة</string>
     <string name="diag_stat_link">يتحمل الاتصال %s</string>
@@ -1238,6 +1239,7 @@
     <string name="mv_tile_limit">رفض مزوّدك بثًا إضافيًا. قد تسمح باقتك بعدد من القنوات المتزامنة أقل مما يشغّله العرض المتعدد.</string>
     <string name="mv_tile_hint">OK للخيارات</string>
     <string name="mv_limit">يمكن لهذا الجهاز تشغيل %1$d قنوات في وقت واحد.</string>
+    <string name="mv_too_much">لا يستطيع هذا الجهاز مواكبة كل الصور معًا. أزل واحدة، أو اختر قنوات بجودة أقل.</string>
     <string name="mv_menu_title">المربع %1$d · %2$s</string>
     <string name="mv_no_channels">لا توجد قنوات للاختيار منها بعد.</string>
     <string name="mv_unavailable">يمكن لهذا الجهاز تشغيل قناة واحدة فقط في كل مرة.</string>

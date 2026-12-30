@@ -59,6 +59,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -128,7 +129,11 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
 /** What the screen beside the side rail has to say about it. */
 @Stable
 internal class NavRailNeighbour {
+    /** Whether the remote is in the rail. */
     var hasFocus by mutableStateOf(false)
+
+    /** Whether it is there on something other than the open tab, on the way to Settings for instance. */
+    var leadsAway by mutableStateOf(false)
 
     /**
      * Where d-pad RIGHT from the rail goes (LEFT, where the screen is mirrored). Null (the default)
@@ -604,7 +609,10 @@ private fun NavRail(
             .wrapContentWidth(Alignment.End, unbounded = true)
             .width(maxOf(width, RAIL_COLLAPSED))
             .focusGroup()
-            .onFocusChanged { neighbour.hasFocus = it.hasFocus }
+            .onFocusChanged {
+                neighbour.hasFocus = it.hasFocus
+                if (!it.hasFocus) neighbour.leadsAway = false
+            }
             // Keep the rail clear of the screen edges. The system-bar inset covers phones/tablets;
             // the larger bottom margin covers TV overscan, which the system reports nothing for.
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
@@ -689,6 +697,8 @@ private fun RailItem(
 ) {
     var focused by remember { mutableStateOf(false) }
     val neighbour = LocalNavRailNeighbour.current
+    // Not only as the remote arrives: OK on another tab makes that one the open tab.
+    if (focused) SideEffect { neighbour.leadsAway = !selected }
     // Read when the key is pressed, so it follows whatever the screen beside the rail says then.
     val exits = Modifier.focusProperties {
         neighbour.right?.let { end = it() }

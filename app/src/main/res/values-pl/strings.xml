@@ -812,6 +812,7 @@
     <string name="diag_transport_other">Sieć</string>
     <string name="diag_vpn_on">VPN włączony</string>
     <string name="diag_stat_server">Serwer</string>
+    <string name="diag_stat_video">Wideo</string>
     <string name="diag_stat_needs">Strumień wymaga</string>
     <string name="diag_stat_arriving">Dociera z</string>
     <string name="diag_stat_link">łącze obsłuży %s</string>
@@ -1199,6 +1200,7 @@
     <string name="mv_tile_limit">Dostawca odrzucił kolejny strumień. Twój pakiet może pozwalać na mniej kanałów naraz, niż odtwarza teraz Multiview.</string>
     <string name="mv_tile_hint">OK — opcje</string>
     <string name="mv_limit">Maksymalna liczba kanałów naraz na tym urządzeniu: %1$d.</string>
+    <string name="mv_too_much">To urządzenie nie nadąża ze wszystkimi obrazami. Usuń jeden albo wybierz kanały w niższej jakości.</string>
     <string name="mv_menu_title">Okno %1$d · %2$s</string>
     <string name="mv_no_channels">Nie ma jeszcze kanałów do wyboru.</string>
     <string name="mv_unavailable">To urządzenie może odtwarzać tylko jeden kanał naraz.</string>

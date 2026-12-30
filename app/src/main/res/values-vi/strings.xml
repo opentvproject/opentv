@@ -779,6 +779,7 @@
     <string name="diag_transport_other">Mạng</string>
     <string name="diag_vpn_on">VPN đang bật</string>
     <string name="diag_stat_server">Máy chủ</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Luồng cần</string>
     <string name="diag_stat_arriving">Tốc độ nhận</string>
     <string name="diag_stat_link">đường truyền đạt %s</string>
@@ -1142,6 +1143,7 @@
     <string name="mv_tile_limit">Nhà cung cấp của bạn đã từ chối thêm một luồng. Gói của bạn có thể cho phép xem cùng lúc ít kênh hơn số kênh đa màn hình đang phát.</string>
     <string name="mv_tile_hint">OK để xem tùy chọn</string>
     <string name="mv_limit">Thiết bị này có thể phát %1$d kênh cùng lúc.</string>
+    <string name="mv_too_much">Thiết bị này không theo kịp tất cả các hình cùng lúc. Hãy bỏ bớt một hình hoặc chọn kênh có chất lượng thấp hơn.</string>
     <string name="mv_menu_title">Ô %1$d · %2$s</string>
     <string name="mv_no_channels">Chưa có kênh nào để chọn.</string>
     <string name="mv_unavailable">Thiết bị này chỉ có thể phát một kênh mỗi lúc.</string>

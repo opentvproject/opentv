@@ -22,9 +22,13 @@ import kotlinx.coroutines.withTimeoutOrNull
  * and not at all once it has.
  */
 internal object QuietTime {
-    /** Whether an update had better wait now. */
+    /**
+     * Whether an update had better wait now: something plays, or starts within [QUIET_MILLIS]. One that is due
+     * when the app opens would otherwise get in just before the channel, and run alongside it. (#236)
+     */
     suspend fun isBusy(graph: ServiceLocator.Graph): Boolean =
-        graph.settings.liteMode.value && StreamsInUse.urls.value.isNotEmpty() && guideLasts(graph)
+        graph.settings.liteMode.value && guideLasts(graph) &&
+            withTimeoutOrNull(QUIET_MILLIS) { StreamsInUse.urls.first { it.isNotEmpty() } } != null
 
     /** Returns at once unless in Lite mode. There, when nothing has played for a little while. */
     @OptIn(ExperimentalCoroutinesApi::class)

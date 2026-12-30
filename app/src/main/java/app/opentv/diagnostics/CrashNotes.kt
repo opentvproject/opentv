@@ -110,8 +110,8 @@ class CrashNotes(private val folder: File) {
                 ApplicationExitInfo.REASON_CRASH_NATIVE -> whereItCrashed(end)
                 else -> ""
             }
-            val details = CrashWords.clean(end.description.orEmpty())
-            val note = head(context, what, end.timestamp) + "\n" + listOf(details, where).filter(String::isNotBlank).joinToString("\n\n")
+            val details = listOf(CrashWords.clean(end.description.orEmpty()), circumstances(end), where)
+            val note = head(context, what, end.timestamp) + "\n" + details.filter(String::isNotBlank).joinToString("\n\n")
             add(note, seen = end.importance <= IMPORTANCE_VISIBLE)
         }
     }
@@ -130,6 +130,13 @@ class CrashNotes(private val folder: File) {
             else -> null
         }
     }
+
+    /** What the app was at, see [leaveWord], and how much memory it had the last time that Android looked. */
+    @RequiresApi(Build.VERSION_CODES.R)
+    private fun circumstances(end: ApplicationExitInfo): String = buildList {
+        end.processStateSummary?.let { add(CrashWords.clean(it.decodeToString())) }
+        if (end.pss > 0) add("with ${end.pss / 1024} MB of memory at Android's last look")
+    }.joinToString(", ")
 
     @RequiresApi(Build.VERSION_CODES.R)
     private fun whereItHung(end: ApplicationExitInfo): String = runCatching {
@@ -152,7 +159,7 @@ class CrashNotes(private val folder: File) {
         appendLine("in ${Locale.getDefault().toLanguageTag()}")
         append(SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(Date(atMillis)))
         if (thread != null) {
-            append(", ${(SystemClock.elapsedRealtime() - startedAt) / 1000} s after the start, on the page ${page ?: "?"}")
+            append(", ${(SystemClock.elapsedRealtime() - startedAt) / 1000} s after the start, ${doing()}")
             append(", thread ${CrashWords.clean(thread)}")
         }
         appendLine()
@@ -161,7 +168,24 @@ class CrashNotes(private val folder: File) {
     companion object {
         /** Which page of the app is open: the pattern of its route, so without what it is about. */
         @Volatile var page: String? = null
+
+        /** Whether channels, films and the guide are being fetched again. */
+        @Volatile var refreshing = false
         private val startedAt = SystemClock.elapsedRealtime()
+
+        private fun doing() = "on the page ${page ?: "?"}" + if (refreshing) ", during a refresh" else ""
+
+        /**
+         * Tells Android what the app is at. If Android ends it for its memory, there is no time left to write
+         * that down. Android gives it back with the reason for the end, see [askAndroid].
+         */
+        fun leaveWord(context: Context) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+            val word = doing().encodeToByteArray()
+            runCatching {
+                context.getSystemService(ActivityManager::class.java)?.setProcessStateSummary(word.copyOf(minOf(word.size, LONGEST_WORD)))
+            }
+        }
 
         fun of(context: Context) = CrashNotes(File(context.noBackupFilesDir, "crashes"))
 
@@ -210,5 +234,8 @@ class CrashNotes(private val folder: File) {
         private const val KNOWN = ".txt"
         private const val KEPT = 3
         private const val MOST_OF_A_NOTE = 24_000
+
+        /** Android doesn't take more. */
+        private const val LONGEST_WORD = 128
     }
 }

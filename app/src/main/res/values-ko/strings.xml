@@ -779,6 +779,7 @@
     <string name="diag_transport_other">네트워크</string>
     <string name="diag_vpn_on">VPN 켜짐</string>
     <string name="diag_stat_server">서버</string>
+    <string name="diag_stat_video">영상</string>
     <string name="diag_stat_needs">스트림 필요 속도</string>
     <string name="diag_stat_arriving">수신 속도</string>
     <string name="diag_stat_link">회선 최대 %s</string>
@@ -1143,6 +1144,7 @@
     <string name="mv_tile_limit">공급자가 추가 스트림을 거부했습니다. 요금제에서 동시에 볼 수 있는 채널 수가 멀티뷰에서 재생 중인 수보다 적을 수 있습니다.</string>
     <string name="mv_tile_hint">OK로 옵션 보기</string>
     <string name="mv_limit">이 기기는 한 번에 %1$d개 채널을 재생할 수 있습니다.</string>
+    <string name="mv_too_much">이 기기에서는 모든 화면을 동시에 재생하기 어렵습니다. 하나를 제거하거나 화질이 낮은 채널을 선택하세요.</string>
     <string name="mv_menu_title">화면 %1$d · %2$s</string>
     <string name="mv_no_channels">아직 선택할 수 있는 채널이 없습니다.</string>
     <string name="mv_unavailable">이 기기는 한 번에 한 채널만 재생할 수 있습니다.</string>

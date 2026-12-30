@@ -7,6 +7,7 @@ package app.opentv.data.repo
 
 import android.util.Log
 import app.opentv.core.AppSettings
+import app.opentv.core.ReusedRegex
 import app.opentv.core.SearchFold
 import app.opentv.data.db.CategoryDao
 import app.opentv.data.db.ChannelDao
@@ -16,6 +17,7 @@ import app.opentv.data.db.PlaybackPositionDao
 import app.opentv.data.db.RecordingDao
 import app.opentv.data.db.SeriesDao
 import app.opentv.data.db.SourceDao
+import app.opentv.data.db.TitleGenres
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Episode
@@ -41,6 +43,8 @@ import app.opentv.data.repo.server.MediaServers
 import app.opentv.data.repo.server.ServerLibrary
 import app.opentv.player.ServedStream
 import java.io.IOException
+import java.util.Collections
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -104,7 +108,7 @@ data class MovieVariantGroup(
 }
 
 /** A standalone 4-digit release year (19xx/20xx) as it appears inside a VOD title. */
-private val VOD_YEAR = Regex("""\b(19|20)\d{2}\b""")
+private val VOD_YEAR = ReusedRegex("""\b(19|20)\d{2}\b""")
 
 /**
  * Collapses obvious quality variants of the same film — "The Godfather 1972 HD" and
@@ -685,19 +689,24 @@ class CatalogRepository(
         if (genres.isEmpty()) {
             return@withContext movieDao.similarByCategory(movie.sourceId, movie.categoryId, movie.id, closedFilms(), limit)
         }
-        allMovies().asSequence()
-            .filter { it.id != movie.id }
+        val alike = mostAlike(movieDao.genres(movie.id, closedFilms()), genres, movie.sourceId, limit)
+        val films = movieDao.byIds(alike).associateBy { it.id }
+        alike.mapNotNull(films::get)
+    }
+
+    /** The ids of the [titles] with the most of [genres], those of [sourceId] and the best rated ones first. */
+    private fun mostAlike(titles: List<TitleGenres>, genres: Set<String>, sourceId: Long, limit: Int): List<Long> =
+        titles.asSequence()
             .map { it to sharedGenreCount(it.genre, genres) }
             .filter { it.second > 0 }
             .sortedWith(
-                compareByDescending<Pair<Movie, Int>> { it.second }
-                    .thenByDescending { it.first.sourceId == movie.sourceId }
+                compareByDescending<Pair<TitleGenres, Int>> { it.second }
+                    .thenByDescending { it.first.sourceId == sourceId }
                     .thenByDescending { it.first.rating ?: -1.0 },
             )
-            .map { it.first }
+            .map { it.first.id }
             .take(limit)
             .toList()
-    }
 
     // ---- Related by person (Plex-style "click an actor / director") ----------------------------
 
@@ -748,18 +757,9 @@ class CatalogRepository(
         if (genres.isEmpty()) {
             return@withContext seriesDao.similarByCategory(series.sourceId, series.categoryId, series.id, closedShows(), limit)
         }
-        allSeries().asSequence()
-            .filter { it.id != series.id }
-            .map { it to sharedGenreCount(it.genre, genres) }
-            .filter { it.second > 0 }
-            .sortedWith(
-                compareByDescending<Pair<Series, Int>> { it.second }
-                    .thenByDescending { it.first.sourceId == series.sourceId }
-                    .thenByDescending { it.first.rating ?: -1.0 },
-            )
-            .map { it.first }
-            .take(limit)
-            .toList()
+        val alike = mostAlike(seriesDao.genres(series.id, closedShows()), genres, series.sourceId, limit)
+        val shows = seriesDao.byIds(alike).associateBy { it.id }
+        alike.mapNotNull(shows::get)
     }
 
     /**
@@ -1349,43 +1349,66 @@ class CatalogRepository(
                 .onFailure { Log.w(TAG, "Movie categories failed for source ${source.id}", it) }
                 .getOrDefault(emptyList())
             else emptyList()
-        val movies =
-            if (moviesOn) fetchVodList(
-                categoryIds = movieCategories.map { it.id },
-                full = { api.movies(source) },
-                perCategory = { id ->
-                    api.movies(source, id).map { if (it.categoryId == null) it.copy(categoryId = id) else it }
-                },
-                idOf = { it.streamId },
-                label = "movies for source ${source.id}",
-            )
-            else VodListResult(emptyList(), null)
-        movies.failure?.let { Log.w(TAG, "Movies failed for source ${source.id}: $it") }
+        if (movieCategories.isNotEmpty()) categoryDao.upsertAll(movieCategories)
+        val moviesFailure = if (!moviesOn) null else storeTitles(
+            categories = movieCategories,
+            ask = { categoryId, onPart -> api.movies(source, categoryId, onPart) },
+            idOf = { it.streamId },
+            filedUnder = { film, categoryId -> if (film.categoryId == null) film.copy(categoryId = categoryId) else film },
+            store = { movieDao.store(source.id, it) },
+            label = "movies for source ${source.id}",
+        )
+        moviesFailure?.let { Log.w(TAG, "Movies failed for source ${source.id}: $it") }
 
         val seriesCategories =
             if (seriesOn) runCatching { api.seriesCategories(source) }
                 .onFailure { Log.w(TAG, "Series categories failed for source ${source.id}", it) }
                 .getOrDefault(emptyList())
             else emptyList()
-        val series =
-            if (seriesOn) fetchVodList(
-                categoryIds = seriesCategories.map { it.id },
-                full = { api.series(source) },
-                perCategory = { id ->
-                    api.series(source, id).map { if (it.categoryId == null) it.copy(categoryId = id) else it }
-                },
-                idOf = { it.seriesId },
-                label = "series for source ${source.id}",
-            )
-            else VodListResult(emptyList(), null)
-        series.failure?.let { Log.w(TAG, "Series failed for source ${source.id}: $it") }
+        if (seriesCategories.isNotEmpty()) categoryDao.upsertAll(seriesCategories)
+        val seriesFailure = if (!seriesOn) null else storeTitles(
+            categories = seriesCategories,
+            ask = { categoryId, onPart -> api.series(source, categoryId, onPart) },
+            idOf = { it.seriesId },
+            filedUnder = { show, categoryId -> if (show.categoryId == null) show.copy(categoryId = categoryId) else show },
+            store = { seriesDao.store(source.id, it) },
+            label = "series for source ${source.id}",
+        )
+        seriesFailure?.let { Log.w(TAG, "Series failed for source ${source.id}: $it") }
+        return VodSyncReport(moviesFailure, seriesFailure)
+    }
 
-        if (movieCategories.isNotEmpty() || seriesCategories.isNotEmpty()) {
-            categoryDao.upsertAll(movieCategories + seriesCategories)
+    /**
+     * Fetches a list of films or series, see [fetchVodList], and stores it part by part as it comes in, so
+     * that only the ids are ever in memory all at once. Nothing is lost if it breaks off in between: the
+     * titles that are stored already stay, new and old. Returns what went wrong, if anything did.
+     */
+    private suspend fun <T> storeTitles(
+        categories: List<Category>,
+        ask: suspend (categoryId: String?, onPart: suspend (List<T>) -> Unit) -> Unit,
+        idOf: (T) -> String,
+        filedUnder: (T, categoryId: String) -> T,
+        store: suspend (List<T>) -> Unit,
+        label: String,
+    ): VodFailure? {
+        // A title that is listed twice counts the way it was listed first. Two categories may be read at once.
+        val seen = Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
+        suspend fun load(categoryId: String?): List<String> {
+            val ids = ArrayList<String>()
+            ask(categoryId) { part ->
+                part.mapTo(ids, idOf)
+                val new = part.filter { seen.add(idOf(it)) }
+                store(if (categoryId == null) new else new.map { filedUnder(it, categoryId) })
+            }
+            return ids
         }
-        movieDao.store(source.id, movies.items)
-        seriesDao.store(source.id, series.items)
-        return VodSyncReport(movies.failure, series.failure)
+        return fetchVodList(
+            categoryIds = categories.map { it.id },
+            full = { load(null) },
+            perCategory = { load(it) },
+            idOf = { it },
+            label = label,
+        ).failure
     }
 
     private suspend fun syncM3u(source: Source, nowUtcMillis: Long): SyncResult {
@@ -1527,6 +1550,7 @@ class CatalogRepository(
     ): List<Channel> {
         // The category of the user's own server or tuner is called whatever they call that.
         val radioCategories = categoryNames.filter { (id, name) -> id != OWN_CHANNELS && RadioMarks.isRadioCategory(name) }.keys
+        val categoryQuality = HashMap<String, ChannelNameNormalizer.Normalized>()
         val stamped = channels.map { channel ->
             val n = ChannelNameNormalizer.normalize(channel.name)
             var rank = n.qualityRank
@@ -1538,7 +1562,7 @@ class CatalogRepository(
                 // reading 'Standard' — grouped correctly, labelled uselessly.
                 val categoryName = channel.categoryId?.let { categoryNames[it] }
                 if (categoryName != null) {
-                    val c = ChannelNameNormalizer.normalize(categoryName)
+                    val c = categoryQuality.getOrPut(categoryName) { ChannelNameNormalizer.normalize(categoryName) }
                     if (label.isEmpty()) label = c.qualityLabel
                     if (rank == 0) rank = c.qualityRank
                 }

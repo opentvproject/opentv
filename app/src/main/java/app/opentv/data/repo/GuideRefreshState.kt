@@ -7,7 +7,7 @@ package app.opentv.data.repo
 
 import android.content.SharedPreferences
 import app.opentv.BuildConfig
-import app.opentv.data.model.Channel
+import app.opentv.data.db.ChannelToMatch
 import app.opentv.data.model.EpgChannelAlias
 import app.opentv.data.model.EpgFeed
 import java.security.MessageDigest
@@ -49,7 +49,7 @@ internal class GuideMatchSnapshot(
     private val homes: Set<Long>,
     private val aliases: List<EpgChannelAlias>,
     private val populated: Set<String>,
-    private val channels: List<Channel>,
+    private val channels: List<ChannelToMatch>,
 ) {
     fun key(changed: Map<Long, String?> = emptyMap()): String {
         val digest = MessageDigest.getInstance("SHA-256")
