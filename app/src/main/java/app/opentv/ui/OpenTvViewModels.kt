@@ -915,18 +915,8 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         return past.filter { channel.catchupCovers(it.startUtcMillis, nowUtcMillis) }
     }
 
-    /**
-     * Whether the chosen provider, or any if none is chosen, has channels yet, as a tri-state that
-     * stops the home screen spinning forever when a provider fails to load:
-     *  - null  → the query hasn't returned; still checking, keep showing the loader.
-     *  - true  → channels are on disk, so an empty [rows] just means the guide is still building.
-     *  - false → confirmed empty; if a provider is configured the last sync failed or returned
-     *            nothing, so the screen shows a recoverable error instead of an endless spinner.
-     */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val channelsPresent: StateFlow<Boolean?> =
-        selectedSource.flatMapLatest { graph.catalogRepository.observeHasChannels(it) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    /** A new subscription checks what is on disk now, including a just-completed import. */
+    fun channelsPresent(sourceId: Long?): Flow<Boolean> = graph.catalogRepository.observeHasChannels(sourceId)
 
     fun selectCategory(id: String?) {
         startupPending.value = false

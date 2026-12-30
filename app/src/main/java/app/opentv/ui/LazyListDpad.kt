@@ -8,7 +8,11 @@ package app.opentv.ui
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.lazy.LazyListLayoutInfo
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusManager
@@ -136,9 +140,18 @@ internal class LazyListDpadFocus {
 }
 
 /** Tags item [index] of a list using [ownedDpadSteps]: its requester, and focus tracking. */
-internal fun Modifier.ownedDpadItem(dpad: LazyListDpadFocus, index: Int): Modifier =
-    focusRequester(dpad.requester(index))
-        .onFocusChanged { dpad.onItemFocus(index, it.hasFocus) }
+@Composable
+internal fun Modifier.ownedDpadItem(dpad: LazyListDpadFocus, index: Int): Modifier {
+    // A keyed item can move without another focus event, e.g. when Sports appears above it.
+    val focused = remember(dpad) { mutableStateOf(false) }
+    SideEffect {
+        if (focused.value) dpad.onItemFocus(index, true)
+    }
+    return focusRequester(dpad.requester(index)).onFocusChanged {
+        focused.value = it.hasFocus
+        dpad.onItemFocus(index, it.hasFocus)
+    }
+}
 
 /** Tags item [index] of a list using [boundedDpadSteps]: focus tracking only. */
 internal fun Modifier.trackDpadItem(dpad: LazyListDpadFocus, index: Int): Modifier =
