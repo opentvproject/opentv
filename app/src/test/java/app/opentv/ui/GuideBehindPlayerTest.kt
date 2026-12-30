@@ -47,6 +47,8 @@ class GuideBehindPlayerTest {
 
     @Before
     fun openChannel() {
+        // The shared graph outlives the test activity and may retain its attached surfaces.
+        ServiceLocator.resetForTests()
         live = ServiceLocator.get(screen.activity).livePlaybackSession
         live.attach(LivePlaybackSession.Surface.PLAYER)
         live.play(request, debounce = false)
@@ -55,6 +57,7 @@ class GuideBehindPlayerTest {
 
     @After
     fun close() {
+        LivePlaybackSession.Surface.entries.forEach(live::detach)
         live.stop()
         provider.close()
     }
