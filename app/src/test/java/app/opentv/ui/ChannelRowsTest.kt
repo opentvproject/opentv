@@ -19,6 +19,7 @@ import android.view.KeyEvent.KEYCODE_MENU
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings.AppMode
 import app.opentv.core.AppSettings.ChannelLayout
+import app.opentv.core.AppSettings.GuidePreviewMode
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -38,8 +39,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * The channels of the guide and of the list, in the real app: their menu (issue #173), the way from the
- * last one to the first (issue #174) and their numbers (issue #175).
+ * The channels of the guide, of the simple list and of the player's own list, in the real app: their menu
+ * (issue #173), the way from the last one to the first (issue #174) and their numbers (issue #175).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [33], qualifiers = "w960dp-h540dp-land-television-xhdpi")
@@ -49,6 +50,8 @@ class ChannelRowsTest {
     private val settings get() = graph.settings
     private val modeAsBefore = settings.appMode.value
     private val layoutAsBefore = settings.channelLayout.value
+    private val previewModeAsBefore = settings.guidePreviewMode.value
+    private val previewVideoAsBefore = settings.guidePreviewVideo.value
     private var driver: AppDriver? = null
     private val app get() = driver!!
 
@@ -76,6 +79,8 @@ class ChannelRowsTest {
         driver?.close()
         settings.setAppMode(modeAsBefore)
         settings.setChannelLayout(layoutAsBefore)
+        settings.setGuidePreviewMode(previewModeAsBefore)
+        settings.setGuidePreviewVideo(previewVideoAsBefore)
         settings.setChannelNumbers(true)
         settings.setGuideGoesRound(false)
         settings.lastChannelId = 0
@@ -83,11 +88,11 @@ class ChannelRowsTest {
     }
 
     /** What the provider says about the channels' numbers. */
-    private fun number(number: (Int) -> Int?) = runBlocking {
+    private fun number(firstId: Long = 1L, number: (Int) -> Int?) = runBlocking {
         graph.database.channels().upsertAll(
             NAMES.mapIndexed { at, name ->
                 Channel(
-                    id = at + 1L, sourceId = 1, streamId = "$at", name = name, categoryId = "b", logoUrl = null,
+                    id = firstId + at, sourceId = 1, streamId = "$at", name = name, categoryId = "b", logoUrl = null,
                     epgChannelId = "g$at", number = number(at), streamUrl = "http://127.0.0.1:9/$at", sortIndex = at,
                 )
             },
@@ -112,6 +117,31 @@ class ChannelRowsTest {
     private fun row(name: String) = app.words.first { name in it.split(" | ") && it != name || it == name && !shows("| $name") }
 
     private val favourites get() = runBlocking { graph.database.channels().favouriteUrls().map { NAMES[it.substringAfterLast('/').toInt()] } }
+
+    @Test
+    fun `cold launch focuses the last channel inside a later group`() {
+        runBlocking {
+            graph.database.categories().upsertAll(listOf(Category("z", 1, "World sport", StreamKind.LIVE)))
+            graph.database.channels().upsertAll(
+                listOf("First match", "Final match").mapIndexed { index, name ->
+                    Channel(
+                        id = 501L + index, sourceId = 1, streamId = "match$index", name = name,
+                        categoryId = "z", logoUrl = null, epgChannelId = null, number = null,
+                        streamUrl = "http://127.0.0.1:9/match$index", sortIndex = 501 + index,
+                    )
+                },
+            )
+        }
+        settings.setAppMode(AppMode.TV)
+        settings.setChannelLayout(ChannelLayout.GRID)
+        settings.lastChannelId = 502L
+        driver = AppDriver(true)
+        app.waitFor("the last match in World sport") { "Final match" in app.focused }
+        app.settle(1000)
+        assertThat(app.focused).contains("Final match")
+        assertThat(shows("First match")).isTrue()
+        assertThat(shows("Tides 0")).isFalse()
+    }
 
     // ---- The menu of a channel ----
 
@@ -230,6 +260,39 @@ class ChannelRowsTest {
         assertThat(NAMES.none { it in app.focused }).isTrue()
     }
 
+    // ---- The preview's Watch card ----
+
+    private fun watchPreview(mode: GuidePreviewMode, video: Boolean, lastChannel: Long, expected: Long) {
+        // Playback diagnostics outlive the catalogue, so these streams must not share other tests' channel ids.
+        runBlocking { graph.database.channels().deleteForSource(1) }
+        number(firstId = PREVIEW_FIRST_ID) { null }
+        settings.setGuidePreviewMode(mode)
+        settings.setGuidePreviewVideo(video)
+        settings.lastChannelId = if (lastChannel == 0L) 0L else PREVIEW_FIRST_ID + lastChannel - 1
+        launch(ChannelLayout.LIST)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains("Quay")
+        app.tap("Watch")
+        app.waitFor("the player") { !shows("Tides 1") }
+        assertThat(settings.lastChannelId).isEqualTo(PREVIEW_FIRST_ID + expected - 1)
+    }
+
+    @Test
+    fun `Watch opens the last watched preview rather than the highlighted list channel`() =
+        watchPreview(GuidePreviewMode.CURRENT_CHANNEL, video = true, lastChannel = 1, expected = 1)
+
+    @Test
+    fun `Watch follows the highlighted channel when that is the preview mode`() =
+        watchPreview(GuidePreviewMode.HIGHLIGHTED_CHANNEL, video = true, lastChannel = 1, expected = 2)
+
+    @Test
+    fun `Watch opens the highlighted channel when preview video is off`() =
+        watchPreview(GuidePreviewMode.CURRENT_CHANNEL, video = false, lastChannel = 1, expected = 2)
+
+    @Test
+    fun `Watch follows the highlight before any channel has been watched`() =
+        watchPreview(GuidePreviewMode.CURRENT_CHANNEL, video = true, lastChannel = 0, expected = 2)
+
     // ---- The numbers ----
 
     private fun numbersInFront(vararg expected: String?) = expected.forEachIndexed { at, number ->
@@ -296,6 +359,65 @@ class ChannelRowsTest {
         assertThat(app.words).contains("3")
     }
 
+    // ---- The list that Left opens while a channel is on ----
+
+    /** Watches the first channel and opens the player's own list of channels. */
+    private fun openThePlayersList() {
+        launch(ChannelLayout.LIST)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the player") { !shows("Tides 1") }
+        app.press(KEYCODE_DPAD_LEFT)
+        app.waitFor("the player's list") { FIRST in app.focused }
+        assertThat(shows("Channels")).isTrue()
+    }
+
+    @Test
+    fun `the player's list has two ends`() {
+        openThePlayersList()
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).contains(FIRST)
+        app.reach(LAST, KEYCODE_DPAD_DOWN)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains(LAST)
+    }
+
+    @Test
+    fun `switched on, the player's list goes round like the guide`() {
+        settings.setGuideGoesRound(true)
+        openThePlayersList()
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).contains(LAST)
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).contains(NAMES[NAMES.lastIndex - 1])
+
+        // Held down, the key stops at the end. It takes a press of its own to go on.
+        app.hold(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains(LAST)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains(FIRST)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).contains(NAMES[1])
+    }
+
+    @Test
+    fun `the channel watched before keeps its place on top of the player's list`() {
+        settings.setGuideGoesRound(true)
+        openThePlayersList()
+        app.press(KEYCODE_DPAD_DOWN, KEYCODE_DPAD_DOWN, KEYCODE_DPAD_CENTER)
+        app.waitFor("the third channel") { !shows("Channels") }
+        app.press(KEYCODE_BACK, KEYCODE_DPAD_LEFT)
+        app.waitFor("the player's list") { NAMES[2] in app.focused }
+
+        app.press(KEYCODE_DPAD_UP, KEYCODE_DPAD_UP)
+        assertThat(app.focused).isEqualTo("1 | $FIRST")
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).isEqualTo("Last | $FIRST")
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).contains(LAST)
+        app.press(KEYCODE_DPAD_DOWN)
+        assertThat(app.focused).isEqualTo("1 | $FIRST")
+    }
+
     // ---- The switches ----
 
     @Test
@@ -330,5 +452,6 @@ class ChannelRowsTest {
         /** Where the remote gets to from the guide, to the buttons above it. */
         const val ABOVE = "Next day"
         const val MINUTE = 60_000L
+        const val PREVIEW_FIRST_ID = 182_001L
     }
 }

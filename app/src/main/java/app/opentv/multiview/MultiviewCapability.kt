@@ -5,11 +5,13 @@
  */
 package app.opentv.multiview
 
-import android.app.ActivityManager
 import android.content.Context
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.os.Build
+import app.opentv.core.AppSettings
+import app.opentv.core.DeviceMemory
+import app.opentv.player.PlaybackErrors
 import app.opentv.ui.COMPACT_WIDTH_DP
 
 /**
@@ -28,7 +30,7 @@ object MultiviewCapability {
         val isTelevision: Boolean,
         /** A phone-sized screen (smallest width under [COMPACT_WIDTH_DP]); held sideways for multiview. */
         val isPhone: Boolean,
-        /** [ActivityManager.isLowRamDevice]: Android Go and the cheapest sticks. */
+        /** [DeviceMemory.isLowRam]: Android Go and the cheapest sticks. */
         val isLowRam: Boolean,
         val totalRamMb: Long,
         /**
@@ -36,6 +38,8 @@ object MultiviewCapability {
          * `maxSupportedInstances`. Null when the device doesn't say.
          */
         val maxVideoDecoders: Int?,
+        /** [AppSettings.liteMode]: on by itself on a device with little memory, but anybody can have it. */
+        val isLite: Boolean = false,
     )
 
     /** Tiles allowed on [device]. Below 2 means multiview isn't offered. */
@@ -44,7 +48,7 @@ object MultiviewCapability {
         // Phones used to stop at two. A recent phone plays four comfortably (#132), so a phone is
         // held to the same memory and decoder limits as anything else, and is told once what
         // more than [PHONE_COMFORT_TILES] costs (see the multiview screen).
-        if (device.isLowRam || (device.totalRamMb in 1 until LOW_RAM_MB)) {
+        if (device.isLite || DeviceMemory.isShort(device.isLowRam, device.totalRamMb)) {
             cap = minOf(cap, 2)
         } else if (device.totalRamMb in 1 until MID_RAM_MB) {
             cap = minOf(cap, 3)
@@ -55,15 +59,14 @@ object MultiviewCapability {
 
     /** Reads [Device] from the running system. */
     fun probe(context: Context): Device {
-        val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
-        val memory = ActivityManager.MemoryInfo().also { activityManager?.getMemoryInfo(it) }
         val config = context.resources.configuration
         return Device(
             isTelevision = app.opentv.isRunningOnTelevision(context),
             isPhone = config.smallestScreenWidthDp in 1 until COMPACT_WIDTH_DP,
-            isLowRam = activityManager?.isLowRamDevice == true,
-            totalRamMb = memory.totalMem / (1024L * 1024L),
+            isLowRam = DeviceMemory.isLowRam(context),
+            totalRamMb = DeviceMemory.totalMb(context),
             maxVideoDecoders = runCatching { maxAvcDecoderInstances() }.getOrNull(),
+            isLite = AppSettings.get(context).liteMode.value,
         )
     }
 
@@ -97,7 +100,6 @@ object MultiviewCapability {
         }
 
     private const val AVC = "video/avc"
-    private const val LOW_RAM_MB = 1_600L
     private const val MID_RAM_MB = 2_600L
 }
 
@@ -110,13 +112,10 @@ object MultiviewCapability {
  * rather than a generic "this channel didn't start" that sends them hunting for a broken channel.
  */
 object MultiviewErrors {
-    /** HTTP answers panels give a client over its stream allowance. */
-    private val LIMIT_CODES = setOf(401, 403, 429, 456, 458, 503, 509)
-
     /**
      * True when a tile's failure is most likely the account's connection limit: a refusal of the
      * kind panels use for that, while other tiles from the same provider are already playing.
      */
     fun likelyConnectionLimit(httpCode: Int?, otherTilesPlayingFromSameSource: Int): Boolean =
-        otherTilesPlayingFromSameSource > 0 && (httpCode == null || httpCode in LIMIT_CODES)
+        otherTilesPlayingFromSameSource > 0 && httpCode in PlaybackErrors.LIMIT_CODES
 }

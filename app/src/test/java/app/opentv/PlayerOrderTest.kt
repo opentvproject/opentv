@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.Channel
+import app.opentv.player.PlaybackQueue
 import app.opentv.testing.TestCatalog
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
@@ -53,6 +54,23 @@ class PlayerOrderTest {
         settings.setPlaylistMode(AppSettings.PlaylistMode.MERGED)
         catalog.close()
         db.close()
+    }
+
+    @Test
+    fun `playback queue items are built only on access and not during id lookup`() {
+        var built = 0
+        val queue = PlaybackQueue.lazyItems((1L..300L).toList(), { it }) {
+            built++
+            PlaybackQueue.Item(it, "Channel $it", null)
+        }
+        assertThat(built).isEqualTo(0)
+        assertThat(PlaybackQueue.indexOf(queue, 299)).isEqualTo(298)
+        assertThat(PlaybackQueue.indexOfAny(queue, setOf(10, 20))).isEqualTo(9)
+        assertThat(built).isEqualTo(0)
+        assertThat(PlaybackQueue.itemOf(queue, 299)?.name).isEqualTo("Channel 299")
+        assertThat(built).isEqualTo(1)
+        assertThat(PlaybackQueue.itemOf(queue, 999)).isNull()
+        assertThat(built).isEqualTo(1)
     }
 
     @Test

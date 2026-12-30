@@ -21,6 +21,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultLivePlaybackSpeedControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
@@ -32,16 +33,14 @@ import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.LocalMediaDrmCallback
 import androidx.media3.exoplayer.hls.playlist.HlsPlaylistTracker
-import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
-import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
-import app.opentv.core.DecoderPreference
+import app.opentv.core.ChannelDecoder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -79,16 +78,10 @@ class PlayerController(
     private val sound: SoundKeeper?,
     subtitlesEnabled: Boolean = true,
     /**
-     * Tunes the player for the guide's muted preview pane: a shallow start buffer so a highlighted
-     * channel shows a frame quickly, and a longer switch debounce so scrolling the channel list
-     * does not tune to every channel passed over. The full-screen players leave this false and keep
-     * the deep buffer that rides out a twitchy IPTV source.
-     */
-    private val preview: Boolean = false,
-    /**
-     * Turns the live player into a shallow DVR: a retained back-buffer so the viewer can pause and
-     * rewind live TV within the last few minutes. Off by default because holding minutes of video
-     * in memory is a real cost on a cheap box; the recording player and preview never set it.
+     * Whether the viewer can pause and rewind live TV. [app.opentv.player.timeshift.TimeshiftController] sees
+     * to that, in the channel's own window or with a copy on the device's disk, so nothing is kept for it in
+     * here. It used to be: two minutes of an HD channel are more than the player may hold, and every eighty
+     * seconds or so its reserve ran all but dry (#236).
      */
     private val dvr: Boolean = false,
     /**
@@ -127,10 +120,12 @@ class PlayerController(
      * playback session opens.
      */
     bufferPreset: BufferPreset = AppSettings.get(context).bufferPreset.value,
+    /** Zero outside Multiview. All players in the pool use the same memory budget. */
+    multiviewSlots: Int = 0,
 ) {
 
-    /** Channel-surf debounce for this controller — longer for the preview so browsing is calm. */
-    private val switchDebounceMillis = if (preview) PREVIEW_SWITCH_DEBOUNCE_MILLIS else SWITCH_DEBOUNCE_MILLIS
+    private val tile = MultiviewBuffer.forPool(multiviewSlots, Runtime.getRuntime().maxMemory())
+    private val switchDebounceMillis = if (tile != null) TILE_SWITCH_DEBOUNCE_MILLIS else SWITCH_DEBOUNCE_MILLIS
 
     /** For the error messages; the application context, so the player never holds an Activity. */
     private val appContext: Context = context.applicationContext
@@ -143,12 +138,16 @@ class PlayerController(
         /**
          * Playback stopped and retries are exhausted. [message] is written for humans.
          * [refused] when a server was asked for the stream and wouldn't give it; the message is its reason.
+         * [channelId] is the channel that has the trouble, as in its [Request].
          */
         data class Error(
             val title: String,
             val message: String,
             val canRetry: Boolean,
             val refused: Boolean = false,
+            val formatError: Boolean = false,
+            val channelId: Long = 0,
+            val reach: PlaybackErrors.Reach = PlaybackErrors.Reach.CHANNEL,
         ) : State
     }
 
@@ -175,6 +174,8 @@ class PlayerController(
         val served: ServedStream? = null,
         /** For the local timeshift buffer: the [url] of the channel that is in it. */
         val bufferOf: String? = null,
+        /** What the viewer wants the picture decoded with. Null if that is as in the settings. */
+        val decoder: ChannelDecoder? = null,
     ) {
         /** What the viewer has chosen. A channel's buffer is still that channel. */
         internal val chosen: String get() = bufferOf ?: url
@@ -193,6 +194,10 @@ class PlayerController(
      */
     private val _lastErrorHttpCode = MutableStateFlow<Int?>(null)
     val lastErrorHttpCode: StateFlow<Int?> = _lastErrorHttpCode.asStateFlow()
+
+    /** The decoder that makes the picture, as the device calls it. Null while there is none. */
+    private val _videoDecoder = MutableStateFlow<String?>(null)
+    val videoDecoder: StateFlow<String?> = _videoDecoder.asStateFlow()
 
     /** A subtitle file was added and is to be shown, as soon as the player has it among its tracks. */
     private var showExternalSubtitle = false
@@ -307,6 +312,8 @@ class PlayerController(
     var hasPlayed = false
         private set
 
+    fun hasPlayed(channelId: Long): Boolean = hasPlayed && current?.channelId == channelId
+
     /** This connection has been playing, and from an address that had to be asked for. Read while loading. */
     @Volatile
     private var linkWorked = false
@@ -321,6 +328,9 @@ class PlayerController(
      * channel stays tuned, so a reconnect or a manual retry goes straight to what worked.
      */
     private var hlsFallbackUrl: String? = null
+
+    // Reconnect a mislabelled live channel as raw media until the viewer retries or retunes.
+    private var progressiveFallbackUrl: String? = null
 
     private val liveTargetPreferences = context.getSharedPreferences(
         LIVE_TARGET_PREFERENCES,
@@ -415,9 +425,10 @@ class PlayerController(
      * FLAG_DETECT_ACCESS_UNITS is deliberately not set: Media3 says to leave it off for streams
      * that carry access-unit delimiters, which broadcast H.264 does, and with it on such a stream
      * froze on its first frame.
+     *
+     * [InterlacedExtractors] is Media3's own factory with interlaced channels put right.
      */
-    private val extractorsFactory = DefaultExtractorsFactory()
-        .setTsExtractorFlags(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES)
+    private val extractorsFactory = InterlacedExtractors(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES)
 
     /**
      * Held so captions can be turned on and off at runtime. Prefer the device language when
@@ -433,45 +444,59 @@ class PlayerController(
     }
 
     /**
-     * Which decoder the player reaches for. Read once per playback session, so changing it
-     * never tears down a player that is running.
+     * Which decoder the player reaches for. The setting is read once per playback session, so changing
+     * it never tears down a player that is running. A channel can have a choice of its own: see [Request.decoder].
      */
-    private val decoderPreference: DecoderPreference = AppSettings.get(context).decoderPreference.value
+    private val decoders = DecoderOrder(AppSettings.get(context).decoderPreference.value)
 
     /**
      * The buffer this player uses.
      *
-     * The guide preview, the DVR window and a recording still being written keep their own
-     * tuning: each of those is measured for what it does, and a user-chosen buffer would
-     * make the preview hoard memory or the DVR lose the headroom it rides on.
+     * Multiview and a recording still being written keep their own tuning: each of those is
+     * measured for what it does, and a user-chosen buffer would make the tiles hoard memory.
      */
     private val playbackBuffer =
-        if (preview || dvr || liveRecording) BufferPreset.DEFAULT else bufferPreset
+        if (tile != null || liveRecording) BufferPreset.DEFAULT else bufferPreset
+
+    internal val loadControl: DefaultLoadControl = DefaultLoadControl.Builder()
+        .setBufferDurationsMs(
+            tile?.minMillis ?: playbackBuffer.minBufferMillis,
+            when {
+                tile != null -> tile.maxMillis
+                liveRecording -> LIVE_REC_MAX_BUFFER_MILLIS
+                else -> playbackBuffer.maxBufferMillis
+            },
+            when {
+                tile != null -> tile.startMillis
+                liveRecording -> LIVE_REC_BUFFER_FOR_PLAYBACK_MILLIS
+                else -> playbackBuffer.playbackBufferMillis
+            },
+            when {
+                tile != null -> tile.resumeMillis
+                liveRecording -> LIVE_REC_BUFFER_AFTER_REBUFFER_MILLIS
+                else -> playbackBuffer.rebufferMillis
+            },
+        )
+        .apply { if (tile != null) setTargetBufferBytes(tile.targetBytes) }
+        .build()
 
     /**
      * The renderers factory, and with it the decoder choice.
      *
-     * The software-decoder preference puts the software decoder first and keeps the decoder
-     * fallback on, so a codec that refuses to start is not the end of the road. Otherwise this
-     * is ExoPlayer's default factory. Either way the emulator's decoders lose seamless
-     * resolution switching, which they get wrong (see [EmulatorDecoderWorkaround]).
+     * With a preference for one kind of decoder the fallback is on, so a codec that refuses to
+     * start is not the end of the road. Otherwise this is ExoPlayer's default factory. Either
+     * way the emulator's decoders lose seamless resolution switching, which they get wrong
+     * (see [EmulatorDecoderWorkaround]).
      *
-     * Both carry the bundled FFmpeg audio decoder behind the device's own ones (issue #125): a box
+     * It carries the bundled FFmpeg audio decoder behind the device's own ones (issue #125): a box
      * with no decoder for a channel's Dolby Digital, DTS or TrueHD sound, and no amplifier to pass it
      * through to, would otherwise play the picture in silence. The device's decoders, and passthrough,
      * still come first.
      */
-    private val renderersFactory: DefaultRenderersFactory =
-        if (decoderPreference == DecoderPreference.SOFTWARE_FIRST) {
-            TunableRenderersFactory(context, tuning)
-                .setMediaCodecSelector(EmulatorDecoderWorkaround(SoftwareFirstCodecSelector()))
-                .setEnableDecoderFallback(true)
-                .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
-        } else {
-            TunableRenderersFactory(context, tuning)
-                .setMediaCodecSelector(EmulatorDecoderWorkaround(MediaCodecSelector.DEFAULT))
-                .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
-        }
+    private val renderersFactory: DefaultRenderersFactory = TunableRenderersFactory(context, tuning, decoders)
+        .setMediaCodecSelector(EmulatorDecoderWorkaround(decoders))
+        .setEnableDecoderFallback(decoders.fallsBack)
+        .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
 
     val player: ExoPlayer = ExoPlayer.Builder(context)
         .setSeekBackIncrementMs(SEEK_INCREMENT_MILLIS)
@@ -484,31 +509,7 @@ class PlayerController(
         .setTrackSelector(trackSelector)
         .setLivePlaybackSpeedControl(livePlaybackSpeedControl)
         .setRenderersFactory(renderersFactory)
-        .setLoadControl(
-            DefaultLoadControl.Builder()
-                .setBufferDurationsMs(
-                    if (preview) PREVIEW_MIN_BUFFER_MILLIS else playbackBuffer.minBufferMillis,
-                    when {
-                        preview -> PREVIEW_MAX_BUFFER_MILLIS
-                        dvr -> DVR_MAX_BUFFER_MILLIS
-                        liveRecording -> LIVE_REC_MAX_BUFFER_MILLIS
-                        else -> playbackBuffer.maxBufferMillis
-                    },
-                    when {
-                        preview -> PREVIEW_BUFFER_FOR_PLAYBACK_MILLIS
-                        liveRecording -> LIVE_REC_BUFFER_FOR_PLAYBACK_MILLIS
-                        else -> playbackBuffer.playbackBufferMillis
-                    },
-                    when {
-                        preview -> PREVIEW_BUFFER_AFTER_REBUFFER_MILLIS
-                        liveRecording -> LIVE_REC_BUFFER_AFTER_REBUFFER_MILLIS
-                        else -> playbackBuffer.rebufferMillis
-                    },
-                )
-                // Retain the last few minutes so pause/rewind of live TV has something to seek into.
-                .apply { if (dvr) setBackBuffer(DVR_BACK_BUFFER_MILLIS, true) }
-                .build(),
-        )
+        .setLoadControl(loadControl)
         .build()
         .apply {
             if (audioOnly) {
@@ -518,6 +519,17 @@ class PlayerController(
                 setHandleAudioBecomingNoisy(true)
                 setWakeMode(C.WAKE_MODE_NETWORK)
             }
+            addAnalyticsListener(object : AnalyticsListener {
+                override fun onVideoDecoderInitialized(
+                    eventTime: AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long,
+                ) {
+                    _videoDecoder.value = decoderName
+                }
+
+                override fun onVideoDecoderReleased(eventTime: AnalyticsListener.EventTime, decoderName: String) {
+                    _videoDecoder.value = null
+                }
+            })
             addListener(object : Player.Listener {
                 override fun onTracksChanged(tracks: Tracks) {
                     _tracks.value = tracks
@@ -533,7 +545,7 @@ class PlayerController(
                     if (
                         playbackState == Player.STATE_BUFFERING &&
                         currentReachedReady &&
-                        !preview &&
+                        tile == null &&
                         !dvr &&
                         current?.let(::usesAdaptiveHlsPolicy) == true
                     ) {
@@ -589,18 +601,23 @@ class PlayerController(
                         playConverted(request, PlaybackErrors.describe(appContext, error))
                         return
                     }
+                    val item = player.currentMediaItem?.localConfiguration
                     val asHlsFallback = request != null && hlsFallbackUrl == request.url
                     val recovery = StreamFormat.recoveryFor(
                         errorCode = error.errorCode,
                         cause = error.cause,
-                        declaredMimeType = player.currentMediaItem?.localConfiguration?.mimeType,
+                        declaredMimeType = item?.mimeType,
                         isHlsFallback = asHlsFallback,
                         wasOn = wasOn,
+                        allowProgressive = request != null && loaded?.url == request.url && request.isLive &&
+                            request.bufferOf == null && request.served == null && !audioOnly &&
+                            !currentReachedReady && item?.drmConfiguration == null,
                     )
-                    if (recovery == StreamFormat.Recovery.RETRY_AS_HLS && request != null) {
-                        // Not a failure the viewer needs to see yet: the same address, read as
-                        // what it most likely is. The spinner stays up.
-                        hlsFallbackUrl = request.url
+                    val retryAsHls = recovery == StreamFormat.Recovery.RETRY_AS_HLS
+                    if (request != null && (retryAsHls || recovery == StreamFormat.Recovery.RETRY_AS_PROGRESSIVE)) {
+                        // Keep the spinner up and reuse the original address and headers.
+                        if (retryAsHls) hlsFallbackUrl = request.url
+                        else progressiveFallbackUrl = request.url
                         this@PlayerController.play(request, debounce = false, null, restart = true, afresh = false)
                         return
                     }
@@ -613,7 +630,13 @@ class PlayerController(
                         else -> PlaybackErrors.describe(appContext, error)
                     }
                     if (request != null && recovery == StreamFormat.Recovery.RESTART && restart(request, message)) return
-                    _state.value = State.Error(request?.title.orEmpty(), message, canRetry = false)
+                    _state.value = State.Error(
+                        request?.title.orEmpty(), message, canRetry = false,
+                        formatError = !wasOn && StreamFormat.isParsingError(error.errorCode, error.cause),
+                        // While the next channel is on its way, this is still about the last one.
+                        channelId = request?.channelId?.takeIf { loaded?.url == request.url } ?: 0,
+                        reach = PlaybackErrors.reachOf(error),
+                    )
                 }
             })
         }
@@ -647,7 +670,7 @@ class PlayerController(
                 else -> Long.MAX_VALUE
             },
             // One picture among four isn't worth taking the line from the others again and again.
-            patient = isBroadcastThatWasOn(request) && !preview,
+            patient = isBroadcastThatWasOn(request) && tile == null,
         ) ?: return false
         _state.value = if (wait < Restarts.NOTICEABLE_MILLIS) State.Buffering(request.title)
         else State.Error(request.title, why, canRetry = true)
@@ -722,6 +745,7 @@ class PlayerController(
             currentReachedReady = false
             linkWorked = false
             if (hlsFallbackUrl != request.url) hlsFallbackUrl = null
+            if (!restart || progressiveFallbackUrl != request.url) progressiveFallbackUrl = null
             val opened = open(request, afresh) ?: return@launch
             diagnostics?.onOpened(opened.url)
             loaded = Loaded(request.url, opened.url)
@@ -740,10 +764,13 @@ class PlayerController(
             val mediaItem = MediaItem.Builder()
                 .setUri(spec.url)
                 .apply {
-                    // Declared when the address says HLS without ending in `.m3u8`, or after it
-                    // failed as a plain file; otherwise Media3 works it out from the address.
-                    val mimeType = if (hlsFallbackUrl == request.url) MimeTypes.APPLICATION_M3U8
-                    else StreamFormat.declaredMimeType(spec.url)
+                    // An explicit progressive type overrides the .m3u8 suffix. The extractors
+                    // still sniff the response, including after an HTTP redirect.
+                    val mimeType = when (request.url) {
+                        progressiveFallbackUrl -> MimeTypes.VIDEO_MP2T
+                        hlsFallbackUrl -> MimeTypes.APPLICATION_M3U8
+                        else -> StreamFormat.declaredMimeType(spec.url)
+                    }
                     mimeType?.let(::setMimeType)
                     drmConfigurationFor(spec)?.let(::setDrmConfiguration)
                     if (spec.isClearKey && !spec.licenseIsUrl) spec.clearKeyJson()?.let { setTag(ClearKeySet(it)) }
@@ -781,10 +808,13 @@ class PlayerController(
                 }
                 .build()
 
+            // Asked for as the decoder starts, which is after this.
+            decoders.forChannel = request.decoder
             with(player) {
-                // stop() rather than release(): keeps the codec and the surface alive.
+                // stop() rather than release(): keeps the player and the surface alive.
                 stop()
                 clearMediaItems()
+                streamCalls.hangUp()
                 setMediaItem(mediaItem)
                 if (!request.isLive && request.startPositionMillis > 0) {
                     seekTo(request.startPositionMillis)
@@ -805,6 +835,7 @@ class PlayerController(
                     message = "This channel didn't start. It may be offline, or protected in a way " +
                         "this device can't play.",
                     canRetry = true,
+                    channelId = request.channelId,
                 )
             }
         }
@@ -820,6 +851,7 @@ class PlayerController(
         // What was on has to go first: it may be holding the only tuner its server has.
         player.stop()
         player.clearMediaItems()
+        streamCalls.hangUp()
         loaded = null
         asking = true
         var refusal: String? = null
@@ -842,7 +874,10 @@ class PlayerController(
         }
         val why = refusal ?: PlaybackErrors.notOpened()
         if (!isBroadcastThatWasOn(request) || !restart(request, why)) {
-            _state.value = State.Error(request.title, why, canRetry = false, refused = true)
+            _state.value = State.Error(
+                request.title, why, canRetry = false, refused = true,
+                channelId = request.channelId, reach = PlaybackErrors.Reach.PERHAPS_ALL,
+            )
         }
         return null
     }
@@ -878,7 +913,7 @@ class PlayerController(
 
     /** Whether [request] is what this player is playing, or about to. */
     fun canReuse(request: Request): Boolean =
-        current?.url == request.url &&
+        current?.url == request.url && current?.decoder == request.decoder &&
             // Asking for the address a second time would only start that over.
             (asking || loaded?.url == request.url) &&
             (_state.value is State.Buffering || _state.value is State.Playing)
@@ -994,16 +1029,6 @@ class PlayerController(
     val isSeekable: Boolean get() = player.isCurrentMediaItemSeekable
 
     /**
-     * How far back live TV can be rewound: the retained back buffer, zero when the shallow
-     * DVR is off.
-     *
-     * This is the *client-side* window — ExoPlayer holds the last couple of minutes of
-     * live TV in memory so a paused picture can be scrubbed. It is not the provider's
-     * archive: that is a different thing entirely, reached through the catch-up URL.
-     */
-    val backBufferMillis: Long get() = if (dvr) DVR_BACK_BUFFER_MILLIS.toLong() else 0L
-
-    /**
      * Back to the live edge.
      *
      * The edge is where the stream is being produced, not where playback is: a live player
@@ -1052,7 +1077,6 @@ class PlayerController(
         const val DEFAULT_USER_AGENT = "OpenTV/0.1 (Android)"
 
         const val SWITCH_DEBOUNCE_MILLIS = 350L
-        const val SEEK_INCREMENT_MILLIS = 15_000L
         const val STARTUP_TIMEOUT_MILLIS = 30_000L
         const val LIVE_TARGET_PREFERENCES = "adaptive_live_targets_v1"
 
@@ -1065,12 +1089,6 @@ class PlayerController(
         const val BUFFER_FOR_PLAYBACK_MILLIS = 2_500
         const val BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MILLIS = 5_000
 
-        // DVR mode (pause & rewind live TV): keep a couple of minutes behind the live edge to seek
-        // into, and let the forward buffer grow to match so a pause of up to a couple of minutes
-        // resumes cleanly. Deliberately bounded — this is memory the box has to find.
-        const val DVR_BACK_BUFFER_MILLIS = 120_000
-        const val DVR_MAX_BUFFER_MILLIS = 120_000
-
         // Watch-while-recording: hold playback a cushion *behind* the file's growing edge rather than
         // right on it. IPTV sources arrive in bursts, so a shallow buffer drains to nothing between
         // bursts and the picture stalls every second or two — worst over SMB to a NAS, where every
@@ -1081,23 +1099,15 @@ class PlayerController(
         const val LIVE_REC_BUFFER_FOR_PLAYBACK_MILLIS = 8_000
         const val LIVE_REC_BUFFER_AFTER_REBUFFER_MILLIS = 8_000
 
-        // Guide-preview tuning: start fast and don't hoard buffer (the preview is muted and
-        // low-stakes), and debounce channel-surfing harder so scrolling the list doesn't tune to
-        // every channel in passing. Kept within DefaultLoadControl's constraints: min >= both
-        // playback thresholds, max >= min.
-        const val PREVIEW_MIN_BUFFER_MILLIS = 5_000
-        const val PREVIEW_MAX_BUFFER_MILLIS = 15_000
-        const val PREVIEW_BUFFER_FOR_PLAYBACK_MILLIS = 1_000
-        const val PREVIEW_BUFFER_AFTER_REBUFFER_MILLIS = 1_500
-        const val PREVIEW_SWITCH_DEBOUNCE_MILLIS = 700L
-
+        const val TILE_SWITCH_DEBOUNCE_MILLIS = 700L
     }
 
     private fun liveTargetKey(channelId: Long): String = "channel_$channelId"
 
     private fun usesAdaptiveHlsPolicy(request: Request): Boolean =
-        AdaptiveLivePolicy.appliesTo(request.isLive, StreamSpec.parse(address ?: request.url).url) ||
-            (request.isLive && hlsFallbackUrl == request.url)
+        progressiveFallbackUrl != request.url &&
+            (AdaptiveLivePolicy.appliesTo(request.isLive, StreamSpec.parse(address ?: request.url).url) ||
+                (request.isLive && hlsFallbackUrl == request.url))
 
     /**
      * What Media3 needs to know about a protected stream. ClearKey keys in the playlist still
@@ -1119,6 +1129,9 @@ class PlayerController(
             .build()
     }
 }
+
+/** How far the buttons for back and forward go. */
+internal const val SEEK_INCREMENT_MILLIS = 15_000L
 
 /** A subtitle file that isn't part of the film or episode it is shown with. */
 data class ExternalSubtitle(

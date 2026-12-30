@@ -15,6 +15,7 @@ import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import java.io.IOException
 import java.net.ConnectException
+import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.CopyOnWriteArrayList
@@ -29,6 +30,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okio.ByteString.Companion.decodeBase64
@@ -104,8 +106,12 @@ class CastManagerTest {
 
     @After
     fun tearDown() {
-        runBlocking { withContext(main) { manager.stop() } }
-        until("stopped") { StreamsInUse.urls.value.isEmpty() }
+        runBlocking {
+            val ending = withContext(main) { manager.stop() }
+            // Whatever is still open would ask the pretend servers of later tests.
+            assertWithMessage("ended").that(withTimeoutOrNull(15_000) { ending.join() }).isNotNull()
+        }
+        assertThat(StreamsInUse.urls.value).isEmpty()
         scope.cancel()
         main.close()
         television.close()
@@ -294,7 +300,7 @@ class CastManagerTest {
 
     @Test
     fun `a television that answers and hangs up is not asked a second time`() {
-        val silent = ServerSocket(0)
+        val silent = ServerSocket(0, 5, InetAddress.getByName("127.0.0.1"))
         val caller = scope.async(Dispatchers.IO) { silent.accept() }
         runBlocking {
             withContext(main) {

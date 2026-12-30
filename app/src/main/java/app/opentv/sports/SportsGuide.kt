@@ -28,12 +28,10 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 
@@ -105,22 +103,48 @@ class SportsGuide(
     }.stateIn(scope, SharingStarted.WhileSubscribed(STOP_AFTER_MILLIS, FORGET_AFTER_MILLIS), null)
 
     /** Whether there is any sport to show, which decides whether Live TV has an entry for it. */
-    val offered: StateFlow<Boolean> = questions.map { it?.mark }.distinctUntilChanged().transformLatest { mark ->
+    val offered: StateFlow<Boolean> = questions.distinctUntilChanged { old, new -> old?.mark == new?.mark }.transformLatest { question ->
         // Until there is a new answer the last one stands: the entry shouldn't come and go with every start.
-        emit(mark != null && lastKnown())
-        if (mark == null || mark == settings.sportsGuideMark) return@transformLatest
-        delay(settledMillis)
-        val events = schedule.first { it?.mark == mark && it.complete }!!.events
-        settings.sportsUntilMillis = events.maxOfOrNull { it.endMillis } ?: 0
-        settings.sportsGuideMark = mark
+        emit(question != null && lastKnown())
+        if (question == null) return@transformLatest
+        if (question.mark != settings.sportsGuideMark) {
+            delay(settledMillis)
+        } else if (lastKnown() || settings.sportsUntilMillis == 0L) {
+            return@transformLatest
+        }
+        settings.sportsUntilMillis = lookForSport(question)
+        settings.sportsGuideMark = question.mark
         emit(lastKnown())
-    }.stateIn(scope, SharingStarted.WhileSubscribed(STOP_AFTER_MILLIS), settings.liveEnabled.value && lastKnown())
+    }.flowOn(Dispatchers.Default)
+        .stateIn(scope, SharingStarted.WhileSubscribed(STOP_AFTER_MILLIS), settings.liveEnabled.value && lastKnown())
 
     private fun lastKnown(): Boolean = clock() < settings.sportsUntilMillis
 
+    /**
+     * Until when the guide has sport, going by the first of it that turns up: there may be more after that.
+     * 0 if there is none. This is asked after every update of the guide, also for viewers who never open the page.
+     */
+    private suspend fun lookForSport(question: Question): Long {
+        val links = linksFor(question)
+        val airings = airingsOn(links, question)
+        var until = 0L
+        airings.readUntil(DAYS_AHEAD) {
+            // What is only in a guide that no channel goes by isn't on the page either.
+            until = eventsOf(airings, links, question.merged).maxOfOrNull { it.endMillis } ?: 0
+            until > 0
+        }
+        return until
+    }
+
+    private suspend fun linksFor(question: Question): List<GuideLinkRow> =
+        channels.guideLinks().filter { question.visible.shows(it.sourceId, it.categoryId, it.streamId) }
+
+    private fun airingsOn(links: List<GuideLinkRow>, question: Question) =
+        Airings(wanted = links.flatMapTo(HashSet()) { it.epgCandidates }, question.offsets)
+
     private fun read(question: Question): Flow<SportsSchedule> = flow {
-        val links = channels.guideLinks().filter { question.visible.shows(it.sourceId, it.categoryId, it.streamId) }
-        val airings = Airings(wanted = links.flatMapTo(HashSet()) { it.epgCandidates }, question.offsets)
+        val links = linksFor(question)
+        val airings = airingsOn(links, question)
         airings.readUntil(NEAR_DAYS)
         // An older answer stands until the new one is whole, or the later days would go and come back.
         if (schedule.value == null) {
@@ -139,13 +163,16 @@ class SportsGuide(
         // A channel goes by the first of its guides that has anything on, sport or not.
         val others = all.flatMapTo(HashSet()) { it.epgCandidates } - sporting
         val withProgrammes = HashSet(sporting)
-        for (some in others.chunked(VALUES_AT_ONCE)) withProgrammes += programmes.withProgrammes(some, clock())
+        // Whether it is over goes by the corrected times, as in the guide itself.
+        for ((shift, guides) in others.groupBy { EpgOffsets.millisFor(airings.offsets, it) }) {
+            for (some in guides.chunked(VALUES_AT_ONCE)) withProgrammes += programmes.withProgrammes(some, clock() - shift)
+        }
         val rows = all.map { it.id }.chunked(VALUES_AT_ONCE).flatMap { channels.byIds(it) }
         return sportEvents(airings.found, carriersOf(rows, withProgrammes, merged), rawNames = !merged)
     }
 
     /** One reading of the guide for the sport on the [wanted] guide channels. */
-    private inner class Airings(private val wanted: Set<String>, private val offsets: Map<String, Int>) {
+    private inner class Airings(private val wanted: Set<String>, val offsets: Map<String, Int>) {
         var found = ArrayList<SportAiring>()
             private set
 
@@ -155,8 +182,8 @@ class SportsGuide(
         private val spread = EpgOffsets.maxSpreadMillis(offsets)
         private var readUntil = Long.MIN_VALUE
 
-        /** Reads on from where it got to, to [days] from now. */
-        suspend fun readUntil(days: Int) {
+        /** Reads on from where it got to, to [days] from now, unless what has been [found] so far [isEnough]. */
+        suspend fun readUntil(days: Int, isEnough: suspend () -> Boolean = { false }) {
             val from = readUntil
             var until = now + days * DAY_MILLIS + spread
             readUntil = until
@@ -164,7 +191,9 @@ class SportsGuide(
             while (wanted.isNotEmpty()) {
                 val start = programmes.nextId(next - 1) ?: break
                 next = start + ROWS_AT_ONCE
+                val before = found.size
                 readPart(start, next - 1, from, until)
+                if (found.size > before && isEnough()) return
                 if (found.size > MOST_AIRINGS * 3 / 2) until = minOf(until, keepSoonest())
             }
             keepSoonest()

@@ -43,3 +43,6 @@ __pycache__/
 *.log
 .env
 .claude/
+
+# The website in all languages (docs/site.py build)
+/_site/

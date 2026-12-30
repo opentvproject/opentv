@@ -93,7 +93,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** What the sheet at the side of a player is adjusting. */
-enum class TuningPage { SUBTITLES, SOUND }
+enum class TuningPage { SUBTITLES, SOUND, DECODER }
 
 /**
  * Fine adjustments, down the side of the picture so their effect can be seen as they are made: the
@@ -131,6 +131,9 @@ internal fun TuningSheet(
             SoundDelayRow(settings, Modifier.focusRequester(first))
             SheetNote(stringResource(R.string.tune_sound_delay_note))
         }
+
+        // Only for a channel: see [DecoderSheet].
+        TuningPage.DECODER -> Unit
     }
 }
 
@@ -186,9 +189,13 @@ internal fun SoundDelayRow(settings: AppSettings, modifier: Modifier = Modifier,
     )
 }
 
-/** Everything about how subtitles are drawn, with a line of them to judge it by. */
+/**
+ * Everything about how subtitles are drawn, with a line of them to judge it by.
+ *
+ * @param hasHeight whether they can be moved up and down where they are drawn.
+ */
 @Composable
-internal fun SubtitleLookRows(settings: AppSettings, onDark: Boolean = true) {
+internal fun SubtitleLookRows(settings: AppSettings, onDark: Boolean = true, hasHeight: Boolean = true) {
     val look by settings.subtitleLook.collectAsState()
 
     SubtitleSample(look)
@@ -247,7 +254,7 @@ internal fun SubtitleLookRows(settings: AppSettings, onDark: Boolean = true) {
         onDark = onDark,
         repeats = false,
     )
-    ValueRow(
+    if (hasHeight) ValueRow(
         label = stringResource(R.string.tune_subtitle_height),
         value = stringResource(R.string.settings_size_percent, look.heightPercent),
         onStep = { settings.setSubtitleLook(look.moved(it)) },

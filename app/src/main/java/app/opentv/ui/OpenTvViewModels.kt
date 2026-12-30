@@ -485,11 +485,11 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
     private var pickJob: kotlinx.coroutines.Job? = null
 
     /**
-     * Open the guide on the first visible category. Waits until channels are on disk (a fresh
+     * On launch, prefer the visible group of the last channel, then the first group. Waits until channels are on disk (a fresh
      * install's first sync writes the categories a while before them); a catalogue with channels but
      * no categories at all (some M3U files) falls back to All.
      */
-    private fun pickFirstCategory(appStart: Boolean = false) {
+    private fun pickFirstCategory(appStart: Boolean = false, preferredChannel: Long = 0L) {
         startupPending.value = true
         pickJob?.cancel()
         pickJob = viewModelScope.launch {
@@ -510,16 +510,24 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                 // These are separate queries, answered one after the other. Before the channels are taken
                 // for having no categories at all, the one about the categories is asked again.
                 .ifEmpty { visibleCategoryGroupsFlow.first() }
-            val first = groups.firstOrNull()
+            // A category ID alone can name different groups on different providers.
+            // Never reveal an unavailable group or override an explicit Favourites launch.
+            val preferred = preferredChannel.takeIf { it > 0L }?.let { id ->
+                graph.catalogRepository.channel(id)?.let { channel ->
+                    val key = AppSettings.categoryKey(channel.sourceId, channel.categoryId)
+                    groups.firstOrNull { key in it.categoryKeys }
+                        ?.takeIf { graph.catalogRepository.mayList(id) }
+                }
+            }
             if (startupPending.value) {
-                selectedCategory.value = first?.key
+                selectedCategory.value = (preferred ?: groups.firstOrNull())?.key
                 favouritesOnly.value = false
                 startupPending.value = false
             }
         }
     }
 
-    init { pickFirstCategory(appStart = true) }
+    init { pickFirstCategory(appStart = true, preferredChannel = settings.lastChannelId) }
 
     /**
      * One row on screen = one *logical* channel.
@@ -936,11 +944,11 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      * Switch the live guide's provider filter. Categories differ per source, so the guide reopens
      * on the new source's first category — never on a full "All" load.
      */
-    fun selectSource(sourceId: Long?) {
+    fun selectSource(sourceId: Long?, preferredChannel: Long = 0L) {
         selectedSource.value = sourceId
         selectedCategory.value = null
         favouritesOnly.value = false
-        pickFirstCategory()
+        pickFirstCategory(preferredChannel = preferredChannel)
     }
 
     fun search(text: String) { query.value = text }

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Aucun lecteur externe installé</string>
     <string name="guide_record_now_playing">●  Enregistrer le programme en cours</string>
     <string name="guide_later_header">Plus tard — enregistrer ou programmer un rappel</string>
+    <string name="guide_hide_channel">Masquer la chaîne</string>
+    <string name="guide_hide_confirm_title">Masquer %1$s ?</string>
+    <string name="guide_hide_confirm_favourite">C\'est l\'une de vos favorites : elle quittera aussi les Favoris.</string>
+    <string name="guide_hide_confirm_recording">Vous l\'enregistrez en ce moment. La masquer n\'arrête pas l\'enregistrement.</string>
+    <string name="guide_hide_confirm_action">Masquer quand même</string>
+    <string name="guide_channel_hidden">%1$s masquée dans %2$s. Vous êtes maintenant sur %3$s. Rétablissez-la dans Paramètres → Chaînes.</string>
+    <string name="guide_channel_hidden_no_category">%1$s masquée. Vous êtes maintenant sur %2$s. Rétablissez-la dans Paramètres → Chaînes.</string>
+    <string name="guide_channel_hidden_last">%1$s masquée. Rétablissez-la dans Paramètres → Chaînes.</string>
     <string name="guide_no_info">Aucune information de programme</string>
     <string name="guide_next_prefix">Ensuite  %1$s  %2$s</string>
     <string name="guide_loading_channels">Chargement de vos chaînes</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Remplir</string>
     <string name="player_aspect_stretch">Étiré</string>
     <string name="player_aspect_ratio_title">Format d\'image</string>
+    <string name="player_skipped_title">%1$s ignorée</string>
+    <string name="player_skipped_body">La chaîne n\'a pas démarré.</string>
+    <string name="player_skipped_copy_title">Passage à une autre copie</string>
+    <string name="player_skipped_copy_body">La précédente n\'a pas démarré.</string>
+    <string name="player_decoder_title">Décodeur pour cette chaîne</string>
+    <string name="player_decoder_default">Comme dans les réglages</string>
+    <string name="player_decoder_hardware">Matériel</string>
+    <string name="player_decoder_software">Logiciel</string>
+    <string name="player_decoder_note">Pour une chaîne qui saccade ou dont l\'image est mauvaise. La chaîne redémarre quand vous changez ce réglage. Si votre appareil ne peut pas la lire ainsi, il utilise l\'autre.</string>
+    <string name="player_decoder_now">Utilisé en ce moment : %1$s</string>
     <string name="player_none_available">Aucun disponible</string>
     <string name="player_subtitles_off">Désactivés</string>
     <string name="player_audio_off">Désactivés</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_note">Les boîtiers TV restent en mode sombre avec « Suivre le système ». Choisissez Sombre ou Clair pour forcer un mode.</string>
     <string name="settings_section_content">Contenu</string>
+    <string name="settings_live_clock">Horloge en direct</string>
+    <string name="live_clock_left">En haut à gauche</string>
+    <string name="live_clock_right">En haut à droite</string>
     <string name="settings_content_note">Masquez ce que vous ne regardez pas. Les sections masquées ne sont pas synchronisées, les mises à jour sont donc plus rapides.</string>
     <string name="settings_content_hide_title">Masquer %1$s ?</string>
     <string name="settings_content_hide_body">Son onglet et ses résultats dans Recherche seront masqués, et la section ne sera plus synchronisée. Vous pourrez la réactiver dans Paramètres → Contenu.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Numéros de chaîne</string>
     <string name="settings_channel_numbers_subtitle">Un numéro devant chaque chaîne. Si votre fournisseur n\'en donne pas, OpenTV compte les chaînes de la liste. Pendant que vous regardez, saisissez un numéro sur la télécommande pour aller à cette chaîne.</string>
     <string name="settings_guide_goes_round_title">Passer de la dernière chaîne à la première</string>
-    <string name="settings_guide_goes_round_subtitle">Dans le guide, Bas sur la dernière chaîne mène à la première, et Haut sur la première mène à la dernière. Pour atteindre les boutons au-dessus du guide, appuyez sur Droite, puis sur Haut.</string>
+    <string name="settings_guide_goes_round_subtitle">Dans le guide et dans la liste des chaînes du lecteur, Bas sur la dernière chaîne mène à la première, et Haut sur la première mène à la dernière. Pour atteindre les boutons au-dessus du guide, appuyez sur Droite, puis sur Haut.</string>
     <string name="settings_live_preview_title">Aperçu en direct dans le guide</string>
     <string name="settings_live_preview_subtitle">Lit la TV en direct dans le panneau d\'aperçu. Désactivez cette option si le guide rame sur un boîtier ancien.</string>
     <string name="settings_preview_sound_title">Son de l\'aperçu</string>
@@ -337,6 +358,9 @@
     <string name="about_up_to_date">Vous utilisez la dernière version.</string>
     <string name="about_checking">Vérification…</string>
     <string name="about_check_updates">Vérifier les mises à jour</string>
+    <string name="about_tell_updates_title">M\'informer des nouvelles versions</string>
+    <string name="about_tell_updates_note">Si cette option est désactivée, OpenTV ne vous signale que les mises à jour importantes, par exemple pour la sécurité. Vous pouvez toujours vérifier ici vous-même.</string>
+    <string name="update_important_note">Cette mise à jour est importante, par exemple pour la sécurité. C\'est pourquoi vous la voyez, même si vous ne souhaitez pas de messages sur les nouvelles versions.</string>
     <string name="about_what_is_title">Ce que c\'est</string>
     <string name="about_what_is_body">Un lecteur IPTV gratuit et open source pour Android TV, Fire TV et smartphones. Ce n\'est qu\'un lecteur — il ne fournit aucune chaîne ; vous y connectez le service que vous payez déjà. Rien de ce que vous saisissez ne quitte votre appareil, si ce n\'est pour dialoguer avec votre propre fournisseur.</string>
     <string name="about_built_open_title">Développé en toute transparence</string>
@@ -688,7 +712,7 @@
     <string name="settings_external_player_title">Lire les chaînes dans un lecteur externe</string>
     <string name="settings_external_player_subtitle">Sélectionner une chaîne en direct l\'ouvre dans votre application vidéo par défaut (VLC, MX Player…) au lieu du lecteur intégré. Appui long sur une chaîne pour « Regarder dans OpenTV ».</string>
     <string name="settings_start_favourites_title">Ouvrir la TV en direct sur les favoris</string>
-    <string name="settings_start_favourites_subtitle">Démarre sur votre liste de favoris au lieu de la première catégorie. Quand l\'application s\'ouvre directement sur une chaîne favorite, la liste des chaînes du lecteur affiche aussi vos favoris.</string>
+    <string name="settings_start_favourites_subtitle">La TV en direct s\'ouvre sur vos favoris plutôt que sur la catégorie de la dernière chaîne regardée. Quand l\'application s\'ouvre directement sur une chaîne favorite, la liste des chaînes du lecteur affiche aussi vos favoris.</string>
     <string name="settings_invert_channel_keys_title">Inverser les boutons de changement de chaîne</string>
     <string name="settings_invert_channel_keys_subtitle">Inverse le sens des boutons CH+ et CH- de la télécommande.</string>
     <string name="settings_buffer_title">Mémoire tampon de lecture</string>
@@ -1010,6 +1034,8 @@
     <string name="live_toolbar_hint">OK pour choisir · ↑ ↓ déplacer · OK enregistrer · Retour annuler</string>
     <string name="livetv_zap_delay_title">Délai avant de changer</string>
     <string name="livetv_zap_delay_note">Le nom de la chaîne change aussitôt ; l\'image attend ce délai au cas où vous appuieriez de nouveau, si bien que maintenir CH+ sur dix chaînes n\'ouvre que celle où vous vous arrêtez. Plus court, c\'est plus réactif ; plus long ménage un boîtier lent.</string>
+    <string name="livetv_skip_dead_title">Passer les chaînes qui ne démarrent pas</string>
+    <string name="livetv_skip_dead_note">Quand une chaîne ne démarre pas, OpenTV essaie une autre copie si vous en avez une, puis passe à la chaîne suivante. Il s\'arrête après 10 de suite, et plus tôt si votre fournisseur est injoignable.</string>
     <string name="livetv_zap_keys_note">En plein écran : Haut/Bas (sauf si une autre fonction leur est attribuée) ou CH+/CH− changent de chaîne, les touches numériques saisissent un numéro de chaîne, et la touche « chaîne précédente » de la télécommande (ou le bouton Chaîne précédente de la barre) revient à la chaîne d\'avant. Le bouton Numéro ouvre un pavé numérique.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Touches de la télécommande</string>
@@ -1192,6 +1218,8 @@
     <string name="cast_playing_on">Lecture sur %1$s</string>
     <string name="cast_stop">Arrêter la diffusion</string>
     <string name="cast_watch_here">Regarder ici</string>
+    <string name="cast_subtitles_failed">Impossible d\'afficher ces sous-titres sur %1$s.</string>
+    <string name="cast_subtitles_inside">Les sous-titres contenus dans le fichier du film ne peuvent pas être activés d\'ici. Chargez plutôt un fichier de sous-titres.</string>
     <string name="cast_keep_phone">Gardez ce téléphone sur le Wi-Fi. Il transmet le flux à votre TV.</string>
     <string name="cast_fail_unreachable">Connexion à %1$s impossible.</string>
     <string name="cast_fail_provider">Votre fournisseur n\'a pas envoyé le flux.</string>
@@ -1489,4 +1517,23 @@
     <string name="guide_tap_again">Touchez à nouveau pour regarder</string>
     <string name="settings_description_first_title">Afficher d\'abord la description</string>
     <string name="settings_description_first_subtitle">Quand vous touchez une chaîne dans le guide ou appuyez sur OK, vous voyez d\'abord ce qui est diffusé et de quoi il s\'agit. Touchez-la ou appuyez sur OK une seconde fois pour la regarder.</string>
+    <string name="settings_vod_clock">Horloge pendant les films et les séries</string>
+    <string name="vod_clock_left">En haut à gauche</string>
+    <string name="vod_clock_right">En haut à droite</string>
+    <string name="lite_mode_title">Mode allégé</string>
+    <string name="lite_mode_subtitle">Pour un appareil avec peu de mémoire. Le guide n\'affiche pas d\'image animée, les mises à jour attendent pendant que vous regardez et Multiview s\'arrête à deux chaînes.</string>
+    <string name="lite_mode_guide_note">Tant que le mode allégé est activé, le guide n\'affiche pas d\'image animée.</string>
+    <string name="lite_mode_notice_title">Le mode allégé est activé</string>
+    <string name="lite_mode_notice_body">Cet appareil a peu de mémoire. Pour qu\'OpenTV reste rapide, le guide n\'affiche pas d\'image animée ici et les mises à jour attendent pendant que vous regardez. Vous pouvez changer cela à tout moment dans les réglages, sous « %1$s ».</string>
+    <string name="lite_mode_notice_off">Le désactiver</string>
+    <string name="crash_notice_title">OpenTV s\'est fermé de façon inattendue</string>
+    <string name="crash_notice_body">Une note sur ce qui s\'est passé se trouve sur cet appareil. Si vous l\'envoyez au projet, le défaut pourra être trouvé. Rien n\'est envoyé tout seul.</string>
+    <string name="crash_notice_show">Afficher la note</string>
+    <string name="crash_about_title">Si OpenTV se ferme de façon inattendue</string>
+    <string name="crash_about_body">L\'application note ce qui s\'est passé. La note reste sur cet appareil jusqu\'à ce que vous l\'envoyiez ou la supprimiez.</string>
+    <string name="crash_about_none">Il n\'y a pas de note pour le moment.</string>
+    <string name="crash_report_title">Ce qui s\'est passé</string>
+    <string name="crash_report_hint">Les adresses, les noms et les mots de passe ont été retirés. Relisez la note avant de l\'envoyer.</string>
+    <string name="crash_report_scan">Scannez ceci avec votre téléphone : GitHub ouvre un rapport de bug où la note figure déjà. Rien n\'est envoyé tant que vous ne l\'envoyez pas là-bas.</string>
+    <string name="crash_report_github">Signaler sur GitHub</string>
 </resources>

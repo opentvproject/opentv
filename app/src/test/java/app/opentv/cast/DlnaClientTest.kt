@@ -9,7 +9,12 @@ import android.app.Application
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
@@ -387,6 +392,24 @@ class DlnaClientTest {
         assertThat(tv.names().last()).isEqualTo("Stop")
         val asked = tv.orders.size
         Thread.sleep(120)
+        assertThat(tv.orders.size).isEqualTo(asked)
+    }
+
+    @Test
+    fun `it is left alone even if whoever stopped it has no time to see it through`() {
+        playing(channel)
+        // Begins what it is given, and never goes on with it.
+        val busy = object : CoroutineDispatcher() {
+            private val begun = AtomicBoolean()
+            override fun dispatch(context: CoroutineContext, block: Runnable) {
+                if (begun.compareAndSet(false, true)) block.run()
+            }
+        }
+        CoroutineScope(busy).launch { client.close(stopPlayer = true) }
+        until("over") { it.ended == CastStatus.EndReason.CLOSED }
+        assertThat(tv.names().last()).isEqualTo("Stop")
+        val asked = tv.orders.size
+        Thread.sleep(300)
         assertThat(tv.orders.size).isEqualTo(asked)
     }
 }

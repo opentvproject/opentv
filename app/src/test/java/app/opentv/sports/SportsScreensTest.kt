@@ -28,7 +28,9 @@ import app.opentv.radio.FakeStation
 import app.opentv.testing.AppDriver
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
+import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -79,17 +81,21 @@ class SportsScreensTest {
 
     @After
     fun tearDown() {
-        driver?.close()
-        server.close()
-        settings.setAppMode(modeAsBefore)
-        settings.setChannelsLocked(runBlocking(Dispatchers.IO) { graph.database.channels().byIds(listOf(11, 12)) }, locked = false)
-        settings.clearPin()
-        settings.setCategoriesOff(settings.offCategories.value, off = false)
-        settings.lastChannelId = 0
-        settings.sportsUntilMillis = 0
-        PlaybackQueue.items = emptyList()
-        runBlocking(Dispatchers.IO) { graph.database.clearAllTables() }
-        assertWithMessage("streams open at once").that(server.mostOpen.get()).isAtMost(1)
+        try {
+            driver?.close()
+            server.close()
+            settings.setAppMode(modeAsBefore)
+            settings.setChannelsLocked(runBlocking(Dispatchers.IO) { graph.database.channels().byIds(listOf(11, 12)) }, locked = false)
+            settings.clearPin()
+            settings.setCategoriesOff(settings.offCategories.value, off = false)
+            settings.lastChannelId = 0
+            settings.sportsUntilMillis = 0
+            PlaybackQueue.items = emptyList()
+            runBlocking(Dispatchers.IO) { graph.database.clearAllTables() }
+            assertWithMessage("streams open at once").that(server.mostOpen.get()).isAtMost(1)
+        } finally {
+            ServiceLocator.resetForTests()
+        }
     }
 
     private fun channel(id: Long, name: String, category: String) = Channel(
@@ -107,11 +113,13 @@ class SportsScreensTest {
         settings.setAppMode(AppSettings.AppMode.TV)
         driver = AppDriver(remote = true)
         // The guide's preview is there and gone again before anything else is played, as it is for a viewer.
-        app.waitFor("the guide, and its preview") { "News One" in app.focused && server.open.get() == 1 }
+        app.waitFor("the guide, and its preview") { "News One" in app.focused && shows("Sports") && server.open.get() == 1 }
         app.reach("Bulletins", KEYCODE_DPAD_LEFT)
         app.reach("Sports", KEYCODE_DPAD_UP)
         app.press(KEYCODE_DPAD_CENTER)
-        app.waitFor("the page, and the connection back") { shows("On now") && server.open.get() == 0 }
+        app.waitFor("the page, and the connection back") {
+            shows("On now") && shows("Shoreline Open Tennis") && server.open.get() == 0
+        }
         app.press(KEYCODE_DPAD_RIGHT)
         app.waitFor("the first line") { "Shoreline Open Tennis" in app.focused }
     }
@@ -224,7 +232,7 @@ class SportsScreensTest {
     fun `the guide's preview stops for the page and comes back after it`() {
         settings.setAppMode(AppSettings.AppMode.TV)
         driver = AppDriver(remote = true)
-        app.waitFor("the preview") { server.paths.toList() == listOf("/1") && server.open.get() == 1 }
+        app.waitFor("the preview") { server.paths.toList() == listOf("/1") && shows("Sports") && server.open.get() == 1 }
         app.reach("Bulletins", KEYCODE_DPAD_LEFT)
         app.reach("Sports", KEYCODE_DPAD_UP)
         app.press(KEYCODE_DPAD_CENTER)
@@ -236,6 +244,30 @@ class SportsScreensTest {
         app.press(KEYCODE_DPAD_LEFT, KEYCODE_BACK)
         app.waitFor("the guide") { !shows("On now") && "News One" in app.focused }
         app.waitFor("the preview again") { server.paths.toList() == listOf("/1", "/1") }
+    }
+
+    @Test
+    @Config(qualifiers = TELEVISION)
+    fun `the preview stops for the page at once, however busy the database is`() {
+        settings.setAppMode(AppSettings.AppMode.TV)
+        // With one, the guide looks up whether it may still show the channel that was last on.
+        settings.setPin("2468")
+        driver = AppDriver(remote = true)
+        app.waitFor("the preview") { shows("Sports") && server.open.get() == 1 }
+        app.reach("Bulletins", KEYCODE_DPAD_LEFT)
+        app.reach("Sports", KEYCODE_DPAD_UP)
+        val done = CountDownLatch(1)
+        // It answers on a few threads, and all of them have something else to do now.
+        repeat(100) { graph.database.queryExecutor.execute { done.await() } }
+        val lookup = graph.scope.async { graph.catalogRepository.channel(1) }
+        try {
+            app.press(KEYCODE_DPAD_CENTER)
+            app.waitFor("the connection back") { server.open.get() == 0 }
+            assertWithMessage("something was looked up meanwhile").that(lookup.isCompleted).isFalse()
+        } finally {
+            done.countDown()
+        }
+        app.waitFor("the page") { shows("Shoreline Open Tennis") }
     }
 
     @Test
@@ -303,7 +335,7 @@ class SportsScreensTest {
     fun `on a phone it is a chip beside the favourites`() {
         settings.setAppMode(AppSettings.AppMode.PHONE)
         driver = AppDriver(remote = false)
-        app.waitFor("the list") { shows("News One") }
+        app.waitFor("the list") { shows("News One") && shows("Sports") }
         app.tap("Sports")
         app.waitFor("the page") { shows("On now") && shows("Shoreline Open Tennis") }
         app.tap("Northport v Southbay")
@@ -326,14 +358,19 @@ class SportsScreensTest {
     @Test
     @Config(qualifiers = PHONE)
     fun `the entry comes with the first sport in the guide and goes with the last`() = runBlocking<Unit> {
-        // A guide that nobody has looked through yet.
         settings.sportsUntilMillis = 0
-        graph.database.programmes().upsertAll(listOf(programme(2, -10, 20, "The Weather", "Weather")))
+        graph.database.programmes().deleteForFeed(1)
+        graph.database.programmes().upsertAll(
+            listOf(
+                programme(1, -30, 60, "The News", "News"),
+                programme(2, -10, 20, "The Weather", "Weather"),
+            ),
+        )
         settings.setAppMode(AppSettings.AppMode.PHONE)
         driver = AppDriver(remote = false)
         app.waitFor("the list") { shows("News One") }
         app.waitFor("no entry") { "Sports" !in app.words }
-        // That happens once it has been left alone for a while.
+        graph.database.programmes().upsertAll(listOf(programme(11, -40, 80, "Northport v Southbay", "Football")))
         app.waitFor("the entry") { "Sports" in app.words }
         app.tap("Sports")
         app.waitFor("the page") { shows("On now") }

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">ไม่มีเครื่องเล่นภายนอกติดตั้งอยู่</string>
     <string name="guide_record_now_playing">●  บันทึกรายการที่กำลังฉาย</string>
     <string name="guide_later_header">ภายหลัง — บันทึกหรือแจ้งเตือน</string>
+    <string name="guide_hide_channel">ซ่อนช่อง</string>
+    <string name="guide_hide_confirm_title">ซ่อน %1$s ใช่ไหม</string>
+    <string name="guide_hide_confirm_favourite">ช่องนี้อยู่ในรายการโปรดของคุณ จึงจะถูกนำออกจากรายการโปรดด้วย</string>
+    <string name="guide_hide_confirm_recording">คุณกำลังบันทึกช่องนี้อยู่ การซ่อนช่องจะไม่หยุดการบันทึก</string>
+    <string name="guide_hide_confirm_action">ยืนยันการซ่อน</string>
+    <string name="guide_channel_hidden">ซ่อน %1$s จาก %2$s แล้ว ตอนนี้อยู่ที่ %3$s กู้คืนได้ที่ การตั้งค่า → ช่อง</string>
+    <string name="guide_channel_hidden_no_category">ซ่อน %1$s แล้ว ตอนนี้อยู่ที่ %2$s กู้คืนได้ที่ การตั้งค่า → ช่อง</string>
+    <string name="guide_channel_hidden_last">ซ่อน %1$s แล้ว กู้คืนได้ที่ การตั้งค่า → ช่อง</string>
     <string name="guide_no_info">ไม่มีข้อมูลผังรายการ</string>
     <string name="guide_next_prefix">ถัดไป  %1$s  %2$s</string>
     <string name="guide_loading_channels">กำลังโหลดช่องของคุณ</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">เต็มจอ</string>
     <string name="player_aspect_stretch">ยืดภาพ</string>
     <string name="player_aspect_ratio_title">สัดส่วนภาพ</string>
+    <string name="player_skipped_title">ข้าม %1$s แล้ว</string>
+    <string name="player_skipped_body">ช่องไม่เริ่มเล่น</string>
+    <string name="player_skipped_copy_title">สลับไปยังสำเนาอื่นแล้ว</string>
+    <string name="player_skipped_copy_body">สำเนาก่อนหน้าไม่เริ่มเล่น</string>
+    <string name="player_decoder_title">ตัวถอดรหัสสำหรับช่องนี้</string>
+    <string name="player_decoder_default">ตามการตั้งค่า</string>
+    <string name="player_decoder_hardware">ฮาร์ดแวร์</string>
+    <string name="player_decoder_software">ซอฟต์แวร์</string>
+    <string name="player_decoder_note">สำหรับช่องที่กระตุกหรือภาพผิดเพี้ยน ช่องจะเริ่มใหม่เมื่อคุณเปลี่ยนค่านี้ หากอุปกรณ์ของคุณเล่นด้วยวิธีนั้นไม่ได้ จะใช้อีกตัวแทน</string>
+    <string name="player_decoder_now">กำลังใช้อยู่: %1$s</string>
     <string name="player_none_available">ไม่มีตัวเลือก</string>
     <string name="player_subtitles_off">ปิด</string>
     <string name="player_audio_off">ปิด</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">สว่าง</string>
     <string name="settings_theme_note">กล่องทีวีจะยังคงเป็นธีมมืดเมื่อเลือก \"ตามระบบ\" เลือกมืดหรือสว่างเพื่อบังคับใช้ธีมนั้น</string>
     <string name="settings_section_content">เนื้อหา</string>
+    <string name="settings_live_clock">นาฬิกาในทีวีสด</string>
+    <string name="live_clock_left">ซ้ายบน</string>
+    <string name="live_clock_right">ขวาบน</string>
     <string name="settings_content_note">ซ่อนสิ่งที่คุณไม่ได้ดู ส่วนที่ซ่อนจะไม่ถูกซิงค์ การอัปเดตจึงเร็วขึ้น</string>
     <string name="settings_content_hide_title">ซ่อน%1$sไหม</string>
     <string name="settings_content_hide_body">แท็บและผลลัพธ์ในการค้นหาจะถูกซ่อน และจะไม่ถูกซิงค์ คุณเปิดกลับได้ที่ การตั้งค่า → เนื้อหา</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">หมายเลขช่อง</string>
     <string name="settings_channel_numbers_subtitle">หมายเลขหน้าชื่อแต่ละช่อง หากผู้ให้บริการของคุณไม่ได้ให้หมายเลขมา OpenTV จะนับช่องในรายการให้ ขณะรับชม ให้พิมพ์หมายเลขบนรีโมตเพื่อไปยังช่องนั้น</string>
     <string name="settings_guide_goes_round_title">ข้ามจากช่องสุดท้ายไปช่องแรก</string>
-    <string name="settings_guide_goes_round_subtitle">ในผังรายการ กดลงที่ช่องสุดท้ายจะไปช่องแรก และกดขึ้นที่ช่องแรกจะไปช่องสุดท้าย หากต้องการไปที่ปุ่มเหนือผังรายการ ให้กดขวาแล้วกดขึ้น</string>
+    <string name="settings_guide_goes_round_subtitle">ในผังรายการและในรายชื่อช่องของเครื่องเล่น กดลงที่ช่องสุดท้ายจะไปช่องแรก และกดขึ้นที่ช่องแรกจะไปช่องสุดท้าย หากต้องการไปที่ปุ่มเหนือผังรายการ ให้กดขวาแล้วกดขึ้น</string>
     <string name="settings_live_preview_title">ตัวอย่างสดในผังรายการ</string>
     <string name="settings_live_preview_subtitle">เล่นทีวีสดในแผงตัวอย่าง ปิดตัวเลือกนี้หากผังรายการกระตุกบนอุปกรณ์รุ่นเก่า</string>
     <string name="settings_preview_sound_title">เสียงตัวอย่าง</string>
@@ -333,6 +354,9 @@
     <string name="about_up_to_date">คุณใช้เวอร์ชันล่าสุดอยู่แล้ว</string>
     <string name="about_checking">กำลังตรวจสอบ…</string>
     <string name="about_check_updates">ตรวจสอบการอัปเดต</string>
+    <string name="about_tell_updates_title">แจ้งฉันเมื่อมีเวอร์ชันใหม่</string>
+    <string name="about_tell_updates_note">เมื่อปิดตัวเลือกนี้ OpenTV จะแจ้งเฉพาะการอัปเดตที่สำคัญ เช่น การแก้ไขด้านความปลอดภัย คุณตรวจสอบเองที่นี่ได้ทุกเมื่อ</string>
+    <string name="update_important_note">การอัปเดตนี้สำคัญ เช่น ด้านความปลอดภัย คุณจึงเห็นข้อความนี้แม้ไม่ต้องการให้แจ้งเวอร์ชันใหม่</string>
     <string name="about_what_is_title">แอปนี้คืออะไร</string>
     <string name="about_what_is_body">เครื่องเล่น IPTV ฟรีและโอเพนซอร์สสำหรับ Android TV, Fire TV และโทรศัพท์ เป็นเพียงเครื่องเล่นเท่านั้น — ไม่มีช่องให้ในตัว คุณต้องเชื่อมต่อบริการที่คุณจ่ายเงินอยู่แล้ว ไม่มีสิ่งใดที่คุณป้อนออกจากอุปกรณ์ของคุณ ยกเว้นเพื่อติดต่อกับผู้ให้บริการของคุณเอง</string>
     <string name="about_built_open_title">พัฒนาอย่างเปิดเผย</string>
@@ -677,7 +701,7 @@
     <string name="settings_external_player_title">เล่นช่องในเครื่องเล่นภายนอก</string>
     <string name="settings_external_player_subtitle">การเลือกช่องสดจะเปิดในแอปวิดีโอเริ่มต้นของคุณ (VLC, MX Player…) แทนเครื่องเล่นในตัว กดช่องค้างไว้เพื่อเลือก “ดูใน OpenTV”</string>
     <string name="settings_start_favourites_title">เปิดทีวีสดที่รายการโปรด</string>
-    <string name="settings_start_favourites_subtitle">เริ่มที่รายการโปรดของคุณแทนหมวดหมู่แรก เมื่อแอปเปิดเข้าสู่ช่องโปรดทันที รายชื่อช่องในเครื่องเล่นจะแสดงรายการโปรดของคุณด้วย</string>
+    <string name="settings_start_favourites_subtitle">ทีวีสดเปิดที่รายการโปรดแทนหมวดหมู่ของช่องที่คุณดูล่าสุด เมื่อแอปเปิดเข้าสู่ช่องโปรดทันที รายชื่อช่องในเครื่องเล่นจะแสดงรายการโปรดของคุณด้วย</string>
     <string name="settings_invert_channel_keys_title">สลับทิศทางปุ่มเปลี่ยนช่อง</string>
     <string name="settings_invert_channel_keys_subtitle">สลับทิศทางปุ่ม CH+ และ CH- บนรีโมตทีวี</string>
     <string name="settings_buffer_title">บัฟเฟอร์การเล่น</string>
@@ -995,6 +1019,8 @@
     <string name="live_toolbar_hint">OK เลือก · ↑ ↓ ย้าย · OK บันทึก · กลับเพื่อยกเลิก</string>
     <string name="livetv_zap_delay_title">รอก่อนจูนช่อง</string>
     <string name="livetv_zap_delay_note">ชื่อช่องจะเปลี่ยนทันที ส่วนภาพจะรอการกดครั้งถัดไปตามเวลานี้ ดังนั้นการกด CH+ ค้างผ่านสิบช่องจะเปิดเฉพาะช่องที่คุณหยุด ค่าสั้นจะตอบสนองไวกว่า ค่ายาวจะช่วยกล่องที่ทำงานช้า</string>
+    <string name="livetv_skip_dead_title">ข้ามช่องที่ไม่เริ่มเล่น</string>
+    <string name="livetv_skip_dead_note">เมื่อช่องไม่เริ่มเล่น OpenTV จะลองสำเนาอื่นของช่องนั้นหากคุณมี แล้วไปยังช่องถัดไป จะหยุดหลังจาก 10 ช่องติดต่อกัน และหยุดเร็วกว่านั้นหากเชื่อมต่อผู้ให้บริการของคุณไม่ได้</string>
     <string name="livetv_zap_keys_note">ในโหมดเต็มจอ: ขึ้น/ลง (หากไม่ได้กำหนดหน้าที่อื่น) หรือ CH+/CH− ใช้เปลี่ยนช่อง ปุ่มตัวเลขใช้พิมพ์หมายเลขช่อง และปุ่ม Last บนรีโมต (หรือปุ่ม “ช่องก่อนหน้า” บนแถบ) จะกลับไปยังช่องก่อนหน้า ปุ่ม “หมายเลข” จะเปิดแป้นตัวเลข</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">ปุ่มรีโมต</string>
@@ -1174,6 +1200,8 @@
     <string name="cast_playing_on">กำลังเล่นบน %1$s</string>
     <string name="cast_stop">หยุดแคสต์</string>
     <string name="cast_watch_here">ดูที่นี่</string>
+    <string name="cast_subtitles_failed">ไม่สามารถแสดงคำบรรยายนั้นบน %1$s</string>
+    <string name="cast_subtitles_inside">คำบรรยายที่อยู่ในไฟล์ภาพยนตร์เองเปิดจากตรงนี้ไม่ได้ ให้โหลดไฟล์คำบรรยายแทน</string>
     <string name="cast_keep_phone">ให้โทรศัพท์เครื่องนี้เชื่อมต่อ Wi-Fi ไว้ เพราะกำลังส่งต่อสตรีมไปยังทีวีของคุณ</string>
     <string name="cast_fail_unreachable">เชื่อมต่อกับ %1$s ไม่ได้</string>
     <string name="cast_fail_provider">ผู้ให้บริการของคุณไม่ได้ส่งสตรีมมา</string>
@@ -1471,4 +1499,23 @@
     <string name="guide_tap_again">แตะอีกครั้งเพื่อเล่น</string>
     <string name="settings_description_first_title">แสดงคำอธิบายก่อน</string>
     <string name="settings_description_first_subtitle">เมื่อแตะช่องในผังรายการ หรือกด OK ที่ช่องนั้น คุณจะเห็นก่อนว่ากำลังฉายอะไรและเกี่ยวกับอะไร แตะหรือกด OK อีกครั้งเพื่อเล่น</string>
+    <string name="settings_vod_clock">นาฬิการะหว่างดูภาพยนตร์และซีรีส์</string>
+    <string name="vod_clock_left">ซ้ายบน</string>
+    <string name="vod_clock_right">ขวาบน</string>
+    <string name="lite_mode_title">โหมดเบา</string>
+    <string name="lite_mode_subtitle">สำหรับอุปกรณ์ที่มีหน่วยความจำน้อย ผังรายการจะไม่แสดงภาพเคลื่อนไหว การอัปเดตจะรอระหว่างที่คุณรับชม และมัลติวิวดูได้สูงสุดสองช่อง</string>
+    <string name="lite_mode_guide_note">ขณะเปิดโหมดเบา ผังรายการจะไม่แสดงภาพเคลื่อนไหว</string>
+    <string name="lite_mode_notice_title">เปิดโหมดเบาอยู่</string>
+    <string name="lite_mode_notice_body">อุปกรณ์นี้มีหน่วยความจำน้อย เพื่อให้ OpenTV ทำงานได้รวดเร็ว ผังรายการที่นี่จะไม่แสดงภาพเคลื่อนไหว และการอัปเดตจะรอระหว่างที่คุณรับชม คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า ที่ “%1$s”</string>
+    <string name="lite_mode_notice_off">ปิดโหมดนี้</string>
+    <string name="crash_notice_title">OpenTV ปิดตัวลงโดยไม่คาดคิด</string>
+    <string name="crash_notice_body">มีบันทึกบนอุปกรณ์นี้ว่าเกิดอะไรขึ้น หากคุณส่งให้โครงการ ก็จะหาข้อผิดพลาดได้ ไม่มีการส่งสิ่งใดโดยอัตโนมัติ</string>
+    <string name="crash_notice_show">แสดงบันทึก</string>
+    <string name="crash_about_title">หาก OpenTV ปิดตัวลงโดยไม่คาดคิด</string>
+    <string name="crash_about_body">แอปจะบันทึกสิ่งที่เกิดขึ้น บันทึกจะอยู่บนอุปกรณ์นี้จนกว่าคุณจะส่งหรือลบ</string>
+    <string name="crash_about_none">ขณะนี้ไม่มีบันทึก</string>
+    <string name="crash_report_title">เกิดอะไรขึ้น</string>
+    <string name="crash_report_hint">ที่อยู่ ชื่อ และรหัสผ่านถูกลบออกแล้ว โปรดอ่านบันทึกก่อนส่ง</string>
+    <string name="crash_report_scan">สแกนด้วยโทรศัพท์ของคุณ: GitHub จะเปิดรายงานข้อบกพร่องที่มีบันทึกนี้อยู่แล้ว จะไม่มีการส่งสิ่งใดจนกว่าคุณจะส่งที่นั่น</string>
+    <string name="crash_report_github">รายงานบน GitHub</string>
 </resources>
