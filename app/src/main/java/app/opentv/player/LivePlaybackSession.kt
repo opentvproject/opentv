@@ -40,6 +40,7 @@ class LivePlaybackSession(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val attachedSurfaces = EnumSet.noneOf(Surface::class.java)
     private var pendingHandoff: Surface? = null
+    private var offeredChannel: Long? = null
     private var handoffExpiryJob: Job? = null
     private var previewSound = settings.guidePreviewSound.value
 
@@ -70,6 +71,7 @@ class LivePlaybackSession(
         if (surface == Surface.PLAYER) controller.askForSound()
         if (pendingHandoff == surface) {
             pendingHandoff = null
+            offeredChannel = null
             handoffExpiryJob?.cancel()
             handoffExpiryJob = null
         }
@@ -86,14 +88,18 @@ class LivePlaybackSession(
     }
 
     fun offerToMultiview(channelId: Long) {
-        if (controller.reusableLiveChannel() == channelId) prepareHandoff(Surface.MULTIVIEW)
-        else stop()
+        if (Surface.PLAYER !in attachedSurfaces || controller.reusableLiveChannel() != channelId) {
+            stop()
+            return
+        }
+        prepareHandoff(Surface.MULTIVIEW)
+        offeredChannel = channelId
     }
 
     /** Claim only a deliberate handoff from full screen, never a coincidentally running preview. */
     fun takeForMultiview(ids: List<Long>): Long? {
         val id = controller.reusableLiveChannel()
-        if (pendingHandoff != Surface.MULTIVIEW || id == null || id !in ids) {
+        if (pendingHandoff != Surface.MULTIVIEW || id == null || id != offeredChannel || id !in ids) {
             stop()
             return null
         }
@@ -126,12 +132,14 @@ class LivePlaybackSession(
     fun consumeBackedOutOfPlayer(): Boolean = backedOutOfPlayer.also { backedOutOfPlayer = false }
 
     fun prepareHandoff(target: Surface) {
+        offeredChannel = null
         pendingHandoff = target
         handoffExpiryJob?.cancel()
         handoffExpiryJob = scope.launch {
             delay(HANDOFF_TIMEOUT_MILLIS)
             if (pendingHandoff == target) {
                 pendingHandoff = null
+                offeredChannel = null
                 handoffExpiryJob = null
                 if (attachedSurfaces.isEmpty()) stop() else applyVolume()
             }
@@ -169,6 +177,8 @@ class LivePlaybackSession(
 
     fun stop() {
         attachedSurfaces -= Surface.SETTINGS
+        attachedSurfaces -= Surface.MULTIVIEW
+        offeredChannel = null
         pendingHandoff = null
         handoffExpiryJob?.cancel()
         handoffExpiryJob = null

@@ -41,7 +41,7 @@ class GuideBehindPlayerTest {
     /** A provider that takes its time: it lets the player in and says nothing, so the channel stays about to start. */
     private val provider = ServerSocket(0, 10, InetAddress.getLoopbackAddress())
     private val request = PlayerController.Request(
-        url = "http://127.0.0.1:${provider.localPort}/live.ts", title = "News", userAgent = "test",
+        url = "http://127.0.0.1:${provider.localPort}/live.ts", title = "News", userAgent = "test", channelId = 42,
     )
     private lateinit var live: LivePlaybackSession
 
@@ -131,5 +131,33 @@ class GuideBehindPlayerTest {
         } finally {
             settings.setGuidePreviewSound(before)
         }
+    }
+
+    @Test
+    fun `only the offered channel can be claimed for Multiview`() {
+        live.offerToMultiview(42)
+        live.detach(LivePlaybackSession.Surface.PLAYER)
+        assertThat(live.takeForMultiview(listOf(7, 42))).isEqualTo(42L)
+        assertThat(isStarting()).isTrue()
+        live.detach(LivePlaybackSession.Surface.MULTIVIEW)
+        assertThat(isStarting()).isFalse()
+    }
+
+    @Test
+    fun `a retune during the handoff cannot transfer the wrong channel`() {
+        live.offerToMultiview(42)
+        val other = request.copy(channelId = 7, url = request.url + "?other")
+        live.play(other, debounce = false)
+        assertThat(live.controller.canReuse(other)).isTrue()
+        assertThat(live.takeForMultiview(listOf(7, 42))).isNull()
+        assertThat(live.controller.canReuse(other)).isFalse()
+    }
+
+    @Test
+    fun `an unrelated preview cannot become a tile`() {
+        live.attach(LivePlaybackSession.Surface.GUIDE)
+        live.detach(LivePlaybackSession.Surface.PLAYER)
+        live.offerToMultiview(42)
+        assertThat(live.takeForMultiview(listOf(42))).isNull()
     }
 }
