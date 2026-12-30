@@ -391,6 +391,10 @@ object EpgMatcher {
         if ("VISION" in marks && "DOLBY" !in marks) append("vision")
     }
 
+    /** The country that a channel's name says (`UK| BBC One`), or else its guide id (`bbc1.uk`). Null if neither does. */
+    internal fun countryOf(name: String, epgId: String?): String? =
+        ChannelNameNormalizer.normalize(name).region?.let(::countryOf) ?: epgId?.let { countryOfId(it.trim()) }
+
     /** `UK` and `GB` are one country. Null for what is none, as `VIP`. */
     private fun countryOf(code: String): String? = when (val country = code.lowercase()) {
         "gb" -> "uk"

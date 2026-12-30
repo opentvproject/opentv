@@ -10,6 +10,7 @@ import android.os.Looper
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.Renderer
 import androidx.media3.exoplayer.audio.AudioSink
+import app.opentv.core.DecoderPreference
 import com.google.common.truth.Truth.assertThat
 import java.lang.reflect.Proxy
 import org.junit.Test
@@ -102,7 +103,7 @@ class PlayerTuningTest {
         ).toList()
 
         val ordinary = build(DefaultRenderersFactory(context))
-        val tunable = build(TunableRenderersFactory(context, tuning))
+        val tunable = build(TunableRenderersFactory(context, tuning, DecoderOrder(DecoderPreference.AUTO)))
 
         assertThat(tunable.map { it.trackType }).isEqualTo(ordinary.map { it.trackType })
         assertThat(tunable.map { it.name }).isEqualTo(ordinary.map { it.name })

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Внешний плеер не установлен</string>
     <string name="guide_record_now_playing">●  Записать текущую передачу</string>
     <string name="guide_later_header">Позже — запись или напоминание</string>
+    <string name="guide_hide_channel">Скрыть канал</string>
+    <string name="guide_hide_confirm_title">Скрыть %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Это один из ваших избранных каналов, поэтому он исчезнет и из Избранного.</string>
+    <string name="guide_hide_confirm_recording">Вы сейчас записываете этот канал. Скрытие не остановит запись.</string>
+    <string name="guide_hide_confirm_action">Всё равно скрыть</string>
+    <string name="guide_channel_hidden">%1$s скрыт из категории %2$s. Теперь выбран %3$s. Вернуть его можно в Настройки → Каналы.</string>
+    <string name="guide_channel_hidden_no_category">%1$s скрыт. Теперь выбран %2$s. Вернуть его можно в Настройки → Каналы.</string>
+    <string name="guide_channel_hidden_last">%1$s скрыт. Вернуть его можно в Настройки → Каналы.</string>
     <string name="guide_no_info">Нет данных телегида</string>
     <string name="guide_next_prefix">Далее  %1$s  %2$s</string>
     <string name="guide_loading_channels">Загрузка ваших каналов</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Заполнить</string>
     <string name="player_aspect_stretch">Растянуть</string>
     <string name="player_aspect_ratio_title">Соотношение сторон</string>
+    <string name="player_skipped_title">Пропущен: %1$s</string>
+    <string name="player_skipped_body">Канал не запустился.</string>
+    <string name="player_skipped_copy_title">Переключено на другую копию</string>
+    <string name="player_skipped_copy_body">Предыдущая не запустилась.</string>
+    <string name="player_decoder_title">Декодер для этого канала</string>
+    <string name="player_decoder_default">Как в настройках</string>
+    <string name="player_decoder_hardware">Аппаратный</string>
+    <string name="player_decoder_software">Программный</string>
+    <string name="player_decoder_note">Для канала, который подтормаживает или показывает неправильную картинку. При изменении канал запускается заново. Если устройство не может воспроизвести его так, используется другой декодер.</string>
+    <string name="player_decoder_now">Сейчас используется: %1$s</string>
     <string name="player_none_available">Недоступно</string>
     <string name="player_subtitles_off">Выкл.</string>
     <string name="player_audio_off">Выкл.</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Светлая</string>
     <string name="settings_theme_note">ТВ-приставки остаются тёмными при выборе «Как в системе». Выберите «Тёмная» или «Светлая», чтобы задать тему принудительно.</string>
     <string name="settings_section_content">Контент</string>
+    <string name="settings_live_clock">Часы в прямом эфире</string>
+    <string name="live_clock_left">Слева вверху</string>
+    <string name="live_clock_right">Справа вверху</string>
     <string name="settings_content_note">Скройте то, что не смотрите. Скрытые разделы не синхронизируются, поэтому обновление идёт быстрее.</string>
     <string name="settings_content_hide_title">Скрыть раздел «%1$s»?</string>
     <string name="settings_content_hide_body">Его вкладка и результаты в Поиске будут скрыты, и он не будет синхронизироваться. Включить его снова можно в Настройки → Контент.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Номера каналов</string>
     <string name="settings_channel_numbers_subtitle">Номер перед каждым каналом. Если провайдер не даёт номеров, OpenTV считает каналы в списке. Во время просмотра введите номер на пульте, чтобы перейти на этот канал.</string>
     <string name="settings_guide_goes_round_title">Переход с последнего канала на первый</string>
-    <string name="settings_guide_goes_round_subtitle">В телегиде Вниз на последнем канале ведёт к первому, а Вверх на первом — к последнему. Чтобы попасть к кнопкам над телегидом, нажмите Вправо, а затем Вверх.</string>
+    <string name="settings_guide_goes_round_subtitle">В телегиде и в списке каналов плеера Вниз на последнем канале ведёт к первому, а Вверх на первом — к последнему. Чтобы попасть к кнопкам над телегидом, нажмите Вправо, а затем Вверх.</string>
     <string name="settings_live_preview_title">Предпросмотр эфира в телегиде</string>
     <string name="settings_live_preview_subtitle">Воспроизводить прямой эфир в окне предпросмотра. Отключите, если телегид подтормаживает на старом устройстве.</string>
     <string name="settings_preview_sound_title">Звук предпросмотра</string>
@@ -345,6 +366,9 @@
     <string name="about_up_to_date">У вас установлена последняя версия.</string>
     <string name="about_checking">Проверка…</string>
     <string name="about_check_updates">Проверить наличие обновлений</string>
+    <string name="about_tell_updates_title">Сообщать о новых версиях</string>
+    <string name="about_tell_updates_note">Если выключено, OpenTV сообщает только о важных обновлениях, например об исправлениях безопасности. Здесь вы всегда можете проверить сами.</string>
+    <string name="update_important_note">Это важное обновление, например для безопасности. Поэтому вы видите его, хотя не хотите получать сообщения о новых версиях.</string>
     <string name="about_what_is_title">Что это</string>
     <string name="about_what_is_body">Бесплатный IPTV-плеер с открытым исходным кодом для Android TV, Fire TV и телефонов. Это только плеер — он не предоставляет каналы; вы подключаете сервис, за который уже платите. Введённые вами данные не покидают устройство, кроме обращений к вашему провайдеру.</string>
     <string name="about_built_open_title">Разработка в открытую</string>
@@ -710,7 +734,7 @@
     <string name="settings_external_player_title">Воспроизводить каналы во внешнем плеере</string>
     <string name="settings_external_player_subtitle">Выбранный канал прямого эфира открывается в видеоприложении по умолчанию (VLC, MX Player…) вместо встроенного плеера. Долгое нажатие на канал — «Смотреть в OpenTV».</string>
     <string name="settings_start_favourites_title">Открывать прямой эфир на избранном</string>
-    <string name="settings_start_favourites_subtitle">Начинать со списка избранного, а не с первой категории. Если приложение открывается сразу на избранном канале, список каналов в плеере тоже показывает избранное.</string>
+    <string name="settings_start_favourites_subtitle">Прямой эфир открывается на избранном, а не на категории последнего канала, который вы смотрели. Если приложение открывается сразу на избранном канале, список каналов в плеере тоже показывает избранное.</string>
     <string name="settings_invert_channel_keys_title">Инвертировать кнопки переключения каналов</string>
     <string name="settings_invert_channel_keys_subtitle">Поменять направление кнопок CH+ и CH- на пульте.</string>
     <string name="settings_buffer_title">Буфер воспроизведения</string>
@@ -1040,6 +1064,8 @@
     <string name="livetv_section_zapping">Переключение каналов</string>
     <string name="livetv_zap_delay_title">Задержка перед включением</string>
     <string name="livetv_zap_delay_note">Название канала меняется сразу, а изображение ждёт столько времени следующего нажатия — поэтому, если удерживать CH+ на десяти каналах, откроется только тот, на котором вы остановитесь. Короче — отзывчивее; дольше — бережнее к медленной приставке.</string>
+    <string name="livetv_skip_dead_title">Пропускать каналы, которые не запускаются</string>
+    <string name="livetv_skip_dead_note">Если канал не запускается, OpenTV пробует другую его копию, если она у вас есть, а затем переходит к следующему каналу. После 10 подряд он останавливается, а если провайдер недоступен, то раньше.</string>
     <string name="livetv_zap_keys_note">В полноэкранном режиме: Вверх/Вниз (если им не назначено другое действие) или CH+/CH− переключают канал, цифровые кнопки вводят номер канала, а кнопка Last на пульте (или кнопка «Предыдущий канал» на панели) возвращает к предыдущему каналу. Кнопка «Номер» открывает цифровую панель.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Кнопки пульта</string>
@@ -1231,6 +1257,8 @@
     <string name="cast_playing_on">Воспроизводится на %1$s</string>
     <string name="cast_stop">Остановить трансляцию</string>
     <string name="cast_watch_here">Смотреть здесь</string>
+    <string name="cast_subtitles_failed">Не удалось показать эти субтитры на %1$s.</string>
+    <string name="cast_subtitles_inside">Субтитры внутри самого файла фильма отсюда включить нельзя. Вместо этого загрузите файл субтитров.</string>
     <string name="cast_keep_phone">Не отключайте телефон от Wi-Fi. Он передаёт поток на телевизор.</string>
     <string name="cast_fail_unreachable">Не удалось подключиться к %1$s.</string>
     <string name="cast_fail_provider">Провайдер не отправил поток.</string>
@@ -1528,4 +1556,23 @@
     <string name="guide_tap_again">Коснитесь ещё раз, чтобы смотреть</string>
     <string name="settings_description_first_title">Сначала показывать описание</string>
     <string name="settings_description_first_subtitle">Если коснуться канала в телегиде или нажать на нём OK, сначала будет видно, что идёт в эфире и о чём передача. Чтобы смотреть, коснитесь канала или нажмите OK ещё раз.</string>
+    <string name="settings_vod_clock">Часы при просмотре фильмов и сериалов</string>
+    <string name="vod_clock_left">Слева вверху</string>
+    <string name="vod_clock_right">Справа вверху</string>
+    <string name="lite_mode_title">Облегчённый режим</string>
+    <string name="lite_mode_subtitle">Для устройства с небольшим объёмом памяти. Телегид не показывает движущуюся картинку, обновления ждут, пока вы смотрите, а в Мультиэкране не больше двух каналов.</string>
+    <string name="lite_mode_guide_note">Пока включён облегчённый режим, телегид не показывает движущуюся картинку.</string>
+    <string name="lite_mode_notice_title">Облегчённый режим включён</string>
+    <string name="lite_mode_notice_body">На этом устройстве мало памяти. Чтобы OpenTV работал быстро, телегид здесь не показывает движущуюся картинку, а обновления ждут, пока вы смотрите. Это можно изменить в любое время в настройках, в разделе «%1$s».</string>
+    <string name="lite_mode_notice_off">Выключить</string>
+    <string name="crash_notice_title">OpenTV неожиданно закрылся</string>
+    <string name="crash_notice_body">На этом устройстве есть запись о том, что произошло. Если отправить её проекту, ошибку можно будет найти. Само по себе ничего не отправляется.</string>
+    <string name="crash_notice_show">Показать запись</string>
+    <string name="crash_about_title">Если OpenTV неожиданно закроется</string>
+    <string name="crash_about_body">Приложение записывает, что произошло. Запись остаётся на этом устройстве, пока вы её не отправите или не удалите.</string>
+    <string name="crash_about_none">Сейчас записей нет.</string>
+    <string name="crash_report_title">Что произошло</string>
+    <string name="crash_report_hint">Адреса, имена и пароли удалены. Прочитайте запись, прежде чем отправить.</string>
+    <string name="crash_report_scan">Отсканируйте это телефоном: GitHub откроет сообщение об ошибке, в котором запись уже есть. Ничего не отправится, пока вы не отправите это там.</string>
+    <string name="crash_report_github">Сообщить на GitHub</string>
 </resources>

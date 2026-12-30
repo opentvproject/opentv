@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Kein externer Player installiert</string>
     <string name="guide_record_now_playing">●  Aktuelle Sendung aufnehmen</string>
     <string name="guide_later_header">Später — aufnehmen oder erinnern</string>
+    <string name="guide_hide_channel">Sender ausblenden</string>
+    <string name="guide_hide_confirm_title">%1$s ausblenden?</string>
+    <string name="guide_hide_confirm_favourite">Er gehört zu deinen Favoriten und verschwindet deshalb auch aus den Favoriten.</string>
+    <string name="guide_hide_confirm_recording">Du nimmst ihn gerade auf. Das Ausblenden stoppt die Aufnahme nicht.</string>
+    <string name="guide_hide_confirm_action">Trotzdem ausblenden</string>
+    <string name="guide_channel_hidden">%1$s aus %2$s ausgeblendet. Jetzt auf %3$s. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
+    <string name="guide_channel_hidden_no_category">%1$s ausgeblendet. Jetzt auf %2$s. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
+    <string name="guide_channel_hidden_last">%1$s ausgeblendet. Unter Einstellungen → Sender kannst du ihn wieder einblenden.</string>
     <string name="guide_no_info">Keine Programminformationen</string>
     <string name="guide_next_prefix">Danach  %1$s  %2$s</string>
     <string name="guide_loading_channels">Deine Sender werden geladen</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Ausfüllen</string>
     <string name="player_aspect_stretch">Strecken</string>
     <string name="player_aspect_ratio_title">Seitenverhältnis</string>
+    <string name="player_skipped_title">%1$s übersprungen</string>
+    <string name="player_skipped_body">Der Sender ist nicht gestartet.</string>
+    <string name="player_skipped_copy_title">Zu einer anderen Kopie gewechselt</string>
+    <string name="player_skipped_copy_body">Die vorherige ist nicht gestartet.</string>
+    <string name="player_decoder_title">Decoder für diesen Sender</string>
+    <string name="player_decoder_default">Wie in den Einstellungen</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Für einen Sender, der ruckelt oder ein falsches Bild zeigt. Der Sender startet neu, wenn du das änderst. Kann dein Gerät ihn so nicht abspielen, nimmt es den anderen Decoder.</string>
+    <string name="player_decoder_now">Gerade in Gebrauch: %1$s</string>
     <string name="player_none_available">Keine verfügbar</string>
     <string name="player_subtitles_off">Aus</string>
     <string name="player_audio_off">Aus</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_note">TV-Boxen bleiben bei „Systemeinstellung folgen“ dunkel. Wähle Dunkel oder Hell, um es zu erzwingen.</string>
     <string name="settings_section_content">Inhalt</string>
+    <string name="settings_live_clock">Uhr bei Live-TV</string>
+    <string name="live_clock_left">Oben links</string>
+    <string name="live_clock_right">Oben rechts</string>
     <string name="settings_content_note">Blende aus, was du nicht schaust. Ausgeblendete Bereiche werden nicht synchronisiert, so geht die Aktualisierung schneller.</string>
     <string name="settings_content_hide_title">%1$s ausblenden?</string>
     <string name="settings_content_hide_body">Der Tab und seine Ergebnisse in der Suche werden ausgeblendet und nicht mehr synchronisiert. Du kannst ihn unter Einstellungen → Inhalt wieder einschalten.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Sendernummern</string>
     <string name="settings_channel_numbers_subtitle">Vor jedem Sender steht eine Nummer. Gibt dein Anbieter keine an, zählt OpenTV die Sender der Liste durch. Tippst du beim Fernsehen eine Nummer auf der Fernbedienung, kommst du zu diesem Sender.</string>
     <string name="settings_guide_goes_round_title">Vom letzten Sender zum ersten springen</string>
-    <string name="settings_guide_goes_round_subtitle">Im Guide führt Runter auf dem letzten Sender zum ersten und Hoch auf dem ersten zum letzten. Zu den Schaltflächen über dem Guide kommst du mit Rechts und dann Hoch.</string>
+    <string name="settings_guide_goes_round_subtitle">Im Guide und in der Senderliste im Player führt Runter auf dem letzten Sender zum ersten und Hoch auf dem ersten zum letzten. Zu den Schaltflächen über dem Guide kommst du mit Rechts und dann Hoch.</string>
     <string name="settings_live_preview_title">Live-Vorschau im Guide</string>
     <string name="settings_live_preview_subtitle">Spielt Live-TV im Vorschaubereich ab. Schalte dies aus, wenn der Guide auf einer älteren Box ruckelt.</string>
     <string name="settings_preview_sound_title">Vorschauton</string>
@@ -337,6 +358,9 @@
     <string name="about_up_to_date">Du hast die neueste Version.</string>
     <string name="about_checking">Wird geprüft…</string>
     <string name="about_check_updates">Nach Updates suchen</string>
+    <string name="about_tell_updates_title">Über neue Versionen informieren</string>
+    <string name="about_tell_updates_note">Ist das aus, meldet OpenTV dir nur wichtige Updates, zum Beispiel für die Sicherheit. Selbst nachsehen kannst du hier jederzeit.</string>
+    <string name="update_important_note">Dieses Update ist wichtig, zum Beispiel für die Sicherheit. Deshalb siehst du es, obwohl du nicht über neue Versionen informiert werden möchtest.</string>
     <string name="about_what_is_title">Was es ist</string>
     <string name="about_what_is_body">Ein kostenloser Open-Source-IPTV-Player für Android TV, Fire TV und Smartphones. Er ist nur ein Player — er liefert keine Sender; du verbindest den Dienst, den du bereits bezahlst. Nichts, was du eingibst, verlässt dein Gerät, außer um mit deinem eigenen Anbieter zu kommunizieren.</string>
     <string name="about_built_open_title">Offen entwickelt</string>
@@ -688,7 +712,7 @@
     <string name="settings_external_player_title">Sender in externem Player abspielen</string>
     <string name="settings_external_player_subtitle">Ein Live-Sender öffnet sich in deiner Standard-Video-App (VLC, MX Player…) statt im integrierten Player. Halte einen Sender gedrückt für „In OpenTV ansehen“.</string>
     <string name="settings_start_favourites_title">Live-TV mit Favoriten öffnen</string>
-    <string name="settings_start_favourites_subtitle">Startet mit deiner Favoritenliste statt mit der ersten Kategorie. Öffnet die App direkt einen Favoritensender, zeigt auch die Senderliste im Player deine Favoriten.</string>
+    <string name="settings_start_favourites_subtitle">Live-TV öffnet mit deinen Favoriten statt mit der Kategorie des zuletzt gesehenen Senders. Öffnet die App direkt einen Favoritensender, zeigt auch die Senderliste im Player deine Favoriten.</string>
     <string name="settings_invert_channel_keys_title">Sendertasten umkehren</string>
     <string name="settings_invert_channel_keys_subtitle">Vertauscht die Richtung von CH+ und CH- auf der Fernbedienung.</string>
     <string name="settings_buffer_title">Wiedergabepuffer</string>
@@ -1008,6 +1032,8 @@
     <string name="livetv_section_zapping">Sender wechseln</string>
     <string name="livetv_zap_delay_title">Warten vor dem Umschalten</string>
     <string name="livetv_zap_delay_note">Der Sendername wechselt sofort; das Bild wartet so lange auf einen weiteren Tastendruck. Hältst du CH+ über zehn Sender gedrückt, wird nur der geöffnet, bei dem du aufhörst. Kürzer fühlt sich flotter an; länger schont eine langsame Box.</string>
+    <string name="livetv_skip_dead_title">Sender überspringen, die nicht starten</string>
+    <string name="livetv_skip_dead_note">Startet ein Sender nicht, versucht OpenTV eine andere Kopie davon, falls du eine hast, und geht dann zum nächsten Sender weiter. Nach 10 hintereinander hört es auf, und früher, wenn dein Anbieter nicht erreichbar ist.</string>
     <string name="livetv_zap_keys_note">Im Vollbild: Hoch/Runter (sofern nicht anders belegt) oder CH+/CH− wechseln den Sender, Zifferntasten geben eine Sendernummer ein, und die Taste „Last“ der Fernbedienung (oder die Schaltfläche „Letzter Sender“ in der Leiste) springt zum vorherigen Sender zurück. Die Schaltfläche „Nummer“ öffnet ein Ziffernfeld.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tasten der Fernbedienung</string>
@@ -1193,6 +1219,8 @@
     <string name="cast_playing_on">Läuft auf %1$s</string>
     <string name="cast_stop">Streamen beenden</string>
     <string name="cast_watch_here">Hier ansehen</string>
+    <string name="cast_subtitles_failed">Diese Untertitel konnten auf %1$s nicht angezeigt werden.</string>
+    <string name="cast_subtitles_inside">Untertitel, die in der Filmdatei selbst stecken, lassen sich von hier aus nicht einschalten. Lade stattdessen eine Untertiteldatei.</string>
     <string name="cast_keep_phone">Lass dieses Handy im WLAN. Es reicht den Stream an deinen Fernseher weiter.</string>
     <string name="cast_fail_unreachable">Verbindung zu %1$s nicht möglich.</string>
     <string name="cast_fail_provider">Dein Anbieter hat den Stream nicht gesendet.</string>
@@ -1490,4 +1518,23 @@
     <string name="guide_tap_again">Zum Ansehen noch einmal tippen</string>
     <string name="settings_description_first_title">Zuerst die Beschreibung zeigen</string>
     <string name="settings_description_first_subtitle">Wenn du im Guide auf einen Sender tippst oder OK drückst, siehst du zuerst, was läuft und worum es geht. Tippe noch einmal darauf oder drücke noch einmal OK, um ihn anzusehen.</string>
+    <string name="settings_vod_clock">Uhr bei Filmen und Serien</string>
+    <string name="vod_clock_left">Oben links</string>
+    <string name="vod_clock_right">Oben rechts</string>
+    <string name="lite_mode_title">Lite-Modus</string>
+    <string name="lite_mode_subtitle">Für Geräte mit wenig Speicher. Der Guide zeigt kein bewegtes Bild, Aktualisierungen warten, solange du schaust, und Multiview endet bei zwei Sendern.</string>
+    <string name="lite_mode_guide_note">Im Lite-Modus zeigt der Guide kein bewegtes Bild.</string>
+    <string name="lite_mode_notice_title">Der Lite-Modus ist an</string>
+    <string name="lite_mode_notice_body">Dieses Gerät hat wenig Speicher. Damit OpenTV schnell bleibt, zeigt der Guide hier kein bewegtes Bild, und Aktualisierungen warten, solange du schaust. Ändern kannst du das jederzeit in den Einstellungen unter „%1$s“.</string>
+    <string name="lite_mode_notice_off">Ausschalten</string>
+    <string name="crash_notice_title">OpenTV wurde unerwartet beendet</string>
+    <string name="crash_notice_body">Was passiert ist, steht in einer Notiz auf diesem Gerät. Schickst du sie dem Projekt, lässt sich der Fehler finden. Von selbst wird nichts gesendet.</string>
+    <string name="crash_notice_show">Notiz anzeigen</string>
+    <string name="crash_about_title">Wenn OpenTV unerwartet beendet wird</string>
+    <string name="crash_about_body">Dann hält die App in einer Notiz fest, was passiert ist. Sie bleibt auf diesem Gerät, bis du sie verschickst oder löschst.</string>
+    <string name="crash_about_none">Zurzeit gibt es keine Notiz.</string>
+    <string name="crash_report_title">Was passiert ist</string>
+    <string name="crash_report_hint">Adressen, Namen und Passwörter wurden entfernt. Lies die Notiz durch, bevor du sie verschickst.</string>
+    <string name="crash_report_scan">Scanne das mit deinem Handy: GitHub öffnet eine Fehlermeldung, in der die Notiz schon steht. Gesendet wird erst, wenn du sie dort abschickst.</string>
+    <string name="crash_report_github">Auf GitHub melden</string>
 </resources>

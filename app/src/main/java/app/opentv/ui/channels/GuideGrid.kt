@@ -80,8 +80,12 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -100,9 +104,12 @@ import app.opentv.diagnostics.score
 import app.opentv.ui.ChannelsViewModel
 import app.opentv.ui.LazyListDpadFocus
 import app.opentv.ui.boundedDpadSteps
+import app.opentv.ui.isTowardsEnd
+import app.opentv.ui.isTowardsStart
 import app.opentv.ui.player.ZapPolicy
-import app.opentv.ui.trackDpadItem
+import app.opentv.ui.ownedDpadItem
 import coil3.compose.AsyncImage
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -188,7 +195,6 @@ fun GuideGrid(
     val dpad = remember { LazyListDpadFocus() }
     val dpadScope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
-    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
     val strength = if (showIndicators) rememberStrength().value else NO_STRENGTH
     // Which part of the strip to compose. derivedStateOf only signals when the snapped span
     // changes, and it is read inside each row's item scope, not here, so scrolling never
@@ -216,13 +222,13 @@ fun GuideGrid(
     Column(modifier.fillMaxSize()) {
         // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
         // scrolls the whole timeline (header and every row in lock-step) on its own.
-        TimeHeader(windowStartMillis, scroll, heights.timeHeaderDp.dp)
+        TimeHeader(windowStartMillis, nowMillis, scroll, heights.timeHeaderDp.dp)
 
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(heights.rowGapDp.dp),
-            modifier = Modifier.boundedDpadSteps(listState, dpad, dpadScope, focusManager),
+            modifier = Modifier.boundedDpadSteps(listState, dpad, dpadScope, focusManager, pageKeys = true),
         ) {
             itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
                 val rowStrength = remember(row, strength) { strength(row.primary, row.variants) }
@@ -244,9 +250,9 @@ fun GuideGrid(
                     number = if (showNumbers) ZapPolicy.label(row.primary.channelNumber, index, countsPlaces) else null,
                     upExit = if (index == 0) upExit else null,
                     onGoRound = roundFrom(index, rows.lastIndex, goTo),
-                    // UP doesn't lead to the pane's buttons then, so RIGHT does, where there is nothing
-                    // else on that side: no programmes, or a language that has them on the left.
-                    rightExit = if (goTo != null && (row.programmes.isEmpty() || mirrored)) upExit else null,
+                    // UP doesn't lead to the pane's buttons then, so RIGHT does, where there are no
+                    // programmes on that side.
+                    rightExit = if (goTo != null && row.programmes.isEmpty()) upExit else null,
                     onSelect = { onSelectRow(row) },
                     onTap = { onTapRow(row) },
                     onOpenOptions = { onOpenRowOptions(row) },
@@ -259,7 +265,7 @@ fun GuideGrid(
                     onProgramme = { programme -> onProgramme(row, programme) },
                     onProgrammeFocus = { programme -> onFocusProgramme(row, programme) },
                     onExitLeft = onExitLeftFromChannel,
-                    modifier = Modifier.trackDpadItem(dpad, index),
+                    modifier = Modifier.ownedDpadItem(dpad, index),
                 )
             }
         }
@@ -329,7 +335,7 @@ fun ChannelList(
     val countsPlaces = remember(rows) { ZapPolicy.countsPlaces(rows) { it.primary.number } }
     val goTo = if (goesRound) wayRound(entryFocus, listState, dpadScope) { focusedRowKey } else null
     LazyColumn(
-        modifier = modifier.fillMaxSize().boundedDpadSteps(listState, dpad, dpadScope, focusManager),
+        modifier = modifier.fillMaxSize().boundedDpadSteps(listState, dpad, dpadScope, focusManager, pageKeys = true),
         state = listState,
         contentPadding = PaddingValues(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(GuideFit.heights(compactGuide).rowGapDp.dp),
@@ -364,7 +370,7 @@ fun ChannelList(
                 },
                 onExitLeft = onExitLeftFromChannel,
                 onLongPress = onLongPressRow?.let { { it(row) } },
-                modifier = Modifier.trackDpadItem(dpad, index),
+                modifier = Modifier.ownedDpadItem(dpad, index),
             )
         }
     }
@@ -479,6 +485,7 @@ private fun ChannelListRow(
     modifier: Modifier = Modifier,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val layoutDirection = LocalLayoutDirection.current
     Row(
         modifier
             .fillMaxWidth()
@@ -511,7 +518,7 @@ private fun ChannelListRow(
                         }
                         true
                     }
-                    else -> handleChannelKey(e, onExitLeft, rightExit, onMenuKey)
+                    else -> handleChannelKey(e, layoutDirection, onExitLeft, rightExit, onMenuKey)
                 }
             }
             .onFocusChanged {
@@ -707,34 +714,85 @@ private fun FavouriteMarker() {
 }
 
 @Composable
-private fun TimeHeader(windowStartMillis: Long, scroll: androidx.compose.foundation.ScrollState, height: Dp) {
+private fun TimeHeader(windowStartMillis: Long, nowMillis: Long, scroll: androidx.compose.foundation.ScrollState, height: Dp) {
     Row(Modifier.fillMaxWidth().height(height)) {
-        // Empty corner above the channel column.
-        Box(Modifier.width(CHANNEL_COLUMN))
+        TodayAndTime(nowMillis, Modifier.width(CHANNEL_COLUMN).height(height))
         Row(
             Modifier
                 .horizontalScroll(scroll)
                 .background(MaterialTheme.colorScheme.surface),
         ) {
-            // A label every half hour across the whole window. Widths are differences of rounded
-            // absolute offsets, exactly as the rows' blocks are, so the two never drift apart at a
-            // fractional density.
-            val density = LocalDensity.current.density
-            repeat(HOURS_IN_WINDOW * 2) { i ->
-                val slotStart = windowStartMillis + i * HALF_HOUR_MS
-                val fromPx = GuideStrip.px(i * HALF_HOUR_WIDTH.value, density)
-                val toPx = GuideStrip.px((i + 1) * HALF_HOUR_WIDTH.value, density)
-                Box(
-                    Modifier.widthPx(toPx - fromPx).height(height).padding(start = 6.dp),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    Text(
-                        clockFormat.format(Date(slotStart)),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+            HalfHours(windowStartMillis, GuideDays.dayOf(nowMillis), HOURS_IN_WINDOW * 2, height)
+        }
+    }
+}
+
+/** In the corner above the channels. Its size and colour keep it apart from the time line beside it. */
+@Composable
+internal fun TodayAndTime(nowMillis: Long, modifier: Modifier = Modifier) {
+    val dates = remember { GuideDays.forms(Locale.getDefault()).first() }
+    Row(modifier.padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        val style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
+        Text(
+            dates.format(Date(nowMillis)),
+            style = style,
+            color = MaterialTheme.colorScheme.primary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+        Text(
+            time(nowMillis),
+            style = style,
+            color = MaterialTheme.colorScheme.primary,
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.padding(start = 8.dp),
+        )
+    }
+}
+
+/** [count] half hours side by side. Those that aren't [today]'s have their date beside them: see [GuideDays]. */
+@Composable
+internal fun HalfHours(windowStartMillis: Long, today: Long, count: Int, height: Dp) {
+    val density = LocalDensity.current
+    val style = MaterialTheme.typography.bodyMedium
+    val dateSize = MaterialTheme.typography.labelMedium.fontSize
+    val measurer = rememberTextMeasurer()
+    val labels = remember(windowStartMillis, today, count, density, style, dateSize, measurer) {
+        val starts = List(count) { windowStartMillis + it * HALF_HOUR_MS }
+        fun label(start: Long, dates: DateFormat?) = buildAnnotatedString {
+            append(time(start))
+            if (dates != null && GuideDays.dayOf(start) != today) {
+                append(" ")
+                withStyle(SpanStyle(fontSize = dateSize)) { append(dates.format(Date(start))) }
             }
+        }
+        // The longest way to write a date that leaves a gap to the next label, and the same one all along the line. With
+        // very large letters there may be room for none.
+        val roomPx = with(density) { (HALF_HOUR_WIDTH - LABEL_START - LABEL_GAP).toPx() }
+        val aDay = starts.distinctBy { GuideDays.dayOf(it) }
+        val dates = GuideDays.forms(Locale.getDefault()).firstOrNull { form ->
+            aDay.all { measurer.measure(label(it, form), style, softWrap = false, maxLines = 1).size.width <= roomPx }
+        }
+        starts.map { label(it, dates) }
+    }
+    labels.forEachIndexed { i, label ->
+        // Widths are differences of rounded absolute offsets, exactly as the rows' blocks are, so the two never drift
+        // apart at a fractional density.
+        val fromPx = GuideStrip.px(i * HALF_HOUR_WIDTH.value, density.density)
+        val toPx = GuideStrip.px((i + 1) * HALF_HOUR_WIDTH.value, density.density)
+        Box(
+            Modifier.widthPx(toPx - fromPx).height(height).padding(start = LABEL_START),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Text(
+                label,
+                style = style,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -775,6 +833,7 @@ private fun GuideRow(
     // channel the preview is playing — it only changes when you press OK.
     var focused by remember { mutableStateOf(false) }
     val heights = GuideFit.heights(compactGuide)
+    val layoutDirection = LocalLayoutDirection.current
 
     Row(
         modifier
@@ -828,7 +887,7 @@ private fun GuideRow(
                 // moving left onto programme blocks and into an already-visible rail still works.
                 // The remote's Menu / Info key opens the channel menu too, for remotes (Fire TV)
                 // where holding OK is awkward.
-                .onPreviewKeyEvent { e -> handleChannelKey(e, onExitLeft, rightExit, onMenuKey) }
+                .onPreviewKeyEvent { e -> handleChannelKey(e, layoutDirection, onExitLeft, rightExit, onMenuKey) }
                 .onFocusChanged {
                     focused = it.isFocused
                     if (it.isFocused) onFocus()
@@ -1054,19 +1113,20 @@ private fun Modifier.widthPx(px: Int): Modifier = layout { measurable, constrain
 /**
  * Shared key handling for a channel cell/row: LEFT may reopen the category rail (consumed only
  * when [onExitLeft] handled it); RIGHT may leave for [rightExit]; the remote's Menu or Info key
- * opens the channel menu.
+ * opens the channel menu. On a mirrored screen LEFT and RIGHT change places (see [isTowardsStart]).
  */
 private fun handleChannelKey(
     e: androidx.compose.ui.input.key.KeyEvent,
+    direction: LayoutDirection,
     onExitLeft: () -> Boolean,
     rightExit: FocusRequester?,
     onMenu: () -> Unit,
 ): Boolean {
     if (e.type != KeyEventType.KeyDown) return false
-    return when (e.key) {
-        Key.DirectionLeft -> onExitLeft()
-        Key.DirectionRight -> rightExit != null && runCatching { rightExit.requestFocus() }.isSuccess
-        Key.Menu, Key.Info -> { onMenu(); true }
+    return when {
+        e.key.isTowardsStart(direction) -> onExitLeft()
+        e.key.isTowardsEnd(direction) -> rightExit != null && runCatching { rightExit.requestFocus() }.isSuccess
+        e.key == Key.Menu || e.key == Key.Info -> { onMenu(); true }
         else -> false
     }
 }
@@ -1237,6 +1297,9 @@ private val MIN_BLOCK_WIDTH = 72.dp
 private val BLOCK_SHAPE = RoundedCornerShape(6.dp)
 private val CELL_SHAPE = RoundedCornerShape(8.dp)
 private val HALF_HOUR_WIDTH: Dp = (30 * MINUTE_DP).dp
+// Before a label on the time line, and at least between it and the next one.
+private val LABEL_START = 6.dp
+private val LABEL_GAP = 3.dp
 
 private val clockFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
 

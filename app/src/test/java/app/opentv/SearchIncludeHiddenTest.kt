@@ -21,6 +21,7 @@ import app.opentv.data.repo.EpgRepository
 import app.opentv.testing.TestCatalog
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import org.junit.After
@@ -135,7 +136,7 @@ class SearchIncludeHiddenTest {
         )
         settings.setHiddenCategories(setOf("kids"))
         suspend fun found(includeHidden: Boolean) =
-            epg.searchProgrammes("regatta", now, catalog.repository.observeVisible().first(), includeHidden = includeHidden)
+            epg.searchProgrammes("regatta", now, catalog.repository.observeVisible().first(), includeHidden = includeHidden).last()
                 .map { it.channel.name }
         assertThat(found(includeHidden = false)).containsExactly("Quay News")
         assertThat(found(includeHidden = true)).containsExactly("Quay News", "Quay Shopping")

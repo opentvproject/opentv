@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">هیچ پخش‌کننده خارجی نصب نشده است</string>
     <string name="guide_record_now_playing">●  ضبط برنامه در حال پخش</string>
     <string name="guide_later_header">بعداً — ضبط یا یادآوری</string>
+    <string name="guide_hide_channel">پنهان کردن کانال</string>
+    <string name="guide_hide_confirm_title">%1$s پنهان شود؟</string>
+    <string name="guide_hide_confirm_favourite">این کانال از علاقه‌مندی‌های شماست، پس از علاقه‌مندی‌ها هم حذف می‌شود.</string>
+    <string name="guide_hide_confirm_recording">در حال حاضر این کانال را ضبط می‌کنید. پنهان کردن آن ضبط را متوقف نمی‌کند.</string>
+    <string name="guide_hide_confirm_action">در هر صورت پنهان شود</string>
+    <string name="guide_channel_hidden">%1$s از %2$s پنهان شد. اکنون روی %3$s. آن را از تنظیمات ← کانال‌ها بازگردانید.</string>
+    <string name="guide_channel_hidden_no_category">%1$s پنهان شد. اکنون روی %2$s. آن را از تنظیمات ← کانال‌ها بازگردانید.</string>
+    <string name="guide_channel_hidden_last">%1$s پنهان شد. آن را از تنظیمات ← کانال‌ها بازگردانید.</string>
     <string name="guide_no_info">اطلاعاتی از راهنما موجود نیست</string>
     <string name="guide_next_prefix">بعدی  %1$s  %2$s</string>
     <string name="guide_loading_channels">در حال بارگذاری کانال‌های شما</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">پر کردن</string>
     <string name="player_aspect_stretch">کشیده</string>
     <string name="player_aspect_ratio_title">نسبت تصویر</string>
+    <string name="player_skipped_title">از %1$s گذشت</string>
+    <string name="player_skipped_body">کانال شروع نشد.</string>
+    <string name="player_skipped_copy_title">به نسخه دیگری تغییر کرد</string>
+    <string name="player_skipped_copy_body">نسخه قبلی شروع نشد.</string>
+    <string name="player_decoder_title">رمزگشای این کانال</string>
+    <string name="player_decoder_default">مطابق تنظیمات</string>
+    <string name="player_decoder_hardware">سخت‌افزاری</string>
+    <string name="player_decoder_software">نرم‌افزاری</string>
+    <string name="player_decoder_note">برای کانالی که تکه‌تکه پخش می‌شود یا تصویر نادرستی دارد. وقتی این گزینه را تغییر دهید کانال دوباره شروع می‌شود. اگر دستگاه شما نتواند آن را این‌گونه پخش کند، از دیگری استفاده می‌کند.</string>
+    <string name="player_decoder_now">اکنون در حال استفاده: %1$s</string>
     <string name="player_none_available">چیزی موجود نیست</string>
     <string name="player_subtitles_off">خاموش</string>
     <string name="player_audio_off">خاموش</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">روشن</string>
     <string name="settings_theme_note">در حالت \"پیروی از سیستم\"، دستگاه‌های تلویزیون تیره باقی می‌مانند. برای اعمال اجباری، تیره یا روشن را انتخاب کنید.</string>
     <string name="settings_section_content">محتوا</string>
+    <string name="settings_live_clock">ساعت در پخش زنده</string>
+    <string name="live_clock_left">بالا سمت چپ</string>
+    <string name="live_clock_right">بالا سمت راست</string>
     <string name="settings_content_note">آنچه را تماشا نمی‌کنید پنهان کنید. بخش‌های پنهان همگام‌سازی نمی‌شوند، پس به‌روزرسانی سریع‌تر است.</string>
     <string name="settings_content_hide_title">%1$s پنهان شود؟</string>
     <string name="settings_content_hide_body">زبانه و نتایج آن در جستجو پنهان می‌شوند و همگام‌سازی نمی‌شود. می‌توانید دوباره آن را از تنظیمات ← محتوا روشن کنید.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">شماره کانال‌ها</string>
     <string name="settings_channel_numbers_subtitle">شماره‌ای جلوی هر کانال. اگر ارائه‌دهنده شما شماره‌ای ندهد، OpenTV کانال‌های فهرست را می‌شمارد. هنگام تماشا، با کنترل شماره‌ای وارد کنید تا به آن کانال بروید.</string>
     <string name="settings_guide_goes_round_title">پرش از آخرین کانال به اولین</string>
-    <string name="settings_guide_goes_round_subtitle">در راهنما، دکمه پایین روی آخرین کانال به اولین کانال می‌رود و دکمه بالا روی اولین کانال به آخرین. برای رسیدن به دکمه‌های بالای راهنما، راست و سپس بالا را بزنید.</string>
+    <string name="settings_guide_goes_round_subtitle">در راهنما و در فهرست کانال‌های پخش‌کننده، دکمه پایین روی آخرین کانال به اولین کانال می‌رود و دکمه بالا روی اولین کانال به آخرین. برای رسیدن به دکمه‌های بالای راهنما، چپ و سپس بالا را بزنید.</string>
     <string name="settings_live_preview_title">پیش‌نمایش زنده در راهنما</string>
     <string name="settings_live_preview_subtitle">تلویزیون زنده را در قاب پیش‌نمایش پخش می‌کند. اگر راهنما روی دستگاه‌های قدیمی‌تر تکه‌تکه می‌شود، این گزینه را خاموش کنید.</string>
     <string name="settings_preview_sound_title">صدای پیش‌نمایش</string>
@@ -337,6 +358,9 @@
     <string name="about_up_to_date">شما از جدیدترین نسخه استفاده می‌کنید.</string>
     <string name="about_checking">در حال بررسی…</string>
     <string name="about_check_updates">بررسی به‌روزرسانی‌ها</string>
+    <string name="about_tell_updates_title">اطلاع‌رسانی درباره نسخه‌های جدید</string>
+    <string name="about_tell_updates_note">اگر این گزینه خاموش باشد، OpenTV فقط درباره به‌روزرسانی‌های مهم، مانند اصلاحات امنیتی، به شما خبر می‌دهد. همیشه می‌توانید خودتان اینجا بررسی کنید.</string>
+    <string name="update_important_note">این به‌روزرسانی مهم است، مثلاً از نظر امنیتی. به همین دلیل آن را می‌بینید، با اینکه نمی‌خواهید از نسخه‌های جدید باخبر شوید.</string>
     <string name="about_what_is_title">این برنامه چیست</string>
     <string name="about_what_is_body">یک پخش‌کننده IPTV رایگان و متن‌باز برای Android TV، Fire TV و گوشی‌ها. این برنامه فقط یک پخش‌کننده است — کانالی ارائه نمی‌دهد؛ شما به سرویسی که از قبل هزینه آن را می‌پردازید متصل می‌شوید. هیچ‌چیزی که وارد می‌کنید از دستگاه شما خارج نمی‌شود، مگر برای ارتباط با ارائه‌دهنده خودتان.</string>
     <string name="about_built_open_title">ساخته‌شده به‌صورت باز</string>
@@ -394,7 +418,7 @@
     <string name="channels_manager_all_sources">همه منابع</string>
     <string name="channels_manager_source_header">منبع</string>
     <string name="channels_manager_categories_header">دسته‌ها</string>
-    <string name="channels_manager_pick_category">برای دیدن کانال‌های آن، دسته‌ای را از سمت چپ انتخاب کنید.</string>
+    <string name="channels_manager_pick_category">برای دیدن کانال‌های آن، دسته‌ای را از سمت راست انتخاب کنید.</string>
     <string name="channels_manager_empty_category">کانالی در این دسته وجود ندارد.</string>
     <string name="channels_manager_no_channels">هنوز کانالی وجود ندارد. ابتدا یک ارائه‌دهنده اضافه کنید.</string>
     <string name="channels_hidden">پنهان</string>
@@ -688,7 +712,7 @@
     <string name="settings_external_player_title">پخش کانال‌ها در پخش‌کننده خارجی</string>
     <string name="settings_external_player_subtitle">انتخاب یک کانال زنده آن را به‌جای پخش‌کننده داخلی، در برنامه ویدیوی پیش‌فرض شما (VLC، MX Player…) باز می‌کند. برای «تماشا در OpenTV»، روی کانال فشار طولانی دهید.</string>
     <string name="settings_start_favourites_title">باز کردن پخش زنده روی علاقه‌مندی‌ها</string>
-    <string name="settings_start_favourites_subtitle">به‌جای اولین دسته، با فهرست علاقه‌مندی‌های شما شروع می‌شود. وقتی برنامه مستقیماً روی یک کانال مورد علاقه باز شود، فهرست کانال‌ها در پخش‌کننده هم علاقه‌مندی‌های شما را نشان می‌دهد.</string>
+    <string name="settings_start_favourites_subtitle">پخش زنده به‌جای دسته آخرین کانالی که دیده‌اید، روی علاقه‌مندی‌های شما باز می‌شود. وقتی برنامه مستقیماً روی یک کانال مورد علاقه باز شود، فهرست کانال‌ها در پخش‌کننده هم علاقه‌مندی‌های شما را نشان می‌دهد.</string>
     <string name="settings_invert_channel_keys_title">وارونه کردن دکمه‌های تعویض کانال</string>
     <string name="settings_invert_channel_keys_subtitle">جهت دکمه‌های CH+ و CH- را روی کنترل تلویزیون جابه‌جا می‌کند.</string>
     <string name="settings_buffer_title">بافر پخش</string>
@@ -1009,6 +1033,8 @@
     <string name="livetv_section_zapping">تعویض کانال</string>
     <string name="livetv_zap_delay_title">مکث پیش از تنظیم کانال</string>
     <string name="livetv_zap_delay_note">نام کانال فوراً عوض می‌شود؛ تصویر به همین اندازه منتظر فشار بعدی می‌ماند، پس اگر CH+ را نگه دارید و از ده کانال بگذرید، فقط کانالی که روی آن می‌ایستید باز می‌شود. کوتاه‌تر سریع‌تر به نظر می‌رسد؛ بلندتر با دستگاه کند مهربان‌تر است.</string>
+    <string name="livetv_skip_dead_title">گذشتن از کانال‌هایی که شروع نمی‌شوند</string>
+    <string name="livetv_skip_dead_note">وقتی کانالی شروع نشود، OpenTV نسخه دیگری از آن را، اگر داشته باشید، امتحان می‌کند و سپس به کانال بعدی می‌رود. پس از ۱۰ کانال پیاپی متوقف می‌شود، و اگر ارائه‌دهنده شما در دسترس نباشد زودتر.</string>
     <string name="livetv_zap_keys_note">در حالت تمام‌صفحه: بالا/پایین (مگر اینکه کار دیگری برایشان تعیین شده باشد) یا CH+/CH− کانال را عوض می‌کنند، دکمه‌های عددی شماره کانال را وارد می‌کنند، و دکمه Last کنترل (یا دکمه «کانال قبلی» در نوار) به کانال قبلی برمی‌گردد. دکمه «شماره» صفحه‌کلید عددی را باز می‌کند.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">دکمه‌های کنترل</string>
@@ -1194,6 +1220,8 @@
     <string name="cast_playing_on">در حال پخش روی %1$s</string>
     <string name="cast_stop">توقف ارسال</string>
     <string name="cast_watch_here">تماشا در اینجا</string>
+    <string name="cast_subtitles_failed">نمایش آن زیرنویس‌ها در %1$s ممکن نشد.</string>
+    <string name="cast_subtitles_inside">زیرنویس‌های داخل خود فایل فیلم را نمی‌توان از اینجا روشن کرد. به‌جای آن یک فایل زیرنویس بارگذاری کنید.</string>
     <string name="cast_keep_phone">این گوشی را روی Wi-Fi نگه دارید. پخش را به تلویزیون شما می‌رساند.</string>
     <string name="cast_fail_unreachable">اتصال به %1$s ممکن نشد.</string>
     <string name="cast_fail_provider">ارائه‌دهنده شما پخش را نفرستاد.</string>
@@ -1491,4 +1519,23 @@
     <string name="guide_tap_again">برای پخش، یک بار دیگر ضربه بزنید</string>
     <string name="settings_description_first_title">ابتدا نمایش توضیحات</string>
     <string name="settings_description_first_subtitle">وقتی در راهنما روی کانالی ضربه می‌زنید یا روی آن OK را می‌زنید، ابتدا می‌بینید چه برنامه‌ای در حال پخش است و درباره چیست. برای پخش، یک بار دیگر ضربه بزنید یا OK را بزنید.</string>
+    <string name="settings_vod_clock">ساعت هنگام پخش فیلم و سریال</string>
+    <string name="vod_clock_left">بالا سمت چپ</string>
+    <string name="vod_clock_right">بالا سمت راست</string>
+    <string name="lite_mode_title">حالت سبک</string>
+    <string name="lite_mode_subtitle">برای دستگاهی با حافظه کم. راهنما تصویر متحرک نشان نمی‌دهد، به‌روزرسانی‌ها هنگام تماشا منتظر می‌مانند و نمای چندگانه به دو کانال محدود می‌شود.</string>
+    <string name="lite_mode_guide_note">تا وقتی حالت سبک روشن است، راهنما تصویر متحرک نشان نمی‌دهد.</string>
+    <string name="lite_mode_notice_title">حالت سبک روشن است</string>
+    <string name="lite_mode_notice_body">حافظه این دستگاه کم است. برای اینکه OpenTV سریع بماند، راهنما اینجا تصویر متحرک نشان نمی‌دهد و به‌روزرسانی‌ها هنگام تماشا منتظر می‌مانند. هر وقت خواستید می‌توانید آن را در تنظیمات، بخش «%1$s»، تغییر دهید.</string>
+    <string name="lite_mode_notice_off">خاموش کردن</string>
+    <string name="crash_notice_title">OpenTV ناگهان بسته شد</string>
+    <string name="crash_notice_body">یادداشتی از آنچه رخ داده روی این دستگاه هست. اگر آن را برای پروژه بفرستید، اشکال پیدا می‌شود. هیچ چیز خودبه‌خود فرستاده نمی‌شود.</string>
+    <string name="crash_notice_show">نمایش یادداشت</string>
+    <string name="crash_about_title">اگر OpenTV ناگهان بسته شود</string>
+    <string name="crash_about_body">برنامه آنچه را رخ داده یادداشت می‌کند. یادداشت روی این دستگاه می‌ماند تا آن را بفرستید یا حذف کنید.</string>
+    <string name="crash_about_none">فعلاً یادداشتی وجود ندارد.</string>
+    <string name="crash_report_title">چه اتفاقی افتاد</string>
+    <string name="crash_report_hint">نشانی‌ها، نام‌ها و گذرواژه‌ها حذف شده‌اند. پیش از فرستادن، یادداشت را بخوانید.</string>
+    <string name="crash_report_scan">این را با گوشی خود اسکن کنید: GitHub یک گزارش اشکال باز می‌کند که یادداشت از قبل در آن هست. تا وقتی آنجا ارسال نکنید، چیزی فرستاده نمی‌شود.</string>
+    <string name="crash_report_github">گزارش در GitHub</string>
 </resources>

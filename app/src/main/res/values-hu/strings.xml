@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nincs telepítve külső lejátszó</string>
     <string name="guide_record_now_playing">●  A jelenlegi műsor rögzítése</string>
     <string name="guide_later_header">Később — rögzítés vagy emlékeztető</string>
+    <string name="guide_hide_channel">Csatorna elrejtése</string>
+    <string name="guide_hide_confirm_title">Elrejti ezt: %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Ez az egyik kedvence, ezért a Kedvencek közül is eltűnik.</string>
+    <string name="guide_hide_confirm_recording">Éppen rögzíti. Az elrejtés nem állítja le a felvételt.</string>
+    <string name="guide_hide_confirm_action">Elrejtés mindenképp</string>
+    <string name="guide_channel_hidden">%1$s elrejtve itt: %2$s. Most itt: %3$s. Visszaállítás: Beállítások → Csatornák.</string>
+    <string name="guide_channel_hidden_no_category">%1$s elrejtve. Most itt: %2$s. Visszaállítás: Beállítások → Csatornák.</string>
+    <string name="guide_channel_hidden_last">%1$s elrejtve. Visszaállítás: Beállítások → Csatornák.</string>
     <string name="guide_no_info">Nincs műsorinformáció</string>
     <string name="guide_next_prefix">Következő  %1$s  %2$s</string>
     <string name="guide_loading_channels">Csatornák betöltése</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Kitöltés</string>
     <string name="player_aspect_stretch">Nyújtás</string>
     <string name="player_aspect_ratio_title">Képarány</string>
+    <string name="player_skipped_title">Kihagyva: %1$s</string>
+    <string name="player_skipped_body">A csatorna nem indult el.</string>
+    <string name="player_skipped_copy_title">Átváltva egy másik példányra</string>
+    <string name="player_skipped_copy_body">Az előző nem indult el.</string>
+    <string name="player_decoder_title">Dekóder ehhez a csatornához</string>
+    <string name="player_decoder_default">Mint a beállításokban</string>
+    <string name="player_decoder_hardware">Hardveres</string>
+    <string name="player_decoder_software">Szoftveres</string>
+    <string name="player_decoder_note">Akadozó vagy hibás képű csatornához. A csatorna újraindul, amikor ezt módosítja. Ha az eszköze így nem tudja lejátszani, a másikat használja.</string>
+    <string name="player_decoder_now">Most használatban: %1$s</string>
     <string name="player_none_available">Nincs elérhető</string>
     <string name="player_subtitles_off">Kikapcsolva</string>
     <string name="player_audio_off">Kikapcsolva</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Világos</string>
     <string name="settings_theme_note">A TV-eszközök sötét témában maradnak a „Rendszer követése” beállításnál. Válassza a Sötét vagy Világos lehetőséget a kényszerítéséhez.</string>
     <string name="settings_section_content">Tartalom</string>
+    <string name="settings_live_clock">Óra élő tévézés közben</string>
+    <string name="live_clock_left">Bal felső sarok</string>
+    <string name="live_clock_right">Jobb felső sarok</string>
     <string name="settings_content_note">Rejtsd el, amit nem nézel. A rejtett részek nem szinkronizálódnak, így gyorsabb a frissítés.</string>
     <string name="settings_content_hide_title">Elrejted: %1$s?</string>
     <string name="settings_content_hide_body">A lapja és a keresési találatai elrejtődnek, és nem szinkronizálódik. A Beállítások → Tartalom alatt bármikor visszakapcsolhatod.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Csatornaszámok</string>
     <string name="settings_channel_numbers_subtitle">Szám minden csatorna előtt. Ha a szolgáltató nem ad meg számokat, az OpenTV megszámozza a listában lévő csatornákat. Nézés közben írjon be egy számot a távirányítón, és arra a csatornára vált.</string>
     <string name="settings_guide_goes_round_title">Ugrás az utolsó csatornáról az elsőre</string>
-    <string name="settings_guide_goes_round_subtitle">A műsorújságban az utolsó csatornán a Le az elsőre, az elsőn a Fel az utolsóra visz. A műsorújság feletti gombokhoz nyomja meg a Jobbra, majd a Fel gombot.</string>
+    <string name="settings_guide_goes_round_subtitle">A műsorújságban és a lejátszó csatornalistájában az utolsó csatornán a Le az elsőre, az elsőn a Fel az utolsóra visz. A műsorújság feletti gombokhoz nyomja meg a Jobbra, majd a Fel gombot.</string>
     <string name="settings_live_preview_title">Élő előnézet a műsorújságban</string>
     <string name="settings_live_preview_subtitle">Élő tévét játszik le az előnézeti panelen. Kapcsolja ki, ha a műsorújság akadozik egy régebbi eszközön.</string>
     <string name="settings_preview_sound_title">Előnézet hangja</string>
@@ -337,6 +358,9 @@
     <string name="about_up_to_date">A legújabb verziót használja.</string>
     <string name="about_checking">Ellenőrzés…</string>
     <string name="about_check_updates">Frissítések keresése</string>
+    <string name="about_tell_updates_title">Értesítés az új verziókról</string>
+    <string name="about_tell_updates_note">Ha ez ki van kapcsolva, az OpenTV csak a fontos frissítésekről szól, például a biztonsági javításokról. Itt bármikor saját maga is ellenőrizheti.</string>
+    <string name="update_important_note">Ez a frissítés fontos, például a biztonság miatt. Ezért látja, bár nem kér értesítést az új verziókról.</string>
     <string name="about_what_is_title">Mi ez</string>
     <string name="about_what_is_body">Ingyenes, nyílt forráskódú IPTV-lejátszó Android TV-hez, Fire TV-hez és telefonokhoz. Ez csak egy lejátszó — nem biztosít csatornákat, hanem az Ön által már fizetett szolgáltatáshoz csatlakozik. Amit megad, nem hagyja el az eszközét, kivéve a saját szolgáltatójával való kommunikációt.</string>
     <string name="about_built_open_title">Nyílt fejlesztés</string>
@@ -688,7 +712,7 @@
     <string name="settings_external_player_title">Csatornák lejátszása külső lejátszóval</string>
     <string name="settings_external_player_subtitle">Egy élő csatorna kiválasztásakor az az alapértelmezett videóalkalmazásban (VLC, MX Player…) nyílik meg a beépített lejátszó helyett. Nyomja meg hosszan a csatornát a „Nézés az OpenTV-ben” lehetőséghez.</string>
     <string name="settings_start_favourites_title">Élő TV megnyitása a Kedvencekkel</string>
-    <string name="settings_start_favourites_subtitle">A Kedvencek listájával induljon az első kategória helyett. Ha az alkalmazás közvetlenül egy kedvenc csatornával nyílik meg, a lejátszó csatornalistája is a kedvenceit mutatja.</string>
+    <string name="settings_start_favourites_subtitle">Az élő TV az utoljára nézett csatorna kategóriája helyett a kedvenceivel nyílik meg. Ha az alkalmazás közvetlenül egy kedvenc csatornával nyílik meg, a lejátszó csatornalistája is a kedvenceit mutatja.</string>
     <string name="settings_invert_channel_keys_title">Csatornaváltó gombok megfordítása</string>
     <string name="settings_invert_channel_keys_subtitle">Felcseréli a CH+ és CH- gombok irányát a TV-távirányítón.</string>
     <string name="settings_buffer_title">Lejátszási puffer</string>
@@ -1009,6 +1033,8 @@
     <string name="livetv_section_zapping">Csatornaváltás</string>
     <string name="livetv_zap_delay_title">Várakozás hangolás előtt</string>
     <string name="livetv_zap_delay_note">A csatorna neve azonnal változik; a kép ennyit vár a következő gombnyomásra, így ha a CH+ gombot tíz csatornán át nyomva tartja, csak az nyílik meg, amelyiknél megáll. A rövidebb fürgébbnek érződik, a hosszabb kíméletesebb a lassú készülékkel.</string>
+    <string name="livetv_skip_dead_title">Az el nem induló csatornák kihagyása</string>
+    <string name="livetv_skip_dead_note">Ha egy csatorna nem indul el, az OpenTV kipróbálja egy másik példányát, ha van, majd a következő csatornára lép. 10 egymást követő után leáll, és hamarabb is, ha a szolgáltató nem érhető el.</string>
     <string name="livetv_zap_keys_note">Teljes képernyőn: a Fel/Le (hacsak nincs más művelet hozzájuk rendelve) vagy a CH+/CH− csatornát vált, a számgombokkal csatornaszámot írhat be, a távirányító Last gombja (vagy a sávon az Előző csatorna gomb) az előző csatornára vált vissza. A Szám gomb számbillentyűzetet nyit meg.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">A távirányító gombjai</string>
@@ -1194,6 +1220,8 @@
     <string name="cast_playing_on">Lejátszás itt: %1$s</string>
     <string name="cast_stop">Átküldés leállítása</string>
     <string name="cast_watch_here">Nézés itt</string>
+    <string name="cast_subtitles_failed">Ezeket a feliratokat nem sikerült megjeleníteni itt: %1$s.</string>
+    <string name="cast_subtitles_inside">A film saját fájljában lévő feliratokat innen nem lehet bekapcsolni. Töltsön be helyettük egy feliratfájlt.</string>
     <string name="cast_keep_phone">Tartsd a telefont a Wi-Fi-n. Ez továbbítja az adást a tévére.</string>
     <string name="cast_fail_unreachable">Nem sikerült csatlakozni: %1$s.</string>
     <string name="cast_fail_provider">A szolgáltatód nem küldte el az adást.</string>
@@ -1491,4 +1519,23 @@
     <string name="guide_tap_again">A lejátszáshoz koppintson újra</string>
     <string name="settings_description_first_title">Először a leírás megjelenítése</string>
     <string name="settings_description_first_subtitle">Ha a műsorújságban egy csatornára koppint, vagy megnyomja rajta az OK gombot, először azt látja, mi megy éppen, és miről szól. A lejátszáshoz koppintson rá, vagy nyomja meg az OK gombot még egyszer.</string>
+    <string name="settings_vod_clock">Óra filmek és sorozatok közben</string>
+    <string name="vod_clock_left">Bal felső sarok</string>
+    <string name="vod_clock_right">Jobb felső sarok</string>
+    <string name="lite_mode_title">Könnyített mód</string>
+    <string name="lite_mode_subtitle">Kevés memóriával rendelkező eszközhöz. A műsorújság nem mutat mozgóképet, a frissítések tévénézés közben várnak, a Multiview pedig két csatornánál megáll.</string>
+    <string name="lite_mode_guide_note">Amíg a könnyített mód be van kapcsolva, a műsorújság nem mutat mozgóképet.</string>
+    <string name="lite_mode_notice_title">A könnyített mód be van kapcsolva</string>
+    <string name="lite_mode_notice_body">Ennek az eszköznek kevés a memóriája. Hogy az OpenTV gyors maradjon, a műsorújság itt nem mutat mozgóképet, és a frissítések tévénézés közben várnak. Ezt bármikor módosíthatja a beállításokban, a „%1$s” részben.</string>
+    <string name="lite_mode_notice_off">Kikapcsolás</string>
+    <string name="crash_notice_title">Az OpenTV váratlanul bezárult</string>
+    <string name="crash_notice_body">Ezen az eszközön van egy feljegyzés arról, mi történt. Ha elküldi a projektnek, a hiba megtalálható. Magától semmi sem kerül elküldésre.</string>
+    <string name="crash_notice_show">Feljegyzés megjelenítése</string>
+    <string name="crash_about_title">Ha az OpenTV váratlanul bezárul</string>
+    <string name="crash_about_body">Az alkalmazás feljegyzi, mi történt. A feljegyzés ezen az eszközön marad, amíg el nem küldi vagy nem törli.</string>
+    <string name="crash_about_none">Jelenleg nincs feljegyzés.</string>
+    <string name="crash_report_title">Mi történt</string>
+    <string name="crash_report_hint">A címeket, neveket és jelszavakat eltávolítottuk. Küldés előtt olvassa át a feljegyzést.</string>
+    <string name="crash_report_scan">Olvassa be ezt a telefonjával: a GitHub megnyit egy hibajelentést, amelyben a feljegyzés már benne van. Semmi sem kerül elküldésre, amíg ott el nem küldi.</string>
+    <string name="crash_report_github">Jelentés a GitHubon</string>
 </resources>

@@ -56,12 +56,13 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -85,13 +86,10 @@ class GuideSearchViewModel(app: Application) : AndroidViewModel(app) {
             .combine(graph.settings.searchIncludeHidden, ::Pair)
             .flatMapLatest { (search, includeHidden) ->
                 val (q, visible) = search
-                flow {
-                    emit(
-                        if (q.length < 2) emptyList()
-                        else runCatching { graph.epgRepository.searchProgrammes(q, System.currentTimeMillis(), visible, includeHidden = includeHidden) }
-                            .getOrDefault(emptyList()),
-                    )
-                }
+                var found = emptyList<GuideSearch.Hit>()
+                graph.epgRepository.searchProgrammes(q, System.currentTimeMillis(), visible, includeHidden = includeHidden)
+                    .onEach { found = it }
+                    .catch { emit(found) }
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 }

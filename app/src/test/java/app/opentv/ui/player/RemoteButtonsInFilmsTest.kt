@@ -11,12 +11,14 @@ import android.view.KeyEvent.KEYCODE_MEDIA_PAUSE
 import android.view.KeyEvent.KEYCODE_MEDIA_PLAY
 import android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
 import android.view.KeyEvent.KEYCODE_MEDIA_REWIND
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import app.opentv.core.ServiceLocator
 import app.opentv.radio.FakeStation
 import app.opentv.testing.ComposeScreen
 import app.opentv.ui.vod.VodPlayerScreen
 import com.google.common.truth.Truth.assertThat
+import java.util.concurrent.CountDownLatch
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -38,14 +40,18 @@ class RemoteButtonsInFilmsTest {
         FakeStation.addDecoder()
         // With a remote in the hand the buttons on screen have the highlight, which they never do for a finger.
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        open("vod:1:1")
+    }
+
+    private fun open(mediaKey: String) {
         screen.show {
             VodPlayerScreen(
-                mediaKey = "vod:1:1", streamUrl = "${server.url}/film", title = "A film", userAgent = "test",
+                mediaKey = mediaKey, streamUrl = "${server.url}/film", title = "A film", userAgent = "test",
                 onPlayNext = { _, _, _ -> }, onBack = {},
             )
         }
-        // It says so in words once the remote is on it.
-        screen.until("the film") { "Pause" in screen.texts() }
+        // It says so in words once the remote is on it. The film itself may take longer.
+        screen.until("the buttons") { "Pause" in screen.texts() }
     }
 
     @After
@@ -73,6 +79,30 @@ class RemoteButtonsInFilmsTest {
             screen.key(KEYCODE_MEDIA_PAUSE)
             assertPaused(true)
         }
+        screen.key(KEYCODE_MEDIA_PLAY)
+        assertPaused(false)
+    }
+
+    /** Before a film begins it is looked up where it was left, which takes a while on a box that is busy. */
+    @Test
+    fun `a pause counts even if the film has yet to begin`() {
+        screen.show {}
+        screen.until("the first film's end") { server.open.get() == 0 }
+        val database = ServiceLocator.get(ApplicationProvider.getApplicationContext()).database
+        val done = CountDownLatch(1)
+        // It answers on a few threads, and all of them have something else to do now.
+        repeat(100) { database.queryExecutor.execute { done.await() } }
+        try {
+            open("vod:1:2")
+            screen.key(KEYCODE_MEDIA_PAUSE)
+            assertPaused(true)
+            assertThat(server.open.get()).isEqualTo(0)
+        } finally {
+            done.countDown()
+        }
+        screen.until("the film") { server.open.get() == 1 }
+        screen.settle()
+        assertPaused(true)
         screen.key(KEYCODE_MEDIA_PLAY)
         assertPaused(false)
     }

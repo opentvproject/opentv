@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">外部プレーヤーがインストールされていません</string>
     <string name="guide_record_now_playing">●  現在の番組を録画</string>
     <string name="guide_later_header">あとで——録画またはリマインダー</string>
+    <string name="guide_hide_channel">チャンネルを非表示</string>
+    <string name="guide_hide_confirm_title">%1$s を非表示にしますか？</string>
+    <string name="guide_hide_confirm_favourite">お気に入りに登録されているため、お気に入りからも外れます。</string>
+    <string name="guide_hide_confirm_recording">現在このチャンネルを録画中です。非表示にしても録画は止まりません。</string>
+    <string name="guide_hide_confirm_action">非表示にする</string>
+    <string name="guide_channel_hidden">%1$s を %2$s から非表示にしました。%3$s に移動しました。設定 → チャンネル で元に戻せます。</string>
+    <string name="guide_channel_hidden_no_category">%1$s を非表示にしました。%2$s に移動しました。設定 → チャンネル で元に戻せます。</string>
+    <string name="guide_channel_hidden_last">%1$s を非表示にしました。設定 → チャンネル で元に戻せます。</string>
     <string name="guide_no_info">番組表情報がありません</string>
     <string name="guide_next_prefix">次  %1$s  %2$s</string>
     <string name="guide_loading_channels">チャンネルを読み込み中</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">フィル</string>
     <string name="player_aspect_stretch">ストレッチ</string>
     <string name="player_aspect_ratio_title">アスペクト比</string>
+    <string name="player_skipped_title">%1$s をスキップしました</string>
+    <string name="player_skipped_body">チャンネルが始まりませんでした。</string>
+    <string name="player_skipped_copy_title">別のコピーに切り替えました</string>
+    <string name="player_skipped_copy_body">前のコピーは始まりませんでした。</string>
+    <string name="player_decoder_title">このチャンネルのデコーダー</string>
+    <string name="player_decoder_default">設定のとおり</string>
+    <string name="player_decoder_hardware">ハードウェア</string>
+    <string name="player_decoder_software">ソフトウェア</string>
+    <string name="player_decoder_note">カクついたり映像がおかしかったりするチャンネル向けです。変更するとチャンネルが再スタートします。お使いの機器がその方法で再生できない場合は、もう一方を使います。</string>
+    <string name="player_decoder_now">現在使用中: %1$s</string>
     <string name="player_none_available">利用可能な項目はありません</string>
     <string name="player_subtitles_off">オフ</string>
     <string name="player_audio_off">オフ</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">ライト</string>
     <string name="settings_theme_note">テレビ機器では「システムに従う」を選んでもダークのままです。強制するには「ダーク」または「ライト」を選んでください。</string>
     <string name="settings_section_content">コンテンツ</string>
+    <string name="settings_live_clock">ライブ TV の時計</string>
+    <string name="live_clock_left">左上</string>
+    <string name="live_clock_right">右上</string>
     <string name="settings_content_note">見ないものは非表示にできます。非表示のセクションは同期されないため、更新が速くなります。</string>
     <string name="settings_content_hide_title">%1$sを非表示にしますか？</string>
     <string name="settings_content_hide_body">タブと検索結果が非表示になり、同期もされなくなります。設定 → コンテンツからいつでも再表示できます。</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">チャンネル番号</string>
     <string name="settings_channel_numbers_subtitle">各チャンネルの前に番号を表示します。プロバイダーが番号を提供していない場合は、OpenTVがリストのチャンネルを順に数えます。視聴中にリモコンで番号を入力すると、そのチャンネルに移動します。</string>
     <string name="settings_guide_goes_round_title">最後のチャンネルから最初へ移動</string>
-    <string name="settings_guide_goes_round_subtitle">番組表の最後のチャンネルで下を押すと最初のチャンネルへ、最初のチャンネルで上を押すと最後のチャンネルへ移動します。番組表の上にあるボタンへは、右、上の順に押します。</string>
+    <string name="settings_guide_goes_round_subtitle">番組表とプレーヤーのチャンネルリストでは、最後のチャンネルで下を押すと最初のチャンネルへ、最初のチャンネルで上を押すと最後のチャンネルへ移動します。番組表の上にあるボタンへは、右、上の順に押します。</string>
     <string name="settings_live_preview_title">番組表内のライブプレビュー</string>
     <string name="settings_live_preview_subtitle">ライブTVをプレビュー枠で再生します。古い機器で番組表がカクつく場合はオフにしてください。</string>
     <string name="settings_preview_sound_title">プレビュー音声</string>
@@ -333,6 +354,9 @@
     <string name="about_up_to_date">最新バージョンをご利用中です。</string>
     <string name="about_checking">確認中…</string>
     <string name="about_check_updates">アップデートを確認</string>
+    <string name="about_tell_updates_title">新しいバージョンを知らせる</string>
+    <string name="about_tell_updates_note">オフにすると、OpenTV はセキュリティ修正などの重要なアップデートだけをお知らせします。ここからいつでもご自分で確認できます。</string>
+    <string name="update_important_note">これはセキュリティなどに関わる重要なアップデートです。そのため、新しいバージョンのお知らせがオフでも表示しています。</string>
     <string name="about_what_is_title">これは何か</string>
     <string name="about_what_is_body">Android TV、Fire TV、スマートフォン向けの無料オープンソースIPTVプレーヤーです。これは再生専用アプリであり、チャンネルは提供しません——すでに契約しているサービスに接続してご利用ください。入力した情報は、ご自身のプロバイダーとの通信を除き、端末の外に出ることはありません。</string>
     <string name="about_built_open_title">オープンな開発</string>
@@ -677,7 +701,7 @@
     <string name="settings_external_player_title">外部プレーヤーでチャンネルを再生</string>
     <string name="settings_external_player_subtitle">ライブチャンネルを選ぶと、内蔵プレーヤーではなくデフォルトの動画アプリ（VLC、MX Player…）で開きます。チャンネルを長押しすると「OpenTVで視聴」を選べます。</string>
     <string name="settings_start_favourites_title">ライブTVをお気に入りで開く</string>
-    <string name="settings_start_favourites_subtitle">最初のカテゴリではなく、お気に入りリストから始めます。アプリがお気に入りのチャンネルで直接開いた場合、プレーヤー内のチャンネルリストにもお気に入りが表示されます。</string>
+    <string name="settings_start_favourites_subtitle">ライブTVが、最後に見たチャンネルのカテゴリではなくお気に入りで開きます。アプリがお気に入りのチャンネルで直接開いた場合、プレーヤー内のチャンネルリストにもお気に入りが表示されます。</string>
     <string name="settings_invert_channel_keys_title">チャンネル切り替えボタンを反転</string>
     <string name="settings_invert_channel_keys_subtitle">テレビのリモコンのCH+とCH-ボタンの方向を入れ替えます。</string>
     <string name="settings_buffer_title">再生バッファ</string>
@@ -993,6 +1017,8 @@
     <string name="livetv_section_zapping">チャンネル切り替え</string>
     <string name="livetv_zap_delay_title">選局までの待ち時間</string>
     <string name="livetv_zap_delay_note">チャンネル名はすぐに変わりますが、映像は次のボタン操作をこの時間だけ待ってから切り替わります。そのためCH+を押し続けて10チャンネル進めても、止めたチャンネルだけが開きます。短いほど軽快に、長いほど処理の遅い機器にやさしくなります。</string>
+    <string name="livetv_skip_dead_title">始まらないチャンネルをスキップ</string>
+    <string name="livetv_skip_dead_note">チャンネルが始まらないとき、OpenTV は別のコピーがあればそれを試し、そのあと次のチャンネルに進みます。10 回続くと止まり、プロバイダーに接続できない場合はもっと早く止まります。</string>
     <string name="livetv_zap_keys_note">全画面表示中：上下キー（別の操作を割り当てていない場合）またはCH+／CH−でチャンネル切り替え、数字キーでチャンネル番号を入力、リモコンの「Last」キー（またはバーの「前のチャンネル」ボタン）で直前のチャンネルに戻ります。「番号」ボタンでテンキーが開きます。</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">リモコンのボタン</string>
@@ -1175,6 +1201,8 @@
     <string name="cast_playing_on">%1$s で再生中</string>
     <string name="cast_stop">キャストを停止</string>
     <string name="cast_watch_here">ここで見る</string>
+    <string name="cast_subtitles_failed">その字幕を %1$s に表示できませんでした。</string>
+    <string name="cast_subtitles_inside">映画ファイル自体に含まれる字幕は、ここからはオンにできません。代わりに字幕ファイルを読み込んでください。</string>
     <string name="cast_keep_phone">このスマートフォンを Wi-Fi に接続したままにしてください。ストリームをテレビに中継しています。</string>
     <string name="cast_fail_unreachable">%1$s に接続できませんでした。</string>
     <string name="cast_fail_provider">プロバイダからストリームが送られてきませんでした。</string>
@@ -1472,4 +1500,23 @@
     <string name="guide_tap_again">もう一度タップすると再生します</string>
     <string name="settings_description_first_title">最初に番組の説明を表示</string>
     <string name="settings_description_first_subtitle">番組表でチャンネルをタップするかOKを押すと、まず放送中の番組とその内容が表示されます。もう一度タップするかOKを押すと再生します。</string>
+    <string name="settings_vod_clock">映画・シリーズ再生中の時計</string>
+    <string name="vod_clock_left">左上</string>
+    <string name="vod_clock_right">右上</string>
+    <string name="lite_mode_title">軽量モード</string>
+    <string name="lite_mode_subtitle">メモリの少ない機器向けです。番組表に動く映像を表示せず、視聴中は更新を待機し、マルチビューは2チャンネルまでになります。</string>
+    <string name="lite_mode_guide_note">軽量モードがオンの間、番組表に動く映像は表示されません。</string>
+    <string name="lite_mode_notice_title">軽量モードがオンです</string>
+    <string name="lite_mode_notice_body">この機器はメモリが少なめです。OpenTVを快適に使えるように、ここでは番組表に動く映像を表示せず、視聴中は更新を待機します。設定の「%1$s」でいつでも変更できます。</string>
+    <string name="lite_mode_notice_off">オフにする</string>
+    <string name="crash_notice_title">OpenTVが予期せず終了しました</string>
+    <string name="crash_notice_body">何が起きたかのメモがこの機器に残っています。プロジェクトに送ると、不具合を見つけられます。自動で送信されることはありません。</string>
+    <string name="crash_notice_show">メモを表示</string>
+    <string name="crash_about_title">OpenTVが予期せず終了したとき</string>
+    <string name="crash_about_body">何が起きたかをアプリがメモします。送信または削除するまで、メモはこの機器に残ります。</string>
+    <string name="crash_about_none">現在、メモはありません。</string>
+    <string name="crash_report_title">何が起きたか</string>
+    <string name="crash_report_hint">アドレス、名前、パスワードは取り除かれています。送る前に内容を確認してください。</string>
+    <string name="crash_report_scan">スマートフォンで読み取ると、このメモが入った不具合報告がGitHubで開きます。そこで送信するまで、何も送られません。</string>
+    <string name="crash_report_github">GitHubで報告</string>
 </resources>

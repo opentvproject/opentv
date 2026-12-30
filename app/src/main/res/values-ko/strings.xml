@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">설치된 외부 플레이어가 없습니다</string>
     <string name="guide_record_now_playing">●  지금 방송 중인 프로그램 녹화</string>
     <string name="guide_later_header">나중에 - 녹화 또는 알림</string>
+    <string name="guide_hide_channel">채널 숨기기</string>
+    <string name="guide_hide_confirm_title">%1$s 채널을 숨길까요?</string>
+    <string name="guide_hide_confirm_favourite">즐겨찾기에 있는 채널이므로 즐겨찾기에서도 빠집니다.</string>
+    <string name="guide_hide_confirm_recording">지금 이 채널을 녹화하고 있습니다. 숨겨도 녹화는 멈추지 않습니다.</string>
+    <string name="guide_hide_confirm_action">그래도 숨기기</string>
+    <string name="guide_channel_hidden">%2$s에서 %1$s 채널을 숨겼습니다. 지금은 %3$s에 있습니다. 설정 → 채널에서 복원할 수 있습니다.</string>
+    <string name="guide_channel_hidden_no_category">%1$s 채널을 숨겼습니다. 지금은 %2$s에 있습니다. 설정 → 채널에서 복원할 수 있습니다.</string>
+    <string name="guide_channel_hidden_last">%1$s 채널을 숨겼습니다. 설정 → 채널에서 복원할 수 있습니다.</string>
     <string name="guide_no_info">편성표 정보 없음</string>
     <string name="guide_next_prefix">다음  %1$s  %2$s</string>
     <string name="guide_loading_channels">채널을 불러오는 중</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">채우기</string>
     <string name="player_aspect_stretch">늘리기</string>
     <string name="player_aspect_ratio_title">화면 비율</string>
+    <string name="player_skipped_title">%1$s 건너뜀</string>
+    <string name="player_skipped_body">채널이 시작되지 않았습니다.</string>
+    <string name="player_skipped_copy_title">다른 사본으로 전환했습니다</string>
+    <string name="player_skipped_copy_body">이전 사본은 시작되지 않았습니다.</string>
+    <string name="player_decoder_title">이 채널의 디코더</string>
+    <string name="player_decoder_default">설정과 같게</string>
+    <string name="player_decoder_hardware">하드웨어</string>
+    <string name="player_decoder_software">소프트웨어</string>
+    <string name="player_decoder_note">끊기거나 화면이 잘못 나오는 채널용입니다. 변경하면 채널이 다시 시작됩니다. 기기가 그 방식으로 재생할 수 없으면 다른 디코더를 사용합니다.</string>
+    <string name="player_decoder_now">현재 사용 중: %1$s</string>
     <string name="player_none_available">사용 가능한 항목 없음</string>
     <string name="player_subtitles_off">끄기</string>
     <string name="player_audio_off">끄기</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">라이트</string>
     <string name="settings_theme_note">TV 셋톱박스는 \'시스템 설정 따르기\'를 선택해도 다크 모드로 유지됩니다. 강제로 지정하려면 다크 또는 라이트를 선택하세요.</string>
     <string name="settings_section_content">콘텐츠</string>
+    <string name="settings_live_clock">실시간 TV 시계</string>
+    <string name="live_clock_left">왼쪽 상단</string>
+    <string name="live_clock_right">오른쪽 상단</string>
     <string name="settings_content_note">보지 않는 항목은 숨기세요. 숨긴 섹션은 동기화되지 않아 업데이트가 더 빠릅니다.</string>
     <string name="settings_content_hide_title">%1$s을(를) 숨길까요?</string>
     <string name="settings_content_hide_body">해당 탭과 검색 결과가 숨겨지고 동기화되지 않습니다. 설정 → 콘텐츠에서 다시 켤 수 있습니다.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">채널 번호</string>
     <string name="settings_channel_numbers_subtitle">각 채널 앞에 번호를 표시합니다. 공급자가 번호를 제공하지 않으면 OpenTV가 목록의 채널을 순서대로 셉니다. 시청 중에 리모컨으로 번호를 입력하면 그 채널로 이동합니다.</string>
     <string name="settings_guide_goes_round_title">마지막 채널에서 첫 채널로 이동</string>
-    <string name="settings_guide_goes_round_subtitle">편성표의 마지막 채널에서 아래를 누르면 첫 채널로, 첫 채널에서 위를 누르면 마지막 채널로 이동합니다. 편성표 위의 버튼으로 가려면 오른쪽을 누른 다음 위를 누르세요.</string>
+    <string name="settings_guide_goes_round_subtitle">편성표와 플레이어 채널 목록의 마지막 채널에서 아래를 누르면 첫 채널로, 첫 채널에서 위를 누르면 마지막 채널로 이동합니다. 편성표 위의 버튼으로 가려면 오른쪽을 누른 다음 위를 누르세요.</string>
     <string name="settings_live_preview_title">편성표 내 실시간 미리보기</string>
     <string name="settings_live_preview_subtitle">미리보기 창에서 실시간 TV를 재생합니다. 구형 기기에서 편성표가 끊기면 이 기능을 꺼주세요.</string>
     <string name="settings_preview_sound_title">미리보기 소리</string>
@@ -333,6 +354,9 @@
     <string name="about_up_to_date">최신 버전을 사용 중입니다.</string>
     <string name="about_checking">확인 중…</string>
     <string name="about_check_updates">업데이트 확인</string>
+    <string name="about_tell_updates_title">새 버전 알림</string>
+    <string name="about_tell_updates_note">이 기능을 끄면 OpenTV는 보안 수정과 같은 중요한 업데이트만 알려 줍니다. 언제든지 여기에서 직접 확인할 수 있습니다.</string>
+    <string name="update_important_note">이 업데이트는 보안 등의 이유로 중요합니다. 그래서 새 버전 알림을 꺼 두셨어도 표시됩니다.</string>
     <string name="about_what_is_title">소개</string>
     <string name="about_what_is_body">Android TV, Fire TV, 휴대폰용 무료 오픈소스 IPTV 플레이어입니다. 이 앱은 플레이어일 뿐 채널을 제공하지 않습니다. 이미 이용 중인 서비스에 연결하여 사용하세요. 입력한 정보는 사용자의 공급자와 통신하는 경우를 제외하고는 기기 밖으로 나가지 않습니다.</string>
     <string name="about_built_open_title">공개 개발</string>
@@ -677,7 +701,7 @@
     <string name="settings_external_player_title">외부 플레이어에서 채널 재생</string>
     <string name="settings_external_player_subtitle">실시간 채널을 선택하면 내장 플레이어 대신 기본 동영상 앱(VLC, MX Player…)에서 열립니다. “OpenTV에서 시청”하려면 채널을 길게 누르세요.</string>
     <string name="settings_start_favourites_title">실시간 TV를 즐겨찾기로 시작</string>
-    <string name="settings_start_favourites_subtitle">첫 번째 카테고리 대신 즐겨찾기 목록에서 시작합니다. 앱이 즐겨찾기 채널로 바로 열리면 플레이어의 채널 목록에도 즐겨찾기가 표시됩니다.</string>
+    <string name="settings_start_favourites_subtitle">실시간 TV를 열면 마지막으로 본 채널의 카테고리 대신 즐겨찾기가 나옵니다. 앱이 즐겨찾기 채널로 바로 열리면 플레이어의 채널 목록에도 즐겨찾기가 표시됩니다.</string>
     <string name="settings_invert_channel_keys_title">채널 변경 버튼 반전</string>
     <string name="settings_invert_channel_keys_subtitle">TV 리모컨의 CH+ 및 CH- 버튼 방향을 서로 바꿉니다.</string>
     <string name="settings_buffer_title">재생 버퍼</string>
@@ -993,6 +1017,8 @@
     <string name="livetv_section_zapping">채널 전환</string>
     <string name="livetv_zap_delay_title">채널 전환 대기 시간</string>
     <string name="livetv_zap_delay_note">채널 이름은 바로 바뀌지만, 화면은 다음 입력을 이 시간만큼 기다린 뒤 전환됩니다. 그래서 CH+를 누른 채 채널 10개를 넘겨도 멈춘 채널만 열립니다. 짧을수록 빠릿하고, 길수록 느린 기기에 부담이 적습니다.</string>
+    <string name="livetv_skip_dead_title">시작되지 않는 채널 건너뛰기</string>
+    <string name="livetv_skip_dead_note">채널이 시작되지 않으면 OpenTV가 다른 사본이 있을 경우 그것을 시도한 다음, 다음 채널로 넘어갑니다. 연속 10개 후에 멈추며, 공급자에 연결할 수 없으면 더 일찍 멈춥니다.</string>
     <string name="livetv_zap_keys_note">전체 화면에서: 위/아래(다른 기능을 지정하지 않은 경우) 또는 CH+/CH−로 채널을 바꾸고, 숫자 키로 채널 번호를 입력하며, 리모컨의 Last 키(또는 바의 ‘이전 채널’ 버튼)로 직전 채널로 돌아갑니다. ‘번호’ 버튼을 누르면 숫자 패드가 열립니다.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">리모컨 버튼</string>
@@ -1175,6 +1201,8 @@
     <string name="cast_playing_on">%1$s에서 재생 중</string>
     <string name="cast_stop">전송 중지</string>
     <string name="cast_watch_here">여기서 보기</string>
+    <string name="cast_subtitles_failed">%1$s에 해당 자막을 표시할 수 없습니다.</string>
+    <string name="cast_subtitles_inside">영화 파일 자체에 들어 있는 자막은 여기서 켤 수 없습니다. 대신 자막 파일을 불러오세요.</string>
     <string name="cast_keep_phone">이 휴대폰을 Wi-Fi에 연결해 두세요. 스트림을 TV로 전달하고 있습니다.</string>
     <string name="cast_fail_unreachable">%1$s에 연결할 수 없습니다.</string>
     <string name="cast_fail_provider">제공업체가 스트림을 보내지 않았습니다.</string>
@@ -1472,4 +1500,23 @@
     <string name="guide_tap_again">한 번 더 탭하면 재생됩니다</string>
     <string name="settings_description_first_title">설명 먼저 표시</string>
     <string name="settings_description_first_subtitle">편성표에서 채널을 탭하거나 OK를 누르면 방송 중인 프로그램과 그 내용이 먼저 표시됩니다. 한 번 더 탭하거나 OK를 누르면 재생됩니다.</string>
+    <string name="settings_vod_clock">영화 및 시리즈 재생 중 시계</string>
+    <string name="vod_clock_left">왼쪽 상단</string>
+    <string name="vod_clock_right">오른쪽 상단</string>
+    <string name="lite_mode_title">경량 모드</string>
+    <string name="lite_mode_subtitle">메모리가 적은 기기용입니다. 편성표에 움직이는 화면이 나오지 않고, 시청하는 동안 업데이트가 기다리며, 멀티뷰는 채널 2개까지만 가능합니다.</string>
+    <string name="lite_mode_guide_note">경량 모드가 켜져 있는 동안에는 편성표에 움직이는 화면이 나오지 않습니다.</string>
+    <string name="lite_mode_notice_title">경량 모드가 켜져 있습니다</string>
+    <string name="lite_mode_notice_body">이 기기는 메모리가 적습니다. OpenTV가 빠르게 작동하도록 여기서는 편성표에 움직이는 화면이 나오지 않고, 시청하는 동안 업데이트가 기다립니다. 설정의 “%1$s”에서 언제든지 바꿀 수 있습니다.</string>
+    <string name="lite_mode_notice_off">끄기</string>
+    <string name="crash_notice_title">OpenTV가 예기치 않게 종료되었습니다</string>
+    <string name="crash_notice_body">무슨 일이 있었는지 이 기기에 기록되어 있습니다. 프로젝트에 보내면 오류를 찾을 수 있습니다. 저절로 전송되는 것은 없습니다.</string>
+    <string name="crash_notice_show">기록 보기</string>
+    <string name="crash_about_title">OpenTV가 예기치 않게 종료되면</string>
+    <string name="crash_about_body">앱이 무슨 일이 있었는지 기록합니다. 기록은 보내거나 삭제할 때까지 이 기기에 남습니다.</string>
+    <string name="crash_about_none">지금은 기록이 없습니다.</string>
+    <string name="crash_report_title">무슨 일이 있었나</string>
+    <string name="crash_report_hint">주소, 이름, 비밀번호는 지워졌습니다. 보내기 전에 내용을 읽어 보세요.</string>
+    <string name="crash_report_scan">휴대폰으로 스캔하면 GitHub에 이 기록이 이미 들어 있는 버그 신고가 열립니다. 거기서 보내기 전까지는 아무것도 전송되지 않습니다.</string>
+    <string name="crash_report_github">GitHub에 신고</string>
 </resources>

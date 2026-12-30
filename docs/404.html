@@ -11,7 +11,16 @@
 <base href="/">
 <script>
   // Where does this site begin? On somebody.github.io it's a folder, on an address of its own the top.
-  if (/^https?:$/.test(location.protocol)) document.querySelector("base").href = /\.github\.io$|^localhost$|^127\./.test(location.hostname) ? "/" + location.pathname.split("/")[1] + "/" : "/";
+  (function () {
+    var folder = "";
+    var top = /\.github\.io$/.test(location.hostname) ? "/" + location.pathname.split("/")[1] + "/" : "/";
+    if (/^https?:$/.test(location.protocol)) document.querySelector("base").href = top + folder;
+    // GitHub only knows this one page. For an address under /de/ it fetches the German one.
+    var place = /^([a-z]{2}(?:-[a-z]{2})?)\//.exec(location.pathname.slice(top.length));
+    if (!folder && place && window.fetch) fetch(top + place[1] + "/404.html").then(function (a) { return a.ok ? a.text() : ""; }).then(function (page) {
+      if (page) { document.open(); document.write(page); document.close(); }
+    }, function () { /* then it stays English */ });
+  })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | OpenTV</title>
@@ -47,6 +56,7 @@
       <a href="privacy/">Privacy</a>
       <a href="https://github.com/opentvproject/opentv">GitHub</a>
     </nav>
+    <div class="langs" role="navigation" aria-label="Languages" data-hint="Read this page in English"></div>
   </div>
 </header>
 <main id="main">
@@ -94,9 +104,9 @@
         <ul>
           <li><a href="https://github.com/opentvproject/opentv">Source code on GitHub</a></li>
           <li><a href="https://github.com/opentvproject/opentv/issues/new/choose">Report a problem</a></li>
-          <li><a href="https://www.reddit.com/r/OpenTVProject/">Reddit: r/OpenTVProject</a></li>
           <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">How to help</a></li>
           <li><a href="https://github.com/opentvproject/opentv/issues">Ideas and open reports</a></li>
+          <li><a href="thanks/">Everyone who helped</a></li>
         </ul>
       </div>
       <div>
@@ -112,6 +122,7 @@
       <p>OpenTV is a player. It comes without channels, playlists or films, has nothing to do with any provider, and can’t help you find one.</p>
       <p>OpenTV is free software under the <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. All channels, programmes, films and logos in the pictures are made up.</p>
       <p>The names of other products and services belong to their owners. They’re only here to say what OpenTV works with.</p>
+      <p data-translated>This translation was made with the help of a computer. If something reads oddly, <a href="https://github.com/opentvproject/opentv/issues/new/choose">tell us how to say it better</a>.</p>
     </div>
   </div>
 </footer>

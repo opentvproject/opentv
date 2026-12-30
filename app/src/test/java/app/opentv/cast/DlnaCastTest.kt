@@ -23,6 +23,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Test
@@ -104,8 +105,12 @@ class DlnaCastTest {
 
     @After
     fun tearDown() {
-        runBlocking { withContext(main) { manager.stop() } }
-        until("stopped") { StreamsInUse.urls.value.isEmpty() }
+        runBlocking {
+            val ending = withContext(main) { manager.stop() }
+            // Whatever is still open would ask the pretend servers of later tests.
+            assertWithMessage("ended").that(withTimeoutOrNull(15_000) { ending.join() }).isNotNull()
+        }
+        assertThat(StreamsInUse.urls.value).isEmpty()
         scope.cancel()
         main.close()
         television.close()

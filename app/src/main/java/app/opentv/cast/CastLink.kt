@@ -5,6 +5,7 @@
  */
 package app.opentv.cast
 
+import app.opentv.core.SubtitleLook
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -32,6 +33,15 @@ interface CastLink {
     suspend fun stopMedia()
     suspend fun seek(seconds: Double)
     suspend fun setVolume(level: Double)
+
+    /**
+     * Has the device show one of the subtitles that it has for what is on, by its number, or none.
+     * Returns false if it can only do that with a new [load].
+     */
+    suspend fun showText(number: Int?): Boolean = false
+
+    /** Has it draw subtitles like that from now on, if it leaves that to us. */
+    suspend fun drawText(look: SubtitleLook) = Unit
 
     /** Ends the connection. With [stopPlayer] the television also stops playing. */
     suspend fun close(stopPlayer: Boolean = true)

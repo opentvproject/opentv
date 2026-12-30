@@ -24,7 +24,9 @@ import androidx.compose.ui.semantics.getAllSemanticsNodes
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.core.view.children
+import app.opentv.R
 import java.time.Duration
 import org.junit.rules.ExternalResource
 import org.robolectric.Robolectric
@@ -92,6 +94,17 @@ class ComposeScreen : ExternalResource() {
     /** The words on screen, from top to bottom, without what is out of sight. With a dialog open, those in it. */
     fun texts(): List<String> = nodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
 
+    /** Of the words on screen, those that don't fit where they stand. Only with real letters (GraphicsMode.NATIVE). */
+    fun cutOff(): List<String> = nodes().filter { node ->
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+        layouts.any { layout ->
+            layout.didOverflowHeight || (0 until layout.lineCount).any {
+                layout.isLineEllipsized(it) || layout.getLineRight(it) - layout.getLineLeft(it) > layout.size.width + 1
+            }
+        }
+    }.map { node -> node.config[SemanticsProperties.Text].joinToString { it.text } }
+
     /** Where the first thing on screen that says [text] is. */
     fun bounds(text: String): Rect = saying(text).boundsInWindow
 
@@ -106,8 +119,11 @@ class ComposeScreen : ExternalResource() {
             .firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.ProgressBarRangeInfo)?.current }
     }
 
-    /** Whether the box that says [text] is ticked, as a screen reader is told. */
-    fun ticked(text: String): Boolean = saying(text).config[SemanticsProperties.ToggleableState] == ToggleableState.On
+    /** Whether the box that says [text] is ticked, or the row has a tick beside it, as a screen reader is told. */
+    fun ticked(text: String): Boolean = saying(text).config.run {
+        getOrNull(SemanticsProperties.ToggleableState)?.let { it == ToggleableState.On }
+            ?: (activity.getString(R.string.common_selected) in getOrNull(SemanticsProperties.ContentDescription).orEmpty())
+    }
 
     private fun saying(text: String): SemanticsNode =
         nodes().first { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text } }
