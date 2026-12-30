@@ -15,7 +15,14 @@ import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.RadioMarks
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -243,7 +250,7 @@ class XtreamApi(
      */
     suspend fun episodes(source: Source, seriesId: String): List<Episode> =
         withContext(Dispatchers.IO) {
-            val body = getJson(source, "get_series_info") { it.addQueryParameter("series_id", seriesId) }
+            val body = seriesPayload(source, seriesId, episodes = true)
             val episodesNode = body.jsonObjectOrNull?.get("episodes") ?: return@withContext emptyList()
 
             val seasonBuckets: List<Pair<Int?, JsonElement>> = when (episodesNode) {
@@ -253,14 +260,9 @@ class XtreamApi(
             }
 
             val episodes = seasonBuckets.flatMap { (seasonHint, bucket) ->
-                val items: List<JsonElement> = when (bucket) {
-                    is JsonArray -> bucket.toList()
-                    is JsonObject -> listOf(bucket)
-                    else -> emptyList()
-                }
-                items.mapNotNull { element ->
+                episodeItems(bucket).mapNotNull { element ->
                     val obj = element.jsonObjectOrNull ?: return@mapNotNull null
-                    val episodeId = obj["id"].asStringOrNull ?: return@mapNotNull null
+                    val episodeId = obj["id"].episodeIdOrNull ?: return@mapNotNull null
                     val info = obj["info"].jsonObjectOrNull
                     val extension = obj["container_extension"].asStringOrNull
                         ?.takeIf { it.isNotBlank() }
@@ -290,9 +292,7 @@ class XtreamApi(
      * error, so the caller can fall back to whatever the list already had.
      */
     suspend fun movieInfo(source: Source, streamId: String): VodInfo? = withContext(Dispatchers.IO) {
-        val body = runCatching {
-            getJson(source, "get_vod_info") { it.addQueryParameter("vod_id", streamId) }
-        }.getOrNull() ?: return@withContext null
+        val body = moviePayload(source, streamId) ?: return@withContext null
         val info = body.jsonObjectOrNull?.get("info").jsonObjectOrNull ?: return@withContext null
         VodInfo(
             backdropUrl = info.asBackdropUrl("movie_image", "cover_big"),
@@ -309,13 +309,14 @@ class XtreamApi(
 
     /**
      * Rich metadata for a single series, from `get_series_info`'s `info` object. Same contract as
-     * [movieInfo]; series carry no director. This shares the `get_series_info` endpoint with
-     * [episodes] but is a separate call — the detail screen fetches episodes and info independently,
-     * and most series are never opened, so paying for both only when needed is the point.
+     * [movieInfo]; series carry no director. When [episodes] is requested at the same time,
+     * both readers use the same response and parse just the part they need.
      */
-    suspend fun seriesInfo(source: Source, seriesId: String): SeriesInfo? = withContext(Dispatchers.IO) {
+    suspend fun seriesInfo(
+        source: Source, seriesId: String, previewScope: CoroutineScope? = null,
+    ): SeriesInfo? = withContext(Dispatchers.IO) {
         val body = runCatching {
-            getJson(source, "get_series_info") { it.addQueryParameter("series_id", seriesId) }
+            seriesPayload(source, seriesId, previewScope = previewScope)
         }.getOrNull() ?: return@withContext null
         val info = body.jsonObjectOrNull?.get("info").jsonObjectOrNull ?: return@withContext null
         SeriesInfo(
@@ -443,6 +444,108 @@ class XtreamApi(
     private fun root(source: Source): String = source.url.trimEnd('/')
 
     // ---- Plumbing ------------------------------------------------------------------------
+
+    private fun episodeItems(bucket: JsonElement): List<JsonElement> = when (bucket) {
+        is JsonArray -> bucket
+        is JsonObject -> listOf(bucket)
+        else -> emptyList()
+    }
+
+    private fun hasEpisodes(body: JsonElement): Boolean {
+        val buckets = when (val data = body.jsonObjectOrNull?.get("episodes")) {
+            is JsonObject -> data.values
+            is JsonArray -> data
+            else -> return false
+        }
+        return buckets.any { bucket ->
+            episodeItems(bucket).any { it.jsonObjectOrNull?.get("id").episodeIdOrNull != null }
+        }
+    }
+
+    // Opening a film cancels the poster's coroutine, but its synchronous
+    // request may still be running. Share it until completion only. The
+    // database already keeps successful metadata for subsequent visits.
+    private val pendingMovies = mutableMapOf<Pair<Source, String>, CompletableDeferred<JsonElement?>>()
+
+    private suspend fun moviePayload(source: Source, streamId: String): JsonElement? {
+        val key = source to streamId
+        val mine = CompletableDeferred<JsonElement?>()
+        val call = synchronized(pendingMovies) { pendingMovies.getOrPut(key) { mine } }
+        if (call !== mine) return call.await()
+        try {
+            val body = runCatching {
+                getJson(source, "get_vod_info") { it.addQueryParameter("vod_id", streamId) }
+            }.getOrNull()
+            mine.complete(body)
+            return body
+        } finally {
+            synchronized(pendingMovies) { pendingMovies.remove(key) }
+        }
+    }
+
+    // Key by the entire source so that even a changed login is isolated.
+    private class SeriesRead(val key: Pair<Source, String>) {
+        val result = CompletableDeferred<JsonElement>()
+        var episodesRequested = false
+        var detailRequested = false
+        var expiry: Job? = null
+    }
+    private val pendingSeries = mutableMapOf<Pair<Source, String>, SeriesRead>()
+    private var preview: SeriesRead? = null
+
+    // A viewer can read the synopsis before opening the show. Hand the same
+    // response to the first episode and detail readers in either order.
+    // Keep at most one completed preview
+    // for 20 seconds or until its owner goes away, whichever comes first.
+    private fun offerPreview(request: SeriesRead, scope: CoroutineScope) = synchronized(pendingSeries) {
+        if (request.episodesRequested) return@synchronized
+        preview?.expiry?.cancel()
+        preview = request
+        val expiry = scope.launch { delay(20_000L) }
+        request.expiry = expiry
+        expiry.invokeOnCompletion {
+            synchronized(pendingSeries) { if (preview === request) preview = null }
+        }
+        Unit
+    }
+
+    private suspend fun seriesPayload(
+        source: Source, seriesId: String, episodes: Boolean = false, previewScope: CoroutineScope? = null,
+    ): JsonElement {
+        val key = source to seriesId
+        val mine = SeriesRead(key)
+        val request = synchronized(pendingSeries) {
+            val ready = preview?.takeIf { it.key == key && it.expiry?.isActive == true }
+            // Some providers supply just a plot. An additional metadata read
+            // can arrive after episodes even though both belong to this visit.
+            val fresh = ready != null && (episodes && ready.episodesRequested ||
+                !episodes && (ready.detailRequested || previewScope != null))
+            if (fresh) ready?.expiry?.cancel()
+            val call = ready?.takeUnless { fresh } ?: pendingSeries.getOrPut(key) { mine }
+            if (episodes) call.episodesRequested = true
+            else if (previewScope == null) call.detailRequested = true
+            if (call.episodesRequested && call.detailRequested) call.expiry?.cancel()
+            call
+        }
+        if (request !== mine) return request.result.await()
+        val result = request.result
+
+        // The synchronous IO already in progress can still serve the title page
+        // if its preview goes away. Cancelling a reader must not cancel the call.
+        try {
+            val body = getJson(source, "get_series_info") { it.addQueryParameter("series_id", seriesId) }
+            if (previewScope != null && currentCoroutineContext().isActive && hasEpisodes(body)) {
+                offerPreview(request, previewScope)
+            }
+            result.complete(body)
+            return body
+        } catch (error: Throwable) {
+            result.completeExceptionally(error)
+            throw error
+        } finally {
+            synchronized(pendingSeries) { pendingSeries.remove(key) }
+        }
+    }
 
     private fun getJson(
         source: Source,
@@ -682,6 +785,12 @@ private val JsonElement.arrayOrEmpty: List<JsonElement>
 
 private val JsonElement?.asPrimitiveOrNull: JsonPrimitive?
     get() = this as? JsonPrimitive
+
+// A panel may use an integer or a string. The preview and the actual
+// episode list must agree on which rows can supply a stream URL.
+private val JsonElement?.episodeIdOrNull: String?
+    get() = asPrimitiveOrNull?.takeIf { it.isString || it.content.toLongOrNull() != null }
+        ?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() && it != "null" && it != "true" && it != "false" }
 
 private val JsonElement?.asStringOrNull: String?
     get() = asPrimitiveOrNull?.contentOrNull?.takeIf { it.isNotEmpty() && it != "null" }
