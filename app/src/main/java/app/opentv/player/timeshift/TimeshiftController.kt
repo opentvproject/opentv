@@ -237,6 +237,7 @@ class TimeshiftController(
                     liveTargetOffsetMillis = LocalTimeshiftBuffer.LIVE_OFFSET_MILLIS,
                     bufferOf = request.url,
                     decoder = request.decoder,
+                    soundChannelId = request.channelId,
                 ),
                 debounce = false,
                 paused = !playWhenLocalReady,

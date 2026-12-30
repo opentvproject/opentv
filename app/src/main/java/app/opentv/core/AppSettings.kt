@@ -27,6 +27,8 @@ import kotlinx.serialization.json.Json
  */
 class AppSettings private constructor(context: Context) {
 
+    internal val channelSounds by lazy { ChannelSounds(context.applicationContext) }
+
     private val prefs =
         context.applicationContext.getSharedPreferences("opentv_settings", Context.MODE_PRIVATE)
 

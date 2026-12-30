@@ -95,6 +95,18 @@ class ChannelDecoderTest {
         assertThat(AppSettings.SOURCE_SCOPED_SET_KEYS).contains("channel_decoders")
     }
 
+    @Test
+    fun audioOverrideDoesNotForceVideoFallback() {
+        val automatic = order(DecoderPreference.AUTO, null)
+        assertThat(automatic.audioFallsBack).isFalse()
+        automatic.forAudio = ChannelDecoder.SOFTWARE
+        assertThat(automatic.first("audio/mp4a-latm")).isEqualTo("c2.android.decoder")
+        assertThat(automatic.audioFallsBack).isTrue()
+        assertThat(automatic.fallsBack).isFalse()
+        automatic.forAudio = null
+        assertThat(automatic.audioFallsBack).isFalse()
+    }
+
     // ---- The order ---------------------------------------------------------------------------
 
     private fun info(name: String, mimeType: String) = MediaCodecInfo.newInstance(name, mimeType, mimeType, null, false, false, false, false, false)
