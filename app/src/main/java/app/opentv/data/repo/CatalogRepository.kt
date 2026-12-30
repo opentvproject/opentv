@@ -814,19 +814,18 @@ class CatalogRepository(
             }
         }
 
-        if (result != movie) movieDao.upsertAll(listOf(result))
-        result
+        if (result != movie) movieDao.enrich(result, source?.takeIf { it.kind == SourceKind.XTREAM }) else result
     }
 
     /** Loads a series and lazily back-fills its detail fields from `get_series_info`. See [movieDetail]. */
-    suspend fun seriesDetail(id: Long): Series? = withContext(Dispatchers.IO) {
+    suspend fun seriesDetail(id: Long, previewScope: CoroutineScope? = null): Series? = withContext(Dispatchers.IO) {
         val series = seriesDao.byId(id) ?: return@withContext null
         var result = series
         val source = sourceDao.byId(series.sourceId)
 
         // 1) Provider back-fill from get_series_info, for a still-bare row on an Xtream source.
         if (!result.isEnriched && source?.kind == SourceKind.XTREAM) {
-            val info = runCatching { api.seriesInfo(source, result.seriesId) }.getOrNull()
+            val info = runCatching { api.seriesInfo(source, result.seriesId, previewScope) }.getOrNull()
             if (info != null) {
                 result = result.copy(
                     backdropUrl = result.backdropUrl ?: info.backdropUrl,
@@ -860,7 +859,7 @@ class CatalogRepository(
         }
 
         if (result != series) {
-            seriesDao.upsertAll(listOf(result))
+            result = seriesDao.enrich(result, source?.takeIf { it.kind == SourceKind.XTREAM }) ?: return@withContext null
             onEpisodesStored(result.sourceId, result.seriesId)
         }
         result
@@ -1070,19 +1069,22 @@ class CatalogRepository(
         seriesDao.markFavouriteBySeriesId(seriesId)
 
     /** Series episodes are fetched lazily — panels are slow and most series are never opened. */
-    suspend fun ensureEpisodes(source: Source, seriesId: String) {
-        if (!source.kind.hasVod) return
-        runCatching {
+    suspend fun ensureEpisodes(source: Source, seriesId: String): Boolean {
+        if (!source.kind.hasVod) return false
+        return runCatching {
             when {
                 source.kind.isMediaServer -> serverLibrary.syncEpisodes(source, seriesId)
                 source.kind == SourceKind.STALKER -> portalLibrary.syncEpisodes(source, seriesId)
-                else -> episodeDao.store(source.id, seriesId, api.episodes(source, seriesId))
+                else -> {
+                    val episodes = api.episodes(source, seriesId)
+                    if (!episodeDao.storeXtream(source, seriesId, episodes)) return false
+                }
             }
             onEpisodesStored(source.id, seriesId)
         }.onFailure {
             if (it is CancellationException) throw it
             Log.w(TAG, "Episode fetch failed for series $seriesId", it)
-        }
+        }.isSuccess
     }
 
     /**

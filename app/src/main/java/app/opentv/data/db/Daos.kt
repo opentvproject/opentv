@@ -1132,8 +1132,54 @@ interface ProgrammeDao {
     suspend fun deleteForFeed(feedId: Long)
 }
 
+/** Small catalogue totals for grouped title lists. Keep the plot and artwork out of counts. */
+data class ShelfCount(val sourceId: Long, val categoryId: String?, val total: Int)
+
+/** One progress record per provider title, including manual ticks. No cross-provider merging. */
+data class ShelfProgress(
+    val id: Long, val sourceId: Long, val categoryId: String?, val lastPlayed: Long,
+    val positionMillis: Long, val durationMillis: Long, val isWatched: Boolean,
+) {
+    val progress: Float? get() = if (durationMillis > 1 && positionMillis in 1 until durationMillis &&
+        positionMillis.toDouble() / durationMillis <= .95) positionMillis.toFloat() / durationMillis else null
+}
+
+/** Check the login in the transaction that writes a delayed provider response.
+ * Changing the display name or the guide layout should not invalidate a request. */
+interface VodOwner {
+    @Query("SELECT * FROM sources WHERE id = :sourceId")
+    suspend fun vodSource(sourceId: Long): Source?
+
+    suspend fun sameLogin(source: Source): Boolean {
+        val current = vodSource(source.id) ?: return false
+        return current.kind == source.kind && current.url == source.url &&
+            current.username == source.username && current.password == source.password
+    }
+}
+
 @Dao
-interface MovieDao {
+interface MovieDao : VodOwner {
+    @Query(
+        """SELECT sourceId, categoryId, COUNT(*) AS total FROM movies
+        WHERE $MOVIES_OPEN AND (:provider IS NULL OR sourceId = :provider)
+        GROUP BY sourceId, categoryId""",
+    )
+    fun shelfCounts(provider: Long?, closed: String): Flow<List<ShelfCount>>
+
+    // Even All only materialises identifiers. Fetch the poster rows around the cursor separately.
+    @Query(
+        """SELECT id FROM movies
+        WHERE $MOVIES_OPEN AND (:provider IS NULL OR sourceId = :provider)
+            AND (:category IS NULL OR categoryId = :category)
+        ORDER BY CASE WHEN :grouped THEN sourceId END,
+                 CASE WHEN :grouped THEN categoryId END,
+                 CASE WHEN :orderBy = 'NAME' THEN name END COLLATE NOCASE,
+                 CASE WHEN :orderBy = 'RATING' THEN rating END DESC,
+                 CASE WHEN :orderBy = 'ADDED' THEN addedMillis END DESC, id
+        LIMIT :limit""",
+    )
+    suspend fun shelfIds(provider: Long?, category: String?, closed: String, orderBy: String, grouped: Boolean, limit: Int = -1): List<Long>
+
     @Query(
         """SELECT id, genre, rating FROM movies
         WHERE $MOVIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
@@ -1266,6 +1312,31 @@ interface MovieDao {
     @Query("SELECT * FROM movies WHERE id = :id")
     suspend fun byId(id: Long): Movie?
 
+    @Query("SELECT * FROM movies WHERE id = :id")
+    fun observeById(id: Long): Flow<Movie?>
+
+    /** Details may arrive after a sync or a change to My list. Never write the old row back. */
+    @Transaction
+    suspend fun enrich(details: Movie, source: Source? = null): Movie? {
+        if (source != null && !sameLogin(source)) return null
+        val current = byId(details.id) ?: return null
+        if (current.sourceId != details.sourceId || current.streamId != details.streamId) return null
+        val updated = current.copy(
+            posterUrl = current.posterUrl ?: details.posterUrl,
+            backdropUrl = current.backdropUrl ?: details.backdropUrl,
+            plot = current.plot ?: details.plot,
+            cast = current.cast ?: details.cast,
+            genre = current.genre ?: details.genre,
+            tmdbId = current.tmdbId ?: details.tmdbId,
+            rating = current.rating ?: details.rating,
+            year = current.year ?: details.year,
+            director = current.director ?: details.director,
+            durationSeconds = current.durationSeconds ?: details.durationSeconds,
+        )
+        if (current != updated) upsertAll(listOf(updated))
+        return updated
+    }
+
     @Query("SELECT * FROM movies WHERE id IN (:ids)")
     suspend fun byIds(ids: List<Long>): List<Movie>
 
@@ -1275,6 +1346,9 @@ interface MovieDao {
     /** Stream URL is the cross-device key: the same film has the same URL on the same provider. */
     @Query("SELECT * FROM movies WHERE streamUrl = :url LIMIT 1")
     suspend fun byStreamUrl(url: String): Movie?
+
+    @Query("UPDATE movies SET favourite = NOT favourite WHERE id = :id")
+    suspend fun toggleFavourite(id: Long)
 
     @Query("UPDATE movies SET favourite = :favourite WHERE id = :id")
     suspend fun setFavourite(id: Long, favourite: Boolean)
@@ -1347,7 +1421,28 @@ interface MovieDao {
 }
 
 @Dao
-interface SeriesDao {
+interface SeriesDao : VodOwner {
+    @Query(
+        """SELECT sourceId, categoryId, COUNT(*) AS total FROM series
+        WHERE $SERIES_OPEN AND (:provider IS NULL OR sourceId = :provider)
+        GROUP BY sourceId, categoryId""",
+    )
+    fun shelfCounts(provider: Long?, closed: String): Flow<List<ShelfCount>>
+
+    // Even All only materialises identifiers. Fetch the poster rows around the cursor separately.
+    @Query(
+        """SELECT id FROM series
+        WHERE $SERIES_OPEN AND (:provider IS NULL OR sourceId = :provider)
+            AND (:category IS NULL OR categoryId = :category)
+        ORDER BY CASE WHEN :grouped THEN sourceId END,
+                 CASE WHEN :grouped THEN categoryId END,
+                 CASE WHEN :orderBy = 'NAME' THEN name END COLLATE NOCASE,
+                 CASE WHEN :orderBy = 'RATING' THEN rating END DESC,
+                 CASE WHEN :orderBy = 'ADDED' THEN addedMillis END DESC, id
+        LIMIT :limit""",
+    )
+    suspend fun shelfIds(provider: Long?, category: String?, closed: String, orderBy: String, grouped: Boolean, limit: Int = -1): List<Long>
+
     @Query(
         """SELECT id, genre FROM series
         WHERE $SERIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
@@ -1459,11 +1554,37 @@ interface SeriesDao {
     @Query("SELECT * FROM series WHERE id = :id")
     suspend fun byId(id: Long): Series?
 
+    @Query("SELECT * FROM series WHERE id = :id")
+    fun observeById(id: Long): Flow<Series?>
+
+    /** Details may arrive after a sync or a change to My list. Never write the old row back. */
+    @Transaction
+    suspend fun enrich(details: Series, source: Source? = null): Series? {
+        if (source != null && !sameLogin(source)) return null
+        val current = byId(details.id) ?: return null
+        if (current.sourceId != details.sourceId || current.seriesId != details.seriesId) return null
+        val updated = current.copy(
+            posterUrl = current.posterUrl ?: details.posterUrl,
+            backdropUrl = current.backdropUrl ?: details.backdropUrl,
+            plot = current.plot ?: details.plot,
+            cast = current.cast ?: details.cast,
+            genre = current.genre ?: details.genre,
+            tmdbId = current.tmdbId ?: details.tmdbId,
+            rating = current.rating ?: details.rating,
+            year = current.year ?: details.year,
+        )
+        if (current != updated) upsertAll(listOf(updated))
+        return updated
+    }
+
     @Query("SELECT * FROM series WHERE sourceId = :sourceId AND seriesId = :seriesId LIMIT 1")
     suspend fun byProviderId(sourceId: Long, seriesId: String): Series?
 
     @Query("SELECT * FROM series WHERE seriesId IN (:seriesIds)")
     suspend fun byProviderIds(seriesIds: List<String>): List<Series>
+
+    @Query("UPDATE series SET favourite = NOT favourite WHERE id = :id")
+    suspend fun toggleFavourite(id: Long)
 
     @Query("UPDATE series SET favourite = :favourite WHERE id = :id")
     suspend fun setFavourite(id: Long, favourite: Boolean)
@@ -1522,9 +1643,27 @@ interface SeriesDao {
     suspend fun deleteForSource(sourceId: Long)
 }
 
+// Read the same playable episodes for the strip, next-up, history and
+// watched counts. Keep legacy data and positions, but skip malformed episode
+// IDs and padded duplicates when the canonical ID already exists.
+private const val CLEAN_ID = "TRIM(raw.episodeId, char(9,10,13,32))"
+private const val PLAYABLE_EPISODES = """(
+    SELECT raw.* FROM episodes raw
+    WHERE ($CLEAN_ID NOT IN ('', 'null', 'true', 'false') AND
+           (raw.episodeId = $CLEAN_ID OR NOT EXISTS (
+               SELECT 1 FROM episodes clean
+               WHERE clean.sourceId = raw.sourceId AND clean.episodeId = $CLEAN_ID
+           )))
+       OR NOT EXISTS (SELECT 1 FROM sources WHERE id = raw.sourceId AND kind = 'XTREAM')
+)"""
+private const val SHOW_EPISODES = "sourceId = :sourceId AND seriesId = :seriesId"
+
 @Dao
-interface EpisodeDao {
-    @Query("SELECT * FROM episodes WHERE sourceId = :sourceId AND seriesId = :seriesId ORDER BY season, episodeNumber")
+interface EpisodeDao : VodOwner {
+    @Query("SELECT EXISTS(SELECT 1 FROM $PLAYABLE_EPISODES WHERE $SHOW_EPISODES)")
+    suspend fun hasEpisodes(sourceId: Long, seriesId: String): Boolean
+
+    @Query("SELECT * FROM $PLAYABLE_EPISODES WHERE $SHOW_EPISODES ORDER BY season, episodeNumber")
     fun observeForSeries(sourceId: Long, seriesId: String): Flow<List<Episode>>
 
     @Query("SELECT * FROM episodes WHERE id = :id")
@@ -1535,8 +1674,7 @@ interface EpisodeDao {
 
     @Query(
         """
-        SELECT * FROM episodes
-        WHERE sourceId = :sourceId AND seriesId = :seriesId
+        SELECT * FROM $PLAYABLE_EPISODES WHERE $SHOW_EPISODES
           AND (season > :season OR (season = :season AND episodeNumber > :episodeNumber))
         ORDER BY season, episodeNumber
         LIMIT 1
@@ -1545,7 +1683,7 @@ interface EpisodeDao {
     suspend fun nextForSeries(sourceId: Long, seriesId: String, season: Int, episodeNumber: Int): Episode?
 
     /** Which episodes of these shows are stored, for no more shows than SQLite takes in one question (999). */
-    @Query("SELECT id, seriesId, season, episodeNumber FROM episodes WHERE sourceId = :sourceId AND seriesId IN (:seriesIds)")
+    @Query("SELECT id, seriesId, season, episodeNumber FROM $PLAYABLE_EPISODES WHERE sourceId = :sourceId AND seriesId IN (:seriesIds)")
     suspend fun numbers(sourceId: Long, seriesIds: List<String>): List<EpisodeNumber>
 
     /** See [MovieDao.addresses]. */
@@ -1574,6 +1712,67 @@ interface EpisodeDao {
 
     @Query("DELETE FROM episodes WHERE id IN (:ids)")
     suspend fun deleteByIds(ids: List<Long>)
+
+    // Older versions accepted IDs padded with spaces. Correct them in
+    // place so a refresh keeps the row ID used by playback and downloads.
+    @Query("UPDATE OR IGNORE episodes SET episodeId = :clean WHERE id = :id")
+    suspend fun correctId(id: Long, clean: String): Int
+
+    // Both IDs can already exist on an older installation. Keep the newest
+    // position per profile on the playable row, preferring it on ties. Moving
+    // the old key also prevents a later refresh from undoing a History removal.
+    @Query("""
+        DELETE FROM playback_positions WHERE mediaKey = :oldKey AND EXISTS (
+            SELECT 1 FROM playback_positions saved
+            WHERE saved.mediaKey = :newKey AND saved.profileId = playback_positions.profileId
+              AND saved.updatedAtMillis >= playback_positions.updatedAtMillis
+        )
+    """)
+    suspend fun discardSupersededPosition(oldKey: String, newKey: String)
+
+    @Query("UPDATE OR REPLACE playback_positions SET mediaKey = :newKey WHERE mediaKey = :oldKey")
+    suspend fun movePosition(oldKey: String, newKey: String)
+
+    @Query("""
+        SELECT mediaKey FROM playback_positions WHERE mediaKey IN (:keys)
+        UNION SELECT mediaKey FROM downloads WHERE mediaKey IN (:keys)
+    """)
+    suspend fun usedEpisodeKeys(keys: List<String>): List<String>
+
+    // A download is identified by its own row, so two local files can
+    // share an episode's resume key without moving or overwriting either.
+    @Query("UPDATE downloads SET mediaKey = :newKey WHERE mediaKey = :oldKey AND sourceId = :sourceId")
+    suspend fun moveDownloadKey(sourceId: Long, oldKey: String, newKey: String)
+
+    @Transaction
+    suspend fun storeXtream(source: Source, seriesId: String, incoming: List<Episode>): Boolean {
+        if (!sameLogin(source)) return false
+        if (incoming.isNotEmpty()) {
+            val incomingIds by lazy(LazyThreadSafetyMode.NONE) { incoming.mapTo(hashSetOf()) { it.episodeId } }
+            val stored = storedIds(source.id, seriesId)
+            val canonical by lazy(LazyThreadSafetyMode.NONE) { stored.associateTo(hashMapOf()) { it.itemId to it.id } }
+            val duplicates = mutableMapOf<String, String>()
+            for ((row, raw) in stored) {
+                val clean = raw.trim()
+                if (clean == raw || clean !in incomingIds) continue
+                val existing = canonical[clean]
+                if (existing != null) duplicates["ep:$row"] = "ep:$existing"
+                else if (correctId(row, clean) != 0) canonical[clean] = row
+            }
+            // Check the old keys together. Most will have nothing to move.
+            // Room expands the parameter list twice, with a 999-variable limit.
+            for (batch in duplicates.keys.chunked(450)) {
+                for (oldKey in usedEpisodeKeys(batch)) {
+                    val newKey = duplicates.getValue(oldKey)
+                    discardSupersededPosition(oldKey, newKey)
+                    movePosition(oldKey, newKey)
+                    moveDownloadKey(source.id, oldKey, newKey)
+                }
+            }
+            store(source.id, seriesId, incoming)
+        }
+        return true
+    }
 
     /** Stores one show's episodes. See [MovieDao.store]. */
     @Transaction
@@ -1610,8 +1809,40 @@ interface EpisodeDao {
 
 @Dao
 interface PlaybackPositionDao {
+    @Query(
+        """
+        SELECT m.id, m.sourceId, m.categoryId, p.updatedAtMillis AS lastPlayed, p.positionMillis, p.durationMillis,
+               (p.durationMillis > 0 AND p.positionMillis > p.durationMillis * 0.95) AS isWatched
+        FROM playback_positions p JOIN movies m ON m.id = CAST(substr(p.mediaKey, 7) AS INTEGER)
+        WHERE p.profileId = :profileId AND p.mediaKey LIKE 'movie:%'
+        ORDER BY p.updatedAtMillis DESC, m.id
+        """
+    )
+    fun movieShelfProgress(profileId: Long): Flow<List<ShelfProgress>>
+
+    // SQLite selects bare position/duration from a row attaining the single MAX. Finished
+    // episodes count toward the check, which requires every available episode of this show.
+    @Query(
+        """
+        SELECT s.id, s.sourceId, s.categoryId, MAX(p.updatedAtMillis) AS lastPlayed, p.positionMillis, p.durationMillis,
+            COUNT(DISTINCT CASE WHEN p.durationMillis > 0 AND p.positionMillis > p.durationMillis * 0.95
+                THEN CASE WHEN e.episodeNumber > 0 THEN e.season || ':' || e.episodeNumber ELSE 'id:' || e.id END END)
+                = (SELECT COUNT(DISTINCT CASE WHEN a.episodeNumber > 0 THEN a.season || ':' || a.episodeNumber
+                        ELSE 'id:' || a.id END)
+                   FROM $PLAYABLE_EPISODES a WHERE a.sourceId = s.sourceId AND a.seriesId = s.seriesId) AS isWatched
+        FROM playback_positions p JOIN $PLAYABLE_EPISODES e ON e.id = CAST(substr(p.mediaKey, 4) AS INTEGER)
+        JOIN series s ON s.sourceId = e.sourceId AND s.seriesId = e.seriesId
+        WHERE p.profileId = :profileId AND p.mediaKey LIKE 'ep:%'
+        GROUP BY s.id ORDER BY lastPlayed DESC, s.id
+        """
+    )
+    fun seriesShelfProgress(profileId: Long): Flow<List<ShelfProgress>>
+
     @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey = :key")
     suspend fun get(profileId: Long, key: String): PlaybackPosition?
+
+    @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey = :key")
+    fun observePosition(profileId: Long, key: String): Flow<PlaybackPosition?>
 
     /**
      * Of each show that something was played of, the episode that was played last; the newest first.
@@ -1621,7 +1852,7 @@ interface PlaybackPositionDao {
         """
         SELECT p.profileId, p.mediaKey, p.positionMillis, p.durationMillis, MAX(p.updatedAtMillis) AS updatedAtMillis,
             e.id AS episodeId, e.sourceId, e.seriesId
-        FROM playback_positions p JOIN episodes e ON e.id = CAST(substr(p.mediaKey, 4) AS INTEGER)
+        FROM playback_positions p JOIN $PLAYABLE_EPISODES e ON e.id = CAST(substr(p.mediaKey, 4) AS INTEGER)
         WHERE p.profileId = :profileId AND p.mediaKey LIKE 'ep:%' AND p.durationMillis != 1
         GROUP BY e.sourceId, e.seriesId
         ORDER BY updatedAtMillis DESC
@@ -1681,11 +1912,19 @@ interface PlaybackPositionDao {
         """
         SELECT * FROM playback_positions
         WHERE profileId = :profileId AND mediaKey IN (
-            SELECT 'ep:' || id FROM episodes WHERE sourceId = :sourceId AND seriesId IN (:seriesIds)
+            SELECT 'ep:' || id FROM $PLAYABLE_EPISODES WHERE sourceId = :sourceId AND seriesId IN (:seriesIds)
         )
         """
     )
     suspend fun ofShows(profileId: Long, sourceId: Long, seriesIds: List<String>): List<PlaybackPosition>
+
+    @Query(
+        """
+        SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey IN
+            (SELECT 'ep:' || id FROM $PLAYABLE_EPISODES WHERE sourceId = :sourceId AND seriesId = :seriesId)
+        """
+    )
+    fun observeShow(profileId: Long, sourceId: Long, seriesId: String): Flow<List<PlaybackPosition>>
 
     /** Of what plays from Stremio add-ons. */
     @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey LIKE 'stremio:%'")
@@ -1928,8 +2167,16 @@ interface ReminderDao {
     suspend fun deleteEndedBefore(beforeMillis: Long)
 }
 
+// A repaired catalogue can have multiple preserved files for a single episode.
+// Prefer playable copies, then active transfers, newest first within a tier.
+private const val DOWNLOAD_ORDER = " ORDER BY CASE status WHEN 'COMPLETED' THEN 0 " +
+    "WHEN 'FAILED' THEN 2 ELSE 1 END, createdAtMillis DESC, id DESC"
+
 @Dao
 interface DownloadDao {
+    @Query("SELECT * FROM downloads" + DOWNLOAD_ORDER)
+    fun observePreferredFirst(): Flow<List<Download>>
+
     /** All downloads, newest first — the Downloads library reads this. */
     @Query("SELECT * FROM downloads ORDER BY createdAtMillis DESC")
     fun observeAll(): Flow<List<Download>>
@@ -1938,11 +2185,11 @@ interface DownloadDao {
     suspend fun byId(id: Long): Download?
 
     /** De-dup / state lookup for a movie or episode. */
-    @Query("SELECT * FROM downloads WHERE mediaKey = :mediaKey LIMIT 1")
+    @Query("SELECT * FROM downloads WHERE mediaKey = :mediaKey" + DOWNLOAD_ORDER + " LIMIT 1")
     suspend fun byMediaKey(mediaKey: String): Download?
 
     /** The detail screen watches this so its Download button reflects live state. */
-    @Query("SELECT * FROM downloads WHERE mediaKey = :mediaKey LIMIT 1")
+    @Query("SELECT * FROM downloads WHERE mediaKey = :mediaKey" + DOWNLOAD_ORDER + " LIMIT 1")
     fun observeByMediaKey(mediaKey: String): Flow<Download?>
 
     @Insert

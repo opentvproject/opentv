@@ -9,9 +9,14 @@ import app.opentv.data.db.DownloadDao
 import app.opentv.data.model.Download
 import app.opentv.data.model.DownloadStatus
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 /** Reads and writes over the downloads table. Pure data access — the transfer runs in a worker. */
 class DownloadRepository(private val dao: DownloadDao) {
+    fun downloadsByKey(): Flow<Map<String, Download>> = dao.observePreferredFirst().map { rows ->
+        buildMap { for (row in rows) if (row.mediaKey !in this) put(row.mediaKey, row) }
+    }
+
     fun observeAll(): Flow<List<Download>> = dao.observeAll()
     fun observeByMediaKey(mediaKey: String): Flow<Download?> = dao.observeByMediaKey(mediaKey)
 
