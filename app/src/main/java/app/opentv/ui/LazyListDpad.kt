@@ -103,6 +103,15 @@ internal object LazyListDpadPolicy {
         return if (target in (onScreen.first - 1)..(onScreen.last + 1)) Step.PassThrough else Step.Reveal(target)
     }
 
+    /** One viewport of selectable rows, clamped to the last reachable row at either edge. */
+    fun page(from: Int, direction: Int, rows: Int, count: Int, canFocus: (Int) -> Boolean): Int {
+        var target = from
+        repeat(rows.coerceAtLeast(1)) {
+            target = nextFocusable(target, direction, count, canFocus) ?: return target
+        }
+        return target
+    }
+
     private const val MAX_SKIP = 8
 }
 
@@ -135,9 +144,37 @@ internal fun Modifier.ownedDpadItem(dpad: LazyListDpadFocus, index: Int): Modifi
 internal fun Modifier.trackDpadItem(dpad: LazyListDpadFocus, index: Int): Modifier =
     onFocusChanged { dpad.onItemFocus(index, it.hasFocus) }
 
+/** Page keys must move focus too. Otherwise the next arrow scrolls back to the old selection. */
+private fun pageKey(
+    key: Key,
+    state: LazyListState,
+    dpad: LazyListDpadFocus,
+    scope: CoroutineScope,
+    canFocus: (Int) -> Boolean = { true },
+): Boolean {
+    val direction = when (key) {
+        Key.PageDown -> 1
+        Key.PageUp -> -1
+        else -> return false
+    }
+    val info = state.layoutInfo
+    val rows = info.visibleItemsInfo.count {
+        it.offset >= info.viewportStartOffset && it.offset + it.size <= info.viewportEndOffset
+    }
+    val from = dpad.focusedIndex
+    if (from !in 0 until info.totalItemsCount) return false
+    val target = LazyListDpadPolicy.page(from, direction, rows, info.totalItemsCount, canFocus)
+    if (target != from) scope.launch {
+        if (target !in 0 until state.layoutInfo.totalItemsCount) return@launch
+        state.scrollToItem(target)
+        runCatching { dpad.requester(target).requestFocus() }
+    }
+    return true
+}
+
 /**
  * On the LazyColumn: UP/DOWN move focus to the neighbouring item that [canFocus], through each
- * item's [ownedDpadItem] requester. Both ends are closed. Other keys pass through.
+ * item's [ownedDpadItem] requester. Page keys also move focus. Both ends are closed.
  */
 internal fun Modifier.ownedDpadSteps(
     state: LazyListState,
@@ -146,6 +183,7 @@ internal fun Modifier.ownedDpadSteps(
     canFocus: (Int) -> Boolean = { true },
 ): Modifier = onPreviewKeyEvent { event ->
     if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+    if (pageKey(event.key, state, dpad, scope, canFocus)) return@onPreviewKeyEvent true
     val step = event.key.verticalStep() ?: return@onPreviewKeyEvent false
     val info = state.layoutInfo
     val composed = info.visibleItemsInfo.mapTo(HashSet()) { it.index }
@@ -181,8 +219,10 @@ internal fun Modifier.boundedDpadSteps(
     dpad: LazyListDpadFocus,
     scope: CoroutineScope,
     focusManager: FocusManager,
+    pageKeys: Boolean = false,
 ): Modifier = onPreviewKeyEvent { event ->
     if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+    if (pageKeys && pageKey(event.key, state, dpad, scope)) return@onPreviewKeyEvent true
     val step = event.key.verticalStep() ?: return@onPreviewKeyEvent false
     val info = state.layoutInfo
     when (val plan = LazyListDpadPolicy.bounded(dpad.focusedIndex, step, info.totalItemsCount, info.onScreenRange())) {

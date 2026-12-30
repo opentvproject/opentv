@@ -200,12 +200,21 @@ internal object Didl {
     fun describe(media: CastMedia): String {
         val kind = if (media.contentType.startsWith("audio/")) "object.item.audioItem.musicTrack" else "object.item.videoItem"
         val lasts = media.lengthSeconds?.takeIf { !media.live }?.let { " duration=\"${clock(it - media.fromSeconds)}\"" }.orEmpty()
+        // There is no one way to go with a film for subtitles. Each maker looks for them in a place of its own.
+        val text = media.texts.firstOrNull { it.number == media.textOn }?.let { Soap.escape(it.url) }
+        val names = if (text == null) "" else " xmlns:sec=\"http://www.sec.co.kr/\" xmlns:pv=\"http://www.pv.com/pvns/\""
+        // Samsung's.
+        val captions = if (text == null) "" else
+            "<sec:CaptionInfo sec:type=\"srt\">$text</sec:CaptionInfo><sec:CaptionInfoEx sec:type=\"srt\">$text</sec:CaptionInfoEx>"
+        // LG's.
+        val beside = if (text == null) "" else " pv:subtitleFileType=\"SRT\" pv:subtitleFileUri=\"$text\""
+        val file = if (text == null) "" else "<res protocolInfo=\"http-get:*:text/srt:*\">$text</res>"
         return "<DIDL-Lite xmlns=\"urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"" +
-            " xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\">" +
+            " xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\"$names>" +
             "<item id=\"0\" parentID=\"-1\" restricted=\"1\">" +
             "<dc:title>${Soap.escape(media.title.ifBlank { "OpenTV" })}</dc:title>" +
-            "<upnp:class>$kind</upnp:class>" +
-            "<res protocolInfo=\"http-get:*:${media.contentType}:${features(media.seekable)}\"$lasts>${Soap.escape(media.url)}</res>" +
+            "<upnp:class>$kind</upnp:class>$captions" +
+            "<res protocolInfo=\"http-get:*:${media.contentType}:${features(media.seekable)}\"$lasts$beside>${Soap.escape(media.url)}</res>$file" +
             "</item></DIDL-Lite>"
     }
 

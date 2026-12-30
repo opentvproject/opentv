@@ -6,16 +6,19 @@
 package app.opentv.recording
 
 import app.opentv.data.model.Programme
+import app.opentv.data.model.Recording
+import app.opentv.data.model.RecordingStatus
 import app.opentv.data.model.SeriesRule
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
+import kotlin.math.abs
 
 /**
- * What a recurring rule records: which guide entries a series link matches, and when a time slot
- * falls. Pure, so the matching can be tested without a database or a clock.
+ * What a recurring rule records: which guide entries a series link matches, which of its recordings are of
+ * which airing, and when a time slot falls. Pure, so the matching can be tested without a database or a clock.
  */
 object RecurringRules {
 
@@ -49,6 +52,52 @@ object RecurringRules {
         if (rule.isSlot || rule.titleKey.isEmpty()) return false
         return titleKey(programme.title) == rule.titleKey || legacyTitleKey(programme.title) == rule.titleKey
     }
+
+    /**
+     * [programmes] with each airing in them once. Guides differ by a few minutes, and one has two episodes
+     * where another has a long one: what shares more than half of its time with an earlier one is the same.
+     */
+    fun once(programmes: List<Programme>): List<Programme> = programmes.fold(emptyList()) { kept, next ->
+        val known = kept.any { one ->
+            val shared = minOf(one.endUtcMillis, next.endUtcMillis) - maxOf(one.startUtcMillis, next.startUtcMillis)
+            shared * 2 > minOf(one.lengthMillis, next.lengthMillis)
+        }
+        if (known) kept else kept + next
+    }
+
+    private val Programme.lengthMillis get() = endUtcMillis - startUtcMillis
+
+    /** How much longer than its programme a recording is, as the viewer wants it, before and after. */
+    data class Padding(val earlyMillis: Long, val lateMillis: Long) {
+        /**
+         * When the programme that [recording] was made for begins. A booking is for a little earlier. One that
+         * was made while its programme was on already is not, and nothing tells which of the two it was.
+         */
+        private fun beginnings(recording: Recording): List<Long> = listOfNotNull(
+            recording.scheduledStartMillis + earlyMillis,
+            recording.scheduledStartMillis.takeIf { recording.status != RecordingStatus.SCHEDULED },
+        )
+
+        /** Whether [recording] has just the time that one of [airing] has to have. */
+        fun fits(recording: Recording, airing: Programme): Boolean = airing.startUtcMillis in beginnings(recording)
+
+        /** Whether [recording] begins and ends about when one of [airing] would. */
+        fun nearly(recording: Recording, airing: Programme): Boolean {
+            val near = airing.lengthMillis / 2
+            return beginnings(recording).any { abs(it - airing.startUtcMillis) < near } &&
+                abs(recording.scheduledEndMillis - lateMillis - airing.endUtcMillis) < near
+        }
+    }
+
+    /**
+     * Those of a rule's recordings ([made]) that are of [airing]: at its time, or at one nearby where the
+     * guide has nothing any more, because it had [airing] there until now. Where that isn't clear, it is
+     * none of [airing]'s: an episode that is recorded twice is better than one that isn't.
+     */
+    fun recordingsOf(airing: Programme, airings: List<Programme>, made: List<Recording>, padding: Padding): List<Recording> =
+        made.filter { recording ->
+            padding.fits(recording, airing) || padding.nearly(recording, airing) && airings.none { padding.fits(recording, it) }
+        }
 
     /** One time a slot rule records. */
     data class Occurrence(val startMillis: Long, val endMillis: Long)

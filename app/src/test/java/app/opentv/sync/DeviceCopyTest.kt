@@ -13,6 +13,7 @@ import app.opentv.backup.BackupSource
 import app.opentv.data.model.SourceKind
 import com.google.common.truth.Truth.assertThat
 import java.io.Closeable
+import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.CopyOnWriteArrayList
@@ -172,7 +173,7 @@ class DeviceCopyTest {
 
     /** Passes everything on, and keeps it. */
     private class Wire(private val host: String, private val to: Int) : Closeable {
-        private val socket = ServerSocket(0)
+        private val socket = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
         val port = socket.localPort
         private val bytes = java.io.ByteArrayOutputStream()
 

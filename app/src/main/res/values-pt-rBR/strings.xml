@@ -130,6 +130,14 @@
     <string name="guide_favourite_removed">“%1$s” removido dos favoritos</string>
     <string name="guide_record_now_playing">●  Gravar o programa atual</string>
     <string name="guide_later_header">Mais tarde — gravar ou lembrar</string>
+    <string name="guide_hide_channel">Ocultar canal</string>
+    <string name="guide_hide_confirm_title">Ocultar %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Ele é um dos seus favoritos, então também vai sair dos Favoritos.</string>
+    <string name="guide_hide_confirm_recording">Você está gravando este canal agora. Ocultá-lo não interrompe a gravação.</string>
+    <string name="guide_hide_confirm_action">Ocultar mesmo assim</string>
+    <string name="guide_channel_hidden">%1$s ocultado de %2$s. Agora em %3$s. Restaure-o em Configurações → Canais.</string>
+    <string name="guide_channel_hidden_no_category">%1$s ocultado. Agora em %2$s. Restaure-o em Configurações → Canais.</string>
+    <string name="guide_channel_hidden_last">%1$s ocultado. Restaure-o em Configurações → Canais.</string>
     <string name="guide_catchup_earlier">Anteriores — assistir desde o início</string>
     <string name="catchup_yesterday">Ontem %1$s</string>
     <string name="guide_no_info">Sem informações de programação</string>
@@ -228,6 +236,16 @@
     <string name="player_aspect_fill">Preencher</string>
     <string name="player_aspect_stretch">Esticar</string>
     <string name="player_aspect_ratio_title">Proporção da imagem</string>
+    <string name="player_skipped_title">%1$s foi pulado</string>
+    <string name="player_skipped_body">O canal não iniciou.</string>
+    <string name="player_skipped_copy_title">Alterado para outra versão</string>
+    <string name="player_skipped_copy_body">A anterior não iniciou.</string>
+    <string name="player_decoder_title">Decodificador deste canal</string>
+    <string name="player_decoder_default">Como nas configurações</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Para um canal que trava ou mostra a imagem errada. O canal recomeça quando você muda isso. Se o seu dispositivo não conseguir reproduzi-lo assim, ele usa o outro.</string>
+    <string name="player_decoder_now">Em uso agora: %1$s</string>
     <string name="player_none_available">Nenhum disponível</string>
     <string name="player_subtitles_off">Desativadas</string>
     <string name="player_audio_off">Desativado</string>
@@ -357,6 +375,9 @@
     <string name="settings_size_preview_sport">Futebol ao vivo</string>
     <string name="settings_size_preview_rotate">Gire a tela na horizontal para ver uma prévia do guia nesses tamanhos.</string>
     <string name="settings_section_content">Conteúdo</string>
+    <string name="settings_live_clock">Relógio na TV ao vivo</string>
+    <string name="live_clock_left">Canto superior esquerdo</string>
+    <string name="live_clock_right">Canto superior direito</string>
     <string name="settings_content_note">Oculte o que você não assiste. Seções ocultas não são sincronizadas, então as atualizações ficam mais rápidas.</string>
     <string name="settings_content_hide_title">Ocultar %1$s?</string>
     <string name="settings_content_hide_body">A aba e os resultados na Busca serão ocultados, e ela não será sincronizada. Você pode ativá-la de novo em Configurações → Conteúdo.</string>
@@ -385,7 +406,7 @@
     <string name="settings_channel_numbers_title">Números dos canais</string>
     <string name="settings_channel_numbers_subtitle">Um número na frente de cada canal. Se o seu provedor não informar nenhum, o OpenTV conta os canais da lista. Enquanto assiste, digite um número no controle remoto para ir a esse canal.</string>
     <string name="settings_guide_goes_round_title">Pular do último canal para o primeiro</string>
-    <string name="settings_guide_goes_round_subtitle">No guia, Baixo no último canal leva ao primeiro, e Cima no primeiro leva ao último. Para chegar aos botões acima do guia, pressione Direita e depois Cima.</string>
+    <string name="settings_guide_goes_round_subtitle">No guia e na lista de canais do player, Baixo no último canal leva ao primeiro, e Cima no primeiro leva ao último. Para chegar aos botões acima do guia, pressione Direita e depois Cima.</string>
     <string name="settings_live_preview_title">Prévia ao vivo no guia</string>
     <string name="settings_live_preview_subtitle">Reproduz a TV ao vivo no painel de prévia. Desative esta opção se o guia apresentar travamentos em dispositivos mais antigos.</string>
     <string name="settings_preview_sound_title">Áudio da prévia</string>
@@ -404,7 +425,7 @@
     <string name="settings_external_player_title">Reproduzir canais em um player externo</string>
     <string name="settings_external_player_subtitle">Ao selecionar um canal ao vivo, ele será aberto no seu aplicativo de vídeo padrão (VLC, MX Player…) em vez do player integrado. Mantenha um canal pressionado para selecionar “Assistir no OpenTV”.</string>
     <string name="settings_start_favourites_title">Abrir TV ao vivo nos favoritos</string>
-    <string name="settings_start_favourites_subtitle">Inicia na lista de favoritos em vez da primeira categoria. Quando o aplicativo abre diretamente em um canal favorito, a lista de canais do player também exibe seus favoritos.</string>
+    <string name="settings_start_favourites_subtitle">A TV ao vivo abre nos seus favoritos em vez da categoria do último canal que você viu. Quando o aplicativo abre diretamente em um canal favorito, a lista de canais do player também exibe seus favoritos.</string>
     <string name="settings_resume_subtitle">Abre o aplicativo diretamente no último canal assistido, em vez do guia. Pressione Voltar para acessar o guia.</string>
     <string name="settings_invert_channel_keys_title">Inverter botões de mudança de canal</string>
     <string name="settings_invert_channel_keys_subtitle">Inverte as funções dos botões CH+ e CH- do controle remoto da TV.</string>
@@ -597,6 +618,9 @@
     <string name="about_up_to_date">Você está utilizando a versão mais recente.</string>
     <string name="about_checking">Verificando…</string>
     <string name="about_check_updates">Verificar atualizações</string>
+    <string name="about_tell_updates_title">Avisar sobre novas versões</string>
+    <string name="about_tell_updates_note">Se isto estiver desativado, o OpenTV só avisa sobre atualizações importantes, como correções de segurança. Você sempre pode verificar aqui por conta própria.</string>
+    <string name="update_important_note">Esta atualização é importante, por exemplo, para a segurança. Por isso você a vê, mesmo sem querer avisos sobre novas versões.</string>
     <string name="about_what_is_title">O que é o OpenTV</string>
     <string name="about_tmdb_credit">As imagens e informações de filmes e séries são fornecidas pelo TMDB. Este produto utiliza a API do TMDB, mas não é endossado nem certificado pelo TMDB.</string>
     <string name="about_what_is_body">Um player de IPTV gratuito e de código aberto para Android TV, Fire TV e celulares. É apenas um player — não fornece canais; você conecta o serviço que já assina. Nenhuma informação inserida sai do seu dispositivo, exceto para comunicação com seu próprio provedor.</string>
@@ -1066,6 +1090,8 @@
     <string name="livetv_section_zapping">Troca de canal</string>
     <string name="livetv_zap_delay_title">Espera antes de sintonizar</string>
     <string name="livetv_zap_delay_note">O nome do canal muda na hora; a imagem espera esse tempo por outro toque, então segurar CH+ por dez canais abre só aquele em que você parar. Mais curto parece mais ágil; mais longo poupa um aparelho lento.</string>
+    <string name="livetv_skip_dead_title">Pular canais que não iniciam</string>
+    <string name="livetv_skip_dead_note">Quando um canal não inicia, o OpenTV tenta outra versão dele, se você tiver uma, e depois passa para o próximo canal. Ele para depois de 10 seguidos, e antes disso se não for possível acessar o seu provedor.</string>
     <string name="livetv_zap_keys_note">Em tela cheia: Cima/Baixo (a menos que tenham outra função atribuída) ou CH+/CH− trocam de canal, as teclas numéricas digitam o número de um canal e a tecla Último do controle remoto (ou o botão Último canal na barra) volta ao canal anterior. O botão Número abre um teclado numérico.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Botões do controle remoto</string>
@@ -1271,6 +1297,8 @@
     <string name="cast_playing_on">Reproduzindo em %1$s</string>
     <string name="cast_stop">Parar transmissão</string>
     <string name="cast_watch_here">Assistir aqui</string>
+    <string name="cast_subtitles_failed">Não foi possível mostrar essas legendas em %1$s.</string>
+    <string name="cast_subtitles_inside">As legendas dentro do próprio arquivo do filme não podem ser ativadas daqui. Em vez disso, carregue um arquivo de legenda.</string>
     <string name="cast_keep_phone">Mantenha este celular no Wi-Fi. Ele está passando a transmissão para a TV.</string>
     <string name="cast_fail_unreachable">Não foi possível conectar a %1$s.</string>
     <string name="cast_fail_provider">Seu provedor não enviou a transmissão.</string>
@@ -1568,4 +1596,23 @@
     <string name="guide_tap_again">Toque de novo para assistir</string>
     <string name="settings_description_first_title">Mostrar a descrição primeiro</string>
     <string name="settings_description_first_subtitle">Ao tocar em um canal no guia, ou pressionar OK nele, você vê primeiro o que está passando e do que se trata. Toque nele ou pressione OK de novo para assistir.</string>
+    <string name="settings_vod_clock">Relógio durante filmes e séries</string>
+    <string name="vod_clock_left">Canto superior esquerdo</string>
+    <string name="vod_clock_right">Canto superior direito</string>
+    <string name="lite_mode_title">Modo leve</string>
+    <string name="lite_mode_subtitle">Para um dispositivo com pouca memória. O guia não mostra imagem em movimento, as atualizações esperam enquanto você assiste e a Multitela para em dois canais.</string>
+    <string name="lite_mode_guide_note">Com o modo leve ativado, o guia não mostra imagem em movimento.</string>
+    <string name="lite_mode_notice_title">O modo leve está ativado</string>
+    <string name="lite_mode_notice_body">Este dispositivo tem pouca memória. Para o OpenTV continuar rápido, o guia não mostra imagem em movimento aqui e as atualizações esperam enquanto você assiste. Você pode mudar isso quando quiser nas configurações, em “%1$s”.</string>
+    <string name="lite_mode_notice_off">Desativar</string>
+    <string name="crash_notice_title">O OpenTV fechou de forma inesperada</string>
+    <string name="crash_notice_body">Há neste dispositivo uma nota sobre o que aconteceu. Se você a enviar ao projeto, a falha poderá ser encontrada. Nada é enviado sozinho.</string>
+    <string name="crash_notice_show">Mostrar a nota</string>
+    <string name="crash_about_title">Se o OpenTV fechar de forma inesperada</string>
+    <string name="crash_about_body">O aplicativo anota o que aconteceu. A nota fica neste dispositivo até você enviá-la ou excluí-la.</string>
+    <string name="crash_about_none">No momento não há nenhuma nota.</string>
+    <string name="crash_report_title">O que aconteceu</string>
+    <string name="crash_report_hint">Endereços, nomes e senhas foram retirados. Leia a nota antes de enviá-la.</string>
+    <string name="crash_report_scan">Escaneie isto com o celular: o GitHub abre um relato de bug com a nota já preenchida. Nada é enviado até você enviar por lá.</string>
+    <string name="crash_report_github">Relatar no GitHub</string>
 </resources>

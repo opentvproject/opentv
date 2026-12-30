@@ -70,6 +70,10 @@ import app.opentv.core.SizePercent
 import app.opentv.core.findActivity
 import app.opentv.ui.COMPACT_WIDTH_DP
 import app.opentv.ui.Tab
+import app.opentv.ui.channels.GuideDays
+import app.opentv.ui.channels.HalfHours
+import app.opentv.ui.channels.TodayAndTime
+import java.util.Calendar
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -366,28 +370,23 @@ private val PROGRAMME_MINUTES = listOf(30, 60, 45, 90, 30, 120, 60)
 private fun MiniGuide(fit: GuideFit.Layout, r: Float, heights: GuideFit.Heights) {
     val titles = placeholderProgrammes()
     val rows = fit.rowsFit + 2
+    // This evening: the news in the pane above began at 20:00, and its bar is 40 % along.
+    val from = remember {
+        Calendar.getInstance().run {
+            set(get(Calendar.YEAR), get(Calendar.MONTH), get(Calendar.DAY_OF_MONTH), 20, 0, 0)
+            timeInMillis
+        }
+    }
     Column(
         Modifier
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp)
             .wrapContentHeight(Alignment.Top, unbounded = true),
     ) {
-        // Half-hour labels, starting at the hour the window opens on.
         Row(Modifier.fillMaxWidth().height(heights.timeHeaderDp.dp).clipToBounds()) {
-            Box(Modifier.width(GuideFit.CHANNEL_COLUMN_DP.dp))
+            TodayAndTime(from + 24 * 60_000L, Modifier.width(GuideFit.CHANNEL_COLUMN_DP.dp).fillMaxHeight())
             Row(Modifier.wrapContentWidth(Alignment.Start, unbounded = true)) {
-                repeat(12) { i ->
-                    Box(
-                        Modifier.width((30 * GuideFit.MINUTE_DP).dp).fillMaxHeight().padding(start = 6.dp),
-                        contentAlignment = Alignment.CenterStart,
-                    ) {
-                        Text(
-                            "%02d:%02d".format((20 + i / 2) % 24, if (i % 2 == 0) 0 else 30),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+                HalfHours(from, GuideDays.dayOf(from), count = 12, height = heights.timeHeaderDp.dp)
             }
         }
         // Every row where it is in the real guide. One below the other, each would be rounded to a

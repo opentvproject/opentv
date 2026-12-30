@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Tidak ada pemutar eksternal terpasang</string>
     <string name="guide_record_now_playing">●  Rekam yang sedang tayang</string>
     <string name="guide_later_header">Nanti — rekam atau ingatkan</string>
+    <string name="guide_hide_channel">Sembunyikan saluran</string>
+    <string name="guide_hide_confirm_title">Sembunyikan %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Saluran ini salah satu favorit Anda, jadi juga akan keluar dari Favorit.</string>
+    <string name="guide_hide_confirm_recording">Anda sedang merekamnya. Menyembunyikannya tidak menghentikan rekaman.</string>
+    <string name="guide_hide_confirm_action">Tetap sembunyikan</string>
+    <string name="guide_channel_hidden">%1$s disembunyikan dari %2$s. Sekarang di %3$s. Pulihkan di Pengaturan → Saluran.</string>
+    <string name="guide_channel_hidden_no_category">%1$s disembunyikan. Sekarang di %2$s. Pulihkan di Pengaturan → Saluran.</string>
+    <string name="guide_channel_hidden_last">%1$s disembunyikan. Pulihkan di Pengaturan → Saluran.</string>
     <string name="guide_no_info">Tidak ada info panduan</string>
     <string name="guide_next_prefix">Berikutnya  %1$s  %2$s</string>
     <string name="guide_loading_channels">Memuat saluran Anda</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Isi</string>
     <string name="player_aspect_stretch">Regangkan</string>
     <string name="player_aspect_ratio_title">Rasio aspek</string>
+    <string name="player_skipped_title">%1$s dilewati</string>
+    <string name="player_skipped_body">Saluran tidak mau mulai.</string>
+    <string name="player_skipped_copy_title">Beralih ke salinan lain</string>
+    <string name="player_skipped_copy_body">Yang sebelumnya tidak mau mulai.</string>
+    <string name="player_decoder_title">Decoder untuk saluran ini</string>
+    <string name="player_decoder_default">Seperti di pengaturan</string>
+    <string name="player_decoder_hardware">Perangkat keras</string>
+    <string name="player_decoder_software">Perangkat lunak</string>
+    <string name="player_decoder_note">Untuk saluran yang tersendat atau gambarnya salah. Saluran dimulai ulang saat Anda mengubah ini. Jika perangkat Anda tidak bisa memutarnya dengan cara itu, yang lain akan digunakan.</string>
+    <string name="player_decoder_now">Sedang digunakan: %1$s</string>
     <string name="player_none_available">Tidak ada yang tersedia</string>
     <string name="player_subtitles_off">Nonaktif</string>
     <string name="player_audio_off">Nonaktif</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Terang</string>
     <string name="settings_theme_note">Perangkat TV tetap gelap pada \"Ikuti sistem\". Pilih Gelap atau Terang untuk memaksanya.</string>
     <string name="settings_section_content">Konten</string>
+    <string name="settings_live_clock">Jam di TV langsung</string>
+    <string name="live_clock_left">Kiri atas</string>
+    <string name="live_clock_right">Kanan atas</string>
     <string name="settings_content_note">Sembunyikan yang tidak Anda tonton. Bagian yang disembunyikan tidak disinkronkan, jadi pembaruan lebih cepat.</string>
     <string name="settings_content_hide_title">Sembunyikan %1$s?</string>
     <string name="settings_content_hide_body">Tab dan hasilnya di Cari akan disembunyikan, dan tidak akan disinkronkan. Anda bisa menyalakannya lagi di Pengaturan → Konten.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Nomor saluran</string>
     <string name="settings_channel_numbers_subtitle">Nomor di depan setiap saluran. Jika penyedia Anda tidak memberikannya, OpenTV menghitung saluran dalam daftar. Saat menonton, ketik nomor di remote untuk pindah ke saluran itu.</string>
     <string name="settings_guide_goes_round_title">Lompat dari saluran terakhir ke pertama</string>
-    <string name="settings_guide_goes_round_subtitle">Di panduan, Bawah pada saluran terakhir menuju saluran pertama, dan Atas pada saluran pertama menuju yang terakhir. Untuk tombol di atas panduan, tekan Kanan lalu Atas.</string>
+    <string name="settings_guide_goes_round_subtitle">Di panduan dan di daftar saluran pemutar, Bawah pada saluran terakhir menuju saluran pertama, dan Atas pada saluran pertama menuju yang terakhir. Untuk tombol di atas panduan, tekan Kanan lalu Atas.</string>
     <string name="settings_live_preview_title">Pratinjau langsung di panduan</string>
     <string name="settings_live_preview_subtitle">Putar TV langsung di panel pratinjau. Matikan jika panduan tersendat di perangkat lama.</string>
     <string name="settings_preview_sound_title">Suara pratinjau</string>
@@ -333,6 +354,9 @@
     <string name="about_up_to_date">Anda menggunakan versi terbaru.</string>
     <string name="about_checking">Memeriksa…</string>
     <string name="about_check_updates">Periksa pembaruan</string>
+    <string name="about_tell_updates_title">Beri tahu saya tentang versi baru</string>
+    <string name="about_tell_updates_note">Jika dimatikan, OpenTV hanya memberi tahu Anda tentang pembaruan penting, misalnya perbaikan keamanan. Anda selalu bisa memeriksanya sendiri di sini.</string>
+    <string name="update_important_note">Pembaruan ini penting, misalnya untuk keamanan. Karena itu Anda melihatnya meskipun tidak ingin diberi tahu tentang versi baru.</string>
     <string name="about_what_is_title">Apa ini</string>
     <string name="about_what_is_body">Pemutar IPTV gratis dan sumber terbuka untuk Android TV, Fire TV, dan ponsel. Ini hanya pemutar — tidak menyediakan saluran; Anda menghubungkan layanan yang sudah Anda bayar. Tidak ada yang Anda masukkan yang keluar dari perangkat Anda kecuali untuk berkomunikasi dengan penyedia Anda sendiri.</string>
     <string name="about_built_open_title">Dibangun secara terbuka</string>
@@ -677,7 +701,7 @@
     <string name="settings_external_player_title">Putar saluran di pemutar eksternal</string>
     <string name="settings_external_player_subtitle">Memilih saluran langsung akan membukanya di aplikasi video default Anda (VLC, MX Player…) alih-alih pemutar bawaan. Tekan lama saluran untuk \"Tonton di OpenTV\".</string>
     <string name="settings_start_favourites_title">Buka TV Langsung di Favorit</string>
-    <string name="settings_start_favourites_subtitle">Mulai di daftar Favorit Anda, bukan di kategori pertama. Saat aplikasi langsung membuka saluran favorit, daftar saluran di pemutar juga menampilkan favorit Anda.</string>
+    <string name="settings_start_favourites_subtitle">TV Langsung terbuka di favorit Anda, bukan di kategori saluran yang terakhir Anda tonton. Saat aplikasi langsung membuka saluran favorit, daftar saluran di pemutar juga menampilkan favorit Anda.</string>
     <string name="settings_invert_channel_keys_title">Balik tombol ganti saluran</string>
     <string name="settings_invert_channel_keys_subtitle">Tukar arah tombol CH+ dan CH- pada remote TV.</string>
     <string name="settings_buffer_title">Buffer pemutaran</string>
@@ -992,6 +1016,8 @@
     <string name="livetv_section_zapping">Ganti saluran</string>
     <string name="livetv_zap_delay_title">Jeda sebelum memutar</string>
     <string name="livetv_zap_delay_note">Nama saluran langsung berubah; gambar menunggu selama ini untuk tekanan berikutnya, jadi menahan CH+ melewati sepuluh saluran hanya membuka saluran tempat Anda berhenti. Lebih singkat terasa lebih gesit; lebih lama lebih ramah untuk perangkat yang lambat.</string>
+    <string name="livetv_skip_dead_title">Lewati saluran yang tidak mau mulai</string>
+    <string name="livetv_skip_dead_note">Saat suatu saluran tidak mau mulai, OpenTV mencoba salinan lainnya jika Anda punya, lalu lanjut ke saluran berikutnya. Berhenti setelah 10 kali berturut-turut, dan lebih cepat jika penyedia Anda tidak dapat dijangkau.</string>
     <string name="livetv_zap_keys_note">Dalam layar penuh: Atas/Bawah (kecuali diberi fungsi lain) atau CH+/CH− mengganti saluran, tombol angka mengetik nomor saluran, dan tombol Last di remote (atau tombol Saluran sebelumnya di bilah) kembali ke saluran sebelumnya. Tombol Nomor membuka papan angka.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tombol remote</string>
@@ -1194,6 +1220,8 @@
     <string name="cast_playing_on">Diputar di %1$s</string>
     <string name="cast_stop">Hentikan transmisi</string>
     <string name="cast_watch_here">Tonton di sini</string>
+    <string name="cast_subtitles_failed">Subtitel itu tidak dapat ditampilkan di %1$s.</string>
+    <string name="cast_subtitles_inside">Subtitel di dalam file filmnya sendiri tidak bisa dinyalakan dari sini. Muat file subtitel sebagai gantinya.</string>
     <string name="cast_keep_phone">Biarkan ponsel ini tetap di Wi-Fi. Ponsel meneruskan streaming ke TV Anda.</string>
     <string name="cast_fail_unreachable">Tidak dapat terhubung ke %1$s.</string>
     <string name="cast_fail_provider">Penyedia Anda tidak mengirim streaming.</string>
@@ -1491,4 +1519,23 @@
     <string name="guide_tap_again">Ketuk lagi untuk memutar</string>
     <string name="settings_description_first_title">Tampilkan deskripsi dahulu</string>
     <string name="settings_description_first_subtitle">Saat Anda mengetuk saluran di panduan, atau menekan OK, Anda melihat dahulu acara yang sedang tayang dan isinya. Ketuk atau tekan OK sekali lagi untuk memutarnya.</string>
+    <string name="settings_vod_clock">Jam saat menonton film dan serial</string>
+    <string name="vod_clock_left">Kiri atas</string>
+    <string name="vod_clock_right">Kanan atas</string>
+    <string name="lite_mode_title">Mode ringan</string>
+    <string name="lite_mode_subtitle">Untuk perangkat dengan memori kecil. Panduan tidak menampilkan gambar bergerak, pembaruan menunggu selama Anda menonton, dan Multiview berhenti di dua saluran.</string>
+    <string name="lite_mode_guide_note">Selama mode ringan aktif, panduan tidak menampilkan gambar bergerak.</string>
+    <string name="lite_mode_notice_title">Mode ringan aktif</string>
+    <string name="lite_mode_notice_body">Memori perangkat ini kecil. Agar OpenTV tetap cepat, panduan tidak menampilkan gambar bergerak di sini, dan pembaruan menunggu selama Anda menonton. Anda bisa mengubahnya kapan saja di setelan, di bagian “%1$s”.</string>
+    <string name="lite_mode_notice_off">Nonaktifkan</string>
+    <string name="crash_notice_title">OpenTV tertutup tiba-tiba</string>
+    <string name="crash_notice_body">Di perangkat ini ada catatan tentang apa yang terjadi. Jika Anda mengirimkannya ke proyek, kesalahannya bisa ditemukan. Tidak ada yang dikirim dengan sendirinya.</string>
+    <string name="crash_notice_show">Tampilkan catatan</string>
+    <string name="crash_about_title">Jika OpenTV tertutup tiba-tiba</string>
+    <string name="crash_about_body">Aplikasi mencatat apa yang terjadi. Catatan itu tetap di perangkat ini sampai Anda mengirim atau menghapusnya.</string>
+    <string name="crash_about_none">Saat ini tidak ada catatan.</string>
+    <string name="crash_report_title">Apa yang terjadi</string>
+    <string name="crash_report_hint">Alamat, nama, dan kata sandi sudah dihapus. Baca dulu catatannya sebelum mengirim.</string>
+    <string name="crash_report_scan">Pindai ini dengan ponsel Anda: GitHub membuka laporan bug yang sudah berisi catatan ini. Tidak ada yang dikirim sampai Anda mengirimnya di sana.</string>
+    <string name="crash_report_github">Laporkan di GitHub</string>
 </resources>

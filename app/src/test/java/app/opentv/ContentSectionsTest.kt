@@ -25,6 +25,7 @@ import app.opentv.data.repo.EpgRepository
 import app.opentv.testing.TestCatalog
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import org.junit.After
@@ -204,9 +205,9 @@ class ContentSectionsTest {
             ),
         )
         val visible = catalog.observeVisible().first()
-        assertThat(epg.searchProgrammes("harbour", now, visible)).isNotEmpty()
+        assertThat(epg.searchProgrammes("harbour", now, visible).last()).isNotEmpty()
 
         settings.setLiveEnabled(false)
-        assertThat(epg.searchProgrammes("harbour", now, visible)).isEmpty()
+        assertThat(epg.searchProgrammes("harbour", now, visible).last()).isEmpty()
     }
 }

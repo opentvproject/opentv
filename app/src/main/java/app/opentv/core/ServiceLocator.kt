@@ -211,7 +211,7 @@ object ServiceLocator {
         }
 
         /** Sending what's playing to a Chromecast or Google TV on the same Wi-Fi. */
-        val castManager: app.opentv.cast.CastManager by lazy { app.opentv.cast.CastManager(appContext, streamingHttpClient) }
+        val castManager: app.opentv.cast.CastManager by lazy { app.opentv.cast.CastManager(appContext, streamingHttpClient, look = settings.subtitleLook) }
 
         val xtreamApi: XtreamApi by lazy { XtreamApi(httpClient) }
 
@@ -340,6 +340,7 @@ object ServiceLocator {
                     mediaServers.ask(source) { programmes(it, feedId, from, to) }
                 },
                 tunerGuide = { hdHomeRun.guideAddress(it) },
+                programmeChanges = database.invalidationTracker.createFlow("programmes", "epg_feeds"),
             )
         }
 

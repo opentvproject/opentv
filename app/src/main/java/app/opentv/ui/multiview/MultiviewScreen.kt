@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -153,7 +152,7 @@ fun MultiviewScreen(
     val device = remember { MultiviewCapability.probe(context) }
     val maxTiles = remember { MultiviewCapability.maxTiles(device) }
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
-    val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient, graph.sound) }
+    val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient, graph.sound, maxTiles) }
     val playlistMode by settings.playlistMode.collectAsState()
     val savedLayouts by store.saved.collectAsState()
     val invertChannelKeys by settings.invertChannelKeys.collectAsState()
@@ -243,7 +242,7 @@ fun MultiviewScreen(
         if (graph.settings.needsPin(channel)) return
         val source = graph.sourceRepository.byId(channel.sourceId)
         controller.play(
-            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName(rawNames)),
+            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName(rawNames), decoder = graph.settings.decoderFor(channel)),
             debounce = false,
         )
     }
@@ -343,6 +342,10 @@ fun MultiviewScreen(
     LaunchedEffect(started, dialog) { remoteBackDown = false; press.reset() }
 
     fun activate(index: Int) {
+        if (state.count == 0) {
+            dialog = MvDialog.Picker(null)
+            return
+        }
         val from = swapFrom
         if (from != null) {
             update(state.copy(focused = index).swap(from, index))
@@ -379,7 +382,6 @@ fun MultiviewScreen(
     fun finishPress(key: Key, held: Boolean) {
         when {
             key == Key.DirectionCenter || key == Key.Enter || key == Key.NumPadEnter -> when {
-                state.count == 0 -> dialog = MvDialog.Picker(null)
                 beforeEdit != null -> {
                     update(state)
                     beforeEdit = null
@@ -554,12 +556,10 @@ fun MultiviewScreen(
                             dialog = MvDialog.TileMenu
                         }
                     },
-                    modifier = (if (pip) {
-                        Modifier.align(AbsoluteAlignment.TopLeft)
-                            .absoluteOffset(maxWidth * rect.left, maxHeight * rect.top)
-                    } else {
-                        Modifier.offset(maxWidth * rect.left, maxHeight * rect.top)
-                    })
+                    // From the left in every language: the arrow keys go by these places.
+                    modifier = Modifier
+                        .align(AbsoluteAlignment.TopLeft)
+                        .absoluteOffset(x = maxWidth * rect.left, y = maxHeight * rect.top)
                         .size(maxWidth * rect.width, maxHeight * rect.height),
                 )
             }
@@ -692,6 +692,7 @@ private class TilePlayers(
     private val scope: CoroutineScope,
     private val httpClient: OkHttpClient,
     private val sound: SoundKeeper,
+    private val maxTiles: Int,
 ) {
     private val byChannel = mutableStateMapOf<Long, PlayerController>()
     private val free = ArrayDeque<PlayerController>()
@@ -708,9 +709,7 @@ private class TilePlayers(
                 httpClient = httpClient,
                 sound = sound,
                 subtitlesEnabled = false,
-                // Short buffers: four deep live buffers is more memory than a TV box has to spare,
-                // and a tile is not where a viewer notices the odd stall.
-                preview = true,
+                multiviewSlots = maxTiles,
             )
             ).also { byChannel[channelId] = it }
 
@@ -798,7 +797,7 @@ private fun Tile(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        if (tileState.refused) tileState.message
+                        if (tileState.refused || tileState.formatError) tileState.message
                         else stringResource(if (connectionLimit) R.string.mv_tile_limit else R.string.mv_tile_failed),
                         color = Color.White,
                         style = MaterialTheme.typography.bodyMedium,

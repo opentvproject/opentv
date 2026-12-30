@@ -74,4 +74,22 @@ class LazyListDpadPolicyTest {
         assertEquals(Step.PassThrough, LazyListDpadPolicy.bounded(0, -1, 6_000, 0..7))
         assertEquals(Step.PassThrough, LazyListDpadPolicy.bounded(-1, 1, 6_000, 0..7))
     }
+
+    @Test
+    fun pageStepsByWholeRowsAndClampsAtTheEnds() {
+        assertEquals(15, LazyListDpadPolicy.page(9, 1, 6, 1000, all))
+        assertEquals(9, LazyListDpadPolicy.page(15, -1, 6, 1000, all))
+        assertEquals(0, LazyListDpadPolicy.page(2, -1, 6, 1000, all))
+        assertEquals(999, LazyListDpadPolicy.page(998, 1, 6, 1000, all))
+        assertEquals(10, LazyListDpadPolicy.page(9, 1, 0, 1000, all))
+    }
+
+    @Test
+    fun pageSkipsHeadersAndTheNextArrowStartsAtTheNewItem() {
+        val rail: (Int) -> Boolean = { it != 0 && it != 4 }
+        val target = LazyListDpadPolicy.page(1, 1, 3, 20, rail)
+        assertEquals(5, target)
+        assertEquals(Step.Focus(6), LazyListDpadPolicy.owned(target, 1, 20, all, rail))
+        assertEquals(1, LazyListDpadPolicy.page(target, -1, 6, 20, rail))
+    }
 }

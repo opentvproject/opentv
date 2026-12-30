@@ -27,6 +27,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -107,6 +108,27 @@ class SportsGuideTest {
 
     private suspend fun titles() = read().map { it.title }
 
+    /** What a first start with this guide finds out. */
+    private suspend fun hasEntry(): Boolean = withTimeout(20_000) {
+        settings.sportsGuideMark = ""
+        settings.sportsUntilMillis = 0
+        val sports = sports()
+        val watching = scope.launch { sports.offered.collect { } }
+        while (settings.sportsGuideMark.isEmpty()) delay(5)
+        watching.cancel()
+        settings.sportsUntilMillis > now
+    }
+
+    @Test
+    fun `an empty sports schedule reads only the near days and one remaining range`() = runBlocking<Unit> {
+        guide(programme("harbour", "Evening news", 0, 90, category = "News"))
+        queries.clear()
+        withTimeout(20_000) {
+            assertThat(sports().schedule.first { it?.complete == true }!!.events).isEmpty()
+        }
+        assertThat(queries.count { "category NOT IN" in it }).isAtMost(2)
+    }
+
     /** Whether the guide itself has been read, and not only asked whether it has changed. */
     private fun guideWasRead() = queries.any { "category NOT IN" in it }
 
@@ -130,6 +152,22 @@ class SportsGuideTest {
         )
         assertThat(titles()).containsExactly("Northport v Southbay", "Tennis: Shoreline Open", "Golf: The Links Cup", "Sunday Social")
         assertThat(read().first { it.title.startsWith("Tennis") }.sport).isEqualTo(Sport.TENNIS)
+    }
+
+    @Test
+    fun `what two guides have at the same time counts once`() = runBlocking<Unit> {
+        val mine = db.epgFeeds().insert(EpgFeed(name = "Mine", url = "http://example.test/mine"))
+        val free = db.epgFeeds().insert(EpgFeed(name = "Free", url = "http://example.test/free", builtIn = true))
+        guide(
+            programme("harbour", "Northport v Southbay", 0, 120, feed = mine),
+            programme("harbour", "Cooking on the Quay", 120, 180, category = null, feed = mine),
+            programme("harbour", "Northport v Southbay", 5, 120, feed = free),
+            // An hour out, or the viewer's own guide is: in Live TV it is cooking at that time.
+            programme("harbour", "Tennis: Shoreline Open", 120, 180, feed = free),
+            programme("harbour", "Golf: The Links Cup", 130, 170, category = null, feed = free),
+            programme("harbour", "Rugby: Cape v Bay", 180, 280, feed = free),
+        )
+        assertThat(read().map { it.title to it.showings.size }).containsExactly("Northport v Southbay" to 1, "Rugby: Cape v Bay" to 1)
     }
 
     @Test
@@ -241,6 +279,7 @@ class SportsGuideTest {
             val first = sports()
             assertThat(first.offered.value).isFalse()
             assertThat(first.offered.first { it }).isTrue()
+            assertWithMessage("read for the page").that(first.schedule.value).isNull()
             assertThat(guideWasRead()).isTrue()
             assertThat(settings.sportsUntilMillis).isEqualTo(now + 90 * 60_000L)
 
@@ -249,7 +288,7 @@ class SportsGuideTest {
             val second = sports()
             assertThat(second.offered.value).isTrue()
             val watching = scope.launch { second.offered.collect { } }
-            kotlinx.coroutines.delay(400)
+            delay(400)
             assertThat(second.offered.value).isTrue()
             assertWithMessage("read again").that(guideWasRead()).isFalse()
 
@@ -259,7 +298,40 @@ class SportsGuideTest {
             assertThat(second.offered.first { !it }).isFalse()
             assertThat(guideWasRead()).isTrue()
             watching.cancel()
+
+            queries.clear()
+            val third = sports()
+            val watchingNone = scope.launch { third.offered.collect { } }
+            delay(400)
+            assertThat(third.offered.value).isFalse()
+            assertWithMessage("empty guide read again").that(guideWasRead()).isFalse()
+            watchingNone.cancel()
         }
+    }
+
+    @Test
+    fun `once the sport that was found is over, the same guide is searched for more, and at once`() = runBlocking<Unit> {
+        guide(programme("harbour", "Northport v Southbay", 0, 90))
+        assertThat(hasEntry()).isTrue()
+        settings.sportsUntilMillis = now - 1
+        withTimeout(20_000) {
+            val next = sports(settledMillis = 60_000)
+            assertThat(next.offered.value).isFalse()
+            assertThat(next.offered.first { it }).isTrue()
+        }
+        assertThat(settings.sportsUntilMillis).isEqualTo(now + 90 * 60_000L)
+    }
+
+    @Test
+    fun `a channel goes by the first of its guides that has anything on, and so do the page and its entry`() = runBlocking<Unit> {
+        db.channels().upsertAll(listOf(channel(6, "Coast", "s", "coast").copy(matchedEpgId = "other")))
+        guide(programme("coast", "The News", -60, -30, category = "News"), programme("other", "Northport v Southbay", 0, 90))
+        assertThat(titles()).containsExactly("Northport v Southbay")
+        assertThat(hasEntry()).isTrue()
+        // That guide is an hour early, so the news is still on.
+        settings.setEpgOffset("coast", 60)
+        assertThat(titles()).isEmpty()
+        assertThat(hasEntry()).isFalse()
     }
 
     @Test
@@ -341,5 +413,10 @@ class SportsGuideTest {
                 assertWithMessage(sql).that(steps.any { "programmes USING INTEGER PRIMARY KEY" in it }).isTrue()
             }
         }
+
+        // The entry only needs to know that there is any.
+        queries.clear()
+        assertThat(hasEntry()).isTrue()
+        assertThat(queries.count { "category NOT IN" in it }).isEqualTo(1)
     }
 }

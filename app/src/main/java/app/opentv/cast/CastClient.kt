@@ -5,6 +5,7 @@
  */
 package app.opentv.cast
 
+import app.opentv.core.SubtitleLook
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -18,6 +19,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
@@ -65,9 +67,20 @@ data class CastMedia(
     /** How far into the film the stream begins, and how long the film is, where only the phone knows. */
     val fromSeconds: Double = 0.0,
     val lengthSeconds: Double? = null,
-)
+    /** Opened, and left standing at its first picture. */
+    val paused: Boolean = false,
+    /** The subtitle files that go with it, and the number of the one that is on. */
+    val texts: List<Text> = emptyList(),
+    val textOn: Int? = null,
+    val look: SubtitleLook = SubtitleLook(),
+) {
+    data class Text(val number: Int, val url: String, val label: String?, val language: String?)
+}
 
 enum class CastPlayerState { IDLE, BUFFERING, PLAYING, PAUSED }
+
+/** One of the pictures, sounds or subtitles that a device has found in what it plays, or was given with it. */
+data class CastTrack(val number: Int, val isText: Boolean, val label: String?, val language: String?)
 
 data class CastStatus(
     val connected: Boolean = false,
@@ -82,11 +95,17 @@ data class CastStatus(
     val muted: Boolean = false,
     /** The device leaves volume to the television's own remote; a slider would do nothing. */
     val volumeFixed: Boolean = false,
+    /** What there is to choose from in what it plays, and the numbers of what is on. */
+    val tracks: List<CastTrack> = emptyList(),
+    val tracksOn: Set<Int> = emptySet(),
     /** The receiver refused the last thing we asked it to play. */
     val loadFailed: Boolean = false,
     /** The connection is over, and why: closed here, taken over by another app, or lost. */
     val ended: EndReason? = null,
 ) {
+    /** The subtitles in the stream itself, without the files that it was given beside that. */
+    val ownTexts: List<CastTrack> get() = tracks.filter { it.isText && it.number < CastTexts.FIRST }
+
     enum class EndReason { CLOSED, TAKEN_OVER, LOST }
 }
 
@@ -166,12 +185,19 @@ class CastClient(
     override suspend fun load(media: CastMedia): Boolean {
         val transport = transportId ?: return false
         mediaSessionId = null
-        _status.update { it.copy(loadFailed = false, idleReason = null, playerState = CastPlayerState.BUFFERING, positionSeconds = media.startSeconds, durationSeconds = null) }
+        _status.update {
+            it.copy(
+                loadFailed = false, idleReason = null, playerState = CastPlayerState.BUFFERING, positionSeconds = media.startSeconds, durationSeconds = null,
+                tracks = emptyList(), tracksOn = setOfNotNull(media.textOn),
+            )
+        }
         val reply = withContext(Dispatchers.IO) {
             val waiting = runCatching { request(transport, CastMessage.NS_MEDIA) {
                 put("type", "LOAD")
-                put("autoplay", true)
+                put("autoplay", !media.paused)
                 put("currentTime", media.startSeconds)
+                // Without a word about it none of ours is on, and of a stream's own whichever that says.
+                media.textOn?.let { put("activeTrackIds", numbers(listOf(it))) }
                 putJsonObject("media") {
                     put("contentId", media.url)
                     put("contentType", media.contentType)
@@ -184,6 +210,9 @@ class CastClient(
                             put("images", JsonArray(listOf(buildJsonObject { put("url", image) })))
                         }
                     }
+                    if (media.texts.isNotEmpty()) put("tracks", JsonArray(media.texts.map(::describe)))
+                    // For what the stream has of its own, too.
+                    textStyle(media.look)?.let { put("textTrackStyle", it) }
                 }
             } }.getOrNull() ?: return@withContext null
             withTimeoutOrNull(LOAD_TIMEOUT_MILLIS) { runCatching { waiting.await() }.getOrNull() }
@@ -194,14 +223,40 @@ class CastClient(
         return ok
     }
 
+    private fun describe(text: CastMedia.Text) = buildJsonObject {
+        put("trackId", text.number)
+        put("type", "TEXT")
+        put("subtype", "SUBTITLES")
+        put("trackContentId", text.url)
+        put("trackContentType", "text/vtt")
+        text.label?.let { put("name", it) }
+        // Has to be there for subtitles.
+        put("language", text.language ?: "und")
+    }
+
+    override suspend fun showText(number: Int?): Boolean {
+        val status = _status.value
+        // The list says everything that is to be on. What isn't subtitles stays as it is.
+        val on = status.tracksOn.filter { other -> status.tracks.any { it.number == other && !it.isText } } + listOfNotNull(number)
+        mediaCommand("EDIT_TRACKS_INFO") { put("activeTrackIds", numbers(on)) }
+        _status.update { it.copy(tracksOn = on.toSet()) }
+        return true
+    }
+
+    override suspend fun drawText(look: SubtitleLook) {
+        // There is no word for its own way. This is nearly every device's.
+        val style = textStyle(look) ?: textStyle(SubtitleLook(custom = true)) ?: return
+        mediaCommand("EDIT_TRACKS_INFO") { put("textTrackStyle", style) }
+    }
+
+    private fun numbers(tracks: List<Int>) = JsonArray(tracks.map { JsonPrimitive(it) })
+
     override suspend fun play() = mediaCommand("PLAY")
     override suspend fun pause() = mediaCommand("PAUSE")
     override suspend fun stopMedia() = mediaCommand("STOP")
 
-    override suspend fun seek(seconds: Double) = mediaCommand("SEEK") {
-        put("currentTime", seconds.coerceAtLeast(0.0))
-        put("resumeState", "PLAYBACK_START")
-    }
+    /** A film that is paused stays so, as nothing is said about that. */
+    override suspend fun seek(seconds: Double) = mediaCommand("SEEK") { put("currentTime", seconds.coerceAtLeast(0.0)) }
 
     override suspend fun setVolume(level: Double) = receiverCommand {
         put("type", "SET_VOLUME")
@@ -339,7 +394,11 @@ class CastClient(
             "BUFFERING" -> CastPlayerState.BUFFERING
             else -> CastPlayerState.IDLE
         }
-        val duration = (entry["media"] as? JsonObject)?.get("duration")?.jsonPrimitive?.doubleOrNull?.takeIf { it > 0 }
+        val media = entry["media"] as? JsonObject
+        val duration = media?.get("duration")?.jsonPrimitive?.doubleOrNull?.takeIf { it > 0 }
+        // Only said when it has changed.
+        val tracks = (media?.get("tracks") as? JsonArray)?.mapNotNull { (it as? JsonObject)?.let(::track) }
+        val tracksOn = (entry["activeTrackIds"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.intOrNull }?.toSet()
         _status.update {
             it.copy(
                 playerState = state,
@@ -347,9 +406,16 @@ class CastClient(
                 idleReason = if (state == CastPlayerState.IDLE) entry.string("idleReason") ?: it.idleReason else null,
                 positionSeconds = entry["currentTime"]?.jsonPrimitive?.doubleOrNull ?: it.positionSeconds,
                 durationSeconds = duration ?: it.durationSeconds,
+                tracks = tracks ?: it.tracks,
+                tracksOn = tracksOn ?: it.tracksOn,
                 loadFailed = it.loadFailed || (state == CastPlayerState.IDLE && entry.string("idleReason") == "ERROR"),
             )
         }
+    }
+
+    private fun track(json: JsonObject): CastTrack? {
+        val number = (json["trackId"] as? JsonPrimitive)?.intOrNull ?: return null
+        return CastTrack(number, json.string("type") == "TEXT", json.string("name")?.ifBlank { null }, json.string("language")?.ifBlank { null })
     }
 
     private fun heartbeatLoop() {
@@ -400,7 +466,7 @@ class CastClient(
         Thread(body, name).apply { isDaemon = true }.start()
     }
 
-    private fun JsonObject.string(key: String): String? = this[key]?.jsonPrimitive?.contentOrNull
+    private fun JsonObject.string(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull
 
     companion object {
         /** Google's Default Media Receiver: the stock player every Cast device has. */
