@@ -128,6 +128,8 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
 /** What the screen beside the side rail has to say about it. */
 @Stable
 internal class NavRailNeighbour {
+    var hasFocus by mutableStateOf(false)
+
     /**
      * Where d-pad RIGHT from the rail goes (LEFT, where the screen is mirrored). Null (the default)
      * leaves it to Compose's spatial search. Live TV sets it while its category rail is shut, so RIGHT
@@ -569,8 +571,8 @@ private fun NavRail(
     modifier: Modifier = Modifier,
 ) {
     // Expand whenever focus is anywhere inside the rail; collapse back to icons when it leaves.
-    var expanded by remember { mutableStateOf(false) }
     val neighbour = LocalNavRailNeighbour.current
+    val expanded = neighbour.hasFocus
     val width by animateDpAsState(
         targetValue = when {
             expanded -> RAIL_EXPANDED
@@ -602,7 +604,7 @@ private fun NavRail(
             .wrapContentWidth(Alignment.End, unbounded = true)
             .width(maxOf(width, RAIL_COLLAPSED))
             .focusGroup()
-            .onFocusChanged { expanded = it.hasFocus }
+            .onFocusChanged { neighbour.hasFocus = it.hasFocus }
             // Keep the rail clear of the screen edges. The system-bar inset covers phones/tablets;
             // the larger bottom margin covers TV overscan, which the system reports nothing for.
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
