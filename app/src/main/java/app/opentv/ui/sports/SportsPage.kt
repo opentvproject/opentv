@@ -63,6 +63,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -85,6 +86,7 @@ import app.opentv.ui.channels.QualityChip
 import app.opentv.ui.channels.RecordActionRow
 import app.opentv.ui.channels.guideChannelActivation
 import app.opentv.ui.formatTime
+import app.opentv.ui.isTowardsStart
 import app.opentv.ui.theme.OwnHighlight
 import app.opentv.ui.trackDpadItem
 import coil3.compose.AsyncImage
@@ -102,7 +104,8 @@ import kotlinx.coroutines.withContext
  * when OK is held or the finger stays down, the guide's own programme dialog opens.
  *
  * It takes the guide's place beside the category rail, and the remote comes and goes the same way: RIGHT
- * from the rail leads to [entryFocus], and LEFT is for [onExitLeft].
+ * from the rail leads to [entryFocus], and LEFT is for [onExitLeft]. On a mirrored screen it is the other
+ * way round.
  *
  * @param sourceId the provider Live TV is narrowed down to, if any.
  * @param compact on an upright phone, below the category strip rather than beside the rail.
@@ -231,6 +234,7 @@ private fun SportChips(
     selectedFocus: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
+    val layoutDirection = LocalLayoutDirection.current
     Row(
         // The padding scrolls along: a chip cut off at the edge of the screen says there are more.
         modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
@@ -244,7 +248,7 @@ private fun SportChips(
                 modifier = Modifier
                     .then(if (selected) Modifier.focusRequester(selectedFocus) else Modifier)
                     .onPreviewKeyEvent { event ->
-                        index == 0 && event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft && onExitLeft()
+                        index == 0 && event.type == KeyEventType.KeyDown && event.key.isTowardsStart(layoutDirection) && onExitLeft()
                     },
             ) { onPick(sport) }
         }
@@ -301,6 +305,7 @@ private fun EventList(
         focusOn(if (index >= 0) index else listState.firstVisibleItemIndex.coerceAtMost(rows.lastIndex))
     }
 
+    val layoutDirection = LocalLayoutDirection.current
     val place = remember { Place() }
     LaunchedEffect(list) {
         val key = place.key ?: return@LaunchedEffect
@@ -357,12 +362,12 @@ private fun EventList(
                         .focusRequester(entryFocus.requester(index))
                         .onPreviewKeyEvent { event ->
                             if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                            when (event.key) {
-                                Key.DirectionLeft -> onExitLeft()
-                                Key.Menu, Key.Info -> { onAsk(row.event); true }
+                            when {
+                                event.key.isTowardsStart(layoutDirection) -> onExitLeft()
+                                event.key == Key.Menu || event.key == Key.Info -> { onAsk(row.event); true }
                                 // Nothing else is above or below the list but what is in the side rail.
-                                Key.DirectionUp -> index == 0 && run { runCatching { chips.requestFocus() }; true }
-                                Key.DirectionDown -> index == list.rows.lastIndex && radio.state.value == null
+                                event.key == Key.DirectionUp -> index == 0 && run { runCatching { chips.requestFocus() }; true }
+                                event.key == Key.DirectionDown -> index == list.rows.lastIndex && radio.state.value == null
                                 else -> false
                             }
                         },

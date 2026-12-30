@@ -131,6 +131,14 @@
     <string name="guide_favourite_removed">Removed “%1$s” from favourites</string>
     <string name="guide_record_now_playing">●  Record what\'s on now</string>
     <string name="guide_later_header">Later — record or remind</string>
+    <string name="guide_hide_channel">Hide channel</string>
+    <string name="guide_hide_confirm_title">Hide %1$s?</string>
+    <string name="guide_hide_confirm_favourite">It is one of your favourites, so it will leave Favourites too.</string>
+    <string name="guide_hide_confirm_recording">You are recording it right now. Hiding it does not stop the recording.</string>
+    <string name="guide_hide_confirm_action">Hide anyway</string>
+    <string name="guide_channel_hidden">%1$s hidden from %2$s. Now on %3$s. Restore it in Settings → Channels.</string>
+    <string name="guide_channel_hidden_no_category">%1$s hidden. Now on %2$s. Restore it in Settings → Channels.</string>
+    <string name="guide_channel_hidden_last">%1$s hidden. Restore it in Settings → Channels.</string>
     <string name="guide_catchup_earlier">Earlier — watch from start</string>
     <string name="catchup_yesterday">Yesterday %1$s</string>
     <string name="guide_no_info">No guide information</string>
@@ -234,6 +242,16 @@
     <string name="player_aspect_fill">Fill</string>
     <string name="player_aspect_stretch">Stretch</string>
     <string name="player_aspect_ratio_title">Aspect ratio</string>
+    <string name="player_skipped_title">Skipped %1$s</string>
+    <string name="player_skipped_body">It didn\'t start.</string>
+    <string name="player_skipped_copy_title">Switched to another copy</string>
+    <string name="player_skipped_copy_body">The last one didn\'t start.</string>
+    <string name="player_decoder_title">Decoder for this channel</string>
+    <string name="player_decoder_default">As in the settings</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">For a channel that stutters or has a wrong picture. The channel starts again when you change this. If your device can\'t play it that way, it uses the other one.</string>
+    <string name="player_decoder_now">In use now: %1$s</string>
     <string name="player_none_available">None available</string>
     <string name="player_subtitles_off">Off</string>
     <string name="player_audio_off">Off</string>
@@ -432,6 +450,9 @@
     <string name="settings_size_preview_sport">Live Football</string>
     <string name="settings_size_preview_rotate">Turn the screen sideways to see a preview of the guide at these sizes.</string>
     <string name="settings_section_content">Content</string>
+    <string name="settings_live_clock">Clock in live TV</string>
+    <string name="live_clock_left">Top left</string>
+    <string name="live_clock_right">Top right</string>
     <string name="settings_content_note">Hide what you don\'t watch. Hidden sections aren\'t synced, so updates are faster.</string>
     <string name="settings_content_hide_title">Hide %1$s?</string>
     <string name="settings_content_hide_body">Its tab and its results in Search will be hidden, and it won\'t sync. You can turn it back on in Settings → Content.</string>
@@ -460,7 +481,7 @@
     <string name="settings_channel_numbers_title">Channel numbers</string>
     <string name="settings_channel_numbers_subtitle">A number in front of each channel. If your provider gives none, OpenTV counts the channels in the list. While you watch, type a number on the remote to go to that channel.</string>
     <string name="settings_guide_goes_round_title">Jump from the last channel to the first</string>
-    <string name="settings_guide_goes_round_subtitle">In the guide, Down on the last channel goes to the first one, and Up on the first goes to the last. For the buttons above the guide, press Right and then Up.</string>
+    <string name="settings_guide_goes_round_subtitle">In the guide and in the player\'s channel list, Down on the last channel goes to the first one, and Up on the first goes to the last. For the buttons above the guide, press Right and then Up.</string>
     <string name="settings_preview_channel_title">Guide preview channel</string>
     <string name="settings_preview_channel_current">Keep playing the current channel</string>
     <string name="settings_preview_channel_highlighted">Follow the highlighted channel</string>
@@ -485,7 +506,7 @@
     <string name="settings_external_player_title">Play channels in an external player</string>
     <string name="settings_external_player_subtitle">Selecting a live channel opens it in your default video app (VLC, MX Player…) instead of the built-in player. Long-press a channel for “Watch in OpenTV”.</string>
     <string name="settings_start_favourites_title">Open Live TV on Favourites</string>
-    <string name="settings_start_favourites_subtitle">Start on your Favourites list instead of the first category. When the app opens straight into a favourite channel, the channel list in the player shows your favourites too.</string>
+    <string name="settings_start_favourites_subtitle">Live TV opens on your favourites instead of the category of the channel you watched last. When the app opens straight into a favourite channel, the channel list in the player shows your favourites too.</string>
     <string name="settings_ask_leaving_title">Ask before leaving OpenTV</string>
     <string name="settings_ask_leaving_subtitle">With this off, Back on the first page closes the app straight away.</string>
     <string name="settings_resume_subtitle">Open the app straight into the channel you were last watching, instead of the guide. Press Back to reach the guide.</string>
@@ -698,6 +719,9 @@
     <string name="about_up_to_date">You\'re on the latest version.</string>
     <string name="about_checking">Checking…</string>
     <string name="about_check_updates">Check for updates</string>
+    <string name="about_tell_updates_title">Tell me about new versions</string>
+    <string name="about_tell_updates_note">If this is off, OpenTV only tells you about important updates, such as security fixes. You can always check here yourself.</string>
+    <string name="update_important_note">This update is important, for example for security. That\'s why you see it even though you don\'t want to be told about new versions.</string>
     <string name="about_what_is_title">What it is</string>
     <string name="about_tmdb_credit">Film and show artwork and details come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
     <string name="about_what_is_body">A free, open-source IPTV player for Android TV, Fire TV and phones. It\'s a player only — it doesn\'t supply channels; you connect the service you already pay for. Nothing you enter leaves your device except to talk to your own provider.</string>
@@ -1178,6 +1202,8 @@
     <string name="livetv_section_zapping">Changing channel</string>
     <string name="livetv_zap_delay_title">Wait before tuning</string>
     <string name="livetv_zap_delay_note">The channel name changes at once; the picture waits this long for another press, so holding CH+ through ten channels only opens the one you stop on. Shorter feels snappier; longer is kinder to a slow box.</string>
+    <string name="livetv_skip_dead_title">Skip channels that don\'t start</string>
+    <string name="livetv_skip_dead_note">When a channel won\'t start, OpenTV tries another copy of it if you have one, and then goes on to the next channel. It stops after 10 in a row, and sooner if your provider can\'t be reached.</string>
     <string name="livetv_zap_keys_note">In full screen: Up/Down (unless remapped) or CH+/CH− change channel, number keys type a channel number, and the remote\'s Last key (or the Last channel button on the bar) goes back to the channel before. The Number button opens a number pad.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Remote buttons</string>
@@ -1361,6 +1387,8 @@
     <string name="cast_playing_on">Playing on %1$s</string>
     <string name="cast_stop">Stop casting</string>
     <string name="cast_watch_here">Watch here</string>
+    <string name="cast_subtitles_failed">Couldn\'t show those subtitles on %1$s.</string>
+    <string name="cast_subtitles_inside">Subtitles inside the film\'s own file can\'t be switched on from here. Load a subtitle file instead.</string>
     <string name="cast_keep_phone">Keep this phone on Wi-Fi. It is passing the stream to your TV.</string>
     <string name="cast_fail_unreachable">Couldn\'t connect to %1$s.</string>
     <string name="cast_fail_provider">Your provider didn\'t send the stream.</string>
@@ -1565,4 +1593,23 @@
     <string name="backup_nas_save">Save to your NAS</string>
     <string name="backup_nas_choose">From your NAS…</string>
     <string name="backup_nas_saved">Saved on your NAS: %1$s</string>
+    <string name="settings_vod_clock">Clock in movies and shows</string>
+    <string name="vod_clock_left">Top left</string>
+    <string name="vod_clock_right">Top right</string>
+    <string name="lite_mode_title">Lite mode</string>
+    <string name="lite_mode_subtitle">For a device with little memory. The guide shows no moving picture, updates wait while you watch, and Multiview stops at two channels.</string>
+    <string name="lite_mode_guide_note">The guide shows no moving picture while Lite mode is on.</string>
+    <string name="lite_mode_notice_title">Lite mode is on</string>
+    <string name="lite_mode_notice_body">This device has little memory. To keep OpenTV quick, the guide shows no moving picture here, and updates wait while you watch. You can change this at any time in the settings, under “%1$s”.</string>
+    <string name="lite_mode_notice_off">Switch it off</string>
+    <string name="crash_notice_title">OpenTV closed unexpectedly</string>
+    <string name="crash_notice_body">There is a note on this device of what happened. If you send it to the project, the fault can be found. Nothing is sent by itself.</string>
+    <string name="crash_notice_show">Show the note</string>
+    <string name="crash_about_title">If OpenTV closes unexpectedly</string>
+    <string name="crash_about_body">It makes a note of what happened. The note stays on this device until you send it or delete it.</string>
+    <string name="crash_about_none">There is no note at the moment.</string>
+    <string name="crash_report_title">What happened</string>
+    <string name="crash_report_hint">Addresses, names and passwords have been taken out. Read the note through before you send it.</string>
+    <string name="crash_report_scan">Scan this with your phone: GitHub opens a bug report with the note already in it. Nothing is sent until you send it there.</string>
+    <string name="crash_report_github">Report on GitHub</string>
 </resources>

@@ -21,6 +21,7 @@ object SearchFold {
 
     /** [text] lower-cased with its accents removed: "Örümcek" and "ORUMCEK" both give "orumcek". */
     fun fold(text: String): String {
+        if (text.all { it.code < 128 }) return text.lowercase(Locale.ROOT)
         val out = StringBuilder(text.length)
         for (ch in Normalizer.normalize(text, Normalizer.Form.NFD)) {
             if (Character.getType(ch) == Character.NON_SPACING_MARK.toInt()) continue
@@ -43,6 +44,12 @@ object SearchFold {
     /** Whether [text] contains [query] once case and accents are set aside. */
     fun matches(text: String?, query: String): Boolean =
         text != null && fold(text).contains(fold(query.trim()))
+
+    /** Fold the query once, not once for every candidate in a catalogue. */
+    fun matcher(query: String): (String?) -> Boolean {
+        val folded = fold(query.trim())
+        return { text -> text != null && fold(text).contains(folded) }
+    }
 
     /**
      * The body of a `LIKE` pattern that can't miss a row [matches] would accept: letters with no

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nu este instalat niciun player extern</string>
     <string name="guide_record_now_playing">●  Înregistrează ce rulează acum</string>
     <string name="guide_later_header">Mai târziu — înregistrare sau memento</string>
+    <string name="guide_hide_channel">Ascunde canalul</string>
+    <string name="guide_hide_confirm_title">Ascunzi %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Este unul dintre favoritele tale, deci va dispărea și din Favorite.</string>
+    <string name="guide_hide_confirm_recording">Îl înregistrezi chiar acum. Ascunderea lui nu oprește înregistrarea.</string>
+    <string name="guide_hide_confirm_action">Ascunde oricum</string>
+    <string name="guide_channel_hidden">%1$s a fost ascuns din %2$s. Acum pe %3$s. Îl poți restabili din Setări → Canale.</string>
+    <string name="guide_channel_hidden_no_category">%1$s a fost ascuns. Acum pe %2$s. Îl poți restabili din Setări → Canale.</string>
+    <string name="guide_channel_hidden_last">%1$s a fost ascuns. Îl poți restabili din Setări → Canale.</string>
     <string name="guide_no_info">Nu există informații despre ghid</string>
     <string name="guide_next_prefix">Următorul  %1$s  %2$s</string>
     <string name="guide_loading_channels">Se încarcă canalele tale</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Umplere</string>
     <string name="player_aspect_stretch">Întindere</string>
     <string name="player_aspect_ratio_title">Raport de aspect</string>
+    <string name="player_skipped_title">%1$s a fost sărit</string>
+    <string name="player_skipped_body">Canalul nu a pornit.</string>
+    <string name="player_skipped_copy_title">Comutat pe altă copie</string>
+    <string name="player_skipped_copy_body">Cea anterioară nu a pornit.</string>
+    <string name="player_decoder_title">Decodor pentru acest canal</string>
+    <string name="player_decoder_default">Ca în setări</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Pentru un canal care sacadează sau are o imagine greșită. Canalul pornește din nou când schimbi asta. Dacă dispozitivul tău nu îl poate reda așa, îl folosește pe celălalt.</string>
+    <string name="player_decoder_now">Folosit acum: %1$s</string>
     <string name="player_none_available">Niciuna disponibilă</string>
     <string name="player_subtitles_off">Dezactivate</string>
     <string name="player_audio_off">Dezactivate</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Luminos</string>
     <string name="settings_theme_note">Dispozitivele TV rămân în temă întunecată la „Urmează sistemul”. Alege Întunecat sau Luminos pentru a forța tema.</string>
     <string name="settings_section_content">Conținut</string>
+    <string name="settings_live_clock">Ceas la TV în direct</string>
+    <string name="live_clock_left">Stânga sus</string>
+    <string name="live_clock_right">Dreapta sus</string>
     <string name="settings_content_note">Ascunde ce nu urmărești. Secțiunile ascunse nu se sincronizează, așa că actualizările sunt mai rapide.</string>
     <string name="settings_content_hide_title">Ascunzi %1$s?</string>
     <string name="settings_content_hide_body">Fila și rezultatele ei din Căutare vor fi ascunse și nu se va mai sincroniza. O poți reactiva din Setări → Conținut.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Numerele canalelor</string>
     <string name="settings_channel_numbers_subtitle">Un număr în fața fiecărui canal. Dacă furnizorul tău nu dă niciunul, OpenTV numără canalele din listă. În timp ce te uiți, introdu un număr de la telecomandă ca să ajungi la acel canal.</string>
     <string name="settings_guide_goes_round_title">Sari de la ultimul canal la primul</string>
-    <string name="settings_guide_goes_round_subtitle">În ghid, Jos pe ultimul canal duce la primul, iar Sus pe primul duce la ultimul. Pentru butoanele de deasupra ghidului, apasă Dreapta și apoi Sus.</string>
+    <string name="settings_guide_goes_round_subtitle">În ghid și în lista de canale din player, Jos pe ultimul canal duce la primul, iar Sus pe primul duce la ultimul. Pentru butoanele de deasupra ghidului, apasă Dreapta și apoi Sus.</string>
     <string name="settings_live_preview_title">Previzualizare live în ghid</string>
     <string name="settings_live_preview_subtitle">Redă TV în direct în panoul de previzualizare. Dezactivează dacă ghidul are sacadări pe un dispozitiv mai vechi.</string>
     <string name="settings_preview_sound_title">Sunet previzualizare</string>
@@ -341,6 +362,9 @@
     <string name="about_up_to_date">Ai cea mai recentă versiune.</string>
     <string name="about_checking">Se verifică…</string>
     <string name="about_check_updates">Verifică actualizările</string>
+    <string name="about_tell_updates_title">Anunță-mă despre versiunile noi</string>
+    <string name="about_tell_updates_note">Dacă este dezactivat, OpenTV te anunță doar despre actualizările importante, cum ar fi cele de securitate. Aici poți verifica oricând și tu.</string>
+    <string name="update_important_note">Această actualizare este importantă, de exemplu pentru securitate. De aceea o vezi, chiar dacă nu vrei anunțuri despre versiunile noi.</string>
     <string name="about_what_is_title">Ce este</string>
     <string name="about_what_is_body">Un player IPTV gratuit, open-source, pentru Android TV, Fire TV și telefoane. Este doar un player — nu furnizează canale; conectezi serviciul pe care îl plătești deja. Nimic din ce introduci nu iese de pe dispozitiv, decât pentru a comunica cu furnizorul tău.</string>
     <string name="about_built_open_title">Construit în mod deschis</string>
@@ -699,7 +723,7 @@
     <string name="settings_external_player_title">Redă canalele într-un player extern</string>
     <string name="settings_external_player_subtitle">Selectarea unui canal live îl deschide în aplicația video implicită (VLC, MX Player…) în locul playerului integrat. Apasă lung pe un canal pentru „Urmărește în OpenTV”.</string>
     <string name="settings_start_favourites_title">Deschide TV Live pe Favorite</string>
-    <string name="settings_start_favourites_subtitle">Pornește pe lista ta de Favorite în loc de prima categorie. Când aplicația se deschide direct pe un canal favorit, lista de canale din player îți afișează și ea favoritele.</string>
+    <string name="settings_start_favourites_subtitle">TV Live se deschide pe favorite în loc de categoria ultimului canal urmărit. Când aplicația se deschide direct pe un canal favorit, lista de canale din player îți afișează și ea favoritele.</string>
     <string name="settings_invert_channel_keys_title">Inversează butoanele de schimbare a canalului</string>
     <string name="settings_invert_channel_keys_subtitle">Inversează direcția butoanelor CH+ și CH- de pe telecomandă.</string>
     <string name="settings_buffer_title">Buffer de redare</string>
@@ -1025,6 +1049,8 @@
     <string name="livetv_section_zapping">Schimbarea canalului</string>
     <string name="livetv_zap_delay_title">Așteptare înainte de comutare</string>
     <string name="livetv_zap_delay_note">Numele canalului se schimbă imediat; imaginea așteaptă atât pentru o nouă apăsare, așa că dacă ții apăsat CH+ peste zece canale se deschide doar cel la care te oprești. Mai scurt pare mai rapid; mai lung menajează un dispozitiv lent.</string>
+    <string name="livetv_skip_dead_title">Sari peste canalele care nu pornesc</string>
+    <string name="livetv_skip_dead_note">Când un canal nu pornește, OpenTV încearcă altă copie a lui, dacă ai una, apoi trece la canalul următor. Se oprește după 10 la rând, și mai devreme dacă furnizorul tău nu poate fi contactat.</string>
     <string name="livetv_zap_keys_note">Pe ecran complet: Sus/Jos (dacă nu li s-a atribuit altă funcție) sau CH+/CH− schimbă canalul, tastele numerice introduc un număr de canal, iar tasta Last a telecomenzii (sau butonul Ultimul canal din bară) revine la canalul anterior. Butonul Număr deschide o tastatură numerică.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Butoanele telecomenzii</string>
@@ -1210,6 +1236,8 @@
     <string name="cast_playing_on">Se redă pe %1$s</string>
     <string name="cast_stop">Oprește proiectarea</string>
     <string name="cast_watch_here">Vizionează aici</string>
+    <string name="cast_subtitles_failed">Nu s-au putut afișa acele subtitrări pe %1$s.</string>
+    <string name="cast_subtitles_inside">Subtitrările din fișierul propriu al filmului nu pot fi activate de aici. Încarcă în schimb un fișier de subtitrare.</string>
     <string name="cast_keep_phone">Ține telefonul conectat la Wi-Fi. Acesta transmite fluxul către televizor.</string>
     <string name="cast_fail_unreachable">Conectarea la %1$s nu a reușit.</string>
     <string name="cast_fail_provider">Furnizorul tău nu a trimis fluxul.</string>
@@ -1507,4 +1535,23 @@
     <string name="guide_tap_again">Atinge din nou pentru a urmări</string>
     <string name="settings_description_first_title">Arată mai întâi descrierea</string>
     <string name="settings_description_first_subtitle">Când atingi un canal din ghid sau apeși OK pe el, vezi mai întâi ce rulează și despre ce este vorba. Atinge-l sau apasă OK din nou pentru a-l urmări.</string>
+    <string name="settings_vod_clock">Ceas în timpul filmelor și serialelor</string>
+    <string name="vod_clock_left">Stânga sus</string>
+    <string name="vod_clock_right">Dreapta sus</string>
+    <string name="lite_mode_title">Mod ușor</string>
+    <string name="lite_mode_subtitle">Pentru un dispozitiv cu puțină memorie. Ghidul nu arată imagine în mișcare, actualizările așteaptă cât timp te uiți, iar Multiview se oprește la două canale.</string>
+    <string name="lite_mode_guide_note">Cât timp modul ușor este activ, ghidul nu arată imagine în mișcare.</string>
+    <string name="lite_mode_notice_title">Modul ușor este activ</string>
+    <string name="lite_mode_notice_body">Acest dispozitiv are puțină memorie. Ca OpenTV să rămână rapid, ghidul nu arată aici imagine în mișcare, iar actualizările așteaptă cât timp te uiți. Poți schimba asta oricând în setări, la „%1$s”.</string>
+    <string name="lite_mode_notice_off">Dezactivează</string>
+    <string name="crash_notice_title">OpenTV s-a închis neașteptat</string>
+    <string name="crash_notice_body">Pe acest dispozitiv există o notă despre ce s-a întâmplat. Dacă o trimiți proiectului, eroarea poate fi găsită. Nimic nu se trimite de la sine.</string>
+    <string name="crash_notice_show">Arată nota</string>
+    <string name="crash_about_title">Dacă OpenTV se închide neașteptat</string>
+    <string name="crash_about_body">Aplicația notează ce s-a întâmplat. Nota rămâne pe acest dispozitiv până când o trimiți sau o ștergi.</string>
+    <string name="crash_about_none">Momentan nu există nicio notă.</string>
+    <string name="crash_report_title">Ce s-a întâmplat</string>
+    <string name="crash_report_hint">Adresele, numele și parolele au fost scoase. Citește nota înainte să o trimiți.</string>
+    <string name="crash_report_scan">Scanează acest cod cu telefonul: GitHub deschide un raport de eroare în care nota este deja completată. Nimic nu se trimite până nu îl trimiți acolo.</string>
+    <string name="crash_report_github">Raportează pe GitHub</string>
 </resources>

@@ -63,6 +63,7 @@
       <a href="../privacy/" aria-current="page">Privacy</a>
       <a href="https://github.com/opentvproject/opentv">GitHub</a>
     </nav>
+    <div class="langs" role="navigation" aria-label="Languages" data-hint="Read this page in English"></div>
   </div>
 </header>
 <main id="main">
@@ -71,7 +72,8 @@
   <div class="wrap">
     <h1>Privacy</h1>
     <p class="lead">OpenTV collects nothing about you. There’s no account, no statistics, no crash reports and no advertising, and the project has no server that could receive any of it.</p>
-    <p class="muted" style="margin-top:14px;max-width:44rem">You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a href="https://github.com/opentvproject/opentv">source code</a>. The addresses were last compared with the code of version 0.17.2, in December 2026.</p>
+    <p class="muted" style="margin-top:14px;max-width:44rem">You don’t have to believe that. This page lists every address the app can contact and what it says there, and you can check it against the <a href="https://github.com/opentvproject/opentv">source code</a>. The addresses were last compared with the code of version 0.17.3, in December 2026.</p>
+    <p class="note" style="margin-top:24px" data-translated>This is a translation, for easier reading. If it says anything else than the <a href="../../privacy/">English text</a>, the English text is the one that counts.</p>
   </div>
 </div>
 
@@ -87,6 +89,7 @@
         <li>channels, films, series and the guide</li>
         <li>favourites, hidden channels, where you stopped and what you’ve watched</li>
         <li>your PIN, as a check value and not as the number itself</li>
+        <li>a note of what happened if the app closed unexpectedly, until you send it or delete it</li>
       </ul>
       <p class="muted">Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud.</p>
       <p class="note"><b>Passwords are stored as you typed them.</b> Android keeps other apps away from them, but OpenTV doesn’t encrypt them on top. Somebody who has your unlocked or rooted device could read them. A backup you make yourself contains logins only if you tick the box for it, and then as plain text.</p>
@@ -118,9 +121,9 @@
         <tbody>
           <tr><th scope="row">epgshare01.online,<br>raw.<wbr>githubusercontent.com<br><span class="muted small" style="font-weight:400">Free guides</span></th><td data-l="When">Only if you switch on one of the free guides</td><td data-l="What it’s told">The request for the guide</td></tr>
           <tr><th scope="row">api.<wbr>themoviedb.org,<br>image.<wbr>tmdb.org<br><span class="muted small" style="font-weight:400">TMDB</span></th><td data-l="When">Only if you enter a key of your own</td><td data-l="What it’s told">The title and year it looks up, and your key</td></tr>
-          <tr><th scope="row">api.<wbr>introdb.app<br><span class="muted small" style="font-weight:400">IntroDB</span></th><td data-l="When">Only if “Look up missing intro times online” is on</td><td data-l="What it’s told">The series’ public number, season and episode</td></tr>
+          <tr><th scope="row">api.<wbr>introdb.app<br><span class="muted small" style="font-weight:400">IntroDB</span></th><td data-l="When">Only if “<app>Look up missing intro times online</app>” is on</td><td data-l="What it’s told">The series’ public number, season and episode</td></tr>
           <tr><th scope="row">speed.<wbr>cloudflare.com<br><span class="muted small" style="font-weight:400">Speed test</span></th><td data-l="When">Only when you run the speed test</td><td data-l="What it’s told">Nothing but the request for test data</td></tr>
-          <tr><th scope="row">api.<wbr>github.com<br><span class="muted small" style="font-weight:400">Updates</span></th><td data-l="When">When the app starts, at most every six hours, and when you tap “Check for updates”. Never in the version from Google Play</td><td data-l="What it’s told">The question which version is the newest. An update you agree to is then loaded from GitHub</td></tr>
+          <tr><th scope="row">api.<wbr>github.com<br><span class="muted small" style="font-weight:400">Updates</span></th><td data-l="When">When the app starts, at most every six hours, and when you tap “<app>Check for updates</app>”. Never in the version from Google Play</td><td data-l="What it’s told">The question which version is the newest. An update you agree to is then loaded from GitHub</td></tr>
           <tr><th scope="row">paypal.com,<br>github.com/sponsors</th><td data-l="When">Only if you tap a donate button. Google Play’s version has none</td><td data-l="What it’s told">Nothing. It opens in your browser</td></tr>
         </tbody>
       </table>
@@ -216,9 +219,9 @@
         <ul>
           <li><a href="https://github.com/opentvproject/opentv">Source code on GitHub</a></li>
           <li><a href="https://github.com/opentvproject/opentv/issues/new/choose">Report a problem</a></li>
-          <li><a href="https://www.reddit.com/r/OpenTVProject/">Reddit: r/OpenTVProject</a></li>
           <li><a href="https://github.com/opentvproject/opentv/blob/main/CONTRIBUTING.md">How to help</a></li>
           <li><a href="https://github.com/opentvproject/opentv/issues">Ideas and open reports</a></li>
+          <li><a href="../thanks/">Everyone who helped</a></li>
         </ul>
       </div>
       <div>
@@ -234,6 +237,7 @@
       <p>OpenTV is a player. It comes without channels, playlists or films, has nothing to do with any provider, and can’t help you find one.</p>
       <p>OpenTV is free software under the <a href="https://github.com/opentvproject/opentv/blob/main/LICENSE">GNU General Public License</a>, version 3 or later. All channels, programmes, films and logos in the pictures are made up.</p>
       <p>The names of other products and services belong to their owners. They’re only here to say what OpenTV works with.</p>
+      <p data-translated>This translation was made with the help of a computer. If something reads oddly, <a href="https://github.com/opentvproject/opentv/issues/new/choose">tell us how to say it better</a>.</p>
     </div>
   </div>
 </footer>

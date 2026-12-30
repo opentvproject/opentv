@@ -36,6 +36,7 @@ import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
 import app.opentv.player.PlaybackQueue
 import app.opentv.testing.AppDriver
+import app.opentv.testing.stopAndWait
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import java.io.Closeable
@@ -101,7 +102,7 @@ class RadioScreensTest {
     @After
     fun tearDown() {
         graph.radio.stop()
-        graph.castManager.stop()
+        graph.castManager.stopAndWait()
         driver?.close()
         server.close()
         settings.setAppMode(modeAsBefore)

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Ingen ekstern afspiller installeret</string>
     <string name="guide_record_now_playing">●  Optag det, der vises nu</string>
     <string name="guide_later_header">Senere – optag eller påmind</string>
+    <string name="guide_hide_channel">Skjul kanal</string>
+    <string name="guide_hide_confirm_title">Skjul %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Den er en af dine favoritter, så den forsvinder også fra Favoritter.</string>
+    <string name="guide_hide_confirm_recording">Du optager den lige nu. At skjule den stopper ikke optagelsen.</string>
+    <string name="guide_hide_confirm_action">Skjul alligevel</string>
+    <string name="guide_channel_hidden">%1$s skjult fra %2$s. Nu på %3$s. Gendan den under Indstillinger → Kanaler.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skjult. Nu på %2$s. Gendan den under Indstillinger → Kanaler.</string>
+    <string name="guide_channel_hidden_last">%1$s skjult. Gendan den under Indstillinger → Kanaler.</string>
     <string name="guide_no_info">Ingen guideinformation</string>
     <string name="guide_next_prefix">Næste  %1$s  %2$s</string>
     <string name="guide_loading_channels">Indlæser dine kanaler</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Udfyld</string>
     <string name="player_aspect_stretch">Stræk</string>
     <string name="player_aspect_ratio_title">Billedformat</string>
+    <string name="player_skipped_title">Sprang %1$s over</string>
+    <string name="player_skipped_body">Kanalen startede ikke.</string>
+    <string name="player_skipped_copy_title">Skiftede til en anden kopi</string>
+    <string name="player_skipped_copy_body">Den forrige startede ikke.</string>
+    <string name="player_decoder_title">Dekoder til denne kanal</string>
+    <string name="player_decoder_default">Som i indstillingerne</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Til en kanal, der hakker eller har et forkert billede. Kanalen starter forfra, når du ændrer det. Kan din enhed ikke afspille den på den måde, bruger den den anden.</string>
+    <string name="player_decoder_now">I brug nu: %1$s</string>
     <string name="player_none_available">Intet tilgængeligt</string>
     <string name="player_subtitles_off">Fra</string>
     <string name="player_audio_off">Fra</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Lyst</string>
     <string name="settings_theme_note">TV-bokse forbliver mørke ved \"Følg systemet\". Vælg Mørkt eller Lyst for at gennemtvinge det.</string>
     <string name="settings_section_content">Indhold</string>
+    <string name="settings_live_clock">Ur på direkte tv</string>
+    <string name="live_clock_left">Øverst til venstre</string>
+    <string name="live_clock_right">Øverst til højre</string>
     <string name="settings_content_note">Skjul det, du ikke ser. Skjulte sektioner synkroniseres ikke, så opdateringer går hurtigere.</string>
     <string name="settings_content_hide_title">Skjul %1$s?</string>
     <string name="settings_content_hide_body">Fanen og dens resultater i Søg bliver skjult, og den synkroniseres ikke. Du kan slå den til igen under Indstillinger → Indhold.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Kanalnumre</string>
     <string name="settings_channel_numbers_subtitle">Et nummer foran hver kanal. Hvis din udbyder ikke giver nogen, tæller OpenTV kanalerne på listen. Indtast et nummer på fjernbetjeningen, mens du ser tv, for at gå til den kanal.</string>
     <string name="settings_guide_goes_round_title">Spring fra den sidste kanal til den første</string>
-    <string name="settings_guide_goes_round_subtitle">I guiden går Ned på den sidste kanal til den første, og Op på den første går til den sidste. Tryk på Højre og derefter Op for at komme til knapperne over guiden.</string>
+    <string name="settings_guide_goes_round_subtitle">I guiden og i afspillerens kanalliste går Ned på den sidste kanal til den første, og Op på den første går til den sidste. Tryk på Højre og derefter Op for at komme til knapperne over guiden.</string>
     <string name="settings_live_preview_title">Livevisning i guiden</string>
     <string name="settings_live_preview_subtitle">Afspil live-tv i forhåndsvisningsruden. Slå dette fra, hvis guiden hakker på en ældre boks.</string>
     <string name="settings_preview_sound_title">Forhåndslyd</string>
@@ -337,6 +358,9 @@
     <string name="about_up_to_date">Du har den nyeste version.</string>
     <string name="about_checking">Kontrollerer…</string>
     <string name="about_check_updates">Søg efter opdateringer</string>
+    <string name="about_tell_updates_title">Fortæl mig om nye versioner</string>
+    <string name="about_tell_updates_note">Når dette er slået fra, fortæller OpenTV dig kun om vigtige opdateringer, f.eks. sikkerhedsrettelser. Du kan altid selv søge her.</string>
+    <string name="update_important_note">Denne opdatering er vigtig, f.eks. af hensyn til sikkerheden. Derfor ser du den, selvom du ikke vil have besked om nye versioner.</string>
     <string name="about_what_is_title">Hvad det er</string>
     <string name="about_what_is_body">En gratis IPTV-afspiller med åben kildekode til Android TV, Fire TV og telefoner. Det er kun en afspiller – den leverer ikke kanaler; du forbinder den tjeneste, du allerede betaler for. Intet, du indtaster, forlader din enhed, bortset fra for at kommunikere med din egen udbyder.</string>
     <string name="about_built_open_title">Bygget i åbenhed</string>
@@ -688,7 +712,7 @@
     <string name="settings_external_player_title">Afspil kanaler i en ekstern afspiller</string>
     <string name="settings_external_player_subtitle">Når du vælger en live-kanal, åbnes den i din standardvideoapp (VLC, MX Player…) i stedet for den indbyggede afspiller. Hold en kanal nede for “Se i OpenTV”.</string>
     <string name="settings_start_favourites_title">Åbn Live-tv på Favoritter</string>
-    <string name="settings_start_favourites_subtitle">Start på din favoritliste i stedet for den første kategori. Når appen åbner direkte på en favoritkanal, viser kanallisten i afspilleren også dine favoritter.</string>
+    <string name="settings_start_favourites_subtitle">Live-tv åbner på dine favoritter i stedet for kategorien med den kanal, du så sidst. Når appen åbner direkte på en favoritkanal, viser kanallisten i afspilleren også dine favoritter.</string>
     <string name="settings_invert_channel_keys_title">Byt om på kanalskift-knapperne</string>
     <string name="settings_invert_channel_keys_subtitle">Byt retningen på CH+ og CH- på TV-fjernbetjeningen.</string>
     <string name="settings_buffer_title">Afspilningsbuffer</string>
@@ -1008,6 +1032,8 @@
     <string name="livetv_section_zapping">Kanalskift</string>
     <string name="livetv_zap_delay_title">Vent før indstilling</string>
     <string name="livetv_zap_delay_note">Kanalnavnet skifter med det samme; billedet venter så længe på et nyt tryk, så hvis du holder CH+ nede gennem ti kanaler, åbnes kun den, du stopper på. Kortere føles kvikkere; længere er mere skånsomt for en langsom boks.</string>
+    <string name="livetv_skip_dead_title">Spring kanaler over, der ikke starter</string>
+    <string name="livetv_skip_dead_note">Når en kanal ikke vil starte, prøver OpenTV en anden kopi af den, hvis du har en, og går derefter videre til næste kanal. Den stopper efter 10 i træk, og før, hvis din udbyder ikke kan nås.</string>
     <string name="livetv_zap_keys_note">I fuld skærm: Op/Ned (medmindre de har fået en anden funktion) eller CH+/CH− skifter kanal, taltasterne indtaster et kanalnummer, og fjernbetjeningens Last-tast (eller knappen Forrige kanal på bjælken) går tilbage til den forrige kanal. Knappen Nummer åbner et taltastatur.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Knapper på fjernbetjeningen</string>
@@ -1190,6 +1216,8 @@
     <string name="cast_playing_on">Afspilles på %1$s</string>
     <string name="cast_stop">Stop casting</string>
     <string name="cast_watch_here">Se her</string>
+    <string name="cast_subtitles_failed">Kunne ikke vise de undertekster på %1$s.</string>
+    <string name="cast_subtitles_inside">Undertekster i selve filmens fil kan ikke slås til herfra. Indlæs en undertekstfil i stedet.</string>
     <string name="cast_keep_phone">Hold telefonen på Wi-Fi. Den sender streamen videre til dit tv.</string>
     <string name="cast_fail_unreachable">Kunne ikke forbinde til %1$s.</string>
     <string name="cast_fail_provider">Din udbyder sendte ikke streamen.</string>
@@ -1487,4 +1515,23 @@
     <string name="guide_tap_again">Tryk igen for at afspille</string>
     <string name="settings_description_first_title">Vis beskrivelsen først</string>
     <string name="settings_description_first_subtitle">Når du trykker på en kanal i guiden, på skærmen eller med OK, ser du først, hvad der vises, og hvad det handler om. Tryk en gang til for at afspille kanalen.</string>
+    <string name="settings_vod_clock">Ur under film og serier</string>
+    <string name="vod_clock_left">Øverst til venstre</string>
+    <string name="vod_clock_right">Øverst til højre</string>
+    <string name="lite_mode_title">Let tilstand</string>
+    <string name="lite_mode_subtitle">Til en enhed med lidt hukommelse. Guiden viser ikke levende billeder, opdateringer venter, mens du ser tv, og Multiview stopper ved to kanaler.</string>
+    <string name="lite_mode_guide_note">Guiden viser ikke levende billeder, så længe let tilstand er slået til.</string>
+    <string name="lite_mode_notice_title">Let tilstand er slået til</string>
+    <string name="lite_mode_notice_body">Denne enhed har lidt hukommelse. For at OpenTV kan blive ved med at være hurtig, viser guiden ikke levende billeder her, og opdateringer venter, mens du ser tv. Du kan altid ændre det i indstillingerne under “%1$s”.</string>
+    <string name="lite_mode_notice_off">Slå fra</string>
+    <string name="crash_notice_title">OpenTV lukkede uventet</string>
+    <string name="crash_notice_body">Der er en note på denne enhed om, hvad der skete. Sender du den til projektet, kan fejlen findes. Intet bliver sendt af sig selv.</string>
+    <string name="crash_notice_show">Vis noten</string>
+    <string name="crash_about_title">Hvis OpenTV lukker uventet</string>
+    <string name="crash_about_body">Så skriver appen en note om, hvad der skete. Den bliver på denne enhed, indtil du sender eller sletter den.</string>
+    <string name="crash_about_none">Der er ingen note lige nu.</string>
+    <string name="crash_report_title">Hvad der skete</string>
+    <string name="crash_report_hint">Adresser, navne og adgangskoder er fjernet. Læs noten igennem, før du sender den.</string>
+    <string name="crash_report_scan">Scan dette med din telefon: GitHub åbner en fejlrapport, hvor noten allerede er sat ind. Intet bliver sendt, før du sender det dér.</string>
+    <string name="crash_report_github">Rapportér på GitHub</string>
 </resources>

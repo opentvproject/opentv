@@ -1,5 +1,153 @@
 # Changelog
 
+## 0.19.1
+
+### Fixed
+
+- **"Pause & rewind live TV" no longer fills the memory.** With that switch on, OpenTV kept the last two minutes of the
+  channel in memory, although nothing used them any more. With an HD channel, that could be up to 140 MB, and time and
+  again the player had next to nothing left in reserve. On a box with little memory, the picture could freeze and OpenTV
+  could close. Pausing and going back work as before, and the playback buffer you choose in the settings now counts for
+  these channels too. Found after a report by @branses. (#236)
+
+## 0.19.0
+
+### New
+
+- **While you cast, the phone is a proper remote control.** It has buttons to go back and forward, and for subtitles:
+  load a file, or pick one that your media server has for the film, and correct their timing if they are early or
+  late. Subtitles that were on when you started casting come along. Two limits: subtitles inside the film's own file
+  can't be switched on from the phone, and on a TV with DLNA their look is up to the TV. Reported by @jwvary. (#132)
+- **Skip channels that don't start,** if you like. OpenTV then tries another copy of the channel, and if there is none,
+  goes on to the next channel by itself. It stops after ten in a row, and sooner if your provider can't be reached. It
+  is off until you switch it on: Settings → Live TV & reminders. Suggested by @nasifmuhammed2000-bot. (#112)
+- **A decoder for each channel.** If one channel stutters or has a wrong picture, choose the hardware or the software
+  decoder for it alone: press Aspect while you watch, then "Decoder for this channel". It also says which decoder is in
+  use. Suggested by @SileC. (#156)
+- **The guide says which day it is.** Above the channels you now see today's date and the time. On the time line, every
+  time that isn't today's has its date beside it, so you know where you are past midnight or a few days ahead.
+  Suggested by @usr20210909. (#233)
+- **Choose whether OpenTV tells you about new versions.** Until now it always offered them when you opened the app. If
+  you'd rather look yourself, switch that off: Settings → About → "Tell me about new versions". Important versions,
+  such as security fixes, are still announced. Suggested by @usr20210909. (#232)
+
+### Changed
+
+- **OpenTV spends less time looking for sport.** After each update of the guide it checks whether there is any sport in
+  it, for the Sports entry in Live TV. It now stops at the first match, which takes less than half as long with a large
+  guide and leaves a slow box more room for everything else. It also goes by the guide times you corrected. By
+  @eugeneogongo. (#230)
+
+### Fixed
+
+- **HD channels that come straight from a TV tuner run more smoothly.** Many broadcasters send each picture in two
+  halves. On channels that arrive just as they are broadcast, for example from Tvheadend or an HDHomeRun, OpenTV could
+  lose the second half or show the picture at the wrong moment, which looks like a stutter. It now puts both halves
+  together first. If a channel still stutters, please tell us. Reported by @SileC. (#156)
+
+## 0.18.0
+
+### New
+
+- **Lite mode, for devices with little memory.** The guide shows no moving picture, updates of the channels and the
+  guide wait while you watch, and Multiview stops at two channels. Where there is little memory it switches itself
+  on, and says so once. Anywhere else you can switch it on yourself: Settings → Display & playback.
+- **If OpenTV closes unexpectedly, it makes a note of what happened.** It tells you at the next start. You can read
+  the note, delete it, or send it: on a TV by scanning a code with your phone, on a phone with a button. GitHub then
+  opens a bug report with the note already in it. Nothing is sent by itself, and addresses, names and passwords are
+  taken out. You also find the note in Settings → About.
+- **A clock while you watch,** if you want one, in the top left or the top right corner. There is a setting for live
+  TV and one for films and episodes, both in Settings → Display & playback. By @KingHavok. (#184, #199)
+- **Hide a channel right in the guide.** Hold it and choose "Hide channel". The highlight goes to the one above, and
+  a message says where you can bring the channel back: in Settings → Channels. For one of your favourites, or a
+  channel that is being recorded, OpenTV asks first. By @elsimer-flvs. (#222)
+
+### Fixed
+
+- **The bar in the player names what is on now.** If you stayed on a channel, it went on showing the programme
+  that had ended meanwhile. By @eugeneogongo. (#229)
+- **Changing channel hangs up on the old one first.** OpenTV asked for the next channel while the connection to the
+  last one was still open for a moment. A provider that allows only one could refuse it. A stricter test by
+  @eugeneogongo brought this to light. (#227)
+- **Two sports channels in Multiview stop less often.** Each picture fetches more, and earlier, and all of them
+  share the memory there is. They may take a little longer to appear. By @KingHavok. (#207)
+- **The guide is lighter while it is being updated.** Every few programmes that came in made OpenTV read the whole
+  page again, which kept a weak box busy. By @eugeneogongo. (#225)
+- **In Arabic and Persian, the arrows beside "Today" point the right way.**
+- **Pause works from the first moment of a film.** While OpenTV was still looking up where you had left off, a press
+  on Pause was forgotten, and the film began anyway.
+- **"Open Live TV on Favourites" says what it does.** The old text was out of date.
+
+## 0.17.5
+
+### Fixed
+
+- **Search is much quicker with a large guide.** It went through the titles and the descriptions of all programmes
+  in one go, and that takes seconds on a weak box. Now the titles come first, in a tenth of the time, and
+  programmes with your words in their description only follow. For channels, films and shows it no longer
+  fetches thousands of complete entries, but only those that it shows, and so needs less memory. Reported by
+  @eugeneogongo, who made the second part as well. (#181)
+- **Multiview shows all its pictures again in Arabic and Persian.** In 0.17.4 only the large one was there, and
+  the small ones were outside the screen. Two texts that said left for right there, or right for left, are
+  corrected as well.
+- **"Watch" on the small picture opens the channel in the picture.** It opened the one that was highlighted in
+  the list, which can be another. Reported and fixed by @eugeneogongo. (#182)
+- **Page up and page down take the highlight along,** in the guide and in the categories. Until now the next
+  arrow key threw you back to where you had come from. Reported by @Voyager-III, fixed by @KingHavok. (#193)
+- **The guide opens on the group of the channel you watched last.** It began with the first group, whatever
+  the small picture showed. If you start with your favourites, that stays. By @KingHavok. (#209)
+- **Back from Multiview brings the channel you were watching.** If you had changed channels before, it brought
+  the one you had begun with. By @KingHavok. (#208)
+- **A channel that stalls no longer gives way to another country's channel of the same name.** OpenTV looks for
+  a better copy then, and took a `DE| Movies` for one of `UK| Movies`. The country counts now, and so does
+  the region where the guide tells it. By @KingHavok. (#208)
+- **A guide that can't be downloaded is not tried again at every start,** but after a quarter of an hour at the
+  earliest. And if OpenTV opens straight into your last channel, the guide waits for half a minute, so that a
+  large one doesn't get in the way of the picture. By @KingHavok. (#215)
+- **Multiview blames your provider only when your provider refused.** It said so for other faults too. And a channel
+  that sends something else than its address promises is now tried the other way, and plays. By @KingHavok. (#216)
+- **A film you open while casting goes to the TV as well,** just like another channel does. Until now you had to
+  stop casting and begin again. If you have started the film before, OpenTV asks where to go on first, and the
+  channel stays on the TV until you have answered. Reported by @jwvary. (#132)
+- **A recording you play on the phone while casting is no longer hidden behind the casting page.**
+
+## 0.17.4
+
+### Changed
+
+- **On a TV, the buttons of the live player are as big as the ones in films.** They used to shrink until all of
+  them fitted in with their names, and that was too small to read from the sofa. Now the icons have their full
+  size. Names are there as far as there is room, and every button says its own while the remote is on it.
+  Asked for by @usr20210909. (#179)
+
+### Fixed
+
+- **On a TV in Vietnamese or Arabic, opening the categories no longer closes OpenTV.**
+- **In Arabic and Persian, Left and Right on the remote go the way the screen does.** It is a mirror image there:
+  the categories are on the right, and the programmes run to the left. Yet Left opened the categories, and the
+  programmes were out of reach. The same goes for the Sports page, the channel manager and Multiview.
+- **Two guides for the same channels no longer show every programme twice.** That happened with two accounts
+  from one provider, or with a guide of your own that uses the provider's channel ids. The second copy was
+  also at the wrong hour, one after the other as they stood. Now each channel goes by one guide: your own
+  first, then your provider's, then the free ones. Where that one has nothing, the next one fills in. It is
+  the same in the player, in the search and on the Sports page.
+- **A series records each episode once.** One that two guides have a few minutes apart was booked twice. And
+  if the guide was updated while an episode was being recorded, a second recording of it began, and one that
+  you had stopped began again. When the guide moves an episode by a few minutes, its booking now moves along.
+- **A recording of a locked channel asks for the PIN.** When a planned recording begins, OpenTV goes over to
+  it by itself, and it did so past the PIN, also for channels from a category that is hidden behind it. The
+  same goes for the recording's notification. Now the PIN comes first, and what you were watching stops
+  meanwhile, so that the recording has your provider's line to itself.
+- **OpenTV goes over to a recording every time.** While the guide was being updated, it sometimes stayed
+  where it was. And if it was opened for a recording, the channel you had watched last could come up on top.
+- **Leaving a recording that is still running no longer disturbs it.** Back in the guide, the small picture of
+  the last channel started for a moment. If your provider allows only one stream, that could end the recording.
+- **"Jump from the last channel to the first" works in the player's channel list too,** the one that Left
+  opens while you watch. Until now it did so in the guide only. If the channel you watched before is on top
+  of that list, Up leads there first, and then to the last channel. Reported by @usr20210909. (#174)
+- **The subtitle file you picked last is the one that stays.** With two picked in quick succession, it could
+  be the other one.
+
 ## 0.17.3
 
 ### New

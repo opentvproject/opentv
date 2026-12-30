@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Няма инсталиран външен плейър</string>
     <string name="guide_record_now_playing">●  Запиши текущото предаване</string>
     <string name="guide_later_header">По-късно — запис или напомняне</string>
+    <string name="guide_hide_channel">Скриване на канала</string>
+    <string name="guide_hide_confirm_title">Да се скрие ли %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Каналът е сред любимите ви, затова ще бъде премахнат и от Любими.</string>
+    <string name="guide_hide_confirm_recording">В момента записвате този канал. Скриването му не спира записа.</string>
+    <string name="guide_hide_confirm_action">Скриване въпреки това</string>
+    <string name="guide_channel_hidden">%1$s е скрит от %2$s. Сега сте на %3$s. Можете да го възстановите от Настройки → Канали.</string>
+    <string name="guide_channel_hidden_no_category">%1$s е скрит. Сега сте на %2$s. Можете да го възстановите от Настройки → Канали.</string>
+    <string name="guide_channel_hidden_last">%1$s е скрит. Можете да го възстановите от Настройки → Канали.</string>
     <string name="guide_no_info">Няма информация за програмата</string>
     <string name="guide_next_prefix">Следва  %1$s  %2$s</string>
     <string name="guide_loading_channels">Зареждане на вашите канали</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Запълване</string>
     <string name="player_aspect_stretch">Разтягане</string>
     <string name="player_aspect_ratio_title">Съотношение на страните</string>
+    <string name="player_skipped_title">Пропуснат: %1$s</string>
+    <string name="player_skipped_body">Каналът не тръгна.</string>
+    <string name="player_skipped_copy_title">Превключено към друго копие</string>
+    <string name="player_skipped_copy_body">Предишното не тръгна.</string>
+    <string name="player_decoder_title">Декодер за този канал</string>
+    <string name="player_decoder_default">Както в настройките</string>
+    <string name="player_decoder_hardware">Хардуерен</string>
+    <string name="player_decoder_software">Софтуерен</string>
+    <string name="player_decoder_note">За канал, който насича или показва грешна картина. Каналът започва отначало, когато промените това. Ако устройството ви не може да го възпроизведе така, използва другия.</string>
+    <string name="player_decoder_now">Използва се в момента: %1$s</string>
     <string name="player_none_available">Няма налични</string>
     <string name="player_subtitles_off">Изключени</string>
     <string name="player_audio_off">Изключени</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Светла</string>
     <string name="settings_theme_note">Телевизионните приставки остават тъмни при „Според системата“. Изберете Тъмна или Светла, за да я зададете принудително.</string>
     <string name="settings_section_content">Съдържание</string>
+    <string name="settings_live_clock">Часовник при телевизия на живо</string>
+    <string name="live_clock_left">Горе вляво</string>
+    <string name="live_clock_right">Горе вдясно</string>
     <string name="settings_content_note">Скрийте това, което не гледате. Скритите раздели не се синхронизират, така че обновяването е по-бързо.</string>
     <string name="settings_content_hide_title">Да се скрие ли %1$s?</string>
     <string name="settings_content_hide_body">Разделът и резултатите му в Търсене ще бъдат скрити и няма да се синхронизира. Можете да го включите отново от Настройки → Съдържание.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Номера на каналите</string>
     <string name="settings_channel_numbers_subtitle">Номер пред всеки канал. Ако доставчикът не дава номера, OpenTV брои каналите в списъка. Докато гледате, въведете номер с дистанционното, за да отидете на този канал.</string>
     <string name="settings_guide_goes_round_title">Преминаване от последния канал към първия</string>
-    <string name="settings_guide_goes_round_subtitle">В програмата Надолу на последния канал води към първия, а Нагоре на първия – към последния. За бутоните над програмата натиснете Надясно и после Нагоре.</string>
+    <string name="settings_guide_goes_round_subtitle">В програмата и в списъка с канали в плейъра Надолу на последния канал води към първия, а Нагоре на първия – към последния. За бутоните над програмата натиснете Надясно и после Нагоре.</string>
     <string name="settings_live_preview_title">Преглед на живо в програмата</string>
     <string name="settings_live_preview_subtitle">Възпроизвежда телевизия на живо в панела за преглед. Изключете това, ако програмата забива на по-стара приставка.</string>
     <string name="settings_preview_sound_title">Звук при преглед</string>
@@ -337,6 +358,9 @@
     <string name="about_up_to_date">Използвате най-новата версия.</string>
     <string name="about_checking">Проверка…</string>
     <string name="about_check_updates">Проверка за актуализации</string>
+    <string name="about_tell_updates_title">Съобщаване за нови версии</string>
+    <string name="about_tell_updates_note">Ако е изключено, OpenTV ви съобщава само за важни актуализации, например свързани със сигурността. Винаги можете да проверите сами тук.</string>
+    <string name="update_important_note">Тази актуализация е важна, например за сигурността. Затова я виждате, въпреки че не искате да ви се съобщава за нови версии.</string>
     <string name="about_what_is_title">Какво представлява</string>
     <string name="about_what_is_body">Безплатен, с отворен код IPTV плейър за Android TV, Fire TV и телефони. Той е само плейър — не предоставя канали; вие свързвате услугата, за която вече плащате. Нищо, което въвеждате, не напуска устройството ви, освен за да комуникира с вашия доставчик.</string>
     <string name="about_built_open_title">Изграден публично</string>
@@ -688,7 +712,7 @@
     <string name="settings_external_player_title">Пускане на каналите във външен плейър</string>
     <string name="settings_external_player_subtitle">Изборът на канал на живо го отваря във видео приложението ви по подразбиране (VLC, MX Player…) вместо във вградения плейър. Задръжте върху канал за „Гледай в OpenTV“.</string>
     <string name="settings_start_favourites_title">Отваряне на На живо в Любими</string>
-    <string name="settings_start_favourites_subtitle">Започване от списъка с любими вместо от първата категория. Когато приложението се отваря направо в любим канал, списъкът с канали в плейъра също показва любимите ви.</string>
+    <string name="settings_start_favourites_subtitle">„На живо“ се отваря в любимите ви вместо в категорията на последния канал, който сте гледали. Когато приложението се отваря направо в любим канал, списъкът с канали в плейъра също показва любимите ви.</string>
     <string name="settings_invert_channel_keys_title">Обръщане на бутоните за смяна на канал</string>
     <string name="settings_invert_channel_keys_subtitle">Разменя посоките на бутоните CH+ и CH- на дистанционното.</string>
     <string name="settings_buffer_title">Буфер за възпроизвеждане</string>
@@ -1009,6 +1033,8 @@
     <string name="livetv_section_zapping">Смяна на канал</string>
     <string name="livetv_zap_delay_title">Изчакване преди превключване</string>
     <string name="livetv_zap_delay_note">Името на канала се сменя веднага; картината изчаква толкова за следващо натискане, така че ако задържите CH+ през десет канала, се отваря само този, на който спрете. По-кратко е по-бързо; по-дълго щади бавна приставка.</string>
+    <string name="livetv_skip_dead_title">Пропускане на канали, които не тръгват</string>
+    <string name="livetv_skip_dead_note">Когато някой канал не тръгне, OpenTV опитва друго негово копие, ако имате такова, и след това преминава към следващия канал. Спира след 10 поредни, а и по-рано, ако доставчикът ви е недостъпен.</string>
     <string name="livetv_zap_keys_note">На цял екран: Нагоре/Надолу (освен ако не са пренастроени) или CH+/CH− сменят канала, цифровите бутони въвеждат номер на канал, а бутонът Last на дистанционното (или бутонът Предишен канал в лентата) връща към предишния канал. Бутонът Номер отваря цифрова клавиатура.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Бутони на дистанционното</string>
@@ -1191,6 +1217,8 @@
     <string name="cast_playing_on">Възпроизвежда се на %1$s</string>
     <string name="cast_stop">Спиране на предаването</string>
     <string name="cast_watch_here">Гледай тук</string>
+    <string name="cast_subtitles_failed">Тези субтитри не можаха да се покажат на %1$s.</string>
+    <string name="cast_subtitles_inside">Субтитрите в самия файл на филма не могат да се включат оттук. Вместо това заредете файл със субтитри.</string>
     <string name="cast_keep_phone">Дръжте телефона свързан с Wi-Fi. Той препраща потока към телевизора.</string>
     <string name="cast_fail_unreachable">Неуспешно свързване с %1$s.</string>
     <string name="cast_fail_provider">Доставчикът не изпрати потока.</string>
@@ -1488,4 +1516,23 @@
     <string name="guide_tap_again">Докоснете отново, за да гледате</string>
     <string name="settings_description_first_title">Първо показвай описанието</string>
     <string name="settings_description_first_subtitle">Когато докоснете канал в програмата или натиснете OK върху него, първо виждате какво се излъчва и за какво става дума. Докоснете го или натиснете OK още веднъж, за да го гледате.</string>
+    <string name="settings_vod_clock">Часовник при филми и сериали</string>
+    <string name="vod_clock_left">Горе вляво</string>
+    <string name="vod_clock_right">Горе вдясно</string>
+    <string name="lite_mode_title">Олекотен режим</string>
+    <string name="lite_mode_subtitle">За устройство с малко памет. Програмата не показва движеща се картина, обновяванията изчакват, докато гледате, а Мултиекранът спира на два канала.</string>
+    <string name="lite_mode_guide_note">Докато олекотеният режим е включен, програмата не показва движеща се картина.</string>
+    <string name="lite_mode_notice_title">Олекотеният режим е включен</string>
+    <string name="lite_mode_notice_body">Това устройство има малко памет. За да остане OpenTV бърз, тук програмата не показва движеща се картина, а обновяванията изчакват, докато гледате. Можете да промените това по всяко време в настройките, в „%1$s“.</string>
+    <string name="lite_mode_notice_off">Изключване</string>
+    <string name="crash_notice_title">OpenTV се затвори неочаквано</string>
+    <string name="crash_notice_body">На това устройство има бележка за случилото се. Ако я изпратите на проекта, грешката може да бъде открита. Нищо не се изпраща от само себе си.</string>
+    <string name="crash_notice_show">Показване на бележката</string>
+    <string name="crash_about_title">Ако OpenTV се затвори неочаквано</string>
+    <string name="crash_about_body">Приложението записва в бележка какво се е случило. Тя остава на това устройство, докато не я изпратите или изтриете.</string>
+    <string name="crash_about_none">В момента няма бележка.</string>
+    <string name="crash_report_title">Какво се случи</string>
+    <string name="crash_report_hint">Адресите, имената и паролите са премахнати. Прочетете бележката, преди да я изпратите.</string>
+    <string name="crash_report_scan">Сканирайте това с телефона си: GitHub отваря доклад за грешка, в който бележката вече е попълнена. Нищо не се изпраща, докато не го изпратите там.</string>
+    <string name="crash_report_github">Докладване в GitHub</string>
 </resources>

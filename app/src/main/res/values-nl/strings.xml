@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Geen externe speler geïnstalleerd</string>
     <string name="guide_record_now_playing">●  Opnemen wat er nu is</string>
     <string name="guide_later_header">Later — opnemen of herinneren</string>
+    <string name="guide_hide_channel">Zender verbergen</string>
+    <string name="guide_hide_confirm_title">%1$s verbergen?</string>
+    <string name="guide_hide_confirm_favourite">Het is een van je favorieten, dus hij verdwijnt ook uit Favorieten.</string>
+    <string name="guide_hide_confirm_recording">Je neemt hem nu op. Verbergen stopt de opname niet.</string>
+    <string name="guide_hide_confirm_action">Toch verbergen</string>
+    <string name="guide_channel_hidden">%1$s verborgen in %2$s. Nu op %3$s. Herstel hem via Instellingen → Zenders.</string>
+    <string name="guide_channel_hidden_no_category">%1$s verborgen. Nu op %2$s. Herstel hem via Instellingen → Zenders.</string>
+    <string name="guide_channel_hidden_last">%1$s verborgen. Herstel hem via Instellingen → Zenders.</string>
     <string name="guide_no_info">Geen gidsinformatie</string>
     <string name="guide_next_prefix">Volgende  %1$s  %2$s</string>
     <string name="guide_loading_channels">Je zenders laden</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Vullen</string>
     <string name="player_aspect_stretch">Uitrekken</string>
     <string name="player_aspect_ratio_title">Beeldverhouding</string>
+    <string name="player_skipped_title">%1$s overgeslagen</string>
+    <string name="player_skipped_body">De zender startte niet.</string>
+    <string name="player_skipped_copy_title">Overgeschakeld naar een andere kopie</string>
+    <string name="player_skipped_copy_body">De vorige startte niet.</string>
+    <string name="player_decoder_title">Decoder voor deze zender</string>
+    <string name="player_decoder_default">Zoals in de instellingen</string>
+    <string name="player_decoder_hardware">Hardware</string>
+    <string name="player_decoder_software">Software</string>
+    <string name="player_decoder_note">Voor een zender die hapert of een verkeerd beeld geeft. De zender begint opnieuw als je dit wijzigt. Kan je apparaat hem zo niet afspelen, dan gebruikt het de andere.</string>
+    <string name="player_decoder_now">Nu in gebruik: %1$s</string>
     <string name="player_none_available">Geen beschikbaar</string>
     <string name="player_subtitles_off">Uit</string>
     <string name="player_audio_off">Uit</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Licht</string>
     <string name="settings_theme_note">Tv-boxen blijven donker bij \"Systeem volgen\". Kies Donker of Licht om het te forceren.</string>
     <string name="settings_section_content">Inhoud</string>
+    <string name="settings_live_clock">Klok bij live-tv</string>
+    <string name="live_clock_left">Linksboven</string>
+    <string name="live_clock_right">Rechtsboven</string>
     <string name="settings_content_note">Verberg wat je niet kijkt. Verborgen onderdelen worden niet gesynchroniseerd, dus bijwerken gaat sneller.</string>
     <string name="settings_content_hide_title">%1$s verbergen?</string>
     <string name="settings_content_hide_body">Het tabblad en de resultaten in Zoeken worden verborgen en het wordt niet meer gesynchroniseerd. Je kunt het weer aanzetten via Instellingen → Inhoud.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Zendernummers</string>
     <string name="settings_channel_numbers_subtitle">Een nummer voor elke zender. Geeft je provider er geen, dan telt OpenTV de zenders in de lijst. Typ tijdens het kijken een nummer op de afstandsbediening om naar die zender te gaan.</string>
     <string name="settings_guide_goes_round_title">Van de laatste zender naar de eerste springen</string>
-    <string name="settings_guide_goes_round_subtitle">In de gids gaat Omlaag op de laatste zender naar de eerste, en Omhoog op de eerste naar de laatste. Voor de knoppen boven de gids druk je op Rechts en dan op Omhoog.</string>
+    <string name="settings_guide_goes_round_subtitle">In de gids en in de zenderlijst van de speler gaat Omlaag op de laatste zender naar de eerste, en Omhoog op de eerste naar de laatste. Voor de knoppen boven de gids druk je op Rechts en dan op Omhoog.</string>
     <string name="settings_live_preview_title">Live voorbeeld in de gids</string>
     <string name="settings_live_preview_subtitle">Speelt live tv af in het voorbeeldvenster. Zet dit uit als de gids hapert op een oudere box.</string>
     <string name="settings_preview_sound_title">Voorbeeldgeluid</string>
@@ -337,6 +358,9 @@
     <string name="about_up_to_date">Je hebt de nieuwste versie.</string>
     <string name="about_checking">Controleren…</string>
     <string name="about_check_updates">Controleren op updates</string>
+    <string name="about_tell_updates_title">Nieuwe versies melden</string>
+    <string name="about_tell_updates_note">Als dit uit staat, meldt OpenTV alleen belangrijke updates, zoals beveiligingsupdates. Je kunt hier altijd zelf controleren.</string>
+    <string name="update_important_note">Deze update is belangrijk, bijvoorbeeld voor de beveiliging. Daarom zie je deze melding, ook al wil je geen berichten over nieuwe versies.</string>
     <string name="about_what_is_title">Wat het is</string>
     <string name="about_what_is_body">Een gratis, open-source IPTV-speler voor Android TV, Fire TV en telefoons. Het is alleen een speler — het levert geen zenders; je verbindt de dienst waarvoor je al betaalt. Niets wat je invoert verlaat je apparaat, behalve om met je eigen provider te communiceren.</string>
     <string name="about_built_open_title">In alle openheid gebouwd</string>
@@ -688,7 +712,7 @@
     <string name="settings_external_player_title">Zenders afspelen in een externe speler</string>
     <string name="settings_external_player_subtitle">Een live zender openen opent hem in je standaard video-app (VLC, MX Player…) in plaats van de ingebouwde speler. Houd een zender lang ingedrukt voor “Kijken in OpenTV”.</string>
     <string name="settings_start_favourites_title">Live tv openen op Favorieten</string>
-    <string name="settings_start_favourites_subtitle">Begin met je lijst Favorieten in plaats van de eerste categorie. Als de app direct in een favoriete zender opent, toont de zenderlijst in de speler ook je favorieten.</string>
+    <string name="settings_start_favourites_subtitle">Live tv opent met je favorieten in plaats van de categorie van de laatst bekeken zender. Als de app direct in een favoriete zender opent, toont de zenderlijst in de speler ook je favorieten.</string>
     <string name="settings_invert_channel_keys_title">Zenderknoppen omdraaien</string>
     <string name="settings_invert_channel_keys_subtitle">Wissel de richting van de knoppen CH+ en CH- op de afstandsbediening.</string>
     <string name="settings_buffer_title">Afspeelbuffer</string>
@@ -1008,6 +1032,8 @@
     <string name="livetv_section_zapping">Van zender wisselen</string>
     <string name="livetv_zap_delay_title">Wachten voor afstemmen</string>
     <string name="livetv_zap_delay_note">De zendernaam verandert meteen; het beeld wacht zo lang op een volgende druk, dus als je CH+ ingedrukt houdt over tien zenders, opent alleen de zender waar je stopt. Korter voelt vlotter; langer is vriendelijker voor een trage box.</string>
+    <string name="livetv_skip_dead_title">Zenders overslaan die niet starten</string>
+    <string name="livetv_skip_dead_note">Als een zender niet start, probeert OpenTV er een andere kopie van als je die hebt, en gaat dan door naar de volgende zender. Na 10 achter elkaar stopt het, en eerder als je provider niet bereikbaar is.</string>
     <string name="livetv_zap_keys_note">In volledig scherm: Omhoog/Omlaag (tenzij ze een andere functie hebben) of CH+/CH− wisselen van zender, cijfertoetsen typen een zendernummer en de Last-toets van de afstandsbediening (of de knop Vorige zender in de balk) gaat terug naar de vorige zender. De knop Nummer opent een cijferblok.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Knoppen van de afstandsbediening</string>
@@ -1190,6 +1216,8 @@
     <string name="cast_playing_on">Speelt af op %1$s</string>
     <string name="cast_stop">Casten stoppen</string>
     <string name="cast_watch_here">Hier kijken</string>
+    <string name="cast_subtitles_failed">Kon die ondertitels niet tonen op %1$s.</string>
+    <string name="cast_subtitles_inside">Ondertitels die in het filmbestand zelf zitten, kun je hier niet aanzetten. Laad in plaats daarvan een ondertitelbestand.</string>
     <string name="cast_keep_phone">Houd deze telefoon op wifi. Hij geeft de stream door aan je tv.</string>
     <string name="cast_fail_unreachable">Kan geen verbinding maken met %1$s.</string>
     <string name="cast_fail_provider">Je provider heeft de stream niet gestuurd.</string>
@@ -1487,4 +1515,23 @@
     <string name="guide_tap_again">Tik nog eens om te kijken</string>
     <string name="settings_description_first_title">Eerst de beschrijving tonen</string>
     <string name="settings_description_first_subtitle">Als je in de gids op een zender tikt of op OK drukt, zie je eerst wat erop is en waar het over gaat. Tik nog eens of druk nog eens op OK om te kijken.</string>
+    <string name="settings_vod_clock">Klok tijdens films en series</string>
+    <string name="vod_clock_left">Linksboven</string>
+    <string name="vod_clock_right">Rechtsboven</string>
+    <string name="lite_mode_title">Lite-modus</string>
+    <string name="lite_mode_subtitle">Voor een apparaat met weinig geheugen. De gids toont geen bewegend beeld, updates wachten terwijl je kijkt en Multiview stopt bij twee zenders.</string>
+    <string name="lite_mode_guide_note">Zolang de Lite-modus aan staat, toont de gids geen bewegend beeld.</string>
+    <string name="lite_mode_notice_title">De Lite-modus staat aan</string>
+    <string name="lite_mode_notice_body">Dit apparaat heeft weinig geheugen. Om OpenTV snel te houden, toont de gids hier geen bewegend beeld en wachten updates terwijl je kijkt. Je kunt dit altijd wijzigen in de instellingen, onder “%1$s”.</string>
+    <string name="lite_mode_notice_off">Uitzetten</string>
+    <string name="crash_notice_title">OpenTV is onverwacht gesloten</string>
+    <string name="crash_notice_body">Op dit apparaat staat een notitie over wat er gebeurde. Stuur je die naar het project, dan kan de fout worden gevonden. Er wordt niets vanzelf verstuurd.</string>
+    <string name="crash_notice_show">Notitie tonen</string>
+    <string name="crash_about_title">Als OpenTV onverwacht sluit</string>
+    <string name="crash_about_body">Dan noteert de app wat er gebeurde. De notitie blijft op dit apparaat tot je haar verstuurt of verwijdert.</string>
+    <string name="crash_about_none">Er is nu geen notitie.</string>
+    <string name="crash_report_title">Wat er gebeurde</string>
+    <string name="crash_report_hint">Adressen, namen en wachtwoorden zijn verwijderd. Lees de notitie door voordat je haar verstuurt.</string>
+    <string name="crash_report_scan">Scan dit met je telefoon: GitHub opent een foutmelding waar de notitie al in staat. Er wordt niets verstuurd tot je dat daar doet.</string>
+    <string name="crash_report_github">Melden op GitHub</string>
 </resources>

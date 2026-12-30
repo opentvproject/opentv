@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">لا يوجد مشغل خارجي مثبت</string>
     <string name="guide_record_now_playing">●  تسجيل ما يُعرض الآن</string>
     <string name="guide_later_header">لاحقًا — تسجيل أو تذكير</string>
+    <string name="guide_hide_channel">إخفاء القناة</string>
+    <string name="guide_hide_confirm_title">إخفاء %1$s؟</string>
+    <string name="guide_hide_confirm_favourite">إنها من قنواتك المفضلة، لذا ستُزال من المفضلة أيضًا.</string>
+    <string name="guide_hide_confirm_recording">أنت تسجّل هذه القناة الآن. إخفاؤها لا يوقف التسجيل.</string>
+    <string name="guide_hide_confirm_action">إخفاء على أي حال</string>
+    <string name="guide_channel_hidden">تم إخفاء %1$s من %2$s. التحديد الآن على %3$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
+    <string name="guide_channel_hidden_no_category">تم إخفاء %1$s. التحديد الآن على %2$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
+    <string name="guide_channel_hidden_last">تم إخفاء %1$s. يمكنك استعادتها من الإعدادات ← القنوات.</string>
     <string name="guide_no_info">لا توجد معلومات دليل البرامج</string>
     <string name="guide_next_prefix">التالي  %1$s  %2$s</string>
     <string name="guide_loading_channels">جارٍ تحميل قنواتك</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">ملء</string>
     <string name="player_aspect_stretch">تمديد</string>
     <string name="player_aspect_ratio_title">نسبة العرض إلى الارتفاع</string>
+    <string name="player_skipped_title">تم تخطي %1$s</string>
+    <string name="player_skipped_body">لم تبدأ القناة.</string>
+    <string name="player_skipped_copy_title">تم التبديل إلى نسخة أخرى</string>
+    <string name="player_skipped_copy_body">النسخة السابقة لم تبدأ.</string>
+    <string name="player_decoder_title">فك الترميز لهذه القناة</string>
+    <string name="player_decoder_default">كما في الإعدادات</string>
+    <string name="player_decoder_hardware">عتادي</string>
+    <string name="player_decoder_software">برمجي</string>
+    <string name="player_decoder_note">لقناة تتقطع أو تظهر صورتها بشكل خاطئ. تبدأ القناة من جديد عند تغيير هذا الخيار. إذا لم يتمكن جهازك من تشغيلها بهذه الطريقة، فسيستخدم الطريقة الأخرى.</string>
+    <string name="player_decoder_now">المستخدم الآن: %1$s</string>
     <string name="player_none_available">لا يوجد متاح</string>
     <string name="player_subtitles_off">إيقاف</string>
     <string name="player_audio_off">إيقاف</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_note">تبقى أجهزة التلفاز داكنة عند اختيار «اتباع النظام». اختر داكن أو فاتح لفرض أحدهما.</string>
     <string name="settings_section_content">المحتوى</string>
+    <string name="settings_live_clock">الساعة في البث المباشر</string>
+    <string name="live_clock_left">أعلى اليسار</string>
+    <string name="live_clock_right">أعلى اليمين</string>
     <string name="settings_content_note">أخفِ ما لا تشاهده. الأقسام المخفية لا تتم مزامنتها، لذا تصبح التحديثات أسرع.</string>
     <string name="settings_content_hide_title">إخفاء %1$s؟</string>
     <string name="settings_content_hide_body">سيتم إخفاء علامة التبويب الخاصة به ونتائجه في البحث، ولن تتم مزامنته. يمكنك إعادة تشغيله من الإعدادات ← المحتوى.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">أرقام القنوات</string>
     <string name="settings_channel_numbers_subtitle">رقم أمام كل قناة. إذا لم يوفّر مزوّدك أرقامًا، يعدّ OpenTV القنوات في القائمة. أثناء المشاهدة، أدخل رقمًا بجهاز التحكم للانتقال إلى تلك القناة.</string>
     <string name="settings_guide_goes_round_title">الانتقال من آخر قناة إلى الأولى</string>
-    <string name="settings_guide_goes_round_subtitle">في الدليل، ينقلك زر أسفل عند آخر قناة إلى القناة الأولى، وزر أعلى عند الأولى إلى الأخيرة. للوصول إلى الأزرار فوق الدليل، اضغط يمين ثم أعلى.</string>
+    <string name="settings_guide_goes_round_subtitle">في الدليل وفي قائمة القنوات في المشغّل، ينقلك زر أسفل عند آخر قناة إلى القناة الأولى، وزر أعلى عند الأولى إلى الأخيرة. للوصول إلى الأزرار فوق الدليل، اضغط يسار ثم أعلى.</string>
     <string name="settings_live_preview_title">المعاينة المباشرة في الدليل</string>
     <string name="settings_live_preview_subtitle">تشغيل البث المباشر في لوحة المعاينة. أوقف هذا الخيار إذا كان الدليل يتقطع على جهاز أقدم.</string>
     <string name="settings_preview_sound_title">صوت المعاينة</string>
@@ -353,6 +374,9 @@
     <string name="about_up_to_date">أنت تستخدم أحدث إصدار.</string>
     <string name="about_checking">جارٍ التحقق…</string>
     <string name="about_check_updates">التحقق من التحديثات</string>
+    <string name="about_tell_updates_title">إعلامي بالإصدارات الجديدة</string>
+    <string name="about_tell_updates_note">عند إيقاف هذا الخيار، لا يخبرك OpenTV إلا بالتحديثات المهمة، مثل إصلاحات الأمان. ويمكنك التحقق هنا بنفسك في أي وقت.</string>
+    <string name="update_important_note">هذا التحديث مهم، لأسباب أمنية مثلًا. لذلك تراه رغم أنك لا تريد إعلامك بالإصدارات الجديدة.</string>
     <string name="about_what_is_title">ما هو التطبيق</string>
     <string name="about_what_is_body">مشغّل IPTV مجاني ومفتوح المصدر لأجهزة Android TV وFire TV والهواتف. إنه مشغّل فقط — لا يوفر قنوات؛ أنت تربطه بالخدمة التي تدفع مقابلها بالفعل. لا يغادر أي شيء تُدخله جهازك إلا للتواصل مع مزوّدك الخاص.</string>
     <string name="about_built_open_title">تطوير مفتوح وشفاف</string>
@@ -410,7 +434,7 @@
     <string name="channels_manager_all_sources">جميع المصادر</string>
     <string name="channels_manager_source_header">المصدر</string>
     <string name="channels_manager_categories_header">الفئات</string>
-    <string name="channels_manager_pick_category">اختر فئة من اليسار لعرض قنواتها.</string>
+    <string name="channels_manager_pick_category">اختر فئة من اليمين لعرض قنواتها.</string>
     <string name="channels_manager_empty_category">لا توجد قنوات في هذه الفئة.</string>
     <string name="channels_manager_no_channels">لا توجد قنوات بعد. أضف مزوّد خدمة أولًا.</string>
     <string name="channels_hidden">مخفي</string>
@@ -732,7 +756,7 @@
     <string name="settings_external_player_title">تشغيل القنوات في مشغّل خارجي</string>
     <string name="settings_external_player_subtitle">يؤدي اختيار قناة مباشرة إلى فتحها في تطبيق الفيديو الافتراضي (VLC، MX Player…) بدلًا من المشغّل المدمج. اضغط مطولًا على قناة لاختيار «المشاهدة في OpenTV».</string>
     <string name="settings_start_favourites_title">فتح البث المباشر على المفضلة</string>
-    <string name="settings_start_favourites_subtitle">البدء بقائمة المفضلة بدلًا من الفئة الأولى. عندما يُفتح التطبيق مباشرة على قناة مفضلة، تعرض قائمة القنوات في المشغّل مفضلتك أيضًا.</string>
+    <string name="settings_start_favourites_subtitle">يُفتح البث المباشر على المفضلة بدلًا من فئة آخر قناة شاهدتها. عندما يُفتح التطبيق مباشرة على قناة مفضلة، تعرض قائمة القنوات في المشغّل مفضلتك أيضًا.</string>
     <string name="settings_invert_channel_keys_title">عكس أزرار تغيير القناة</string>
     <string name="settings_invert_channel_keys_subtitle">تبديل اتجاه زرّي CH+ وCH- في جهاز التحكم عن بُعد.</string>
     <string name="settings_buffer_title">ذاكرة التشغيل المؤقتة</string>
@@ -1073,6 +1097,8 @@
     <string name="livetv_section_zapping">تغيير القناة</string>
     <string name="livetv_zap_delay_title">الانتظار قبل الضبط</string>
     <string name="livetv_zap_delay_note">يتغيّر اسم القناة فورًا، أما الصورة فتنتظر هذه المدة تحسّبًا لضغطة أخرى، لذا فإن الاستمرار في الضغط على CH+ عبر عشر قنوات لا يفتح إلا القناة التي تتوقف عندها. المدة الأقصر أسرع استجابة، والأطول أرفق بالجهاز البطيء.</string>
+    <string name="livetv_skip_dead_title">تخطي القنوات التي لا تبدأ</string>
+    <string name="livetv_skip_dead_note">عندما لا تبدأ قناة، يجرّب OpenTV نسخة أخرى منها إن وُجدت لديك، ثم ينتقل إلى القناة التالية. يتوقف بعد 10 قنوات متتالية، وقبل ذلك إذا تعذّر الوصول إلى مزوّدك.</string>
     <string name="livetv_zap_keys_note">في وضع ملء الشاشة: يغيّر زرّا أعلى/أسفل (ما لم تُغيَّر وظيفتهما) أو CH+/CH− القناة، وتُدخل أزرار الأرقام رقم قناة، ويعيدك زر Last في جهاز التحكم (أو زر «القناة السابقة» في الشريط) إلى القناة السابقة. يفتح زر «رقم» لوحة أرقام.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">أزرار جهاز التحكم</string>
@@ -1267,6 +1293,8 @@
     <string name="cast_playing_on">يُعرض على %1$s</string>
     <string name="cast_stop">إيقاف الإرسال</string>
     <string name="cast_watch_here">المشاهدة هنا</string>
+    <string name="cast_subtitles_failed">تعذّر عرض هذه الترجمة على %1$s.</string>
+    <string name="cast_subtitles_inside">لا يمكن تشغيل الترجمة الموجودة داخل ملف الفيلم نفسه من هنا. حمّل ملف ترجمة بدلًا منها.</string>
     <string name="cast_keep_phone">أبقِ هذا الهاتف متصلًا بشبكة Wi-Fi. فهو يمرّر البث إلى التلفزيون.</string>
     <string name="cast_fail_unreachable">تعذّر الاتصال بـ %1$s.</string>
     <string name="cast_fail_provider">لم يرسل مزوّد الخدمة البث.</string>
@@ -1564,4 +1592,23 @@
     <string name="guide_tap_again">انقر مرة أخرى للتشغيل</string>
     <string name="settings_description_first_title">عرض الوصف أولًا</string>
     <string name="settings_description_first_subtitle">عند النقر على قناة في الدليل أو الضغط على OK عليها، ترى أولًا ما يُعرض الآن وما موضوعه. انقر عليها أو اضغط OK مرة أخرى لتشغيلها.</string>
+    <string name="settings_vod_clock">الساعة أثناء مشاهدة الأفلام والمسلسلات</string>
+    <string name="vod_clock_left">أعلى اليسار</string>
+    <string name="vod_clock_right">أعلى اليمين</string>
+    <string name="lite_mode_title">الوضع الخفيف</string>
+    <string name="lite_mode_subtitle">لجهاز ذاكرته قليلة. لا يعرض الدليل صورة متحركة، وتنتظر التحديثات أثناء المشاهدة، ويتوقف العرض المتعدد عند قناتين.</string>
+    <string name="lite_mode_guide_note">لا يعرض الدليل صورة متحركة ما دام الوضع الخفيف قيد التشغيل.</string>
+    <string name="lite_mode_notice_title">الوضع الخفيف قيد التشغيل</string>
+    <string name="lite_mode_notice_body">ذاكرة هذا الجهاز قليلة. وليبقى OpenTV سريعًا، لا يعرض الدليل صورة متحركة هنا، وتنتظر التحديثات أثناء المشاهدة. يمكنك تغيير ذلك في أي وقت من الإعدادات ضمن «%1$s».</string>
+    <string name="lite_mode_notice_off">إيقافه</string>
+    <string name="crash_notice_title">أُغلق OpenTV بشكل غير متوقع</string>
+    <string name="crash_notice_body">توجد على هذا الجهاز ملاحظة بما حدث. إذا أرسلتها إلى المشروع أمكن العثور على الخطأ. لا يُرسل شيء من تلقاء نفسه.</string>
+    <string name="crash_notice_show">عرض الملاحظة</string>
+    <string name="crash_about_title">إذا أُغلق OpenTV بشكل غير متوقع</string>
+    <string name="crash_about_body">يدوّن التطبيق ما حدث في ملاحظة تبقى على هذا الجهاز إلى أن ترسلها أو تحذفها.</string>
+    <string name="crash_about_none">لا توجد ملاحظة حاليًا.</string>
+    <string name="crash_report_title">ماذا حدث</string>
+    <string name="crash_report_hint">أُزيلت العناوين والأسماء وكلمات المرور. اقرأ الملاحظة قبل إرسالها.</string>
+    <string name="crash_report_scan">امسح هذا الرمز بهاتفك: يفتح GitHub بلاغًا عن خطأ وفيه الملاحظة جاهزة. ولا يُرسل شيء حتى ترسله أنت هناك.</string>
+    <string name="crash_report_github">الإبلاغ على GitHub</string>
 </resources>

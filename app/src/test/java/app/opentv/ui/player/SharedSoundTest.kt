@@ -14,6 +14,7 @@ import android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
 import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent.KEYCODE_CHANNEL_DOWN
 import android.view.KeyEvent.KEYCODE_DPAD_CENTER
+import android.view.KeyEvent.KEYCODE_DPAD_DOWN
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.cast.CastDevice
 import app.opentv.cast.CastRequest
@@ -27,6 +28,7 @@ import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
 import app.opentv.radio.FakeStation
 import app.opentv.testing.AppDriver
+import app.opentv.testing.stopAndWait
 import com.google.common.truth.Truth.assertThat
 import java.net.ServerSocket
 import kotlinx.coroutines.runBlocking
@@ -70,7 +72,7 @@ class SharedSoundTest {
 
     @After
     fun tearDown() {
-        graph.castManager.stop()
+        graph.castManager.stopAndWait()
         driver?.close()
         graph.livePlaybackSession.controller.release()
         server.close()
@@ -100,9 +102,10 @@ class SharedSoundTest {
         app.settle()
     }
 
-    private fun backToGuide() {
-        for (press in 1..4) if (!shows("Quay")) app.press(KEYCODE_BACK)
-        app.waitFor("the guide") { shows("Quay") }
+    private fun backToGuide(otherRow: String = "Quay") {
+        // Back may dismiss the banner first. Only the guide shows the other channel.
+        for (press in 1..4) if (!shows(otherRow)) app.press(KEYCODE_BACK)
+        app.waitFor("the guide") { shows(otherRow) }
     }
 
     /** What Android tells whoever asked last. */
@@ -139,6 +142,45 @@ class SharedSoundTest {
     }
 
     @Test
+    fun `browsing another row leaves the current preview alone until OK and shares its replacement`() {
+        // Before the first tune even the current-channel preview follows the highlighted row.
+        settings.lastChannelId = 1L
+        openGuide()
+        app.press(KEYCODE_DPAD_DOWN)
+        app.waitFor("the other row") { "Quay" in app.focused }
+        app.settle(1_000)
+        assertThat(server.paths).containsExactly("/1")
+
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the other channel in full screen") {
+            !shows("Harbour") && "/2" in server.paths && player.isPlaying
+        }
+        backToGuide(otherRow = "Harbour")
+        app.waitFor("the preview on Quay") { "Quay" in app.focused && player.isPlaying }
+        assertThat(settings.lastChannelId).isEqualTo(2L)
+        assertThat(server.paths).containsExactly("/1", "/2").inOrder()
+        assertThat(server.mostOpen.get()).isEqualTo(1)
+    }
+
+    @Test
+    fun `a full screen channel change survives repeated trips through the preview on one connection`() {
+        openGuide(previewSound = true)
+        openFullScreen()
+        app.press(KEYCODE_CHANNEL_DOWN)
+        app.waitFor("the next channel to play") { "/2" in server.paths && player.isPlaying }
+        repeat(2) {
+            backToGuide(otherRow = "Harbour")
+            app.waitFor("the guide on Quay") { "Quay" in app.focused && player.isPlaying }
+            app.press(KEYCODE_DPAD_CENTER)
+            app.waitFor("Quay back in full screen") { !shows("Harbour") && player.isPlaying }
+            app.settle()
+        }
+        assertThat(settings.lastChannelId).isEqualTo(2L)
+        assertThat(server.paths).containsExactly("/1", "/2").inOrder()
+        assertThat(server.mostOpen.get()).isEqualTo(1)
+    }
+
+    @Test
     fun `a channel pauses when another app starts to play, and can be set going again`() {
         openGuide()
         openFullScreen()
@@ -156,6 +198,21 @@ class SharedSoundTest {
         app.press(KEYCODE_CHANNEL_DOWN)
         app.waitFor("the next channel") { player.isPlaying }
         assertThat(settings.lastChannelId).isEqualTo(2)
+    }
+
+    @Test
+    fun `back from multiview keeps the stream selected after opening the player`() {
+        openGuide()
+        openFullScreen()
+        app.press(KEYCODE_CHANNEL_DOWN)
+        app.waitFor("the second channel") { settings.lastChannelId == 2L && player.isPlaying && "/2" in server.paths }
+        app.press(KEYCODE_DPAD_CENTER)
+        app.tap("Multiview")
+        app.waitFor("the tile") { !player.isPlaying && shows("Quay") }
+        app.press(KEYCODE_BACK)
+        app.waitFor("the player again") { player.isPlaying }
+        assertThat(settings.lastChannelId).isEqualTo(2)
+        assertThat(server.paths.last()).isEqualTo("/2")
     }
 
     @Test

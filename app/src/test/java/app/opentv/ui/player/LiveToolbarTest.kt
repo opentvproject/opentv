@@ -16,9 +16,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.test.platform.app.InstrumentationRegistry
 import app.opentv.testing.ComposeScreen
 import com.google.common.truth.Truth.assertThat
-import org.junit.After
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.ExternalResource
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -28,14 +28,14 @@ import org.robolectric.annotation.GraphicsMode
 @Config(application = Application::class, sdk = [33], qualifiers = "w960dp-h540dp-land-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class LiveToolbarTest {
-    @get:Rule val screen = ComposeScreen()
+    // Android sets the input mode before creating the activity.
+    @get:Rule(order = 0) val remote: ExternalResource = object : ExternalResource() {
+        override fun before() = InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        override fun after() = InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
+    }
+    @get:Rule(order = 1) val screen = ComposeScreen()
     private val focus = FocusRequester()
     private var pressed = ""
-
-    @After
-    fun resetTouchMode() {
-        InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
-    }
 
     private fun show(labels: List<String>, television: Boolean) {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(!television)
@@ -55,17 +55,34 @@ class LiveToolbarTest {
     @Test
     fun `TV keeps full size buttons and moves the label with the remote`() {
         show(crowded, television = true)
-        assertThat(screen.texts()).containsExactly("Pause")
-        assertThat(screen.hasButton("Info")).isTrue()
+        val initial = screen.texts()
+        assertThat(initial).contains("Pause")
+        assertThat(initial.size).isLessThan(crowded.size)
+        val hidden = crowded.last()
+        assertThat(initial).doesNotContain(hidden)
+        assertThat(screen.hasButton(hidden)).isTrue()
         val density = screen.activity.resources.displayMetrics.density
-        assertThat(screen.boundsOf("Info").width).isAtLeast(52f * density)
+        assertThat(screen.boundsOf(hidden).width).isEqualTo(44f * density)
         for (label in crowded.drop(1)) {
             screen.key(KEYCODE_DPAD_RIGHT)
-            assertThat(screen.texts()).containsExactly(label)
+            assertThat(screen.texts()).contains(label)
         }
         screen.key(KEYCODE_DPAD_LEFT)
         screen.key(KEYCODE_DPAD_CENTER)
         assertThat(pressed).isEqualTo("Multiview")
+    }
+
+    @Test
+    @Config(qualifiers = "w700dp-h400dp-land-xhdpi")
+    fun `a row with room for only the focused name scrolls to the last action`() {
+        show(crowded, television = true)
+        assertThat(screen.texts()).containsExactly("Pause")
+        for (label in crowded.drop(1)) {
+            screen.key(KEYCODE_DPAD_RIGHT)
+            assertThat(screen.texts()).containsExactly(label)
+        }
+        screen.key(KEYCODE_DPAD_CENTER)
+        assertThat(pressed).isEqualTo(crowded.last())
     }
 
     @Test

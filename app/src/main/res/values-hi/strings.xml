@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">कोई बाहरी प्लेयर इंस्टॉल नहीं है</string>
     <string name="guide_record_now_playing">●  अभी चल रहा प्रोग्राम रिकॉर्ड करें</string>
     <string name="guide_later_header">बाद में — रिकॉर्ड करें या याद दिलाएं</string>
+    <string name="guide_hide_channel">चैनल छिपाएं</string>
+    <string name="guide_hide_confirm_title">%1$s छिपाएं?</string>
+    <string name="guide_hide_confirm_favourite">यह आपके पसंदीदा चैनलों में से एक है, इसलिए यह पसंदीदा से भी हट जाएगा।</string>
+    <string name="guide_hide_confirm_recording">आप इसे अभी रिकॉर्ड कर रहे हैं। इसे छिपाने से रिकॉर्डिंग नहीं रुकती।</string>
+    <string name="guide_hide_confirm_action">फिर भी छिपाएं</string>
+    <string name="guide_channel_hidden">%1$s को %2$s से छिपाया गया। अब %3$s पर। इसे सेटिंग्स → चैनल में वापस लाएं।</string>
+    <string name="guide_channel_hidden_no_category">%1$s छिपाया गया। अब %2$s पर। इसे सेटिंग्स → चैनल में वापस लाएं।</string>
+    <string name="guide_channel_hidden_last">%1$s छिपाया गया। इसे सेटिंग्स → चैनल में वापस लाएं।</string>
     <string name="guide_no_info">कोई गाइड जानकारी नहीं</string>
     <string name="guide_next_prefix">अगला  %1$s  %2$s</string>
     <string name="guide_loading_channels">आपके चैनल लोड हो रहे हैं</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">फ़िल</string>
     <string name="player_aspect_stretch">स्ट्रेच</string>
     <string name="player_aspect_ratio_title">आकार अनुपात</string>
+    <string name="player_skipped_title">%1$s छोड़ा गया</string>
+    <string name="player_skipped_body">चैनल शुरू नहीं हुआ।</string>
+    <string name="player_skipped_copy_title">दूसरी कॉपी पर स्विच किया गया</string>
+    <string name="player_skipped_copy_body">पिछली वाली शुरू नहीं हुई।</string>
+    <string name="player_decoder_title">इस चैनल का डिकोडर</string>
+    <string name="player_decoder_default">जैसा सेटिंग्स में है</string>
+    <string name="player_decoder_hardware">हार्डवेयर</string>
+    <string name="player_decoder_software">सॉफ़्टवेयर</string>
+    <string name="player_decoder_note">ऐसे चैनल के लिए जो अटकता है या जिसकी तस्वीर ग़लत दिखती है। इसे बदलने पर चैनल फिर से शुरू होता है। अगर आपका डिवाइस उसे इस तरह नहीं चला सकता, तो वह दूसरा इस्तेमाल करता है।</string>
+    <string name="player_decoder_now">अभी इस्तेमाल में: %1$s</string>
     <string name="player_none_available">कोई उपलब्ध नहीं</string>
     <string name="player_subtitles_off">बंद</string>
     <string name="player_audio_off">बंद</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">लाइट</string>
     <string name="settings_theme_note">\"सिस्टम फॉलो करें\" पर टीवी बॉक्स डार्क ही रहते हैं। इसे तय करने के लिए डार्क या लाइट चुनें।</string>
     <string name="settings_section_content">सामग्री</string>
+    <string name="settings_live_clock">लाइव टीवी में घड़ी</string>
+    <string name="live_clock_left">ऊपर बाईं ओर</string>
+    <string name="live_clock_right">ऊपर दाईं ओर</string>
     <string name="settings_content_note">जो आप नहीं देखते उसे छिपाएँ। छिपे हुए सेक्शन सिंक नहीं होते, इसलिए अपडेट तेज़ होते हैं।</string>
     <string name="settings_content_hide_title">%1$s छिपाएँ?</string>
     <string name="settings_content_hide_body">इसका टैब और खोज में इसके नतीजे छिप जाएँगे, और यह सिंक नहीं होगा। आप इसे सेटिंग्स → सामग्री में फिर से चालू कर सकते हैं।</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">चैनल नंबर</string>
     <string name="settings_channel_numbers_subtitle">हर चैनल के आगे एक नंबर। अगर आपका प्रदाता नंबर नहीं देता, तो OpenTV सूची के चैनल गिनता है। देखते समय किसी चैनल पर जाने के लिए रिमोट पर उसका नंबर टाइप करें।</string>
     <string name="settings_guide_goes_round_title">आखिरी चैनल से पहले चैनल पर जाएं</string>
-    <string name="settings_guide_goes_round_subtitle">गाइड में आखिरी चैनल पर नीचे दबाने से पहला चैनल आता है, और पहले चैनल पर ऊपर दबाने से आखिरी। गाइड के ऊपर वाले बटनों के लिए पहले दाएं और फिर ऊपर दबाएं।</string>
+    <string name="settings_guide_goes_round_subtitle">गाइड में और प्लेयर की चैनल सूची में आखिरी चैनल पर नीचे दबाने से पहला चैनल आता है, और पहले चैनल पर ऊपर दबाने से आखिरी। गाइड के ऊपर वाले बटनों के लिए पहले दाएं और फिर ऊपर दबाएं।</string>
     <string name="settings_live_preview_title">गाइड में लाइव पूर्वावलोकन</string>
     <string name="settings_live_preview_subtitle">पूर्वावलोकन पैनल में लाइव टीवी चलाएं। अगर पुराने बॉक्स पर गाइड अटकती है तो इसे बंद कर दें।</string>
     <string name="settings_preview_sound_title">पूर्वावलोकन ध्वनि</string>
@@ -337,6 +358,9 @@
     <string name="about_up_to_date">आप नवीनतम वर्शन पर हैं।</string>
     <string name="about_checking">जांच हो रही है…</string>
     <string name="about_check_updates">अपडेट के लिए जांचें</string>
+    <string name="about_tell_updates_title">नए वर्शन के बारे में बताएं</string>
+    <string name="about_tell_updates_note">यह बंद होने पर OpenTV आपको सिर्फ़ ज़रूरी अपडेट के बारे में बताता है, जैसे सुरक्षा से जुड़े सुधार। आप यहां कभी भी खुद जांच सकते हैं।</string>
+    <string name="update_important_note">यह अपडेट ज़रूरी है, जैसे सुरक्षा के लिए। इसलिए यह आपको दिख रहा है, भले ही आप नए वर्शन की सूचना नहीं चाहते।</string>
     <string name="about_what_is_title">यह क्या है</string>
     <string name="about_what_is_body">Android TV, Fire TV और फ़ोन के लिए एक मुफ़्त, ओपन-सोर्स IPTV प्लेयर। यह सिर्फ़ एक प्लेयर है — यह चैनल उपलब्ध नहीं कराता; आप उस सेवा को कनेक्ट करते हैं जिसके लिए आप पहले से भुगतान करते हैं। आप जो कुछ भी दर्ज करते हैं वह आपके डिवाइस से बाहर नहीं जाता, सिवाय आपके अपने प्रदाता से बात करने के।</string>
     <string name="about_built_open_title">खुले में बनाया गया</string>
@@ -688,7 +712,7 @@
     <string name="settings_external_player_title">चैनल बाहरी प्लेयर में चलाएं</string>
     <string name="settings_external_player_subtitle">लाइव चैनल चुनने पर वह बिल्ट-इन प्लेयर के बजाय आपके डिफ़ॉल्ट वीडियो ऐप (VLC, MX Player…) में खुलता है। “OpenTV में देखें” के लिए किसी चैनल को देर तक दबाएं।</string>
     <string name="settings_start_favourites_title">लाइव टीवी पसंदीदा पर खोलें</string>
-    <string name="settings_start_favourites_subtitle">पहली श्रेणी के बजाय अपनी पसंदीदा सूची से शुरू करें। जब ऐप सीधे किसी पसंदीदा चैनल पर खुलता है, तो प्लेयर की चैनल सूची में भी आपके पसंदीदा दिखते हैं।</string>
+    <string name="settings_start_favourites_subtitle">लाइव टीवी आपके देखे हुए आखिरी चैनल की श्रेणी की जगह आपके पसंदीदा पर खुलता है। जब ऐप सीधे किसी पसंदीदा चैनल पर खुलता है, तो प्लेयर की चैनल सूची में भी आपके पसंदीदा दिखते हैं।</string>
     <string name="settings_invert_channel_keys_title">चैनल बदलने के बटन उलटें</string>
     <string name="settings_invert_channel_keys_subtitle">टीवी रिमोट पर CH+ और CH- बटन की दिशा आपस में बदलें।</string>
     <string name="settings_buffer_title">प्लेबैक बफ़र</string>
@@ -1009,6 +1033,8 @@
     <string name="livetv_section_zapping">चैनल बदलना</string>
     <string name="livetv_zap_delay_title">ट्यून करने से पहले रुकें</string>
     <string name="livetv_zap_delay_note">चैनल का नाम तुरंत बदल जाता है; तस्वीर इतनी देर अगले बटन दबाने का इंतज़ार करती है, इसलिए CH+ दबाए रखकर दस चैनल पार करने पर सिर्फ़ वही चैनल खुलता है जिस पर आप रुकते हैं। कम समय तेज़ लगता है; ज़्यादा समय धीमे बॉक्स के लिए बेहतर है।</string>
+    <string name="livetv_skip_dead_title">शुरू न होने वाले चैनल छोड़ें</string>
+    <string name="livetv_skip_dead_note">जब कोई चैनल शुरू नहीं होता, तो OpenTV उसकी दूसरी कॉपी आज़माता है, अगर आपके पास हो, और फिर अगले चैनल पर जाता है। लगातार 10 के बाद यह रुक जाता है, और आपके प्रदाता तक न पहुंच पाने पर उससे पहले।</string>
     <string name="livetv_zap_keys_note">फ़ुल स्क्रीन में: ऊपर/नीचे (जब तक उन्हें कोई दूसरा काम न दिया गया हो) या CH+/CH− चैनल बदलते हैं, नंबर बटन चैनल नंबर टाइप करते हैं, और रिमोट का Last बटन (या बार पर “पिछला चैनल” बटन) पिछले चैनल पर ले जाता है। “नंबर” बटन नंबर पैड खोलता है।</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">रिमोट के बटन</string>
@@ -1191,6 +1217,8 @@
     <string name="cast_playing_on">%1$s पर चल रहा है</string>
     <string name="cast_stop">कास्ट करना बंद करें</string>
     <string name="cast_watch_here">यहाँ देखें</string>
+    <string name="cast_subtitles_failed">%1$s पर ये सबटाइटल नहीं दिखाए जा सके।</string>
+    <string name="cast_subtitles_inside">फ़िल्म की अपनी फ़ाइल के अंदर के सबटाइटल यहां से चालू नहीं किए जा सकते। इसके बजाय कोई सबटाइटल फ़ाइल लोड करें।</string>
     <string name="cast_keep_phone">इस फ़ोन को Wi-Fi पर रखें। यह स्ट्रीम को आपके टीवी तक पहुँचा रहा है।</string>
     <string name="cast_fail_unreachable">%1$s से कनेक्ट नहीं हो सका।</string>
     <string name="cast_fail_provider">आपके प्रदाता ने स्ट्रीम नहीं भेजी।</string>
@@ -1488,4 +1516,23 @@
     <string name="guide_tap_again">चलाने के लिए फिर से टैप करें</string>
     <string name="settings_description_first_title">पहले विवरण दिखाएं</string>
     <string name="settings_description_first_subtitle">जब आप गाइड में किसी चैनल पर टैप करते हैं या OK दबाते हैं, तो पहले दिखता है कि क्या चल रहा है और वह किस बारे में है। चैनल चलाने के लिए फिर से टैप करें या OK दबाएं।</string>
+    <string name="settings_vod_clock">फ़िल्मों और सीरीज़ में घड़ी</string>
+    <string name="vod_clock_left">ऊपर बाईं ओर</string>
+    <string name="vod_clock_right">ऊपर दाईं ओर</string>
+    <string name="lite_mode_title">हल्का मोड</string>
+    <string name="lite_mode_subtitle">कम मेमोरी वाले डिवाइस के लिए। गाइड में चलती तस्वीर नहीं दिखती, देखते समय अपडेट रुके रहते हैं और मल्टीव्यू दो चैनलों तक सीमित रहता है।</string>
+    <string name="lite_mode_guide_note">हल्का मोड चालू रहने पर गाइड में चलती तस्वीर नहीं दिखती।</string>
+    <string name="lite_mode_notice_title">हल्का मोड चालू है</string>
+    <string name="lite_mode_notice_body">इस डिवाइस में मेमोरी कम है। OpenTV तेज़ बना रहे, इसलिए यहां गाइड में चलती तस्वीर नहीं दिखती और देखते समय अपडेट रुके रहते हैं। आप इसे कभी भी सेटिंग में “%1$s” के अंतर्गत बदल सकते हैं।</string>
+    <string name="lite_mode_notice_off">इसे बंद करें</string>
+    <string name="crash_notice_title">OpenTV अचानक बंद हो गया</string>
+    <string name="crash_notice_body">क्या हुआ था, इसका नोट इस डिवाइस पर है। आप इसे प्रोजेक्ट को भेजें, तो गड़बड़ी ढूंढी जा सकती है। अपने आप कुछ नहीं भेजा जाता।</string>
+    <string name="crash_notice_show">नोट दिखाएं</string>
+    <string name="crash_about_title">अगर OpenTV अचानक बंद हो जाए</string>
+    <string name="crash_about_body">ऐप नोट कर लेता है कि क्या हुआ। नोट इस डिवाइस पर तब तक रहता है, जब तक आप उसे भेज या मिटा न दें।</string>
+    <string name="crash_about_none">अभी कोई नोट नहीं है।</string>
+    <string name="crash_report_title">क्या हुआ था</string>
+    <string name="crash_report_hint">पते, नाम और पासवर्ड हटा दिए गए हैं। भेजने से पहले नोट पढ़ लें।</string>
+    <string name="crash_report_scan">इसे अपने फ़ोन से स्कैन करें: GitHub पर एक बग रिपोर्ट खुलती है, जिसमें नोट पहले से होता है। जब तक आप वहां से न भेजें, कुछ नहीं भेजा जाता।</string>
+    <string name="crash_report_github">GitHub पर रिपोर्ट करें</string>
 </resources>

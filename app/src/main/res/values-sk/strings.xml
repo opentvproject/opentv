@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nie je nainštalovaný žiadny externý prehrávač</string>
     <string name="guide_record_now_playing">●  Nahrať, čo práve beží</string>
     <string name="guide_later_header">Neskôr — nahrať alebo pripomenúť</string>
+    <string name="guide_hide_channel">Skryť kanál</string>
+    <string name="guide_hide_confirm_title">Skryť %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Je to jeden z vašich obľúbených kanálov, takže zmizne aj z Obľúbených.</string>
+    <string name="guide_hide_confirm_recording">Tento kanál práve nahrávate. Skrytie nahrávanie nezastaví.</string>
+    <string name="guide_hide_confirm_action">Napriek tomu skryť</string>
+    <string name="guide_channel_hidden">%1$s skryté z kategórie %2$s. Teraz ste na %3$s. Obnovíte ho v Nastavenia → Kanály.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skryté. Teraz ste na %2$s. Obnovíte ho v Nastavenia → Kanály.</string>
+    <string name="guide_channel_hidden_last">%1$s skryté. Obnovíte ho v Nastavenia → Kanály.</string>
     <string name="guide_no_info">Žiadne informácie o programe</string>
     <string name="guide_next_prefix">Ďalej  %1$s  %2$s</string>
     <string name="guide_loading_channels">Načítavajú sa vaše kanály</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Vyplniť</string>
     <string name="player_aspect_stretch">Roztiahnuť</string>
     <string name="player_aspect_ratio_title">Pomer strán</string>
+    <string name="player_skipped_title">Preskočené: %1$s</string>
+    <string name="player_skipped_body">Kanál sa nespustil.</string>
+    <string name="player_skipped_copy_title">Prepnuté na inú kópiu</string>
+    <string name="player_skipped_copy_body">Predchádzajúca sa nespustila.</string>
+    <string name="player_decoder_title">Dekodér pre tento kanál</string>
+    <string name="player_decoder_default">Ako v nastaveniach</string>
+    <string name="player_decoder_hardware">Hardvérový</string>
+    <string name="player_decoder_software">Softvérový</string>
+    <string name="player_decoder_note">Pre kanál, ktorý seká alebo má zlý obraz. Keď to zmeníte, kanál sa spustí odznova. Ak ho vaše zariadenie takto neprehrá, použije ten druhý.</string>
+    <string name="player_decoder_now">Práve sa používa: %1$s</string>
     <string name="player_none_available">Žiadne k dispozícii</string>
     <string name="player_subtitles_off">Vypnuté</string>
     <string name="player_audio_off">Vypnuté</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Svetlý</string>
     <string name="settings_theme_note">TV zariadenia zostávajú pri nastavení „Podľa systému“ tmavé. Ak to chcete vynútiť, vyberte Tmavý alebo Svetlý.</string>
     <string name="settings_section_content">Obsah</string>
+    <string name="settings_live_clock">Hodiny pri živom vysielaní</string>
+    <string name="live_clock_left">Vľavo hore</string>
+    <string name="live_clock_right">Vpravo hore</string>
     <string name="settings_content_note">Skryte, čo nepozeráte. Skryté sekcie sa nesynchronizujú, takže aktualizácie sú rýchlejšie.</string>
     <string name="settings_content_hide_title">Skryť %1$s?</string>
     <string name="settings_content_hide_body">Jeho karta aj výsledky vo Vyhľadávaní budú skryté a nebude sa synchronizovať. Znova ho zapnete v Nastavenia → Obsah.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Čísla kanálov</string>
     <string name="settings_channel_numbers_subtitle">Číslo pred každým kanálom. Ak poskytovateľ žiadne neuvádza, OpenTV očísluje kanály v zozname podľa poradia. Pri sledovaní zadajte číslo na ovládači a prejdete na daný kanál.</string>
     <string name="settings_guide_goes_round_title">Preskočiť z posledného kanála na prvý</string>
-    <string name="settings_guide_goes_round_subtitle">V programe vedie Dole na poslednom kanáli na prvý a Hore na prvom na posledný. K tlačidlám nad programom sa dostanete stlačením Doprava a potom Hore.</string>
+    <string name="settings_guide_goes_round_subtitle">V programe a v zozname kanálov v prehrávači vedie Dole na poslednom kanáli na prvý a Hore na prvom na posledný. K tlačidlám nad programom sa dostanete stlačením Doprava a potom Hore.</string>
     <string name="settings_live_preview_title">Živý náhľad v programe</string>
     <string name="settings_live_preview_subtitle">Prehráva živé vysielanie v paneli s náhľadom. Ak program na staršom zariadení sekáva, túto funkciu vypnite.</string>
     <string name="settings_preview_sound_title">Zvuk náhľadu</string>
@@ -345,6 +366,9 @@
     <string name="about_up_to_date">Používate najnovšiu verziu.</string>
     <string name="about_checking">Kontroluje sa…</string>
     <string name="about_check_updates">Skontrolovať aktualizácie</string>
+    <string name="about_tell_updates_title">Informovať o nových verziách</string>
+    <string name="about_tell_updates_note">Keď je to vypnuté, OpenTV vás upozorní len na dôležité aktualizácie, napríklad na bezpečnostné opravy. Sami to tu môžete skontrolovať kedykoľvek.</string>
+    <string name="update_important_note">Táto aktualizácia je dôležitá, napríklad kvôli bezpečnosti. Preto ju vidíte, aj keď o nových verziách nechcete byť informovaní.</string>
     <string name="about_what_is_title">Čo to je</string>
     <string name="about_what_is_body">Bezplatný IPTV prehrávač s otvoreným zdrojovým kódom pre Android TV, Fire TV a telefóny. Je to iba prehrávač — neposkytuje kanály; pripájate sa k službe, za ktorú už platíte. Nič, čo zadáte, neopustí vaše zariadenie okrem komunikácie s vaším poskytovateľom.</string>
     <string name="about_built_open_title">Vyvíjané otvorene</string>
@@ -710,7 +734,7 @@
     <string name="settings_external_player_title">Prehrávať kanály v externom prehrávači</string>
     <string name="settings_external_player_subtitle">Výber živého kanála ho otvorí vo vašej predvolenej video aplikácii (VLC, MX Player…) namiesto vstavaného prehrávača. Pre „Sledovať v OpenTV“ podržte kanál.</string>
     <string name="settings_start_favourites_title">Otvárať Živé TV na Obľúbených</string>
-    <string name="settings_start_favourites_subtitle">Začať na zozname Obľúbených namiesto prvej kategórie. Keď sa aplikácia otvorí priamo na obľúbenom kanáli, zoznam kanálov v prehrávači tiež zobrazí obľúbené.</string>
+    <string name="settings_start_favourites_subtitle">Živé TV sa otvorí na obľúbených namiesto kategórie kanála, ktorý ste sledovali naposledy. Keď sa aplikácia otvorí priamo na obľúbenom kanáli, zoznam kanálov v prehrávači tiež zobrazí obľúbené.</string>
     <string name="settings_invert_channel_keys_title">Obrátiť tlačidlá prepínania kanálov</string>
     <string name="settings_invert_channel_keys_subtitle">Zamení smer tlačidiel CH+ a CH- na diaľkovom ovládači.</string>
     <string name="settings_buffer_title">Vyrovnávacia pamäť prehrávania</string>
@@ -1041,6 +1065,8 @@
     <string name="livetv_section_zapping">Prepínanie kanálov</string>
     <string name="livetv_zap_delay_title">Čakanie pred naladením</string>
     <string name="livetv_zap_delay_note">Názov kanála sa zmení hneď; obraz počká takto dlho na ďalšie stlačenie, takže keď podržíte CH+ cez desať kanálov, otvorí sa iba ten, na ktorom skončíte. Kratšie pôsobí svižnejšie, dlhšie je šetrnejšie k pomalému boxu.</string>
+    <string name="livetv_skip_dead_title">Preskakovať kanály, ktoré sa nespustia</string>
+    <string name="livetv_skip_dead_note">Keď sa kanál nespustí, OpenTV vyskúša jeho inú kópiu, ak ju máte, a potom prejde na ďalší kanál. Po 10 za sebou prestane, a skôr, ak poskytovateľ nie je dostupný.</string>
     <string name="livetv_zap_keys_note">Na celej obrazovke: Hore/Dole (ak nemajú inú funkciu) alebo CH+/CH− prepínajú kanál, číselné tlačidlá zadávajú číslo kanála a tlačidlo Last na ovládači (alebo tlačidlo Posledný kanál na lište) vráti predchádzajúci kanál. Tlačidlo Číslo otvorí číselnú klávesnicu.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tlačidlá ovládača</string>
@@ -1229,6 +1255,8 @@
     <string name="cast_playing_on">Prehráva sa na %1$s</string>
     <string name="cast_stop">Ukončiť odosielanie</string>
     <string name="cast_watch_here">Pozerať tu</string>
+    <string name="cast_subtitles_failed">Tieto titulky sa na %1$s nepodarilo zobraziť.</string>
+    <string name="cast_subtitles_inside">Titulky vnútri samotného súboru filmu sa odtiaľto nedajú zapnúť. Namiesto nich načítajte súbor s titulkami.</string>
     <string name="cast_keep_phone">Nechajte telefón pripojený k Wi-Fi. Odovzdáva stream do televízora.</string>
     <string name="cast_fail_unreachable">Nepodarilo sa pripojiť k %1$s.</string>
     <string name="cast_fail_provider">Poskytovateľ stream neposlal.</string>
@@ -1526,4 +1554,23 @@
     <string name="guide_tap_again">Ďalším ťuknutím prehráte</string>
     <string name="settings_description_first_title">Najprv zobraziť popis</string>
     <string name="settings_description_first_subtitle">Keď v programe ťuknete na kanál alebo na ňom stlačíte OK, najprv uvidíte, čo sa práve vysiela a o čom to je. Ďalším ťuknutím alebo stlačením OK ho prehráte.</string>
+    <string name="settings_vod_clock">Hodiny pri sledovaní filmov a seriálov</string>
+    <string name="vod_clock_left">Vľavo hore</string>
+    <string name="vod_clock_right">Vpravo hore</string>
+    <string name="lite_mode_title">Odľahčený režim</string>
+    <string name="lite_mode_subtitle">Pre zariadenie s malou pamäťou. Program neukazuje pohyblivý obraz, aktualizácie počas sledovania čakajú a Multiview končí pri dvoch kanáloch.</string>
+    <string name="lite_mode_guide_note">Keď je zapnutý odľahčený režim, program neukazuje pohyblivý obraz.</string>
+    <string name="lite_mode_notice_title">Odľahčený režim je zapnutý</string>
+    <string name="lite_mode_notice_body">Toto zariadenie má málo pamäte. Aby aplikácia OpenTV zostala rýchla, program tu neukazuje pohyblivý obraz a aktualizácie počas sledovania čakajú. Kedykoľvek to môžete zmeniť v nastaveniach v časti „%1$s“.</string>
+    <string name="lite_mode_notice_off">Vypnúť</string>
+    <string name="crash_notice_title">Aplikácia OpenTV sa nečakane zatvorila</string>
+    <string name="crash_notice_body">V tomto zariadení je poznámka o tom, čo sa stalo. Ak ju pošlete projektu, chybu bude možné nájsť. Nič sa neodosiela samo.</string>
+    <string name="crash_notice_show">Zobraziť poznámku</string>
+    <string name="crash_about_title">Keď sa OpenTV nečakane zatvorí</string>
+    <string name="crash_about_body">Aplikácia si poznačí, čo sa stalo. Poznámka zostane v tomto zariadení, kým ju neodošlete alebo nevymažete.</string>
+    <string name="crash_about_none">Teraz tu žiadna poznámka nie je.</string>
+    <string name="crash_report_title">Čo sa stalo</string>
+    <string name="crash_report_hint">Adresy, mená a heslá boli odstránené. Skôr než poznámku odošlete, prečítajte si ju.</string>
+    <string name="crash_report_scan">Naskenujte to telefónom: GitHub otvorí hlásenie chyby, v ktorom už poznámka je. Nič sa neodošle, kým to neodošlete tam.</string>
+    <string name="crash_report_github">Nahlásiť na GitHube</string>
 </resources>

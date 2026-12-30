@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Nije instaliran vanjski player</string>
     <string name="guide_record_now_playing">●  Snimi ono što je sada na programu</string>
     <string name="guide_later_header">Kasnije — snimi ili postavi podsjetnik</string>
+    <string name="guide_hide_channel">Sakrij kanal</string>
+    <string name="guide_hide_confirm_title">Sakriti %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Ovo je jedan od vaših favorita, pa će nestati i iz Favorita.</string>
+    <string name="guide_hide_confirm_recording">Upravo ga snimate. Skrivanje ne zaustavlja snimanje.</string>
+    <string name="guide_hide_confirm_action">Svejedno sakrij</string>
+    <string name="guide_channel_hidden">%1$s skriven iz kategorije %2$s. Sada ste na %3$s. Vratite ga u Postavke → Kanali.</string>
+    <string name="guide_channel_hidden_no_category">%1$s skriven. Sada ste na %2$s. Vratite ga u Postavke → Kanali.</string>
+    <string name="guide_channel_hidden_last">%1$s skriven. Vratite ga u Postavke → Kanali.</string>
     <string name="guide_no_info">Nema podataka vodiča</string>
     <string name="guide_next_prefix">Sljedeće  %1$s  %2$s</string>
     <string name="guide_loading_channels">Učitavanje vaših kanala</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Ispuni</string>
     <string name="player_aspect_stretch">Rastegni</string>
     <string name="player_aspect_ratio_title">Format slike</string>
+    <string name="player_skipped_title">Preskočeno: %1$s</string>
+    <string name="player_skipped_body">Kanal se nije pokrenuo.</string>
+    <string name="player_skipped_copy_title">Prebačeno na drugu kopiju</string>
+    <string name="player_skipped_copy_body">Prethodna se nije pokrenula.</string>
+    <string name="player_decoder_title">Dekoder za ovaj kanal</string>
+    <string name="player_decoder_default">Kao u postavkama</string>
+    <string name="player_decoder_hardware">Hardverski</string>
+    <string name="player_decoder_software">Softverski</string>
+    <string name="player_decoder_note">Za kanal koji trza ili ima pogrešnu sliku. Kanal se pokreće ispočetka kad ovo promijenite. Ako ga vaš uređaj ne može tako reproducirati, koristi onaj drugi.</string>
+    <string name="player_decoder_now">Trenutačno u upotrebi: %1$s</string>
     <string name="player_none_available">Ništa dostupno</string>
     <string name="player_subtitles_off">Isključeno</string>
     <string name="player_audio_off">Isključeno</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Svijetla</string>
     <string name="settings_theme_note">TV uređaji ostaju u tamnoj temi kod postavke \"Prati sustav\". Odaberite Tamna ili Svijetla da to prisilite.</string>
     <string name="settings_section_content">Sadržaj</string>
+    <string name="settings_live_clock">Sat na TV-u uživo</string>
+    <string name="live_clock_left">Gore lijevo</string>
+    <string name="live_clock_right">Gore desno</string>
     <string name="settings_content_note">Sakrijte ono što ne gledate. Skriveni odjeljci se ne sinkroniziraju, pa je ažuriranje brže.</string>
     <string name="settings_content_hide_title">Sakriti %1$s?</string>
     <string name="settings_content_hide_body">Njegova kartica i rezultati u Pretraživanju bit će skriveni i neće se sinkronizirati. Možete ga ponovno uključiti u Postavke → Sadržaj.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Brojevi kanala</string>
     <string name="settings_channel_numbers_subtitle">Broj ispred svakog kanala. Ako ih pružatelj usluge ne navodi, OpenTV broji kanale na popisu. Dok gledate, upišite broj na daljinskom da biste prešli na taj kanal.</string>
     <string name="settings_guide_goes_round_title">Skoči s posljednjeg kanala na prvi</string>
-    <string name="settings_guide_goes_round_subtitle">U vodiču Dolje na posljednjem kanalu vodi na prvi, a Gore na prvom vodi na posljednji. Do gumba iznad vodiča dolazite pritiskom na Desno, a zatim na Gore.</string>
+    <string name="settings_guide_goes_round_subtitle">U vodiču i na popisu kanala u playeru Dolje na posljednjem kanalu vodi na prvi, a Gore na prvom vodi na posljednji. Do gumba iznad vodiča dolazite pritiskom na Desno, a zatim na Gore.</string>
     <string name="settings_live_preview_title">Pregled uživo u vodiču</string>
     <string name="settings_live_preview_subtitle">Reproducira TV uživo u prozoru pregleda. Isključite ovo ako vodič trza na starijem uređaju.</string>
     <string name="settings_preview_sound_title">Zvuk pregleda</string>
@@ -341,6 +362,9 @@
     <string name="about_up_to_date">Koristite najnoviju verziju.</string>
     <string name="about_checking">Provjera…</string>
     <string name="about_check_updates">Provjeri ažuriranja</string>
+    <string name="about_tell_updates_title">Obavijesti me o novim verzijama</string>
+    <string name="about_tell_updates_note">Kad je ovo isključeno, OpenTV vas obavještava samo o važnim ažuriranjima, poput sigurnosnih ispravaka. Ovdje uvijek možete provjeriti i sami.</string>
+    <string name="update_important_note">Ovo je ažuriranje važno, primjerice zbog sigurnosti. Zato ga vidite iako ne želite obavijesti o novim verzijama.</string>
     <string name="about_what_is_title">Što je ovo</string>
     <string name="about_what_is_body">Besplatan, open-source IPTV player za Android TV, Fire TV i telefone. To je samo player — ne isporučuje kanale; povezujete uslugu koju već plaćate. Ništa što unesete ne napušta vaš uređaj, osim za komunikaciju s vašim pružateljem usluge.</string>
     <string name="about_built_open_title">Razvijen otvoreno</string>
@@ -699,7 +723,7 @@
     <string name="settings_external_player_title">Reproduciraj kanale u vanjskom playeru</string>
     <string name="settings_external_player_subtitle">Odabir kanala uživo otvara ga u vašoj zadanoj video aplikaciji (VLC, MX Player…) umjesto u ugrađenom playeru. Dugo pritisnite kanal za „Gledaj u OpenTV-u”.</string>
     <string name="settings_start_favourites_title">Otvori TV uživo na favoritima</string>
-    <string name="settings_start_favourites_subtitle">Počnite s popisom favorita umjesto prve kategorije. Kad se aplikacija otvori izravno na omiljenom kanalu, popis kanala u playeru također prikazuje vaše favorite.</string>
+    <string name="settings_start_favourites_subtitle">TV uživo otvara se na vašim favoritima umjesto na kategoriji kanala koji ste zadnji gledali. Kad se aplikacija otvori izravno na omiljenom kanalu, popis kanala u playeru također prikazuje vaše favorite.</string>
     <string name="settings_invert_channel_keys_title">Obrni tipke za promjenu kanala</string>
     <string name="settings_invert_channel_keys_subtitle">Zamijenite smjer tipki CH+ i CH- na TV daljinskom upravljaču.</string>
     <string name="settings_buffer_title">Međuspremnik reprodukcije</string>
@@ -1025,6 +1049,8 @@
     <string name="livetv_section_zapping">Promjena kanala</string>
     <string name="livetv_zap_delay_title">Čekanje prije ugađanja</string>
     <string name="livetv_zap_delay_note">Naziv kanala mijenja se odmah; slika ovoliko čeka na sljedeći pritisak, pa ako držite CH+ kroz deset kanala, otvara se samo onaj na kojem stanete. Kraće djeluje brže, a duže je blaže prema sporom uređaju.</string>
+    <string name="livetv_skip_dead_title">Preskoči kanale koji se ne pokreću</string>
+    <string name="livetv_skip_dead_note">Kad se kanal ne pokrene, OpenTV isprobava drugu njegovu kopiju ako je imate, a zatim prelazi na sljedeći kanal. Staje nakon 10 zaredom, a i ranije ako pružatelj usluge nije dostupan.</string>
     <string name="livetv_zap_keys_note">Na cijelom zaslonu: Gore/Dolje (osim ako im nije dodijeljena druga radnja) ili CH+/CH− mijenjaju kanal, brojčane tipke upisuju broj kanala, a tipka Last na daljinskom (ili gumb Prethodni kanal na traci) vraća na prethodni kanal. Gumb Broj otvara brojčanu tipkovnicu.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Tipke daljinskog</string>
@@ -1210,6 +1236,8 @@
     <string name="cast_playing_on">Reproducira se na %1$s</string>
     <string name="cast_stop">Zaustavi emitiranje</string>
     <string name="cast_watch_here">Gledaj ovdje</string>
+    <string name="cast_subtitles_failed">Te titlove nije bilo moguće prikazati na uređaju %1$s.</string>
+    <string name="cast_subtitles_inside">Titlovi unutar same datoteke filma ne mogu se uključiti odavde. Umjesto toga učitajte datoteku s titlovima.</string>
     <string name="cast_keep_phone">Ostavite telefon na Wi-Fi-ju. On prosljeđuje stream vašem TV-u.</string>
     <string name="cast_fail_unreachable">Povezivanje s %1$s nije uspjelo.</string>
     <string name="cast_fail_provider">Vaš pružatelj nije poslao stream.</string>
@@ -1507,4 +1535,23 @@
     <string name="guide_tap_again">Dodirnite ponovno za gledanje</string>
     <string name="settings_description_first_title">Najprije prikaži opis</string>
     <string name="settings_description_first_subtitle">Kad u vodiču dodirnete kanal ili na njemu pritisnete OK, najprije vidite što je na programu i o čemu je riječ. Dodirnite ga ili pritisnite OK još jednom za gledanje.</string>
+    <string name="settings_vod_clock">Sat tijekom filmova i serija</string>
+    <string name="vod_clock_left">Gore lijevo</string>
+    <string name="vod_clock_right">Gore desno</string>
+    <string name="lite_mode_title">Lagani način</string>
+    <string name="lite_mode_subtitle">Za uređaj s malo memorije. Vodič ne prikazuje pokretnu sliku, ažuriranja čekaju dok gledate, a Multiview staje na dva kanala.</string>
+    <string name="lite_mode_guide_note">Dok je lagani način uključen, vodič ne prikazuje pokretnu sliku.</string>
+    <string name="lite_mode_notice_title">Lagani način je uključen</string>
+    <string name="lite_mode_notice_body">Ovaj uređaj ima malo memorije. Da bi OpenTV ostao brz, vodič ovdje ne prikazuje pokretnu sliku, a ažuriranja čekaju dok gledate. To možete promijeniti kad god želite u postavkama, pod „%1$s”.</string>
+    <string name="lite_mode_notice_off">Isključi</string>
+    <string name="crash_notice_title">OpenTV se neočekivano zatvorio</string>
+    <string name="crash_notice_body">Na ovom uređaju postoji bilješka o tome što se dogodilo. Ako je pošaljete projektu, greška se može pronaći. Ništa se ne šalje samo od sebe.</string>
+    <string name="crash_notice_show">Prikaži bilješku</string>
+    <string name="crash_about_title">Ako se OpenTV neočekivano zatvori</string>
+    <string name="crash_about_body">Aplikacija zabilježi što se dogodilo. Bilješka ostaje na ovom uređaju dok je ne pošaljete ili izbrišete.</string>
+    <string name="crash_about_none">Trenutačno nema bilješke.</string>
+    <string name="crash_report_title">Što se dogodilo</string>
+    <string name="crash_report_hint">Adrese, imena i lozinke su uklonjeni. Pročitajte bilješku prije slanja.</string>
+    <string name="crash_report_scan">Skenirajte ovo telefonom: GitHub otvara prijavu greške u kojoj je bilješka već upisana. Ništa se ne šalje dok to ne pošaljete ondje.</string>
+    <string name="crash_report_github">Prijavi na GitHubu</string>
 </resources>
