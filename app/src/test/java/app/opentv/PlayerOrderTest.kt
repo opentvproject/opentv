@@ -98,6 +98,18 @@ class PlayerOrderTest {
         assertThat(order(onScreen = family)).isEqualTo(list)
     }
 
+    @Test
+    fun `bounded picker navigation reads no playback records`() = kotlinx.coroutines.runBlocking<Unit> {
+        for (id in 1L..2L) db.sources().insert(app.opentv.data.model.Source(
+            id = id, name = "Provider $id", kind = app.opentv.data.model.SourceKind.M3U, url = "http://example.invalid",
+        ))
+        db.channels().upsertAll(list)
+        val navigation = catalog.repository.listedNavigationChannels(limit = 2)
+        assertThat(navigation).hasSize(2)
+        assertThat(navigation.all { it.streamUrl.isEmpty() }).isTrue()
+        assertThat(db.channels().byId(navigation.first().id)?.streamUrl).isNotEmpty()
+    }
+
     private fun order(onScreen: Channel) = catalog.repository.onceEach(list, onScreen)
 
     private fun channel(id: Long, key: String, quality: Int, source: Long = 1) = Channel(

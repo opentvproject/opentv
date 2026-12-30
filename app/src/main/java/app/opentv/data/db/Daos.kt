@@ -42,6 +42,45 @@ private const val UPSERT_CHUNK = 500
 /** Search candidates carry no posters, plots, stream URLs or guide metadata. */
 data class ChannelSearchCandidate(val id: Long, val sourceId: Long, val categoryId: String?, val name: String, val displayName: String)
 data class TitleSearchCandidate(val id: Long, val name: String)
+data class MovieBrowseIndex(val id: Long, val sourceId: Long, val categoryId: String?, val name: String, val year: Int?)
+data class SeriesBrowseIndex(val id: Long, val sourceId: Long, val categoryId: String?, val name: String, val year: Int?)
+data class EpisodeBrowseIndex(
+    val id: Long, val sourceId: Long, val seriesId: String, val season: Int, val episodeNumber: Int, val title: String,
+)
+data class EpisodeDownloadMark(val mediaKey: String, val status: DownloadStatus)
+data class DownloadBrowseIndex(
+    val id: Long, val sourceId: Long, val mediaKey: String, val title: String, val status: DownloadStatus,
+    val genre: String?, val seriesTitle: String?, val season: Int?, val episodeNumber: Int?,
+)
+data class RecordingBrowseIndex(
+    val id: Long, val channelId: Long, val sourceId: Long, val channelName: String, val title: String,
+    val scheduledStartMillis: Long, val scheduledEndMillis: Long, val startedAtMillis: Long,
+    val endedAtMillis: Long, val status: RecordingStatus, val seriesRuleId: Long?, val profileId: Long?,
+)
+data class RadioRef(val sourceId: Long, val categoryId: String?, val streamId: String)
+data class RadioChannelIndex(
+    val id: Long, val sourceId: Long, val streamId: String, val categoryId: String?,
+    val name: String, val displayName: String, val customName: String?, val groupKey: String,
+    val qualityRank: Int, val qualityLabel: String, val logoUrl: String?, val number: Int?, val numberMinor: Int?,
+    val favourite: Boolean, val epgChannelId: String?, val epgOverrideId: String?, val matchedEpgId: String?,
+) {
+    fun navigationChannel() = Channel(
+        id = id, sourceId = sourceId, streamId = streamId, categoryId = categoryId,
+        name = name, displayName = displayName, customName = customName, groupKey = groupKey,
+        qualityRank = qualityRank, qualityLabel = qualityLabel, logoUrl = logoUrl, number = number,
+        numberMinor = numberMinor, favourite = favourite, epgChannelId = epgChannelId,
+        epgOverrideId = epgOverrideId, matchedEpgId = matchedEpgId, streamUrl = "", radio = true,
+    )
+}
+
+/** Navigation metadata only; playback addresses, archive information and guide ids stay on disk. */
+data class GuideChannelIndex(
+    val id: Long, val sourceId: Long, val categoryId: String?, val name: String,
+    val displayName: String, val customName: String?, val groupKey: String,
+    val qualityRank: Int, val qualityLabel: String, val logoUrl: String?,
+    val number: Int?, val numberMinor: Int?, val favourite: Boolean, val epgChannelId: String?,
+    val hidden: Boolean = false,
+)
 
 /*
  * Rows belonging to a provider the user has switched off, or whose channels / movies / series they
@@ -50,6 +89,13 @@ data class TitleSearchCandidate(val id: Long, val name: String)
  * shows or hides the content at once.
  */
 private const val LIVE_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncLive = 1)"
+private const val RADIO_INDEX = """
+    SELECT id, sourceId, streamId, categoryId, name, displayName, customName, groupKey,
+           qualityRank, qualityLabel, logoUrl, number, numberMinor, favourite,
+           epgChannelId, epgOverrideId, matchedEpgId
+    FROM channels WHERE radio = 1 AND hidden = 0 AND $LIVE_ON ORDER BY sortIndex, displayName, id
+"""
+private const val RADIO_REFS = "SELECT sourceId, categoryId, streamId FROM channels WHERE radio = 1 AND hidden = 0 AND $LIVE_ON"
 private const val MOVIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncMovies = 1)"
 private const val SERIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncSeries = 1)"
 
@@ -168,6 +214,38 @@ interface SourceDao {
 
 @Dao
 interface ChannelDao {
+    @Query(RADIO_INDEX)
+    fun observeRadioIndex(): Flow<List<RadioChannelIndex>>
+
+    @Query(RADIO_INDEX)
+    suspend fun radioIndex(): List<RadioChannelIndex>
+
+    @Query(RADIO_REFS)
+    fun observeRadioRefs(): Flow<List<RadioRef>>
+
+    @Query(RADIO_REFS)
+    suspend fun radioRefs(): List<RadioRef>
+
+    @Query(
+        """
+        SELECT id, sourceId, categoryId, name, displayName, customName, groupKey,
+               qualityRank, qualityLabel, logoUrl, number, numberMinor, favourite, epgChannelId, hidden
+        FROM channels
+        WHERE (:includeHidden = 1 OR hidden = 0) AND $LIVE_ON
+          AND (:sourceId IS NULL OR sourceId = :sourceId)
+          AND (:favourites = 0 OR favourite = 1)
+          AND (:allCategories = 1 OR categoryId IN (:categoryIds))
+        ORDER BY sortIndex, displayName
+        """
+    )
+    suspend fun guideIndex(
+        sourceId: Long?, favourites: Boolean, allCategories: Boolean, categoryIds: List<String>,
+        includeHidden: Boolean = false,
+    ): List<GuideChannelIndex>
+
+    @Query("SELECT * FROM channels WHERE id IN (:ids) AND (:includeHidden = 1 OR hidden = 0) AND $LIVE_ON")
+    suspend fun guidePage(ids: List<Long>, includeHidden: Boolean = false): List<Channel>
+
     @Query(
         """
         SELECT * FROM channels
@@ -1111,6 +1189,19 @@ interface ProgrammeDao {
 
 @Dao
 interface MovieDao {
+    @Query("SELECT id, sourceId, categoryId, name, year FROM movies WHERE favourite = 1 AND $MOVIES_ON ORDER BY name")
+    suspend fun favouriteIndex(): List<MovieBrowseIndex>
+
+    @Query(
+        """SELECT id, sourceId, categoryId, name, year FROM movies
+        WHERE categoryId = :categoryId AND (:sourceId IS NULL OR sourceId = :sourceId) AND $MOVIES_ON
+        ORDER BY addedMillis DESC, name, id""",
+    )
+    suspend fun browseIndex(categoryId: String, sourceId: Long?): List<MovieBrowseIndex>
+
+    @Query("SELECT * FROM movies WHERE id IN (:ids) AND $MOVIES_ON")
+    suspend fun browsePage(ids: List<Long>): List<Movie>
+
     @Query(
         """SELECT id, genre, rating FROM movies
         WHERE $MOVIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
@@ -1315,6 +1406,19 @@ interface MovieDao {
 
 @Dao
 interface SeriesDao {
+    @Query("SELECT id, sourceId, categoryId, name, year FROM series WHERE favourite = 1 AND $SERIES_ON ORDER BY name")
+    suspend fun favouriteIndex(): List<SeriesBrowseIndex>
+
+    @Query(
+        """SELECT id, sourceId, categoryId, name, year FROM series
+        WHERE categoryId = :categoryId AND (:sourceId IS NULL OR sourceId = :sourceId) AND $SERIES_ON
+        ORDER BY addedMillis DESC, name, id""",
+    )
+    suspend fun browseIndex(categoryId: String, sourceId: Long?): List<SeriesBrowseIndex>
+
+    @Query("SELECT * FROM series WHERE id IN (:ids) AND $SERIES_ON")
+    suspend fun browsePage(ids: List<Long>): List<Series>
+
     @Query(
         """SELECT id, genre FROM series
         WHERE $SERIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)
@@ -1481,6 +1585,9 @@ interface SeriesDao {
 
 @Dao
 interface EpisodeDao {
+    @Query("SELECT id, sourceId, seriesId, season, episodeNumber, title FROM episodes WHERE sourceId = :sourceId AND seriesId = :seriesId ORDER BY season, episodeNumber, id")
+    suspend fun browseIndex(sourceId: Long, seriesId: String): List<EpisodeBrowseIndex>
+
     @Query("SELECT * FROM episodes WHERE sourceId = :sourceId AND seriesId = :seriesId ORDER BY season, episodeNumber")
     fun observeForSeries(sourceId: Long, seriesId: String): Flow<List<Episode>>
 
@@ -1644,6 +1751,15 @@ interface PlaybackPositionDao {
     )
     suspend fun ofShows(profileId: Long, sourceId: Long, seriesIds: List<String>): List<PlaybackPosition>
 
+    @Query(
+        """
+        SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey IN (
+            SELECT 'ep:' || id FROM episodes WHERE sourceId = :sourceId AND seriesId = :seriesId
+        )
+        """
+    )
+    suspend fun forShow(profileId: Long, sourceId: Long, seriesId: String): List<PlaybackPosition>
+
     /** Of what plays from Stremio add-ons. */
     @Query("SELECT * FROM playback_positions WHERE profileId = :profileId AND mediaKey LIKE 'stremio:%'")
     fun observeAddons(profileId: Long): Flow<List<PlaybackPosition>>
@@ -1714,6 +1830,18 @@ interface ProfileDao {
 
 @Dao
 interface RecordingDao {
+    @Query(
+        """
+        SELECT id, channelId, sourceId, channelName, title, scheduledStartMillis, scheduledEndMillis,
+               startedAtMillis, endedAtMillis, status, seriesRuleId, profileId
+        FROM recordings ORDER BY COALESCE(NULLIF(startedAtMillis, 0), scheduledStartMillis) DESC, id DESC
+        """
+    )
+    suspend fun browseIndex(): List<RecordingBrowseIndex>
+
+    @Query("SELECT * FROM recordings WHERE id IN (:ids)")
+    suspend fun browsePage(ids: List<Long>): List<Recording>
+
     /** The library, newest first — scheduled and in-progress float to the top by recency. */
     @Query("SELECT * FROM recordings ORDER BY COALESCE(NULLIF(startedAtMillis, 0), scheduledStartMillis) DESC, id DESC")
     fun observeAll(): Flow<List<Recording>>
@@ -1887,6 +2015,26 @@ interface ReminderDao {
 
 @Dao
 interface DownloadDao {
+    @Query(
+        """
+        SELECT id, sourceId, mediaKey, title, status, genre, seriesTitle, season, episodeNumber
+        FROM downloads ORDER BY createdAtMillis DESC
+        """
+    )
+    suspend fun browseIndex(): List<DownloadBrowseIndex>
+
+    @Query("SELECT * FROM downloads WHERE id IN (:ids)")
+    suspend fun browsePage(ids: List<Long>): List<Download>
+
+    @Query(
+        """
+        SELECT mediaKey, status FROM downloads WHERE mediaKey IN (
+            SELECT 'ep:' || id FROM episodes WHERE sourceId = :sourceId AND seriesId = :seriesId
+        )
+        """
+    )
+    suspend fun episodeMarks(sourceId: Long, seriesId: String): List<EpisodeDownloadMark>
+
     /** All downloads, newest first — the Downloads library reads this. */
     @Query("SELECT * FROM downloads ORDER BY createdAtMillis DESC")
     fun observeAll(): Flow<List<Download>>
