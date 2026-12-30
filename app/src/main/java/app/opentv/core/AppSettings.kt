@@ -141,6 +141,7 @@ class AppSettings private constructor(context: Context) {
         _appMode.value = mode
         // The guide's live preview follows the surface until the viewer picks for themselves.
         if (!prefs.contains(KEY_PREVIEW_VIDEO)) _guidePreviewVideo.value = mode == AppMode.TV
+        _guideVideo.value = guideHasVideo()
     }
 
     /**
@@ -188,6 +189,18 @@ class AppSettings private constructor(context: Context) {
      */
     private val _searchIncludeHidden = MutableStateFlow(prefs.getBoolean(KEY_SEARCH_INCLUDE_HIDDEN, false))
     val searchIncludeHidden: StateFlow<Boolean> = _searchIncludeHidden.asStateFlow()
+
+    enum class LiveClock { OFF, TOP_LEFT, TOP_RIGHT }
+
+    private val _liveClock = MutableStateFlow(
+        LiveClock.entries.firstOrNull { it.name == prefs.getString(KEY_LIVE_CLOCK, null) } ?: LiveClock.OFF,
+    )
+    val liveClock: StateFlow<LiveClock> = _liveClock.asStateFlow()
+
+    fun setLiveClock(position: LiveClock) {
+        prefs.edit().putString(KEY_LIVE_CLOCK, position.name).apply()
+        _liveClock.value = position
+    }
 
     /** The live stream-health readout over the picture. Off until asked for. */
     private val _statsOverlayEnabled = MutableStateFlow(prefs.getBoolean(KEY_STATS_OVERLAY, false))
@@ -326,6 +339,19 @@ class AppSettings private constructor(context: Context) {
         _idleAntennaGuide.value = enabled
     }
 
+    /**
+     * Lite mode, for a device with little memory: the guide shows no moving picture, whatever updates by
+     * itself waits while something plays (see [app.opentv.data.work.QuietTime]), and Multiview stops at two.
+     */
+    private val _liteMode = MutableStateFlow(readLiteMode(context))
+    val liteMode: StateFlow<Boolean> = _liteMode.asStateFlow()
+
+    /** Whether the guide does show a moving picture: as chosen in [guidePreviewVideo], but never in Lite mode. */
+    private val _guideVideo = MutableStateFlow(guideHasVideo())
+    val guideVideo: StateFlow<Boolean> = _guideVideo.asStateFlow()
+
+    private fun guideHasVideo() = _guidePreviewVideo.value && !_liteMode.value
+
     /** Whether the guide preview plays sound (off by default — quieter while browsing). */
     private val _guidePreviewSound = MutableStateFlow(prefs.getBoolean(KEY_PREVIEW_SOUND, false))
     val guidePreviewSound: StateFlow<Boolean> = _guidePreviewSound.asStateFlow()
@@ -453,6 +479,29 @@ class AppSettings private constructor(context: Context) {
     fun noteTuned(channelId: Long) {
         if (channelId !in unlockedChannelIds) unlockedChannelIds = emptySet()
     }
+
+    // ---- A decoder of their own for some channels (issue #156) --------------------------------
+
+    /**
+     * Channels whose picture is to come from a certain decoder, whatever [decoderPreference] says, as
+     * [channelLockKey]s with the [ChannelDecoder] behind them. Each copy of a channel has its own: what
+     * a box gets wrong is that one stream.
+     */
+    private var channelDecoders: Set<String> = prefs.getStringSet(KEY_CHANNEL_DECODERS, emptySet())!!.toSet()
+
+    /** The decoder the viewer wants for [channel], or null if that is as in the settings. */
+    @Synchronized
+    fun decoderFor(channel: Channel): ChannelDecoder? =
+        if (channelDecoders.isEmpty()) null else ChannelDecoder.entries.firstOrNull { decoderKey(channel, it) in channelDecoders }
+
+    @Synchronized
+    fun setDecoderFor(channel: Channel, decoder: ChannelDecoder?) {
+        channelDecoders = channelDecoders - ChannelDecoder.entries.map { decoderKey(channel, it) }.toSet() +
+            listOfNotNull(decoder?.let { decoderKey(channel, it) })
+        prefs.edit().putStringSet(KEY_CHANNEL_DECODERS, channelDecoders).apply()
+    }
+
+    private fun decoderKey(channel: Channel, decoder: ChannelDecoder) = "${channelLockKey(channel.sourceId, channel.streamId)}|${decoder.name}"
 
     // ---- Decluttered (switched-off) categories -----------------------------------------------
 
@@ -640,7 +689,20 @@ class AppSettings private constructor(context: Context) {
     fun setGuidePreviewVideo(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_PREVIEW_VIDEO, enabled).apply()
         _guidePreviewVideo.value = enabled
+        _guideVideo.value = guideHasVideo()
     }
+
+    fun setLiteMode(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_LITE_MODE, enabled).apply()
+        _liteMode.value = enabled
+        _guideVideo.value = guideHasVideo()
+        liteModeUntold = false
+    }
+
+    /** Whether the viewer has yet to be told why their guide has lost its moving picture. */
+    var liteModeUntold: Boolean
+        get() = prefs.getBoolean(KEY_LITE_MODE_UNTOLD, false)
+        set(value) = prefs.edit().putBoolean(KEY_LITE_MODE_UNTOLD, value).apply()
 
     fun setGuidePreviewSound(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_PREVIEW_SOUND, enabled).apply()
@@ -798,6 +860,24 @@ class AppSettings private constructor(context: Context) {
         val value = millis.coerceIn(0, MAX_DELAY_MILLIS)
         prefs.edit().putInt(KEY_ZAP_DELAY, value).apply()
         _zapDelayMillis.value = value
+    }
+
+    /** Going on to another copy, or to the next channel, by itself when one doesn't start. */
+    private val _skipsDeadChannels = MutableStateFlow(prefs.getBoolean(KEY_SKIP_DEAD_CHANNELS, false))
+    val skipsDeadChannels: StateFlow<Boolean> = _skipsDeadChannels.asStateFlow()
+
+    fun setSkipsDeadChannels(skips: Boolean) {
+        prefs.edit().putBoolean(KEY_SKIP_DEAD_CHANNELS, skips).apply()
+        _skipsDeadChannels.value = skips
+    }
+
+    /** Whether OpenTV speaks up by itself when there is a new version. The important ones are announced either way. */
+    private val _tellsOfUpdates = MutableStateFlow(prefs.getBoolean(KEY_TELL_OF_UPDATES, true))
+    val tellsOfUpdates: StateFlow<Boolean> = _tellsOfUpdates.asStateFlow()
+
+    fun setTellsOfUpdates(tells: Boolean) {
+        prefs.edit().putBoolean(KEY_TELL_OF_UPDATES, tells).apply()
+        _tellsOfUpdates.value = tells
     }
 
     /** How long the highlight has to rest on a channel before the guide's preview tunes to it. */
@@ -1051,6 +1131,18 @@ class AppSettings private constructor(context: Context) {
         _subtitlesForHardOfHearing.value = enabled
     }
 
+    enum class VodClock { OFF, TOP_LEFT, TOP_RIGHT }
+
+    private val _vodClock = MutableStateFlow(
+        VodClock.entries.firstOrNull { it.name == prefs.getString(KEY_VOD_CLOCK, null) } ?: VodClock.OFF,
+    )
+    val vodClock: StateFlow<VodClock> = _vodClock.asStateFlow()
+
+    fun setVodClock(position: VodClock) {
+        prefs.edit().putString(KEY_VOD_CLOCK, position.name).apply()
+        _vodClock.value = position
+    }
+
     /** What to do when an episode reaches its recap or intro. */
     enum class SkipMode { ASK, AUTOMATIC, OFF }
 
@@ -1225,6 +1317,22 @@ class AppSettings private constructor(context: Context) {
     private fun readAppMode(context: Context): AppMode =
         runCatching { AppMode.valueOf(prefs.getString(KEY_APP_MODE, null) ?: "") }
             .getOrElse { if (context.isTelevisionDevice()) AppMode.TV else AppMode.PHONE }
+
+    /**
+     * A device that is short of memory is in Lite mode from the first start on, unless its viewer had asked
+     * for the moving picture before there was one. That is settled once: a backup from another device may
+     * bring along what was asked for there.
+     */
+    private fun readLiteMode(context: Context): Boolean {
+        if (prefs.contains(KEY_LITE_MODE)) return prefs.getBoolean(KEY_LITE_MODE, false)
+        val lite = DeviceMemory.isShort(context) && !prefs.getBoolean(KEY_PREVIEW_VIDEO, false)
+        prefs.edit()
+            .putBoolean(KEY_LITE_MODE, lite)
+            // Whoever is new to the app has lost nothing.
+            .putBoolean(KEY_LITE_MODE_UNTOLD, lite && _guidePreviewVideo.value && context.hasBeenUpdated())
+            .apply()
+        return lite
+    }
 
     private fun readChannelLayout(): ChannelLayout =
         runCatching { ChannelLayout.valueOf(prefs.getString(KEY_CHANNEL_LAYOUT, null) ?: "") }
@@ -1466,6 +1574,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_CHANNEL_LAYOUT = "channel_layout"
         private const val KEY_PLAYLIST_MODE = "playlist_mode"
         private const val KEY_SUBTITLES = "subtitles_enabled"
+        private const val KEY_LIVE_CLOCK = "live_clock"
         private const val KEY_STATS_OVERLAY = "stats_overlay_enabled"
         private const val KEY_SYSTEM_KEYBOARD = "system_keyboard"
         private const val KEY_SEARCH_INCLUDE_HIDDEN = "search_include_hidden"
@@ -1478,6 +1587,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_DECODER = "decoder_preference"
         private const val KEY_GUIDE_HISTORY = "guide_history"
         private const val KEY_PREVIEW_VIDEO = "guide_preview_video"
+        private const val KEY_LITE_MODE = "lite_mode"
+        private const val KEY_LITE_MODE_UNTOLD = "lite_mode_untold"
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
         private const val KEY_GUIDE_INDICATORS = "guide_indicators"
         private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
@@ -1489,6 +1600,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_HIDDEN_CATS = "hidden_categories"
         private const val KEY_OFF_CATS = "off_categories"
         private const val KEY_LOCKED_CHANNELS = "locked_channels"
+        private const val KEY_CHANNEL_DECODERS = "channel_decoders"
 
         /** The [lockedChannels] key for one channel copy. */
         fun channelLockKey(sourceId: Long, streamId: String): String = "$sourceId|$streamId"
@@ -1548,6 +1660,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_REC_ENABLED = "recording_enabled"
         private const val KEY_LIVE_PAUSE = "live_pause_enabled"
         private const val KEY_ZAP_DELAY = "zap_delay_millis"
+        private const val KEY_SKIP_DEAD_CHANNELS = "skip_dead_channels"
+        private const val KEY_TELL_OF_UPDATES = "tell_of_updates"
         private const val KEY_PREVIEW_DELAY = "guide_preview_delay_millis"
         private const val KEY_START_ON_BOOT = "start_on_boot"
         private const val KEY_REMINDER_LEAD = "reminder_lead_minutes"
@@ -1574,6 +1688,8 @@ class AppSettings private constructor(context: Context) {
             KEY_APP_MODE,
             // So are the bars Android shows on it, and what it allows.
             KEY_FULL_SCREEN, KEY_ASK_ABOUT_BACKGROUND,
+            // How much memory it has, too.
+            KEY_LITE_MODE, KEY_LITE_MODE_UNTOLD,
             // It corrects this room's speakers.
             KEY_AUDIO_DELAY,
             KEY_RADIO_NOTIFICATION_ASKED,
@@ -1605,7 +1721,7 @@ class AppSettings private constructor(context: Context) {
         }
 
         /** String-set keys whose entries begin `sourceId|`, which a restore has to renumber. */
-        val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS, KEY_LOCKED_CHANNELS)
+        val SOURCE_SCOPED_SET_KEYS: Set<String> = setOf(KEY_OFF_CATS, KEY_LOCKED_CHANNELS, KEY_CHANNEL_DECODERS)
 
         private const val KEY_TIMESHIFT_MINUTES = "timeshift_minutes"
         private const val KEY_AUTO_FRAME_RATE = "auto_frame_rate"
@@ -1618,6 +1734,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_SUBTITLE_LANGUAGE = "subtitle_language"
         private const val KEY_AUTO_SUBTITLES = "auto_fetch_subtitles"
         private const val KEY_SUBTITLES_HARD_OF_HEARING = "subtitles_hard_of_hearing"
+        private const val KEY_VOD_CLOCK = "vod_clock"
         private const val KEY_SKIP_MODE = "skip_mode"
         private const val KEY_SKIP_LOOKUP = "skip_lookup"
         const val DEFAULT_TIMESHIFT_MINUTES = 30

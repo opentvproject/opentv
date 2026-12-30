@@ -1118,10 +1118,6 @@ msgstr "質問、報告、参加"
 msgid "Most of what’s new in OpenTV began with somebody’s report or idea."
 msgstr "OpenTVの新機能の多くは、誰かの報告やアイデアから始まりました。"
 
-#: start#community
-msgid "Questions, ideas and news in r/OpenTVProject"
-msgstr "質問、アイデア、ニュースはr/OpenTVProjectで"
-
 #: start#community start features/ install/
 msgid "Report a problem"
 msgstr "不具合を報告"
@@ -2972,7 +2968,7 @@ msgstr "Xtreamプロバイダーにライブチャンネルを要求する形式
 msgid "Try MPEG-TS if channels don’t play or keep stopping: some providers only send that one."
 msgstr "チャンネルが再生できない、何度も止まるときはMPEG-TSを試してください。これしか配信しないプロバイダーもあります。"
 
-#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#colour-theme
+#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#clock-in-live-tv
 msgid "Choices"
 msgstr "選択肢"
 
@@ -3287,7 +3283,7 @@ msgid "For each channel"
 msgstr "チャンネルごと"
 
 #. Not shown: words somebody may type to find this setting
-#: settings/#show-channel
+#: settings/#show-channel settings/#guide-hide-channel
 msgid "hide channel remove delete unwanted channels"
 msgstr "チャンネル 非表示 削除 消す 不要 チャンネル削除方法 チャンネルを消す チャンネル非表示 チャンネルを隠す いらないチャンネル 見ないチャンネル チャンネルが多すぎる 消したチャンネルを戻す 戻す"
 
@@ -3308,7 +3304,7 @@ msgstr "ほかのカテゴリにもあれば、そちらもオフにします。
 msgid "favorite favourites favorites star add"
 msgstr "お気に入り 星 スター 追加 favorite お気に入り登録方法 お気に入り追加 お気に入り解除 お気に入り削除 消す よく見る ブックマーク おきにいり"
 
-#: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
+#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
 msgid "Off"
 msgstr "オフ"
 
@@ -3547,6 +3543,28 @@ msgstr "初期状態"
 #: settings/#interface-mode
 msgid "OpenTV asks Android whether this is a TV. You can change it at any time."
 msgstr "OpenTVがAndroidに、テレビかどうかを確認します。いつでも変更できます。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#lite-mode
+msgid "light slow weak old box stick memory lag laggy stutter performance speed fire stick faster"
+msgstr "軽量モード 重い 遅い 古いボックス メモリ不足 カクつく 動作が重い 軽くする 速く スティック lite"
+
+#: settings/#lite-mode
+msgid "On if the device has little memory"
+msgstr "メモリの少ない機器ではオン"
+
+#: settings/#lite-mode
+msgid "OpenTV is slow on an older box or stick, or closes by itself."
+msgstr "古いボックスやスティックで OpenTV が重いとき、または勝手に終了するとき。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "clock time hour watch corner overlay"
+msgstr "時計 時刻 時間 隅 表示 clock"
+
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "Shows the time in a corner of the picture while you watch."
+msgstr "視聴中、映像の隅に時刻を表示します。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
@@ -4265,13 +4283,18 @@ msgstr "チャンネルを切り替えると名前はすぐ変わりますが、
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "短いほどきびきび動きます。長いほど、遅いボックスや接続が1つだけのプロバイダーにやさしい設定です。"
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}の「{Changing channel}」"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}、150ミリ秒、350ミリ秒、700ミリ秒、1.2秒"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "スキップ 飛ばす 次のチャンネル 自動 映らない 再生できない 見れない つながらない 読み込めない エラー オフライン"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -4595,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "玄関のチャイムが鳴ったとき、ゴールをもう一度見たいとき。"
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "チャンネル自体に巻き戻し機能があれば、それを使います。なければ、一時停止した時点から映像を端末に一時保存し、チャンネルを変えると削除します。オンの間、ライブTVは選んだ<a>バッファ</a>を使いません。"
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "チャンネル自体に巻き戻し機能があれば、それを使います。なければ、一時停止した時点から映像を端末に一時保存し、チャンネルを変えると削除します。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
@@ -4997,6 +5020,32 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTVはときどき自動でも確認します。Google Play版はGoogle Playが更新するため、このボタンはありません。"
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "通知 お知らせ メッセージ ポップアップ ウィンドウ 自動確認 オフ 止める 消す 出さない アップデート通知"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "新しいバージョンがあると、OpenTVは次の起動時にインストールを提案します。オフにしても確認は続けますが、お知らせするのはセキュリティ修正などの重要なアップデートだけです。"
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "こうした画面が出ると戸惑ってしまう人のテレビで役立ちます。"
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "「{Check for updates}」はどちらの場合も使えます。Google Play版はGoogle Playが更新するため、このスイッチはありません。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#if-opentv-closes-unexpectedly
+msgid "crash crashes crashed crashing closes itself stops working error bug report log"
+msgstr "落ちる 勝手に終了 クラッシュ 強制終了 動かない エラー 報告 不具合 crash"
+
+#: settings/#if-opentv-closes-unexpectedly
+msgid "OpenTV shows it at the next start. On a TV you scan a code with your phone, on a phone you press “{Report on GitHub}”."
+msgstr "次に起動したときに OpenTV が表示します。テレビではスマホでコードを読み取り、スマホでは「{Report on GitHub}」を押します。"
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
 msgstr "github 不具合 機能要望 ライセンス gpl バグ お問い合わせ サポート 連絡先 アプリが落ちる アプリが固まる 起動しない 強制終了 オープンソース"
@@ -5116,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "「{Today}」の左右の矢印で、番組表を1日ずつ進めたり戻したりします。"
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "今日から始まり、プロバイダーが配信していれば6日先まで表示します。"
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "今日から始まり、プロバイダーが配信していれば6日先まで表示します。グリッドでは、今日以外の時刻の横に日付が付きます。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5255,6 +5304,10 @@ msgstr "チャンネルで今放送中の番組を、終了まで録画します
 #: settings/#record-whats-on-now
 msgid "“{Record whole series}” and the next eight programmes are below it, each to record or to be reminded of."
 msgstr "下には「{Record whole series}」と次の8番組があり、それぞれ録画やリマインダーを設定できます。"
+
+#: settings/#guide-hide-channel
+msgid "Takes the channel out of the guide. {Settings} → {Channels} brings it back."
+msgstr "チャンネルを番組表から外します。「{Settings} → {Channels}」で戻せます。"
 
 #: settings/#in-the-guide
 msgid "Press a programme"
@@ -5496,6 +5549,19 @@ msgstr "黒帯が気になる、または顔が横に太く見えるとき。"
 #: settings/#picture
 msgid "OpenTV remembers it for live TV."
 msgstr "ライブTVでは、選んだ表示方法をOpenTVが覚えます。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "コーデック ハードウェア ソフトウェア デコーダー カクカク カクつく 止まる 緑 映像がおかしい hd チャンネルごと"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "プレーヤーのバー → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "「<a>{Prefer the software decoder}</a>」は、すべてのチャンネルに同じことをします。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
@@ -5825,6 +5891,10 @@ msgstr "{Cast to TV} <em>スマホ・タブレット</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "<a>ライブTV</a>と同じように、同じWi-Fiのテレビに映画を送ります。"
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "スマートフォンがリモコンになります。一時停止、巻き戻しと早送り、字幕の選択やタイミングの調整ができます。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
@@ -6179,10 +6249,6 @@ msgstr "下のボタンからお気軽にご質問ください。そちらで回
 #: settings/#main
 msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
 msgstr "このページはAndroid版OpenTVのバージョン{version}の説明です。古いバージョンにはないものもあります。お使いのバージョンは「{Settings} → {About}」で確認できます。"
-
-#: settings/#main help/#stuck
-msgid "Ask on Reddit"
-msgstr "Redditで質問"
 
 #: settings/#main help/#stuck
 msgid "Report a problem on GitHub"
@@ -6819,8 +6885,8 @@ msgid "Is there a Discord or a forum?"
 msgstr "Discordやフォーラムはありますか？"
 
 #: help/#faq
-msgid "There’s a community on Reddit: <a1>r/OpenTVProject</a1>. Problems and ideas are best kept <a2>on GitHub</a2>, where they don’t get lost."
-msgstr "Redditにコミュニティがあります：<a1>r/OpenTVProject</a1>。不具合やアイデアは、埋もれないように<a2>GitHub</a2>に書くのがおすすめです。"
+msgid "No. Problems and ideas are best kept <a>on GitHub</a>, where they don’t get lost."
+msgstr "いいえ、ありません。不具合やアイデアは、埋もれないように<a>GitHub</a>に書くのがおすすめです。"
 
 #: help/#stuck
 msgid "Tell us. Most bugs are fixed because somebody took five minutes to describe one."
@@ -6883,6 +6949,10 @@ msgstr "お気に入り、非表示チャンネル、再生を止めた位置、
 #: privacy/#device
 msgid "your PIN, as a check value and not as the number itself"
 msgstr "PIN（番号そのものではなく照合用の値）"
+
+#: privacy/#device
+msgid "a note of what happened if the app closed unexpectedly, until you send it or delete it"
+msgstr "アプリが予期せず終了したときの記録（送信または削除するまで）"
 
 #: privacy/#device
 msgid "Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud."

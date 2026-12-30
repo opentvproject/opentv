@@ -18,6 +18,7 @@ import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import app.opentv.core.ServiceLocator
+import app.opentv.data.work.QuietTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -93,7 +94,9 @@ internal class IdleGuide(private val activity: ComponentActivity) {
     }
 
     private suspend fun refresh() {
-        val db = ServiceLocator.get(activity).database
+        val graph = ServiceLocator.get(activity)
+        if (QuietTime.isBusy(graph)) return
+        val db = graph.database
         val rows = Antenna.refresh(activity, db) ?: return
         if (rows.isEmpty()) return
         val start = System.currentTimeMillis()

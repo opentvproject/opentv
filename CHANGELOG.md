@@ -1,5 +1,83 @@
 # Changelog
 
+## 0.19.1
+
+### Fixed
+
+- **"Pause & rewind live TV" no longer fills the memory.** With that switch on, OpenTV kept the last two minutes of the
+  channel in memory, although nothing used them any more. With an HD channel, that could be up to 140 MB, and time and
+  again the player had next to nothing left in reserve. On a box with little memory, the picture could freeze and OpenTV
+  could close. Pausing and going back work as before, and the playback buffer you choose in the settings now counts for
+  these channels too. Found after a report by @branses. (#236)
+
+## 0.19.0
+
+### New
+
+- **While you cast, the phone is a proper remote control.** It has buttons to go back and forward, and for subtitles:
+  load a file, or pick one that your media server has for the film, and correct their timing if they are early or
+  late. Subtitles that were on when you started casting come along. Two limits: subtitles inside the film's own file
+  can't be switched on from the phone, and on a TV with DLNA their look is up to the TV. Reported by @jwvary. (#132)
+- **Skip channels that don't start,** if you like. OpenTV then tries another copy of the channel, and if there is none,
+  goes on to the next channel by itself. It stops after ten in a row, and sooner if your provider can't be reached. It
+  is off until you switch it on: Settings → Live TV & reminders. Suggested by @nasifmuhammed2000-bot. (#112)
+- **A decoder for each channel.** If one channel stutters or has a wrong picture, choose the hardware or the software
+  decoder for it alone: press Aspect while you watch, then "Decoder for this channel". It also says which decoder is in
+  use. Suggested by @SileC. (#156)
+- **The guide says which day it is.** Above the channels you now see today's date and the time. On the time line, every
+  time that isn't today's has its date beside it, so you know where you are past midnight or a few days ahead.
+  Suggested by @usr20210909. (#233)
+- **Choose whether OpenTV tells you about new versions.** Until now it always offered them when you opened the app. If
+  you'd rather look yourself, switch that off: Settings → About → "Tell me about new versions". Important versions,
+  such as security fixes, are still announced. Suggested by @usr20210909. (#232)
+
+### Changed
+
+- **OpenTV spends less time looking for sport.** After each update of the guide it checks whether there is any sport in
+  it, for the Sports entry in Live TV. It now stops at the first match, which takes less than half as long with a large
+  guide and leaves a slow box more room for everything else. It also goes by the guide times you corrected. By
+  @eugeneogongo. (#230)
+
+### Fixed
+
+- **HD channels that come straight from a TV tuner run more smoothly.** Many broadcasters send each picture in two
+  halves. On channels that arrive just as they are broadcast, for example from Tvheadend or an HDHomeRun, OpenTV could
+  lose the second half or show the picture at the wrong moment, which looks like a stutter. It now puts both halves
+  together first. If a channel still stutters, please tell us. Reported by @SileC. (#156)
+
+## 0.18.0
+
+### New
+
+- **Lite mode, for devices with little memory.** The guide shows no moving picture, updates of the channels and the
+  guide wait while you watch, and Multiview stops at two channels. Where there is little memory it switches itself
+  on, and says so once. Anywhere else you can switch it on yourself: Settings → Display & playback.
+- **If OpenTV closes unexpectedly, it makes a note of what happened.** It tells you at the next start. You can read
+  the note, delete it, or send it: on a TV by scanning a code with your phone, on a phone with a button. GitHub then
+  opens a bug report with the note already in it. Nothing is sent by itself, and addresses, names and passwords are
+  taken out. You also find the note in Settings → About.
+- **A clock while you watch,** if you want one, in the top left or the top right corner. There is a setting for live
+  TV and one for films and episodes, both in Settings → Display & playback. By @KingHavok. (#184, #199)
+- **Hide a channel right in the guide.** Hold it and choose "Hide channel". The highlight goes to the one above, and
+  a message says where you can bring the channel back: in Settings → Channels. For one of your favourites, or a
+  channel that is being recorded, OpenTV asks first. By @elsimer-flvs. (#222)
+
+### Fixed
+
+- **The bar in the player names what is on now.** If you stayed on a channel, it went on showing the programme
+  that had ended meanwhile. By @eugeneogongo. (#229)
+- **Changing channel hangs up on the old one first.** OpenTV asked for the next channel while the connection to the
+  last one was still open for a moment. A provider that allows only one could refuse it. A stricter test by
+  @eugeneogongo brought this to light. (#227)
+- **Two sports channels in Multiview stop less often.** Each picture fetches more, and earlier, and all of them
+  share the memory there is. They may take a little longer to appear. By @KingHavok. (#207)
+- **The guide is lighter while it is being updated.** Every few programmes that came in made OpenTV read the whole
+  page again, which kept a weak box busy. By @eugeneogongo. (#225)
+- **In Arabic and Persian, the arrows beside "Today" point the right way.**
+- **Pause works from the first moment of a film.** While OpenTV was still looking up where you had left off, a press
+  on Pause was forgotten, and the film began anyway.
+- **"Open Live TV on Favourites" says what it does.** The old text was out of date.
+
 ## 0.17.5
 
 ### Fixed

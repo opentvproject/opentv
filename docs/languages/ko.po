@@ -1118,10 +1118,6 @@ msgstr "묻고, 알리고, 함께하세요"
 msgid "Most of what’s new in OpenTV began with somebody’s report or idea."
 msgstr "OpenTV의 새 기능 대부분은 누군가의 제보나 아이디어에서 시작되었습니다."
 
-#: start#community
-msgid "Questions, ideas and news in r/OpenTVProject"
-msgstr "질문, 아이디어, 소식은 r/OpenTVProject에서"
-
 #: start#community start features/ install/
 msgid "Report a problem"
 msgstr "문제 신고하기"
@@ -2972,7 +2968,7 @@ msgstr "OpenTV가 Xtream 공급자에게 실시간 채널을 어떤 형식으로
 msgid "Try MPEG-TS if channels don’t play or keep stopping: some providers only send that one."
 msgstr "채널이 재생되지 않거나 자꾸 멈추면 MPEG-TS를 써보세요. 일부 공급자는 이것만 보냅니다."
 
-#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#colour-theme
+#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#clock-in-live-tv
 msgid "Choices"
 msgstr "선택 항목"
 
@@ -3287,7 +3283,7 @@ msgid "For each channel"
 msgstr "채널마다"
 
 #. Not shown: words somebody may type to find this setting
-#: settings/#show-channel
+#: settings/#show-channel settings/#guide-hide-channel
 msgid "hide channel remove delete unwanted channels"
 msgstr "채널 숨기기 삭제 제거 안보는 채널 hide 채널삭제방법 채널삭제하는법 채널숨기기 채널숨기는법 채널지우기 채널빼기 채널안보이게 채널숨김해제 숨긴채널되돌리기 숨긴채널복구"
 
@@ -3308,7 +3304,7 @@ msgstr "채널이 다른 카테고리에도 있으면 거기서도 끄세요. {S
 msgid "favorite favourites favorites star add"
 msgstr "즐겨찾기 별표 favorite 추가 채널 즐겨찾기추가방법 즐겨찾기등록 즐겨찾기취소 즐겨찾기해제 즐찾 선호채널 자주보는채널 즐겨보는채널 북마크 찜하기"
 
-#: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
+#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
 msgid "Off"
 msgstr "꺼짐"
 
@@ -3547,6 +3543,28 @@ msgstr "처음 설정"
 #: settings/#interface-mode
 msgid "OpenTV asks Android whether this is a TV. You can change it at any time."
 msgstr "OpenTV는 Android에 이 기기가 TV인지 물어봅니다. 언제든 바꿀 수 있습니다."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#lite-mode
+msgid "light slow weak old box stick memory lag laggy stutter performance speed fire stick faster"
+msgstr "경량 모드 느림 느려요 구형 박스 메모리 부족 버벅임 끊김 빠르게 스틱 lite"
+
+#: settings/#lite-mode
+msgid "On if the device has little memory"
+msgstr "기기 메모리가 적으면 켜짐"
+
+#: settings/#lite-mode
+msgid "OpenTV is slow on an older box or stick, or closes by itself."
+msgstr "구형 박스나 스틱에서 OpenTV가 느리거나 저절로 종료될 때."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "clock time hour watch corner overlay"
+msgstr "시계 시간 시각 구석 표시 clock"
+
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "Shows the time in a corner of the picture while you watch."
+msgstr "시청하는 동안 화면 구석에 시각을 표시합니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
@@ -4265,13 +4283,18 @@ msgstr "채널을 바꾸면 이름은 바로 바뀌지만, 화면은 다음 입�
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "짧으면 더 빠르게 느껴집니다. 길면 느린 박스와, 접속을 1개만 허용하는 공급자에게 부담이 덜합니다."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, {Changing channel} 아래"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1.2초"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "건너뛰기 다음 채널 자동 안 나옴 재생 안 됨 죽은 채널 로딩 실패 오류 에러 오프라인"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -4595,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "초인종이 울리거나 골 장면을 다시 보고 싶을 때."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "채널에 자체 되감기 구간이 있으면 OpenTV는 그것을 씁니다. 없으면 일시정지한 순간부터 기기에 사본을 저장하고, 채널을 바꾸면 삭제합니다. 이 기능을 켜 두면 실시간 TV는 선택한 <a>버퍼</a>를 쓰지 않습니다."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "채널에 자체 되감기 구간이 있으면 OpenTV는 그것을 씁니다. 없으면 일시정지한 순간부터 기기에 사본을 저장하고, 채널을 바꾸면 삭제합니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
@@ -4997,6 +5020,32 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV도 가끔 스스로 확인합니다. Google Play에서 받은 앱은 Google Play가 업데이트하므로 이 버튼이 없습니다."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "알림 메시지 창 팝업 자동 확인 끄기 해제 업데이트알림 안뜨게"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "새 버전이 있으면 OpenTV가 다음에 시작할 때 설치를 제안합니다. 꺼 두어도 계속 확인하지만 보안 수정과 같은 중요한 업데이트만 알려 줍니다."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "이런 창이 뜨면 혼란스러워할 사람의 TV에서 유용합니다."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "‘{Check for updates}’는 어느 쪽이든 작동합니다. Google Play에서 받은 앱은 Google Play가 업데이트하므로 이 스위치가 없습니다."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#if-opentv-closes-unexpectedly
+msgid "crash crashes crashed crashing closes itself stops working error bug report log"
+msgstr "튕김 튕겨요 저절로 종료 강제 종료 멈춤 오류 신고 크래시 crash"
+
+#: settings/#if-opentv-closes-unexpectedly
+msgid "OpenTV shows it at the next start. On a TV you scan a code with your phone, on a phone you press “{Report on GitHub}”."
+msgstr "다음에 시작할 때 OpenTV가 보여 줍니다. TV에서는 휴대폰으로 코드를 스캔하고, 휴대폰에서는 ‘{Report on GitHub}’를 누릅니다."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
 msgstr "github 깃허브 문제 버그 기능요청 라이선스 gpl 앱 앱이튕겨요 앱이자꾸꺼져요 앱꺼짐 앱이안열려요 앱이안돼요 실행안됨 강제종료 오류신고 문의하기 연락처 건의사항 고객센터"
@@ -5116,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "‘{Today}’ 양옆의 화살표로 편성표를 하루씩 앞뒤로 넘깁니다."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "오늘부터 시작하며, 공급자가 보내주면 최대 6일 뒤까지 볼 수 있습니다."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "오늘부터 시작하며, 공급자가 보내주면 최대 6일 뒤까지 볼 수 있습니다. 그리드에서는 오늘이 아닌 시간 옆에 날짜가 표시됩니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5255,6 +5304,10 @@ msgstr "지금 채널에서 방송 중인 것을 프로그램이 끝날 때까�
 #: settings/#record-whats-on-now
 msgid "“{Record whole series}” and the next eight programmes are below it, each to record or to be reminded of."
 msgstr "아래에는 ‘{Record whole series}’와 다음 프로그램 8개가 있어, 각각 녹화하거나 알림을 받을 수 있습니다."
+
+#: settings/#guide-hide-channel
+msgid "Takes the channel out of the guide. {Settings} → {Channels} brings it back."
+msgstr "채널을 편성표에서 뺍니다. {Settings} → {Channels}에서 되돌릴 수 있습니다."
 
 #: settings/#in-the-guide
 msgid "Press a programme"
@@ -5496,6 +5549,19 @@ msgstr "검은 띠가 싫거나 얼굴이 너무 넓게 보일 때."
 #: settings/#picture
 msgid "OpenTV remembers it for live TV."
 msgstr "실시간 TV에서는 OpenTV가 선택을 기억합니다."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "코덱 하드웨어 소프트웨어 디코더 끊김 버벅임 렉 녹색 화면 이상 hd 채널별"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "플레이어 바 → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>”는 모든 채널에 똑같이 적용됩니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
@@ -5825,6 +5891,10 @@ msgstr "{Cast to TV} <em>휴대폰, 태블릿</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "<a>실시간 TV</a>에서처럼 영화를 Wi-Fi의 TV로 보냅니다."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "이때 휴대전화가 리모컨이 됩니다. 일시정지, 뒤로 및 앞으로 이동, 자막 선택이나 싱크 조절을 할 수 있습니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
@@ -6179,10 +6249,6 @@ msgstr "물어보시면 거기에서 답하고 여기에도 추가합니다."
 #: settings/#main
 msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
 msgstr "이 페이지는 Android용 OpenTV {version} 버전을 설명합니다. 이전 버전에는 일부가 없을 수 있습니다. 내 버전은 {Settings} → {About}에서 확인하세요."
-
-#: settings/#main help/#stuck
-msgid "Ask on Reddit"
-msgstr "Reddit에서 질문하기"
 
 #: settings/#main help/#stuck
 msgid "Report a problem on GitHub"
@@ -6819,8 +6885,8 @@ msgid "Is there a Discord or a forum?"
 msgstr "Discord나 포럼이 있나요?"
 
 #: help/#faq
-msgid "There’s a community on Reddit: <a1>r/OpenTVProject</a1>. Problems and ideas are best kept <a2>on GitHub</a2>, where they don’t get lost."
-msgstr "Reddit에 커뮤니티가 있습니다: <a1>r/OpenTVProject</a1>. 문제와 아이디어는 사라지지 않도록 <a2>GitHub</a2>에 올리는 것이 가장 좋습니다."
+msgid "No. Problems and ideas are best kept <a>on GitHub</a>, where they don’t get lost."
+msgstr "아니요, 없습니다. 문제와 아이디어는 사라지지 않도록 <a>GitHub</a>에 올리는 것이 가장 좋습니다."
 
 #: help/#stuck
 msgid "Tell us. Most bugs are fixed because somebody took five minutes to describe one."
@@ -6883,6 +6949,10 @@ msgstr "즐겨찾기, 숨긴 채널, 멈춘 위치, 시청 기록"
 #: privacy/#device
 msgid "your PIN, as a check value and not as the number itself"
 msgstr "PIN(숫자 자체가 아니라 확인용 값으로 저장)"
+
+#: privacy/#device
+msgid "a note of what happened if the app closed unexpectedly, until you send it or delete it"
+msgstr "앱이 예기치 않게 종료되었을 때의 기록(보내거나 삭제할 때까지)"
 
 #: privacy/#device
 msgid "Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud."

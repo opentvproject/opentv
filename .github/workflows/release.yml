@@ -81,7 +81,7 @@ jobs:
       - name: Release notes from CHANGELOG
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          awk -v v="$VERSION" '$0 ~ ("^## " v "([^0-9]|$)"){f=1;next} /^## /{f=0} f{print}' CHANGELOG.md > release-notes.md
+          awk -v v="$VERSION" '$0 ~ ("^## " v "([^0-9]|$)"){f=1;next} /^## /{f=0} f && !/^<!-- important -->/{print}' CHANGELOG.md > release-notes.md
           if [ ! -s release-notes.md ]; then echo "See the changelog for what is new in this release." > release-notes.md; fi
           {
             echo ""
@@ -93,6 +93,10 @@ jobs:
             echo ""
             echo "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See https://www.gnu.org/licenses/ for more details."
           } >> release-notes.md
+          # The last version that everybody should have: see "Important versions" in docs/RELEASING.md. GitHub doesn't
+          # show this line. The app reads it, and then speaks up even if somebody has switched off news about updates.
+          IMPORTANT=$(awk '/^## [0-9]/{v=$2} /^### Security/ || /^<!-- important -->/{print v; exit}' CHANGELOG.md)
+          if [ -n "$IMPORTANT" ]; then printf '\n<!-- important since %s -->\n' "$IMPORTANT" >> release-notes.md; fi
 
       # The Google Play bundle, kept as a workflow artifact for uploading to the Play Console.
       # It is not attached to the GitHub release: it isn't installable on its own.
@@ -101,6 +105,14 @@ jobs:
         with:
           name: opentv-play-${{ github.ref_name }}.aab
           path: app/build/outputs/bundle/playRelease/*.aab
+
+      # The line numbers in a note about a crash are R8's own. This is what translates them back:
+      # see "Reading a note about a crash" in docs/RELEASING.md.
+      - name: Keep the list for reading crash notes
+        uses: actions/upload-artifact@v4
+        with:
+          name: opentv-mapping-${{ github.ref_name }}
+          path: app/build/outputs/mapping/*Release/mapping.txt
 
       - name: Publish release
         uses: softprops/action-gh-release@v2

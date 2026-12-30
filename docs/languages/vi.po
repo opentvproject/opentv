@@ -1118,10 +1118,6 @@ msgstr "Hỏi, báo lỗi, cùng tham gia"
 msgid "Most of what’s new in OpenTV began with somebody’s report or idea."
 msgstr "Phần lớn những điều mới trong OpenTV bắt đầu từ báo lỗi hay ý tưởng của ai đó."
 
-#: start#community
-msgid "Questions, ideas and news in r/OpenTVProject"
-msgstr "Câu hỏi, ý tưởng và tin tức trên r/OpenTVProject"
-
 #: start#community start features/ install/
 msgid "Report a problem"
 msgstr "Báo lỗi"
@@ -2972,7 +2968,7 @@ msgstr "OpenTV xin nhà cung cấp Xtream các kênh trực tiếp ở dạng n�
 msgid "Try MPEG-TS if channels don’t play or keep stopping: some providers only send that one."
 msgstr "Thử MPEG-TS nếu kênh không phát hoặc cứ dừng: một số nhà cung cấp chỉ gửi kiểu đó."
 
-#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#colour-theme
+#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#clock-in-live-tv
 msgid "Choices"
 msgstr "Lựa chọn"
 
@@ -3287,7 +3283,7 @@ msgid "For each channel"
 msgstr "Cho từng kênh"
 
 #. Not shown: words somebody may type to find this setting
-#: settings/#show-channel
+#: settings/#show-channel settings/#guide-hide-channel
 msgid "hide channel remove delete unwanted channels"
 msgstr "ẩn kênh xóa bỏ kênh không muốn xem an kenh xoa kenh bớt cách thừa rác phục gỡ lấy lại quá nhiều bán hàng làm sao loại tắt"
 
@@ -3308,7 +3304,7 @@ msgstr "Nếu kênh còn ở danh mục khác, tắt nó ở đó nữa. <a>{Inc
 msgid "favorite favourites favorites star add"
 msgstr "yêu thích ngôi sao gắn sao thêm favorite yeu thich lưu ghim dấu xóa khỏi danh sách tạo mục favourite bookmark bỏ ưa vào làm"
 
-#: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
+#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
 msgid "Off"
 msgstr "Tắt"
 
@@ -3547,6 +3543,28 @@ msgstr "Lúc đầu"
 #: settings/#interface-mode
 msgid "OpenTV asks Android whether this is a TV. You can change it at any time."
 msgstr "OpenTV hỏi Android xem đây có phải TV không. Bạn đổi được bất cứ lúc nào."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#lite-mode
+msgid "light slow weak old box stick memory lag laggy stutter performance speed fire stick faster"
+msgstr "chế độ nhẹ chậm yếu box cũ ít bộ nhớ giật lag đơ nhanh hơn stick lite"
+
+#: settings/#lite-mode
+msgid "On if the device has little memory"
+msgstr "Bật nếu thiết bị ít bộ nhớ"
+
+#: settings/#lite-mode
+msgid "OpenTV is slow on an older box or stick, or closes by itself."
+msgstr "OpenTV chậm trên box hoặc stick cũ, hoặc tự đóng lại."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "clock time hour watch corner overlay"
+msgstr "đồng hồ giờ mấy giờ góc hiển thị clock"
+
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "Shows the time in a corner of the picture while you watch."
+msgstr "Hiện giờ ở một góc hình khi đang xem."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
@@ -4265,13 +4283,18 @@ msgstr "Khi bạn đổi kênh, tên đổi ngay, còn hình chờ chừng này 
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Ngắn thì có cảm giác nhanh nhạy hơn. Dài thì đỡ cho box chậm, và cho nhà cung cấp chỉ cho một kết nối."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, trong {Changing channel}"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 giây"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "bỏ qua kênh tiếp theo tự động kênh hỏng không xem được không chạy không tải lỗi ngoại tuyến"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -4595,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "Chuông cửa reo, hay một bàn thắng bạn muốn xem lại."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "Nếu kênh có sẵn khoảng tua lại, OpenTV dùng khoảng đó. Nếu không, nó giữ một bản trên thiết bị từ lúc bạn tạm dừng, và xóa khi bạn đổi kênh. Khi mục này bật, truyền hình trực tiếp không dùng <a>bộ đệm</a> bạn đã chọn."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "Nếu kênh có sẵn khoảng tua lại, OpenTV dùng khoảng đó. Nếu không, nó giữ một bản trên thiết bị từ lúc bạn tạm dừng, và xóa khi bạn đổi kênh."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
@@ -4997,6 +5020,32 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV thỉnh thoảng cũng tự tìm. Ứng dụng từ Google Play do Google Play cập nhật, nên không có nút này."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "thông báo tin nhắn cửa sổ bật lên tự động kiểm tra tắt dừng cập nhật làm phiền nhắc nhở"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Khi có phiên bản mới hơn, OpenTV đề nghị cài đặt ở lần mở tiếp theo. Khi tắt, ứng dụng vẫn tìm, nhưng chỉ báo cho bạn các bản cập nhật quan trọng, chẳng hạn bản vá bảo mật."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Trên TV của người chỉ thấy bối rối trước một cửa sổ như vậy."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "“{Check for updates}” hoạt động trong cả hai trường hợp. Ứng dụng từ Google Play do Google Play cập nhật, nên không có công tắc này."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#if-opentv-closes-unexpectedly
+msgid "crash crashes crashed crashing closes itself stops working error bug report log"
+msgstr "bị văng tự thoát tự đóng ngừng hoạt động lỗi báo lỗi crash"
+
+#: settings/#if-opentv-closes-unexpectedly
+msgid "OpenTV shows it at the next start. On a TV you scan a code with your phone, on a phone you press “{Report on GitHub}”."
+msgstr "OpenTV cho xem ghi chú ở lần mở sau. Trên TV, bạn quét mã bằng điện thoại; trên điện thoại, bạn bấm “{Report on GitHub}”."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
 msgstr "github báo lỗi tính năng giấy phép gpl app bị trợ phản hồi xuất donate quyên miễn phí mở có gửi tiền tác cáo yêu cầu ủng hộ"
@@ -5116,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Mũi tên ở hai bên “{Today}” dời lịch phát tới một ngày, hoặc lùi lại một ngày."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Lịch bắt đầu từ hôm nay và kéo dài tối đa sáu ngày tới, nếu nhà cung cấp gửi đến chừng đó."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Lịch bắt đầu từ hôm nay và kéo dài tối đa sáu ngày tới, nếu nhà cung cấp gửi đến chừng đó. Trong dạng lưới, mỗi giờ không thuộc hôm nay đều có ngày bên cạnh."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5255,6 +5304,10 @@ msgstr "Ghi những gì kênh đang phát, đến khi chương trình hết. Khi
 #: settings/#record-whats-on-now
 msgid "“{Record whole series}” and the next eight programmes are below it, each to record or to be reminded of."
 msgstr "Bên dưới là “{Record whole series}” và tám chương trình tiếp theo, mỗi cái để ghi hoặc đặt nhắc hẹn."
+
+#: settings/#guide-hide-channel
+msgid "Takes the channel out of the guide. {Settings} → {Channels} brings it back."
+msgstr "Đưa kênh ra khỏi lịch phát. {Settings} → {Channels} đưa nó trở lại."
 
 #: settings/#in-the-guide
 msgid "Press a programme"
@@ -5496,6 +5549,19 @@ msgstr "Viền đen không muốn có, hoặc khuôn mặt trông bè ra."
 #: settings/#picture
 msgid "OpenTV remembers it for live TV."
 msgstr "OpenTV ghi nhớ cho truyền hình trực tiếp."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "codec phần cứng phần mềm bộ giải mã giật lag đứng hình xanh lá sai hình hd từng kênh"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Thanh trong trình phát → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>” cũng làm như vậy cho mọi kênh."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
@@ -5825,6 +5891,10 @@ msgstr "{Cast to TV} <em>điện thoại và máy tính bảng</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Gửi phim lên TV cùng Wi-Fi, giống như với <a>truyền hình trực tiếp</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Khi đó điện thoại là điều khiển từ xa: tạm dừng, tua lại và tua tới, chọn phụ đề hoặc chỉnh thời gian của phụ đề."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
@@ -6179,10 +6249,6 @@ msgstr "Hỏi chúng tôi, chúng tôi sẽ trả lời ở đó và bổ sung v
 #: settings/#main
 msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
 msgstr "Trang này mô tả phiên bản {version} của OpenTV cho Android. Phiên bản cũ hơn có thể thiếu vài thứ: {Settings} → {About} cho biết phiên bản của bạn."
-
-#: settings/#main help/#stuck
-msgid "Ask on Reddit"
-msgstr "Hỏi trên Reddit"
 
 #: settings/#main help/#stuck
 msgid "Report a problem on GitHub"
@@ -6819,8 +6885,8 @@ msgid "Is there a Discord or a forum?"
 msgstr "Có Discord hay diễn đàn không?"
 
 #: help/#faq
-msgid "There’s a community on Reddit: <a1>r/OpenTVProject</a1>. Problems and ideas are best kept <a2>on GitHub</a2>, where they don’t get lost."
-msgstr "Có cộng đồng trên Reddit: <a1>r/OpenTVProject</a1>. Lỗi và ý tưởng nên để <a2>trên GitHub</a2>, ở đó chúng không bị thất lạc."
+msgid "No. Problems and ideas are best kept <a>on GitHub</a>, where they don’t get lost."
+msgstr "Không. Lỗi và ý tưởng nên để <a>trên GitHub</a>, ở đó chúng không bị thất lạc."
 
 #: help/#stuck
 msgid "Tell us. Most bugs are fixed because somebody took five minutes to describe one."
@@ -6883,6 +6949,10 @@ msgstr "mục yêu thích, kênh đã ẩn, chỗ bạn dừng và những gì �
 #: privacy/#device
 msgid "your PIN, as a check value and not as the number itself"
 msgstr "mã PIN, dưới dạng giá trị kiểm tra chứ không phải chính con số"
+
+#: privacy/#device
+msgid "a note of what happened if the app closed unexpectedly, until you send it or delete it"
+msgstr "ghi chú về những gì đã xảy ra nếu ứng dụng đóng đột ngột, cho đến khi bạn gửi hoặc xóa"
 
 #: privacy/#device
 msgid "Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud."

@@ -68,8 +68,8 @@ things, the page says which one it means: `<app s="nav_search">Search</app>`. Vi
 (`<script … data-questions>`).
 
 **Downloads and stars** on the start page are counted by `.github/workflows/pages.yml` whenever it publishes the pages,
-and once a day by itself. No visitor's browser asks for them. The numbers in `index.html` are only shown if GitHub
-doesn't answer that day. The downloads are those of the APK on GitHub. Whoever updates downloads again, so the page
+and every hour by itself. No visitor's browser asks for them. The numbers in `index.html` are only shown if GitHub
+doesn't answer just then. The downloads are those of the APK on GitHub. Whoever updates downloads again, so the page
 says "updates included", and they are not to be called users. Reviews are only ever real ones from the two stores.
 
 **Styles and scripts** get a new address with every change (`site.css?v=1a2b3c4d`) when the site is built: browsers keep

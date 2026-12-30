@@ -46,6 +46,7 @@ import app.opentv.core.findActivity
 import app.opentv.data.antenna.Antenna
 import app.opentv.data.model.Channel
 import app.opentv.data.model.shownName
+import app.opentv.player.StreamsInUse
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
@@ -73,6 +74,13 @@ internal fun AntennaVideo(
         var revision by remember { mutableIntStateOf(0) }
         var hints by remember { mutableStateOf("" to "") }
         var tuned by remember { mutableStateOf(false) }
+        // Lite mode waits for tuner playback as well as network streams.
+        if (signal == Signal.PLAYING) {
+            DisposableEffect(view) {
+                StreamsInUse.set(view, channel.streamUrl)
+                onDispose { StreamsInUse.set(view, null) }
+            }
+        }
         DisposableEffect(view) {
             val idleGuide = (context.findActivity() as? app.opentv.MainActivity)?.idleGuide
             idleGuide?.viewer(true)

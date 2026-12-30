@@ -20,12 +20,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.BuildConfig
+import app.opentv.R
 import app.opentv.core.ServiceLocator
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -51,6 +53,7 @@ fun UpdateGate(viewModel: UpdateViewModel = viewModel()) {
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text("OpenTV ${s.update.versionName} is available. You have ${BuildConfig.VERSION_NAME}.")
+                    if (s.anyway) Text(stringResource(R.string.update_important_note), Modifier.padding(top = 12.dp))
                     if (s.update.notes.isNotBlank()) {
                         Text(
                             text = s.update.notes,
@@ -94,7 +97,8 @@ fun UpdateGate(viewModel: UpdateViewModel = viewModel()) {
 
 sealed interface UpdateUiState {
     data object Idle : UpdateUiState
-    data class Available(val update: UpdateChecker.Update) : UpdateUiState
+    /** [anyway]: it is announced although the viewer doesn't want to be told about new versions. */
+    data class Available(val update: UpdateChecker.Update, val anyway: Boolean = false) : UpdateUiState
     data class Downloading(val update: UpdateChecker.Update, val fraction: Float) : UpdateUiState
     data class Failed(val update: UpdateChecker.Update) : UpdateUiState
 }
@@ -109,9 +113,10 @@ object UpdateHub {
     val state = MutableStateFlow<UpdateUiState>(UpdateUiState.Idle)
 }
 
-class UpdateViewModel(app: Application) : AndroidViewModel(app) {
+class UpdateViewModel internal constructor(app: Application, private val checker: UpdateChecker) : AndroidViewModel(app) {
+    constructor(app: Application) : this(app, UpdateChecker(ServiceLocator.get(app).httpClient, BuildConfig.VERSION_NAME))
+
     private val graph = ServiceLocator.get(app)
-    private val checker = UpdateChecker(graph.httpClient, BuildConfig.VERSION_NAME)
     private val installer = ApkInstaller(graph.httpClient)
 
     // Backed by the shared hub so a manual check from About lights up this same gate.
@@ -124,6 +129,8 @@ class UpdateViewModel(app: Application) : AndroidViewModel(app) {
      * Hits the network at most once every [CHECK_INTERVAL_MS]. The guide already re-syncs on
      * every launch; adding an unconditional GitHub round-trip on top of that would be rude to
      * both GitHub's rate limit and the user's connection, for information that changes rarely.
+     *
+     * It also looks when the viewer doesn't want to be told about new versions, for the sake of the important ones.
      */
     private fun checkThrottled() {
         viewModelScope.launch {
@@ -134,7 +141,8 @@ class UpdateViewModel(app: Application) : AndroidViewModel(app) {
 
             val update = checker.check()
             prefs.edit().putLong(KEY_LAST_CHECK, now).apply()
-            if (update != null) _state.value = UpdateUiState.Available(update)
+            val tells = graph.settings.tellsOfUpdates.value
+            if (update != null && (tells || update.important)) _state.value = UpdateUiState.Available(update, anyway = !tells)
         }
     }
 

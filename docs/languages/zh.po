@@ -1118,10 +1118,6 @@ msgstr "提问、反馈、一起参与"
 msgid "Most of what’s new in OpenTV began with somebody’s report or idea."
 msgstr "OpenTV 的许多新功能，都源于某个人的反馈或想法。"
 
-#: start#community
-msgid "Questions, ideas and news in r/OpenTVProject"
-msgstr "在 r/OpenTVProject 提问、提建议、看动态"
-
 #: start#community start features/ install/
 msgid "Report a problem"
 msgstr "报告问题"
@@ -2972,7 +2968,7 @@ msgstr "OpenTV 用什么形式向 Xtream 提供商请求直播频道。大多数
 msgid "Try MPEG-TS if channels don’t play or keep stopping: some providers only send that one."
 msgstr "如果频道播不了或总是中断，试试 MPEG-TS：有些提供商只发这种。"
 
-#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#colour-theme
+#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#clock-in-live-tv
 msgid "Choices"
 msgstr "选项"
 
@@ -3287,7 +3283,7 @@ msgid "For each channel"
 msgstr "每个频道"
 
 #. Not shown: words somebody may type to find this setting
-#: settings/#show-channel
+#: settings/#show-channel settings/#guide-hide-channel
 msgid "hide channel remove delete unwanted channels"
 msgstr "隐藏频道 删除频道 移除 屏蔽频道 不想看的频道 删频道 删台 频道太多 怎么把台删掉 频道设置 频道删不掉 取消隐藏 空频道 坏掉的频道 失效频道 不显示频道 清理频道 拉黑 黑名单 隱藏頻道 频道 隐藏 删除"
 
@@ -3308,7 +3304,7 @@ msgstr "如果该频道在其他分类里也有，在那里也要关掉。在{Se
 msgid "favorite favourites favorites star add"
 msgstr "收藏 星标 favorite favourite 添加 收藏频道 怎么收藏 收藏夹 取消收藏 我的最爱 最爱 喜欢的频道 常看的频道 收藏没了 收藏不了 删除收藏 星星 打星 收藏丢失 频道"
 
-#: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
+#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
 msgid "Off"
 msgstr "关闭"
 
@@ -3547,6 +3543,28 @@ msgstr "默认"
 #: settings/#interface-mode
 msgid "OpenTV asks Android whether this is a TV. You can change it at any time."
 msgstr "OpenTV 会问 Android 这是不是电视。你可以随时更改。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#lite-mode
+msgid "light slow weak old box stick memory lag laggy stutter performance speed fire stick faster"
+msgstr "轻量模式 慢 卡 卡顿 旧盒子 内存小 内存不足 提速 流畅 电视棒 lite"
+
+#: settings/#lite-mode
+msgid "On if the device has little memory"
+msgstr "设备内存较小时开启"
+
+#: settings/#lite-mode
+msgid "OpenTV is slow on an older box or stick, or closes by itself."
+msgstr "OpenTV 在旧盒子或电视棒上很慢，或会自己关闭。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "clock time hour watch corner overlay"
+msgstr "时钟 时间 几点 角落 显示 clock"
+
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "Shows the time in a corner of the picture while you watch."
+msgstr "观看时在画面一角显示时间。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
@@ -4265,13 +4283,18 @@ msgstr "换台时频道名立即改变，画面则会等上这段时间，看你
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "时间短感觉更灵敏。时间长对慢盒子和只允许一个连接的提供商更友好。"
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}，在“{Changing channel}”下"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}、150 毫秒、350 毫秒、700 毫秒、1.2 秒"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "跳过 下一个 自动 失效 打不开 无法播放 不能看 加载失败 错误 离线 死链 频道"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -4595,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "门铃响了，或想再看一遍进球。"
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "如果频道自带回退时段，OpenTV 就用它。没有的话，它会从你暂停那一刻起在设备上保存一份副本，换台时删除。开启此项时，直播不使用你选的<a>缓冲</a>。"
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "如果频道自带回退时段，OpenTV 就用它。没有的话，它会从你暂停那一刻起在设备上保存一份副本，换台时删除。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
@@ -4997,6 +5020,32 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV 也会不时自己检查。Google Play 版由 Google Play 更新，所以没有这个按钮。"
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "通知 提醒 消息 弹窗 窗口 自动检查 关闭 停止 更新提示 不再提醒"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "有新版本时，OpenTV 会在下次启动时提示安装。关闭后，它仍会检查，但只告知重要更新，例如安全修复。"
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "适合那些看到这种窗口只会感到困惑的人的电视。"
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "“{Check for updates}”在两种情况下都能使用。Google Play 版由 Google Play 更新，所以没有这个开关。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#if-opentv-closes-unexpectedly
+msgid "crash crashes crashed crashing closes itself stops working error bug report log"
+msgstr "闪退 崩溃 自动关闭 自己退出 停止运行 错误 报告 crash"
+
+#: settings/#if-opentv-closes-unexpectedly
+msgid "OpenTV shows it at the next start. On a TV you scan a code with your phone, on a phone you press “{Report on GitHub}”."
+msgstr "OpenTV 会在下次启动时显示它。在电视上用手机扫码，在手机上点“{Report on GitHub}”。"
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
 msgstr "github 开源 反馈问题 bug 功能建议 许可证 gpl 客服 投诉 打赏 赞助 捐款 崩溃 死机 出错了 app闪退 软件打不开 源码 坏了 求助 提意见 教程 使用说明 开发者 日志 反馈bug 帮助 故障"
@@ -5116,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "“{Today}”两侧的箭头让节目单往后翻一天，也能再翻回来。"
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "从今天开始，最多往后六天，前提是提供商提供这么多。"
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "从今天开始，最多往后六天，前提是提供商提供这么多。在网格视图中，不是今天的时间旁边会显示日期。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5255,6 +5304,10 @@ msgstr "录制频道当前播出的内容，直到节目结束。录制时它显
 #: settings/#record-whats-on-now
 msgid "“{Record whole series}” and the next eight programmes are below it, each to record or to be reminded of."
 msgstr "下面是“{Record whole series}”和接下来的八个节目，每个都可以录制或设提醒。"
+
+#: settings/#guide-hide-channel
+msgid "Takes the channel out of the guide. {Settings} → {Channels} brings it back."
+msgstr "把频道移出节目单。可在 {Settings} → {Channels} 里找回。"
 
 #: settings/#in-the-guide
 msgid "Press a programme"
@@ -5496,6 +5549,19 @@ msgstr "不想要黑边，或人脸显得太宽时。"
 #: settings/#picture
 msgid "OpenTV remembers it for live TV."
 msgstr "直播时 OpenTV 会记住这项。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "编解码器 硬解 软解 硬件 软件 解码 卡顿 卡 绿屏 花屏 画面异常 高清 单个频道"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "播放器里的操作栏 → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "“<a>{Prefer the software decoder}</a>”对所有频道都起同样的作用。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
@@ -5825,6 +5891,10 @@ msgstr "{Cast to TV} <em>手机和平板</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "把电影发到同一 Wi-Fi 下的电视，和<a>直播</a>一样。"
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "这时手机就是遥控器：可以暂停、后退和前进，选择字幕或调整字幕时间。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
@@ -6179,10 +6249,6 @@ msgstr "问我们吧，我们会在那里回答，并补充到这里。"
 #: settings/#main
 msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
 msgstr "本页介绍的是 Android 版 OpenTV {version}。旧版本可能缺少其中部分功能：{Settings} → {About} 可查看你的版本。"
-
-#: settings/#main help/#stuck
-msgid "Ask on Reddit"
-msgstr "在 Reddit 上提问"
 
 #: settings/#main help/#stuck
 msgid "Report a problem on GitHub"
@@ -6819,8 +6885,8 @@ msgid "Is there a Discord or a forum?"
 msgstr "有 Discord 或论坛吗？"
 
 #: help/#faq
-msgid "There’s a community on Reddit: <a1>r/OpenTVProject</a1>. Problems and ideas are best kept <a2>on GitHub</a2>, where they don’t get lost."
-msgstr "Reddit 上有社区：<a1>r/OpenTVProject</a1>。问题和想法最好发<a2>在 GitHub 上</a2>，这样不会丢。"
+msgid "No. Problems and ideas are best kept <a>on GitHub</a>, where they don’t get lost."
+msgstr "没有。问题和想法最好发<a>在 GitHub 上</a>，这样不会丢。"
 
 #: help/#stuck
 msgid "Tell us. Most bugs are fixed because somebody took five minutes to describe one."
@@ -6883,6 +6949,10 @@ msgstr "收藏、隐藏的频道、看到哪里和看过什么"
 #: privacy/#device
 msgid "your PIN, as a check value and not as the number itself"
 msgstr "你的 PIN，以校验值形式保存，而非数字本身"
+
+#: privacy/#device
+msgid "a note of what happened if the app closed unexpectedly, until you send it or delete it"
+msgstr "应用意外关闭时的记录，直到你发送或删除它"
 
 #: privacy/#device
 msgid "Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud."

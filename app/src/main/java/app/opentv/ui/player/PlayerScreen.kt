@@ -11,6 +11,7 @@ import app.opentv.data.antenna.ANTENNA_ID
 import app.opentv.data.antenna.isAntenna
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.TextClock
 import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
@@ -25,6 +26,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -92,6 +94,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -109,6 +112,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -118,6 +122,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.C
@@ -285,6 +290,8 @@ fun PlayerScreen(
     var bannerItem by remember { mutableStateOf<PlaybackQueue.Item?>(null) }
     var bannerNow by remember { mutableStateOf<Programme?>(null) }
     var bannerNext by remember { mutableStateOf<Programme?>(null) }
+    var bannerResolvedChannel by remember { mutableStateOf<Long?>(null) }
+    var bannerResolvedMinute by remember { mutableLongStateOf(Long.MIN_VALUE) }
     var bannerVisible by remember { mutableStateOf(false) }
     var infoExpanded by remember { mutableStateOf(false) }
     var bannerInteraction by remember { mutableIntStateOf(0) }
@@ -328,6 +335,7 @@ fun PlayerScreen(
     val castManager = remember { graph.castManager }
     val castState by castManager.state.collectAsState()
     var castPickerVisible by remember { mutableStateOf(false) }
+    val castSheet = remember { app.opentv.ui.cast.CastSheet() }
     val barFocus = remember { FocusRequester() }
     val panelFocus = remember { FocusRequester() }
     val rootFocus = remember { FocusRequester() }
@@ -367,6 +375,7 @@ fun PlayerScreen(
         // Clear stale programme text when the channel actually changes, so the banner never shows
         // the previous channel's programme against the new channel's name.
         if (bannerChannelId != id) {
+            bannerResolvedChannel = null
             bannerNow = null
             bannerNext = null
         }
@@ -415,6 +424,7 @@ fun PlayerScreen(
             val request = graph.catalogRepository.liveRequest(
                 channel, source,
                 title = channel.shownName(settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL),
+                decoder = settings.decoderFor(channel),
             )
             // While casting, changing channel changes it on the television, not here. This player
             // stays off so the two never compete for the provider's connections.
@@ -479,12 +489,12 @@ fun PlayerScreen(
         if (queue.isEmpty()) return -1
         val targetId = queueId ?: currentId ?: channelId
         // 1. Direct ID match
-        val direct = queue.indexOfFirst { it.id == targetId }
+        val direct = PlaybackQueue.indexOf(queue, targetId)
         if (direct >= 0) return direct
 
         // 2. Match against any quality variant of the current channel
         val variantIds = variants.map { it.id }.toSet()
-        val variantMatch = queue.indexOfFirst { it.id in variantIds }
+        val variantMatch = PlaybackQueue.indexOfAny(queue, variantIds)
         if (variantMatch >= 0) return variantMatch
 
         // 3. Fallback: match by channel number or name
@@ -524,8 +534,11 @@ fun PlayerScreen(
         }
     }
 
-    fun zapBy(delta: Int) {
+    val dead = remember { DeadChannels() }
+
+    fun zapBy(delta: Int, debounce: Boolean = true) {
         if (queue.isEmpty()) return
+        dead.walks(delta)
         val cur = findCurrentIndex()
         if (cur < 0) {
             // Channel not in current queue (e.g. queue was for another category or empty).
@@ -541,11 +554,11 @@ fun PlayerScreen(
                     }
                     queue = newItems
                     PlaybackQueue.items = newItems
-                    val newCur = newItems.indexOfFirst { it.id == channel.id }
+                    val newCur = PlaybackQueue.indexOf(newItems, channel.id)
                     if (newCur >= 0) {
                         val next = (newCur + delta).mod(newItems.size)
                         showBanner(newItems[next].id)
-                        playChannelId(newItems[next].id, debounce = true)
+                        playChannelId(newItems[next].id, debounce)
                     }
                 }
             }
@@ -560,7 +573,7 @@ fun PlayerScreen(
         // Debounced tune: hold channel-up through ten channels and only the one you settle on is
         // actually opened. Without this, fast zapping starts (and abandons) a stream per channel,
         // which is what makes surfing feel like wading on a cheap box.
-        playChannelId(queue[next].id, debounce = true)
+        playChannelId(queue[next].id, debounce)
     }
 
     /** Moves to another copy of the channel that is on, keeping the viewer's place in the list. */
@@ -580,6 +593,26 @@ fun PlayerScreen(
         switchedFrom = null
         switchedTo = null
         tuneTo(back)
+    }
+
+    SkipsDeadChannels(
+        dead, graph, controller, currentId,
+        // Not from under a list or a picker that is open.
+        active = antennaChannel == null && !paused && lockedChannel == null && castState is app.opentv.cast.CastState.Idle &&
+            panel == Panel.NONE && tuning == null && !channelListVisible && !numberPadVisible,
+    ) { move ->
+        when (move) {
+            is DeadChannels.Move.Copy -> {
+                if (variants.none { it.id == move.channel.id }) variants = variants + move.channel
+                tuneTo(move.channel)
+            }
+            is DeadChannels.Move.Step -> {
+                // "Last channel" still leads to one that the viewer has seen.
+                val seen = previousId
+                zapBy(move.by, debounce = false)
+                previousId = seen
+            }
+        }
     }
 
     fun zapChannel(up: Boolean) {
@@ -686,13 +719,13 @@ fun PlayerScreen(
 
     // The buffering rescue. When the stream on screen keeps stalling, look for another copy of the
     // same channel with a better record on this device and offer it — or take it, if the viewer
-    // has asked for that in settings.
+    // has asked for that in settings. One that never started is left to SkipsDeadChannels, if that is on.
     val struggling = liveStats?.let { it.struggling && it.channelId == currentId } == true
-    LaunchedEffect(struggling, currentId) {
+    LaunchedEffect(struggling, currentId, dead.minds) {
         val id = currentId ?: return@LaunchedEffect
         // Keyed on the place in the channel list, not the copy: after a switch the new copy must
         // not earn a fresh offer, or two bad copies would bounce the viewer back and forth.
-        if (!struggling || paused || !offered.add(queueId ?: id)) return@LaunchedEffect
+        if (!struggling || paused || dead.minds || !offered.add(queueId ?: id)) return@LaunchedEffect
         val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
         val best = graph.diagnostics.bestAlternative(channel) ?: return@LaunchedEffect
         if (currentId != id) return@LaunchedEffect
@@ -754,9 +787,19 @@ fun PlayerScreen(
     // Resolve the banner's channel row and its guide data. The queue is checked first because
     // it is already in memory, so the compact row needs no I/O at all; the database is only
     // consulted for a channel that isn't in the list being browsed.
-    LaunchedEffect(bannerChannelId) {
+    LaunchedEffect(bannerChannelId, bannerVisible) {
+        if (bannerResolvedChannel != bannerChannelId) {
+            bannerResolvedChannel = null
+            bannerItem = PlaybackQueue.itemOf(queue, bannerChannelId)
+            bannerNow = null
+            bannerNext = null
+        }
+        if (!bannerVisible) return@LaunchedEffect
         val id = bannerChannelId ?: return@LaunchedEffect
-        val fromQueue = queue.firstOrNull { it.id == id }
+        val now = System.currentTimeMillis()
+        val minute = now / 60_000
+        if (bannerResolvedChannel == id && bannerResolvedMinute == minute) return@LaunchedEffect
+        val fromQueue = PlaybackQueue.itemOf(queue, id)
         if (fromQueue != null) bannerItem = fromQueue
         val channel = graph.catalogRepository.channel(id) ?: return@LaunchedEffect
         if (fromQueue == null) {
@@ -767,9 +810,11 @@ fun PlayerScreen(
         // channel itself goes first because the grid may have been showing one provider only, while
         // the variants come from them all.
         val epgIds = (listOf(channel) + graph.catalogRepository.variants(channel)).flatMap { it.epgCandidates }.distinct()
-        val (live, upNext) = graph.epgRepository.nowNext(epgIds, System.currentTimeMillis())
+        val (live, upNext) = graph.epgRepository.nowNext(epgIds, now)
         bannerNow = live
         bannerNext = upNext
+        bannerResolvedChannel = id
+        bannerResolvedMinute = minute
     }
 
     // Banner auto-hide. Expanded gets longer, because reading a synopsis takes longer than
@@ -846,6 +891,7 @@ fun PlayerScreen(
     // rather than reloading it.
     fun handleBack() {
         when {
+            castSheet.close() -> Unit
             // Nothing of the player is on show while its picture is on the television.
             castState !is app.opentv.cast.CastState.Idle -> {
                 liveSession.stop()
@@ -1143,12 +1189,21 @@ fun PlayerScreen(
             StreamStatsOverlay(stats, Modifier.align(Alignment.TopStart).then(statsModifier))
         }
 
+        if (state is PlayerController.State.Playing && !inPip && lockedChannel == null &&
+            !channelListVisible && panel == Panel.NONE && tuning == null && !numberPadVisible &&
+            numberEntry.isEmpty() && !showBackgroundPrompt && suggestion == null && switchedTo == null
+        ) {
+            LiveClockOverlay(settings, backButtonVisible, statsOverlay && stats != null)
+        }
+
         // The buffering rescue: an offer while the screen is otherwise clear, or a note that the
         // switch was made.
         val offer = suggestion
         val switched = switchedTo
+        val skipped = dead.notice
         if (!inPip && !channelListVisible) {
             when {
+                skipped != null -> SkippedCard(skipped, Modifier.align(Alignment.TopCenter).padding(top = 28.dp))
                 switched != null ->
                     StreamSwitchedCard(
                         switched,
@@ -1176,7 +1231,7 @@ fun PlayerScreen(
                 }
             }
 
-            is PlayerController.State.Error -> {
+            is PlayerController.State.Error -> if (!dead.goesOn) {
                 Box(
                     Modifier
                         .fillMaxSize()
@@ -1475,7 +1530,7 @@ fun PlayerScreen(
             modifier = Modifier.align(Alignment.BottomCenter),
         ) {
             if (bannerRow != null) {
-                val place = remember(bannerRow, queue) { queue.indexOfFirst { it.id == bannerRow.id } }
+                val place = remember(bannerRow, queue) { PlaybackQueue.indexOf(queue, bannerRow.id) }
                 InfoBanner(
                     item = bannerRow,
                     // Its own number is always there. "Channel numbers" is about the lists, and about counting.
@@ -1489,7 +1544,9 @@ fun PlayerScreen(
         }
 
         tuning?.takeIf { !inPip }?.let { page ->
-            TuningSheet(page, controller, settings, Modifier.align(Alignment.CenterEnd))
+            val channel = variants.firstOrNull { it.id == currentId }
+            if (page != TuningPage.DECODER) TuningSheet(page, controller, settings, Modifier.align(Alignment.CenterEnd))
+            else if (channel != null) DecoderSheet(channel, controller, settings, Modifier.align(Alignment.CenterEnd)) { tuneTo(channel) }
         }
 
         // Left-side transparent channel list, opened with d-pad Left (unless remapped) or from the
@@ -1579,7 +1636,7 @@ fun PlayerScreen(
     }
 
     // The picture is on the television: this covers the (stopped) player until it comes back.
-    app.opentv.ui.cast.CastOverlay(castState)
+    app.opentv.ui.cast.CastOverlay(castState, castSheet)
     app.opentv.ui.cast.CastReturn(castState) {
         val channel = variants.firstOrNull { it.id == currentId }
         when {
@@ -1719,6 +1776,7 @@ private fun OptionPanel(
     val fitLabel = stringResource(R.string.player_aspect_fit)
     val fillLabel = stringResource(R.string.player_aspect_fill)
     val stretchLabel = stringResource(R.string.player_aspect_stretch)
+    val decoderLabel = stringResource(R.string.player_decoder_title)
     val options: List<Option> = when (panel) {
         // The adjustments go second: after "Off", ahead of what can be a long list of tracks.
         Panel.SUBTITLES -> buildSubtitleOptions(controller, settings, tracks, offLabel, onDone).toMutableList()
@@ -1738,6 +1796,7 @@ private fun OptionPanel(
             Option(stretchLabel, resizeMode == AspectRatioFrameLayout.RESIZE_MODE_FILL) {
                 onResize(AspectRatioFrameLayout.RESIZE_MODE_FILL); onDone()
             },
+            Option(decoderLabel, false) { onAdjust(TuningPage.DECODER) },
         )
         Panel.NONE -> emptyList()
     }
@@ -2049,4 +2108,32 @@ private fun keyToDigit(key: Key): Char? = when (key) {
     Key.Eight, Key.NumPad8 -> '8'
     Key.Nine, Key.NumPad9 -> '9'
     else -> null
+}
+
+@Composable
+internal fun BoxScope.LiveClockOverlay(settings: AppSettings, showBack: Boolean, statsVisible: Boolean) {
+    val clock by settings.liveClock.collectAsState()
+    if (clock == AppSettings.LiveClock.OFF) return
+    // The chosen corner is physical. The back button follows the reading direction.
+    val left = clock == AppSettings.LiveClock.TOP_LEFT
+    val atStart = left == (LocalLayoutDirection.current == LayoutDirection.Ltr)
+    if (statsVisible && atStart) return
+    val besideBack = showBack && atStart
+    AndroidView(
+        factory = { ctx ->
+            // Android handles minute ticks, time zone changes and the user's 12/24-hour preference.
+            TextClock(ctx).apply {
+                setTextColor(android.graphics.Color.WHITE)
+                textSize = 18f
+            }
+        },
+        modifier = Modifier
+            .align(if (left) AbsoluteAlignment.TopLeft else AbsoluteAlignment.TopRight)
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+            )
+            .padding(top = 24.dp, start = if (besideBack) 84.dp else 24.dp, end = 24.dp)
+            .background(Color.Black.copy(alpha = 0.65f), RoundedCornerShape(8.dp))
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    )
 }

@@ -15,7 +15,9 @@ import app.opentv.core.LocaleUtils
 import app.opentv.core.ServiceLocator
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.CategoryLocks
+import app.opentv.data.work.QuietTime
 import app.opentv.data.work.SyncWorker
+import app.opentv.diagnostics.CrashNotes
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -62,7 +64,8 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
             }
             .memoryCache {
                 MemoryCache.Builder()
-                    .maxSizePercent(this, 0.25)
+                    // In Lite mode, the picture that plays has more use for the memory.
+                    .maxSizePercent(this, if (ServiceLocator.get(this@OpenTvApp).settings.liteMode.value) 0.10 else 0.25)
                     .build()
             }
             .diskCache {
@@ -102,6 +105,8 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        // Before anything else, so that nothing goes wrong unseen.
+        CrashNotes.of(this).watch(this)
         val graph = ServiceLocator.get(this)
         SyncWorker.schedule(this)
         runCatching { app.opentv.data.work.OptimiseWorker.syncNightly(this) }
@@ -176,6 +181,7 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
             // the refresh button. ensureFeeds + auto-enable-by-region + matcher all live here.
             // Not with Live TV switched off in Settings → Content: the guide is part of it.
             if (graph.settings.liveEnabled.value) {
+                QuietTime.await(graph)
                 graph.guideUpdates.updateAll(System.currentTimeMillis())
             }
         }

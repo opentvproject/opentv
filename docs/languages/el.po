@@ -1118,10 +1118,6 @@ msgstr "Ρωτήστε, αναφέρετε, πάρτε μέρος"
 msgid "Most of what’s new in OpenTV began with somebody’s report or idea."
 msgstr "Τα περισσότερα καινούργια πράγματα στο OpenTV ξεκίνησαν από την αναφορά ή την ιδέα κάποιου."
 
-#: start#community
-msgid "Questions, ideas and news in r/OpenTVProject"
-msgstr "Ερωτήσεις, ιδέες και νέα στο r/OpenTVProject"
-
 #: start#community start features/ install/
 msgid "Report a problem"
 msgstr "Αναφέρετε ένα πρόβλημα"
@@ -2972,7 +2968,7 @@ msgstr "Με ποια μορφή ζητά το OpenTV τα ζωντανά καν
 msgid "Try MPEG-TS if channels don’t play or keep stopping: some providers only send that one."
 msgstr "Δοκιμάστε MPEG-TS αν τα κανάλια δεν παίζουν ή σταματούν συνέχεια: μερικοί πάροχοι στέλνουν μόνο αυτό."
 
-#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#colour-theme
+#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#clock-in-live-tv
 msgid "Choices"
 msgstr "Επιλογές"
 
@@ -3287,7 +3283,7 @@ msgid "For each channel"
 msgstr "Για κάθε κανάλι"
 
 #. Not shown: words somebody may type to find this setting
-#: settings/#show-channel
+#: settings/#show-channel settings/#guide-hide-channel
 msgid "hide channel remove delete unwanted channels"
 msgstr "απόκρυψη καναλιού αφαίρεση διαγραφή ανεπιθύμητα κανάλια καναλιών σβήσω σβήσιμο βγάλω κρύψω σβήνω θέλω άχρηστα επαναφορά δεν"
 
@@ -3308,7 +3304,7 @@ msgstr "Αν το κανάλι υπάρχει και σε άλλες κατηγ�
 msgid "favorite favourites favorites star add"
 msgstr "αγαπημένα αγαπημένο κανάλι αστέρι αστεράκι προσθήκη favourite στα favorites βάλω φτιάξω καρδούλα αγαπιμενα"
 
-#: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
+#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
 msgid "Off"
 msgstr "Ανενεργό"
 
@@ -3547,6 +3543,28 @@ msgstr "Στην αρχή"
 #: settings/#interface-mode
 msgid "OpenTV asks Android whether this is a TV. You can change it at any time."
 msgstr "Το OpenTV ρωτά το Android αν πρόκειται για τηλεόραση. Μπορείτε να το αλλάξετε όποτε θέλετε."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#lite-mode
+msgid "light slow weak old box stick memory lag laggy stutter performance speed fire stick faster"
+msgstr "ελαφριά λειτουργία αργό αδύναμη συσκευή παλιό box λίγη μνήμη κολλάει ταχύτητα stick lite"
+
+#: settings/#lite-mode
+msgid "On if the device has little memory"
+msgstr "Ενεργή αν η συσκευή έχει λίγη μνήμη"
+
+#: settings/#lite-mode
+msgid "OpenTV is slow on an older box or stick, or closes by itself."
+msgstr "Το OpenTV είναι αργό σε παλαιότερο box ή stick, ή κλείνει μόνο του."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "clock time hour watch corner overlay"
+msgstr "ρολόι ώρα γωνία εμφάνιση clock"
+
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "Shows the time in a corner of the picture while you watch."
+msgstr "Δείχνει την ώρα σε μια γωνία της εικόνας ενώ βλέπετε."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
@@ -4265,13 +4283,18 @@ msgstr "Όταν αλλάζετε κανάλι, το όνομα αλλάζει �
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Πιο μικρή αναμονή δίνει πιο γρήγορη αίσθηση. Πιο μεγάλη είναι πιο φιλική για ένα αργό box και για πάροχο που επιτρέπει μόνο μία σύνδεση."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, στην ενότητα «{Changing channel}»"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 δ."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "παράλειψη επόμενο αυτόματα νεκρό χαλασμένο δεν παίζει δεν λειτουργεί δεν ανοίγει σφάλμα φόρτωση εκτός λειτουργίας"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -4595,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "Το κουδούνι της πόρτας ή ένα γκολ που θέλετε να ξαναδείτε."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "Αν το κανάλι έχει δικό του περιθώριο επιστροφής, το OpenTV χρησιμοποιεί αυτό. Αν όχι, κρατά αντίγραφο στη συσκευή από τη στιγμή που κάνετε παύση και το διαγράφει όταν αλλάξετε κανάλι. Όσο είναι ενεργό, η ζωντανή TV δεν χρησιμοποιεί το <a>buffer</a> που διαλέξατε."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "Αν το κανάλι έχει δικό του περιθώριο επιστροφής, το OpenTV χρησιμοποιεί αυτό. Αν όχι, κρατά αντίγραφο στη συσκευή από τη στιγμή που κάνετε παύση και το διαγράφει όταν αλλάξετε κανάλι."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
@@ -4997,6 +5020,32 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "Το OpenTV ψάχνει και μόνο του πού και πού. Την εφαρμογή από το Google Play την ενημερώνει το Google Play, γι’ αυτό το κουμπί εκεί λείπει."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "ειδοποίηση μήνυμα παράθυρο αναδυόμενο αυτόματος έλεγχος απενεργοποίηση διακοπή ενημέρωση υπενθύμιση"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Όταν υπάρχει νεότερη έκδοση, το OpenTV προτείνει να την εγκαταστήσει στην επόμενη εκκίνηση. Αν το απενεργοποιήσετε, συνεχίζει να ψάχνει, αλλά σας ειδοποιεί μόνο για σημαντικές ενημερώσεις, όπως διορθώσεις ασφαλείας."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Στην τηλεόραση κάποιου που ένα τέτοιο παράθυρο απλώς θα τον μπέρδευε."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "Το «{Check for updates}» λειτουργεί και στις δύο περιπτώσεις. Την εφαρμογή από το Google Play την ενημερώνει το Google Play, γι’ αυτό ο διακόπτης εκεί λείπει."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#if-opentv-closes-unexpectedly
+msgid "crash crashes crashed crashing closes itself stops working error bug report log"
+msgstr "κρασάρει κλείνει μόνη της σταματά σφάλμα αναφορά πρόβλημα crash"
+
+#: settings/#if-opentv-closes-unexpectedly
+msgid "OpenTV shows it at the next start. On a TV you scan a code with your phone, on a phone you press “{Report on GitHub}”."
+msgstr "Το OpenTV τη δείχνει στην επόμενη εκκίνηση. Στην τηλεόραση σαρώνετε έναν κωδικό με το κινητό σας, στο κινητό πατάτε «{Report on GitHub}»."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
 msgstr "github πρόβλημα σφάλμα λειτουργία άδεια gpl βοήθεια επικοινωνία δωρεά πρόταση ιδέα error κρασάρει μήνυμα βγαίνει μόνο bug στείλω"
@@ -5116,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Τα βελάκια γύρω από το «{Today}» πάνε τον οδηγό μια μέρα μπροστά, και πάλι πίσω."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Αρχίζει από σήμερα και φτάνει έως έξι ημέρες μπροστά, αν ο πάροχός σας στέλνει τόσα."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Αρχίζει από σήμερα και φτάνει έως έξι ημέρες μπροστά, αν ο πάροχός σας στέλνει τόσα. Στο πλέγμα, δίπλα σε κάθε ώρα που δεν είναι σημερινή, γράφεται η ημερομηνία της."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5255,6 +5304,10 @@ msgstr "Γράφει ό,τι δείχνει το κανάλι αυτή τη στ
 #: settings/#record-whats-on-now
 msgid "“{Record whole series}” and the next eight programmes are below it, each to record or to be reminded of."
 msgstr "Από κάτω βρίσκονται η «{Record whole series}» και τα επόμενα οκτώ προγράμματα, το καθένα για εγγραφή ή υπενθύμιση."
+
+#: settings/#guide-hide-channel
+msgid "Takes the channel out of the guide. {Settings} → {Channels} brings it back."
+msgstr "Βγάζει το κανάλι από τον οδηγό. Το φέρνετε πίσω από τις {Settings} → {Channels}."
 
 #: settings/#in-the-guide
 msgid "Press a programme"
@@ -5496,6 +5549,19 @@ msgstr "Μαύρες λωρίδες που δεν θέλετε ή πρόσωπα
 #: settings/#picture
 msgid "OpenTV remembers it for live TV."
 msgstr "Το OpenTV το θυμάται για τη ζωντανή TV."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "codec κωδικοποιητής υλικού λογισμικού κολλάει κόβει πράσινη λάθος εικόνα hd ανά κανάλι"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Η γραμμή στον player → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "Το «<a>{Prefer the software decoder}</a>» κάνει το ίδιο για όλα τα κανάλια."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
@@ -5825,6 +5891,10 @@ msgstr "{Cast to TV} <em>κινητό και tablet</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Στέλνει την ταινία σε τηλεόραση στο Wi-Fi σας, όπως και στη <a>ζωντανή TV</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Το τηλέφωνο γίνεται τότε τηλεχειριστήριο: παύση, πίσω και μπροστά, επιλογή υποτίτλων ή διόρθωση του χρονισμού τους."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
@@ -6179,10 +6249,6 @@ msgstr "Ρωτήστε μας, θα απαντήσουμε εκεί και θα 
 #: settings/#main
 msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
 msgstr "Αυτή η σελίδα περιγράφει την έκδοση {version} του OpenTV για Android. Σε παλαιότερη έκδοση μπορεί να λείπουν κάποια: τη δική σας τη βρίσκετε στις {Settings} → {About}."
-
-#: settings/#main help/#stuck
-msgid "Ask on Reddit"
-msgstr "Ρωτήστε στο Reddit"
 
 #: settings/#main help/#stuck
 msgid "Report a problem on GitHub"
@@ -6819,8 +6885,8 @@ msgid "Is there a Discord or a forum?"
 msgstr "Υπάρχει Discord ή φόρουμ;"
 
 #: help/#faq
-msgid "There’s a community on Reddit: <a1>r/OpenTVProject</a1>. Problems and ideas are best kept <a2>on GitHub</a2>, where they don’t get lost."
-msgstr "Υπάρχει κοινότητα στο Reddit: <a1>r/OpenTVProject</a1>. Προβλήματα και ιδέες είναι καλύτερα να πηγαίνουν <a2>στο GitHub</a2>, όπου δεν χάνονται."
+msgid "No. Problems and ideas are best kept <a>on GitHub</a>, where they don’t get lost."
+msgstr "Όχι. Προβλήματα και ιδέες είναι καλύτερα να πηγαίνουν <a>στο GitHub</a>, όπου δεν χάνονται."
 
 #: help/#stuck
 msgid "Tell us. Most bugs are fixed because somebody took five minutes to describe one."
@@ -6883,6 +6949,10 @@ msgstr "αγαπημένα, κρυφά κανάλια, πού σταματήσα
 #: privacy/#device
 msgid "your PIN, as a check value and not as the number itself"
 msgstr "το PIN σας, ως τιμή ελέγχου και όχι ως ο ίδιος ο αριθμός"
+
+#: privacy/#device
+msgid "a note of what happened if the app closed unexpectedly, until you send it or delete it"
+msgstr "μια σημείωση για το τι συνέβη αν η εφαρμογή έκλεισε απροσδόκητα, μέχρι να τη στείλετε ή να τη διαγράψετε"
 
 #: privacy/#device
 msgid "Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud."

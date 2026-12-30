@@ -1118,10 +1118,6 @@ msgstr "Ptejte se, hlaste, zapojte se"
 msgid "Most of what’s new in OpenTV began with somebody’s report or idea."
 msgstr "Většina novinek v OpenTV začala něčím hlášením nebo nápadem."
 
-#: start#community
-msgid "Questions, ideas and news in r/OpenTVProject"
-msgstr "Otázky, nápady a novinky na r/OpenTVProject"
-
 #: start#community start features/ install/
 msgid "Report a problem"
 msgstr "Nahlásit problém"
@@ -2972,7 +2968,7 @@ msgstr "V jaké podobě si OpenTV říká poskytovateli Xtream o živé kanály.
 msgid "Try MPEG-TS if channels don’t play or keep stopping: some providers only send that one."
 msgstr "Pokud kanály nehrají nebo se pořád zastavují, zkuste MPEG-TS: někteří poskytovatelé posílají jen ten."
 
-#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#colour-theme
+#: settings/#stream-format settings/#refresh-the-guide-every settings/#interface-mode settings/#clock-in-live-tv
 msgid "Choices"
 msgstr "Možnosti"
 
@@ -3287,7 +3283,7 @@ msgid "For each channel"
 msgstr "U každého kanálu"
 
 #. Not shown: words somebody may type to find this setting
-#: settings/#show-channel
+#: settings/#show-channel settings/#guide-hide-channel
 msgid "hide channel remove delete unwanted channels"
 msgstr "skrýt kanál odebrat smazat nechtěné kanály odstranit vymazat zrušit schovat vypnout zapnout stanici programy jak odstranění skrytí kanálů nepotřebné"
 
@@ -3308,7 +3304,7 @@ msgstr "Pokud je kanál i v dalších kategoriích, vypněte ho i tam. Volba <a>
 msgid "favorite favourites favorites star add"
 msgstr "oblíbené oblíbený hvězdička favorite přidat oblíbených odebrat smazat favority seznam jak moje odstranit zmizely kde"
 
-#: settings/#favourite-star settings/#lock-channel settings/#pure-black-background settings/#full-screen
+#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
 msgid "Off"
 msgstr "Vypnuto"
 
@@ -3547,6 +3543,28 @@ msgstr "Na začátku"
 #: settings/#interface-mode
 msgid "OpenTV asks Android whether this is a TV. You can change it at any time."
 msgstr "OpenTV se zeptá Androidu, jestli je to televize. Můžete to kdykoli změnit."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#lite-mode
+msgid "light slow weak old box stick memory lag laggy stutter performance speed fire stick faster"
+msgstr "lehký režim pomalé slabé zařízení starý box málo paměti seká se zasekává výkon zrychlit stick lite"
+
+#: settings/#lite-mode
+msgid "On if the device has little memory"
+msgstr "Zapnuto, pokud má zařízení málo paměti"
+
+#: settings/#lite-mode
+msgid "OpenTV is slow on an older box or stick, or closes by itself."
+msgstr "OpenTV je na starším boxu nebo sticku pomalá, nebo se sama zavírá."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "clock time hour watch corner overlay"
+msgstr "hodiny čas kolik je hodin roh zobrazit clock"
+
+#: settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
+msgid "Shows the time in a corner of the picture while you watch."
+msgstr "Při sledování ukazuje čas v rohu obrazu."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#dark-or-light
@@ -4265,13 +4283,18 @@ msgstr "Když přepnete kanál, název se změní hned, ale obraz takhle dlouho 
 msgid "Shorter feels snappier. Longer is kinder to a slow box, and to a provider that allows only one connection."
 msgstr "Kratší prodleva působí svižněji. Delší je šetrnější k pomalému boxu a k poskytovateli, který povoluje jen jedno připojení."
 
-#: settings/#wait-before-tuning
+#: settings/#wait-before-tuning settings/#skip-channels-that-dont-start
 msgid "{Settings} → {Live TV & reminders}, under {Changing channel}"
 msgstr "{Settings} → {Live TV & reminders}, v části „{Changing channel}“"
 
 #: settings/#wait-before-tuning
 msgid "{Instant}, 150 ms, 350 ms, 700 ms, 1.2 s"
 msgstr "{Instant}, 150 ms, 350 ms, 700 ms, 1,2 s"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#skip-channels-that-dont-start
+msgid "skip next automatically auto dead broken offline not working fail failed load loading error"
+msgstr "přeskočit další automaticky nefunguje nefunkční mrtvý kanál nejde chyba načítání nenačte offline nespustí"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#wait-before-previewing
@@ -4595,8 +4618,8 @@ msgid "The doorbell, or a goal you want to see again."
 msgstr "Zvonek u dveří nebo gól, který chcete vidět znovu."
 
 #: settings/#pause-live-tv
-msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel. While this is on, live TV doesn’t use the <a>buffer</a> you chose."
-msgstr "Pokud má kanál vlastní možnost vracení, OpenTV využije tu. Pokud ne, ukládá si od chvíle pozastavení kopii do zařízení a při přepnutí kanálu ji smaže. Dokud je tato volba zapnutá, živé vysílání nepoužívá zvolenou <a>vyrovnávací paměť</a>."
+msgid "If the channel has a rewind window of its own, OpenTV uses that. If not, it keeps a copy on the device from the moment you pause, and deletes it when you change channel."
+msgstr "Pokud má kanál vlastní možnost vracení, OpenTV využije tu. Pokud ne, ukládá si od chvíle pozastavení kopii do zařízení a při přepnutí kanálu ji smaže."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#rewind-buffer
@@ -4997,6 +5020,32 @@ msgid "OpenTV also looks by itself now and then. The app from Google Play is upd
 msgstr "OpenTV se čas od času dívá i samo. Aplikaci z Google Play aktualizuje Google Play, takže tam to tlačítko není."
 
 #. Not shown: words somebody may type to find this setting
+#: settings/#tell-me-about-new-versions
+msgid "update notice popup pop-up window message nag ask automatic check disable turn off stop"
+msgstr "oznámení upozornění okno vyskakovací zpráva automatická kontrola vypnout zrušit aktualizace nechci"
+
+#: settings/#tell-me-about-new-versions
+msgid "When there is a newer version, OpenTV offers to install it at the next start. Switched off, it still looks, but only tells you about important updates, such as security fixes."
+msgstr "Když vyjde novější verze, OpenTV při dalším spuštění nabídne její instalaci. Když je to vypnuté, dívá se dál, ale upozorní vás jen na důležité aktualizace, například na bezpečnostní opravy."
+
+#: settings/#tell-me-about-new-versions
+msgid "On a TV for somebody who would only be confused by such a window."
+msgstr "Na televizi u někoho, koho by takové okno jen zmátlo."
+
+#: settings/#tell-me-about-new-versions
+msgid "“{Check for updates}” works either way. The app from Google Play is updated by Google Play, so this switch isn’t there."
+msgstr "„{Check for updates}“ funguje tak i tak. Aplikaci z Google Play aktualizuje Google Play, takže tam tento přepínač není."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#if-opentv-closes-unexpectedly
+msgid "crash crashes crashed crashing closes itself stops working error bug report log"
+msgstr "pád padá spadla zavírá se sama přestala fungovat chyba hlášení log crash"
+
+#: settings/#if-opentv-closes-unexpectedly
+msgid "OpenTV shows it at the next start. On a TV you scan a code with your phone, on a phone you press “{Report on GitHub}”."
+msgstr "OpenTV ji ukáže při dalším spuštění. Na televizi naskenujete kód telefonem, na telefonu stisknete „{Report on GitHub}“."
+
+#. Not shown: words somebody may type to find this setting
 #: settings/#links
 msgid "github issue bug feature licence gpl"
 msgstr "github problém chyba funkce licence gpl kontakt podpora pomoc padá nefunguje napsat návrh appka"
@@ -5116,8 +5165,8 @@ msgid "The arrows around “{Today}” move the guide on by a day, and back agai
 msgstr "Šipky kolem tlačítka „{Today}“ posouvají průvodce o den dopředu a zase zpátky."
 
 #: settings/#guide-days
-msgid "It begins with today and goes up to six days ahead, if your provider sends that much."
-msgstr "Začíná dneškem a sahá až šest dní dopředu, pokud toho váš poskytovatel tolik posílá."
+msgid "It begins with today and goes up to six days ahead, if your provider sends that much. In the grid, every time that isn’t today’s has its date beside it."
+msgstr "Začíná dneškem a sahá až šest dní dopředu, pokud toho váš poskytovatel tolik posílá. V mřížce má každý čas, který není dnešní, vedle sebe datum."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#guide-source
@@ -5255,6 +5304,10 @@ msgstr "Nahraje, co kanál právě vysílá, až do konce pořadu. Během nahrá
 #: settings/#record-whats-on-now
 msgid "“{Record whole series}” and the next eight programmes are below it, each to record or to be reminded of."
 msgstr "Pod tím je „{Record whole series}“ a dalších osm pořadů, každý můžete nahrát nebo si ho nechat připomenout."
+
+#: settings/#guide-hide-channel
+msgid "Takes the channel out of the guide. {Settings} → {Channels} brings it back."
+msgstr "Odebere kanál z průvodce. Vrátíte ho přes {Settings} → {Channels}."
 
 #: settings/#in-the-guide
 msgid "Press a programme"
@@ -5496,6 +5549,19 @@ msgstr "Černé pruhy, které nechcete, nebo obličeje, které vypadají moc ši
 #: settings/#picture
 msgid "OpenTV remembers it for live TV."
 msgstr "U živého vysílání si to OpenTV pamatuje."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#decoder-for-this-channel
+msgid "codec hardware software stutter stutters stuttering lag green wrong picture hd per channel"
+msgstr "kodek hardwarový softwarový dekodér seká trhá se škube zelený špatný obraz hd pro jeden kanál"
+
+#: settings/#decoder-for-this-channel
+msgid "The bar in the player → {Aspect}"
+msgstr "Lišta v přehrávači → {Aspect}"
+
+#: settings/#decoder-for-this-channel
+msgid "“<a>{Prefer the software decoder}</a>” is the same for all channels."
+msgstr "„<a>{Prefer the software decoder}</a>“ dělá totéž pro všechny kanály."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stats
@@ -5825,6 +5891,10 @@ msgstr "{Cast to TV} <em>telefon a tablet</em>"
 #: settings/#cast-film
 msgid "Sends the film to a TV on your Wi-Fi, just as with <a>live TV</a>."
 msgstr "Pošle film do televize na vaší Wi-Fi, stejně jako u <a>živého vysílání</a>."
+
+#: settings/#cast-film
+msgid "The phone is then the remote control: pause, go back and forward, and choose subtitles or correct their timing."
+msgstr "Telefon je pak dálkovým ovladačem: pozastavit, přetočit zpět i vpřed a vybrat titulky nebo opravit jejich načasování."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#next-episode
@@ -6179,10 +6249,6 @@ msgstr "Zeptejte se, odpovíme tam a doplníme to sem."
 #: settings/#main
 msgid "This page describes version {version} of OpenTV for Android. An older version may lack some of it: {Settings} → {About} shows yours."
 msgstr "Tato stránka popisuje verzi {version} aplikace OpenTV pro Android. Starší verzi může něco z toho chybět: svou verzi najdete v {Settings} → {About}."
-
-#: settings/#main help/#stuck
-msgid "Ask on Reddit"
-msgstr "Zeptat se na Redditu"
 
 #: settings/#main help/#stuck
 msgid "Report a problem on GitHub"
@@ -6819,8 +6885,8 @@ msgid "Is there a Discord or a forum?"
 msgstr "Máte Discord nebo fórum?"
 
 #: help/#faq
-msgid "There’s a community on Reddit: <a1>r/OpenTVProject</a1>. Problems and ideas are best kept <a2>on GitHub</a2>, where they don’t get lost."
-msgstr "Komunita je na Redditu: <a1>r/OpenTVProject</a1>. Problémy a nápady je nejlepší psát <a2>na GitHub</a2>, kde se neztratí."
+msgid "No. Problems and ideas are best kept <a>on GitHub</a>, where they don’t get lost."
+msgstr "Ne. Problémy a nápady je nejlepší psát <a>na GitHub</a>, kde se neztratí."
 
 #: help/#stuck
 msgid "Tell us. Most bugs are fixed because somebody took five minutes to describe one."
@@ -6883,6 +6949,10 @@ msgstr "oblíbené, skryté kanály, místo, kde jste skončili, a co máte zhl�
 #: privacy/#device
 msgid "your PIN, as a check value and not as the number itself"
 msgstr "váš PIN, jako kontrolní hodnota, ne jako samotné číslo"
+
+#: privacy/#device
+msgid "a note of what happened if the app closed unexpectedly, until you send it or delete it"
+msgstr "poznámku o tom, co se stalo, když se aplikace nečekaně zavřela, dokud ji neodešlete nebo nesmažete"
 
 #: privacy/#device
 msgid "Uninstall OpenTV and all of it is gone. Android’s own cloud backup is switched off for the app, so that your logins don’t end up in somebody’s cloud."

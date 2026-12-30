@@ -9,6 +9,7 @@ import android.content.Context
 import android.util.Log
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
+import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
@@ -16,6 +17,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import app.opentv.core.ServiceLocator
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.migrateLiveHiddenCategories
@@ -34,13 +36,26 @@ class SyncWorker(
 ) : CoroutineWorker(context, params) {
 
     // A partial failure is still a retry — but the user keeps everything already on disk.
-    override suspend fun doWork(): Result =
-        if (refreshAll(applicationContext)) Result.success() else Result.retry()
+    override suspend fun doWork(): Result = when {
+        hadBetterWait(ServiceLocator.get(applicationContext), runAttemptCount, inputData) -> Result.retry()
+        refreshAll(applicationContext) -> Result.success()
+        else -> Result.retry()
+    }
 
     companion object {
         private const val TAG = "SyncWorker"
         private const val WORK_NAME = "opentv-periodic-sync"
         private const val ONE_SHOT_WORK_NAME = "opentv-manual-sync"
+
+        /** Somebody has asked for it, and is waiting. */
+        internal const val KEY_BY_HAND = "by-hand"
+
+        /**
+         * Whether to try again later, see [QuietTime]. Every wait is twice as long as the one before. After
+         * four of them nearly four hours have gone by.
+         */
+        internal suspend fun hadBetterWait(graph: ServiceLocator.Graph, attempts: Int, input: Data): Boolean =
+            attempts < 4 && !input.getBoolean(KEY_BY_HAND, false) && QuietTime.isBusy(graph)
 
         /**
          * Refreshes everything there is. False when it is worth another go before the next one is due:
@@ -102,6 +117,7 @@ class SyncWorker(
          */
         fun refreshNow(context: Context) {
             val request = OneTimeWorkRequestBuilder<SyncWorker>()
+                .setInputData(workDataOf(KEY_BY_HAND to true))
                 .setConstraints(
                     Constraints.Builder()
                         .setRequiredNetworkType(NetworkType.CONNECTED)

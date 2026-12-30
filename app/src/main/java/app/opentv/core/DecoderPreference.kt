@@ -24,3 +24,6 @@ enum class DecoderPreference {
             entries.firstOrNull { it.name == value } ?: AUTO
     }
 }
+
+/** The decoder a viewer wants for one channel, whatever [DecoderPreference] says (issue #156). */
+enum class ChannelDecoder { HARDWARE, SOFTWARE }

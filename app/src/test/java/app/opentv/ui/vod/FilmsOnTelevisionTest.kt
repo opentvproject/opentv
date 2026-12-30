@@ -18,6 +18,7 @@ import app.opentv.data.model.PlaybackPosition
 import app.opentv.testing.ComposeScreen
 import app.opentv.testing.FakeHttpServer
 import app.opentv.testing.FakeHttpServer.Response
+import app.opentv.testing.stopAndWait
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -77,7 +78,7 @@ class FilmsOnTelevisionTest {
 
     @After
     fun tearDown() {
-        graph.castManager.stop()
+        graph.castManager.stopAndWait()
         screen.show {}
         television.close()
         provider.close()

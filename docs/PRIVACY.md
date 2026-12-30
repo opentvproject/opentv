@@ -5,7 +5,7 @@ network call to any domain the project controls — because the project controls
 
 This page lists **every** network destination the app can reach and what triggers each one, so
 "it collects nothing" is checkable rather than a claim. It was last reconciled against the code
-in `app/src/main/java/app/opentv/` for v0.16.0.
+in `app/src/main/java/app/opentv/` for v0.18.0.
 
 ## What is stored, and where
 
@@ -19,6 +19,10 @@ Everything lives in this app's private storage on your device:
 - The guide (EPG)
 - Your favourites, hidden channels, resume positions and what you have watched
 - A hashed parental PIN (never the PIN itself)
+- If the app closes unexpectedly: a note of what happened, the last three at most. Nothing sends it. You can read it,
+  send it or delete it under Settings → About. If you choose to report it, your own browser (on a TV, your phone's)
+  opens a bug report on GitHub with the note filled in, and nothing leaves before you press the button there. The
+  addresses, names and passwords OpenTV knows are taken out of what you are shown
 - If you sign in to OpenSubtitles: your user name and password there and its token, in a private
   file of their own; and up to 200 subtitle files you have added to films and episodes
 - For each profile signed in to Trakt: its access and refresh token, user name and two switches, in
@@ -73,7 +77,7 @@ GitHub Sponsors), and it cannot install APKs. Everything else on this page appli
 | **`auth.trakt.tv`, `api.trakt.tv`** | Only when a profile signs in under Settings → Trakt, and while it is signed in: as a film or episode plays, after a tick is put on or taken off, on opening the app if the last sync is over 30 minutes old, and on *Sync now* | Title, year, IMDb/TMDB number, season and episode, how far it was watched, when it was finished, the app's id and version, and the account's token. Not the provider's name, address or login, nor live TV or recordings |
 | **`api.opensubtitles.com`** (`vip-api.opensubtitles.com` for their VIP members), **`www.opensubtitles.com`** | When you look for subtitles online or sign in; and as a film or episode starts without subtitles in your language, only if *Always show subtitles with films and episodes* is on | The title or its IMDb/TMDB number, year, season and episode, the language and the app's version. Your OpenSubtitles user name and password only when you sign in there |
 | **`api.introdb.app`** | Only if *Look up missing intro times online* is on, as something starts whose intro isn't known | Its IMDb number, season and episode |
-| **`api.github.com`** | When the app starts, at most every six hours, and if you tap *Check for updates* in About. Not in the Google Play build | `GET /releases/latest`, User-Agent `OpenTV`. An update you agree to is then downloaded from GitHub |
+| **`api.github.com`** | When the app starts, at most every six hours, and if you tap *Check for updates* in About. With *Tell me about new versions* switched off it still looks, but only speaks up if a version is important. Not in the Google Play build | `GET /releases/latest`, User-Agent `OpenTV`. An update you agree to is then downloaded from GitHub |
 | **`api.themoviedb.org`, `image.tmdb.org`** | Only if you add your own TMDB API key | The title/year being looked up and **your** key |
 | **`epgshare01.online`, `raw.githubusercontent.com`** | Only if a built-in guide is enabled — which now requires you to accept a suggestion | The XMLTV request. No account, no identifier |
 | **`speed.cloudflare.com`** | Only when you run the internet test in *Playback diagnostics* | A download of throwaway test data, to measure your connection. No account, no identifier |

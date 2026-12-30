@@ -33,8 +33,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -48,8 +50,11 @@ import app.opentv.BuildConfig
 import app.opentv.R
 import app.opentv.core.ProjectInfo
 import app.opentv.core.ServiceLocator
+import app.opentv.diagnostics.CrashNotes
 import app.opentv.update.UpdateChecker
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * About: what this is, what version it is, and how to get involved. The update check here is the
@@ -57,7 +62,7 @@ import kotlinx.coroutines.launch
  * instead of waiting for the periodic check.
  */
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onOpenCrashReport: () -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var updateLine by remember { mutableStateOf<String?>(null) }
@@ -108,6 +113,34 @@ fun AboutScreen(onBack: () -> Unit) {
                     Spacer(Modifier.width(16.dp))
                     Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                 }
+            }
+            if (!BuildConfig.PLAY_STORE) {
+                val settings = remember { ServiceLocator.get(context).settings }
+                val tells by settings.tellsOfUpdates.collectAsState()
+                ToggleRow(
+                    title = stringResource(R.string.about_tell_updates_title),
+                    subtitle = stringResource(R.string.about_tell_updates_note),
+                    checked = tells,
+                    onToggle = settings::setTellsOfUpdates,
+                )
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+
+        Section(stringResource(R.string.crash_about_title)) {
+            val hasNote by produceState<Boolean?>(null) {
+                value = withContext(Dispatchers.IO) { CrashNotes.of(context).latest() != null }
+            }
+            Text(
+                stringResource(R.string.crash_about_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            when (hasNote) {
+                true -> OutlinedButton(onClick = onOpenCrashReport) { Text(stringResource(R.string.crash_notice_show)) }
+                false -> Text(stringResource(R.string.crash_about_none), style = MaterialTheme.typography.bodyMedium)
+                null -> Unit
             }
         }
 
