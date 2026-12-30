@@ -159,7 +159,7 @@ class TimeshiftController(
 
     fun goLive() {
         val player = controller.player
-        if (onLocal || currentMode() == TimeshiftMath.Mode.NATIVE || reportingWindow()) {
+        if (onLocal || currentMode() == TimeshiftMath.Mode.NATIVE || (baseline != null && reportingWindow())) {
             // To the same live point "behind live" is measured from. Not seekToDefaultPosition():
             // a live HLS window keeps the default position it had when it was prepared, which for
             // the local buffer is its very first chunk.
@@ -300,9 +300,15 @@ class TimeshiftController(
     }
 
     private fun reportingWindow(): Boolean {
-        if (!observeSeeks() || enabled() || live?.isLive != true) return false
+        if (!observeSeeks()) return false
         val player = controller.player
-        return player.isCurrentMediaItemDynamic && player.isCurrentMediaItemSeekable && player.duration > 0
+        return TimeshiftMath.canObserveNativeSeek(
+            enabled = enabled(),
+            isLive = live?.isLive == true,
+            isDynamic = player.isCurrentMediaItemDynamic,
+            isSeekable = player.isCurrentMediaItemSeekable,
+            windowMillis = player.duration,
+        )
     }
 
     private fun currentMode(): TimeshiftMath.Mode {
