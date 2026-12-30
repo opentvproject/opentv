@@ -222,7 +222,9 @@ class MultiviewCapabilityTest {
     @Test
     fun `a refusal while other tiles play from the provider reads as its connection limit`() {
         assertThat(MultiviewErrors.likelyConnectionLimit(403, otherTilesPlayingFromSameSource = 1)).isTrue()
-        assertThat(MultiviewErrors.likelyConnectionLimit(null, 2)).isTrue()
+        assertThat(MultiviewErrors.likelyConnectionLimit(429, 2)).isTrue()
+        assertThat(MultiviewErrors.likelyConnectionLimit(null, 2)).isFalse()
+        assertThat(MultiviewErrors.likelyConnectionLimit(500, 2)).isFalse()
         assertThat(MultiviewErrors.likelyConnectionLimit(404, 1)).isFalse()
         // Alone, a 403 is just a refusal, not a limit being hit.
         assertThat(MultiviewErrors.likelyConnectionLimit(403, 0)).isFalse()

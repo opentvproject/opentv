@@ -200,7 +200,7 @@ fun StreamSwitchedCard(copy: String, modifier: Modifier = Modifier, canUndo: Boo
 }
 
 @Composable
-private fun NoticeCard(title: String, body: String, hint: String?, modifier: Modifier = Modifier) {
+internal fun NoticeCard(title: String, body: String, hint: String?, modifier: Modifier = Modifier) {
     Row(
         modifier
             .widthIn(max = 520.dp)

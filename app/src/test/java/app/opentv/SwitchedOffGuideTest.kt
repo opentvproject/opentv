@@ -22,6 +22,7 @@ import app.opentv.data.repo.ViewerRules
 import com.google.common.truth.Truth.assertThat
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -104,7 +105,7 @@ class SwitchedOffGuideTest {
             "now" to epg.observeNow(now).first().ids(),
             "upcoming" to both.flatMap { epg.upcoming(it, now) }.ids(),
             "catch-up" to both.flatMap { epg.finished(listOf(it), now) }.ids(),
-            "search" to epg.searchProgrammes("Show", now, ViewerRules().over(emptyList())).mapTo(HashSet()) { it.programme.epgChannelId },
+            "search" to epg.searchProgrammes("Show", now, ViewerRules().over(emptyList())).last().mapTo(HashSet()) { it.programme.epgChannelId },
             "guide channels to pick" to (epg.searchGuideChannels("harbour") + epg.searchGuideChannels("bay")).mapTo(HashSet()) { it.epgId },
             "has programmes" to db.programmes().withProgrammes(both, now).toSet(),
         )

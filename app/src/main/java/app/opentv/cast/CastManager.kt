@@ -7,6 +7,7 @@ package app.opentv.cast
 
 import android.content.Context
 import app.opentv.BuildConfig
+import app.opentv.core.SubtitleLook
 import app.opentv.player.Restarts
 import app.opentv.player.ServedStream
 import app.opentv.player.StreamSpec
@@ -23,18 +24,23 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import java.net.DatagramSocket
 import java.net.InetAddress
 import kotlin.coroutines.ContinuationInterceptor
+import kotlin.math.abs
 
 /** Something to put on the television. */
 data class CastRequest(
@@ -48,6 +54,10 @@ data class CastRequest(
     val lengthMillis: Long = 0L,
     /** Where to ask for the address, for a stream that has none until it is asked for. */
     val served: ServedStream? = null,
+    /** The subtitle files there are for a film, and which of them is on. */
+    val subtitles: CastSubtitles = CastSubtitles(),
+    /** What the one that is on is called, if it is one of those that come with the stream (see [ServedStream.Opened]). */
+    val subtitleOfItsOwn: CastSubtitle? = null,
     /** Called with the position when a film stops casting, so it can be resumed on the phone. */
     val onStopped: (suspend (positionMillis: Long, durationMillis: Long) -> Unit)? = null,
 )
@@ -110,10 +120,27 @@ class CastManager(
     private val confirmMillis: Long = 2_500L,
     /** A channel that has come in for so long wasn't what stopped the television. */
     private val steadyMillis: Long = 15_000L,
+    /** How the viewer wants subtitles to look. */
+    private val look: StateFlow<SubtitleLook> = MutableStateFlow(SubtitleLook()),
+    /** Presses of a button that come closer together than this count as one. */
+    private val pressesMillis: Long = 500L,
     val discovery: TvDiscovery = TvDiscovery(context, http, scope),
 ) {
     private val _state = MutableStateFlow<CastState>(CastState.Idle)
     val state: StateFlow<CastState> = _state.asStateFlow()
+
+    private val _subtitles = MutableStateFlow(CastSubtitles())
+    /** The subtitle files there are for the film on the television. What it has found in the stream itself is among [CastStatus.tracks]. */
+    val subtitles: StateFlow<CastSubtitles> = _subtitles.asStateFlow()
+
+    private val _goingTo = MutableStateFlow<Double?>(null)
+    /** Where in the film the television has been told to go, for as long as it doesn't say that it is there. */
+    val goingTo: StateFlow<Double?> = _goingTo.asStateFlow()
+
+    init {
+        // Not at every step on the way to the size that it is to have.
+        scope.launch { look.drop(1).collectLatest { delay(pressesMillis); if (_state.value is CastState.Casting) client?.drawText(it) } }
+    }
 
     private var job: Job? = null
     private var client: CastLink? = null
@@ -134,6 +161,12 @@ class CastManager(
         else -> null
     }
 
+    /** The stream it was last asked to show, before the television has been reached too. */
+    private var wanted: String? = null
+
+    /** Whether [rawUrl] is what is on the television, or on its way there. */
+    fun isShowing(rawUrl: String): Boolean = activeDevice != null && wanted == rawUrl
+
     // Each cast and each stop is a new generation. A cast that has been replaced or stopped may
     // still be winding down, and must not write its ending over what came after it.
     private var generation = 0
@@ -141,19 +174,30 @@ class CastManager(
     private fun publish(mine: Int, state: CastState) {
         if (mine != generation) return
         _state.value = state
-        if (state is CastState.Idle || state is CastState.Failed) address = null
+        if (state is CastState.Idle || state is CastState.Failed) {
+            address = null
+            _goingTo.value = null
+        }
     }
 
-    fun cast(device: CastDevice, request: CastRequest) {
+    fun cast(device: CastDevice, request: CastRequest) = cast(device, request, CastTexts.of(context, http))
+
+    private fun cast(device: CastDevice, request: CastRequest, texts: CastTexts) {
         app.opentv.player.VideoStarting.announce()
         val mine = ++generation
-        val previous = job
+        val previous = listOfNotNull(job, changing)
+        wanted = request.rawUrl
         turnedAt = null
+        _goingTo.value = null
+        _subtitles.value = request.subtitles
+        this.texts = texts
+        there = emptyList()
+        own = null
         dropOpening()
         // Straight away, not when the coroutine gets going: callers look at the state next.
         _state.value = CastState.Connecting(device, request.title)
         job = scope.launch {
-            previous?.cancelAndJoin()
+            previous.forEach { it.cancelAndJoin() }
             // Changing channel on the same television: keep the line to it open, which saves
             // several seconds of reconnecting and restarting its player.
             val keep = client?.takeIf { it.device == device && it.status.value.let { s -> s.connected && s.ready && s.ended == null } }
@@ -162,16 +206,18 @@ class CastManager(
         }
     }
 
-    fun stop() {
+    /** Gives what is still to be done after that: the television has to be told, which takes a moment. */
+    fun stop(): Job {
         ++generation
-        val previous = job
+        val previous = listOfNotNull(job, changing)
         dropOpening()
         _state.value = CastState.Idle
         address = null
-        job = scope.launch {
-            previous?.cancelAndJoin()
+        _goingTo.value = null
+        return scope.launch {
+            previous.forEach { it.cancelAndJoin() }
             teardown(stopPlayer = true, report = true)
-        }
+        }.also { job = it }
     }
 
     /** Nobody wants the stream any more that a provider has been asked for and hasn't given yet. */
@@ -188,12 +234,189 @@ class CastManager(
         if (c.status.value.playerState == CastPlayerState.PAUSED) c.play() else c.pause()
     }
 
-    fun seekTo(seconds: Double) {
-        val from = request
-        val on = activeDevice
-        // One that gets a film as a single stream can't move about in it: it is given the film from there instead.
-        if (startsAnew && from != null && on != null) cast(on, from.copy(startMillis = (seconds * 1000).toLong()))
-        else withClient { it.seek(seconds) }
+    fun seekTo(seconds: Double) = goTo(seconds, 0)
+
+    /**
+     * Back in the film, or forward, by so many [seconds]. Several presses in a row make one jump of them,
+     * for the television has to look for the place every time, and some have to be given the film anew.
+     */
+    fun skip(seconds: Double) {
+        val on = _state.value as? CastState.Casting ?: return
+        val length = on.status.durationSeconds?.takeIf { !on.live } ?: return
+        val from = _goingTo.value ?: on.status.positionSeconds
+        // Not to the very end: that is the end of it all, and the button may have been pressed once too often.
+        goTo((from + seconds).coerceAtMost(maxOf(from, length - BEFORE_END_SECONDS)).coerceAtLeast(0.0), pressesMillis)
+    }
+
+    private var going: Job? = null
+    private var goAt = 0L
+
+    private fun goTo(seconds: Double, waitMillis: Long) {
+        _goingTo.value = seconds
+        goAt = System.nanoTime() + waitMillis * 1_000_000
+        // It is on its way already, and hears of the new place on the way.
+        if (going?.isActive != true) going = scope.launch { go() }
+    }
+
+    private suspend fun go() {
+        while (true) {
+            val to = _goingTo.value ?: return
+            val wait = (goAt - System.nanoTime()) / 1_000_000
+            if (wait > 0 || rearranging) {
+                delay(wait.coerceIn(20, 1_000))
+                continue
+            }
+            // One that gets a film as a single stream can't move about in it: it is given the film from there instead.
+            if (startsAnew) return beginAt(to)
+            client?.seek(to)
+            // It only says every now and then where it is, and would seem to have gone back until it does.
+            withTimeoutOrNull(THERE_MILLIS) {
+                combine(_state, _goingTo) { state, now ->
+                    now != to || (state as? CastState.Casting)?.let { abs(it.status.positionSeconds - to) < THERE_SECONDS } != false
+                }.first { it }
+            }
+            _goingTo.compareAndSet(to, null)
+        }
+    }
+
+    /** Gives the television the same film again, from [seconds] on. */
+    private fun beginAt(seconds: Double) {
+        val film = request ?: return
+        val now = _subtitles.value
+        cast(
+            activeDevice ?: return,
+            film.copy(
+                startMillis = (seconds * 1000).toLong(),
+                // Those that come with the stream will do so again.
+                subtitles = now.copy(files = now.files - there.toSet(), on = now.on.takeIf { it !in there }),
+                subtitleOfItsOwn = now.on.takeIf { it in there },
+            ),
+            texts,
+        )
+    }
+
+    // ---- Subtitles --------------------------------------------------------------------------
+
+    private var texts = CastTexts.of(context, http)
+
+    /** Those of the files that came with the stream, and have other addresses once it is opened anew. */
+    private var there = emptyList<CastSubtitle>()
+
+    /** Which of the subtitles in the stream itself the viewer has asked for, or none. Null until they have. */
+    private class Own(val track: CastTrack?)
+    private var own: Own? = null
+
+    /** What the television has been given. */
+    private class Given(val request: CastRequest, val stream: Stream, val media: CastMedia, val delayMillis: Int)
+    private var given: Given? = null
+
+    private var changing: Job? = null
+    private var changeAt = 0L
+
+    /** It is being given the same film again, and has a right to be confused for a moment. */
+    private var rearranging = false
+    private val rearranged = MutableStateFlow(0)
+
+    /** Has the television show the subtitles in [file], or none. */
+    fun showSubtitle(file: CastSubtitle?) {
+        own = Own(null)
+        _subtitles.update { it.copy(files = if (file == null || file in it.files) it.files else listOf(file) + it.files, on = file, unreadable = null) }
+        change(0)
+    }
+
+    /** Has it show [track], one of those that it has found in the stream. */
+    fun showSubtitle(track: CastTrack) {
+        own = Own(track)
+        _subtitles.update { it.copy(on = null, unreadable = null) }
+        change(0)
+    }
+
+    /** Moves the subtitles in the files to [millis] later than it says in them. */
+    fun delaySubtitles(millis: Int) {
+        if (_subtitles.value.delayMillis == millis) return
+        _subtitles.update { it.copy(delayMillis = millis) }
+        // Pressed until it fits, and each time the television would have to begin anew.
+        if (_subtitles.value.on != null) change(2 * pressesMillis)
+    }
+
+    private fun change(waitMillis: Long) {
+        changeAt = System.nanoTime() + waitMillis * 1_000_000
+        if (changing?.isActive == true) return
+        changing = scope.launch {
+            while (true) {
+                val wait = (changeAt - System.nanoTime()) / 1_000_000
+                if (wait > 0) {
+                    delay(wait)
+                    continue
+                }
+                val at = changeAt
+                put()
+                if (at == changeAt) return@launch
+            }
+        }
+    }
+
+    /** Sees to it that the television shows the subtitles that are to be on now. */
+    private suspend fun put() {
+        readable()
+        // What hasn't begun yet begins with them.
+        val casting = _state.value as? CastState.Casting ?: return
+        val now = given ?: return
+        val c = client ?: return
+        val file = _subtitles.value.on
+        val number = file?.let(texts::numberOf)
+        val asGiven = number == now.media.textOn && (number == null || _subtitles.value.delayMillis == now.delayMillis)
+        if (casting.device.dlna != null) {
+            if (asGiven) return
+        } else {
+            // It may have them already, and only has to be told.
+            val has = number == null || _subtitles.value.delayMillis == now.delayMillis && now.media.texts.any { it.number == number }
+            if (has && c.showText(number ?: own?.track?.number)) return
+        }
+        val place = _goingTo.value ?: c.status.value.positionSeconds
+        if (startsAnew) return beginAt(place)
+        val paused = c.status.value.playerState == CastPlayerState.PAUSED
+        rearranging = true
+        try {
+            _state.value = casting.copy(status = casting.status.copy(playerState = CastPlayerState.BUFFERING))
+            give(c, now.request, now.stream, place, paused)
+        } finally {
+            rearranging = false
+            rearranged.value++
+        }
+    }
+
+    /** A file that can't be read is better known now than by a television that shows nothing. */
+    private suspend fun readable() {
+        val on = _subtitles.value.on ?: return
+        val from = texts
+        val isReadable = withTimeoutOrNull(READ_MILLIS) {
+            runInterruptible(Dispatchers.IO) { runCatching { from.lines(from.numberOf(on)) }.isSuccess }
+        }
+        // One that takes its time may still come.
+        if (isReadable == false) _subtitles.update { if (it.on == on) it.copy(on = null, unreadable = on) else it }
+    }
+
+    /** Takes in the [files] that come with a stream, which has just been opened. */
+    private fun found(files: List<CastSubtitle>, wanted: CastSubtitle?) {
+        val before = there
+        there = files
+        fun CastSubtitle.again() = files.firstOrNull { it.label == label && it.language == language }
+        _subtitles.update { now ->
+            val on = when (now.on) {
+                null -> wanted?.takeIf { own == null && before.isEmpty() }?.again()
+                in before -> now.on.again()
+                else -> now.on
+            }
+            now.copy(files = now.files - before.toSet() + files, on = on)
+        }
+    }
+
+    /** A channel had to be put back on the television: with the same of its own subtitles as before, or none. */
+    private suspend fun ownAgain(c: CastLink) {
+        val wanted = own ?: return
+        val track = wanted.track?.let { was -> c.status.value.tracks.firstOrNull { it.isText && it.label == was.label && it.language == was.language } ?: return }
+        c.showText(track?.number)
     }
 
     /** What is on can only be watched from where it was begun. */
@@ -298,7 +521,9 @@ class CastManager(
         var played = 0L
         // The television only says something when something changes, and standing still is no change.
         val looks = if (endless) flow { while (true) { emit(Unit); delay(stillMillis / 3) } } else flowOf(Unit)
-        combine(c.status, looks) { _, _ -> }.collect {
+        combine(c.status, looks, rearranged) { _, _, _ -> }.collect {
+            // What it says meanwhile is about something that it doesn't have any more.
+            if (rearranging) return@collect
             val now = System.nanoTime() / 1_000_000
             // One with DLNA may not know where it is in a channel. What it takes of it tells as much.
             val place = if (device.dlna != null) relay?.bytesServed?.toDouble() ?: 0.0 else c.status.value.positionSeconds
@@ -404,7 +629,11 @@ class CastManager(
             if (c.status.value.ended != null) return null
             why = try {
                 val stream = open(device, request, converted, self, port, afresh = true)
-                if (show(c, request, stream) || c.status.value.ended != null) return null
+                if (show(c, request, stream)) {
+                    ownAgain(c)
+                    return null
+                }
+                if (c.status.value.ended != null) return null
                 GivenUp(whoFailed(stream.relay))
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
@@ -425,23 +654,23 @@ class CastManager(
     /** A server that was asked for a stream said no, and why. */
     private class Refused(message: String?) : Exception(message)
 
-    /** A stream that is open at its source, and the relay the television can fetch it from. */
-    private class Stream(val relay: CastRelay, val started: CastRelay.Started)
+    /** A stream that is open at its source, the relay the television can fetch it from, and the subtitle files that came with it. */
+    private class Stream(val relay: CastRelay, val started: CastRelay.Started, val texts: List<CastSubtitle>)
 
     private suspend fun open(device: CastDevice, request: CastRequest, converted: Boolean, self: String, port: Int, afresh: Boolean = false): Stream {
         relay?.stop()
         relay = null
         // Lets go of what was on before asking for this: they may have to share one tuner.
         address = null
-        val from = if (request.served == null) request.rawUrl else try {
-            request.served.open(converted, afresh)?.url
+        val opened = if (request.served == null) ServedStream.Opened(request.rawUrl) else try {
+            request.served.open(converted, afresh)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
             throw Refused(e.message)
         } ?: throw Refused(null)
-        address = from
-        val spec = StreamSpec.parse(from)
+        address = opened.url
+        val spec = StreamSpec.parse(opened.url)
         val r = CastRelay(
             http = http,
             upstreamUrl = spec.url,
@@ -451,9 +680,10 @@ class CastManager(
             renew = request.served?.let { served -> { asking -> runBlocking { renewed(asking, served, converted, request.defaultUserAgent) } } },
             tv = device.dlna,
             startSeconds = if (request.live) 0.0 else request.startMillis / 1000.0,
+            texts = texts,
         )
         relay = r
-        return Stream(r, withContext(Dispatchers.IO) { r.start() })
+        return Stream(r, withContext(Dispatchers.IO) { r.start() }, opened.subtitles.map(CastSubtitle::of))
     }
 
     /** Where the channel is to be had now, for the relay whose connection to it has ended. */
@@ -469,16 +699,60 @@ class CastManager(
 
     /** Puts [stream] on the television. False if it won't play there. */
     private suspend fun show(c: CastLink, request: CastRequest, stream: Stream): Boolean {
+        startsAnew = !request.live && stream.started.lengthSeconds != null
+        if (!request.live) {
+            found(stream.texts, request.subtitleOfItsOwn)
+            readable()
+        }
+        return give(c, request, stream, if (request.live || startsAnew) 0.0 else request.startMillis / 1000.0, paused = false)
+    }
+
+    private suspend fun give(c: CastLink, request: CastRequest, stream: Stream, seconds: Double, paused: Boolean): Boolean {
+        suspend fun once(): Boolean {
+            val media = describe(c.device, request, stream, seconds, paused)
+            given = Given(request, stream, media, _subtitles.value.delayMillis)
+            return c.load(media) && settles(c)
+        }
+        if (once()) return true
+        val on = _subtitles.value.on
+        if (on == null || !c.status.value.loadFailed || c.status.value.ended != null) return false
+        // Better without subtitles than nothing at all.
+        _subtitles.update { it.copy(on = null, unreadable = on) }
+        if (once()) return true
+        // It wasn't them.
+        _subtitles.update { if (it.on == null && it.unreadable == on) it.copy(on = on, unreadable = null) else it }
+        return false
+    }
+
+    private fun describe(device: CastDevice, request: CastRequest, stream: Stream, seconds: Double, paused: Boolean): CastMedia {
         val started = stream.started
-        startsAnew = !request.live && started.lengthSeconds != null
-        val media = CastMedia(
-            started.url, started.contentType, request.title, request.live,
-            startSeconds = if (request.live || startsAnew) 0.0 else request.startMillis / 1000.0,
+        val now = _subtitles.value
+        val on = now.on?.let(texts::numberOf)
+        var url = started.url
+        val texts = when {
+            request.live -> emptyList()
+            // It gets the one that is on, beside the film.
+            device.dlna != null -> listOfNotNull(on?.let { number ->
+                val (film, text) = stream.relay.together(started.url, number, now.delayMillis)
+                url = film
+                CastMedia.Text(number, text, now.on.label, now.on.language)
+            })
+            else -> now.files.map { file ->
+                val number = texts.numberOf(file)
+                CastMedia.Text(number, stream.relay.textAddress(number, now.delayMillis), file.label, file.language)
+            }
+        }
+        return CastMedia(
+            url, started.contentType, request.title, request.live,
+            startSeconds = seconds,
             seekable = started.seekable,
             fromSeconds = started.fromSeconds,
             lengthSeconds = started.lengthSeconds ?: (request.lengthMillis / 1000.0).takeIf { it > 0 && !request.live },
+            paused = paused,
+            texts = texts,
+            textOn = on.takeIf { texts.isNotEmpty() },
+            look = look.value,
         )
-        return c.load(media) && settles(c)
     }
 
     /** Waits for the television to actually show a picture, or give up. */
@@ -511,6 +785,7 @@ class CastManager(
         val kept = keep != null && keep === c
         if (!kept) client = null
         request = null
+        given = null
         if (c != null && req != null && report && !req.live) {
             val s = c.status.value
             val duration = s.durationSeconds
@@ -547,6 +822,15 @@ class CastManager(
         private const val KNOCKS = 2
         private const val KNOCK_AGAIN_MILLIS = 1_000L
         private const val BETWEEN_TURNS_MILLIS = 100L
+
+        /** How near the end of a film the button for going forward stops. */
+        private const val BEFORE_END_SECONDS = 10.0
+
+        /** A television that is as near as this is there, and one that hasn't got there after so long says something else. */
+        private const val THERE_SECONDS = 5.0
+        private const val THERE_MILLIS = 6_000L
+
+        private const val READ_MILLIS = 8_000L
 
         /** After so long a television has told how loud it is after a turn, or somebody turned it over there. */
         private const val TOLD_BY_NOW_NANOS = 3_000_000_000L

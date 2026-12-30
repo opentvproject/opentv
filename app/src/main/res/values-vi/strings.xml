@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Chưa cài trình phát ngoài</string>
     <string name="guide_record_now_playing">●  Ghi lại chương trình đang chiếu</string>
     <string name="guide_later_header">Sắp tới — ghi hoặc nhắc hẹn</string>
+    <string name="guide_hide_channel">Ẩn kênh</string>
+    <string name="guide_hide_confirm_title">Ẩn %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Đây là một trong các kênh yêu thích của bạn, nên kênh cũng sẽ bị bỏ khỏi Yêu thích.</string>
+    <string name="guide_hide_confirm_recording">Bạn đang ghi hình kênh này. Ẩn kênh không dừng việc ghi hình.</string>
+    <string name="guide_hide_confirm_action">Vẫn ẩn</string>
+    <string name="guide_channel_hidden">Đã ẩn %1$s khỏi %2$s. Hiện ở %3$s. Khôi phục trong Cài đặt → Kênh.</string>
+    <string name="guide_channel_hidden_no_category">Đã ẩn %1$s. Hiện ở %2$s. Khôi phục trong Cài đặt → Kênh.</string>
+    <string name="guide_channel_hidden_last">Đã ẩn %1$s. Khôi phục trong Cài đặt → Kênh.</string>
     <string name="guide_no_info">Không có thông tin chương trình</string>
     <string name="guide_next_prefix">Tiếp theo  %1$s  %2$s</string>
     <string name="guide_loading_channels">Đang tải kênh của bạn</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Lấp đầy</string>
     <string name="player_aspect_stretch">Kéo giãn</string>
     <string name="player_aspect_ratio_title">Tỷ lệ khung hình</string>
+    <string name="player_skipped_title">Đã bỏ qua %1$s</string>
+    <string name="player_skipped_body">Kênh không chạy.</string>
+    <string name="player_skipped_copy_title">Đã chuyển sang bản khác</string>
+    <string name="player_skipped_copy_body">Bản trước không chạy.</string>
+    <string name="player_decoder_title">Bộ giải mã cho kênh này</string>
+    <string name="player_decoder_default">Như trong cài đặt</string>
+    <string name="player_decoder_hardware">Phần cứng</string>
+    <string name="player_decoder_software">Phần mềm</string>
+    <string name="player_decoder_note">Dành cho kênh bị giật hoặc hiện sai hình. Kênh sẽ bắt đầu lại khi bạn thay đổi mục này. Nếu thiết bị của bạn không phát được theo cách đó, nó sẽ dùng bộ còn lại.</string>
+    <string name="player_decoder_now">Đang dùng: %1$s</string>
     <string name="player_none_available">Không có sẵn</string>
     <string name="player_subtitles_off">Tắt</string>
     <string name="player_audio_off">Tắt</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Sáng</string>
     <string name="settings_theme_note">Đầu thu TV luôn ở giao diện tối khi chọn “Theo hệ thống”. Chọn Tối hoặc Sáng để đặt cố định.</string>
     <string name="settings_section_content">Nội dung</string>
+    <string name="settings_live_clock">Đồng hồ khi xem truyền hình trực tiếp</string>
+    <string name="live_clock_left">Trên cùng bên trái</string>
+    <string name="live_clock_right">Trên cùng bên phải</string>
     <string name="settings_content_note">Ẩn những gì bạn không xem. Các mục bị ẩn sẽ không được đồng bộ, nên cập nhật nhanh hơn.</string>
     <string name="settings_content_hide_title">Ẩn %1$s?</string>
     <string name="settings_content_hide_body">Thẻ và kết quả của mục này trong Tìm kiếm sẽ bị ẩn, và mục này sẽ không được đồng bộ. Bạn có thể bật lại trong Cài đặt → Nội dung.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Số kênh</string>
     <string name="settings_channel_numbers_subtitle">Một số đứng trước mỗi kênh. Nếu nhà cung cấp không đưa số, OpenTV sẽ đếm các kênh trong danh sách. Khi đang xem, nhập số trên điều khiển để chuyển đến kênh đó.</string>
     <string name="settings_guide_goes_round_title">Nhảy từ kênh cuối về kênh đầu</string>
-    <string name="settings_guide_goes_round_subtitle">Trong lịch phát, Xuống ở kênh cuối sẽ về kênh đầu, và Lên ở kênh đầu sẽ đến kênh cuối. Để đến các nút phía trên lịch phát, nhấn Phải rồi Lên.</string>
+    <string name="settings_guide_goes_round_subtitle">Trong lịch phát và trong danh sách kênh của trình phát, Xuống ở kênh cuối sẽ về kênh đầu, và Lên ở kênh đầu sẽ đến kênh cuối. Để đến các nút phía trên lịch phát, nhấn Phải rồi Lên.</string>
     <string name="grid_time_line">Vạch thời gian toàn chiều cao</string>
     <string name="grid_wrap_names">Tên kênh trên hai dòng</string>
     <string name="grid_outline">Viền tiêu điểm có độ tương phản cao</string>
@@ -336,6 +357,9 @@
     <string name="about_up_to_date">Bạn đang dùng phiên bản mới nhất.</string>
     <string name="about_checking">Đang kiểm tra…</string>
     <string name="about_check_updates">Kiểm tra cập nhật</string>
+    <string name="about_tell_updates_title">Báo cho tôi khi có phiên bản mới</string>
+    <string name="about_tell_updates_note">Khi tắt mục này, OpenTV chỉ báo các bản cập nhật quan trọng, chẳng hạn bản vá bảo mật. Bạn luôn có thể tự kiểm tra tại đây.</string>
+    <string name="update_important_note">Bản cập nhật này quan trọng, chẳng hạn vì bảo mật. Vì vậy bạn vẫn thấy nó dù không muốn được báo về phiên bản mới.</string>
     <string name="about_what_is_title">Đây là gì</string>
     <string name="about_what_is_body">Một trình phát IPTV miễn phí, mã nguồn mở cho Android TV, Fire TV và điện thoại. Đây chỉ là trình phát — nó không cung cấp kênh; bạn kết nối với dịch vụ bạn đã trả phí. Không có gì bạn nhập vào rời khỏi thiết bị của bạn, ngoại trừ để liên lạc với nhà cung cấp của bạn.</string>
     <string name="about_built_open_title">Được xây dựng công khai</string>
@@ -680,7 +704,7 @@
     <string name="settings_external_player_title">Phát kênh bằng trình phát ngoài</string>
     <string name="settings_external_player_subtitle">Chọn một kênh trực tiếp sẽ mở nó trong ứng dụng video mặc định (VLC, MX Player…) thay vì trình phát tích hợp. Nhấn giữ một kênh để chọn “Xem trong OpenTV”.</string>
     <string name="settings_start_favourites_title">Mở Truyền hình trực tiếp ở Yêu thích</string>
-    <string name="settings_start_favourites_subtitle">Bắt đầu ở danh sách Yêu thích thay vì danh mục đầu tiên. Khi ứng dụng mở thẳng vào một kênh yêu thích, danh sách kênh trong trình phát cũng hiện các kênh yêu thích của bạn.</string>
+    <string name="settings_start_favourites_subtitle">Truyền hình trực tiếp mở vào mục yêu thích thay vì danh mục của kênh bạn xem gần nhất. Khi ứng dụng mở thẳng vào một kênh yêu thích, danh sách kênh trong trình phát cũng hiện các kênh yêu thích của bạn.</string>
     <string name="settings_invert_channel_keys_title">Đảo nút chuyển kênh</string>
     <string name="settings_invert_channel_keys_subtitle">Đảo chiều nút CH+ và CH- trên điều khiển TV.</string>
     <string name="settings_buffer_title">Bộ đệm phát</string>
@@ -995,6 +1019,8 @@
     <string name="livetv_section_zapping">Chuyển kênh</string>
     <string name="livetv_zap_delay_title">Chờ trước khi mở kênh</string>
     <string name="livetv_zap_delay_note">Tên kênh đổi ngay; hình ảnh chờ khoảng thời gian này xem bạn có bấm tiếp không, nên giữ CH+ qua mười kênh chỉ mở kênh bạn dừng lại. Ngắn hơn thì nhanh nhạy hơn; dài hơn thì nhẹ nhàng hơn với thiết bị chậm.</string>
+    <string name="livetv_skip_dead_title">Bỏ qua các kênh không chạy</string>
+    <string name="livetv_skip_dead_note">Khi một kênh không chạy, OpenTV thử bản khác của kênh đó nếu bạn có, rồi chuyển sang kênh tiếp theo. Ứng dụng dừng sau 10 kênh liên tiếp, và dừng sớm hơn nếu không kết nối được với nhà cung cấp của bạn.</string>
     <string name="livetv_zap_keys_note">Ở chế độ toàn màn hình: Lên/Xuống (trừ khi đã được gán chức năng khác) hoặc CH+/CH− để chuyển kênh, phím số để nhập số kênh, và phím Last trên điều khiển (hoặc nút Kênh trước trên thanh) để quay lại kênh trước đó. Nút Số mở bàn phím số.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Nút điều khiển từ xa</string>
@@ -1174,6 +1200,8 @@
     <string name="cast_playing_on">Đang phát trên %1$s</string>
     <string name="cast_stop">Dừng truyền</string>
     <string name="cast_watch_here">Xem tại đây</string>
+    <string name="cast_subtitles_failed">Không thể hiển thị phụ đề đó trên %1$s.</string>
+    <string name="cast_subtitles_inside">Không thể bật phụ đề nằm trong chính tệp phim từ đây. Thay vào đó, hãy tải một tệp phụ đề.</string>
     <string name="cast_keep_phone">Giữ điện thoại này kết nối Wi-Fi. Nó đang chuyển luồng phát tới TV của bạn.</string>
     <string name="cast_fail_unreachable">Không thể kết nối với %1$s.</string>
     <string name="cast_fail_provider">Nhà cung cấp của bạn không gửi luồng phát.</string>
@@ -1471,4 +1499,23 @@
     <string name="guide_tap_again">Chạm lần nữa để phát</string>
     <string name="settings_description_first_title">Hiện mô tả trước</string>
     <string name="settings_description_first_subtitle">Khi bạn chạm vào một kênh trong lịch phát, hoặc nhấn OK trên kênh đó, trước tiên bạn sẽ thấy chương trình đang chiếu và nội dung của nó. Chạm hoặc nhấn OK lần nữa để phát kênh.</string>
+    <string name="settings_vod_clock">Đồng hồ khi xem phim và phim bộ</string>
+    <string name="vod_clock_left">Trên cùng bên trái</string>
+    <string name="vod_clock_right">Trên cùng bên phải</string>
+    <string name="lite_mode_title">Chế độ nhẹ</string>
+    <string name="lite_mode_subtitle">Dành cho thiết bị ít bộ nhớ. Lịch phát không hiện hình động, việc cập nhật sẽ chờ trong lúc bạn xem, và Đa màn hình dừng ở hai kênh.</string>
+    <string name="lite_mode_guide_note">Khi bật chế độ nhẹ, lịch phát không hiện hình động.</string>
+    <string name="lite_mode_notice_title">Chế độ nhẹ đang bật</string>
+    <string name="lite_mode_notice_body">Thiết bị này có ít bộ nhớ. Để OpenTV luôn nhanh, lịch phát ở đây không hiện hình động và việc cập nhật sẽ chờ trong lúc bạn xem. Bạn có thể thay đổi bất cứ lúc nào trong phần cài đặt, mục “%1$s”.</string>
+    <string name="lite_mode_notice_off">Tắt chế độ này</string>
+    <string name="crash_notice_title">OpenTV đã đóng đột ngột</string>
+    <string name="crash_notice_body">Trên thiết bị này có ghi chú về những gì đã xảy ra. Nếu bạn gửi cho dự án, lỗi có thể được tìm ra. Không có gì tự động được gửi đi.</string>
+    <string name="crash_notice_show">Xem ghi chú</string>
+    <string name="crash_about_title">Nếu OpenTV đóng đột ngột</string>
+    <string name="crash_about_body">Ứng dụng ghi lại những gì đã xảy ra. Ghi chú ở lại trên thiết bị này cho đến khi bạn gửi hoặc xóa.</string>
+    <string name="crash_about_none">Hiện không có ghi chú nào.</string>
+    <string name="crash_report_title">Điều đã xảy ra</string>
+    <string name="crash_report_hint">Địa chỉ, tên và mật khẩu đã được loại bỏ. Hãy đọc lại ghi chú trước khi gửi.</string>
+    <string name="crash_report_scan">Quét mã này bằng điện thoại: GitHub mở một báo cáo lỗi đã có sẵn ghi chú. Không có gì được gửi cho đến khi bạn gửi ở đó.</string>
+    <string name="crash_report_github">Báo lỗi trên GitHub</string>
 </resources>

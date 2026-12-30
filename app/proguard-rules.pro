@@ -70,3 +70,8 @@
 -keep, includedescriptorclasses class androidx.media3.decoder.ffmpeg.FfmpegAudioDecoder {
     private java.nio.ByteBuffer growOutputBuffer(androidx.media3.decoder.SimpleDecoderOutputBuffer, int);
 }
+
+# The app writes down where it crashed (see diagnostics/CrashNotes), and whoever reads such a note has to find the
+# place in the code. With short names it would need a list for every build. This is no secret: the code is public.
+-dontobfuscate
+-keepattributes SourceFile, LineNumberTable

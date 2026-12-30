@@ -22,6 +22,7 @@ import app.opentv.testing.TestCatalog
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import org.junit.After
@@ -136,7 +137,7 @@ class ClosedCategoriesTest {
                 Programme(feedId = feed, epgChannelId = it, startUtcMillis = now, endUtcMillis = now + 3_600_000, title = "Regatta on $it")
             },
         )
-        suspend fun found() = epg.searchProgrammes("regatta", now, catalog.repository.observeVisible().first()).map { it.channel.name }
+        suspend fun found() = epg.searchProgrammes("regatta", now, catalog.repository.observeVisible().first()).last().map { it.channel.name }
         assertThat(found()).containsExactly("Quay Sports", "Quay News")
         settings.setHiddenCategories(setOf("sport"))
         assertThat(found()).containsExactly("Quay News")

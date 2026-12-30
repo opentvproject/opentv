@@ -5,13 +5,17 @@
 
   The little the website does by itself: the newest version's number, the copy button, and the guide on the
   first page. Everything on the site works without it. Plain old JavaScript, for the browsers on older TV boxes.
+  Its words are in the pages (data-done, data-open …), so that they get translated with them.
 */
 (function () {
   "use strict";
   var OWNER = "opentvproject", REPO = "opentv";
   var each = function (list, f) { Array.prototype.forEach.call(list, f); };
   var all = function (what) { return document.querySelectorAll(what); };
-  var root = document.documentElement.getAttribute("data-root") || "./";
+  var page = document.documentElement, root = page.getAttribute("data-root") || "./", mirrored = page.dir === "rtl";
+  // Persian has digits of its own.
+  var digits = function (n) { return page.lang === "fa" ? String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".charAt(d); }) : String(n); };
+  var put = function (text) { for (var i = 1; i < arguments.length; i++) text = text.replace("%" + i, arguments[i]); return text; };
 
   // ---- Whose site is this? ------------------------------------------------------------------
   // On somebody.github.io/project the address says which GitHub project the page belongs to, so
@@ -47,12 +51,50 @@
         document.body.appendChild(box); box.select();
         try { ok = document.execCommand("copy"); } catch (e) { /* said below */ }
         document.body.removeChild(box); button.focus();
-        say(ok ? "Copied" : "Not possible here");
+        say(button.getAttribute(ok ? "data-done" : "data-failed"));
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say("Copied"); }, byHand);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say(button.getAttribute("data-done")); }, byHand);
       else byHand();
     });
   });
+
+  // ---- A menu that is too long for a phone shows the page you are on --------------------------
+  var here = document.querySelector(".top nav [aria-current]");
+  if (here) {
+    var bar = here.parentNode, item = here.getBoundingClientRect(), edge = bar.getBoundingClientRect();
+    if (item.left < edge.left || item.right > edge.right) bar.scrollLeft += (item.left + item.right - edge.left - edge.right) / 2;
+  }
+
+  // ---- The other languages --------------------------------------------------------------------
+  // The menu leads to the same place on the page. And who comes from elsewhere and whose browser asks for another
+  // language that is there gets a line that says so, nothing more.
+  var menu = document.querySelector(".langs details"), tongues = all(".langs a");
+  each(tongues, function (a) { a.addEventListener("click", function () { if (location.hash.length > 1) a.hash = location.hash; }); });
+  if (menu) {
+    document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+  }
+  (function () {
+    var from = document.createElement("a"), wants = navigator.languages || [navigator.language || ""], found = null;
+    from.href = document.referrer || "about:blank";
+    if (!tongues.length || (document.referrer && from.host === location.host)) return;
+    var fits = function (want, a) {   // de-AT is happy with de, zh-CN with zh-Hans, and pt-PT with pt but not with pt-BR
+      var tag = a.getAttribute("hreflang").toLowerCase(), w = want.toLowerCase().replace(/^no\b/, "nb").replace(/^in\b/, "id");
+      return w === tag || (w.split("-")[0] === tag.split("-")[0] && (tag.indexOf("-") < 0 || tag === "zh-hans"));
+    };
+    for (var i = 0; i < wants.length && !found; i++) {
+      for (var exact = 1; exact >= 0 && !found; exact--) each(tongues, function (a) {
+        if (!found && (exact ? a.getAttribute("hreflang").toLowerCase() === wants[i].toLowerCase() : fits(wants[i], a))) found = a;
+      });
+    }
+    if (!found || found.getAttribute("aria-current") || !found.getAttribute("data-hint")) return;
+    var line = document.createElement("p"), link = document.createElement("a");
+    line.className = "also-in"; link.href = found.getAttribute("href") + location.hash; link.textContent = found.getAttribute("data-hint");
+    line.lang = link.lang = found.lang; line.dir = /^(ar|fa)$/.test(found.lang) ? "rtl" : "ltr";
+    line.appendChild(link);
+    var header = document.querySelector("header.top");
+    header.parentNode.insertBefore(line, header);
+  })();
 
   // ---- One device at a time on the install page ----------------------------------------------
   // Without this script all of them are there, one below the other.
@@ -79,11 +121,9 @@
   var places = all("[data-version]");
   if (places.length && window.fetch) {
     var show = function (r) {
-      if (!r || !r.v) return;
-      each(places, function (p) {
-        var date = r.d ? new Date(r.d).toLocaleDateString(document.documentElement.lang === "en" ? "en-GB" : undefined, { day: "numeric", month: "long", year: "numeric" }) : "";
-        p.textContent = "Version " + r.v + (date ? ", " + date : "") + (r.s ? " · " + Math.round(r.s / 1048576) + " MB" : "");
-      });
+      if (!r || !r.v || !r.d || !r.s) return;
+      var date = new Date(r.d).toLocaleDateString(page.lang === "en" ? "en-GB" : page.lang + (page.lang === "ar" ? "-u-nu-latn" : ""), { day: "numeric", month: "long", year: "numeric" });
+      each(places, function (p) { p.textContent = put(p.getAttribute("data-version"), r.v, date, digits(Math.round(r.s / 1048576))); });
     };
     var key = "newest:" + project.owner + "/" + project.repo, kept = null;
     try { kept = JSON.parse(sessionStorage.getItem(key)); } catch (e) { /* asked again */ }
@@ -109,29 +149,68 @@
   var finder = document.querySelector("[data-find]");
   if (finder) {
     var box = finder.querySelector("input"), count = finder.querySelector("output"), toggle = finder.querySelector("button"), none = document.querySelector(".none"), chips = document.querySelector(".parts"), head = document.querySelector(".head");
-    var plain = function (t) { t = t.toLowerCase().replace(/[’']/g, ""); return t.normalize ? t.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : t; };
+    // Accents, Arabic vowel signs, Hindi dots and letters that only look different don't matter: "senal" finds "señal".
+    var same = { "ß": "ss", "ø": "o", "æ": "ae", "ł": "l", "đ": "d", "ı": "i", "ς": "σ", "ي": "ی", "ى": "ی", "ك": "ک", "ة": "ه", "ँ": "ं" };
+    var german = document.documentElement.lang === "de";
+    var plain = function (t) {
+      t = t.replace(/…/g, " ").toLowerCase().replace(/[’'\u02bc\u00ad\u0640\u200c-\u200f]/g, "").replace(/[٠-٩۰-۹]/g, function (d) { return d.charCodeAt(0) & 15; });
+      if (t.normalize) t = t.normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u093c]/g, "");
+      t = t.replace(/[ßøæłđıςيىكةँ]/g, function (c) { return same[c]; });
+      return german ? t.replace(/([aou])e/g, "$1") : t;   // "loeschen" is "löschen"
+    };
+    var split = function (t) { return plain(t).split(/[\s,;:!?"“”„«»()\/\\、。，؛،؟…]+/).filter(Boolean); };
     var sets = Array.prototype.map.call(all(".set"), function (e) {
-      return { el: e, name: plain(e.querySelector("summary").textContent), text: plain(e.textContent + " " + (e.getAttribute("data-w") || "")) };
+      var more = " " + (e.getAttribute("data-w") || ""), copy = e.cloneNode(true);
+      each(copy.querySelectorAll("dt, .here"), function (t) { t.parentNode.removeChild(t); });   // "When it helps" stands in half of them
+      var name = Array.prototype.map.call(copy.querySelector("summary").childNodes, function (n) { return n.textContent; }).join(" ");
+      return { el: e, raw: copy.textContent, own: " " + split(name + more).join(" ") + " ", text: plain(copy.textContent + more) };
     });
     var parts = Array.prototype.map.call(all("[data-part]"), function (e) { return { el: e, sets: e.querySelectorAll(".set") }; });
-    var search = function () {
-      var words = plain(box.value).split(/[^a-z0-9.+-]+/).filter(Boolean), hits = [];
-      sets.forEach(function (s) {
-        var hit = words.every(function (w) { return s.text.indexOf(w) >= 0; });
-        s.el.hidden = !hit;
-        if (hit) hits.push(s);
+    var solid = /^[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]+$/;   // Thai, Japanese and Chinese are written without spaces
+    var capital = function (s, w) { return /^[a-z0-9]{2,3}$/.test(w) && new RegExp("(^|[^A-Z0-9])" + w.toUpperCase() + "(?![A-Z0-9])").test(s.raw); };   // PIN, and PIN’i
+    var find = function (words, short) {
+      return sets.filter(function (s) {
+        return words.every(function (w) {
+          var alone = solid.test(w) ? w : w.length > 1 && " " + w + " ";
+          return short && alone && w.length < 4 && w !== "tv" ? s.own.indexOf(alone) >= 0 || capital(s, w) : s.text.indexOf(w) >= 0;
+        });
       });
+    };
+    // The entries that most of the words lead to. A rare word counts more than one that is everywhere, and one from the
+    // name or the hidden words counts double. Where nobody writes spaces, every two letters count as a word.
+    var near = function (words) {
+      var points = sets.map(function () { return 0; }), top = 0;
+      words = words.join(" ").replace(/([a-z0-9])(?=[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff])|([\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff])(?=[a-z0-9])/g, "$& ").replace(/[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]{3,}/g, function (t) { return t.split("").map(function (c, i) { return t.substr(i, 2); }).slice(0, -1).join(" "); }).split(" ");
+      words.forEach(function (w) {
+        // "nas" and "pin" are abbreviations, "how" and "the" are not
+        for (var cut = 0, seen = [], part = w, short = sets.some(function (s) { return capital(s, w); }); cut < 4 && !seen.length && (!cut || w.length > cut + 3); cut++) seen = find([part = cut ? w.slice(0, -cut) : w], short);
+        seen.forEach(function (s) { var i = sets.indexOf(s); points[i] += Math.log(sets.length / seen.length) * (s.own.indexOf(part) < 0 ? 1 : 2); top = Math.max(top, points[i]); });
+      });
+      var hits = sets.filter(function (s, i) { return points[i] >= .6 * top; });
+      return top > 1 && hits.length < 41 ? hits : [];
+    };
+    var search = function () {
+      var words = split(box.value), hits = find(words), short = find(words, true);
+      // "nas" is a NAS, and not the beginning of "Nastavenia"; "hd" isn't the middle of "yhdessä".
+      if (short.length && hits.length > 2 * short.length) hits = short;
+      // Nothing? Words change their endings: "subtitling" is nearly "subtitles".
+      for (var cut = 1; cut < 4 && !hits.length; cut++) hits = find(words.map(function (w) { return w.length > cut + 3 ? w.slice(0, -cut) : w; }));
+      // Still nothing, or only one entry that has every word, down to the "how" and the "my"? It may be there by chance.
+      var only = hits.length === 1 && hits[0];
+      if (!hits.length || only && words.length > 1) hits = hits.concat(near(words).filter(function (s) { return s !== only; }));
+      sets.forEach(function (s) { s.el.hidden = hits.indexOf(s) < 0; });
       parts.forEach(function (p) { p.el.hidden = !Array.prototype.some.call(p.sets, function (e) { return !e.hidden; }); });
       if (none) none.hidden = hits.length > 0;
       if (chips) chips.hidden = words.length > 0;
       var start = head.getBoundingClientRect().bottom + window.pageYOffset;
       if (words.length && window.pageYOffset > start) window.scrollTo(0, start);   // the hits begin under the box
-      count.textContent = words.length ? hits.length + " of " + sets.length : sets.length + " entries";
-      if (words.length && hits.length === 1) hits[0].el.open = true;
+      count.textContent = words.length ? put(count.getAttribute("data-some"), digits(hits.length), digits(sets.length)) : put(count.getAttribute("data-all"), digits(sets.length));
+      if (words.length && (only || hits.length === 1)) (only || hits[0]).el.open = true;
       say();
     };
     var shown = function () { return sets.filter(function (s) { return !s.el.hidden; }); };
-    var say = function () { toggle.textContent = shown().some(function (s) { return !s.el.open; }) ? "Open all" : "Close all"; };
+    var closed = function () { return shown().some(function (s) { return !s.el.open; }); };
+    var say = function () { toggle.textContent = toggle.getAttribute(closed() ? "data-open" : "data-close"); };
     var goTo = function () {   // an address with an entry's name opens that entry
       var e = null;
       try { e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) { /* not one of ours */ }
@@ -140,11 +219,11 @@
       if (e.className === "set") { e.open = true; e.scrollIntoView(); }
     };
     finder.hidden = false;
-    document.documentElement.style.scrollBehavior = "auto";   // the page is long: go there at once, not past everything
+    page.style.scrollBehavior = "auto";   // the page is long: go there at once, not past everything
     box.addEventListener("input", search);
     box.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.value) { e.preventDefault(); box.value = ""; search(); } });
     toggle.addEventListener("click", function () {
-      var open = toggle.textContent === "Open all";
+      var open = closed();
       shown().forEach(function (s) { s.el.open = open; });
       say();
     });
@@ -179,8 +258,8 @@
 
   // The cell of another row that lies under or over this one, as on the TV.
   function beside(cell, row) {
-    var box = cell.getBoundingClientRect(), x = box.left + Math.min(box.width / 2, 60), best = row.cells[0];
-    row.cells.forEach(function (c) { if (c.getBoundingClientRect().left <= x) best = c; });
+    var box = cell.getBoundingClientRect(), reach = Math.min(box.width / 2, 60), x = mirrored ? box.right - reach : box.left + reach, best = row.cells[0];
+    row.cells.forEach(function (c) { var b = c.getBoundingClientRect(); if (mirrored ? b.right >= x : b.left <= x) best = c; });
     return best;
   }
 
@@ -214,8 +293,8 @@
     var cell = document.activeElement;
     if (!cell || !cell.row || !wide() || e.altKey || e.ctrlKey || e.metaKey) return;
     var r = rows.indexOf(cell.row), c = cell.row.cells.indexOf(cell), to = null;
-    if (e.key === "ArrowRight") to = cell.row.cells[c + 1];
-    else if (e.key === "ArrowLeft") to = cell.row.cells[c - 1];
+    if (e.key === (mirrored ? "ArrowLeft" : "ArrowRight")) to = cell.row.cells[c + 1];
+    else if (e.key === (mirrored ? "ArrowRight" : "ArrowLeft")) to = cell.row.cells[c - 1];
     else if (e.key === "ArrowDown") to = rows[r + 1] && beside(cell, rows[r + 1]);
     else if (e.key === "ArrowUp") to = rows[r - 1] && beside(cell, rows[r - 1]);
     else if (/^[0-9]$/.test(e.key)) {   // like on a remote: 1 and then 0 is row 10

@@ -30,6 +30,8 @@ import okhttp3.Request
  *   as a dotted version and compare it to our own [currentVersionName]. A release whose tag is
  *   not strictly newer is ignored, so re-tagging or a same-version hotfix will not prompt.
  * - **Skips drafts and pre-releases**, which are not meant for the general audience.
+ * - **Knows the important ones.** People can switch off being told about new versions, but not about those that
+ *   everybody should have, above all security fixes. See [importantSince].
  */
 class UpdateChecker(
     private val http: OkHttpClient,
@@ -43,6 +45,8 @@ class UpdateChecker(
         val apkUrl: String,
         val apkSizeBytes: Long,
         val releaseUrl: String,
+        /** It, or a version before it that we don't have either, is one that everybody should have. */
+        val important: Boolean = false,
     )
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -74,6 +78,7 @@ class UpdateChecker(
                     apkUrl = asset.browserDownloadUrl,
                     apkSizeBytes = asset.size,
                     releaseUrl = release.htmlUrl,
+                    important = importantSince(release.body)?.let { isNewer(it, currentVersionName) } == true,
                 )
             }
         }.getOrNull()
@@ -119,6 +124,15 @@ class UpdateChecker(
                 .trim()
                 .take(1200)
         }
+
+        /**
+         * The last version that everybody should have. `release.yml` takes it from the changelog and puts it into the
+         * notes of every release from then on, where only the app reads it: `<!-- important since 0.19.2 -->`. So
+         * someone who has missed several versions still hears of it, with one look at the newest.
+         */
+        fun importantSince(notes: String): String? = IMPORTANT.find(notes)?.groupValues?.get(1)
+
+        private val IMPORTANT = Regex("""<!--\s*important since v?([0-9][0-9.]*)\s*-->""", RegexOption.IGNORE_CASE)
 
         /**
          * True when [tag] names a strictly higher version than [current].

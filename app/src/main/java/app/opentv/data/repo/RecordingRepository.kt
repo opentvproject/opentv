@@ -77,6 +77,9 @@ class RecordingRepository(
     suspend fun alreadyBooked(ruleId: Long, channelId: Long, startMillis: Long): Boolean =
         dao.countForRuleAt(ruleId, channelId, startMillis) > 0
 
+    /** What [ruleId] has on this channel, whatever has become of it, and what is being recorded there anyway. */
+    suspend fun ofRule(ruleId: Long, channelId: Long): List<Recording> = dao.ofRule(ruleId, channelId)
+
     /** An existing live/scheduled booking for this exact airing (channel + start), or null. */
     suspend fun bookingAt(channelId: Long, startMillis: Long): Recording? =
         dao.bookingAt(channelId, startMillis)

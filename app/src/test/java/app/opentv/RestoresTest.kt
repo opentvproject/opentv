@@ -41,8 +41,9 @@ class RestoresTest {
 
     @After
     fun tidy() = runBlocking<Unit> {
-        graph.database.sources().observeAll().first().forEach { graph.database.sources().delete(it.id) }
         graph.settings.setSmbConfig("", "", "", "", "")
+        // A restore puts the built-in guides in, switched off, and the next test takes one of them for its own.
+        ServiceLocator.resetForTests()
     }
 
     @Test

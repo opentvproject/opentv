@@ -44,6 +44,11 @@ fun Context.isTelevisionDevice(): Boolean {
         packageManager.hasSystemFeature("android.hardware.type.television")
 }
 
+/** Whether an older version of the app was on this device before this one. */
+fun Context.hasBeenUpdated(): Boolean = runCatching {
+    packageManager.getPackageInfo(packageName, 0).run { lastUpdateTime > firstInstallTime }
+}.getOrDefault(false)
+
 /**
  * Whether the OS is currently exempting OpenTV from battery optimisation ("Doze"). When it isn't,
  * Android TV / Fire TV are free to freeze the app while the box is in standby, which stops an

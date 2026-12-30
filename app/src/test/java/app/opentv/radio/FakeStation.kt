@@ -6,14 +6,20 @@
 package app.opentv.radio
 
 import android.media.MediaFormat
-import app.opentv.testing.Door
+import java.io.ByteArrayOutputStream
 import java.io.Closeable
+import java.io.IOException
 import java.net.InetAddress
-import java.net.ServerSocket
-import java.net.Socket
+import java.net.InetSocketAddress
+import java.nio.ByteBuffer
+import java.nio.channels.SelectionKey
+import java.nio.channels.Selector
+import java.nio.channels.ServerSocketChannel
+import java.nio.channels.SocketChannel
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
-import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import org.robolectric.shadows.MediaCodecInfoBuilder
 import org.robolectric.shadows.ShadowMediaCodecList
@@ -21,45 +27,118 @@ import org.robolectric.shadows.ShadowMediaCodecList
 /** Sends silent MP3 for as long as anybody listens, with a song title in between as stations do. */
 internal class FakeStation : Closeable {
     val paths = CopyOnWriteArrayList<String>()
+    /** What is answered instead for some paths: an HTTP status, or nothing at all for 0. */
+    val refuses = ConcurrentHashMap<String, Int>()
     val open = AtomicInteger()
     val mostOpen = AtomicInteger()
-    private val socket = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
-    val url = "http://127.0.0.1:${socket.localPort}"
+    private val selector = Selector.open()
+    private val server = ServerSocketChannel.open().apply {
+        configureBlocking(false)
+        bind(InetSocketAddress(InetAddress.getByName("127.0.0.1"), 0))
+        register(selector, SelectionKey.OP_ACCEPT)
+    }
+    val url = "http://127.0.0.1:${(server.localAddress as InetSocketAddress).port}"
+    private val listeners = LinkedHashMap<SocketChannel, Listener>()
+    private val input = ByteBuffer.allocate(4_096)
+    private val failure = AtomicReference<Throwable?>()
+    private val keeper = thread(isDaemon = true, name = "station-${server.localAddress}") { serve() }
 
-    private val door = Door(socket, ::play)
+    private class Listener(val channel: SocketChannel) {
+        val request = ByteArrayOutputStream()
+        var path: String? = null
+        var playing = false
+        var pending: ByteBuffer? = null
+        var refusal: Int? = null
+    }
 
-    private fun play(listener: Socket) {
-        val lines = listener.getInputStream().bufferedReader()
-        paths += lines.readLine().split(' ')[1]
-        while (lines.readLine().isNotEmpty()) Unit
-        // The end of the last connection and the start of this one arrive on two threads. What matters
-        // is which the app did first, so the end is given a moment to be noticed.
-        for (wait in 1..15) if (wait <= 3 || open.get() > 0) Thread.sleep(10)
-        mostOpen.accumulateAndGet(open.incrementAndGet(), ::maxOf)
-        val gone = AtomicBoolean()
-        val hungUp = { if (gone.compareAndSet(false, true)) open.decrementAndGet() }
-        // Nothing more is asked on a connection that carries a stream: reading on it ends with it.
-        thread(isDaemon = true) {
-            runCatching { listener.getInputStream().read() }
-            hungUp()
-        }
+    private fun serve() {
         try {
-            val out = listener.getOutputStream()
-            out.write("HTTP/1.1 200 OK\r\nContent-Type: audio/mpeg\r\nicy-metaint: $BLOCK\r\n\r\n".toByteArray())
-            val title = "StreamTitle='The Example Band - A Song';".toByteArray()
-            val metadata = ByteArray(1 + 48).also { it[0] = 3; title.copyInto(it, 1) }
-            while (true) {
-                out.write(ByteArray(BLOCK).also { block -> for (at in 0 until BLOCK step FRAME) HEADER.copyInto(block, at) })
-                out.write(metadata)
-                out.flush()
-                Thread.sleep(5)
+            while (server.isOpen) {
+                selector.select(5)
+                val ready = selector.selectedKeys().toList()
+                selector.selectedKeys().clear()
+                for (key in ready) if (key.isValid && key.isReadable) read(key.attachment() as Listener)
+                for (key in ready) if (key.isValid && key.isAcceptable) accept()
+                // Drain existing disconnects on the same thread before counting replacement streams.
+                for (listener in listeners.values.toList()) if (listener.playing) read(listener)
+                for (listener in listeners.values.toList()) {
+                    val path = listener.path
+                    if (!listener.playing && path != null) {
+                        listener.playing = true
+                        mostOpen.accumulateAndGet(open.incrementAndGet(), ::maxOf)
+                        paths += path
+                        listener.refusal = refuses[path]
+                        listener.pending = ByteBuffer.wrap(
+                            listener.refusal?.let { "HTTP/1.1 $it No\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray() } ?: RESPONSE,
+                        )
+                    }
+                    if (listener.playing) write(listener)
+                }
             }
+        } catch (problem: Throwable) {
+            if (server.isOpen) failure.set(problem)
         } finally {
-            hungUp()
+            listeners.values.toList().forEach(::end)
+            server.close()
+            selector.close()
         }
     }
 
-    override fun close() = door.close()
+    private fun accept() {
+        var channel = server.accept()
+        while (channel != null) {
+            channel.configureBlocking(false)
+            val listener = Listener(channel)
+            listeners[channel] = listener
+            channel.register(selector, SelectionKey.OP_READ, listener)
+            channel = server.accept()
+        }
+    }
+
+    private fun read(listener: Listener) {
+        try {
+            input.clear()
+            val count = listener.channel.read(input)
+            if (count < 0) {
+                end(listener)
+            } else if (count > 0 && listener.path == null) {
+                listener.request.write(input.array(), 0, count)
+                val request = listener.request.toString("ISO-8859-1")
+                if ("\r\n\r\n" in request) {
+                    listener.path = request.substringBefore("\r\n").split(' ').getOrNull(1)
+                    if (listener.path == null) end(listener)
+                }
+            }
+        } catch (_: IOException) {
+            end(listener)
+        }
+    }
+
+    private fun write(listener: Listener) {
+        if (listener.refusal == 0) return
+        try {
+            val pending = listener.pending ?: ByteBuffer.wrap(SOUND).also { listener.pending = it }
+            listener.channel.write(pending)
+            if (!pending.hasRemaining()) listener.pending = null
+            if (listener.pending == null && listener.refusal != null) end(listener)
+        } catch (_: IOException) {
+            end(listener)
+        }
+    }
+
+    private fun end(listener: Listener) {
+        if (listeners.remove(listener.channel) == null) return
+        if (listener.playing) open.decrementAndGet()
+        listener.channel.close()
+    }
+
+    override fun close() {
+        server.close()
+        selector.wakeup()
+        keeper.join(5_000)
+        check(!keeper.isAlive) { "The fake station did not stop" }
+        failure.get()?.let { throw AssertionError("The fake station failed", it) }
+    }
 
     companion object {
         /** Every device can play MP3. Robolectric's can play nothing until it is told. */
@@ -76,5 +155,12 @@ internal class FakeStation : Closeable {
         private val HEADER = byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x94.toByte(), 0x00)
         private const val FRAME = 384
         private const val BLOCK = FRAME * 10
+        private val RESPONSE = "HTTP/1.1 200 OK\r\nContent-Type: audio/mpeg\r\nicy-metaint: $BLOCK\r\n\r\n"
+            .toByteArray(Charsets.US_ASCII)
+        private val SOUND = ByteArray(BLOCK + 49).also { sound ->
+            for (at in 0 until BLOCK step FRAME) HEADER.copyInto(sound, at)
+            sound[BLOCK] = 3
+            "StreamTitle='The Example Band - A Song';".toByteArray(Charsets.US_ASCII).copyInto(sound, BLOCK + 1)
+        }
     }
 }

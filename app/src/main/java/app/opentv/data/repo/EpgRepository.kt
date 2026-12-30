@@ -35,7 +35,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -50,9 +52,11 @@ import okhttp3.Request
  *
  * Guide data can come from three places at once — the provider's own XMLTV (usually thin or
  * empty), the curated free sources shipped with the app, and URLs the user adds. Each is an
- * [EpgFeed] row; every enabled feed is downloaded and merged into one guide. After a sync,
- * [EpgMatcher] joins provider channels to guide channels by normalised name, which is what
- * makes a free national guide light up channels named `UK| BBC ONE FHD`.
+ * [EpgFeed] row; every enabled feed is downloaded and merged into one guide. Two that have a
+ * channel under the same id don't show it twice: the viewer's own goes first, then the
+ * provider's, then the free ones, and the next only fills in where the one before has nothing.
+ * After a sync, [EpgMatcher] joins provider channels to guide channels by normalised name, which
+ * is what makes a free national guide light up channels named `UK| BBC ONE FHD`.
  *
  * ## The failure this class exists to prevent
  *
@@ -85,6 +89,8 @@ class EpgRepository(
         { _, _, _, _ -> emptyList() },
     /** Where the guide for a tuner's channels is. Asked every time, because the address holds a key that changes daily. */
     private val tunerGuide: suspend (Source) -> String = { error("No guide for tuners here.") },
+    /** Table invalidations without Room executing a guide query for every imported batch. */
+    private val programmeChanges: Flow<*>? = null,
 ) {
 
     /**
@@ -107,6 +113,8 @@ class EpgRepository(
         val ownFeedsFailed: Int = 0,
     )
 
+    private val refresh = GuideRefreshState(settings.guideCache)
+
     // ---- Reads -----------------------------------------------------------------------------
 
     fun observeFeeds(): Flow<List<EpgFeed>> = feedDao.observeAll()
@@ -117,7 +125,11 @@ class EpgRepository(
     fun observeWindow(fromUtcMillis: Long, toUtcMillis: Long): Flow<List<Programme>> =
         withOffsets { offsets ->
             val spread = EpgOffsets.maxSpreadMillis(offsets)
-            programmeDao.observeWindow(fromUtcMillis - spread, toUtcMillis + spread)
+            val from = fromUtcMillis - spread
+            val to = toUtcMillis + spread
+            val raw = programmeChanges?.coalescedReads { programmeDao.window(from, to) }
+                ?: programmeDao.observeWindow(from, to)
+            raw
                 .map { EpgOffsets.shiftIntoWindow(it, offsets, fromUtcMillis, toUtcMillis) }
         }
 
@@ -138,7 +150,11 @@ class EpgRepository(
             val from = fromUtcMillis - spread
             val to = toUtcMillis + spread
             val chunks = channelIds.toList().chunked(ID_CHUNK)
-            val raw = if (chunks.size == 1) {
+            val raw = if (programmeChanges != null) {
+                programmeChanges.coalescedReads {
+                    chunks.flatMap { programmeDao.windowFor(it, from, to) }
+                }
+            } else if (chunks.size == 1) {
                 programmeDao.observeWindowFor(chunks[0], from, to)
             } else {
                 combine(chunks.map { programmeDao.observeWindowFor(it, from, to) }) { parts ->
@@ -152,7 +168,8 @@ class EpgRepository(
     fun observeNow(nowUtcMillis: Long): Flow<List<Programme>> =
         withOffsets { offsets ->
             if (offsets.isEmpty()) {
-                programmeDao.observeNow(nowUtcMillis)
+                programmeChanges?.coalescedReads { programmeDao.now(nowUtcMillis) }
+                    ?: programmeDao.observeNow(nowUtcMillis)
             } else {
                 observeWindow(nowUtcMillis, nowUtcMillis + 1).map { list ->
                     list.filter { it.isLiveAt(nowUtcMillis) }
@@ -262,6 +279,7 @@ class EpgRepository(
     suspend fun removeFeed(feed: EpgFeed) {
         deleteGuideData(feed.id)
         feedDao.delete(feed.id)
+        refresh.clearFailure(feed.id)
     }
 
     /**
@@ -352,7 +370,9 @@ class EpgRepository(
     suspend fun planUpdate(nowUtcMillis: Long, force: Boolean): UpdatePlan = withContext(Dispatchers.IO) {
         ensureFeeds()
         maybeAutoEnableRegionalFeed()
-        val (due, fresh) = feedDao.enabled().partition { force || isDue(it, nowUtcMillis) }
+        // Skip failures in their retry interval without counting them as successful refreshes.
+        val eligible = feedDao.enabled().filterNot { !force && refresh.waiting(it, nowUtcMillis) }
+        val (due, fresh) = eligible.partition { force || isDue(it, nowUtcMillis) }
         UpdatePlan(due.map { it.id }, fresh.size)
     }
 
@@ -373,6 +393,7 @@ class EpgRepository(
     ): FeedUpdate? = withContext(Dispatchers.IO) {
         val feed = feedDao.byId(id)?.takeIf { it.enabled } ?: return@withContext null
         val own = feed.url == null && feed.providerSourceId?.let { sourceDao.byId(it) }?.kind?.isOwn == true
+        val started = SystemClock.elapsedRealtime()
         val result = try {
             syncFeed(feed, nowUtcMillis, onProgress)
         } finally {
@@ -382,6 +403,7 @@ class EpgRepository(
         val reason = when (result) {
             is FeedResult.Success -> {
                 feedDao.markSynced(feed.id, nowUtcMillis, result.programmes, result.channels)
+                refresh.clearFailure(id)
                 return@withContext FeedUpdate(result.programmes, failed = false, own = own)
             }
             // Every window came back empty: the panel holds a guide for a window it was never
@@ -390,6 +412,7 @@ class EpgRepository(
             is FeedResult.Failed -> result.reason
         }
         feedDao.markFailed(feed.id, reason)
+        refresh.failed(id, nowUtcMillis + (SystemClock.elapsedRealtime() - started))
         Log.w(TAG, "Feed '${feed.name}' failed: $reason")
         FeedUpdate(0, failed = true, own = own)
     }
@@ -404,7 +427,7 @@ class EpgRepository(
                 // Nobody misses these, and with every guide off no update would ever clear them.
                 programmeDao.deleteHiddenEndedBefore(nowUtcMillis - retentionMillis)
             }
-            val (matched, total) = runMatcher()
+            val (matched, total) = matching.withLock { matchChannels(reuse = updates.isEmpty()) }
             SyncSummary(
                 feedsSucceeded = succeeded,
                 feedsFailed = updates.count { it.failed },
@@ -647,9 +670,10 @@ class EpgRepository(
      */
     suspend fun runMatcher(): Pair<Int, Int> = withContext(Dispatchers.IO) { matching.withLock { matchChannels() } }
 
-    private suspend fun matchChannels(): Pair<Int, Int> {
+    private suspend fun matchChannels(reuse: Boolean = false): Pair<Int, Int> {
         val startedAt = SystemClock.elapsedRealtime()
-        if (copiesAreOne) channelDao.shareEpgOverrides()
+        val merged = copiesAreOne
+        if (merged) channelDao.shareEpgOverrides()
         val aliases = aliasDao.allSwitchedOn()
         // The guide of a server or tuner at home names the same channels as a provider's does, and
         // two answers to one name count as none. So each of those is asked by itself, and last.
@@ -660,6 +684,12 @@ class EpgRepository(
         // Only ids that actually have programmes count as "working" — a match against a
         // channel the guide lists but never fills is a guide that looks broken.
         val populated = programmeDao.channelIdsWithProgrammes().toHashSet()
+        val channels = channelDao.allForMatching()
+        // Check after pruning. A channel may have lost its last listing even without a download.
+        val snapshot = GuideMatchSnapshot(merged, feeds.values, homes, aliases, populated, channels)
+        if (reuse) {
+            refresh.previous(snapshot)?.let { return it to channels.size }
+        }
         // The viewer's own guides go first, then the providers', and the built-in ones last.
         val together = others
             .sortedWith(compareBy({ (feed, _) -> feeds[feed]?.builtIn == true }, { (feed, _) -> feeds[feed]?.url == null }, { it.first }))
@@ -679,11 +709,10 @@ class EpgRepository(
         // What a tuner's guide has is filed under the tuner's own names, so those need no guessing.
         val filed = fromHome.flatMap { it.second }.associate { (homeOf[it.feedId] to it.name) to it.epgId }
 
-        val channels = channelDao.allForMatching()
         val listed = channels.mapTo(HashSet()) { it.groupKey }
         // Copies that are one row in the list go by one guide, the one for the best of them.
         val best = HashMap<String, Int>()
-        if (copiesAreOne) for (channel in channels) best.merge(channel.groupKey, channel.qualityRank, ::maxOf)
+        if (merged) for (channel in channels) best.merge(channel.groupKey, channel.qualityRank, ::maxOf)
         var matched = 0
         val changed = ArrayList<Pair<Long, String?>>()
 
@@ -694,12 +723,12 @@ class EpgRepository(
             if (newMatch != channel.matchedEpgId) {
                 changed += channel.id to newMatch
             }
-            val works = channel.epgCandidates.any { it in populated } ||
-                (newMatch != null && newMatch in populated)
+            val works = channel.epgOverrideId in populated || channel.epgChannelId in populated || newMatch in populated
             if (works) matched++
         }
         // Batched, so the guide hears about the new matches a few times rather than per channel.
         changed.chunked(BATCH_SIZE).forEach { channelDao.setMatchedEpgIds(it) }
+        refresh.remember(snapshot, changed.toMap(), matched)
 
         Log.i(
             TAG,
@@ -743,27 +772,39 @@ class EpgRepository(
      * Programmes whose title or description mentions [query], not yet finished, each paired with
      * the channels it airs on, as far as [visible] has them. See [GuideSearch] for the ranking.
      * [includeHidden] also pairs them with channels hidden one by one, for Search's "Include hidden".
+     *
+     * Those with the words in their title are there at once. The others follow, for a large guide has
+     * a lot of descriptions to go through; they come last in the list anyway.
      */
-    suspend fun searchProgrammes(
+    fun searchProgrammes(
         query: String,
         nowUtcMillis: Long,
         visible: VisibleChannels,
         limit: Int = GuideSearch.RESULT_LIMIT,
         includeHidden: Boolean = false,
-    ): List<GuideSearch.Hit> = withContext(Dispatchers.IO) {
+    ): Flow<List<GuideSearch.Hit>> = flow {
         // The guide belongs to Live TV: with that section switched off, Search finds no programmes.
-        if (!settings.liveEnabled.value) return@withContext emptyList()
-        val pattern = GuideSearch.likePattern(query) ?: return@withContext emptyList()
+        val pattern = if (settings.liveEnabled.value) GuideSearch.likePattern(query) else null
+        if (pattern == null) {
+            emit(emptyList())
+            return@flow
+        }
         val offsets = settings.epgOffsets.value
-        val spread = EpgOffsets.maxSpreadMillis(offsets)
-        val found = programmeDao.search(pattern, nowUtcMillis - spread, GuideSearch.SCAN_LIMIT)
-            .map { EpgOffsets.shift(it, offsets) }
-            .filter { it.endUtcMillis > nowUtcMillis }
-        if (found.isEmpty()) return@withContext emptyList()
-        val ids = found.map { it.epgChannelId }.distinct()
-        val channels = ids.chunked(ID_CHUNK / 3).flatMap { channelDao.byEpgIds(it, includeHidden) }.filter(visible::lists)
-        GuideSearch.rank(query, found, channels, nowUtcMillis, limit)
-    }
+        val after = nowUtcMillis - EpgOffsets.maxSpreadMillis(offsets)
+        suspend fun hits(programmes: List<Programme>): List<GuideSearch.Hit> {
+            val found = programmes.map { EpgOffsets.shift(it, offsets) }.filter { it.endUtcMillis > nowUtcMillis }
+            if (found.isEmpty()) return emptyList()
+            val ids = found.map { it.epgChannelId }.distinct()
+            val channels = ids.chunked(ID_CHUNK / 3).flatMap { channelDao.byEpgIds(it, includeHidden) }.filter(visible::lists)
+            return GuideSearch.rank(query, found, channels, nowUtcMillis, limit)
+        }
+
+        val titles = programmeDao.searchTitles(pattern, after, GuideSearch.SCAN_LIMIT)
+        val first = hits(titles)
+        if (first.isNotEmpty()) emit(first)
+        // A list that the titles fill has no room for the others.
+        if (first.size < limit) emit(hits(titles + programmeDao.searchDescriptions(pattern, after, GuideSearch.SCAN_LIMIT)))
+    }.flowOn(Dispatchers.IO)
 
     /**
      * Turns on the free guide for the user's region, once, on a pristine install.

@@ -18,6 +18,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.net.InetAddress
 import java.net.ServerSocket
 import kotlin.random.Random
 
@@ -227,7 +228,7 @@ class NfsClientTest {
         assertTrue("version 3" in said { NfsClient.exports(nas.host) })
         nas.hasVersion3 = true
 
-        val nobody = ServerSocket(0).use { it.localPort }
+        val nobody = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { it.localPort }
         assertTrue("answer" in said { NfsClient.test(config.copy(host = "127.0.0.1:$nobody")) })
         assertTrue("answer" in said { NfsClient.exports("127.0.0.1:$nobody") })
     }

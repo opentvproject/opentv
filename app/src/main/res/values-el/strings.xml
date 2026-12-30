@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Δεν έχει εγκατασταθεί εξωτερικός player</string>
     <string name="guide_record_now_playing">●  Εγγραφή του τρέχοντος προγράμματος</string>
     <string name="guide_later_header">Αργότερα — εγγραφή ή υπενθύμιση</string>
+    <string name="guide_hide_channel">Απόκρυψη καναλιού</string>
+    <string name="guide_hide_confirm_title">Απόκρυψη του %1$s;</string>
+    <string name="guide_hide_confirm_favourite">Είναι ένα από τα αγαπημένα σας, οπότε θα αφαιρεθεί και από τα Αγαπημένα.</string>
+    <string name="guide_hide_confirm_recording">Το εγγράφετε αυτή τη στιγμή. Η απόκρυψη δεν σταματά την εγγραφή.</string>
+    <string name="guide_hide_confirm_action">Απόκρυψη ούτως ή άλλως</string>
+    <string name="guide_channel_hidden">Το %1$s αποκρύφτηκε από την κατηγορία %2$s. Τώρα στο %3$s. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
+    <string name="guide_channel_hidden_no_category">Το %1$s αποκρύφτηκε. Τώρα στο %2$s. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
+    <string name="guide_channel_hidden_last">Το %1$s αποκρύφτηκε. Επαναφέρετέ το από Ρυθμίσεις → Κανάλια.</string>
     <string name="guide_no_info">Δεν υπάρχουν πληροφορίες οδηγού</string>
     <string name="guide_next_prefix">Επόμενο  %1$s  %2$s</string>
     <string name="guide_loading_channels">Φόρτωση των καναλιών σας</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Γέμισμα</string>
     <string name="player_aspect_stretch">Τέντωμα</string>
     <string name="player_aspect_ratio_title">Αναλογία διαστάσεων</string>
+    <string name="player_skipped_title">Παραλείφθηκε: %1$s</string>
+    <string name="player_skipped_body">Το κανάλι δεν ξεκίνησε.</string>
+    <string name="player_skipped_copy_title">Έγινε εναλλαγή σε άλλο αντίγραφο</string>
+    <string name="player_skipped_copy_body">Το προηγούμενο δεν ξεκίνησε.</string>
+    <string name="player_decoder_title">Αποκωδικοποιητής για αυτό το κανάλι</string>
+    <string name="player_decoder_default">Όπως στις ρυθμίσεις</string>
+    <string name="player_decoder_hardware">Υλικού</string>
+    <string name="player_decoder_software">Λογισμικού</string>
+    <string name="player_decoder_note">Για κανάλι που κολλάει ή δείχνει λάθος εικόνα. Το κανάλι ξεκινά ξανά όταν το αλλάξετε. Αν η συσκευή σας δεν μπορεί να το παίξει έτσι, χρησιμοποιεί τον άλλον.</string>
+    <string name="player_decoder_now">Σε χρήση τώρα: %1$s</string>
     <string name="player_none_available">Καμία διαθέσιμη</string>
     <string name="player_subtitles_off">Απενεργοποιημένοι</string>
     <string name="player_audio_off">Απενεργοποιημένοι</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Φωτεινό</string>
     <string name="settings_theme_note">Οι συσκευές τηλεόρασης παραμένουν σκούρες στην επιλογή «Ακολούθηση συστήματος». Επιλέξτε Σκούρο ή Φωτεινό για να το ορίσετε.</string>
     <string name="settings_section_content">Περιεχόμενο</string>
+    <string name="settings_live_clock">Ρολόι στη ζωντανή τηλεόραση</string>
+    <string name="live_clock_left">Πάνω αριστερά</string>
+    <string name="live_clock_right">Πάνω δεξιά</string>
     <string name="settings_content_note">Αποκρύψτε ό,τι δεν παρακολουθείτε. Οι κρυφές ενότητες δεν συγχρονίζονται, οπότε οι ενημερώσεις γίνονται πιο γρήγορα.</string>
     <string name="settings_content_hide_title">Απόκρυψη: %1$s;</string>
     <string name="settings_content_hide_body">Η καρτέλα και τα αποτελέσματά της στην Αναζήτηση θα κρυφτούν και δεν θα συγχρονίζεται. Μπορείτε να την ενεργοποιήσετε ξανά από Ρυθμίσεις → Περιεχόμενο.</string>
@@ -175,7 +196,7 @@
     <string name="settings_channel_numbers_title">Αριθμοί καναλιών</string>
     <string name="settings_channel_numbers_subtitle">Ένας αριθμός μπροστά από κάθε κανάλι. Αν ο πάροχός σας δεν δίνει αριθμούς, το OpenTV μετρά τα κανάλια της λίστας. Ενώ παρακολουθείτε, πληκτρολογήστε έναν αριθμό στο τηλεχειριστήριο για να πάτε σε αυτό το κανάλι.</string>
     <string name="settings_guide_goes_round_title">Μετάβαση από το τελευταίο κανάλι στο πρώτο</string>
-    <string name="settings_guide_goes_round_subtitle">Στον οδηγό, το Κάτω στο τελευταίο κανάλι οδηγεί στο πρώτο και το Πάνω στο πρώτο οδηγεί στο τελευταίο. Για τα κουμπιά πάνω από τον οδηγό, πατήστε Δεξιά και μετά Πάνω.</string>
+    <string name="settings_guide_goes_round_subtitle">Στον οδηγό και στη λίστα καναλιών στον player, το Κάτω στο τελευταίο κανάλι οδηγεί στο πρώτο και το Πάνω στο πρώτο οδηγεί στο τελευταίο. Για τα κουμπιά πάνω από τον οδηγό, πατήστε Δεξιά και μετά Πάνω.</string>
     <string name="grid_time_line">Δείκτης ώρας σε όλο το ύψος</string>
     <string name="grid_wrap_names">Ονόματα καναλιών σε δύο γραμμές</string>
     <string name="grid_outline">Περίγραμμα εστίασης υψηλής αντίθεσης</string>
@@ -340,6 +361,9 @@
     <string name="about_up_to_date">Χρησιμοποιείτε την πιο πρόσφατη έκδοση.</string>
     <string name="about_checking">Έλεγχος…</string>
     <string name="about_check_updates">Έλεγχος για ενημερώσεις</string>
+    <string name="about_tell_updates_title">Να ενημερώνομαι για νέες εκδόσεις</string>
+    <string name="about_tell_updates_note">Όταν είναι ανενεργό, το OpenTV σάς ειδοποιεί μόνο για σημαντικές ενημερώσεις, όπως διορθώσεις ασφαλείας. Μπορείτε πάντα να ελέγξετε εδώ μόνοι σας.</string>
+    <string name="update_important_note">Αυτή η ενημέρωση είναι σημαντική, για παράδειγμα για την ασφάλεια. Γι\' αυτό τη βλέπετε, παρόλο που δεν θέλετε να ενημερώνεστε για νέες εκδόσεις.</string>
     <string name="about_what_is_title">Τι είναι</string>
     <string name="about_what_is_body">Ένας δωρεάν, ανοιχτού κώδικα player IPTV για Android TV, Fire TV και κινητά. Είναι μόνο player — δεν παρέχει κανάλια· συνδέετε την υπηρεσία που ήδη πληρώνετε. Τίποτα από όσα εισάγετε δεν φεύγει από τη συσκευή σας, παρά μόνο για να επικοινωνήσει με τον δικό σας πάροχο.</string>
     <string name="about_built_open_title">Χτισμένο στα ανοιχτά</string>
@@ -691,7 +715,7 @@
     <string name="settings_external_player_title">Αναπαραγωγή καναλιών σε εξωτερικό player</string>
     <string name="settings_external_player_subtitle">Η επιλογή ενός ζωντανού καναλιού το ανοίγει στην προεπιλεγμένη εφαρμογή βίντεο (VLC, MX Player…) αντί για τον ενσωματωμένο player. Πατήστε παρατεταμένα ένα κανάλι για «Παρακολούθηση στο OpenTV».</string>
     <string name="settings_start_favourites_title">Άνοιγμα Ζωντανής TV στα Αγαπημένα</string>
-    <string name="settings_start_favourites_subtitle">Ξεκινήστε από τη λίστα Αγαπημένων αντί για την πρώτη κατηγορία. Όταν η εφαρμογή ανοίγει απευθείας σε ένα αγαπημένο κανάλι, η λίστα καναλιών στον player δείχνει επίσης τα αγαπημένα σας.</string>
+    <string name="settings_start_favourites_subtitle">Η ζωντανή TV ανοίγει στα αγαπημένα σας αντί για την κατηγορία του καναλιού που είδατε τελευταία. Όταν η εφαρμογή ανοίγει απευθείας σε ένα αγαπημένο κανάλι, η λίστα καναλιών στον player δείχνει επίσης τα αγαπημένα σας.</string>
     <string name="settings_invert_channel_keys_title">Αντιστροφή κουμπιών αλλαγής καναλιού</string>
     <string name="settings_invert_channel_keys_subtitle">Αντιστρέφει την κατεύθυνση των κουμπιών CH+ και CH- στο τηλεχειριστήριο.</string>
     <string name="settings_buffer_title">Buffer αναπαραγωγής</string>
@@ -1012,6 +1036,8 @@
     <string name="livetv_section_zapping">Αλλαγή καναλιού</string>
     <string name="livetv_zap_delay_title">Αναμονή πριν τον συντονισμό</string>
     <string name="livetv_zap_delay_note">Το όνομα του καναλιού αλλάζει αμέσως· η εικόνα περιμένει τόσο για επόμενο πάτημα, οπότε αν κρατήσετε πατημένο το CH+ για δέκα κανάλια ανοίγει μόνο αυτό στο οποίο σταματάτε. Μικρότερη τιμή δίνει πιο γρήγορη αίσθηση· μεγαλύτερη βοηθά μια αργή συσκευή.</string>
+    <string name="livetv_skip_dead_title">Παράλειψη καναλιών που δεν ξεκινούν</string>
+    <string name="livetv_skip_dead_note">Όταν ένα κανάλι δεν ξεκινά, το OpenTV δοκιμάζει άλλο αντίγραφό του, αν έχετε, και μετά πηγαίνει στο επόμενο κανάλι. Σταματά μετά από 10 στη σειρά, και νωρίτερα αν ο πάροχός σας δεν είναι προσβάσιμος.</string>
     <string name="livetv_zap_keys_note">Σε πλήρη οθόνη: τα Πάνω/Κάτω (εκτός αν τους έχει οριστεί άλλη λειτουργία) ή CH+/CH− αλλάζουν κανάλι, τα αριθμητικά πλήκτρα πληκτρολογούν αριθμό καναλιού και το πλήκτρο Last του τηλεχειριστηρίου (ή το κουμπί Προηγούμενο κανάλι στη γραμμή) επιστρέφει στο προηγούμενο κανάλι. Το κουμπί Αριθμός ανοίγει αριθμητικό πληκτρολόγιο.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Κουμπιά τηλεχειριστηρίου</string>
@@ -1194,6 +1220,8 @@
     <string name="cast_playing_on">Αναπαραγωγή σε %1$s</string>
     <string name="cast_stop">Διακοπή μετάδοσης</string>
     <string name="cast_watch_here">Προβολή εδώ</string>
+    <string name="cast_subtitles_failed">Δεν ήταν δυνατή η εμφάνιση αυτών των υποτίτλων στο %1$s.</string>
+    <string name="cast_subtitles_inside">Οι υπότιτλοι μέσα στο ίδιο το αρχείο της ταινίας δεν ενεργοποιούνται από εδώ. Φορτώστε στη θέση τους ένα αρχείο υποτίτλων.</string>
     <string name="cast_keep_phone">Κρατήστε το τηλέφωνο στο Wi-Fi. Προωθεί τη ροή στην τηλεόρασή σας.</string>
     <string name="cast_fail_unreachable">Δεν ήταν δυνατή η σύνδεση με %1$s.</string>
     <string name="cast_fail_provider">Ο πάροχός σας δεν έστειλε τη ροή.</string>
@@ -1491,4 +1519,23 @@
     <string name="guide_tap_again">Πατήστε ξανά για αναπαραγωγή</string>
     <string name="settings_description_first_title">Πρώτα η περιγραφή</string>
     <string name="settings_description_first_subtitle">Όταν αγγίζετε ένα κανάλι στον οδηγό ή πατάτε OK πάνω του, βλέπετε πρώτα τι παίζει και τι αφορά. Αγγίξτε το ή πατήστε OK ξανά για αναπαραγωγή.</string>
+    <string name="settings_vod_clock">Ρολόι σε ταινίες και σειρές</string>
+    <string name="vod_clock_left">Πάνω αριστερά</string>
+    <string name="vod_clock_right">Πάνω δεξιά</string>
+    <string name="lite_mode_title">Ελαφριά λειτουργία</string>
+    <string name="lite_mode_subtitle">Για συσκευή με λίγη μνήμη. Ο οδηγός δεν δείχνει κινούμενη εικόνα, οι ενημερώσεις περιμένουν όσο παρακολουθείτε και η Πολλαπλή προβολή σταματά στα δύο κανάλια.</string>
+    <string name="lite_mode_guide_note">Όσο είναι ενεργή η ελαφριά λειτουργία, ο οδηγός δεν δείχνει κινούμενη εικόνα.</string>
+    <string name="lite_mode_notice_title">Η ελαφριά λειτουργία είναι ενεργή</string>
+    <string name="lite_mode_notice_body">Αυτή η συσκευή έχει λίγη μνήμη. Για να μένει γρήγορο το OpenTV, ο οδηγός δεν δείχνει εδώ κινούμενη εικόνα και οι ενημερώσεις περιμένουν όσο παρακολουθείτε. Μπορείτε να το αλλάξετε όποτε θέλετε στις ρυθμίσεις, στο «%1$s».</string>
+    <string name="lite_mode_notice_off">Απενεργοποίηση</string>
+    <string name="crash_notice_title">Το OpenTV έκλεισε απροσδόκητα</string>
+    <string name="crash_notice_body">Σε αυτή τη συσκευή υπάρχει μια σημείωση για το τι συνέβη. Αν τη στείλετε στο έργο, το σφάλμα μπορεί να βρεθεί. Τίποτα δεν στέλνεται από μόνο του.</string>
+    <string name="crash_notice_show">Εμφάνιση σημείωσης</string>
+    <string name="crash_about_title">Αν το OpenTV κλείσει απροσδόκητα</string>
+    <string name="crash_about_body">Η εφαρμογή σημειώνει τι συνέβη. Η σημείωση μένει σε αυτή τη συσκευή μέχρι να τη στείλετε ή να τη διαγράψετε.</string>
+    <string name="crash_about_none">Αυτή τη στιγμή δεν υπάρχει σημείωση.</string>
+    <string name="crash_report_title">Τι συνέβη</string>
+    <string name="crash_report_hint">Οι διευθύνσεις, τα ονόματα και οι κωδικοί έχουν αφαιρεθεί. Διαβάστε τη σημείωση πριν τη στείλετε.</string>
+    <string name="crash_report_scan">Σαρώστε το με το τηλέφωνό σας: το GitHub ανοίγει μια αναφορά σφάλματος με τη σημείωση ήδη μέσα. Τίποτα δεν στέλνεται μέχρι να το στείλετε εκεί.</string>
+    <string name="crash_report_github">Αναφορά στο GitHub</string>
 </resources>
