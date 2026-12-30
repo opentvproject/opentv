@@ -779,6 +779,7 @@
     <string name="diag_transport_other">เครือข่าย</string>
     <string name="diag_vpn_on">VPN เปิดอยู่</string>
     <string name="diag_stat_server">เซิร์ฟเวอร์</string>
+    <string name="diag_stat_video">วิดีโอ</string>
     <string name="diag_stat_needs">สตรีมต้องการ</string>
     <string name="diag_stat_arriving">ความเร็วที่ได้รับ</string>
     <string name="diag_stat_link">ลิงก์รองรับได้ %s</string>
@@ -1143,6 +1144,7 @@
     <string name="mv_tile_limit">ผู้ให้บริการของคุณปฏิเสธสตรีมเพิ่มเติม แพ็กเกจของคุณอาจอนุญาตให้ดูพร้อมกันได้น้อยกว่าจำนวนช่องที่มัลติวิวกำลังเล่น</string>
     <string name="mv_tile_hint">OK เพื่อดูตัวเลือก</string>
     <string name="mv_limit">อุปกรณ์นี้เล่นได้ %1$d ช่องพร้อมกัน</string>
+    <string name="mv_too_much">อุปกรณ์นี้เล่นทุกภาพพร้อมกันไม่ไหว นำออกหนึ่งภาพ หรือเลือกช่องที่คุณภาพต่ำลง</string>
     <string name="mv_menu_title">ช่องจอ %1$d · %2$s</string>
     <string name="mv_no_channels">ยังไม่มีช่องให้เลือก</string>
     <string name="mv_unavailable">อุปกรณ์นี้เล่นได้ทีละช่องเท่านั้น</string>

@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Мрежа</string>
     <string name="diag_vpn_on">VPN е включен</string>
     <string name="diag_stat_server">Сървър</string>
+    <string name="diag_stat_video">Видео</string>
     <string name="diag_stat_needs">Потокът изисква</string>
     <string name="diag_stat_arriving">Пристига с</string>
     <string name="diag_stat_link">връзката позволява %s</string>
@@ -1162,6 +1163,7 @@
     <string name="mv_tile_limit">Доставчикът ви отказа още един поток. Абонаментът ви може да позволява по-малко едновременни канали, отколкото пуска мултиекранът.</string>
     <string name="mv_tile_hint">OK за опции</string>
     <string name="mv_limit">Това устройство може да пуска %1$d канала едновременно.</string>
+    <string name="mv_too_much">Това устройство не смогва с всички картини. Премахнете една или изберете канали с по-ниско качество.</string>
     <string name="mv_menu_title">Прозорец %1$d · %2$s</string>
     <string name="mv_no_channels">Все още няма канали за избор.</string>
     <string name="mv_unavailable">Това устройство може да пуска само един канал наведнъж.</string>

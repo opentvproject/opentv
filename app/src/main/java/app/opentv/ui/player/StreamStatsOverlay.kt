@@ -29,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -77,9 +79,11 @@ private fun seconds(millis: Long): String = String.format(Locale.US, "%.1f s", m
  */
 @Composable
 fun StreamStatsOverlay(stats: LiveStats, modifier: Modifier = Modifier) {
+    // A phone held sideways has little height, but width to spare. Wider, the panel needs fewer lines.
+    val low = LocalConfiguration.current.screenHeightDp < 480
     Column(
         modifier
-            .widthIn(max = 380.dp)
+            .widthIn(max = if (low) 500.dp else 380.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(Color.Black.copy(alpha = 0.78f))
             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -106,6 +110,16 @@ fun StreamStatsOverlay(stats: LiveStats, modifier: Modifier = Modifier) {
             stringResource(R.string.diag_stat_server),
             listOf(stats.host, format, picture).filter { it.isNotBlank() }.joinToString(" · "),
         )
+        if (stats.picture.isNotEmpty()) {
+            StatRow(
+                stringResource(R.string.diag_stat_video),
+                pictureWords(stats, LocalView.current.display?.refreshRate),
+                // Every picture has its turn, a thirtieth of a second for example. This one was on for longer.
+                warn = (stats.pace?.longestMillis ?: 0) >= STANDS_STILL_MILLIS,
+                lines = 3,
+            )
+        }
+        if (stats.sound.isNotEmpty()) StatRow(stringResource(R.string.player_audio), stats.sound)
         StatRow(stringResource(R.string.diag_stat_needs), DiagnosticsVerdict.mbps(stats.bitrateBps))
         StatRow(
             stringResource(R.string.diag_stat_arriving),
@@ -145,8 +159,19 @@ fun StreamStatsOverlay(stats: LiveStats, modifier: Modifier = Modifier) {
     }
 }
 
+private const val STANDS_STILL_MILLIS = 250L
+
+/** "MPEG-2 · 29.97/s · max 34 ms · 59.94 Hz · c2.amlogic.mpeg2.decoder", with what the screen runs at before the decoder. */
+internal fun pictureWords(stats: LiveStats, screenHertz: Float?): String = listOfNotNull(
+    stats.picture,
+    stats.pace?.let { String.format(Locale.US, "%.2f/s", it.perSecond) },
+    stats.pace?.let { "max ${it.longestMillis} ms" },
+    screenHertz?.let { String.format(Locale.US, "%.2f Hz", it) },
+    stats.pictureDecoder,
+).joinToString(" · ")
+
 @Composable
-private fun StatRow(label: String, value: String, warn: Boolean = false) {
+private fun StatRow(label: String, value: String, warn: Boolean = false, lines: Int = 2) {
     Row(Modifier.padding(vertical = 1.dp)) {
         Text(
             label,
@@ -159,7 +184,7 @@ private fun StatRow(label: String, value: String, warn: Boolean = false) {
             color = if (warn) Color(0xFFFFB300) else Color.White,
             style = MaterialTheme.typography.bodySmall,
             fontFamily = FontFamily.Monospace,
-            maxLines = 2,
+            maxLines = lines,
             overflow = TextOverflow.Ellipsis,
         )
     }

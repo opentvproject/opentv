@@ -812,6 +812,7 @@
     <string name="diag_transport_other">Сеть</string>
     <string name="diag_vpn_on">VPN включён</string>
     <string name="diag_stat_server">Сервер</string>
+    <string name="diag_stat_video">Видео</string>
     <string name="diag_stat_needs">Потоку нужно</string>
     <string name="diag_stat_arriving">Поступает со скоростью</string>
     <string name="diag_stat_link">канал связи может %s</string>
@@ -1199,6 +1200,7 @@
     <string name="mv_tile_limit">Провайдер отклонил ещё один поток. Возможно, ваш тариф допускает меньше одновременных каналов, чем сейчас воспроизводит мультиэкран.</string>
     <string name="mv_tile_hint">OK — параметры</string>
     <string name="mv_limit">Это устройство может воспроизводить до %1$d каналов одновременно.</string>
+    <string name="mv_too_much">Устройство не справляется со всеми картинками сразу. Уберите одну или выберите каналы в более низком качестве.</string>
     <string name="mv_menu_title">Окно %1$d · %2$s</string>
     <string name="mv_no_channels">Пока не из чего выбрать: каналов нет.</string>
     <string name="mv_unavailable">Это устройство может воспроизводить только один канал одновременно.</string>

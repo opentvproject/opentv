@@ -656,6 +656,7 @@
     <string name="diag_transport_other">Red</string>
     <string name="diag_vpn_on">VPN activa</string>
     <string name="diag_stat_server">Servidor</string>
+    <string name="diag_stat_video">Vídeo</string>
     <string name="diag_stat_needs">La transmisión necesita</string>
     <string name="diag_stat_arriving">Llegando a</string>
     <string name="diag_stat_link">el enlace alcanza %s</string>
@@ -1161,6 +1162,7 @@
     <string name="mv_tile_limit">Tu proveedor rechazó otra transmisión. Puede que tu plan permita menos canales a la vez de los que Multiview está reproduciendo.</string>
     <string name="mv_tile_hint">OK para opciones</string>
     <string name="mv_limit">Este dispositivo puede reproducir %1$d canales a la vez.</string>
+    <string name="mv_too_much">Este dispositivo no puede con todas las imágenes a la vez. Quita una o elige canales de menor calidad.</string>
     <string name="mv_menu_title">Recuadro %1$d · %2$s</string>
     <string name="mv_no_channels">Todavía no hay canales para elegir.</string>
     <string name="mv_unavailable">Este dispositivo solo puede reproducir un canal a la vez.</string>

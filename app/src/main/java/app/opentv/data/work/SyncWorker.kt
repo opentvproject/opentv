@@ -19,8 +19,10 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import app.opentv.core.ServiceLocator
+import app.opentv.core.StartOfApp
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.migrateLiveHiddenCategories
+import app.opentv.diagnostics.CrashNotes
 import java.util.concurrent.TimeUnit
 
 /**
@@ -36,10 +38,26 @@ class SyncWorker(
 ) : CoroutineWorker(context, params) {
 
     // A partial failure is still a retry — but the user keeps everything already on disk.
-    override suspend fun doWork(): Result = when {
-        hadBetterWait(ServiceLocator.get(applicationContext), runAttemptCount, inputData) -> Result.retry()
-        refreshAll(applicationContext) -> Result.success()
-        else -> Result.retry()
+    override suspend fun doWork(): Result {
+        // Android may well have started the app for this alone.
+        StartOfApp.isOver()
+        return when {
+            hadBetterWait(ServiceLocator.get(applicationContext), runAttemptCount, inputData) -> Result.retry()
+            noted { refreshAll(applicationContext) } -> Result.success()
+            else -> Result.retry()
+        }
+    }
+
+    /** It is the most that the app does at once, so if the app ends unexpectedly it should be known. */
+    private inline fun noted(refresh: () -> Boolean): Boolean {
+        CrashNotes.refreshing = true
+        CrashNotes.leaveWord(applicationContext)
+        try {
+            return refresh()
+        } finally {
+            CrashNotes.refreshing = false
+            CrashNotes.leaveWord(applicationContext)
+        }
     }
 
     companion object {

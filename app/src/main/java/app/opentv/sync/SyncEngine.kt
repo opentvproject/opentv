@@ -304,18 +304,19 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
 
         val servers = mediaServers()
         val index = HashMap<String, String>()
+        // A server that was added twice has everything twice. The newest row counts, and so comes last.
         if (needChannels) {
-            for (c in graph.database.channels().allForMatching()) {
+            for (c in graph.database.channels().addresses()) {
                 index[SyncKeys.key(c.streamUrl, servers)] = c.streamUrl
             }
         }
         if (needMovies) {
-            for (m in graph.database.movies().all()) {
+            for (m in graph.database.movies().addresses().asReversed()) {
                 index[SyncKeys.key(m.streamUrl, servers)] = m.streamUrl
             }
         }
         if (needEpisodes) {
-            for (e in graph.database.episodes().all()) {
+            for (e in graph.database.episodes().addresses().asReversed()) {
                 index[SyncKeys.key(e.streamUrl, servers)] = e.streamUrl
             }
         }

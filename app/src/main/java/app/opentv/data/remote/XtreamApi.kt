@@ -15,15 +15,20 @@ import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.RadioMarks
+import java.io.IOException
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.json.DecodeSequenceMode
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -31,11 +36,14 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.decodeToSequence
 import kotlinx.serialization.json.jsonObject
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.ResponseBody
+import okio.ByteString.Companion.decodeHex
 
 /**
  * Client for the Xtream Codes "player API".
@@ -125,11 +133,14 @@ class XtreamApi(
     }
 
     suspend fun liveStreams(source: Source): List<Channel> = withContext(Dispatchers.IO) {
-        getJson(source, "get_live_streams").arrayOrEmpty.mapIndexedNotNull { index, element ->
-            val obj = element.jsonObjectOrNull ?: return@mapIndexedNotNull null
-            val streamId = obj["stream_id"].asStringOrNull ?: return@mapIndexedNotNull null
-            val name = obj["name"].asStringOrNull ?: return@mapIndexedNotNull null
-            Channel(
+        val channels = ArrayList<Channel>()
+        var index = -1
+        eachRow(source, "get_live_streams", categoryId = null, rowsOf = { it.arrayOrEmpty }) { element ->
+            index++
+            val obj = element.jsonObjectOrNull ?: return@eachRow
+            val streamId = obj["stream_id"].asStringOrNull ?: return@eachRow
+            val name = obj["name"].asStringOrNull ?: return@eachRow
+            channels += Channel(
                 sourceId = source.id,
                 streamId = streamId,
                 name = name,
@@ -146,6 +157,7 @@ class XtreamApi(
                 radio = RadioMarks.isRadioStream(obj["stream_type"].asStringOrNull),
             )
         }
+        channels
     }
 
     /**
@@ -155,23 +167,15 @@ class XtreamApi(
      * with nothing when asked for every title at once, yet answer category by category; see
      * [app.opentv.data.repo.fetchVodList].
      */
-    suspend fun movies(source: Source, categoryId: String? = null): List<Movie> = withContext(Dispatchers.IO) {
-        val body = try {
-            getJson(source, "get_vod_streams") { url ->
-                if (categoryId != null) url.addQueryParameter("category_id", categoryId)
-            }
-        } catch (e: XtreamException) {
-            // A panel without this action has nothing of this kind for the account.
-            if (e.notOffered) return@withContext emptyList()
-            throw e
-        }
-        var dropped = 0
-        val rows = vodListRows(body, "get_vod_streams").mapNotNull { element ->
-            val obj = element.jsonObjectOrNull ?: return@mapNotNull null.also { dropped++ }
+    suspend fun movies(source: Source, categoryId: String? = null): List<Movie> =
+        ArrayList<Movie>().also { all -> movies(source, categoryId) { all += it } }
+
+    /** The same list in parts, as it comes in. All of a large provider's films are too much for a small device's memory. */
+    suspend fun movies(source: Source, categoryId: String?, onPart: suspend (List<Movie>) -> Unit) =
+        titles(source, "get_vod_streams", categoryId, onPart) { obj ->
             // A row with no id cannot be played — there is nothing to put in its URL.
-            val streamId = (obj["stream_id"] ?: obj["id"]).asStringOrNull
-                ?: return@mapNotNull null.also { dropped++ }
-            val name = obj.titleOrNull() ?: return@mapNotNull null.also { dropped++ }
+            val streamId = (obj["stream_id"] ?: obj["id"]).asStringOrNull ?: return@titles null
+            val name = obj.titleOrNull() ?: return@titles null
             val extension = obj["container_extension"].asStringOrNull?.takeIf { it.isNotBlank() }
             Movie(
                 sourceId = source.id,
@@ -196,28 +200,17 @@ class XtreamApi(
                 tmdbId = obj["tmdb_id"].asStringOrNull ?: obj["tmdb"].asStringOrNull,
             )
         }
-        logDropped("get_vod_streams", dropped, rows.size)
-        rows
-    }
 
     /** The series list, whole or for one category. Same contract as [movies]. */
-    suspend fun series(source: Source, categoryId: String? = null): List<Series> = withContext(Dispatchers.IO) {
-        val body = try {
-            getJson(source, "get_series") { url ->
-                if (categoryId != null) url.addQueryParameter("category_id", categoryId)
-            }
-        } catch (e: XtreamException) {
-            // A panel without this action has nothing of this kind for the account.
-            if (e.notOffered) return@withContext emptyList()
-            throw e
-        }
-        var dropped = 0
-        val rows = vodListRows(body, "get_series").mapNotNull { element ->
-            val obj = element.jsonObjectOrNull ?: return@mapNotNull null.also { dropped++ }
+    suspend fun series(source: Source, categoryId: String? = null): List<Series> =
+        ArrayList<Series>().also { all -> series(source, categoryId) { all += it } }
+
+    /** As with films, in parts. */
+    suspend fun series(source: Source, categoryId: String?, onPart: suspend (List<Series>) -> Unit) =
+        titles(source, "get_series", categoryId, onPart) { obj ->
             // Most panels say series_id; a few reuse the plain "id" the info call takes.
-            val seriesId = (obj["series_id"] ?: obj["id"]).asStringOrNull
-                ?: return@mapNotNull null.also { dropped++ }
-            val name = obj.titleOrNull() ?: return@mapNotNull null.also { dropped++ }
+            val seriesId = (obj["series_id"] ?: obj["id"]).asStringOrNull ?: return@titles null
+            val name = obj.titleOrNull() ?: return@titles null
             Series(
                 sourceId = source.id,
                 seriesId = seriesId,
@@ -236,8 +229,38 @@ class XtreamApi(
                 tmdbId = obj["tmdb_id"].asStringOrNull ?: obj["tmdb"].asStringOrNull,
             )
         }
-        logDropped("get_series", dropped, rows.size)
-        rows
+
+    /** The films or series of a list, handed over [ROWS_AT_A_TIME] at a time. What [read] gives null for is left out. */
+    private suspend fun <T : Any> titles(
+        source: Source,
+        action: String,
+        categoryId: String?,
+        onPart: suspend (List<T>) -> Unit,
+        read: (JsonObject) -> T?,
+    ) = withContext(Dispatchers.IO) {
+        var part = ArrayList<T>()
+        var kept = 0
+        var dropped = 0
+        try {
+            eachRow(source, action, categoryId, rowsOf = { vodListRows(it, action) }) { element ->
+                val title = element.jsonObjectOrNull?.let(read)
+                if (title == null) {
+                    dropped++
+                    return@eachRow
+                }
+                kept++
+                part += title
+                if (part.size == ROWS_AT_A_TIME) {
+                    onPart(part)
+                    part = ArrayList()
+                }
+            }
+        } catch (e: XtreamException) {
+            // A panel without this action has nothing of this kind for the account.
+            if (!e.notOffered) throw e
+        }
+        if (part.isNotEmpty()) onPart(part)
+        logDropped(action, dropped, kept)
     }
 
     /**
@@ -551,14 +574,80 @@ class XtreamApi(
         source: Source,
         action: String?,
         extra: (HttpUrl.Builder) -> Unit = {},
-    ): JsonElement {
+    ): JsonElement = answer(http, source, action, extra) { parsed(it.string()) }
+
+    /**
+     * Hands over the rows of a list one after the other, while the rest is still on its way. A large
+     * provider sends 25 MB of films. In memory as a whole they took more than ten times that, and on a
+     * television with little of it Android closes the app then, in the middle of a programme. (#236)
+     *
+     * Only a plain array can be read like that. It is what a panel is meant to send, and nearly all do.
+     * Anything else has to be there as a whole before [rowsOf] can tell what its rows are.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    private suspend inline fun eachRow(
+        source: Source,
+        action: String,
+        categoryId: String?,
+        rowsOf: (JsonElement) -> List<JsonElement>,
+        row: (JsonElement) -> Unit,
+    ) {
+        val inCategory = { url: HttpUrl.Builder ->
+            if (categoryId != null) url.addQueryParameter("category_id", categoryId)
+        }
+        answer(lists, source, action, inCategory) { body ->
+            if (body.isArray()) {
+                val rows = orNoCatalogue {
+                    json.decodeToSequence(body.byteStream(), JsonElement.serializer(), DecodeSequenceMode.ARRAY_WRAPPED).iterator()
+                }
+                while (orNoCatalogue { rows.hasNext() }) {
+                    currentCoroutineContext().ensureActive()
+                    row(orNoCatalogue { rows.next() })
+                }
+            } else {
+                rowsOf(parsed(body.string())).forEach(row)
+            }
+        }
+    }
+
+    /** The rows are stored while they come in. On a slow device that may take longer than other requests are given. */
+    private val lists: OkHttpClient by lazy { http.newBuilder().callTimeout(30, TimeUnit.MINUTES).build() }
+
+    private fun parsed(text: String): JsonElement {
+        if (text.isBlank()) throw XtreamException("The server returned an empty response.")
+        return orNoCatalogue { json.parseToJsonElement(text) }
+    }
+
+    private inline fun <T> orNoCatalogue(read: () -> T): T = try {
+        read()
+    } catch (e: IOException) {
+        // The connection, and not what came through it.
+        throw e
+    } catch (e: Exception) {
+        // Panels behind a captive portal or Cloudflare return HTML here. Saying
+        // "not valid JSON" is useless to a user; say what it probably means.
+        throw XtreamException(
+            "The server replied with something that is not a valid catalogue. " +
+                "Check the address and port are correct.",
+            e,
+        )
+    }
+
+    /** Asks the panel, and lets [read] have its answer. Throws if it turns the request down. */
+    private inline fun <T> answer(
+        client: OkHttpClient,
+        source: Source,
+        action: String?,
+        extra: (HttpUrl.Builder) -> Unit,
+        read: (ResponseBody) -> T,
+    ): T {
         val builder = endpoint(source, "player_api.php").newBuilder()
             .addQueryParameter("username", source.username.orEmpty())
             .addQueryParameter("password", source.password.orEmpty())
         if (action != null) builder.addQueryParameter("action", action)
         extra(builder)
 
-        http.newCall(request(source, builder.build())).execute().use { response ->
+        client.newCall(request(source, builder.build())).execute().use { response ->
             if (!response.isSuccessful) {
                 // Only a 404 is worth a second request: it is the one code that means two
                 // different things, and only the address itself can tell them apart.
@@ -571,19 +660,7 @@ class XtreamApi(
                     notOffered = response.code == 404 && rootStatus != null && rootStatus < 500,
                 )
             }
-            val text = response.body?.string().orEmpty()
-            if (text.isBlank()) throw XtreamException("The server returned an empty response.")
-            return try {
-                json.parseToJsonElement(text)
-            } catch (e: Exception) {
-                // Panels behind a captive portal or Cloudflare return HTML here. Saying
-                // "not valid JSON" is useless to a user; say what it probably means.
-                throw XtreamException(
-                    "The server replied with something that is not a valid catalogue. " +
-                        "Check the address and port are correct.",
-                    e,
-                )
-            }
+            return read(response.body)
         }
     }
 
@@ -674,6 +751,35 @@ class XtreamApi(
 }
 
 // ---- List shapes ---------------------------------------------------------------------------
+
+/**
+ * How many films or series are handed over at once. As many are stored in one go, after which every open page
+ * that shows some of them reads its own again. With fewer at a time, that is most of the work.
+ */
+internal const val ROWS_AT_A_TIME = 4_000
+
+/** What some panels put in front of their answer, to say that it is in UTF-8. */
+private val UTF8_MARK = "efbbbf".decodeHex()
+
+/**
+ * Whether an array follows, in letters that can be read while they come in. That is UTF-8, which JSON is
+ * always in, unless a panel says otherwise. Takes the [UTF8_MARK] away.
+ */
+private fun ResponseBody.isArray(): Boolean {
+    val letters = contentType()?.charset() ?: Charsets.UTF_8
+    if (letters != Charsets.UTF_8 && letters != Charsets.US_ASCII) return false
+    val text = source()
+    if (text.rangeEquals(0, UTF8_MARK)) text.skip(UTF8_MARK.size.toLong())
+    val ahead = text.peek()
+    while (!ahead.exhausted()) {
+        when (ahead.readByte().toInt().toChar()) {
+            ' ', '\t', '\r', '\n' -> continue
+            '[' -> return true
+            else -> return false
+        }
+    }
+    return false
+}
 
 /** Field names panels have been seen to wrap a list in, instead of answering with the list. */
 private val LIST_WRAPPER_KEYS = listOf("data", "result", "results", "items", "list", "streams", "movies", "series")

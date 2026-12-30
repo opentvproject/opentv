@@ -790,6 +790,7 @@
     <string name="diag_transport_other">नेटवर्क</string>
     <string name="diag_vpn_on">VPN चालू</string>
     <string name="diag_stat_server">सर्वर</string>
+    <string name="diag_stat_video">वीडियो</string>
     <string name="diag_stat_needs">स्ट्रीम को चाहिए</string>
     <string name="diag_stat_arriving">आ रही है</string>
     <string name="diag_stat_link">लिंक %s तक दे सकता है</string>
@@ -1162,6 +1163,7 @@
     <string name="mv_tile_limit">आपके प्रदाता ने एक और स्ट्रीम देने से मना कर दिया। हो सकता है आपका प्लान एक साथ उतने चैनलों की अनुमति न दे जितने मल्टीव्यू चला रहा है।</string>
     <string name="mv_tile_hint">विकल्पों के लिए OK</string>
     <string name="mv_limit">यह डिवाइस एक साथ %1$d चैनल चला सकता है।</string>
+    <string name="mv_too_much">यह डिवाइस सभी तस्वीरें एक साथ नहीं चला पा रहा है। एक हटाएँ, या कम क्वालिटी वाले चैनल चुनें।</string>
     <string name="mv_menu_title">टाइल %1$d · %2$s</string>
     <string name="mv_no_channels">अभी चुनने के लिए कोई चैनल नहीं है।</string>
     <string name="mv_unavailable">यह डिवाइस एक बार में सिर्फ़ एक चैनल चला सकता है।</string>

@@ -790,6 +790,7 @@
     <string name="diag_transport_other">شبکه</string>
     <string name="diag_vpn_on">VPN روشن</string>
     <string name="diag_stat_server">سرور</string>
+    <string name="diag_stat_video">ویدیو</string>
     <string name="diag_stat_needs">نیاز پخش</string>
     <string name="diag_stat_arriving">سرعت دریافت</string>
     <string name="diag_stat_link">ظرفیت اتصال %s</string>
@@ -1162,6 +1163,7 @@
     <string name="mv_tile_limit">ارائه‌دهنده شما جریان دیگری را نپذیرفت. ممکن است اشتراک شما کانال‌های هم‌زمان کمتری از آنچه نمای چندگانه پخش می‌کند مجاز بداند.</string>
     <string name="mv_tile_hint">OK برای گزینه‌ها</string>
     <string name="mv_limit">این دستگاه می‌تواند %1$d کانال را هم‌زمان پخش کند.</string>
+    <string name="mv_too_much">این دستگاه از پس همه تصویرها با هم برنمی‌آید. یکی را حذف کنید یا کانال‌هایی با کیفیت پایین‌تر انتخاب کنید.</string>
     <string name="mv_menu_title">کاشی %1$d · %2$s</string>
     <string name="mv_no_channels">هنوز کانالی برای انتخاب نیست.</string>
     <string name="mv_unavailable">این دستگاه فقط می‌تواند یک کانال را در هر لحظه پخش کند.</string>

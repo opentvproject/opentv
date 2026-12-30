@@ -801,6 +801,7 @@
     <string name="diag_transport_other">Mreža</string>
     <string name="diag_vpn_on">VPN uključen</string>
     <string name="diag_stat_server">Poslužitelj</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Stream treba</string>
     <string name="diag_stat_arriving">Stiže brzinom</string>
     <string name="diag_stat_link">veza može %s</string>
@@ -1181,6 +1182,7 @@
     <string name="mv_tile_limit">Vaš pružatelj usluga odbio je još jedan stream. Vaša pretplata možda dopušta manje kanala odjednom nego što Multiview reproducira.</string>
     <string name="mv_tile_hint">OK za opcije</string>
     <string name="mv_limit">Najveći broj kanala koje ovaj uređaj može reproducirati odjednom: %1$d.</string>
+    <string name="mv_too_much">Ovaj uređaj ne može pratiti sve slike. Uklonite jednu ili odaberite kanale niže kvalitete.</string>
     <string name="mv_menu_title">Prozor %1$d · %2$s</string>
     <string name="mv_no_channels">Još nema kanala za odabir.</string>
     <string name="mv_unavailable">Ovaj uređaj može reproducirati samo jedan kanal odjednom.</string>
