@@ -7,9 +7,11 @@ package app.opentv.ui.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -21,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,11 +39,15 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import app.opentv.R
+import app.opentv.core.PipState
+import app.opentv.core.ServiceLocator
+import app.opentv.player.VideoStarting
 
 /** Length of the parental PIN: the same four digits Settings → Parental controls asks for. */
 internal const val PIN_LENGTH = 4
@@ -169,6 +176,44 @@ internal fun SetPinDialog(intro: String, onSet: (String) -> Unit, onCancel: () -
 internal fun EnterPinDialog(title: String, subtitle: String?, onSubmit: (String) -> Boolean, onCancel: () -> Unit) {
     Dialog(onDismissRequest = onCancel) {
         PinPad(title = title, subtitle = subtitle, onSubmit = onSubmit, onCancel = onCancel)
+    }
+}
+
+/**
+ * [content], once the PIN has been given. Until then nothing of it is there, so nothing plays. It is for this
+ * once: whoever comes back to the page is asked again, as for a locked channel after another one.
+ *
+ * @param lock what the viewer is told. Empty if nobody has to give the PIN.
+ * @param key of what the page shows. If something else takes its place, that is asked for anew.
+ */
+@Composable
+internal fun PinFirst(lock: String, key: String, onCancel: () -> Unit, content: @Composable () -> Unit) {
+    var open by remember(key) { mutableStateOf(lock.isEmpty()) }
+    if (open) {
+        content()
+        return
+    }
+    val graph = ServiceLocator.get(LocalContext.current)
+    LaunchedEffect(key) {
+        // What was on until now goes all the same. It was left so that a recording has the account's one
+        // stream to itself, and the question may wait there all night.
+        graph.stopLiveVideo()
+        VideoStarting.announce()
+    }
+    var asks by remember(key) { mutableStateOf(true) }
+    Box(Modifier.fillMaxSize().background(Color.Black))
+    if (asks && !PipState.inPip.collectAsState().value) {
+        val enter = stringResource(R.string.parental_enter_pin)
+        EnterPinDialog(
+            title = lock,
+            subtitle = enter.takeIf { it != lock },
+            onSubmit = { pin -> graph.settings.verifyPin(pin).also { if (it) open = true } },
+            onCancel = {
+                // Not while the page fades away: it would take another press meant for the page below.
+                asks = false
+                onCancel()
+            },
+        )
     }
 }
 

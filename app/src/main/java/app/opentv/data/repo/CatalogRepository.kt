@@ -55,6 +55,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
@@ -294,32 +296,67 @@ class CatalogRepository(
     fun searchChannelsIncludingHidden(query: String): Flow<List<Channel>> =
         searchChannels(query, includeHidden = true, flowOf(null))
 
-    private fun searchChannels(query: String, includeHidden: Boolean, rules: Flow<VisibleChannels?>): Flow<List<Channel>> =
-        channelDao.searchLoose(SearchFold.likePattern(query), query.trim(), includeHidden, SEARCH_LOOSE_LIMIT)
+    private fun searchChannels(query: String, includeHidden: Boolean, rules: Flow<VisibleChannels?>): Flow<List<Channel>> {
+        val matches = SearchFold.matcher(query)
+        return channelDao.searchLoose(SearchFold.likePattern(query), query.trim(), includeHidden, SEARCH_LOOSE_LIMIT)
             .combine(rules) { rows, visible ->
-                rows.asSequence()
-                    .filter { visible == null || visible.lists(it) }
-                    .filter { SearchFold.matches(it.displayName, query) || SearchFold.matches(it.name, query) }
+                val context = currentCoroutineContext()
+                val ids = rows.asSequence()
+                    .onEach { context.ensureActive() }
+                    .filter { visible == null || visible.lists(it.sourceId, it.categoryId) }
+                    .filter { matches(it.displayName) || matches(it.name) }
+                    .map { it.id }
                     .take(SEARCH_LIMIT).toList()
+                // Records may have changed since the candidate read; recheck names and visibility.
+                val found = (if (ids.isEmpty()) emptyList() else channelDao.searchByIds(ids, includeHidden))
+                    .filter { (visible == null || visible.lists(it)) && (matches(it.displayName) || matches(it.name)) }
+                    .associateBy { it.id }
+                ids.mapNotNull(found::get)
             }
+            .flowOn(Dispatchers.Default)
+    }
 
     // A category of films or shows that the viewer has hidden is left out (#145), unless the caller asks
     // for it: Search has a box for that.
     @OptIn(ExperimentalCoroutinesApi::class)
-    fun searchMovies(query: String, includeHiddenCategories: Boolean = false): Flow<List<Movie>> =
-        whenSectionOn(settings.moviesEnabled) {
+    fun searchMovies(query: String, includeHiddenCategories: Boolean = false): Flow<List<Movie>> {
+        val matches = SearchFold.matcher(query)
+        return whenSectionOn(settings.moviesEnabled) {
             (if (includeHiddenCategories) flowOf("") else observeClosedTitles(StreamKind.MOVIE))
-                .flatMapLatest { closed -> movieDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, SEARCH_LOOSE_LIMIT) }
-                .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
+                .flatMapLatest { closed ->
+                    movieDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, SEARCH_LOOSE_LIMIT)
+                        .map { rows ->
+                            val context = currentCoroutineContext()
+                            val ids = rows.asSequence().onEach { context.ensureActive() }
+                                .filter { matches(it.name) }.map { it.id }.take(SEARCH_LIMIT).toList()
+                            val found = (if (ids.isEmpty()) emptyList() else movieDao.searchByIds(ids, closed))
+                                .filter { matches(it.name) }.associateBy { it.id }
+                            ids.mapNotNull(found::get)
+                        }
+                }
+                .flowOn(Dispatchers.Default)
         }
+    }
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    fun searchSeries(query: String, includeHiddenCategories: Boolean = false): Flow<List<Series>> =
-        whenSectionOn(settings.seriesEnabled) {
+    fun searchSeries(query: String, includeHiddenCategories: Boolean = false): Flow<List<Series>> {
+        val matches = SearchFold.matcher(query)
+        return whenSectionOn(settings.seriesEnabled) {
             (if (includeHiddenCategories) flowOf("") else observeClosedTitles(StreamKind.SERIES))
-                .flatMapLatest { closed -> seriesDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, SEARCH_LOOSE_LIMIT) }
-                .map { rows -> rows.asSequence().filter { SearchFold.matches(it.name, query) }.take(SEARCH_LIMIT).toList() }
+                .flatMapLatest { closed ->
+                    seriesDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, SEARCH_LOOSE_LIMIT)
+                        .map { rows ->
+                            val context = currentCoroutineContext()
+                            val ids = rows.asSequence().onEach { context.ensureActive() }
+                                .filter { matches(it.name) }.map { it.id }.take(SEARCH_LIMIT).toList()
+                            val found = (if (ids.isEmpty()) emptyList() else seriesDao.searchByIds(ids, closed))
+                                .filter { matches(it.name) }.associateBy { it.id }
+                            ids.mapNotNull(found::get)
+                        }
+                }
+                .flowOn(Dispatchers.Default)
         }
+    }
 
     /** [results] while the section is on, nothing while it is off; follows the switch live. */
     @OptIn(ExperimentalCoroutinesApi::class)

@@ -67,21 +67,26 @@ object GuideSearch {
         for (channel in channels) {
             for (id in channel.epgCandidates.distinct()) byGuideId.getOrPut(id) { ArrayList() } += channel
         }
+        val carriersByGuideId = byGuideId.mapValues { (_, carriers) ->
+            carriers.distinctBy { it.groupKey.ifBlank { "id:${it.id}" } }
+                .sortedWith(compareByDescending<Channel> { it.favourite }.thenBy { it.sortIndex }.thenBy { it.shownName })
+        }
         return programmes
             .distinctBy { it.epgChannelId to it.startUtcMillis }
             .mapNotNull { programme ->
-                val carriers = byGuideId[programme.epgChannelId].orEmpty()
-                    .distinctBy { it.groupKey.ifBlank { "id:${it.id}" } }
-                    .sortedWith(compareByDescending<Channel> { it.favourite }.thenBy { it.sortIndex }.thenBy { it.shownName })
-                if (carriers.isEmpty()) null else Hit(programme, carriers)
+                val carriers = carriersByGuideId[programme.epgChannelId].orEmpty()
+                if (carriers.isEmpty()) null else RankedHit(Hit(programme, carriers), relevance(q, programme))
             }
             .sortedWith(
-                compareBy<Hit> { relevance(q, it.programme) }
-                    .thenBy { if (it.programme.isLiveAt(nowUtcMillis)) 0 else 1 }
-                    .thenBy { it.programme.startUtcMillis },
+                compareBy<RankedHit> { it.relevance }
+                    .thenBy { if (it.hit.programme.isLiveAt(nowUtcMillis)) 0 else 1 }
+                    .thenBy { it.hit.programme.startUtcMillis },
             )
             .take(limit)
+            .map { it.hit }
     }
+
+    private data class RankedHit(val hit: Hit, val relevance: Int)
 
     /** 0 = title starts with the words, 1 = title contains them, 2 = only the description does. */
     internal fun relevance(lowerQuery: String, programme: Programme): Int {

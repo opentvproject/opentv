@@ -58,7 +58,9 @@ data class VisibleChannels internal constructor(
      * For a list that keeps the channels locked one by one: there it is the picture and sound that wait
      * for the PIN (#126). [shows] leaves those out as well.
      */
-    fun lists(channel: Channel): Boolean = isOpen(channel.sourceId, channel.categoryId)
+    fun lists(channel: Channel): Boolean = lists(channel.sourceId, channel.categoryId)
+
+    fun lists(sourceId: Long, categoryId: String?): Boolean = isOpen(sourceId, categoryId)
 
     fun shows(channel: Channel): Boolean = shows(channel.sourceId, channel.categoryId, channel.streamId)
 

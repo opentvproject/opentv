@@ -7,12 +7,17 @@ package app.opentv.ui.cast
 
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,14 +35,18 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.CastConnected
+import androidx.compose.material.icons.filled.FastForward
+import androidx.compose.material.icons.filled.FastRewind
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -61,6 +70,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
@@ -73,10 +83,13 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.ViewCompat
 import app.opentv.R
 import app.opentv.cast.CastDevice
+import app.opentv.cast.CastManager
 import app.opentv.cast.CastPlayerState
 import app.opentv.cast.CastState
+import app.opentv.cast.CastStatus
 import app.opentv.core.ServiceLocator
 import app.opentv.pairing.PairingHttp
+import app.opentv.player.SEEK_INCREMENT_MILLIS
 import kotlinx.coroutines.delay
 
 /**
@@ -209,29 +222,40 @@ fun parseLanAddress(text: String): String? {
 
 /**
  * Covers the player while its picture is on the television instead: what is playing and where,
- * pause and seek, and the way back. Draws nothing when nothing is being cast.
+ * pause and seek, subtitles, and the way back. Draws nothing when nothing is being cast.
  *
  * The way back is the state itself: when it returns to idle, however that happens (stopped
  * here, stopped from the notification, the film ending, the message dismissed), the screen
  * underneath notices and carries on. See [CastReturn].
+ *
+ * @param film where the subtitles of a film come from. A channel only has those that are in it.
+ * @param onTap a touch beside everything that can be touched.
  */
 @Composable
-fun CastOverlay(state: CastState) {
+internal fun CastOverlay(
+    state: CastState,
+    sheet: CastSheet = remember { CastSheet() },
+    film: SubtitlesAway? = null,
+    onTap: () -> Unit = { sheet.close() },
+) {
+    LaunchedEffect(state is CastState.Casting) { if (state !is CastState.Casting) sheet.close() }
     if (state is CastState.Idle) return
     val context = LocalContext.current
     val manager = remember { ServiceLocator.get(context).castManager }
 
-    Box(
+    BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(Color(0xF2101418))
+            .background(Color(0xFF101418))
             // Swallows touches so the hidden player's gestures don't fire underneath.
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onTap)
             .testTag("cast-overlay"),
         contentAlignment = Alignment.Center,
     ) {
+        // A phone held sideways. Everything has to fit without anybody having to look for it.
+        val isLow = maxHeight < LOW
         Column(
-            Modifier.widthIn(max = 520.dp).padding(24.dp),
+            Modifier.widthIn(max = if (isLow) 760.dp else 520.dp).verticalScroll(rememberScrollState()).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             when (state) {
@@ -249,7 +273,10 @@ fun CastOverlay(state: CastState) {
                     Spacer(Modifier.height(20.dp))
                     OutlinedButton(onClick = { manager.stop() }) { Text(stringResource(android.R.string.cancel)) }
                 }
-                is CastState.Casting -> Casting(state, onStop = { manager.stop() })
+                is CastState.Casting -> Casting(
+                    state, manager, isLow,
+                    onSubtitles = { sheet.page = CastSheet.Page.SUBTITLES }.takeIf { film != null || state.status.ownTexts.isNotEmpty() },
+                )
                 is CastState.Failed -> {
                     Icon(Icons.Filled.Cast, contentDescription = null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(40.dp))
                     Spacer(Modifier.height(14.dp))
@@ -262,24 +289,32 @@ fun CastOverlay(state: CastState) {
                 CastState.Idle -> Unit
             }
         }
+        if (state is CastState.Casting) {
+            CastSubtitleSheet(state, sheet, film, Modifier.align(Alignment.CenterEnd))
+            val unreadable = manager.subtitles.collectAsState().value.unreadable
+            LaunchedEffect(unreadable) {
+                if (unreadable != null) Toast.makeText(context, context.getString(R.string.cast_subtitles_failed, state.device.name), Toast.LENGTH_LONG).show()
+            }
+        }
     }
 }
 
 @Composable
-private fun Casting(state: CastState.Casting, onStop: () -> Unit) {
-    val context = LocalContext.current
-    val manager = remember { ServiceLocator.get(context).castManager }
+private fun Casting(state: CastState.Casting, manager: CastManager, isLow: Boolean, onSubtitles: (() -> Unit)?) {
     val status = state.status
-    Icon(Icons.Filled.CastConnected, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
-    Spacer(Modifier.height(12.dp))
+    if (!isLow) {
+        Icon(Icons.Filled.CastConnected, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
+        Spacer(Modifier.height(12.dp))
+    }
     Text(state.title, color = Color.White, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
     Spacer(Modifier.height(4.dp))
     Text(stringResource(R.string.cast_playing_on, state.device.name), color = Color.White.copy(alpha = 0.75f), textAlign = TextAlign.Center)
 
-    val duration = status.durationSeconds
-    if (!state.live && duration != null && duration > 0) {
+    val duration = status.durationSeconds?.takeIf { it > 0 && !state.live }
+    if (duration != null) {
         var scrub by remember { mutableFloatStateOf(-1f) }
-        val shown = if (scrub >= 0f) scrub else status.positionSeconds.toFloat().coerceIn(0f, duration.toFloat())
+        val goingTo by manager.goingTo.collectAsState()
+        val shown = if (scrub >= 0f) scrub else (goingTo ?: status.positionSeconds).toFloat().coerceIn(0f, duration.toFloat())
         Spacer(Modifier.height(14.dp))
         Slider(
             value = shown,
@@ -298,20 +333,15 @@ private fun Casting(state: CastState.Casting, onStop: () -> Unit) {
     }
 
     Spacer(Modifier.height(16.dp))
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        val paused = status.playerState == CastPlayerState.PAUSED
-        FilledIconButton(onClick = { manager.togglePause() }, modifier = Modifier.size(56.dp).testTag("cast-pause")) {
-            if (status.playerState == CastPlayerState.BUFFERING) {
-                CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = Color.White)
-            } else {
-                Icon(
-                    if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
-                    contentDescription = stringResource(if (paused) R.string.common_play else R.string.player_pause),
-                )
-            }
+    if (isLow || duration == null && onSubtitles == null) {
+        Buttons {
+            Transport(status, manager, movable = duration != null, it)
+            OtherButtons(manager, onSubtitles, it)
         }
-        Spacer(Modifier.width(20.dp))
-        OutlinedButton(onClick = onStop, modifier = Modifier.testTag("cast-stop")) { Text(stringResource(R.string.cast_stop)) }
+    } else {
+        Buttons { Transport(status, manager, movable = duration != null, it) }
+        Spacer(Modifier.height(16.dp))
+        Buttons { OtherButtons(manager, onSubtitles, it) }
     }
     Spacer(Modifier.height(16.dp))
     var volume by remember { mutableStateOf<Double?>(null) }
@@ -338,6 +368,52 @@ private fun Casting(state: CastState.Casting, onStop: () -> Unit) {
         }
     }
 }
+
+/** In a row, or in two where the words are long and the phone is narrow. Each button has to have the modifier that it is given. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Buttons(content: @Composable (Modifier) -> Unit) = FlowRow(
+    horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
+    verticalArrangement = Arrangement.spacedBy(10.dp),
+) { content(Modifier.align(Alignment.CenterVertically)) }
+
+/** @param movable whether there is any going back and forward in it. */
+@Composable
+private fun Transport(status: CastStatus, manager: CastManager, movable: Boolean, modifier: Modifier) {
+    if (movable) SkipButton(Icons.Filled.FastRewind, R.string.player_rewind, "cast-back", modifier) { manager.skip(-SKIP_SECONDS) }
+    val paused = status.playerState == CastPlayerState.PAUSED
+    FilledIconButton(onClick = { manager.togglePause() }, modifier = modifier.size(56.dp).testTag("cast-pause")) {
+        if (status.playerState == CastPlayerState.BUFFERING) {
+            CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = Color.White)
+        } else {
+            Icon(
+                if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                contentDescription = stringResource(if (paused) R.string.common_play else R.string.player_pause),
+            )
+        }
+    }
+    if (movable) SkipButton(Icons.Filled.FastForward, R.string.player_forward, "cast-forward", modifier) { manager.skip(SKIP_SECONDS) }
+}
+
+@Composable
+private fun SkipButton(icon: ImageVector, @StringRes label: Int, tag: String, modifier: Modifier, onClick: () -> Unit) =
+    IconButton(onClick, modifier.size(56.dp).testTag(tag)) {
+        Icon(icon, contentDescription = stringResource(label), tint = Color.White, modifier = Modifier.size(32.dp))
+    }
+
+@Composable
+private fun OtherButtons(manager: CastManager, onSubtitles: (() -> Unit)?, modifier: Modifier) {
+    if (onSubtitles != null) OutlinedButton(onSubtitles, modifier.testTag("cast-subtitles")) {
+        Icon(Icons.Filled.Subtitles, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(R.string.player_subtitles))
+    }
+    OutlinedButton(onClick = { manager.stop() }, modifier = modifier.testTag("cast-stop")) { Text(stringResource(R.string.cast_stop)) }
+}
+
+/** As far as the same buttons go on the phone. */
+private const val SKIP_SECONDS = SEEK_INCREMENT_MILLIS / 1_000.0
+private val LOW = 440.dp
 
 /**
  * Hands over the phone's volume keys for as long as this is on the screen. A press that [onPress]

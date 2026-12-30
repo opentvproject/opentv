@@ -6,6 +6,11 @@
 package app.opentv.ui.channels
 
 import androidx.compose.runtime.Immutable
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.time.Instant
+import java.time.ZoneId
+import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
@@ -23,6 +28,26 @@ object GuideClock {
      * that wakes exactly on the boundary waits a full minute rather than spinning.
      */
     fun millisUntilNextMinute(millis: Long): Long = MINUTE_MILLIS - Math.floorMod(millis, MINUTE_MILLIS)
+}
+
+/**
+ * The days on the guide's time line. Past midnight, or a few days ahead, a time alone doesn't say which day it belongs
+ * to, so every time that isn't today's has its date beside it (#233).
+ */
+object GuideDays {
+    /** The local day [millis] falls on, as a number: it stays the same until midnight, and so does what is made of it. */
+    fun dayOf(millis: Long, zone: ZoneId = ZoneId.systemDefault()): Long =
+        Instant.ofEpochMilli(millis).atZone(zone).toLocalDate().toEpochDay()
+
+    /**
+     * A date as it is written in [locale], from the longest to the shortest: "Wed, 30 Dec", "Wed 30", "30/12". The
+     * patterns are the system's. Should one have a letter in it that the formatter doesn't know, a plain one has to do.
+     */
+    fun forms(locale: Locale): List<DateFormat> =
+        listOf("EEEdMMM" to "EEE d MMM", "EEEd" to "EEE d", "dM" to "d/M").map { (parts, plain) ->
+            runCatching { SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, parts), locale) }
+                .getOrElse { SimpleDateFormat(plain, locale) }
+        }
 }
 
 /**

@@ -35,6 +35,9 @@ internal object StreamFormat {
         /** Open the same address again, declared as HLS. */
         RETRY_AS_HLS,
 
+        /** A live playlist address returned media. Let the progressive extractors inspect it. */
+        RETRY_AS_PROGRESSIVE,
+
         /** Reconnect the same way: the provider may have dropped us. */
         RESTART,
 
@@ -75,6 +78,7 @@ internal object StreamFormat {
      * @param isHlsFallback the failing item was already the retry as HLS.
      * @param wasOn a broadcast that has been playing from this address. Whatever comes in its place now
      *   says nothing about its format: the server isn't back yet.
+     * @param allowProgressive the failing item is a direct live channel that has yet to start.
      */
     fun recoveryFor(
         errorCode: Int,
@@ -82,13 +86,18 @@ internal object StreamFormat {
         declaredMimeType: String?,
         isHlsFallback: Boolean = false,
         wasOn: Boolean = false,
+        allowProgressive: Boolean = false,
     ): Recovery {
         // A tuner said what is wrong, and asking again would only get the same answer.
         if (PlaybackErrors.describeTuner(PlaybackErrors.tunerReason(cause)) != null) return Recovery.GIVE_UP
         if (wasOn) return Recovery.RESTART
-        // Read as HLS it could not be parsed either: the stream is neither, and reading it again
-        // either way gives the same bytes.
-        if (isHlsFallback && isParsingError(errorCode, cause)) return Recovery.GIVE_UP
+        // Both readings have failed. Never bounce from one format fallback into the other.
+        val alreadyRetried = isHlsFallback || declaredMimeType == MimeTypes.VIDEO_MP2T
+        if (alreadyRetried && isParsingError(errorCode, cause)) return Recovery.GIVE_UP
+        // A live playlist address can redirect straight to the broadcast (#216).
+        if (allowProgressive && declaredMimeType == MimeTypes.APPLICATION_M3U8 &&
+            errorCode == PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED
+        ) return Recovery.RETRY_AS_PROGRESSIVE
         if (!isUnsupportedContainer(errorCode, cause)) return Recovery.RESTART
         // Nothing recognised the bytes as a file. If we guessed, the likeliest reason is an HLS
         // playlist behind an address with no extension: try once more as HLS. If the type was

@@ -41,6 +41,14 @@
     <string name="guide_no_external_player">Ulkoista soitinta ei ole asennettu</string>
     <string name="guide_record_now_playing">●  Tallenna nyt käynnissä oleva</string>
     <string name="guide_later_header">Myöhemmin — tallenna tai muistuta</string>
+    <string name="guide_hide_channel">Piilota kanava</string>
+    <string name="guide_hide_confirm_title">Piilotetaanko %1$s?</string>
+    <string name="guide_hide_confirm_favourite">Se on yksi suosikeistasi, joten se poistuu myös Suosikeista.</string>
+    <string name="guide_hide_confirm_recording">Tallennat sitä parhaillaan. Piilottaminen ei pysäytä tallennusta.</string>
+    <string name="guide_hide_confirm_action">Piilota silti</string>
+    <string name="guide_channel_hidden">%1$s piilotettu kategoriasta %2$s. Nyt kanavalla %3$s. Palauta se kohdasta Asetukset → Kanavat.</string>
+    <string name="guide_channel_hidden_no_category">%1$s piilotettu. Nyt kanavalla %2$s. Palauta se kohdasta Asetukset → Kanavat.</string>
+    <string name="guide_channel_hidden_last">%1$s piilotettu. Palauta se kohdasta Asetukset → Kanavat.</string>
     <string name="guide_no_info">Ei opastietoja</string>
     <string name="guide_next_prefix">Seuraavaksi  %1$s  %2$s</string>
     <string name="guide_loading_channels">Ladataan kanaviasi</string>
@@ -119,6 +127,16 @@
     <string name="player_aspect_fill">Täytä</string>
     <string name="player_aspect_stretch">Venytä</string>
     <string name="player_aspect_ratio_title">Kuvasuhde</string>
+    <string name="player_skipped_title">Ohitettiin %1$s</string>
+    <string name="player_skipped_body">Kanava ei käynnistynyt.</string>
+    <string name="player_skipped_copy_title">Vaihdettu toiseen kopioon</string>
+    <string name="player_skipped_copy_body">Edellinen ei käynnistynyt.</string>
+    <string name="player_decoder_title">Tämän kanavan dekooderi</string>
+    <string name="player_decoder_default">Kuten asetuksissa</string>
+    <string name="player_decoder_hardware">Laitteisto</string>
+    <string name="player_decoder_software">Ohjelmisto</string>
+    <string name="player_decoder_note">Kanavalle, joka nykii tai jonka kuva on väärä. Kanava käynnistyy uudelleen, kun muutat tätä. Jos laitteesi ei pysty toistamaan sitä näin, se käyttää toista dekooderia.</string>
+    <string name="player_decoder_now">Käytössä nyt: %1$s</string>
     <string name="player_none_available">Ei saatavilla</string>
     <string name="player_subtitles_off">Pois</string>
     <string name="player_audio_off">Pois</string>
@@ -151,6 +169,9 @@
     <string name="settings_theme_light">Vaalea</string>
     <string name="settings_theme_note">TV-laitteet pysyvät tummina asetuksella ”Järjestelmän mukaan”. Valitse Tumma tai Vaalea pakottaaksesi sen.</string>
     <string name="settings_section_content">Sisältö</string>
+    <string name="settings_live_clock">Kello suorassa lähetyksessä</string>
+    <string name="live_clock_left">Vasemmassa yläkulmassa</string>
+    <string name="live_clock_right">Oikeassa yläkulmassa</string>
     <string name="settings_content_note">Piilota se, mitä et katso. Piilotettuja osioita ei synkronoida, joten päivitykset ovat nopeampia.</string>
     <string name="settings_content_hide_title">Piilotetaanko %1$s?</string>
     <string name="settings_content_hide_body">Sen välilehti ja tulokset Haussa piilotetaan, eikä sitä synkronoida. Voit ottaa sen takaisin käyttöön kohdassa Asetukset → Sisältö.</string>
@@ -180,7 +201,7 @@
     <string name="settings_channel_numbers_title">Kanavanumerot</string>
     <string name="settings_channel_numbers_subtitle">Numero jokaisen kanavan edessä. Jos palveluntarjoajasi ei anna numeroita, OpenTV laskee luettelon kanavat. Kirjoita katsellessasi numero kaukosäätimellä, niin siirryt kyseiselle kanavalle.</string>
     <string name="settings_guide_goes_round_title">Siirry viimeiseltä kanavalta ensimmäiselle</string>
-    <string name="settings_guide_goes_round_subtitle">Oppaassa Alas viimeisellä kanavalla vie ensimmäiselle ja Ylös ensimmäisellä vie viimeiselle. Oppaan yläpuolella oleviin painikkeisiin pääset painamalla Oikea ja sitten Ylös.</string>
+    <string name="settings_guide_goes_round_subtitle">Oppaassa ja soittimen kanavalistassa Alas viimeisellä kanavalla vie ensimmäiselle ja Ylös ensimmäisellä vie viimeiselle. Oppaan yläpuolella oleviin painikkeisiin pääset painamalla Oikea ja sitten Ylös.</string>
     <string name="settings_live_preview_title">Live-esikatselu oppaassa</string>
     <string name="settings_live_preview_subtitle">Toista live-TV:tä esikatseluruudussa. Poista käytöstä, jos opas nykii vanhemmalla laitteella.</string>
     <string name="settings_preview_sound_title">Esikatselun ääni</string>
@@ -342,6 +363,9 @@
     <string name="about_up_to_date">Sinulla on uusin versio.</string>
     <string name="about_checking">Tarkistetaan…</string>
     <string name="about_check_updates">Tarkista päivitykset</string>
+    <string name="about_tell_updates_title">Ilmoita uusista versioista</string>
+    <string name="about_tell_updates_note">Kun tämä on pois päältä, OpenTV ilmoittaa vain tärkeistä päivityksistä, kuten tietoturvakorjauksista. Voit aina tarkistaa tilanteen itse täällä.</string>
+    <string name="update_important_note">Tämä päivitys on tärkeä, esimerkiksi tietoturvan vuoksi. Siksi näet sen, vaikka et halua ilmoituksia uusista versioista.</string>
     <string name="about_what_is_title">Mikä tämä on</string>
     <string name="about_what_is_body">Ilmainen, avoimen lähdekoodin IPTV-soitin Android TV:lle, Fire TV:lle ja puhelimille. Se on vain soitin — se ei tarjoa kanavia; yhdistät palvelun, josta jo maksat. Mikään syöttämäsi ei poistu laitteeltasi paitsi kommunikoidessaan omaan palveluntarjoajaasi.</string>
     <string name="about_built_open_title">Kehitetty avoimesti</string>
@@ -693,7 +717,7 @@
     <string name="settings_external_player_title">Toista kanavat ulkoisessa soittimessa</string>
     <string name="settings_external_player_subtitle">Live-kanavan valitseminen avaa sen oletusvideosovelluksessasi (VLC, MX Player…) sisäänrakennetun soittimen sijaan. Paina kanavaa pitkään valitaksesi ”Katso OpenTV:ssä”.</string>
     <string name="settings_start_favourites_title">Avaa Live-TV Suosikeissa</string>
-    <string name="settings_start_favourites_subtitle">Aloita Suosikit-listastasi ensimmäisen kategorian sijaan. Kun sovellus avautuu suoraan suosikkikanavalle, myös soittimen kanavalista näyttää suosikkisi.</string>
+    <string name="settings_start_favourites_subtitle">Live-TV avautuu suosikkeihisi viimeksi katsomasi kanavan kategorian sijaan. Kun sovellus avautuu suoraan suosikkikanavalle, myös soittimen kanavalista näyttää suosikkisi.</string>
     <string name="settings_invert_channel_keys_title">Käännä kanavanvaihtopainikkeet</string>
     <string name="settings_invert_channel_keys_subtitle">Vaihda TV:n kaukosäätimen CH+- ja CH--painikkeiden suunnat keskenään.</string>
     <string name="settings_buffer_title">Toistopuskuri</string>
@@ -1014,6 +1038,8 @@
     <string name="livetv_section_zapping">Kanavanvaihto</string>
     <string name="livetv_zap_delay_title">Odotus ennen viritystä</string>
     <string name="livetv_zap_delay_note">Kanavan nimi vaihtuu heti; kuva odottaa näin kauan seuraavaa painallusta, joten jos pidät CH+:aa pohjassa kymmenen kanavan yli, vain se kanava avautuu, johon pysähdyt. Lyhyempi tuntuu nopeammalta, pidempi säästää hidasta laitetta.</string>
+    <string name="livetv_skip_dead_title">Ohita kanavat, jotka eivät käynnisty</string>
+    <string name="livetv_skip_dead_note">Kun kanava ei käynnisty, OpenTV kokeilee sen toista kopiota, jos sinulla on sellainen, ja siirtyy sitten seuraavaan kanavaan. Se lopettaa 10 peräkkäisen jälkeen, ja aiemmin, jos palveluntarjoajaasi ei tavoiteta.</string>
     <string name="livetv_zap_keys_note">Koko näytössä: Ylös/Alas (ellei niille ole annettu muuta toimintoa) tai CH+/CH− vaihtaa kanavaa, numeronäppäimillä kirjoitat kanavanumeron, ja kaukosäätimen Last-näppäin (tai palkin Edellinen kanava -painike) palaa edelliselle kanavalle. Numero-painike avaa numeronäppäimistön.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Kaukosäätimen painikkeet</string>
@@ -1196,6 +1222,8 @@
     <string name="cast_playing_on">Toistetaan laitteessa %1$s</string>
     <string name="cast_stop">Lopeta suoratoisto</string>
     <string name="cast_watch_here">Katso tässä</string>
+    <string name="cast_subtitles_failed">Näitä tekstityksiä ei voitu näyttää laitteessa %1$s.</string>
+    <string name="cast_subtitles_inside">Elokuvatiedoston sisällä olevia tekstityksiä ei voi ottaa käyttöön täältä. Lataa sen sijaan tekstitystiedosto.</string>
     <string name="cast_keep_phone">Pidä puhelin Wi-Fi-verkossa. Se välittää lähetyksen televisioosi.</string>
     <string name="cast_fail_unreachable">Yhteyttä laitteeseen %1$s ei saatu.</string>
     <string name="cast_fail_provider">Palveluntarjoajasi ei lähettänyt lähetystä.</string>
@@ -1493,4 +1521,23 @@
     <string name="guide_tap_again">Katso napauttamalla uudelleen</string>
     <string name="settings_description_first_title">Näytä kuvaus ensin</string>
     <string name="settings_description_first_subtitle">Kun napautat kanavaa oppaassa tai painat sen kohdalla OK, näet ensin, mitä siinä on käynnissä ja mistä ohjelma kertoo. Kun napautat tai painat OK toisen kerran, kanava käynnistyy.</string>
+    <string name="settings_vod_clock">Kello elokuvissa ja sarjoissa</string>
+    <string name="vod_clock_left">Vasemmassa yläkulmassa</string>
+    <string name="vod_clock_right">Oikeassa yläkulmassa</string>
+    <string name="lite_mode_title">Kevyt tila</string>
+    <string name="lite_mode_subtitle">Laitteelle, jossa on vähän muistia. Opas ei näytä liikkuvaa kuvaa, päivitykset odottavat katselun ajan ja Multiview pysähtyy kahteen kanavaan.</string>
+    <string name="lite_mode_guide_note">Opas ei näytä liikkuvaa kuvaa, kun kevyt tila on käytössä.</string>
+    <string name="lite_mode_notice_title">Kevyt tila on käytössä</string>
+    <string name="lite_mode_notice_body">Tässä laitteessa on vähän muistia. Jotta OpenTV pysyy nopeana, opas ei näytä täällä liikkuvaa kuvaa ja päivitykset odottavat katselun ajan. Voit muuttaa tämän milloin tahansa asetuksissa kohdassa ”%1$s”.</string>
+    <string name="lite_mode_notice_off">Poista käytöstä</string>
+    <string name="crash_notice_title">OpenTV sulkeutui yllättäen</string>
+    <string name="crash_notice_body">Tässä laitteessa on muistiinpano siitä, mitä tapahtui. Jos lähetät sen projektille, vika voidaan löytää. Mitään ei lähetetä itsestään.</string>
+    <string name="crash_notice_show">Näytä muistiinpano</string>
+    <string name="crash_about_title">Jos OpenTV sulkeutuu yllättäen</string>
+    <string name="crash_about_body">Sovellus kirjaa muistiin, mitä tapahtui. Muistiinpano pysyy tässä laitteessa, kunnes lähetät tai poistat sen.</string>
+    <string name="crash_about_none">Muistiinpanoa ei ole tällä hetkellä.</string>
+    <string name="crash_report_title">Mitä tapahtui</string>
+    <string name="crash_report_hint">Osoitteet, nimet ja salasanat on poistettu. Lue muistiinpano läpi ennen kuin lähetät sen.</string>
+    <string name="crash_report_scan">Skannaa tämä puhelimellasi: GitHub avaa vikailmoituksen, jossa muistiinpano on jo valmiina. Mitään ei lähetetä ennen kuin lähetät sen siellä.</string>
+    <string name="crash_report_github">Ilmoita GitHubissa</string>
 </resources>

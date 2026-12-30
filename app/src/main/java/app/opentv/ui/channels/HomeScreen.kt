@@ -5,6 +5,7 @@
  */
 package app.opentv.ui.channels
 
+import android.os.Build
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -32,6 +33,7 @@ import androidx.compose.foundation.layout.width
 import app.opentv.ui.isCompactWidth
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -96,6 +98,7 @@ import androidx.compose.ui.window.Dialog
 import app.opentv.R
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import app.opentv.core.AppSettings
 import app.opentv.core.GuideFit
@@ -121,6 +124,7 @@ import app.opentv.ui.RecordingBackgroundPrompt
 import app.opentv.ui.KeepInView
 import app.opentv.ui.LazyListDpadFocus
 import app.opentv.ui.LocalNavRailNeighbour
+import app.opentv.ui.isTowardsStart
 import app.opentv.ui.ownedDpadItem
 import app.opentv.ui.ownedDpadSteps
 import app.opentv.ui.sports.SportsPage
@@ -170,6 +174,9 @@ private class OnTopOfTheGuide {
      * offer the exemption so the capture survives standby. Once per session; never blocks recording.
      */
     var showBackgroundPrompt by mutableStateOf(false)
+
+    /** A favourite, or a channel being recorded, is hidden only after this asks first. */
+    var hideConfirm by mutableStateOf<ChannelsViewModel.Row?>(null)
 }
 
 /**
@@ -199,7 +206,7 @@ fun HomeScreen(
     val context = LocalContext.current
     val graph = remember { ServiceLocator.get(context) }
     val settings = remember { graph.settings }
-    val previewSetting by settings.guidePreviewVideo.collectAsState()
+    val previewSetting by settings.guideVideo.collectAsState()
     // A phone held upright gets a single-column layout: categories as a strip of chips, channels
     // as a list, tap to watch. No preview pane there — it has nowhere to go, and a preview is a
     // second stream a phone on mobile data should not be opening unasked.
@@ -253,7 +260,9 @@ fun HomeScreen(
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
     // Recording from the guide: what's capturing now, and a scope to kick a capture off.
-    val activeRecordings by graph.recordingRepository.observeActive().collectAsState(initial = emptyList())
+    // Null until the database has said.
+    val recordingsUnderWay by graph.recordingRepository.observeActive().collectAsState(initial = null)
+    val activeRecordings = recordingsUnderWay.orEmpty()
     // Settings → Recordings can switch the whole feature off; every Record action below asks.
     val recordingEnabled by settings.recordingEnabled.collectAsState()
     val recordScope = rememberCoroutineScope()
@@ -292,6 +301,38 @@ fun HomeScreen(
     var sportsTakesFocus by remember { mutableStateOf(sportsOpen) }
     // What the page had on now when something was opened.
     var sportsOnNow by remember { mutableStateOf<List<SportEvent>>(emptyList()) }
+
+    // Moves the highlight off the row first: once it has left the list the guide would fall back to
+    // its first row, and the viewer would lose their place.
+    fun hideRow(row: ChannelsViewModel.Row) {
+        val neighbour = rowToFocusAfterHide(rows.map { it.key }, row.key)
+            ?.let { key -> rows.firstOrNull { it.key == key } }
+        if (neighbour != null) {
+            highlightedRow = neighbour
+            guideFocusTargetKey = neighbour.key
+            guideFocusRequestId++
+        }
+        viewModel.setRowHidden(row, true)
+        val name = row.primary.shownName
+        // The rail's own label, so the message names the category the viewer can see there: the
+        // provider's raw name (e.g. "4K UHD 3840P" shown as "3840P") would not match anything on
+        // screen. Source and id together, because two providers can reuse a category id.
+        val categoryKey = AppSettings.categoryKey(row.primary.sourceId, row.primary.categoryId)
+        val railLabel = categories.firstOrNull { categoryKey in it.categoryKeys }?.label
+        recordScope.launch {
+            val category = railLabel ?: graph.catalogRepository.liveCategories()
+                .firstOrNull { it.sourceId == row.primary.sourceId && it.id == row.primary.categoryId }
+                ?.name
+            val message = when {
+                // From Android 12 on, only two lines of a message are shown, and where to find the channel stands last.
+                neighbour == null || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+                    context.getString(R.string.guide_channel_hidden_last, name)
+                category == null -> context.getString(R.string.guide_channel_hidden_no_category, name, neighbour.primary.shownName)
+                else -> context.getString(R.string.guide_channel_hidden, name, category, neighbour.primary.shownName)
+            }
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        }
+    }
 
     fun promptBackgroundIfNeeded() {
         if (RecordingBackgroundPrompt.shouldShow(context)) {
@@ -351,6 +392,7 @@ fun HomeScreen(
     }
 
     val directionRepeatGate = remember { GuideDirectionRepeatGate() }
+    val layoutDirection = LocalLayoutDirection.current
 
     // ---- Explicit d-pad routes into the guide ------------------------------------------------
     // Left to Compose's spatial search, RIGHT from the category rail and DOWN from the preview
@@ -363,7 +405,7 @@ fun HomeScreen(
     // focusable either, so LEFT from the preview pane reaches the side rail instead of an entry
     // nobody can see; LEFT from the guide's channel column reopens the rail first, as before.
     val railRightIntoGuide = Modifier.focusProperties {
-        right = guideEntry.target()
+        end = guideEntry.target()
         canFocus = railExpanded || !isTelevision
     }
     val previewDownIntoGuide = Modifier.focusProperties { down = guideEntry.target() }
@@ -420,7 +462,7 @@ fun HomeScreen(
             val filterActive = selectedSource != null || selectedCategory != null || favouritesOnly
             if (currentChannelId > 0L && currentIndex == null && filterActive && !returnFilterResetAttempted) {
                 returnFilterResetAttempted = true
-                viewModel.selectSource(null)
+                viewModel.selectSource(null, preferredChannel = currentChannelId)
                 return@LaunchedEffect
             }
             val target = currentIndex?.let(rows::get)
@@ -477,8 +519,8 @@ fun HomeScreen(
     // Watching a live channel while a recording runs on the same line opens a second stream on it,
     // which cuts the recording and can get a single-connection account banned. So every jump to
     // full-screen live is funnelled through [requestLive]: where that would happen it asks first.
-    val recordedSources = remember(activeRecordings) { activeRecordings.mapTo(HashSet()) { it.sourceId } }
-    val recordingGuard = remember(recordedSources, allSources) { RecordingGuard(recordedSources, allSources) }
+    val recordedSources = remember(recordingsUnderWay) { recordingsUnderWay?.mapTo(HashSet()) { it.sourceId } }
+    val recordingGuard = remember(recordedSources, allSources) { RecordingGuard(recordedSources.orEmpty(), allSources) }
     val externalDefault by settings.externalPlayerDefault.collectAsState()
     // inApp = true forces OpenTV's own player even when the "external player" setting is on (the
     // menu's "Watch in OpenTV"). Otherwise the setting decides.
@@ -609,23 +651,21 @@ fun HomeScreen(
         sportsOpen,
     ) {
         if (!screenResumed) return@LaunchedEffect
-        // The Sports page has no preview pane. Where no preview is wanted, its stream ends before anything is
-        // looked up: what is on instead may need the connection.
-        val wanted = previewEnabled && !radioOn && !casting && !sportsOpen
-        if (!wanted) liveSession.stop()
+        // The Sports page has no preview pane.
+        val noPreview = !previewEnabled || radioOn || casting || sportsOpen
+        // At once, before anything is looked up: the account may allow one stream, and something else wants it.
+        if (noPreview || previewChannelId == null) liveSession.stop()
         // The channel that was last on may be in a category that has been hidden behind the PIN again since.
         // Then it is as if nothing had been watched yet.
-        val current = graph.catalogRepository.channel(currentChannelId)
+        val current = if (settings.pinIsSet.value) graph.catalogRepository.channel(currentChannelId) else null
         if (current != null && graph.catalogRepository.isBehindPin(current)) {
             liveSession.stop()
             currentChannelId = 0L
             return@LaunchedEffect
         }
-        if (!wanted) return@LaunchedEffect
-        if (previewChannelId == null) {
-            liveSession.stop()
-            return@LaunchedEffect
-        }
+        if (noPreview || previewChannelId == null) return@LaunchedEffect
+        // Back from a recording that is still under way, a preview now would cut it before anything is known of it.
+        if (recordedSources == null) return@LaunchedEffect
         val channel = if (previewChannelId == highlightedChannel?.id) {
             highlightedChannel
         } else {
@@ -653,7 +693,7 @@ fun HomeScreen(
         // scrolling past twenty channels opens one stream, not twenty.
         val followHighlight = previewFollows == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL
         liveSession.play(
-            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName),
+            graph.catalogRepository.liveRequest(channel, source, title = channel.shownName, decoder = settings.decoderFor(channel)),
             debounce = followHighlight,
             debounceMillis = if (followHighlight) settings.previewDelayMillis.value.toLong() else null,
         )
@@ -699,7 +739,7 @@ fun HomeScreen(
                     // Consume both halves of LEFT while the inner rail is taking focus. This is
                     // the containment boundary that prevents fallback focus search from reaching
                     // MainScreen's OpenTV / Live TV / Recordings rail.
-                    pendingRailFocus && event.key == Key.DirectionLeft -> true
+                    pendingRailFocus && event.key.isTowardsStart(layoutDirection) -> true
                     sportsOpen && (event.key == Key.Back || event.key == Key.Escape) -> {
                         if (event.type == KeyEventType.KeyUp) closeSports(intoGuide = true)
                         true
@@ -730,7 +770,13 @@ fun HomeScreen(
                 .width(railWidth)
                 .fillMaxHeight()
                 .background(MaterialTheme.colorScheme.surface)
+                // Always as wide as it gets inside: on its way out of sight it slides past the edge, as the
+                // side menu does. In no width at all the heading took a line for every letter. In a language
+                // where it is long that was the whole height, and a list without any room crashes as soon as
+                // something in it takes the focus.
                 .clipToBounds()
+                .wrapContentWidth(Alignment.End, unbounded = true)
+                .width(GuideFit.CATEGORY_RAIL_DP.dp)
                 .focusGroup()
                 .onFocusChanged {
                     railHasFocus = it.hasFocus
@@ -1001,7 +1047,17 @@ fun HomeScreen(
                 if (!compact) GuidePreview(
                     row = highlightedRow,
                     nowMillis = nowMillis,
-                    onWatch = { highlightedRow?.let { goFullscreen(it.primary) } },
+                    onWatch = {
+                        recordScope.launch {
+                            val channel = if (previewVisible && previewChannelId != null) {
+                                graph.catalogRepository.channel(previewChannelId)
+                                    ?.takeUnless { graph.catalogRepository.isBehindPin(it) }
+                            } else {
+                                highlightedChannel
+                            }
+                            (channel ?: highlightedChannel)?.let(::goFullscreen)
+                        }
+                    },
                     onRefresh = onRefresh,
                     onAddSource = onAddSource,
                     previewPlayer = if (previewVisible && screenResumed) previewController.player else null,
@@ -1617,6 +1673,13 @@ fun HomeScreen(
                             onTop.channelMenu = null
                         }
                     }
+                    RecordActionRow(
+                        stringResource(R.string.guide_hide_channel),
+                        blockActivation = onTop.guardChannelMenuSelectUntilRelease,
+                    ) {
+                        onTop.channelMenu = null
+                        if (channel.favourite || recordingThis != null) onTop.hideConfirm = menuRow else hideRow(menuRow)
+                    }
                     if (upcoming.isNotEmpty()) {
                         Spacer(Modifier.height(10.dp))
                         Text(
@@ -1648,6 +1711,53 @@ fun HomeScreen(
 
     onTop.offsetDialogChannel?.let { GuideOffsetDialog(it) { onTop.offsetDialogChannel = null } }
     onTop.mappingDialogChannel?.let { GuideMappingDialog(it) { onTop.mappingDialogChannel = null } }
+    onTop.hideConfirm?.let { row ->
+        val channel = row.primary
+        val recordingIt = activeRecordings.any { it.channelId == channel.id }
+        val startFocus = remember(row.key) { FocusRequester() }
+        Dialog(onDismissRequest = { onTop.hideConfirm = null }) {
+            LaunchedEffect(row.key) { runCatching { startFocus.requestFocus() } }
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 440.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(20.dp),
+            ) {
+                // Focus starts on this inert box, not on an action, so a stray OK confirms nothing.
+                Box(Modifier.size(1.dp).focusRequester(startFocus).focusable())
+                Text(
+                    stringResource(R.string.guide_hide_confirm_title, channel.shownName),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(10.dp))
+                if (channel.favourite) {
+                    Text(
+                        stringResource(R.string.guide_hide_confirm_favourite),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (recordingIt) {
+                    Text(
+                        stringResource(R.string.guide_hide_confirm_recording),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Spacer(Modifier.height(14.dp))
+                RecordActionRow(stringResource(R.string.common_cancel), primary = true) { onTop.hideConfirm = null }
+                RecordActionRow(stringResource(R.string.guide_hide_confirm_action)) {
+                    onTop.hideConfirm = null
+                    hideRow(row)
+                }
+            }
+        }
+    }
 
     if (onTop.showBackgroundPrompt) {
         RecordingBackgroundDialog(

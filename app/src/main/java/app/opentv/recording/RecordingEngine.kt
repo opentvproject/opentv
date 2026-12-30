@@ -354,7 +354,7 @@ class RecordingEngine(
                 createdAtMillis = System.currentTimeMillis(),
             ),
         )
-        scheduleMatching(channel, key, ruleId, windowProgrammes)
+        scheduleMatching(channel, key, ruleId, windowProgrammes, askedFor = programme)
         return ruleId
     }
 
@@ -370,16 +370,44 @@ class RecordingEngine(
         repo.deleteRule(ruleId)
     }
 
-    /** Book every not-yet-booked airing in [programmes] whose title matches the rule. */
-    suspend fun scheduleMatching(channel: Channel, titleKey: String, ruleId: Long, programmes: List<Programme>) {
+    /**
+     * Book every airing in [programmes] whose title matches the rule, and each of them once. Where several
+     * guides have it, one after the other in [programmes], the first decides on the time. What the rule has
+     * of it already is enough, booked, under way or over: a guide that is refreshed in the middle of an
+     * episode must not record that a second time. Only a booking for a time that the guide has changed since
+     * makes way for one at the new time.
+     *
+     * @param askedFor the airing that somebody wants right now. If its recording was stopped, it begins again.
+     */
+    suspend fun scheduleMatching(
+        channel: Channel,
+        titleKey: String,
+        ruleId: Long,
+        programmes: List<Programme>,
+        askedFor: Programme? = null,
+    ) {
         if (titleKey.isEmpty()) return
         val now = System.currentTimeMillis()
-        programmes
-            .filter {
+        val airings = RecurringRules.once(
+            programmes.filter {
                 it.endUtcMillis > now &&
                     (RecurringRules.titleKey(it.title) == titleKey || RecurringRules.legacyTitleKey(it.title) == titleKey)
-            }
-            .forEach { recordProgramme(channel, it, ruleId) }
+            },
+        )
+        val padding = RecurringRules.Padding(
+            earlyMillis = settings.recordPadStartMinutes.value.coerceAtLeast(0) * 60_000L,
+            lateMillis = settings.recordPadEndMinutes.value.coerceAtLeast(0) * 60_000L,
+        )
+        // One that failed is no reason not to try the rest of it.
+        val made = repo.ofRule(ruleId, channel.id).filter { it.status != RecordingStatus.FAILED }
+        for (airing in airings) {
+            val its = RecurringRules.recordingsOf(airing, airings, made, padding)
+            val moved = its.filter { it.status == RecordingStatus.SCHEDULED && !padding.fits(it, airing) }
+            val again = airing.startUtcMillis == askedFor?.startUtcMillis
+            if ((its - moved.toSet()).any { !again || it.status != RecordingStatus.COMPLETED }) continue
+            moved.forEach { cancelScheduled(it.id) }
+            recordProgramme(channel, airing, ruleId)
+        }
     }
 
     /**
@@ -497,9 +525,8 @@ class RecordingEngine(
         val now = System.currentTimeMillis()
         for (rule in rules) {
             val channel = channelDao.byId(rule.channelId) ?: continue
-            val upcoming = channel.epgCandidates
-                .flatMap { epgId -> epgRepository.upcoming(epgId, now, 200) }
-                .distinctBy { it.startUtcMillis to it.title }
+            // The most trustworthy guide first: it decides what a slot is called, and when an episode begins.
+            val upcoming = channel.epgCandidates.distinct().flatMap { epgId -> epgRepository.upcoming(epgId, now, 200) }
             if (rule.isSlot) {
                 scheduleSlots(channel, rule, upcoming, allowStartNow = false)
             } else {

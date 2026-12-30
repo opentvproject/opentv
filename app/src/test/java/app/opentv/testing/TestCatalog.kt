@@ -7,6 +7,9 @@ package app.opentv.testing
 
 import app.opentv.core.AppSettings
 import app.opentv.data.db.OpenTvDatabase
+import app.opentv.data.db.ChannelDao
+import app.opentv.data.db.MovieDao
+import app.opentv.data.db.SeriesDao
 import app.opentv.data.remote.HdHomeRunApi
 import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.XtreamApi
@@ -38,6 +41,9 @@ class TestCatalog(
     tuners: HdHomeRunApi = HdHomeRunApi(http, ask = { emptyFlow() }),
     private val clock: () -> Long = System::currentTimeMillis,
     onSourceDeleted: suspend (Long) -> Unit = {},
+    channels: ChannelDao = db.channels(),
+    movies: MovieDao = db.movies(),
+    series: SeriesDao = db.series(),
 ) : Closeable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val folder = Files.createTempDirectory("servers").toFile()
@@ -85,10 +91,10 @@ class TestCatalog(
 
     val repository = CatalogRepository(
         sourceDao = db.sources(),
-        channelDao = db.channels(),
+        channelDao = channels,
         categoryDao = db.categories(),
-        movieDao = db.movies(),
-        seriesDao = db.series(),
+        movieDao = movies,
+        seriesDao = series,
         episodeDao = db.episodes(),
         positionDao = db.positions(),
         recordingDao = db.recordings(),

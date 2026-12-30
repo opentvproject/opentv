@@ -34,6 +34,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLog
 
 /** The queue that all guide updates go through: what is downloaded, in what order, and what it tells. */
 @RunWith(RobolectricTestRunner::class)
@@ -110,6 +111,81 @@ class GuideUpdatesTest {
     }
 
     private fun GuideUpdates.State.idle() = downloading == null && waiting.isEmpty() && !matching && result != null
+
+    @Test
+    fun `a failed guide backs off across launches without hiding other work or claiming success`() = runBlocking<Unit> {
+        val bad = feed("bad", recent = false)
+        answers["/bad"] = { Response(503, "") }
+        assertThat(updates.updateAll(now).feedsFailed).isEqualTo(1)
+        assertThat(saved(bad).lastSyncMillis).isEqualTo(0)
+        ServiceLocator.resetForTests()
+
+        val waiting = updates.updateAll(now + 60_000)
+        assertThat(waiting.feedsSucceeded).isEqualTo(0)
+        assertThat(waiting.programmesWritten).isEqualTo(0)
+        assertThat(saved(bad).lastFailed).isTrue()
+        feed("other", recent = false)
+        updates.updateAll(now + 120_000)
+        assertThat(downloaded).containsExactly("bad", "other").inOrder()
+
+        answers.clear()
+        updates.updateAll(now + 16 * 60_000)
+        assertThat(downloaded).containsExactly("bad", "other", "bad").inOrder()
+        assertThat(saved(bad).lastFailed).isFalse()
+        assertThat(listings(bad)).isEqualTo(3)
+    }
+
+    @Test
+    fun `single and all manual updates can retry a failed guide immediately`() = runBlocking<Unit> {
+        val bad = feed("bad", recent = false)
+        answers["/bad"] = { Response(503, "") }
+        updates.updateAll(now)
+        updates.start(bad.id)
+        eventually("a second attempt") { downloaded.size == 2 && state.idle() }
+        answers.clear()
+        assertThat(updates.updateAll(now, force = true).feedsSucceeded).isEqualTo(1)
+        assertThat(saved(bad).lastFailed).isFalse()
+        assertThat(downloaded).hasSize(3)
+    }
+
+    @Test
+    fun `a clock moving backwards cannot strand a failed guide`() = runBlocking<Unit> {
+        feed("bad", recent = false)
+        answers["/bad"] = { Response(503, "") }
+        updates.updateAll(now)
+        answers.clear()
+        assertThat(updates.updateAll(now - 60_000).feedsSucceeded).isEqualTo(1)
+        assertThat(downloaded).hasSize(2)
+    }
+
+    @Test
+    fun `fresh guides reuse matches across launches but a rename with the same row count rematches`() = runBlocking<Unit> {
+        val source = graph.database.sources().insert(
+            Source(name = "A", kind = SourceKind.M3U, url = "http://127.0.0.1:1/a", enabled = false),
+        )
+        harbourOne(source)
+        feed("local", recent = false)
+        assertThat(updates.updateAll(now).channelsMatched).isEqualTo(1)
+        ServiceLocator.resetForTests()
+        fun matches() = ShadowLog.getLogsForTag("EpgRepository").count { it.msg.startsWith("Matcher:") }
+        val before = matches()
+        assertThat(before).isGreaterThan(0)
+        assertThat(updates.updateAll(now).channelsMatched).isEqualTo(1)
+        assertThat(matches()).isEqualTo(before)
+
+        val dao = graph.database.channels()
+        val channel = dao.bySourceStream(source, "1")!!
+        dao.upsertAll(listOf(channel.copy(name = "Mountain Three")))
+        assertThat(updates.updateAll(now).channelsMatched).isEqualTo(0)
+        assertThat(dao.bySourceStream(source, "1")!!.matchedEpgId).isNull()
+        assertThat(matches()).isGreaterThan(before)
+
+        dao.upsertAll(listOf(channel))
+        assertThat(updates.updateAll(now).channelsMatched).isEqualTo(1)
+        graph.database.programmes().deleteForFeed(feeds.enabled().single().id)
+        assertThat(updates.updateAll(now).channelsMatched).isEqualTo(0)
+        assertThat(downloaded).containsExactly("local")
+    }
 
     @Test
     fun `one guide is updated however recent it is, and no other`() = runBlocking<Unit> {

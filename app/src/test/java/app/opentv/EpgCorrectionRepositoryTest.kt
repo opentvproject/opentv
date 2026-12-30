@@ -17,9 +17,12 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.EpgRepository
+import app.opentv.data.repo.GuideSearch
 import app.opentv.data.repo.ViewerRules
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.last
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import org.junit.After
@@ -163,6 +166,41 @@ class EpgCorrectionRepositoryTest {
         assertThat(repo.searchGuideChannels("a")).isEmpty()
     }
 
+    // #181: a guide of 400,000 programmes takes ten times as long for its descriptions as for its titles.
+    @Test
+    fun `guide search has the titles at once and the descriptions after them`() = runBlocking<Unit> {
+        channel("Film4", matched = "film4")
+        channel("Dave", epgChannelId = "dave")
+        db.programmes().upsertAll(
+            listOf(
+                programme("dave", now + hour, "Taskmaster", "Featuring a Columbo impression."),
+                programme("film4", now + 2 * hour, "Columbo", "Columbo has one more question."),
+                programme("film4", now + 3 * hour, "A Columbo night"),
+            ),
+        )
+        suspend fun steps(limit: Int) = repo.searchProgrammes("columbo", now, ViewerRules().over(emptyList()), limit).toList()
+            .map { step -> step.map { it.programme.title } }
+
+        assertThat(steps(limit = 60)).containsExactly(
+            listOf("Columbo", "A Columbo night"),
+            listOf("Columbo", "A Columbo night", "Taskmaster"),
+        ).inOrder()
+        // No room for more: the descriptions are not looked through at all.
+        assertThat(steps(limit = 2)).containsExactly(listOf("Columbo", "A Columbo night"))
+    }
+
+    @Test
+    fun `a title is not lost among hundreds of descriptions`() = runBlocking<Unit> {
+        channel("Film4", matched = "film4")
+        db.programmes().upsertAll(
+            List(GuideSearch.SCAN_LIMIT + 50) { programme("film4", now + it * 60_000L, "Repeat $it", "Not Columbo.") } +
+                programme("film4", now + 100 * hour, "Columbo"),
+        )
+        val hits = repo.searchProgrammes("columbo", now, ViewerRules().over(emptyList())).last()
+        assertThat(hits).hasSize(GuideSearch.RESULT_LIMIT)
+        assertThat(hits.first().programme.title).isEqualTo("Columbo")
+    }
+
     @Test
     fun `guide search finds titles and descriptions and names the channel`() = runBlocking<Unit> {
         channel("Film4", matched = "film4")
@@ -175,7 +213,7 @@ class EpgCorrectionRepositoryTest {
                 programme("orphan", now + hour, "Columbo on a channel nobody has"),
             ),
         )
-        val hits = repo.searchProgrammes("columbo", now, ViewerRules().over(emptyList()))
+        val hits = repo.searchProgrammes("columbo", now, ViewerRules().over(emptyList())).last()
         assertThat(hits.map { it.programme.title }).containsExactly("Columbo", "Taskmaster").inOrder()
         assertThat(hits.first().channel.name).isEqualTo("Film4")
     }
@@ -189,6 +227,6 @@ class EpgCorrectionRepositoryTest {
                 programme("hits", now + 2 * hour, "1000 Greatest"),
             ),
         )
-        assertThat(repo.searchProgrammes("100%", now, ViewerRules().over(emptyList())).map { it.programme.title }).containsExactly("100% Hits")
+        assertThat(repo.searchProgrammes("100%", now, ViewerRules().over(emptyList())).last().map { it.programme.title }).containsExactly("100% Hits")
     }
 }
