@@ -5,6 +5,7 @@
  */
 package app.opentv.data.parser
 
+import app.opentv.core.ReusedRegex
 import app.opentv.data.model.Movie
 import app.opentv.data.model.Series
 
@@ -77,23 +78,23 @@ object VodTitleCleaner {
     private val EDGE_JUNK = charArrayOf(' ', '\t', '|', ':', '-', '–', '—', '.', ',')
 
     /** A leading bracketed tag: `[US]`, `(EN)`, `[4K]`, with an optional separator after it. */
-    private val BRACKET_TAG = Regex("""^\s*[\[(]\s*([\p{L}\p{Nd}]{2,5})\s*[])]\s*[|:\-–—]?\s*""")
+    private val BRACKET_TAG = ReusedRegex("""^\s*[\[(]\s*([\p{L}\p{Nd}]{2,5})\s*[])]\s*[|:\-–—]?\s*""")
 
     /** A leading bare tag followed by a separator: `EN -`, `US|`, `4K:`. */
-    private val BARE_TAG = Regex("""^\s*([\p{L}\p{Nd}]{2,5})\s*([|:\-–—])\s*""")
+    private val BARE_TAG = ReusedRegex("""^\s*([\p{L}\p{Nd}]{2,5})\s*([|:\-–—])\s*""")
 
     /** A leading `letters+` service tag before a separator: `D+ -`. The `+` keeps these out of
      *  [BARE_TAG]; only tokens in [SERVICE_CODES] are actually stripped. */
-    private val PLUS_TAG = Regex("""^\s*([\p{L}]{1,3}\+)\s*([|:\-–—])\s*""")
+    private val PLUS_TAG = ReusedRegex("""^\s*([\p{L}]{1,3}\+)\s*([|:\-–—])\s*""")
 
     /**
      * A trailing bracketed 2-letter tag: `(KR)`, `[US]`, `(en)`. Stripped only when the two letters
      * are a known country/language code (see [stripTrailingCodes]). The `{2}` and letters-only class
      * are deliberate: a trailing release year is digits (`(2026)`) and never matches, so it survives.
      */
-    private val TRAILING_CODE_PAREN = Regex("""\s*[\[(]\s*([A-Za-z]{2})\s*[\])]\s*$""")
+    private val TRAILING_CODE_PAREN = ReusedRegex("""\s*[\[(]\s*([A-Za-z]{2})\s*[\])]\s*$""")
 
-    private val MULTI_SPACE = Regex("""\s+""")
+    private val MULTI_SPACE = ReusedRegex("""\s+""")
 
     /**
      * Cleans a raw provider title. Strips a leading language/country/quality prefix (and its

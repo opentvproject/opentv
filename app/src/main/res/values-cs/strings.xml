@@ -812,6 +812,7 @@
     <string name="diag_transport_other">Síť</string>
     <string name="diag_vpn_on">VPN zapnuta</string>
     <string name="diag_stat_server">Server</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Stream potřebuje</string>
     <string name="diag_stat_arriving">Přichází rychlostí</string>
     <string name="diag_stat_link">linka zvládne %s</string>
@@ -1199,6 +1200,7 @@
     <string name="mv_tile_limit">Poskytovatel odmítl další stream. Váš tarif možná povoluje méně souběžných kanálů, než kolik jich Multiview přehrává.</string>
     <string name="mv_tile_hint">OK pro možnosti</string>
     <string name="mv_limit">Nejvyšší počet kanálů, které toto zařízení přehraje najednou: %1$d.</string>
+    <string name="mv_too_much">Toto zařízení nestíhá všechny obrazy. Jeden odeberte, nebo vyberte kanály v nižší kvalitě.</string>
     <string name="mv_menu_title">Okno %1$d · %2$s</string>
     <string name="mv_no_channels">Zatím nejsou žádné kanály na výběr.</string>
     <string name="mv_unavailable">Toto zařízení může přehrávat jen jeden kanál najednou.</string>

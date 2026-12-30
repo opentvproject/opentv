@@ -39,6 +39,7 @@ class CrashNotesTest {
     fun tearDown() {
         Thread.setDefaultUncaughtExceptionHandler(before)
         CrashNotes.page = null
+        CrashNotes.refreshing = false
     }
 
     private fun crash(error: Throwable) =
@@ -182,6 +183,34 @@ class CrashNotesTest {
         ended(ApplicationExitInfo.REASON_LOW_MEMORY)
         notes.askAndroid(app)
         assertThat(notes.latest()).startsWith("Android ended OpenTV while it was in use, for want of memory\n")
+    }
+
+    @Test
+    fun `what the app was at comes back with it, and how much memory it had`() {
+        notes.askAndroid(app)
+        val manager = shadowOf(app.getSystemService(ActivityManager::class.java))
+        for ((pss, told) in listOf(312_000L to "on the page player/{channelId}, during a refresh, with 304 MB of memory at Android's last look", 0L to "on the page ?")) {
+            manager.addApplicationExitInfo(
+                ApplicationExitInfoBuilder.newBuilder().setProcessName(app.packageName).setPid(1).setReason(ApplicationExitInfo.REASON_LOW_MEMORY)
+                    .setImportance(IMPORTANCE_FOREGROUND).setTimestamp(System.currentTimeMillis() + 1_000).setPss(pss)
+                    .setProcessStateSummary(told.substringBefore(", with").toByteArray()).build(),
+            )
+            notes.askAndroid(app)
+            assertThat(notes.latest()!!.lines()).contains(told)
+        }
+    }
+
+    @Test
+    fun `it leaves word of the page and of a refresh`() {
+        CrashNotes.page = "player/{channelId}"
+        CrashNotes.refreshing = true
+        notes.watch(app)
+        crash(IllegalStateException())
+        assertThat(notes.latest()).contains(" s after the start, on the page player/{channelId}, during a refresh, thread ")
+
+        // Android takes 128 letters. More would end the app, of all things.
+        CrashNotes.page = "p".repeat(500)
+        CrashNotes.leaveWord(app)
     }
 
     @Test

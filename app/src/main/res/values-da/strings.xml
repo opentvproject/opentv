@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Netværk</string>
     <string name="diag_vpn_on">VPN til</string>
     <string name="diag_stat_server">Server</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Streamen kræver</string>
     <string name="diag_stat_arriving">Ankommer med</string>
     <string name="diag_stat_link">forbindelsen kan klare %s</string>
@@ -1161,6 +1162,7 @@
     <string name="mv_tile_limit">Din udbyder afviste endnu en stream. Dit abonnement tillader måske færre kanaler på én gang, end multiview afspiller.</string>
     <string name="mv_tile_hint">OK for valgmuligheder</string>
     <string name="mv_limit">Denne enhed kan afspille %1$d kanaler på én gang.</string>
+    <string name="mv_too_much">Enheden kan ikke følge med alle billederne. Fjern et, eller vælg kanaler i lavere kvalitet.</string>
     <string name="mv_menu_title">Felt %1$d · %2$s</string>
     <string name="mv_no_channels">Ingen kanaler at vælge mellem endnu.</string>
     <string name="mv_unavailable">Denne enhed kan kun afspille én kanal ad gangen.</string>

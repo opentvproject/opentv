@@ -493,9 +493,17 @@ interface ChannelDao {
     )
     suspend fun shareEpgOverrides()
 
-    /** The matcher's working set: id, group key, and what is already known. */
+    /** Every channel there is, hidden ones and those of a provider that is switched off included. */
     @Query("SELECT * FROM channels")
     suspend fun allForMatching(): List<Channel>
+
+    /** Where every channel is, the oldest row first. */
+    @Query("SELECT id, streamUrl FROM channels ORDER BY id")
+    suspend fun addresses(): List<StreamAddress>
+
+    /** The matcher's working set, of the same channels. */
+    @Query("SELECT id, sourceId, name, groupKey, qualityRank, epgChannelId, matchedEpgId, epgOverrideId FROM channels")
+    suspend fun toMatch(): List<ChannelToMatch>
 
     @Upsert
     suspend fun upsertAll(channels: List<Channel>)
@@ -657,7 +665,7 @@ data class SeriesName(
     val tmdbId: String?,
 )
 
-/** Projection for [MovieDao.addresses] and [EpisodeDao.addresses]. */
+/** Projection for [ChannelDao.addresses], [MovieDao.addresses] and [EpisodeDao.addresses]. */
 data class StreamAddress(val id: Long, val streamUrl: String)
 
 /** Projection for [EpisodeDao.numbers]. */
@@ -669,6 +677,21 @@ data class PlayedEpisode(
     val episodeId: Long,
     val sourceId: Long,
     val seriesId: String,
+)
+
+/** Projection for [MovieDao.genres] and [SeriesDao.genres]. */
+data class TitleGenres(val id: Long, val sourceId: Long, val genre: String, val rating: Double?)
+
+/** Projection for [ChannelDao.toMatch]. All of 90,000 channels is 60 MB, for these few columns. (#236) */
+data class ChannelToMatch(
+    val id: Long,
+    val sourceId: Long,
+    val name: String,
+    val groupKey: String,
+    val qualityRank: Int,
+    val epgChannelId: String?,
+    val matchedEpgId: String?,
+    val epgOverrideId: String?,
 )
 
 /** Projection for [ChannelDao.channelCountsByCategory]. */
@@ -1180,6 +1203,16 @@ interface MovieDao {
     @Query("SELECT COUNT(*) FROM movies WHERE $MOVIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)")
     suspend fun shownCount(sourceId: Long?, closed: String): Int
 
+    /** The genres of every other film [shown] would give, in the same order: for "More like this". */
+    @Query(
+        """
+        SELECT id, sourceId, genre, rating FROM movies
+        WHERE genre IS NOT NULL AND genre != '' AND id != :except AND $MOVIES_OPEN
+        ORDER BY addedMillis DESC
+        """
+    )
+    suspend fun genres(except: Long, closed: String): List<TitleGenres>
+
     /**
      * Fallback for More-Like-This when a movie has no genre to match on: other titles from the same
      * source (and category, when it has one), best-rated first. Never returns the movie itself.
@@ -1377,6 +1410,16 @@ interface SeriesDao {
         """
     )
     suspend fun shown(sourceId: Long?, closed: String): List<Series>
+
+    /** See [MovieDao.genres]. */
+    @Query(
+        """
+        SELECT id, sourceId, genre, rating FROM series
+        WHERE genre IS NOT NULL AND genre != '' AND id != :except AND $SERIES_OPEN
+        ORDER BY addedMillis DESC
+        """
+    )
+    suspend fun genres(except: Long, closed: String): List<TitleGenres>
 
     /** How many series [shown] would give — the cheap "did the library grow" check for the home feeds. */
     @Query("SELECT COUNT(*) FROM series WHERE $SERIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId)")

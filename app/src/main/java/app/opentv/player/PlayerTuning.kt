@@ -23,6 +23,7 @@ import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.text.TextOutput
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
+import app.opentv.diagnostics.PicturePace
 import java.util.ArrayList
 
 /**
@@ -100,12 +101,13 @@ internal class ShiftedTextRenderer(
     override fun isEnded(): Boolean = true
 }
 
-/** Media3's own renderers, with the viewer's sound and subtitle timing applied, and their choice of [decoders]. */
+/** Media3's own renderers, with the viewer's sound and subtitle timing applied, and their choice of [decoders]. [pace] hears of every picture. */
 @OptIn(UnstableApi::class)
 internal class TunableRenderersFactory(
     context: Context,
     private val tuning: PlayerTuning,
     private val decoders: DecoderOrder,
+    private val pace: PicturePace? = null,
 ) : DefaultRenderersFactory(context) {
 
     override fun buildVideoRenderers(
@@ -125,7 +127,7 @@ internal class TunableRenderersFactory(
         for (i in first until out.size) {
             if (out[i] !is MediaCodecVideoRenderer) continue
             out[i] = OrderedVideoRenderer(
-                context, codecAdapterFactory, mediaCodecSelector, eventHandler, eventListener, allowedVideoJoiningTimeMs, decoders,
+                context, codecAdapterFactory, mediaCodecSelector, eventHandler, eventListener, allowedVideoJoiningTimeMs, decoders, pace,
             )
         }
     }

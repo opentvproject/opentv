@@ -92,6 +92,7 @@ import app.opentv.core.ServiceLocator
 import app.opentv.core.findActivity
 import app.opentv.data.model.Channel
 import app.opentv.data.model.shownName
+import app.opentv.multiview.FrozenTiles
 import app.opentv.multiview.MoveDirection
 import app.opentv.multiview.MultiviewCapability
 import app.opentv.multiview.MultiviewErrors
@@ -109,6 +110,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
@@ -279,6 +281,18 @@ fun MultiviewScreen(
     }
     LaunchedEffect(state.focused) { applyAudio() }
 
+    // A device that can't keep up lets pictures stand still without a word. Said once for the channels on screen.
+    var tooMuch by remember { mutableStateOf(false) }
+    LaunchedEffect(state.channelIds, started) {
+        tooMuch = false
+        if (!started || state.count < 2) return@LaunchedEffect
+        val frozen = FrozenTiles()
+        do delay(1_000) while (!frozen.tooMuch(state.channelIds.map { pool.get(it)?.standingMillis() ?: 0 }))
+        tooMuch = true
+        delay(TOO_MUCH_MILLIS)
+        tooMuch = false
+    }
+
     LaunchedEffect(dialog) {
         if (dialog == MvDialog.None) runCatching { rootFocus.requestFocus() }
     }
@@ -408,6 +422,8 @@ fun MultiviewScreen(
 
         if (swapFrom != null) {
             Hint(stringResource(R.string.mv_swap_hint), Modifier.align(Alignment.TopCenter).padding(top = 16.dp))
+        } else if (tooMuch) {
+            Hint(stringResource(R.string.mv_too_much), Modifier.align(Alignment.TopCenter).padding(horizontal = 32.dp, vertical = 16.dp))
         }
     }
 
@@ -660,6 +676,8 @@ private fun EmptyMultiview(
         }
     }
 }
+
+private const val TOO_MUCH_MILLIS = 15_000L
 
 @Composable
 private fun Hint(text: String, modifier: Modifier = Modifier) {

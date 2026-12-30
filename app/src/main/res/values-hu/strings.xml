@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Hálózat</string>
     <string name="diag_vpn_on">VPN be</string>
     <string name="diag_stat_server">Szerver</string>
+    <string name="diag_stat_video">Videó</string>
     <string name="diag_stat_needs">Az adás igénye</string>
     <string name="diag_stat_arriving">Érkezési sebesség</string>
     <string name="diag_stat_link">a kapcsolat bírja: %s</string>
@@ -1162,6 +1163,7 @@
     <string name="mv_tile_limit">A szolgáltató elutasított egy újabb streamet. Lehet, hogy az előfizetése kevesebb csatornát enged egyszerre, mint amennyit a Multiview lejátszik.</string>
     <string name="mv_tile_hint">OK: lehetőségek</string>
     <string name="mv_limit">Ez az eszköz egyszerre %1$d csatornát tud lejátszani.</string>
+    <string name="mv_too_much">Az eszköz nem bírja az összes képet egyszerre. Távolíts el egyet, vagy válassz gyengébb minőségű csatornákat.</string>
     <string name="mv_menu_title">%1$d. ablak · %2$s</string>
     <string name="mv_no_channels">Még nincs választható csatorna.</string>
     <string name="mv_unavailable">Ez az eszköz egyszerre csak egy csatornát tud lejátszani.</string>

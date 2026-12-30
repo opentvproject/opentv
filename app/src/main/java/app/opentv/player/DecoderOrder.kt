@@ -19,6 +19,7 @@ import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
 import app.opentv.core.ChannelDecoder
 import app.opentv.core.DecoderPreference
+import app.opentv.diagnostics.PicturePace
 import java.util.Locale
 
 /**
@@ -92,11 +93,12 @@ internal class DecoderOrder(
 }
 
 /**
- * Media3's own, except that it asks each time a decoder starts whether the others may be tried as well.
- * Media3 wants to know once and for all, while here that depends on the channel.
+ * Media3's own, with two differences. It asks each time a decoder starts whether the others may be tried as well:
+ * Media3 wants to know once and for all, while here that depends on the channel. And it gives every picture a
+ * refresh of the screen to itself, see [PictureSpacing]. [pace] hears when each of them is shown.
  */
 @OptIn(UnstableApi::class)
-internal class OrderedVideoRenderer(
+internal open class OrderedVideoRenderer(
     context: Context,
     adapters: MediaCodecAdapter.Factory,
     selector: MediaCodecSelector,
@@ -104,6 +106,7 @@ internal class OrderedVideoRenderer(
     listener: VideoRendererEventListener,
     joiningTimeMillis: Long,
     private val order: DecoderOrder,
+    private val pace: PicturePace? = null,
 ) : MediaCodecVideoRenderer(
     Builder(context)
         .setCodecAdapterFactory(adapters)
@@ -116,4 +119,21 @@ internal class OrderedVideoRenderer(
 ) {
     override fun getDecoderInfos(selector: MediaCodecSelector, format: Format, requiresSecureDecoder: Boolean): List<MediaCodecInfo> =
         super.getDecoderInfos(selector, format, requiresSecureDecoder).let { if (order.fallsBack) it else it.take(1) }
+
+    private val spacing = PictureSpacing()
+    private val screen = ScreenRefresh(context)
+
+    /** Whether two pictures share a refresh is for [spacing] to decide. */
+    override fun shouldSkipBuffersWithIdenticalReleaseTime(): Boolean = false
+
+    override fun onPositionReset(positionUs: Long, joining: Boolean, sampleStreamIsResetToKeyFrame: Boolean) {
+        spacing.startAfresh()
+        super.onPositionReset(positionUs, joining, sampleStreamIsResetToKeyFrame)
+    }
+
+    override fun renderOutputBufferV21(codec: MediaCodecAdapter, index: Int, presentationTimeUs: Long, releaseTimeNs: Long) {
+        val at = spacing.place(releaseTimeNs, screen.nanos()) ?: return skipOutputBuffer(codec, index, presentationTimeUs)
+        pace?.shown(at)
+        super.renderOutputBufferV21(codec, index, presentationTimeUs, at)
+    }
 }

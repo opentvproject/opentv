@@ -6,6 +6,7 @@
 package app.opentv.data.parser
 
 import android.util.Xml
+import app.opentv.core.ReusedRegex
 import app.opentv.data.model.Programme
 import app.opentv.sports.CategoryChoice
 import java.io.InputStream
@@ -113,7 +114,7 @@ object XmltvParser {
                     depth++
                     if (parser.name == "display-name" || parser.name == "lcn") {
                         val isName = parser.name == "display-name"
-                        val text = parser.nextText().trim().replace(WHITESPACE, " ")
+                        val text = WHITESPACE.replace(parser.nextText().trim(), " ")
                         depth--
                         if (isName && text.isNotEmpty()) names += text
                         if (CHANNEL_NUMBER.matches(text)) numbers = numbers + text
@@ -260,10 +261,10 @@ object XmltvParser {
 
     private const val DEFAULT_DURATION_MILLIS = 30 * 60 * 1000L
     /** `101`, or `5.1` as they are written in America. */
-    private val CHANNEL_NUMBER = Regex("""\d{1,5}([.-]\d{1,3})?""")
+    private val CHANNEL_NUMBER = ReusedRegex("""\d{1,5}([.-]\d{1,3})?""")
 
-    private val LEADING_NUMBER = Regex("""^\d{1,5}(?:[.-]\d{1,3})?(?: |$)""")
-    private val WHITESPACE = Regex("""\s+""")
+    private val LEADING_NUMBER = ReusedRegex("""^\d{1,5}(?:[.-]\d{1,3})?(?: |$)""")
+    private val WHITESPACE = ReusedRegex("""\s+""")
 
     /** Enough for any channel. What a guide may add after these only costs time. */
     private const val MAX_NAMES = 8

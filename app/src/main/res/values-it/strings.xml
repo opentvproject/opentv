@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Rete</string>
     <string name="diag_vpn_on">VPN attiva</string>
     <string name="diag_stat_server">Server</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Lo stream richiede</string>
     <string name="diag_stat_arriving">Arriva a</string>
     <string name="diag_stat_link">la linea regge %s</string>
@@ -1161,6 +1162,7 @@
     <string name="mv_tile_limit">Il tuo provider ha rifiutato un altro stream. Il tuo abbonamento potrebbe consentire meno canali contemporanei di quelli che il Multiview sta riproducendo.</string>
     <string name="mv_tile_hint">OK per le opzioni</string>
     <string name="mv_limit">Questo dispositivo può riprodurre %1$d canali contemporaneamente.</string>
+    <string name="mv_too_much">Questo dispositivo non riesce a stare dietro a tutte le immagini. Rimuovine una o scegli canali di qualità inferiore.</string>
     <string name="mv_menu_title">Riquadro %1$d · %2$s</string>
     <string name="mv_no_channels">Ancora nessun canale da scegliere.</string>
     <string name="mv_unavailable">Questo dispositivo può riprodurre un solo canale alla volta.</string>

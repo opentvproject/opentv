@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Netwerk</string>
     <string name="diag_vpn_on">VPN aan</string>
     <string name="diag_stat_server">Server</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Stream heeft nodig</string>
     <string name="diag_stat_arriving">Komt binnen met</string>
     <string name="diag_stat_link">verbinding kan %s</string>
@@ -1161,6 +1162,7 @@
     <string name="mv_tile_limit">Je provider weigerde nog een stream. Je abonnement staat misschien minder zenders tegelijk toe dan multiview nu afspeelt.</string>
     <string name="mv_tile_hint">OK voor opties</string>
     <string name="mv_limit">Dit apparaat kan %1$d zenders tegelijk afspelen.</string>
+    <string name="mv_too_much">Dit apparaat kan niet alle beelden bijhouden. Verwijder er een of kies zenders in een lagere kwaliteit.</string>
     <string name="mv_menu_title">Tegel %1$d · %2$s</string>
     <string name="mv_no_channels">Nog geen zenders om uit te kiezen.</string>
     <string name="mv_unavailable">Dit apparaat kan maar één zender tegelijk afspelen.</string>
