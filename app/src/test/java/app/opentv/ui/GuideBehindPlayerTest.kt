@@ -87,4 +87,49 @@ class GuideBehindPlayerTest {
         buildGuide(Lifecycle.State.RESUMED)
         assertThat(isStarting()).isFalse()
     }
+
+    @Test
+    fun pendingPlayerNeverUnmutesAQuietGuide() {
+        val settings = ServiceLocator.get(screen.activity).settings
+        val before = settings.guidePreviewSound.value
+        try {
+            settings.setGuidePreviewSound(false)
+            live.attach(LivePlaybackSession.Surface.GUIDE)
+            live.detach(LivePlaybackSession.Surface.PLAYER)
+            screen.until("muted guide") { !live.controller.audible }
+            live.prepareHandoff(LivePlaybackSession.Surface.PLAYER)
+            live.detach(LivePlaybackSession.Surface.GUIDE)
+            assertThat(live.controller.audible).isFalse()
+            live.attach(LivePlaybackSession.Surface.GUIDE)
+            assertThat(live.controller.audible).isFalse()
+            live.attach(LivePlaybackSession.Surface.PLAYER)
+            assertThat(live.controller.audible).isTrue()
+        } finally {
+            settings.setGuidePreviewSound(before)
+        }
+    }
+
+    @Test
+    fun `foreground settings can keep an audible guide and hand it back`() {
+        val settings = ServiceLocator.get(screen.activity).settings
+        val before = settings.guidePreviewSound.value
+        try {
+            live.attach(LivePlaybackSession.Surface.GUIDE)
+            live.detach(LivePlaybackSession.Surface.PLAYER)
+            settings.setGuidePreviewSound(true)
+            screen.until("audible guide") { live.controller.audible }
+            assertThat(live.keepGuideAudio()).isTrue()
+            live.detach(LivePlaybackSession.Surface.GUIDE)
+            assertThat(isStarting()).isTrue()
+            live.endSettingsAudio(returning = true)
+            live.attach(LivePlaybackSession.Surface.GUIDE)
+            assertThat(isStarting()).isTrue()
+            assertThat(live.keepGuideAudio()).isTrue()
+            live.detach(LivePlaybackSession.Surface.GUIDE)
+            live.endSettingsAudio()
+            assertThat(isStarting()).isFalse()
+        } finally {
+            settings.setGuidePreviewSound(before)
+        }
+    }
 }
