@@ -130,6 +130,20 @@ class ChannelRowsTest {
     }
 
     @Test
+    fun `OK on Live TV in the menu leads into the guide`() {
+        launch(ChannelLayout.GRID)
+        repeat(2) { app.press(KEYCODE_DPAD_LEFT) }
+        app.reach("Library", KEYCODE_DPAD_DOWN)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the library") { !shows("Tides 0") }
+        app.settle(1_000)
+        if ("Library" !in app.focused) app.press(KEYCODE_DPAD_LEFT)
+        app.reach("Live TV", KEYCODE_DPAD_UP)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the first channel to have the remote") { FIRST in app.focused }
+    }
+
+    @Test
     fun `Down follows a focused group when an entry appears above it`() {
         fun addGroup(id: Long, name: String, position: Int) = runBlocking {
             val db = graph.database

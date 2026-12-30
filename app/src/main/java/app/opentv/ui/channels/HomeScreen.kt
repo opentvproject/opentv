@@ -470,8 +470,9 @@ fun HomeScreen(
                 ?: rows.firstOrNull()
             highlightedRow = target
             pendingGuideReturnSelection = false
-            // A slow first load must not take the remote back from the main menu.
-            if (!cameBackFromPlayer && navRail.hasFocus) return@LaunchedEffect
+            // A slow first load must not take the remote back from somebody on the way to Settings.
+            // OK on Live TV in the menu does lead in here.
+            if (!cameBackFromPlayer && navRail.leadsAway) return@LaunchedEffect
             target?.let {
                 railExpanded = false
                 guideFocusTargetKey = it.key

@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Netzwerk</string>
     <string name="diag_vpn_on">VPN an</string>
     <string name="diag_stat_server">Server</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Stream braucht</string>
     <string name="diag_stat_arriving">Kommt an mit</string>
     <string name="diag_stat_link">Leitung schafft %s</string>
@@ -1161,6 +1162,7 @@
     <string name="mv_tile_limit">Dein Anbieter hat einen weiteren Stream abgelehnt. Dein Abo erlaubt eventuell weniger gleichzeitige Sender, als Multiview gerade abspielt.</string>
     <string name="mv_tile_hint">OK für Optionen</string>
     <string name="mv_limit">Dieses Gerät kann %1$d Sender gleichzeitig abspielen.</string>
+    <string name="mv_too_much">Dieses Gerät schafft nicht alle Bilder zugleich. Entferne eins oder wähle Sender in geringerer Qualität.</string>
     <string name="mv_menu_title">Kachel %1$d · %2$s</string>
     <string name="mv_no_channels">Noch keine Sender zur Auswahl.</string>
     <string name="mv_unavailable">Dieses Gerät kann nur einen Sender gleichzeitig abspielen.</string>

@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.19.2
+
+### Fixed
+
+- **OpenTV no longer runs out of memory while it fetches a large provider's lists.** Every few hours it asks your
+  provider for all channels, films and shows, also while you watch. It used to take each list into memory as a whole.
+  With a provider that has tens of thousands of films, that took over 200 MB more for a while, and a television with
+  little memory closed the app in the middle of a programme. The lists are now read and stored bit by bit, which takes
+  about 50 MB. Large playlists need far less, too, and so does opening the details of a film or show. Reported by
+  @branses. (#236)
+- **The guide and the remote keep up while a new provider's channels come in.** The guide could say that the first
+  import had failed although it hadn't, and it took the remote from somebody who was on the way to Settings. When Sports
+  appeared above the group you were on, Down could stay where it was. Contributed by @KingHavok. (#239)
+- **Interlaced channels, European ones above all, move more evenly on TV boxes with an Amlogic chip.** Such a chip makes
+  two pictures out of each interlaced one. When both fell on the same refresh of the screen, one of them was left out,
+  and the channel stuttered without a single frame counted as dropped. Now every picture gets a refresh of its own. If
+  an HD channel still stutters on your device, please send us a photo of Stats. (#156)
+- **After Back, the highlight is on the film or show you opened, however quickly you opened it.** If you did so in the
+  first second and a half after the page came up, it used to be somewhere else on the page.
+
+### Added
+
+- **Multiview says when your device can't keep up.** With too much to decode, pictures stood still for seconds without a
+  word. Now a note says that the device is the reason, and what helps. Suggested by @KingHavok. (#207)
+- **Stats shows what your device makes of a channel:** the format of picture and sound, the decoder, how many pictures a
+  second reach the screen, and the longest time one of them stood still. (#156, #207)
+
+### Changed
+
+- **In Lite mode, the channel comes first when you open OpenTV.** If the lists were due to be fetched again, that used
+  to start just before the channel did. Now it waits until you have stopped watching, for up to four hours.
+- **In Lite mode, the player keeps at most about 50 MB of a channel ready.** That is some 50 seconds in HD, and less in
+  4K. Until now it was up to 144 MB on every device.
+- **The note about a crash says more:** how much memory OpenTV had, which page was open, and whether it was fetching the
+  lists at that moment.
+
 ## 0.19.1
 
 ### Fixed

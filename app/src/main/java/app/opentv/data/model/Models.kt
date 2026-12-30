@@ -9,6 +9,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import app.opentv.core.ReusedRegex
 
 /**
  * The domain models double as Room entities.
@@ -262,11 +263,11 @@ data class ChannelNumber(val major: Int, val minor: Int? = null) {
     override fun toString() = if (minor == null) "$major" else "$major.$minor"
 
     companion object {
-        private val WRITTEN = Regex("""(\d{1,9})(?:[.-](\d{1,9}))?""")
+        private val WRITTEN = ReusedRegex("""(\d{1,9})(?:[.-](\d{1,9}))?""")
 
         /** From a playlist or a box: "101", "5.1" or "5-1". Null for anything else. */
         fun parse(text: String?): ChannelNumber? {
-            val (major, minor) = WRITTEN.matchEntire(text?.trim() ?: return null)?.destructured ?: return null
+            val (_, major, minor) = WRITTEN.matchEntire(text?.trim() ?: return null)?.groupValues ?: return null
             // Some lists write every number with a point: 101.0 is just 101.
             return ChannelNumber(major.toInt(), minor.toIntOrNull()?.takeIf { it > 0 })
         }

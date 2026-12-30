@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Verkko</string>
     <string name="diag_vpn_on">VPN päällä</string>
     <string name="diag_stat_server">Palvelin</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Lähetys tarvitsee</string>
     <string name="diag_stat_arriving">Saapumisnopeus</string>
     <string name="diag_stat_link">yhteys pystyy %s</string>
@@ -1162,6 +1163,7 @@
     <string name="mv_tile_limit">Palveluntarjoajasi hylkäsi uuden streamin. Tilauksesi saattaa sallia vähemmän samanaikaisia kanavia kuin Multiview toistaa.</string>
     <string name="mv_tile_hint">OK: valinnat</string>
     <string name="mv_limit">Tämä laite voi toistaa %1$d kanavaa kerralla.</string>
+    <string name="mv_too_much">Laite ei pysy kaikkien kuvien tahdissa. Poista yksi tai valitse kanavia alhaisemmalla laadulla.</string>
     <string name="mv_menu_title">Ruutu %1$d · %2$s</string>
     <string name="mv_no_channels">Valittavia kanavia ei ole vielä.</string>
     <string name="mv_unavailable">Tämä laite voi toistaa vain yhtä kanavaa kerrallaan.</string>

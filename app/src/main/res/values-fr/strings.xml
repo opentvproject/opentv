@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Réseau</string>
     <string name="diag_vpn_on">VPN activé</string>
     <string name="diag_stat_server">Serveur</string>
+    <string name="diag_stat_video">Vidéo</string>
     <string name="diag_stat_needs">Débit requis</string>
     <string name="diag_stat_arriving">Débit reçu</string>
     <string name="diag_stat_link">la connexion peut fournir %s</string>
@@ -1161,6 +1162,7 @@
     <string name="mv_tile_limit">Votre fournisseur a refusé un flux supplémentaire. Votre abonnement autorise peut-être moins de chaînes simultanées que le Multiview n\'en lit.</string>
     <string name="mv_tile_hint">OK pour les options</string>
     <string name="mv_limit">Cet appareil peut lire %1$d chaînes à la fois.</string>
+    <string name="mv_too_much">Cet appareil n\'arrive pas à suivre toutes les images. Retirez-en une ou choisissez des chaînes de moindre qualité.</string>
     <string name="mv_menu_title">Vignette %1$d · %2$s</string>
     <string name="mv_no_channels">Aucune chaîne à choisir pour l\'instant.</string>
     <string name="mv_unavailable">Cet appareil ne peut lire qu\'une chaîne à la fois.</string>

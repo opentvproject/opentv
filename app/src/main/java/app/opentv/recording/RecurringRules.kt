@@ -5,6 +5,7 @@
  */
 package app.opentv.recording
 
+import app.opentv.core.ReusedRegex
 import app.opentv.data.model.Programme
 import app.opentv.data.model.Recording
 import app.opentv.data.model.RecordingStatus
@@ -35,9 +36,9 @@ object RecurringRules {
     fun titleKey(title: String): String {
         var t = title.trim().lowercase()
         PREFIXES.forEach { prefix -> if (t.startsWith(prefix)) t = t.removePrefix(prefix).trimStart() }
-        t = t.replace(SUFFIX, "")
+        t = SUFFIX.replace(t, "")
         // Letters and digits of any script: a Cyrillic or Arabic title is not an empty key.
-        return t.replace(NON_LETTER_OR_DIGIT, "")
+        return NON_LETTER_OR_DIGIT.replace(t, "")
     }
 
     /**
@@ -45,7 +46,7 @@ object RecurringRules {
      * honoured for those rules — except the empty key it gave a title in another script, which
      * would match every such title on the channel.
      */
-    fun legacyTitleKey(title: String): String = title.lowercase().replace(NON_ASCII_ALNUM, "")
+    fun legacyTitleKey(title: String): String = NON_ASCII_ALNUM.replace(title.lowercase(), "")
 
     /** True when [programme] is an airing of series link [rule]. A slot rule matches no titles. */
     fun matchesTitle(rule: SeriesRule, programme: Programme): Boolean {
@@ -145,7 +146,7 @@ object RecurringRules {
         programmes.firstOrNull { atMillis >= it.startUtcMillis && atMillis < it.endUtcMillis }
 
     private val PREFIXES = listOf("new:", "new -", "live:", "live -")
-    private val SUFFIX = Regex("""\s*\((r|repeat|new)\)\s*$""")
-    private val NON_ASCII_ALNUM = Regex("[^a-z0-9]")
-    private val NON_LETTER_OR_DIGIT = Regex("""[^\p{L}\p{N}]""")
+    private val SUFFIX = ReusedRegex("""\s*\((r|repeat|new)\)\s*$""")
+    private val NON_ASCII_ALNUM = ReusedRegex("[^a-z0-9]")
+    private val NON_LETTER_OR_DIGIT = ReusedRegex("""[^\p{L}\p{N}]""")
 }

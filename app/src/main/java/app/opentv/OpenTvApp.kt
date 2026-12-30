@@ -11,8 +11,10 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.os.SystemClock
 import app.opentv.core.LocaleUtils
 import app.opentv.core.ServiceLocator
+import app.opentv.core.StartOfApp
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.CategoryLocks
 import app.opentv.data.work.QuietTime
@@ -105,6 +107,7 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        StartOfApp.at = SystemClock.elapsedRealtime()
         // Before anything else, so that nothing goes wrong unseen.
         CrashNotes.of(this).watch(this)
         val graph = ServiceLocator.get(this)
@@ -166,6 +169,7 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
             val prefs = getSharedPreferences("opentv", MODE_PRIVATE)
             val seen = prefs.getInt("normalizer_version", 0)
             if (seen < CatalogRepository.NORMALIZER_VERSION) {
+                StartOfApp.isOver()
                 graph.catalogRepository.renormalizeAll()
                 // Up to 0.15.8, which had 4.
                 if (seen < 5) CategoryLocks.nameTheNumbered(graph.settings, graph.catalogRepository.everyLiveCategory())
@@ -175,6 +179,7 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
             // A channel that opens with the app gets a head start over a large guide. A new viewer's
             // first guide, and an update asked for by hand, start at once.
             if (graph.settings.resumeLastChannel.value && graph.settings.lastChannelId > 0) delay(30_000)
+            StartOfApp.isOver()
             // Runs on every launch. It is cheap when nothing is stale (feeds within their
             // refresh window are skipped), but it is what makes the free regional guide turn
             // itself on and download the first time — without waiting for the user to find

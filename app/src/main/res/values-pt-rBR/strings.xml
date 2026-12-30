@@ -847,6 +847,7 @@
     <string name="diag_transport_other">Rede</string>
     <string name="diag_vpn_on">VPN ativada</string>
     <string name="diag_stat_server">Servidor</string>
+    <string name="diag_stat_video">Vídeo</string>
     <string name="diag_stat_needs">Velocidade necessária</string>
     <string name="diag_stat_arriving">Velocidade recebida</string>
     <string name="diag_stat_link">conexão suporta %s</string>
@@ -1219,6 +1220,7 @@
     <string name="mv_tile_limit">Seu provedor recusou outra transmissão. Seu plano pode permitir menos canais simultâneos do que a multitela está reproduzindo.</string>
     <string name="mv_tile_hint">OK para opções</string>
     <string name="mv_limit">Este dispositivo reproduz até %1$d canais ao mesmo tempo.</string>
+    <string name="mv_too_much">Este aparelho não dá conta de todas as imagens ao mesmo tempo. Remova uma ou escolha canais de qualidade menor.</string>
     <string name="mv_menu_title">Quadro %1$d · %2$s</string>
     <string name="mv_no_channels">Ainda não há canais para escolher.</string>
     <string name="mv_unavailable">Este dispositivo só reproduz um canal por vez.</string>

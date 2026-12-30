@@ -5,6 +5,7 @@
  */
 package app.opentv.data.parser
 
+import app.opentv.core.ReusedRegex
 import app.opentv.data.model.Channel
 import app.opentv.data.model.ChannelNumber
 import app.opentv.player.StreamSpec
@@ -23,7 +24,8 @@ import java.io.InputStream
  */
 object M3uParser {
 
-    private val ATTRIBUTE_REGEX = Regex("""([\w-]+)="([^"]*)"""")
+    private val ATTRIBUTE_REGEX = ReusedRegex("""([\w-]+)="([^"]*)"""")
+    private val JSON_ATTRIBUTE = ReusedRegex("\"([^\"]+)\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"")
 
     data class Result(
         val channels: List<Channel>,
@@ -234,7 +236,7 @@ object M3uParser {
 
     /** `#EXTHTTP:{"cookie":"…","User-Agent":"…"}` — a small flat JSON object of headers. */
     internal fun extHttpHeaders(json: String): Map<String, String> =
-        Regex("\"([^\"]+)\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"").findAll(json).associate { m ->
+        JSON_ATTRIBUTE.findAll(json).associate { m ->
             val name = m.groupValues[1].trim()
             val canonical = when (name.lowercase()) {
                 "cookie" -> "Cookie"

@@ -790,6 +790,7 @@
     <string name="diag_transport_other">Rede</string>
     <string name="diag_vpn_on">VPN ligada</string>
     <string name="diag_stat_server">Servidor</string>
+    <string name="diag_stat_video">Vídeo</string>
     <string name="diag_stat_needs">A transmissão precisa de</string>
     <string name="diag_stat_arriving">Chega a</string>
     <string name="diag_stat_link">a ligação suporta %s</string>
@@ -1161,6 +1162,7 @@
     <string name="mv_tile_limit">O seu fornecedor recusou mais uma transmissão. O seu plano pode permitir menos canais em simultâneo do que os que o Multiview está a reproduzir.</string>
     <string name="mv_tile_hint">OK para opções</string>
     <string name="mv_limit">Este dispositivo consegue reproduzir %1$d canais ao mesmo tempo.</string>
+    <string name="mv_too_much">Este dispositivo não consegue acompanhar todas as imagens. Remova uma ou escolha canais de menor qualidade.</string>
     <string name="mv_menu_title">Quadro %1$d · %2$s</string>
     <string name="mv_no_channels">Ainda não há canais para escolher.</string>
     <string name="mv_unavailable">Este dispositivo só consegue reproduzir um canal de cada vez.</string>

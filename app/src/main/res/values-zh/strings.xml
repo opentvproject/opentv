@@ -779,6 +779,7 @@
     <string name="diag_transport_other">网络</string>
     <string name="diag_vpn_on">VPN 已开启</string>
     <string name="diag_stat_server">服务器</string>
+    <string name="diag_stat_video">视频</string>
     <string name="diag_stat_needs">直播流所需</string>
     <string name="diag_stat_arriving">实际到达</string>
     <string name="diag_stat_link">链路可达 %s</string>
@@ -1143,6 +1144,7 @@
     <string name="mv_tile_limit">你的提供商拒绝了新的串流。你的套餐允许同时观看的频道数可能少于多画面正在播放的数量。</string>
     <string name="mv_tile_hint">按 OK 查看选项</string>
     <string name="mv_limit">此设备可同时播放 %1$d 个频道。</string>
+    <string name="mv_too_much">此设备无法同时流畅播放所有画面。请移除一个，或选择画质较低的频道。</string>
     <string name="mv_menu_title">画面 %1$d · %2$s</string>
     <string name="mv_no_channels">暂无可选择的频道。</string>
     <string name="mv_unavailable">此设备一次只能播放一个频道。</string>

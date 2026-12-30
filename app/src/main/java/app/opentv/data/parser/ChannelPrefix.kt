@@ -5,6 +5,8 @@
  */
 package app.opentv.data.parser
 
+import app.opentv.core.ReusedRegex
+
 /**
  * Reads the provider's own leading tag off a channel or category name (`US| ESPN`, `PL-VIP| TVP 1`,
  * `HINDI| ZEE TV`) so the user can hide everything under one tag.
@@ -26,7 +28,7 @@ object ChannelPrefix {
      * guides they introduce league and genre names (`MLB : NETWORK HD`, `XXX - ...`), not countries.
      * No space is allowed inside the code, so `TNT SPORTS | Event 2` is not a prefix.
      */
-    private val PREFIX = Regex("""^\s*([A-Za-z0-9+]{1,12})(?:-([A-Za-z0-9+]{1,12}))?\s*\|""")
+    private val PREFIX = ReusedRegex("""^\s*([A-Za-z0-9+]{1,12})(?:-([A-Za-z0-9+]{1,12}))?\s*\|""")
 
     /**
      * Spellings of one place that appear together in real guides. Every pair here was checked against the

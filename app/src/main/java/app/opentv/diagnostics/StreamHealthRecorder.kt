@@ -73,6 +73,12 @@ data class LiveStats(
     val struggling: Boolean,
     /** Still starting up: there is no picture yet, so no verdict on the stream either. */
     val tuning: Boolean = false,
+    /** What the picture and the sound are, and what the device makes of them: see [StreamWords]. */
+    val picture: String = "",
+    val pictureDecoder: String? = null,
+    val sound: String = "",
+    /** How evenly the picture moves. Null while there is none. */
+    val pace: PicturePace.Lately? = null,
 )
 
 /**
@@ -98,7 +104,14 @@ class StreamHealthRecorder(
     val live: StateFlow<LiveStats?> = _live.asStateFlow()
 
     private var player: ExoPlayer? = null
+    private var pace: PicturePace? = null
     private var session: Session? = null
+
+    // What is in use now. The player keeps these from one channel to the next where it can.
+    private var videoDecoder: String? = null
+    private var audioDecoder: String? = null
+    private var audioOutput: AudioSink.AudioTrackConfig? = null
+
     private var ticker: Job? = null
     private val networkBytes = AtomicLong()
 
@@ -148,8 +161,9 @@ class StreamHealthRecorder(
         var bufferMillis = 0L
     }
 
-    fun attach(player: ExoPlayer) {
+    fun attach(player: ExoPlayer, pace: PicturePace) {
         this.player = player
+        this.pace = pace
         player.addAnalyticsListener(this)
     }
 
@@ -302,6 +316,10 @@ class StreamHealthRecorder(
             },
             struggling = struggling,
             tuning = !struggling && s.firstReadyAt == 0L,
+            picture = StreamWords.picture(player?.videoFormat),
+            pictureDecoder = videoDecoder,
+            sound = StreamWords.sound(player?.audioFormat, audioOutput, audioDecoder),
+            pace = pace?.lately()?.takeIf { player?.isPlaying == true && player?.videoFormat != null },
         )
     }
 
@@ -455,6 +473,30 @@ class StreamHealthRecorder(
 
     override fun onDroppedVideoFrames(eventTime: AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
         session?.let { it.droppedFrames += droppedFrames }
+    }
+
+    override fun onVideoDecoderInitialized(
+        eventTime: AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long,
+    ) {
+        videoDecoder = decoderName
+    }
+
+    override fun onVideoDecoderReleased(eventTime: AnalyticsListener.EventTime, decoderName: String) {
+        if (videoDecoder == decoderName) videoDecoder = null
+    }
+
+    override fun onAudioDecoderInitialized(
+        eventTime: AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long,
+    ) {
+        audioDecoder = decoderName
+    }
+
+    override fun onAudioDecoderReleased(eventTime: AnalyticsListener.EventTime, decoderName: String) {
+        if (audioDecoder == decoderName) audioDecoder = null
+    }
+
+    override fun onAudioTrackInitialized(eventTime: AnalyticsListener.EventTime, audioTrackConfig: AudioSink.AudioTrackConfig) {
+        audioOutput = audioTrackConfig
     }
 
     override fun onVideoInputFormatChanged(

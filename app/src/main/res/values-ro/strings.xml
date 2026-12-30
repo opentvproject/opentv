@@ -801,6 +801,7 @@
     <string name="diag_transport_other">Rețea</string>
     <string name="diag_vpn_on">VPN activ</string>
     <string name="diag_stat_server">Server</string>
+    <string name="diag_stat_video">Video</string>
     <string name="diag_stat_needs">Fluxul necesită</string>
     <string name="diag_stat_arriving">Sosește cu</string>
     <string name="diag_stat_link">legătura suportă %s</string>
@@ -1181,6 +1182,7 @@
     <string name="mv_tile_limit">Furnizorul a refuzat încă un flux. Abonamentul tău poate permite mai puține canale simultan decât redă multiview.</string>
     <string name="mv_tile_hint">OK pentru opțiuni</string>
     <string name="mv_limit">Acest dispozitiv poate reda %1$d canale simultan.</string>
+    <string name="mv_too_much">Acest dispozitiv nu face față tuturor imaginilor. Elimină una sau alege canale la o calitate mai mică.</string>
     <string name="mv_menu_title">Fereastra %1$d · %2$s</string>
     <string name="mv_no_channels">Încă nu există canale din care să alegi.</string>
     <string name="mv_unavailable">Acest dispozitiv poate reda doar un canal odată.</string>

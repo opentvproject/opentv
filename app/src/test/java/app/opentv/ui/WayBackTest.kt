@@ -76,8 +76,8 @@ class WayBackTest {
         if (isAway) Text("Elsewhere") else pages.SaveableStateProvider("page") { Page() }
     }
 
-    private fun leaveBy(name: String) {
-        leaving.getValue(name)()
+    private fun leaveBy(name: String, opened: Boolean = false) {
+        if (!opened) leaving.getValue(name)()
         isAway = true
         screen.settle()
         assertThat(screen.texts()).containsExactly("Elsewhere")
@@ -117,6 +117,19 @@ class WayBackTest {
         loaded = 40
         screen.settle()
         assertThat(highlighted).isEqualTo("Card 5")
+    }
+
+    /** The page is still fading away when it stops waiting for the card of the time before. */
+    @Test
+    fun `a card opened as soon as the page was there has it again as well`() {
+        patience = 1_000
+        start()
+        leaving.getValue("Card 7")()
+        Thread.sleep(1_100)
+        screen.settle()
+        patience = 60_000
+        leaveBy("Card 7", opened = true)
+        assertThat(highlighted).isEqualTo("Card 7")
     }
 
     /** Back, pressed twice in a row: what the page in between was waiting for comes when the one below is back. */
