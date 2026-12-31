@@ -140,10 +140,14 @@ class ChannelRowsTest {
         assertThat(app.focused).contains("Films")
         app.press(KEYCODE_DPAD_RIGHT)
         assertThat(app.focused).contains("TV Shows")
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the shows filter") { shows("No shows downloaded") }
         app.press(KEYCODE_DPAD_LEFT)
         assertThat(app.focused).contains("Films")
         app.press(KEYCODE_DPAD_LEFT)
         assertThat(app.focused).contains("Library")
+        // Leaving the chip row must not select the filter that the remote crossed.
+        assertThat(shows("No shows downloaded")).isTrue()
     }
 
     @Test
