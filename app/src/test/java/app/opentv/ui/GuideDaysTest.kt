@@ -96,6 +96,12 @@ class GuideDaysTest {
         screen.settle()
         assertThat(screen.texts()).containsExactly("23:00")
         assertThat(width).isEqualTo(fullWidth)
+        // Only one pixel of each label's cell is visible at the day boundary.
+        val midnight = fullWidth / 2
+        span.value = StripSpan(midnight - 1, midnight + 1)
+        screen.settle()
+        assertThat(screen.texts()).containsExactly("23:30", "00:00 Wed, 30 Dec").inOrder()
+        assertThat(width).isEqualTo(fullWidth)
         span.value = StripSpan(fullWidth - 1, fullWidth)
         screen.settle()
         assertThat(screen.texts()).containsExactly("00:30 Wed, 30 Dec")
