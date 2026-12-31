@@ -222,14 +222,14 @@ internal fun StationSuggestions(
                         val hint = if (match?.inferred == true) stringResource(R.string.antenna_possible) else ""
                         val detail = listOf(hint, name.takeUnless { it == match?.name }.orEmpty(), programme)
                             .filter(String::isNotBlank).joinToString("  ·  ")
-                        val options = review.ranked(item, taken)
-                        val best = options.firstOrNull()
-                        val tied = options.size > 1 && options[0].evidence.size == options[1].evidence.size
                         rows += TunerSetting("match/${item.id}", match?.name ?: name, choose,
                             value = if (match == null) unmatched else null, chosen = match != null,
                             subtitle = if (match == null) programme.ifBlank { choose } else detail.takeIf { it.isNotBlank() },
                             panel = {
-                                MatchPanel(item, match ?: best, programme, source.id, choose,
+                                // Only for the row with the highlight, for there can be a thousand of them.
+                                val options = remember(review, item, taken) { review.ranked(item, taken) }
+                                val tied = options.size > 1 && options[0].evidence.size == options[1].evidence.size
+                                MatchPanel(item, match ?: options.firstOrNull(), programme, source.id, choose,
                                     possible = match == null || match.inferred, showNext = true, tied = match == null && tied)
                             }) {
                             current = item.id

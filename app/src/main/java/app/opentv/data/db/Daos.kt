@@ -5,6 +5,7 @@
  */
 package app.opentv.data.db
 
+import app.opentv.data.antenna.ANTENNA_AWAY_ID
 import app.opentv.data.antenna.ANTENNA_ID
 import androidx.room.Dao
 import androidx.room.Embedded
@@ -395,10 +396,11 @@ interface ChannelDao {
     suspend fun moveAddresses(sourceId: Long, from: String, to: String)
 
     // --- Sync: identify favourites/hidden by stream URL (stable across devices) ---
-    @Query("SELECT streamUrl FROM channels WHERE favourite = 1")
+    // Not those of the TV tuner, whose sources have numbers below zero: every TV counts its stations in its own way.
+    @Query("SELECT streamUrl FROM channels WHERE favourite = 1 AND sourceId > 0")
     suspend fun favouriteUrls(): List<String>
 
-    @Query("SELECT streamUrl FROM channels WHERE hidden = 1")
+    @Query("SELECT streamUrl FROM channels WHERE hidden = 1 AND sourceId > 0")
     suspend fun hiddenUrls(): List<String>
 
     /**
@@ -506,12 +508,15 @@ interface ChannelDao {
     @Query("SELECT * FROM channels")
     suspend fun allForMatching(): List<Channel>
 
-    /** Where every channel is, the oldest row first. */
-    @Query("SELECT id, streamUrl FROM channels ORDER BY id")
+    /** Where every channel of a provider is, the oldest row first. */
+    @Query("SELECT id, streamUrl FROM channels WHERE sourceId > 0 ORDER BY id")
     suspend fun addresses(): List<StreamAddress>
 
-    /** The matcher's working set, of the same channels. */
-    @Query("SELECT id, sourceId, name, groupKey, qualityRank, epgChannelId, matchedEpgId, epgOverrideId FROM channels")
+    /** The matcher's working set, of the same channels, but for the stations a TV tuner doesn't have at the moment. */
+    @Query(
+        "SELECT id, sourceId, name, groupKey, qualityRank, epgChannelId, matchedEpgId, epgOverrideId FROM channels " +
+            "WHERE sourceId != $ANTENNA_AWAY_ID",
+    )
     suspend fun toMatch(): List<ChannelToMatch>
 
     @Upsert
@@ -541,6 +546,10 @@ interface ChannelDao {
 
     @Query("DELETE FROM channels WHERE sourceId = :sourceId")
     suspend fun deleteForSource(sourceId: Long)
+
+    /** Callers chunk [ids]. See [app.opentv.data.antenna.ANTENNA_AWAY_ID]. */
+    @Query("UPDATE channels SET sourceId = :sourceId WHERE id IN (:ids)")
+    suspend fun moveTo(sourceId: Long, ids: List<Long>)
 
     /**
      * Preserves user state (favourites, hidden, manual order, custom names, EPG overrides) across a
@@ -1156,6 +1165,18 @@ interface ProgrammeDao {
 
     @Query("DELETE FROM programmes WHERE feedId = :feedId")
     suspend fun deleteForFeed(feedId: Long)
+
+    // ---- A TV tuner's guide, which is read anew every quarter of an hour ----
+
+    @Query("SELECT * FROM programmes WHERE feedId = :feedId AND epgChannelId = :channelId")
+    suspend fun stored(feedId: Long, channelId: String): List<Programme>
+
+    /** Callers chunk [ids], and the channels below. */
+    @Query("DELETE FROM programmes WHERE id IN (:ids)")
+    suspend fun deleteByIds(ids: List<Long>)
+
+    @Query("DELETE FROM programmes WHERE feedId = :feedId AND epgChannelId IN (:channelIds)")
+    suspend fun deleteForChannels(feedId: Long, channelIds: List<String>)
 }
 
 @Dao

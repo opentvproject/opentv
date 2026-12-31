@@ -11,8 +11,11 @@ import android.media.tv.TvContract
 import android.media.tv.TvInputInfo
 import android.media.tv.TvInputManager
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import androidx.room.withTransaction
 import app.opentv.R
+import app.opentv.core.AppSettings
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -21,7 +24,12 @@ import app.opentv.data.model.Programme
 import app.opentv.data.model.StreamKind
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -29,8 +37,17 @@ import kotlinx.coroutines.withContext
 // Room generates positive IDs for network sources and guide feeds. The local input has no
 // credentials, network sync, backup provider or editable playlist.
 internal const val ANTENNA_ID = -2L
+
+/**
+ * The tuner's stations that Android doesn't have at the moment. They are in no list, but keep their row and with it what
+ * the viewer has chosen for them: a scan takes every station away before it finds them again, a stick can be unplugged,
+ * and a channel locked on the TV for an evening.
+ */
+internal const val ANTENNA_AWAY_ID = -3L
+
 internal const val READ_LISTINGS = "android.permission.READ_TV_LISTINGS"
-internal val Channel.isAntenna get() = sourceId == ANTENNA_ID
+internal fun isTuner(sourceId: Long) = sourceId == ANTENNA_ID || sourceId == ANTENNA_AWAY_ID
+internal val Channel.isAntenna get() = isTuner(sourceId)
 
 internal data class TerrestrialChannel(
     val id: Long, val input: String, val number: String, val name: String,
@@ -50,10 +67,14 @@ internal data class TerrestrialChannel(
         return Channel(
             sourceId = ANTENNA_ID, streamId = key, name = name.ifBlank { this.number.ifBlank { "#$id" } },
             groupKey = "dvb:$key", categoryId = Antenna.CATEGORY, logoUrl = null, epgChannelId = "dvb:$key",
-            number = number?.major, numberMinor = number?.minor, streamUrl = uri.toString(), sortIndex = index,
+            number = number?.major, numberMinor = number?.minor, streamUrl = uri.toString(),
+            // Together and first where everything is listed. A provider's own count begins at 0.
+            sortIndex = FIRST_PLACE + index,
         )
     }
 }
+
+private const val FIRST_PLACE = -1_000_000
 
 internal object Antenna {
     const val CATEGORY = "dvb"
@@ -112,8 +133,10 @@ internal object Antenna {
     /** Recheck permission, input, station identity and lock at tune time, even after a rescan. */
     suspend fun resolve(context: Context, channel: Channel): TerrestrialChannel? = withContext(Dispatchers.IO) {
         if (!channel.isAntenna || !allowed(context)) return@withContext null
-        val id = channel.streamUrl.substringAfterLast('/').toLongOrNull() ?: return@withContext null
-        read(context, uri = TvContract.buildChannelUri(id)).singleOrNull { it.key == channel.streamId && it.id == id }
+        val id = channel.streamUrl.substringAfterLast('/').toLongOrNull()
+        id?.let { read(context, uri = TvContract.buildChannelUri(it)) }?.singleOrNull { it.key == channel.streamId && it.id == id }
+            // A scan gives the same station a new number, and the channel that is on, or was on last, still has the old one.
+            ?: read(context).singleOrNull { it.key == channel.streamId }
     }
 
     internal fun programmes(context: Context, station: TerrestrialChannel, now: Long): List<Programme> {
@@ -152,36 +175,48 @@ internal object Antenna {
             station.id to continuousEnd(now, spans)
         }
 
+    /** Tells when a tuner is there that wasn't: a stick was plugged in, or a TV has only now got its own one ready. */
+    fun arrivals(context: Context): Flow<Unit> = callbackFlow {
+        val manager = context.applicationContext.getSystemService(TvInputManager::class.java)
+        val callback = object : TvInputManager.TvInputCallback() {
+            override fun onInputAdded(inputId: String) { trySend(Unit) }
+        }
+        manager?.registerCallback(callback, Handler(Looper.getMainLooper()))
+        awaitClose { manager?.unregisterCallback(callback) }
+    }.conflate()
+
     private val mutex = Mutex()
 
+    /** Reads the stations and what is on from Android. Null if that went wrong. */
     suspend fun refresh(context: Context, db: OpenTvDatabase): List<TerrestrialChannel>? = withContext(Dispatchers.IO) {
         mutex.withLock {
             try {
-                val stations = if (allowed(context)) read(context) else emptyList()
+                if (!allowed(context)) {
+                    putAway(db)
+                    return@withLock emptyList()
+                }
+                val stations = read(context)
+                // Not one: the stick is out, the TV hasn't got its tuner ready yet, or a scan has just begun. No reason to
+                // take the channels off the list, or somebody who has no others out of Live TV. Whoever is done with the
+                // tuner says so on its page.
+                if (stations.isEmpty()) return@withLock stations
+                val settings = AppSettings.get(context)
+                val enabled = settings.delayedGuides.value
+                val pairs = if (enabled.isEmpty()) emptyMap() else
+                    DelayedGuide.pairings(stations).filter { it.target.key in enabled }.associateBy { it.target.key }
+                val offsets = settings.epgOffsets.value
                 val now = System.currentTimeMillis()
-                val listings = stations.flatMap { station ->
-                    ensureActive()
+                replace(db, stations, context.getString(R.string.antenna_title)) { station ->
                     // Some inputs publish only the channel lineup. Keep those channels watchable.
-                    try {
+                    val broadcast = try {
                         programmes(context, station, now)
                     } catch (e: CancellationException) {
                         throw e
                     } catch (_: RuntimeException) {
                         emptyList()
                     }
-                }
-                ensureActive()
-                if (stations.isNotEmpty() || db.channels().countForSource(ANTENNA_ID) != 0) {
-                    val guide = if (stations.any { it.guide != null }) {
-                        val offsets = app.opentv.core.ServiceLocator.get(context).settings.epgOffsets.value
-                        StationGuide.supplement(db, stations, listings, now, offsets)
-                    } else listings
-                    val settings = app.opentv.core.AppSettings.get(context)
-                    val enabled = settings.delayedGuides.value
-                    val pairs = if (enabled.isEmpty()) emptyList() else
-                        DelayedGuide.pairings(stations).filter { it.target.key in enabled }
-                    val schedules = DelayedGuide.supplement(db, pairs, guide, now, settings.epgOffsets.value)
-                    replace(db, stations, schedules, context.getString(R.string.antenna_title))
+                    val guide = StationGuide.supplement(db, listOf(station), broadcast, now, offsets)
+                    DelayedGuide.supplement(db, listOfNotNull(pairs[station.key]), guide, now, offsets)
                 }
                 stations
             } catch (e: CancellationException) {
@@ -193,41 +228,69 @@ internal object Antenna {
         }
     }
 
-    internal suspend fun replace(db: OpenTvDatabase, stations: List<TerrestrialChannel>, listings: List<Programme>, label: String) {
+    /**
+     * Makes [stations] the tuner's channels, in this order, with the [guide] for each. What has stayed the same isn't written
+     * again: after every write Live TV reads its whole list anew, that of a large provider too.
+     */
+    internal suspend fun replace(
+        db: OpenTvDatabase, stations: List<TerrestrialChannel>, label: String,
+        guide: suspend (TerrestrialChannel) -> List<Programme>,
+    ) {
         db.withTransaction {
-            db.programmes().deleteForFeed(ANTENNA_ID)
-            if (stations.isEmpty()) {
-                db.channels().deleteForSource(ANTENNA_ID)
-                db.categories().deleteForSource(ANTENNA_ID)
-            } else {
-                db.categories().upsertAll(listOf(Category(CATEGORY, ANTENNA_ID, label, StreamKind.LIVE)))
-                // Avoid invalidating the large IPTV channel list when only the schedule changed.
-                val existing = db.channels().forSource(ANTENNA_ID).associateBy { it.streamId }
-                val channels = stations.mapIndexed { i, station -> station.channel(i) }
-                // Upgrade the original alphabetical default only for an unchanged unnumbered
-                // lineup. The catalogue merge intentionally keeps any user-defined order.
-                if (existing.size == channels.size && channels.all { it.number == null } &&
-                    channels.any { existing[it.streamId]?.sortIndex != it.sortIndex } &&
-                    stations.sortedWith(compareBy<TerrestrialChannel> { it.name }.thenBy { it.id })
-                        .withIndex().all { (i, station) ->
-                            val old = existing[station.key]
-                            old != null && old.name == station.name && old.number == null && old.sortIndex == i
-                        }) {
-                    channels.forEach { channel ->
-                        val old = existing.getValue(channel.streamId)
-                        if (old.sortIndex != channel.sortIndex) db.channels().setSortIndex(old.id, channel.sortIndex)
-                    }
-                }
-                if (channels.size != existing.size || channels.any { fresh ->
-                        val old = existing[fresh.streamId]
-                        old == null || old.streamUrl != fresh.streamUrl || old.name != fresh.name ||
-                            old.channelNumber != fresh.channelNumber
-                    }) {
-                    val stamp = (existing.values.maxOfOrNull { it.lastSeenMillis } ?: 0L) + 1
-                    db.channels().replaceCatalogue(ANTENNA_ID, channels, stamp)
-                }
-                listings.chunked(500).forEach { db.programmes().upsertAll(it) }
+            val known = listOf(ANTENNA_AWAY_ID, ANTENNA_ID).flatMap { db.channels().forSource(it) }.associateBy { it.streamId }
+            val fresh = stations.mapIndexed { i, station ->
+                val channel = station.channel(i)
+                val old = known[channel.streamId] ?: return@mapIndexed channel
+                channel.copy(
+                    id = old.id, favourite = old.favourite, hidden = old.hidden, customName = old.customName,
+                    epgOverrideId = old.epgOverrideId, matchedEpgId = old.matchedEpgId, lastSeenMillis = old.lastSeenMillis,
+                )
             }
+            val changed = fresh.filter { it != known[it.streamId] }
+            if (changed.isNotEmpty()) db.channels().upsertAll(changed)
+            val here = stations.mapTo(HashSet()) { it.key }
+            putAway(db, known.values.filter { it.sourceId == ANTENNA_ID && it.streamId !in here })
+            if (db.categories().liveNamesFor(ANTENNA_ID).none { it.name == label }) {
+                db.categories().upsertAll(listOf(Category(CATEGORY, ANTENNA_ID, label, StreamKind.LIVE)))
+            }
+        }
+        // Station by station. A dish brings in a thousand of them, and a week of all of those is more than a TV has room for.
+        val gone = ArrayList<Long>()
+        val new = ArrayList<Programme>()
+        suspend fun write() {
+            if (gone.isEmpty() && new.isEmpty()) return
+            db.withTransaction {
+                gone.chunked(500).forEach { db.programmes().deleteByIds(it) }
+                new.chunked(500).forEach { db.programmes().upsertAll(it) }
+            }
+            gone.clear()
+            new.clear()
+        }
+        for (station in stations) {
+            currentCoroutineContext().ensureActive()
+            val stored = db.programmes().stored(ANTENNA_ID, "dvb:${station.key}").associateBy { it.startUtcMillis }
+            val current = guide(station).associateBy { it.startUtcMillis }
+            stored.values.filter { it.startUtcMillis !in current }.mapTo(gone) { it.id }
+            for ((start, programme) in current) {
+                val old = stored[start]
+                val row = programme.copy(id = old?.id ?: 0)
+                if (row != old) new += row
+            }
+            if (gone.size + new.size >= 500) write()
+        }
+        write()
+    }
+
+    /** Takes the tuner's channels off every list, until Android has them again. */
+    suspend fun putAway(db: OpenTvDatabase) = db.withTransaction {
+        putAway(db, db.channels().forSource(ANTENNA_ID))
+        db.categories().deleteForSource(ANTENNA_ID)
+    }
+
+    private suspend fun putAway(db: OpenTvDatabase, channels: List<Channel>) {
+        for (some in channels.chunked(500)) {
+            db.channels().moveTo(ANTENNA_AWAY_ID, some.map { it.id })
+            db.programmes().deleteForChannels(ANTENNA_ID, some.mapNotNull { it.epgChannelId })
         }
     }
 }

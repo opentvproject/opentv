@@ -29,6 +29,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Tv
@@ -36,12 +37,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
@@ -59,25 +62,28 @@ private data class Reception(
     val unmatched: List<TerrestrialChannel> = emptyList(),
     val delays: List<DelayedGuide.Pairing> = emptyList(),
     val hasSchedule: Boolean = false,
+    /** Whether the tuner's channels are in Live TV, which they stay while Android has none. */
+    val listed: Boolean = false,
     val mapped: Boolean = false,
     val failed: Boolean = false,
 )
 
 private suspend fun loadReception(context: Context): Reception {
+    val db = ServiceLocator.get(context).database
+    suspend fun listed() = db.channels().countForSource(ANTENNA_ID) > 0
     val inputs = try {
         context.getSystemService(TvInputManager::class.java)?.tvInputList.orEmpty()
             .filter { it.type == TvInputInfo.TYPE_TUNER }
             .map { DeviceInput(it.id, it.loadLabel(context)?.toString() ?: it.serviceInfo.packageName, it.createSetupIntent()) }
     } catch (_: RuntimeException) {
-        return Reception(emptyList(), null, failed = true)
+        return Reception(emptyList(), null, failed = true, listed = listed())
     }
     if (!Antenna.allowed(context)) return Reception(inputs, null)
-    val db = ServiceLocator.get(context).database
     val stations = Antenna.refresh(context, db)
     val candidates = try {
         StationMap.candidates(context, inputs.map { it.id }.toSet())
     } catch (_: RuntimeException) {
-        if (stations.isNullOrEmpty()) return Reception(inputs, null, failed = true)
+        if (stations.isNullOrEmpty()) return Reception(inputs, null, failed = true, listed = listed())
         emptyList()
     }
     val channels = if (stations.isNullOrEmpty()) emptyMap() else
@@ -91,7 +97,7 @@ private suspend fun loadReception(context: Context): Reception {
         delays = delays,
         unmatched = stations.orEmpty().filter { it.publishedTv && it.key in unassigned && it.name.isNotBlank() },
         hasSchedule = !stations.isNullOrEmpty() && db.programmes().countForFeed(ANTENNA_ID) > 0,
-        mapped = StationMap.installed(context), failed = stations == null)
+        listed = listed(), mapped = StationMap.installed(context), failed = stations == null)
 }
 
 // The result depends on shared data, not the manufacturer. A hidden lineup can
@@ -113,6 +119,8 @@ internal fun AntennaScreen(onLiveTv: (() -> Unit)? = null, onBack: () -> Unit) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
+    // Back from one of the pages below leads to the row that opened it.
+    val places = rememberSaveableStateHolder()
     var revision by remember { mutableIntStateOf(0) }
     var denied by rememberSaveable { mutableStateOf(false) }
     val access = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -173,11 +181,9 @@ internal fun AntennaScreen(onLiveTv: (() -> Unit)? = null, onBack: () -> Unit) {
                 saving = true
                 scope.launch {
                     try {
-                        val graph = ServiceLocator.get(context)
-                        TunerGuideNames.save(graph.database, choices)
+                        TunerGuideNames.save(ServiceLocator.get(context).database, choices)
                         matchStations = null
                         revision++
-                        graph.epgRepository.runMatcher()
                     } catch (e: CancellationException) {
                         throw e
                     } catch (_: Exception) {
@@ -224,7 +230,8 @@ internal fun AntennaScreen(onLiveTv: (() -> Unit)? = null, onBack: () -> Unit) {
         val tuners = data?.inputs.orEmpty().filter { it.setup != null }
         val systemSetup = system.resolveActivity(context.packageManager) != null
         if (systemSetup || tuners.isEmpty()) {
-            actions += TunerSetting("scan", setupLabel, route, Icons.Filled.Tv, openOnRight = false) {
+            actions += TunerSetting("scan", setupLabel, route, Icons.Filled.Tv, openOnRight = false,
+                okLabel = stringResource(R.string.server_continue)) {
                 launchSetup(system)
             }
         }
@@ -314,9 +321,8 @@ internal fun AntennaScreen(onLiveTv: (() -> Unit)? = null, onBack: () -> Unit) {
         if (step == AntennaStep.SCAN) rows += scanRow
         rows += TunerSetting("refresh", stringResource(R.string.antenna_check),
             when {
-                empty -> stringResource(R.string.antenna_wait)
-                step == AntennaStep.REVIEW -> stringResource(R.string.antenna_map_help)
-                else -> ready
+                readyToWatch -> ready
+                else -> stringResource(R.string.antenna_wait)
             },
             Icons.Filled.Refresh, value = count.takeIf { data.stations.isNotEmpty() && finish == null },
             subtitle = if (empty) stringResource(if (checking) R.string.guide_loading_channels
@@ -337,6 +343,7 @@ internal fun AntennaScreen(onLiveTv: (() -> Unit)? = null, onBack: () -> Unit) {
                 Icons.Filled.Refresh, openOnRight = false) {
                 scope.launch {
                     withContext(Dispatchers.IO) { StationMap.remove(context) }
+                    Antenna.putAway(ServiceLocator.get(context).database)
                     revision++
                 }
             }
@@ -349,13 +356,32 @@ internal fun AntennaScreen(onLiveTv: (() -> Unit)? = null, onBack: () -> Unit) {
                 scope.launch {
                     val db = ServiceLocator.get(context).database
                     val channel = db.channels().bySourceStream(ANTENNA_ID, station.key)
-                    if (channel == null || channel.hidden) unavailable() else PlayRequests.request(channel.id)
+                    if (channel == null) unavailable() else PlayRequests.request(channel.id)
                 }
             }
         }
     }
-    val initial = rows.first().id
-    androidx.compose.runtime.key(initial) {
-        TunerMenu(stringResource(R.string.antenna_title) + " · DVB-T / C / S", rows, finish ?: onBack, initial)
+    if (data?.listed == true && data.stations.isNullOrEmpty()) {
+        rows += TunerSetting("remove", stringResource(R.string.tuner_remove), stringResource(R.string.tuner_remove_help),
+            Icons.Filled.Delete, openOnRight = false) {
+            scope.launch {
+                Antenna.putAway(ServiceLocator.get(context).database)
+                revision++
+            }
+        }
     }
+    places.SaveableStateProvider("rows") {
+        TunerPage(stringResource(R.string.antenna_title) + " · DVB-T / C / S", rows, readyToWatch, finish ?: onBack)
+    }
+}
+
+/**
+ * Every step up to the first channels is a page of its own and starts on its first row, which is what to do next. Once
+ * the channels are there it stays one page: its switches add and take away rows, and the highlight has to stay on the
+ * switch that was pressed.
+ */
+@Composable
+internal fun TunerPage(title: String, rows: List<TunerSetting>, ready: Boolean, onBack: () -> Unit) {
+    val first = rows.first().id
+    key(if (ready) "channels" else first) { TunerMenu(title, rows, onBack, first) }
 }

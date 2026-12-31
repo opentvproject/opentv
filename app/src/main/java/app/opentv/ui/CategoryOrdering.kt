@@ -7,9 +7,9 @@ package app.opentv.ui
 
 import app.opentv.core.AppSettings
 import app.opentv.data.model.Category
-import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.repo.formerLiveGroupKey
 import app.opentv.data.repo.liveGroupKey
+import app.opentv.data.repo.liveGroupLabel
 
 /** The entries [raw] makes in a list of live categories: folded by name, or in original mode one each. */
 internal fun liveCategoryGroups(
@@ -35,7 +35,7 @@ internal fun foldLiveCategories(raw: List<Category>): List<ChannelsViewModel.Cat
     raw.groupBy(::liveGroupKey).map { (key, members) ->
         ChannelsViewModel.CategoryGroup(
             key = key,
-            label = ChannelNameNormalizer.normalize(members.first().name).baseName,
+            label = liveGroupLabel(members.first()),
             ids = members.map { it.id }.distinct(),
             categoryKeys = members.map { AppSettings.categoryKey(it.sourceId, it.id) },
             formerOrderKey = formerLiveGroupKey(members.first()),

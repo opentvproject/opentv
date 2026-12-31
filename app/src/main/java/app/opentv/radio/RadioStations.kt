@@ -11,13 +11,13 @@ import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
 import app.opentv.data.model.StreamKind
 import app.opentv.data.model.shownName
-import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.HiddenLanguages
 import app.opentv.data.repo.LanguageFilter
 import app.opentv.data.repo.ViewerRules
 import app.opentv.data.repo.inFavouriteOrder
 import app.opentv.data.repo.liveGroupKey
+import app.opentv.data.repo.liveGroupLabel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -117,7 +117,7 @@ data class RadioList(val sections: List<RadioSection>) {
                 val own = AppSettings.categoryKey(category.sourceId, category.id)
                 headingOf[own] = if (merged) {
                     val group = liveGroupKey(category)
-                    headings.getOrPut(group) { Heading(ChannelNameNormalizer.normalize(category.name).baseName, group) }
+                    headings.getOrPut(group) { Heading(liveGroupLabel(category), group) }
                 } else {
                     headings.getOrPut(own) { Heading(category.name, category.id) }
                 }

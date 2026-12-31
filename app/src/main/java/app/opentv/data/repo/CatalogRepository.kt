@@ -6,7 +6,6 @@
 package app.opentv.data.repo
 
 import android.util.Log
-import app.opentv.data.antenna.ANTENNA_ID
 import app.opentv.data.antenna.isAntenna
 import app.opentv.BuildConfig
 import app.opentv.core.AppSettings
@@ -394,12 +393,10 @@ class CatalogRepository(
 
     /**
      * What the buttons for the next channel go through when [channel] was opened without a list: those of its provider.
-     * With a TV tuner those of everything, as the guide opens then. Or the favourites, for one that is only listed
-     * there, because its language is hidden.
+     * Or the favourites, for one that is only listed there, because its language is hidden.
      */
     suspend fun listedWith(channel: Channel): List<Channel> {
-        val withTuner = channel.isAntenna || channelDao.countForSource(ANTENNA_ID) > 0
-        val listed = onceEach(listedChannels(if (withTuner) null else channel.sourceId), channel)
+        val listed = onceEach(listedChannels(channel.sourceId), channel)
         if (listed.any { it.id == channel.id }) return listed
         return onceEach(listedFavourites(), channel).takeIf { favourites -> favourites.any { it.id == channel.id } } ?: listed
     }
@@ -1850,7 +1847,8 @@ class CatalogRepository(
      * on the next launch instead of the next sync. Bump [NORMALIZER_VERSION] to trigger it.
      */
     suspend fun renormalizeAll(): Int = withContext(Dispatchers.IO) {
-        val existing = channelDao.allForMatching()
+        // A TV tuner's stations keep the names they have on the TV.
+        val existing = channelDao.allForMatching().filterNot { it.isAntenna }
         if (existing.isEmpty()) return@withContext 0
 
         val bySource = existing.groupBy { it.sourceId }

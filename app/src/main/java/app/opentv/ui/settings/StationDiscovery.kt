@@ -74,6 +74,8 @@ internal fun StationDiscovery(candidates: List<StationMap.Candidate>, finish: (B
             index++
         }
         LaunchedEffect(Unit) { stop.focusWhenReady() }
+        // Many stations take minutes, in which nobody presses anything.
+        app.opentv.core.KeepScreenAwake()
         val palette = MaterialTheme.colorScheme
         Row(Modifier.fillMaxSize().background(palette.surface).padding(36.dp),
             horizontalArrangement = Arrangement.spacedBy(28.dp), verticalAlignment = Alignment.CenterVertically) {

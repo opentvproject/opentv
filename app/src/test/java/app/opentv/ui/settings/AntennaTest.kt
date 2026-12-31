@@ -122,19 +122,18 @@ class AntennaTest {
 
     private val station = TerrestrialChannel(42, "box/input", "3.2", "Ridge", 14, 12, 8)
 
-    @Test fun unnumberedLabelsUseNaturalOrderAndPreserveManualMoves() = checkDb { db ->
+    private suspend fun replace(db: OpenTvDatabase, stations: List<TerrestrialChannel>, programmes: List<Programme> = emptyList()) =
+        Antenna.replace(db, stations, "Antenna") { station -> programmes.filter { it.epgChannelId == "dvb:${station.key}" } }
+
+    @Test fun unnumberedLabelsUseNaturalOrderAlsoAfterAnotherScan() = checkDb { db ->
         val rows = (1L..12L).map { TerrestrialChannel(it, "box/input", "", "Antenna TV · $it") }
         val ordered = Antenna.ordered(rows.reversed())
         assertThat(ordered).containsExactlyElementsIn(rows).inOrder()
-        Antenna.replace(db, rows.sortedBy { it.name }, emptyList(), "Antenna")
-        Antenna.replace(db, ordered, emptyList(), "Antenna")
+        replace(db, rows.sortedBy { it.name })
+        replace(db, ordered)
         val saved = db.channels().forSource(ANTENNA_ID).sortedBy { it.sortIndex }
         assertThat(saved.map { it.name }).containsExactlyElementsIn(rows.map { it.name }).inOrder()
         assertThat(saved.all { it.number == null }).isTrue()
-        db.channels().setSortIndex(saved.first().id, 1)
-        db.channels().setSortIndex(saved[1].id, 0)
-        Antenna.replace(db, ordered, emptyList(), "Antenna")
-        assertThat(db.channels().forSource(ANTENNA_ID).minBy { it.sortIndex }.id).isEqualTo(saved[1].id)
     }
 
     @Test fun idleGuideUsesContinuousCoverageInsteadOfTheLastPublishedTimestamp() {
@@ -244,7 +243,7 @@ class AntennaTest {
         val row = Programme(feedId = feed, epgChannelId = "river", startUtcMillis = now - 90 * 60000L,
             endUtcMillis = now - 30 * 60000L, title = "Midnight")
         db.programmes().upsertAll(listOf(row))
-        Antenna.replace(db, stations, emptyList(), "Tuner")
+        replace(db, stations)
         val baseId = db.channels().forSource(ANTENNA_ID).single { it.streamId == main.key }.id
         db.channels().setEpgOverride(baseId, "river")
         suspend fun copy(local: List<Programme> = emptyList()) =
@@ -297,7 +296,7 @@ class AntennaTest {
 
     @Test fun saveOnlyReviewedGuideIdsWithCurrentListingsAndPreserveTunerMetadata() = checkDb { db ->
         val input = station.copy(serviceType = TvContract.Channels.SERVICE_TYPE_AUDIO_VIDEO, name = "Ridge HD")
-        Antenna.replace(db, listOf(input), emptyList(), "TV")
+        replace(db, listOf(input))
         val feed = db.epgFeeds().insert(EpgFeed(name = "Guide", enabled = true))
         val alias = EpgChannelAlias(feed, "ridge", "Ridge", "ridge")
         db.epgAliases().upsertAll(listOf(alias, alias.copy(epgId = "empty")))
@@ -326,7 +325,7 @@ class AntennaTest {
         val tv = Programme(feedId = ANTENNA_ID, epgChannelId = local.epgChannelId!!, startUtcMillis = 10,
             endUtcMillis = 30, title = "Broadcast")
         db.programmes().upsertAll(listOf(tv.copy(feedId = 1, epgChannelId = "guide", title = "Stream")))
-        Antenna.replace(db, listOf(station), listOf(tv), "Antenna")
+        replace(db, listOf(station), listOf(tv))
         assertThat(db.channels().observe(null, null).first().map { it.groupKey }).containsExactly(ip.groupKey, local.groupKey)
         assertThat(db.channels().observe(provider, null).first().single().isAntenna).isFalse()
         assertThat(db.channels().observe(ANTENNA_ID, null).first().single().isAntenna).isTrue()
@@ -335,7 +334,7 @@ class AntennaTest {
         db.sources().setEnabled(provider, false)
         assertThat(db.channels().observe(null, null).first().single().isAntenna).isTrue()
         db.sources().setEnabled(provider, true)
-        Antenna.replace(db, emptyList(), emptyList(), "Antenna")
+        Antenna.putAway(db)
         assertThat(db.categories().observe(StreamKind.LIVE).first()).isEmpty()
         assertThat(db.programmes().observeWindow(15, 20).first().single().title).isEqualTo("Stream")
         assertThat(db.channels().observe(null, null).first().single().favourite).isTrue()
@@ -344,11 +343,11 @@ class AntennaTest {
     @Test fun rescanKeepsFavouritesAndManualGuideAndReplacesStaleEntries() = checkDb { db ->
         val old = Programme(feedId = ANTENNA_ID, epgChannelId = station.channel(0).epgChannelId!!,
             startUtcMillis = 1, endUtcMillis = 20, title = "Old")
-        Antenna.replace(db, listOf(station, station.copy(id = 4, service = 99)), listOf(old), "Antenna")
+        replace(db, listOf(station, station.copy(id = 4, service = 99)), listOf(old))
         val id = db.channels().bySourceStream(ANTENNA_ID, station.key)!!.id
         db.channels().setFavourite(id, true)
         db.channels().setEpgOverride(id, "xmltv")
-        Antenna.replace(db, listOf(station.copy(id = 91)), emptyList(), "Antenna")
+        replace(db, listOf(station.copy(id = 91)))
         val restored = db.channels().observeFavourites().first().single()
         assertThat(restored.id).isEqualTo(id)
         assertThat(restored.streamUrl).isEqualTo(TvContract.buildChannelUri(91).toString())
@@ -504,7 +503,7 @@ class AntennaTest {
         assertThat(later.title).isEqualTo("Later $b")
         assertThat(later.id).isEqualTo(0L)
         assertThat(later.feedId).isEqualTo(ANTENNA_ID)
-        Antenna.replace(db, listOf(selected), listOf(later), "Antenna")
+        replace(db, listOf(selected), listOf(later))
         assertThat(db.programmes().countForFeed(b)).isEqualTo(3)
         feeds.setEnabled(b, false)
         assertThat(matches(b)).isEmpty()

@@ -6,6 +6,8 @@
 package app.opentv.ui.player
 
 import android.graphics.Rect
+import android.view.MotionEvent
+import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,6 +23,15 @@ class TunerPreviewTest {
         assertThat(usesPanelCoordinates(input, "other", 30)).isFalse()
         assertThat(usesPanelCoordinates(input, "mt5867", 31)).isFalse()
         assertThat(usesPanelCoordinates("usb/.Tuner/1", "mt5867", 30)).isFalse()
+    }
+
+    @Test fun aTouchOnThePictureIsLeftToTheApp() {
+        val view = tunerView(ApplicationProvider.getApplicationContext(), "usb/.Tuner/1")
+        // Whatever would take it: with Android's own view, that is the tuner's app.
+        view.setOnTouchListener { _, _ -> true }
+        val touch = MotionEvent.obtain(0, 0, MotionEvent.ACTION_DOWN, 5f, 5f, 0)
+        assertThat(view.dispatchTouchEvent(touch)).isFalse()
+        touch.recycle()
     }
 
     @Test fun convertsBothEdgesAndKeepsAnEdgeAlignedPreviewInsideThePanel() {

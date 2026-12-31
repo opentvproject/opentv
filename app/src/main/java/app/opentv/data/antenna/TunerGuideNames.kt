@@ -9,6 +9,8 @@ import androidx.room.withTransaction
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.EpgChannelAlias
 import app.opentv.data.model.Programme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 /** Name proposals for published TV services only. The viewer reviews them before saving. */
@@ -150,7 +152,7 @@ internal object TunerGuideNames {
     suspend fun review(
         db: OpenTvDatabase, stations: List<TerrestrialChannel>, feed: Long, region: String,
         lineup: List<TerrestrialChannel> = stations,
-    ): StationGuide.Review {
+    ): StationGuide.Review = withContext(Dispatchers.Default) {
         val now = System.currentTimeMillis()
         val populated = db.programmes().upcomingGuideIds(feed, now).toSet()
         val direct = propose(lineup, db.epgAliases().forFeed(feed).filter { it.epgId in populated }, region)
@@ -167,7 +169,7 @@ internal object TunerGuideNames {
             db.programmes().forGuideChannels(feed, ids.toList(), now, now + 3 * 86_400_000L).groupBy { it.epgChannelId }
         } else emptyMap()
         val result = infer(direct, lineup, region, shows)
-        return result.copy(automatic = result.automatic.filterKeys { it in requested },
+        result.copy(automatic = result.automatic.filterKeys { it in requested },
             possible = result.possible.filterKeys { it in requested })
     }
 

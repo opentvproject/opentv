@@ -6,10 +6,15 @@
 package app.opentv.ui.player
 
 import android.app.Application
-import android.content.Context
+import android.media.AudioManager
+import android.media.AudioManager.AUDIOFOCUS_GAIN
+import android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+import android.media.tv.TvView
+import android.view.ViewGroup
 import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
 import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+import androidx.core.view.descendants
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import app.opentv.R
@@ -20,8 +25,9 @@ import app.opentv.core.PipState
 import app.opentv.core.ServiceLocator
 import app.opentv.data.antenna.ANTENNA_ID
 import app.opentv.data.antenna.Antenna
-import app.opentv.data.antenna.TerrestrialChannel
 import app.opentv.testing.ComposeScreen
+import app.opentv.testing.FakeTvTuner
+import app.opentv.testing.FakeTvTuner.Station
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import kotlinx.coroutines.runBlocking
@@ -31,14 +37,18 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 
 /** The player with a channel of the TV's own tuner (issue #223), which has far fewer buttons than a stream. */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [33], qualifiers = "w960dp-h540dp-land-television-xhdpi")
 class TunerPlayerTest {
     @get:Rule val screen = ComposeScreen()
-    private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val context = ApplicationProvider.getApplicationContext<Application>()
+    private val android = shadowOf(context.getSystemService(AudioManager::class.java))
+    private lateinit var tuner: FakeTvTuner
     private val graph get() = ServiceLocator.get(context)
 
     @Before
@@ -46,6 +56,7 @@ class TunerPlayerTest {
         ServiceLocator.resetForTests()
         InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         graph.settings.setAppMode(AppMode.TV)
+        tuner = FakeTvTuner(context).apply { stations = listOf(Station(5, "7", "Harbour")) }
     }
 
     @After
@@ -57,11 +68,12 @@ class TunerPlayerTest {
 
     private fun word(id: Int) = context.getString(id)
 
-    private fun open() {
+    private fun open(then: () -> Unit = {}) {
         val channel = runBlocking {
-            Antenna.replace(graph.database, listOf(TerrestrialChannel(5, "box/tuner", "7", "Harbour")), emptyList(), "TV tuner")
+            Antenna.refresh(context, graph.database)
             graph.database.channels().forSource(ANTENNA_ID).single()
         }
+        then()
         screen.show { PlayerScreen(channelId = channel.id, onOpenStation = {}, onBack = {}) }
         screen.until("the tuner's channel instead of a stream") { !PipState.isPlaying }
         repeat(3) { screen.settle() }
@@ -80,6 +92,39 @@ class TunerPlayerTest {
         assertThat(screen.highlighted()).doesNotContain(word(R.string.player_info))
         screen.key(KEYCODE_DPAD_LEFT)
         assertThat(screen.highlighted()).contains(word(R.string.player_info))
+    }
+
+    /** What the tuner has been told about how loud it may be. */
+    private fun loudness(): Float {
+        val views = (screen.activity.window.decorView as ViewGroup).descendants
+        return ReflectionHelpers.getField(views.filterIsInstance<TvView>().single(), "mStreamVolume")
+    }
+
+    @Test
+    fun `the music of another app stops for it, and it is silent while that app has the sound`() {
+        assertThat(android.lastAudioFocusRequest).isNull()
+        open()
+        val asked = android.lastAudioFocusRequest
+        assertThat(asked.audioFocusRequest.focusGain).isEqualTo(AUDIOFOCUS_GAIN)
+        assertThat(loudness()).isEqualTo(1f)
+
+        asked.listener.onAudioFocusChange(AUDIOFOCUS_LOSS_TRANSIENT)
+        screen.settle()
+        assertThat(loudness()).isEqualTo(0f)
+        asked.listener.onAudioFocusChange(AUDIOFOCUS_GAIN)
+        screen.settle()
+        assertThat(loudness()).isEqualTo(1f)
+
+        assertThat(android.lastAbandonedAudioFocusRequest).isNull()
+        screen.show {}
+        assertThat(android.lastAbandonedAudioFocusRequest).isNotNull()
+    }
+
+    @Test
+    fun `a channel that isn't there says so, and leaves other apps their sound`() {
+        open(then = { tuner.plug(false) })
+        screen.until("the reason") { word(R.string.tuner_gone) in screen.texts() }
+        assertThat(android.lastAbandonedAudioFocusRequest).isNotNull()
     }
 
     @Test

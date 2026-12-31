@@ -10,27 +10,33 @@ import android.graphics.Point
 import android.graphics.Rect
 import android.media.tv.TvView
 import android.os.Build
+import android.view.MotionEvent
 import androidx.core.view.DisplayCompat
 import kotlin.math.roundToInt
 
+internal fun tunerView(context: Context, service: String): TvView =
+    if (usesPanelCoordinates(service, Build.HARDWARE, Build.VERSION.SDK_INT)) PanelTunerView(context) else TunerView(context)
+
+/** Leaves every touch to the app. Android would hand them to the tuner, and a tap on the picture did nothing. */
+private open class TunerView(context: Context) : TvView(context) {
+    override fun dispatchTouchEvent(event: MotionEvent) = false
+}
+
 // This TCL input interprets the TvView session frame in panel pixels. Android
 // still lays out and clips the SurfaceView in the lower-resolution UI space.
-internal fun tunerView(context: Context, service: String): TvView {
-    if (!usesPanelCoordinates(service, Build.HARDWARE, Build.VERSION.SDK_INT)) return TvView(context)
-    return object : TvView(context) {
-        private val panel by lazy { DisplayCompat.getMode(context, display) }
+private class PanelTunerView(context: Context) : TunerView(context) {
+    private val panel by lazy { DisplayCompat.getMode(context, display) }
 
-        override fun getGlobalVisibleRect(rect: Rect, globalOffset: Point?): Boolean {
-            if (!super.getGlobalVisibleRect(rect, globalOffset)) return false
-            if (globalOffset == null && isAttachedToWindow) {
-                val mode = display.mode
-                if (rootView.width == mode.physicalWidth && rootView.height == mode.physicalHeight) {
-                    adjustTunerFrame(rect, mode.physicalWidth, mode.physicalHeight,
-                        panel.physicalWidth, panel.physicalHeight)
-                }
+    override fun getGlobalVisibleRect(rect: Rect, globalOffset: Point?): Boolean {
+        if (!super.getGlobalVisibleRect(rect, globalOffset)) return false
+        if (globalOffset == null && isAttachedToWindow) {
+            val mode = display.mode
+            if (rootView.width == mode.physicalWidth && rootView.height == mode.physicalHeight) {
+                adjustTunerFrame(rect, mode.physicalWidth, mode.physicalHeight,
+                    panel.physicalWidth, panel.physicalHeight)
             }
-            return true
         }
+        return true
     }
 }
 

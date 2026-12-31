@@ -6,6 +6,7 @@
 package app.opentv.data.repo
 
 import app.opentv.core.AppSettings
+import app.opentv.data.antenna.ANTENNA_ID
 import app.opentv.data.model.Category
 
 /**
@@ -66,7 +67,8 @@ data class CategoryLocks(
             CategoryLocks(stored, original = mode == AppSettings.PlaylistMode.ORIGINAL)
 
         /** Marked as a name, so it can't be taken for a folded name or a provider's number. */
-        private fun wholeName(category: Category): String = "name:" + category.name.trim().lowercase()
+        private fun wholeName(category: Category): String =
+            if (category.sourceId == ANTENNA_ID) liveGroupKey(category) else "name:" + category.name.trim().lowercase()
 
         /**
          * Gives the locks that only have a provider's number the names as well, so they hold in the

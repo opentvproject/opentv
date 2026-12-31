@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.activity.compose.BackHandler
@@ -27,6 +28,7 @@ import kotlinx.coroutines.CancellationException
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -116,9 +118,10 @@ internal fun MatchPanel(
         }
         HorizontalDivider(Modifier.padding(vertical = 10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(android.R.string.ok), color = palette.primary, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.buttons_ok), color = palette.primary, fontWeight = FontWeight.Bold)
             Text(action, Modifier.weight(1f), color = palette.onSurface, fontSize = 14.sp, maxLines = 2)
-            if (showNext) Text("→  " + stringResource(R.string.server_continue), fontSize = 14.sp, color = palette.primary)
+            val onward = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "←  " else "→  "
+            if (showNext) Text(onward + stringResource(R.string.server_continue), fontSize = 14.sp, color = palette.primary)
             Text("↩  " + stringResource(R.string.common_back), fontSize = 14.sp, color = palette.onSurfaceVariant)
         }
     }

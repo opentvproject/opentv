@@ -295,11 +295,10 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun refreshAll() {
-        viewModelScope.launch { Antenna.refresh(getApplication(), graph.database) }
         viewModelScope.launch {
             _ui.value = _ui.value.copy(syncing = true, syncMessage = "Refreshing…")
             val now = System.currentTimeMillis()
-            var channels = 0
+            var channels = Antenna.refresh(getApplication(), graph.database).orEmpty().size
             var problems = 0
             var loadError: String? = null
             for (source in graph.sourceRepository.enabled()) {
@@ -527,12 +526,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             if (startupPending.value) {
-                // With a tuner and a playlist, open the combined guide. An explicit source or
-                // favourites choice still opens its own channel list.
-                val antennaKey = AppSettings.categoryKey(ANTENNA_ID, Antenna.CATEGORY)
-                val combined = appStart && groups.any { antennaKey in it.categoryKeys } &&
-                    groups.any { group -> group.categoryKeys.any { it != antennaKey } }
-                selectedCategory.value = if (combined) null else (preferred ?: groups.firstOrNull())?.key
+                selectedCategory.value = (preferred ?: groups.firstOrNull())?.key
                 favouritesOnly.value = false
                 startupPending.value = false
             }

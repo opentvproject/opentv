@@ -240,7 +240,10 @@ class MainActivity : ComponentActivity() {
         val graph = ServiceLocator.get(this)
         graph.scope.launch { graph.trakt?.appOpened() }
         antennaRefresh = lifecycleScope.launch {
-            // Clear stale rows after permission revocation. Only re-query Android with access.
+            launch {
+                Antenna.arrivals(applicationContext).collect { Antenna.refresh(applicationContext, graph.database) }
+            }
+            // The first time as the app opens, also to take the channels away if it may no longer read them.
             // Rebuild confirmed station schedules after a TV Guide sync, switch or removal.
             launch {
                 // Keep changes alive when the viewer switches a delayed guide and immediately presses Back.
