@@ -62,4 +62,24 @@ object GuideLoadWindow {
         val pinned = pinnedIndex.takeIf { it in 0..last && it !in range } ?: -1
         return Load(range, pinned)
     }
+
+    /**
+     * Highlight usually moves within the loaded pages. Look there first so a step near the end
+     * of a long playlist doesn't visit thousands of earlier rows. Keys are unique within a guide.
+     * A jump or a scroll away from focus can still need a row anywhere in the list.
+     */
+    internal inline fun loadForKey(
+        firstVisible: Int,
+        lastVisible: Int,
+        size: Int,
+        pinnedKey: Any?,
+        keyAt: (Int) -> Any,
+    ): Load {
+        val page = load(firstVisible, lastVisible, size)
+        if (pinnedKey == null || size <= FULL_LOAD_ROWS) return page
+        for (i in page.range) if (keyAt(i) == pinnedKey) return page
+        for (i in 0 until page.range.first) if (keyAt(i) == pinnedKey) return page.copy(pinned = i)
+        for (i in page.range.last + 1 until size) if (keyAt(i) == pinnedKey) return page.copy(pinned = i)
+        return page
+    }
 }

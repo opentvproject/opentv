@@ -93,4 +93,34 @@ class GuideLoadWindowTest {
         assertThat(load.range.last).isEqualTo(1199)
         assertThat(load.range.isEmpty()).isFalse()
     }
+
+    @Test
+    fun `a pinned row on screen only checks keys in the loaded pages`() {
+        val visits = mutableListOf<Int>()
+        val page = GuideLoadWindow.loadForKey(5980, 5987, 6000, "channel-5984") {
+            visits.add(it)
+            "channel-$it"
+        }
+        assertThat(page.pinned).isEqualTo(-1)
+        assertThat(visits.last()).isEqualTo(5984)
+        assertThat(visits.all { it in page.range }).isTrue()
+    }
+
+    @Test
+    fun `an unpinned or fully loaded list needs no key lookups`() {
+        val small = GuideLoadWindow.loadForKey(80, 90, 400, 85L) { error("unexpected lookup") }
+        val large = GuideLoadWindow.loadForKey(80, 90, 6000, null) { error("unexpected lookup") }
+        assertThat(small).isEqualTo(GuideLoadWindow.load(80, 90, 400))
+        assertThat(large).isEqualTo(GuideLoadWindow.load(80, 90, 6000))
+    }
+
+    @Test
+    fun `pinning by key agrees with pinning by index across jumps and list changes`() {
+        for (first in listOf(-20, 0, 350, 705, 950)) {
+            for (index in listOf(-1, 0, 250, 349, 399, 450, 699, 705, 706)) {
+                val byKey = GuideLoadWindow.loadForKey(first, first + 7, 706, index.toLong()) { it.toLong() }
+                assertThat(byKey).isEqualTo(GuideLoadWindow.load(first, first + 7, 706, index))
+            }
+        }
+    }
 }
