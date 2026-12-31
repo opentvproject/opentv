@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "Yksi haku kaikkeen"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "Kanavat, ohjelmat, elokuvat ja sarjat. Puuttuvat aksenttimerkit eivät haittaa."
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "Kanavat, ohjelmat, elokuvat ja sarjat. Puuttuvat aksenttimerkit eivät haittaa. Elokuvissa ja sarjoissa näkyy, millä kielellä ne ovat, ja voit valita niistä yhden."
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "Piilota etuliitteen mukaan"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "Merkitse ne maa- tai kielitunnisteet, joita et koskaan katso, niin kaikki niiden kanavat katoavat. Voit perua sen."
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "Piilota kielen mukaan"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "Kytke pois kielet, joita et katso. Niiden kanavat, elokuvat ja sarjat katoavat, kunnes kytket kielet takaisin päälle."
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "Miten piilotan kanavat, joita en koskaan katso?"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "Yksi kanava: <a1>kytke se pois</a1>. Koko kategoria: pidä sitä painettuna oppaassa tai poista merkintä <a2>kaikkien kategorioiden luettelossa</a2>. Kaikki, joiden edessä on sama tunniste, esimerkiksi maa: <a3>{Hide by prefix}</a3>. Kaikki elokuvat tai sarjat: <a4>kytke osio pois</a4>. Mitään ei poisteta, ja voit palauttaa kaiken."
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "Yksi kanava: <a1>kytke se pois</a1>. Koko kategoria: pidä sitä painettuna oppaassa tai poista merkintä <a2>kaikkien kategorioiden luettelossa</a2>. Kaikki, joiden edessä on sama tunniste, esimerkiksi maa: <a3>{Hide by prefix}</a3>. Kaikki yhdellä kielellä: <a4>{Hide by language}</a4>. Kaikki elokuvat tai sarjat: <a5>kytke osio pois</a5>. Mitään ei poisteta, ja voit palauttaa kaiken."
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "Kirjautuminen, jonka useimmat palveluntarjoajat lähettävät: palvelime
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u m3u8 soittolista tiedosto url linkki lisää paikallinen playlist kanavalista kanavia lisääminen soitolista tuo syötän nettiosoite verkko-osoite avaan miten"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u m3u8 soittolista tiedosto url linkki lisää paikallinen playlist kanavalista kanavia lisääminen soitolista tuo syötän nettiosoite verkko-osoite avaan miten valitse kansio painike"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr ".m3u- tai .m3u8-soittolistan osoite, tai file:// ja laitteelle tallennetun tiedoston polku."
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr ".m3u- tai .m3u8-soittolistan osoite. Jos soittolista on itse laitteella, paina kansiopainiketta ja valitse se."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "Satojen kategorioiden siivoaminen yhdellä kertaa."
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "etuliite maa tunniste piilota kieli suodata kerralla usa arabia ulkomaiset vieraskieliset arabikanavat venäläiset venäjän ruotsalaiset ruotsinkieliset viron saksalaiset turkkilaiset"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "Mitään ei ole piilotettu"
 
@@ -3442,6 +3450,19 @@ msgstr "Näyttää tai piilottaa välilehden kaikki kategoriat kerralla."
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "Haluat sadoista vain muutaman: piilota kaikki ja näytä sitten ne muutamat."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "piilota kielen mukaan kielet vieraskieliset ulkomaiset dubattu maa suodatin arabia saksa ranska englanti vain suomi"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "Näyttää kanaviesi, elokuviesi ja sarjojesi kielet ja montako kutakin on. Kytke pois se, mitä et katso, niin se katoaa oppaasta, luetteloista ja hausta."
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "Kieli päätellään nimien merkeistä, kuten FR| tai ”French”. Se, missä tällaista merkkiä ei ole, jää aina näkyviin. Mitään ei poisteta, ja myös se piilotetaan, mitä palveluntarjoajasi lisää myöhemmin."
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "Voinko ladata soittolistan tiedostosta?"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "Voit. Kopioi se OpenTV:n omaan kansioon laitteella tiedostonhallinnalla tai adb:llä ja syötä sen polku soittolistan osoitteeksi: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV ei pysty lukemaan muita kansioita."
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "Voit. Paina kansiopainiketta osoitteen vieressä ja valitse tiedosto. Jos laitteessasi ei ole mitään, millä valita tiedostoja, kopioi se ensin OpenTV:n omaan kansioon tiedostonhallinnalla tai adb:llä: <code>/sdcard/Android/data/app.opentv/files/</code>. Painike näyttää, mitä siellä on."
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

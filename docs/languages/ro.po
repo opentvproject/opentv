@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "O singură căutare pentru tot"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "Canale, emisiuni, filme și seriale. Nu contează dacă lipsesc diacriticele."
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "Canale, emisiuni, filme și seriale. Nu contează dacă lipsesc diacriticele. La filme și seriale scrie în ce limbă sunt și poți alege doar una."
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "Ascunde după prefix"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "Bifează etichetele de țară sau de limbă pe care nu le urmărești niciodată și toate canalele lor dispar. Poți anula."
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "Ascunde după limbă"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "Dezactivează limbile pe care nu le urmărești. Canalele, filmele și serialele lor dispar până când le activezi din nou."
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "Cum ascund canalele la care nu mă uit niciodată?"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "Un canal: <a1>dezactivează-l</a1>. O categorie întreagă: ține apăsat pe ea în ghid sau debifeaz-o în <a2>lista tuturor categoriilor</a2>. Tot ce are aceeași etichetă în față, de exemplu o țară: <a3>{Hide by prefix}</a3>. Toate filmele sau serialele: <a4>dezactivează secțiunea</a4>. Nimic nu se șterge și poți aduce totul înapoi."
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "Un canal: <a1>dezactivează-l</a1>. O categorie întreagă: ține apăsat pe ea în ghid sau debifeaz-o în <a2>lista tuturor categoriilor</a2>. Tot ce are aceeași etichetă în față, de exemplu o țară: <a3>{Hide by prefix}</a3>. Tot ce este într-o limbă: <a4>{Hide by language}</a4>. Toate filmele sau serialele: <a5>dezactivează secțiunea</a5>. Nimic nu se șterge și poți aduce totul înapoi."
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "Datele de conectare pe care le trimit cei mai mulți furnizori: adresa s
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u8 listă de redare fișier url link adăugare playlist local iptv pun bag unde cum introduc linkul aleg canale gratis încărcare nu merge invalid expirat am greșit"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u8 listă de redare fișier url link adăugare playlist local iptv pun bag unde cum introduc linkul aleg canale gratis încărcare nu merge invalid expirat am greșit alege folder buton"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr "Adresa unei liste de redare .m3u sau .m3u8 ori file:// cu calea unui fișier de pe dispozitiv."
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr "Adresa unei liste de redare .m3u sau .m3u8. Dacă lista este chiar pe dispozitiv, apasă butonul cu folderul și alege-o."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "Să triezi sute de categorii dintr-o dată."
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "prefix etichetă țară ascunde limbă filtru în masă usa arabic românești străine turcești doar numai scot alte aleg română maghiară"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "Nimic ascuns"
 
@@ -3442,6 +3450,19 @@ msgstr "Comută toate categoriile din filă dintr-o dată."
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "Vrei doar câteva din sute: ascunde tot, apoi afișează-le pe acelea."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "ascunde după limbă limbi străine dublat subtitrat țară filtru arabă germană franceză engleză doar română"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "Arată limbile canalelor, filmelor și serialelor tale și câte sunt în fiecare. Dezactivează ce nu urmărești și dispare din ghid, din liste și din căutare."
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "Se ia după semnele din nume, de exemplu FR| sau „French”. Ce nu are un astfel de semn rămâne mereu. Nimic nu se șterge, iar ce adaugă furnizorul tău mai târziu va fi și el ascuns."
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "Pot încărca o listă de redare dintr-un fișier?"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "Da. Copiază-l în folderul propriu al OpenTV de pe dispozitiv, cu un manager de fișiere sau cu adb, și introdu calea lui ca adresă a listei: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV nu poate citi alte foldere."
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "Da. Apasă butonul cu folderul de lângă adresă și alege fișierul. Dacă dispozitivul tău nu are cu ce să aleagă fișiere, copiază-l mai întâi în folderul propriu al OpenTV, cu un manager de fișiere sau cu adb: <code>/sdcard/Android/data/app.opentv/files/</code>. Butonul arată ce se află în el."
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

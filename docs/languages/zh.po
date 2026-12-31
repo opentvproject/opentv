@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "一次搜遍全部"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "频道、节目、电影和剧集。漏了重音符号也没关系。"
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "频道、节目、电影和剧集。漏了重音符号也没关系。电影和剧集会标明语言，也可以只看其中一种。"
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "按前缀隐藏"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "勾选从不观看的国家或语言标签，它们的频道就全部消失。可以撤销。"
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "按语言隐藏"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "关闭你不看的语言。这些语言的频道、电影和剧集会消失，直到你重新打开。"
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "怎么隐藏从不看的频道？"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "单个频道：<a1>把它关掉</a1>。整个分类：在节目单里长按它，或在<a2>全部分类列表</a2>中取消勾选。名称前带相同标签的全部内容（例如某个国家）：<a3>{Hide by prefix}</a3>。全部电影或剧集：<a4>关闭该版块</a4>。不会删除任何内容，都可以找回来。"
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "单个频道：<a1>把它关掉</a1>。整个分类：在节目单里长按它，或在<a2>全部分类列表</a2>中取消勾选。名称前带相同标签的全部内容（例如某个国家）：<a3>{Hide by prefix}</a3>。全部电影或剧集：某一种语言的全部内容：<a4>{Hide by language}</a4>。<a5>关闭该版块</a5>。不会删除任何内容，都可以找回来。"
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "大多数提供商发的登录方式：服务器地址、用户名和密
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u8 m3u 播放列表 文件 链接 添加 本地 添加直播源 导入直播源 直播源 加源 添加频道 加频道 添加订阅 导入m3u 播放清单 网址 源 怎么加台 怎么设置 新增频道 怎么用m3u 源地址 档案 m3u链接 m3u文件 加新的源 手动添加 列表 地址 加载m3u m3u源 m3u导入 m3u地址 本地m3u"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u8 m3u 播放列表 文件 链接 添加 本地 添加直播源 导入直播源 直播源 加源 添加频道 加频道 添加订阅 导入m3u 播放清单 网址 源 怎么加台 怎么设置 新增频道 怎么用m3u 源地址 档案 m3u链接 m3u文件 加新的源 手动添加 列表 地址 加载m3u m3u源 m3u导入 m3u地址 本地m3u 选择 文件夹 按钮"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr ".m3u 或 .m3u8 播放列表的地址，或 file:// 加上本机文件的路径。"
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr ".m3u 或 .m3u8 播放列表的地址。如果播放列表就在设备上，按文件夹按钮选择它。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "一次整理几百个分类。"
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "前缀 国家标签 频道太多 批量隐藏 语言 过滤 外国频道 国外频道 外国台 只看中文频道 批量删除 取消隐藏 乱七八糟 精简频道 清理频道 国内频道 本地频道 地区 频道乱 去掉 隱藏頻道 隐藏 国家"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "没有隐藏任何内容"
 
@@ -3442,6 +3450,19 @@ msgstr "一次切换当前标签页的所有分类。"
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "几百个里只想要几个：先全部隐藏，再显示那几个。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "按语言隐藏 语言 外语 外国 配音 国家 筛选 过滤 阿拉伯语 德语 法语 英语 只看中文"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "列出你的频道、电影和剧集的语言，以及各有多少。关闭不看的语言，它们就会从节目单、列表和搜索中消失。"
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "根据名称中的标记判断，例如 FR| 或“French”。没有这类标记的内容始终保留。不会删除任何内容，提供商以后添加的内容也会一并隐藏。"
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "能从文件加载播放列表吗？"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "可以。用文件管理器或 adb 把它复制到设备上 OpenTV 自己的文件夹里，然后把路径填作播放列表地址：<code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>。OpenTV 读不了其他文件夹。"
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "可以。按地址旁边的文件夹按钮，然后选择文件。如果你的设备没有选择文件的工具，请先用文件管理器或 adb 把它复制到 OpenTV 自己的文件夹里：<code>/sdcard/Android/data/app.opentv/files/</code>。按钮会显示里面有什么。"
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

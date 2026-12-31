@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "Én søgning til det hele"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "Kanaler, programmer, film og serier. Den er ligeglad med, om accenterne mangler."
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "Kanaler, programmer, film og serier. Den er ligeglad med, om accenterne mangler. Ved film og serier står der, hvilket sprog de er på, og du kan vælge ét."
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "Skjul efter præfiks"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "Markér de lande- eller sprogmærker, du aldrig ser, så er alle deres kanaler væk. Du kan fortryde det."
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "Skjul efter sprog"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "Slå de sprog fra, du ikke ser. Deres kanaler, film og serier er væk, til du slår dem til igen."
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "Hvordan skjuler jeg kanaler, jeg aldrig ser?"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "Én kanal: <a1>slå den fra</a1>. En hel kategori: hold den nede i guiden, eller fjern fluebenet i <a2>listen over alle kategorier</a2>. Alt med det samme mærke foran, for eksempel et land: <a3>{Hide by prefix}</a3>. Alle film eller serier: <a4>slå sektionen fra</a4>. Intet slettes, og du kan få det hele tilbage."
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "Én kanal: <a1>slå den fra</a1>. En hel kategori: hold den nede i guiden, eller fjern fluebenet i <a2>listen over alle kategorier</a2>. Alt med det samme mærke foran, for eksempel et land: <a3>{Hide by prefix}</a3>. Alt på ét sprog: <a4>{Hide by language}</a4>. Alle film eller serier: <a5>slå sektionen fra</a5>. Intet slettes, og du kan få det hele tilbage."
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "Det login, de fleste udbydere sender: serveradresse, brugernavn og adgan
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u m3u8 playliste fil url link tilføj lokal afspilningsliste spilleliste henter indsætter webadresse iptv tilføjer kanaler"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u m3u8 playliste fil url link tilføj lokal afspilningsliste spilleliste henter indsætter webadresse iptv tilføjer kanaler vælg mappe knap"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr "Adressen på en .m3u- eller .m3u8-playliste, eller file:// efterfulgt af stien til en, der er gemt på enheden."
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr "Adressen på en .m3u- eller .m3u8-playliste. Ligger playlisten på selve enheden, så tryk på mappeknappen, og vælg den."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "At rydde op i hundredvis af kategorier på én gang."
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "præfiks land mærke skjul sprog mange filter usa arabisk udenlandske danske svenske norske tyske engelske tyrkiske for filtrerer"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "Intet skjult"
 
@@ -3442,6 +3450,19 @@ msgstr "Slår alle kategorier på fanen til eller fra på én gang."
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "Du vil kun have nogle få ud af hundredvis: skjul alle, og vis så de få."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "skjul efter sprog fremmedsprog udenlandske synkroniseret land filter arabisk tysk fransk engelsk kun dansk"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "Viser sprogene på dine kanaler, film og serier, og hvor mange der er på hvert. Slå det fra, du ikke ser, så er det væk fra guiden, listerne og søgningen."
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "Det går efter tegn i navnene, for eksempel FR| eller “French”. Det, der ikke har sådan et tegn, bliver altid. Intet slettes, og det, din udbyder tilføjer senere, bliver også skjult."
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "Kan jeg indlæse en playliste fra en fil?"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "Ja. Kopiér den over i OpenTV’s egen mappe på enheden med en filhåndtering eller adb, og indtast stien til den som playlistens adresse: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV kan ikke læse andre mapper."
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "Ja. Tryk på mappeknappen ved siden af adressen, og vælg filen. Hvis din enhed ikke har noget at vælge filer med, så kopiér den først over i OpenTV’s egen mappe med en filhåndtering eller adb: <code>/sdcard/Android/data/app.opentv/files/</code>. Knappen viser, hvad der ligger i den."
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "ค้นหาครั้งเดียว เจอทุกอย่าง"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "ช่อง รายการ ภาพยนตร์ และซีรีส์ ไม่ต้องใส่เครื่องหมายบนตัวอักษรอย่าง é ก็หาเจอ"
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "ช่อง รายการ ภาพยนตร์ และซีรีส์ ไม่ต้องใส่เครื่องหมายบนตัวอักษรอย่าง é ก็หาเจอ ภาพยนตร์และซีรีส์บอกว่าเป็นภาษาอะไร และคุณเลือกดูเฉพาะภาษาเดียวได้"
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "ซ่อนตามคำนำหน้า"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "ติ๊กแท็กประเทศหรือภาษาที่คุณไม่เคยดู แล้วทุกช่องของแท็กนั้นจะหายไป เลิกทำได้"
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "ซ่อนตามภาษา"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "ปิดภาษาที่คุณไม่ดู ช่อง ภาพยนตร์ และซีรีส์ในภาษานั้นจะหายไปจนกว่าคุณจะเปิดอีกครั้ง"
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "ซ่อนช่องที่ไม่เคยดูอย่างไร"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "ถ้าจะซ่อนช่องเดียว ให้ <a1>ปิดช่องนั้น</a1> ถ้าจะซ่อนทั้งหมวดหมู่ ให้กดค้างไว้ในผังรายการ หรือเอาติ๊กออกใน <a2>รายการหมวดหมู่ทั้งหมด</a2> ถ้าจะซ่อนทุกอย่างที่มีแท็กเดียวกันนำหน้า เช่น ชื่อประเทศ ให้ใช้ <a3>{Hide by prefix}</a3> ถ้าไม่อยากเห็นภาพยนตร์หรือซีรีส์เลย ให้ <a4>ปิดส่วนนั้น</a4> ไม่มีอะไรถูกลบ และเอากลับมาได้ทั้งหมด"
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "ถ้าจะซ่อนช่องเดียว ให้ <a1>ปิดช่องนั้น</a1> ถ้าจะซ่อนทั้งหมวดหมู่ ให้กดค้างไว้ในผังรายการ หรือเอาติ๊กออกใน <a2>รายการหมวดหมู่ทั้งหมด</a2> ถ้าจะซ่อนทุกอย่างที่มีแท็กเดียวกันนำหน้า เช่น ชื่อประเทศ ให้ใช้ <a3>{Hide by prefix}</a3> ถ้าจะซ่อนทุกอย่างที่เป็นภาษาหนึ่ง ให้ใช้ <a4>{Hide by language}</a4> ถ้าไม่อยากเห็นภาพยนตร์หรือซีรีส์เลย ให้ <a5>ปิดส่วนนั้น</a5> ไม่มีอะไรถูกลบ และเอากลับมาได้ทั้งหมด"
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "ข้อมูลเข้าสู่ระบบที่ผู้ใ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u m3u8 เพลย์ลิสต์ playlist ไฟล์ ลิงก์ url เพิ่ม ใส่ลิ้งค์ เพิ่มลิงค์ เพลลิสต์ เพิ่มลิสต์ วิธีเพิ่มช่อง ใส่ช่อง วางลิงค์ ใส่ลิงค์ตรงไหน ใส่ลิงก์ตรงไหน"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u m3u8 เพลย์ลิสต์ playlist ไฟล์ ลิงก์ url เพิ่ม ใส่ลิ้งค์ เพิ่มลิงค์ เพลลิสต์ เพิ่มลิสต์ วิธีเพิ่มช่อง ใส่ช่อง วางลิงค์ ใส่ลิงค์ตรงไหน ใส่ลิงก์ตรงไหน เลือก โฟลเดอร์ ปุ่ม"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr "ที่อยู่ของเพลย์ลิสต์ .m3u หรือ .m3u8 หรือ file:// ตามด้วยพาธของไฟล์ที่เก็บไว้ในเครื่อง"
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr "ที่อยู่ของเพลย์ลิสต์ .m3u หรือ .m3u8 หากเพลย์ลิสต์อยู่ในตัวเครื่อง ให้กดปุ่มโฟลเดอร์แล้วเลือกไฟล์นั้น"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "จัดการหมวดหมู่หลายร้อยหม
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "คำนำหน้า แท็ก ประเทศ ซ่อน ภาษา กรอง prefix usa ซ่อนช่องต่างประเทศ ลบช่องต่างประเทศ ช่องฝรั่ง ช่องแขก"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "ยังไม่ได้ซ่อน"
 
@@ -3442,6 +3450,19 @@ msgstr "เปิดหรือปิดทุกหมวดหมู่ใน
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "คุณอยากเก็บแค่ไม่กี่หมวดจากหลายร้อย: ซ่อนทั้งหมด แล้วแสดงเฉพาะที่ต้องการ"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "ซ่อนตามภาษา ภาษา ต่างประเทศ พากย์ ประเทศ ตัวกรอง อาหรับ เยอรมัน ฝรั่งเศส อังกฤษ เฉพาะไทย"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "แสดงภาษาของช่อง ภาพยนตร์ และซีรีส์ของคุณ พร้อมจำนวนของแต่ละภาษา ปิดภาษาที่คุณไม่ดู แล้วสิ่งเหล่านั้นจะหายไปจากผังรายการ รายการต่าง ๆ และการค้นหา"
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "ดูจากเครื่องหมายในชื่อ เช่น FR| หรือ “French” สิ่งที่ไม่มีเครื่องหมายแบบนี้จะยังอยู่เสมอ ไม่มีอะไรถูกลบ และสิ่งที่ผู้ให้บริการเพิ่มเข้ามาภายหลังก็จะถูกซ่อนด้วย"
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "โหลดเพลย์ลิสต์จากไฟล์ได้ไหม"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "ได้ คัดลอกไฟล์ไปไว้ในโฟลเดอร์ของ OpenTV เองบนอุปกรณ์ ด้วยตัวจัดการไฟล์หรือ adb แล้วใส่พาธเป็นที่อยู่เพลย์ลิสต์: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code> OpenTV อ่านโฟลเดอร์อื่นไม่ได้"
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "ได้ กดปุ่มโฟลเดอร์ข้างช่องที่อยู่แล้วเลือกไฟล์ หากอุปกรณ์ของคุณไม่มีตัวเลือกไฟล์ ให้คัดลอกไฟล์ไปไว้ในโฟลเดอร์ของ OpenTV เองก่อน ด้วยตัวจัดการไฟล์หรือ adb: <code>/sdcard/Android/data/app.opentv/files/</code> ปุ่มนี้จะแสดงไฟล์ที่อยู่ในนั้น"
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

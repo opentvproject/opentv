@@ -310,7 +310,12 @@ the set of them.
 `LanguageFilter` is applied where `CatalogRepository` hands out channels, movies and shows, driven by
 `AppSettings.hiddenLanguages`. It is a query-time rule, not a stored flag: nothing is written to the
 items, so a re-sync cannot undo it and switching a language back on is instant. With nothing hidden the
-upstream list is returned untouched.
+upstream list is returned untouched, and no title is looked at.
+
+What is asked for a limited number of titles (search results, "Recently added") is filtered before it is cut to that
+number: somebody who hides most of a library would otherwise get next to nothing. And a category with nothing
+left in it is not listed. `observeEmptiedCategories` finds those by reading all names, once when a language is hidden
+and again when a sync has settled.
 
 `LanguageDetector` answers only on positive evidence (a title or category tag, a language word in the
 category name, or an unambiguous script) and otherwise returns null, which is never hidden. Tags that
@@ -319,6 +324,9 @@ shared scripts (Cyrillic, Arabic) are groups rather than guesses. Language names
 `strings.xml` was rejected as a source because it holds the app's own UI text, not provider vocabulary.
 It is deliberately separate from `ChannelNameNormalizer`, whose country-prefix rule feeds EPG matching.
 Favourites, downloads and the EPG matcher are not filtered.
+
+Search uses the detector the other way round: it says which language a film or show is in, so that somebody can pick
+the right one of several copies.
 
 ## Dependency injection
 

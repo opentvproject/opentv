@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "Jedno hledání na všechno"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "Kanály, pořady, filmy i seriály. Nevadí mu chybějící háčky a čárky."
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "Kanály, pořady, filmy i seriály. Nevadí mu chybějící háčky a čárky. U filmů a seriálů je vidět, v jakém jsou jazyce, a můžete si vybrat jen jeden."
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "Skrývání podle předpony"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "Zaškrtněte předpony zemí nebo jazyků, které nikdy nesledujete, a všechny jejich kanály zmizí. Jde to vrátit zpět."
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "Skrýt podle jazyka"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "Vypněte jazyky, které nesledujete. Jejich kanály, filmy a seriály zmizí, dokud je zase nezapnete."
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "Jak skrýt kanály, na které se nikdy nedívám?"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "Jeden kanál: <a1>vypněte ho</a1>. Celou kategorii: podržte ji v průvodci, nebo ji odškrtněte v <a2>seznamu všech kategorií</a2>. Všechno se stejnou předponou, třeba se zkratkou země: <a3>{Hide by prefix}</a3>. Všechny filmy nebo seriály: <a4>vypněte celou sekci</a4>. Nic se nesmaže a všechno můžete vrátit."
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "Jeden kanál: <a1>vypněte ho</a1>. Celou kategorii: podržte ji v průvodci, nebo ji odškrtněte v <a2>seznamu všech kategorií</a2>. Všechno se stejnou předponou, třeba se zkratkou země: <a3>{Hide by prefix}</a3>. Všechno v jednom jazyce: <a4>{Hide by language}</a4>. Všechny filmy nebo seriály: <a5>vypněte celou sekci</a5>. Nic se nesmaže a všechno můžete vrátit."
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "Přihlášení, které posílá většina poskytovatelů: adresa serveru
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u m3u8 playlist soubor odkaz url adresa přidat místní vložit nahrát naladit seznam kanály iptv druhý nový jak link přidání kanálu kde adresu"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u m3u8 playlist soubor odkaz url adresa přidat místní vložit nahrát naladit seznam kanály iptv druhý nový jak link přidání kanálu kde adresu vybrat složka tlačítko"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr "Adresa playlistu .m3u nebo .m3u8, případně file:// s cestou k playlistu uloženému v zařízení."
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr "Adresa playlistu .m3u nebo .m3u8. Když je playlist přímo v zařízení, stiskněte tlačítko se složkou a vyberte ho."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "Protřídění stovek kategorií najednou."
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "předpona prefix země skrýt jazyk hromadně filtr usa zahraniční cizí německé smazat jen české arabské polské"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "Nic není skryto"
 
@@ -3442,6 +3450,19 @@ msgstr "Přepne najednou všechny kategorie na kartě."
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "Ze stovek jich chcete jen pár: všechny skryjte a pak těch pár zobrazte."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "skrýt podle jazyka jazyky cizí cizojazyčné dabing dabované země filtr arabské německé francouzské anglické jen české"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "Ukáže jazyky vašich kanálů, filmů a seriálů a kolik jich v každém je. Vypněte, co nesledujete, a zmizí to z průvodce, ze seznamů i z hledání."
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "Řídí se značkami v názvech, například FR| nebo „French“. Co takovou značku nemá, zůstane vždy. Nic se nesmaže a skryje se i to, co poskytovatel přidá později."
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "Můžu nahrát playlist ze souboru?"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "Ano. Zkopírujte ho do vlastní složky OpenTV v zařízení, správcem souborů nebo přes adb, a jako adresu playlistu zadejte cestu k němu: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. Jiné složky OpenTV číst neumí."
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "Ano. Stiskněte tlačítko se složkou vedle adresy a vyberte soubor. Pokud vaše zařízení nemá čím soubory vybírat, nejdřív ho zkopírujte do vlastní složky OpenTV, správcem souborů nebo přes adb: <code>/sdcard/Android/data/app.opentv/files/</code>. Tlačítko pak ukáže, co v ní je."
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"
