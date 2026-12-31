@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0 ή νεότερο. Μεταδίδει στην τηλεόρασή σας."
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Ξεχωριστή εφαρμογή, φτιαγμένη για συσκευές της Apple. Εκεί είναι επί πληρωμή και δεν είναι ανοιχτού κώδικα."
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV: ξεχωριστή εφαρμογή, φτιαγμένη για συσκευές της Apple. Εκεί είναι επί πληρωμή και δεν είναι ανοιχτού κώδικα."
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "Όλες οι εκδόσεις"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store (Apple TV)"
+msgid "App Store (Tobin TV)"
+msgstr "App Store (Tobin TV)"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>Καλό να ξέρετε:</b> το κινητό είναι ο πιο γρήγορος τρόπος να δείτε αν δουλεύουν τα στοιχεία του παρόχου σας, ακόμη κι αν θέλετε να βλέπετε στην τηλεόραση. Αργότερα η τηλεόραση μπορεί να <a>αντιγράψει τα πάντα από το κινητό</a>."
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "Το OpenTV για συσκευές Apple είναι ξεχωριστή εφαρμογή. Στο App Store είναι επί πληρωμή και δεν είναι ανοιχτού κώδικα."
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Το Tobin TV για συσκευές Apple είναι ξεχωριστή εφαρμογή. Στο App Store είναι επί πληρωμή και δεν είναι ανοιχτού κώδικα."
 
 #: install/#apple
 msgid "Apple TV: App Store"

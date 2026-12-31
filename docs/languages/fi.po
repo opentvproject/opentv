@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0 tai uudempi. Suoratoistaa televisioon."
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Erillinen sovellus, tehty Applen laitteille. Siellä se on maksullinen, eikä sen lähdekoodi ole avoin."
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV: erillinen sovellus, tehty Applen laitteille. Siellä se on maksullinen, eikä sen lähdekoodi ole avoin."
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "Kaikki versiot"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store (Apple TV)"
+msgid "App Store (Tobin TV)"
+msgstr "App Store (Tobin TV)"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>Hyvä tietää:</b> puhelimella selvität nopeimmin, toimivatko palveluntarjoajasi tiedot, vaikka haluaisitkin katsoa televisiosta. Myöhemmin televisio voi <a>kopioida kaiken puhelimesta</a>."
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "OpenTV Applen laitteille on oma sovelluksensa. App Storessa se on maksullinen, eikä sen lähdekoodi ole avoin."
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Tobin TV Applen laitteille on oma sovelluksensa. App Storessa se on maksullinen, eikä sen lähdekoodi ole avoin."
 
 #: install/#apple
 msgid "Apple TV: App Store"

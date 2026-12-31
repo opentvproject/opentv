@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0 ili noviji. Emitira na vaš TV."
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Zasebna aplikacija, napravljena za Appleove uređaje. Tamo se plaća i nije otvorenog koda."
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV: zasebna aplikacija, napravljena za Appleove uređaje. Tamo se plaća i nije otvorenog koda."
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "Sve verzije"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store (Apple TV)"
+msgid "App Store (Tobin TV)"
+msgstr "App Store (Tobin TV)"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>Dobro je znati:</b> na telefonu najbrže provjerite rade li podaci vašeg pružatelja usluge, čak i ako želite gledati na TV-u. Poslije TV može <a>sve kopirati s telefona</a>."
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "OpenTV za Appleove uređaje zasebna je aplikacija. U App Storeu se plaća i nije otvorenog koda."
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Tobin TV za Appleove uređaje zasebna je aplikacija. U App Storeu se plaća i nije otvorenog koda."
 
 #: install/#apple
 msgid "Apple TV: App Store"

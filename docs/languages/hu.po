@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0-tól. A tévére is átküldheti az adást."
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Külön alkalmazás, Apple-eszközökre. Ott fizetős, és nem nyílt forráskódú."
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV: külön alkalmazás, Apple-eszközökre. Ott fizetős, és nem nyílt forráskódú."
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "Minden verzió"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store (Apple TV)"
+msgid "App Store (Tobin TV)"
+msgstr "App Store (Tobin TV)"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>Jó tudni:</b> a telefonon lehet a leggyorsabban kipróbálni, működnek-e a szolgáltató adatai, akkor is, ha a tévén szeretne nézni. Később a tévé <a>mindent átmásolhat a telefonról</a>."
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "Az Apple-eszközökre készült OpenTV külön alkalmazás. Az App Store-ban fizetős, és nem nyílt forráskódú."
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Az Apple-eszközökre készült Tobin TV külön alkalmazás. Az App Store-ban fizetős, és nem nyílt forráskódú."
 
 #: install/#apple
 msgid "Apple TV: App Store"
