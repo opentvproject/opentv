@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">Portal-URL</string>
     <string name="onboarding_server_help">Zum Beispiel http://example.com:8080 — füge bei Bedarf die ganze Zeile von deinem Anbieter ein, überflüssige Teile werden automatisch entfernt.</string>
     <string name="onboarding_playlist_help">Der http-Link zu deiner .m3u- oder .m3u8-Datei oder ein file://-Pfad zu einer Datei auf diesem Gerät.</string>
+    <string name="onboarding_playlist_choose">Playlist-Datei auswählen</string>
+    <string name="onboarding_playlist_folder_note">Hier erscheinen Playlists, die in diesen Ordner kopiert wurden:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Keine Playlists gefunden.</string>
+    <string name="onboarding_playlist_browse">Woanders suchen</string>
+    <string name="onboarding_playlist_unreadable">Diese Datei lässt sich nicht öffnen.</string>
     <string name="onboarding_portal_help">Die Portal-Adresse von deinem Anbieter, z. B. http://host:port/c/ — überflüssige Teile werden automatisch entfernt.</string>
     <string name="onboarding_mac_address">MAC-Adresse</string>
     <string name="onboarding_mac_help">Die MAC-Adresse, die dein Anbieter deinem Anschluss zugeordnet hat, z. B. 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">Sender, Filme und Serien in Sprachen ausblenden, die du nicht schaust</string>
     <string name="language_filter_loading">Deine Bibliothek wird gelesen…</string>
     <string name="language_filter_empty">Es konnte keine Sprache erkannt werden. Einträge ohne Sprachkürzel werden nie ausgeblendet.</string>
-    <string name="language_filter_counts">%1$d Sender · %2$d Filme · %3$d Serien</string>
+    <string name="language_filter_channels">Sender: %1$d</string>
+    <string name="language_filter_movies">Filme: %1$d</string>
+    <string name="language_filter_shows">Serien: %1$d</string>
     <string name="language_filter_script_cyrillic">Kyrillische Schrift (Russisch, Ukrainisch, Bulgarisch…)</string>
     <string name="language_filter_script_arabic">Arabische Schrift (Arabisch, Persisch, Urdu…)</string>
     <string name="language_filter_script_han">Nur chinesische Schriftzeichen</string>

@@ -52,6 +52,7 @@ class RadioServiceTest {
     private val graph get() = ServiceLocator.get(context)
     private val radio get() = graph.radio
     private val server = FakeStation()
+    private val services = mutableListOf<ServiceController<RadioService>>()
 
     @Before
     fun setUp() = runBlocking<Unit> {
@@ -69,6 +70,8 @@ class RadioServiceTest {
     @After
     fun tearDown() {
         radio.stop()
+        // One left behind by a test that failed would take the next ones with it: there can't be two of its session.
+        services.toList().forEach { it.end() }
         server.close()
         SleepTimer.clear()
         runBlocking { withContext(Dispatchers.IO) { graph.database.clearAllTables() } }
@@ -92,10 +95,17 @@ class RadioServiceTest {
         radio.play(stations[0], stations)
         val asked = shadowOf(context as Application).nextStartedService
         assertThat(asked.component?.className).isEqualTo(RadioService::class.java.name)
-        waitUntil("playing") { radio.state.value?.phase == RadioPhase.PLAYING }
+        waitUntilItPlays()
         waitUntil("the song") { radio.state.value?.song != null }
-        return Robolectric.buildService(RadioService::class.java, asked).create().startCommand(0, 1)
+        return Robolectric.buildService(RadioService::class.java, asked).also { services += it }.create().startCommand(0, 1)
     }
+
+    private fun ServiceController<RadioService>.end() {
+        if (services.remove(this)) destroy()
+    }
+
+    /** On a busy machine it may have to wait for more of the station now and then. */
+    private fun waitUntilItPlays() = waitUntil("playing") { radio.state.value?.phase == RadioPhase.PLAYING }
 
     private fun ServiceController<RadioService>.notification(): Notification? = shadowOf(get()).lastForegroundNotification
 
@@ -114,14 +124,14 @@ class RadioServiceTest {
         assertThat(notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString()).isEqualTo("Harbour FM")
         assertThat(notification.actions.map { it.title.toString() }.last()).isEqualTo("Switch off")
         assertThat(shadowOf(notification.contentIntent).savedIntent.action).isEqualTo(MainActivity.ACTION_OPEN_RADIO)
-        service.destroy()
+        service.end()
     }
 
     @Test
     fun `the system's controls work the radio, and never learn the stream's address`() {
         val service = listen()
         val controls = controllerOf(service.get())
-        assertThat(controls.isPlaying).isTrue()
+        waitUntil("playing there too") { controls.isPlaying }
         assertThat(controls.mediaMetadata.station.toString()).isEqualTo("Harbour FM")
         assertThat(controls.currentMediaItem?.localConfiguration).isNull()
         assertThat(controls.currentMediaItem?.requestMetadata?.mediaUri).isNull()
@@ -140,7 +150,7 @@ class RadioServiceTest {
         controls.stop()
         waitUntil("off") { radio.state.value == null && shadowOf(service.get()).isStoppedBySelf }
         controls.release()
-        service.destroy()
+        service.end()
     }
 
     @Test
@@ -152,7 +162,7 @@ class RadioServiceTest {
         waitUntil("off") { radio.state.value == null && shadowOf(service.get()).isStoppedBySelf }
         waitUntil("the connection back") { server.open.get() == 0 }
         controls.release()
-        service.destroy()
+        service.end()
         assertThat(shadowOf(context.getSystemService(NotificationManager::class.java)).allNotifications).isEmpty()
     }
 
@@ -161,11 +171,11 @@ class RadioServiceTest {
         val service = listen()
         service.get().onTaskRemoved(null)
         waitUntil("a moment") { true }
-        assertThat(radio.state.value?.phase).isEqualTo(RadioPhase.PLAYING)
+        waitUntilItPlays()
         radio.pause()
         service.get().onTaskRemoved(null)
         waitUntil("off") { radio.state.value == null && shadowOf(service.get()).isStoppedBySelf }
-        service.destroy()
+        service.end()
     }
 
     @Test
@@ -173,8 +183,8 @@ class RadioServiceTest {
         val service = listen()
         context.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
         waitUntil("a moment") { true }
-        assertThat(radio.state.value?.phase).isEqualTo(RadioPhase.PLAYING)
-        service.destroy()
+        waitUntilItPlays()
+        service.end()
     }
 
     @Test
@@ -183,7 +193,7 @@ class RadioServiceTest {
         val service = listen()
         context.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
         waitUntil("off") { radio.state.value == null && shadowOf(service.get()).isStoppedBySelf }
-        service.destroy()
+        service.end()
     }
 
     @Test

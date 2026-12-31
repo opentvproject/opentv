@@ -6,8 +6,41 @@
 package app.opentv.data.repo
 
 import app.opentv.core.AppSettings
+import app.opentv.data.db.LanguageRow
 import app.opentv.data.model.Category
+import app.opentv.data.model.Channel
+import app.opentv.data.model.Movie
+import app.opentv.data.model.Series
+import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.LanguageDetector
+
+/**
+ * The languages the viewer has hidden, worked out against the categories of one kind: of channels, films or
+ * shows. While nothing is hidden there is none of these, and no list is looked through.
+ *
+ * Favourites are asked about like all others. A list that a favourite belongs in regardless says so itself.
+ */
+data class HiddenLanguages(
+    private val hidden: Set<String>,
+    /** What the names of the categories say, by [AppSettings.categoryKey]. */
+    private val ofCategories: Map<String, String>,
+    /** A channel's name is read a little differently from a title; see [LanguageDetector.detect]. */
+    private val areChannels: Boolean,
+) {
+    fun hides(sourceId: Long, categoryId: String?, name: String): Boolean {
+        // No category names a language: no need for a "source|category" key for every one.
+        val inCategory = if (ofCategories.isEmpty()) null else ofCategories[AppSettings.categoryKey(sourceId, categoryId)]
+        return LanguageDetector.isHidden(LanguageDetector.detect(name, inCategory, areChannels), hidden)
+    }
+
+    fun hides(channel: Channel): Boolean = hides(channel.sourceId, channel.categoryId, channel.name)
+
+    fun hides(movie: Movie): Boolean = hides(movie.sourceId, movie.categoryId, movie.name)
+
+    fun hides(series: Series): Boolean = hides(series.sourceId, series.categoryId, series.name)
+
+    fun hides(row: LanguageRow): Boolean = hides(row.sourceId, row.categoryId, row.name)
+}
 
 /**
  * Applies the user's hidden languages to a list of channels, movies or shows.
@@ -40,9 +73,6 @@ object LanguageFilter {
         val total: Int get() = channels + movies + shows
     }
 
-    /** Which table a census page came from. */
-    enum class Kind { CHANNEL, MOVIE, SHOW }
-
     /**
      * Counts what each detectable language holds, a page of rows at a time so the whole catalogue never has
      * to sit in memory at once (a large library is 100,000+ titles, and a Fire Stick has about 1.8 GB).
@@ -52,13 +82,13 @@ object LanguageFilter {
         private class Acc { var c = 0; var m = 0; var s = 0; val samples = LinkedHashSet<String>() }
         private val acc = LinkedHashMap<String, Acc>()
 
-        fun add(kind: Kind, rows: List<app.opentv.data.db.LanguageRow>, categoryLanguages: Map<String, String>) {
+        fun add(kind: StreamKind, rows: List<LanguageRow>, categoryLanguages: Map<String, String>) {
             val noCategories = categoryLanguages.isEmpty()
             for (r in rows) {
                 val inCategory = if (noCategories) null else categoryLanguages[AppSettings.categoryKey(r.sourceId, r.categoryId)]
-                val lang = LanguageDetector.detect(r.name, inCategory) ?: continue
+                val lang = LanguageDetector.detect(r.name, inCategory, isChannel = kind == StreamKind.LIVE) ?: continue
                 val a = acc.getOrPut(lang) { Acc() }
-                when (kind) { Kind.CHANNEL -> a.c++; Kind.MOVIE -> a.m++; Kind.SHOW -> a.s++ }
+                when (kind) { StreamKind.LIVE -> a.c++; StreamKind.MOVIE -> a.m++; StreamKind.SERIES -> a.s++ }
                 if (a.samples.size < SAMPLE_COUNT) a.samples += r.name
             }
         }
@@ -70,47 +100,34 @@ object LanguageFilter {
 
     /** [Census] over lists already in memory: for tests and small inputs. */
     fun census(
-        channels: List<app.opentv.data.db.LanguageRow>,
-        movies: List<app.opentv.data.db.LanguageRow>,
-        shows: List<app.opentv.data.db.LanguageRow>,
+        channels: List<LanguageRow>,
+        movies: List<LanguageRow>,
+        shows: List<LanguageRow>,
         live: Map<String, String>,
         movieCats: Map<String, String>,
         showCats: Map<String, String>,
     ): List<Stat> = Census().apply {
-        add(Kind.CHANNEL, channels, live)
-        add(Kind.MOVIE, movies, movieCats)
-        add(Kind.SHOW, shows, showCats)
+        add(StreamKind.LIVE, channels, live)
+        add(StreamKind.MOVIE, movies, movieCats)
+        add(StreamKind.SERIES, shows, showCats)
     }.result()
 
     const val SAMPLE_COUNT = 3
 
-    /** Ids of [rows] in a hidden language: the same decision as [filter], for a caller that holds ids, not rows. */
-    fun hiddenIds(rows: List<app.opentv.data.db.LanguageRow>, hidden: Set<String>, categoryLanguages: Map<String, String>): List<Long> {
-        if (hidden.isEmpty() || rows.isEmpty()) return emptyList()
-        val kept = filter(rows, hidden, categoryLanguages, { it.sourceId }, { it.categoryId }, { it.name }).mapTo(HashSet()) { it.id }
-        return rows.mapNotNull { r -> r.id.takeIf { it !in kept } }
-    }
+    /** The categories with something left in them that the viewer hasn't hidden, and those with nothing. */
+    class Leftovers(private val hidden: HiddenLanguages) {
+        private val left = HashSet<String>()
+        private val seen = HashSet<String>()
 
-    /**
-     * [items] without those in a hidden language. Returns [items] itself, untouched, when nothing is hidden,
-     * so the default (no languages hidden) costs nothing.
-     */
-    fun <T> filter(
-        items: List<T>,
-        hidden: Set<String>,
-        categoryLanguages: Map<String, String>,
-        sourceId: (T) -> Long,
-        categoryId: (T) -> String?,
-        title: (T) -> String,
-    ): List<T> {
-        if (hidden.isEmpty() || items.isEmpty()) return items
-        // No category names a language: skip building a "source|category" key string for every item.
-        val noCategories = categoryLanguages.isEmpty()
-        val kept = ArrayList<T>(items.size)
-        for (item in items) {
-            val inCategory = if (noCategories) null else categoryLanguages[AppSettings.categoryKey(sourceId(item), categoryId(item))]
-            if (!LanguageDetector.isHidden(LanguageDetector.detect(title(item), inCategory), hidden)) kept += item
+        fun add(rows: List<LanguageRow>) {
+            for (row in rows) {
+                val category = AppSettings.categoryKey(row.sourceId, row.categoryId)
+                if (category in left) continue
+                if (hidden.hides(row)) seen += category else left += category
+            }
         }
-        return kept
+
+        /** The categories where all that turned up is hidden, as [AppSettings.categoryKey]s. */
+        fun emptied(): Set<String> = seen - left
     }
 }

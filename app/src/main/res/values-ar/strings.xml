@@ -400,6 +400,11 @@
     <string name="onboarding_portal_url">رابط البوابة</string>
     <string name="onboarding_server_help">على سبيل المثال http://example.com:8080 — يمكنك لصق السطر كاملًا من مزوّدك إن كان ذلك أسهل، وستتم إزالة الأجزاء الزائدة.</string>
     <string name="onboarding_playlist_help">رابط http لملف .m3u أو .m3u8 الخاص بك، أو مسار file:// لملف مخزَّن على هذا الجهاز.</string>
+    <string name="onboarding_playlist_choose">اختيار ملف قائمة تشغيل</string>
+    <string name="onboarding_playlist_folder_note">تظهر هنا قوائم التشغيل المنسوخة إلى هذا المجلد:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">لم يتم العثور على قوائم تشغيل.</string>
+    <string name="onboarding_playlist_browse">البحث في مكان آخر</string>
+    <string name="onboarding_playlist_unreadable">تعذّر فتح هذا الملف.</string>
     <string name="onboarding_portal_help">عنوان البوابة من مزوّدك، مثل http://host:port/c/ — وستتم إزالة الأجزاء الزائدة.</string>
     <string name="onboarding_mac_address">عنوان MAC</string>
     <string name="onboarding_mac_help">عنوان MAC الذي ربطه مزوّدك بخطك، مثل 00:1A:79:xx:xx:xx.</string>
@@ -714,7 +719,9 @@
     <string name="language_filter_subtitle">أخفِ القنوات والأفلام والمسلسلات باللغات التي لا تشاهدها</string>
     <string name="language_filter_loading">جارٍ قراءة مكتبتك…</string>
     <string name="language_filter_empty">تعذّر التعرف على أي لغة. العناصر التي لا تحمل وسم لغة لا تُخفى أبدًا.</string>
-    <string name="language_filter_counts">القنوات: %1$d · الأفلام: %2$d · المسلسلات: %3$d</string>
+    <string name="language_filter_channels">القنوات: %1$d</string>
+    <string name="language_filter_movies">الأفلام: %1$d</string>
+    <string name="language_filter_shows">المسلسلات: %1$d</string>
     <string name="language_filter_script_cyrillic">الكتابة السيريلية (الروسية، الأوكرانية، البلغارية…)</string>
     <string name="language_filter_script_arabic">الكتابة العربية (العربية، الفارسية، الأردية…)</string>
     <string name="language_filter_script_han">الحروف الصينية فقط</string>

@@ -258,7 +258,9 @@
     <string name="language_filter_subtitle">Oculta canales, películas y series en idiomas que no ves</string>
     <string name="language_filter_loading">Leyendo tu biblioteca…</string>
     <string name="language_filter_empty">No se pudo identificar ningún idioma. Los elementos sin etiqueta de idioma nunca se ocultan.</string>
-    <string name="language_filter_counts">%1$d canales · %2$d películas · %3$d series</string>
+    <string name="language_filter_channels">Canales: %1$d</string>
+    <string name="language_filter_movies">Películas: %1$d</string>
+    <string name="language_filter_shows">Series: %1$d</string>
     <string name="language_filter_script_cyrillic">Alfabeto cirílico (ruso, ucraniano, búlgaro…)</string>
     <string name="language_filter_script_arabic">Alfabeto árabe (árabe, persa, urdu…)</string>
     <string name="language_filter_script_han">Solo caracteres chinos</string>
@@ -518,6 +520,11 @@
     <string name="onboarding_portal_url">URL del portal</string>
     <string name="onboarding_server_help">Por ejemplo http://ejemplo.com:8080 — pega la línea completa de tu proveedor si te resulta más fácil, las partes adicionales se recortan.</string>
     <string name="onboarding_playlist_help">El enlace http a tu archivo .m3u o .m3u8, o una ruta file:// a uno guardado en este dispositivo.</string>
+    <string name="onboarding_playlist_choose">Elegir un archivo de lista</string>
+    <string name="onboarding_playlist_folder_note">Aquí aparecen las listas de reproducción copiadas en esta carpeta:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">No se encontraron listas de reproducción.</string>
+    <string name="onboarding_playlist_browse">Buscar en otro sitio</string>
+    <string name="onboarding_playlist_unreadable">No se puede abrir este archivo.</string>
     <string name="onboarding_portal_help">La dirección del portal de tu proveedor, p. ej. http://host:puerto/c/ — las partes adicionales se recortan.</string>
     <string name="onboarding_mac_address">Dirección MAC</string>
     <string name="onboarding_mac_help">La MAC que tu proveedor vinculó a tu línea, p. ej. 00:1A:79:xx:xx:xx.</string>

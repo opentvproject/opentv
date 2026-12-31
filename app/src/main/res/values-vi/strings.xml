@@ -380,6 +380,11 @@
     <string name="onboarding_portal_url">URL cổng</string>
     <string name="onboarding_server_help">Ví dụ http://example.com:8080 — dán cả dòng từ nhà cung cấp của bạn nếu dễ hơn, phần thừa sẽ được cắt bỏ.</string>
     <string name="onboarding_playlist_help">Liên kết http đến tệp .m3u hoặc .m3u8 của bạn, hoặc đường dẫn file:// đến tệp trên thiết bị này.</string>
+    <string name="onboarding_playlist_choose">Chọn tệp danh sách phát</string>
+    <string name="onboarding_playlist_folder_note">Danh sách phát được sao chép vào thư mục này sẽ hiện ở đây:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Không tìm thấy danh sách phát nào.</string>
+    <string name="onboarding_playlist_browse">Tìm ở nơi khác</string>
+    <string name="onboarding_playlist_unreadable">Không thể mở tệp này.</string>
     <string name="onboarding_portal_help">Địa chỉ cổng từ nhà cung cấp của bạn, ví dụ http://host:port/c/ — phần thừa sẽ được cắt bỏ.</string>
     <string name="onboarding_mac_address">Địa chỉ MAC</string>
     <string name="onboarding_mac_help">Địa chỉ MAC mà nhà cung cấp của bạn gắn với đường dây của bạn, ví dụ 00:1A:79:xx:xx:xx.</string>
@@ -659,7 +664,9 @@
     <string name="language_filter_subtitle">Ẩn kênh, phim và phim bộ bằng những ngôn ngữ bạn không xem</string>
     <string name="language_filter_loading">Đang đọc thư viện của bạn…</string>
     <string name="language_filter_empty">Không nhận diện được ngôn ngữ nào. Các mục không có thẻ ngôn ngữ sẽ không bao giờ bị ẩn.</string>
-    <string name="language_filter_counts">%1$d kênh · %2$d phim · %3$d phim bộ</string>
+    <string name="language_filter_channels">%1$d kênh</string>
+    <string name="language_filter_movies">%1$d phim</string>
+    <string name="language_filter_shows">%1$d phim bộ</string>
     <string name="language_filter_script_cyrillic">Chữ Kirin (tiếng Nga, tiếng Ukraina, tiếng Bulgaria…)</string>
     <string name="language_filter_script_arabic">Chữ Ả Rập (tiếng Ả Rập, tiếng Ba Tư, tiếng Urdu…)</string>
     <string name="language_filter_script_han">Chỉ chữ Hán</string>

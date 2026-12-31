@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -79,8 +80,12 @@ import app.opentv.data.model.Series
 import app.opentv.data.model.shownName
 import app.opentv.data.parser.displayTitle
 import app.opentv.ui.ChannelsViewModel
+import app.opentv.ui.ChoiceChip
+import app.opentv.ui.ComesBack
 import app.opentv.ui.VodViewModel
 import app.opentv.ui.isCompactWidth
+import app.opentv.ui.rememberWayBack
+import app.opentv.ui.settings.languageLabel
 import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -105,9 +110,10 @@ fun SearchScreen(
     viewModel: ChannelsViewModel = viewModel(),
     vodViewModel: VodViewModel = viewModel(),
     guideViewModel: GuideSearchViewModel = viewModel(),
-) {
-    // Starts with whatever a deep link (opentv://search?q=…) asked for; empty otherwise.
-    var query by remember(initialQuery) { mutableStateOf(initialQuery) }
+) = ComesBack {
+    // Starts with whatever a deep link (opentv://search?q=…) asked for; empty otherwise. Still there after
+    // Back from what was found: often the first film of that name isn't the right one. (#255)
+    var query by rememberSaveable(initialQuery) { mutableStateOf(initialQuery) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val externalDefault by remember { ServiceLocator.get(context).settings.externalPlayerDefault }.collectAsState()
@@ -119,6 +125,10 @@ fun SearchScreen(
     val programmeResults by guideViewModel.results.collectAsState()
     val anyResults = channelResults.isNotEmpty() || movieResults.isNotEmpty() || seriesResults.isNotEmpty() ||
         programmeResults.isNotEmpty()
+    val languages by vodViewModel.resultLanguages.collectAsState()
+    // Stays chosen for the next search, too. Where nothing is in that language, everything is shown.
+    var chosenLanguage by rememberSaveable { mutableStateOf<String?>(null) }
+    val language = chosenLanguage?.takeIf { it in languages.all }
 
     LaunchedEffect(query) {
         viewModel.setSearchQuery(query)
@@ -202,20 +212,31 @@ fun SearchScreen(
                         }
                     }
                 }
-                if (movieResults.isNotEmpty()) {
+                // The same film can be there once for every language it was dubbed in.
+                if (languages.all.size > 1) {
+                    item(key = "languages") {
+                        LazyRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            item(key = "all") { ChoiceChip(language == null, { chosenLanguage = null }, stringResource(R.string.vod_all)) }
+                            items(languages.all, key = { it }) { ChoiceChip(language == it, { chosenLanguage = it }, languageLabel(it)) }
+                        }
+                    }
+                }
+                val movies = if (language == null) movieResults else movieResults.filter { languages.ofMovies[it.id] == language }
+                val shows = if (language == null) seriesResults else seriesResults.filter { languages.ofShows[it.id] == language }
+                if (movies.isNotEmpty()) {
                     item { SectionHeader(stringResource(R.string.nav_movies)) }
-                    items(movieResults, key = { "m${it.id}" }) { movie ->
+                    items(movies, key = { "m${it.id}" }) { movie ->
                         // Opens the film's page, as a category does, so Download, Favourite and
                         // the external player are all one step away.
-                        VodResultRow(movie.displayTitle, movie.posterUrl, movie.year?.toString()) {
+                        VodResultRow(movie.displayTitle, movie.posterUrl, movie.year, languages.ofMovies[movie.id]) {
                             onOpenMovie(movie)
                         }
                     }
                 }
-                if (seriesResults.isNotEmpty()) {
+                if (shows.isNotEmpty()) {
                     item { SectionHeader(stringResource(R.string.nav_shows)) }
-                    items(seriesResults, key = { "s${it.id}" }) { show ->
-                        VodResultRow(show.displayTitle, show.posterUrl, show.year?.toString()) {
+                    items(shows, key = { "s${it.id}" }) { show ->
+                        VodResultRow(show.displayTitle, show.posterUrl, show.year, languages.ofShows[show.id]) {
                             onOpenSeries(show)
                         }
                     }
@@ -238,11 +259,11 @@ fun SearchScreen(
                 OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
             }
             Spacer(Modifier.height(12.dp))
-            // Open ready to type; a search that arrived with its query already has what it needs.
+            // Open ready to type; a search that arrived with its query, or is come back to, has what it needs.
             val fieldFocus = remember { FocusRequester() }
             LaunchedEffect(Unit) {
                 // Listening instead, when the search key opened this and there is something to listen.
-                if (initialQuery.isBlank() && !(startWithVoice && voiceAvailable)) {
+                if (query.isBlank() && !(startWithVoice && voiceAvailable)) {
                     runCatching { fieldFocus.requestFocus() }
                 }
             }
@@ -259,7 +280,7 @@ fun SearchScreen(
             Spacer(Modifier.height(4.dp))
             Box(Modifier.weight(1f).fillMaxWidth()) { results() }
         }
-        return
+        return@ComesBack
     }
 
     // A television has it. A small tablet, or a phone on its side, may not.
@@ -361,11 +382,13 @@ private fun SectionHeader(title: String) {
 }
 
 @Composable
-private fun VodResultRow(name: String, posterUrl: String?, subtitle: String?, onClick: () -> Unit) {
+private fun VodResultRow(name: String, posterUrl: String?, year: Int?, language: String?, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    val wayBack = rememberWayBack()
     Row(
         Modifier
             .fillMaxWidth()
+            .focusRequester(wayBack.focus)
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(10.dp))
             .background(if (focused) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface)
@@ -373,7 +396,7 @@ private fun VodResultRow(name: String, posterUrl: String?, subtitle: String?, on
                 if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(10.dp))
                 else Modifier,
             )
-            .clickable(onClick = onClick)
+            .clickable { wayBack.leave(); onClick() }
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -385,8 +408,9 @@ private fun VodResultRow(name: String, posterUrl: String?, subtitle: String?, on
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (!subtitle.isNullOrBlank()) {
-                Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val about = listOfNotNull(year?.toString(), language?.let { languageLabel(it) })
+            if (about.isNotEmpty()) {
+                Text(about.joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -400,10 +424,12 @@ private fun VodResultRow(name: String, posterUrl: String?, subtitle: String?, on
 @Composable
 private fun SearchResultRow(row: ChannelsViewModel.Row, onClick: () -> Unit, onToggleFavourite: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    val wayBack = rememberWayBack()
     Row(verticalAlignment = Alignment.CenterVertically) {
     Row(
         Modifier
             .weight(1f)
+            .focusRequester(wayBack.focus)
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(10.dp))
             .background(if (focused) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface)
@@ -411,7 +437,7 @@ private fun SearchResultRow(row: ChannelsViewModel.Row, onClick: () -> Unit, onT
                 if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(10.dp))
                 else Modifier,
             )
-            .combinedClickable(onClick = onClick, onLongClick = onToggleFavourite)
+            .combinedClickable(onClick = { wayBack.leave(); onClick() }, onLongClick = onToggleFavourite)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

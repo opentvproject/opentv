@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">Portal URL\'si</string>
     <string name="onboarding_server_help">Örneğin http://example.com:8080 — kolayınıza gelirse sağlayıcınızdan gelen tüm satırı yapıştırın, fazlalıklar otomatik temizlenir.</string>
     <string name="onboarding_playlist_help">.m3u veya .m3u8 dosyanızın http bağlantısı ya da bu cihazdaki bir dosyanın file:// yolu.</string>
+    <string name="onboarding_playlist_choose">Oynatma listesi dosyası seç</string>
+    <string name="onboarding_playlist_folder_note">Bu klasöre kopyalanan oynatma listeleri burada görünür:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Oynatma listesi bulunamadı.</string>
+    <string name="onboarding_playlist_browse">Başka yerde ara</string>
+    <string name="onboarding_playlist_unreadable">Bu dosya açılamıyor.</string>
     <string name="onboarding_portal_help">Sağlayıcınızdan gelen portal adresi, örn. http://host:port/c/ — fazlalıklar otomatik temizlenir.</string>
     <string name="onboarding_mac_address">MAC adresi</string>
     <string name="onboarding_mac_help">Sağlayıcınızın hattınıza bağladığı MAC adresi, örn. 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">İzlemediğiniz dillerdeki kanalları, filmleri ve dizileri gizleyin</string>
     <string name="language_filter_loading">Kitaplığınız okunuyor…</string>
     <string name="language_filter_empty">Hiçbir dil tanımlanamadı. Dil etiketi olmayan öğeler asla gizlenmez.</string>
-    <string name="language_filter_counts">%1$d kanal · %2$d film · %3$d dizi</string>
+    <string name="language_filter_channels">%1$d kanal</string>
+    <string name="language_filter_movies">%1$d film</string>
+    <string name="language_filter_shows">%1$d dizi</string>
     <string name="language_filter_script_cyrillic">Kiril alfabesi (Rusça, Ukraynaca, Bulgarca…)</string>
     <string name="language_filter_script_arabic">Arap alfabesi (Arapça, Farsça, Urduca…)</string>
     <string name="language_filter_script_han">Yalnızca Çince karakterler</string>

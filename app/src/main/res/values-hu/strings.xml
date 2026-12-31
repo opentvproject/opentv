@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">Portál URL</string>
     <string name="onboarding_server_help">Például http://example.com:8080 — ha egyszerűbb, illessze be a teljes sort a szolgáltatójától, a felesleges részeket a rendszer eltávolítja.</string>
     <string name="onboarding_playlist_help">A http hivatkozás az .m3u vagy .m3u8 fájljához, vagy egy file:// útvonal egy ezen a készüléken tárolt fájlhoz.</string>
+    <string name="onboarding_playlist_choose">Lejátszásilista-fájl kiválasztása</string>
+    <string name="onboarding_playlist_folder_note">Itt jelennek meg az ebbe a mappába másolt lejátszási listák:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Nem található lejátszási lista.</string>
+    <string name="onboarding_playlist_browse">Keresés máshol</string>
+    <string name="onboarding_playlist_unreadable">Ez a fájl nem nyitható meg.</string>
     <string name="onboarding_portal_help">A szolgáltatójától kapott portálcím, pl. http://host:port/c/ — a felesleges részeket a rendszer eltávolítja.</string>
     <string name="onboarding_mac_address">MAC-cím</string>
     <string name="onboarding_mac_help">A szolgáltatója által az Ön előfizetéséhez rendelt MAC-cím, pl. 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">Rejtse el azokat a csatornákat, filmeket és sorozatokat, amelyek nyelvét nem nézi</string>
     <string name="language_filter_loading">A könyvtár beolvasása…</string>
     <string name="language_filter_empty">Egyetlen nyelvet sem sikerült felismerni. A nyelvi címke nélküli elemek sosem kerülnek elrejtésre.</string>
-    <string name="language_filter_counts">%1$d csatorna · %2$d film · %3$d sorozat</string>
+    <string name="language_filter_channels">%1$d csatorna</string>
+    <string name="language_filter_movies">%1$d film</string>
+    <string name="language_filter_shows">%1$d sorozat</string>
     <string name="language_filter_script_cyrillic">Cirill írás (orosz, ukrán, bolgár…)</string>
     <string name="language_filter_script_arabic">Arab írás (arab, perzsa, urdu…)</string>
     <string name="language_filter_script_han">Csak kínai írásjegyek</string>

@@ -10,6 +10,7 @@ import android.content.SharedPreferences
 import app.opentv.data.model.Channel
 import app.opentv.data.model.StreamKind
 import app.opentv.data.model.StremioAddon
+import app.opentv.data.parser.LanguageDetector
 import app.opentv.recording.NfsConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -513,7 +514,7 @@ class AppSettings private constructor(context: Context) {
 
     @Synchronized
     fun setLanguageHidden(language: String, hidden: Boolean) {
-        val next = if (hidden) _hiddenLanguages.value + language else _hiddenLanguages.value - language
+        val next = LanguageDetector.switched(_hiddenLanguages.value, language, hidden)
         if (next == _hiddenLanguages.value) return
         prefs.edit().putStringSet(KEY_HIDDEN_LANGS, next).apply()
         _hiddenLanguages.value = next

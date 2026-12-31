@@ -67,7 +67,10 @@ class LanguageFilterViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            _stats.value = runCatching { graph.catalogRepository.languageCensus() }.getOrDefault(emptyList())
+            val found = runCatching { graph.catalogRepository.languageCensus() }.getOrDefault(emptyList())
+            // One that was hidden once still needs its switch when nothing in it is left.
+            val gone = hidden.value - found.mapTo(HashSet()) { it.language }
+            _stats.value = found + gone.sorted().map { LanguageFilter.Stat(it, channels = 0, movies = 0, shows = 0, samples = emptyList()) }
         }
     }
 
@@ -114,8 +117,7 @@ fun LanguageFilterScreen(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 items(rows, key = { it.language }) { stat ->
-                    // A language the user hid earlier whose content later vanished still needs its switch.
-                    LanguageRow(stat, hidden = stat.language in hidden) {
+                    LanguageRow(stat, hidden = LanguageDetector.isHidden(stat.language, hidden)) {
                         viewModel.setHidden(stat.language, it)
                     }
                 }
@@ -124,8 +126,9 @@ fun LanguageFilterScreen(
     }
 }
 
+/** The name of a language, or of a script, that [LanguageDetector] came up with. */
 @Composable
-private fun languageLabel(code: String): String = when (code) {
+internal fun languageLabel(code: String): String = when (code) {
     LanguageDetector.SCRIPT_CYRILLIC -> stringResource(R.string.language_filter_script_cyrillic)
     LanguageDetector.SCRIPT_ARABIC -> stringResource(R.string.language_filter_script_arabic)
     LanguageDetector.SCRIPT_HAN -> stringResource(R.string.language_filter_script_han)
@@ -157,19 +160,28 @@ private fun LanguageRow(stat: LanguageFilter.Stat, hidden: Boolean, onHiddenChan
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(languageLabel(stat.language), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                Text(
-                    stringResource(R.string.language_filter_counts, stat.channels, stat.movies, stat.shows),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                val samples = remember(stat.samples) { stat.samples.joinToString(" · ") }
-                Text(
-                    samples,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                // Films and shows are only there once somebody has wanted to see some: no "0" as long as nobody has.
+                val counts = listOf(
+                    R.string.language_filter_channels to stat.channels,
+                    R.string.language_filter_movies to stat.movies,
+                    R.string.language_filter_shows to stat.shows,
+                ).filter { (_, count) -> count > 0 }.map { (label, count) -> stringResource(label, count) }
+                if (counts.isNotEmpty()) {
+                    Text(
+                        counts.joinToString(" · "),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (stat.samples.isNotEmpty()) {
+                    Text(
+                        remember(stat.samples) { stat.samples.joinToString(" · ") },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
             Spacer(Modifier.width(12.dp))
             // Switch on = shown, matching the category screen.

@@ -388,6 +388,11 @@
     <string name="onboarding_portal_url">URL portala</string>
     <string name="onboarding_server_help">Na primjer http://example.com:8080 — zalijepite cijeli redak od svog pružatelja usluge ako je lakše, dodatni dijelovi bit će uklonjeni.</string>
     <string name="onboarding_playlist_help">http poveznica do vaše .m3u ili .m3u8 datoteke ili file:// putanja do datoteke na ovom uređaju.</string>
+    <string name="onboarding_playlist_choose">Odaberi datoteku playliste</string>
+    <string name="onboarding_playlist_folder_note">Ovdje se prikazuju playliste kopirane u ovu mapu:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Nije pronađena nijedna playlista.</string>
+    <string name="onboarding_playlist_browse">Potraži drugdje</string>
+    <string name="onboarding_playlist_unreadable">Ova se datoteka ne može otvoriti.</string>
     <string name="onboarding_portal_help">Adresa portala od vašeg pružatelja usluge, npr. http://host:port/c/ — dodatni dijelovi bit će uklonjeni.</string>
     <string name="onboarding_mac_address">MAC adresa</string>
     <string name="onboarding_mac_help">MAC adresa koju je vaš pružatelj usluge vezao uz vašu liniju, npr. 00:1A:79:xx:xx:xx.</string>
@@ -681,7 +686,9 @@
     <string name="language_filter_subtitle">Sakrijte kanale, filmove i serije na jezicima koje ne gledate</string>
     <string name="language_filter_loading">Čitanje vaše biblioteke…</string>
     <string name="language_filter_empty">Nijedan jezik nije prepoznat. Stavke bez jezične oznake nikada se ne skrivaju.</string>
-    <string name="language_filter_counts">Kanali: %1$d · Filmovi: %2$d · Serije: %3$d</string>
+    <string name="language_filter_channels">Kanali: %1$d</string>
+    <string name="language_filter_movies">Filmovi: %1$d</string>
+    <string name="language_filter_shows">Serije: %1$d</string>
     <string name="language_filter_script_cyrillic">Ćirilica (ruski, ukrajinski, bugarski…)</string>
     <string name="language_filter_script_arabic">Arapsko pismo (arapski, perzijski, urdu…)</string>
     <string name="language_filter_script_han">Samo kineski znakovi</string>

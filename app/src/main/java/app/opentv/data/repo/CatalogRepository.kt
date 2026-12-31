@@ -12,6 +12,7 @@ import app.opentv.core.SearchFold
 import app.opentv.data.db.CategoryDao
 import app.opentv.data.db.ChannelDao
 import app.opentv.data.db.EpisodeDao
+import app.opentv.data.db.LanguageRow
 import app.opentv.data.db.MovieDao
 import app.opentv.data.db.PlaybackPositionDao
 import app.opentv.data.db.RecordingDao
@@ -42,7 +43,9 @@ import app.opentv.data.repo.portal.PortalLibrary
 import app.opentv.data.repo.server.MediaServers
 import app.opentv.data.repo.server.ServerLibrary
 import app.opentv.player.ServedStream
+import java.io.FileNotFoundException
 import java.io.IOException
+import java.io.InputStream
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
@@ -52,7 +55,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
@@ -61,6 +66,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -180,6 +186,8 @@ class CatalogRepository(
      * (its year, its public number), given its source and the provider's id for it.
      */
     private val onEpisodesStored: suspend (sourceId: Long, seriesId: String) -> Unit = { _, _ -> },
+    /** Opens a playlist that was chosen with the system's file picker: see [PlaylistFiles]. */
+    private val openChosen: (String) -> InputStream = { throw FileNotFoundException(it) },
 ) {
 
     /** TMDB back-fill for VOD detail pages, gated on a user-supplied key. See [TmdbClient]. */
@@ -196,65 +204,102 @@ class CatalogRepository(
     }
 
     /**
-     * Applies the user's hidden languages. With none hidden the upstream flow is returned as is, so the
-     * default costs nothing: no category subscription, no thread hop. Switching on the choice and not
-     * [combine]-ing it in is deliberate: a combine over the settings flow keeps the category query and the
-     * per-category regexes running for every observer even when the set is empty, which is nearly always.
-     * The category-to-language map is compared before it triggers a re-filter, because a sync rewrites the
-     * category table without usually changing any category's language, and re-filtering a 50,000-row list
-     * on a Fire Stick is not free.
+     * The languages hidden among the [kind], and again whenever that changes. Null while none is.
+     *
+     * What the categories say is compared before it is passed on: a sync writes them all again, mostly without
+     * changing any one's language, and going through 50,000 titles once more is work for a Fire Stick.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
-    private fun <T> Flow<List<T>>.withoutHiddenLanguages(
-        kind: StreamKind,
-        sourceId: (T) -> Long,
-        categoryId: (T) -> String?,
-        title: (T) -> String,
-    ): Flow<List<T>> {
-        val upstream = this
-        return settings.hiddenLanguages.flatMapLatest { hidden ->
-            if (hidden.isEmpty()) upstream
-            else combine(
-                upstream,
-                categoryDao.observe(kind).map { LanguageFilter.categoryLanguages(it) }.distinctUntilChanged(),
-            ) { items, catLangs ->
-                LanguageFilter.filter(items, hidden, catLangs, sourceId, categoryId, title)
-            }.flowOn(Dispatchers.Default)
+    fun observeHiddenLanguages(kind: StreamKind): Flow<HiddenLanguages?> =
+        settings.hiddenLanguages.flatMapLatest { hidden ->
+            if (hidden.isEmpty()) flowOf(null)
+            else observeCategoryLanguages(kind).map { HiddenLanguages(hidden, it, areChannels = kind == StreamKind.LIVE) }
+        }
+
+    /** What the names of the categories say about the language of what is in them, by [AppSettings.categoryKey]. */
+    fun observeCategoryLanguages(kind: StreamKind): Flow<Map<String, String>> =
+        categoryDao.observe(kind).map { LanguageFilter.categoryLanguages(it) }.distinctUntilChanged()
+
+    private suspend fun hiddenLanguages(kind: StreamKind): HiddenLanguages? = observeHiddenLanguages(kind).first()
+
+    /**
+     * This list as it is while no language is hidden, which is nearly always: then there is nothing more to
+     * read and nothing to go through. Otherwise it is what [without] makes of it.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun <T> Flow<List<T>>.hidingLanguages(kind: StreamKind, without: suspend (List<T>, HiddenLanguages) -> List<T>): Flow<List<T>> {
+        val all = this
+        return settings.hiddenLanguages.map { it.isEmpty() }.distinctUntilChanged().flatMapLatest { none ->
+            if (none) all
+            else combine(all, observeHiddenLanguages(kind)) { items, hidden -> if (hidden == null) items else without(items, hidden) }
+                .flowOn(Dispatchers.Default)
         }
     }
 
     private fun Flow<List<Channel>>.langFilteredChannels() =
-        withoutHiddenLanguages(StreamKind.LIVE, { it.sourceId }, { it.categoryId }, { it.name })
+        hidingLanguages(StreamKind.LIVE) { channels, hidden -> channels.filterNot { hidden.hides(it) } }
 
     private fun Flow<List<Movie>>.langFilteredMovies() =
-        withoutHiddenLanguages(StreamKind.MOVIE, { it.sourceId }, { it.categoryId }, { it.name })
+        hidingLanguages(StreamKind.MOVIE) { movies, hidden -> movies.filterNot { hidden.hides(it) } }
 
     private fun Flow<List<Series>>.langFilteredSeries() =
-        withoutHiddenLanguages(StreamKind.SERIES, { it.sourceId }, { it.categoryId }, { it.name })
+        hidingLanguages(StreamKind.SERIES) { series, hidden -> series.filterNot { hidden.hides(it) } }
 
-    /** What each detectable language holds, for the "Hide by language" picker. Reads unfiltered rows. */
+    /**
+     * Goes through the names of all the [kind], a page at a time: together they wouldn't fit into a small
+     * device's memory. With [listed], only through those that aren't in a closed category.
+     */
+    private suspend fun eachPage(kind: StreamKind, listed: Boolean, use: (List<LanguageRow>) -> Unit) {
+        val open = if (listed && kind == StreamKind.LIVE) observeVisible().first() else null
+        val closed = if (listed && kind != StreamKind.LIVE) observeClosedTitles(kind).first() else ""
+        var after = 0L
+        while (true) {
+            val rows = when (kind) {
+                StreamKind.LIVE -> channelDao.languageRows(after, CENSUS_PAGE)
+                StreamKind.MOVIE -> movieDao.languageRows(after, closed, CENSUS_PAGE)
+                StreamKind.SERIES -> seriesDao.languageRows(after, closed, CENSUS_PAGE)
+            }
+            if (rows.isEmpty()) return
+            use(if (open == null) rows else rows.filter { open.lists(it.sourceId, it.categoryId) })
+            if (rows.size < CENSUS_PAGE) return
+            after = rows.last().id
+        }
+    }
+
+    /** What each detectable language holds, for the "Hide by language" picker, with those in it that are hidden. */
     suspend fun languageCensus(): List<LanguageFilter.Stat> = withContext(Dispatchers.Default) {
         val census = LanguageFilter.Census()
-        suspend fun scan(
-            kind: LanguageFilter.Kind,
-            categories: StreamKind,
-            page: suspend (after: Long, limit: Int) -> List<app.opentv.data.db.LanguageRow>,
-        ) {
-            val cats = LanguageFilter.categoryLanguages(categoryDao.allByKind(categories))
-            var after = 0L
-            while (true) {
-                val rows = page(after, CENSUS_PAGE)
-                if (rows.isEmpty()) break
-                census.add(kind, rows, cats)
-                after = rows.last().id
-                if (rows.size < CENSUS_PAGE) break
-            }
+        for (kind in StreamKind.entries) {
+            val categories = LanguageFilter.categoryLanguages(categoryDao.allByKind(kind))
+            eachPage(kind, listed = true) { census.add(kind, it, categories) }
         }
-        scan(LanguageFilter.Kind.CHANNEL, StreamKind.LIVE, channelDao::languageRows)
-        scan(LanguageFilter.Kind.MOVIE, StreamKind.MOVIE, movieDao::languageRows)
-        scan(LanguageFilter.Kind.SHOW, StreamKind.SERIES, seriesDao::languageRows)
         census.result()
     }
+
+    /**
+     * The categories where nothing is left to list, because all of it is in a hidden language, as
+     * [AppSettings.categoryKey]s. One that has nothing in it anyway isn't among them: the films of a provider
+     * aren't there before somebody wants to see them.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+    fun observeEmptiedCategories(kind: StreamKind): Flow<Set<String>> =
+        settings.hiddenLanguages.map { it.isEmpty() }.distinctUntilChanged().flatMapLatest { none ->
+            if (none) return@flatMapLatest flowOf(emptySet())
+            val changes = when (kind) {
+                StreamKind.LIVE -> channelDao.observeAnyVisible(null)
+                StreamKind.MOVIE -> movieDao.observeAny()
+                StreamKind.SERIES -> seriesDao.observeAny()
+            }
+            // The answer is wanted at once. After that, when a sync has stopped writing: it does so in hundreds of steps.
+            var asked = false
+            combine(changes.debounce { if (asked) SETTLED_MILLIS else 0L.also { asked = true } }, observeHiddenLanguages(kind)) { _, hidden -> hidden }
+                .mapLatest { hidden ->
+                    if (hidden == null) return@mapLatest emptySet()
+                    val leftovers = LanguageFilter.Leftovers(hidden)
+                    eachPage(kind, listed = false, leftovers::add)
+                    leftovers.emptied()
+                }
+        }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     fun observeChannels(sourceId: Long? = null, categoryId: String? = null): Flow<List<Channel>> =
         channelDao.observe(sourceId, categoryId).langFilteredChannels()
@@ -293,6 +338,7 @@ class CatalogRepository(
     fun observeFilledCategories(): Flow<Set<String>> =
         categoryDao.observeFilled()
             .map { rows -> rows.mapTo(HashSet<String>()) { AppSettings.categoryKey(it.sourceId, it.categoryId) } }
+            .combine(observeEmptiedCategories(StreamKind.LIVE)) { filled, emptied -> if (emptied.isEmpty()) filled else filled - emptied }
             .distinctUntilChanged()
 
     /**
@@ -329,11 +375,14 @@ class CatalogRepository(
         }
     }
 
-    /** Whether the viewer would find this channel in a list. Reads nothing while no category is closed. */
+    /** Whether the viewer would find this channel in a list. Reads nothing while no category and no language is hidden. */
     suspend fun mayList(channelId: Long): Boolean {
         val rules = ViewerRules.observe(settings).first()
-        if (rules.off.isEmpty() && rules.behindPin.isEmpty) return true
-        return channel(channelId)?.let(rules.over(everyLiveCategory())::lists) ?: false
+        val languages = hiddenLanguages(StreamKind.LIVE)
+        if (rules.off.isEmpty() && rules.behindPin.isEmpty && languages == null) return true
+        val channel = channel(channelId) ?: return false
+        // The favourites are listed whatever their language.
+        return rules.over(everyLiveCategory()).lists(channel) && (channel.favourite || languages?.hides(channel) != true)
     }
 
     /**
@@ -364,6 +413,7 @@ class CatalogRepository(
     // Settings → Content finds nothing: its tab is hidden, so Search must not lead back into it.
     // [includeHidden] brings back channels hidden one by one; switched-off and PIN-locked categories
     // stay out regardless, as their channels may not even be stored.
+    // The same goes for hidden languages, and for the hidden categories of films and shows.
     fun searchChannels(query: String, includeHidden: Boolean = false): Flow<List<Channel>> =
         whenSectionOn(settings.liveEnabled) { searchChannels(query, includeHidden, observeVisible()) }
 
@@ -373,24 +423,30 @@ class CatalogRepository(
 
     private fun searchChannels(query: String, includeHidden: Boolean, rules: Flow<VisibleChannels?>): Flow<List<Channel>> {
         val matches = SearchFold.matcher(query)
-        return channelDao.searchLoose(SearchFold.likePattern(query), query.trim(), includeHidden, SEARCH_LOOSE_LIMIT)
-            .combine(rules) { rows, visible ->
-                val context = currentCoroutineContext()
-                val ids = rows.asSequence()
-                    .onEach { context.ensureActive() }
-                    .filter { visible == null || visible.lists(it.sourceId, it.categoryId) }
-                    .filter { matches(it.displayName) || matches(it.name) }
-                    .map { it.id }
-                    .take(SEARCH_LIMIT).toList()
-                // Records may have changed since the candidate read; recheck names and visibility.
-                val found = (if (ids.isEmpty()) emptyList() else channelDao.searchByIds(ids, includeHidden))
-                    .filter { (visible == null || visible.lists(it)) && (matches(it.displayName) || matches(it.name)) }
-                    .associateBy { it.id }
-                ids.mapNotNull(found::get)
-            }
-            .flowOn(Dispatchers.Default)
-            .let { if (includeHidden) it else it.langFilteredChannels() }
+        return combine(
+            channelDao.searchLoose(SearchFold.likePattern(query), query.trim(), includeHidden, SEARCH_LOOSE_LIMIT),
+            rules,
+            hiddenLanguagesIn(StreamKind.LIVE, includeHidden),
+        ) { rows, visible, languages ->
+            val context = currentCoroutineContext()
+            val ids = rows.asSequence()
+                .onEach { context.ensureActive() }
+                .filter { visible == null || visible.lists(it.sourceId, it.categoryId) }
+                .filter { matches(it.displayName) || matches(it.name) }
+                .filter { languages?.hides(it.sourceId, it.categoryId, it.name) != true }
+                .map { it.id }
+                .take(SEARCH_LIMIT).toList()
+            // Records may have changed since the candidate read; recheck names and visibility.
+            val found = (if (ids.isEmpty()) emptyList() else channelDao.searchByIds(ids, includeHidden))
+                .filter { (visible == null || visible.lists(it)) && (matches(it.displayName) || matches(it.name)) }
+                .associateBy { it.id }
+            ids.mapNotNull(found::get)
+        }.flowOn(Dispatchers.Default)
     }
+
+    /** Search has a box for what is hidden. With that ticked, no language is left out. */
+    private fun hiddenLanguagesIn(kind: StreamKind, includeHidden: Boolean): Flow<HiddenLanguages?> =
+        if (includeHidden) flowOf(null) else observeHiddenLanguages(kind)
 
     // A category of films or shows that the viewer has hidden is left out (#145), unless the caller asks
     // for it: Search has a box for that. The box brings back hidden languages too, as it does for channels.
@@ -401,17 +457,17 @@ class CatalogRepository(
             (if (includeHiddenCategories) flowOf("") else observeClosedTitles(StreamKind.MOVIE))
                 .flatMapLatest { closed ->
                     movieDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, SEARCH_LOOSE_LIMIT)
-                        .map { rows ->
+                        .combine(hiddenLanguagesIn(StreamKind.MOVIE, includeHiddenCategories)) { rows, languages ->
                             val context = currentCoroutineContext()
                             val ids = rows.asSequence().onEach { context.ensureActive() }
-                                .filter { matches(it.name) }.map { it.id }.take(SEARCH_LIMIT).toList()
+                                .filter { matches(it.name) && languages?.hides(it.sourceId, it.categoryId, it.name) != true }
+                                .map { it.id }.take(SEARCH_LIMIT).toList()
                             val found = (if (ids.isEmpty()) emptyList() else movieDao.searchByIds(ids, closed))
                                 .filter { matches(it.name) }.associateBy { it.id }
                             ids.mapNotNull(found::get)
                         }
                 }
                 .flowOn(Dispatchers.Default)
-                .let { if (includeHiddenCategories) it else it.langFilteredMovies() }
         }
     }
 
@@ -422,17 +478,17 @@ class CatalogRepository(
             (if (includeHiddenCategories) flowOf("") else observeClosedTitles(StreamKind.SERIES))
                 .flatMapLatest { closed ->
                     seriesDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, SEARCH_LOOSE_LIMIT)
-                        .map { rows ->
+                        .combine(hiddenLanguagesIn(StreamKind.SERIES, includeHiddenCategories)) { rows, languages ->
                             val context = currentCoroutineContext()
                             val ids = rows.asSequence().onEach { context.ensureActive() }
-                                .filter { matches(it.name) }.map { it.id }.take(SEARCH_LIMIT).toList()
+                                .filter { matches(it.name) && languages?.hides(it.sourceId, it.categoryId, it.name) != true }
+                                .map { it.id }.take(SEARCH_LIMIT).toList()
                             val found = (if (ids.isEmpty()) emptyList() else seriesDao.searchByIds(ids, closed))
                                 .filter { matches(it.name) }.associateBy { it.id }
                             ids.mapNotNull(found::get)
                         }
                 }
                 .flowOn(Dispatchers.Default)
-                .let { if (includeHiddenCategories) it else it.langFilteredSeries() }
         }
     }
 
@@ -585,31 +641,53 @@ class CatalogRepository(
     /** "Recently Added" movies, newest first, of one provider or (null) of all of them. Reactive. */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun recentlyAddedMovies(sourceId: Long? = null, limit: Int = 30): Flow<List<Movie>> =
-        observeClosedTitles(StreamKind.MOVIE).flatMapLatest { movieDao.observeRecentlyAdded(limit, sourceId, it) }
-            .langFilteredMovies()
+        observeClosedTitles(StreamKind.MOVIE).flatMapLatest { closed ->
+            movieDao.observeRecentlyAdded(limit, sourceId, closed).hidingLanguages(StreamKind.MOVIE) { newest, hidden ->
+                // Older ones take the places of those that are hidden: a provider can add thirty in one language at a time.
+                if (newest.none { hidden.hides(it) }) newest
+                else shownOf(movieDao.newestIds(sourceId, closed), limit, hidden, movieDao::languageRowsOf).let { ids ->
+                    val films = movieDao.byIds(ids).associateBy { it.id }
+                    ids.mapNotNull(films::get)
+                }
+            }
+        }
 
     /** "Recently Added" series, newest first. Reactive. See [recentlyAddedMovies]. */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun recentlyAddedSeries(sourceId: Long? = null, limit: Int = 30): Flow<List<Series>> =
-        observeClosedTitles(StreamKind.SERIES).flatMapLatest { seriesDao.observeRecentlyAdded(limit, sourceId, it) }
-            .langFilteredSeries()
+        observeClosedTitles(StreamKind.SERIES).flatMapLatest { closed ->
+            seriesDao.observeRecentlyAdded(limit, sourceId, closed).hidingLanguages(StreamKind.SERIES) { newest, hidden ->
+                if (newest.none { hidden.hides(it) }) newest
+                else shownOf(seriesDao.newestIds(sourceId, closed), limit, hidden, seriesDao::languageRowsOf).let { ids ->
+                    val shows = seriesDao.byIds(ids).associateBy { it.id }
+                    ids.mapNotNull(shows::get)
+                }
+            }
+        }
+
+    /** The first [limit] of these [ids] whose language isn't [hidden]. No more [names] are read than it takes. */
+    private suspend fun shownOf(ids: List<Long>, limit: Int, hidden: HiddenLanguages?, names: suspend (List<Long>) -> List<LanguageRow>): List<Long> {
+        if (hidden == null) return ids.take(limit)
+        val shown = ArrayList<Long>()
+        for (some in ids.chunked(500)) {
+            val open = names(some).filterNot { hidden.hides(it) }.mapTo(HashSet()) { it.id }
+            some.filterTo(shown) { it in open }
+            if (shown.size >= limit) break
+        }
+        return shown.take(limit)
+    }
 
     /** Every movie, newest first, of one provider or (null) of all that are switched on — for a
      *  caller that wants to build its own groupings. Without the languages the user hid. */
     suspend fun allMovies(sourceId: Long? = null): List<Movie> = withContext(Dispatchers.IO) {
-        val hidden = settings.hiddenLanguages.value
-        val all = movieDao.shown(sourceId, closedFilms())
-        if (hidden.isEmpty()) all
-        else LanguageFilter.filter(
-            all, hidden, LanguageFilter.categoryLanguages(categoryDao.allByKind(StreamKind.MOVIE)),
-            { it.sourceId }, { it.categoryId }, { it.name },
-        )
+        val hidden = hiddenLanguages(StreamKind.MOVIE)
+        movieDao.shown(sourceId, closedFilms()).let { all -> if (hidden == null) all else all.filterNot { hidden.hides(it) } }
     }
 
     /** Scan only ranking columns. Fetch full titles (including URLs and artwork) for shelf winners. */
     internal suspend fun movieHome(profileId: Long, sourceId: Long?) = withContext(Dispatchers.IO) {
         val watched = watchedMovieIds(profileId)
-        val skip = hiddenLanguageIds(StreamKind.MOVIE, movieDao::languageRows)
+        val skip = hiddenLanguageIds(StreamKind.MOVIE)
         val shelves = movieDao.homeTitles(sourceId, closedFilms()).use { cursor ->
             homeShelves(cursor, watched, skip)
         }
@@ -618,7 +696,7 @@ class CatalogRepository(
     }
 
     internal suspend fun seriesHome(sourceId: Long?) = withContext(Dispatchers.IO) {
-        val skip = hiddenLanguageIds(StreamKind.SERIES, seriesDao::languageRows)
+        val skip = hiddenLanguageIds(StreamKind.SERIES)
         val shelves = seriesDao.homeTitles(sourceId, closedShows()).use { cursor ->
             homeShelves(cursor, null, skip)
         }
@@ -631,23 +709,11 @@ class CatalogRepository(
      * shelf short. Read a census page at a time so the names never sit in memory at once. Nothing hidden
      * (the default) costs nothing.
      */
-    private suspend fun hiddenLanguageIds(
-        kind: StreamKind,
-        page: suspend (after: Long, limit: Int) -> List<app.opentv.data.db.LanguageRow>,
-    ): Set<Long> {
-        val hidden = settings.hiddenLanguages.value
-        if (hidden.isEmpty()) return emptySet()
-        val cats = LanguageFilter.categoryLanguages(categoryDao.allByKind(kind))
-        val out = HashSet<Long>()
-        var after = 0L
-        while (true) {
-            val rows = page(after, CENSUS_PAGE)
-            if (rows.isEmpty()) break
-            out += LanguageFilter.hiddenIds(rows, hidden, cats)
-            after = rows.last().id
-            if (rows.size < CENSUS_PAGE) break
-        }
-        return out
+    private suspend fun hiddenLanguageIds(kind: StreamKind): Set<Long> {
+        val hidden = hiddenLanguages(kind) ?: return emptySet()
+        val ids = HashSet<Long>()
+        eachPage(kind, listed = true) { rows -> rows.forEach { if (hidden.hides(it)) ids += it.id } }
+        return ids
     }
 
     private class Shelves(val recommended: List<Long>, val genres: List<GenreGroup<Long>>) {
@@ -703,13 +769,8 @@ class CatalogRepository(
 
     /** Every series, newest first. See [allMovies]. */
     suspend fun allSeries(sourceId: Long? = null): List<Series> = withContext(Dispatchers.IO) {
-        val hidden = settings.hiddenLanguages.value
-        val all = seriesDao.shown(sourceId, closedShows())
-        if (hidden.isEmpty()) all
-        else LanguageFilter.filter(
-            all, hidden, LanguageFilter.categoryLanguages(categoryDao.allByKind(StreamKind.SERIES)),
-            { it.sourceId }, { it.categoryId }, { it.name },
-        )
+        val hidden = hiddenLanguages(StreamKind.SERIES)
+        seriesDao.shown(sourceId, closedShows()).let { all -> if (hidden == null) all else all.filterNot { hidden.hides(it) } }
     }
 
     /** How many movies / series those are — a cheap COUNT the home screen uses to tell "the
@@ -805,17 +866,26 @@ class CatalogRepository(
      * same source/category when the movie has no genre metadata to match on.
      */
     suspend fun moreLikeThis(movie: Movie, limit: Int = 20): List<Movie> = withContext(Dispatchers.IO) {
+        val hidden = hiddenLanguages(StreamKind.MOVIE)
         val genres = splitGenres(movie.genre).toSet()
         if (genres.isEmpty()) {
-            return@withContext movieDao.similarByCategory(movie.sourceId, movie.categoryId, movie.id, closedFilms(), limit)
+            return@withContext moviesShown(limit, hidden) { movieDao.similarByCategory(movie.sourceId, movie.categoryId, movie.id, closedFilms(), it) }
         }
-        val alike = mostAlike(movieDao.genres(movie.id, closedFilms()), genres, movie.sourceId, limit)
+        val alike = shownOf(mostAlike(movieDao.genres(movie.id, closedFilms()), genres, movie.sourceId), limit, hidden, movieDao::languageRowsOf)
         val films = movieDao.byIds(alike).associateBy { it.id }
         alike.mapNotNull(films::get)
     }
 
-    /** The ids of the [titles] with the most of [genres], those of [sourceId] and the best rated ones first. */
-    private fun mostAlike(titles: List<TitleGenres>, genres: Set<String>, sourceId: Long, limit: Int): List<Long> =
+    /** Up to [limit] of the films that [read] finds, when it is asked for more than that if some may be [hidden]. */
+    private suspend fun moviesShown(limit: Int, hidden: HiddenLanguages?, read: suspend (limit: Int) -> List<Movie>): List<Movie> =
+        if (hidden == null) read(limit) else read(maxOf(limit, CHOICE)).filterNot { hidden.hides(it) }.take(limit)
+
+    /** See [moviesShown]. */
+    private suspend fun seriesShown(limit: Int, hidden: HiddenLanguages?, read: suspend (limit: Int) -> List<Series>): List<Series> =
+        if (hidden == null) read(limit) else read(maxOf(limit, CHOICE)).filterNot { hidden.hides(it) }.take(limit)
+
+    /** The ids of those [titles] that have any of the [genres]: with the most of them first, then those of [sourceId] and the best rated. */
+    private fun mostAlike(titles: List<TitleGenres>, genres: Set<String>, sourceId: Long): List<Long> =
         titles.asSequence()
             .map { it to sharedGenreCount(it.genre, genres) }
             .filter { it.second > 0 }
@@ -825,24 +895,26 @@ class CatalogRepository(
                     .thenByDescending { it.first.rating ?: -1.0 },
             )
             .map { it.first.id }
-            .take(limit)
             .toList()
 
     // ---- Related by person (Plex-style "click an actor / director") ----------------------------
 
     /** Movies a person is billed in, best-rated first. Blank query yields nothing. */
     suspend fun moviesWithActor(name: String, limit: Int = 40): List<Movie> = withContext(Dispatchers.IO) {
-        name.trim().takeIf { it.isNotEmpty() }?.let { movieDao.moviesWithActor(it, closedFilms(), limit) }.orEmpty()
+        val query = name.trim().ifEmpty { return@withContext emptyList() }
+        moviesShown(limit, hiddenLanguages(StreamKind.MOVIE)) { movieDao.moviesWithActor(query, closedFilms(), it) }
     }
 
     /** Movies a person directed, best-rated first. */
     suspend fun moviesByDirector(name: String, limit: Int = 40): List<Movie> = withContext(Dispatchers.IO) {
-        name.trim().takeIf { it.isNotEmpty() }?.let { movieDao.moviesByDirector(it, closedFilms(), limit) }.orEmpty()
+        val query = name.trim().ifEmpty { return@withContext emptyList() }
+        moviesShown(limit, hiddenLanguages(StreamKind.MOVIE)) { movieDao.moviesByDirector(query, closedFilms(), it) }
     }
 
     /** Series a person is billed in, best-rated first. */
     suspend fun seriesWithActor(name: String, limit: Int = 40): List<Series> = withContext(Dispatchers.IO) {
-        name.trim().takeIf { it.isNotEmpty() }?.let { seriesDao.seriesWithActor(it, closedShows(), limit) }.orEmpty()
+        val query = name.trim().ifEmpty { return@withContext emptyList() }
+        seriesShown(limit, hiddenLanguages(StreamKind.SERIES)) { seriesDao.seriesWithActor(query, closedShows(), it) }
     }
 
     /**
@@ -852,18 +924,14 @@ class CatalogRepository(
      */
     suspend fun titlesWithPerson(name: String, perKind: Int = 40): List<PersonTitle> =
         withContext(Dispatchers.IO) {
-            val query = name.trim()
-            if (query.isEmpty()) return@withContext emptyList()
-
-            val closed = closedFilms()
             val movies = LinkedHashMap<Long, Movie>()
-            for (m in movieDao.moviesWithActor(query, closed, perKind)) movies[m.id] = m
-            for (m in movieDao.moviesByDirector(query, closed, perKind)) movies.putIfAbsent(m.id, m)
+            for (m in moviesWithActor(name, perKind)) movies[m.id] = m
+            for (m in moviesByDirector(name, perKind)) movies.putIfAbsent(m.id, m)
 
             val orderedMovies = movies.values.sortedWith(
                 compareByDescending<Movie> { it.rating ?: -1.0 }.thenByDescending { it.addedMillis },
             )
-            val series = seriesDao.seriesWithActor(query, closedShows(), perKind)
+            val series = seriesWithActor(name, perKind)
 
             buildList(orderedMovies.size + series.size) {
                 orderedMovies.forEach { add(PersonTitle.MovieItem(it)) }
@@ -873,11 +941,12 @@ class CatalogRepository(
 
     /** "More Like This" for a series. See [moreLikeThis]. */
     suspend fun moreLikeThisSeries(series: Series, limit: Int = 20): List<Series> = withContext(Dispatchers.IO) {
+        val hidden = hiddenLanguages(StreamKind.SERIES)
         val genres = splitGenres(series.genre).toSet()
         if (genres.isEmpty()) {
-            return@withContext seriesDao.similarByCategory(series.sourceId, series.categoryId, series.id, closedShows(), limit)
+            return@withContext seriesShown(limit, hidden) { seriesDao.similarByCategory(series.sourceId, series.categoryId, series.id, closedShows(), it) }
         }
-        val alike = mostAlike(seriesDao.genres(series.id, closedShows()), genres, series.sourceId, limit)
+        val alike = shownOf(mostAlike(seriesDao.genres(series.id, closedShows()), genres, series.sourceId), limit, hidden, seriesDao::languageRowsOf)
         val shows = seriesDao.byIds(alike).associateBy { it.id }
         alike.mapNotNull(shows::get)
     }
@@ -1534,7 +1603,12 @@ class CatalogRepository(
     private suspend fun syncM3u(source: Source, nowUtcMillis: Long): SyncResult {
         // A local playlist never goes near OkHttp: its URL has no host to connect to, and
         // Request.Builder().url() rejects anything that is not http(s) outright.
-        val parsed = if (SourceRepository.isLocal(source.url)) {
+        val parsed = if (SourceRepository.isChosen(source.url)) {
+            val file = runCatching { openChosen(source.url) }.getOrElse {
+                return SyncResult.Failed(SourceRepository.GONE.format(SourceRepository.fileName(source.url)), null)
+            }
+            file.use { M3uParser.parse(it, source.id) }
+        } else if (SourceRepository.isLocal(source.url)) {
             val file = SourceRepository.localFile(source.url)
                 ?: return SyncResult.Failed("That is not a file path this app can open.", null)
             when {
@@ -1861,6 +1935,12 @@ class CatalogRepository(
 
         /** Rows the language census reads at a time: a page of names, not the whole table, is in memory. */
         private const val CENSUS_PAGE = 5000
+
+        /** How many titles are read to find a few that aren't in a hidden language. */
+        private const val CHOICE = 500
+
+        /** How long a table has to be left alone before it is worth going through again. */
+        private const val SETTLED_MILLIS = 2_000L
 
         /** Rows fetched for the accent-blind check to pick [SEARCH_LIMIT] from. */
         private const val SEARCH_LOOSE_LIMIT = 2_000

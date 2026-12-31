@@ -380,6 +380,11 @@
     <string name="onboarding_portal_url">门户 URL</string>
     <string name="onboarding_server_help">例如 http://example.com:8080——如果更方便，也可以直接粘贴提供商给你的完整内容，多余部分会自动去除。</string>
     <string name="onboarding_playlist_help">指向你的 .m3u 或 .m3u8 文件的 http 链接，或本机上文件的 file:// 路径。</string>
+    <string name="onboarding_playlist_choose">选择播放列表文件</string>
+    <string name="onboarding_playlist_folder_note">复制到此文件夹的播放列表会显示在这里：\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">未找到播放列表。</string>
+    <string name="onboarding_playlist_browse">在其他位置查找</string>
+    <string name="onboarding_playlist_unreadable">无法打开此文件。</string>
     <string name="onboarding_portal_help">提供商给你的门户地址，例如 http://host:port/c/——多余部分会自动去除。</string>
     <string name="onboarding_mac_address">MAC 地址</string>
     <string name="onboarding_mac_help">提供商与你的线路绑定的 MAC 地址，例如 00:1A:79:xx:xx:xx。</string>
@@ -659,7 +664,9 @@
     <string name="language_filter_subtitle">隐藏你不观看的语言的频道、电影和剧集</string>
     <string name="language_filter_loading">正在读取你的媒体库…</string>
     <string name="language_filter_empty">无法识别任何语言。没有语言标签的项目永远不会被隐藏。</string>
-    <string name="language_filter_counts">频道 %1$d · 电影 %2$d · 剧集 %3$d</string>
+    <string name="language_filter_channels">频道 %1$d</string>
+    <string name="language_filter_movies">电影 %1$d</string>
+    <string name="language_filter_shows">剧集 %1$d</string>
     <string name="language_filter_script_cyrillic">西里尔字母（俄语、乌克兰语、保加利亚语…）</string>
     <string name="language_filter_script_arabic">阿拉伯字母（阿拉伯语、波斯语、乌尔都语…）</string>
     <string name="language_filter_script_han">仅汉字</string>

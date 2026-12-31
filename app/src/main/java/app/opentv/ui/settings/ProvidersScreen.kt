@@ -320,7 +320,8 @@ private fun whereIs(source: Source): String =
 
 /** Host only — the full URL carries the login and has no place on a settings list. */
 internal fun hostOf(url: String): String =
-    runCatching { java.net.URI(url).host }.getOrNull()
+    url.takeIf(SourceRepository::isChosen)?.let(SourceRepository::fileName)
+        ?: runCatching { java.net.URI(url).host }.getOrNull()
         // Java finds none if there is a _ in it, or a | in the password.
         ?: url.toHttpUrlOrNull()?.host
         ?: if (SourceRepository.isLocal(url)) url else AddressLogin.withoutLogin(url)

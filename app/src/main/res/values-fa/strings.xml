@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">نشانی URL پورتال</string>
     <string name="onboarding_server_help">برای مثال http://example.com:8080 — اگر ساده‌تر است، کل خط ارسالی ارائه‌دهنده خود را بچسبانید، بخش‌های اضافی حذف می‌شوند.</string>
     <string name="onboarding_playlist_help">پیوند http به فایل .m3u یا .m3u8 شما، یا یک مسیر file:// به فایلی روی همین دستگاه.</string>
+    <string name="onboarding_playlist_choose">انتخاب فایل پلی‌لیست</string>
+    <string name="onboarding_playlist_folder_note">پلی‌لیست‌هایی که در این پوشه کپی شوند اینجا نمایش داده می‌شوند:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">هیچ پلی‌لیستی پیدا نشد.</string>
+    <string name="onboarding_playlist_browse">جست‌وجو در جای دیگر</string>
+    <string name="onboarding_playlist_unreadable">این فایل باز نمی‌شود.</string>
     <string name="onboarding_portal_help">نشانی پورتال از ارائه‌دهنده شما، مثلاً http://host:port/c/ — بخش‌های اضافی حذف می‌شوند.</string>
     <string name="onboarding_mac_address">نشانی MAC</string>
     <string name="onboarding_mac_help">نشانی MAC که ارائه‌دهنده شما به خط شما متصل کرده، مثلاً 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">کانال‌ها، فیلم‌ها و سریال‌های زبان‌هایی را که تماشا نمی‌کنید پنهان کنید</string>
     <string name="language_filter_loading">در حال خواندن کتابخانه شما…</string>
     <string name="language_filter_empty">هیچ زبانی شناسایی نشد. موارد بدون برچسب زبان هرگز پنهان نمی‌شوند.</string>
-    <string name="language_filter_counts">کانال‌ها: %1$d · فیلم‌ها: %2$d · سریال‌ها: %3$d</string>
+    <string name="language_filter_channels">کانال‌ها: %1$d</string>
+    <string name="language_filter_movies">فیلم‌ها: %1$d</string>
+    <string name="language_filter_shows">سریال‌ها: %1$d</string>
     <string name="language_filter_script_cyrillic">خط سیریلیک (روسی، اوکراینی، بلغاری…)</string>
     <string name="language_filter_script_arabic">خط عربی (عربی، فارسی، اردو…)</string>
     <string name="language_filter_script_han">فقط نویسه‌های چینی</string>

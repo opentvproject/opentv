@@ -10,11 +10,13 @@ import app.opentv.data.db.AiringRow
 import app.opentv.data.db.ChannelDao
 import app.opentv.data.db.GuideLinkRow
 import app.opentv.data.db.ProgrammeDao
+import app.opentv.data.model.Channel
 import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.XmltvParser
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.EpgOffsets
 import app.opentv.data.repo.ViewerRules
+import app.opentv.data.repo.HiddenLanguages
 import app.opentv.data.repo.VisibleChannels
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -65,11 +67,18 @@ class SportsGuide(
      *
      * @property mark the same for the same guide, channels and rules, also after a restart.
      */
-    private class Question(val mark: String, val visible: VisibleChannels, val offsets: Map<String, Int>, val merged: Boolean)
+    private class Question(val mark: String, val visible: Shown, val offsets: Map<String, Int>, val merged: Boolean)
 
-    private val visible: Flow<Pair<Int, VisibleChannels>> =
-        combine(ViewerRules.observe(settings), catalog.observeCategories(StreamKind.LIVE)) { rules, categories ->
-            rules.hashCode() to rules.over(categories)
+    /** What the viewer hasn't closed off or hidden. The same [mark] stands for the same rules. */
+    private class Shown(val mark: Int, private val channels: VisibleChannels, private val languages: HiddenLanguages?) {
+        /** As far as can be told without a channel's name. */
+        fun mayShow(link: GuideLinkRow) = channels.shows(link.sourceId, link.categoryId, link.streamId)
+        fun shows(channel: Channel) = channels.shows(channel) && languages?.hides(channel) != true
+    }
+
+    private val visible: Flow<Shown> =
+        combine(ViewerRules.observe(settings), catalog.observeCategories(StreamKind.LIVE), catalog.observeHiddenLanguages(StreamKind.LIVE)) { rules, categories, languages ->
+            Shown(rules.hashCode() + (languages?.hashCode() ?: 0), rules.over(categories), languages)
         }
 
     /** Null while Live TV is switched off. Asked again whenever the guide or a channel changes in any way. */
@@ -81,8 +90,8 @@ class SportsGuide(
             visible,
             settings.epgOffsets,
             settings.playlistMode,
-        ) { guide, links, (rules, visible), offsets, mode ->
-            Question("$guide/$links/$rules/${offsets.hashCode()}", visible, offsets, mode == AppSettings.PlaylistMode.MERGED)
+        ) { guide, links, visible, offsets, mode ->
+            Question("$guide/$links/${visible.mark}/${offsets.hashCode()}", visible, offsets, mode == AppSettings.PlaylistMode.MERGED)
         }
     }
 
@@ -98,7 +107,7 @@ class SportsGuide(
         },
         // What has just been locked has to go at once, not when the guide has been read again.
         visible,
-    ) { schedule, (_, visible) ->
+    ) { schedule, visible ->
         SportsSchedule(schedule.mark, schedule.events.mapNotNull { it.on(visible::shows) }, schedule.complete)
     }.stateIn(scope, SharingStarted.WhileSubscribed(STOP_AFTER_MILLIS, FORGET_AFTER_MILLIS), null)
 
@@ -130,14 +139,14 @@ class SportsGuide(
         var until = 0L
         airings.readUntil(DAYS_AHEAD) {
             // What is only in a guide that no channel goes by isn't on the page either.
-            until = eventsOf(airings, links, question.merged).maxOfOrNull { it.endMillis } ?: 0
+            until = eventsOf(airings, links, question).maxOfOrNull { it.endMillis } ?: 0
             until > 0
         }
         return until
     }
 
     private suspend fun linksFor(question: Question): List<GuideLinkRow> =
-        channels.guideLinks().filter { question.visible.shows(it.sourceId, it.categoryId, it.streamId) }
+        channels.guideLinks().filter(question.visible::mayShow)
 
     private fun airingsOn(links: List<GuideLinkRow>, question: Question) =
         Airings(wanted = links.flatMapTo(HashSet()) { it.epgCandidates }, question.offsets)
@@ -148,13 +157,14 @@ class SportsGuide(
         airings.readUntil(NEAR_DAYS)
         // An older answer stands until the new one is whole, or the later days would go and come back.
         if (schedule.value == null) {
-            emit(SportsSchedule(question.mark, eventsOf(airings, links, question.merged), complete = false))
+            emit(SportsSchedule(question.mark, eventsOf(airings, links, question), complete = false))
         }
         airings.readUntil(DAYS_AHEAD)
-        emit(SportsSchedule(question.mark, eventsOf(airings, links, question.merged), complete = true))
+        emit(SportsSchedule(question.mark, eventsOf(airings, links, question), complete = true))
     }.flowOn(Dispatchers.Default)
 
-    private suspend fun eventsOf(airings: Airings, links: List<GuideLinkRow>, merged: Boolean): List<SportEvent> {
+    private suspend fun eventsOf(airings: Airings, links: List<GuideLinkRow>, question: Question): List<SportEvent> {
+        val merged = question.merged
         val sporting = airings.found.mapTo(HashSet()) { it.guideId }
         val showing = links.filter { link -> link.epgCandidates.any { it in sporting } }
         // The best copy of a channel often has no guide of its own and goes by another copy's.
@@ -167,7 +177,7 @@ class SportsGuide(
         for ((shift, guides) in others.groupBy { EpgOffsets.millisFor(airings.offsets, it) }) {
             for (some in guides.chunked(VALUES_AT_ONCE)) withProgrammes += programmes.withProgrammes(some, clock() - shift)
         }
-        val rows = all.map { it.id }.chunked(VALUES_AT_ONCE).flatMap { channels.byIds(it) }
+        val rows = all.map { it.id }.chunked(VALUES_AT_ONCE).flatMap { channels.byIds(it) }.filter(question.visible::shows)
         return sportEvents(airings.found, carriersOf(rows, withProgrammes, merged), rawNames = !merged)
     }
 

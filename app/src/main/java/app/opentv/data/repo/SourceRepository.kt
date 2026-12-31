@@ -13,7 +13,10 @@ import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.server.HomeDevices
 import java.io.File
+import java.io.FileNotFoundException
+import java.io.InputStream
 import java.net.URI
+import java.net.URLDecoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -29,6 +32,8 @@ class SourceRepository(
     private val homeDevices: HomeDevices? = null,
     /** What a provider is called that was given no name. */
     private val defaultName: (SourceKind) -> String = { if (it == SourceKind.M3U) "My playlist" else "My provider" },
+    /** Opens a playlist that was chosen with the system's file picker: see [PlaylistFiles]. */
+    private val openChosen: (String) -> InputStream = { throw FileNotFoundException(it) },
 ) {
     fun observeAll(): Flow<List<Source>> = dao.observeAll()
 
@@ -89,6 +94,12 @@ class SourceRepository(
                 SourceKind.M3U -> {
                     val local = localFile(source.url)
                     when {
+                        isChosen(source.url) -> {
+                            val name = fileName(source.url)
+                            val empty = runCatching { openChosen(source.url).use { it.read() < 0 } }
+                                .getOrElse { error(GONE.format(name)) }
+                            if (empty) error("$name is empty") else "Found $name."
+                        }
                         // A network playlist is still only checked on first sync: fetching it
                         // here would download the whole thing twice to learn nothing new. All
                         // that can be told here is whether it is an address at all.
@@ -166,12 +177,25 @@ class SourceRepository(
          * Whether a playlist address is one the device can open by itself, with no network
          * and no server anywhere.
          *
-         * Only `file://` for now. It is the scheme that costs nothing: a playlist under the
+         * `file://` is the scheme that costs nothing: a playlist under the
          * app's own external files directory — `Android/data/app.opentv/files/`, where a file
          * copied over ADB or by a file manager naturally lands — is readable with no runtime
-         * permission at all, on every Android version.
+         * permission at all, on every Android version. Anywhere else a file has to be [isChosen].
          */
-        fun isLocal(url: String): Boolean = url.trim().startsWith("file://", ignoreCase = true)
+        fun isLocal(url: String): Boolean = url.trim().startsWith("file://", ignoreCase = true) || isChosen(url)
+
+        /** Whether a playlist was chosen with the system's file picker: see [PlaylistFiles]. */
+        fun isChosen(url: String): Boolean = url.trim().startsWith("content://", ignoreCase = true)
+
+        /** What the file is called that [isChosen]. */
+        fun fileName(url: String): String {
+            val name = url.trim().substringAfter('#', url.trim())
+            // It throws if something other than a code follows a %. Then the name stays as it is.
+            return runCatching { URLDecoder.decode(name.replace("+", "%2B"), "UTF-8") }.getOrDefault(name).substringAfterLast('/')
+        }
+
+        /** What to say about a chosen file that was deleted or moved since. */
+        const val GONE = "%s can't be opened any more. Edit this provider and choose the file again."
 
         /**
          * The file behind a `file://` playlist address, or null if the address is not one.
@@ -181,7 +205,7 @@ class SourceRepository(
          * one. Nothing here touches the disk, so a caller still has to check [File.exists].
          */
         fun localFile(url: String): File? {
-            if (!isLocal(url)) return null
+            if (!isLocal(url) || isChosen(url)) return null
             val trimmed = url.trim()
             runCatching { File(URI(trimmed)) }.getOrNull()?.let { return it }
             // isLocal already matched the prefix, case-insensitively, so its length is fixed.

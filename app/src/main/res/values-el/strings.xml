@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">URL πύλης</string>
     <string name="onboarding_server_help">Για παράδειγμα http://example.com:8080 — επικολλήστε ολόκληρη τη γραμμή από τον πάροχό σας αν είναι πιο εύκολο, τα επιπλέον στοιχεία θα αφαιρεθούν.</string>
     <string name="onboarding_playlist_help">Ο σύνδεσμος http προς το αρχείο .m3u ή .m3u8 σας, ή μια διαδρομή file:// προς αρχείο σε αυτή τη συσκευή.</string>
+    <string name="onboarding_playlist_choose">Επιλογή αρχείου λίστας αναπαραγωγής</string>
+    <string name="onboarding_playlist_folder_note">Εδώ εμφανίζονται οι λίστες αναπαραγωγής που αντιγράφονται σε αυτόν τον φάκελο:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Δεν βρέθηκαν λίστες αναπαραγωγής.</string>
+    <string name="onboarding_playlist_browse">Αναζήτηση αλλού</string>
+    <string name="onboarding_playlist_unreadable">Δεν είναι δυνατό το άνοιγμα αυτού του αρχείου.</string>
     <string name="onboarding_portal_help">Η διεύθυνση πύλης από τον πάροχό σας, π.χ. http://host:port/c/ — τα επιπλέον στοιχεία θα αφαιρεθούν.</string>
     <string name="onboarding_mac_address">Διεύθυνση MAC</string>
     <string name="onboarding_mac_help">Η διεύθυνση MAC που ο πάροχός σας συνέδεσε με τη γραμμή σας, π.χ. 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">Αποκρύψτε κανάλια, ταινίες και σειρές σε γλώσσες που δεν παρακολουθείτε</string>
     <string name="language_filter_loading">Ανάγνωση της βιβλιοθήκης σας…</string>
     <string name="language_filter_empty">Δεν αναγνωρίστηκε καμία γλώσσα. Τα στοιχεία χωρίς ετικέτα γλώσσας δεν αποκρύπτονται ποτέ.</string>
-    <string name="language_filter_counts">%1$d κανάλια · %2$d ταινίες · %3$d σειρές</string>
+    <string name="language_filter_channels">Κανάλια: %1$d</string>
+    <string name="language_filter_movies">Ταινίες: %1$d</string>
+    <string name="language_filter_shows">Σειρές: %1$d</string>
     <string name="language_filter_script_cyrillic">Κυριλλική γραφή (ρωσικά, ουκρανικά, βουλγαρικά…)</string>
     <string name="language_filter_script_arabic">Αραβική γραφή (αραβικά, περσικά, ουρντού…)</string>
     <string name="language_filter_script_han">Μόνο κινεζικοί χαρακτήρες</string>

@@ -380,6 +380,11 @@
     <string name="onboarding_portal_url">URL พอร์ทัล</string>
     <string name="onboarding_server_help">ตัวอย่างเช่น http://example.com:8080 — วางทั้งบรรทัดจากผู้ให้บริการของคุณได้เลยหากง่ายกว่า ส่วนเกินจะถูกตัดออกให้</string>
     <string name="onboarding_playlist_help">ลิงก์ http ไปยังไฟล์ .m3u หรือ .m3u8 ของคุณ หรือพาธ file:// ไปยังไฟล์ที่เก็บไว้ในเครื่องนี้</string>
+    <string name="onboarding_playlist_choose">เลือกไฟล์เพลย์ลิสต์</string>
+    <string name="onboarding_playlist_folder_note">เพลย์ลิสต์ที่คัดลอกไปยังโฟลเดอร์นี้จะแสดงที่นี่:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">ไม่พบเพลย์ลิสต์</string>
+    <string name="onboarding_playlist_browse">ค้นหาที่อื่น</string>
+    <string name="onboarding_playlist_unreadable">เปิดไฟล์นี้ไม่ได้</string>
     <string name="onboarding_portal_help">ที่อยู่พอร์ทัลจากผู้ให้บริการของคุณ เช่น http://host:port/c/ — ส่วนเกินจะถูกตัดออกให้</string>
     <string name="onboarding_mac_address">ที่อยู่ MAC</string>
     <string name="onboarding_mac_help">MAC ที่ผู้ให้บริการของคุณผูกไว้กับสายของคุณ เช่น 00:1A:79:xx:xx:xx</string>
@@ -659,7 +664,9 @@
     <string name="language_filter_subtitle">ซ่อนช่อง ภาพยนตร์ และซีรีส์ในภาษาที่คุณไม่ได้ดู</string>
     <string name="language_filter_loading">กำลังอ่านคลังของคุณ…</string>
     <string name="language_filter_empty">ไม่สามารถระบุภาษาใดได้ รายการที่ไม่มีแท็กภาษาจะไม่ถูกซ่อน</string>
-    <string name="language_filter_counts">ช่อง %1$d · ภาพยนตร์ %2$d · ซีรีส์ %3$d</string>
+    <string name="language_filter_channels">ช่อง %1$d</string>
+    <string name="language_filter_movies">ภาพยนตร์ %1$d</string>
+    <string name="language_filter_shows">ซีรีส์ %1$d</string>
     <string name="language_filter_script_cyrillic">อักษรซีริลลิก (รัสเซีย ยูเครน บัลแกเรีย…)</string>
     <string name="language_filter_script_arabic">อักษรอาหรับ (อาหรับ เปอร์เซีย อูรดู…)</string>
     <string name="language_filter_script_han">อักษรจีนเท่านั้น</string>

@@ -94,6 +94,9 @@ class ComposeScreen : ExternalResource() {
     /** The words on screen, from top to bottom, without what is out of sight. With a dialog open, those in it. */
     fun texts(): List<String> = nodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
 
+    /** What stands in the boxes for typing something in. */
+    fun written(): List<String> = nodes().mapNotNull { it.config.getOrNull(SemanticsProperties.EditableText)?.text }
+
     /** Of the words on screen, those that don't fit where they stand. Only with real letters (GraphicsMode.NATIVE). */
     fun cutOff(): List<String> = nodes().filter { node ->
         val layouts = mutableListOf<TextLayoutResult>()
@@ -139,6 +142,10 @@ class ComposeScreen : ExternalResource() {
         node.config[SemanticsActions.OnClick].action!!.invoke()
         settle()
     }
+
+    /** The words on what a remote is on, or a keyboard types into. Buttons only take it out of touch mode. */
+    fun highlighted(): List<String> = nodes().filter { it.config.getOrNull(SemanticsProperties.Focused) == true }
+        .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
 
     /** Whether the button that says [text] can be pressed. */
     fun enabled(text: String): Boolean = SemanticsProperties.Disabled !in saying(text).config

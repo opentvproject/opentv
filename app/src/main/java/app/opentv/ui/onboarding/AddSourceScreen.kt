@@ -54,6 +54,7 @@ import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.repo.SourceRepository
 import app.opentv.ui.SourcesViewModel
 import app.opentv.ui.channels.readClipboardText
 
@@ -309,13 +310,20 @@ fun AddSourceScreen(
                     Text(
                         when (kind) {
                             SourceKind.XTREAM -> stringResource(R.string.onboarding_server_help)
-                            SourceKind.M3U -> stringResource(R.string.onboarding_playlist_help)
+                            SourceKind.M3U ->
+                                if (SourceRepository.isChosen(url)) SourceRepository.fileName(url)
+                                else stringResource(R.string.onboarding_playlist_help)
                             SourceKind.STALKER -> stringResource(R.string.onboarding_portal_help)
                             else -> ""
                         },
                     )
                 },
-                trailingIcon = { PasteButton { url += it } },
+                trailingIcon = {
+                    Row {
+                        if (kind == SourceKind.M3U) PlaylistFileButton { url = it }
+                        PasteButton { url += it }
+                    }
+                },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 modifier = Modifier.fillMaxWidth(),
