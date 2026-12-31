@@ -760,10 +760,14 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
     @OptIn(ExperimentalCoroutinesApi::class)
     internal fun withGuide(bare: List<Row>): Flow<List<Row>> {
         if (bare.isEmpty()) return flowOf(bare)
-        val load = combine(guideViewport, guidePinnedKey) { (first, last), pinnedKey ->
-            val pinned = if (pinnedKey == null) -1 else bare.indexOfFirst { it.key == pinnedKey }
-            GuideLoadWindow.load(first, last, bare.size, pinned)
-        }.distinctUntilChanged()
+        val load = if (bare.size <= GuideLoadWindow.FULL_LOAD_ROWS) {
+            // For a fully loaded category neither scrolling nor focus can change the query.
+            flowOf(GuideLoadWindow.load(0, 0, bare.size))
+        } else {
+            combine(guideViewport, guidePinnedKey) { (first, last), pinnedKey ->
+                GuideLoadWindow.loadForKey(first, last, bare.size, pinnedKey) { bare[it].key }
+            }.distinctUntilChanged()
+        }
         // Not combined with the minute tick: "now" is captured per build, and the guide's live
         // progress bars advance off the screen's own clock. The window only moves on the half-hour,
         // which re-reads these rows' programmes.
