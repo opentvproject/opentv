@@ -57,6 +57,14 @@ object GuideFit {
     const val MINUTE_DP = 4f
 
     /**
+     * The least width of a programme, so that a very short one still shows its name. With more hours across the grid
+     * everything on it is narrower, and so is this: as many minutes as ever.
+     */
+    fun minBlockDp(minuteDp: Float): Float = MIN_BLOCK_DP * minOf(1f, minuteDp / MINUTE_DP)
+
+    private const val MIN_BLOCK_DP = 72f
+
+    /**
      * The heights that "Compact guide" lowers. It takes from the space around the text and never
      * from the text itself, so more channels fit without anything getting harder to read.
      */

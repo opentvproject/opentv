@@ -1040,14 +1040,18 @@ private fun GuideRow(
                 // would drop focus out of the strip.
                 val density = LocalDensity.current.density
                 var focusedSlot by remember { mutableStateOf<ProgrammeSlot?>(null) }
-                val slots = remember(programmes, windowStartMillis, density, minuteDp) {
+                // Once more whenever a programme ends, but not every minute.
+                val ended = remember(programmes, nowMillis) { programmes.count { it.endUtcMillis <= nowMillis } }
+                val slots = remember(programmes, windowStartMillis, density, minuteDp, ended) {
                     GuideStrip.layout(
                         starts = programmes.map { it.startUtcMillis },
                         ends = programmes.map { it.endUtcMillis },
                         windowStartMillis = windowStartMillis,
                         minuteDp = minuteDp,
-                        minBlockDp = MIN_BLOCK_WIDTH.value,
+                        // The more hours there are across the grid, the shorter is every half hour.
+                        minBlockDp = GuideFit.minBlockDp(minuteDp),
                         density = density,
+                        nowMillis = nowMillis,
                     )
                 }
                 val blockKeys = remember { BlockKeys() }
@@ -1412,8 +1416,6 @@ private const val HALF_HOUR_MS = 30 * 60 * 1000L
 private val CHANNEL_COLUMN = GuideFit.CHANNEL_COLUMN_DP.dp
 // The line that shows how far through a programme is.
 private val BAR_HEIGHT = 3.dp
-// Floor for a programme block so a nearly-finished or very short show still shows its name.
-private val MIN_BLOCK_WIDTH = 72.dp
 private val BLOCK_SHAPE = RoundedCornerShape(6.dp)
 private val CELL_SHAPE = RoundedCornerShape(8.dp)
 // Before a label on the time line, and at least between it and the next one.

@@ -112,11 +112,16 @@ object GuideStrip {
     /**
      * Lays out the programmes of one row. Starts and ends are parallel lists, start-ordered.
      *
-     * A programme almost over (or a very short one) would otherwise be a sliver too thin to read
-     * its name, so each block is floored at [minBlockDp] and the borrowed width is carried as
-     * debt and repaid out of the following gaps; everything downstream stays aligned with the
-     * time header instead of drifting right. A programme that started before the window is
-     * drawn from the window's start.
+     * A very short programme would otherwise be a sliver too thin to read its name, so each block
+     * is at least [minBlockDp] wide. What follows it gives that width back, a gap or a programme
+     * with some to spare: from there on everything is in line with the time header again, instead
+     * of drifting right along the row.
+     *
+     * Those that have ended by [nowMillis] get no more than the time they took. They are to the
+     * left of the one that is on, so that one is always where the time is now, and the line that
+     * marks the time runs through it and not through the one before.
+     *
+     * A programme that started before the window is drawn from the window's start.
      */
     fun layout(
         starts: List<Long>,
@@ -125,32 +130,26 @@ object GuideStrip {
         minuteDp: Float,
         minBlockDp: Float,
         density: Float,
+        nowMillis: Long = Long.MIN_VALUE,
     ): List<StripSlot> {
         val slots = ArrayList<StripSlot>(starts.size * 2)
-        var cursor = windowStartMillis
         var x = 0f
         var lastEndPx = 0
-        var debt = 0f
         for (i in starts.indices) {
-            val start = starts[i].coerceAtLeast(windowStartMillis)
-            val gap = widthDp(cursor, start, minuteDp)
-            val repaid = minOf(debt, gap)
-            debt -= repaid
-            x += gap - repaid
-            val end = ends[i]
-            val trueWidth = widthDp(start, end, minuteDp)
-            val drawn = maxOf(trueWidth, minBlockDp)
-            debt += drawn - trueWidth
-            val startPx = px(x, density)
-            val endPx = px(x + drawn, density)
+            val from = maxOf(x, widthDp(windowStartMillis, starts[i], minuteDp))
+            val least = if (ends[i] <= nowMillis) minOf(minBlockDp, ENDED_BLOCK_DP) else minBlockDp
+            x = maxOf(widthDp(windowStartMillis, ends[i], minuteDp), from + least)
+            val startPx = px(from, density)
+            val endPx = px(x, density)
             if (startPx > lastEndPx) slots += StripSlot.Gap(startPx - lastEndPx)
             slots += StripSlot.Block(i, startPx, endPx)
             lastEndPx = endPx
-            x += drawn
-            cursor = end
         }
         return slots
     }
+
+    /** Wide enough to see the highlight on it. Only a programme of a minute or two is ever widened to this. */
+    private const val ENDED_BLOCK_DP = 8f
 
     /**
      * The span to compose for a scroll position. The position is rounded down to a step of a
