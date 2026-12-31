@@ -9,6 +9,7 @@ import android.app.Application
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings
+import app.opentv.data.db.ImportProgrammeDao
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.db.ProgrammeDao
 import app.opentv.data.model.Channel
@@ -195,7 +196,7 @@ class LargeGuideImportTest {
         val guide = GeneratedGuide(channels, perChannel, now)
         val http = serving(guide)
 
-        val real = db.programmes()
+        val real = ImportProgrammeDao(db)
         var batches = 0
         var largestBatch = 0
         var written = 0
