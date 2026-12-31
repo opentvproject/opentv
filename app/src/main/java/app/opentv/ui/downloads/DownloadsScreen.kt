@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -60,6 +61,7 @@ import app.opentv.data.model.Recording
 import app.opentv.data.work.Downloads
 import app.opentv.recording.RecordingStorage
 import app.opentv.ui.ChoiceChip
+import app.opentv.ui.LocalNavRailNeighbour
 import app.opentv.ui.recordings.RecordingsScreen
 import app.opentv.ui.vod.WatchedMark
 import coil3.compose.AsyncImage
@@ -134,8 +136,11 @@ fun LibraryScreen(
         Text(stringResource(R.string.nav_library), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(12.dp))
 
+        val currentTab = LocalNavRailNeighbour.current.currentTab
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             ChoiceChip(
+                // The closest icon to this top row can be Live TV, several tabs from Library.
+                modifier = if (currentTab == null) Modifier else Modifier.focusProperties { start = currentTab },
                 selected = shown == Section.FILMS,
                 onClick = { section = Section.FILMS },
                 label = stringResource(R.string.library_films),

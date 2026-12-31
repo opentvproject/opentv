@@ -9,6 +9,7 @@ import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
+import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_DOWN
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
 import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
@@ -137,6 +138,22 @@ class RightToLeftTest {
         val places = listOf("Bulletins", "My Views", "Watch") + if (layout == ChannelLayout.GRID) listOf("Nets 1") else emptyList()
         for (place in places) assertThat(asEverywhere.any { place in it }).isTrue()
         assertThat(walk("ar", layout, turned = true)).isEqualTo(asEverywhere)
+    }
+
+    @Test
+    fun `Right from the first Library filter returns to its side menu button in Arabic`() {
+        launch("ar", ChannelLayout.GRID)
+        val labels = texts("ar")
+        val library = labels.getString(R.string.nav_library)
+        val films = labels.getString(R.string.library_films)
+        app.press(KEYCODE_DPAD_RIGHT, KEYCODE_DPAD_RIGHT)
+        app.reach(library, KEYCODE_DPAD_DOWN)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the Library filters") { app.words.any { films in it } }
+        app.press(KEYCODE_DPAD_LEFT)
+        assertThat(app.focused).contains(films)
+        app.press(KEYCODE_DPAD_RIGHT)
+        assertThat(app.focused).contains(library)
     }
 
     /** The categories are on the right there, and the programmes, with the buttons above them, on the left. */

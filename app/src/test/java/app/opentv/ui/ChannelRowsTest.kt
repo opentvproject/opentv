@@ -130,6 +130,27 @@ class ChannelRowsTest {
     }
 
     @Test
+    fun `leaving the first Library filter returns to Library in the rail`() {
+        launch(ChannelLayout.GRID)
+        repeat(2) { app.press(KEYCODE_DPAD_LEFT) }
+        app.reach("Library", KEYCODE_DPAD_DOWN)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the library") { shows("Films") && shows("TV Shows") }
+        app.press(KEYCODE_DPAD_RIGHT)
+        assertThat(app.focused).contains("Films")
+        app.press(KEYCODE_DPAD_RIGHT)
+        assertThat(app.focused).contains("TV Shows")
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the shows filter") { shows("No shows downloaded") }
+        app.press(KEYCODE_DPAD_LEFT)
+        assertThat(app.focused).contains("Films")
+        app.press(KEYCODE_DPAD_LEFT)
+        assertThat(app.focused).contains("Library")
+        // Leaving the chip row must not select the filter that the remote crossed.
+        assertThat(shows("No shows downloaded")).isTrue()
+    }
+
+    @Test
     fun `OK on Live TV in the menu leads into the guide`() {
         launch(ChannelLayout.GRID)
         repeat(2) { app.press(KEYCODE_DPAD_LEFT) }
