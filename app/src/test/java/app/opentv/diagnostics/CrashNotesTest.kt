@@ -187,17 +187,25 @@ class CrashNotesTest {
 
     @Test
     fun `what the app was at comes back with it, and how much memory it had`() {
+        val page = "on the page player/{channelId}, during a refresh"
+        recordLowMemoryExit(page, 312_000L)
+        assertThat(notes.latest()!!.lines()).contains("$page, with 304 MB of memory at Android's last look")
+    }
+
+    @Test
+    fun `the page is reported without a memory figure when Android supplied none`() {
+        recordLowMemoryExit("on the page ?", 0L)
+        assertThat(notes.latest()!!.lines()).contains("on the page ?")
+    }
+
+    private fun recordLowMemoryExit(page: String, pss: Long) {
         notes.askAndroid(app)
-        val manager = shadowOf(app.getSystemService(ActivityManager::class.java))
-        for ((pss, told) in listOf(312_000L to "on the page player/{channelId}, during a refresh, with 304 MB of memory at Android's last look", 0L to "on the page ?")) {
-            manager.addApplicationExitInfo(
-                ApplicationExitInfoBuilder.newBuilder().setProcessName(app.packageName).setPid(1).setReason(ApplicationExitInfo.REASON_LOW_MEMORY)
-                    .setImportance(IMPORTANCE_FOREGROUND).setTimestamp(System.currentTimeMillis() + 1_000).setPss(pss)
-                    .setProcessStateSummary(told.substringBefore(", with").toByteArray()).build(),
-            )
-            notes.askAndroid(app)
-            assertThat(notes.latest()!!.lines()).contains(told)
-        }
+        shadowOf(app.getSystemService(ActivityManager::class.java)).addApplicationExitInfo(
+            ApplicationExitInfoBuilder.newBuilder().setProcessName(app.packageName).setPid(1).setReason(ApplicationExitInfo.REASON_LOW_MEMORY)
+                .setImportance(IMPORTANCE_FOREGROUND).setTimestamp(System.currentTimeMillis() + 1_000).setPss(pss)
+                .setProcessStateSummary(page.toByteArray()).build(),
+        )
+        notes.askAndroid(app)
     }
 
     @Test
