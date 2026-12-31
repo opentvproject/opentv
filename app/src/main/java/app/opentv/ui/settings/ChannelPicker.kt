@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.opentv.R
 import app.opentv.core.ServiceLocator
+import app.opentv.data.antenna.isAntenna
 import app.opentv.data.model.Channel
 import app.opentv.data.model.shownName
 import app.opentv.ui.channels.OnScreenKeyboard
@@ -71,6 +72,8 @@ internal fun ChannelPicker(suggested: List<Channel>, onPick: (Channel) -> Unit, 
         delay(SEARCH_DEBOUNCE_MILLIS)
         // One row per channel, not per copy: the test is of all a channel's copies at once.
         results = graph.catalogRepository.searchChannels(q).first()
+            // There is no stream to test behind a TV tuner's channels.
+            .filterNot { it.isAntenna }
             .groupBy { c -> if (c.groupKey.isEmpty()) "#${c.id}" else "${c.groupKey}|${c.name.count { it == '+' }}" }
             .values
             .map { copies -> Pick(copies.maxBy { it.qualityRank }, copies.size) }

@@ -33,6 +33,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import app.opentv.data.antenna.Antenna
 import app.opentv.ui.focusWhenReady
 import app.opentv.ui.ChoiceChip
 import app.opentv.ui.RemoteTextField
@@ -148,14 +149,8 @@ fun AddSourceScreen(
                     }
                 }
             },
-            onAntenna = ::startTuner,
-            returnToAntenna = returning,
-            onCancel = {
-                returning = false
-                usePhone = false
-            },
+            onCancel = { usePhone = false },
             onOwnServer = {
-                returning = false
                 sent = null
                 sentError = null
                 startKind = SourceKind.PLEX
@@ -283,7 +278,7 @@ fun AddSourceScreen(
                         takeFocus = isTelevision && !returning,
                         onSelect = { kind = it },
                     ) {
-                        if (isTelevision) {
+                        if (isTelevision && remember { Antenna.possible(context) }) {
                             val antennaFocus = remember { FocusRequester() }
                             LaunchedEffect(Unit) {
                                 if (returning) {

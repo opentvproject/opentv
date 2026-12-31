@@ -1671,6 +1671,7 @@
     <string name="crash_report_github">Report on GitHub</string>
     <string name="tuner_delay_help">Use the guide for %1$s one hour later on this channel only. The original channel keeps its usual times.</string>
     <string name="antenna_title">TV tuner</string>
+    <string name="antenna_subtitle">Channels from an aerial, cable or a dish</string>
     <string name="antenna_scan">Scan for channels</string>
     <string name="antenna_setup">Open TV setup</string>
     <string name="antenna_usb">Android hasn’t found a TV tuner. Connect a supported USB tuner and install its TV input app if required. Press OK to check again.</string>

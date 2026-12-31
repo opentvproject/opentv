@@ -327,7 +327,8 @@ fun PlayerScreen(
             app.opentv.core.PipState.isPlaying = false
         }
     }
-    LaunchedEffect(paused) { app.opentv.core.PipState.isPlaying = !paused }
+    // What a TV tuner shows is only right in its full size.
+    LaunchedEffect(paused, antennaChannel == null) { app.opentv.core.PipState.isPlaying = !paused && antennaChannel == null }
     val multiviewAvailable = remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }
     // Casting is for phones and tablets: a television is already the big screen.
     val castAvailable = remember { !context.isTelevisionDevice() }
@@ -1499,7 +1500,10 @@ fun PlayerScreen(
                         }
                     }
                 }
-                val chips = toolbar.arrange(available, recordingThis)
+                // With a TV tuner there is no Pause, and all that is left may be hidden. An empty bar would leave the
+                // remote nowhere to go.
+                val chips = toolbar.arrange(available, recordingThis).ifEmpty { available.values.toList() }
+                val first = chips.indexOfFirst { it.focus }.coerceAtLeast(0)
 
                 BoxWithConstraints {
                     val scale = if (isTelevision) 1f else barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
@@ -1516,7 +1520,7 @@ fun PlayerScreen(
                                 icon = spec.icon,
                                 label = spec.label,
                                 selected = spec.selected,
-                                focusRequester = if (spec.focus) barFocus else null,
+                                focusRequester = if (index == first) barFocus else null,
                                 iconTint = spec.tint,
                                 iconSize = if (isTelevision) BAR_ICON_TELEVISION else BAR_ICON * scale,
                                 scale = scale,

@@ -795,7 +795,6 @@ interface EpgChannelAliasDao {
     @Query("SELECT * FROM epg_channels WHERE feedId = :feedId")
     suspend fun forFeed(feedId: Long): List<EpgChannelAlias>
 
-
     @Query("SELECT * FROM epg_channels")
     suspend fun all(): List<EpgChannelAlias>
 

@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Storage
+import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.DoneAll
@@ -61,6 +62,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import app.opentv.core.AppSettings
+import app.opentv.data.antenna.Antenna
 
 /**
  * The one settings entry point. Every other settings surface is reached from here, so there is
@@ -87,18 +89,19 @@ fun SettingsHubScreen(
     onOpenAbout: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val appMode by AppSettings.get(LocalContext.current).appMode.collectAsState()
+    val context = LocalContext.current
+    val appMode by AppSettings.get(context).appMode.collectAsState()
+    val takesTuner = remember { Antenna.possible(context) }
     var antenna by rememberSaveable { mutableStateOf(false) }
     if (antenna) {
         AntennaScreen { antenna = false }
         return
     }
     val entries = listOfNotNull(
-        if (appMode == AppSettings.AppMode.TV) HubEntry(Icons.Filled.LiveTv,
-            stringResource(R.string.antenna_title) + " · DVB / USB", stringResource(R.string.antenna_first)) {
-            antenna = true
-        } else null,
         HubEntry(Icons.Filled.Dns, stringResource(R.string.settings_providers_title), stringResource(R.string.settings_providers_subtitle), onOpenProviders),
+        if (takesTuner && appMode == AppSettings.AppMode.TV) {
+            HubEntry(Icons.Filled.SettingsInputAntenna, stringResource(R.string.antenna_title), stringResource(R.string.antenna_subtitle)) { antenna = true }
+        } else null,
         HubEntry(Icons.Filled.Extension, stringResource(R.string.settings_addons_title), stringResource(R.string.settings_addons_subtitle), onOpenAddons),
         HubEntry(Icons.Filled.LiveTv, stringResource(R.string.settings_guide_title), stringResource(R.string.settings_guide_subtitle), onOpenGuide),
         HubEntry(Icons.Filled.GridView, stringResource(R.string.common_channels), stringResource(R.string.settings_channels_subtitle), onOpenChannels),

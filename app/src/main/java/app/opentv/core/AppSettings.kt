@@ -317,26 +317,26 @@ class AppSettings private constructor(context: Context) {
 
     // A tuner may use the right time zone for its clock but a different city's listings.
     // An explicit empty region means all regions. A missing preference follows the device.
-    fun antennaRegion(feedId: Long): String? = prefs.getString("antenna_region_$feedId", null)
+    fun antennaRegion(feedId: Long): String? = prefs.getString("$KEY_ANTENNA_REGION$feedId", null)
 
     fun setAntennaRegion(feedId: Long, region: String) {
-        prefs.edit().putString("antenna_region_$feedId", region).apply()
+        prefs.edit().putString("$KEY_ANTENNA_REGION$feedId", region).apply()
     }
 
-    private val _delayedGuides = MutableStateFlow(prefs.getStringSet("delayed_tuner_guides", null).orEmpty().toSet())
+    private val _delayedGuides = MutableStateFlow(prefs.getStringSet(KEY_DELAYED_GUIDES, null).orEmpty().toSet())
     val delayedGuides: StateFlow<Set<String>> = _delayedGuides.asStateFlow()
 
     fun setDelayedGuide(key: String, enabled: Boolean) {
         val keys = if (enabled) _delayedGuides.value + key else _delayedGuides.value - key
-        prefs.edit().putStringSet("delayed_tuner_guides", keys).apply()
+        prefs.edit().putStringSet(KEY_DELAYED_GUIDES, keys).apply()
         _delayedGuides.value = keys
     }
 
-    private val _idleAntennaGuide = MutableStateFlow(prefs.getBoolean("idle_antenna_guide", false))
+    private val _idleAntennaGuide = MutableStateFlow(prefs.getBoolean(KEY_IDLE_ANTENNA_GUIDE, false))
     val idleAntennaGuide: StateFlow<Boolean> = _idleAntennaGuide.asStateFlow()
 
     fun setIdleAntennaGuide(enabled: Boolean) {
-        prefs.edit().putBoolean("idle_antenna_guide", enabled).apply()
+        prefs.edit().putBoolean(KEY_IDLE_ANTENNA_GUIDE, enabled).apply()
         _idleAntennaGuide.value = enabled
     }
 
@@ -1725,6 +1725,9 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_CONTENT_MOVIES = "content_movies"
         private const val KEY_CONTENT_SERIES = "content_series"
         private const val KEY_LAST_CHANNEL = "last_channel_id"
+        private const val KEY_ANTENNA_REGION = "antenna_region_"
+        private const val KEY_DELAYED_GUIDES = "delayed_tuner_guides"
+        private const val KEY_IDLE_ANTENNA_GUIDE = "idle_antenna_guide"
         private const val KEY_RESIZE_MODE = "player_resize_mode"
         private const val KEY_LANGUAGE = "language_tag"
 
@@ -1795,10 +1798,12 @@ class AppSettings private constructor(context: Context) {
             KEY_RADIO_NOTIFICATION_ASKED,
             // About the guide on this device's own disk.
             KEY_SPORTS_MARK, KEY_SPORTS_UNTIL,
+            // And about its own tuner.
+            KEY_DELAYED_GUIDES, KEY_IDLE_ANTENNA_GUIDE,
         )
 
         /** Prefix-matched device-only keys (one entry per provider). */
-        val DEVICE_ONLY_PREFIXES: Set<String> = setOf("$KEY_VOD_SYNCED_AT:")
+        val DEVICE_ONLY_PREFIXES: Set<String> = setOf("$KEY_VOD_SYNCED_AT:", KEY_ANTENNA_REGION)
 
         /** Keys that are secrets: carried only when the viewer asks for credentials in the file. */
         val SECRET_KEYS: Set<String> = setOf(KEY_SMB_PASS, KEY_TMDB_KEY, KEY_PIN_HASH)

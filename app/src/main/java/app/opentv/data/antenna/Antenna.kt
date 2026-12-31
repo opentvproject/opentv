@@ -78,6 +78,9 @@ internal object Antenna {
             .thenBy { it.name }.thenBy { it.id },
     )
 
+    /** Whether this device takes a tuner at all, built in or on USB. A phone and some boxes have no place for one. */
+    fun possible(context: Context) = context.applicationContext.getSystemService(TvInputManager::class.java) != null
+
     fun allowed(context: Context) = context.checkSelfPermission(READ_LISTINGS) == PackageManager.PERMISSION_GRANTED
 
     internal fun tuners(context: Context) = context.getSystemService(TvInputManager::class.java)?.tvInputList.orEmpty()

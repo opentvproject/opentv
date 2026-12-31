@@ -1037,9 +1037,10 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         graph.sourceRepository.observeAll()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /** The ones to choose from on Live TV and in the manager, each of which offers that when there's more than one. */
+    /** A provider, or the device's own tuner. */
     data class LiveSource(val id: Long, val name: String)
 
+    /** The ones to choose from on Live TV and in the manager, each of which offers that when there's more than one. */
     val liveSources: StateFlow<List<LiveSource>> =
         combine(graph.sourceRepository.observeWithLiveTv(), graph.catalogRepository.observeCategories(StreamKind.LIVE)) { sources, groups ->
             val antenna = groups.firstOrNull { it.sourceId == ANTENNA_ID }

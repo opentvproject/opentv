@@ -531,7 +531,8 @@ class BackupRoundTripTest {
 
     @Test
     fun `device-only settings stay on the device`() {
-        val raw = mapOf<String, Any?>("last_channel_id" to 42L, "app_mode" to "TV", ZAP to 0, "vod_synced_at:3" to 1L)
+        val tuner = mapOf("antenna_region_3" to "North", "delayed_tuner_guides" to setOf("box/1"), "idle_antenna_guide" to true)
+        val raw = tuner + mapOf<String, Any?>("last_channel_id" to 42L, "app_mode" to "TV", ZAP to 0, "vod_synced_at:3" to 1L)
         assertThat(BackupCodec.exportPreferences(raw, includeSecrets = true).keys).containsExactly(ZAP)
     }
 
