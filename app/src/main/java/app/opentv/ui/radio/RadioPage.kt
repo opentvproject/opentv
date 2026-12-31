@@ -340,7 +340,7 @@ private fun StationCard(
             .border(2.dp, if (focused) colours.primary else Color.Transparent, RoundedCornerShape(12.dp))
             // When OK is let go, not before: the card may go with the favourite, and the rest of the
             // press would land on the next one.
-            .guideChannelActivation(enabled = focused, onClick = onClick, onLongClick = {}, onLongClickRelease = onLongClick)
+            .guideChannelActivation(enabled = { focused }, onClick = onClick, onLongClick = {}, onLongClickRelease = onLongClick)
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
