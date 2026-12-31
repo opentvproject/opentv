@@ -122,7 +122,7 @@ class OpenTvApp : Application(), SingletonImageLoader.Factory {
         // old list is cleared after the move, so later launches find nothing to do.
         appScope.launch {
             runCatching {
-                app.opentv.data.repo.migrateLiveHiddenCategories(graph.settings, graph.catalogRepository.liveCategories())
+                graph.catalogRepository.applyPendingLiveHides()
             }
         }
 

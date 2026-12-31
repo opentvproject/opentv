@@ -1506,7 +1506,8 @@ class CatalogRepository(
      * categories now stored. Runs once categories are saved and before channels are split, so a hide
      * received before the first sync takes effect on that sync whichever path started it.
      */
-    private suspend fun applyPendingLiveHides() {
+    internal suspend fun applyPendingLiveHides() {
+        if (settings.userHiddenLiveCategories.value.isEmpty()) return
         migrateLiveHiddenCategories(settings, liveCategories())
     }
 

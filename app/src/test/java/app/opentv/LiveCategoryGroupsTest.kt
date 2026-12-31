@@ -6,14 +6,18 @@
 package app.opentv
 
 import android.app.Application
+import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings
+import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.Category
 import app.opentv.data.model.StreamKind
 import app.opentv.data.repo.liveGroupKey
 import app.opentv.data.repo.migrateLiveHiddenCategories
 import app.opentv.data.repo.offLiveGroupKeys
+import app.opentv.testing.TestCatalog
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,6 +45,31 @@ class LiveCategoryGroupsTest {
         settings = AppSettings.get(ApplicationProvider.getApplicationContext())
         settings.setCategoriesOff(settings.offCategories.value, false)
         settings.setUserHiddenLiveCategories(emptySet())
+    }
+
+    @Test
+    fun `skip reading live categories until there is a group to hide`() = runBlocking<Unit> {
+        val reads = mutableListOf<String>()
+        val db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), OpenTvDatabase::class.java)
+            .allowMainThreadQueries()
+            .setQueryCallback({ sql, _ ->
+                if (sql.contains("FROM categories", ignoreCase = true)) reads.add(sql)
+            }, Runnable::run).build()
+        try {
+            TestCatalog(db, settings).use { catalog ->
+                catalog.repository.applyPendingLiveHides()
+                assertThat(reads).isEmpty()
+
+                val key = liveGroupKey(sports1)
+                settings.setUserHiddenLiveCategories(setOf(key))
+                catalog.repository.applyPendingLiveHides()
+                assertThat(reads).isNotEmpty()
+                assertThat(settings.userHiddenLiveCategories.value).containsExactly(key)
+            }
+        } finally {
+            settings.setUserHiddenLiveCategories(emptySet())
+            db.close()
+        }
     }
 
     @Test
