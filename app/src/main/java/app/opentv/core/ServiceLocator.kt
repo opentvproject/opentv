@@ -14,6 +14,7 @@ import app.opentv.R
 import app.opentv.backup.BackupCodec
 import app.opentv.backup.BackupManager
 import app.opentv.backup.Restores
+import app.opentv.data.db.ImportProgrammeDao
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.SourceKind
 import app.opentv.data.parser.GuideAddresses
@@ -328,7 +329,7 @@ object ServiceLocator {
 
         val epgRepository: EpgRepository by lazy {
             EpgRepository(
-                programmeDao = database.programmes(),
+                programmeDao = ImportProgrammeDao(database),
                 feedDao = database.epgFeeds(),
                 aliasDao = database.epgAliases(),
                 channelDao = database.channels(),
