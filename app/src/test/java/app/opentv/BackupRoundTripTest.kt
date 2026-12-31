@@ -159,7 +159,7 @@ class BackupRoundTripTest {
             "Sport",
             MultiviewSnapshot(
                 layout = "PIP_LARGE", channelIds = listOf(c("s3").id, c("s1").id), focused = 1, corner = "BOTTOM_LEFT",
-                position = app.opentv.multiview.InsetPosition(0.17f, 1f),
+                position = app.opentv.multiview.InsetPosition(0.17f, 1f), pair = "STACKED",
             ).toState(),
         )
         epg(db).addCustomFeed("Extra", "http://guide.example.invalid/extra.xml", sourceId)
@@ -238,6 +238,7 @@ class BackupRoundTripTest {
         assertThat(sport.snapshot.layout).isEqualTo("PIP_LARGE")
         assertThat(sport.snapshot.position).isEqualTo(app.opentv.multiview.InsetPosition(0.17f, 1f))
         assertThat(sport.snapshot.corner).isEqualTo("BOTTOM_LEFT")
+        assertThat(sport.snapshot.pair).isEqualTo("STACKED")
 
         val feed = b.epgFeeds().byUrl("http://guide.example.invalid/extra.xml")!!
         assertThat(feed.providerSourceId).isEqualTo(source.id)

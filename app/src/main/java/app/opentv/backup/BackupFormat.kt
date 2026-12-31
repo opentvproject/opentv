@@ -191,6 +191,8 @@ data class BackupMultiview(
     val focused: Int = 0,
     val corner: String? = null,
     val position: app.opentv.multiview.InsetPosition? = null,
+    /** The shape two of its channels go back to. */
+    val pair: String? = null,
 )
 
 /** One stored preference with its type, since SharedPreferences cares and JSON does not. */

@@ -361,10 +361,16 @@ data class MultiviewState(
         else -> MultiviewLayout.RIGHT_60
     }
 
-    fun arrangements(): List<MultiviewLayout> = if (count == 2) listOf(
-        MultiviewLayout.SIDE_BY_SIDE, emphasis(false), emphasis(true),
-        MultiviewLayout.STACKED, MultiviewLayout.PIP_SMALL, MultiviewLayout.PIP_LARGE,
-    ) else MultiviewLayout.optionsFor(count)
+    fun arrangements(): List<MultiviewLayout> {
+        if (count != 2) return MultiviewLayout.optionsFor(count)
+        val offered = listOf(
+            MultiviewLayout.SIDE_BY_SIDE, emphasis(false), emphasis(true),
+            MultiviewLayout.STACKED, MultiviewLayout.PIP_SMALL, MultiviewLayout.PIP_LARGE,
+        )
+        // From the smaller of two pictures, the shape they have isn't one of those that would enlarge it.
+        val current = layout?.takeIf { it !in offered } ?: return offered
+        return offered.take(1) + current + offered.drop(1)
+    }
 
     fun resizePip(): MultiviewState = when (layout) {
         MultiviewLayout.PIP_SMALL -> withLayout(MultiviewLayout.PIP_LARGE)

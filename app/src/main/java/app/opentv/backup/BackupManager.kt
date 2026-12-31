@@ -130,7 +130,7 @@ class BackupManager(
                 val byId = db.channels().byIds(ids).filter { it.sourceId in sourceIds }.associateBy { it.id }
                 val refs = ids.mapNotNull { id -> byId[id]?.let { BackupChannelRef(it.sourceId, it.streamId) } }
                 if (refs.isEmpty()) null
-                else BackupMultiview(saved.name, saved.snapshot.layout, refs, saved.snapshot.focused, saved.snapshot.corner, saved.snapshot.position)
+                else saved.snapshot.run { BackupMultiview(saved.name, layout, refs, focused, corner, position, pair) }
             }
             val feeds = db.epgFeeds().all().mapNotNull { feed ->
                 when {
@@ -383,7 +383,7 @@ class BackupManager(
             }
             val ids = m.channels.mapNotNull { channelDao.bySourceStream(it.sourceRef, it.streamId)?.id }.distinct()
             if (ids.isEmpty()) continue
-            val snapshot = MultiviewSnapshot(m.layout, ids, m.focused.coerceIn(0, ids.size - 1), m.corner, m.position)
+            val snapshot = MultiviewSnapshot(m.layout, ids, m.focused.coerceIn(0, ids.size - 1), m.corner, m.position, m.pair)
             if (store.addIfAbsent(SavedMultiview(m.name, snapshot))) multiviewsApplied++
         }
 

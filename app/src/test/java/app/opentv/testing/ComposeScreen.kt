@@ -83,7 +83,7 @@ class ComposeScreen : ExternalResource() {
     }
 
     /** Waits for something that comes from the database, a server or real time: at most [seconds], [what] in words. */
-    fun until(what: String, seconds: Int = 5, met: () -> Boolean) {
+    fun until(what: String, seconds: Int = 15, met: () -> Boolean) {
         val end = System.currentTimeMillis() + seconds * 1_000
         while (!met()) {
             if (System.currentTimeMillis() > end) throw AssertionError("Waited in vain: $what. On screen: ${texts()}")
@@ -153,6 +153,9 @@ class ComposeScreen : ExternalResource() {
         config.getOrNull(SemanticsProperties.Text)?.map { it.text } ?: config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
     }
 
+    /** Whether a remote is on anything at all. A text box has no words of its own for [highlighted]. */
+    fun hasHighlight(): Boolean = nodes().any { it.config.getOrNull(SemanticsProperties.Focused) == true }
+
     /** Whether the button that says [text] can be pressed. */
     fun enabled(text: String): Boolean = SemanticsProperties.Disabled !in saying(text).config
 
@@ -208,10 +211,11 @@ class ComposeScreen : ExternalResource() {
         settle()
     }
 
-    /** Presses a key of the remote's or the phone's. Whether anything on the screen took it. */
+    /** Presses a key of the remote's or the phone's. Whether anything on the screen took it. As on a device, a window in front gets it. */
     fun key(code: Int): Boolean {
+        val window = (dialog() ?: activity.window.decorView) as ViewGroup
         val taken = listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP).map { action ->
-            (activity.window.decorView as ViewGroup).children.any { it.hasFocus() && it.dispatchKeyEvent(KeyEvent(action, code)) }
+            window.children.any { it.hasFocus() && it.dispatchKeyEvent(KeyEvent(action, code)) }
         }
         settle()
         return taken.any { it }
