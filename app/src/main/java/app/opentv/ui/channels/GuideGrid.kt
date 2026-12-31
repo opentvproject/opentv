@@ -53,7 +53,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -981,7 +980,7 @@ private fun GuideRow(
                 // its siblings, so Compose never disposes and recreates the focused block — which
                 // would drop focus out of the strip.
                 val density = LocalDensity.current.density
-                var focusedBlock by remember { mutableIntStateOf(-1) }
+                var focusedSlot by remember { mutableStateOf<ProgrammeSlot?>(null) }
                 val slots = remember(programmes, windowStartMillis, density) {
                     GuideStrip.layout(
                         starts = programmes.map { it.startUtcMillis },
@@ -992,11 +991,15 @@ private fun GuideRow(
                         density = density,
                     )
                 }
+                val focusedBlock = remember(programmes, focusedSlot) {
+                    focusedSlot?.let { slot -> programmes.indexOfFirst(slot::matches) } ?: -1
+                }
                 val shown = remember(slots, span, focusedBlock) { GuideStrip.toCompose(slots, span, focusedBlock) }
                 Box(Modifier.widthPx(GuideStrip.totalWidthPx(slots)).fillMaxHeight()) {
                     for (block in shown) {
-                        key(block.index, block.startPx) {
-                            val programme = programmes[block.index]
+                        val programme = programmes[block.index]
+                        val slot = ProgrammeSlot(programme.feedId, programme.epgChannelId, programme.startUtcMillis)
+                        key(slot) {
                             val isNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
                             ProgrammeBlock(
                                 title = programme.title,
@@ -1007,10 +1010,10 @@ private fun GuideRow(
                                 onClick = { onProgramme(programme) },
                                 onFocusChange = { isFocused ->
                                     if (isFocused) {
-                                        focusedBlock = block.index
+                                        focusedSlot = slot
                                         onProgrammeFocus(programme)
-                                    } else if (focusedBlock == block.index) {
-                                        focusedBlock = -1
+                                    } else if (focusedSlot == slot) {
+                                        focusedSlot = null
                                     }
                                 },
                                 modifier = Modifier.offset { IntOffset(block.startPx, 0) },
@@ -1021,6 +1024,13 @@ private fun GuideRow(
             }
         }
     }
+}
+
+// The unique key used by the guide database. When the window advances, the same
+// broadcast can move both in pixels and in the list as expired programmes drop out.
+private data class ProgrammeSlot(val feedId: Long, val channelId: String, val start: Long) {
+    fun matches(p: Programme) =
+        p.feedId == feedId && p.epgChannelId == channelId && p.startUtcMillis == start
 }
 
 @Composable
