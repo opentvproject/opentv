@@ -127,6 +127,50 @@ class LiveCategoriesTest {
         }
     }
 
+    @Test
+    fun `the first list needs no copy when no schedule can be reused`() {
+        screen.show { live = viewModel() }
+        val station = channel(1, "2", "News")
+        val rows = listOf(ChannelsViewModel.Row(station, listOf(station), null, null, emptyList()))
+        runBlocking {
+            assertThat(live.withGuide(rows).first()).isSameInstanceAs(rows)
+        }
+    }
+
+    @Test
+    fun `switching groups does not transfer listings by merged name alone`() {
+        screen.show { live = viewModel() }
+        fun row(id: Long, guide: String): ChannelsViewModel.Row {
+            val station = channel(1, "2", "News").copy(id = id, groupKey = "news", epgChannelId = guide)
+            return ChannelsViewModel.Row(station, listOf(station, station.copy(id = id + 1)), null, null, emptyList())
+        }
+        val now = System.currentTimeMillis()
+        runBlocking {
+            val programmes = graph.database.programmes()
+            programmes.upsertAll(listOf(Programme(
+                feedId = 7, epgChannelId = "local", startUtcMillis = now - 60_000,
+                endUtcMillis = now + 3_600_000, title = "Local headlines",
+            )))
+            try {
+                val before = row(42, "local")
+                val after = row(44, "national")
+                assertThat(before.key).isEqualTo(after.key)
+                val loaded = withTimeout(5_000) { live.withGuide(listOf(before)).take(2).toList() }
+                assertThat(loaded.last().single().now?.title).isEqualTo("Local headlines")
+                val initial = live.withGuide(listOf(after)).first().single()
+                assertThat(initial.now).isNull()
+                assertThat(initial.programmes).isEmpty()
+
+                // The old id is still a fallback, but the new override must get first choice.
+                val variants = before.variants.map { it.copy(epgOverrideId = "regional") }
+                val changed = before.copy(primary = variants.first(), variants = variants)
+                assertThat(live.withGuide(listOf(changed)).first().single().programmes).isEmpty()
+            } finally {
+                programmes.deleteForFeed(7)
+            }
+        }
+    }
+
     /** A star changes the list of channels, and so does a refresh. The guide isn't to blink each time. */
     @Test
     fun `a channel that changes keeps its programmes while they are read again`() {
