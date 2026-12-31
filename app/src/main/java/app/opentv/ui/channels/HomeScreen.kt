@@ -131,6 +131,7 @@ import app.opentv.ui.ownedDpadItem
 import app.opentv.ui.ownedDpadSteps
 import app.opentv.ui.sports.SportsPage
 import app.opentv.ui.sports.playerQueue
+import app.opentv.ui.theme.OwnHighlight
 import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -1911,7 +1912,7 @@ internal fun RecordActionRow(
     primary: Boolean = false,
     blockActivation: Boolean = false,
     onClick: () -> Unit,
-) {
+) = OwnHighlight {
     var focused by remember { mutableStateOf(false) }
     val bg = when {
         focused -> MaterialTheme.colorScheme.primary

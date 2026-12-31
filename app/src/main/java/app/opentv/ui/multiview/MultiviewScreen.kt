@@ -1346,10 +1346,8 @@ private fun MenuDialog(
             content(first)
         }
         }
-    }
-    LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(60)
-        runCatching { first.requestFocus() }
+        // As soon as it is there. A moment later, a key pressed in between would have been for nothing.
+        LaunchedEffect(Unit) { first.focusWhenReady() }
     }
 }
 

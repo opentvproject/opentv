@@ -1141,7 +1141,8 @@ fun PlayerScreen(
 
         lockedChannel?.let { locked ->
             val name = locked.shownName(settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL)
-            Column(
+            // The pad says the same, and this would shine through behind it.
+            if (!pinPromptVisible || inPip) Column(
                 Modifier.align(Alignment.Center).padding(32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {

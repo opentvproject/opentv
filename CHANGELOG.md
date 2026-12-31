@@ -28,7 +28,7 @@
 - **What the guide shows is where its time is.** A very short programme is drawn wider than it lasts so that you can
   read its name, and everything after it used to slide to the right, away from the times above.
 - **The highlighted programme in the guide is easier to read.** The highlight used to lie over its title like a veil. The
-  same goes for the menus in Multiview.
+  same goes for a channel's menu and the menus in Multiview.
 - **The guide no longer closes the app when a programme is said to go on for weeks,** and no longer jumps back when you come
   to a channel whose guide is shorter than the others'.
 - **An enlarged picture in Multiview always fills the screen.** On some devices it stayed small, in a corner. And while one

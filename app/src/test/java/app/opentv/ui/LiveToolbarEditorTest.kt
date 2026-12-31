@@ -7,6 +7,7 @@ package app.opentv.ui
 
 import android.app.Application
 import android.view.KeyEvent
+import androidx.test.platform.app.InstrumentationRegistry
 import app.opentv.core.AppSettings
 import app.opentv.core.LiveTool
 import app.opentv.core.LiveToolbarOrder
@@ -14,6 +15,7 @@ import app.opentv.testing.ComposeScreen
 import app.opentv.ui.settings.LiveToolbarEditor
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,8 +28,16 @@ class LiveToolbarEditorTest {
     @get:Rule val screen = ComposeScreen()
     private val settings get() = AppSettings.get(screen.activity)
 
+    private lateinit var modeAsBefore: AppSettings.AppMode
+
+    @Before
+    fun remember() { modeAsBefore = settings.appMode.value }
+
     @After
-    fun reset() = settings.setLiveToolbar(LiveToolbarOrder.DEFAULT)
+    fun reset() {
+        settings.setLiveToolbar(LiveToolbarOrder.DEFAULT)
+        settings.setAppMode(modeAsBefore)
+    }
 
     @Test
     fun `move hide and reset keep the label and the saved order together`() {
@@ -46,6 +56,30 @@ class LiveToolbarEditorTest {
         screen.press("Reset")
         assertThat(screen.texts()).contains("5. Info")
         assertThat(settings.liveToolbar.value).isEqualTo(LiveToolbarOrder.DEFAULT)
+    }
+
+    @Test
+    fun `with a remote the page opens on the first button and not on Reset`() {
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        try {
+            screen.show { LiveToolbarEditor {} }
+            screen.until("the highlight") { screen.highlighted() == listOf("1. Rewind") }
+        } finally {
+            InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
+        }
+    }
+
+    @Test
+    fun `a finger puts a button where it touches next, and isn't told about a remote`() {
+        settings.setAppMode(AppSettings.AppMode.PHONE)
+        screen.show { LiveToolbarEditor {} }
+        assertThat(screen.texts().filter { "OK" in it }).isEmpty()
+        screen.press("5. Info")
+        screen.press("2. Pause")
+        screen.press("Save")
+        assertThat(settings.liveToolbar.value.order.take(3)).containsExactly(LiveTool.REWIND, LiveTool.INFO, LiveTool.PLAY_PAUSE).inOrder()
+        settings.setAppMode(AppSettings.AppMode.TV)
+        screen.until("the words about the keys") { screen.texts().any { "OK" in it } }
     }
 
     @Test

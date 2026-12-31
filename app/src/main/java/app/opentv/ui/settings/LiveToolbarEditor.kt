@@ -11,7 +11,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -60,7 +62,8 @@ internal fun LiveToolbarEditor(onBack: () -> Unit) {
     var position by remember { mutableStateOf(0) }
     val layout = moving?.let { saved.move(it, position) } ?: saved
     var editing by remember { mutableStateOf<LiveTool?>(null) }
-    var returnTo by remember { mutableStateOf<LiveTool?>(null) }
+    // Not on Reset, where the page would open otherwise: with OK pressed once too often, the viewer's order would be gone.
+    var returnTo by remember { mutableStateOf(saved.order.firstOrNull()) }
     fun finishMove(save: Boolean) {
         if (save) settings.setLiveToolbar(layout)
         returnTo = moving
@@ -91,7 +94,11 @@ internal fun LiveToolbarEditor(onBack: () -> Unit) {
                 Text(stringResource(if (moving == null) R.string.common_done else R.string.common_save))
             }
         }
-        Text(stringResource(R.string.live_toolbar_hint), style = MaterialTheme.typography.bodyMedium)
+        // Its words are about a remote's keys. A finger touches a button, and then the place where it should go.
+        if (settings.appMode.collectAsState().value == AppSettings.AppMode.TV) {
+            Text(stringResource(R.string.live_toolbar_hint), style = MaterialTheme.typography.bodyMedium)
+        }
+        Spacer(Modifier.height(8.dp))
         Column(Modifier.verticalScroll(rememberScrollState())) {
             RecordActionRow(stringResource(R.string.settings_size_reset)) {
                 if (moving == null) settings.setLiveToolbar(LiveToolbarOrder.DEFAULT)

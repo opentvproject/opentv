@@ -1193,7 +1193,7 @@
     <string name="mv_menu">منو</string>
     <string name="mv_edit_layout">OK  گزینه‌ها  ·  نگه داشتن OK  %1$s  ·  منو  %2$s</string>
     <string name="mv_edit_move">↔ ↕  جابه‌جایی PiP  ·  منو  تغییر اندازه  ·  OK  ذخیره  ·  بازگشت  لغو</string>
-    <string name="mv_layout_help">← →  انتخاب  ·  OK  اعمال  ·  بازگشت  لغو</string>
+    <string name="mv_layout_help">‎← →‎  انتخاب  ·  OK  اعمال  ·  بازگشت  لغو</string>
     <string name="mv_small_label">PiP کوچک</string>
     <string name="mv_large_label">PiP بزرگ</string>
     <string name="mv_layout_one_plus_two">چیدمان: یکی بزرگ، دو تا کوچک</string>

@@ -1269,7 +1269,7 @@
     <string name="mv_menu">القائمة</string>
     <string name="mv_edit_layout">OK  خيارات  ·  اضغط مطولًا على OK  %1$s  ·  القائمة  %2$s</string>
     <string name="mv_edit_move">↔ ↕  نقل PiP  ·  القائمة  تغيير الحجم  ·  OK  حفظ  ·  رجوع  إلغاء</string>
-    <string name="mv_layout_help">← →  اختيار  ·  OK  تطبيق  ·  رجوع  إلغاء</string>
+    <string name="mv_layout_help">‎← →‎  اختيار  ·  OK  تطبيق  ·  رجوع  إلغاء</string>
     <string name="mv_small_label">PiP صغيرة</string>
     <string name="mv_large_label">PiP كبيرة</string>
     <string name="mv_layout_one_plus_two">التخطيط: واحد كبير واثنان صغيران</string>
