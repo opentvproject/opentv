@@ -1038,7 +1038,7 @@ private fun GuideRow(
                                         focusedSlot = null
                                     }
                                 },
-                                modifier = Modifier.offset { IntOffset(block.startPx, 0) },
+                                modifier = remember(block.startPx) { Modifier.offset { IntOffset(block.startPx, 0) } },
                             )
                         }
                     }

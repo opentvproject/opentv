@@ -165,13 +165,13 @@ object GuideStrip {
      */
     fun keep(slots: List<StripSlot>, span: StripSpan?, focusedIndex: Int = -1): (Int) -> Boolean {
         if (span == null) return { true }
-        val blocks = slots.filterIsInstance<StripSlot.Block>()
-        val first = blocks.indexOfFirst { it.endPx > span.fromPx }
-        val last = blocks.indexOfLast { it.startPx < span.toPx }
-        // When nothing overlaps (a row whose schedule ends early, or starts late), keep the
-        // nearest block on that side of the span.
-        val from = if (first < 0) blocks.size - 1 else first - SPAN_NEIGHBOURS
-        val to = if (last < 0) 0 else last + SPAN_NEIGHBOURS
+        // Layout assigns each programme a consecutive index and leaves gaps unnumbered.
+        // Walk the ends of the existing strip instead of copying out the entire schedule.
+        val first = slots.firstOrNull { it is StripSlot.Block && it.endPx > span.fromPx } as? StripSlot.Block
+        val last = slots.lastOrNull { it is StripSlot.Block && it.startPx < span.toPx } as? StripSlot.Block
+        // Keep the nearest block when the schedule starts late or ends early.
+        val from = if (first == null) last?.index ?: 0 else first.index - SPAN_NEIGHBOURS
+        val to = if (last == null) 0 else last.index + SPAN_NEIGHBOURS
         val focusFrom = focusedIndex - FOCUS_NEIGHBOURS
         val focusTo = focusedIndex + FOCUS_NEIGHBOURS
         return { i -> i in from..to || (focusedIndex >= 0 && i in focusFrom..focusTo) }
@@ -184,7 +184,11 @@ object GuideStrip {
      */
     fun toCompose(slots: List<StripSlot>, span: StripSpan?, focusedIndex: Int = -1): List<StripSlot.Block> {
         val keep = keep(slots, span, focusedIndex)
-        return slots.filterIsInstance<StripSlot.Block>().filter { keep(it.index) }
+        return buildList {
+            for (slot in slots) {
+                if (slot is StripSlot.Block && keep(slot.index)) add(slot)
+            }
+        }
     }
 
     /** The whole strip's width: the end of its last block. */

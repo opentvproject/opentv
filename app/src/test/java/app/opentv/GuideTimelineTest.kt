@@ -147,6 +147,19 @@ class GuideTimelineTest {
     private fun List<StripSlot.Block>.indices() = map { it.index }
 
     @Test
+    fun gapsDoNotChangeTheNeighboursKeptForFocusOrScrolling() {
+        // Four programmes at 04, 06, 08 and 10, each half an hour long.
+        val slots = layout(listOf(240, 360, 480, 600), listOf(270, 390, 510, 630))
+        val between = StripSpan(1_600, 1_860)
+        val after = StripSpan(2_600, 3_000)
+        assertThat(GuideStrip.toCompose(slots, between).indices()).containsExactly(1, 2).inOrder()
+        assertThat(GuideStrip.toCompose(slots, after).indices()).containsExactly(3)
+        assertThat(GuideStrip.toCompose(slots, after, focusedIndex = 0).indices())
+            .containsExactly(0, 1, 2, 3).inOrder()
+        assertThat(GuideStrip.toCompose(emptyList(), between)).isEmpty()
+    }
+
+    @Test
     fun unknownSpanComposesEverything() {
         assertThat(GuideStrip.toCompose(day, null).indices()).isEqualTo((0 until 24).toList())
     }
