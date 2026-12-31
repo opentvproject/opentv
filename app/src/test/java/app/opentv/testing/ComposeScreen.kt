@@ -15,6 +15,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.semantics.SemanticsActions
@@ -81,9 +82,9 @@ class ComposeScreen : ExternalResource() {
         }
     }
 
-    /** Waits for something that comes from the database or a server: at most five seconds, [what] in words. */
-    fun until(what: String, met: () -> Boolean) {
-        val end = System.currentTimeMillis() + 5_000
+    /** Waits for something that comes from the database, a server or real time: at most [seconds], [what] in words. */
+    fun until(what: String, seconds: Int = 5, met: () -> Boolean) {
+        val end = System.currentTimeMillis() + seconds * 1_000
         while (!met()) {
             if (System.currentTimeMillis() > end) throw AssertionError("Waited in vain: $what. On screen: ${texts()}")
             settle()
@@ -191,6 +192,22 @@ class ComposeScreen : ExternalResource() {
         settle()
     }
 
+    /** Touches the screen, or the dialog in front of it, at [from] and lets go there, or drags to [to] first. */
+    fun touch(from: Offset, to: Offset = from) {
+        val window = dialog() ?: activity.window.decorView
+        val start = SystemClock.uptimeMillis()
+        val way = if (from == to) emptyList() else (1..DRAG_STEPS).map { from + (to - from) * (it / DRAG_STEPS.toFloat()) }
+        fun send(action: Int, at: Offset, step: Int) {
+            val touch = MotionEvent.obtain(start, start + 16L * step, action, at.x, at.y, 0)
+            window.dispatchTouchEvent(touch)
+            touch.recycle()
+        }
+        send(MotionEvent.ACTION_DOWN, from, 0)
+        way.forEachIndexed { at, point -> send(MotionEvent.ACTION_MOVE, point, at + 1) }
+        send(MotionEvent.ACTION_UP, to, way.size + 1)
+        settle()
+    }
+
     /** Presses a key of the remote's or the phone's. Whether anything on the screen took it. */
     fun key(code: Int): Boolean {
         val taken = listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP).map { action ->
@@ -214,3 +231,5 @@ class ComposeScreen : ExternalResource() {
     private fun root(view: View): RootForTest? =
         view as? RootForTest ?: (view as? ViewGroup)?.children?.firstNotNullOfOrNull { root(it) }
 }
+
+private const val DRAG_STEPS = 10

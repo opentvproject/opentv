@@ -18,6 +18,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -159,6 +160,8 @@ fun MultiviewScreen(
     val savedLayouts by store.saved.collectAsState()
     val invertChannelKeys by settings.invertChannelKeys.collectAsState()
     val rawNames = playlistMode == AppSettings.PlaylistMode.ORIGINAL
+    // What the arrows, OK and Menu do is nothing to tell somebody with a phone in their hand.
+    val remote = settings.appMode.collectAsState().value == AppSettings.AppMode.TV
 
     var state by remember { mutableStateOf(store.last().fittedTo(maxTiles)) }
     var beforeEdit by remember { mutableStateOf<MultiviewState?>(null) }
@@ -446,6 +449,14 @@ fun MultiviewScreen(
     }
     val hasInset = state.layout?.insetSize != null
     val pip = hasInset && !zoomed
+    // What the remote's buttons do is said as the screen opens and whenever its shape changes. It would be in the way
+    // of the pictures if it came back with every step from one to the next.
+    var showHelp by remember { mutableStateOf(true) }
+    LaunchedEffect(state.layout, state.count, started) {
+        showHelp = true
+        delay(HELP_MILLIS)
+        showHelp = false
+    }
     // Leave the full picture unobstructed once the viewer has picked a channel.
     var showPipLabels by remember { mutableStateOf(true) }
     LaunchedEffect(pip, state, dialog, swapFrom, beforeEdit) {
@@ -574,7 +585,19 @@ fun MultiviewScreen(
                     modifier = Modifier
                         .align(AbsoluteAlignment.TopLeft)
                         .absoluteOffset(x = maxWidth * rect.left, y = maxHeight * rect.top)
-                        .size(maxWidth * rect.width, maxHeight * rect.height),
+                        .size(maxWidth * rect.width, maxHeight * rect.height)
+                        .then(
+                            if (inset && !zoomed) Modifier.pointerInput(Unit) {
+                                detectDragGestures(
+                                    // Saved once it lies where it is to stay. With the arrows, OK does that.
+                                    onDragEnd = { if (beforeEdit == null) update(state) },
+                                    onDragCancel = { if (beforeEdit == null) update(state) },
+                                ) { change, by ->
+                                    change.consume()
+                                    state = state.drag(by.x / screenPx.width.coerceAtLeast(1), by.y / screenPx.height.coerceAtLeast(1))
+                                }
+                            } else Modifier,
+                        ),
                 )
             }
         }
@@ -589,7 +612,7 @@ fun MultiviewScreen(
             )
         }
 
-        if (state.count >= 2 && !zoomed && swapFrom == null && showPipLabels && dialog == MvDialog.None) {
+        if (remote && state.count >= 2 && !zoomed && swapFrom == null && (showHelp || movingInset) && dialog == MvDialog.None) {
             val help = when {
                 movingInset -> stringResource(R.string.mv_edit_move)
                 else -> stringResource(
@@ -612,6 +635,7 @@ fun MultiviewScreen(
         MvDialog.None -> Unit
         MvDialog.Arrange -> LayoutPicker(
             state = state,
+            remote = remote,
             onChoose = {
                 update(state.withLayout(it))
                 dialog = MvDialog.None
@@ -627,6 +651,7 @@ fun MultiviewScreen(
                     focusedId?.let { channels[it]?.shownName(rawNames) }.orEmpty(),
                 ),
                 state = state,
+                remote = remote,
                 zoomed = zoomed,
                 canAdd = state.canAdd(maxTiles),
                 hasSaved = savedLayouts.isNotEmpty(),
@@ -896,6 +921,7 @@ private fun EmptyMultiview(
 }
 
 private const val TOO_MUCH_MILLIS = 15_000L
+private const val HELP_MILLIS = 6_000L
 
 @Composable
 private fun Hint(text: String, modifier: Modifier = Modifier) {
@@ -914,6 +940,8 @@ private fun Hint(text: String, modifier: Modifier = Modifier) {
 private fun TileMenu(
     title: String,
     state: MultiviewState,
+    /** Says beside each entry which button does the same. */
+    remote: Boolean,
     zoomed: Boolean,
     canAdd: Boolean,
     hasSaved: Boolean,
@@ -936,32 +964,37 @@ private fun TileMenu(
 ) {
     val pip = !zoomed && state.layout?.insetSize != null
     val onPip = pip && state.focused == 1
+    @Composable
+    fun hold(button: String) = if (remote) stringResource(R.string.mv_hold, button) else null
+    val menu = if (remote) stringResource(R.string.mv_menu) else null
+    val back = if (remote) stringResource(R.string.common_back) else null
     MenuDialog(title, onDismiss, side = true) { first ->
         if (state.count >= 2 && !zoomed) {
-            MenuRow(promotionLabel(state), first, trailing = stringResource(R.string.mv_hold, "OK"), onClick = onPromote)
-            MenuRow(stringResource(R.string.mv_arrange), trailing = if (onPip) null else stringResource(R.string.mv_menu), onClick = onArrange)
+            MenuRow(promotionLabel(state), first, trailing = hold("OK"), onClick = onPromote)
+            MenuRow(stringResource(R.string.mv_arrange), trailing = menu.takeUnless { onPip }, onClick = onArrange)
             MenuRow(stringResource(if (pinned) R.string.mv_follow_focus else R.string.mv_pin_audio), onClick = onTogglePin)
             if (pip) {
-                MenuRow(stringResource(R.string.mv_move_pip), trailing = if (onPip) stringResource(R.string.mv_menu) else null, onClick = onPosition)
+                // A finger just drags it.
+                if (remote) MenuRow(stringResource(R.string.mv_move_pip), trailing = menu.takeIf { onPip }, onClick = onPosition)
                 MenuRow(stringResource(if (state.layout == MultiviewLayout.PIP_SMALL) R.string.mv_pip_large else R.string.mv_pip_small), onClick = onResize)
             }
         }
         if (state.count >= 2) {
             MenuRow(
                 stringResource(if (zoomed) R.string.mv_exit_full_screen else R.string.mv_full_screen),
-                if (zoomed) first else null, trailing = if (zoomed) stringResource(R.string.common_back) else stringResource(R.string.mv_hold, "↑"), onClick = onZoom,
+                if (zoomed) first else null, trailing = if (zoomed) back else hold("↑"), onClick = onZoom,
             )
             if (zoomed) MenuRow(stringResource(if (pinned) R.string.mv_follow_focus else R.string.mv_pin_audio), onClick = onTogglePin)
         }
-        MenuRow(stringResource(R.string.mv_change_channel), if (state.count < 2) first else null, trailing = stringResource(R.string.mv_hold, "←"), onClick = onChange)
-        if (canAdd) MenuRow(stringResource(R.string.mv_add_channel), trailing = stringResource(R.string.mv_hold, "→"), onClick = onAdd)
+        MenuRow(stringResource(R.string.mv_change_channel), if (state.count < 2) first else null, trailing = hold("←"), onClick = onChange)
+        if (canAdd) MenuRow(stringResource(R.string.mv_add_channel), trailing = hold("→"), onClick = onAdd)
         if (state.count >= 2 && !zoomed) MenuRow(stringResource(R.string.mv_swap), onClick = onSwap)
         if (pip) MenuRow(stringResource(R.string.mv_move_inset), onClick = onMoveInset)
         MenuRow(stringResource(R.string.mv_open_player), onClick = onOpenPlayer)
         MenuRow(stringResource(R.string.mv_save), onClick = onSave)
         if (hasSaved) MenuRow(stringResource(R.string.mv_saved), onClick = onOpenSaved)
         MenuRow(stringResource(R.string.mv_remove), onClick = onRemove)
-        MenuRow(stringResource(R.string.common_cancel), trailing = stringResource(R.string.common_back), onClick = onDismiss)
+        MenuRow(stringResource(R.string.common_cancel), trailing = back, onClick = onDismiss)
     }
 }
 
@@ -1007,21 +1040,21 @@ private class RemotePress {
 }
 
 @Composable
-private fun LayoutPicker(state: MultiviewState, onChoose: (MultiviewLayout) -> Unit, onDismiss: () -> Unit) {
+private fun LayoutPicker(state: MultiviewState, remote: Boolean, onChoose: (MultiviewLayout) -> Unit, onDismiss: () -> Unit) {
     val options = state.arrangements()
     val selected = options.indexOf(state.layout).coerceAtLeast(0)
     val first = remember { FocusRequester() }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        BoxWithConstraints(Modifier.fillMaxSize().padding(22.dp), contentAlignment = Alignment.BottomCenter) {
+        BoxWithConstraints(Modifier.fillMaxSize().onTouch(onDismiss).padding(22.dp), contentAlignment = Alignment.BottomCenter) {
             val width = ((maxWidth - 82.dp) / options.size).coerceIn(84.dp, 123.dp)
             Column(
-                Modifier.clip(RoundedCornerShape(16.dp)).background(Color(0xF510161F)).padding(16.dp),
+                Modifier.clip(RoundedCornerShape(16.dp)).background(Color(0xF510161F)).onTouch {}.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.mv_arrange), color = Color.White, style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.width(24.dp))
-                    Text(stringResource(R.string.mv_layout_help), color = Color(0xFFBEC9D9), style = MaterialTheme.typography.labelMedium)
+                    if (remote) Text(stringResource(R.string.mv_layout_help), color = Color(0xFFBEC9D9), style = MaterialTheme.typography.labelMedium)
                 }
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     options.forEachIndexed { index, option ->
@@ -1163,6 +1196,13 @@ private fun SavedDialog(
     }
 }
 
+/** These dialogs fill the screen, so that a touch beside the box has to be told from one on it. */
+@Composable
+private fun Modifier.onTouch(action: () -> Unit): Modifier {
+    val then by rememberUpdatedState(action)
+    return pointerInput(Unit) { detectTapGestures { then() } }
+}
+
 @Composable
 private fun MenuDialog(
     title: String,
@@ -1173,12 +1213,13 @@ private fun MenuDialog(
 ) {
     val first = remember { FocusRequester() }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = !side)) {
-        Box(if (side) Modifier.fillMaxSize().padding(18.dp) else Modifier, contentAlignment = Alignment.CenterEnd) {
+        Box(if (side) Modifier.fillMaxSize().onTouch(onDismiss).padding(18.dp) else Modifier, contentAlignment = Alignment.CenterEnd) {
         Column(
             Modifier
                 .widthIn(max = if (side) 358.dp else 520.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(Color(0xF0101418))
+                .onTouch {}
                 .padding(16.dp)
                 .then(if (scrollable) Modifier.verticalScroll(rememberScrollState()) else Modifier),
             verticalArrangement = Arrangement.spacedBy(4.dp),

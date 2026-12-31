@@ -85,7 +85,7 @@ class MultiviewLayoutTest {
     fun `resizing, swapping, saving and reopening keep the corner and the channel with sound`() {
         val pair = MultiviewState(listOf(7, 8), MultiviewLayout.PIP_SMALL, 1, InsetCorner.BOTTOM_LEFT)
         val large = pair.withLayout(MultiviewLayout.PIP_LARGE)
-        assertThat(large).isEqualTo(pair.copy(layout = MultiviewLayout.PIP_LARGE))
+        assertThat(large).isEqualTo(pair.copy(layout = MultiviewLayout.PIP_LARGE, pair = MultiviewLayout.PIP_LARGE))
         val swapped = large.swap(0, 1)
         assertThat(swapped.channelIds).containsExactly(8L, 7L).inOrder()
         assertThat(swapped.focused).isEqualTo(0)
@@ -116,7 +116,8 @@ class MultiviewLayoutTest {
     @Test
     fun `the shape follows the channel count`() {
         assertThat(MultiviewLayout.forCount(1)).isNull()
-        assertThat(MultiviewLayout.forCount(2)).isEqualTo(MultiviewLayout.PIP_SMALL)
+        assertThat(MultiviewLayout.forCount(2)).isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
+        assertThat(MultiviewLayout.forCount(2, pair = MultiviewLayout.PIP_LARGE)).isEqualTo(MultiviewLayout.PIP_LARGE)
         assertThat(MultiviewLayout.forCount(3)).isEqualTo(MultiviewLayout.ONE_PLUS_TWO)
         assertThat(MultiviewLayout.forCount(4)).isEqualTo(MultiviewLayout.GRID_2X2)
         assertThat(MultiviewLayout.forCount(4, MultiviewLayout.ONE_PLUS_THREE)).isEqualTo(MultiviewLayout.ONE_PLUS_THREE)
@@ -178,12 +179,41 @@ class MultiviewLayoutTest {
 
 class MultiviewStateTest {
     @Test
-    fun `a new pair uses a small top right inset with a margin and a saved split takes precedence`() {
+    fun `a first pair stands side by side, and a small picture starts at the top right with a margin`() {
         val fresh = MultiviewState.EMPTY.add(1, 4).add(2, 4)
-        assertThat(fresh.layout).isEqualTo(MultiviewLayout.PIP_SMALL)
-        assertThat(fresh.rectangles()[1]).isEqualTo(InsetCorner.TOP_RIGHT.rect(0.25f))
+        assertThat(fresh.layout).isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
+        assertThat(fresh.withLayout(MultiviewLayout.PIP_SMALL).rectangles()[1]).isEqualTo(InsetCorner.TOP_RIGHT.rect(0.25f))
         val split = fresh.withLayout(MultiviewLayout.LEFT_60)
         assertThat(MultiviewSnapshot.of(split).toState().fittedTo(2)).isEqualTo(split)
+    }
+
+    @Test
+    fun `two channels have the shape two had last, however many there were in between`() {
+        fun kept(state: MultiviewState) = MultiviewSnapshot.of(state).toState().fittedTo(4).also { assertThat(it).isEqualTo(state) }
+        val chosen = kept(MultiviewState.EMPTY.add(1, 4).add(2, 4).withLayout(MultiviewLayout.PIP_LARGE))
+        val three = kept(chosen.add(3, 4))
+        assertThat(three.layout).isEqualTo(MultiviewLayout.ONE_PLUS_TWO)
+        assertThat(kept(three.withLayout(MultiviewLayout.THREE_EQUAL)).remove(2).layout).isEqualTo(MultiviewLayout.PIP_LARGE)
+
+        val none = kept(kept(chosen.remove(1)).remove(0))
+        assertThat(none.add(8, 4).add(9, 4).layout).isEqualTo(MultiviewLayout.PIP_LARGE)
+    }
+
+    @Test
+    fun `a finger moves the small picture as far as it goes itself, and never off the screen`() {
+        val pair = MultiviewState(listOf(1, 2), MultiviewLayout.PIP_SMALL, focused = 1)
+        val moved = pair.drag(-0.2f, 0.1f)
+        assertThat(moved.rectangles()[1].left).isWithin(0.001f).of(pair.rectangles()[1].left - 0.2f)
+        assertThat(moved.rectangles()[1].top).isWithin(0.001f).of(pair.rectangles()[1].top + 0.1f)
+        assertThat(moved.corner).isEqualTo(InsetCorner.TOP_RIGHT)
+
+        val away = moved.drag(-3f, 3f)
+        assertThat(away.rectangles()[1].left).isEqualTo(0f)
+        assertThat(away.rectangles()[1].bottom).isWithin(0.001f).of(1f)
+        assertThat(away.corner).isEqualTo(InsetCorner.BOTTOM_LEFT)
+
+        val halves = pair.withLayout(MultiviewLayout.SIDE_BY_SIDE)
+        assertThat(halves.drag(0.5f, 0.5f)).isEqualTo(halves)
     }
 
     @Test
@@ -253,7 +283,7 @@ class MultiviewStateTest {
         state = state.add(10, maxTiles = 4)
         assertThat(state.layout).isNull()
         state = state.add(20, 4)
-        assertThat(state.layout).isEqualTo(MultiviewLayout.PIP_SMALL)
+        assertThat(state.layout).isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
         state = state.add(30, 4)
         assertThat(state.layout).isEqualTo(MultiviewLayout.ONE_PLUS_TWO)
         assertThat(state.focused).isEqualTo(2)
@@ -305,7 +335,7 @@ class MultiviewStateTest {
         val saved = MultiviewState(listOf(1, 2, 3, 4), MultiviewLayout.ONE_PLUS_THREE, focused = 3)
         val phone = saved.fittedTo(2)
         assertThat(phone.channelIds).containsExactly(1L, 2L).inOrder()
-        assertThat(phone.layout).isEqualTo(MultiviewLayout.PIP_SMALL)
+        assertThat(phone.layout).isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
         assertThat(phone.focused).isEqualTo(1)
         assertThat(saved.fittedTo(4).layout).isEqualTo(MultiviewLayout.ONE_PLUS_THREE)
     }
@@ -322,7 +352,7 @@ class MultiviewStateTest {
         val state = MultiviewState(listOf(5, 6, 7), MultiviewLayout.ONE_PLUS_TWO, focused = 1)
         assertThat(MultiviewSnapshot.of(state).toState()).isEqualTo(state)
         assertThat(MultiviewSnapshot(layout = "NO_SUCH_SHAPE", channelIds = listOf(1, 2)).toState().fittedTo(4).layout)
-            .isEqualTo(MultiviewLayout.PIP_SMALL)
+            .isEqualTo(MultiviewLayout.SIDE_BY_SIDE)
     }
 
     @Test

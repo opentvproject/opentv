@@ -135,14 +135,14 @@ enum class MultiviewLayout(val capacity: Int, val insetSize: Float? = null) {
 
     companion object {
         /**
-         * Two and four channels have multiple shapes. Keep [preferred] when its capacity
-         * matches [count], including when reopening a saved picture-in-picture layout.
-         * Null below two: one channel is the ordinary player, not multiview.
+         * Two, three and four channels have several shapes. [preferred] is kept when it holds exactly
+         * [count], as when a saved layout is opened again, and two channels go back to the shape such a
+         * [pair] had last. Null below two: one channel is the ordinary player, not multiview.
          */
-        fun forCount(count: Int, preferred: MultiviewLayout? = null): MultiviewLayout? = when {
+        fun forCount(count: Int, preferred: MultiviewLayout? = null, pair: MultiviewLayout = SIDE_BY_SIDE): MultiviewLayout? = when {
             count < 2 -> null
             preferred != null && preferred.capacity == count -> preferred
-            count == 2 -> PIP_SMALL
+            count == 2 -> pair
             count == 3 -> ONE_PLUS_TWO
             else -> GRID_2X2
         }
@@ -234,6 +234,8 @@ data class MultiviewState(
     val focused: Int = 0,
     val corner: InsetCorner = InsetCorner.TOP_RIGHT,
     val position: InsetPosition? = null,
+    /** The shape two channels had last, for when there are two again. */
+    val pair: MultiviewLayout = layout?.takeIf { it.capacity == 2 } ?: MultiviewLayout.SIDE_BY_SIDE,
 ) {
     val count: Int get() = channelIds.size
 
@@ -247,7 +249,7 @@ data class MultiviewState(
     fun add(channelId: Long, maxTiles: Int): MultiviewState {
         if (!canAdd(maxTiles) || channelId in channelIds) return this
         val ids = channelIds + channelId
-        return copy(channelIds = ids, layout = MultiviewLayout.forCount(ids.size, layout), focused = ids.lastIndex)
+        return copy(channelIds = ids, layout = MultiviewLayout.forCount(ids.size, layout, pair), focused = ids.lastIndex)
     }
 
     /** Puts [channelId] in tile [index] in place of what was there. A channel already on screen just swaps places. */
@@ -279,7 +281,7 @@ data class MultiviewState(
             focused > index -> focused - 1
             else -> focused.coerceAtMost(ids.lastIndex)
         }
-        return copy(channelIds = ids, layout = MultiviewLayout.forCount(ids.size, layout), focused = focus)
+        return copy(channelIds = ids, layout = MultiviewLayout.forCount(ids.size, layout, pair), focused = focus)
     }
 
     /** Swaps two tiles' channels. The sound follows the channel that was focused. */
@@ -315,6 +317,15 @@ data class MultiviewState(
         val dx = when (direction) { MoveDirection.LEFT -> -pixels; MoveDirection.RIGHT -> pixels; else -> 0 }
         val dy = when (direction) { MoveDirection.UP -> -pixels; MoveDirection.DOWN -> pixels; else -> 0 }
         val next = InsetPosition(shift(rect.left, width, dx), shift(rect.top, height, dy))
+        return copy(position = next, corner = next.nearestCorner())
+    }
+
+    /** The inset moved along with a finger, by a part of the screen's [width][dx] and [height][dy]. */
+    fun drag(dx: Float, dy: Float): MultiviewState {
+        val size = layout?.insetSize ?: return this
+        val rect = position?.rect(size) ?: corner.rect(size)
+        val room = 1f - size
+        val next = InsetPosition((rect.left + dx) / room, (rect.top + dy) / room).bounded()
         return copy(position = next, corner = next.nearestCorner())
     }
 
@@ -368,7 +379,7 @@ data class MultiviewState(
 
     /** A different shape for the same channels; ignored when it doesn't hold exactly that many. */
     fun withLayout(next: MultiviewLayout): MultiviewState =
-        if (next.capacity == count) copy(layout = next) else this
+        if (next.capacity == count) copy(layout = next, pair = if (count == 2) next else pair) else this
 
     /**
      * Fits a stored state to what this device can show now: extra channels beyond [maxTiles] are
@@ -378,7 +389,7 @@ data class MultiviewState(
         val ids = channelIds.distinct().take(maxTiles.coerceIn(0, MAX_TILES))
         return copy(
             channelIds = ids,
-            layout = MultiviewLayout.forCount(ids.size, layout),
+            layout = MultiviewLayout.forCount(ids.size, layout, pair),
             focused = focused.coerceIn(0, (ids.size - 1).coerceAtLeast(0)),
         )
     }
