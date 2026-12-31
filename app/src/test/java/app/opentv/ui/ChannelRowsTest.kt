@@ -252,6 +252,21 @@ class ChannelRowsTest {
 
     // ---- From the last channel to the first ----
 
+    private fun separatePresses(layout: ChannelLayout) {
+        launch(layout)
+        // Both arrows have a key-up. The second can arrive inside the held-arrow interval.
+        app.press(KEYCODE_DPAD_DOWN, KEYCODE_DPAD_DOWN, settleMillis = 40)
+        app.waitFor("third channel") { NAMES[2] in app.focused }
+        app.press(KEYCODE_DPAD_UP, KEYCODE_DPAD_UP, settleMillis = 40)
+        app.waitFor("first channel") { FIRST in app.focused }
+    }
+
+    @Test
+    fun `two quick presses move two rows in the grid`() = separatePresses(ChannelLayout.GRID)
+
+    @Test
+    fun `two quick presses move two rows in the list`() = separatePresses(ChannelLayout.LIST)
+
     private fun theListHasTwoEnds(layout: ChannelLayout) {
         launch(layout)
         app.reach(LAST, KEYCODE_DPAD_DOWN)

@@ -756,6 +756,12 @@ fun HomeScreen(
                             direction = verticalDirection,
                             eventTimeMillis = event.nativeKeyEvent.eventTime,
                         ) -> true
+                    // A release ends this run of repeats. The next tap can arrive within
+                    // the repeat interval on remotes that send short presses.
+                    event.type == KeyEventType.KeyUp && verticalDirection != null -> {
+                        directionRepeatGate.reset()
+                        false
+                    }
                     event.type == KeyEventType.KeyDown && verticalDirection == null -> {
                         directionRepeatGate.reset()
                         false
