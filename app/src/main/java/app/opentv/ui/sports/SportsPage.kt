@@ -429,7 +429,7 @@ private fun EventRow(
             .border(2.dp, if (focused) colours.primary else Color.Transparent, ROW_SHAPE)
             // The dialog opens when OK is let go: any sooner, and the rest of the press would land on
             // the dialog's first button.
-            .guideChannelActivation(enabled = focused, onClick = onClick, onLongClick = {}, onLongClickRelease = onHold)
+            .guideChannelActivation(enabled = { focused }, onClick = onClick, onLongClick = {}, onLongClickRelease = onHold)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

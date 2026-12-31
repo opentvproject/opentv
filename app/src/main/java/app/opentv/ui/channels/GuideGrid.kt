@@ -526,7 +526,7 @@ private fun ChannelListRow(
                 if (it.isFocused) onFocus()
             }
             .guideChannelActivation(
-                enabled = focused,
+                enabled = { focused },
                 onClick = onSelect,
                 onTap = onTap,
                 onLongClick = { onLongPress?.invoke() ?: onOpenOptions() },
@@ -893,7 +893,7 @@ private fun GuideRow(
                     if (it.isFocused) onFocus()
                 }
                 .guideChannelActivation(
-                    enabled = focused,
+                    enabled = { focused },
                     onClick = onSelect,
                     onTap = onTap,
                     onLongClick = onOpenOptions,
@@ -1198,7 +1198,7 @@ private fun Key.guideVerticalDirection(): GuideDirectionRepeatGate.Direction? = 
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
 internal fun Modifier.guideChannelActivation(
-    enabled: Boolean,
+    enabled: () -> Boolean,
     onClick: () -> Unit,
     onTap: () -> Unit = onClick,
     onLongClick: () -> Unit,
@@ -1209,7 +1209,8 @@ internal fun Modifier.guideChannelActivation(
     var longPressTriggered by remember { mutableStateOf(false) }
     var longPressJob by remember { mutableStateOf<Job?>(null) }
     return onPreviewKeyEvent { event ->
-        if (!enabled || !event.key.isGuideSelectKey()) return@onPreviewKeyEvent false
+        // A direction and OK can arrive before the new row has recomposed.
+        if (!enabled() || !event.key.isGuideSelectKey()) return@onPreviewKeyEvent false
         when (event.type) {
             KeyEventType.KeyDown -> {
                 val nativeEvent = event.nativeKeyEvent
