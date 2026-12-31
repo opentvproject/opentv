@@ -11,7 +11,6 @@ import app.opentv.data.model.Profile
 import app.opentv.data.model.Recording
 import app.opentv.data.model.RecordingStatus
 import app.opentv.data.model.SourceKind
-import app.opentv.data.repo.migrateLiveHiddenCategories
 import app.opentv.data.repo.offLiveGroupKeys
 import app.opentv.recording.Nas
 import kotlinx.coroutines.flow.first
@@ -176,7 +175,7 @@ class SyncEngine(private val graph: ServiceLocator.Graph) {
             )
             // Apply them to this device's categories now. If none are synced yet, the migration waits for
             // the next catalogue sync or launch, and the rail does not show them until it has run.
-            migrateLiveHiddenCategories(graph.settings, graph.catalogRepository.liveCategories())
+            graph.catalogRepository.applyPendingLiveHides()
         }
         if (bundle.liveCategoryOrder.isNotEmpty()) {
             val merged = (bundle.liveCategoryOrder + graph.settings.liveCategoryOrder.value).distinct()
