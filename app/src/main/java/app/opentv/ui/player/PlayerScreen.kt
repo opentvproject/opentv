@@ -16,6 +16,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -1312,16 +1313,6 @@ fun PlayerScreen(
                     Spacer(Modifier.height(8.dp))
                 }
 
-                // One row, never wrapped: UP and DOWN change channels while it is open, so a remote
-                // could not get to a second one.
-                //
-                // On a television every chip has its full size, and the names that don't fit wait for
-                // the remote (see BarNames). In the hand, the whole row is scaled down by a single
-                // factor to fit the available width (see barScale). No per-label font switching: all
-                // icons, text and gaps shrink together, and the factor is computed from the longest
-                // label each chip can show so toggling a state (e.g. Favourite -> Remove favourite)
-                // never resizes the bar.
-                val labelStyle = MaterialTheme.typography.labelLarge
                 val chips = buildList {
                     val canShift = timeshiftEnabled || controller.isSeekable
                     if (canShift) {
@@ -1445,31 +1436,7 @@ fun PlayerScreen(
                     }
                 }
 
-                BoxWithConstraints {
-                    val scale = if (isTelevision) 1f else barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
-                    val named = if (isTelevision) barNames(chips, maxWidth, labelStyle) else chips.indices.toSet()
-                    Row(
-                        // Only moves when the bar is too long even at its smallest readable size, or
-                        // on a television without any names.
-                        modifier = Modifier.horizontalScroll(barScroll),
-                        horizontalArrangement = Arrangement.spacedBy(if (isTelevision) BAR_GAP_TELEVISION else BAR_GAP_BETWEEN * scale),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        chips.forEachIndexed { index, spec ->
-                            BarChip(
-                                icon = spec.icon,
-                                label = spec.label,
-                                selected = spec.selected,
-                                focusRequester = if (spec.focus) barFocus else null,
-                                iconTint = spec.tint,
-                                iconSize = if (isTelevision) BAR_ICON_TELEVISION else BAR_ICON * scale,
-                                scale = scale,
-                                named = index in named,
-                                onClick = spec.onClick,
-                            )
-                        }
-                    }
-                }
+                LiveToolbar(chips, barFocus, barScroll, isTelevision)
             }
         }
 
@@ -1897,7 +1864,7 @@ private fun OptionRow(
  * One control-bar button. [measureLabel] is the longest text this button may ever show. [plain]: an icon
  * that says it all, see [BarNames.Button.plain].
  */
-private data class ChipSpec(
+internal data class ChipSpec(
     val icon: ImageVector,
     val label: String,
     val selected: Boolean,
@@ -1907,6 +1874,50 @@ private data class ChipSpec(
     val plain: Boolean = false,
     val onClick: () -> Unit,
 )
+
+@Composable
+internal fun LiveToolbar(
+    chips: List<ChipSpec>,
+    barFocus: FocusRequester,
+    barScroll: ScrollState,
+    television: Boolean,
+) {
+    // One row, never wrapped: UP and DOWN change channels while it is open, so a remote
+    // could not get to a second one.
+    //
+    // On a television every chip has its full size, and the names that don't fit wait for
+    // the remote (see BarNames). In the hand, the whole row is scaled down by a single
+    // factor to fit the available width (see barScale). No per-label font switching: all
+    // icons, text and gaps shrink together, and the factor is computed from the longest
+    // label each chip can show so toggling a state (e.g. Favourite -> Remove favourite)
+    // never resizes the bar.
+    val labelStyle = MaterialTheme.typography.labelLarge
+    BoxWithConstraints {
+        val scale = if (television) 1f else barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
+        val named = if (television) barNames(chips, maxWidth, labelStyle) else chips.indices.toSet()
+        Row(
+            // Only moves when the bar is too long even at its smallest readable size, or
+            // on a television without any names.
+            modifier = Modifier.horizontalScroll(barScroll),
+            horizontalArrangement = Arrangement.spacedBy(if (television) BAR_GAP_TELEVISION else BAR_GAP_BETWEEN * scale),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            chips.forEachIndexed { index, spec ->
+                BarChip(
+                    icon = spec.icon,
+                    label = spec.label,
+                    selected = spec.selected,
+                    focusRequester = if (spec.focus) barFocus else null,
+                    iconTint = spec.tint,
+                    iconSize = if (television) BAR_ICON_TELEVISION else BAR_ICON * scale,
+                    scale = scale,
+                    named = index in named,
+                    onClick = spec.onClick,
+                )
+            }
+        }
+    }
+}
 
 /**
  * Uniform scale for the whole control bar: text widths are measured at the base style, fixed
