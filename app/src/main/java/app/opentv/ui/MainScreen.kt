@@ -396,19 +396,6 @@ fun MainScreen(
     // camera cutout at the sides and bottom here, and of the status bar above the content below.
     // A TV reports no insets, so nothing moves there.
     val navRailNeighbour = remember { NavRailNeighbour() }
-    // Only a search opened from this button should take focus back to the side menu.
-    // Signal the guide before its first list arrives, so it won't reclaim the highlight.
-    val searchEntry = remember { FocusRequester() }
-    val page = LocalLifecycleOwner.current.lifecycle
-    var fromRailSearch by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        if (fromRailSearch && isTelevision) {
-            fromRailSearch = false
-            navRailNeighbour.leadsAway = true
-            withFrameNanos { }
-            page.withStarted { runCatching { searchEntry.requestFocus() } }
-        }
-    }
     CompositionLocalProvider(LocalNavRailNeighbour provides navRailNeighbour) {
     Column(Modifier.fillMaxSize().then(searchKeys).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
       Row(Modifier.weight(1f).fillMaxWidth()) {
@@ -416,8 +403,8 @@ fun MainScreen(
             tabs = visibleTabs,
             current = tab,
             onSelect = { tab = it },
-            searchEntry = searchEntry,
-            onOpenSearch = { fromRailSearch = isTelevision; onOpenSearch() },
+            isTelevision = isTelevision,
+            onOpenSearch = onOpenSearch,
             onOpenSettings = onOpenSettings,
             onOpenProfiles = onOpenProfiles,
             activeProfileName = activeProfileName,
@@ -579,7 +566,7 @@ private fun CompactTabBar(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun NavRail(
-    searchEntry: FocusRequester,
+    isTelevision: Boolean,
     tabs: List<Tab>,
     current: Tab,
     onSelect: (Tab) -> Unit,
@@ -594,6 +581,19 @@ private fun NavRail(
 ) {
     // Expand whenever focus is anywhere inside the rail; collapse back to icons when it leaves.
     val neighbour = LocalNavRailNeighbour.current
+    // Only a search opened from this button should take focus back to the side menu.
+    // Signal the guide before its first list arrives, so it won't reclaim the highlight.
+    val searchEntry = remember { FocusRequester() }
+    val page = LocalLifecycleOwner.current.lifecycle
+    var fromRailSearch by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (fromRailSearch && isTelevision) {
+            fromRailSearch = false
+            neighbour.leadsAway = true
+            withFrameNanos { }
+            page.withStarted { runCatching { searchEntry.requestFocus() } }
+        }
+    }
     val expanded = neighbour.hasFocus
     val width by animateDpAsState(
         targetValue = when {
@@ -694,7 +694,11 @@ private fun NavRail(
 
         RailItem(
             Icons.Filled.Search, stringResource(R.string.nav_search), expanded, false, itemPadding,
-            onClick = onOpenSearch, modifier = Modifier.focusRequester(searchEntry),
+            onClick = {
+                fromRailSearch = isTelevision
+                onOpenSearch()
+            },
+            modifier = Modifier.focusRequester(searchEntry),
         )
         RailItem(Icons.Filled.Person, activeProfileName, expanded, false, itemPadding, onClick = onOpenProfiles)
         RailItem(
