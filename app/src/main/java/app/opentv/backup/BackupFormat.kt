@@ -352,7 +352,7 @@ object BackupCodec {
      * Whether a backup may carry a copy of [source]'s channels (#129). Only a playlist's: an Xtream or
      * Stalker list is fetched with the login anyway. With logins included, any playlist; without them,
      * only one the backup keeps whole because nothing in it looks like a login (a public list), since a
-     * paid provider's channel addresses usually carry the account in their path.
+     * paid provider's channel addresses usually carry the account in their path. See [withoutLogins], too.
      */
     fun mayCopyChannels(source: Source, includeCredentials: Boolean): Boolean =
         source.kind == SourceKind.M3U && (includeCredentials || isPublicPlaylist(source))
@@ -364,6 +364,25 @@ object BackupCodec {
     private fun isPublicPlaylist(source: Source): Boolean =
         source.kind == SourceKind.M3U && !SourceRepository.isLocal(source.url) && isPublicAddress(source.url) &&
             source.username.isNullOrEmpty() && source.password.isNullOrEmpty() && source.macAddress.isNullOrEmpty()
+
+    /**
+     * The [channels] of a playlist without those that have a login in their address, however harmless the address of the
+     * playlist itself is: on a home server it can be a provider's list all the same. They have it as a provider writes
+     * it (`…/user/password/123.ts`), or as a key that many of them share. Public streams have keys, too, each its own.
+     * A few of these are in any large public list. If it is much of one, the list is somebody's own, and nothing is left.
+     */
+    fun withoutLogins(channels: List<Channel>): List<Channel> {
+        fun addresses(channel: Channel) = listOfNotNull(channel.streamUrl, channel.catchupSource)
+        fun keys(channel: Channel) = addresses(channel)
+            .flatMapTo(HashSet()) { it.substringAfter("://").substringBefore('?').split('/').drop(1).filter(::looksLikeToken) }
+        val shared = channels.flatMap(::keys).groupingBy { it }.eachCount().filterValues { it > 1 && it * 10 > channels.size }.keys
+        val open = channels.filter { channel ->
+            addresses(channel).none { looksLikeItHasLogin(it) || PROVIDER_STREAM.containsMatchIn(it) } && keys(channel).none(shared::contains)
+        }
+        return if (open.size * 2 > channels.size) open else emptyList()
+    }
+
+    private val PROVIDER_STREAM = Regex("""^\w+://[^/?#]+/(live/|movie/|series/)?[^/?#]+/[^/?#]+/\d+(\.\w+)?([?#]|$)""", RegexOption.IGNORE_CASE)
 
     fun exportStream(channel: Channel) = BackupStream(
         streamId = channel.streamId,

@@ -33,6 +33,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.last
@@ -161,6 +162,90 @@ class HideByLanguageTest {
         assertThat(library.searchChannels("port", includeHidden = true).first()).hasSize(200)
     }
 
+    /** A word that thousands of titles have, most of them hidden, and those come first in the alphabet. */
+    @Test
+    fun `nor do they crowd out the visible ones of a common word`() = runBlocking<Unit> {
+        db.movies().upsertAll((1..2_500).map { film(it, "DE - The Port $it") } + film(9_000, "EN - The Port"))
+        db.series().upsertAll((1..2_500).map { show(it, "DE - The Port $it") } + show(9_000, "EN - The Port"))
+        db.channels().upsertAll((1..2_500).map { channel(it, "DE| The Port $it") } + channel(9_000, "UK| The Port"))
+        hide("de")
+        assertThat(library.searchMovies("the").first().map { it.name }).containsExactly("EN - The Port")
+        assertThat(library.searchSeries("the").first().map { it.name }).containsExactly("EN - The Port")
+        assertThat(library.searchChannels("the").first().map { it.name }).containsExactly("UK| The Port")
+    }
+
+    /** One channel in several countries' copies is one line in the guide. What is hidden isn't offered as another quality of it. */
+    @Test
+    fun `copies in a hidden language are no copies to choose from`() = runBlocking<Unit> {
+        db.sources().insert(Source(id = 2, name = "Second", kind = SourceKind.XTREAM, url = "http://2.example"))
+        fun copy(n: Int, name: String, quality: String, rank: Int, source: Long = 1) =
+            channel(n, name, favourite = true).copy(sourceId = source, groupKey = "harbour", qualityLabel = quality, qualityRank = rank)
+        val harbour = copy(1, "UK| Harbour HD", "HD", 2)
+        db.channels().upsertAll(
+            listOf(
+                harbour, copy(2, "DE| Harbour FHD", "FHD", 3), copy(3, "UK| Harbour SD", "SD", 1), copy(4, "DE| Harbour HD", "HD", 2),
+                copy(5, "UK| Harbour HD", "HD", 2, source = 2), copy(6, "DE| Harbour FHD", "FHD", 3, source = 2),
+                channel(7, "DE| Hafen", favourite = true),
+            ),
+        )
+        assertThat(library.variants(harbour).map { it.qualityLabel }).containsExactly("FHD", "HD", "SD").inOrder()
+        assertThat(library.recordSourceOptions(harbour).map { it.id }).containsExactly(2L, 6L).inOrder()
+        assertThat(library.observeFavouriteChannels().first()).hasSize(7)
+        hide("de")
+        assertThat(library.variants(harbour).map { it.id }).containsExactly(1L, 3L).inOrder()
+        assertThat(library.recordSourceOptions(harbour).map { it.id }).containsExactly(1L, 5L).inOrder()
+        // Starred with all its copies, back then. What was starred for itself stays.
+        assertThat(library.observeFavouriteChannels().first().map { it.id }).containsExactly(1L, 3L, 5L, 7L)
+        // Somebody who watches a German one all the same can choose among its copies as before.
+        assertThat(library.variants(copy(2, "DE| Harbour FHD", "FHD", 3)).map { it.qualityLabel }).containsExactly("FHD", "HD", "SD").inOrder()
+        assertThat(listOf(1L, 2L, 7L).filter { library.mayList(it) }).containsExactly(1L, 7L)
+
+        // Its star goes with that of the others. Else it would be left over among the favourites.
+        library.setChannelFavourite(1, false)
+        assertThat(library.observeFavouriteChannels().first().map { it.id }).containsExactly(3L, 5L, 7L)
+        listOf(3L, 5L).forEach { library.setChannelFavourite(it, false) }
+        assertThat(library.observeFavouriteChannels().first().map { it.id }).containsExactly(7L)
+        settings.setLanguageHidden("de", false)
+        assertThat(library.observeFavouriteChannels().first().map { it.id }).containsExactly(7L)
+    }
+
+    /** In the provider's own list every copy has a line of its own, and a star of its own. */
+    @Test
+    fun `without merging, every favourite stays`() = runBlocking<Unit> {
+        settings.setPlaylistMode(AppSettings.PlaylistMode.ORIGINAL)
+        try {
+            db.channels().upsertAll(
+                listOf(1 to "UK| Harbour", 2 to "DE| Harbour").map { (n, name) -> channel(n, name, favourite = true).copy(groupKey = "harbour") },
+            )
+            hide("de")
+            assertThat(library.observeFavouriteChannels().first().map { it.id }).containsExactly(1L, 2L)
+            library.setChannelFavourite(1, false)
+            assertThat(library.observeFavouriteChannels().first().map { it.id }).containsExactly(2L)
+        } finally {
+            settings.setPlaylistMode(AppSettings.PlaylistMode.MERGED)
+        }
+    }
+
+    @Test
+    fun `a film's other copies are offered without those in a hidden language`() = runBlocking<Unit> {
+        val films = listOf(film(1, "EN - Harbour (HD)"), film(2, "DE - Harbour (4K)"), film(3, "EN - Harbour (SD)"))
+        assertThat(library.copiesFor(films[0], films)).isEqualTo(films)
+        hide("de")
+        assertThat(library.copiesFor(films[0], films).map { it.streamId }).containsExactly("m1", "m3")
+        assertThat(library.copiesFor(films[1], films)).isEqualTo(films)
+    }
+
+    /** The app can open with the last channel, and then the player has no list yet. */
+    @Test
+    fun `the next channel, from one in a hidden language, is the next favourite`() = runBlocking<Unit> {
+        val hafen = channel(2, "DE| Hafen", favourite = true)
+        db.channels().upsertAll(listOf(channel(1, "UK| Quay"), hafen, channel(3, "UK| Pier"), channel(4, "UK| Port", favourite = true)))
+        assertThat(library.listedWith(hafen).map { it.id }).containsExactly(1L, 2L, 3L, 4L).inOrder()
+        hide("de")
+        assertThat(library.listedWith(hafen).map { it.id }).containsExactly(2L, 4L).inOrder()
+        assertThat(library.listedWith(channel(1, "UK| Quay")).map { it.id }).containsExactly(1L, 3L, 4L).inOrder()
+    }
+
     @Test
     fun `a category with nothing left in it goes, and comes back`() = runBlocking<Unit> {
         db.categories().upsertAll(
@@ -221,6 +306,33 @@ class HideByLanguageTest {
         assertThat(library.observeFilledCategories().first()).isEmpty()
     }
 
+    /** Back from a channel, or a film marked as a favourite: neither says anything new about the names. */
+    @Test
+    fun `names that are the same as last time are not gone through again`() = runBlocking<Unit> {
+        db.categories().upsertAll(listOf(category("1", "UK| News"), category("2", "FR| Infos")))
+        db.channels().upsertAll(listOf(channel(1, "Harbour News"), channel(2, "Infos du Port", "2")))
+        hide("fr")
+        val filled = library.observeFilledCategories()
+        assertThat(filled.first()).containsExactly("1|1")
+        fun readings() = queries.count { "sourceId, categoryId, name FROM channels" in it }
+        queries.clear()
+        for (star in listOf(true, false)) {
+            val updates = filled.produceIn(this)
+            try {
+                assertThat(withTimeout(20_000) { updates.receive() }).containsExactly("1|1")
+                db.channels().setFavourite(1, star)
+                delay(3_000)
+            } finally {
+                updates.cancel()
+            }
+        }
+        assertThat(readings()).isEqualTo(0)
+        // A new name is a reason.
+        db.channels().upsertAll(listOf(channel(3, "UK| Port", "2")))
+        filled.until(setOf("1|1", "1|2"))
+        assertThat(readings()).isEqualTo(1)
+    }
+
     @Test
     fun `nothing more is read as long as no language is hidden`() = runBlocking<Unit> {
         db.categories().upsertAll(listOf(category("1", "FR| Infos")))
@@ -279,6 +391,11 @@ class HideByLanguageTest {
         ).inOrder()
         // The one that is only a favourite still has neighbours: itself.
         assertThat(list.neighboursOf(2).map { it.id }).containsExactly(2L)
+
+        // One station with a copy in each language: the hidden one is out of it, though it has the star as well.
+        val copies = listOf(channel(5, "UK| Quay FM", favourite = true), channel(6, "FR| Quay FM", favourite = true).copy(qualityRank = 5)).map { it.copy(groupKey = "quay fm") }
+        val one = RadioList.of(copies, categories, ViewerRules(), merged = true, languages = library.observeHiddenLanguages(StreamKind.LIVE).first())
+        assertThat(one.sections.flatMap { it.stations }.flatMap { it.copies }.map { it.id }.distinct()).containsExactly(5L)
     }
 
     @Test

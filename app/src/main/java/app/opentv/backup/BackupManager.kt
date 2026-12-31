@@ -152,12 +152,9 @@ class BackupManager(
                 includesCredentials = includeCredentials,
                 sources = sources.map { source ->
                     val exported = BackupCodec.exportSource(source, includeCredentials)
-                    if (!BackupCodec.mayCopyChannels(source, includeCredentials)) exported
-                    else exported.copy(
-                        streams = db.channels().forSource(source.id)
-                            .sortedBy { it.sortIndex }
-                            .map(BackupCodec::exportStream),
-                    )
+                    if (!BackupCodec.mayCopyChannels(source, includeCredentials)) return@map exported
+                    val channels = db.channels().forSource(source.id).sortedBy { it.sortIndex }
+                    exported.copy(streams = (if (includeCredentials) channels else BackupCodec.withoutLogins(channels)).map(BackupCodec::exportStream))
                 },
                 feeds = feeds,
                 preferences = BackupCodec.exportPreferences(settings.rawPreferences(), includeCredentials),

@@ -1952,7 +1952,7 @@ class VodViewModel(app: Application) : AndroidViewModel(app) {
 
         val fragment = app.opentv.data.work.DownloadSizes.nameFragment(movie.name) ?: return@flow
         val siblings = runCatching {
-            withContext(Dispatchers.IO) { graph.database.movies().search(fragment, 400).first() }
+            withContext(Dispatchers.IO) { graph.catalogRepository.copiesFor(movie, graph.database.movies().search(fragment, 400).first()) }
         }.getOrDefault(emptyList())
         val variants = graph.catalogRepository.collapseVariants(siblings)
             .firstOrNull { group -> group.variants.any { it.movie.id == movie.id } }

@@ -14,6 +14,7 @@ import app.opentv.data.model.shownName
 import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.HiddenLanguages
+import app.opentv.data.repo.LanguageFilter
 import app.opentv.data.repo.ViewerRules
 import app.opentv.data.repo.inFavouriteOrder
 import app.opentv.data.repo.liveGroupKey
@@ -93,8 +94,11 @@ data class RadioList(val sections: List<RadioSection>) {
             languages: HiddenLanguages? = null,
         ): RadioList {
             fun isHidden(channel: Channel) = languages?.hides(channel) == true
+            val open = channels.filter(rules.over(categories)::shows)
             // One in a hidden language is still among the favourites, but not in its category.
-            val shown = channels.filter(rules.over(categories)::shows).filter { it.favourite || !isHidden(it) }
+            val starred = open.filter { it.favourite }.let { all -> if (merged && languages != null) LanguageFilter.favourites(all, languages) else all }
+                .mapTo(HashSet()) { it.id }
+            val shown = open.filter { it.id in starred || !isHidden(it) }
             if (shown.isEmpty()) return EMPTY
             val stations = if (merged) {
                 shown.groupBy { it.groupKey.ifEmpty { "#${it.id}" } }.values

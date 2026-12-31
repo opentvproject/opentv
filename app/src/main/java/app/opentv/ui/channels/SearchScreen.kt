@@ -209,8 +209,9 @@ fun SearchScreen(
                         }
                     }
                 }
-                // The same film can be there once for every language it was dubbed in.
-                if (languages.all.size > 1) {
+                // The same film can be there once for every language it was dubbed in. A choice from an earlier search
+                // can be the only language here, and leave out films that don't tell theirs: it has to be there to undo.
+                if (languages.all.size > 1 || language != null) {
                     item(key = "languages") {
                         LazyRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             item(key = "all") { ChoiceChip(language == null, { chosenLanguage = null }, stringResource(R.string.vod_all)) }

@@ -92,7 +92,8 @@ fun AddSourceScreen(
     val isTelevision = appMode == AppSettings.AppMode.TV
     // Editing an existing provider always uses the direct form (the fields are pre-filled, and there
     // is nothing to pair); only a fresh add on a TV offers the phone-pairing QR first.
-    var usePhone by remember { mutableStateOf(isTelevision && editingSourceId == null) }
+    // Kept, like all that a playlist needs below: while its file is being chosen, a small device closes the app.
+    var usePhone by rememberSaveable { mutableStateOf(isTelevision && editingSourceId == null) }
     // What the form opens on when the pairing screen is left for it.
     var startKind by remember { mutableStateOf(SourceKind.XTREAM) }
     // A server that couldn't be signed in to with what the phone sent, and why.
@@ -147,8 +148,10 @@ fun AddSourceScreen(
     val existing = remember(editingSourceId, ui.sources) {
         editingSourceId?.let { id -> ui.sources.firstOrNull { it.id == id } }
     }
+    // When the app starts again on this page, the list isn't there yet. Then what is kept waits for it as well.
+    if (editingSourceId != null && existing == null) return
 
-    var kind by remember(existing?.id) { mutableStateOf(existing?.kind ?: startKind) }
+    var kind by rememberSaveable(existing?.id) { mutableStateOf(existing?.kind ?: startKind) }
     // The row a first attempt left behind when the provider couldn't be loaded, so that trying
     // again with a corrected password changes that one instead of adding another.
     var savedId by rememberSaveable { mutableLongStateOf(0L) }
@@ -156,12 +159,12 @@ fun AddSourceScreen(
         val again = if (draft.id == 0L) draft.copy(id = savedId) else draft
         viewModel.saveAndSync(again, adding = editingSourceId == null, onSaved = { savedId = it }) { ok -> if (ok) onFinished() }
     }
-    var name by remember(existing?.id) { mutableStateOf(existing?.name ?: "") }
-    var url by remember(existing?.id) { mutableStateOf(existing?.url ?: "") }
+    var name by rememberSaveable(existing?.id) { mutableStateOf(existing?.name ?: "") }
+    var url by rememberSaveable(existing?.id) { mutableStateOf(existing?.url ?: "") }
     var username by remember(existing?.id) { mutableStateOf(existing?.username ?: "") }
     var password by remember(existing?.id) { mutableStateOf(existing?.password ?: "") }
     var mac by remember(existing?.id) { mutableStateOf(existing?.macAddress ?: "") }
-    var epgUrl by remember(existing?.id) { mutableStateOf(existing?.epgUrl ?: "") }
+    var epgUrl by rememberSaveable(existing?.id) { mutableStateOf(existing?.epgUrl ?: "") }
     var showAdvanced by remember { mutableStateOf(false) }
     var userAgent by remember(existing?.id) { mutableStateOf(existing?.userAgent ?: Source.DEFAULT_USER_AGENT) }
     var timezone by remember(existing?.id) { mutableStateOf(existing?.timezone ?: "") }

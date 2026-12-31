@@ -14,11 +14,14 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
 import app.opentv.data.remote.ROWS_AT_A_TIME
+import app.opentv.data.repo.CatalogRepository
 import app.opentv.data.repo.VodFailure
 import app.opentv.testing.TestCatalog
 import com.google.common.truth.Truth.assertThat
 import java.io.IOException
+import kotlinx.coroutines.flow.produceIn
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -110,6 +113,33 @@ class TitlesStoredInPartsTest {
         assertThat(report.series).isNull()
         assertThat(storedByThen).isEqualTo(ROWS_AT_A_TIME + 300)
         assertThat(db.series().all().map { it.name }).containsExactly("Harbour Lights")
+    }
+
+    /** What hiding a language comes to is remembered for as long as the names are the same. */
+    @Test
+    fun `a refresh that brings nothing but another name counts where a language is hidden`() = runBlocking<Unit> {
+        val settings = AppSettings.get(ApplicationProvider.getApplicationContext())
+        answers[""] = { """{"user_info":{"auth":1,"status":"Active"}}""" }
+        fun bring(language: String) {
+            for (kind in listOf("live", "vod", "series")) answers["get_${kind}_categories"] = { categories("1") }
+            answers["get_live_streams"] = { list(listOf("""{"stream_id":1,"name":"$language| Harbour","category_id":"1"}""")) }
+            answers["get_vod_streams"] = { list(listOf(film(1, "$language - Harbour"))) }
+            answers["get_series"] = { """[{"series_id":1,"name":"$language - Harbour Lights","category_id":"1"}]""" }
+        }
+        bring("FR")
+        assertThat(catalog.repository.sync(source, 1)).isInstanceOf(CatalogRepository.SyncResult.Success::class.java)
+        settings.setLanguageHidden("fr", true)
+        val emptied = StreamKind.entries.map { catalog.repository.observeEmptiedCategories(it).produceIn(this) }
+        try {
+            for (keys in emptied) assertThat(withTimeout(20_000) { keys.receive() }).containsExactly("7|1")
+            bring("UK")
+            catalog.repository.sync(source, 2)
+            for (keys in emptied) assertThat(withTimeout(20_000) { keys.receive() }).isEmpty()
+        } finally {
+            emptied.forEach { it.cancel() }
+            settings.setLanguageHidden("fr", false)
+            settings.guideCache.edit().clear().commit()
+        }
     }
 
     @Test

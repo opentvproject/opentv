@@ -26,29 +26,24 @@ import org.robolectric.annotation.Config
 class GuideProgrammeFocusTest {
     @get:Rule val screen = ComposeScreen()
 
-    private fun press(key: Int) {
-        val at = SystemClock.uptimeMillis()
-        screen.activity.dispatchKeyEvent(KeyEvent(at, at, KeyEvent.ACTION_DOWN, key, 0))
-        screen.activity.dispatchKeyEvent(KeyEvent(at, at + 15, KeyEvent.ACTION_UP, key, 0))
-        screen.settle()
+    private val slot = 30 * 60_000L
+    private val shows = List(5) { i ->
+        Programme(
+            id = i + 1L, feedId = 1, epgChannelId = "one",
+            startUtcMillis = i * slot, endUtcMillis = (i + 1) * slot, title = "Show $i",
+        )
     }
+    private val start = mutableStateOf(0L)
+    private val schedule = mutableStateOf(shows)
+    private var focused = ""
+    private var opened = ""
 
-    @Test fun movingTheWindowAndDroppingAnExpiredShowKeepsTheFocusedProgramme() {
+    /** The guide of one channel, with the highlight on the channel. */
+    private fun open() {
         val channel = Channel(
             id = 1, sourceId = 1, streamId = "one", name = "One", categoryId = null, logoUrl = null,
             epgChannelId = "one", number = 1, streamUrl = "http://127.0.0.1:9/one",
         )
-        val slot = 30 * 60_000L
-        val shows = List(5) { i ->
-            Programme(
-                id = i + 1L, feedId = 1, epgChannelId = "one",
-                startUtcMillis = i * slot, endUtcMillis = (i + 1) * slot, title = "Show $i",
-            )
-        }
-        val start = mutableStateOf(0L)
-        val schedule = mutableStateOf(shows)
-        var focused = ""
-        var opened = ""
         screen.show {
             OpenTvTheme {
                 val row = ChannelsViewModel.Row(channel, listOf(channel), null, null, schedule.value)
@@ -63,17 +58,59 @@ class GuideProgrammeFocusTest {
             }
         }
         screen.until("channel focused") { focused == "One" }
+    }
+
+    /** Half an hour goes by. The clock can tick before the updated query arrives. */
+    private fun halfAnHourLater() {
+        start.value += slot
+        screen.settle()
+        schedule.value = schedule.value.drop(1)
+        screen.settle()
+    }
+
+    private fun press(key: Int) {
+        val at = SystemClock.uptimeMillis()
+        screen.activity.dispatchKeyEvent(KeyEvent(at, at, KeyEvent.ACTION_DOWN, key, 0))
+        screen.activity.dispatchKeyEvent(KeyEvent(at, at + 15, KeyEvent.ACTION_UP, key, 0))
+        screen.settle()
+    }
+
+    @Test fun movingTheWindowAndDroppingAnExpiredShowKeepsTheFocusedProgramme() {
+        open()
         repeat(3) { press(KeyEvent.KEYCODE_DPAD_RIGHT) }
         assertThat(focused).isEqualTo("Show 2")
 
-        // The clock can tick before the updated query arrives.
-        start.value = slot
-        screen.settle()
-        schedule.value = shows.drop(1)
+        halfAnHourLater()
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        assertThat(opened).isEqualTo("Show 2")
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        assertThat(focused).isEqualTo("Show 3")
+    }
+
+    /** What is on now is where Right leads to from a channel, and the guide is left open on it for hours. */
+    @Test fun whenTheFocusedProgrammeEndsTheNextOneIsFocused() {
+        open()
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        assertThat(focused).isEqualTo("Show 0")
+
+        halfAnHourLater()
+        assertThat(focused).isEqualTo("Show 1")
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        assertThat(opened).isEqualTo("Show 1")
+
+        halfAnHourLater()
+        assertThat(focused).isEqualTo("Show 2")
+        // Nor is it lost when a refresh of the guide brings the same show at another time.
+        schedule.value = schedule.value.map { if (it.title == "Show 2") it.copy(startUtcMillis = it.startUtcMillis + 60_000) else it }
         screen.settle()
         press(KeyEvent.KEYCODE_DPAD_CENTER)
         assertThat(opened).isEqualTo("Show 2")
         press(KeyEvent.KEYCODE_DPAD_RIGHT)
         assertThat(focused).isEqualTo("Show 3")
+        halfAnHourLater()
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        assertThat(opened).isEqualTo("Show 3")
+        press(KeyEvent.KEYCODE_DPAD_LEFT)
+        assertThat(focused).isEqualTo("One")
     }
 }

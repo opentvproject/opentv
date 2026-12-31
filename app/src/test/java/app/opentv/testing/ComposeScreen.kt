@@ -147,9 +147,10 @@ class ComposeScreen : ExternalResource() {
         settle()
     }
 
-    /** The words on what a remote is on. In touch mode, buttons don't take the highlight. */
-    fun highlighted(): List<String> = nodes().filter { it.config.getOrNull(SemanticsProperties.Focused) == true }
-        .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
+    /** The words on what a remote is on, or what a screen reader calls it. In touch mode, buttons don't take the highlight. */
+    fun highlighted(): List<String> = nodes().map { it.config }.filter { it.getOrNull(SemanticsProperties.Focused) == true }.flatMap { config ->
+        config.getOrNull(SemanticsProperties.Text)?.map { it.text } ?: config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
+    }
 
     /** Whether the button that says [text] can be pressed. */
     fun enabled(text: String): Boolean = SemanticsProperties.Disabled !in saying(text).config

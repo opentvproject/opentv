@@ -53,11 +53,16 @@ internal fun PlaylistFileButton(onChosen: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     val files = remember { PlaylistFiles(context) }
     var found by remember { mutableStateOf<List<File>?>(null) }
+    val button = remember { FocusRequester() }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { chosen ->
-        if (chosen != null) scope.launch {
-            val address = files.addressOf(chosen)
-            if (address != null) onChosen(address)
-            else Toast.makeText(context, R.string.onboarding_playlist_unreadable, Toast.LENGTH_LONG).show()
+        scope.launch {
+            if (chosen != null) {
+                val address = files.addressOf(chosen)
+                if (address != null) onChosen(address)
+                else Toast.makeText(context, R.string.onboarding_playlist_unreadable, Toast.LENGTH_LONG).show()
+            }
+            // Where OpenTV had to start again behind the file picker, a remote has no highlight any more.
+            runCatching { button.requestFocus() }
         }
     }
     fun browse(): Boolean = files.hasPicker() &&
@@ -74,6 +79,7 @@ internal fun PlaylistFileButton(onChosen: (String) -> Unit) {
                 if (here.isNotEmpty() || !browse()) found = here
             }
         },
+        modifier = Modifier.focusRequester(button),
     ) {
         Icon(Icons.Filled.FolderOpen, contentDescription = stringResource(R.string.onboarding_playlist_choose))
     }

@@ -6,6 +6,7 @@
 package app.opentv.data.repo
 
 import android.util.Log
+import app.opentv.BuildConfig
 import app.opentv.core.AppSettings
 import app.opentv.core.ReusedRegex
 import app.opentv.core.SearchFold
@@ -219,7 +220,7 @@ class CatalogRepository(
 
     /** What the names of the categories say about the language of what is in them, by [AppSettings.categoryKey]. */
     fun observeCategoryLanguages(kind: StreamKind): Flow<Map<String, String>> =
-        categoryDao.observe(kind).map { LanguageFilter.categoryLanguages(it) }.distinctUntilChanged()
+        categoryDao.observe(kind).map { LanguageFilter.categoryLanguages(it) }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     private suspend fun hiddenLanguages(kind: StreamKind): HiddenLanguages? = observeHiddenLanguages(kind).first()
 
@@ -283,7 +284,8 @@ class CatalogRepository(
      * aren't there before somebody wants to see them.
      *
      * Going through all the names takes a small device seconds, and the app can't start before it knows this. So
-     * the first answer is the one from the last time, and it is looked into again once the start is over.
+     * the first answer is the one from the last time, and it is looked into again once the start is over. That is
+     * only worth it for other names: a star, or a film's page that was opened, is a change to the table as well.
      */
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     fun observeEmptiedCategories(kind: StreamKind): Flow<Set<String>> =
@@ -300,11 +302,25 @@ class CatalogRepository(
             combine(changes.debounce { if (waits) SETTLED_MILLIS else 0L.also { waits = true } }, observeCategoryLanguages(kind)) { _, languages ->
                 HiddenLanguages(hidden, languages, areChannels = kind == StreamKind.LIVE)
             }.mapLatest { languages ->
-                val leftovers = LanguageFilter.Leftovers(languages)
-                eachPage(kind, listed = false, leftovers::add)
-                leftovers.emptied().also { settings.setEmptiedCategories(kind, hidden, it) }
+                val names = "${languages.hashCode()} ${namesMark(kind)}"
+                settings.emptiedCategories(kind, hidden, names) ?: run {
+                    val leftovers = LanguageFilter.Leftovers(languages)
+                    eachPage(kind, listed = false, leftovers::add)
+                    leftovers.emptied().also { settings.setEmptiedCategories(kind, hidden, it, names) }
+                }
             }.onStart { if (known != null) emit(known) }
         }.distinctUntilChanged().flowOn(Dispatchers.Default)
+
+    /** Another one than before if there can be other names among the [kind] since, or in other categories, or an app that reads them differently. */
+    private suspend fun namesMark(kind: StreamKind): String {
+        val version = settings.namesVersion(kind)
+        val rows = when (kind) {
+            StreamKind.LIVE -> channelDao.languageRowsMark()
+            StreamKind.MOVIE -> movieDao.languageRowsMark()
+            StreamKind.SERIES -> seriesDao.languageRowsMark()
+        }
+        return "$rows $version ${BuildConfig.VERSION_CODE}"
+    }
 
     fun observeChannels(sourceId: Long? = null, categoryId: String? = null): Flow<List<Channel>> =
         channelDao.observe(sourceId, categoryId).langFilteredChannels()
@@ -320,11 +336,16 @@ class CatalogRepository(
     fun observeChannelsInIncludingHidden(sourceId: Long?, categoryIds: List<String>): Flow<List<Channel>> =
         channelDao.observeInCategoriesIncludingHidden(sourceId, categoryIds)
 
-    /** Favourite channels, in the user's own order where they have set one. */
+    /** Favourite channels, in the user's own order where they have set one. See [LanguageFilter.favourites]. */
     fun observeFavouriteChannels(): Flow<List<Channel>> =
-        channelDao.observeFavourites().combine(settings.favouriteOrder) { favourites, order ->
+        channelDao.observeFavourites().hidingLanguages(StreamKind.LIVE) { favourites, hidden ->
+            if (isMerged) LanguageFilter.favourites(favourites, hidden) else favourites
+        }.combine(settings.favouriteOrder) { favourites, order ->
             favourites.inFavouriteOrder(order)
         }
+
+    /** Whether the copies of a channel are one line in the lists, and not one each as in the provider's own. */
+    private val isMerged get() = settings.playlistMode.value != AppSettings.PlaylistMode.ORIGINAL
 
     /** Every radio station that isn't hidden, whatever its category. */
     fun observeRadioStations(): Flow<List<Channel>> = channelDao.observeRadio()
@@ -370,6 +391,16 @@ class CatalogRepository(
     suspend fun listedFavourites(): List<Channel> = listed(observeFavouriteChannels())
 
     /**
+     * What the buttons for the next channel go through when [channel] was opened without a list: those of its provider.
+     * Or the favourites, for one that is only listed there, because its language is hidden.
+     */
+    suspend fun listedWith(channel: Channel): List<Channel> {
+        val listed = onceEach(listedChannels(channel.sourceId), channel)
+        if (listed.any { it.id == channel.id }) return listed
+        return onceEach(listedFavourites(), channel).takeIf { favourites -> favourites.any { it.id == channel.id } } ?: listed
+    }
+
+    /**
      * [channels] the way a list shows them: once each, however many copies the provider has, unless the
      * viewer wants the provider's own list. [onScreen] stands for its copies, the best quality for others.
      */
@@ -386,8 +417,9 @@ class CatalogRepository(
         val languages = hiddenLanguages(StreamKind.LIVE)
         if (rules.off.isEmpty() && rules.behindPin.isEmpty && languages == null) return true
         val channel = channel(channelId) ?: return false
-        // The favourites are listed whatever their language.
-        return rules.over(everyLiveCategory()).lists(channel) && (channel.favourite || languages?.hides(channel) != true)
+        if (!rules.over(everyLiveCategory()).lists(channel)) return false
+        // A favourite can be listed whatever its language.
+        return languages?.hides(channel) != true || (channel.favourite && observeFavouriteChannels().first().any { it.id == channel.id })
     }
 
     /**
@@ -428,11 +460,11 @@ class CatalogRepository(
 
     private fun searchChannels(query: String, includeHidden: Boolean, rules: Flow<VisibleChannels?>): Flow<List<Channel>> {
         val matches = SearchFold.matcher(query)
-        return combine(
-            channelDao.searchLoose(SearchFold.likePattern(query), query.trim(), includeHidden, SEARCH_LOOSE_LIMIT),
-            rules,
-            hiddenLanguagesIn(StreamKind.LIVE, includeHidden),
-        ) { rows, visible, languages ->
+        return hiddenLanguagesIn(StreamKind.LIVE, includeHidden).flatMapLatest { languages ->
+            combine(channelDao.searchLoose(SearchFold.likePattern(query), query.trim(), includeHidden, looseLimit(languages)), rules) { rows, visible ->
+                Triple(rows, visible, languages)
+            }
+        }.map { (rows, visible, languages) ->
             val context = currentCoroutineContext()
             val ids = rows.asSequence()
                 .onEach { context.ensureActive() }
@@ -449,6 +481,9 @@ class CatalogRepository(
         }.flowOn(Dispatchers.Default)
     }
 
+    /** With languages hidden, all the first thousands of a common word can be in one of them. */
+    private fun looseLimit(hidden: HiddenLanguages?) = if (hidden == null) SEARCH_LOOSE_LIMIT else SEARCH_LOOSE_LIMIT * 10
+
     /** Search has a box for what is hidden. With that ticked, no language is left out. */
     private fun hiddenLanguagesIn(kind: StreamKind, includeHidden: Boolean): Flow<HiddenLanguages?> =
         if (includeHidden) flowOf(null) else observeHiddenLanguages(kind)
@@ -460,9 +495,10 @@ class CatalogRepository(
         val matches = SearchFold.matcher(query)
         return whenSectionOn(settings.moviesEnabled) {
             (if (includeHiddenCategories) flowOf("") else observeClosedTitles(StreamKind.MOVIE))
-                .flatMapLatest { closed ->
-                    movieDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, SEARCH_LOOSE_LIMIT)
-                        .combine(hiddenLanguagesIn(StreamKind.MOVIE, includeHiddenCategories)) { rows, languages ->
+                .combine(hiddenLanguagesIn(StreamKind.MOVIE, includeHiddenCategories), ::Pair)
+                .flatMapLatest { (closed, languages) ->
+                    movieDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, looseLimit(languages))
+                        .map { rows ->
                             val context = currentCoroutineContext()
                             val ids = rows.asSequence().onEach { context.ensureActive() }
                                 .filter { matches(it.name) && languages?.hides(it.sourceId, it.categoryId, it.name) != true }
@@ -481,9 +517,10 @@ class CatalogRepository(
         val matches = SearchFold.matcher(query)
         return whenSectionOn(settings.seriesEnabled) {
             (if (includeHiddenCategories) flowOf("") else observeClosedTitles(StreamKind.SERIES))
-                .flatMapLatest { closed ->
-                    seriesDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, SEARCH_LOOSE_LIMIT)
-                        .combine(hiddenLanguagesIn(StreamKind.SERIES, includeHiddenCategories)) { rows, languages ->
+                .combine(hiddenLanguagesIn(StreamKind.SERIES, includeHiddenCategories), ::Pair)
+                .flatMapLatest { (closed, languages) ->
+                    seriesDao.searchLoose(SearchFold.likePattern(query), query.trim(), closed, looseLimit(languages))
+                        .map { rows ->
                             val context = currentCoroutineContext()
                             val ids = rows.asSequence().onEach { context.ensureActive() }
                                 .filter { matches(it.name) && languages?.hides(it.sourceId, it.categoryId, it.name) != true }
@@ -1118,8 +1155,17 @@ class CatalogRepository(
         return if (parts.size == 2 && parts[0] == "movie") parts[1].toLongOrNull() else null
     }
 
-    suspend fun setChannelFavourite(id: Long, favourite: Boolean) =
+    /**
+     * Puts the star on this channel, or takes it off. Its copies in a hidden language aren't in sight, and would turn up
+     * among the favourites as soon as they are the only ones with a star. So theirs goes with it.
+     */
+    suspend fun setChannelFavourite(id: Long, favourite: Boolean) {
         channelDao.setFavourite(id, favourite)
+        if (favourite || !isMerged) return
+        val languages = hiddenLanguages(StreamKind.LIVE) ?: return
+        val channel = channelDao.byId(id)?.takeIf { it.groupKey.isNotEmpty() } ?: return
+        channelDao.variantsInGroup(channel.groupKey).filter { it.favourite && languages.hides(it) }.forEach { channelDao.setFavourite(it.id, false) }
+    }
 
     /** Takes the star off the favourites that are only listed as another one's double, see [doubled]. */
     suspend fun removeDoubledFavourites() {
@@ -1463,6 +1509,7 @@ class CatalogRepository(
         val (stored, skipped) = channels.splitOffCategories(source.id)
         val rows = normalized(stored, categoryNames)
         channelDao.replaceCatalogue(source.id, rows, nowUtcMillis, skipped)
+        settings.namesStored(StreamKind.LIVE)
         lockEveryCopy()
         sourceDao.markCatalogSynced(source.id, nowUtcMillis)
         return stored.size
@@ -1549,7 +1596,10 @@ class CatalogRepository(
             ask = { categoryId, onPart -> api.movies(source, categoryId, onPart) },
             idOf = { it.streamId },
             filedUnder = { film, categoryId -> if (film.categoryId == null) film.copy(categoryId = categoryId) else film },
-            store = { movieDao.store(source.id, it) },
+            store = {
+                movieDao.store(source.id, it)
+                settings.namesStored(StreamKind.MOVIE)
+            },
             label = "movies for source ${source.id}",
         )
         moviesFailure?.let { Log.w(TAG, "Movies failed for source ${source.id}: $it") }
@@ -1565,7 +1615,10 @@ class CatalogRepository(
             ask = { categoryId, onPart -> api.series(source, categoryId, onPart) },
             idOf = { it.seriesId },
             filedUnder = { show, categoryId -> if (show.categoryId == null) show.copy(categoryId = categoryId) else show },
-            store = { seriesDao.store(source.id, it) },
+            store = {
+                seriesDao.store(source.id, it)
+                settings.namesStored(StreamKind.SERIES)
+            },
             label = "series for source ${source.id}",
         )
         seriesFailure?.let { Log.w(TAG, "Series failed for source ${source.id}: $it") }
@@ -1829,8 +1882,23 @@ class CatalogRepository(
     suspend fun variants(channel: Channel): List<Channel> {
         if (settings.playlistMode.value == AppSettings.PlaylistMode.ORIGINAL) return listOf(channel)
         if (channel.groupKey.isEmpty()) return listOf(channel)
+        return distinctByQuality(copiesOf(channel)).ifEmpty { listOf(channel) }
+    }
+
+    /**
+     * Every copy of this channel, best first, but for those in a hidden language: a channel is one line in the guide
+     * whatever countries its copies are for. Somebody who watches one in such a language all the same gets them all.
+     */
+    private suspend fun copiesOf(channel: Channel): List<Channel> {
         val all = channelDao.variantsInGroup(channel.groupKey)
-        return distinctByQuality(all).ifEmpty { listOf(channel) }
+        val languages = hiddenLanguages(StreamKind.LIVE)?.takeUnless { it.hides(channel) } ?: return all
+        return all.filterNot(languages::hides)
+    }
+
+    /** The same for films: [found] without those in a hidden language, unless [film] itself is in one. */
+    suspend fun copiesFor(film: Movie, found: List<Movie>): List<Movie> {
+        val languages = hiddenLanguages(StreamKind.MOVIE)?.takeUnless { it.hides(film) } ?: return found
+        return found.filterNot(languages::hides)
     }
 
     /**
@@ -1841,7 +1909,7 @@ class CatalogRepository(
      */
     suspend fun recordSourceOptions(channel: Channel): List<Channel> = withContext(Dispatchers.IO) {
         if (channel.groupKey.isEmpty()) return@withContext listOf(channel)
-        channelDao.variantsInGroup(channel.groupKey)
+        copiesOf(channel)
             .groupBy { it.sourceId }
             .map { (_, chans) -> chans.maxByOrNull { it.qualityRank } ?: chans.first() }
             .sortedByDescending { it.sourceId == channel.sourceId }

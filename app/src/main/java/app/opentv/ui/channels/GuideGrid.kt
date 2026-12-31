@@ -45,6 +45,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -112,6 +113,7 @@ import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -1001,15 +1003,25 @@ private fun GuideRow(
                         density = density,
                     )
                 }
+                val blockKeys = remember { BlockKeys() }
+                val heir = remember(programmes) { blockKeys.follow(programmes, focusedSlot) }
+                SideEffect {
+                    // The block has never lost the highlight, so nothing else tells what is highlighted now.
+                    if (heir != null && focusedSlot == heir.after) {
+                        focusedSlot = heir.slot
+                        onProgrammeFocus(heir.programme)
+                    }
+                }
                 val focusedBlock = remember(programmes, focusedSlot) {
-                    focusedSlot?.let { slot -> programmes.indexOfFirst(slot::matches) } ?: -1
+                    val slot = heir?.takeIf { it.after == focusedSlot }?.slot ?: focusedSlot
+                    slot?.let { programmes.indexOfFirst(it::matches) } ?: -1
                 }
                 val shown = remember(slots, span, focusedBlock) { GuideStrip.toCompose(slots, span, focusedBlock) }
                 Box(Modifier.widthPx(GuideStrip.totalWidthPx(slots)).fillMaxHeight()) {
                     for (block in shown) {
                         val programme = programmes[block.index]
-                        val slot = ProgrammeSlot(programme.feedId, programme.epgChannelId, programme.startUtcMillis)
-                        key(slot) {
+                        val slot = ProgrammeSlot(programme)
+                        key(blockKeys.of(slot)) {
                             val isNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
                             ProgrammeBlock(
                                 title = programme.title,
@@ -1039,8 +1051,47 @@ private fun GuideRow(
 // The unique key used by the guide database. When the window advances, the same
 // broadcast can move both in pixels and in the list as expired programmes drop out.
 private data class ProgrammeSlot(val feedId: Long, val channelId: String, val start: Long) {
+    constructor(p: Programme) : this(p.feedId, p.epgChannelId, p.startUtcMillis)
+
     fun matches(p: Programme) =
         p.feedId == feedId && p.epgChannelId == channelId && p.startUtcMillis == start
+}
+
+/**
+ * What the blocks of a row are known by to Compose: each by its programme, so that the highlight stays on it wherever
+ * the window moves it to. When the one with the highlight has ended and is gone from the row, the programme nearest
+ * to it takes over its block, and the highlight with it. To move the highlight afterwards would be too late: it is
+ * out of the guide by then, and the next press of a button starts from somewhere else.
+ */
+private class BlockKeys {
+    /** [programme] is highlighted in the block that goes by [key], [after] another one. */
+    class Heir(val programme: Programme, val after: ProgrammeSlot, val key: ProgrammeSlot) {
+        val slot = ProgrammeSlot(programme)
+    }
+
+    private var heir: Heir? = null
+
+    fun of(slot: ProgrammeSlot): ProgrammeSlot = heir?.let { heir ->
+        when (slot) {
+            heir.slot -> heir.key
+            // The programme that had it is back, with the window: no two blocks may go by the same one.
+            heir.key -> heir.slot
+            else -> slot
+        }
+    } ?: slot
+
+    /** The row has [programmes] now, and [highlighted] had the highlight until then. Who has taken over a block, if anyone. */
+    fun follow(programmes: List<Programme>, highlighted: ProgrammeSlot?): Heir? {
+        if (highlighted == null) {
+            heir = null
+        } else if (programmes.none(highlighted::matches)) {
+            heir = programmes.minByOrNull { abs(it.startUtcMillis - highlighted.start) }?.let { Heir(it, highlighted, of(highlighted)) }
+        } else if (highlighted != heir?.slot) {
+            // Otherwise it goes on by the key it has taken over: with its own, its block would be made anew.
+            heir = null
+        }
+        return heir
+    }
 }
 
 @Composable

@@ -49,9 +49,9 @@ OpenTV has no marketing budget. A few minutes of your time makes a real differen
   TestFlight app, open the link on your device, and add your own provider. Report what you find
   [here](https://github.com/opentvproject/opentv/issues/new/choose) or with TestFlight's
   "Send Beta Feedback".
-- **Test the new version and report what breaks.** Try 0.15 on your TV box or phone and
+- **Test the newest version and report what breaks.** Try it on your TV box or phone and
   [open an issue](https://github.com/opentvproject/opentv/issues/new/choose) with your device and
-  what happened. Every bug fixed in 0.15 came from a report like that.
+  what happened. Most fixes start as a report like that.
 - **Star this repository** and mention OpenTV wherever people ask for an IPTV player.
 - **Translate.** OpenTV speaks 31 languages; corrections from native speakers are very welcome.
 
@@ -94,8 +94,8 @@ keep it alive. That is the entire point.
 - **Stremio add-ons** you bring yourself — browse their lists, and play what they give links for
 - **Radio** in a tab of its own, playing on with the screen off, and **Sports**: every match in your
   guide, day by day
-- **Favourites, categories, hide channels, search**, picture-in-picture, aspect control, and
-  hand-off to an external player
+- **Favourites, categories, search**, hiding channels, categories or whole languages, picture-in-picture,
+  aspect control, and hand-off to an external player
 - **Free sync between your own devices** — favourites, watch history and NAS recordings, over
   your wifi or Tailscale, with no server of ours; or copy everything to a new device, logins
   included, encrypted and behind a code; **backup and restore** to a file or your NAS

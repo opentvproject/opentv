@@ -512,7 +512,7 @@ fun PlayerScreen(
 
     /** What up and down go through when the player was opened without a list. */
     suspend fun channelsAround(channel: Channel): List<Channel> = withContext(Dispatchers.IO) {
-        startupFavourites(channel) ?: graph.catalogRepository.run { onceEach(listedChannels(channel.sourceId), channel) }
+        startupFavourites(channel) ?: graph.catalogRepository.listedWith(channel)
     }
 
     val dead = remember { DeadChannels() }

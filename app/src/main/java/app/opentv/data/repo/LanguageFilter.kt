@@ -112,6 +112,16 @@ object LanguageFilter {
         add(StreamKind.SERIES, shows, showCats)
     }.result()
 
+    /**
+     * These favourites as they are to be listed. They stay whatever their language, but a channel is one line in the
+     * guide, and its star goes to all its copies: of those, the ones in a hidden language go.
+     */
+    fun favourites(all: List<Channel>, hidden: HiddenLanguages): List<Channel> {
+        val inHidden = all.mapNotNullTo(HashSet()) { channel -> channel.id.takeIf { hidden.hides(channel) } }
+        val others = all.mapNotNullTo(HashSet()) { channel -> channel.groupKey.takeIf { it.isNotEmpty() && channel.id !in inHidden } }
+        return all.filter { it.id !in inHidden || it.groupKey !in others }
+    }
+
     const val SAMPLE_COUNT = 3
 
     /** The categories with something left in them that the viewer hasn't hidden, and those with nothing. */

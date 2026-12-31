@@ -6,23 +6,25 @@
 
 - **Hide channels, films and shows by language.** Settings → Categories → Hide by language lists the languages found in
   your library, with how much there is in each. Switch one off, and what is in that language is gone from the lists, the
-  rows of films and shows, Search, Radio and Sports, also when your provider adds more of it later. OpenTV goes by what
-  your provider writes, such as `EN -`, `[FR]` or the name of a category, and by scripts such as Korean or Thai. What
-  can't be told is always kept, and so are your favourites. Contributed by @elsimer-flvs. (#253)
+  rows of films and shows, Search, Radio and Sports, also when your provider adds more of it later. Nor is it offered as
+  another quality of a channel. OpenTV goes by what your provider writes, such as `EN -`, `[FR]` or the name of a
+  category, and by scripts such as Korean or Thai. What can't be told is always kept, and so are your favourites.
+  Contributed by @elsimer-flvs. (#253)
 - **Search says in which language a film or show is, and lets you choose one.** Handy when a provider has the same film
   once in every language. Suggested by @jfitie. (#255)
 - **Choose a playlist that is on your device instead of typing where it is.** The new folder button next to Paste shows
   the playlists in OpenTV's own folder, and opens your device's file picker for all others. A refresh reads the file
-  again, so changes in it arrive. Suggested by @usr20210909. (#254)
+  again, so changes in it arrive. Where the file picker doesn't allow that, OpenTV keeps a copy. Suggested by
+  @usr20210909. (#254)
 
 ### Fixed
 
 - **Back from a film takes you to the search as you left it,** with what you typed, what was found, and the film you
   opened highlighted. You used to have to type it all again. Reported by @jfitie. (#255)
-- **A backup without logins no longer holds what is in a playlist file.** If one of your playlists is a file on the
-  device, such a backup had a copy of its channels, and their addresses usually have your provider's user name and
-  password in them. Please treat an older backup of that kind as one with logins, and don't pass it on. After restoring
-  a new one, choose the file again under Settings → Providers.
+- **A backup without logins no longer gives them away through a playlist.** If one of your playlists is a file on the
+  device, or comes from an address that doesn't show a login, such a backup had a copy of its channels, and their
+  addresses can have your provider's user name and password in them. Please treat an older backup of that kind as one
+  with logins, and don't pass it on. After restoring a new one, choose the file again under Settings → Providers.
 - **The guide keeps up with the remote.** A quick second press of Up or Down counts, OK right after Down opens the
   channel you are on, the highlight stays where it is when a new hour begins, and long lists scroll with less effort.
   Contributed by @KingHavok. (#257, #259, #269, #275, #279)

@@ -12,7 +12,10 @@ import android.provider.OpenableColumns
 import app.opentv.backup.BackupStorage
 import app.opentv.core.hasRealActivityHandler
 import java.io.File
+import java.io.FileNotFoundException
+import java.io.IOException
 import java.io.InputStream
+import java.security.MessageDigest
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -51,16 +54,39 @@ class PlaylistFiles(private val context: Context) {
                 "$chosen#${Uri.encode(name)}"
             } catch (_: SecurityException) {
                 // Only lent, until OpenTV closes. So it keeps a copy.
-                val copy = File(folder(), name.replace('/', '_'))
-                resolver.openInputStream(chosen)!!.use { from -> copy.outputStream().use { from.copyTo(it) } }
-                Uri.fromFile(copy).toString()
+                Uri.fromFile(keep(name.replace('/', '_')) { resolver.openInputStream(chosen)!! }).toString()
             }
         }.getOrNull()
     }
 
+    /**
+     * A file in [folder] with what [content] has in it: called [name], or "name (2)" and so on where another one has
+     * that name. Providers like to call theirs all the same, and what was chosen can be the very file that is there.
+     */
+    private fun keep(name: String, content: () -> InputStream): File {
+        val folder = folder().apply { mkdirs() }
+        val fresh = File.createTempFile("playlist", null, folder)
+        try {
+            content().use { from -> fresh.outputStream().use { from.copyTo(it) } }
+            val ending = name.substringAfterLast('.', "").let { if (it.isEmpty()) it else ".$it" }
+            val place = generateSequence(1) { it + 1 }
+                .map { File(folder, if (it == 1) name else "${name.removeSuffix(ending)} ($it)$ending") }
+                .first { !it.exists() || same(it, fresh) }
+            if (!place.exists() && !fresh.renameTo(place)) throw IOException("${place.name} can't be written")
+            return place
+        } finally {
+            fresh.delete()
+        }
+    }
+
+    private fun same(one: File, other: File) = one.length() == other.length() && digest(one).contentEquals(digest(other))
+
+    private fun digest(file: File): ByteArray =
+        MessageDigest.getInstance("SHA-256").apply { file.forEachBlock { block, read -> update(block, 0, read) } }.digest()
+
     /** Opens what [addressOf] gave the address of. Throws if it is gone, or Android won't have it opened any more. */
     fun open(address: String): InputStream =
-        context.contentResolver.openInputStream(Uri.parse(address.trim().substringBefore('#'))) ?: throw java.io.FileNotFoundException(address)
+        context.contentResolver.openInputStream(Uri.parse(address.trim().substringBefore('#'))) ?: throw FileNotFoundException(address)
 
     private companion object {
         val ENDINGS = setOf("m3u", "m3u8")

@@ -429,6 +429,33 @@ class BackupRoundTripTest {
     }
 
     @Test
+    fun `a playlist from the web keeps its channels to itself when they hold a login`() = runBlocking<Unit> {
+        // Nothing about where these lists are says that they are somebody's own.
+        val lists = mapOf(
+            "Path" to (1..3).map { "http://panel.example.invalid:8080/ann/hunter2/$it.ts" },
+            "Live path" to listOf("http://panel.example.invalid/live/ann/hunter2/7.m3u8"),
+            "Query" to listOf("https://cdn.example.invalid/a/index.m3u8", "http://panel.example.invalid/play?mac=00:1A:79:00:00:01&stream=5"),
+            "Key" to (1..3).map { "http://panel.example.invalid/play/a8F3kq0Zx91m/$it" },
+        )
+        // Public streams have keys, too. There each has its own. And in a large list, a few always have somebody's login.
+        val open = (1..30).map { "https://cdn.example.invalid/out/v1/6477e6a1b5a3${it + 10}4e6a/index.m3u8" } +
+            listOf("http://panel.example.invalid:8080/ann/hunter2/7", "http://ann:hunter2@cam.example.invalid/quay.m3u8")
+        val a = newDb()
+        for ((name, addresses) in lists + ("Open" to open)) {
+            val id = a.sources().insert(Source(name = name, kind = SourceKind.M3U, url = "http://nas.example.invalid/${name.lowercase().replace(' ', '-')}.m3u"))
+            a.channels().upsertAll(addresses.mapIndexed { i, address -> channel(id, "$name-$i").copy(streamUrl = address) })
+        }
+        val file = manager(a).export(includeCredentials = false, nowMillis = now)
+        assertThat(file.sources.filter { it.streams.isNotEmpty() }.map { it.name }).containsExactly("Open")
+        assertThat(file.sources.single { it.name == "Open" }.streams).hasSize(30)
+        // The list is fetched again from where it is, as ever.
+        assertThat(file.sources.none { it.credentialsOmitted }).isTrue()
+        assertThat(file.sources.map { it.url }).contains("http://nas.example.invalid/live-path.m3u")
+        assertThat(BackupCodec.encode(file)).doesNotContain("hunter2")
+        assertThat(manager(a).export(includeCredentials = true, nowMillis = now).sources.none { it.streams.isEmpty() }).isTrue()
+    }
+
+    @Test
     fun `a playlist that downloads fine ignores the backup's copy`() = runBlocking<Unit> {
         val a = newDb()
         val free = a.sources().insert(

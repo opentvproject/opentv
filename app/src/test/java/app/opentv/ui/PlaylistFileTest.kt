@@ -8,10 +8,17 @@ package app.opentv.ui
 import android.app.Activity
 import android.app.Application
 import android.content.ComponentName
+import android.content.ContentResolver
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.IntentFilter
 import android.net.Uri
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.platform.app.InstrumentationRegistry
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Source
@@ -26,6 +33,7 @@ import app.opentv.ui.settings.hostOf
 import com.google.common.truth.Truth.assertThat
 import java.io.File
 import java.io.FileNotFoundException
+import java.io.InputStream
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -45,6 +53,7 @@ class PlaylistFileTest {
 
     private val app: Application = ApplicationProvider.getApplicationContext()
     private val graph get() = ServiceLocator.get(app)
+    private val modeAsBefore = AppSettings.get(app).appMode.value
     private val folder get() = app.getExternalFilesDir(null)!!
     private val chosen = Uri.parse("content://documents.invalid/document/msf%3A12")
 
@@ -52,10 +61,14 @@ class PlaylistFileTest {
     fun setUp() {
         forgetOtherTests()
         folder.deleteRecursively()
+        graph.settings.setAppMode(AppSettings.AppMode.PHONE)
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
     }
 
     @After
     fun tearDown() {
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
+        graph.settings.setAppMode(modeAsBefore)
         folder.deleteRecursively()
         ServiceLocator.resetForTests()
     }
@@ -86,6 +99,22 @@ class PlaylistFileTest {
                 addDataType("*/*")
             },
         )
+    }
+
+    /** A device whose file manager takes back what was chosen as soon as OpenTV closes, as some do. */
+    private inner class Lender : ContextWrapper(app) {
+        private val resolver = object : ContentResolver(app) {
+            override fun takePersistableUriPermission(uri: Uri, modeFlags: Int): Unit = throw SecurityException("Only lent")
+        }
+
+        override fun getContentResolver(): ContentResolver = resolver
+
+        /** Chooses the file [where] with [content] in it. Where OpenTV keeps it. */
+        fun choose(where: String, content: () -> InputStream): File {
+            val lent = Uri.parse("content://files.invalid/$where")
+            shadowOf(resolver as ContentResolver).registerInputStreamSupplier(lent) { content() }
+            return SourceRepository.localFile(runBlocking { PlaylistFiles(this@Lender).addressOf(lent) }!!)!!
+        }
     }
 
     private fun load(address: String): SyncResult = runBlocking {
@@ -150,6 +179,82 @@ class PlaylistFileTest {
         screen.press("Look elsewhere")
         assertThat(shadowOf(screen.activity).nextStartedActivityForResult.intent.action).isEqualTo(Intent.ACTION_OPEN_DOCUMENT)
         assertThat(screen.texts()).doesNotContain("mine.m3u")
+    }
+
+    /**
+     * The form for a new provider, or for the one with this [id]. On a box with little memory, Android closes OpenTV as
+     * soon as the file picker is in front of it, and what was chosen comes to an app that has just started.
+     */
+    private inner class Form(id: Long? = null) {
+        private var sources by mutableStateOf<SourcesViewModel?>(SourcesViewModel(app))
+
+        init {
+            addPicker()
+            screen.show {
+                val pages = rememberSaveableStateHolder()
+                sources?.let { pages.SaveableStateProvider("form") { AddSourceScreen(it, onFinished = {}, editingSourceId = id) } }
+            }
+        }
+
+        fun chooseAcrossRestart() {
+            screen.press(CHOOSE)
+            screen.until("the file picker") { shadowOf(screen.activity).peekNextStartedActivityForResult() != null }
+            val asked = shadowOf(screen.activity).nextStartedActivityForResult
+            sources = null
+            screen.settle()
+            assertThat(screen.texts()).isEmpty()
+            shadowOf(screen.activity).receiveResult(asked.intent, Activity.RESULT_OK, Intent().setData(chosen))
+            sources = SourcesViewModel(app)
+            screen.until("what was chosen") { screen.written().any { it.startsWith("$chosen#") } }
+            // With a remote, one goes on from where one was.
+            assertThat(screen.highlighted()).containsExactly(CHOOSE)
+        }
+    }
+
+    @Test
+    fun `the form is as it was when OpenTV had to start again behind the file picker`() {
+        graph.settings.setAppMode(AppSettings.AppMode.TV)
+        val form = Form()
+        screen.press("Type it on the TV instead")
+        screen.press("M3U playlist URL")
+        screen.fill("Name (optional)", "Quay")
+        form.chooseAcrossRestart()
+        assertThat(screen.written()).contains("Quay")
+    }
+
+    /** One from a backup without logins waits for its file to be chosen again. */
+    @Test
+    fun `likewise for a provider that is there already`() {
+        val form = Form(runBlocking { graph.sourceRepository.save(Source(name = "Quay", kind = SourceKind.M3U, url = "file://")) })
+        screen.until("the provider") { "Quay" in screen.written() }
+        screen.fill("Name (optional)", "Pier")
+        form.chooseAcrossRestart()
+        // Not even when the list of providers comes in again.
+        screen.settle()
+        assertThat(screen.written()).contains("Pier")
+        assertThat(screen.written().filter { it.startsWith("$chosen#") }).hasSize(1)
+    }
+
+    @Test
+    fun `a file that is only lent is copied, and no other is touched for it`() {
+        val first = Lender().choose("a/playlist.m3u") { playlist("Harbour").byteInputStream() }
+        assertThat(first.path).isEqualTo(File(folder, "playlist.m3u").path)
+        // Another provider's, of the same name.
+        val second = Lender().choose("b/playlist.m3u") { playlist("Quay", "Pier").byteInputStream() }
+        assertThat(second.name).isEqualTo("playlist (2).m3u")
+        assertThat(first.readText()).isEqualTo(playlist("Harbour"))
+        assertThat(second.readText()).isEqualTo(playlist("Quay", "Pier"))
+        // The same once more needs no other copy.
+        assertThat(Lender().choose("b/playlist.m3u") { playlist("Quay", "Pier").byteInputStream() }).isEqualTo(second)
+        assertThat(folder.list()!!.toList()).containsExactly("playlist.m3u", "playlist (2).m3u")
+    }
+
+    @Test
+    fun `one in the app's own folder that a file manager lends stays as it is`() {
+        val mine = put("mine.m3u", 1, "Harbour", "Quay")
+        assertThat(Lender().choose("Android/data/mine.m3u") { mine.inputStream() }.path).isEqualTo(mine.path)
+        assertThat(mine.readText()).isEqualTo(playlist("Harbour", "Quay"))
+        assertThat(folder.list()!!.toList()).containsExactly("mine.m3u")
     }
 
     @Test

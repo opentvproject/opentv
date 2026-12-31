@@ -289,8 +289,8 @@ class PortalLibrary(
 
         /** Stores what has been read, and that the next page to read is [next] if that is known. */
         private suspend fun store(next: Int?) {
-            if (newFilms.isNotEmpty()) movies.store(source.id, newFilms)
-            if (newShows.isNotEmpty()) series.store(source.id, newShows)
+            if (newFilms.isNotEmpty()) movies.store(source.id, newFilms).also { settings.namesStored(StreamKind.MOVIE) }
+            if (newShows.isNotEmpty()) series.store(source.id, newShows).also { settings.namesStored(StreamKind.SERIES) }
             for ((showId, ofShow) in newEpisodes) episodes.store(source.id, showId, ofShow)
             if (newFilms.isNotEmpty() || newShows.isNotEmpty()) {
                 enough = (enough * 4).coerceIn(LEAST_TOGETHER, MOST_TOGETHER)

@@ -24,6 +24,7 @@ import app.opentv.testing.ComposeScreen
 import app.opentv.trakt.forgetOtherTests
 import app.opentv.ui.channels.SearchScreen
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -137,6 +138,33 @@ class SearchResultsTest {
         assertThat(screen.texts()).doesNotContain("2001 · English")
         for (key in listOf("Space", "C", "O")) screen.press(key)
         screen.until("one more") { "2004 · Polish" in screen.texts() }
+    }
+
+    /** Else films would be missing without a word, and with nothing to press for them. */
+    @Test
+    fun `a chosen language can be seen and undone, also where it is the only one`() {
+        val source = runBlocking { graph.database.sources().observeAll().first() }.single()
+        runBlocking {
+            graph.database.movies().upsertAll(
+                listOf("FR - Quai", "Quai").mapIndexed { i, name ->
+                    Movie(
+                        sourceId = source.id, streamId = "q$i", name = name, streamUrl = "http://quay.example/q$i.mkv", categoryId = null, posterUrl = null,
+                        rating = null, year = 1990 + i, plot = null, durationSeconds = null, containerExtension = "mkv",
+                    )
+                },
+            )
+        }
+        open()
+        lookForPort()
+        screen.press("French")
+        screen.press("Clear")
+        for (letter in "QUAI") screen.press("$letter")
+        screen.until("the other films") { "1990 · French" in screen.texts() }
+        assertThat(screen.texts()).doesNotContain("1991")
+        screen.press("All")
+        assertThat(screen.texts()).containsAtLeast("1990 · French", "1991")
+        // With nothing chosen there is nothing to choose from here.
+        assertThat(screen.hasButton("All")).isFalse()
     }
 
     @Test

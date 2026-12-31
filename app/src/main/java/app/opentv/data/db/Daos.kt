@@ -172,6 +172,10 @@ interface ChannelDao {
     @Query("SELECT id, sourceId, categoryId, name FROM channels WHERE hidden = 0 AND $LIVE_ON AND id > :after ORDER BY id LIMIT :limit")
     suspend fun languageRows(after: Long, limit: Int): List<LanguageRow>
 
+    /** Which they are, and in which categories, in short: to tell whether they are others than before. */
+    @Query("SELECT COUNT(*) || ' ' || TOTAL(id) || ' ' || TOTAL(id * categoryId) FROM channels WHERE hidden = 0 AND $LIVE_ON")
+    suspend fun languageRowsMark(): String
+
     @Query(
         """
         SELECT * FROM channels
@@ -1145,6 +1149,10 @@ interface MovieDao {
     @Query("SELECT id, sourceId, categoryId, name FROM movies WHERE $MOVIES_OPEN AND id > :after ORDER BY id LIMIT :limit")
     suspend fun languageRows(after: Long, closed: String, limit: Int): List<LanguageRow>
 
+    /** See [ChannelDao.languageRowsMark]. An index has all that this needs. */
+    @Query("SELECT COUNT(*) || ' ' || TOTAL(id) || ' ' || TOTAL(id * categoryId) FROM movies WHERE $MOVIES_ON")
+    suspend fun languageRowsMark(): String
+
     /** Likewise for these [ids]. */
     @Query("SELECT id, sourceId, categoryId, name FROM movies WHERE id IN (:ids)")
     suspend fun languageRowsOf(ids: List<Long>): List<LanguageRow>
@@ -1374,6 +1382,10 @@ interface SeriesDao {
     /** See [MovieDao.languageRows]. */
     @Query("SELECT id, sourceId, categoryId, name FROM series WHERE $SERIES_OPEN AND id > :after ORDER BY id LIMIT :limit")
     suspend fun languageRows(after: Long, closed: String, limit: Int): List<LanguageRow>
+
+    /** See [ChannelDao.languageRowsMark]. */
+    @Query("SELECT COUNT(*) || ' ' || TOTAL(id) || ' ' || TOTAL(id * categoryId) FROM series WHERE $SERIES_ON")
+    suspend fun languageRowsMark(): String
 
     @Query("SELECT id, sourceId, categoryId, name FROM series WHERE id IN (:ids)")
     suspend fun languageRowsOf(ids: List<Long>): List<LanguageRow>
