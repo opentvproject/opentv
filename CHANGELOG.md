@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.20.0
+
+### Security
+
+- **A backup without logins no longer gives them away through a playlist.** If one of your playlists is a file on the
+  device, or comes from an address that doesn't show a login, such a backup had a copy of its channels, and their
+  addresses can have your provider's user name and password in them. Please treat a backup of that kind that was made
+  with 0.15.5 to 0.19.2 as one with logins, and don't pass it on. After restoring a new one, choose the file again under
+  Settings → Providers.
 
 ### New
 
@@ -21,11 +29,6 @@
 
 - **Back from a film takes you to the search as you left it,** with what you typed, what was found, and the film you
   opened highlighted. You used to have to type it all again. Reported by @jfitie. (#255)
-- **A backup without logins no longer gives them away through a playlist.** If one of your playlists is a file on the
-  device, or comes from an address that doesn't show a login, such a backup had a copy of its channels, and their
-  addresses can have your provider's user name and password in them. Please treat a backup of that kind that was made
-  with 0.15.5 to 0.19.2 as one with logins, and don't pass it on. After restoring a new one, choose the file again under
-  Settings → Providers.
 - **The guide keeps up with the remote.** A quick second press of Up or Down counts, OK right after Down opens the
   channel you are on, the highlight stays where it is when a new hour begins, and long lists scroll with less effort.
   Contributed by @KingHavok. (#257, #259, #269, #275, #279)
