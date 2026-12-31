@@ -60,6 +60,19 @@ class ImportProgrammeDaoTest {
         }
     }
 
+    @Test fun theLastCorrectionWithinOneStatementWinsAndTheRefreshStillPrunes() = runBlocking<Unit> {
+        val initial = List(52, ::show)
+        writer.upsertAll(initial)
+        val current = initial.subList(1, 50).map { it.copy(syncStamp = 4) }
+        val correction = current.first().copy(title = "Revised", episode = null, description = null)
+        writer.upsertAll(current + correction)
+
+        // The guide begins at slot 1. Keep slot 0 as history and drop slots 50 and 51.
+        assertThat(writer.deleteSuperseded(feedId = 1, stamp = 4)).isEqualTo(2)
+        val saved = writer.window(0, Long.MAX_VALUE).map { it.copy(id = 0) }
+        assertThat(saved).isEqualTo(listOf(initial.first(), correction) + current.drop(1))
+    }
+
     @Test fun aFailureInTheTailRollsBackTheWholeBatch() = runBlocking<Unit> {
         db.openHelper.writableDatabase.execSQL(
             "CREATE TRIGGER reject_tail BEFORE INSERT ON programmes WHEN NEW.title = 'Part 100' " +
