@@ -94,6 +94,13 @@ class ComposeScreen : ExternalResource() {
     /** The words on screen, from top to bottom, without what is out of sight. With a dialog open, those in it. */
     fun texts(): List<String> = nodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
 
+    /** What stands in the boxes for typing something in. */
+    fun written(): List<String> = nodes().mapNotNull { it.config.getOrNull(SemanticsProperties.EditableText)?.text }
+
+    /** Whether the cursor is in one of them, which brings up a phone's keyboard. */
+    fun isTyping(): Boolean =
+        nodes().any { it.config.getOrNull(SemanticsProperties.Focused) == true && SemanticsProperties.EditableText in it.config }
+
     /** Of the words on screen, those that don't fit where they stand. Only with real letters (GraphicsMode.NATIVE). */
     fun cutOff(): List<String> = nodes().filter { node ->
         val layouts = mutableListOf<TextLayoutResult>()
@@ -138,6 +145,11 @@ class ComposeScreen : ExternalResource() {
             ?: buttons.first { text in it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }
         node.config[SemanticsActions.OnClick].action!!.invoke()
         settle()
+    }
+
+    /** The words on what a remote is on, or what a screen reader calls it. In touch mode, buttons don't take the highlight. */
+    fun highlighted(): List<String> = nodes().map { it.config }.filter { it.getOrNull(SemanticsProperties.Focused) == true }.flatMap { config ->
+        config.getOrNull(SemanticsProperties.Text)?.map { it.text } ?: config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
     }
 
     /** Whether the button that says [text] can be pressed. */

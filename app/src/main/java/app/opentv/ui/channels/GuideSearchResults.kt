@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -43,9 +44,11 @@ import androidx.lifecycle.viewModelScope
 import app.opentv.R
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Channel
+import app.opentv.data.model.StreamKind
 import app.opentv.data.model.shownName
 import app.opentv.data.repo.GuideSearch
 import app.opentv.reminders.Reminders
+import app.opentv.ui.rememberWayBack
 import app.opentv.ui.reminders.rememberNotificationPermissionAsker
 import coil3.compose.AsyncImage
 import java.text.DateFormat
@@ -83,11 +86,12 @@ class GuideSearchViewModel(app: Application) : AndroidViewModel(app) {
             .debounce(300)
             .distinctUntilChanged()
             .combine(graph.catalogRepository.observeVisible(), ::Pair)
-            .combine(graph.settings.searchIncludeHidden, ::Pair)
-            .flatMapLatest { (search, includeHidden) ->
+            .combine(combine(graph.settings.searchIncludeHidden, graph.catalogRepository.observeHiddenLanguages(StreamKind.LIVE), ::Pair), ::Pair)
+            .flatMapLatest { (search, hidden) ->
                 val (q, visible) = search
+                val (includeHidden, languages) = hidden
                 var found = emptyList<GuideSearch.Hit>()
-                graph.epgRepository.searchProgrammes(q, System.currentTimeMillis(), visible, includeHidden = includeHidden)
+                graph.epgRepository.searchProgrammes(q, System.currentTimeMillis(), visible, includeHidden = includeHidden, languages = languages)
                     .onEach { found = it }
                     .catch { emit(found) }
             }
@@ -105,6 +109,7 @@ fun GuideSearchRow(hit: GuideSearch.Hit, onWatch: (Channel) -> Unit) {
     val askNotifications = rememberNotificationPermissionAsker()
     var focused by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
+    val wayBack = rememberWayBack()
     val programme = hit.programme
     val now = System.currentTimeMillis()
     val live = programme.isLiveAt(now)
@@ -112,6 +117,7 @@ fun GuideSearchRow(hit: GuideSearch.Hit, onWatch: (Channel) -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
+            .focusRequester(wayBack.focus)
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(10.dp))
             .background(if (focused) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface)
@@ -119,7 +125,7 @@ fun GuideSearchRow(hit: GuideSearch.Hit, onWatch: (Channel) -> Unit) {
                 if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(10.dp))
                 else Modifier,
             )
-            .clickable { if (live) onWatch(hit.channel) else menuOpen = true }
+            .clickable { if (live) { wayBack.leave(); onWatch(hit.channel) } else menuOpen = true }
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

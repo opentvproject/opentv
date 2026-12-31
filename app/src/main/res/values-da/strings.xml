@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">Portal-URL</string>
     <string name="onboarding_server_help">For eksempel http://example.com:8080 – indsæt hele linjen fra din udbyder, hvis det er nemmere, ekstra dele bliver fjernet.</string>
     <string name="onboarding_playlist_help">http-linket til din .m3u- eller .m3u8-fil, eller en file://-sti til en fil på denne enhed.</string>
+    <string name="onboarding_playlist_choose">Vælg en playlistefil</string>
+    <string name="onboarding_playlist_folder_note">Playlister, der kopieres til denne mappe, vises her:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Ingen playlister fundet.</string>
+    <string name="onboarding_playlist_browse">Søg et andet sted</string>
+    <string name="onboarding_playlist_unreadable">Filen kan ikke åbnes.</string>
     <string name="onboarding_portal_help">Portaladressen fra din udbyder, f.eks. http://host:port/c/ – ekstra dele bliver fjernet.</string>
     <string name="onboarding_mac_address">MAC-adresse</string>
     <string name="onboarding_mac_help">Den MAC-adresse, din udbyder har knyttet til din linje, f.eks. 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">Skjul kanaler, film og serier på sprog, du ikke ser</string>
     <string name="language_filter_loading">Læser dit bibliotek…</string>
     <string name="language_filter_empty">Der kunne ikke genkendes nogen sprog. Elementer uden sprogmærke skjules aldrig.</string>
-    <string name="language_filter_counts">%1$d kanaler · %2$d film · %3$d serier</string>
+    <string name="language_filter_channels">Kanaler: %1$d</string>
+    <string name="language_filter_movies">Film: %1$d</string>
+    <string name="language_filter_shows">Serier: %1$d</string>
     <string name="language_filter_script_cyrillic">Kyrillisk skrift (russisk, ukrainsk, bulgarsk…)</string>
     <string name="language_filter_script_arabic">Arabisk skrift (arabisk, persisk, urdu…)</string>
     <string name="language_filter_script_han">Kun kinesiske tegn</string>

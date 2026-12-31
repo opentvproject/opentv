@@ -392,6 +392,11 @@
     <string name="onboarding_portal_url">Adres URL portalu</string>
     <string name="onboarding_server_help">Na przykład http://example.com:8080 — jeśli tak łatwiej, wklej cały wiersz od dostawcy, dodatkowe elementy zostaną usunięte.</string>
     <string name="onboarding_playlist_help">Link http do pliku .m3u lub .m3u8 albo ścieżka file:// do pliku na tym urządzeniu.</string>
+    <string name="onboarding_playlist_choose">Wybierz plik playlisty</string>
+    <string name="onboarding_playlist_folder_note">Tutaj pojawiają się playlisty skopiowane do tego folderu:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Nie znaleziono playlist.</string>
+    <string name="onboarding_playlist_browse">Szukaj gdzie indziej</string>
+    <string name="onboarding_playlist_unreadable">Nie można otworzyć tego pliku.</string>
     <string name="onboarding_portal_help">Adres portalu od dostawcy, np. http://host:port/c/ — dodatkowe elementy zostaną usunięte.</string>
     <string name="onboarding_mac_address">Adres MAC</string>
     <string name="onboarding_mac_help">Adres MAC przypisany przez dostawcę do Twojej linii, np. 00:1A:79:xx:xx:xx.</string>
@@ -692,7 +697,9 @@
     <string name="language_filter_subtitle">Ukryj kanały, filmy i seriale w językach, których nie oglądasz</string>
     <string name="language_filter_loading">Odczytywanie biblioteki…</string>
     <string name="language_filter_empty">Nie rozpoznano żadnego języka. Pozycje bez tagu języka nigdy nie są ukrywane.</string>
-    <string name="language_filter_counts">Kanały: %1$d · Filmy: %2$d · Seriale: %3$d</string>
+    <string name="language_filter_channels">Kanały: %1$d</string>
+    <string name="language_filter_movies">Filmy: %1$d</string>
+    <string name="language_filter_shows">Seriale: %1$d</string>
     <string name="language_filter_script_cyrillic">Cyrylica (rosyjski, ukraiński, bułgarski…)</string>
     <string name="language_filter_script_arabic">Pismo arabskie (arabski, perski, urdu…)</string>
     <string name="language_filter_script_han">Tylko znaki chińskie</string>

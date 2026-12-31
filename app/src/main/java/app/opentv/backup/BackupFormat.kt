@@ -10,6 +10,7 @@ import app.opentv.data.model.LiveStreamFormat
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.repo.SourceRepository
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -317,11 +318,7 @@ object BackupCodec {
         // A playlist on a public page (a GitHub list, say) has no login anywhere in it: kept
         // whole, it comes back working on the other device. Without this the address was cut to
         // `https://raw.githubusercontent.com` and the restored playlist loaded nothing (#120).
-        if (source.kind == SourceKind.M3U && isPublicAddress(source.url) &&
-            source.username.isNullOrEmpty() && source.password.isNullOrEmpty() && source.macAddress.isNullOrEmpty()
-        ) {
-            return base.copy(epgUrl = source.epgUrl?.let(::guideAddressWithoutLogin))
-        }
+        if (isPublicPlaylist(source)) return base.copy(epgUrl = source.epgUrl?.let(::guideAddressWithoutLogin))
         return base.copy(
             username = null,
             password = null,
@@ -345,7 +342,7 @@ object BackupCodec {
         SourceKind.JELLYFIN, SourceKind.EMBY, SourceKind.PLEX -> !source.authToken.isNullOrBlank()
         SourceKind.HDHOMERUN -> true
         // Anything after the server can be the login. That half of it is missing only shows where both have names.
-        SourceKind.M3U -> source.url.trimEnd('/') != serverOnly(source.url) &&
+        SourceKind.M3U -> source.url.trimEnd('/') != serverOnly(source.url).trimEnd('/') &&
             ("username=" in source.url) == ("password=" in source.url) && !EMPTY_LOGIN.containsMatchIn(source.url)
     }
 
@@ -355,14 +352,37 @@ object BackupCodec {
      * Whether a backup may carry a copy of [source]'s channels (#129). Only a playlist's: an Xtream or
      * Stalker list is fetched with the login anyway. With logins included, any playlist; without them,
      * only one the backup keeps whole because nothing in it looks like a login (a public list), since a
-     * paid provider's channel addresses usually carry the account in their path.
+     * paid provider's channel addresses usually carry the account in their path. See [withoutLogins], too.
      */
-    fun mayCopyChannels(source: Source, includeCredentials: Boolean): Boolean {
-        if (source.kind != SourceKind.M3U) return false
-        if (includeCredentials) return true
-        return isPublicAddress(source.url) &&
+    fun mayCopyChannels(source: Source, includeCredentials: Boolean): Boolean =
+        source.kind == SourceKind.M3U && (includeCredentials || isPublicPlaylist(source))
+
+    /**
+     * Whether nothing about this playlist looks like a login. The address of a file on the device can't tell: most
+     * of these files were downloaded from a provider, and every channel in them has the account in its address.
+     */
+    private fun isPublicPlaylist(source: Source): Boolean =
+        source.kind == SourceKind.M3U && !SourceRepository.isLocal(source.url) && isPublicAddress(source.url) &&
             source.username.isNullOrEmpty() && source.password.isNullOrEmpty() && source.macAddress.isNullOrEmpty()
+
+    /**
+     * The [channels] of a playlist without those that have a login in their address, however harmless the address of the
+     * playlist itself is: on a home server it can be a provider's list all the same. They have it as a provider writes
+     * it (`…/user/password/123.ts`), or as a key that many of them share. Public streams have keys, too, each its own.
+     * A few of these are in any large public list. If it is much of one, the list is somebody's own, and nothing is left.
+     */
+    fun withoutLogins(channels: List<Channel>): List<Channel> {
+        fun addresses(channel: Channel) = listOfNotNull(channel.streamUrl, channel.catchupSource)
+        fun keys(channel: Channel) = addresses(channel)
+            .flatMapTo(HashSet()) { it.substringAfter("://").substringBefore('?').split('/').drop(1).filter(::looksLikeToken) }
+        val shared = channels.flatMap(::keys).groupingBy { it }.eachCount().filterValues { it > 1 && it * 10 > channels.size }.keys
+        val open = channels.filter { channel ->
+            addresses(channel).none { looksLikeItHasLogin(it) || PROVIDER_STREAM.containsMatchIn(it) } && keys(channel).none(shared::contains)
+        }
+        return if (open.size * 2 > channels.size) open else emptyList()
     }
+
+    private val PROVIDER_STREAM = Regex("""^\w+://[^/?#]+/(live/|movie/|series/)?[^/?#]+/[^/?#]+/\d+(\.\w+)?([?#]|$)""", RegexOption.IGNORE_CASE)
 
     fun exportStream(channel: Channel) = BackupStream(
         streamId = channel.streamId,
@@ -505,8 +525,12 @@ object BackupCodec {
 
     private val LOGIN_PARAMS = listOf("username", "user", "password", "pass", "pwd", "token", "key", "apikey", "mac", "auth")
 
-    /** `http://user:pass@host:8080/get.php?x=y` → `http://host:8080`. */
+    /**
+     * `http://user:pass@host:8080/get.php?x=y` → `http://host:8080`. Of a file on the device, only that it is one:
+     * providers like to put the user name into the file's name, and another device doesn't have it anyway.
+     */
     internal fun serverOnly(url: String): String {
+        if (SourceRepository.isLocal(url)) return "file://"
         val schemeEnd = url.indexOf("://")
         if (schemeEnd < 0) return ""
         val rest = url.substring(schemeEnd + 3)

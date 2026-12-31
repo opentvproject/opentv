@@ -6,7 +6,9 @@
 package app.opentv
 
 import app.opentv.data.db.LanguageRow
+import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.LanguageDetector
+import app.opentv.data.repo.HiddenLanguages
 import app.opentv.data.repo.LanguageFilter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -55,22 +57,19 @@ class LanguageFastPathTest {
         val whole = LanguageFilter.census(channels, movies, emptyList(), emptyMap(), emptyMap(), emptyMap())
 
         val paged = LanguageFilter.Census()
-        channels.chunked(2).forEach { paged.add(LanguageFilter.Kind.CHANNEL, it, emptyMap()) }
-        movies.chunked(1).forEach { paged.add(LanguageFilter.Kind.MOVIE, it, emptyMap()) }
+        channels.chunked(2).forEach { paged.add(StreamKind.LIVE, it, emptyMap()) }
+        movies.chunked(1).forEach { paged.add(StreamKind.MOVIE, it, emptyMap()) }
         assertEquals(whole, paged.result())
         assertEquals(listOf("en", "fr", "de"), whole.map { it.language })
         assertEquals(2, whole.first { it.language == "en" }.channels)
     }
 
-    @Test fun hiddenIdsAreWhatFilterDrops() {
-        val rows = listOf(LanguageRow(1, 1L, null, "EN - A"), LanguageRow(2, 1L, null, "FR - B"), LanguageRow(3, 1L, null, "Plain"))
-        assertEquals(listOf(2L), LanguageFilter.hiddenIds(rows, setOf("fr"), emptyMap()))
-        assertEquals(emptyList<Long>(), LanguageFilter.hiddenIds(rows, emptySet(), emptyMap()))
-    }
-
-    @Test fun filterWithoutCategoryNamesStillUsesTitleTags() {
-        val items = listOf("EN - A", "FR - B", "Plain")
-        val out = LanguageFilter.filter(items, setOf("fr"), emptyMap(), { 1L }, { null }, { it })
-        assertEquals(listOf("EN - A", "Plain"), out)
+    @Test fun whatIsHiddenGoesByTheTagAndTheCategory() {
+        val french = HiddenLanguages(setOf("fr"), mapOf("1|films" to "fr"), areChannels = false)
+        val rows = listOf(
+            LanguageRow(1, 1L, null, "EN - A"), LanguageRow(2, 1L, null, "FR - B"), LanguageRow(3, 1L, null, "Plain"),
+            LanguageRow(4, 1L, "films", "Plain"), LanguageRow(5, 1L, "films", "EN - C"), LanguageRow(6, 2L, "films", "Plain"),
+        )
+        assertEquals(listOf(2L, 4L), rows.filter(french::hides).map { it.id })
     }
 }

@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">Portal-URL</string>
     <string name="onboarding_server_help">Till exempel http://example.com:8080 – klistra in hela raden från din leverantör om det är enklare, extra delar trimmas bort.</string>
     <string name="onboarding_playlist_help">http-länken till din .m3u- eller .m3u8-fil, eller en file://-sökväg till en fil på den här enheten.</string>
+    <string name="onboarding_playlist_choose">Välj en spellistefil</string>
+    <string name="onboarding_playlist_folder_note">Spellistor som kopieras till den här mappen visas här:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Inga spellistor hittades.</string>
+    <string name="onboarding_playlist_browse">Leta någon annanstans</string>
+    <string name="onboarding_playlist_unreadable">Filen kan inte öppnas.</string>
     <string name="onboarding_portal_help">Portaladressen från din leverantör, t.ex. http://host:port/c/ – extra delar trimmas bort.</string>
     <string name="onboarding_mac_address">MAC-adress</string>
     <string name="onboarding_mac_help">MAC-adressen som din leverantör knöt till din linje, t.ex. 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">Dölj kanaler, filmer och serier på språk du inte tittar på</string>
     <string name="language_filter_loading">Läser ditt bibliotek…</string>
     <string name="language_filter_empty">Inget språk kunde identifieras. Objekt utan språkmärkning döljs aldrig.</string>
-    <string name="language_filter_counts">%1$d kanaler · %2$d filmer · %3$d serier</string>
+    <string name="language_filter_channels">Kanaler: %1$d</string>
+    <string name="language_filter_movies">Filmer: %1$d</string>
+    <string name="language_filter_shows">Serier: %1$d</string>
     <string name="language_filter_script_cyrillic">Kyrillisk skrift (ryska, ukrainska, bulgariska…)</string>
     <string name="language_filter_script_arabic">Arabisk skrift (arabiska, persiska, urdu…)</string>
     <string name="language_filter_script_han">Endast kinesiska tecken</string>

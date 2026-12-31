@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "एक ही खोज में सब कुछ"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "चैनल, प्रोग्राम, फ़िल्में और सीरीज़। एक्सेंट वाले निशान छूट जाएँ तो भी चलता है।"
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "चैनल, प्रोग्राम, फ़िल्में और सीरीज़। एक्सेंट वाले निशान छूट जाएँ तो भी चलता है। फ़िल्मों और सीरीज़ के साथ लिखा होता है कि वे किस भाषा में हैं, और आप कोई एक चुन सकते हैं।"
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "प्रीफ़िक्स से छिपाएँ"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "जिन देशों या भाषाओं के चैनल आप कभी नहीं देखते, उनके टैग पर टिक करें, और वे सारे चैनल गायब। इसे वापस भी किया जा सकता है।"
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "भाषा के अनुसार छिपाएं"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "जो भाषाएँ आप नहीं देखते उन्हें बंद कर दें। उनके चैनल, फ़िल्में और सीरीज़ तब तक गायब रहते हैं, जब तक आप उन्हें फिर से चालू न करें।"
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "जो चैनल कभी नहीं देखते उन्हें कैसे छिपाएँ?"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "एक चैनल: <a1>उसे बंद कर दें</a1>। पूरी श्रेणी: गाइड में उसे दबाकर रखें, या <a2>सभी श्रेणियों की सूची</a2> में उसका टिक हटाएँ। आगे एक जैसे टैग वाली सब चीज़ें, जैसे किसी देश की: <a3>{Hide by prefix}</a3>। सारी फ़िल्में या शोज़: <a4>वह सेक्शन बंद करें</a4>। कुछ भी मिटता नहीं, और आप सब वापस ला सकते हैं।"
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "एक चैनल: <a1>उसे बंद कर दें</a1>। पूरी श्रेणी: गाइड में उसे दबाकर रखें, या <a2>सभी श्रेणियों की सूची</a2> में उसका टिक हटाएँ। आगे एक जैसे टैग वाली सब चीज़ें, जैसे किसी देश की: <a3>{Hide by prefix}</a3>। किसी एक भाषा की सब चीज़ें: <a4>{Hide by language}</a4>। सारी फ़िल्में या शोज़: <a5>वह सेक्शन बंद करें</a5>। कुछ भी मिटता नहीं, और आप सब वापस ला सकते हैं।"
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "वह लॉगिन जो ज़्यादातर प्रद�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u m3u8 प्लेलिस्ट लिंक फ़ाइल जोड़ना playlist url add file local link kaise dale kare iptv channels chalaye setup provider free kaha कैसे डालें चैनल आईपीटीवी प्रोवाइडर फाइल एम3यू यूआरएल naya फ्री मिलेंगे लोड load"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u m3u8 प्लेलिस्ट लिंक फ़ाइल जोड़ना playlist url add file local link kaise dale kare iptv channels chalaye setup provider free kaha कैसे डालें चैनल आईपीटीवी प्रोवाइडर फाइल एम3यू यूआरएल naya फ्री मिलेंगे लोड load चुनें फ़ोल्डर बटन"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr "किसी .m3u या .m3u8 प्लेलिस्ट का पता, या डिवाइस पर रखी प्लेलिस्ट के पाथ के साथ file://"
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr "किसी .m3u या .m3u8 प्लेलिस्ट का पता। अगर प्लेलिस्ट डिवाइस पर ही है, तो फ़ोल्डर वाला बटन दबाएँ और उसे चुनें।"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "सैकड़ों श्रेणियाँ एक बार म�
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "प्रीफ़िक्स देश टैग भाषा छिपाना फ़िल्टर prefix filter hide usa channels country sirf only dusre videshi हिंदी सिर्फ भारतीय इंडियन विदेशी दूसरे हटाएं ke hataye"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "कुछ छिपा नहीं"
 
@@ -3442,6 +3450,19 @@ msgstr "टैब की सारी श्रेणियों को एक 
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "सैकड़ों में से बस कुछ चाहिए: सब छिपाएँ, फिर वे कुछ दिखाएँ।"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "भाषा के अनुसार छिपाएं भाषाएँ विदेशी डब देश फ़िल्टर अरबी जर्मन अंग्रेज़ी सिर्फ़ हिंदी hide language bhasha"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "आपके चैनलों, फ़िल्मों और शोज़ की भाषाएँ दिखाता है, और हर भाषा में कितने हैं। जो आप नहीं देखते उसे बंद कर दें, और वह गाइड, सूचियों और खोज से हट जाता है।"
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "यह नामों में मौजूद निशानों से पता चलता है, जैसे FR| या “French”। जिसमें ऐसा कोई निशान नहीं, वह हमेशा रहता है। कुछ भी मिटता नहीं, और आपका प्रदाता बाद में जो जोड़ता है वह भी छिप जाता है।"
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "क्या फ़ाइल से प्लेलिस्ट लोड कर सकते हैं?"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "हाँ। फ़ाइल मैनेजर या adb से उसे डिवाइस पर OpenTV के अपने फ़ोल्डर में कॉपी करें, और उसका पाथ प्लेलिस्ट के पते के रूप में डालें: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>। OpenTV दूसरे फ़ोल्डर नहीं पढ़ सकता।"
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "हाँ। पते के पास फ़ोल्डर वाला बटन दबाएँ और फ़ाइल चुनें। अगर आपके डिवाइस में फ़ाइल चुनने के लिए कुछ नहीं है, तो पहले उसे फ़ाइल मैनेजर या adb से OpenTV के अपने फ़ोल्डर में कॉपी करें: <code>/sdcard/Android/data/app.opentv/files/</code>। बटन दिखाता है कि उसमें क्या है।"
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

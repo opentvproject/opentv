@@ -194,7 +194,8 @@ class DeadChannelsTest {
         station.refuses += many.associate { "/${it.id}" to 403 }
         open(harbour, *many.toTypedArray())
         app.press(KEYCODE_CHANNEL_UP)
-        app.waitFor("the reason") { settings.lastChannelId == 4L && shows("The server refused this stream") }
+        app.waitFor("the third to be refused") { "/4" in station.paths }
+        app.waitFor("the reason") { shows("The server refused this stream") && shows("Try again") }
         app.settle(5_000)
         assertThat(station.paths.distinct()).containsExactly("/1", "/2", "/3", "/4").inOrder()
         assertThat(shows("Try again")).isTrue()

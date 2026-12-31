@@ -380,6 +380,11 @@
     <string name="onboarding_portal_url">URL portal</string>
     <string name="onboarding_server_help">Contoh http://example.com:8080 — tempelkan saja seluruh baris dari penyedia Anda jika lebih mudah, bagian tambahan akan dipangkas.</string>
     <string name="onboarding_playlist_help">Tautan http ke file .m3u atau .m3u8 Anda, atau jalur file:// ke file di perangkat ini.</string>
+    <string name="onboarding_playlist_choose">Pilih file playlist</string>
+    <string name="onboarding_playlist_folder_note">Playlist yang disalin ke folder ini muncul di sini:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Tidak ada playlist.</string>
+    <string name="onboarding_playlist_browse">Cari di tempat lain</string>
+    <string name="onboarding_playlist_unreadable">File ini tidak dapat dibuka.</string>
     <string name="onboarding_portal_help">Alamat portal dari penyedia Anda, mis. http://host:port/c/ — bagian tambahan akan dipangkas.</string>
     <string name="onboarding_mac_address">Alamat MAC</string>
     <string name="onboarding_mac_help">MAC yang dikaitkan penyedia Anda ke saluran Anda, mis. 00:1A:79:xx:xx:xx.</string>
@@ -659,7 +664,9 @@
     <string name="language_filter_subtitle">Sembunyikan saluran, film, dan acara TV dalam bahasa yang tidak Anda tonton</string>
     <string name="language_filter_loading">Membaca pustaka Anda…</string>
     <string name="language_filter_empty">Tidak ada bahasa yang dapat dikenali. Item tanpa tag bahasa tidak pernah disembunyikan.</string>
-    <string name="language_filter_counts">%1$d saluran · %2$d film · %3$d acara TV</string>
+    <string name="language_filter_channels">%1$d saluran</string>
+    <string name="language_filter_movies">%1$d film</string>
+    <string name="language_filter_shows">%1$d acara TV</string>
     <string name="language_filter_script_cyrillic">Aksara Sirilik (Rusia, Ukraina, Bulgaria…)</string>
     <string name="language_filter_script_arabic">Aksara Arab (Arab, Persia, Urdu…)</string>
     <string name="language_filter_script_han">Hanya karakter Tionghoa</string>

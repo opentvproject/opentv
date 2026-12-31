@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">URL del portale</string>
     <string name="onboarding_server_help">Ad esempio http://example.com:8080 — se è più comodo, incolla l\'intera riga fornita dal tuo provider: le parti superflue verranno rimosse.</string>
     <string name="onboarding_playlist_help">Il link http al tuo file .m3u o .m3u8, oppure un percorso file:// a un file su questo dispositivo.</string>
+    <string name="onboarding_playlist_choose">Scegli un file di playlist</string>
+    <string name="onboarding_playlist_folder_note">Qui compaiono le playlist copiate in questa cartella:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Nessuna playlist trovata.</string>
+    <string name="onboarding_playlist_browse">Cerca altrove</string>
+    <string name="onboarding_playlist_unreadable">Impossibile aprire questo file.</string>
     <string name="onboarding_portal_help">L\'indirizzo del portale fornito dal tuo provider, ad es. http://host:port/c/ — le parti superflue verranno rimosse.</string>
     <string name="onboarding_mac_address">Indirizzo MAC</string>
     <string name="onboarding_mac_help">L\'indirizzo MAC che il tuo provider ha associato alla tua linea, ad es. 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">Nascondi canali, film e serie nelle lingue che non guardi</string>
     <string name="language_filter_loading">Lettura della tua libreria…</string>
     <string name="language_filter_empty">Non è stato possibile identificare alcuna lingua. Gli elementi senza etichetta di lingua non vengono mai nascosti.</string>
-    <string name="language_filter_counts">%1$d canali · %2$d film · %3$d serie</string>
+    <string name="language_filter_channels">Canali: %1$d</string>
+    <string name="language_filter_movies">Film: %1$d</string>
+    <string name="language_filter_shows">Serie: %1$d</string>
     <string name="language_filter_script_cyrillic">Alfabeto cirillico (russo, ucraino, bulgaro…)</string>
     <string name="language_filter_script_arabic">Alfabeto arabo (arabo, persiano, urdu…)</string>
     <string name="language_filter_script_han">Solo caratteri cinesi</string>

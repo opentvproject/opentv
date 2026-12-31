@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "Один поиск по всему"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "Каналы, передачи, фильмы и сериалы. Пропущенные знаки над буквами не помеха."
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "Каналы, передачи, фильмы и сериалы. Пропущенные знаки над буквами не помеха. У фильмов и сериалов указан язык, и можно выбрать только один."
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "Скрыть по префиксу"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "Отметьте префиксы стран или языков, которые никогда не смотрите, и все такие каналы пропадут. Это можно отменить."
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "Скрыть по языку"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "Выключите языки, на которых не смотрите. Их каналы, фильмы и сериалы пропадут, пока вы не включите их снова."
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "Как скрыть каналы, которые я не смотрю?"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "Один канал: <a1>выключите его</a1>. Целую категорию: удерживайте её в телегиде или снимите галочку в <a2>списке всех категорий</a2>. Всё с одной меткой в начале названия, например страной: <a3>«{Hide by prefix}»</a3>. Все фильмы или сериалы: <a4>выключите раздел</a4>. Ничего не удаляется, всё можно вернуть."
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "Один канал: <a1>выключите его</a1>. Целую категорию: удерживайте её в телегиде или снимите галочку в <a2>списке всех категорий</a2>. Всё с одной меткой в начале названия, например страной: <a3>«{Hide by prefix}»</a3>. Всё на одном языке: <a4>«{Hide by language}»</a4>. Все фильмы или сериалы: <a5>выключите раздел</a5>. Ничего не удаляется, всё можно вернуть."
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "Данные для входа, которые присылает бол
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u m3u8 плейлист файл ссылка url добавить локальный куда загрузить ввести открыть каналы иптв м3у плэйлист как флешки вставить список импорт"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u m3u8 плейлист файл ссылка url добавить локальный куда загрузить ввести открыть каналы иптв м3у плэйлист как флешки вставить список импорт выбрать папка кнопка"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr "Адрес плейлиста .m3u или .m3u8 либо file:// с путём к плейлисту, который хранится на устройстве."
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr "Адрес плейлиста .m3u или .m3u8. Если плейлист лежит на самом устройстве, нажмите кнопку с папкой и выберите его."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "Разобрать сотни категорий за один раз."
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "префикс страна метка скрыть язык массово фильтр usa arabic убрать удалить зарубежные иностранные страны только русские украинские"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "Ничего не скрыто"
 
@@ -3442,6 +3450,19 @@ msgstr "Переключает сразу все категории вкладк
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "Вам нужно всего несколько из сотен: скройте все, а потом покажите эти несколько."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "скрыть по языку языки иностранные дубляж озвучка страна фильтр арабский немецкий французский английский только русский"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "Показывает языки ваших каналов, фильмов и сериалов и сколько их на каждом. Выключите то, что не смотрите, и оно пропадёт из телегида, списков и поиска."
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "Язык определяется по пометкам в названиях, например FR| или «French». То, где такой пометки нет, остаётся всегда. Ничего не удаляется, а то, что провайдер добавит позже, тоже будет скрыто."
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "Можно загрузить плейлист из файла?"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "Да. Скопируйте его в собственную папку OpenTV на устройстве файловым менеджером или через adb и введите путь как адрес плейлиста: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. Другие папки OpenTV читать не может."
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "Да. Нажмите кнопку с папкой рядом с адресом и выберите файл. Если на вашем устройстве нечем выбирать файлы, сначала скопируйте его в собственную папку OpenTV файловым менеджером или через adb: <code>/sdcard/Android/data/app.opentv/files/</code>. Кнопка покажет, что в ней лежит."
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

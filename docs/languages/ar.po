@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "بحث واحد عن كل شيء"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "القنوات والبرامج والأفلام والمسلسلات. ولا يضرّ إن كتبت من دون علامات التشكيل على الحروف."
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "القنوات والبرامج والأفلام والمسلسلات. ولا يضرّ إن كتبت من دون علامات التشكيل على الحروف. وتُظهر الأفلام والمسلسلات لغتها، ويمكنك اختيار لغة واحدة."
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "إخفاء حسب البادئة"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "حدّد رموز البلدان أو اللغات التي لا تشاهدها أبدًا فتختفي كل قنواتها. ويمكنك التراجع."
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "الإخفاء حسب اللغة"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "أوقف اللغات التي لا تشاهدها، فتختفي قنواتها وأفلامها ومسلسلاتها إلى أن تشغّلها من جديد."
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "كيف أخفي قنوات لا أشاهدها أبدًا؟"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "قناة واحدة: <a1>أوقفها</a1>. فئة كاملة: اضغط عليها مطولًا في الدليل، أو أزل تحديدها في <a2>قائمة كل الفئات</a2>. كل ما يبدأ بالوسم نفسه، مثل رمز بلد: <a3>{Hide by prefix}</a3>. كل الأفلام أو المسلسلات: <a4>أوقف القسم</a4>. لا يُحذف أي شيء، ويمكنك استرجاع كل شيء."
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "قناة واحدة: <a1>أوقفها</a1>. فئة كاملة: اضغط عليها مطولًا في الدليل، أو أزل تحديدها في <a2>قائمة كل الفئات</a2>. كل ما يبدأ بالوسم نفسه، مثل رمز بلد: <a3>{Hide by prefix}</a3>. كل ما هو بلغة واحدة: <a4>{Hide by language}</a4>. كل الأفلام أو المسلسلات: <a5>أوقف القسم</a5>. لا يُحذف أي شيء، ويمكنك استرجاع كل شيء."
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "بيانات الدخول التي يرسلها معظم المزوّد�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u m3u8 قائمة تشغيل قنوات ليستة رابط ملف من الجهاز playlist كيف اضيف لستة الرابط اللينك url ثري نزيد وحدة القائمة الروابط"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u m3u8 قائمة تشغيل قنوات ليستة رابط ملف من الجهاز playlist كيف اضيف لستة الرابط اللينك url ثري نزيد وحدة القائمة الروابط اختيار مجلد زر"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr "عنوان قائمة تشغيل .m3u أو .m3u8، أو file:// مع مسار قائمة محفوظة على الجهاز."
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr "عنوان قائمة تشغيل .m3u أو .m3u8. وإذا كانت القائمة على الجهاز نفسه، فاضغط على زر المجلد واخترها."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "فرز مئات الفئات دفعة واحدة."
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "إخفاء قنوات بلد رمز الدولة بادئة وسم اللغة فلتر العربية دول حذف امسح فقط التركية الهندية الأجنبية"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "لا شيء مخفي"
 
@@ -3442,6 +3450,19 @@ msgstr "يغيّر كل فئات التبويب دفعة واحدة."
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "لا تريد سوى بضع فئات من مئات: أخفِ الكل، ثم أظهر تلك القليلة."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "إخفاء حسب اللغة لغات أجنبية مدبلج ترجمة بلد تصفية فلتر عربي ألماني فرنسي إنجليزي فقط"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "تعرض لغات قنواتك وأفلامك ومسلسلاتك وعدد ما يوجد منها بكل لغة. أوقف ما لا تشاهده، فيختفي من الدليل ومن القوائم ومن البحث."
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "يعتمد ذلك على علامات في الأسماء، مثل FR| أو «French». وما ليست له علامة كهذه يبقى دائمًا. لا يُحذف أي شيء، وما يضيفه مزوّدك لاحقًا يُخفى أيضًا."
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "هل يمكنني تحميل قائمة تشغيل من ملف؟"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "نعم. انسخه إلى مجلد OpenTV الخاص على الجهاز، بمدير ملفات أو adb، وأدخل مساره على أنه عنوان قائمة التشغيل: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. لا يستطيع OpenTV قراءة المجلدات الأخرى."
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "نعم. اضغط على زر المجلد بجانب العنوان واختر الملف. وإذا لم يكن في جهازك ما تختار به الملفات، فانسخه أولًا إلى مجلد OpenTV الخاص، بمدير ملفات أو adb: <code>/sdcard/Android/data/app.opentv/files/</code>. ويعرض الزر ما فيه."
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

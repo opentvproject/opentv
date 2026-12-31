@@ -392,6 +392,11 @@
     <string name="onboarding_portal_url">Ссылка на портал</string>
     <string name="onboarding_server_help">Например, http://example.com:8080 — если удобнее, вставьте всю строку от провайдера целиком, лишнее будет убрано.</string>
     <string name="onboarding_playlist_help">http-ссылка на ваш файл .m3u или .m3u8 либо путь file:// к файлу на этом устройстве.</string>
+    <string name="onboarding_playlist_choose">Выбрать файл плейлиста</string>
+    <string name="onboarding_playlist_folder_note">Здесь появляются плейлисты, скопированные в эту папку:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Плейлисты не найдены.</string>
+    <string name="onboarding_playlist_browse">Искать в другом месте</string>
+    <string name="onboarding_playlist_unreadable">Не удаётся открыть этот файл.</string>
     <string name="onboarding_portal_help">Адрес портала от вашего провайдера, например http://host:port/c/ — лишнее будет убрано.</string>
     <string name="onboarding_mac_address">MAC-адрес</string>
     <string name="onboarding_mac_help">MAC-адрес, привязанный провайдером к вашей линии, например 00:1A:79:xx:xx:xx.</string>
@@ -692,7 +697,9 @@
     <string name="language_filter_subtitle">Скройте каналы, фильмы и сериалы на языках, которые вы не смотрите</string>
     <string name="language_filter_loading">Чтение вашей библиотеки…</string>
     <string name="language_filter_empty">Не удалось распознать ни одного языка. Элементы без языковой метки никогда не скрываются.</string>
-    <string name="language_filter_counts">Каналы: %1$d · Фильмы: %2$d · Сериалы: %3$d</string>
+    <string name="language_filter_channels">Каналы: %1$d</string>
+    <string name="language_filter_movies">Фильмы: %1$d</string>
+    <string name="language_filter_shows">Сериалы: %1$d</string>
     <string name="language_filter_script_cyrillic">Кириллица (русский, украинский, болгарский…)</string>
     <string name="language_filter_script_arabic">Арабское письмо (арабский, персидский, урду…)</string>
     <string name="language_filter_script_han">Только китайские иероглифы</string>

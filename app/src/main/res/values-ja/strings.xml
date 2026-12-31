@@ -380,6 +380,11 @@
     <string name="onboarding_portal_url">ポータル URL</string>
     <string name="onboarding_server_help">例：http://example.com:8080——プロバイダーから受け取った内容をそのまま貼り付けても構いません。余分な部分は自動的に取り除かれます。</string>
     <string name="onboarding_playlist_help">.m3uまたは.m3u8ファイルへのhttpリンク、またはこの機器に保存されたファイルへのfile://パス。</string>
+    <string name="onboarding_playlist_choose">プレイリストファイルを選択</string>
+    <string name="onboarding_playlist_folder_note">このフォルダにコピーしたプレイリストがここに表示されます:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">プレイリストが見つかりません。</string>
+    <string name="onboarding_playlist_browse">ほかの場所を探す</string>
+    <string name="onboarding_playlist_unreadable">このファイルを開けません。</string>
     <string name="onboarding_portal_help">プロバイダーから受け取ったポータルアドレス。例：http://host:port/c/——余分な部分は自動的に取り除かれます。</string>
     <string name="onboarding_mac_address">MACアドレス</string>
     <string name="onboarding_mac_help">プロバイダーが回線に紐づけたMACアドレス。例：00:1A:79:xx:xx:xx。</string>
@@ -659,7 +664,9 @@
     <string name="language_filter_subtitle">視聴しない言語のチャンネル、映画、TV番組を非表示にします</string>
     <string name="language_filter_loading">ライブラリを読み込んでいます…</string>
     <string name="language_filter_empty">言語を特定できませんでした。言語タグのない項目は非表示になりません。</string>
-    <string name="language_filter_counts">チャンネル %1$d · 映画 %2$d · TV番組 %3$d</string>
+    <string name="language_filter_channels">チャンネル %1$d</string>
+    <string name="language_filter_movies">映画 %1$d</string>
+    <string name="language_filter_shows">TV番組 %1$d</string>
     <string name="language_filter_script_cyrillic">キリル文字（ロシア語、ウクライナ語、ブルガリア語…）</string>
     <string name="language_filter_script_arabic">アラビア文字（アラビア語、ペルシア語、ウルドゥー語…）</string>
     <string name="language_filter_script_han">漢字のみ</string>

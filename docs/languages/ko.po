@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "검색 한 번으로 전부"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "채널, 프로그램, 영화, 시리즈를 찾습니다. 악센트 기호가 빠져도 괜찮습니다."
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "채널, 프로그램, 영화, 시리즈를 찾습니다. 악센트 기호가 빠져도 괜찮습니다. 영화와 시리즈에는 언어가 표시되고, 한 언어만 고를 수도 있습니다."
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "접두어로 숨기기"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "보지 않는 국가나 언어 태그를 선택하면 해당 채널이 모두 사라집니다. 되돌릴 수 있습니다."
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "언어별 숨기기"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "보지 않는 언어를 끄세요. 다시 켤 때까지 그 언어의 채널, 영화, 시리즈가 사라집니다."
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "안 보는 채널은 어떻게 숨기나요?"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "채널 하나: <a1>스위치를 끄세요</a1>. 카테고리 전체: 편성표에서 길게 누르거나 <a2>전체 카테고리 목록</a2>에서 체크를 해제하세요. 국가처럼 같은 태그가 앞에 붙은 것 전부: <a3>{Hide by prefix}</a3>. 영화나 시리즈 전부: <a4>해당 섹션을 끄세요</a4>. 아무것도 삭제되지 않고, 모두 되돌릴 수 있습니다."
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "채널 하나: <a1>스위치를 끄세요</a1>. 카테고리 전체: 편성표에서 길게 누르거나 <a2>전체 카테고리 목록</a2>에서 체크를 해제하세요. 국가처럼 같은 태그가 앞에 붙은 것 전부: <a3>{Hide by prefix}</a3>. 한 언어로 된 것 전부: <a4>{Hide by language}</a4>. 영화나 시리즈 전부: <a5>해당 섹션을 끄세요</a5>. 아무것도 삭제되지 않고, 모두 되돌릴 수 있습니다."
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "대부분의 공급자가 보내주는 로그인 정보입니다: 서버
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u8 재생목록 파일 url 링크 추가 로컬 playlist iptv등록 iptv연결방법 플레이리스트추가 재생목록안열림 채널추가하는법 공급자추가 채널리스트 url입력"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u8 재생목록 파일 url 링크 추가 로컬 playlist iptv등록 iptv연결방법 플레이리스트추가 재생목록안열림 채널추가하는법 공급자추가 채널리스트 url입력 선택 폴더 버튼"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr ".m3u 또는 .m3u8 재생 목록의 주소, 또는 기기에 저장된 파일이면 file:// 뒤에 경로를 붙입니다."
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr ".m3u 또는 .m3u8 재생 목록의 주소. 재생 목록이 기기 안에 있으면 폴더 버튼을 눌러 선택하세요."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "수백 개의 카테고리를 한 번에 정리할 때."
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "접두어 국가 태그 숨기기 언어 일괄 필터 prefix 외국채널 해외채널 영어채널 한국채널만보기 한국방송 일본 중국 나라별선택 한꺼번에"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "숨긴 항목 없음"
 
@@ -3442,6 +3450,19 @@ msgstr "탭의 모든 카테고리를 한 번에 표시하거나 숨깁니다."
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "수백 개 중 몇 개만 원할 때: 모두 숨긴 다음 그 몇 개만 표시하세요."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "언어별 숨기기 언어 외국어 외국 더빙 국가 필터 아랍어 독일어 프랑스어 영어 한국어만"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "채널, 영화, 시리즈의 언어와 언어별 개수를 보여 줍니다. 보지 않는 언어를 끄면 편성표, 목록, 검색에서 사라집니다."
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "FR|나 ‘French’처럼 이름에 있는 표시를 보고 판단합니다. 그런 표시가 없는 것은 항상 남습니다. 아무것도 삭제되지 않으며, 공급자가 나중에 추가하는 것도 숨겨집니다."
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "파일에서 재생 목록을 불러올 수 있나요?"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "네. 파일 관리자나 adb로 기기의 OpenTV 전용 폴더에 복사한 뒤, 그 경로를 재생 목록 주소로 입력하세요: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV는 다른 폴더는 읽을 수 없습니다."
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "네. 주소 옆의 폴더 버튼을 누르고 파일을 선택하세요. 기기에 파일을 선택할 방법이 없으면 먼저 파일 관리자나 adb로 OpenTV 전용 폴더에 복사하세요: <code>/sdcard/Android/data/app.opentv/files/</code>. 버튼을 누르면 그 안에 있는 파일이 나옵니다."
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

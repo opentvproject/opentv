@@ -392,6 +392,11 @@
     <string name="onboarding_portal_url">URL adresa portálu</string>
     <string name="onboarding_server_help">Napríklad http://example.com:8080 — ak je to jednoduchšie, vložte celý riadok od svojho poskytovateľa, nadbytočné časti sa odstránia.</string>
     <string name="onboarding_playlist_help">Odkaz http na váš súbor .m3u alebo .m3u8, prípadne cesta file:// k súboru v tomto zariadení.</string>
+    <string name="onboarding_playlist_choose">Vybrať súbor s playlistom</string>
+    <string name="onboarding_playlist_folder_note">Tu sa zobrazia playlisty skopírované do tohto priečinka:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Nenašli sa žiadne playlisty.</string>
+    <string name="onboarding_playlist_browse">Hľadať inde</string>
+    <string name="onboarding_playlist_unreadable">Tento súbor sa nedá otvoriť.</string>
     <string name="onboarding_portal_help">Adresa portálu od vášho poskytovateľa, napr. http://host:port/c/ — nadbytočné časti sa odstránia.</string>
     <string name="onboarding_mac_address">MAC adresa</string>
     <string name="onboarding_mac_help">MAC adresa, ktorú váš poskytovateľ priradil k vašej linke, napr. 00:1A:79:xx:xx:xx.</string>
@@ -692,7 +697,9 @@
     <string name="language_filter_subtitle">Skryte kanály, filmy a seriály v jazykoch, ktoré nesledujete</string>
     <string name="language_filter_loading">Načítava sa vaša knižnica…</string>
     <string name="language_filter_empty">Nepodarilo sa rozpoznať žiadny jazyk. Položky bez jazykovej značky sa nikdy neskrývajú.</string>
-    <string name="language_filter_counts">Kanály: %1$d · Filmy: %2$d · Seriály: %3$d</string>
+    <string name="language_filter_channels">Kanály: %1$d</string>
+    <string name="language_filter_movies">Filmy: %1$d</string>
+    <string name="language_filter_shows">Seriály: %1$d</string>
     <string name="language_filter_script_cyrillic">Cyrilika (ruština, ukrajinčina, bulharčina…)</string>
     <string name="language_filter_script_arabic">Arabské písmo (arabčina, perzština, urdčina…)</string>
     <string name="language_filter_script_han">Iba čínske znaky</string>

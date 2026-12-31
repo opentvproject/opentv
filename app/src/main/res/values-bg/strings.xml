@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">URL адрес на портала</string>
     <string name="onboarding_server_help">Например http://example.com:8080 — поставете целия ред от доставчика си, ако така е по-лесно, излишните части се премахват.</string>
     <string name="onboarding_playlist_help">http връзката към вашия .m3u или .m3u8 файл или file:// път до файл на това устройство.</string>
+    <string name="onboarding_playlist_choose">Избор на файл с плейлист</string>
+    <string name="onboarding_playlist_folder_note">Тук се показват плейлистите, копирани в тази папка:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Няма намерени плейлисти.</string>
+    <string name="onboarding_playlist_browse">Търсене другаде</string>
+    <string name="onboarding_playlist_unreadable">Този файл не може да бъде отворен.</string>
     <string name="onboarding_portal_help">Адресът на портала от вашия доставчик, напр. http://host:port/c/ — излишните части се премахват.</string>
     <string name="onboarding_mac_address">MAC адрес</string>
     <string name="onboarding_mac_help">MAC адресът, който доставчикът ви е свързал с линията ви, напр. 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">Скрийте канали, филми и сериали на езици, които не гледате</string>
     <string name="language_filter_loading">Четене на библиотеката ви…</string>
     <string name="language_filter_empty">Не беше разпознат нито един език. Елементи без езиков етикет никога не се скриват.</string>
-    <string name="language_filter_counts">Канали: %1$d · Филми: %2$d · Сериали: %3$d</string>
+    <string name="language_filter_channels">Канали: %1$d</string>
+    <string name="language_filter_movies">Филми: %1$d</string>
+    <string name="language_filter_shows">Сериали: %1$d</string>
     <string name="language_filter_script_cyrillic">Кирилица (руски, украински, български…)</string>
     <string name="language_filter_script_arabic">Арабска писменост (арабски, персийски, урду…)</string>
     <string name="language_filter_script_han">Само китайски йероглифи</string>

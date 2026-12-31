@@ -380,6 +380,11 @@
     <string name="onboarding_portal_url">포털 URL</string>
     <string name="onboarding_server_help">예: http://example.com:8080 - 편한 경우 공급자가 제공한 전체 내용을 그대로 붙여넣어도 됩니다. 불필요한 부분은 자동으로 제거됩니다.</string>
     <string name="onboarding_playlist_help">.m3u 또는 .m3u8 파일의 http 링크 또는 이 기기에 저장된 파일의 file:// 경로입니다.</string>
+    <string name="onboarding_playlist_choose">재생 목록 파일 선택</string>
+    <string name="onboarding_playlist_folder_note">이 폴더에 복사한 재생 목록이 여기에 표시됩니다:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">재생 목록을 찾을 수 없습니다.</string>
+    <string name="onboarding_playlist_browse">다른 위치에서 찾기</string>
+    <string name="onboarding_playlist_unreadable">이 파일을 열 수 없습니다.</string>
     <string name="onboarding_portal_help">공급자가 제공한 포털 주소입니다. 예: http://host:port/c/ - 불필요한 부분은 자동으로 제거됩니다.</string>
     <string name="onboarding_mac_address">MAC 주소</string>
     <string name="onboarding_mac_help">공급자가 회선에 연결한 MAC 주소입니다. 예: 00:1A:79:xx:xx:xx.</string>
@@ -659,7 +664,9 @@
     <string name="language_filter_subtitle">시청하지 않는 언어의 채널, 영화, 시리즈를 숨깁니다</string>
     <string name="language_filter_loading">라이브러리를 읽는 중…</string>
     <string name="language_filter_empty">언어를 식별할 수 없습니다. 언어 태그가 없는 항목은 숨겨지지 않습니다.</string>
-    <string name="language_filter_counts">채널 %1$d개 · 영화 %2$d편 · 시리즈 %3$d편</string>
+    <string name="language_filter_channels">채널 %1$d개</string>
+    <string name="language_filter_movies">영화 %1$d편</string>
+    <string name="language_filter_shows">시리즈 %1$d편</string>
     <string name="language_filter_script_cyrillic">키릴 문자 (러시아어, 우크라이나어, 불가리아어…)</string>
     <string name="language_filter_script_arabic">아랍 문자 (아랍어, 페르시아어, 우르두어…)</string>
     <string name="language_filter_script_han">한자만 사용</string>

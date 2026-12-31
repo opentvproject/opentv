@@ -74,6 +74,7 @@ class ServerLibrary(
         }
         keep(source, StreamKind.MOVIE, libraries)
         movies.store(source.id, films, complete = true)
+        settings.namesStored(StreamKind.MOVIE)
         settle(source, movies.storedIds(source.id).keys("movie"), watched)
     }
 
@@ -82,6 +83,7 @@ class ServerLibrary(
         for (library in libraries) shows += servers.ask(source) { series(it, library) }.items
         keep(source, StreamKind.SERIES, libraries)
         series.store(source.id, shows, complete = true)
+        settings.namesStored(StreamKind.SERIES)
 
         // Episodes are only fetched once a show is opened. The exception is what the user is in the
         // middle of on another device, or "Continue watching" would know nothing of it.

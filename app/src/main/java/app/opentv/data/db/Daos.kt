@@ -41,7 +41,7 @@ private const val UPSERT_CHUNK = 500
 
 /** Search candidates carry no posters, plots, stream URLs or guide metadata. */
 data class ChannelSearchCandidate(val id: Long, val sourceId: Long, val categoryId: String?, val name: String, val displayName: String)
-data class TitleSearchCandidate(val id: Long, val name: String)
+data class TitleSearchCandidate(val id: Long, val sourceId: Long, val categoryId: String?, val name: String)
 
 /*
  * Rows belonging to a provider the user has switched off, or whose channels / movies / series they
@@ -168,9 +168,13 @@ interface SourceDao {
 
 @Dao
 interface ChannelDao {
-    /** One page of what the language picker needs, after id [after]. Paged so the census holds a page, not the table. */
-    @Query("SELECT id, sourceId, categoryId, name FROM channels WHERE $LIVE_ON AND id > :after ORDER BY id LIMIT :limit")
+    /** The names of the channels that aren't hidden, a page at a time, after id [after]: to work out their languages. */
+    @Query("SELECT id, sourceId, categoryId, name FROM channels WHERE hidden = 0 AND $LIVE_ON AND id > :after ORDER BY id LIMIT :limit")
     suspend fun languageRows(after: Long, limit: Int): List<LanguageRow>
+
+    /** Which they are, and in which categories, in short: to tell whether they are others than before. */
+    @Query("SELECT COUNT(*) || ' ' || TOTAL(id) || ' ' || TOTAL(id * categoryId) FROM channels WHERE hidden = 0 AND $LIVE_ON")
+    suspend fun languageRowsMark(): String
 
     @Query(
         """
@@ -1141,8 +1145,25 @@ interface ProgrammeDao {
 
 @Dao
 interface MovieDao {
-    @Query("SELECT id, sourceId, categoryId, name FROM movies WHERE $MOVIES_ON AND id > :after ORDER BY id LIMIT :limit")
-    suspend fun languageRows(after: Long, limit: Int): List<LanguageRow>
+    /** The names of the films on show, a page at a time, after id [after]: to work out their languages. */
+    @Query("SELECT id, sourceId, categoryId, name FROM movies WHERE $MOVIES_OPEN AND id > :after ORDER BY id LIMIT :limit")
+    suspend fun languageRows(after: Long, closed: String, limit: Int): List<LanguageRow>
+
+    /** See [ChannelDao.languageRowsMark]. An index has all that this needs. */
+    @Query("SELECT COUNT(*) || ' ' || TOTAL(id) || ' ' || TOTAL(id * categoryId) FROM movies WHERE $MOVIES_ON")
+    suspend fun languageRowsMark(): String
+
+    /** Likewise for these [ids]. */
+    @Query("SELECT id, sourceId, categoryId, name FROM movies WHERE id IN (:ids)")
+    suspend fun languageRowsOf(ids: List<Long>): List<LanguageRow>
+
+    /** All that [observeRecentlyAdded] chooses from, in the same order. */
+    @Query("SELECT id FROM movies WHERE $MOVIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId) ORDER BY addedMillis DESC")
+    suspend fun newestIds(sourceId: Long?, closed: String): List<Long>
+
+    /** Whether there are any films. Asked again after every change to them, so it also tells that there was one. */
+    @Query("SELECT EXISTS (SELECT 1 FROM movies WHERE $MOVIES_ON)")
+    fun observeAny(): Flow<Boolean>
 
     @Query(
         """SELECT id, genre, rating FROM movies
@@ -1170,7 +1191,7 @@ interface MovieDao {
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT id, name FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_OPEN
+        SELECT id, sourceId, categoryId, name FROM movies WHERE name LIKE '%' || :pattern || '%' AND $MOVIES_OPEN
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """
@@ -1358,8 +1379,24 @@ interface MovieDao {
 
 @Dao
 interface SeriesDao {
-    @Query("SELECT id, sourceId, categoryId, name FROM series WHERE $SERIES_ON AND id > :after ORDER BY id LIMIT :limit")
-    suspend fun languageRows(after: Long, limit: Int): List<LanguageRow>
+    /** See [MovieDao.languageRows]. */
+    @Query("SELECT id, sourceId, categoryId, name FROM series WHERE $SERIES_OPEN AND id > :after ORDER BY id LIMIT :limit")
+    suspend fun languageRows(after: Long, closed: String, limit: Int): List<LanguageRow>
+
+    /** See [ChannelDao.languageRowsMark]. */
+    @Query("SELECT COUNT(*) || ' ' || TOTAL(id) || ' ' || TOTAL(id * categoryId) FROM series WHERE $SERIES_ON")
+    suspend fun languageRowsMark(): String
+
+    @Query("SELECT id, sourceId, categoryId, name FROM series WHERE id IN (:ids)")
+    suspend fun languageRowsOf(ids: List<Long>): List<LanguageRow>
+
+    /** See [MovieDao.newestIds]. */
+    @Query("SELECT id FROM series WHERE $SERIES_OPEN AND (:sourceId IS NULL OR sourceId = :sourceId) ORDER BY addedMillis DESC")
+    suspend fun newestIds(sourceId: Long?, closed: String): List<Long>
+
+    /** See [MovieDao.observeAny]. */
+    @Query("SELECT EXISTS (SELECT 1 FROM series WHERE $SERIES_ON)")
+    fun observeAny(): Flow<Boolean>
 
     @Query(
         """SELECT id, genre FROM series
@@ -1390,7 +1427,7 @@ interface SeriesDao {
     /** Accent-blind search's loose first pass — see [ChannelDao.searchLoose]. */
     @Query(
         """
-        SELECT id, name FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_OPEN
+        SELECT id, sourceId, categoryId, name FROM series WHERE name LIKE '%' || :pattern || '%' AND $SERIES_OPEN
         ORDER BY (name LIKE '%' || :typed || '%') DESC, name, id
         LIMIT :limit
         """

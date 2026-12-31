@@ -1641,8 +1641,8 @@ msgid "One search for everything"
 msgstr "Một ô tìm cho mọi thứ"
 
 #: features/#films
-msgid "Channels, programmes, films and series. It doesn’t mind missing accents."
-msgstr "Kênh, chương trình, phim và phim bộ. Gõ không dấu vẫn tìm được."
+msgid "Channels, programmes, films and series. It doesn’t mind missing accents. Films and series say which language they’re in, and you can pick one."
+msgstr "Kênh, chương trình, phim và phim bộ. Gõ không dấu vẫn tìm được. Phim và phim bộ ghi rõ là ngôn ngữ nào, và bạn có thể chọn chỉ một."
 
 #. Says what is in a picture
 #: features/#films
@@ -1940,6 +1940,14 @@ msgstr "Ẩn theo tiền tố"
 #: features/#channels
 msgid "Tick the country or language tags you never watch and all their channels are gone. You can undo it."
 msgstr "Đánh dấu thẻ quốc gia hay ngôn ngữ bạn không bao giờ xem, mọi kênh đó sẽ biến mất. Hoàn tác được."
+
+#: features/#channels
+msgid "Hide by language"
+msgstr "Ẩn theo ngôn ngữ"
+
+#: features/#channels
+msgid "Switch off the languages you don’t watch. Their channels, films and series are gone until you switch them on again."
+msgstr "Tắt những ngôn ngữ bạn không xem. Kênh, phim và phim bộ của chúng biến mất cho đến khi bạn bật lại."
 
 #: features/#channels
 msgid "Categories in your order"
@@ -2770,8 +2778,8 @@ msgid "How do I hide channels I never watch?"
 msgstr "Ẩn những kênh không bao giờ xem thế nào?"
 
 #: settings/#q-hide
-msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. All films or shows: <a4>switch off the section</a4>. Nothing is deleted, and you can bring everything back."
-msgstr "Một kênh: <a1>tắt nó đi</a1>. Cả danh mục: nhấn giữ nó trong lịch phát, hoặc bỏ đánh dấu trong <a2>danh sách tất cả danh mục</a2>. Mọi thứ có cùng thẻ ở đầu tên, ví dụ thẻ quốc gia: <a3>{Hide by prefix}</a3>. Toàn bộ phim hoặc phim bộ: <a4>tắt cả mục đó</a4>. Không có gì bị xóa, và bạn khôi phục được tất cả."
+msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
+msgstr "Một kênh: <a1>tắt nó đi</a1>. Cả danh mục: nhấn giữ nó trong lịch phát, hoặc bỏ đánh dấu trong <a2>danh sách tất cả danh mục</a2>. Mọi thứ có cùng thẻ ở đầu tên, ví dụ thẻ quốc gia: <a3>{Hide by prefix}</a3>. Mọi thứ bằng một ngôn ngữ: <a4>{Hide by language}</a4>. Toàn bộ phim hoặc phim bộ: <a5>tắt cả mục đó</a5>. Không có gì bị xóa, và bạn khôi phục được tất cả."
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -3004,12 +3012,12 @@ msgstr "Kiểu đăng nhập hầu hết nhà cung cấp gửi: địa chỉ má
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
-msgid "m3u8 playlist file url link add local second another provider"
-msgstr "m3u m3u8 danh sách phát file url link thêm danh sach iptv playlist nhập kênh cách nguồn nạp mở cài tải từ usb đưa vào làm sao"
+msgid "m3u8 playlist file url link add local second another provider choose folder button"
+msgstr "m3u m3u8 danh sách phát file url link thêm danh sach iptv playlist nhập kênh cách nguồn nạp mở cài tải từ usb đưa vào làm sao chọn thư mục nút"
 
 #: settings/#m3u-playlist
-msgid "The address of a .m3u or .m3u8 playlist, or file:// with the path of one that is stored on the device."
-msgstr "Địa chỉ danh sách phát .m3u hoặc .m3u8, hoặc file:// kèm đường dẫn đến danh sách lưu trên thiết bị."
+msgid "The address of a .m3u or .m3u8 playlist. If the playlist is on the device itself, press the folder button and choose it."
+msgstr "Địa chỉ danh sách phát .m3u hoặc .m3u8. Nếu danh sách nằm ngay trên thiết bị, hãy nhấn nút thư mục và chọn nó."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#stalker-portal
@@ -3372,7 +3380,7 @@ msgstr "Dọn hàng trăm danh mục trong một lượt."
 msgid "prefix country tag hide language bulk filter usa arabic"
 msgstr "tiền tố thẻ quốc gia ẩn ngôn ngữ lọc hàng loạt usa arabic tien to nước trung độ rập khác bộ các"
 
-#: settings/#hide-by-prefix
+#: settings/#hide-by-prefix settings/#hide-by-language
 msgid "Nothing hidden"
 msgstr "Chưa ẩn gì"
 
@@ -3442,6 +3450,19 @@ msgstr "Ẩn hoặc hiện mọi danh mục trong thẻ cùng lúc."
 #: settings/#show-or-hide-all
 msgid "You only want a few out of hundreds: hide all, then show those few."
 msgstr "Bạn chỉ muốn vài mục trong hàng trăm: ẩn hết, rồi hiện vài mục đó."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#hide-by-language
+msgid "hide language languages foreign dubbed country filter bulk arabic german french english only"
+msgstr "ẩn theo ngôn ngữ tiếng nước ngoài lồng tiếng thuyết minh quốc gia bộ lọc ả rập đức pháp anh chỉ tiếng việt"
+
+#: settings/#hide-by-language
+msgid "Lists the languages of your channels, movies and shows, with how many there are of each. Switch off what you don’t watch, and it’s gone from the guide, the lists and the search."
+msgstr "Hiện các ngôn ngữ của kênh, phim và phim bộ của bạn, kèm số lượng của từng ngôn ngữ. Tắt những gì bạn không xem, và chúng biến mất khỏi lịch phát, các danh sách và phần tìm kiếm."
+
+#: settings/#hide-by-language
+msgid "It goes by signs in the names, such as FR| or “French”. What has no such sign always stays. Nothing is deleted, and what your provider adds later is hidden as well."
+msgstr "Ứng dụng dựa vào dấu hiệu trong tên, ví dụ FR| hay “French”. Thứ không có dấu hiệu như vậy thì luôn được giữ lại. Không có gì bị xóa, và những gì nhà cung cấp thêm vào sau này cũng bị ẩn."
 
 #: settings/#manager
 msgid "A page that your TV or phone shows to another device on the same Wi-Fi. Scan the QR code or type the address, and you have a real keyboard and mouse. It works as long as you leave this screen open. <a1>What it looks like</a1>, and <a2>what to do if it doesn’t open</a2>."
@@ -6665,8 +6686,8 @@ msgid "Can I load a playlist from a file?"
 msgstr "Tải danh sách phát từ file được không?"
 
 #: help/#faq
-msgid "Yes. Copy it into OpenTV’s own folder on the device, with a file manager or adb, and enter its path as the playlist’s address: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV can’t read other folders."
-msgstr "Được. Chép nó vào thư mục riêng của OpenTV trên thiết bị, bằng trình quản lý file hoặc adb, rồi nhập đường dẫn làm địa chỉ danh sách phát: <code>file:///sdcard/Android/data/app.opentv/files/list.m3u</code>. OpenTV không đọc được thư mục khác."
+msgid "Yes. Press the folder button next to the address and choose the file. If your device has nothing to choose files with, copy it into OpenTV’s own folder first, with a file manager or adb: <code>/sdcard/Android/data/app.opentv/files/</code>. The button shows what’s in there."
+msgstr "Được. Nhấn nút thư mục cạnh địa chỉ và chọn file. Nếu thiết bị của bạn không có gì để chọn file, hãy chép nó vào thư mục riêng của OpenTV trước, bằng trình quản lý file hoặc adb: <code>/sdcard/Android/data/app.opentv/files/</code>. Nút này cho thấy trong đó có gì."
 
 #: help/#faq
 msgid "My playlist has films and series. Why are they among the channels?"

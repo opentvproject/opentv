@@ -310,7 +310,16 @@ the set of them.
 `LanguageFilter` is applied where `CatalogRepository` hands out channels, movies and shows, driven by
 `AppSettings.hiddenLanguages`. It is a query-time rule, not a stored flag: nothing is written to the
 items, so a re-sync cannot undo it and switching a language back on is instant. With nothing hidden the
-upstream list is returned untouched.
+upstream list is returned untouched, and no title is looked at.
+
+What is asked for a limited number of titles (search results, "Recently added") is filtered before it is cut to that
+number: somebody who hides most of a library would otherwise get next to nothing. And a category with nothing
+left in it is not listed. `observeEmptiedCategories` finds those by reading all names, once when a language is hidden
+and again when a sync has settled. It remembers the answer: the guide needs it to know what to open on, so that a start
+would otherwise wait for a scan of the whole library. What has changed since is found when the start is over. It also
+remembers which names it went through (`namesMark`): Room reports every star and every film's page that was opened as a
+change to the table, and those are no reason to go through all names again. Whatever stores a provider's list says so
+with `AppSettings.namesStored`.
 
 `LanguageDetector` answers only on positive evidence (a title or category tag, a language word in the
 category name, or an unambiguous script) and otherwise returns null, which is never hidden. Tags that
@@ -318,7 +327,13 @@ are also countries or words (`AR`, `IN`, `IT:`) are not trusted, conflicting evi
 shared scripts (Cyrillic, Arabic) are groups rather than guesses. Language names come from `Locale`;
 `strings.xml` was rejected as a source because it holds the app's own UI text, not provider vocabulary.
 It is deliberately separate from `ChannelNameNormalizer`, whose country-prefix rule feeds EPG matching.
-Favourites, downloads and the EPG matcher are not filtered.
+The EPG matcher and what has been downloaded are not filtered. Favourites stay whatever their language, with one
+exception: a channel is one line in the guide with all its copies, for other countries too, and a star goes to all of
+them. Of those copies, the ones in a hidden language are left out (`LanguageFilter.favourites`), as they are from the
+qualities to choose from and from what can be recorded or downloaded (`copiesOf`, `copiesFor`).
+
+Search uses the detector the other way round: it says which language a film or show is in, so that somebody can pick
+the right one of several copies.
 
 ## Dependency injection
 

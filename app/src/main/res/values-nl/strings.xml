@@ -384,6 +384,11 @@
     <string name="onboarding_portal_url">Portaal-URL</string>
     <string name="onboarding_server_help">Bijvoorbeeld http://example.com:8080 — plak de hele regel van je provider als dat makkelijker is, extra onderdelen worden verwijderd.</string>
     <string name="onboarding_playlist_help">De http-link naar je .m3u- of .m3u8-bestand, of een file://-pad naar een bestand op dit apparaat.</string>
+    <string name="onboarding_playlist_choose">Afspeellijstbestand kiezen</string>
+    <string name="onboarding_playlist_folder_note">Afspeellijsten die naar deze map worden gekopieerd, verschijnen hier:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Geen afspeellijsten gevonden.</string>
+    <string name="onboarding_playlist_browse">Ergens anders zoeken</string>
+    <string name="onboarding_playlist_unreadable">Dit bestand kan niet worden geopend.</string>
     <string name="onboarding_portal_help">Het portaaladres van je provider, bijv. http://host:port/c/ — extra onderdelen worden verwijderd.</string>
     <string name="onboarding_mac_address">MAC-adres</string>
     <string name="onboarding_mac_help">Het MAC-adres dat je provider aan jouw lijn heeft gekoppeld, bijv. 00:1A:79:xx:xx:xx.</string>
@@ -670,7 +675,9 @@
     <string name="language_filter_subtitle">Verberg zenders, films en series in talen die je niet kijkt</string>
     <string name="language_filter_loading">Je bibliotheek wordt gelezen…</string>
     <string name="language_filter_empty">Er kon geen taal worden herkend. Items zonder taallabel worden nooit verborgen.</string>
-    <string name="language_filter_counts">%1$d zenders · %2$d films · %3$d series</string>
+    <string name="language_filter_channels">Zenders: %1$d</string>
+    <string name="language_filter_movies">Films: %1$d</string>
+    <string name="language_filter_shows">Series: %1$d</string>
     <string name="language_filter_script_cyrillic">Cyrillisch schrift (Russisch, Oekraïens, Bulgaars…)</string>
     <string name="language_filter_script_arabic">Arabisch schrift (Arabisch, Perzisch, Urdu…)</string>
     <string name="language_filter_script_han">Alleen Chinese karakters</string>

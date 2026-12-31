@@ -392,6 +392,11 @@
     <string name="onboarding_portal_url">URL порталу</string>
     <string name="onboarding_server_help">Наприклад, http://example.com:8080 — за бажання вставте весь рядок від провайдера, зайве буде обрізано.</string>
     <string name="onboarding_playlist_help">http-посилання на ваш файл .m3u або .m3u8 чи шлях file:// до файлу на цьому пристрої.</string>
+    <string name="onboarding_playlist_choose">Вибрати файл плейлиста</string>
+    <string name="onboarding_playlist_folder_note">Тут з’являються плейлисти, скопійовані в цю папку:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Плейлистів не знайдено.</string>
+    <string name="onboarding_playlist_browse">Шукати в іншому місці</string>
+    <string name="onboarding_playlist_unreadable">Не вдається відкрити цей файл.</string>
     <string name="onboarding_portal_help">Адреса порталу від вашого провайдера, напр. http://host:port/c/ — зайве буде обрізано.</string>
     <string name="onboarding_mac_address">MAC-адреса</string>
     <string name="onboarding_mac_help">MAC-адреса, прив\'язана провайдером до вашої лінії, напр. 00:1A:79:xx:xx:xx.</string>
@@ -692,7 +697,9 @@
     <string name="language_filter_subtitle">Приховайте канали, фільми та серіали мовами, які ви не дивитеся</string>
     <string name="language_filter_loading">Читання вашої бібліотеки…</string>
     <string name="language_filter_empty">Не вдалося розпізнати жодної мови. Елементи без мовної мітки ніколи не приховуються.</string>
-    <string name="language_filter_counts">Канали: %1$d · Фільми: %2$d · Серіали: %3$d</string>
+    <string name="language_filter_channels">Канали: %1$d</string>
+    <string name="language_filter_movies">Фільми: %1$d</string>
+    <string name="language_filter_shows">Серіали: %1$d</string>
     <string name="language_filter_script_cyrillic">Кирилиця (російська, українська, болгарська…)</string>
     <string name="language_filter_script_arabic">Арабське письмо (арабська, перська, урду…)</string>
     <string name="language_filter_script_han">Лише китайські ієрогліфи</string>

@@ -388,6 +388,11 @@
     <string name="onboarding_portal_url">URL portal</string>
     <string name="onboarding_server_help">De exemplu http://example.com:8080 — lipește întreaga linie de la furnizorul tău dacă e mai ușor, părțile în plus vor fi eliminate.</string>
     <string name="onboarding_playlist_help">Linkul http către fișierul tău .m3u sau .m3u8 ori o cale file:// către un fișier de pe acest dispozitiv.</string>
+    <string name="onboarding_playlist_choose">Alege un fișier playlist</string>
+    <string name="onboarding_playlist_folder_note">Playlisturile copiate în acest folder apar aici:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Nu s-a găsit niciun playlist.</string>
+    <string name="onboarding_playlist_browse">Caută în altă parte</string>
+    <string name="onboarding_playlist_unreadable">Acest fișier nu poate fi deschis.</string>
     <string name="onboarding_portal_help">Adresa portalului de la furnizorul tău, de ex. http://host:port/c/ — părțile în plus vor fi eliminate.</string>
     <string name="onboarding_mac_address">Adresă MAC</string>
     <string name="onboarding_mac_help">Adresa MAC pe care furnizorul tău a asociat-o liniei tale, de ex. 00:1A:79:xx:xx:xx.</string>
@@ -681,7 +686,9 @@
     <string name="language_filter_subtitle">Ascunde canalele, filmele și serialele în limbile pe care nu le urmărești</string>
     <string name="language_filter_loading">Se citește biblioteca ta…</string>
     <string name="language_filter_empty">Nu s-a putut identifica nicio limbă. Elementele fără etichetă de limbă nu sunt ascunse niciodată.</string>
-    <string name="language_filter_counts">Canale: %1$d · Filme: %2$d · Seriale: %3$d</string>
+    <string name="language_filter_channels">Canale: %1$d</string>
+    <string name="language_filter_movies">Filme: %1$d</string>
+    <string name="language_filter_shows">Seriale: %1$d</string>
     <string name="language_filter_script_cyrillic">Alfabet chirilic (rusă, ucraineană, bulgară…)</string>
     <string name="language_filter_script_arabic">Alfabet arab (arabă, persană, urdu…)</string>
     <string name="language_filter_script_han">Doar caractere chinezești</string>

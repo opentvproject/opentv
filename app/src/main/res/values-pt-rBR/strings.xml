@@ -327,7 +327,9 @@
     <string name="language_filter_subtitle">Oculte canais, filmes e séries em idiomas que você não assiste</string>
     <string name="language_filter_loading">Lendo sua biblioteca…</string>
     <string name="language_filter_empty">Nenhum idioma pôde ser identificado. Itens sem tag de idioma nunca são ocultados.</string>
-    <string name="language_filter_counts">%1$d canais · %2$d filmes · %3$d séries</string>
+    <string name="language_filter_channels">Canais: %1$d</string>
+    <string name="language_filter_movies">Filmes: %1$d</string>
+    <string name="language_filter_shows">Séries: %1$d</string>
     <string name="language_filter_script_cyrillic">Alfabeto cirílico (russo, ucraniano, búlgaro…)</string>
     <string name="language_filter_script_arabic">Alfabeto árabe (árabe, persa, urdu…)</string>
     <string name="language_filter_script_han">Apenas caracteres chineses</string>
@@ -663,6 +665,11 @@
     <string name="onboarding_portal_url">URL do portal</string>
     <string name="onboarding_server_help">Por exemplo, http://example.com:8080 — se preferir, cole a linha completa fornecida pelo seu provedor. As partes desnecessárias serão removidas automaticamente.</string>
     <string name="onboarding_playlist_help">O link HTTP para seu arquivo .m3u ou .m3u8, ou um caminho file:// para um arquivo armazenado neste dispositivo.</string>
+    <string name="onboarding_playlist_choose">Selecionar arquivo de playlist</string>
+    <string name="onboarding_playlist_folder_note">As playlists copiadas para esta pasta aparecem aqui:\n%1$s</string>
+    <string name="onboarding_playlist_folder_empty">Nenhuma playlist encontrada.</string>
+    <string name="onboarding_playlist_browse">Procurar em outro lugar</string>
+    <string name="onboarding_playlist_unreadable">Não é possível abrir este arquivo.</string>
     <string name="onboarding_portal_help">O endereço do portal fornecido pelo seu provedor, por exemplo, http://host:port/c/ — as partes desnecessárias serão removidas automaticamente.</string>
     <string name="onboarding_mac_address">Endereço MAC</string>
     <string name="onboarding_mac_help">O endereço MAC associado pelo seu provedor à sua assinatura, por exemplo, 00:1A:79:xx:xx:xx.</string>

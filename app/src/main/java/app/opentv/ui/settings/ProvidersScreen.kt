@@ -318,9 +318,12 @@ private fun FormatSegment(label: String, selected: Boolean, onClick: () -> Unit)
 private fun whereIs(source: Source): String =
     source.username?.ifBlank { null }?.takeIf { source.kind == SourceKind.PLEX } ?: hostOf(source.url)
 
-/** Host only — the full URL carries the login and has no place on a settings list. */
-internal fun hostOf(url: String): String =
-    runCatching { java.net.URI(url).host }.getOrNull()
+/** Host only — the full URL carries the login and has no place on a settings list. Of a playlist on the device, its name. */
+internal fun hostOf(url: String): String = when {
+    SourceRepository.isChosen(url) -> SourceRepository.fileName(url)
+    SourceRepository.isLocal(url) -> SourceRepository.localFile(url)?.name ?: url
+    else -> runCatching { java.net.URI(url).host }.getOrNull()
         // Java finds none if there is a _ in it, or a | in the password.
         ?: url.toHttpUrlOrNull()?.host
-        ?: if (SourceRepository.isLocal(url)) url else AddressLogin.withoutLogin(url)
+        ?: AddressLogin.withoutLogin(url)
+}
