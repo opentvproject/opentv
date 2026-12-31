@@ -77,6 +77,7 @@ class PlayerBarTest {
         driver?.close()
         settings.setAppMode(modeAsBefore)
         settings.setLivePauseEnabled(false)
+        settings.setRecordingEnabled(true)
         settings.lastChannelId = 0
         runBlocking(Dispatchers.IO) { graph.database.clearAllTables() }
         ServiceLocator.resetForTests()
@@ -98,6 +99,23 @@ class PlayerBarTest {
             assertThat(BAR.filter { it != button && hasItsName(it) }).isEqualTo(before - button)
             app.press(KEYCODE_DPAD_RIGHT)
         }
+    }
+
+    @Test
+    fun `a button that comes or goes before the highlighted one leaves the highlight where it is`() {
+        app.reach("Multiview", KEYCODE_DPAD_RIGHT)
+        settings.setRecordingEnabled(false)
+        app.waitFor("Record to go") { "Record" !in app.words }
+        assertThat(app.focused).isEqualTo("Multiview")
+        settings.setRecordingEnabled(true)
+        app.waitFor("Record to come back") { "Record" in app.words }
+        assertThat(app.focused).isEqualTo("Multiview")
+
+        // And when it was on that button itself, it isn't nowhere afterwards.
+        app.reach("Record", KEYCODE_DPAD_LEFT)
+        settings.setRecordingEnabled(false)
+        app.waitFor("Record to go again") { "Record" !in app.words }
+        app.waitFor("the highlight on the first button to press") { app.focused == "Pause" || app.focused == "Play" }
     }
 
     private companion object {

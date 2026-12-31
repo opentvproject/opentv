@@ -88,6 +88,7 @@ import app.opentv.radio.RadioStation
 import app.opentv.ui.channels.RecordActionRow
 import app.opentv.ui.formatTime
 import app.opentv.ui.isCompactWidth
+import app.opentv.ui.onlyFreshPresses
 import app.opentv.ui.player.EnterPinDialog
 import app.opentv.ui.reminders.rememberNotificationPermissionAsker
 import app.opentv.ui.theme.OwnHighlight
@@ -205,6 +206,7 @@ fun RadioScreen(channelId: Long?, onOpenChannel: (Channel) -> Unit, onBack: () -
         Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .onlyFreshPresses()
             .onPreviewKeyEvent { event ->
                 val act: () -> Unit = when (event.key) {
                     Key.Back, Key.Escape -> {

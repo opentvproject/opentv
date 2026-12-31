@@ -27,6 +27,8 @@ import app.opentv.cast.CastDevice
 import app.opentv.cast.CastRequest
 import app.opentv.cast.CastState
 import app.opentv.core.AppSettings
+import app.opentv.core.PlayerAction
+import app.opentv.core.PlayerButton
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -107,6 +109,7 @@ class RadioScreensTest {
         server.close()
         settings.setAppMode(modeAsBefore)
         settings.clearPin()
+        settings.resetPlayerButtons()
         settings.setChannelsLocked(runBlocking { graph.database.channels().byIds(listOf(11)) }, locked = false)
         settings.setCategoriesOff(settings.offCategories.value, off = false)
         settings.lastChannelId = 0
@@ -271,6 +274,26 @@ class RadioScreensTest {
         app.press(KEYCODE_MEDIA_STOP)
         app.waitFor("the guide, where it was") { "Harbour 11" in app.focused }
         assertThat(graph.radio.state.value).isNull()
+    }
+
+    @Test
+    @Config(qualifiers = TELEVISION)
+    fun `a held OK that goes on from a picture to a station doesn't pause it as well`() {
+        settings.setPlayerHold(PlayerButton.OK, PlayerAction.NEXT_CHANNEL)
+        launchOnTelevision()
+        app.waitFor("the guide") { "News One" in app.focused }
+        app.reach("Bulletins", KEYCODE_DPAD_LEFT)
+        app.reach("All channels", KEYCODE_DPAD_UP)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.press(KEYCODE_DPAD_RIGHT)
+        app.reach("News Two", KEYCODE_DPAD_DOWN)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the channel before the stations, and no buttons") { server.paths.last() == "/2" && !shows("News One") && !shows("Pause") }
+
+        app.hold(KEYCODE_DPAD_CENTER) { graph.radio.state.value?.phase == RadioPhase.PLAYING && app.focused == "Pause" }
+        app.settle(1_000)
+        waitForPlaying("Harbour 11")
+        assertThat(app.focused).isEqualTo("Pause")
     }
 
     @Test

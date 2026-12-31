@@ -90,6 +90,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -152,6 +153,7 @@ import app.opentv.player.LivePlaybackSession
 import app.opentv.player.liveRequest
 import app.opentv.ui.RecordingBackgroundDialog
 import app.opentv.ui.RecordingBackgroundPrompt
+import app.opentv.ui.focusWhenReady
 import app.opentv.ui.isVolumeKey
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.CoroutineScope
@@ -231,7 +233,8 @@ fun PlayerScreen(
     // Hold the screen awake while the player is on screen: shared with the guide's preview, films
     // and Multiview, so one screen leaving never lets go of it for the one arriving (#136).
     app.opentv.core.KeepScreenAwake()
-    AutoFrameRate(controller.player)
+    // A tuner's channel has a rate of its own, and the last stream's is let go of for it.
+    if (antennaChannel == null) AutoFrameRate(controller.player)
 
     DisposableEffect(Unit) {
         liveSession.attach(LivePlaybackSession.Surface.PLAYER)
@@ -1502,9 +1505,13 @@ fun PlayerScreen(
                 }
                 // With a TV tuner there is no Pause, and all that is left may be hidden. An empty bar would leave the
                 // remote nowhere to go.
-                val chips = toolbar.arrange(available, recordingThis).ifEmpty { available.values.toList() }
+                val tools = toolbar.arrange(available.entries.associateBy { it.key }, recordingThis).ifEmpty { available.entries.toList() }
+                val chips = tools.map { it.value }
                 val first = chips.indexOfFirst { it.focus }.coerceAtLeast(0)
 
+                // The button with the highlight has left the bar: the highlight goes where it is when the bar opens.
+                var lost by remember { mutableIntStateOf(0) }
+                LaunchedEffect(lost) { if (lost > 0) barFocus.focusWhenReady() }
                 BoxWithConstraints {
                     val scale = if (isTelevision) 1f else barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)
                     val named = if (isTelevision) barNames(chips, maxWidth, labelStyle) else chips.indices.toSet()
@@ -1515,18 +1522,23 @@ fun PlayerScreen(
                         horizontalArrangement = Arrangement.spacedBy(if (isTelevision) BAR_GAP_TELEVISION else BAR_GAP_BETWEEN * scale),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        chips.forEachIndexed { index, spec ->
-                            BarChip(
-                                icon = spec.icon,
-                                label = spec.label,
-                                selected = spec.selected,
-                                focusRequester = if (index == first) barFocus else null,
-                                iconTint = spec.tint,
-                                iconSize = if (isTelevision) BAR_ICON_TELEVISION else BAR_ICON * scale,
-                                scale = scale,
-                                named = index in named,
-                                onClick = spec.onClick,
-                            )
+                        tools.forEachIndexed { index, (tool, spec) ->
+                            // By its name and not by its place. "Live" comes and goes, and where it stands before the
+                            // button with the highlight, that would otherwise be on another one from then on.
+                            androidx.compose.runtime.key(tool) {
+                                BarChip(
+                                    icon = spec.icon,
+                                    label = spec.label,
+                                    selected = spec.selected,
+                                    focusRequester = if (index == first) barFocus else null,
+                                    iconTint = spec.tint,
+                                    iconSize = if (isTelevision) BAR_ICON_TELEVISION else BAR_ICON * scale,
+                                    scale = scale,
+                                    named = index in named,
+                                    onGone = { lost++ },
+                                    onClick = spec.onClick,
+                                )
+                            }
                         }
                     }
                 }
@@ -2020,9 +2032,14 @@ private fun BarChip(
     scale: Float = 1f,
     /** Has its name beside the icon. Without, it is there for as long as the remote is on the button. */
     named: Boolean = true,
+    /** The button has left the bar, and the highlight was on it. */
+    onGone: () -> Unit = {},
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
+    // By the time the button is gone, the highlight has been taken from it. This still says what was drawn last.
+    val highlighted by rememberUpdatedState(focused)
+    DisposableEffect(Unit) { onDispose { if (highlighted) onGone() } }
     val whole = remember { BringIntoViewRequester() }
     // In a bar that is longer than the screen, a button that has just got its name is wider than what was
     // brought into view when the remote came to it.
