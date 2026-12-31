@@ -520,6 +520,15 @@ class AppSettings private constructor(context: Context) {
         _hiddenLanguages.value = next
     }
 
+    /** The categories with nothing left in them while these languages are [hidden], as found the last time, if they were. */
+    internal fun emptiedCategories(kind: StreamKind, hidden: Set<String>): Set<String>? =
+        guideCache.getStringSet("emptied_${kind.name}", null)
+            ?.takeIf { guideCache.getStringSet("emptied_${kind.name}_by", null) == hidden }?.toSet()
+
+    internal fun setEmptiedCategories(kind: StreamKind, hidden: Set<String>, keys: Set<String>) {
+        guideCache.edit().putStringSet("emptied_${kind.name}", keys).putStringSet("emptied_${kind.name}_by", hidden).apply()
+    }
+
     // ---- User category visibility and ordering (TV channels, shows, VOD) ---------------------
 
     /** User-hidden Live TV category group keys (independent of parental lock). */

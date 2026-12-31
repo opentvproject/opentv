@@ -76,6 +76,7 @@ class HideByLanguageTest {
         settings.setUserHiddenMovieCategories(emptySet())
         settings.sportsGuideMark = ""
         settings.sportsUntilMillis = 0
+        settings.guideCache.edit().clear().commit()
         catalog.close()
         db.close()
     }
@@ -202,6 +203,24 @@ class HideByLanguageTest {
     }
 
     /** The way it is for nearly everybody. */
+    @Test
+    fun `the next start goes by the last answer, and looks into it afterwards`() = runBlocking<Unit> {
+        db.categories().upsertAll(listOf(category("1", "News"), category("2", "Infos")))
+        db.channels().upsertAll(listOf(channel(1, "EN - Quay"), channel(2, "FR - Le Port", "2")))
+        hide("fr")
+        assertThat(library.observeFilledCategories().first()).containsExactly("1|1")
+        // This one comes while the app is closed.
+        db.channels().upsertAll(listOf(channel(3, "EN - Pier", "2")))
+        queries.clear()
+        assertThat(library.observeFilledCategories().first()).containsExactly("1|1")
+        assertThat(queries.filter { "sourceId, categoryId, name FROM" in it }).isEmpty()
+        library.observeFilledCategories().until(setOf("1|1", "1|2"))
+        assertThat(library.observeFilledCategories().first()).containsExactly("1|1", "1|2")
+        // With other languages hidden it is of no use.
+        hide("en")
+        assertThat(library.observeFilledCategories().first()).isEmpty()
+    }
+
     @Test
     fun `nothing more is read as long as no language is hidden`() = runBlocking<Unit> {
         db.categories().upsertAll(listOf(category("1", "FR| Infos")))

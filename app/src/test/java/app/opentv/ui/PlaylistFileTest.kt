@@ -190,6 +190,8 @@ class PlaylistFileTest {
         assertThat(hostOf(address)).isEqualTo("A+mine #1.m3u")
         assertThat(hostOf("content://documents.invalid/document/primary%3ALists%2Fa+b.m3u")).isEqualTo("a+b.m3u")
         assertThat(hostOf("content://documents.invalid/document/100%.m3u")).isEqualTo("100%.m3u")
+        assertThat(hostOf("file:///storage/emulated/0/Android/data/app.opentv/files/My%20list%20100%25.m3u")).isEqualTo("My list 100%.m3u")
+        assertThat(hostOf("file:///sdcard/My list #2.m3u")).isEqualTo("My list #2.m3u")
         assertThat(hostOf("http://quay.invalid/list.m3u")).isEqualTo("quay.invalid")
         assertThat(hostOf("http://quay.invalid/100%.m3u")).isEqualTo("quay.invalid")
     }

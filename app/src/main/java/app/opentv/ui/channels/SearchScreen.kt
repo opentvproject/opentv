@@ -87,9 +87,6 @@ import app.opentv.ui.isCompactWidth
 import app.opentv.ui.rememberWayBack
 import app.opentv.ui.settings.languageLabel
 import coil3.compose.AsyncImage
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /**
  * Channel search with an on-screen keyboard.
@@ -447,21 +444,14 @@ private fun SearchResultRow(row: ChannelsViewModel.Row, onClick: () -> Unit, onT
             modifier = Modifier.size(40.dp).clip(RoundedCornerShape(6.dp)),
         )
         Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                row.shownName,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                row.now?.let { "${searchTime(it.startUtcMillis)}  ${it.title}" } ?: stringResource(R.string.guide_no_info),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        // Not what is on: the search doesn't look that up (see ChannelsViewModel.searchResults).
+        Text(
+            row.shownName,
+            Modifier.weight(1f),
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
     Spacer(Modifier.width(6.dp))
     IconButton(onClick = onToggleFavourite) {
@@ -474,6 +464,3 @@ private fun SearchResultRow(row: ChannelsViewModel.Row, onClick: () -> Unit, onT
     }
     }
 }
-
-private val searchTimeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
-private fun searchTime(utcMillis: Long): String = searchTimeFormat.format(Date(utcMillis))

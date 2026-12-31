@@ -28,7 +28,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -51,6 +50,7 @@ import app.opentv.R
 import app.opentv.core.ServiceLocator
 import app.opentv.data.parser.LanguageDetector
 import app.opentv.data.repo.LanguageFilter
+import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.ScreenHeader
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -185,7 +185,7 @@ private fun LanguageRow(stat: LanguageFilter.Stat, hidden: Boolean, onHiddenChan
             }
             Spacer(Modifier.width(12.dp))
             // Switch on = shown, matching the category screen.
-            Switch(checked = !hidden, onCheckedChange = { onHiddenChange(!it) })
+            OnOffSwitch(checked = !hidden, onCheckedChange = { onHiddenChange(!it) })
         }
     }
 }

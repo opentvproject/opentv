@@ -159,13 +159,13 @@ class SearchResultsTest {
     fun `on a phone it doesn't open the keyboard again`() {
         InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
         open()
+        assertThat(screen.isTyping()).isTrue()
         screen.type("port")
         screen.until("what is found") { "2001 · English" in screen.texts() }
         screen.press("Port of Zeal")
         comeBack()
         assertThat(screen.written()).containsExactly("port")
         assertThat(screen.texts()).contains("2001 · English")
-        // The film, and not the box, which would bring up the keyboard.
-        assertThat(screen.highlighted()).contains("Port of Zeal")
+        assertThat(screen.isTyping()).isFalse()
     }
 }

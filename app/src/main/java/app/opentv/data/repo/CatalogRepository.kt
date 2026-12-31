@@ -67,6 +67,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -280,25 +281,29 @@ class CatalogRepository(
      * The categories where nothing is left to list, because all of it is in a hidden language, as
      * [AppSettings.categoryKey]s. One that has nothing in it anyway isn't among them: the films of a provider
      * aren't there before somebody wants to see them.
+     *
+     * Going through all the names takes a small device seconds, and the app can't start before it knows this. So
+     * the first answer is the one from the last time, and it is looked into again once the start is over.
      */
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     fun observeEmptiedCategories(kind: StreamKind): Flow<Set<String>> =
-        settings.hiddenLanguages.map { it.isEmpty() }.distinctUntilChanged().flatMapLatest { none ->
-            if (none) return@flatMapLatest flowOf(emptySet())
+        settings.hiddenLanguages.flatMapLatest { hidden ->
+            if (hidden.isEmpty()) return@flatMapLatest flowOf(emptySet())
+            val known = settings.emptiedCategories(kind, hidden)
             val changes = when (kind) {
                 StreamKind.LIVE -> channelDao.observeAnyVisible(null)
                 StreamKind.MOVIE -> movieDao.observeAny()
                 StreamKind.SERIES -> seriesDao.observeAny()
             }
-            // The answer is wanted at once. After that, when a sync has stopped writing: it does so in hundreds of steps.
-            var asked = false
-            combine(changes.debounce { if (asked) SETTLED_MILLIS else 0L.also { asked = true } }, observeHiddenLanguages(kind)) { _, hidden -> hidden }
-                .mapLatest { hidden ->
-                    if (hidden == null) return@mapLatest emptySet()
-                    val leftovers = LanguageFilter.Leftovers(hidden)
-                    eachPage(kind, listed = false, leftovers::add)
-                    leftovers.emptied()
-                }
+            // A sync writes in hundreds of steps: not before it has stopped. Only an answer that isn't known is wanted at once.
+            var waits = known != null
+            combine(changes.debounce { if (waits) SETTLED_MILLIS else 0L.also { waits = true } }, observeCategoryLanguages(kind)) { _, languages ->
+                HiddenLanguages(hidden, languages, areChannels = kind == StreamKind.LIVE)
+            }.mapLatest { languages ->
+                val leftovers = LanguageFilter.Leftovers(languages)
+                eachPage(kind, listed = false, leftovers::add)
+                leftovers.emptied().also { settings.setEmptiedCategories(kind, hidden, it) }
+            }.onStart { if (known != null) emit(known) }
         }.distinctUntilChanged().flowOn(Dispatchers.Default)
 
     fun observeChannels(sourceId: Long? = null, categoryId: String? = null): Flow<List<Channel>> =
@@ -1610,7 +1615,7 @@ class CatalogRepository(
             file.use { M3uParser.parse(it, source.id) }
         } else if (SourceRepository.isLocal(source.url)) {
             val file = SourceRepository.localFile(source.url)
-                ?: return SyncResult.Failed("That is not a file path this app can open.", null)
+                ?: return SyncResult.Failed("That is not a file this app can open. Edit this provider and choose the file again.", null)
             when {
                 !file.exists() -> return SyncResult.Failed("No playlist file at ${file.path}.", null)
                 !file.isFile -> return SyncResult.Failed("${file.path} is a folder.", null)

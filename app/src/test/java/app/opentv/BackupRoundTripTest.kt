@@ -396,6 +396,39 @@ class BackupRoundTripTest {
     }
 
     @Test
+    fun `without logins, nothing of what is in a playlist file is written`() = runBlocking<Unit> {
+        // Most of them were downloaded from a provider: the account is in the address of every channel, and in the file's name.
+        val files = mapOf(
+            "Copied over" to "file:///storage/emulated/0/Android/data/app.opentv/files/tv_channels_ann_plus.m3u",
+            "Chosen" to "content://files.example/document/7#tv_channels_ann_plus.m3u",
+        )
+        val a = newDb()
+        for ((name, address) in files) {
+            loadChannels(a, a.sources().insert(Source(name = name, kind = SourceKind.M3U, url = address)), "$name-1")
+        }
+
+        val file = BackupCodec.decode(BackupCodec.encode(manager(a).export(includeCredentials = false, nowMillis = now)))
+        assertThat(file.sources.flatMap { it.streams }).isEmpty()
+        assertThat(BackupCodec.encode(file)).doesNotContain("ann_plus")
+        // Back onto the same device, they are the ones that are there.
+        assertThat(manager(a).restore(file, now).providersReused).isEqualTo(2)
+
+        // On another they wait until somebody chooses the file again.
+        val b = newDeviceB()
+        assertThat(manager(b).restore(file, now).providersNeedingLogin).containsExactlyElementsIn(files.keys)
+        for (back in b.sources().observeAll().first().filter { it.name in files }) {
+            assertThat(back.enabled).isFalse()
+            assertThat(BackupCodec.hasLogin(back.copy(name = "Renamed"))).isFalse()
+            assertThat(BackupCodec.hasLogin(back.copy(url = files.getValue(back.name)))).isTrue()
+        }
+
+        // With logins, all of it is there.
+        val whole = manager(a).export(includeCredentials = true, nowMillis = now)
+        assertThat(whole.sources.map { it.url }).containsExactlyElementsIn(files.values)
+        assertThat(whole.sources.flatMap { it.streams }.map { it.streamId }).containsExactly("Copied over-1", "Chosen-1")
+    }
+
+    @Test
     fun `a playlist that downloads fine ignores the backup's copy`() = runBlocking<Unit> {
         val a = newDb()
         val free = a.sources().insert(

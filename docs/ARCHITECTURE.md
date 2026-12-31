@@ -315,7 +315,8 @@ upstream list is returned untouched, and no title is looked at.
 What is asked for a limited number of titles (search results, "Recently added") is filtered before it is cut to that
 number: somebody who hides most of a library would otherwise get next to nothing. And a category with nothing
 left in it is not listed. `observeEmptiedCategories` finds those by reading all names, once when a language is hidden
-and again when a sync has settled.
+and again when a sync has settled. It remembers the answer: the guide needs it to know what to open on, so that a start
+would otherwise wait for a scan of the whole library. What has changed since is found when the start is over.
 
 `LanguageDetector` answers only on positive evidence (a title or category tag, a language word in the
 category name, or an unambiguous script) and otherwise returns null, which is never hidden. Tags that

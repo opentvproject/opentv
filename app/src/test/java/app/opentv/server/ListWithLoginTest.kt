@@ -212,6 +212,6 @@ class ListWithLoginTest {
         assertThat(hostOf("http://harry:s3|cret@home.test:9981/playlist/channels")).isEqualTo("home.test")
         assertThat(hostOf("http://my_nas:9981/playlist/channels")).isEqualTo("my_nas")
         assertThat(hostOf("http://harry:s3/cret@home.test/playlist/channels?profile=pass")).isEqualTo("home.test/playlist/channels")
-        assertThat(hostOf("file:///sdcard/lists/own@home.m3u")).isEqualTo("file:///sdcard/lists/own@home.m3u")
+        assertThat(hostOf("file:///sdcard/lists/own@home.m3u")).isEqualTo("own@home.m3u")
     }
 }

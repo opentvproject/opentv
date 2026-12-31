@@ -97,6 +97,10 @@ class ComposeScreen : ExternalResource() {
     /** What stands in the boxes for typing something in. */
     fun written(): List<String> = nodes().mapNotNull { it.config.getOrNull(SemanticsProperties.EditableText)?.text }
 
+    /** Whether the cursor is in one of them, which brings up a phone's keyboard. */
+    fun isTyping(): Boolean =
+        nodes().any { it.config.getOrNull(SemanticsProperties.Focused) == true && SemanticsProperties.EditableText in it.config }
+
     /** Of the words on screen, those that don't fit where they stand. Only with real letters (GraphicsMode.NATIVE). */
     fun cutOff(): List<String> = nodes().filter { node ->
         val layouts = mutableListOf<TextLayoutResult>()
@@ -143,7 +147,7 @@ class ComposeScreen : ExternalResource() {
         settle()
     }
 
-    /** The words on what a remote is on, or a keyboard types into. Buttons only take it out of touch mode. */
+    /** The words on what a remote is on. In touch mode, buttons don't take the highlight. */
     fun highlighted(): List<String> = nodes().filter { it.config.getOrNull(SemanticsProperties.Focused) == true }
         .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
 
