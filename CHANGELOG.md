@@ -35,6 +35,10 @@
   is enlarged, OpenTV no longer says that your device can't keep up.
 - **Multiview with a remote:** the list of channels starts with a highlight, Down leads from the name to Save, and saved
   ones can be opened when no channel is on yet.
+- **HD channels that stutter or flicker although nothing seems to be wrong.** Some broadcasters say only of every second
+  or third picture when it is due, and leave the others to the player. OpenTV showed those at the wrong moment, and no
+  other decoder could help. Now it works out when they are due. If a channel still stutters on your device, please send
+  us a photo of Stats. Reported by @SileC. (#156)
 
 ## 0.20.0
 

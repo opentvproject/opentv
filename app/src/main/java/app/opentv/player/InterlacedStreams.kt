@@ -28,6 +28,8 @@ import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import androidx.media3.extractor.ts.PesReader
 import androidx.media3.extractor.ts.TsExtractor
 import androidx.media3.extractor.ts.TsPayloadReader
+import kotlin.math.abs
+import kotlin.math.roundToLong
 
 /**
  * Reads live TS the way broadcasters send it, HD channels above all: interlaced, with many a picture cut into two
@@ -44,6 +46,9 @@ import androidx.media3.extractor.ts.TsPayloadReader
  *
  * It all looks like a stutter that no other decoder and no larger buffer can cure (#156). Here both halves are handed
  * over as the one picture they are, with the time of the first. Whole pictures go through as they are.
+ *
+ * Some channels, interlaced or not, also leave it to the player when a picture is due: they put several into one packet,
+ * or give a time to every third only. Those that don't say it get theirs from [PictureClock].
  */
 @OptIn(UnstableApi::class)
 internal class InterlacedExtractors(private val tsFlags: Int) : ExtractorsFactory {
@@ -154,7 +159,15 @@ private open class InterlacedReader(private val reader: TsPayloadReader, private
         reader.init(timestampAdjuster, output, idGenerator)
     }
 
-    override fun consume(data: ParsableByteArray, flags: Int) = reader.consume(data, flags)
+    override fun consume(data: ParsableByteArray, flags: Int) {
+        if (flags and TsPayloadReader.FLAG_PAYLOAD_UNIT_START_INDICATOR == 0) return reader.consume(data, flags)
+        val header = PacketHeader(data)
+        pictures?.packet(hasTime = !header.complete || header.hasTime)
+        reader.consume(if (header.complete) withTime(header) else data, flags)
+    }
+
+    /** The start of a packet, the way [reader] can use it. */
+    protected open fun withTime(header: PacketHeader): ParsableByteArray = header.data
 
     /** Something is missing in the stream here. After [forget] it is only the viewer who went elsewhere. */
     override fun seek() {
@@ -167,6 +180,7 @@ private open class InterlacedReader(private val reader: TsPayloadReader, private
     }
 
     fun finish() {
+        finder.finish()
         // Media3 has its own readers hand over the last picture, and doesn't know this one.
         if (reader is PesReader && reader.canConsumeSynthesizedEmptyPusi(false)) {
             reader.consume(ParsableByteArray(), TsPayloadReader.FLAG_PAYLOAD_UNIT_START_INDICATOR)
@@ -177,13 +191,32 @@ private open class InterlacedReader(private val reader: TsPayloadReader, private
 }
 
 /**
- * On an interlaced H.264 channel, a packet that doesn't say when it is due gets the time of the packet before.
- * On all others it stays without, and Media3 deals with it as ever.
+ * [data] is the start of a packet: 00 00 01, the stream, the length (2 bytes), what the header has (2 bytes), the
+ * length of the rest of the header, and the time first in that rest.
  */
 @OptIn(UnstableApi::class)
-private class InterlacedH264Reader(reader: TsPayloadReader, private val finder: H264Finder) : InterlacedReader(reader, finder) {
+private class PacketHeader(val data: ParsableByteArray) {
+    val bytes: ByteArray = data.data
+    val at = data.position
+    val size = data.bytesLeft()
+    val complete = size >= BYTES && bytes[at].toInt() == 0 && bytes[at + 1].toInt() == 0 && bytes[at + 2].toInt() == 1
+    val hasTime get() = bytes[at + 7].toInt() and HAS_TIME != 0
 
-    private val time = ByteArray(TIME_BYTES)
+    companion object {
+        const val BYTES = 9
+        const val TIME_BYTES = 5
+        const val HAS_TIME = 0x80
+    }
+}
+
+/**
+ * A packet of H.264 that doesn't say when it is due gets the time of the packet before, or Media3 would throw away what
+ * begins in it. [WholePictures] knows that the time is only borrowed.
+ */
+@OptIn(UnstableApi::class)
+private class InterlacedH264Reader(reader: TsPayloadReader, finder: H264Finder) : InterlacedReader(reader, finder) {
+
+    private val time = ByteArray(PacketHeader.TIME_BYTES)
     private var timeKnown = false
 
     override fun seek() {
@@ -191,50 +224,34 @@ private class InterlacedH264Reader(reader: TsPayloadReader, private val finder: 
         super.seek()
     }
 
-    override fun consume(data: ParsableByteArray, flags: Int) {
-        val starts = flags and TsPayloadReader.FLAG_PAYLOAD_UNIT_START_INDICATOR != 0
-        super.consume(if (starts) withTime(data) else data, flags)
-    }
-
-    /**
-     * [data] is the start of a packet: 00 00 01, the stream, the length (2 bytes), what the header has (2 bytes), the
-     * length of the rest of the header, and the time first in that rest.
-     */
-    private fun withTime(data: ParsableByteArray): ParsableByteArray {
-        val bytes = data.data
-        val at = data.position
-        val size = data.bytesLeft()
-        if (size < HEADER_BYTES || bytes[at].toInt() != 0 || bytes[at + 1].toInt() != 0 || bytes[at + 2].toInt() != 1) return data
-
-        if (bytes[at + 7].toInt() and HAS_TIME != 0) {
-            timeKnown = size >= HEADER_BYTES + TIME_BYTES
-            if (timeKnown) bytes.copyInto(time, 0, at + HEADER_BYTES, at + HEADER_BYTES + TIME_BYTES)
-            return data
+    override fun withTime(header: PacketHeader): ParsableByteArray {
+        val bytes = header.bytes
+        val at = header.at
+        val size = header.size
+        val rest = at + PacketHeader.BYTES
+        if (header.hasTime) {
+            timeKnown = size >= PacketHeader.BYTES + time.size
+            if (timeKnown) bytes.copyInto(time, 0, rest, rest + time.size)
+            return header.data
         }
-        if (!finder.interlaced || !timeKnown) return data
+        if (!timeKnown) return header.data
 
-        val timed = ByteArray(size + TIME_BYTES)
-        bytes.copyInto(timed, 0, at, at + HEADER_BYTES)
-        time.copyInto(timed, HEADER_BYTES)
-        bytes.copyInto(timed, HEADER_BYTES + TIME_BYTES, at + HEADER_BYTES, at + size)
-        timed[7] = (timed[7].toInt() or HAS_TIME).toByte()
-        timed[8] = (timed[8] + TIME_BYTES).toByte()
+        val timed = ByteArray(size + time.size)
+        bytes.copyInto(timed, 0, at, rest)
+        time.copyInto(timed, PacketHeader.BYTES)
+        bytes.copyInto(timed, PacketHeader.BYTES + time.size, rest, at + size)
+        timed[7] = (timed[7].toInt() or PacketHeader.HAS_TIME).toByte()
+        timed[8] = (timed[8] + time.size).toByte()
         // The four bits before a time tell whether a sending time follows it. None does here.
-        timed[HEADER_BYTES] = (time[0].toInt() and 0x0F or 0x20).toByte()
+        timed[PacketHeader.BYTES] = (time[0].toInt() and 0x0F or 0x20).toByte()
         val length = (timed[4].toInt() and 0xFF shl 8) or (timed[5].toInt() and 0xFF)
         if (length != 0) {
             // Zero means "until the next one starts", for a packet that is now too long to say.
-            val longer = (length + TIME_BYTES).let { if (it > 0xFFFF) 0 else it }
+            val longer = (length + time.size).let { if (it > 0xFFFF) 0 else it }
             timed[4] = (longer shr 8).toByte()
             timed[5] = longer.toByte()
         }
         return ParsableByteArray(timed)
-    }
-
-    private companion object {
-        const val HEADER_BYTES = 9
-        const val TIME_BYTES = 5
-        const val HAS_TIME = 0x80
     }
 }
 
@@ -246,6 +263,14 @@ private class Piece(
     val number: Int,
     /** Comes with the description of the channel, as only a first half does. */
     val described: Boolean,
+    /** Where it stands in the order in which the pictures are to be shown, or null if that can't be read. */
+    val place: Int?,
+    /** So many places there are. After the last one they begin again at zero. */
+    val places: Int,
+    /** From this one on the places are counted anew. */
+    val countsAnew: Boolean,
+    /** Others are made from it. A place is never more than half of all [places] away from the last such picture. */
+    val isBasis: Boolean,
 ) {
     val isHalf get() = part != WHOLE
 
@@ -264,12 +289,23 @@ private class WholePictures(output: TrackOutput, private val finder: PieceFinder
 
     private class Half(val timeUs: Long, val flags: Int, val start: Long, val end: Long, val piece: Piece)
 
+    /** Where a packet begins in the stream, and whether it has a time that no picture has taken yet. */
+    private class Packet(val at: Long, var hasTime: Boolean)
+
+    private val clock = PictureClock()
+    private val packets = ArrayDeque<Packet>()
     private var written = 0L
     private var first: Half? = null
     private var last: Piece? = null
 
     /** Whether it is known which halves are the first ones: pictures that follow each other can have one number. */
     private var inStep = false
+
+    /** The next packet begins here. */
+    fun packet(hasTime: Boolean) {
+        if (packets.size == MOST_PACKETS) packets.removeFirst()
+        packets.addLast(Packet(written, hasTime))
+    }
 
     override fun sampleData(data: ParsableByteArray, length: Int) = sampleData(data, length, TrackOutput.SAMPLE_DATA_PART_MAIN)
 
@@ -282,8 +318,11 @@ private class WholePictures(output: TrackOutput, private val finder: PieceFinder
     override fun sampleMetadata(timeUs: Long, flags: Int, size: Int, offset: Int, cryptoData: TrackOutput.CryptoData?) {
         val end = written - offset
         val start = end - size
+        val saysWhen = saysWhen(start)
+        finder.told(saysWhen)
         val leftOut = finder.before(start)
-        val piece = finder.before(end).singleOrNull()
+        val pieces = finder.before(end)
+        val piece = pieces.singleOrNull()
 
         first?.let { waiting ->
             first = null
@@ -296,14 +335,29 @@ private class WholePictures(output: TrackOutput, private val finder: PieceFinder
         }
 
         leftOut.forEach(::follow)
-        if (piece != null) {
-            follow(piece)
-            if (piece.isHalf && inStep) {
-                first = Half(timeUs, flags, start, end, piece)
-                return
-            }
+        // One that wasn't shown, or nothing is known of, may have begun a new count.
+        if (leftOut.isNotEmpty() || pieces.isEmpty()) clock.interrupted()
+        if (piece != null) follow(piece)
+        val picture = when {
+            // Which half it is isn't known yet.
+            piece != null -> piece.takeIf { inStep || !it.isHalf }
+            // Both halves at once.
+            pieces.size == 2 && pieces[1].completes(pieces[0]) -> pieces[0]
+            else -> null
         }
-        super.sampleMetadata(timeUs, flags, size, offset, cryptoData)
+        val due = if (picture != null) clock.due(picture, timeUs, saysWhen) else timeUs
+        if (piece != null && piece.isHalf && inStep) {
+            first = Half(due, flags, start, end, piece)
+            return
+        }
+        super.sampleMetadata(due, flags, size, offset, cryptoData)
+    }
+
+    /** Whether the picture that begins at [start] says when it is due. The time of a packet is for the first that begins in it. */
+    private fun saysWhen(start: Long): Boolean {
+        while (packets.size > 1 && packets[1].at <= start) packets.removeFirst()
+        val packet = packets.firstOrNull()?.takeIf { it.at <= start } ?: return true
+        return packet.hasTime.also { packet.hasTime = false }
     }
 
     private fun follow(piece: Piece) {
@@ -325,7 +379,91 @@ private class WholePictures(output: TrackOutput, private val finder: PieceFinder
         first = null
         last = null
         inStep = false
+        packets.clear()
+        clock.interrupted()
         finder.forget()
+    }
+
+    private companion object {
+        /** A channel nothing of which can be shown mustn't fill the memory. */
+        const val MOST_PACKETS = 1_000
+    }
+}
+
+/**
+ * Works out when a picture is due that doesn't say so itself: from the last one that did, and from where both stand in
+ * the order in which the pictures are to be shown. They are sent in another order, because many a picture is made from
+ * the one before it and the one after it.
+ *
+ * With the time of its packet, as Media3 has it, such a picture comes at a wrong moment: the channel stops for a
+ * quarter of a second and rushes on, or the picture jumps back and forth.
+ */
+@OptIn(UnstableApi::class)
+private class PictureClock {
+
+    /** The last picture that said when it is due. */
+    private var knownUs = C.TIME_UNSET
+    private var known = 0L
+
+    /** From one place to the next, or zero as long as nobody has said. */
+    private var stepUs = 0.0
+
+    /** The places are counted on here, over the end of a count and into a new one. */
+    private var counting = false
+    private var countFrom = 0L
+    private var basis = 0L
+    private var before = 0L
+    private var furthest = 0L
+
+    /** So many places it is from one picture to the next. */
+    private var apart = 0L
+
+    /** When [picture] is due: as it says, or else at the time worked out here. As [given] if there is nothing to go by. */
+    fun due(picture: Piece, given: Long, saysWhen: Boolean): Long {
+        val here = placeOf(picture) ?: return given
+        if (saysWhen) {
+            if (knownUs != C.TIME_UNSET && here != known) {
+                val step = (given - knownUs).toDouble() / (here - known)
+                // Anything else is a jump in the times, not a picture's length.
+                if (step in SHORTEST_STEP_US..LONGEST_STEP_US) stepUs = step
+            }
+            knownUs = given
+            known = here
+            return given
+        }
+        if (knownUs == C.TIME_UNSET || stepUs == 0.0) return given
+        return knownUs + ((here - known) * stepUs).roundToLong()
+    }
+
+    private fun placeOf(picture: Piece): Long? {
+        val place = picture.place?.toLong() ?: return null
+        val new = picture.countsAnew || !counting
+        // The places of a new count begin at zero, right after the last picture of the one before.
+        if (new) countFrom = if (counting) furthest + maxOf(apart, 1) else 0
+        val here = if (new) countFrom + place else {
+            val ahead = (countFrom + place - basis).mod(picture.places.toLong())
+            basis + if (ahead > picture.places / 2) ahead - picture.places else ahead
+        }
+        if (!new && here != before && (apart == 0L || abs(here - before) < apart)) apart = abs(here - before)
+        if (new || picture.isBasis) basis = here
+        furthest = if (counting) maxOf(furthest, here) else here
+        before = here
+        counting = true
+        return here
+    }
+
+    /** Something is missing, so what was known is of no use for what comes now. How long a picture lasts stays the same. */
+    fun interrupted() {
+        knownUs = C.TIME_UNSET
+        counting = false
+    }
+
+    private companion object {
+        /** 120 pictures a second, two places each. */
+        const val SHORTEST_STEP_US = 4_000.0
+
+        /** 10 pictures a second, one place each. */
+        const val LONGEST_STEP_US = 100_000.0
     }
 }
 
@@ -339,18 +477,32 @@ private abstract class PieceFinder {
 
     open fun forget() = found.clear()
 
-    protected fun found(piece: Piece) = found.addLast(piece)
+    /** Nothing more will come. */
+    open fun finish() = Unit
+
+    /** A picture has come, and says when it is due or doesn't. */
+    open fun told(saysWhen: Boolean) = Unit
+
+    protected fun found(piece: Piece) {
+        // A channel nothing of which can be shown mustn't fill the memory.
+        if (found.size == MOST_PIECES) found.removeFirst()
+        found.addLast(piece)
+    }
 
     /** Those that begin before [position]. None is given twice. */
     fun before(position: Long): List<Piece> {
         if (found.isEmpty() || found.first().at >= position) return emptyList()
         return buildList { while (found.isNotEmpty() && found.first().at < position) add(found.removeFirst()) }
     }
+
+    private companion object {
+        const val MOST_PIECES = 200
+    }
 }
 
 /**
- * H.264 says at the start of a picture's first slice which half of which picture it is. How to read that is in the
- * channel's description.
+ * H.264 says at the start of a picture's first slice which half of which picture it is, and its place. How to read that
+ * is in the channel's description.
  */
 @OptIn(UnstableApi::class)
 private class H264Finder : PieceFinder() {
@@ -358,7 +510,14 @@ private class H264Finder : PieceFinder() {
     private var description: NalUnitUtil.SpsData? = null
     private var described = false
 
-    val interlaced get() = description?.frameMbsOnlyFlag == false
+    /** So many pictures in a row have said when they are due. */
+    private var told = 0
+
+    /** Most channels aren't interlaced, and say it of every picture. They need no more of this. */
+    private val idle get() = told == ENOUGH && description?.frameMbsOnlyFlag == true
+
+    /** For a channel that shows its pictures in the order in which it sends them, and gives them no places. */
+    private var sent = 0
 
     /** What has come so far of the unit that is being read, and how much of it is wanted. */
     private val unit = ByteArray(DESCRIPTION_BYTES)
@@ -368,8 +527,7 @@ private class H264Finder : PieceFinder() {
     private var zeros = 0
 
     override fun look(bytes: ByteArray, from: Int, to: Int, at: Long) {
-        // Most channels aren't interlaced, and need no more of this.
-        if (description?.frameMbsOnlyFlag == true) return
+        if (idle) return
         for (i in from until to) {
             val byte = bytes[i].toInt()
             if (byte == 1 && zeros >= 2) {
@@ -387,12 +545,25 @@ private class H264Finder : PieceFinder() {
         }
     }
 
+    override fun told(saysWhen: Boolean) {
+        // What was read last may be long ago.
+        if (idle && !saysWhen) startAfresh()
+        told = if (saysWhen) minOf(told + 1, ENOUGH) else 0
+    }
+
+    // The last unit may be shorter than what is wanted of it.
+    override fun finish() = read()
+
     override fun forget() {
         super.forget()
+        startAfresh()
+        described = false
+    }
+
+    private fun startAfresh() {
         size = 0
         wanted = 0
         zeros = 0
-        described = false
     }
 
     private fun bytesOf(kind: Int) = when (kind) {
@@ -404,7 +575,8 @@ private class H264Finder : PieceFinder() {
     private fun read() {
         val kind = unit[0].toInt() and KIND
         // One that is cut off or makes no sense says nothing, and the picture then goes through as it is.
-        if (size > 1) runCatching { if (kind == DESCRIPTION) readDescription() else readSlice() }
+        val isBasis = unit[0].toInt() and BASIS != 0
+        if (size > 1) runCatching { if (kind == DESCRIPTION) readDescription() else readSlice(key = kind == KEY_SLICE, isBasis) }
         size = 0
         wanted = 0
     }
@@ -414,28 +586,49 @@ private class H264Finder : PieceFinder() {
         described = true
     }
 
-    private fun readSlice() {
-        val channel = description?.takeIf { interlaced } ?: return
+    private fun readSlice(key: Boolean, isBasis: Boolean) {
+        val channel = description ?: return
         val bits = ParsableNalUnitBitArray(unit, 1, size)
         if (bits.readUnsignedExpGolombCodedInt() != 0) return // Not the first of its picture.
         bits.readUnsignedExpGolombCodedInt() // Its type.
         bits.readUnsignedExpGolombCodedInt() // Which description it goes by.
         if (channel.separateColorPlaneFlag) bits.skipBits(2)
         val number = bits.readBits(channel.frameNumLength)
-        val part = if (!bits.readBit()) Piece.WHOLE else if (bits.readBit()) Piece.BOTTOM else Piece.TOP
-        found(Piece(unitAt, part, number, described))
+        val part = if (channel.frameMbsOnlyFlag || !bits.readBit()) Piece.WHOLE else if (bits.readBit()) Piece.BOTTOM else Piece.TOP
+        // Everything up to here is as it was if the place can't be read.
+        val place = runCatching { readPlace(bits, channel, key, part) }.getOrNull()
+        val places = if (channel.picOrderCountType == 0) 1 shl channel.picOrderCntLsbLength else PLACES_IF_NOT_SAID
+        found(Piece(unitAt, part, number, described, place, places, countsAnew = key, isBasis))
         described = false
+    }
+
+    /** A half takes one place, a whole picture two. */
+    private fun readPlace(bits: ParsableNalUnitBitArray, channel: NalUnitUtil.SpsData, key: Boolean, part: Int): Int? {
+        if (key) bits.readUnsignedExpGolombCodedInt() // Which key picture it is.
+        return when (channel.picOrderCountType) {
+            0 -> bits.readBits(channel.picOrderCntLsbLength)
+            // Shown as they are sent.
+            2 -> {
+                if (key) sent = 0
+                (sent % PLACES_IF_NOT_SAID).also { sent += if (part == Piece.WHOLE) 2 else 1 }
+            }
+            // A pattern that no broadcaster uses.
+            else -> null
+        }
     }
 
     private companion object {
         const val KIND = 0x1F
+        const val BASIS = 0x60
         const val SLICE = 1
         const val KEY_SLICE = 5
         const val DESCRIPTION = 7
 
-        /** As much as it can take up to the part that says which half it is. */
-        const val SLICE_BYTES = 10
+        /** As much as it can take up to the place. */
+        const val SLICE_BYTES = 20
         const val DESCRIPTION_BYTES = 512
+        const val ENOUGH = 100
+        const val PLACES_IF_NOT_SAID = 1024
     }
 }
 
@@ -446,18 +639,22 @@ private class Mpeg2Finder : PieceFinder() {
     private var window = -1L
     private var number = 0
     private var described = false
+    private var countsAnew = false
 
     override fun look(bytes: ByteArray, from: Int, to: Int, at: Long) {
         for (i in from until to) {
             window = (window shl 8) or (bytes[i].toLong() and 0xFF)
             if (window and CODE_MASK == SEQUENCE || window and CODE_MASK == GROUP) {
                 described = true
+                if (window and CODE_MASK == GROUP) countsAnew = true
             } else if (window and PICTURE_MASK == PICTURE) {
                 number = (window ushr 6).toInt() and 0x3FF
             } else if (window and STRUCTURE_MASK == STRUCTURE) {
                 val part = (window and 3).toInt()
-                if (part != 0) found(Piece(at + (i - from), part, number, described))
+                // There are so many places that it doesn't matter which one they are counted from.
+                if (part != 0) found(Piece(at + (i - from), part, number, described, number, places = 1024, countsAnew, isBasis = true))
                 described = false
+                countsAnew = false
             }
         }
     }
@@ -466,6 +663,7 @@ private class Mpeg2Finder : PieceFinder() {
         super.forget()
         window = -1L
         described = false
+        countsAnew = false
     }
 
     private companion object {
