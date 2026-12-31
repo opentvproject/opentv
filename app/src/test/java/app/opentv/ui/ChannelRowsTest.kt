@@ -9,6 +9,7 @@ import android.app.Application
 import android.content.Context
 import android.view.KeyEvent.KEYCODE_3
 import android.view.KeyEvent.KEYCODE_BACK
+import android.view.KeyEvent.KEYCODE_SEARCH
 import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_DOWN
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
@@ -160,6 +161,20 @@ class ChannelRowsTest {
         launch(ChannelLayout.GRID)
         app.press(KEYCODE_DPAD_LEFT, KEYCODE_DPAD_LEFT)
         backFromSearch()
+    }
+
+    @Test
+    fun `the remote Search key returns to the guide even after using the side menu search`() {
+        launch(ChannelLayout.GRID)
+        app.press(KEYCODE_DPAD_LEFT, KEYCODE_DPAD_LEFT)
+        backFromSearch()
+        app.reach("Live TV", KEYCODE_DPAD_UP)
+        app.press(KEYCODE_DPAD_RIGHT, KEYCODE_DPAD_RIGHT)
+        app.waitFor("the guide") { FIRST in app.focused }
+        app.press(KEYCODE_SEARCH)
+        app.waitFor("Search from the remote") { shows("Type a name") }
+        app.press(KEYCODE_BACK)
+        app.waitFor("the guide to have the remote") { FIRST in app.focused && !shows("Type a name") }
     }
 
     private fun backFromSearch() {
