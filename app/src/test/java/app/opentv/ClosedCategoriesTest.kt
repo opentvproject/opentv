@@ -20,10 +20,13 @@ import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.EpgRepository
 import app.opentv.testing.TestCatalog
 import com.google.common.truth.Truth.assertThat
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.last
+import kotlinx.coroutines.flow.produceIn
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Before
@@ -42,6 +45,7 @@ import org.robolectric.annotation.Config
 @Config(application = Application::class, sdk = [33])
 class ClosedCategoriesTest {
 
+    private val queries = CopyOnWriteArrayList<String>()
     private lateinit var db: OpenTvDatabase
     private lateinit var catalog: TestCatalog
     private lateinit var epg: EpgRepository
@@ -53,7 +57,8 @@ class ClosedCategoriesTest {
         // One set of settings for all tests of a run, and removing a PIN opens what is hidden for the session.
         settings.setHiddenUnlocked(false)
         db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), OpenTvDatabase::class.java)
-            .allowMainThreadQueries().build()
+            .allowMainThreadQueries()
+            .setQueryCallback({ sql, _ -> queries += sql }, Runnable::run).build()
         catalog = TestCatalog(db, settings)
         epg = EpgRepository(
             programmeDao = db.programmes(),
@@ -99,6 +104,46 @@ class ClosedCategoriesTest {
 
     private suspend fun names(channels: Flow<List<Channel>>) = channels.first().map { it.name }
     private suspend fun found() = names(catalog.repository.searchChannels("quay"))
+
+    @Test
+    fun `visibility without category locks needs no category query`() = runBlocking<Unit> {
+        val sport = channel(1, "2", "Quay Sports")
+        settings.setCategoriesOff(setOf("1|1"), true)
+        settings.setPin("2468")
+        settings.setChannelsLocked(listOf(sport), true)
+        try {
+            queries.clear()
+            val visible = catalog.repository.observeVisible().first()
+            assertThat(visible.closedCategories).containsExactly("1|1")
+            assertThat(visible.lists(sport)).isTrue()
+            assertThat(visible.shows(sport)).isFalse()
+            assertThat(queries.filter { it.contains("FROM categories", ignoreCase = true) }).isEmpty()
+        } finally {
+            settings.setChannelsLocked(listOf(sport), false)
+            settings.clearPin()
+        }
+    }
+
+    @Test
+    fun `a running list picks up the first lock and later category changes`() = runBlocking<Unit> {
+        val updates = catalog.repository.observeVisible().produceIn(this)
+        suspend fun closed() = withTimeout(5_000) { updates.receive().closedCategories }
+        try {
+            assertThat(closed()).isEmpty()
+            settings.setHiddenCategories(setOf("sport"))
+            assertThat(closed()).containsExactly("1|2", "2|1")
+            db.categories().upsertAll(listOf(category(2, "3", "Sport")))
+            assertThat(closed()).containsExactly("1|2", "2|1", "2|3")
+            settings.setHiddenUnlocked(true)
+            assertThat(closed()).isEmpty()
+            settings.setHiddenUnlocked(false)
+            assertThat(closed()).containsExactly("1|2", "2|1", "2|3")
+            settings.setHiddenCategories(emptySet())
+            assertThat(closed()).isEmpty()
+        } finally {
+            updates.cancel()
+        }
+    }
 
     @Test
     fun `behind the PIN it is out of every list until the PIN is entered`() = runBlocking<Unit> {

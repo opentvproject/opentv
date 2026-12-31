@@ -54,11 +54,14 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -235,11 +238,18 @@ class CatalogRepository(
      * Which channels the viewer may be shown now. Changes when a category is switched off or hidden
      * behind the PIN, and when the hidden ones are shown for this session.
      */
-    fun observeVisible(): Flow<VisibleChannels> =
-        combine(ViewerRules.observe(settings), observeCategories(StreamKind.LIVE)) { rules, live -> rules.over(live) }
-            .distinctUntilChanged()
-            // Going by names, with a provider's thousand categories, is work to keep off the main thread.
-            .flowOn(Dispatchers.Default)
+    fun observeVisible(): Flow<VisibleChannels> = flow {
+        val rules = ViewerRules.observe(settings)
+        // Only name-based category locks need the category table. Switched-off categories and
+        // individual channel locks already carry their keys. Once a lock is set, keep observing
+        // categories through unlocks so re-locking can use the current list immediately.
+        if (settings.hiddenCategories.value.isEmpty()) {
+            rules.takeWhile { it.behindPin.isEmpty }.collect { emit(it.over(emptyList())) }
+        }
+        emitAll(combine(rules, observeCategories(StreamKind.LIVE)) { viewer, live -> viewer.over(live) })
+    }
+        .distinctUntilChanged()
+        .flowOn(Dispatchers.Default)
 
     /** The channels to list now, of one provider or of all, for a list that is read once. */
     suspend fun listedChannels(sourceId: Long? = null): List<Channel> = listed(observeChannels(sourceId))
