@@ -221,7 +221,7 @@ fun GuideGrid(
     Column(modifier.fillMaxSize()) {
         // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
         // scrolls the whole timeline (header and every row in lock-step) on its own.
-        TimeHeader(windowStartMillis, nowMillis, scroll, heights.timeHeaderDp.dp)
+        TimeHeader(windowStartMillis, nowMillis, scroll, heights.timeHeaderDp.dp, stripSpan)
 
         LazyColumn(
             state = listState,
@@ -713,7 +713,10 @@ private fun FavouriteMarker() {
 }
 
 @Composable
-private fun TimeHeader(windowStartMillis: Long, nowMillis: Long, scroll: androidx.compose.foundation.ScrollState, height: Dp) {
+private fun TimeHeader(
+    windowStartMillis: Long, nowMillis: Long, scroll: androidx.compose.foundation.ScrollState,
+    height: Dp, stripSpan: State<StripSpan?>,
+) {
     Row(Modifier.fillMaxWidth().height(height)) {
         TodayAndTime(nowMillis, Modifier.width(CHANNEL_COLUMN).height(height))
         Row(
@@ -721,7 +724,7 @@ private fun TimeHeader(windowStartMillis: Long, nowMillis: Long, scroll: android
                 .horizontalScroll(scroll)
                 .background(MaterialTheme.colorScheme.surface),
         ) {
-            HalfHours(windowStartMillis, GuideDays.dayOf(nowMillis), HOURS_IN_WINDOW * 2, height)
+            HalfHours(windowStartMillis, GuideDays.dayOf(nowMillis), HOURS_IN_WINDOW * 2, height, stripSpan.value)
         }
     }
 }
@@ -753,7 +756,9 @@ internal fun TodayAndTime(nowMillis: Long, modifier: Modifier = Modifier) {
 
 /** [count] half hours side by side. Those that aren't [today]'s have their date beside them: see [GuideDays]. */
 @Composable
-internal fun HalfHours(windowStartMillis: Long, today: Long, count: Int, height: Dp) {
+internal fun HalfHours(
+    windowStartMillis: Long, today: Long, count: Int, height: Dp, span: StripSpan? = null,
+) {
     val density = LocalDensity.current
     val style = MaterialTheme.typography.bodyMedium
     val dateSize = MaterialTheme.typography.labelMedium.fontSize
@@ -781,6 +786,11 @@ internal fun HalfHours(windowStartMillis: Long, today: Long, count: Int, height:
         // apart at a fractional density.
         val fromPx = GuideStrip.px(i * HALF_HOUR_WIDTH.value, density.density)
         val toPx = GuideStrip.px((i + 1) * HALF_HOUR_WIDTH.value, density.density)
+        // Keep the exact scroll range, but only lay out text near the visible programmes.
+        if (span != null && (toPx <= span.fromPx || fromPx >= span.toPx)) {
+            Spacer(Modifier.widthPx(toPx - fromPx).height(height))
+            return@forEachIndexed
+        }
         Box(
             Modifier.widthPx(toPx - fromPx).height(height).padding(start = LABEL_START),
             contentAlignment = Alignment.CenterStart,

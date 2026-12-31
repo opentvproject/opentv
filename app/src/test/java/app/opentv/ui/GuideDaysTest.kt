@@ -6,11 +6,15 @@
 package app.opentv.ui
 
 import android.app.Application
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 import app.opentv.core.GuideFit
 import app.opentv.data.model.Channel
@@ -18,6 +22,7 @@ import app.opentv.testing.ComposeScreen
 import app.opentv.ui.channels.GuideDays
 import app.opentv.ui.channels.GuideGrid
 import app.opentv.ui.channels.HalfHours
+import app.opentv.ui.channels.StripSpan
 import app.opentv.ui.channels.TodayAndTime
 import app.opentv.ui.theme.OpenTvTheme
 import com.google.common.truth.Truth.assertThat
@@ -70,6 +75,37 @@ class GuideDaysTest {
         }
         screen.until("the guide") { "Harbour" in screen.texts() }
         return screen.texts().takeWhile { "Harbour" !in it && it != "1" }
+    }
+
+    @Test
+    fun onlyNearbyLabelsAreComposedAndTheRulerKeepsItsFullWidth() {
+        Locale.setDefault(Locale.UK)
+        val from = at(12, 29, 23)
+        val span = mutableStateOf<StripSpan?>(null)
+        var width = 0
+        screen.show {
+            OpenTvTheme {
+                Row(Modifier.horizontalScroll(rememberScrollState()).onSizeChanged { width = it.width }) {
+                    HalfHours(from, GuideDays.dayOf(from), count = 4, height = 28.dp, span = span.value)
+                }
+            }
+        }
+        screen.until("full ruler") { screen.texts().size == 4 && width > 0 }
+        val fullWidth = width
+        span.value = StripSpan(0, 1)
+        screen.settle()
+        assertThat(screen.texts()).containsExactly("23:00")
+        assertThat(width).isEqualTo(fullWidth)
+        // Only one pixel of each label's cell is visible at the day boundary.
+        val midnight = fullWidth / 2
+        span.value = StripSpan(midnight - 1, midnight + 1)
+        screen.settle()
+        assertThat(screen.texts()).containsExactly("23:30", "00:00 Wed, 30 Dec").inOrder()
+        assertThat(width).isEqualTo(fullWidth)
+        span.value = StripSpan(fullWidth - 1, fullWidth)
+        screen.settle()
+        assertThat(screen.texts()).containsExactly("00:30 Wed, 30 Dec")
+        assertThat(width).isEqualTo(fullWidth)
     }
 
     @Test
