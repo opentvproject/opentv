@@ -67,6 +67,9 @@ object XmltvParser {
         var programmeCount = 0
         var skipped = 0
 
+        // A guide can contain hundreds of thousands of timestamps. Keep the
+        // scratch calendar local to this parse, even if the callback suspends.
+        val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
         val categories = CategoryChoice()
         val parser = Xml.newPullParser()
         parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
@@ -87,7 +90,7 @@ object XmltvParser {
                     }
 
                     "programme" -> {
-                        val programme = readProgramme(parser, feedId, categories)
+                        val programme = readProgramme(parser, feedId, categories, calendar)
                         if (programme != null) {
                             programmeCount++
                             onProgramme(programme)
@@ -132,10 +135,10 @@ object XmltvParser {
         return proper.ifEmpty { names.take(1) }.take(MAX_NAMES) to numbers
     }
 
-    private fun readProgramme(parser: XmlPullParser, feedId: Long, choice: CategoryChoice): Programme? {
+    private fun readProgramme(parser: XmlPullParser, feedId: Long, choice: CategoryChoice, calendar: Calendar): Programme? {
         val channelId = parser.getAttributeValue(null, "channel")
-        val start = parseXmltvTime(parser.getAttributeValue(null, "start"))
-        val stop = parseXmltvTime(parser.getAttributeValue(null, "stop"))
+        val start = parseXmltvTime(parser.getAttributeValue(null, "start"), calendar)
+        val stop = parseXmltvTime(parser.getAttributeValue(null, "stop"), calendar)
 
         var title: String? = null
         var description: String? = null
@@ -211,7 +214,10 @@ object XmltvParser {
      * value is interpreted as UTC — guessing the device's zone instead is what silently
      * shifts guides for users who travel or run a VPN.
      */
-    fun parseXmltvTime(raw: String?): Long? {
+    fun parseXmltvTime(raw: String?): Long? =
+        parseXmltvTime(raw, Calendar.getInstance(TimeZone.getTimeZone("UTC")))
+
+    private fun parseXmltvTime(raw: String?, calendar: Calendar): Long? {
         if (raw.isNullOrBlank()) return null
         val trimmed = raw.trim()
 
@@ -222,7 +228,7 @@ object XmltvParser {
         val offsetMinutes = parseOffset(remainder) ?: 0
 
         return try {
-            val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            calendar.apply {
                 clear()
                 set(Calendar.YEAR, digits.substring(0, 4).toInt())
                 set(Calendar.MONTH, digits.substring(4, 6).toInt() - 1)
