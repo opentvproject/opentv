@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Tám kênh trên TV Full HD thay vì bốn, và tối đa sáu dòng mô tả."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "Giao diện theo ý bạn"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Hiện hai, ba hoặc bốn giờ cùng lúc, tên chương trình dài hơn, vạch chỉ giờ hiện tại, có hoặc không có biểu trưng kênh."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "Kênh đang xem phát ở góc lịch phát. Cũng có thể cho góc đó phát kênh đang được chọn, có hoặc không có tiếng, hoặc tắt hẳn."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "Tối đa bốn kênh cùng lúc"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Đặt các kênh cạnh nhau, chọn nghe tiếng kênh nào, phóng to một kênh rồi thu nhỏ lại."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Đặt các kênh cạnh nhau, trên dưới, hoặc một kênh nhỏ nằm trong kênh lớn. Nghe tiếng kênh nào là do bạn chọn."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Chọn chất lượng nếu có nhiều mức, và cho hình vừa khung, lấp đầy hoặc kéo giãn."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "Nút mũi tên trên điều khiển"
+msgid "Your remote’s buttons"
+msgstr "Các nút trên điều khiển"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "Cho các nút lên, xuống, trái, phải làm việc khác khi xem toàn màn hình, như tua lại và tua tới."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Giao việc khác cho mũi tên và nút Menu khi xem toàn màn hình, một việc khi bấm và một việc khi nhấn giữ. Và chọn những nút nào hiện trên hình."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "Phim và phim bộ của riêng bạn, giữ cả dấu đã xem. Truy�
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "Các kênh từ ăng-ten hoặc truyền hình cáp. OpenTV tự tìm ra bộ thu."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "Bộ thu trong TV của bạn"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Mới: nếu TV hoặc box của bạn có bộ thu cho ăng-ten, truyền hình cáp hay chảo vệ tinh, hoặc có cắm bộ thu USB mà máy hỗ trợ, các kênh của nó sẽ vào chung lịch phát."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Xem được nhiều kênh trên một màn hình không?"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Được, tối đa bốn, trong <a>{Multiview}</a>. Số kênh tùy vào thiết bị của bạn và số kết nối nhà cung cấp cho phép."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Xem TV bằng ăng-ten, truyền hình cáp hay chảo vệ tinh được không?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Được, nếu có bộ thu. <a1>HDHomeRun</a1> trong mạng của bạn dùng được với mọi thiết bị. Nếu TV hoặc box có sẵn bộ thu, hoặc có cắm bộ thu USB mà máy hỗ trợ, hãy xem mục <a2>{TV tuner}</a2>. Khi đó các kênh này nằm trong lịch phát cùng với mọi kênh khác."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "Nhà cung cấp chỉ cho một kết nối. Nên chỉnh gì?"
@@ -3134,6 +3158,68 @@ msgstr "Catch-up bắt đầu sai giờ hoặc không tìm thấy gì."
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Nhà cung cấp Xtream thường tự cho biết. Với danh sách phát, có thể bạn phải tự gõ."
 
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Kênh từ ăng-ten, truyền hình cáp hoặc chảo vệ tinh, chung lịch phát với mọi kênh khác. Dành cho TV và box có sẵn bộ thu, hoặc có cắm bộ thu USB mà máy hỗ trợ."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s usb ăng-ten anten chảo vệ tinh mặt đất dò kênh"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>TV</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "Lấy về các kênh mà TV của bạn đã dò được. Nếu TV chưa có kênh nào, “{Scan for channels}” sẽ mở phần dò kênh của chính TV."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android phải nhận ra bộ thu: OpenTV không có driver riêng. Những kênh này không ghi hình được, không truyền được và không đưa vào đa màn hình được. Tất cả còn mới, và chưa ai thử với bộ thu USB. Nếu có gì không chạy trên máy của bạn, hãy <a>báo cho chúng tôi</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg lịch phát sóng lịch chiếu không có lịch thiếu trống"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>TV</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Tìm từng kênh này trong lịch phát TV của bạn, theo tên và khu vực, để bạn thấy được xa hơn chương trình đang phát và kế tiếp. Bạn xem qua các gợi ý rồi chúng mới có hiệu lực."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Có TV cho biết đang chiếu gì nhưng không cho biết tên kênh. Khi đó “{Find channel names}” gợi ý cả tên kênh. Cả hai đều cần một <a>lịch phát</a> có những kênh này."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "Kênh có +1 <em>TV</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Tắt"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "Kênh phát lại một kênh khác muộn hơn một giờ thường không có lịch phát. Ở đây nó có thể dùng lịch của kênh kia, cũng muộn hơn một giờ."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>TV</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Nếu bạn đang ở trong menu và không bấm gì suốt một phút, OpenTV sẽ lướt qua các kênh, không bật tiếng, để gom chương trình của chúng. Bấm nút bất kỳ là dừng."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Lịch phát còn thiếu: nhiều TV chỉ biết một kênh đang chiếu gì khi chính kênh đó đang mở."
+
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
 msgstr "Phim và phim bộ từ các tiện ích Stremio mà chính bạn đã thiết lập. OpenTV không kèm và không giới thiệu tiện ích nào."
@@ -3311,10 +3397,6 @@ msgstr "Nếu kênh còn ở danh mục khác, tắt nó ở đó nữa. <a>{Inc
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "yêu thích ngôi sao gắn sao thêm favorite yeu thich lưu ghim dấu xóa khỏi danh sách tạo mục favourite bookmark bỏ ưa vào làm"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Tắt"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3639,7 @@ msgstr "{TV} được sắp xếp để ngồi sofa bấm điều khiển, {Phon
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Box hoặc stick mà lại báo với ứng dụng nó là điện thoại."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "Lúc đầu"
 
@@ -3761,7 +3843,7 @@ msgstr "“{Merged & cleaned}” gộp các bản SD, HD và FHD của một kê
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "“{Original playlist}” dành cho bạn nếu bạn thấy thiếu kênh, muốn thấy riêng từng bản, hoặc thích thứ tự của nhà cung cấp hơn."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, trong {Guide}"
 
@@ -3802,6 +3884,43 @@ msgstr "TV và các màn hình rộng khác."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "Không thay đổi gì trên điện thoại cầm dọc."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "lịch phát giao diện đổi kiểu số giờ vạch giờ tên dài bị cắt logo"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "Một trang riêng để chỉnh giao diện của lịch phát dạng lưới. Lịch phát nhỏ trên trang đó cho thấy bạn đang đổi gì."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "“{Time across the grid}”: vừa được bao nhiêu giờ thì hiện bấy nhiêu, hoặc 2, 3 hay 4 giờ."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "“{Highlight current programmes}”: chương trình đang phát có màu riêng."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "“{Full-height time marker}”: một vạch chạy qua mọi kênh cho thấy bây giờ đang ở đâu trong lịch buổi tối."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "“{Allow two lines for programme titles}” và “{Two-line channel names}”: tên dài đỡ bị cắt cụt."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "“{Show channel logos}”: có hoặc không có biểu trưng."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "“{High-contrast focus outline}”: khung đậm quanh mục đang được chọn, trên TV."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Làm nổi bật chương trình đang phát, hai dòng cho tiêu đề và biểu trưng thì bật, còn lại đều tắt. “{Reset}” đưa về đúng như vậy."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4531,20 @@ msgstr "Những nhắc hẹn còn chờ, mỗi cái có nút để hủy."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "đổi nút dpad d-pad phím mũi tên tùy chỉnh gán phím tắt điều khiển remote bấm nhầm nhảy được lỡ tay từ xa bị làm sao"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "đổi nút dpad d-pad phím mũi tên tùy chỉnh gán phím tắt điều khiển remote bấm nhầm nhảy được lỡ tay từ xa bị làm sao nhấn giữ nút menu ok đè lâu"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} và {Right} <em>điều khiển</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} và {OK} <em>điều khiển</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "Xem bên dưới"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Bốn nút mũi tên làm gì khi kênh trực tiếp chiếm toàn màn hình."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Các nút này làm gì khi kênh trực tiếp chiếm toàn màn hình. Nhấn giữ một nút có thể làm việc khác với khi chỉ bấm."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4555,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Phát / Tạm dừng, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "Lên sang kênh trước, Xuống sang kênh sau, Trái mở danh sách kênh, Phải mở {Quality}. “{Reset}” đưa về đúng như vậy."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "Lên sang kênh trước, Xuống sang kênh sau, Trái mở danh sách kênh, Phải mở {Quality}, Menu hiện {Info}. Nhấn giữ cũng giống như bấm. “{Reset}” đưa về đúng như vậy."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "Nút OK luôn hiện thanh điều khiển và nút Quay lại luôn dùng để quay lại. Ở mọi nơi khác, mũi tên hoạt động như trước."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "Bấm nhanh OK luôn hiện thanh điều khiển, và nút Quay lại luôn dùng để quay lại. Ở mọi nơi khác, các nút hoạt động như trước."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "thanh nút thanh công cụ thứ tự sắp xếp ẩn bỏ nút player toolbar"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Những nút nào hiện trên kênh trực tiếp, và theo thứ tự nào. “{Edit}” dùng để ẩn hoặc dời một nút. Với điều khiển, bạn cũng có thể bấm OK vào nút đó, dời nó bằng mũi tên rồi bấm OK lần nữa."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "Nút tạm dừng và nút quay về trực tiếp không ẩn được, và khi OpenTV đang ghi thì luôn có nút để dừng ghi. “{Reset}” đưa mọi thứ trở lại."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5783,8 @@ msgstr "Hai, ba hoặc bốn kênh trên một màn hình. Được bao nhiêu t
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "âm thanh tiếng ô đang chọn am thanh đổi chuyển giữa các"
+msgid "audio sound tile focus pin keep fix"
+msgstr "âm thanh tiếng ô đang chọn am thanh đổi chuyển giữa các ghim tiếng cố định khóa một kênh"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5795,74 @@ msgid "The marked one"
 msgstr "Kênh được đánh dấu"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "Tiếng phát ra từ kênh có khung. Dời khung bằng nút mũi tên, hoặc chạm vào hình khác."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "Tiếng phát ra từ kênh có khung. Dời khung bằng nút mũi tên, hoặc chạm vào hình khác. “{Pin sound to this channel}” trong menu của một hình giữ tiếng ở kênh đó trong khi bạn lướt qua các hình khác, còn “{Let sound follow focus}” thì bỏ ghim."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Đa màn hình trong trình phát, hoặc “{Add to multiview}” khi nhấn giữ một kênh"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "lưới ô sắp xếp lớn nhỏ đổi chỗ bố cục bo cuc 4"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "lưới ô sắp xếp lớn nhỏ đổi chỗ bố cục bo cuc 4 60 70 chia đôi cạnh nhau trên dưới"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "Bố cục"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "Lưới bốn ô"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "Hai kênh nằm cạnh nhau, ba kênh thì một lớn và hai nhỏ, bốn kênh xếp thành lưới. “{Arrange}” có thêm nhiều kiểu khác, mỗi kiểu kèm một hình vẽ nhỏ."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "Hai kênh nằm cạnh nhau; ba kênh thì kênh đầu lớn, hai kênh còn lại nhỏ. Với bốn kênh, bạn được chọn: lưới, hoặc một lớn và ba nhỏ."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "Lưới bốn ô; một lớn, ba nhỏ"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "Hai kênh: bằng nhau, 60/40, 70/30, trên dưới, hoặc kênh nhỏ nằm trong kênh lớn. Ba kênh: bằng nhau, hoặc một lớn và hai nhỏ. Bốn kênh: lưới, hoặc một lớn và ba nhỏ."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "Bấm OK mở menu của ô, hoặc nhấn giữ hình trên điện thoại. Trong menu đó có “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” và “{Remove from multiview}”."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture hình trong hình cửa sổ nhỏ góc màn hình thu nhỏ"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "Hình nhỏ trong hình lớn"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Một kênh chiếm toàn màn hình, kênh kia thu nhỏ ở một góc. Kéo hình nhỏ đến chỗ không vướng. Nếu dùng điều khiển, bấm Menu trên hình nhỏ: mũi tên dời nó, Menu đổi kích thước, còn OK thì để nó lại đó. Nếu bạn lưu bố cục đa màn hình, vị trí này cũng được nhớ."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Phím tắt trên điều khiển"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK mở menu của một hình. Mọi việc khác làm theo cách này nhanh hơn:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "Giữ OK: hình này thành hình lớn, hoặc tất cả lại bằng nhau."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Giữ Lên: kênh này chiếm toàn màn hình. Giữ Lên lần nữa để quay lại."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Giữ Trái: đặt kênh khác vào chỗ này. CH+ và CH− chuyển ngay sang kênh sau hoặc kênh trước."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Giữ Phải: thêm một kênh."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menu: sắp xếp các hình, hoặc dời hình nhỏ."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6311,10 @@ msgstr "Hiện thanh các nút. Khi OpenTV đề xuất bản tốt hơn của k
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Điều khiển hoặc bàn phím, khi đang xem"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Nút Menu và việc giữ OK làm gì là tùy bạn, xem <a>{Remote buttons}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7135,10 @@ msgstr "địa chỉ và mật khẩu NAS, nếu bạn thiết lập"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "kênh, phim, phim bộ và lịch phát"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "các kênh và chương trình của bộ thu trong TV, nếu bạn cho phép OpenTV đọc"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

@@ -5,7 +5,7 @@ network call to any domain the project controls — because the project controls
 
 This page lists **every** network destination the app can reach and what triggers each one, so
 "it collects nothing" is checkable rather than a claim. It was last reconciled against the code
-in `app/src/main/java/app/opentv/` for v0.18.0.
+in `app/src/main/java/app/opentv/` for v0.21.0.
 
 ## What is stored, and where
 
@@ -17,6 +17,8 @@ Everything lives in this app's private storage on your device:
 - Your SMB/NAS share address and password, if you set one up
 - The channel, movie and series catalogue downloaded from your provider
 - The guide (EPG)
+- If you use Settings → TV tuner: the channels and programmes Android has from the tuner in your TV or box. Android asks
+  you before OpenTV can read them. They are only compared with the guide you have, on the device
 - Your favourites, hidden channels, resume positions and what you have watched
 - A hashed parental PIN (never the PIN itself)
 - If the app closes unexpectedly: a note of what happened, the last three at most. Nothing sends it. You can read it,

@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Full HD -televisiossa kahdeksan kanavaa neljän sijaan ja enintään kuusi riviä kuvausta."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "Sinä päätät ulkoasusta"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Kaksi, kolme tai neljä tuntia kerralla, pidemmät nimet, aikaviiva, logoilla tai ilman."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "Katsomasi kanava pyörii oppaan kulmassa. Kuva voi sen sijaan seurata korostusta, äänen kanssa tai ilman, tai olla kokonaan pois."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "Jopa neljä kerralla"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Laita kanavia rinnakkain, valitse, minkä ääni kuuluu, ja suurenna yksi niistä ja pienennä taas."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Laita kanavat vierekkäin, allekkain tai pieni ison sisään. Sinä valitset, minkä niistä kuulet."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Valitse laatu, jos niitä on useita, ja sovita, täytä tai venytä kuva."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "Kaukosäätimen nuolet"
+msgid "Your remote’s buttons"
+msgstr "Kaukosäätimen painikkeet"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "Anna ylös-, alas-, vasen- ja oikea-painikkeille muita tehtäviä koko näytössä, esimerkiksi kelaus taakse ja eteen."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Anna nuolille ja Menu-painikkeelle muita tehtäviä koko näytön tilassa, yksi lyhyelle ja yksi pitkälle painallukselle. Valitse myös, mitkä painikkeet näkyvät kuvan päällä."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "Omat elokuvasi ja sarjasi sekä jo tekemäsi katsottu-merkinnät. Jellyf
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "Antennisi tai kaapelisi kanavat. Viritin löytyy itsestään."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "Televisiosi oma viritin"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Uutta: jos televisiossasi tai boksissasi on antenni-, kaapeli- tai satelliittiviritin tai USB-viritin, jonka laite tunnistaa, sen kanavat tulevat mukaan oppaaseen."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Voinko katsoa useaa kanavaa samalla näytöllä?"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Voit, jopa neljää, näkymässä <a>{Multiview}</a>. Määrä riippuu laitteestasi ja siitä, montako yhteyttä palveluntarjoajasi sallii."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Voinko katsoa antenni-, kaapeli- tai satelliittikanavia?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Voit, jos sinulla on viritin. Verkossasi oleva <a1>HDHomeRun</a1> toimii kaikkien laitteiden kanssa. Jos televisiossasi tai boksissasi on oma viritin tai USB-viritin, jonka laite tunnistaa, katso kohtaa <a2>{TV tuner}</a2>. Kanavat ovat sen jälkeen oppaassa kaikkien muiden joukossa."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "Palveluntarjoajani sallii vain yhden yhteyden. Mitä minun kannattaa asettaa?"
@@ -3134,6 +3158,68 @@ msgstr "Catch-up alkaa väärään aikaan tai ei löydä mitään."
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Xtream-palveluntarjoaja kertoo tämän yleensä itse. Soittolistassa saatat joutua kirjoittamaan sen."
 
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Antenni-, kaapeli- ja satelliittikanavat samassa oppaassa kuin kaikki muutkin. Televisioille ja bokseille, joissa on oma viritin tai USB-viritin, jonka ne tunnistavat."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s antenniverkko kaapeli-tv kaapeliverkko lautasantenni digi-tv digiboksi usb-tikku"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>TV</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "Ottaa mukaan kanavat, jotka televisiosi on jo löytänyt. Jos niitä ei vielä ole, ”{Scan for channels}” avaa television oman kanavahaun."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Androidin on tunnistettava viritin: OpenTV:ssä ei ole omia ajureita. Näitä kanavia ei voi tallentaa, suoratoistaa toiselle laitteelle eikä lisätä Multiview-näkymään. Kaikki tämä on uutta, eikä kukaan ole vielä kokeillut sitä USB-virittimellä. Jos jokin ei toimi sinulla, <a>kerro meille</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg ohjelmaopas ohjelmatiedot tv-ohjelmat opastiedot puuttuu tyhjä aukkoja antenni kaapeli satelliitti"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>TV</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Etsii jokaisen näistä kanavista TV-oppaastasi nimen ja alueen perusteella, jotta näet muutakin kuin nykyisen ja seuraavan ohjelman. Käyt ehdotukset läpi, ennen kuin ne tulevat voimaan."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Jotkin televisiot välittävät ohjelmatiedot mutta eivät kanavien nimiä. Silloin ”{Find channel names}” ehdottaa myös nimiä. Molemmat tarvitsevat <a>oppaan</a>, jossa nämä kanavat ovat."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "+1-kanavat <em>TV</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Pois"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "Kanavalla, joka lähettää toisen kanavan ohjelmat tuntia myöhemmin, ei useinkaan ole opasta. Tässä se voi ottaa käyttöön toisen kanavan oppaan, samoin tuntia myöhemmäksi siirrettynä."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>TV</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Jos et paina valikossa mitään minuuttiin, OpenTV käy kanavat läpi ilman ääntä ja kerää niiden ohjelmatiedot. Mikä tahansa painike keskeyttää sen."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Oppaassa on aukkoja: monet televisiot saavat kanavan ohjelmatiedot vain silloin, kun kanava on auki."
+
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
 msgstr "Elokuvia ja sarjoja Stremio-lisäosista, jotka olet itse ottanut käyttöön. OpenTV:n mukana ei tule yhtäkään, eikä se suosittele mitään."
@@ -3311,10 +3397,6 @@ msgstr "Jos kanava on myös muissa kategorioissa, kytke se pois sielläkin. <a>{
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "suosikki suosikit tähti lisää favorite suosikkeihin suosikeista suosikkikanavat suosikkilista lempikanavat favoriitit omat lisääminen tähdellä merkitty"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Pois"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3639,7 @@ msgstr "{TV} on suunniteltu kaukosäätimelle ja sohvalle, {Phone / tablet} sorm
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Boksi tai tikku, joka kertoo sovelluksilleen olevansa puhelin."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "Alussa"
 
@@ -3761,7 +3843,7 @@ msgstr "”{Merged & cleaned}” yhdistää kanavan SD-, HD- ja FHD-kopiot yhdel
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "”{Original playlist}” sopii sinulle, jos kaipaat jotakin kanavaa, haluat nähdä jokaisen kopion erikseen tai pidät palveluntarjoajasi järjestyksestä enemmän."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, kohdassa {Guide}"
 
@@ -3802,6 +3884,43 @@ msgstr "Televisiot ja muut leveät näytöt."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "Se ei muuta mitään pystyssä pidetyssä puhelimessa."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "ulkonäkö muokkaa mukauta tunnit leveämpi pidemmät nimet katkeaa lyhennetty kontrasti viiva kello"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "Oma sivu opasruudukon ulkoasulle. Sivun pieni opas näyttää, mitä muutat."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "”{Time across the grid}”: niin monta tuntia kuin mahtuu, tai 2, 3 tai 4."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "”{Highlight current programmes}”: juuri nyt menevät ohjelmat näkyvät omalla värillään."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "”{Full-height time marker}”: kaikkien kanavien läpi kulkeva viiva näyttää, missä kohdassa iltaa ollaan."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "”{Allow two lines for programme titles}” ja ”{Two-line channel names}”: pitkät nimet eivät katkea yhtä helposti."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "”{Show channel logos}”: logoilla tai ilman."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "”{High-contrast focus outline}”: televisiossa vahva kehys korostetun kohdan ympärillä."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Käynnissä olevien ohjelmien korostus, kaksi riviä ohjelmien nimille ja logot ovat päällä, muut pois. ”{Reset}” palauttaa tämän."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4531,20 @@ msgstr "Vielä edessä olevat muistutukset, ja jokaisen kohdalla painike sen per
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "määritä painikkeet nuolinäppäimet kaukosäädin muokkaa pikavalinta dpad napit kapula ohjain remote pikanäppäimet painikkeiden nappien miten vaihdan"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "määritä painikkeet nuolinäppäimet kaukosäädin muokkaa pikavalinta dpad napit kapula ohjain remote pikanäppäimet painikkeiden nappien miten vaihdan pitkä painallus pohjassa menu valikkonappi"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} ja {Right} <em>kaukosäädin</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} ja {OK} <em>kaukosäädin</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "Katso alta"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Mitä neljä nuolipainiketta tekevät, kun suora kanava on koko näytöllä."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Mitä nämä painikkeet tekevät, kun suora kanava on koko näytöllä. Pitkä painallus voi tehdä muuta kuin lyhyt."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4555,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Toista / Tauko, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "Ylös vie edelliselle kanavalle, alas seuraavalle, vasen avaa kanavat ja oikea avaa kohdan {Quality}. ”{Reset}” palauttaa tämän."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "Ylös vie edelliselle kanavalle, alas seuraavalle, vasen avaa kanavat, oikea avaa kohdan {Quality} ja Menu (valikko) näyttää kohdan {Info}. Pitkä painallus tekee saman kuin lyhyt. ”{Reset}” palauttaa tämän."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK näyttää aina säätimet ja Takaisin vie aina takaisin. Kaikkialla muualla nuolet toimivat kuten ennenkin."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "Lyhyt OK näyttää aina säätimet, ja Takaisin vie aina takaisin. Kaikkialla muualla painikkeet toimivat kuten ennenkin."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "soitin palkki säätimet napit järjestys järjestä poista piilota siirrä muokkaa"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Mitkä painikkeet näkyvät suoran kanavan päällä ja missä järjestyksessä. ”{Edit}” piilottaa painikkeen tai siirtää sitä. Kaukosäätimellä voit myös painaa painikkeen kohdalla OK, siirtää sitä nuolilla ja painaa OK uudelleen."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "Taukoa ja paluuta suoraan lähetykseen ei voi piilottaa, ja kun OpenTV tallentaa, näkyvissä on aina painike, joka lopettaa tallennuksen. ”{Reset}” tuo kaiken takaisin."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5783,8 @@ msgstr "Kaksi, kolme tai neljä kanavaa yhdellä näytöllä. Määrä riippuu l
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "ääni äänet ruutu valinta kohdistus kumpi kuuluu vaihdan ääntä toisesta"
+msgid "audio sound tile focus pin keep fix"
+msgstr "ääni äänet ruutu valinta kohdistus kumpi kuuluu vaihdan ääntä toisesta kiinnitä lukitse pysyy samalla"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5795,74 @@ msgid "The marked one"
 msgstr "Merkityn"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "Ääni tulee kanavalta, jolla on kehys. Siirrä kehystä nuolipainikkeilla tai napauta toista kuvaa."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "Ääni tulee kanavalta, jolla on kehys. Siirrä kehystä nuolipainikkeilla tai napauta toista kuvaa. Kuvan valikossa ”{Pin sound to this channel}” pitää äänen siinä, kun katselet muita kuvia, ja ”{Let sound follow focus}” peruu sen."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Soittimen Multiview tai ”{Add to multiview}”, kun pidät kanavaa painettuna"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "ruudukko ruudut järjestä iso pieni vaihda paikkaa ruutujen ruutua 4 moninäyttö"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "ruudukko ruudut järjestä iso pieni vaihda paikkaa ruutujen ruutua 4 moninäyttö jako jaa 60 70 vierekkäin allekkain päällekkäin"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "Asettelu"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "2 × 2 -ruudukko"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "Kaksi kanavaa on vierekkäin, kolmesta yksi on iso ja kaksi pientä, ja neljä on ruudukossa. Kohdassa ”{Arrange}” on lisää asetteluja, ja jokaisesta on pieni piirros."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "Kaksi kanavaa ovat rinnakkain, ja kolmesta ensimmäinen on iso ja muut pieniä. Neljällä valitset: ruudukko tai yksi iso ja kolme pientä."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "2 × 2 -ruudukko; yksi iso, kolme pientä"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "Kaksi kanavaa: samankokoiset, 60/40, 70/30, allekkain tai pieni ison sisällä. Kolme: samankokoiset tai yksi iso ja kaksi pientä. Neljä: ruudukko tai yksi iso ja kolme pientä."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK avaa sen valikon, tai pidä kuvaa painettuna puhelimessa. Samassa valikossa ovat ”{Full screen}”, ”{Open in the player}”, ”{Swap with another tile}”, ”{Change channel}” ja ”{Remove from multiview}”."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip kuva kuvassa pikkukuva pikkuruutu pieni ikkuna kulma siirrä koko"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "Pieni kuva ison sisällä"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Yksi kanava täyttää näytön, toinen on pienenä sen kulmassa. Vedä se sinne, missä se ei ole tiellä. Kaukosäätimellä paina pienen kuvan kohdalla Menu: nuolet siirtävät kuvaa, Menu muuttaa sen kokoa ja OK jättää sen paikalleen. Jos tallennat Multiview-näkymän, paikka jää muistiin."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Kaukosäätimen pikatoiminnot"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK avaa kuvan valikon. Kaikki muu käy nopeammin näin:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "Pidä OK painettuna: tästä kuvasta tulee iso, tai kaikista tulee taas samankokoiset."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Pidä Ylös painettuna: tämä kanava täyttää näytön. Pidä Ylös uudelleen painettuna, niin pääset takaisin."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Pidä Vasen painettuna: vaihda tähän toinen kanava. CH+ ja CH− vievät suoraan seuraavalle tai edelliselle."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Pidä Oikea painettuna: lisää kanava."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menu: järjestä kuvat tai siirrä pientä kuvaa."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6311,10 @@ msgstr "Näyttää painikepalkin. Kun OpenTV tarjoaa kanavasta parempaa kopiota,
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Kaukosäädin tai näppäimistö, katselun aikana"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Sinä päätät, mitä Menu ja pitkä OK tekevät, katso <a>{Remote buttons}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7135,10 @@ msgstr "NAS-laitteesi osoite ja salasana, jos otit sellaisen käyttöön"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "kanavat, elokuvat, sarjat ja opas"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "televisiosi virittimen kanavat ja ohjelmatiedot, jos annat OpenTV:n lukea ne"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "روی تلویزیون Full HD هشت کانال به‌جای چهار تا، و تا شش خط توضیح."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "ظاهری به سلیقه شما"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "دو، سه یا چهار ساعت در یک نگاه، عنوان‌های بلندتر، خطی برای زمان، با نشان کانال‌ها یا بدون آن."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "کانال فعلی در گوشه راهنما پخش می‌شود. می‌تواند به‌جای آن، کانالی را که رویش هستید با صدا یا بی‌صدا نشان دهد، یا کلاً خاموش باشد."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "تا چهار تا با هم"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "کانال‌ها را کنار هم بگذارید، انتخاب کنید صدای کدام را بشنوید و یکی را بزرگ کنید و دوباره کوچک."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "کانال‌ها را کنار هم یا زیر هم بگذارید، یا یک کانال کوچک را داخل یک کانال بزرگ. خودتان انتخاب می‌کنید صدای کدام را بشنوید."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "اگر چند کیفیت هست، یکی را انتخاب کنید. تصویر را هم می‌توانید متناسب با صفحه کنید، کل صفحه را با آن پر کنید یا بکشیدش."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "دکمه‌های جهت کنترل"
+msgid "Your remote’s buttons"
+msgstr "دکمه‌های کنترل شما"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "در حالت تمام‌صفحه، به دکمه‌های بالا، پایین، چپ و راست کارهای دیگری بدهید، مثل عقب و جلو بردن."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "در حالت تمام‌صفحه به دکمه‌های جهت و دکمه منو کارهای دیگری بدهید، یکی برای زدن و یکی برای نگه داشتن. و انتخاب کنید کدام دکمه‌ها روی تصویر دیده شوند."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "فیلم‌ها و سریال‌های خودتان، با همان عل
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "کانال‌های آنتن یا کابل شما. تیونر خودکار پیدا می‌شود."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "گیرنده داخل تلویزیون شما"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "جدید: اگر تلویزیون یا باکس شما گیرنده‌ای برای آنتن، کابل یا دیش دارد، یا یک گیرنده USB سازگار به آن وصل است، کانال‌هایش به راهنما اضافه می‌شوند."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "می‌توانم چند کانال را روی یک صفحه ببینم
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "بله، تا چهار تا، در <a>«{Multiview}»</a>. تعدادش به دستگاه شما و به تعداد اتصال‌هایی که ارائه‌دهنده اجازه می‌دهد بستگی دارد."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "می‌توانم کانال‌های آنتن، کابل یا دیش را ببینم؟"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "بله، با یک گیرنده (تیونر). <a1>HDHomeRun</a1> در شبکه خانه شما با همه دستگاه‌ها کار می‌کند. اگر تلویزیون یا باکس شما خودش گیرنده دارد، یا یک گیرنده USB سازگار به آن وصل است، بخش <a2>«{TV tuner}»</a2> را ببینید. آن وقت این کانال‌ها در راهنما کنار بقیه کانال‌ها هستند."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "ارائه‌دهنده من فقط یک اتصال اجازه می‌دهد. چه چیزی را تنظیم کنم؟"
@@ -3134,6 +3158,68 @@ msgstr "پخش معوق (catch-up) از زمان اشتباه شروع می‌ش
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "ارائه‌دهنده Xtream معمولاً خودش این را می‌گوید. در پلی‌لیست شاید لازم باشد خودتان تایپش کنید."
 
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "کانال‌های آنتن، کابل یا دیش، در همان راهنمایی که بقیه کانال‌ها هستند. برای تلویزیون‌ها و باکس‌هایی که خودشان گیرنده دارند، یا یک گیرنده USB سازگار به آن‌ها وصل است."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "آنتن دیش ماهواره رسیور تیونر گیرنده دیجیتال کابل زمینی dvb-t2 dvb-s2 usb"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>تلویزیون</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "کانال‌هایی را که تلویزیون شما قبلاً پیدا کرده می‌آورد. اگر هنوز کانالی ندارد، «{Scan for channels}» جستجوی خود تلویزیون را باز می‌کند."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android باید گیرنده را بشناسد: OpenTV از خودش درایوری ندارد. این کانال‌ها را نمی‌توان ضبط کرد، به صفحه دیگری فرستاد یا در نمای چندگانه گذاشت. همه این‌ها تازه است و هنوز کسی با گیرنده USB امتحانش نکرده. اگر چیزی برایتان کار نکرد، لطفاً <a>به ما بگویید</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg راهنمای برنامه‌ها جدول پخش برنامه آنتن ماهواره"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>تلویزیون</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "هر کدام از این کانال‌ها را با نام و منطقه در راهنمای برنامه‌های شما پیدا می‌کند، تا بیشتر از برنامه فعلی و بعدی را ببینید. پیشنهادها را اول خودتان می‌بینید و بعد اعمال می‌شوند."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "بعضی تلویزیون‌ها می‌گویند چه برنامه‌ای پخش می‌شود، ولی نام کانال‌ها را نمی‌گویند. آن وقت «{Find channel names}» نام‌ها را هم پیشنهاد می‌کند. هر دو به <a>راهنمایی</a> نیاز دارند که این کانال‌ها را داشته باشد."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "کانال‌های ‎+1 <em>تلویزیون</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "خاموش"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "کانالی که برنامه‌های کانال دیگری را یک ساعت بعد دوباره پخش می‌کند، اغلب راهنما ندارد. اینجا می‌تواند راهنمای آن کانال را بگیرد، آن هم با یک ساعت تأخیر."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>تلویزیون</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "اگر در یک منو یک دقیقه هیچ دکمه‌ای نزنید، OpenTV بی‌صدا سراغ تک‌تک کانال‌ها می‌رود و برنامه‌هایشان را جمع می‌کند. با زدن هر دکمه‌ای این کار متوقف می‌شود."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "راهنما جاهای خالی دارد: خیلی از تلویزیون‌ها فقط وقتی کانالی در حال پخش است می‌فهمند چه برنامه‌هایی دارد."
+
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
 msgstr "فیلم و سریال از افزونه‌های Stremio که خودتان تنظیم کرده‌اید. OpenTV هیچ افزونه‌ای همراه ندارد و هیچ‌کدام را پیشنهاد نمی‌کند."
@@ -3311,10 +3397,6 @@ msgstr "اگر کانال در دسته‌های دیگر هم هست، آنجا
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "علاقه‌مندی ستاره‌دار کردن کانال محبوب favorite مورد علاقمندی فیوریت شبکه افزودن کانال‌های لیست کنم"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "خاموش"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3639,7 @@ msgstr "«{TV}» برای کنترل و تماشا از روی مبل چیده �
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "باکس یا استیکی که به برنامه‌ها می‌گوید گوشی است."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "در ابتدا"
 
@@ -3761,7 +3843,7 @@ msgstr "«{Merged & cleaned}» نسخه‌های SD، HD و FHD یک کانال 
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "«{Original playlist}» برای شماست اگر کانالی را پیدا نمی‌کنید، می‌خواهید هر نسخه را جداگانه ببینید، یا ترتیب ارائه‌دهنده را بیشتر دوست دارید."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} ← {Display & playback}، بخش {Guide}"
 
@@ -3802,6 +3884,43 @@ msgstr "تلویزیون و صفحه‌های پهن دیگر."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "روی گوشی در حالت عمودی چیزی را تغییر نمی‌دهد."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "ظاهر تم شکل ساعت بیشتر پهن‌تر اسم طولانی نصفه کنتراست لوگو رنگ"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "صفحه‌ای جدا برای ظاهر شبکه راهنما. راهنمای کوچک این صفحه نشان می‌دهد چه چیزی را عوض می‌کنید."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "«{Time across the grid}»: هر چند ساعت که جا شود، یا ۲، ۳ یا ۴ ساعت."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "«{Highlight current programmes}»: برنامه‌هایی که الان پخش می‌شوند رنگ خودشان را دارند."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "«{Full-height time marker}»: خطی از میان همه کانال‌ها نشان می‌دهد الان کجای برنامه‌های شب هستید."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "«{Allow two lines for programme titles}» و «{Two-line channel names}»: عنوان‌ها و نام‌های بلند به این زودی بریده نمی‌شوند."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "«{Show channel logos}»: با نشان یا بدون نشان."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "«{High-contrast focus outline}»: کادری پررنگ دور چیزی که رویش هستید، در تلویزیون."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "نشان‌ها، برجسته کردن برنامه‌های فعلی و دو خط برای عنوان‌ها روشن‌اند و بقیه خاموش. «{Reset}» همین حالت را برمی‌گرداند."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4531,20 @@ msgstr "یادآورهایی که هنوز وقتشان نرسیده، هر کد
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "تغییر دکمه‌ها کنترل جهت پیکان شخصی‌سازی میان‌بر خودش عوض میشه ریموت کردن کار نمی‌کند فلش جواب نمی‌دهد"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "تغییر دکمه‌ها کنترل جهت پیکان شخصی‌سازی میان‌بر خودش عوض میشه ریموت کردن کار نمی‌کند فلش جواب نمی‌دهد نگه داشتن طولانی منو"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}، {Down}، {Left} و {Right} <em>کنترل</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}، {Down}، {Left}، {Right}، {Menu} و {OK} <em>کنترل</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "پایین‌تر ببینید"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "چهار دکمه جهت وقتی کانال زنده تمام صفحه را گرفته چه کاری کنند."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "این دکمه‌ها وقتی کانال زنده تمام صفحه را گرفته چه کاری کنند. نگه داشتن یک دکمه می‌تواند کاری غیر از زدن آن انجام دهد."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4555,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}، {Next in the list}، {Channels}، {Quality}، {Show controls}، {Rewind}، {Forward}، {Last channel}، پخش / توقف موقت، {Info}، {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "بالا به کانال قبلی می‌رود، پایین به بعدی، چپ کانال‌ها را باز می‌کند و راست {Quality} را. «{Reset}» همین حالت را برمی‌گرداند."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "بالا به کانال قبلی می‌رود و پایین به بعدی، چپ کانال‌ها را باز می‌کند و راست «{Quality}» را، و منو «{Info}» را نشان می‌دهد. نگه داشتن دکمه همان کار زدنش را می‌کند. «{Reset}» همین حالت را برمی‌گرداند."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "دکمه OK همیشه کنترل‌ها را نشان می‌دهد و دکمه بازگشت همیشه به عقب برمی‌گردد. در جاهای دیگر، دکمه‌های جهت مثل قبل کار می‌کنند."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "فشار کوتاه OK همیشه کنترل‌ها را نشان می‌دهد و دکمه بازگشت همیشه به عقب برمی‌گردد. در جاهای دیگر، دکمه‌ها مثل قبل کار می‌کنند."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "نوار ابزار پلیر دکمه‌ها کنترل‌ها ترتیب حذف مخفی کردن جابجایی"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "کدام دکمه‌ها و با چه ترتیبی روی کانال زنده دیده شوند. «{Edit}» دکمه‌ای را پنهان یا جابه‌جا می‌کند. با کنترل این‌طور هم می‌شود: روی آن دکمه بروید و OK را بزنید، با دکمه‌های جهت جابه‌جایش کنید و دوباره OK را بزنید."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "مکث و برگشت به پخش زنده را نمی‌توان پنهان کرد، و وقتی OpenTV ضبط می‌کند همیشه دکمه‌ای برای توقف ضبط هست. «{Reset}» همه چیز را برمی‌گرداند."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5783,8 @@ msgstr "دو، سه یا چهار کانال روی یک صفحه. تعدادش 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "صدای کدام کانال عوض کردن صدا چند کانال کادر کدوم"
+msgid "audio sound tile focus pin keep fix"
+msgstr "صدای کدام کانال عوض کردن صدا چند کانال کادر کدوم ثابت قفل نگه داشتن"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5795,74 @@ msgid "The marked one"
 msgstr "کادر علامت‌دار"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "صدا از کانالی می‌آید که کادر دورش است. کادر را با دکمه‌های جهت جابه‌جا کنید، یا روی تصویر دیگری بزنید."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "صدا از کانالی می‌آید که کادر دورش است. کادر را با دکمه‌های جهت جابه‌جا کنید، یا روی تصویر دیگری بزنید. «{Pin sound to this channel}» در منوی هر تصویر، وقتی بقیه را نگاه می‌کنید صدا را همان‌جا نگه می‌دارد، و «{Let sound follow focus}» آن را لغو می‌کند."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "نمای چندگانه در پخش‌کننده، یا «{Add to multiview}» وقتی دکمه را روی کانالی نگه می‌دارید"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "چیدمان چند کانال بزرگ کوچک جابه‌جایی کادر تقسیم صفحه 4"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "چیدمان چند کانال بزرگ کوچک جابه‌جایی کادر تقسیم صفحه 4 60 70 کنار هم زیر روی"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "چیدمان"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "شبکه چهارتایی"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "دو کانال کنار هم هستند، سه کانال یکی بزرگ و دو تا کوچک، و چهار کانال یک شبکه چهارتایی. «{Arrange}» شکل‌های بیشتری دارد، هر کدام با یک طرح کوچک."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "دو کانال کنار هم می‌ایستند، و از سه تا، اولی بزرگ و بقیه کوچک‌اند. با چهار تا خودتان انتخاب می‌کنید: شبکه، یا یکی بزرگ و سه تا کوچک."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "شبکه چهارتایی؛ یکی بزرگ، سه تا کوچک"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "دو کانال: هم‌اندازه، ۶۰ به ۴۰، ۷۰ به ۳۰، زیر هم، یا یکی کوچک داخل یکی بزرگ. سه کانال: هم‌اندازه، یا یکی بزرگ و دو تا کوچک. چهار کانال: شبکه چهارتایی، یا یکی بزرگ و سه تا کوچک."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK منوی آن را باز می‌کند، یا در گوشی انگشت را روی یک تصویر نگه دارید. در همان منو «{Full screen}»، «{Open in the player}»، «{Swap with another tile}»، «{Change channel}» و «{Remove from multiview}» هستند."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip تصویر در تصویر پنجره کوچک گوشه"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "تصویر کوچک داخل تصویر بزرگ"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "یک کانال تمام صفحه را می‌گیرد و دیگری کوچک در گوشه آن است. تصویر کوچک را به جایی بکشید که مزاحم نباشد. با کنترل، روی آن بروید و دکمه منو را بزنید: دکمه‌های جهت آن را جابه‌جا می‌کنند، منو اندازه‌اش را عوض می‌کند و OK همان‌جا نگهش می‌دارد. اگر نمای چندگانه را ذخیره کنید، جایش هم به خاطر سپرده می‌شود."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "میان‌برهای کنترل"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK منوی یک تصویر را باز می‌کند. بقیه کارها این‌طور سریع‌ترند:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "نگه داشتن OK: این تصویر بزرگ می‌شود، یا همه دوباره هم‌اندازه می‌شوند."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "نگه داشتن دکمه بالا: این کانال تمام صفحه را می‌گیرد. برای برگشت، دوباره دکمه بالا را نگه دارید."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "نگه داشتن دکمه چپ: کانال دیگری اینجا بگذارید. CH+‎ و CH−‎ مستقیم به کانال بعدی یا قبلی می‌روند."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "نگه داشتن دکمه راست: یک کانال اضافه کنید."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "دکمه منو: تصویرها را بچینید، یا تصویر کوچک را جابه‌جا کنید."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6311,10 @@ msgstr "نوار دکمه‌ها را نشان می‌دهد. وقتی OpenTV ن
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "کنترل یا صفحه‌کلید، هنگام تماشا"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "اینکه دکمه منو و نگه داشتن OK چه کاری کنند با شماست، <a>«{Remote buttons}»</a> را ببینید."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7135,10 @@ msgstr "نشانی و گذرواژه NAS، اگر تنظیمش کرده‌اید
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "کانال‌ها، فیلم‌ها، سریال‌ها و راهنما"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "کانال‌ها و برنامه‌های گیرنده تلویزیون شما، اگر به OpenTV اجازه خواندنشان را بدهید"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

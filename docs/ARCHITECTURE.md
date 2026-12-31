@@ -183,6 +183,31 @@ it demonstrably works on the second attempt.
 plus up to three silent restarts. `401`, `404` and `410` are **not** retried — those will not
 fix themselves.
 
+## Channels from a TV tuner
+
+Android does the receiving. A television's own tuner, or a USB tuner whose maker has an app for it, puts its channels and
+programmes into Android's TV provider. `data/antenna/` reads them there, with the `READ_TV_LISTINGS` permission, into
+OpenTV's own tables as source `-2`. From then on the guide, the categories, Search and favourites treat them like any
+other channel. There are no drivers in OpenTV, it never scans by itself, and none of this touches the network.
+
+- **What is locked on the television stays out,** because in OpenTV the lock would be gone. Permission, lock and identity
+  are checked again each time before tuning (`Antenna.resolve`), as a new scan may have changed all three.
+- **What the viewer has chosen outlasts the tuner.** A scan takes every station away before it finds them again, a stick
+  gets pulled out, a television locks a channel for an evening. So a station that Android doesn't have at the moment isn't
+  deleted: `Antenna.replace` moves its row to source `-3`, which is in no list, and it comes back from there with its
+  favourite, its name and its guide. If Android has none at all, everything stays as it is. Rows are recognised by the
+  station's own numbers, as Android's change with every scan.
+- **The tuner is no provider.** Its category has the same key in every language of the app (`TUNER_KEY`), so that locks and
+  hidden categories hold. The channel keys stay among its channels, and backups and the sync between devices leave it out:
+  another television has other stations.
+- **The picture is Android's `TvView`, not ExoPlayer's** (`ui/player/AntennaVideo.kt`). There is no address that could be
+  recorded, cast, tested or given to another player, so everything that hands on a stream has to ask `isAntenna` first.
+- **There is often just one tuner.** Only the picture on the screen holds it. The refresh of the guide while nobody
+  presses anything (`IdleGuide`) lets go of it at the next key.
+- **Every try gets a view of its own.** When a tuner goes away, a `TvView` keeps its last picture for good, even if the
+  tuner comes back. The view is also clipped to its frame: it cuts a hole into the window for the picture, and without
+  the clip everything that was drawn before it would disappear.
+
 ## Memory ownership
 
 The app is intended to run on low-memory TV devices, so large working sets have explicit owners

@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Οκτώ κανάλια σε τηλεόραση Full HD αντί για τέσσερα, και έως έξι γραμμές περιγραφής."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "Εμφάνιση όπως τη θέλετε"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Δύο, τρεις ή τέσσερις ώρες μαζί, μεγαλύτεροι τίτλοι, μια γραμμή για την ώρα, με λογότυπα ή χωρίς."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "Το κανάλι που βλέπετε παίζει στη γωνία του οδηγού. Αν θέλετε, η προεπισκόπηση ακολουθεί το επισημασμένο κανάλι, με ή χωρίς ήχο, ή μένει κλειστή."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "Έως τέσσερα μαζί"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Βάλτε κανάλια δίπλα δίπλα, διαλέξτε ποιο θα ακούτε και μεγαλώστε ή μικρύνετε ξανά ένα από αυτά."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Βάλτε τα κανάλια δίπλα δίπλα, το ένα πάνω από το άλλο ή ένα μικρό μέσα σε ένα μεγάλο. Εσείς διαλέγετε ποιο ακούτε."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Διαλέξτε ποιότητα, αν υπάρχουν πολλές, και προσαρμόστε, γεμίστε ή τεντώστε την εικόνα."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "Τα βελάκια του τηλεχειριστηρίου"
+msgid "Your remote’s buttons"
+msgstr "Τα κουμπιά του τηλεχειριστηρίου"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "Δώστε στο πάνω, κάτω, αριστερά και δεξιά άλλες δουλειές στην πλήρη οθόνη, όπως πίσω και μπροστά στο βίντεο."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Δώστε στα βελάκια και στο Menu άλλες λειτουργίες σε πλήρη οθόνη, μία για το απλό πάτημα και μία για το παρατεταμένο. Και διαλέξτε ποια κουμπιά βλέπετε πάνω στην εικόνα."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "Οι δικές σας ταινίες και σειρές, με τα τ�
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "Τα κανάλια της κεραίας ή του καλωδίου σας. Ο δέκτης εντοπίζεται αυτόματα."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "Ο δέκτης της τηλεόρασής σας"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Νέο: αν η τηλεόραση ή το box σας έχει δέκτη για κεραία, καλώδιο ή δορυφορικό πιάτο, ή έναν συμβατό δέκτη USB, τα κανάλια του μπαίνουν στον οδηγό."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Μπορώ να δω πολλά κανάλια σε μία οθόνη;"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Ναι, έως τέσσερα, με τη λειτουργία «<a>{Multiview}</a>». Πόσα, εξαρτάται από τη συσκευή σας και από το πόσες συνδέσεις επιτρέπει ο πάροχός σας."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Μπορώ να βλέπω τηλεόραση από κεραία, καλώδιο ή δορυφορικό πιάτο;"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Ναι, με δέκτη. Ένα <a1>HDHomeRun</a1> στο δίκτυό σας δουλεύει με κάθε συσκευή. Αν η τηλεόραση ή το box σας έχει δικό του δέκτη ή συμβατό δέκτη USB, δείτε την ενότητα «<a2>{TV tuner}</a2>». Τα κανάλια βρίσκονται μετά στον οδηγό, δίπλα σε όλα τα άλλα."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "Ο πάροχός μου επιτρέπει μόνο μία σύνδεση. Τι να ρυθμίσω;"
@@ -3134,6 +3158,68 @@ msgstr "Το catch-up ξεκινά σε λάθος ώρα ή δεν βρίσκε
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Ένας πάροχος Xtream συνήθως το λέει από μόνος του. Σε λίστα αναπαραγωγής μπορεί να χρειαστεί να το γράψετε."
 
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Κανάλια από κεραία, καλώδιο ή δορυφορικό πιάτο, στον ίδιο οδηγό με όλα τα άλλα. Για τηλεοράσεις και box με δικό τους δέκτη ή με συμβατό δέκτη USB."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s κεραία δορυφορική επίγεια ψηφιακή καλωδιακή συντονισμός usb"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>TV</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "Παίρνει τα κανάλια που έχει ήδη βρει η τηλεόρασή σας. Αν δεν έχει βρει ακόμη κανένα, η «{Scan for channels}» ανοίγει την αναζήτηση της ίδιας της τηλεόρασης."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Τον δέκτη πρέπει να τον υποστηρίζει το Android: το OpenTV δεν έχει δικούς του drivers. Αυτά τα κανάλια δεν μπορείτε να τα γράψετε, να τα στείλετε σε άλλη συσκευή ή να τα βάλετε στην πολλαπλή προβολή. Όλα αυτά είναι καινούργια, και κανείς δεν τα έχει δοκιμάσει ακόμη με δέκτη USB. Αν κάτι δεν δουλεύει σε εσάς, <a>πείτε μας</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg πρόγραμμα οδηγός άδειος κενός λείπει δεν έχει πληροφορίες ενημέρωση κεραία"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>TV</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Βρίσκει καθένα από αυτά τα κανάλια στον οδηγό τηλεόρασης, με το όνομα και την περιοχή, ώστε να βλέπετε περισσότερα από αυτό που παίζει τώρα και το αμέσως επόμενο. Πρώτα κοιτάτε τις προτάσεις, και μετά ισχύουν."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Μερικές τηλεοράσεις λένε τι παίζει, αλλά όχι πώς λέγονται τα κανάλια. Τότε η «{Find channel names}» προτείνει και ονόματα. Και τα δύο χρειάζονται έναν <a>οδηγό</a> που έχει αυτά τα κανάλια."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "Κανάλια με +1 <em>TV</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Ανενεργό"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "Ένα κανάλι που επαναλαμβάνει ένα άλλο μία ώρα αργότερα συχνά δεν έχει οδηγό. Εδώ μπορεί να πάρει τον οδηγό του άλλου, κι αυτόν μία ώρα αργότερα."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>TV</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Αν δεν πατήσετε τίποτα για ένα λεπτό σε κάποιο μενού, το OpenTV περνάει από τα κανάλια χωρίς ήχο και μαζεύει τα προγράμματά τους. Με οποιοδήποτε κουμπί σταματά."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Ο οδηγός έχει κενά: πολλές τηλεοράσεις μαθαίνουν τι παίζει ένα κανάλι μόνο όσο είναι ανοιχτό."
+
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
 msgstr "Ταινίες και σειρές από πρόσθετα Stremio που έχετε στήσει μόνοι σας. Το OpenTV δεν έχει δικά του και δεν προτείνει κανένα."
@@ -3311,10 +3397,6 @@ msgstr "Αν το κανάλι υπάρχει και σε άλλες κατηγ�
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "αγαπημένα αγαπημένο κανάλι αστέρι αστεράκι προσθήκη favourite στα favorites βάλω φτιάξω καρδούλα αγαπιμενα"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Ανενεργό"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3639,7 @@ msgstr "Η επιλογή «{TV}» είναι στημένη για τηλεχε
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Ένα box ή stick που λέει στις εφαρμογές του ότι είναι κινητό."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "Στην αρχή"
 
@@ -3761,7 +3843,7 @@ msgstr "Η «{Merged & cleaned}» βάζει τα αντίγραφα SD, HD κα
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "Η «{Original playlist}» είναι για εσάς αν σας λείπει ένα κανάλι, θέλετε να βλέπετε κάθε αντίγραφο ξεχωριστά ή προτιμάτε τη σειρά του παρόχου σας."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, στην ενότητα «{Guide}»"
 
@@ -3802,6 +3884,43 @@ msgstr "Τηλεοράσεις και άλλες πλατιές οθόνες."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "Δεν αλλάζει τίποτα σε κινητό σε όρθια θέση."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "εμφάνιση epg πλέγμα πόσες ώρες μεγάλοι τίτλοι κόβονται κομμένα ονόματα αντίθεση λογότυπα"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "Ξεχωριστή σελίδα για την εμφάνιση του πλέγματος του οδηγού. Ένας μικρός οδηγός εκεί δείχνει τι αλλάζετε."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "«{Time across the grid}»: όσες ώρες χωράνε, ή 2, 3 ή 4."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "«{Highlight current programmes}»: αυτό που παίζει τώρα έχει δικό του χρώμα."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "«{Full-height time marker}»: μια γραμμή μέσα από όλα τα κανάλια δείχνει σε ποιο σημείο της βραδιάς βρίσκεστε."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "«{Allow two lines for programme titles}» και «{Two-line channel names}»: τα μεγάλα ονόματα δεν κόβονται τόσο νωρίς."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "«{Show channel logos}»: με ή χωρίς."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "«{High-contrast focus outline}»: ένα έντονο πλαίσιο γύρω από ό,τι είναι επισημασμένο, σε τηλεόραση."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Τα τρέχοντα προγράμματα, οι δύο γραμμές για τους τίτλους και τα λογότυπα είναι ενεργά, τα υπόλοιπα κλειστά. Με την «{Reset}» γίνονται πάλι έτσι."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4531,20 @@ msgstr "Οι υπενθυμίσεις που έρχονται, με ένα κο�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "αλλαγή κουμπιών τηλεχειριστηρίου βελάκια dpad λειτουργίες πλήκτρων συντόμευση αλλάζουν μόνα τους δεν δουλεύουν δουλεύει τηλεκοντρόλ remote βέλη τηλεχειρηστηριο"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "αλλαγή κουμπιών τηλεχειριστηρίου βελάκια dpad λειτουργίες πλήκτρων συντόμευση αλλάζουν μόνα τους δεν δουλεύουν δουλεύει τηλεκοντρόλ remote βέλη τηλεχειρηστηριο παρατεταμένο πάτημα κρατάω πατημένο menu"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} και {Right} <em>τηλεχειριστήριο</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} και {OK} <em>τηλεχειριστήριο</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "Δείτε παρακάτω"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Τι κάνουν τα τέσσερα βελάκια όσο ένα ζωντανό κανάλι γεμίζει την οθόνη."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Τι κάνουν αυτά τα κουμπιά όσο ένα ζωντανό κανάλι γεμίζει την οθόνη. Το παρατεταμένο πάτημα μπορεί να κάνει κάτι άλλο από το απλό."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4555,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Αναπαραγωγή / Παύση, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "Το Πάνω πάει στο προηγούμενο κανάλι, το Κάτω στο επόμενο, το Αριστερά ανοίγει τα κανάλια, το Δεξιά ανοίγει την «{Quality}». Με την «{Reset}» γίνονται πάλι έτσι."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "Το Πάνω πάει στο προηγούμενο κανάλι, το Κάτω στο επόμενο, το Αριστερά ανοίγει τα κανάλια, το Δεξιά ανοίγει την «{Quality}» και το Menu δείχνει τις «{Info}». Το παρατεταμένο πάτημα κάνει το ίδιο με το απλό. Με την «{Reset}» γίνονται πάλι έτσι."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "Το OK δείχνει πάντα τα χειριστήρια και το «Πίσω» πάει πάντα πίσω. Παντού αλλού τα βελάκια δουλεύουν όπως πριν."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "Ένα σύντομο OK δείχνει πάντα τα χειριστήρια και το «Πίσω» πάει πάντα πίσω. Παντού αλλού τα κουμπιά δουλεύουν όπως πριν."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "μπάρα player κουμπιά σειρά απόκρυψη αφαίρεση μετακίνηση χειριστήρια εικονίδια προσαρμογή"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Ποια κουμπιά βλέπετε πάνω από ένα ζωντανό κανάλι και με ποια σειρά. Η «{Edit}» κρύβει ένα κουμπί ή το μετακινεί. Με τηλεχειριστήριο μπορείτε επίσης να πατήσετε OK πάνω του, να το μετακινήσετε με τα βελάκια και να πατήσετε ξανά OK."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "Η παύση και η επιστροφή στη ζωντανή TV δεν κρύβονται, και όσο το OpenTV γράφει υπάρχει πάντα ένα κουμπί που το σταματά. Η «{Reset}» τα φέρνει όλα πίσω."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5783,8 @@ msgstr "Δύο, τρία ή τέσσερα κανάλια σε μία οθόνη
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "ήχος πλαίσιο επιλογή ποιο ακούγεται"
+msgid "audio sound tile focus pin keep fix"
+msgstr "ήχος πλαίσιο επιλογή ποιο ακούγεται κανάλι καρφίτσωμα κρατάω μένει ένα audio"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5795,74 @@ msgid "The marked one"
 msgstr "Το σημειωμένο"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "Ο ήχος έρχεται από το κανάλι με το πλαίσιο. Μετακινήστε το πλαίσιο με τα βελάκια ή αγγίξτε άλλη εικόνα."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "Ο ήχος έρχεται από το κανάλι με το πλαίσιο. Μετακινήστε το πλαίσιο με τα βελάκια ή αγγίξτε άλλη εικόνα. Το «{Pin sound to this channel}» στο μενού μιας εικόνας κρατά εκεί τον ήχο όσο κοιτάτε τις άλλες, και το «{Let sound follow focus}» το αναιρεί."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Πολλαπλή προβολή στον player, ή «{Add to multiview}» όταν κρατάτε πατημένο ένα κανάλι"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "πλέγμα διάταξη μεγάλο μικρό αντιμετάθεση 4"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "πλέγμα διάταξη μεγάλο μικρό αντιμετάθεση 4 60 70 δίπλα πάνω κάτω χωρισμένη οθόνη"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "Η διάταξη"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "Πλέγμα των τεσσάρων"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "Δύο κανάλια μπαίνουν δίπλα δίπλα, τρία είναι ένα μεγάλο και δύο μικρά, τέσσερα κάνουν πλέγμα. Η «{Arrange}» έχει κι άλλα σχήματα, το καθένα με ένα μικρό σχέδιο."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "Δύο κανάλια μπαίνουν δίπλα δίπλα, και στα τρία το πρώτο είναι μεγάλο και τα άλλα μικρά. Με τέσσερα διαλέγετε: πλέγμα, ή ένα μεγάλο και τρία μικρά."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "Πλέγμα των τεσσάρων· ένα μεγάλο, τρία μικρά"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "Δύο κανάλια: ίδιο μέγεθος, 60/40, 70/30, το ένα πάνω από το άλλο ή ένα μικρό μέσα στο μεγάλο. Τρία: ίδιο μέγεθος ή ένα μεγάλο και δύο μικρά. Τέσσερα: πλέγμα ή ένα μεγάλο και τρία μικρά."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "Το OK ανοίγει το μενού της εικόνας· στο κινητό, κρατήστε την εικόνα πατημένη. Στο ίδιο μενού είναι και οι επιλογές «{Full screen}», «{Open in the player}», «{Swap with another tile}», «{Change channel}» και «{Remove from multiview}»."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture εικόνα σε εικόνα μικρό παράθυρο παραθυράκι γωνία μετακίνηση μέγεθος"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "Μια μικρή εικόνα μέσα στη μεγάλη"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Ένα κανάλι γεμίζει την οθόνη και το άλλο είναι μικρό, σε μια γωνία της. Σύρετέ το εκεί που δεν ενοχλεί. Με τηλεχειριστήριο, πατήστε Menu πάνω του: τα βελάκια το μετακινούν, το Menu αλλάζει το μέγεθός του και το OK το αφήνει εκεί. Αν αποθηκεύσετε την πολλαπλή προβολή, θυμάται και τη θέση."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Συντομεύσεις στο τηλεχειριστήριο"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "Το OK ανοίγει το μενού μιας εικόνας. Όλα τα άλλα γίνονται πιο γρήγορα έτσι:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "Κρατήστε πατημένο το OK: αυτή η εικόνα γίνεται η μεγάλη, ή παίρνουν όλες ξανά το ίδιο μέγεθος."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Κρατήστε πατημένο το Πάνω: αυτό το κανάλι γεμίζει την οθόνη. Κρατήστε το ξανά για να γυρίσετε πίσω."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Κρατήστε πατημένο το Αριστερά: βάζετε εδώ άλλο κανάλι. Τα CH+ και CH− πάνε κατευθείαν στο διπλανό."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Κρατήστε πατημένο το Δεξιά: προσθέτετε κανάλι."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menu: αλλάζετε τη διάταξη ή μετακινείτε τη μικρή εικόνα."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6311,10 @@ msgstr "Δείχνει τη γραμμή με τα κουμπιά. Όταν το
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Τηλεχειριστήριο ή πληκτρολόγιο, ενώ βλέπετε"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Τι κάνουν το Menu και το παρατεταμένο OK το διαλέγετε εσείς, δείτε τα «<a>{Remote buttons}</a>»."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7135,10 @@ msgstr "η διεύθυνση και ο κωδικός του NAS σας, αν �
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "κανάλια, ταινίες, σειρές και ο οδηγός"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "τα κανάλια και τα προγράμματα του δέκτη της τηλεόρασής σας, αν αφήσετε το OpenTV να τα διαβάσει"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Full HD TV’de dört yerine sekiz kanal ve altı satıra kadar açıklama."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "İstediğiniz gibi görünür"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Aynı anda iki, üç veya dört saat, daha uzun başlıklar, saati gösteren bir çizgi, logolu ya da logosuz."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "Açık olan kanal rehberin köşesinde oynar. İsterseniz bu küçük görüntü onun yerine vurgulanan kanalı sesli veya sessiz gösterir ya da hep kapalı kalır."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "Aynı anda dörde kadar"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Kanalları yan yana koyun, hangisini duyacağınızı seçin, birini büyütüp yeniden küçültün."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Kanalları yan yana veya alt alta koyun ya da birini küçültüp diğerinin içine yerleştirin. Hangisinin sesini duyacağınızı siz seçersiniz."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Birkaç kalite varsa birini seçin; görüntüyü sığdırın, doldurun veya uzatın."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "Kumandanızın yön tuşları"
+msgid "Your remote’s buttons"
+msgstr "Kumandanızın tuşları"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "Tam ekranda yukarı, aşağı, sol ve sağ tuşlarına başka görevler verin, örneğin geri ve ileri sarma."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Tam ekranda ok tuşlarına ve Menü tuşuna başka görevler verin: biri basınca, biri basılı tutunca. Görüntünün üzerinde hangi düğmelerin görüneceğini de seçin."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "Kendi filmleriniz ve dizileriniz, mevcut izlendi işaretlerinizle. Jelly
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "Anten veya kablo yayınınızdaki kanallar. Alıcı kendiliğinden bulunur."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "TV’nizdeki alıcı"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Yeni: TV’nizde veya TV kutunuzda anten, kablo ya da çanak için bir alıcı veya desteklenen bir USB alıcı varsa kanalları rehbere katılır."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Tek ekranda birkaç kanal izleyebilir miyim?"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Evet, <a>{Multiview}</a> ile dörde kadar. Kaç tane olacağı cihazınıza ve sağlayıcınızın kaç bağlantıya izin verdiğine bağlıdır."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Anten, kablo veya çanaktan TV izleyebilir miyim?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Evet, bir alıcıyla. Ağınızdaki bir <a1>HDHomeRun</a1> her cihazla çalışır. TV’nizin veya TV kutunuzun kendi alıcısı ya da desteklenen bir USB alıcısı varsa <a2>{TV tuner}</a2> bölümüne bakın. Kanallar o zaman rehberde diğerlerinin yanında yer alır."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "Sağlayıcım yalnızca bir bağlantıya izin veriyor. Neyi ayarlamalıyım?"
@@ -3134,6 +3158,68 @@ msgstr "Kaçırılan yayın yanlış saatte başlıyor veya hiçbir şey bulmuyo
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Xtream sağlayıcısı bunu genellikle kendisi bildirir. Oynatma listesinde yazmanız gerekebilir."
 
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Anten, kablo veya çanaktan gelen kanallar, diğerleriyle aynı rehberde. Kendi alıcısı olan ya da desteklenen bir USB alıcı takılan TV’ler ve TV kutuları için."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "anten çanak uydu alıcısı tuner dahili kablolu karasal dvb-t2 dvb-c dvb-s2 usb"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>TV</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "TV’nizin daha önce bulduğu kanalları alır. Henüz hiç kanal yoksa “{Scan for channels}” TV’nin kendi aramasını açar."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android’in alıcıyı tanıması gerekir: OpenTV’nin kendi sürücü yazılımı yoktur. Bu kanallar kaydedilemez, başka bir ekrana gönderilemez ve çoklu izlemeye eklenemez. Bunların hepsi yeni ve henüz kimse USB alıcıyla denemedi. Sizde çalışmayan bir şey olursa lütfen <a>bize yazın</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg tv rehberi yayın akışı program bilgisi anten uydu"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>TV</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Bu kanalların her birini adına ve bölgesine göre TV rehberinizde bulur, böylece şimdiki ve sıradaki programdan fazlasını görürsünüz. Öneriler, siz bakıp onaylamadan geçerli olmaz."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Bazı TV’ler yayındaki programları bildirir, ama kanalların adını bildirmez. O zaman “{Find channel names}” adları da önerir. İkisi için de bu kanalların bulunduğu bir <a>rehber</a> gerekir."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "+1 kanalları <em>TV</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Kapalı"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "Başka bir kanalı bir saat sonra tekrarlayan kanalların çoğu zaman rehberi olmaz. Burada böyle bir kanal diğerinin rehberini, yine bir saat sonrasına kaydırılmış olarak kullanabilir."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>TV</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Bir menüde bir dakika hiçbir tuşa basmazsanız OpenTV kanalları sessizce dolaşır ve programlarını toplar. Herhangi bir tuş bunu durdurur."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Rehberde boşluklar var: birçok TV, bir kanalda ne olduğunu ancak o kanal açıkken öğrenir."
+
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
 msgstr "Kendi kurduğunuz Stremio eklentilerinden filmler ve diziler. OpenTV’de hiçbir eklenti hazır gelmez, hiçbirini de önermez."
@@ -3311,10 +3397,6 @@ msgstr "Kanal başka kategorilerde de varsa orada da kapatın. {Search} içindek
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "favori favoriler yıldız ekle favourite silme kaldırma yapma nerede boş gitti kayboldu kalp sık izlenenler favorileri beğendiklerim nasıl ekleme"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Kapalı"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3639,7 @@ msgstr "“{TV}” kumanda ve koltuk için, “{Phone / tablet}” parmakların�
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Uygulamalara telefon olduğunu söyleyen bir TV kutusu veya Firestick."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "Başlangıçta"
 
@@ -3761,7 +3843,7 @@ msgstr "“{Merged & cleaned}” bir kanalın SD, HD ve FHD kopyalarını tek sa
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "Bir kanalı bulamıyorsanız, her kopyayı ayrı görmek istiyorsanız veya sağlayıcınızın sırasını daha çok seviyorsanız “{Original playlist}” tam size göre."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, “{Guide}” altında"
 
@@ -3802,6 +3884,43 @@ msgstr "TV’ler ve diğer geniş ekranlar."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "Dik tutulan telefonda hiçbir şeyi değiştirmez."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "görünüm tasarım saat aralığı geniş uzun isimler kesiliyor kontrast logo renk çizgi"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "Rehber ızgarasının görünümü için ayrı bir sayfa. Sayfadaki küçük rehber, neyi değiştirdiğinizi gösterir."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "“{Time across the grid}”: ekrana sığdığı kadar saat ya da 2, 3 veya 4 saat."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "“{Highlight current programmes}”: şu an yayında olanların ayrı bir rengi olur."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "“{Full-height time marker}”: tüm kanalların üzerinden geçen bir çizgi, akşamın neresinde olduğunuzu gösterir."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "“{Allow two lines for programme titles}” ve “{Two-line channel names}”: uzun olanlar o kadar çabuk kesilmez."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "“{Show channel logos}”: logolu ya da logosuz."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "“{High-contrast focus outline}”: TV’de vurgulanan öğenin çevresinde belirgin bir çerçeve."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Yayındaki programların vurgusu, başlıklar için iki satır ve logolar açık, gerisi kapalı. “{Reset}” bu düzeni geri getirir."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4531,20 @@ msgstr "Henüz zamanı gelmemiş hatırlatmalar, her birini iptal etme düğmesi
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "tuş atama yön tuşları ok tuşları özelleştirme kısayol kumanda hangi yapar değişiyor istemeden kazara değişmesin ayarları değiştirme basma renkli"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "tuş atama yön tuşları ok tuşları özelleştirme kısayol kumanda hangi yapar değişiyor istemeden kazara değişmesin ayarları değiştirme basma renkli basılı tutma uzun menü"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} ve {Right} <em>kumanda</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} ve {OK} <em>kumanda</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "Aşağıya bakın"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Canlı bir kanal ekranı kaplarken dört ok tuşunun ne yaptığı."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Canlı bir kanal ekranı kaplarken bu tuşların ne yaptığı. Bir tuşu basılı tutmak, ona basmaktan farklı bir iş yapabilir."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4555,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Oynat / Duraklat, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "Yukarı önceki kanala, Aşağı sonraki kanala gider, Sol kanalları, Sağ ise “{Quality}” menüsünü açar. “{Reset}” bu düzeni geri getirir."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "Yukarı önceki kanala, Aşağı sonraki kanala gider, Sol kanalları, Sağ “{Quality}” menüsünü açar, Menü ise “{Info}” panelini gösterir. Basılı tutmak, basmakla aynı işi yapar. “{Reset}” bu düzeni geri getirir."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK her zaman denetimleri gösterir, Geri de her zaman geri gider. Diğer her yerde ok tuşları eskisi gibi çalışır."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "OK tuşuna kısa basmak her zaman denetimleri gösterir, Geri de her zaman geri gider. Diğer her yerde tuşlar eskisi gibi çalışır."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "oynatıcı araç çubuğu düğmeler kontroller sıralama kaldırma gizleme taşıma"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Canlı kanalın üzerinde hangi düğmeleri, hangi sırayla göreceğiniz. “{Edit}” bir düğmeyi gizler veya taşır. Kumandayla şöyle de olur: düğmenin üzerinde OK tuşuna basın, onu oklarla taşıyın ve yeniden OK tuşuna basın."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "Duraklatma ve canlı yayına dönme gizlenemez; OpenTV kayıt yaparken de kaydı durduran bir düğme her zaman vardır. “{Reset}” her şeyi geri getirir."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5783,8 @@ msgstr "Tek ekranda iki, üç veya dört kanal. Kaç tane olacağı cihaza bağl
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "ses kutu odak çoklu izleme ekran sesi iki diğer değiştirme"
+msgid "audio sound tile focus pin keep fix"
+msgstr "ses kutu odak çoklu izleme ekran sesi iki diğer değiştirme sabitleme sabit kalsın"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5795,74 @@ msgid "The marked one"
 msgstr "İşaretli olan"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "Ses, çerçeveli kanaldan gelir. Çerçeveyi ok tuşlarıyla taşıyın veya başka bir görüntüye dokunun."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "Ses, çerçeveli kanaldan gelir. Çerçeveyi ok tuşlarıyla taşıyın veya başka bir görüntüye dokunun. Bir görüntünün menüsündeki “{Pin sound to this channel}”, siz diğerlerine göz atarken sesi orada tutar; “{Let sound follow focus}” bunu geri alır."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Oynatıcıda “Çoklu izleme” ya da bir kanalı basılı tutunca “{Add to multiview}”"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "ızgara kutu düzen büyük küçük yer değiştir"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "ızgara kutu düzen büyük küçük yer değiştir 60 70 yan yana alt alta bölünmüş ekran"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "Düzen"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "Dörtlü ızgara"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "İki kanal yan yana durur, üç kanalda biri büyük, ikisi küçüktür, dört kanal ızgara oluşturur. “{Arrange}” altında başka düzenler de vardır, her biri küçük bir çizimle."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "İki kanal yan yana durur; üç kanalda ilki büyük, diğerleri küçüktür. Dört kanalda siz seçersiniz: ızgara ya da bir büyük üç küçük."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "Dörtlü ızgara; bir büyük, üç küçük"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "İki kanal: aynı boyutta, 60/40, 70/30, alt alta ya da küçüğü büyüğün içinde. Üç kanal: aynı boyutta ya da bir büyük, iki küçük. Dört kanal: ızgara ya da bir büyük, üç küçük."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK bunun menüsünü açar; telefonda bir görüntüyü basılı tutun. Aynı menüde “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” ve “{Remove from multiview}” de vardır."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip resim içinde resim küçük pencere köşede"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "Büyük görüntünün içinde küçük bir görüntü"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Bir kanal ekranı kaplar, diğeri köşede küçük durur. Küçük olanı, engel olmadığı bir yere sürükleyin. Kumandayla onun üzerindeyken Menü tuşuna basın: oklar onu taşır, Menü boyutunu değiştirir, OK ise orada bırakır. Çoklu izlemeyi kaydederseniz yeri de hatırlanır."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Kumandadaki kısayollar"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK bir görüntünün menüsünü açar. Geri kalan her şey böyle daha hızlı:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "OK tuşunu basılı tutun: bu görüntü büyük olur ya da hepsi yeniden aynı boyuta gelir."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Yukarı tuşunu basılı tutun: bu kanal ekranı kaplar. Geri dönmek için Yukarı tuşunu yeniden basılı tutun."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Sol tuşunu basılı tutun: buraya başka bir kanal koyun. CH+ ve CH− doğrudan sonraki veya önceki kanala geçer."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Sağ tuşunu basılı tutun: bir kanal ekleyin."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menü: görüntüleri düzenleyin veya küçük olanı taşıyın."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6311,10 @@ msgstr "Düğmelerin olduğu çubuğu gösterir. OpenTV bir kanalın daha iyi bi
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Kumanda veya klavye, izlerken"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Menü tuşunun ve OK tuşunu basılı tutmanın ne yapacağını siz seçersiniz, bkz. <a>{Remote buttons}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7135,10 @@ msgstr "kurduysanız NAS’ınızın adresi ve parolası"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "kanallar, filmler, diziler ve rehber"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "OpenTV’nin okumasına izin verirseniz TV’nizdeki alıcının kanalları ve programları"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

@@ -1,5 +1,41 @@
 # Changelog
 
+## Unreleased
+
+### New
+
+- **Arrange Multiview the way you like.** Two channels can stand side by side or one above the other, share the screen
+  60/40 or 70/30, or one is a small picture on top of the other, in two sizes and wherever you want it. With a remote,
+  Menu shows the layouts. Hold OK to make a picture the main one, or an arrow to enlarge it, change its channel or add
+  another. On a phone or tablet, drag the small picture with your finger. The sound can stay with one channel while you
+  look around, and the channel keys change the picture you are on. Contributed by @KingHavok. (#187, #189, #205, #210)
+- **Choose what Menu does while you watch a channel, and what happens when you hold a button:** Settings → Live TV &
+  reminders → Remote buttons. Until now, only short presses of the arrows could be changed. Contributed by @KingHavok.
+  (#191)
+- **Put the buttons over a live channel in your own order, and hide those you don't need:** Settings → Live TV &
+  reminders → Live TV toolbar. Contributed by @KingHavok. (#201)
+- **Choose what the guide looks like:** Settings → Display & playback → Guide appearance. Show two, three or four hours
+  at once and a line for the time from top to bottom. Give the titles and the channels' names a second line. Switch off
+  the logos or the colour of what's on now, or make the highlight easier to see. Contributed by @KingHavok. (#194, #203)
+- **Channels from a TV tuner, for you to try.** If your television or box gets channels from an aerial, cable or dish by
+  itself, OpenTV can show them in Live TV next to your provider's, with their guide: Settings → TV tuner. A USB tuner
+  works if Android knows it, often through its maker's app. OpenTV has no drivers of its own. So far it's for DVB only,
+  and nobody has tried it with a USB tuner yet. If you have one, please tell us how it goes. Contributed by @KingHavok.
+  (#223)
+
+### Fixed
+
+- **What the guide shows is where its time is.** A very short programme is drawn wider than it lasts so that you can
+  read its name, and everything after it used to slide to the right, away from the times above.
+- **The highlighted programme in the guide is easier to read.** The highlight used to lie over its title like a veil. The
+  same goes for the menus in Multiview.
+- **The guide no longer closes the app when a programme is said to go on for weeks,** and no longer jumps back when you come
+  to a channel whose guide is shorter than the others'.
+- **An enlarged picture in Multiview always fills the screen.** On some devices it stayed small, in a corner. And while one
+  is enlarged, OpenTV no longer says that your device can't keep up.
+- **Multiview with a remote:** the list of channels starts with a highlight, Down leads from the name to Save, and saved
+  ones can be opened when no channel is on yet.
+
 ## 0.20.0
 
 ### Security
