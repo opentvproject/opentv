@@ -91,6 +91,8 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.withStarted
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
 import app.opentv.core.AppSettings
@@ -404,6 +406,7 @@ fun MainScreen(
             tabs = visibleTabs,
             current = tab,
             onSelect = { tab = it },
+            isTelevision = isTelevision,
             onOpenSearch = onOpenSearch,
             onOpenSettings = onOpenSettings,
             onOpenProfiles = onOpenProfiles,
@@ -566,6 +569,7 @@ private fun CompactTabBar(tabs: List<Tab>, current: Tab, onSelect: (Tab) -> Unit
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun NavRail(
+    isTelevision: Boolean,
     tabs: List<Tab>,
     current: Tab,
     onSelect: (Tab) -> Unit,
@@ -580,6 +584,19 @@ private fun NavRail(
 ) {
     // Expand whenever focus is anywhere inside the rail; collapse back to icons when it leaves.
     val neighbour = LocalNavRailNeighbour.current
+    // Only a search opened from this button should take focus back to the side menu.
+    // Signal the guide before its first list arrives, so it won't reclaim the highlight.
+    val searchEntry = remember { FocusRequester() }
+    val page = LocalLifecycleOwner.current.lifecycle
+    var fromRailSearch by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (fromRailSearch && isTelevision) {
+            fromRailSearch = false
+            neighbour.leadsAway = true
+            withFrameNanos { }
+            page.withStarted { runCatching { searchEntry.requestFocus() } }
+        }
+    }
     val expanded = neighbour.hasFocus
     val width by animateDpAsState(
         targetValue = when {
@@ -678,7 +695,14 @@ private fun NavRail(
         // vertical scroll, and it was the mechanism that let Settings overflow off-screen.
         Spacer(Modifier.height(if (short) 4.dp else 24.dp))
 
-        RailItem(Icons.Filled.Search, stringResource(R.string.nav_search), expanded, false, itemPadding, onClick = onOpenSearch)
+        RailItem(
+            Icons.Filled.Search, stringResource(R.string.nav_search), expanded, false, itemPadding,
+            onClick = {
+                fromRailSearch = isTelevision
+                onOpenSearch()
+            },
+            modifier = Modifier.focusRequester(searchEntry),
+        )
         RailItem(Icons.Filled.Person, activeProfileName, expanded, false, itemPadding, onClick = onOpenProfiles)
         RailItem(
             Icons.Filled.Settings, stringResource(R.string.nav_settings), expanded, false, itemPadding,
