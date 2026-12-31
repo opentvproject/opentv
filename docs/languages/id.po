@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0 atau lebih baru. Bisa mentransmisikan tontonan ke TV Anda."
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Aplikasi terpisah, dibuat untuk perangkat Apple. Di sana berbayar dan tidak open source."
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV: aplikasi terpisah, dibuat untuk perangkat Apple. Di sana berbayar dan tidak open source."
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "Semua versi"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store (Apple TV)"
+msgid "App Store (Tobin TV)"
+msgstr "App Store (Tobin TV)"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>Perlu diketahui:</b> HP adalah cara tercepat untuk mengecek apakah data dari penyedia Anda berfungsi, walaupun Anda mau menontonnya di TV. Nanti TV bisa <a>menyalin semuanya dari HP</a>."
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "OpenTV untuk perangkat Apple adalah aplikasi terpisah. Di App Store berbayar dan tidak open source."
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Tobin TV untuk perangkat Apple adalah aplikasi terpisah. Di App Store berbayar dan tidak open source."
 
 #: install/#apple
 msgid "Apple TV: App Store"

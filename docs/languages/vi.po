@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0 trở lên. Truyền được lên TV."
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Ứng dụng riêng, làm cho thiết bị của Apple. Bản đó phải trả phí và không phải mã nguồn mở."
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV: ứng dụng riêng, làm cho thiết bị của Apple. Bản đó phải trả phí và không phải mã nguồn mở."
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "Mọi phiên bản"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store (Apple TV)"
+msgid "App Store (Tobin TV)"
+msgstr "App Store (Tobin TV)"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>Nên biết:</b> dùng điện thoại là cách nhanh nhất để biết thông tin nhà cung cấp có dùng được không, dù bạn muốn xem trên TV. Sau đó TV có thể <a>sao chép tất cả từ điện thoại</a>."
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "OpenTV cho thiết bị Apple là một ứng dụng riêng. Nó phải trả phí trên App Store và không phải mã nguồn mở."
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Tobin TV cho thiết bị Apple là một ứng dụng riêng. Nó phải trả phí trên App Store và không phải mã nguồn mở."
 
 #: install/#apple
 msgid "Apple TV: App Store"

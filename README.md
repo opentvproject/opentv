@@ -24,15 +24,15 @@ No account. No subscription. No server of ours between you and your provider.
 | --- | --- | --- |
 | Android TV, Google TV, phones and tablets | **[Google Play](https://play.google.com/store/apps/details?id=app.opentv)** | Available now; new versions arrive there a little later |
 | Android TV, Fire TV, phones and tablets | **[Download the APK](https://github.com/opentvproject/opentv/releases/latest)** (or [install guide](https://opentvproject.com/install/)) | Available now |
-| Apple TV | **[App Store](https://apps.apple.com/app/id6841135471)** | Available now |
-| iPhone, iPad and Mac | **[App Store](https://apps.apple.com/app/id6841135471)** | In Apple's review |
+| Apple TV | **[Tobin TV on the App Store](https://apps.apple.com/app/id6841135471)** | Available now |
+| iPhone, iPad and Mac | **[Tobin TV on the App Store](https://apps.apple.com/app/id6841135471)** | In Apple's review |
 | iPhone, iPad, Apple TV and Mac (beta) | **[TestFlight](https://testflight.apple.com/join/cA4pm1Ad)** | Open beta: first 50 testers, free |
 
 The Android app in this repository is free, open source under the GPL, and never paywalled,
 whichever way you install it. The Play Store and GitHub builds are signed differently, so to
 switch between them, uninstall one before installing the other.
 
-**OpenTV for Apple devices** is a separate app, written from scratch in Swift for Apple's
+**Tobin TV for Apple devices** is a separate app, written from scratch in Swift for Apple's
 platforms. It is paid on the App Store, which covers Apple's developer fees and the extra work of
 building and supporting a second app. It is not open source.
 
@@ -44,7 +44,7 @@ OpenTV has no marketing budget. A few minutes of your time makes a real differen
   [Google Play](https://play.google.com/store/apps/details?id=app.opentv) or
   [the App Store](https://apps.apple.com/app/id6841135471) is the single biggest thing that helps
   other people find it. Bugs get fixed fastest when they're reported here as an issue, as well.
-- **Join the Apple beta.** OpenTV for iPhone, iPad, Apple TV and Mac is on TestFlight, open to
+- **Join the Apple beta.** Tobin TV for iPhone, iPad, Apple TV and Mac is on TestFlight, open to
   the first 50 people: **[join here](https://testflight.apple.com/join/cA4pm1Ad)**. Install Apple's
   TestFlight app, open the link on your device, and add your own provider. Report what you find
   [here](https://github.com/opentvproject/opentv/issues/new/choose) or with TestFlight's

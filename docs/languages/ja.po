@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0以降。テレビへのキャストも可能。"
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Apple端末向けに作られた別のアプリです。有料で、オープンソースではありません。"
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV：Apple端末向けに作られた別のアプリです。有料で、オープンソースではありません。"
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "全バージョン"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store（Apple TV）"
+msgid "App Store (Tobin TV)"
+msgstr "App Store（Tobin TV）"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>ヒント：</b>テレビで見たい場合でも、プロバイダーの情報が使えるかはスマホで確かめるのが一番早いです。あとでテレビに<a>スマホからすべてコピー</a>できます。"
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "Apple端末向けのOpenTVは別のアプリです。App Storeでは有料で、オープンソースではありません。"
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Apple端末向けのTobin TVは別のアプリです。App Storeでは有料で、オープンソースではありません。"
 
 #: install/#apple
 msgid "Apple TV: App Store"

@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0 alebo novší. Vie odosielať obraz do televízora."
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Samostatná aplikácia pre zariadenia Apple. Tam je platená a nemá otvorený kód."
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV: samostatná aplikácia pre zariadenia Apple. Tam je platená a nemá otvorený kód."
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "Všetky verzie"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store (Apple TV)"
+msgid "App Store (Tobin TV)"
+msgstr "App Store (Tobin TV)"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>Dobré vedieť:</b> v telefóne najrýchlejšie zistíte, či údaje od poskytovateľa fungujú, aj keď chcete pozerať na televízore. Televízor potom môže <a>všetko skopírovať z telefónu</a>."
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "OpenTV pre zariadenia Apple je samostatná aplikácia. V App Store je platená a nemá otvorený kód."
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Tobin TV pre zariadenia Apple je samostatná aplikácia. V App Store je platená a nemá otvorený kód."
 
 #: install/#apple
 msgid "Apple TV: App Store"

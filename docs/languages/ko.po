@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0 이상. TV로 전송할 수 있습니다."
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Apple 기기용으로 따로 만든 앱입니다. Apple 앱은 유료이고 오픈 소스가 아닙니다."
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV: Apple 기기용으로 따로 만든 앱입니다. Apple 앱은 유료이고 오픈 소스가 아닙니다."
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "모든 버전"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store(Apple TV)"
+msgid "App Store (Tobin TV)"
+msgstr "App Store(Tobin TV)"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>알아두면 좋은 점:</b> TV로 볼 생각이라도, 공급자 정보가 맞는지 확인하는 가장 빠른 방법은 휴대폰입니다. 나중에 TV에서 <a>휴대폰의 모든 것을 복사</a>할 수 있습니다."
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "Apple 기기용 OpenTV는 별도의 앱입니다. App Store에서 유료이고 오픈 소스가 아닙니다."
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Apple 기기용 Tobin TV는 별도의 앱입니다. App Store에서 유료이고 오픈 소스가 아닙니다."
 
 #: install/#apple
 msgid "Apple TV: App Store"

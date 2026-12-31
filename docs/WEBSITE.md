@@ -128,7 +128,7 @@ languages use the letters of the visitor's device; the end of `site.css` has a f
   APK on GitHub.)
 - GitHub sends the old address, `opentvproject.github.io/opentv/`, on to the new one, `/apk` included. That only works
   as long as the new address stays set in the project under Settings → Pages.
-- `docs/PRIVACY.md` is the address both app stores have for the privacy policy.
+- `docs/PRIVACY.md` is the address Google Play has for the privacy policy. The Apple app has a page of its own.
 - The addresses in every language, and the names after the `#`. They are the same in all of them.
 - The site loads nothing from other places: no fonts, scripts, statistics or pictures. The only thing it asks for is
   the newest version, from `api.github.com`.

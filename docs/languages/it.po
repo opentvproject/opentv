@@ -1051,8 +1051,8 @@ msgid "Android 6.0 or newer. Casts to your TV."
 msgstr "Android 6.0 o successivo. Trasmette alla TV."
 
 #: start#devices
-msgid "A separate app, made for Apple’s devices. It costs money there and isn’t open source."
-msgstr "Un’app a parte, fatta per i dispositivi Apple. Lì è a pagamento e non è open source."
+msgid "Tobin TV: a separate app, made for Apple’s devices. It costs money there and isn’t open source."
+msgstr "Tobin TV: un’app a parte, fatta per i dispositivi Apple. Lì è a pagamento e non è open source."
 
 #: start#devices
 msgid "iPhone, iPad and Mac"
@@ -1195,8 +1195,8 @@ msgid "All versions"
 msgstr "Tutte le versioni"
 
 #: start features/ install/ settings/
-msgid "App Store (Apple TV)"
-msgstr "App Store (Apple TV)"
+msgid "App Store (Tobin TV)"
+msgstr "App Store (Tobin TV)"
 
 #: start features/ install/ settings/
 msgid "TestFlight (Apple beta)"
@@ -2525,8 +2525,8 @@ msgid "<b>Good to know:</b> a phone is the quickest place to find out whether yo
 msgstr "<b>Da sapere:</b> il telefono è il modo più rapido per scoprire se i dati del provider funzionano, anche se vuoi guardare sulla TV. Poi la TV può <a>copiare tutto dal telefono</a>."
 
 #: install/#apple
-msgid "OpenTV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
-msgstr "OpenTV per i dispositivi Apple è un’app a parte. Nell’App Store è a pagamento e non è open source."
+msgid "Tobin TV for Apple’s devices is an app of its own. It costs money in the App Store and isn’t open source."
+msgstr "Tobin TV per i dispositivi Apple è un’app a parte. Nell’App Store è a pagamento e non è open source."
 
 #: install/#apple
 msgid "Apple TV: App Store"
