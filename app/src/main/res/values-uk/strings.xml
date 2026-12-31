@@ -688,6 +688,14 @@
     <string name="prefix_done_message">Приховано: %1$s. Вимкнено: %2$s.</string>
     <string name="prefix_replaces_undo">Скасувати можна лише останній фільтр. Цей фільтр замінить скасування вашого попереднього фільтра (%1$s).</string>
     <string name="prefix_save_failed">Нічого не приховано: не вдалося зберегти дані для скасування. Звільніть місце в пам\'яті та спробуйте ще раз.</string>
+    <string name="language_filter_title">Приховати за мовою</string>
+    <string name="language_filter_subtitle">Приховайте канали, фільми та серіали мовами, які ви не дивитеся</string>
+    <string name="language_filter_loading">Читання вашої бібліотеки…</string>
+    <string name="language_filter_empty">Не вдалося розпізнати жодної мови. Елементи без мовної мітки ніколи не приховуються.</string>
+    <string name="language_filter_counts">Канали: %1$d · Фільми: %2$d · Серіали: %3$d</string>
+    <string name="language_filter_script_cyrillic">Кирилиця (російська, українська, болгарська…)</string>
+    <string name="language_filter_script_arabic">Арабське письмо (арабська, перська, урду…)</string>
+    <string name="language_filter_script_han">Лише китайські ієрогліфи</string>
     <string name="settings_manage_categories_button">Керувати категоріями (порядок або приховування)</string>
     <string name="categories_count_summary">Категорій: %1$d (приховано: %2$d)</string>
     <string name="categories_show_all">Показати всі</string>

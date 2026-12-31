@@ -688,6 +688,14 @@
     <string name="prefix_done_message">Skryté: %1$s. Vypnuté: %2$s.</string>
     <string name="prefix_replaces_undo">Vrátiť sa dá len posledný filter. Tento filter nahradí možnosť vrátiť váš predchádzajúci filter (%1$s).</string>
     <string name="prefix_save_failed">Nič nebolo skryté: údaje na vrátenie sa nepodarilo uložiť. Uvoľnite trochu miesta a skúste to znova.</string>
+    <string name="language_filter_title">Skryť podľa jazyka</string>
+    <string name="language_filter_subtitle">Skryte kanály, filmy a seriály v jazykoch, ktoré nesledujete</string>
+    <string name="language_filter_loading">Načítava sa vaša knižnica…</string>
+    <string name="language_filter_empty">Nepodarilo sa rozpoznať žiadny jazyk. Položky bez jazykovej značky sa nikdy neskrývajú.</string>
+    <string name="language_filter_counts">Kanály: %1$d · Filmy: %2$d · Seriály: %3$d</string>
+    <string name="language_filter_script_cyrillic">Cyrilika (ruština, ukrajinčina, bulharčina…)</string>
+    <string name="language_filter_script_arabic">Arabské písmo (arabčina, perzština, urdčina…)</string>
+    <string name="language_filter_script_han">Iba čínske znaky</string>
     <string name="settings_manage_categories_button">Spravovať kategórie (poradie alebo skrytie)</string>
     <string name="categories_count_summary">Kategórie: %1$d (skryté: %2$d)</string>
     <string name="categories_show_all">Zobraziť všetko</string>

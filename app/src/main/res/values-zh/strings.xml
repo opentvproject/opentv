@@ -655,6 +655,14 @@
     <string name="prefix_done_message">已隐藏 %1$s，并关闭 %2$s。</string>
     <string name="prefix_replaces_undo">只能撤销最后一次筛选。应用此次筛选后，将无法再撤销上一次筛选（%1$s）。</string>
     <string name="prefix_save_failed">未隐藏任何内容：无法保存撤销记录。请释放一些存储空间后重试。</string>
+    <string name="language_filter_title">按语言隐藏</string>
+    <string name="language_filter_subtitle">隐藏你不观看的语言的频道、电影和剧集</string>
+    <string name="language_filter_loading">正在读取你的媒体库…</string>
+    <string name="language_filter_empty">无法识别任何语言。没有语言标签的项目永远不会被隐藏。</string>
+    <string name="language_filter_counts">频道 %1$d · 电影 %2$d · 剧集 %3$d</string>
+    <string name="language_filter_script_cyrillic">西里尔字母（俄语、乌克兰语、保加利亚语…）</string>
+    <string name="language_filter_script_arabic">阿拉伯字母（阿拉伯语、波斯语、乌尔都语…）</string>
+    <string name="language_filter_script_han">仅汉字</string>
     <string name="settings_manage_categories_button">管理分类（排序或隐藏）</string>
     <string name="categories_count_summary">%1$d 个分类（%2$d 个已隐藏）</string>
     <string name="categories_show_all">全部显示</string>

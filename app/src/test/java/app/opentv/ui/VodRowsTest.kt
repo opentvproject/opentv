@@ -110,6 +110,29 @@ class VodRowsTest {
     }
 
     @Test
+    fun `cursor shelves leave out a hidden language`() = runBlocking<Unit> {
+        graph.database.movies().upsertAll((1..40).map { i ->
+            film(provider, "lang$i").copy(name = if (i % 2 == 0) "FR - Film $i" else "EN - Film $i", addedMillis = i.toLong())
+        })
+        graph.database.series().upsertAll(listOf(show(provider, "frs").copy(name = "FR - Show"), show(provider, "ens").copy(name = "EN - Show")))
+        graph.settings.setLanguageHidden("fr", true)
+        try {
+            val catalog = graph.catalogRepository
+            val movies = catalog.allMovies(provider)
+            assertThat(movies.none { it.name.startsWith("FR") }).isTrue()
+            val profile = graph.settings.activeProfileId.value
+            val (recommended, genres) = catalog.movieHome(profile, provider)
+            assertThat(recommended).isEqualTo(catalog.recommendedMoviesFrom(movies, profile))
+            assertThat(genres).isEqualTo(catalog.moviesByGenreFrom(movies))
+            val shows = catalog.seriesHome(provider).flatMap { it.items }.map { it.name }
+            assertThat(shows).contains("EN - Show")
+            assertThat(shows).doesNotContain("FR - Show")
+        } finally {
+            graph.settings.setLanguageHidden("fr", false)
+        }
+    }
+
+    @Test
     fun `without a choice every provider is shown`() {
         shows("p1", "p2", "s1", "s2")
     }

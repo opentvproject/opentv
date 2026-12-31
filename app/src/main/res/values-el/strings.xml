@@ -666,6 +666,14 @@
     <string name="prefix_done_message">Αποκρύφθηκαν: %1$s. Απενεργοποιήθηκαν: %2$s.</string>
     <string name="prefix_replaces_undo">Μόνο το τελευταίο φίλτρο μπορεί να αναιρεθεί. Αυτό αντικαθιστά την αναίρεση του προηγούμενου φίλτρου σας (%1$s).</string>
     <string name="prefix_save_failed">Δεν αποκρύφθηκε τίποτα: δεν ήταν δυνατή η αποθήκευση των στοιχείων αναίρεσης. Ελευθερώστε λίγο χώρο αποθήκευσης και δοκιμάστε ξανά.</string>
+    <string name="language_filter_title">Απόκρυψη ανά γλώσσα</string>
+    <string name="language_filter_subtitle">Αποκρύψτε κανάλια, ταινίες και σειρές σε γλώσσες που δεν παρακολουθείτε</string>
+    <string name="language_filter_loading">Ανάγνωση της βιβλιοθήκης σας…</string>
+    <string name="language_filter_empty">Δεν αναγνωρίστηκε καμία γλώσσα. Τα στοιχεία χωρίς ετικέτα γλώσσας δεν αποκρύπτονται ποτέ.</string>
+    <string name="language_filter_counts">%1$d κανάλια · %2$d ταινίες · %3$d σειρές</string>
+    <string name="language_filter_script_cyrillic">Κυριλλική γραφή (ρωσικά, ουκρανικά, βουλγαρικά…)</string>
+    <string name="language_filter_script_arabic">Αραβική γραφή (αραβικά, περσικά, ουρντού…)</string>
+    <string name="language_filter_script_han">Μόνο κινεζικοί χαρακτήρες</string>
     <string name="settings_manage_categories_button">Διαχείριση κατηγοριών (αναδιάταξη ή απόκρυψη)</string>
     <string name="categories_count_summary">%1$d κατηγορίες (%2$d κρυφές)</string>
     <string name="categories_show_all">Εμφάνιση όλων</string>

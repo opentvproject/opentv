@@ -688,6 +688,14 @@
     <string name="prefix_done_message">Скрыто: %1$s. Отключено: %2$s.</string>
     <string name="prefix_replaces_undo">Отменить можно только последний фильтр. Этот фильтр заменит отмену вашего предыдущего фильтра (%1$s).</string>
     <string name="prefix_save_failed">Ничего не скрыто: не удалось сохранить данные для отмены. Освободите место в памяти и повторите попытку.</string>
+    <string name="language_filter_title">Скрыть по языку</string>
+    <string name="language_filter_subtitle">Скройте каналы, фильмы и сериалы на языках, которые вы не смотрите</string>
+    <string name="language_filter_loading">Чтение вашей библиотеки…</string>
+    <string name="language_filter_empty">Не удалось распознать ни одного языка. Элементы без языковой метки никогда не скрываются.</string>
+    <string name="language_filter_counts">Каналы: %1$d · Фильмы: %2$d · Сериалы: %3$d</string>
+    <string name="language_filter_script_cyrillic">Кириллица (русский, украинский, болгарский…)</string>
+    <string name="language_filter_script_arabic">Арабское письмо (арабский, персидский, урду…)</string>
+    <string name="language_filter_script_han">Только китайские иероглифы</string>
     <string name="settings_manage_categories_button">Управление категориями (порядок и скрытие)</string>
     <string name="categories_count_summary">Категорий: %1$d (скрыто: %2$d)</string>
     <string name="categories_show_all">Показать все</string>

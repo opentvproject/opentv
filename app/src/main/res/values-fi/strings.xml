@@ -666,6 +666,14 @@
     <string name="prefix_done_message">Piilotettu: %1$s. Poistettu käytöstä: %2$s.</string>
     <string name="prefix_replaces_undo">Vain viimeisimmän suodattimen voi kumota. Tämä korvaa edellisen suodattimesi kumoamisen (%1$s).</string>
     <string name="prefix_save_failed">Mitään ei piilotettu: kumoamistietoja ei voitu tallentaa. Vapauta tallennustilaa ja yritä uudelleen.</string>
+    <string name="language_filter_title">Piilota kielen mukaan</string>
+    <string name="language_filter_subtitle">Piilota kanavat, elokuvat ja sarjat kielillä, joita et katso</string>
+    <string name="language_filter_loading">Luetaan kirjastoasi…</string>
+    <string name="language_filter_empty">Yhtään kieltä ei tunnistettu. Kohteita, joilla ei ole kielitunnistetta, ei koskaan piiloteta.</string>
+    <string name="language_filter_counts">Kanavat: %1$d · Elokuvat: %2$d · Sarjat: %3$d</string>
+    <string name="language_filter_script_cyrillic">Kyrilliset kirjaimet (venäjä, ukraina, bulgaria…)</string>
+    <string name="language_filter_script_arabic">Arabialaiset kirjaimet (arabia, persia, urdu…)</string>
+    <string name="language_filter_script_han">Vain kiinalaisia merkkejä</string>
     <string name="settings_manage_categories_button">Hallitse kategorioita (järjestä tai piilota)</string>
     <string name="categories_count_summary">%1$d kategoriaa (%2$d piilotettu)</string>
     <string name="categories_show_all">Näytä kaikki</string>

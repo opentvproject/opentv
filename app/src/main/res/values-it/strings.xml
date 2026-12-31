@@ -666,6 +666,14 @@
     <string name="prefix_done_message">Hai nascosto %1$s e disattivato %2$s.</string>
     <string name="prefix_replaces_undo">Si può annullare solo l\'ultimo filtro. Questo sostituisce l\'annullamento del filtro precedente (%1$s).</string>
     <string name="prefix_save_failed">Non è stato nascosto nulla: impossibile salvare i dati per l\'annullamento. Libera un po\' di spazio e riprova.</string>
+    <string name="language_filter_title">Nascondi per lingua</string>
+    <string name="language_filter_subtitle">Nascondi canali, film e serie nelle lingue che non guardi</string>
+    <string name="language_filter_loading">Lettura della tua libreria…</string>
+    <string name="language_filter_empty">Non è stato possibile identificare alcuna lingua. Gli elementi senza etichetta di lingua non vengono mai nascosti.</string>
+    <string name="language_filter_counts">%1$d canali · %2$d film · %3$d serie</string>
+    <string name="language_filter_script_cyrillic">Alfabeto cirillico (russo, ucraino, bulgaro…)</string>
+    <string name="language_filter_script_arabic">Alfabeto arabo (arabo, persiano, urdu…)</string>
+    <string name="language_filter_script_han">Solo caratteri cinesi</string>
     <string name="settings_manage_categories_button">Gestisci categorie (riordina o nascondi)</string>
     <string name="categories_count_summary">%1$d categorie (%2$d nascoste)</string>
     <string name="categories_show_all">Mostra tutte</string>

@@ -386,6 +386,14 @@
     <string name="prefix_done_message">Hid %1$s and switched off %2$s.</string>
     <string name="prefix_replaces_undo">Only the last filter can be undone. This one replaces the undo for your previous filter (%1$s).</string>
     <string name="prefix_save_failed">Nothing was hidden: the undo record could not be saved. Free up some storage and try again.</string>
+    <string name="language_filter_title">Hide by language</string>
+    <string name="language_filter_subtitle">Hide channels, movies and shows in languages you do not watch</string>
+    <string name="language_filter_loading">Reading your library…</string>
+    <string name="language_filter_empty">No languages could be identified. Items with no language tag are never hidden.</string>
+    <string name="language_filter_counts">%1$d channels · %2$d movies · %3$d shows</string>
+    <string name="language_filter_script_cyrillic">Cyrillic script (Russian, Ukrainian, Bulgarian…)</string>
+    <string name="language_filter_script_arabic">Arabic script (Arabic, Persian, Urdu…)</string>
+    <string name="language_filter_script_han">Chinese characters only</string>
     <string name="settings_manage_categories_button">Manage categories (reorder or hide)</string>
     <string name="categories_count_summary">%1$d categories (%2$d hidden)</string>
     <string name="categories_show_all">Show all</string>

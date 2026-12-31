@@ -666,6 +666,14 @@
     <string name="prefix_done_message">%1$s verborgen en %2$s uitgeschakeld.</string>
     <string name="prefix_replaces_undo">Alleen het laatste filter kan ongedaan worden gemaakt. Dit filter vervangt het ongedaan maken van je vorige filter (%1$s).</string>
     <string name="prefix_save_failed">Er is niets verborgen: de gegevens om dit ongedaan te maken konden niet worden opgeslagen. Maak wat opslagruimte vrij en probeer het opnieuw.</string>
+    <string name="language_filter_title">Verbergen op taal</string>
+    <string name="language_filter_subtitle">Verberg zenders, films en series in talen die je niet kijkt</string>
+    <string name="language_filter_loading">Je bibliotheek wordt gelezen…</string>
+    <string name="language_filter_empty">Er kon geen taal worden herkend. Items zonder taallabel worden nooit verborgen.</string>
+    <string name="language_filter_counts">%1$d zenders · %2$d films · %3$d series</string>
+    <string name="language_filter_script_cyrillic">Cyrillisch schrift (Russisch, Oekraïens, Bulgaars…)</string>
+    <string name="language_filter_script_arabic">Arabisch schrift (Arabisch, Perzisch, Urdu…)</string>
+    <string name="language_filter_script_han">Alleen Chinese karakters</string>
     <string name="settings_manage_categories_button">Categorieën beheren (herschikken of verbergen)</string>
     <string name="categories_count_summary">%1$d categorieën (%2$d verborgen)</string>
     <string name="categories_show_all">Alles tonen</string>

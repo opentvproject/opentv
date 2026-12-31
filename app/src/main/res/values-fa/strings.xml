@@ -666,6 +666,14 @@
     <string name="prefix_done_message">%1$s پنهان شد و %2$s خاموش شد.</string>
     <string name="prefix_replaces_undo">فقط آخرین فیلتر قابل لغو است. این فیلتر جای امکان لغو فیلتر قبلی شما (%1$s) را می‌گیرد.</string>
     <string name="prefix_save_failed">چیزی پنهان نشد: سابقه لغو ذخیره نشد. کمی فضای ذخیره‌سازی آزاد کنید و دوباره تلاش کنید.</string>
+    <string name="language_filter_title">پنهان کردن بر اساس زبان</string>
+    <string name="language_filter_subtitle">کانال‌ها، فیلم‌ها و سریال‌های زبان‌هایی را که تماشا نمی‌کنید پنهان کنید</string>
+    <string name="language_filter_loading">در حال خواندن کتابخانه شما…</string>
+    <string name="language_filter_empty">هیچ زبانی شناسایی نشد. موارد بدون برچسب زبان هرگز پنهان نمی‌شوند.</string>
+    <string name="language_filter_counts">کانال‌ها: %1$d · فیلم‌ها: %2$d · سریال‌ها: %3$d</string>
+    <string name="language_filter_script_cyrillic">خط سیریلیک (روسی، اوکراینی، بلغاری…)</string>
+    <string name="language_filter_script_arabic">خط عربی (عربی، فارسی، اردو…)</string>
+    <string name="language_filter_script_han">فقط نویسه‌های چینی</string>
     <string name="settings_manage_categories_button">مدیریت دسته‌ها (تغییر ترتیب یا پنهان کردن)</string>
     <string name="categories_count_summary">%1$d دسته (%2$d پنهان)</string>
     <string name="categories_show_all">نمایش همه</string>
