@@ -128,7 +128,10 @@ enum class Tab(val labelRes: Int, val icon: ImageVector) {
 
 /** What the screen beside the side rail has to say about it. */
 @Stable
-internal class NavRailNeighbour {
+internal class NavRailNeighbour(
+    /** Target for leaving a tab at its start edge, absent in layouts without a side rail. */
+    val currentTab: FocusRequester? = null,
+) {
     /** Whether the remote is in the rail. */
     var hasFocus by mutableStateOf(false)
 
@@ -393,7 +396,7 @@ fun MainScreen(
     // Phones in landscape and tablets draw edge to edge: keep clear of the navigation bar and any
     // camera cutout at the sides and bottom here, and of the status bar above the content below.
     // A TV reports no insets, so nothing moves there.
-    val navRailNeighbour = remember { NavRailNeighbour() }
+    val navRailNeighbour = remember { NavRailNeighbour(currentTab) }
     CompositionLocalProvider(LocalNavRailNeighbour provides navRailNeighbour) {
     Column(Modifier.fillMaxSize().then(searchKeys).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
       Row(Modifier.weight(1f).fillMaxWidth()) {
