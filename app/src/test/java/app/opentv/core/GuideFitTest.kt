@@ -133,8 +133,17 @@ class GuideFitTest {
         }
     }
 
+    /** A phone on its side with the categories open has 575dp for the guide. There, 3 and 4 hours were the same once. */
     @Test
-    fun aNarrowGridStillHasRoomForClockLabels() {
-        assertEquals(72f, GuideAppearance(4).minuteDp(210f) * 30, 0.001f)
+    fun aNarrowGridShowsAsManyHoursAsWereChosen() {
+        for (hours in 2..4) {
+            val minute = GuideAppearance(hours).minuteDp(575f)
+            assertEquals(hours * 60f, (575f - GuideFit.CHANNEL_COLUMN_DP - GuideFit.COLUMN_GAP_DP) / minute, 0.01f)
+        }
+    }
+
+    @Test
+    fun theNarrowestGridStillHasRoomForTheLabelsOfItsHours() {
+        assertEquals(GuideFit.LABEL_DP, GuideAppearance(4).minuteDp(210f) * 60, 0.001f)
     }
 }

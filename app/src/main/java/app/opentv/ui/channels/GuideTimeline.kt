@@ -91,7 +91,7 @@ object GuideStrip {
     /** Position from the leading edge of the programme viewport, before RTL mirroring. */
     fun nowOffset(now: Long, start: Long, minuteDp: Float, density: Float, scroll: Int, width: Int): Int? {
         val elapsed = now - start
-        if (elapsed !in 0 until 24 * 60 * GuideClock.MINUTE_MILLIS) return null
+        if (elapsed !in 0 until WINDOW_HOURS * 60 * GuideClock.MINUTE_MILLIS) return null
         val offset = px(elapsed.toFloat() / GuideClock.MINUTE_MILLIS * minuteDp, density) - scroll
         return offset.takeIf { it in 0 until width }
     }
@@ -109,6 +109,15 @@ object GuideStrip {
     /** [dp] from the window's start as an absolute pixel offset. */
     fun px(dp: Float, density: Float): Int = (dp * density).roundToInt()
 
+    /** How much of the guide the grid scrolls through. */
+    const val WINDOW_HOURS = 24
+
+    /**
+     * How wide the strip of every row is, whatever is on it. The rows share one scroll position, and each of them ends
+     * it where its own strip ends: one with a shorter guide than the others would pull all of them back.
+     */
+    fun widthPx(minuteDp: Float, density: Float): Int = px(WINDOW_HOURS * 60 * minuteDp, density)
+
     /**
      * Lays out the programmes of one row. Starts and ends are parallel lists, start-ordered.
      *
@@ -121,7 +130,8 @@ object GuideStrip {
      * left of the one that is on, so that one is always where the time is now, and the line that
      * marks the time runs through it and not through the one before.
      *
-     * A programme that started before the window is drawn from the window's start.
+     * A programme that started before the window is drawn from the window's start, and one that goes on after it up to
+     * its end. Some guides have a single one for a whole year.
      */
     fun layout(
         starts: List<Long>,
@@ -133,6 +143,7 @@ object GuideStrip {
         nowMillis: Long = Long.MIN_VALUE,
     ): List<StripSlot> {
         val slots = ArrayList<StripSlot>(starts.size * 2)
+        val widthPx = widthPx(minuteDp, density)
         var x = 0f
         var lastEndPx = 0
         for (i in starts.indices) {
@@ -140,7 +151,8 @@ object GuideStrip {
             val least = if (ends[i] <= nowMillis) minOf(minBlockDp, ENDED_BLOCK_DP) else minBlockDp
             x = maxOf(widthDp(windowStartMillis, ends[i], minuteDp), from + least)
             val startPx = px(from, density)
-            val endPx = px(x, density)
+            val endPx = minOf(px(x, density), widthPx)
+            if (startPx >= endPx) break
             if (startPx > lastEndPx) slots += StripSlot.Gap(startPx - lastEndPx)
             slots += StripSlot.Block(i, startPx, endPx)
             lastEndPx = endPx
@@ -186,17 +198,12 @@ object GuideStrip {
 
     /**
      * The blocks of [slots] worth composing, in order. Each keeps its own absolute
-     * [StripSlot.Block.startPx], so leaving the others out never moves a kept block, and the
-     * strip's width ([totalWidthPx]) does not depend on what is composed.
+     * [StripSlot.Block.startPx], so leaving the others out never moves a kept block.
      */
     fun toCompose(slots: List<StripSlot>, span: StripSpan?, focusedIndex: Int = -1): List<StripSlot.Block> {
         val keep = keep(slots, span, focusedIndex)
         return slots.filterIsInstance<StripSlot.Block>().filter { keep(it.index) }
     }
-
-    /** The whole strip's width: the end of its last block. */
-    fun totalWidthPx(slots: List<StripSlot>): Int =
-        (slots.lastOrNull { it is StripSlot.Block } as StripSlot.Block?)?.endPx ?: 0
 
     /** Minutes between two instants, as strip width in dp. Never negative. */
     private fun widthDp(fromMillis: Long, toMillis: Long, minuteDp: Float): Float {

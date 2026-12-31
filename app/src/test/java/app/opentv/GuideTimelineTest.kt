@@ -266,8 +266,8 @@ class GuideTimelineTest {
         for (density in listOf(1f, 1.33f, 1.8f)) {
             val slots = layout((0 until 60).map { it * 23 }, (0 until 60).map { it * 23 + 9 }, density)
             val all = slots.filterIsInstance<StripSlot.Block>().associateBy { it.index }
-            val total = GuideStrip.totalWidthPx(slots)
-            assertThat(total).isEqualTo(slots.sumOf { it.widthPx })
+            // 60 of them go on for 23 hours, in a strip of 24.
+            assertThat(slots.sumOf { it.widthPx }).isAtMost(GuideStrip.widthPx(4f, density))
             for (from in -500..9_000 step 113) {
                 for (focus in listOf(-1, 0, 30, 59)) {
                     val shown = GuideStrip.toCompose(slots, StripSpan(from, from + 1_400), focus)
@@ -293,6 +293,20 @@ class GuideTimelineTest {
     fun rowWhoseScheduleStartsAfterTheSpanKeepsItsFirstBlock() {
         val late = layout(listOf(600, 660), listOf(660, 720))
         assertThat(GuideStrip.toCompose(late, StripSpan(-200, 1200)).indices()).containsExactly(0)
-        assertThat(GuideStrip.totalWidthPx(late)).isEqualTo(720 * 4)
+    }
+
+    /** Some guides have one entry for a whole year. Drawn at its full length, no screen could show it: the app would close. */
+    @Test
+    fun aProgrammeWithoutAnEndGoesNoFurtherThanTheWindow() {
+        val aDay = 24 * 60
+        val aYear = 365 * aDay
+        assertThat(layout(listOf(0), listOf(aYear), density = 4f)).containsExactly(StripSlot.Block(0, 0, aDay * 16))
+        assertThat(layout(listOf(0, 30, 60), listOf(30, aYear, 90))).containsExactly(
+            StripSlot.Block(0, 0, 120), StripSlot.Block(1, 120, aDay * 4),
+        ).inOrder()
+        // One that begins in the last minutes has no more room than there is, and one after them has none.
+        assertThat(layout(listOf(aDay - 5, aDay + 10), listOf(aDay + 30, aDay + 60))).containsExactly(
+            StripSlot.Gap((aDay - 5) * 4), StripSlot.Block(0, (aDay - 5) * 4, aDay * 4),
+        ).inOrder()
     }
 }

@@ -79,6 +79,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalDensity
@@ -115,6 +116,7 @@ import app.opentv.ui.boundedDpadSteps
 import app.opentv.ui.isTowardsEnd
 import app.opentv.ui.isTowardsStart
 import app.opentv.ui.player.ZapPolicy
+import app.opentv.ui.theme.OwnHighlight
 import app.opentv.ui.ownedDpadItem
 import coil3.compose.AsyncImage
 import java.text.DateFormat
@@ -230,8 +232,13 @@ fun GuideGrid(
     val countsPlaces = remember(rows) { ZapPolicy.countsPlaces(rows) { it.primary.number } }
     val goTo = if (goesRound) wayRound(entryFocus, listState, dpadScope) { focusedRowKey } else null
 
+    // The chosen hours fill the grid at its widest. With the categories next to it, it shows fewer. If the scale followed
+    // the width, all programmes would get another size with every frame in which those slide in or out.
+    val widest = remember(LocalConfiguration.current, LocalDensity.current) { floatArrayOf(0f) }
+
     BoxWithConstraints(modifier.fillMaxSize()) {
-        val minuteDp = appearance.minuteDp(maxWidth.value)
+        widest[0] = maxOf(widest[0], maxWidth.value)
+        val minuteDp = appearance.minuteDp(widest[0])
         val marker = if (appearance.timeLine) Modifier.timeLine(windowStartMillis, nowMillis, minuteDp) { scroll.value } else Modifier
         Column(Modifier.fillMaxSize().then(marker)) {
             // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
@@ -752,7 +759,7 @@ private fun TimeHeader(
                 .horizontalScroll(scroll)
                 .background(MaterialTheme.colorScheme.surface),
         ) {
-            HalfHours(windowStartMillis, GuideDays.dayOf(nowMillis), HOURS_IN_WINDOW * 2, height, minuteDp, stripSpan.value)
+            HalfHours(windowStartMillis, GuideDays.dayOf(nowMillis), GuideStrip.WINDOW_HOURS * 2, height, minuteDp, stripSpan.value)
         }
     }
 }
@@ -782,7 +789,10 @@ internal fun TodayAndTime(nowMillis: Long, modifier: Modifier = Modifier) {
     }
 }
 
-/** [count] half hours side by side. Those that aren't [today]'s have their date beside them: see [GuideDays]. */
+/**
+ * [count] half hours side by side, with their times. Those that aren't [today]'s have their date beside them: see
+ * [GuideDays]. Where many hours share a narrow grid, only every other one has its time there: see [GuideFit.LABEL_DP].
+ */
 @Composable
 internal fun HalfHours(
     windowStartMillis: Long,
@@ -792,13 +802,14 @@ internal fun HalfHours(
     minuteDp: Float = GuideFit.MINUTE_DP,
     span: StripSpan? = null,
 ) {
-    val halfHourWidth = (30 * minuteDp).dp
+    val halfHours = if (30 * minuteDp < GuideFit.LABEL_DP) 2 else 1
+    val labelWidth = (30 * halfHours * minuteDp).dp
     val density = LocalDensity.current
     val style = MaterialTheme.typography.bodyMedium
     val dateSize = MaterialTheme.typography.labelMedium.fontSize
     val measurer = rememberTextMeasurer()
-    val labels = remember(windowStartMillis, today, count, halfHourWidth, density, style, dateSize, measurer) {
-        val starts = List(count) { windowStartMillis + it * HALF_HOUR_MS }
+    val labels = remember(windowStartMillis, today, count, labelWidth, density, style, dateSize, measurer) {
+        val starts = List(count / halfHours) { windowStartMillis + it * halfHours * HALF_HOUR_MS }
         fun label(start: Long, dates: DateFormat?) = buildAnnotatedString {
             append(time(start))
             if (dates != null && GuideDays.dayOf(start) != today) {
@@ -808,7 +819,7 @@ internal fun HalfHours(
         }
         // The longest way to write a date that leaves a gap to the next label, and the same one all along the line. With
         // very large letters there may be room for none.
-        val roomPx = with(density) { (halfHourWidth - LABEL_START - LABEL_GAP).toPx() }
+        val roomPx = with(density) { (labelWidth - LABEL_START - LABEL_GAP).toPx() }
         val aDay = starts.distinctBy { GuideDays.dayOf(it) }
         val dates = GuideDays.forms(Locale.getDefault()).firstOrNull { form ->
             aDay.all { measurer.measure(label(it, form), style, softWrap = false, maxLines = 1).size.width <= roomPx }
@@ -818,8 +829,8 @@ internal fun HalfHours(
     labels.forEachIndexed { i, label ->
         // Widths are differences of rounded absolute offsets, exactly as the rows' blocks are, so the two never drift
         // apart at a fractional density.
-        val fromPx = GuideStrip.px(i * halfHourWidth.value, density.density)
-        val toPx = GuideStrip.px((i + 1) * halfHourWidth.value, density.density)
+        val fromPx = GuideStrip.px(i * labelWidth.value, density.density)
+        val toPx = GuideStrip.px((i + 1) * labelWidth.value, density.density)
         // Keep the exact scroll range, but only lay out text near the visible programmes.
         if (span != null && (toPx <= span.fromPx || fromPx >= span.toPx)) {
             Spacer(Modifier.widthPx(toPx - fromPx).height(height))
@@ -1003,7 +1014,7 @@ private fun GuideRow(
                 // "no guide" rather than as a suspiciously empty gap.
                 Box(
                     Modifier
-                        .width((minuteDp * HOURS_IN_WINDOW * 60).dp)
+                        .widthPx(GuideStrip.widthPx(minuteDp, LocalDensity.current.density))
                         .fillMaxSize()
                         .padding(end = 3.dp)
                         .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.4f), BLOCK_SHAPE),
@@ -1056,31 +1067,34 @@ private fun GuideRow(
                     slot?.let { programmes.indexOfFirst(it::matches) } ?: -1
                 }
                 val shown = remember(slots, span, focusedBlock) { GuideStrip.toCompose(slots, span, focusedBlock) }
-                Box(Modifier.widthPx(GuideStrip.totalWidthPx(slots)).fillMaxHeight()) {
-                    for (block in shown) {
-                        val programme = programmes[block.index]
-                        val slot = ProgrammeSlot(programme)
-                        key(blockKeys.of(slot)) {
-                            val isNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
-                            ProgrammeBlock(
-                                strongFocus = appearance.outline,
-                                title = programme.title,
-                                widthPx = block.widthPx,
-                                highlight = isNow && appearance.highlight,
-                                twoLines = appearance.twoLines,
-                                progress = if (isNow && showProgress) programme.progressAt(nowMillis) else 0f,
-                                compactGuide = compactGuide,
-                                onClick = { onProgramme(programme) },
-                                onFocusChange = { isFocused ->
-                                    if (isFocused) {
-                                        focusedSlot = slot
-                                        onProgrammeFocus(programme)
-                                    } else if (focusedSlot == slot) {
-                                        focusedSlot = null
-                                    }
-                                },
-                                modifier = Modifier.offset { IntOffset(block.startPx, 0) },
-                            )
+                // A block changes its colour with the highlight: the usual layer would only make its title paler.
+                OwnHighlight {
+                    Box(Modifier.widthPx(GuideStrip.widthPx(minuteDp, density)).fillMaxHeight()) {
+                        for (block in shown) {
+                            val programme = programmes[block.index]
+                            val slot = ProgrammeSlot(programme)
+                            key(blockKeys.of(slot)) {
+                                val isNow = nowMillis in programme.startUtcMillis until programme.endUtcMillis
+                                ProgrammeBlock(
+                                    strongFocus = appearance.outline,
+                                    title = programme.title,
+                                    widthPx = block.widthPx,
+                                    highlight = isNow && appearance.highlight,
+                                    twoLines = appearance.twoLines,
+                                    progress = if (isNow && showProgress) programme.progressAt(nowMillis) else 0f,
+                                    compactGuide = compactGuide,
+                                    onClick = { onProgramme(programme) },
+                                    onFocusChange = { isFocused ->
+                                        if (isFocused) {
+                                            focusedSlot = slot
+                                            onProgrammeFocus(programme)
+                                        } else if (focusedSlot == slot) {
+                                            focusedSlot = null
+                                        }
+                                    },
+                                    modifier = Modifier.offset { IntOffset(block.startPx, 0) },
+                                )
+                            }
                         }
                     }
                 }
@@ -1169,7 +1183,7 @@ private fun ProgrammeBlock(
             .then(
                 if (focused || highlight) Modifier.border(
                     if (focused && strongFocus) 3.dp else if (focused) 2.dp else 1.dp,
-                    if (focused && strongFocus) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
+                    if (focused && strongFocus) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
                     BLOCK_SHAPE,
                 ) else Modifier,
             )
@@ -1426,7 +1440,6 @@ private const val GUIDE_RETURN_FOCUS_ATTEMPTS = 6
 private const val GUIDE_RETURN_INITIAL_DELAY_MILLIS = 100L
 private const val GUIDE_RETURN_RETRY_DELAY_MILLIS = 250L
 private const val GUIDE_RETURN_SETTLE_DELAY_MILLIS = 50L
-private const val HOURS_IN_WINDOW = 24
 private const val HALF_HOUR_MS = 30 * 60 * 1000L
 private val CHANNEL_COLUMN = GuideFit.CHANNEL_COLUMN_DP.dp
 private val TIME_LINE = Color(0xFFFF5252)

@@ -24,11 +24,11 @@ data class GuideAppearance(
     /** A stronger frame around what has the highlight. */
     val outline: Boolean = false,
 ) {
-    /** How wide a minute is in a grid of this width. A narrow one still needs room for the labels of its half hours. */
+    /** How wide a minute is in a grid of this width. The narrowest still needs room for the labels of its hours. */
     fun minuteDp(gridWidthDp: Float): Float {
         if (hours !in 2..4) return GuideFit.MINUTE_DP
         val timeline = gridWidthDp - GuideFit.CHANNEL_COLUMN_DP - GuideFit.COLUMN_GAP_DP
-        return (timeline / (hours * 60)).coerceAtLeast(72f / 30)
+        return (timeline / (hours * 60)).coerceAtLeast(GuideFit.LABEL_DP / 60)
     }
 }
 
@@ -55,6 +55,9 @@ object GuideFit {
 
     /** Timeline width of one minute: half an hour is 120dp. */
     const val MINUTE_DP = 4f
+
+    /** What the label of a time needs. Where half an hour is less than that, only every hour has one. */
+    const val LABEL_DP = 72f
 
     /**
      * The least width of a programme, so that a very short one still shows its name. With more hours across the grid
