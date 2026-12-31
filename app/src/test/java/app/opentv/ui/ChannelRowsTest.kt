@@ -144,6 +144,35 @@ class ChannelRowsTest {
     }
 
     @Test
+    fun `Back from the side menu search restores Search beside Library`() {
+        launch(ChannelLayout.GRID)
+        app.press(KEYCODE_DPAD_LEFT, KEYCODE_DPAD_LEFT)
+        app.reach("Library", KEYCODE_DPAD_DOWN)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("Library") { shows("Films") && shows("TV Shows") }
+        backFromSearch()
+        app.press(KEYCODE_DPAD_UP)
+        assertThat(app.focused).contains("Library")
+    }
+
+    @Test
+    fun `Back from the side menu search restores Search beside the guide`() {
+        launch(ChannelLayout.GRID)
+        app.press(KEYCODE_DPAD_LEFT, KEYCODE_DPAD_LEFT)
+        backFromSearch()
+    }
+
+    private fun backFromSearch() {
+        app.reach("Search", KEYCODE_DPAD_DOWN)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("Search") { shows("Type a name") }
+        app.press(KEYCODE_BACK)
+        app.waitFor("the side menu") { shows("Library") && !shows("Type a name") }
+        app.settle(1_000)
+        assertThat(app.focused).contains("Search")
+    }
+
+    @Test
     fun `Down follows a focused group when an entry appears above it`() {
         fun addGroup(id: Long, name: String, position: Int) = runBlocking {
             val db = graph.database
