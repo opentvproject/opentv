@@ -85,13 +85,13 @@ internal class AppDriver(private val remote: Boolean, start: Intent = Intent()) 
     /** Whether the app has closed itself. */
     val closed: Boolean get() = activity.get().isFinishing
 
-    fun press(vararg keys: Int) {
+    fun press(vararg keys: Int, settleMillis: Long = 400) {
         for (key in keys) {
             val at = SystemClock.uptimeMillis()
             // Two events and not one object twice: a window may go away between them.
             WindowInspector.getGlobalWindowViews().last().dispatchKeyEvent(KeyEvent(at, at, KeyEvent.ACTION_DOWN, key, 0))
             WindowInspector.getGlobalWindowViews().last().dispatchKeyEvent(KeyEvent(at, at + 40, KeyEvent.ACTION_UP, key, 0))
-            settle()
+            settle(settleMillis)
         }
     }
 
