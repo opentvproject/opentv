@@ -31,7 +31,7 @@ class LiveToolbarEditorTest {
 
     @Test
     fun `move hide and reset keep the label and the saved order together`() {
-        screen.show { LiveToolbarEditor(settings) {} }
+        screen.show { LiveToolbarEditor {} }
         screen.press("5. Info")
         repeat(4) { screen.key(KeyEvent.KEYCODE_DPAD_UP) }
         assertThat(settings.liveToolbar.value).isEqualTo(LiveToolbarOrder.DEFAULT)
@@ -50,7 +50,7 @@ class LiveToolbarEditorTest {
 
     @Test
     fun `Back cancels a pending move without leaving the editor`() {
-        screen.show { LiveToolbarEditor(settings) { error("Unexpected exit") } }
+        screen.show { LiveToolbarEditor { error("Unexpected exit") } }
         screen.press("5. Info")
         screen.key(KeyEvent.KEYCODE_DPAD_DOWN)
         assertThat(screen.texts()).contains("↕  6. Info")

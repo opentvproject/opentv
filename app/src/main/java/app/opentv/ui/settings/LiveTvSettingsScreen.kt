@@ -28,13 +28,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
@@ -52,6 +52,7 @@ import app.opentv.reminders.Reminders
 import app.opentv.ui.OnOffSwitch
 import app.opentv.ui.ScreenHeader
 import app.opentv.ui.reminders.ReminderPermissions
+import app.opentv.ui.rememberWayBack
 import app.opentv.ui.reminders.rememberNotificationPermissionAsker
 import java.text.DateFormat
 import java.util.Date
@@ -63,16 +64,11 @@ import kotlinx.coroutines.launch
  * ones waiting.
  */
 @Composable
-fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
+fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onOpenToolbar: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val graph = remember { ServiceLocator.get(context) }
     val settings = graph.settings
     val scope = rememberCoroutineScope()
-    var editingToolbar by remember { mutableStateOf(false) }
-    if (editingToolbar) {
-        LiveToolbarEditor(settings) { editingToolbar = false }
-        return
-    }
     val zapDelay by settings.zapDelayMillis.collectAsState()
     val skipsDeadChannels by settings.skipsDeadChannels.collectAsState()
     val previewDelay by settings.previewDelayMillis.collectAsState()
@@ -128,10 +124,19 @@ fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
                 Note(stringResource(R.string.livetv_zap_keys_note))
                 Spacer(Modifier.height(4.dp))
                 Note(stringResource(R.string.buttons_entry_note))
-                OutlinedButton(onClick = onOpenRemoteButtons) { Text(stringResource(R.string.buttons_title)) }
+                val back = rememberWayBack()
+                OutlinedButton(onClick = { back.leave(); onOpenRemoteButtons() }, modifier = Modifier.focusRequester(back.focus)) {
+                    Text(stringResource(R.string.buttons_title))
+                }
             }
 
-            OutlinedButton(onClick = { editingToolbar = true }) { Text(stringResource(R.string.live_toolbar_title)) }
+            Section(stringResource(R.string.live_toolbar_title)) {
+                Note(stringResource(R.string.live_toolbar_note))
+                val back = rememberWayBack()
+                OutlinedButton(onClick = { back.leave(); onOpenToolbar() }, modifier = Modifier.focusRequester(back.focus)) {
+                    Text(stringResource(R.string.common_edit))
+                }
+            }
 
             Section(stringResource(R.string.livetv_section_preview)) {
                 if (liteMode) {

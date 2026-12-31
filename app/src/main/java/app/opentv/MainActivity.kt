@@ -92,6 +92,7 @@ import app.opentv.data.parser.displayTitle
 import app.opentv.data.repo.Addons
 import app.opentv.diagnostics.CrashNotes
 import app.opentv.recording.RecordingGuard
+import app.opentv.ui.ComesBack
 import app.opentv.ui.MainScreen
 import app.opentv.ui.ProfilesViewModel
 import app.opentv.ui.RecordingQuestion
@@ -365,6 +366,7 @@ object Routes {
     const val SEARCH = "search?q={q}&voice={voice}"
     const val EPG_SETTINGS = "epg-settings"
     const val APP_SETTINGS = "app-settings"
+    const val GUIDE_APPEARANCE = "guide-appearance"
     const val SETTINGS_HUB = "settings"
     const val PROVIDERS = "providers"
     const val ADDONS = "addons"
@@ -383,6 +385,7 @@ object Routes {
     const val REC_SETTINGS = "recording-settings"
     const val LIVE_TV_SETTINGS = "live-tv-settings"
     const val REMOTE_BUTTONS = "remote-buttons"
+    const val LIVE_TOOLBAR = "live-toolbar"
     const val BACKUP = "backup"
     const val ABOUT = "about"
 
@@ -904,10 +907,17 @@ private fun OpenTvApp(isTelevision: Boolean) {
             }
 
             page(Routes.LIVE_TV_SETTINGS) {
-                app.opentv.ui.settings.LiveTvSettingsScreen(
-                    onOpenRemoteButtons = { navController.navigate(Routes.REMOTE_BUTTONS) },
-                    onBack = { navController.popScreen() },
-                )
+                ComesBack {
+                    app.opentv.ui.settings.LiveTvSettingsScreen(
+                        onOpenRemoteButtons = { navController.navigate(Routes.REMOTE_BUTTONS) },
+                        onOpenToolbar = { navController.navigate(Routes.LIVE_TOOLBAR) },
+                        onBack = { navController.popScreen() },
+                    )
+                }
+            }
+
+            page(Routes.LIVE_TOOLBAR) {
+                app.opentv.ui.settings.LiveToolbarEditor(onBack = { navController.popScreen() })
             }
 
             page(Routes.REMOTE_BUTTONS) {
@@ -983,10 +993,17 @@ private fun OpenTvApp(isTelevision: Boolean) {
             }
 
             page(Routes.APP_SETTINGS) {
-                AppSettingsScreen(
-                    onBack = { navController.popScreen() },
-                    onOpenCategories = { navController.navigate(Routes.CATEGORIES) },
-                )
+                ComesBack {
+                    AppSettingsScreen(
+                        onBack = { navController.popScreen() },
+                        onOpenCategories = { navController.navigate(Routes.CATEGORIES) },
+                        onOpenGuideAppearance = { navController.navigate(Routes.GUIDE_APPEARANCE) },
+                    )
+                }
+            }
+
+            page(Routes.GUIDE_APPEARANCE) {
+                app.opentv.ui.settings.GuideAppearanceScreen(onBack = { navController.popScreen() })
             }
 
             composable(Routes.PLAYER) { entry ->

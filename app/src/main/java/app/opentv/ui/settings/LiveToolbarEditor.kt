@@ -38,6 +38,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -49,8 +50,11 @@ import app.opentv.ui.ScreenHeader
 import app.opentv.ui.channels.RecordActionRow
 
 @OptIn(ExperimentalFoundationApi::class)
+/** Settings → Live TV → Live TV toolbar: which buttons the bar over a live channel has, and in what order (issue #201). */
 @Composable
-internal fun LiveToolbarEditor(settings: AppSettings, onBack: () -> Unit) {
+internal fun LiveToolbarEditor(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val settings = remember { AppSettings.get(context) }
     val saved by settings.liveToolbar.collectAsState()
     var moving by remember { mutableStateOf<LiveTool?>(null) }
     var position by remember { mutableStateOf(0) }

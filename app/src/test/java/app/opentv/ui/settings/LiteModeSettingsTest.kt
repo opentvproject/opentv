@@ -67,7 +67,7 @@ class LiteModeSettingsTest {
 
     @Test
     fun `the page about live TV says the same`() {
-        screen.show { LiveTvSettingsScreen(onOpenRemoteButtons = {}, onBack = {}) }
+        screen.show { LiveTvSettingsScreen(onOpenRemoteButtons = {}, onOpenToolbar = {}, onBack = {}) }
         assertThat(says(R.string.livetv_preview_delay_title)).isTrue()
         settings.setLiteMode(true)
         screen.settle()

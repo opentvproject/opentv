@@ -28,6 +28,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Refresh
@@ -54,6 +55,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
@@ -76,7 +78,6 @@ import app.opentv.core.BufferPreset
 import app.opentv.core.ContentSection
 import app.opentv.core.ContentSections
 import app.opentv.core.DecoderPreference
-import app.opentv.core.GuideAppearance
 import app.opentv.core.ServiceLocator
 import app.opentv.core.SizePercent
 import app.opentv.core.SleepTimer
@@ -86,6 +87,7 @@ import app.opentv.ui.ScreenHeader
 import app.opentv.ui.hasSystemBars
 import app.opentv.ui.player.SoundDelayRow
 import app.opentv.ui.player.SubtitleLookRows
+import app.opentv.ui.rememberWayBack
 
 /**
  * Display & playback preferences: the app-behaviour settings, kept apart from the guide/data
@@ -96,6 +98,7 @@ import app.opentv.ui.player.SubtitleLookRows
 fun AppSettingsScreen(
     onBack: () -> Unit,
     onOpenCategories: () -> Unit = {},
+    onOpenGuideAppearance: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val settings = remember { AppSettings.get(context) }
@@ -452,36 +455,24 @@ fun AppSettingsScreen(
                 stringResource(R.string.settings_channel_layout_list),
                 channelLayout == AppSettings.ChannelLayout.LIST,
             ) { settings.setChannelLayout(AppSettings.ChannelLayout.LIST) }
-            ToggleRow(
-                title = stringResource(R.string.settings_guide_logos),
-                subtitle = "",
-                checked = appearance.logos,
-            ) { settings.setGuideAppearance(appearance.copy(logos = it)) }
             if (channelLayout == AppSettings.ChannelLayout.GRID) {
-                ToggleRow(
-                    title = stringResource(R.string.settings_guide_two_lines),
-                    subtitle = "",
-                    checked = appearance.twoLines,
-                ) { settings.setGuideAppearance(appearance.copy(twoLines = it)) }
-                ToggleRow(
-                    title = stringResource(R.string.settings_guide_highlight),
-                    subtitle = "",
-                    checked = appearance.highlight,
-                ) { settings.setGuideAppearance(appearance.copy(highlight = it)) }
-                Text(stringResource(R.string.settings_guide_span), style = MaterialTheme.typography.titleMedium)
-                for (hours in listOf(0, 2, 3, 4)) {
-                    ThemeOption(
-                        if (hours == 0) stringResource(R.string.settings_guide_span_auto)
-                        else stringResource(R.string.epg_refresh_hours, hours),
-                        appearance.hours == hours,
-                    ) { settings.setGuideAppearance(appearance.copy(hours = hours)) }
+                val back = rememberWayBack()
+                PageRow(
+                    title = stringResource(R.string.guide_look_title),
+                    subtitle = stringResource(R.string.guide_look_subtitle),
+                    modifier = Modifier.focusRequester(back.focus),
+                ) {
+                    back.leave()
+                    onOpenGuideAppearance()
                 }
+            } else {
+                // The rest of that page is about the grid.
+                ToggleRow(
+                    title = stringResource(R.string.settings_guide_logos),
+                    subtitle = "",
+                    checked = appearance.logos,
+                ) { settings.setGuideAppearance(appearance.copy(logos = it)) }
             }
-            // Keep a full-width target in the same focus column as the radio rows, even after reset.
-            OutlinedButton(
-                onClick = { settings.setGuideAppearance(GuideAppearance()) },
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(stringResource(R.string.settings_size_reset)) }
             ToggleRow(
                 title = stringResource(R.string.settings_compact_guide_title),
                 subtitle = stringResource(R.string.settings_compact_guide_subtitle),
@@ -1019,6 +1010,31 @@ internal fun ToggleRow(
         }
         Spacer(Modifier.width(16.dp))
         OnOffSwitch(checked = checked, onCheckedChange = onToggle)
+    }
+}
+
+/** Looks like a [ToggleRow], but leads to a page of its own. */
+@Composable
+internal fun PageRow(title: String, subtitle: String, modifier: Modifier = Modifier, onOpen: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Row(
+        modifier
+            .fillMaxWidth()
+            .onFocusChanged { focused = it.isFocused }
+            .settingsRowFocus(focused)
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onOpen)
+            .padding(ROW_FOCUS_PADDING),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).widthIn(max = 640.dp)) {
+            RowLabel(title, subtitle, focused)
+        }
+        Spacer(Modifier.width(16.dp))
+        Icon(
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = if (focused) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

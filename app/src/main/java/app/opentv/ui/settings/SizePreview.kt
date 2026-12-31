@@ -71,9 +71,13 @@ import app.opentv.core.SizePercent
 import app.opentv.core.findActivity
 import app.opentv.ui.COMPACT_WIDTH_DP
 import app.opentv.ui.Tab
+import app.opentv.ui.channels.GuideClock
 import app.opentv.ui.channels.GuideDays
 import app.opentv.ui.channels.HalfHours
 import app.opentv.ui.channels.TodayAndTime
+import app.opentv.ui.channels.channelNameStyle
+import app.opentv.ui.channels.channelOutline
+import app.opentv.ui.channels.timeLine
 import java.util.Calendar
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -188,6 +192,7 @@ fun SizePreview(
                                 ),
                             categoryRailOpen = !isTelevision,
                             compactGuide = compactGuide,
+                            highlighted = isTelevision,
                         )
                     }
                 }
@@ -215,6 +220,8 @@ private fun MiniLiveTv(
     baseFontScale: Float,
     categoryRailOpen: Boolean,
     compactGuide: Boolean,
+    /** A remote's highlight, on the first channel. */
+    highlighted: Boolean,
     modifier: Modifier,
 ) {
     val heights = GuideFit.heights(compactGuide)
@@ -227,7 +234,7 @@ private fun MiniLiveTv(
             CompositionLocalProvider(
                 LocalDensity provides Density(density = fit.guideDensity * r, fontScale = baseFontScale),
             ) {
-                MiniGuide(fit, r, heights)
+                MiniGuide(fit, r, heights, compactGuide, highlighted)
             }
         }
     }
@@ -368,8 +375,12 @@ private fun placeholderProgrammes(): List<String> = listOf(
 
 private val PROGRAMME_MINUTES = listOf(30, 60, 45, 90, 30, 120, 60)
 
+/** For how much of the first hour the programme that is on goes on for, row by row. It is 24 minutes past the hour. */
+private val ON_NOW_MINUTES = listOf(60, 35, 50, 30, 45, 27, 55, 40)
+private const val NOW_MINUTES = 24
+
 @Composable
-private fun MiniGuide(fit: GuideFit.Layout, r: Float, heights: GuideFit.Heights) {
+private fun MiniGuide(fit: GuideFit.Layout, r: Float, heights: GuideFit.Heights, compactGuide: Boolean, highlighted: Boolean) {
     val titles = placeholderProgrammes()
     val minuteDp = fit.halfHourPx / fit.guideDensity / 30
     val rows = fit.rowsFit + 2
@@ -380,14 +391,16 @@ private fun MiniGuide(fit: GuideFit.Layout, r: Float, heights: GuideFit.Heights)
             timeInMillis
         }
     }
+    val now = from + NOW_MINUTES * GuideClock.MINUTE_MILLIS
     Column(
         Modifier
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp)
-            .wrapContentHeight(Alignment.Top, unbounded = true),
+            .wrapContentHeight(Alignment.Top, unbounded = true)
+            .then(if (fit.appearance.timeLine) Modifier.timeLine(from, now, minuteDp) else Modifier),
     ) {
         Row(Modifier.fillMaxWidth().height(heights.timeHeaderDp.dp).clipToBounds()) {
-            TodayAndTime(from + 24 * 60_000L, Modifier.width(GuideFit.CHANNEL_COLUMN_DP.dp).fillMaxHeight())
+            TodayAndTime(now, Modifier.width(GuideFit.CHANNEL_COLUMN_DP.dp).fillMaxHeight())
             Spacer(Modifier.width(GuideFit.COLUMN_GAP_DP.dp))
             Row(Modifier.wrapContentWidth(Alignment.Start, unbounded = true)) {
                 HalfHours(from, GuideDays.dayOf(from), count = 12, height = heights.timeHeaderDp.dp, minuteDp = minuteDp)
@@ -395,7 +408,12 @@ private fun MiniGuide(fit: GuideFit.Layout, r: Float, heights: GuideFit.Heights)
         }
         // Every row where it is in the real guide. One below the other, each would be rounded to a
         // whole pixel, and by the bottom of so small a picture that is half a row.
-        Layout(content = { repeat(rows) { index -> MiniGuideRow(index, titles, heights.logoDp.dp, minuteDp, fit.appearance) } }) { measurables, constraints ->
+        val content = @Composable {
+            repeat(rows) { index ->
+                MiniGuideRow(index, titles, heights.logoDp.dp, minuteDp, fit.appearance, compactGuide, highlighted && index == 0)
+            }
+        }
+        Layout(content) { measurables, constraints ->
             fun top(index: Int) = (index * (fit.rowPx + fit.rowGapPx) * r).roundToInt()
             fun bottom(index: Int) = ((index * (fit.rowPx + fit.rowGapPx) + fit.rowPx) * r).roundToInt()
             val placeables = measurables.mapIndexed { index, row ->
@@ -415,6 +433,8 @@ private fun MiniGuideRow(
     logoSize: Dp,
     minuteDp: Float,
     appearance: GuideAppearance,
+    compactGuide: Boolean,
+    highlighted: Boolean,
 ) {
     Row(Modifier.clipToBounds()) {
         Row(
@@ -426,6 +446,7 @@ private fun MiniGuideRow(
                     else MaterialTheme.colorScheme.surface,
                     RoundedCornerShape(8.dp),
                 )
+                .then(if (highlighted) Modifier.channelOutline(appearance.outline, RoundedCornerShape(8.dp)) else Modifier)
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -445,24 +466,23 @@ private fun MiniGuideRow(
                 )
                 Spacer(Modifier.width(8.dp))
             }
+            // One of them has a name that is too long for one line.
+            val name = stringResource(R.string.settings_size_preview_channel, index + 1)
             Text(
-                stringResource(R.string.settings_size_preview_channel, index + 1),
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
+                if (index == 1) "$name · ${titles.last()}" else name,
+                style = channelNameStyle(compactGuide, appearance),
+                maxLines = if (appearance.wrapNames) 2 else 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
         Spacer(Modifier.width(GuideFit.COLUMN_GAP_DP.dp))
         Row(Modifier.wrapContentWidth(Alignment.Start, unbounded = true)) {
-            // The programme on now started a little before the window: show its remaining part.
-            val leftOfNow = (index * 7) % 25 + 5
             repeat(8) { i ->
-                val minutes = PROGRAMME_MINUTES[(index + i) % PROGRAMME_MINUTES.size] -
-                    (if (i == 0) leftOfNow else 0)
+                val minutes = if (i == 0) ON_NOW_MINUTES[index % ON_NOW_MINUTES.size] else PROGRAMME_MINUTES[(index + i) % PROGRAMME_MINUTES.size]
                 val isNow = i == 0 && appearance.highlight
                 Box(
                     Modifier
-                        .width(max(minutes * minuteDp, MIN_BLOCK_DP).dp)
+                        .width((minutes * minuteDp).dp)
                         .fillMaxHeight()
                         .padding(end = 3.dp)
                         .background(
@@ -491,6 +511,3 @@ private fun MiniGuideRow(
 
 private const val PREVIEW_WIDTH_DP = 400f
 private val FRAME = 2.dp
-
-// As GuideGrid's floor for a programme block.
-private const val MIN_BLOCK_DP = 72f

@@ -72,6 +72,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -86,6 +87,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -230,17 +232,7 @@ fun GuideGrid(
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val minuteDp = appearance.minuteDp(maxWidth.value)
-        // Read scroll only when drawing, not in composition. The marker never takes focus or touches.
-        val marker = if (!appearance.timeLine) Modifier else Modifier.drawWithContent {
-            drawContent()
-            val column = CHANNEL_COLUMN.roundToPx() + GuideFit.COLUMN_GAP_DP.dp.roundToPx()
-            val offset = GuideStrip.nowOffset(
-                nowMillis, windowStartMillis, minuteDp, density, scroll.value, size.width.toInt() - column,
-            ) ?: return@drawWithContent
-            val leading = (column + offset).toFloat()
-            val x = if (layoutDirection == LayoutDirection.Rtl) size.width - leading else leading
-            drawLine(Color(0xFFFF5252), Offset(x, 0f), Offset(x, size.height), strokeWidth = 2.dp.toPx())
-        }
+        val marker = if (appearance.timeLine) Modifier.timeLine(windowStartMillis, nowMillis, minuteDp) { scroll.value } else Modifier
         Column(Modifier.fillMaxSize().then(marker)) {
             // No pager buttons: the programme blocks are d-pad focusable, so moving right along a row
             // scrolls the whole timeline (header and every row in lock-step) on its own.
@@ -928,11 +920,7 @@ private fun GuideRow(
                     CELL_SHAPE,
                 )
                 .then(
-                    if (focused) Modifier.border(
-                        if (appearance.outline) 3.dp else 2.dp,
-                        if (appearance.outline) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
-                        CELL_SHAPE,
-                    ) else Modifier,
+                    if (focused) Modifier.channelOutline(appearance.outline, CELL_SHAPE) else Modifier,
                 )
                 .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 .then(if (entryRequester != null) Modifier.focusRequester(entryRequester) else Modifier)
@@ -981,7 +969,7 @@ private fun GuideRow(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         row.shownName,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = channelNameStyle(compactGuide, appearance),
                         maxLines = if (appearance.wrapNames) 2 else 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
@@ -994,8 +982,8 @@ private fun GuideRow(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary,
                         maxLines = 1,
-                        // A low row has room for it up to the usual text size.
-                        modifier = if (compactGuide) Modifier.wholeOrNotAtAll() else Modifier,
+                        // A low row has room for it up to the usual text size, and for a name on one line.
+                        modifier = if (compactGuide || appearance.wrapNames) Modifier.wholeOrNotAtAll() else Modifier,
                     )
                 }
             }
@@ -1223,6 +1211,33 @@ private fun ProgrammeBlock(
     }
 }
 
+/**
+ * A line from top to bottom where the time is now. It lies over the grid, and neither the highlight nor a finger
+ * takes any notice of it. How far the grid is [scrolled] is only read to draw it.
+ */
+internal fun Modifier.timeLine(windowStartMillis: Long, nowMillis: Long, minuteDp: Float, scrolled: () -> Int = { 0 }) = drawWithContent {
+    drawContent()
+    val column = CHANNEL_COLUMN.roundToPx() + GuideFit.COLUMN_GAP_DP.dp.roundToPx()
+    val offset = GuideStrip.nowOffset(nowMillis, windowStartMillis, minuteDp, density, scrolled(), size.width.toInt() - column)
+        ?: return@drawWithContent
+    val leading = (column + offset).toFloat()
+    val x = if (layoutDirection == LayoutDirection.Rtl) size.width - leading else leading
+    drawLine(TIME_LINE, Offset(x, 0f), Offset(x, size.height), strokeWidth = 2.dp.toPx())
+}
+
+/** The frame around the channel that has the highlight. */
+@Composable
+internal fun Modifier.channelOutline(strong: Boolean, shape: Shape): Modifier = border(
+    if (strong) 3.dp else 2.dp,
+    if (strong) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
+    shape,
+)
+
+/** A row of the compact guide is too low for two lines of the usual size. */
+@Composable
+internal fun channelNameStyle(compactGuide: Boolean, appearance: GuideAppearance): TextStyle =
+    if (compactGuide && appearance.wrapNames) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleMedium
+
 /** Leaves something out where there isn't the height for the whole of it, rather than showing it cut. */
 private fun Modifier.wholeOrNotAtAll(): Modifier = layout { measurable, constraints ->
     val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
@@ -1414,6 +1429,7 @@ private const val GUIDE_RETURN_SETTLE_DELAY_MILLIS = 50L
 private const val HOURS_IN_WINDOW = 24
 private const val HALF_HOUR_MS = 30 * 60 * 1000L
 private val CHANNEL_COLUMN = GuideFit.CHANNEL_COLUMN_DP.dp
+private val TIME_LINE = Color(0xFFFF5252)
 // The line that shows how far through a programme is.
 private val BAR_HEIGHT = 3.dp
 private val BLOCK_SHAPE = RoundedCornerShape(6.dp)
