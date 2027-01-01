@@ -21,6 +21,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -124,6 +125,10 @@ import app.opentv.BuildConfig
 import app.opentv.player.ExternalPlayer
 
 class MainActivity : ComponentActivity() {
+    // Film, series and person details share one activity model. Its first profile emission
+    // ranks the library, so leave it alone until a detail page actually opens.
+    internal val titleDetails = viewModels<VodViewModel>()
+
 
     // Apply the chosen UI language before any view or resource is resolved. A language change in
     // settings calls recreate(), which re-runs this with the new tag.
@@ -190,7 +195,7 @@ class MainActivity : ComponentActivity() {
                                 Modifier.fillMaxSize()
                             },
                         ) {
-                            OpenTvApp(isTelevision = isTelevision)
+                            OpenTvApp(isTelevision = isTelevision, titleDetails = titleDetails)
                             // A reminder due while the app is on screen: its own Switch alert.
                             app.opentv.ui.reminders.ReminderOverlay()
                         }
@@ -378,11 +383,11 @@ object Routes {
 internal fun NavBackStackEntry.text(name: String): String = arguments?.getString(name).orEmpty()
 
 @Composable
-private fun OpenTvApp(isTelevision: Boolean) {
+private fun OpenTvApp(isTelevision: Boolean, titleDetails: Lazy<VodViewModel>) {
     val navController = rememberNavController()
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val sourcesViewModel: SourcesViewModel = viewModel()
-    val vodViewModel: VodViewModel = viewModel()
+    val vodViewModel by titleDetails
     val profilesViewModel: ProfilesViewModel = viewModel()
     val sourcesUi by sourcesViewModel.ui.collectAsState()
     val added by sourcesViewModel.added.collectAsState()
