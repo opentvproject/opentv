@@ -8,6 +8,7 @@ package app.opentv.data.work
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.workDataOf
+import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.EpgFeed
 import app.opentv.data.model.Programme
@@ -76,6 +77,28 @@ class QuietTimeTest {
         assertThat(currentTime).isEqualTo(12_000 + QuietTime.QUIET_MILLIS)
         QuietTime.await(graph, recent)
         assertThat(currentTime).isEqualTo(12_000 + QuietTime.QUIET_MILLIS)
+    }
+
+    @Test
+    fun `a returning preview gets time to start before the first input arrives`() = runTest {
+        graph.settings.setLiteMode(false)
+        graph.settings.setAppMode(AppSettings.AppMode.TV)
+        graph.settings.setGuidePreviewVideo(true)
+        graph.settings.setResumeLastChannel(false)
+        graph.settings.lastChannelId = 7L
+        val recent = RecentInput { currentTime }
+        QuietTime.await(graph, recent)
+        assertThat(currentTime).isEqualTo(0)
+
+        guideFor(hours = 30)
+        assertThat(SyncWorker.hadBetterWait(graph, 0, workDataOf(), recent)).isFalse()
+        assertThat(currentTime).isEqualTo(0)
+        QuietTime.await(graph, recent)
+        assertThat(currentTime).isEqualTo(QuietTime.QUIET_MILLIS)
+
+        graph.settings.setGuidePreviewVideo(false)
+        QuietTime.await(graph, recent)
+        assertThat(currentTime).isEqualTo(QuietTime.QUIET_MILLIS)
     }
 
     @Test
