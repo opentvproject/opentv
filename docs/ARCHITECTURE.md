@@ -281,9 +281,10 @@ is gone, which is why a server that still answers isn't left, and why they are a
 Who asks depends on who would notice:
 
 - Requests in `XtreamApi` are repeated at the next server as long as nothing of the answer has been used yet.
-- The player asks when nothing has come for four seconds (`lookElsewhere`), and before it shows an error, in case
-  only this server is to blame for it (`triesElsewhere`). A channel that is merely cut off, as some are every
-  half minute, reconnects without asking anybody.
+- The player asks as soon as something fails to load, often with some seconds still to play, or when nothing has
+  come for four seconds (`lookElsewhere`). It also asks before it shows an error, in case only this server is to
+  blame for it (`triesElsewhere`). A channel whose connection is merely ended, as some are every half minute,
+  reconnects without asking anybody.
 - Nobody watches a recording, a download or what another app plays. There the server is made sure of first.
 
 Which server is in use is remembered on the device and isn't part of a backup.

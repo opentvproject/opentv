@@ -34,6 +34,8 @@ import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.LocalMediaDrmCallback
 import androidx.media3.exoplayer.hls.playlist.HlsPlaylistTracker
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.source.LoadEventInfo
+import androidx.media3.exoplayer.source.MediaLoadData
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
@@ -42,13 +44,16 @@ import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
 import app.opentv.core.ChannelDecoder
 import app.opentv.diagnostics.PicturePace
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 
@@ -222,6 +227,9 @@ class PlayerController(
 
     /** Finds out whether the server is gone, see [lookElsewhere]. */
     private var elsewhereJob: Job? = null
+
+    /** The same one, from when it has asked until it has the answer. */
+    private var elsewhereAsked: Job? = null
     private var current: Request? = null
 
     /** The viewer hasn't paused [current]: it plays, or will as soon as it has been opened. */
@@ -540,6 +548,13 @@ class PlayerController(
                 override fun onVideoDecoderReleased(eventTime: AnalyticsListener.EventTime, decoderName: String) {
                     _videoDecoder.value = null
                 }
+
+                override fun onLoadError(
+                    eventTime: AnalyticsListener.EventTime, loadEventInfo: LoadEventInfo, mediaLoadData: MediaLoadData,
+                    error: IOException, wasCanceled: Boolean,
+                ) {
+                    current?.takeIf { loaded?.url == it.url }?.let { lookElsewhere(it, failed = true) }
+                }
             })
             addListener(object : Player.Listener {
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -702,20 +717,31 @@ class PlayerController(
     }
 
     /**
-     * Goes on with [request] from another server if nothing comes for a while and the one it is from is gone. Left to
-     * itself, the player can take a minute to give up on that one.
+     * Goes on with [request] from another server if the one it is from is gone. Left to itself, the player can take a
+     * minute to give up on that one. Asks once nothing has come for a while, or at once if something has [failed]: often
+     * there are still some seconds to play by then, and the picture doesn't have to stop for it.
      */
-    private fun lookElsewhere(request: Request) {
+    private fun lookElsewhere(request: Request, failed: Boolean = false) {
         val served = request.served?.takeIf { it.elsewhere } ?: return
-        fun waiting() = current === request && _state.value is State.Buffering
+        // What fails is tried again and again, which mustn't keep the question from being answered.
+        if (elsewhereAsked?.isActive == true) return
         elsewhereJob?.cancel()
         elsewhereJob = scope.launch {
-            do {
-                delay(LOOK_ELSEWHERE_MILLIS)
-                if (!waiting()) return@launch
-            } while (!served.moved())
-            if (waiting()) playElsewhere(request)
+            var atOnce = failed
+            fun wanted() = current === request && (atOnce || _state.value is State.Buffering)
+            while (true) {
+                if (!atOnce) delay(LOOK_ELSEWHERE_MILLIS)
+                if (!wanted()) return@launch
+                if (hasMoved(served)) break
+                atOnce = false
+            }
+            if (wanted()) playElsewhere(request)
         }
+    }
+
+    private suspend fun hasMoved(served: ServedStream): Boolean {
+        elsewhereAsked = currentCoroutineContext().job
+        return served.moved().also { elsewhereAsked = null }
     }
 
     /**
@@ -727,7 +753,7 @@ class PlayerController(
         _state.value = State.Buffering(request.title)
         elsewhereJob?.cancel()
         elsewhereJob = scope.launch {
-            val moved = served.moved()
+            val moved = hasMoved(served)
             if (current !== request) return@launch
             if (moved) playElsewhere(request) else _state.value = failure
         }

@@ -20,6 +20,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 import org.junit.After
@@ -57,8 +58,8 @@ class PlayerElsewhereTest {
         second.close()
     }
 
-    /** The channel at each of the [servers]. The next one is used once [gone] says so. */
-    private class Channel(private val servers: List<FakeHttpServer>, private val gone: Boolean = true) : ServedStream {
+    /** The channel at each of the [servers]. The next one is used once [gone] says so, which takes [asking] milliseconds. */
+    private class Channel(private val servers: List<FakeHttpServer>, private val gone: Boolean = true, private val asking: Long = 0) : ServedStream {
         private var at = 0
         var questions = 0
             private set
@@ -72,6 +73,7 @@ class PlayerElsewhereTest {
 
         override suspend fun moved(): Boolean {
             questions++
+            delay(asking)
             if (!gone || at == servers.lastIndex) return false
             at++
             return true
@@ -104,6 +106,25 @@ class PlayerElsewhereTest {
         assertThat(waited).isAtLeast(3_900)
         assertThat(waited).isLessThan(6_000)
         assertThat(errors()).isEmpty()
+    }
+
+    @Test
+    fun `one that turns the channel down isn't waited for`() {
+        answer = { Response(503, "") }
+        play(Channel(listOf(first, second)))
+        assertThat(until("the second server") { second.requests.isNotEmpty() }).isLessThan(1_500)
+        assertThat(errors()).isEmpty()
+    }
+
+    /** The channel is asked for again every other second or so. */
+    @Test
+    fun `what fails meanwhile doesn't put the answer off`() {
+        answer = { Response(503, "") }
+        val channel = Channel(listOf(first, second), asking = 6_000)
+        play(channel)
+        assertThat(until("the second server") { second.requests.isNotEmpty() }).isLessThan(8_000)
+        assertThat(first.requests.size).isAtLeast(2)
+        assertThat(channel.questions).isEqualTo(1)
     }
 
     @Test
