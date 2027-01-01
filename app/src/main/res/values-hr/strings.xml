@@ -395,6 +395,7 @@
     <string name="onboarding_playlist_url">URL playliste</string>
     <string name="onboarding_portal_url">URL portala</string>
     <string name="onboarding_server_help">Na primjer http://example.com:8080 — zalijepite cijeli redak od svog pružatelja usluge ako je lakše, dodatni dijelovi bit će uklonjeni.</string>
+    <string name="onboarding_servers_help">Više poslužitelja za istu prijavu? Unesite ih sve, odvojene razmakom ili zarezom. Ako jedan ne odgovara, OpenTV nastavlja sa sljedećim.</string>
     <string name="onboarding_playlist_help">http poveznica do vaše .m3u ili .m3u8 datoteke ili file:// putanja do datoteke na ovom uređaju.</string>
     <string name="onboarding_playlist_choose">Odaberi datoteku playliste</string>
     <string name="onboarding_playlist_folder_note">Ovdje se prikazuju playliste kopirane u ovu mapu:\n%1$s</string>

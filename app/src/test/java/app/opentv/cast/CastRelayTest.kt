@@ -110,7 +110,7 @@ class CastRelayTest {
         provider.server.close()
     }
 
-    private fun relay(path: String, userAgent: String = "OpenTVTest/1", renew: ((CastRelay) -> CastRelay.Upstream?)? = null) =
+    private fun relay(path: String, userAgent: String = "OpenTVTest/1", renew: ((CastRelay, Boolean) -> CastRelay.Upstream?)? = null) =
         CastRelay(http, provider.base + path, mapOf("User-Agent" to userAgent), "127.0.0.1", InetAddress.getByName("127.0.0.1"), renew = renew).also { relays += it }
 
     /** Fetches as a Chromecast would: no special headers. */
@@ -188,7 +188,7 @@ class CastRelayTest {
         provider.dropLiveAfterBytes = ts.size
         provider.once = true
         var asked = 0
-        val relay = relay("/live/u/p/link0.ts") {
+        val relay = relay("/live/u/p/link0.ts") { _, _ ->
             CastRelay.Upstream("${provider.base}/live/u/p/link${++asked}.ts", mapOf("User-Agent" to "OpenTVTest/1"))
         }
         val started = relay.start()
@@ -196,6 +196,22 @@ class CastRelayTest {
         assertThat(provider.requests.filter { it.startsWith("/live/") }.take(3))
             .containsExactly("/live/u/p/link0.ts", "/live/u/p/link1.ts", "/live/u/p/link2.ts").inOrder()
         assertThat(relay.upstreamFailed).isFalse()
+    }
+
+    /** One that is asked for its address looks for another server only if the last had nothing. */
+    @Test
+    fun `it says whether the connection before has brought anything`() {
+        provider.dropLiveAfterBytes = 600_000
+        val told = CopyOnWriteArrayList<Boolean>()
+        val relay = relay("/live/u/p/1.ts") { _, failed ->
+            told += failed
+            CastRelay.Upstream("${provider.base}/live/u/p/1.ts", mapOf("User-Agent" to "OpenTVTest/1"))
+        }
+        relay.start()
+        until("opened again") { provider.liveConnections >= 2 }
+        provider.webPage = true
+        until("nothing came") { true in told }
+        assertThat(told.first()).isFalse()
     }
 
     @Test

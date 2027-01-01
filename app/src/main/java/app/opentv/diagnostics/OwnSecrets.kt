@@ -7,13 +7,14 @@ package app.opentv.diagnostics
 
 import android.net.Uri
 import app.opentv.core.ServiceLocator
+import app.opentv.data.model.servers
 import kotlinx.coroutines.flow.first
 
 /** Whatever this viewer has told the app that leads to them or to their provider, see [CrashWords.withoutSecrets]. */
 internal suspend fun ServiceLocator.Graph.ownSecrets(): Set<String> {
     val sources = database.sources().observeAll().first()
     val nfs = settings.nfs.value
-    val addresses = sources.flatMap { listOf(it.url, it.epgUrl) } + database.epgFeeds().all().filterNot { it.builtIn }.map { it.url }
+    val addresses = sources.flatMap { it.servers + it.epgUrl } + database.epgFeeds().all().filterNot { it.builtIn }.map { it.url }
     val typedIn = sources.flatMap {
         listOf(it.name, it.username, it.password, it.macAddress, it.authToken, it.accountToken, it.serverUserId, it.serverId)
     } + listOf(settings.smbHost.value, settings.smbUser.value, settings.smbPassword.value, nfs.host, nfs.export)

@@ -387,6 +387,7 @@
     <string name="onboarding_playlist_url">재생 목록 URL</string>
     <string name="onboarding_portal_url">포털 URL</string>
     <string name="onboarding_server_help">예: http://example.com:8080 - 편한 경우 공급자가 제공한 전체 내용을 그대로 붙여넣어도 됩니다. 불필요한 부분은 자동으로 제거됩니다.</string>
+    <string name="onboarding_servers_help">같은 로그인에 서버가 여러 개인가요? 공백이나 쉼표로 구분해 모두 입력하세요. 하나가 응답하지 않으면 OpenTV가 다음 서버로 넘어갑니다.</string>
     <string name="onboarding_playlist_help">.m3u 또는 .m3u8 파일의 http 링크 또는 이 기기에 저장된 파일의 file:// 경로입니다.</string>
     <string name="onboarding_playlist_choose">재생 목록 파일 선택</string>
     <string name="onboarding_playlist_folder_note">이 폴더에 복사한 재생 목록이 여기에 표시됩니다:\n%1$s</string>

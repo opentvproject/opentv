@@ -31,6 +31,7 @@ import org.robolectric.shadows.ShadowSystemClock
 import java.io.File
 import java.time.Duration
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 
 /** Recording a channel whose provider breaks off again and again. */
@@ -358,6 +359,28 @@ class RecordingServiceTest {
             runBlocking { graph.recordingRepository.delete(id) }
             service!!.destroy()
         }
+    }
+
+    /** Nobody is there to do something about a server that is down when it begins, or that goes down meanwhile. */
+    @Test
+    fun `it goes on at another of the provider's servers`() = runBlocking<Unit> {
+        // Only the second server is there for the first two parts, and after that only the first.
+        val parts = AtomicInteger()
+        fun panel(request: FakeHttpServer.Request) = when {
+            request.path.endsWith("/7.ts") && parts.get() < 4 -> FakeHttpServer.Response(200, picture(parts.incrementAndGet()))
+            request.path.startsWith("/live/") -> FakeHttpServer.Response(503)
+            else -> FakeHttpServer.Response(200, """{"user_info":{"auth":1}}""")
+        }
+        FakeHttpServer { request -> if (parts.get() < 2) panel(request) else FakeHttpServer.Response(502) }.use { second ->
+            answer = { _, request -> if (parts.get() < 2) FakeHttpServer.Response(502) else panel(request) }
+            val provider = graph.sourceRepository.save(
+                Source(name = "Harbour", kind = SourceKind.XTREAM, url = "${server.url} ${second.url}", username = "ann", password = "x"),
+            ).also { sources += it }
+            record("${server.url}/live/ann/x/7.ts", sourceId = provider)
+            until("all four parts") { file.length() == 4 * 600_000L }
+            assertThat(stop().status).isEqualTo(RecordingStatus.COMPLETED)
+        }
+        assertThat(saved()).containsExactly(1, 2, 3, 4).inOrder()
     }
 
     @Test

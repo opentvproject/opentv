@@ -391,6 +391,7 @@
     <string name="onboarding_playlist_url">URL λίστας αναπαραγωγής</string>
     <string name="onboarding_portal_url">URL πύλης</string>
     <string name="onboarding_server_help">Για παράδειγμα http://example.com:8080 — επικολλήστε ολόκληρη τη γραμμή από τον πάροχό σας αν είναι πιο εύκολο, τα επιπλέον στοιχεία θα αφαιρεθούν.</string>
+    <string name="onboarding_servers_help">Πολλοί διακομιστές για τα ίδια στοιχεία σύνδεσης; Εισαγάγετέ τους όλους, με κενό ή κόμμα ανάμεσα. Αν κάποιος δεν απαντά, το OpenTV συνεχίζει με τον επόμενο.</string>
     <string name="onboarding_playlist_help">Ο σύνδεσμος http προς το αρχείο .m3u ή .m3u8 σας, ή μια διαδρομή file:// προς αρχείο σε αυτή τη συσκευή.</string>
     <string name="onboarding_playlist_choose">Επιλογή αρχείου λίστας αναπαραγωγής</string>
     <string name="onboarding_playlist_folder_note">Εδώ εμφανίζονται οι λίστες αναπαραγωγής που αντιγράφονται σε αυτόν τον φάκελο:\n%1$s</string>

@@ -391,6 +391,7 @@
     <string name="onboarding_playlist_url">प्लेलिस्ट URL</string>
     <string name="onboarding_portal_url">पोर्टल URL</string>
     <string name="onboarding_server_help">उदाहरण के लिए http://example.com:8080 — अगर आसान हो तो अपने प्रदाता की पूरी लाइन पेस्ट करें, अतिरिक्त हिस्से अपने आप हट जाएंगे।</string>
+    <string name="onboarding_servers_help">एक ही लॉगिन के लिए कई सर्वर? सभी दर्ज करें, बीच में स्पेस या कॉमा लगाकर। अगर कोई जवाब न दे, तो OpenTV अगले सर्वर पर चला जाता है।</string>
     <string name="onboarding_playlist_help">आपकी .m3u या .m3u8 फ़ाइल का http लिंक, या इस डिवाइस पर मौजूद फ़ाइल का file:// पाथ।</string>
     <string name="onboarding_playlist_choose">प्लेलिस्ट फ़ाइल चुनें</string>
     <string name="onboarding_playlist_folder_note">इस फ़ोल्डर में कॉपी की गई प्लेलिस्ट यहाँ दिखती हैं:\n%1$s</string>

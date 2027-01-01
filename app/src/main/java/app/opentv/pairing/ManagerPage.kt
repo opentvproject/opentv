@@ -87,7 +87,7 @@ object ManagerPage {
           #status { position:fixed; left:50%; bottom:18px; transform:translateX(-50%) translateY(120%);
                     max-width:90%; padding:11px 18px; border-radius:11px; font-size:.9rem; font-weight:600;
                     background:var(--surface2); border:1px solid var(--line); color:var(--text);
-                    transition:transform .25s ease; z-index:20; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+                    transition:transform .25s ease; z-index:20; box-shadow:0 8px 24px rgba(0,0,0,.4); white-space:pre-line; }
           #status.show { transform:translateX(-50%) translateY(0); }
           #status.ok { border-color:var(--ok); color:var(--ok); }
           #status.err { border-color:var(--err); color:#ffc9c9; }
@@ -138,6 +138,7 @@ object ManagerPage {
                   <input id="provName" placeholder="My provider" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
                 <label class="field"><span id="provUrlLabel">Server address</span>
                   <input id="provUrl" placeholder="http://example.com:8080" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+                <p class="hint" id="provUrlHint">Several servers for the same login? Enter them all, with a space or a comma between them.</p>
                 <label class="field" id="provUserField"><span>Username</span>
                   <input id="provUser" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
                 <label class="field" id="provPassField"><span>Password</span>
@@ -210,7 +211,8 @@ object ManagerPage {
             s.textContent = msg;
             s.className = 'show ' + (kind || '');
             if (statusTimer) clearTimeout(statusTimer);
-            statusTimer = setTimeout(function(){ s.className = kind || ''; }, 2600);
+            // As long as it takes to read.
+            statusTimer = setTimeout(function(){ s.className = kind || ''; }, Math.max(2600, msg.length * 60));
           }
 
           function withToken(path){ return path + (path.indexOf('?') >= 0 ? '&' : '?') + 't=' + encodeURIComponent(token); }
@@ -516,6 +518,7 @@ object ManagerPage {
             el('provUserField').hidden = (k !== 'xtream' && !server);
             el('provPassField').hidden = (k !== 'xtream' && !server);
             el('provMacField').hidden = (k !== 'stalker');
+            el('provUrlHint').hidden = (k !== 'xtream');
             var address = {
               m3u: ['Playlist URL', 'http://example.com/playlist.m3u'],
               stalker: ['Portal URL', 'http://portal.example.com:80/c'],
@@ -526,6 +529,7 @@ object ManagerPage {
           }
           el('provKind').addEventListener('change', syncProvFields);
           syncProvFields();
+          ${PairingPage.onOneLine("el('provUrl')")}
 
           function provBody(){
             return { kind: provType(), name: el('provName').value.trim(), url: el('provUrl').value.trim(),

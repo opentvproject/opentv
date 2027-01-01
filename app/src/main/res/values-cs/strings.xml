@@ -399,6 +399,7 @@
     <string name="onboarding_playlist_url">URL adresa playlistu</string>
     <string name="onboarding_portal_url">URL adresa portálu</string>
     <string name="onboarding_server_help">Například http://priklad.cz:8080 — pokud je to jednodušší, vložte celý řádek od svého poskytovatele, přebytečné části se ořežou.</string>
+    <string name="onboarding_servers_help">Více serverů pro stejné přihlášení? Zadejte je všechny a oddělte je mezerou nebo čárkou. Když některý neodpovídá, OpenTV pokračuje s dalším.</string>
     <string name="onboarding_playlist_help">Odkaz http na váš soubor .m3u nebo .m3u8, případně cesta file:// k souboru uloženému v tomto zařízení.</string>
     <string name="onboarding_playlist_choose">Vybrat soubor s playlistem</string>
     <string name="onboarding_playlist_folder_note">Zde se zobrazí playlisty zkopírované do této složky:\n%1$s</string>

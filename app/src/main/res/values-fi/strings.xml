@@ -391,6 +391,7 @@
     <string name="onboarding_playlist_url">Soittolistan URL-osoite</string>
     <string name="onboarding_portal_url">Portaalin URL-osoite</string>
     <string name="onboarding_server_help">Esimerkiksi http://esimerkki.com:8080 — liitä koko rivi palveluntarjoajaltasi, jos se on helpompaa, ylimääräiset osat karsitaan pois.</string>
+    <string name="onboarding_servers_help">Useita palvelimia samalle kirjautumiselle? Anna ne kaikki välilyönnillä tai pilkulla erotettuina. Jos yksi ei vastaa, OpenTV jatkaa seuraavalla.</string>
     <string name="onboarding_playlist_help">http-linkki .m3u- tai .m3u8-tiedostoosi tai file://-polku tällä laitteella olevaan tiedostoon.</string>
     <string name="onboarding_playlist_choose">Valitse soittolistatiedosto</string>
     <string name="onboarding_playlist_folder_note">Tähän kansioon kopioidut soittolistat näkyvät tässä:\n%1$s</string>

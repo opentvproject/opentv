@@ -391,6 +391,7 @@
     <string name="onboarding_playlist_url">Lejátszási lista URL</string>
     <string name="onboarding_portal_url">Portál URL</string>
     <string name="onboarding_server_help">Például http://example.com:8080 — ha egyszerűbb, illessze be a teljes sort a szolgáltatójától, a felesleges részeket a rendszer eltávolítja.</string>
+    <string name="onboarding_servers_help">Több szerver ugyanahhoz a belépéshez? Írja be mindet, szóközzel vagy vesszővel elválasztva. Ha az egyik nem válaszol, az OpenTV a következővel folytatja.</string>
     <string name="onboarding_playlist_help">A http hivatkozás az .m3u vagy .m3u8 fájljához, vagy egy file:// útvonal egy ezen a készüléken tárolt fájlhoz.</string>
     <string name="onboarding_playlist_choose">Lejátszásilista-fájl kiválasztása</string>
     <string name="onboarding_playlist_folder_note">Itt jelennek meg az ebbe a mappába másolt lejátszási listák:\n%1$s</string>

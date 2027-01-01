@@ -387,6 +387,7 @@
     <string name="onboarding_playlist_url">URL playlist</string>
     <string name="onboarding_portal_url">URL portal</string>
     <string name="onboarding_server_help">Contoh http://example.com:8080 — tempelkan saja seluruh baris dari penyedia Anda jika lebih mudah, bagian tambahan akan dipangkas.</string>
+    <string name="onboarding_servers_help">Ada beberapa server untuk login yang sama? Masukkan semuanya, dipisahkan dengan spasi atau koma. Jika salah satu tidak merespons, OpenTV lanjut dengan yang berikutnya.</string>
     <string name="onboarding_playlist_help">Tautan http ke file .m3u atau .m3u8 Anda, atau jalur file:// ke file di perangkat ini.</string>
     <string name="onboarding_playlist_choose">Pilih file playlist</string>
     <string name="onboarding_playlist_folder_note">Playlist yang disalin ke folder ini muncul di sini:\n%1$s</string>

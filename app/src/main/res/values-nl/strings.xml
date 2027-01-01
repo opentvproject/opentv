@@ -391,6 +391,7 @@
     <string name="onboarding_playlist_url">Afspeellijst-URL</string>
     <string name="onboarding_portal_url">Portaal-URL</string>
     <string name="onboarding_server_help">Bijvoorbeeld http://example.com:8080 — plak de hele regel van je provider als dat makkelijker is, extra onderdelen worden verwijderd.</string>
+    <string name="onboarding_servers_help">Meerdere servers voor dezelfde login? Vul ze allemaal in, met een spatie of komma ertussen. Als er een niet antwoordt, gaat OpenTV verder met de volgende.</string>
     <string name="onboarding_playlist_help">De http-link naar je .m3u- of .m3u8-bestand, of een file://-pad naar een bestand op dit apparaat.</string>
     <string name="onboarding_playlist_choose">Afspeellijstbestand kiezen</string>
     <string name="onboarding_playlist_folder_note">Afspeellijsten die naar deze map worden gekopieerd, verschijnen hier:\n%1$s</string>

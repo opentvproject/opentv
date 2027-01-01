@@ -387,6 +387,7 @@
     <string name="onboarding_playlist_url">URL danh sách phát</string>
     <string name="onboarding_portal_url">URL cổng</string>
     <string name="onboarding_server_help">Ví dụ http://example.com:8080 — dán cả dòng từ nhà cung cấp của bạn nếu dễ hơn, phần thừa sẽ được cắt bỏ.</string>
+    <string name="onboarding_servers_help">Có nhiều máy chủ cho cùng một thông tin đăng nhập? Hãy nhập tất cả, cách nhau bằng dấu cách hoặc dấu phẩy. Nếu một máy chủ không phản hồi, OpenTV sẽ chuyển sang máy chủ tiếp theo.</string>
     <string name="onboarding_playlist_help">Liên kết http đến tệp .m3u hoặc .m3u8 của bạn, hoặc đường dẫn file:// đến tệp trên thiết bị này.</string>
     <string name="onboarding_playlist_choose">Chọn tệp danh sách phát</string>
     <string name="onboarding_playlist_folder_note">Danh sách phát được sao chép vào thư mục này sẽ hiện ở đây:\n%1$s</string>

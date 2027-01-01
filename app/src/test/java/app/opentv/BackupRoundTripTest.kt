@@ -19,6 +19,7 @@ import app.opentv.data.model.Reminder
 import app.opentv.data.model.SeriesRule
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.model.servers
 import app.opentv.data.model.StremioAddon
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.EpgRepository
@@ -506,6 +507,26 @@ class BackupRoundTripTest {
     }
 
     @Test
+    fun `all the servers of a provider come along, and any of them says which one it is`() {
+        val provider = Source(
+            name = "Harbour", kind = SourceKind.XTREAM, url = "http://one.example.invalid",
+            otherUrls = "http://u:p@two.example.invalid:8080\nhttp://three.example.invalid", username = "ann", password = "x",
+        )
+        val with = BackupCodec.exportSource(provider, includeCredentials = true)
+        assertThat(BackupCodec.restoreSource(with)).isEqualTo(provider)
+        val without = BackupCodec.exportSource(provider, includeCredentials = false)
+        assertThat(without.otherUrls).isEqualTo("http://two.example.invalid:8080\nhttp://three.example.invalid")
+        // A backup from before there could be several.
+        assertThat(BackupCodec.restoreSource(with.copy(otherUrls = null)).servers).containsExactly("http://one.example.invalid")
+
+        val single = provider.copy(url = "http://three.example.invalid", otherUrls = null)
+        assertThat(BackupCodec.sameProvider(single, with)).isTrue()
+        assertThat(BackupCodec.sameProvider(single, without)).isTrue()
+        assertThat(BackupCodec.sameProvider(single.copy(username = "bob"), with)).isFalse()
+        assertThat(BackupCodec.sameProvider(single.copy(url = "http://four.example.invalid"), with)).isFalse()
+    }
+
+    @Test
     fun `provider playlist addresses are still cut to the server`() {
         listOf(
             "http://host.invalid:8080/get.php?username=u&password=p&type=m3u_plus",
@@ -533,7 +554,7 @@ class BackupRoundTripTest {
     @Test
     fun `device-only settings stay on the device`() {
         val tuner = mapOf("antenna_region_3" to "North", "delayed_tuner_guides" to setOf("box/1"), "idle_antenna_guide" to true)
-        val raw = tuner + mapOf<String, Any?>("last_channel_id" to 42L, "app_mode" to "TV", ZAP to 0, "vod_synced_at:3" to 1L)
+        val raw = tuner + mapOf<String, Any?>("last_channel_id" to 42L, "app_mode" to "TV", ZAP to 0, "vod_synced_at:3" to 1L, "server_in_use:3" to "http://two.example")
         assertThat(BackupCodec.exportPreferences(raw, includeSecrets = true).keys).containsExactly(ZAP)
     }
 

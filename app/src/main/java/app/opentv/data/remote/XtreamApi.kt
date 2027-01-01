@@ -5,6 +5,7 @@
  */
 package app.opentv.data.remote
 
+import android.os.SystemClock
 import app.opentv.data.parser.GuideAddresses
 import android.util.Log
 import app.opentv.data.model.Category
@@ -14,12 +15,16 @@ import app.opentv.data.model.Movie
 import app.opentv.data.model.Series
 import app.opentv.data.model.Source
 import app.opentv.data.model.StreamKind
+import app.opentv.data.model.servers
 import app.opentv.data.parser.RadioMarks
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import kotlin.coroutines.resume
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.DecodeSequenceMode
@@ -32,10 +37,13 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.decodeToSequence
 import kotlinx.serialization.json.jsonObject
+import okhttp3.Call
+import okhttp3.Callback
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 import okhttp3.ResponseBody
 import okio.ByteString.Companion.decodeHex
 
@@ -56,7 +64,10 @@ import okio.ByteString.Companion.decodeHex
 class XtreamApi(
     private val http: OkHttpClient,
     private val json: Json = Json { ignoreUnknownKeys = true; isLenient = true },
+    serversInUse: ProviderServers.Memory = ProviderServers.forNow(),
 ) {
+    /** Which server is asked, of a provider that has several. What is made for storing always has the address of the first. */
+    val servers = ProviderServers(serversInUse, clock = SystemClock::elapsedRealtime, ::letsIn)
 
     /**
      * @param refused the panel turned the credentials down (HTTP 401/403, or `auth: 0`) — asking
@@ -73,7 +84,12 @@ class XtreamApi(
 
     /** Verifies credentials and returns the account's expiry, if the panel reports one. */
     suspend fun authenticate(source: Source): AccountInfo = withContext(Dispatchers.IO) {
-        val body = getJson(source, action = null).jsonObject
+        fromServerInUse(source) { account(parsed(opened(http, it, action = null).use { answer -> answer.body.string() })) }
+    }
+
+    /** What the panel says about the account. Throws if it doesn't let the viewer in. */
+    private fun account(answer: JsonElement): AccountInfo {
+        val body = answer.jsonObject
         val userInfo = body["user_info"]?.jsonObjectOrNull
             ?: throw XtreamException("The server did not return account information.")
 
@@ -85,7 +101,7 @@ class XtreamApi(
             throw XtreamException("Username or password rejected by the server.")
         }
 
-        AccountInfo(
+        return AccountInfo(
             username = userInfo["username"].asStringOrNull,
             expiryMillis = userInfo["exp_date"].asLongOrNull?.times(1000),
             maxConnections = userInfo["max_connections"].asIntOrNull,
@@ -447,7 +463,7 @@ class XtreamApi(
     }
 
     private fun xmltvUrl(source: Source, prevDays: Int?, nextDays: Int?): HttpUrl =
-        endpoint(source, "xmltv.php").newBuilder()
+        endpoint(servers.inUse(source), "xmltv.php").newBuilder()
             .addQueryParameter("username", source.username.orEmpty())
             .addQueryParameter("password", source.password.orEmpty())
             .apply {
@@ -468,11 +484,44 @@ class XtreamApi(
 
     // ---- Plumbing ------------------------------------------------------------------------
 
-    private fun getJson(
-        source: Source,
-        action: String?,
-        extra: (HttpUrl.Builder) -> Unit = {},
-    ): JsonElement = answer(http, source, action, extra) { parsed(it.string()) }
+    private suspend fun getJson(source: Source, action: String, extra: (HttpUrl.Builder) -> Unit = {}): JsonElement =
+        fromServerInUse(source) { server -> parsed(opened(http, server, action, extra).use { it.body.string() }) }
+
+    /**
+     * Asks the server in use. If that fails because it is gone, and the provider has another one that isn't, asks that
+     * as well. [ask] must not have done anything with the answer yet when it throws.
+     */
+    private suspend inline fun <T> fromServerInUse(source: Source, ask: (server: Source) -> T): T {
+        var server = servers.inUse(source)
+        var left = source.servers.size
+        while (true) {
+            try {
+                return ask(server)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (--left == 0 || !servers.goOn(source, server.url)) throw e
+                server = servers.inUse(source)
+            }
+        }
+    }
+
+    /** Whether the server at [Source.url] answers and takes the login. It isn't given long: there are others. */
+    private suspend fun letsIn(source: Source): Boolean {
+        val url = runCatching { accountUrl(source).build() }.getOrNull() ?: return false
+        val client = http.newBuilder().connectTimeout(CONNECT_SECONDS, TimeUnit.SECONDS).callTimeout(ANSWER_SECONDS, TimeUnit.SECONDS).build()
+        val call = client.newCall(request(source, url))
+        return suspendCancellableCoroutine { waiting ->
+            waiting.invokeOnCancellation { call.cancel() }
+            call.enqueue(object : Callback {
+                override fun onFailure(call: Call, e: IOException) = waiting.resume(false)
+
+                override fun onResponse(call: Call, response: Response) = waiting.resume(
+                    runCatching { response.use { if (it.isSuccessful) account(parsed(it.body.string())) else null } }.getOrNull() != null,
+                )
+            })
+        }
+    }
 
     /**
      * Hands over the rows of a list one after the other, while the rest is still on its way. A large
@@ -493,7 +542,8 @@ class XtreamApi(
         val inCategory = { url: HttpUrl.Builder ->
             if (categoryId != null) url.addQueryParameter("category_id", categoryId)
         }
-        answer(lists, source, action, inCategory) { body ->
+        fromServerInUse(source) { opened(lists, it, action, inCategory) }.use { answer ->
+            val body = answer.body
             if (body.isArray()) {
                 val rows = orNoCatalogue {
                     json.decodeToSequence(body.byteStream(), JsonElement.serializer(), DecodeSequenceMode.ARRAY_WRAPPED).iterator()
@@ -531,36 +581,37 @@ class XtreamApi(
         )
     }
 
-    /** Asks the panel, and lets [read] have its answer. Throws if it turns the request down. */
-    private inline fun <T> answer(
+    /** The panel's answer, to be closed once it has been read. Throws if it turns the request down. */
+    private fun opened(
         client: OkHttpClient,
         source: Source,
         action: String?,
-        extra: (HttpUrl.Builder) -> Unit,
-        read: (ResponseBody) -> T,
-    ): T {
-        val builder = endpoint(source, "player_api.php").newBuilder()
-            .addQueryParameter("username", source.username.orEmpty())
-            .addQueryParameter("password", source.password.orEmpty())
-        if (action != null) builder.addQueryParameter("action", action)
-        extra(builder)
-
-        client.newCall(request(source, builder.build())).execute().use { response ->
-            if (!response.isSuccessful) {
-                // Only a 404 is worth a second request: it is the one code that means two
-                // different things, and only the address itself can tell them apart.
-                val rootStatus = if (response.code == 404) probeAddress(source) else null
-                throw XtreamException(
-                    describeHttpFailure(response.code, rootStatus),
-                    refused = response.code == 401 || response.code == 403,
-                    // The address answers but this action does not exist there. A 404 with the
-                    // address down or unreachable is a dead provider, not a missing action.
-                    notOffered = response.code == 404 && rootStatus != null && rootStatus < 500,
-                )
-            }
-            return read(response.body)
+        extra: (HttpUrl.Builder) -> Unit = {},
+    ): Response {
+        val url = accountUrl(source).apply { if (action != null) addQueryParameter("action", action) }.also(extra).build()
+        // With another to turn to, one that doesn't pick up isn't waited for as long.
+        val patient = source.otherUrls == null
+        val asking = if (patient) client else client.newBuilder().connectTimeout(CONNECT_SECONDS, TimeUnit.SECONDS).build()
+        val response = asking.newCall(request(source, url)).execute()
+        if (response.isSuccessful) return response
+        response.use {
+            // Only a 404 is worth a second request: it is the one code that means two
+            // different things, and only the address itself can tell them apart.
+            val rootStatus = if (response.code == 404) probeAddress(source) else null
+            throw XtreamException(
+                describeHttpFailure(response.code, rootStatus),
+                refused = response.code == 401 || response.code == 403,
+                // The address answers but this action does not exist there. A 404 with the
+                // address down or unreachable is a dead provider, not a missing action.
+                notOffered = response.code == 404 && rootStatus != null && rootStatus < 500,
+            )
         }
     }
+
+    /** The panel's script with the login, which by itself asks for the account. */
+    private fun accountUrl(source: Source): HttpUrl.Builder = endpoint(source, "player_api.php").newBuilder()
+        .addQueryParameter("username", source.username.orEmpty())
+        .addQueryParameter("password", source.password.orEmpty())
 
     /**
      * Asks the bare address how it is doing, so a 404 can be told apart from a dead provider.
@@ -655,6 +706,12 @@ class XtreamApi(
  * that shows some of them reads its own again. With fewer at a time, that is most of the work.
  */
 internal const val ROWS_AT_A_TIME = 4_000
+
+/** How long a server has to pick up, if there are others. */
+private const val CONNECT_SECONDS = 5L
+
+/** How long it has to let us in, when it is one of several that are asked. */
+private const val ANSWER_SECONDS = 8L
 
 /** What some panels put in front of their answer, to say that it is in UTF-8. */
 private val UTF8_MARK = "efbbbf".decodeHex()

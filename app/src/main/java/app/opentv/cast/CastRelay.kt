@@ -65,8 +65,8 @@ class CastRelay(
     private val advertisedHost: String,
     private val bindAddress: InetAddress? = null,
     private val port: Int = 0,
-    /** Asks where a live channel is to be had now, if its address may not work a second time. Blocks. */
-    private val renew: ((CastRelay) -> Upstream?)? = null,
+    /** Asks where a live channel is to be had now, if its address may not work a second time. Is told whether that has failed. Blocks. */
+    private val renew: ((asking: CastRelay, failed: Boolean) -> Upstream?)? = null,
     /** The television it is for, if that has DLNA. Null for Google Cast. */
     private val tv: DlnaControls? = null,
     /** Where to begin in a film that comes in pieces, for a television that gets those as one stream. */
@@ -267,7 +267,7 @@ class CastRelay(
             var got = 0L
             val began = System.nanoTime()
             try {
-                val r = response ?: reopen()
+                val r = response ?: reopen(reopening.failures > 0)
                 response = null
                 r.use {
                     if (!it.isSuccessful) throw IOException("The provider answered ${it.code}")
@@ -301,8 +301,8 @@ class CastRelay(
         }
     }
 
-    private fun reopen(): Response {
-        if (renew != null) upstream = renew.invoke(this) ?: throw IOException("The provider gave no address")
+    private fun reopen(failed: Boolean): Response {
+        if (renew != null) upstream = renew.invoke(this, failed) ?: throw IOException("The provider gave no address")
         return open(upstream.url, null)
     }
 
@@ -386,7 +386,7 @@ class CastRelay(
                 remux = { _, _ -> throw HlsPlaylist.Unsupported("The sound comes separately") },
             )
             try {
-                val list = next ?: mediaList(listIn(reopen()))
+                val list = next ?: mediaList(listIn(reopen(patience.failures > 0)))
                 next = null
                 capture.run(list)
                 if (isFilm && !stopped) {

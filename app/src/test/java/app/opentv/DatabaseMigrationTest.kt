@@ -89,6 +89,7 @@ class DatabaseMigrationTest {
         OpenTvDatabase.MIGRATION_17_18,
         OpenTvDatabase.MIGRATION_18_19,
         OpenTvDatabase.MIGRATION_19_20,
+        OpenTvDatabase.MIGRATION_20_21,
     )
 
     /** A v2 database with the things a user would miss if the upgrade wiped them. */
@@ -322,6 +323,26 @@ class DatabaseMigrationTest {
             listOf("1", "0", "0", "Guide download failed (HTTP 404).", "5"),
             listOf("0", "0", "0", "", "5"),
         ).inOrder()
+        db.close()
+    }
+
+    @Test
+    fun `a provider has the one server it had when several become possible`() {
+        helper.createDatabase(databaseName, 20).apply {
+            execSQL(
+                "INSERT INTO sources (id, name, kind, url, username, password, userAgent, liveFormat, enabled, lastCatalogSyncMillis) " +
+                    "VALUES (3, 'Harbour', 'XTREAM', 'http://one.example', 'ann', 'x', 'OpenTV/1.0', 'AUTO', 1, 5)",
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(databaseName, 21, true, OpenTvDatabase.MIGRATION_20_21)
+        db.query("SELECT url, otherUrls, username, lastCatalogSyncMillis FROM sources WHERE id = 3").use {
+            assertThat(it.moveToFirst()).isTrue()
+            assertThat(it.getString(0)).isEqualTo("http://one.example")
+            assertThat(it.isNull(1)).isTrue()
+            assertThat(it.getString(2)).isEqualTo("ann")
+            assertThat(it.getInt(3)).isEqualTo(5)
+        }
         db.close()
     }
 }

@@ -391,6 +391,7 @@
     <string name="onboarding_playlist_url">URL della playlist</string>
     <string name="onboarding_portal_url">URL del portale</string>
     <string name="onboarding_server_help">Ad esempio http://example.com:8080 — se è più comodo, incolla l\'intera riga fornita dal tuo provider: le parti superflue verranno rimosse.</string>
+    <string name="onboarding_servers_help">Più server per lo stesso accesso? Inseriscili tutti, separati da uno spazio o da una virgola. Se uno non risponde, OpenTV continua con il successivo.</string>
     <string name="onboarding_playlist_help">Il link http al tuo file .m3u o .m3u8, oppure un percorso file:// a un file su questo dispositivo.</string>
     <string name="onboarding_playlist_choose">Scegli un file di playlist</string>
     <string name="onboarding_playlist_folder_note">Qui compaiono le playlist copiate in questa cartella:\n%1$s</string>

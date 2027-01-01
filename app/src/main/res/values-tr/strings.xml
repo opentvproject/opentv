@@ -391,6 +391,7 @@
     <string name="onboarding_playlist_url">Oynatma listesi URL\'si</string>
     <string name="onboarding_portal_url">Portal URL\'si</string>
     <string name="onboarding_server_help">Örneğin http://example.com:8080 — kolayınıza gelirse sağlayıcınızdan gelen tüm satırı yapıştırın, fazlalıklar otomatik temizlenir.</string>
+    <string name="onboarding_servers_help">Aynı giriş için birden fazla sunucu mu var? Hepsini, aralarına boşluk veya virgül koyarak girin. Biri yanıt vermezse OpenTV bir sonrakiyle devam eder.</string>
     <string name="onboarding_playlist_help">.m3u veya .m3u8 dosyanızın http bağlantısı ya da bu cihazdaki bir dosyanın file:// yolu.</string>
     <string name="onboarding_playlist_choose">Oynatma listesi dosyası seç</string>
     <string name="onboarding_playlist_folder_note">Bu klasöre kopyalanan oynatma listeleri burada görünür:\n%1$s</string>

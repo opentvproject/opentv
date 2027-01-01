@@ -395,6 +395,7 @@
     <string name="onboarding_playlist_url">URL playlist</string>
     <string name="onboarding_portal_url">URL portal</string>
     <string name="onboarding_server_help">De exemplu http://example.com:8080 — lipește întreaga linie de la furnizorul tău dacă e mai ușor, părțile în plus vor fi eliminate.</string>
+    <string name="onboarding_servers_help">Mai multe servere pentru aceleași date de conectare? Introdu-le pe toate, separate prin spațiu sau virgulă. Dacă unul nu răspunde, OpenTV continuă cu următorul.</string>
     <string name="onboarding_playlist_help">Linkul http către fișierul tău .m3u sau .m3u8 ori o cale file:// către un fișier de pe acest dispozitiv.</string>
     <string name="onboarding_playlist_choose">Alege un fișier playlist</string>
     <string name="onboarding_playlist_folder_note">Playlisturile copiate în acest folder apar aici:\n%1$s</string>

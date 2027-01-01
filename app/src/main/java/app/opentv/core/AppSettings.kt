@@ -11,6 +11,7 @@ import app.opentv.data.model.Channel
 import app.opentv.data.model.StreamKind
 import app.opentv.data.model.StremioAddon
 import app.opentv.data.parser.LanguageDetector
+import app.opentv.data.remote.ProviderServers
 import app.opentv.recording.NfsConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -1569,6 +1570,13 @@ class AppSettings private constructor(context: Context) {
         prefs.edit().putLong("$KEY_VOD_SYNCED_AT:$sourceId", value).apply()
     }
 
+    /** Of a provider with several servers, which is in use. One that is gone isn't asked first again each time the app starts. */
+    val serversInUse: ProviderServers.Memory = object : ProviderServers.Memory {
+        override fun get(sourceId: Long): String? = prefs.getString("$KEY_SERVER_IN_USE:$sourceId", null)
+
+        override fun set(sourceId: Long, server: String?) = prefs.edit().putString("$KEY_SERVER_IN_USE:$sourceId", server).apply()
+    }
+
     /** Forgets every source's VOD freshness stamp (and the old single stamp), so the next open re-syncs. */
     private fun SharedPreferences.Editor.clearVodSyncStamps(): SharedPreferences.Editor {
         prefs.all.keys.filter { it == KEY_VOD_SYNCED_AT || it.startsWith("$KEY_VOD_SYNCED_AT:") }
@@ -1753,6 +1761,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_SYNC_DEVICE_ID = "sync_device_id"
         private const val KEY_NAS_AUTO_SYNC = "nas_auto_sync"
         private const val KEY_VOD_SYNCED_AT = "vod_synced_at"
+        private const val KEY_SERVER_IN_USE = "server_in_use"
         private const val KEY_TMDB_KEY = "tmdb_api_key"
         private const val KEY_STREMIO_ADDONS = "stremio_addons"
         private const val KEY_EPG_SUGGESTION = "epg_suggestion"
@@ -1803,7 +1812,7 @@ class AppSettings private constructor(context: Context) {
         )
 
         /** Prefix-matched device-only keys (one entry per provider). */
-        val DEVICE_ONLY_PREFIXES: Set<String> = setOf("$KEY_VOD_SYNCED_AT:", KEY_ANTENNA_REGION)
+        val DEVICE_ONLY_PREFIXES: Set<String> = setOf("$KEY_VOD_SYNCED_AT:", "$KEY_SERVER_IN_USE:", KEY_ANTENNA_REGION)
 
         /** Keys that are secrets: carried only when the viewer asks for credentials in the file. */
         val SECRET_KEYS: Set<String> = setOf(KEY_SMB_PASS, KEY_TMDB_KEY, KEY_PIN_HASH)

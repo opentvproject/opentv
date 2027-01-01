@@ -10,6 +10,7 @@ import app.opentv.data.model.LiveStreamFormat
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.model.servers
 import app.opentv.data.repo.SourceRepository
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -110,6 +111,8 @@ data class BackupSource(
     val serverUserId: String? = null,
     /** The server's or tuner's own id: not a login, so it is always kept. */
     val serverId: String? = null,
+    /** The provider's other servers for the same login, one on each line. */
+    val otherUrls: String? = null,
 )
 
 /** One channel of a playlist, as the playlist described it. */
@@ -315,6 +318,7 @@ object BackupCodec {
             accountToken = source.accountToken,
             serverUserId = source.serverUserId,
             serverId = source.serverId,
+            otherUrls = source.otherUrls,
         )
         if (includeCredentials) return base
         // A tuner on the home network has no login to leave out.
@@ -334,6 +338,7 @@ object BackupCodec {
             // often has the login in its path or query (`get.php?username=…&password=…`), so only
             // the server part of it is kept — enough to recognise, not enough to sign in.
             url = if (source.kind == SourceKind.M3U) serverOnly(source.url) else stripUserInfo(source.url),
+            otherUrls = source.otherUrls?.lines()?.joinToString("\n", transform = ::stripUserInfo),
             epgUrl = source.epgUrl?.let(::guideAddressWithoutLogin),
             credentialsOmitted = true,
         )
@@ -493,6 +498,7 @@ object BackupCodec {
         accountToken = backup.accountToken,
         serverUserId = backup.serverUserId,
         serverId = backup.serverId,
+        otherUrls = backup.otherUrls,
     )
 
     /** Whether [existing] on this device is the provider [backup] describes, so it is reused. */
@@ -503,10 +509,14 @@ object BackupCodec {
             return existing.serverId == backup.serverId &&
                 (backup.serverUserId == null || existing.serverUserId.orEmpty() == backup.serverUserId)
         }
-        if (backup.credentialsOmitted) {
-            return existing.name == backup.name && serverOnly(existing.url) == serverOnly(backup.url)
+        fun anyServerIs(same: (here: String, there: String) -> Boolean): Boolean {
+            val there = listOf(backup.url) + backup.otherUrls?.lines().orEmpty()
+            return existing.servers.any { here -> there.any { same(here, it) } }
         }
-        return existing.url.trimEnd('/') == backup.url.trimEnd('/') &&
+        if (backup.credentialsOmitted) {
+            return existing.name == backup.name && anyServerIs { here, there -> serverOnly(here) == serverOnly(there) }
+        }
+        return anyServerIs { here, there -> here.trimEnd('/') == there.trimEnd('/') } &&
             existing.username.orEmpty() == backup.username.orEmpty() &&
             existing.macAddress.orEmpty().equals(backup.macAddress.orEmpty(), ignoreCase = true)
     }

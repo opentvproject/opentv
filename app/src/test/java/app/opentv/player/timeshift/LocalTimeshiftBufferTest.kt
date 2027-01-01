@@ -20,6 +20,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
 
 /** The buffer behind "Pause live TV", with a provider that breaks off. Up to 0.15.8 the picture then stood still for good. */
 @RunWith(RobolectricTestRunner::class)
@@ -66,7 +67,7 @@ class LocalTimeshiftBufferTest {
     private fun ts(seconds: Int) = FakeHttpServer.Response(200, video(seconds), mapOf("Content-Type" to "video/mp2t"))
 
     private fun start(
-        url: String?, pausedAt: LocalTimeshiftBuffer.Place? = null, holds: Long = 600_000, ask: (suspend () -> String?)? = null,
+        url: String?, pausedAt: LocalTimeshiftBuffer.Place? = null, holds: Long = 600_000, ask: (suspend (failed: Boolean) -> String?)? = null,
     ): LocalTimeshiftBuffer =
         LocalTimeshiftBuffer(ApplicationProvider.getApplicationContext<Context>(), OkHttpClient(), url, "test", holds, ask, pausedAt)
             .also { buffer = it; it.start() }
@@ -119,6 +120,16 @@ class LocalTimeshiftBufferTest {
         start(null) { "${server.url}/live/7.ts?play=${++links}" }
             .playlistOnce("three legs") { it.split("DISCONTINUITY\n").size == 3 }
         assertThat(server.requests.take(3).map { it.query["play"] }).containsExactly("1", "2", "3").inOrder()
+    }
+
+    /** One that is asked for its address looks for another server only if the last had nothing. */
+    @Test
+    fun `it says whether the connection before has brought anything`() {
+        val told = CopyOnWriteArrayList<Boolean>()
+        answer = { n, _ -> if (n == 3) FakeHttpServer.Response(503) else ts(seconds = 6) }
+        start(null) { failed -> "${server.url}/live/7.ts".also { told += failed } }
+            .playlistOnce("three legs") { it.split("DISCONTINUITY\n").size == 3 }
+        assertThat(told.take(4)).containsExactly(false, false, false, true).inOrder()
     }
 
     @Test

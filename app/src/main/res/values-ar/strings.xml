@@ -407,6 +407,7 @@
     <string name="onboarding_playlist_url">رابط قائمة التشغيل</string>
     <string name="onboarding_portal_url">رابط البوابة</string>
     <string name="onboarding_server_help">على سبيل المثال http://example.com:8080 — يمكنك لصق السطر كاملًا من مزوّدك إن كان ذلك أسهل، وستتم إزالة الأجزاء الزائدة.</string>
+    <string name="onboarding_servers_help">عدة خوادم لبيانات الدخول نفسها؟ أدخلها كلها وافصل بينها بمسافة أو فاصلة. إذا لم يستجب أحدها، يتابع OpenTV مع التالي.</string>
     <string name="onboarding_playlist_help">رابط http لملف .m3u أو .m3u8 الخاص بك، أو مسار file:// لملف مخزَّن على هذا الجهاز.</string>
     <string name="onboarding_playlist_choose">اختيار ملف قائمة تشغيل</string>
     <string name="onboarding_playlist_folder_note">تظهر هنا قوائم التشغيل المنسوخة إلى هذا المجلد:\n%1$s</string>

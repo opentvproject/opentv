@@ -39,6 +39,7 @@ object PairingPage {
                  autocapitalize="off" autocorrect="off" spellcheck="false">
           <p class="hint" id="url-hint">
             Paste the whole line from your provider if that's easier — extra bits get trimmed.
+            Several servers for the same login? Enter them all, with a space or a comma between them.
           </p>
 
           <div id="creds">
@@ -89,14 +90,29 @@ object PairingPage {
               ? 'The full http link to your .m3u or .m3u8 file.'
               : isServer ? 'The address you open it at in a browser.'
               : isTuner ? "The tuner's address on your own network."
-              : "Paste the whole line from your provider if that's easier.";
+              : "Paste the whole line from your provider if that's easier. " +
+                "Several servers for the same login? Enter them all, with a space or a comma between them.";
             document.getElementById('username').required = login;
             document.getElementById('password').required = kind === 'xtream';
           }
           toggle();
+          ${onOneLine("document.getElementById('url')")}
         </script>
         """.trimIndent(),
     )
+
+    /**
+     * The script that keeps several lines apart when they are pasted into the box [field]. It has only one, and the
+     * browser would put them together without anything in between: the end of one server and the beginning of the next.
+     */
+    internal fun onOneLine(field: String): String = """
+          $field.addEventListener('paste', function(e){
+            var text = ((e.clipboardData && e.clipboardData.getData('text')) || '').trim();
+            if (!/[\r\n]/.test(text)) return;
+            e.preventDefault();
+            this.setRangeText(text.replace(/\s*[\r\n]+\s*/g, ' '), this.selectionStart, this.selectionEnd, 'end');
+          });
+    """.trim()
 
     private fun kinds(chosen: String?): String {
         val known = KINDS.any { (kind, _) -> kind == chosen }

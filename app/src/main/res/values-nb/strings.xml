@@ -391,6 +391,7 @@
     <string name="onboarding_playlist_url">URL til spilleliste</string>
     <string name="onboarding_portal_url">Portal-URL</string>
     <string name="onboarding_server_help">For eksempel http://eksempel.com:8080 — lim inn hele linjen fra leverandøren din hvis det er enklere, ekstra deler blir trimmet bort.</string>
+    <string name="onboarding_servers_help">Flere servere for samme innlogging? Skriv inn alle, med et mellomrom eller komma mellom. Hvis én ikke svarer, fortsetter OpenTV med den neste.</string>
     <string name="onboarding_playlist_help">http-lenken til .m3u- eller .m3u8-filen din, eller en file://-bane til en fil på denne enheten.</string>
     <string name="onboarding_playlist_choose">Velg en spillelistefil</string>
     <string name="onboarding_playlist_folder_note">Spillelister som kopieres til denne mappen, vises her:\n%1$s</string>

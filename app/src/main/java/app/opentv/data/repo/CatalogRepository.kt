@@ -1526,9 +1526,12 @@ class CatalogRepository(
      */
     suspend fun resolvePlaybackUrl(channel: Channel, source: Source?): String {
         if (source?.kind?.isMediaServer == true) return mediaServers.openLive(source, channel)
-        if (source?.kind != SourceKind.STALKER) return channel.streamUrl
-        return stalkerApi.createLink(source, channel.cmd.orEmpty())
+        if (source?.kind == SourceKind.STALKER) return stalkerApi.createLink(source, channel.cmd.orEmpty())
+        return if (source == null) channel.streamUrl else api.servers.at(source, channel.streamUrl)
     }
+
+    /** The server of [source] that is asked at present. Most have only the one. */
+    fun serverInUse(source: Source): String = api.servers.inUse(source).url
 
     /** [channel] for the player, for one viewing, if its address has to be asked for; null if the stored one plays. */
     fun served(channel: Channel, source: Source?): ServedStream? = when {
@@ -1541,16 +1544,42 @@ class CatalogRepository(
             override suspend fun open(converted: Boolean, afresh: Boolean): ServedStream.Opened? =
                 if (converted) null else ServedStream.Opened(resolvePlaybackUrl(channel, source))
         }
+        source.otherUrls != null -> FromAnyServer(source, channel.streamUrl)
         else -> null
     }
 
     /**
-     * The film or episode stored under [address] for the player, for one viewing, if a portal has to
-     * be asked for it; null if it isn't one of those.
+     * The film, episode or programme from the archive that is stored under [address], for the player and one viewing, if
+     * that isn't simply where it is: a portal has to be asked for it, or its provider has several servers. Null if it is.
      */
     suspend fun served(address: String): ServedStream? {
-        val title = PortalTitle.of(address) ?: return null
-        return sourceDao.byId(title.sourceId)?.let { portalLibrary.stream(it, title) }
+        PortalTitle.of(address)?.let { title -> return sourceDao.byId(title.sourceId)?.let { portalLibrary.stream(it, title) } }
+        val source = sourceDao.withOtherServers().firstOrNull { api.addressPrefixes(it).any(address::startsWith) }
+        return source?.let { FromAnyServer(it, address) }
+    }
+
+    /** What is stored under [address], of a provider with several servers: from the one in use, and once that is gone from another. */
+    private inner class FromAnyServer(
+        private val source: Source,
+        private val address: String,
+        /** With nobody there to notice that nothing comes, the server is made sure of beforehand. */
+        private val unwatched: Boolean = false,
+    ) : ServedStream {
+        /** The server it was last given for. */
+        private var given: String? = null
+
+        override val elsewhere get() = true
+
+        override suspend fun open(converted: Boolean, afresh: Boolean): ServedStream.Opened? {
+            if (converted) return null
+            if (afresh || unwatched && given == null) api.servers.goOn(source, given ?: serverInUse(source))
+            given = serverInUse(source)
+            return ServedStream.Opened(api.servers.at(source, address))
+        }
+
+        override suspend fun moved(): Boolean = given?.let { api.servers.goOn(source, it) } == true
+
+        override fun anew(): ServedStream = FromAnyServer(source, address, unwatched)
     }
 
     /**
@@ -1566,6 +1595,7 @@ class CatalogRepository(
      */
     suspend fun served(recording: Recording): ServedStream? {
         val source = sourceDao.byId(recording.sourceId) ?: return null
+        if (source.otherUrls != null) return FromAnyServer(source, recording.streamUrl, unwatched = true)
         if (!source.kind.isMediaServer && source.kind != SourceKind.STALKER) return null
         val channel = channelDao.byAddress(source.id, recording.streamUrl)
             ?: throw IOException("${source.name} doesn't have this channel any more.")
@@ -1993,6 +2023,7 @@ class CatalogRepository(
         seriesDao.deleteForSource(sourceId)
         episodeDao.deleteForSource(sourceId)
         sourceDao.delete(sourceId)
+        api.servers.forget(sourceId)
         onSourceDeleted(sourceId)
     }
 

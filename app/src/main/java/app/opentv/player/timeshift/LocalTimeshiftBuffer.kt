@@ -56,8 +56,8 @@ internal class LocalTimeshiftBuffer(
     private val streamUrl: String?,
     private val userAgent: String,
     maxDurationMillis: Long,
-    /** Asks where to get it from now on, for a channel whose address may not work twice. */
-    private val ask: (suspend () -> String?)? = null,
+    /** Asks where to get it from now on, for a channel whose address may not work twice. Is told whether that has failed. */
+    private val ask: (suspend (failed: Boolean) -> String?)? = null,
     /** What was on the screen when it was paused, for a channel in pieces. */
     private val pausedAt: Place? = null,
 ) {
@@ -161,7 +161,7 @@ internal class LocalTimeshiftBuffer(
             try {
                 // Lets go of what has stopped working before asking: the server may have only one tuner.
                 if (address == null) StreamsInUse.set(this, null)
-                val from = address ?: ask?.invoke() ?: throw IOException("No address")
+                val from = address ?: ask?.invoke(reopening.failures > 0) ?: throw IOException("No address")
                 StreamsInUse.set(this, from)
                 val inPieces = copy(from, writer)
                 // Those have been waited for already, and there is nowhere else to ask for more.

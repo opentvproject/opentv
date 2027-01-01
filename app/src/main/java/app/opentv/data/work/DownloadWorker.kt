@@ -72,8 +72,11 @@ class DownloadWorker(
             // edited since, fetch with the login as it is now rather than the one that was replaced.
             val source = graph.sourceRepository.byId(download.sourceId)
             suspend fun address(): String = when {
-                source?.kind == SourceKind.XTREAM ->
-                    DownloadSizes.withCurrentLogin(download.streamUrl, source.url, source.username, source.password)
+                source?.kind == SourceKind.XTREAM -> {
+                    val servers = graph.xtreamApi.servers
+                    servers.check(source)
+                    servers.at(source, DownloadSizes.withCurrentLogin(download.streamUrl, source.url, source.username, source.password))
+                }
                 source?.kind?.isMediaServer == true ->
                     graph.mediaServers.api(source.kind).downloadUrl(source, download.streamUrl)
                 // Good for one connection, so a portal is asked again for each.
@@ -128,8 +131,12 @@ class DownloadWorker(
                             throw Unrecoverable("${source.name} doesn't let you download this.")
                         }
                         val range = response.header("Content-Range")
-                        if (total > 0 && !DownloadSizes.resumesAt(response.code, range, total)) {
+                        // Another server of the same provider may have another file under this number.
+                        val whole = DownloadSizes.contentRangeTotal(range)
+                        val otherFile = source?.otherUrls != null && contentLength > 0 && whole != null && whole != contentLength
+                        if (total > 0 && (otherFile || !DownloadSizes.resumesAt(response.code, range, total))) {
                             when {
+                                otherFile -> startOver = true
                                 // Nothing left to ask for: the file was whole when the app went away.
                                 response.code == 416 && DownloadSizes.contentRangeTotal(range) == total ->
                                     alreadyComplete = true

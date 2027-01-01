@@ -135,6 +135,11 @@ data class Source(
     val serverUserId: String? = null,
     /** The server's or tuner's own id, which stays the same when its address changes. */
     val serverId: String? = null,
+    /**
+     * Xtream only: the provider's other servers for the same login, one on each line, for when the one at [url] doesn't
+     * answer. Everything stored has [url] in its address all the same: see [app.opentv.data.remote.ProviderServers].
+     */
+    val otherUrls: String? = null,
 ) {
     /** Whether the provider is on and may have something of this [type] to show. */
     fun offers(type: StreamKind): Boolean = enabled && when (type) {
@@ -147,6 +152,13 @@ data class Source(
         const val DEFAULT_USER_AGENT: String = "OpenTV/0.1 (Android)"
     }
 }
+
+/** Every server of the provider, in the order they were typed in. Most have one. */
+val Source.servers: List<String> get() = if (otherUrls == null) listOf(url) else listOf(url) + otherUrls.lines()
+
+/** The provider with these [addresses], the one that everything is stored under first. */
+fun Source.withServers(addresses: List<String>): Source =
+    copy(url = addresses.first(), otherUrls = addresses.drop(1).ifEmpty { null }?.joinToString("\n"))
 
 enum class StreamKind { LIVE, MOVIE, SERIES }
 

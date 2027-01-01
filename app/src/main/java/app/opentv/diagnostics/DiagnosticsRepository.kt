@@ -135,7 +135,7 @@ class DiagnosticsRepository(
         probe.internet(onProgress).also { save(it) }
 
     suspend fun testProvider(source: Source): ProbeResult =
-        probe.portal(source.id, source.name, source.url, source.userAgent).also { save(it) }
+        probe.portal(source.id, source.name, catalog.serverInUse(source), source.userAgent).also { save(it) }
 
     suspend fun testStream(channel: Channel, source: Source?): ProbeResult = measure(channel, source).also { save(it) }
 

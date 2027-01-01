@@ -136,6 +136,10 @@ interface SourceDao {
     @Query("SELECT * FROM sources WHERE id = :id")
     suspend fun byId(id: Long): Source?
 
+    /** Those with more than one server for the same login. */
+    @Query("SELECT * FROM sources WHERE otherUrls IS NOT NULL")
+    suspend fun withOtherServers(): List<Source>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(source: Source): Long
 

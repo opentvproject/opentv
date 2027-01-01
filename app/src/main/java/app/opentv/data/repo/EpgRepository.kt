@@ -650,6 +650,8 @@ class EpgRepository(
         checkNotNull(feed.providerSourceId) { "Feed has no URL and no provider." }
         val source = checkNotNull(sourceDao.byId(feed.providerSourceId)) { "Provider for this guide no longer exists." }
         if (source.kind == SourceKind.HDHOMERUN) return urlDownload(tunerGuide(source))
+        // A guide that doesn't come is only asked for again hours later.
+        if (address == null) api.servers.check(source)
         // The panel is asked for exactly as much guide as the app is going to keep:
         // asking for more would only be thrown away by the next prune.
         return api.guideDownload(source, prevDays = window.prevDays, nextDays = window.nextDays, address = address)

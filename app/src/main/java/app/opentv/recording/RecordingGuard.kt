@@ -6,6 +6,7 @@
 package app.opentv.recording
 
 import app.opentv.data.model.Source
+import app.opentv.data.model.servers
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /**
@@ -34,13 +35,13 @@ class RecordingGuard(private val recording: Set<Long>, sources: List<Source>) {
     private fun sameAccount(one: Long, other: Long): Boolean {
         val a = account(one) ?: return false
         val b = account(other) ?: return false
-        return a.first == b.first && (a.second == b.second || a.second.isEmpty() || b.second.isEmpty())
+        return a.first.any(b.first::contains) && (a.second == b.second || a.second.isEmpty() || b.second.isEmpty())
     }
 
-    /** Where the account is, and whose it is as far as that can be told. */
-    private fun account(id: Long): Pair<String, String>? {
+    /** Where the account is, which can be on several servers, and whose it is as far as that can be told. */
+    private fun account(id: Long): Pair<List<String>, String>? {
         val source = byId[id] ?: return null
-        val url = source.url.trim().toHttpUrlOrNull() ?: return null
-        return url.host to source.username.orEmpty().ifBlank { url.queryParameter("username").orEmpty() }
+        val urls = source.servers.mapNotNull { it.trim().toHttpUrlOrNull() }.ifEmpty { return null }
+        return urls.map { it.host } to source.username.orEmpty().ifBlank { urls.first().queryParameter("username").orEmpty() }
     }
 }

@@ -391,6 +391,7 @@
     <string name="onboarding_playlist_url">نشانی URL پلی‌لیست</string>
     <string name="onboarding_portal_url">نشانی URL پورتال</string>
     <string name="onboarding_server_help">برای مثال http://example.com:8080 — اگر ساده‌تر است، کل خط ارسالی ارائه‌دهنده خود را بچسبانید، بخش‌های اضافی حذف می‌شوند.</string>
+    <string name="onboarding_servers_help">چند سرور برای یک حساب؟ همه را وارد کنید و بینشان فاصله یا ویرگول بگذارید. اگر یکی پاسخ ندهد، OpenTV با بعدی ادامه می‌دهد.</string>
     <string name="onboarding_playlist_help">پیوند http به فایل .m3u یا .m3u8 شما، یا یک مسیر file:// به فایلی روی همین دستگاه.</string>
     <string name="onboarding_playlist_choose">انتخاب فایل پلی‌لیست</string>
     <string name="onboarding_playlist_folder_note">پلی‌لیست‌هایی که در این پوشه کپی شوند اینجا نمایش داده می‌شوند:\n%1$s</string>

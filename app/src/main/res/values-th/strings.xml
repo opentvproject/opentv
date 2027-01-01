@@ -387,6 +387,7 @@
     <string name="onboarding_playlist_url">URL เพลย์ลิสต์</string>
     <string name="onboarding_portal_url">URL พอร์ทัล</string>
     <string name="onboarding_server_help">ตัวอย่างเช่น http://example.com:8080 — วางทั้งบรรทัดจากผู้ให้บริการของคุณได้เลยหากง่ายกว่า ส่วนเกินจะถูกตัดออกให้</string>
+    <string name="onboarding_servers_help">มีหลายเซิร์ฟเวอร์สำหรับข้อมูลเข้าสู่ระบบเดียวกันใช่ไหม ใส่ทั้งหมดโดยคั่นด้วยเว้นวรรคหรือจุลภาค ถ้าเซิร์ฟเวอร์ใดไม่ตอบสนอง OpenTV จะใช้เซิร์ฟเวอร์ถัดไปต่อ</string>
     <string name="onboarding_playlist_help">ลิงก์ http ไปยังไฟล์ .m3u หรือ .m3u8 ของคุณ หรือพาธ file:// ไปยังไฟล์ที่เก็บไว้ในเครื่องนี้</string>
     <string name="onboarding_playlist_choose">เลือกไฟล์เพลย์ลิสต์</string>
     <string name="onboarding_playlist_folder_note">เพลย์ลิสต์ที่คัดลอกไปยังโฟลเดอร์นี้จะแสดงที่นี่:\n%1$s</string>
