@@ -43,6 +43,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** An evening with a show, in the real app on a television: nobody touches the remote, and it goes on. */
@@ -263,6 +264,22 @@ class GoingOnTest {
         app.waitFor("it to go on") { played().lastOrNull() == "Slack Water" }
     }
 
+    /** Played on unseen, it would be over by then and the next one on. A television may have the layout for phones, too. */
+    @Test
+    fun `on a television an episode stops when nobody can see it, and goes on when somebody can`() {
+        shadowOf(ApplicationProvider.getApplicationContext<Context>().packageManager).setSystemFeature("android.software.leanback", true)
+        openShow()
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("it to start") { played().isNotEmpty() }
+        graph.settings.setAppMode(AppSettings.AppMode.PHONE)
+        app.settle()
+        app.leave()
+        app.settle(LONGER_THAN_ONE)
+        assertThat(played()).containsExactly("Fog")
+        app.comeBack()
+        app.waitFor("the next one") { played().lastOrNull() == "Slack Water" }
+    }
+
     @Test
     fun `what has been watched says so, on the page of the show`() {
         openShow()
@@ -472,6 +489,9 @@ class GoingOnTest {
 
         /** Twice as long as the question waits for an answer. */
         const val TWICE_THE_TIME = 20_000L
+
+        /** Than an episode. */
+        const val LONGER_THAN_ONE = (SECONDS + 10) * 1_000L
 
         /** MPEG 1 layer III, 128 kbit/s, 48 kHz, as in [FakeStation]: a frame has 384 bytes and lasts 24 ms. */
         const val FRAME = 384

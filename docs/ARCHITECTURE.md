@@ -300,13 +300,19 @@ So the app asks, once, and remembers the answer: `AppSettings.AppMode`. Until it
 the device's own opinion stands. The mode is asked on the first-run screen and changeable in
 Settings → Display & playback, and the layout follows the mode, not the hardware.
 
-In TV mode: a category opens as a plain list rather than the EPG timeline (a folder answers
-"what is in here?" — a grid answers it with sideways scrolling), and the app does not hold the
-picture awake, so the set's own screensaver takes over. The channel stops with the picture and
-starts again when the viewer comes back: a television that keeps talking to an empty room is
-not a television. Stopping it for good is the player's **Turn off** button, which stops the
-stream, closes the app and leaves a one-shot bookmark, so opening the app again finds the
-channel you were on.
+On a television nothing plays on unseen. In standby, with another app in front, and after Home unless that
+leaves a small window, a channel, a film and Multiview stop and let go of the provider's connection. They start
+again when the viewer comes back: a television that keeps talking to an empty room is not a television.
+A channel that is paused or behind live keeps its place, for as long as live pause reaches back.
+The film player's **Turn off** button stops a film for good and closes the app.
+
+A phone goes on, as it may be in a pocket to be listened to. Only Multiview stops there too, and a
+channel whose small window has been closed, because nothing is left to turn it off with.
+
+For live channels this is `WhenOutOfSight`, and it goes by the activity: the page's own lifecycle also
+stops when Back leads to the guide, which goes on with the same stream. It was written for televisions
+early on and then lost in a merge, and up to 0.20.0 nobody noticed that channels talked on in standby
+(#305). `OutOfSightTest` is there so that it can't happen again.
 
 ### A clickable row is not a focus target
 

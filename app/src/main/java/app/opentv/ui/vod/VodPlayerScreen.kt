@@ -739,9 +739,10 @@ fun VodPlayerScreen(
         }
     }
     var stoppedWithTheScreen by remember { mutableStateOf(false) }
-    DisposableEffect(lifecycleOwner, isTelevision) {
+    val stopsUnseen = isTelevision || remember { context.isTelevisionDevice() }
+    DisposableEffect(lifecycleOwner, stopsUnseen) {
         val observer = LifecycleEventObserver { _, event ->
-            val outOfSight = event == Lifecycle.Event.ON_STOP && isTelevision ||
+            val outOfSight = event == Lifecycle.Event.ON_STOP && stopsUnseen ||
                 event == Lifecycle.Event.ON_PAUSE && isCovered()
             val inSight = event == Lifecycle.Event.ON_START || event == Lifecycle.Event.ON_RESUME
             when {

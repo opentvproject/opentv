@@ -160,9 +160,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 
 /**
@@ -207,6 +210,8 @@ fun PlayerScreen(
     val networkState by controller.state.collectAsState()
     var antennaChannel by remember { mutableStateOf<Channel?>(null) }
     var playbackJob by remember { mutableStateOf<Job?>(null) }
+    // Whether anybody can see the channel. Nothing starts to play while nobody can: see [WhenOutOfSight].
+    val inSight = remember { MutableStateFlow(true) }
     val state = antennaChannel?.let { PlayerController.State.Playing(it.shownName) } ?: networkState
     val tracks by controller.tracks.collectAsState()
     // What's recording right now, so the Record button can show as armed for this channel.
@@ -418,6 +423,7 @@ fun PlayerScreen(
         lockedChannel = null
         pinPromptVisible = false
         playbackJob = scope.launch {
+            inSight.first { it }
             if (channel.isAntenna) {
                 timeshift.leave()
                 liveSession.stop()
@@ -641,17 +647,63 @@ fun PlayerScreen(
         if (paused) timeshift.pause(forOthers) else timeshift.resume()
     }
 
+    // Held while nobody can see it, and to go on by itself when somebody can.
+    var goesOn by remember { mutableStateOf(false) }
+
     // Another app has the sound now, or has given it back: as if the viewer had pressed pause, and play.
     DisposableEffect(controller) {
         val onSoundTaken = { taken: Boolean ->
-            if (taken != paused) togglePause(forOthers = true)
-            // The bar says why the picture stands still, and has the button to go on.
-            if (paused && panel == Panel.NONE && tuning == null && !channelListVisible) reveal()
+            if (!inSight.value) {
+                if (!taken) goesOn = true
+            } else {
+                if (taken != paused) togglePause(forOthers = true)
+                // The bar says why the picture stands still, and has the button to go on.
+                if (paused && panel == Panel.NONE && tuning == null && !channelListVisible) reveal()
+            }
         }
         controller.onSoundTaken = onSoundTaken
         // The guide has the same player, and no such button.
         onDispose { if (controller.onSoundTaken === onSoundTaken) controller.onSoundTaken = null }
     }
+
+    /** Lets go of the channel, and of the provider's connection with it. It is put on again once somebody is there. */
+    fun letGo() {
+        timeshift.leave()
+        liveSession.stop()
+        val on = variants.firstOrNull { it.id == currentId } ?: return
+        playbackJob?.cancel()
+        playbackJob = scope.launch {
+            inSight.first { it }
+            // That may be the next morning, and its address another one by then.
+            val now = graph.catalogRepository.channel(on.id) ?: on
+            variants = variants.map { if (it.id == now.id) now else it }
+            tuneTo(now)
+        }
+    }
+
+    WhenOutOfSight(
+        onTelevision = isTelevision || remember { context.isTelevisionDevice() },
+        gone = {
+            inSight.value = false
+            when {
+                // Nothing of it is on here: it waits for the PIN, or is on a television. A TV tuner's stops by itself.
+                lockedChannel != null || antennaChannel != null || castState !is app.opentv.cast.CastState.Idle -> Unit
+                // Paused or behind live, it keeps its place for as long as live pause reaches back.
+                paused || timeshiftStatus.timeshifted -> {
+                    goesOn = !paused
+                    paused = true
+                    // If the buffer fails meanwhile, the channel itself mustn't play either.
+                    timeshift.pause(forOthers = true)
+                    scope.launch {
+                        val isBack = withTimeoutOrNull(settings.timeshiftMinutes.value * 60_000L) { inSight.first { it } }
+                        if (isBack == null) letGo() else if (goesOn && paused) togglePause()
+                    }
+                }
+                else -> letGo()
+            }
+        },
+        back = { inSight.value = true },
+    )
 
     fun toggleRecord() {
         val active = activeRecordings.firstOrNull { it.channelId == currentId }
