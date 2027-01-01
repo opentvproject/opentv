@@ -156,6 +156,7 @@ import app.opentv.ui.cast.forCast
 import app.opentv.ui.player.SheetRow
 import app.opentv.ui.player.TuningPage
 import app.opentv.ui.player.TuningSheet
+import app.opentv.ui.player.keepSurfaceInStep
 import java.util.Locale
 import app.opentv.ui.TakesHighlight
 import app.opentv.ui.formatDuration
@@ -921,7 +922,7 @@ fun VodPlayerScreen(
         AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
-                PlayerView(ctx).apply {
+                PlayerView(ctx).keepSurfaceInStep().apply {
                     player = controller.player
                     useController = false
                     layoutParams = ViewGroup.LayoutParams(

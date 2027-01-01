@@ -7,7 +7,6 @@ package app.opentv.ui.multiview
 
 import app.opentv.data.antenna.isAntenna
 import android.view.SurfaceView
-import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -100,7 +99,6 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.ui.PlayerView
 import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
@@ -122,6 +120,7 @@ import app.opentv.player.SoundKeeper
 import app.opentv.player.liveRequest
 import app.opentv.ui.RemoteTextField
 import app.opentv.ui.focusWhenReady
+import app.opentv.ui.player.liveVideoView
 import app.opentv.ui.theme.OwnHighlight
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -837,20 +836,6 @@ private class TilePlayers(
     }
 }
 
-/**
- * Keeps the picture as large as its place on the screen.
- *
- * Compose gives a view its new size while it draws, and Android gives a video surface that size with the frame after
- * that one. Once a picture is enlarged, nothing else changes on the screen, so there may be no such frame: the picture
- * would stay small, in the corner. So every new size asks for one more frame.
- */
-@OptIn(UnstableApi::class)
-internal fun PlayerView.keepSurfaceInStep(): PlayerView = apply {
-    videoSurfaceView?.addOnLayoutChangeListener { surface, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
-        if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) surface.post(surface::invalidate)
-    }
-}
-
 @OptIn(UnstableApi::class)
 @Composable
 private fun Tile(
@@ -892,14 +877,9 @@ private fun Tile(
         AndroidView(
             modifier = Modifier.fillMaxSize().padding(if (pip) 0.dp else 3.dp),
             factory = { ctx ->
-                PlayerView(ctx).keepSurfaceInStep().apply {
-                    useController = false
+                liveVideoView(ctx).apply {
                     // Keep the inset above the main video but below the app's menus.
                     if (inset) (videoSurfaceView as? SurfaceView)?.setZOrderMediaOverlay(true)
-                    layoutParams = ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                    )
                 }
             },
             update = { if (it.player !== controller?.player) it.player = controller?.player },
