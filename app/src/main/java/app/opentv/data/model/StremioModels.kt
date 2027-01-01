@@ -144,6 +144,7 @@ data class AddonVideo(
     val number: Int? = null,
     val releasedAtMillis: Long? = null,
     val plot: String? = null,
+    val picture: String? = null,
     /** Already known, and then no add-on is asked for any. */
     val streams: List<StremioStream>? = null,
 ) {

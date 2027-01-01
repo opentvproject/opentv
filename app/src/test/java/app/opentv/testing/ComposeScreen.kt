@@ -116,6 +116,10 @@ class ComposeScreen : ExternalResource() {
     /** Where the first thing on screen that says [text] is. */
     fun bounds(text: String): Rect = saying(text).boundsInWindow
 
+    /** Where the words [text] themselves are. In a row that can be pressed, [bounds] is where the whole row is. */
+    fun wordsAt(text: String): Rect = nodes(together = false)
+        .first { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text } }.boundsInWindow
+
     /** Where the first thing is that a screen reader calls [name]. */
     fun boundsOf(name: String): Rect =
         nodes().first { name in it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }.boundsInWindow
@@ -224,10 +228,10 @@ class ComposeScreen : ExternalResource() {
     /** What is in front of the screen, if there is something. */
     private fun dialog(): View? = ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.window?.decorView
 
-    private fun nodes(): List<SemanticsNode> {
+    private fun nodes(together: Boolean = true): List<SemanticsNode> {
         val root = root(dialog() ?: activity.window.decorView) ?: return emptyList()
         val window = root.semanticsOwner.rootSemanticsNode.boundsInWindow
-        return root.semanticsOwner.getAllSemanticsNodes(mergingEnabled = true)
+        return root.semanticsOwner.getAllSemanticsNodes(mergingEnabled = together)
             .filter { it.boundsInWindow.run { width > 0 && height > 0 && overlaps(window) } }
             .sortedWith(compareBy({ it.boundsInWindow.top }, { it.boundsInWindow.left }))
     }

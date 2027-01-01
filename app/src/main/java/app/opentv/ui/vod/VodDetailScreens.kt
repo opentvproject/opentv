@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -367,6 +368,7 @@ fun SeriesDetailScreen(
                         SeasonDownloadButton { seasonToDownload = season }
                     }
                 }
+                val pictures = eps.any { it.stillUrl != null }
                 items(eps, key = { it.id }) { ep ->
                     val key = "ep:${ep.id}"
                     val position = positions[key]
@@ -379,6 +381,7 @@ fun SeriesDetailScreen(
                         onPlay = { onPlayEpisode(key, ep.streamUrl, ep.numberedTitle) },
                         onLongPress = playElsewhere,
                         onToggleWatched = { watchScope.launch { watchGraph.toggleWatched(key, watchProfile, position) } },
+                        look = EpisodeLook(ep.stillUrl, ep.plot?.ifBlank { null }, pictures),
                     ) {
                         // In sight, not only on a long press, which nobody found (#132).
                         EpisodeIconButton(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.guide_open_external), onClick = playElsewhere)
@@ -789,6 +792,14 @@ internal suspend fun ServiceLocator.Graph.toggleWatched(key: String, profileId: 
     watchReporter.marked(key, profileId, watched)
 }
 
+/** What a list of episodes has to show beside their names. */
+internal data class EpisodeLook(
+    val picture: String? = null,
+    val plot: String? = null,
+    /** Others in the list have a picture, so there is a place for one. All the names begin at the same height. */
+    val hasPlace: Boolean = picture != null,
+)
+
 /**
  * One episode row: season/episode marker, title, and a focus highlight; plays on click. A long
  * press, or held OK on a remote, does the same as one of the [buttons].
@@ -805,6 +816,7 @@ internal fun EpisodeRow(
     onLongPress: (() -> Unit)?,
     onToggleWatched: () -> Unit,
     modifier: Modifier = Modifier,
+    look: EpisodeLook = EpisodeLook(),
     buttons: @Composable RowScope.() -> Unit = {},
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -833,13 +845,18 @@ internal fun EpisodeRow(
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (label != null) {
-                Text(
-                    label,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = faded ?: accent,
-                    modifier = Modifier.width(72.dp),
-                )
+            // On a phone the picture is above the number, which leaves the title the room it had.
+            if (look.hasPlace && !narrow) {
+                EpisodePicture(look.picture, faded != null, Modifier.width(128.dp))
+                Spacer(Modifier.width(16.dp))
+            }
+            if (label != null || look.hasPlace && narrow) {
+                Column(Modifier.width(72.dp)) {
+                    if (look.hasPlace && narrow) {
+                        EpisodePicture(look.picture, faded != null, Modifier.fillMaxWidth().padding(end = 8.dp, bottom = 4.dp))
+                    }
+                    if (label != null) Text(label, style = MaterialTheme.typography.titleMedium, color = faded ?: accent)
+                }
             }
             Column(Modifier.weight(1f)) {
                 Text(
@@ -849,6 +866,15 @@ internal fun EpisodeRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                look.plot?.let { plot ->
+                    Text(
+                        plot,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = faded ?: MaterialTheme.colorScheme.run { if (focused) onPrimaryContainer else onSurfaceVariant },
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 // On a phone there is no room for it beside the title.
                 if (watched && narrow) WatchedWord(accent)
                 // Part-way through: a thin line shows how far.
@@ -878,6 +904,19 @@ internal fun EpisodeRow(
         Spacer(Modifier.width(6.dp))
     }
 }
+
+/** A picture from an episode. The place stays as it is if there is none, or if it can't be loaded. */
+@Composable
+private fun EpisodePicture(address: String?, faded: Boolean, modifier: Modifier) = AsyncImage(
+    model = address,
+    contentDescription = null,
+    contentScale = ContentScale.Crop,
+    alpha = if (faded) 0.5f else 1f,
+    modifier = modifier
+        .aspectRatio(16f / 9f)
+        .clip(RoundedCornerShape(6.dp))
+        .background(MaterialTheme.colorScheme.surfaceVariant),
+)
 
 @Composable
 private fun WatchedWord(color: Color) = Text(
