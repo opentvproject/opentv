@@ -8,7 +8,6 @@ package app.opentv.data.work
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.workDataOf
-import app.opentv.core.AppSettings
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.EpgFeed
 import app.opentv.data.model.Programme
@@ -82,22 +81,17 @@ class QuietTimeTest {
     @Test
     fun `a returning preview gets time to start before the first input arrives`() = runTest {
         graph.settings.setLiteMode(false)
-        graph.settings.setAppMode(AppSettings.AppMode.TV)
-        graph.settings.setGuidePreviewVideo(true)
-        graph.settings.setResumeLastChannel(false)
-        graph.settings.lastChannelId = 7L
         val recent = RecentInput { currentTime }
-        QuietTime.await(graph, recent)
+        recent.await(graph, openingPreview = true)
         assertThat(currentTime).isEqualTo(0)
 
         guideFor(hours = 30)
         assertThat(SyncWorker.hadBetterWait(graph, 0, workDataOf(), recent)).isFalse()
         assertThat(currentTime).isEqualTo(0)
-        QuietTime.await(graph, recent)
+        recent.await(graph, openingPreview = true)
         assertThat(currentTime).isEqualTo(QuietTime.QUIET_MILLIS)
 
-        graph.settings.setGuidePreviewVideo(false)
-        QuietTime.await(graph, recent)
+        recent.await(graph, openingPreview = false)
         assertThat(currentTime).isEqualTo(QuietTime.QUIET_MILLIS)
     }
 
@@ -235,15 +229,16 @@ class QuietTimeTest {
     }
 
     @Test
-    fun `it doesn't wait at all outside of Lite mode, or with an empty guide`() = runTest {
+    fun `an idle viewer outside Lite mode and an expiring guide need no wait`() = runTest {
+        val recent = RecentInput { currentTime }
         play()
         guideFor(hours = 1)
-        QuietTime.await(graph)
+        QuietTime.await(graph, recent)
         assertThat(currentTime).isEqualTo(0)
 
         graph.settings.setLiteMode(false)
         guideFor(hours = 30)
-        QuietTime.await(graph)
+        QuietTime.await(graph, recent)
         assertThat(currentTime).isEqualTo(0)
     }
 }
