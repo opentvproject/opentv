@@ -79,9 +79,7 @@ class QuietTimeTest {
     }
 
     @Test
-    fun `even continuous input cannot hold up the launch update indefinitely`() = runTest {
-        graph.settings.setLiteMode(false)
-        guideFor(hours = 30)
+    fun `even continuous input cannot hold up an update indefinitely`() = runTest {
         val recent = RecentInput { currentTime }
         play()
         recent.record()
@@ -91,7 +89,7 @@ class QuietTimeTest {
                 recent.record()
             }
         }
-        QuietTime.await(graph, recent)
+        recent.awaitPause()
         assertThat(currentTime).isEqualTo(RecentInput.MAX_WAIT_MILLIS)
     }
 

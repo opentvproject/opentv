@@ -76,7 +76,11 @@ internal class RecentInput(private val now: () -> Long = SystemClock::elapsedRea
         if (feeds.isEmpty() || feeds.any { it.lastSyncMillis == 0L && !it.lastFailed }) return
         if (!graph.database.programmes().enabledGuideLastsUntil(System.currentTimeMillis() + QuietTime.LONGEST_WAIT_MILLIS)) return
 
-        // Keep the same job and retry count. Even continuous input cannot postpone it indefinitely.
+        awaitPause()
+    }
+
+    /** Keep the same job and retry count. Even continuous input cannot postpone it indefinitely. */
+    suspend fun awaitPause() {
         withTimeoutOrNull(MAX_WAIT_MILLIS) {
             while (StreamsInUse.urls.value.isNotEmpty()) {
                 val remaining = quietAt - now()
