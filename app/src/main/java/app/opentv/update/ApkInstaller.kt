@@ -5,9 +5,11 @@
  */
 package app.opentv.update
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -19,9 +21,8 @@ import java.io.File
  * Downloads an update APK and hands it to the system installer.
  *
  * The download lands in the app's own cache (no storage permission, cleaned up by the OS
- * under pressure) and is handed to `ACTION_INSTALL_PACKAGE` through a [FileProvider] uri —
- * a raw `file://` uri throws `FileUriExposedException` on modern Android. The system then
- * shows its own install screen; if the user has not yet allowed OpenTV to install unknown
+ * under pressure) and is handed to `ACTION_INSTALL_PACKAGE` (see [installerIntent]). The system
+ * then shows its own install screen; if the user has not yet allowed OpenTV to install unknown
  * apps, Android walks them through that first. We never install silently.
  */
 class ApkInstaller(private val http: OkHttpClient) {
@@ -42,7 +43,7 @@ class ApkInstaller(private val http: OkHttpClient) {
         progress: Progress,
     ): Boolean {
         val apk = download(context, url, expectedBytes, progress)
-        launchInstaller(context, apk)
+        context.startActivity(installerIntent(context, apk))
         return true
     }
 
@@ -80,20 +81,29 @@ class ApkInstaller(private val http: OkHttpClient) {
         }
         out
     }
+}
 
-    private fun launchInstaller(context: Context, apk: File) {
-        val uri: Uri = FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            apk,
-        )
-        val intent = Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
-            setDataAndType(uri, "application/vnd.android.package-archive")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
-            putExtra(Intent.EXTRA_RETURN_RESULT, true)
-        }
-        context.startActivity(intent)
+/**
+ * What opens the system's installer on [apk].
+ *
+ * From Android 7 on that takes an address we give out through the [FileProvider], and a raw `file://` one throws
+ * `FileUriExposedException`. Up to Android 6 it takes only `file://`, and opens the file by itself (#301). So there the
+ * file has to be readable for others, and the folder it is in open to them. All there is in it is this download.
+ */
+@SuppressLint("SetWorldReadable")
+internal fun installerIntent(context: Context, apk: File, sdk: Int = Build.VERSION.SDK_INT): Intent {
+    val uri: Uri = if (sdk >= Build.VERSION_CODES.N) {
+        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", apk)
+    } else {
+        apk.parentFile?.setExecutable(true, false)
+        apk.setReadable(true, false)
+        Uri.fromFile(apk)
+    }
+    return Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
+        setDataAndType(uri, "application/vnd.android.package-archive")
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
+        putExtra(Intent.EXTRA_RETURN_RESULT, true)
     }
 }
