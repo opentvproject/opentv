@@ -25,7 +25,7 @@ import okhttp3.OkHttpClient
  * one stream and opened the same URL again in the other, producing a visible reload. This session
  * keeps one controller alive and lets each destination attach its own PlayerView to the existing
  * player. An explicit, short handoff window preserves playback while Navigation Compose swaps the
- * destinations; leaving live TV for any unrelated screen still stops immediately.
+ * destinations. Foreground TV settings can keep an audible preview until the guide returns.
  */
 class LivePlaybackSession(
     context: Context,
@@ -35,11 +35,12 @@ class LivePlaybackSession(
     /** Where finished viewing sessions go for the playback diagnostics. */
     onSessionFinished: (StreamSession) -> Unit,
 ) {
-    enum class Surface { GUIDE, PLAYER }
+    enum class Surface { GUIDE, PLAYER, SETTINGS, MULTIVIEW }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val attachedSurfaces = EnumSet.noneOf(Surface::class.java)
     private var pendingHandoff: Surface? = null
+    private var offeredChannel: Long? = null
     private var handoffExpiryJob: Job? = null
     private var previewSound = settings.guidePreviewSound.value
 
@@ -70,6 +71,7 @@ class LivePlaybackSession(
         if (surface == Surface.PLAYER) controller.askForSound()
         if (pendingHandoff == surface) {
             pendingHandoff = null
+            offeredChannel = null
             handoffExpiryJob?.cancel()
             handoffExpiryJob = null
         }
@@ -85,6 +87,40 @@ class LivePlaybackSession(
         if (pendingHandoff == null) stop()
     }
 
+    fun offerToMultiview(channelId: Long) {
+        if (Surface.PLAYER !in attachedSurfaces || controller.reusableLiveChannel() != channelId) {
+            stop()
+            return
+        }
+        prepareHandoff(Surface.MULTIVIEW)
+        offeredChannel = channelId
+    }
+
+    /** Claim only a deliberate handoff from full screen, never a coincidentally running preview. */
+    fun takeForMultiview(ids: List<Long>): Long? {
+        val id = controller.reusableLiveChannel()
+        if (pendingHandoff != Surface.MULTIVIEW || id == null || id != offeredChannel || id !in ids) {
+            stop()
+            return null
+        }
+        attach(Surface.MULTIVIEW)
+        controller.disableText()
+        return id
+    }
+
+    /** Called before navigating, while the guide still owns its player. Never start a new stream. */
+    fun keepGuideAudio(): Boolean {
+        if (Surface.GUIDE !in attachedSurfaces || !previewSound || controller.player.currentMediaItem == null) return false
+        attach(Surface.SETTINGS)
+        return true
+    }
+
+    fun endSettingsAudio(returning: Boolean = false) {
+        if (Surface.SETTINGS !in attachedSurfaces) return
+        if (returning && Surface.GUIDE !in attachedSurfaces) prepareHandoff(Surface.GUIDE)
+        detach(Surface.SETTINGS)
+    }
+
     private var backedOutOfPlayer = false
 
     /** The viewer left full screen with Back; the guide reads this once, when it opens. (#108) */
@@ -96,14 +132,16 @@ class LivePlaybackSession(
     fun consumeBackedOutOfPlayer(): Boolean = backedOutOfPlayer.also { backedOutOfPlayer = false }
 
     fun prepareHandoff(target: Surface) {
+        offeredChannel = null
         pendingHandoff = target
         handoffExpiryJob?.cancel()
         handoffExpiryJob = scope.launch {
             delay(HANDOFF_TIMEOUT_MILLIS)
             if (pendingHandoff == target) {
                 pendingHandoff = null
+                offeredChannel = null
                 handoffExpiryJob = null
-                if (attachedSurfaces.isEmpty()) stop()
+                if (attachedSurfaces.isEmpty()) stop() else applyVolume()
             }
         }
     }
@@ -131,10 +169,16 @@ class LivePlaybackSession(
      * whichever wrote last used to win, which could leave full screen silent.
      */
     private fun applyVolume() {
+        // Multiview owns audio focus and pinning, even as the old player view detaches.
+        if (Surface.MULTIVIEW in attachedSurfaces && Surface.PLAYER !in attachedSurfaces) return
+        // A destination that has not attached yet cannot enable sound on a muted preview.
         controller.audible = Surface.PLAYER in attachedSurfaces || previewSound
     }
 
     fun stop() {
+        attachedSurfaces -= Surface.SETTINGS
+        attachedSurfaces -= Surface.MULTIVIEW
+        offeredChannel = null
         pendingHandoff = null
         handoffExpiryJob?.cancel()
         handoffExpiryJob = null

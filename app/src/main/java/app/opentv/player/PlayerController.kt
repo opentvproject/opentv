@@ -923,6 +923,11 @@ class PlayerController(
         current?.let { play(it.fromHere(), debounce = false, debounceMillis = null, restart = false, afresh = true) }
     }
 
+    /** A local timeshift file disappears with its owner and cannot become a tile. */
+    internal fun reusableLiveChannel(): Long? = current?.takeIf {
+        it.isLive && it.channelId != 0L && it.bufferOf == null && !isPaused && canReuse(it)
+    }?.channelId
+
     /** Whether [request] is what this player is playing, or about to. */
     fun canReuse(request: Request): Boolean =
         current?.url == request.url && current?.decoder == request.decoder &&
