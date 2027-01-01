@@ -867,6 +867,12 @@ interface ProgrammeDao {
     @Query("SELECT EXISTS (SELECT 1 FROM programmes WHERE endUtcMillis > :utcMillis)")
     suspend fun reachesBeyond(utcMillis: Long): Boolean
 
+    @Query(
+        """SELECT EXISTS (SELECT 1 FROM programmes WHERE endUtcMillis > :utcMillis
+           AND feedId IN (SELECT id FROM epg_feeds WHERE enabled = 1))""",
+    )
+    suspend fun enabledGuideLastsUntil(utcMillis: Long): Boolean
+
     /**
      * The guide grid: everything overlapping the visible window.
      *

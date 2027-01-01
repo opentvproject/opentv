@@ -71,8 +71,17 @@ class SyncWorker(
          * Whether to try again later, see [QuietTime]. Every wait is twice as long as the one before. After
          * four of them nearly four hours have gone by.
          */
-        internal suspend fun hadBetterWait(graph: ServiceLocator.Graph, attempts: Int, input: Data): Boolean =
-            attempts < 4 && !input.getBoolean(KEY_BY_HAND, false) && QuietTime.isBusy(graph)
+        internal suspend fun hadBetterWait(
+            graph: ServiceLocator.Graph,
+            attempts: Int,
+            input: Data,
+            recent: RecentInput = QuietTime.input,
+        ): Boolean {
+            if (input.getBoolean(KEY_BY_HAND, false)) return false
+            if (graph.settings.liteMode.value) return attempts < 4 && QuietTime.isBusy(graph)
+            recent.await(graph)
+            return false
+        }
 
         /**
          * Refreshes everything there is. False when it is worth another go before the next one is due:

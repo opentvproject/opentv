@@ -83,6 +83,7 @@ import app.opentv.data.model.Recording
 import app.opentv.data.model.shownName
 import app.opentv.data.parser.displayTitle
 import app.opentv.data.repo.Addons
+import app.opentv.data.work.QuietTime
 import app.opentv.diagnostics.CrashNotes
 import app.opentv.recording.RecordingGuard
 import app.opentv.ui.MainScreen
@@ -198,6 +199,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        QuietTime.input.record()
     }
 
     // While the app is on screen a due reminder is shown as its own alert rather than a
