@@ -3034,6 +3034,10 @@ msgstr "xtream codes đăng nhập thêm host port tên người dùng mật kh�
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "Kiểu đăng nhập hầu hết nhà cung cấp gửi: địa chỉ máy chủ, tên người dùng và mật khẩu. Dán cả dòng nhà cung cấp gửi nếu tiện hơn, OpenTV tự lấy phần cần."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Nếu nhà cung cấp cho bạn nhiều máy chủ dùng chung một thông tin đăng nhập, hãy nhập tất cả, cách nhau bằng dấu cách. Khi một máy chủ ngừng phản hồi, OpenTV sẽ chuyển sang máy chủ khác. Đó vẫn là một nhà cung cấp, với một danh sách và một lịch phát."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"

@@ -22,9 +22,27 @@
   works if Android knows it, often through its maker's app. OpenTV has no drivers of its own. So far it's for DVB only,
   and nobody has tried it with a USB tuner yet. If you have one, please tell us how it goes. Contributed by @KingHavok.
   (#223)
+- **If your provider gave you several servers for the same login, enter them all.** They go into the field for the
+  server address, one after the other. OpenTV uses one of them and goes on with another when it stops answering, also in
+  the middle of a channel, a film or a recording. It's still one provider, with one list and one guide, so nothing has
+  to be downloaded twice. For a login you already have, add them under Settings → Providers → Edit. Suggested by
+  @buffinit. (#303)
+- **Episodes show a picture and what they are about,** if your provider or add-on sends that along. Suggested by
+  @buffinit. (#304)
 
 ### Fixed
 
+- **Updating from inside the app works on Android 6, too,** from this version on. There it always failed once the new
+  version was downloaded, so this one still has to be installed by hand. Reported by @d3nhatv0lam. (#301)
+- **The guide no longer shows another channel's programmes for a moment** when you change to a group that has a channel of
+  the same name. Contributed by @KingHavok. (#283)
+- **An automatic update waits while you are pressing buttons** and the guide still has enough to show, so that the two
+  don't get in each other's way on a slow device. Contributed by @KingHavok. (#293)
+- **Less work for your device.** The guide scrolls and is read with less effort, OpenTV opens without getting Films and
+  Shows ready first, and channels start and play without what only films and Stats need. Contributed by @KingHavok.
+  (#285, #287, #289, #290, #295, #297, #299)
+- **The picture has its new shape as soon as you choose one.** After Fill or Stretch it used to keep its old size until
+  the buttons over it were gone.
 - **What the guide shows is where its time is.** A very short programme is drawn wider than it lasts so that you can
   read its name, and everything after it used to slide to the right, away from the times above.
 - **The highlighted programme in the guide is easier to read.** The highlight used to lie over its title like a veil. The

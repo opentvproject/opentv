@@ -262,6 +262,32 @@ of real panel responses to test against.
 Similarly, `syncXtream` treats VOD as optional: plenty of accounts are live-TV only, and a 404
 on `get_vod_streams` must never cost the user their channel list.
 
+## Several servers for one login
+
+Some providers name more than one server for the same login, in case one is down. Added once per server, that
+login brings everything twice: every channel, every film, and a guide that is downloaded from each. So it is
+one provider. `Source.url` is its first server, `Source.otherUrls` has the rest.
+
+**What is stored always has the address of the first server in it, whichever is in use.** A channel, a film and
+a booked recording are known by their address, and favourites and watch history hang on them. If that
+address followed the server in use, every change of server would be a new catalogue. So only what
+goes out is sent to the one in use: requests by `ProviderServers.inUse`, streams by `ProviderServers.at`.
+
+**The server in use stays until it fails,** even if another is faster, and even after the first one is back. When
+something goes wrong, `ProviderServers.goOn` asks it for the account again, and the others 1.5 seconds later.
+The first that takes the login is used from there on. A channel that is off the air looks like a server that
+is gone, which is why a server that still answers isn't left, and why they are asked at most every ten seconds.
+
+Who asks depends on who would notice:
+
+- Requests in `XtreamApi` are repeated at the next server as long as nothing of the answer has been used yet.
+- The player asks when nothing has come for four seconds (`lookElsewhere`), and before it shows an error, in case
+  only this server is to blame for it (`triesElsewhere`). A channel that is merely cut off, as some are every
+  half minute, reconnects without asking anybody.
+- Nobody watches a recording, a download or what another app plays. There the server is made sure of first.
+
+Which server is in use is remembered on the device and isn't part of a backup.
+
 ## One APK, two surfaces
 
 Android TV, Fire TV, a phone and a tablet all run the same build. The device usually says

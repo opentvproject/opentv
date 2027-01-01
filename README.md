@@ -74,7 +74,7 @@ keep it alive. That is the entire point.
 ## What it does
 
 - **Live TV** from Xtream Codes logins, Stalker portals and plain M3U/M3U8 playlists, several
-  providers at once
+  providers at once; if a login has several servers, on to the next when one is down
 - **Your own server and tuner too** — films, shows and live TV from Plex, Jellyfin and Emby, and the
   channels of an HDHomeRun tuner, found on your network; also what a DVB tuner in or on your TV receives,
   if Android knows it (new, please tell us how it goes)

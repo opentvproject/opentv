@@ -68,7 +68,7 @@ GitHub Sponsors), and it cannot install APKs. Everything else on this page appli
 
 | Destination | When | What leaves the device |
 |---|---|---|
-| **Your provider** (Xtream Codes, M3U URL, or Stalker portal) | On every catalogue/guide/stream fetch, radio stations included | Your credentials, as the protocol requires |
+| **Your provider** (Xtream Codes, M3U URL, or Stalker portal) | On every catalogue/guide/stream fetch, radio stations included | Your credentials, as the protocol requires. If you entered several servers for one login, the others get them too, once the one in use stops answering |
 | **Your provider's image hosts** | When artwork loads | Only the image request; usually the provider, sometimes a CDN it chose |
 | **Your own media server** (Plex, Jellyfin, Emby) | Only if you add one, and while you use it | Your user name and password once, to sign in to Jellyfin or Emby; from then on the token it gave. This device's name, the app's version and a random id, which the server lists under its devices. What is played and how far, and the ticks you put on or take off |
 | **`plex.tv`, `clients.plex.tv`** | Only if you add a Plex server: while you link it, and later when it can't be found where it was or this device has changed networks | The code for linking, then the token Plex gave for your account; also this device's name, the app's version and the random id. You type your password on Plex's own website, never in OpenTV. A server that can't be reached directly is reached through Plex's relay |

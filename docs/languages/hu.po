@@ -3034,6 +3034,10 @@ msgstr "xtream codes bejelentkezés hozzáadás host port felhasználónév jels
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "A legtöbb szolgáltató ezt küldi: szervercím, felhasználónév és jelszó. Ha egyszerűbb, illessze be a szolgáltatótól kapott egész sort, az OpenTV kiveszi belőle, ami kell."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Ha a szolgáltatója több szervert ad meg ugyanahhoz a belépéshez, írja be mindet, szóközzel elválasztva. Ha az egyik már nem válaszol, az OpenTV egy másikkal folytatja. Ez továbbra is egyetlen szolgáltató, egy listával és egy műsorújsággal."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"

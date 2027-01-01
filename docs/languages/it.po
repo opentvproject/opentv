@@ -3034,6 +3034,10 @@ msgstr "xtream codes accesso aggiungere host porta username password server url 
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "L’accesso che manda la maggior parte dei provider: indirizzo del server, nome utente e password. Se ti è più comodo, incolla l’intera riga del provider: OpenTV prende ciò che gli serve."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Se il tuo provider indica più server per lo stesso accesso, inseriscili tutti, separati da uno spazio. Se uno smette di rispondere, OpenTV continua con un altro. Resta un solo provider, con una lista e una guida."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"

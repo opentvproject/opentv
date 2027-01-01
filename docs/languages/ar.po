@@ -3034,6 +3034,10 @@ msgstr "اكستريم كود xtream codes إضافة اشتراك السيرف�
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "بيانات الدخول التي يرسلها معظم المزوّدين: عنوان الخادم واسم المستخدم وكلمة المرور. الصق السطر الكامل من مزوّدك إن كان ذلك أسهل، وسيأخذ OpenTV منه ما يحتاج إليه."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "إذا أعطاك مزوّدك عدة خوادم لبيانات الدخول نفسها، فأدخلها كلها وافصل بينها بمسافة. وإذا توقف أحدها عن الاستجابة، يتابع OpenTV مع خادم آخر. ويبقى ذلك مزوّدًا واحدًا بقائمة واحدة ودليل واحد."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"

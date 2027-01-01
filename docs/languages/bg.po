@@ -3034,6 +3034,10 @@ msgstr "xtream codes вход добавяне host port потребителс�
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "Данните за вход, които повечето доставчици изпращат: адрес на сървъра, потребителско име и парола. Ако ви е по-лесно, поставете целия ред от доставчика – OpenTV взема от него каквото му трябва."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Ако доставчикът ви посочва няколко сървъра за един и същ вход, въведете ги всички, разделени с интервал. Ако някой спре да отговаря, OpenTV продължава с друг. Остава един доставчик, с един списък и една програма."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
