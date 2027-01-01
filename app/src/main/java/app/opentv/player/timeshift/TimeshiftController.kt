@@ -51,6 +51,8 @@ class TimeshiftController(
     private val scope: CoroutineScope,
     private val enabled: () -> Boolean,
     private val bufferMillis: () -> Long,
+    // A live stream can supply a seekable window without local recording.
+    private val observeSeeks: () -> Boolean = { false },
 ) {
     data class Status(
         val mode: TimeshiftMath.Mode = TimeshiftMath.Mode.OFF,
@@ -117,7 +119,7 @@ class TimeshiftController(
         silenced = forOthers
         playWhenLocalReady = false
         val mode = currentMode()
-        if (mode == TimeshiftMath.Mode.NATIVE) captureBaseline()
+        if (mode == TimeshiftMath.Mode.NATIVE || reportingWindow()) captureBaseline()
         controller.setPaused(true)
         if (mode == TimeshiftMath.Mode.LOCAL && !onLocal && buffer == null) startLocal(playWhenReady = false)
         tick()
@@ -137,7 +139,10 @@ class TimeshiftController(
     fun seekBy(deltaMillis: Long) {
         val player = controller.player
         when (currentMode()) {
-            TimeshiftMath.Mode.OFF -> if (deltaMillis < 0) controller.seekBackward() else controller.seekForward()
+            TimeshiftMath.Mode.OFF -> {
+                if (reportingWindow()) captureBaseline()
+                if (deltaMillis < 0) controller.seekBackward() else controller.seekForward()
+            }
             TimeshiftMath.Mode.LOCAL -> if (!onLocal) {
                 // Nothing buffered yet: start now, so rewinding works from this moment on.
                 if (deltaMillis < 0 && buffer == null) startLocal(playWhenReady = player.playWhenReady)
@@ -154,7 +159,7 @@ class TimeshiftController(
 
     fun goLive() {
         val player = controller.player
-        if (onLocal || currentMode() == TimeshiftMath.Mode.NATIVE) {
+        if (onLocal || currentMode() == TimeshiftMath.Mode.NATIVE || (baseline != null && reportingWindow())) {
             // To the same live point "behind live" is measured from. Not seekToDefaultPosition():
             // a live HLS window keeps the default position it had when it was prepared, which for
             // the local buffer is its very first chunk.
@@ -294,6 +299,18 @@ class TimeshiftController(
         buffer = null
     }
 
+    private fun reportingWindow(): Boolean {
+        if (!observeSeeks()) return false
+        val player = controller.player
+        return TimeshiftMath.canObserveNativeSeek(
+            enabled = enabled(),
+            isLive = live?.isLive == true,
+            isDynamic = player.isCurrentMediaItemDynamic,
+            isSeekable = player.isCurrentMediaItemSeekable,
+            windowMillis = player.duration,
+        )
+    }
+
     private fun currentMode(): TimeshiftMath.Mode {
         if (!enabled() || live == null) return TimeshiftMath.Mode.OFF
         if (onLocal || buffer != null) return TimeshiftMath.Mode.LOCAL
@@ -338,7 +355,8 @@ class TimeshiftController(
             val safety = safetyMillis()
             if (window > safety * 2 && player.currentPosition < safety) player.seekTo(safety)
         }
-        val behind = if (shiftable && window > 0) {
+        val measured = shiftable || (baseline != null && reportingWindow())
+        val behind = if (measured && window > 0) {
             TimeshiftMath.behindLive(window, player.currentPosition, baselineMillis())
         } else {
             0L
@@ -347,9 +365,9 @@ class TimeshiftController(
         _status.value = Status(
             mode = mode,
             behindMillis = behind,
-            windowMillis = if (shiftable) (window - baselineMillis()).coerceAtLeast(0L) else 0L,
+            windowMillis = if (measured) (window - baselineMillis()).coerceAtLeast(0L) else 0L,
             timeshifted = preparing ||
-                (shiftable && (!TimeshiftMath.isAtLive(behind) || !player.playWhenReady)),
+                (measured && (!TimeshiftMath.isAtLive(behind) || !player.playWhenReady)),
             preparing = preparing,
         )
     }

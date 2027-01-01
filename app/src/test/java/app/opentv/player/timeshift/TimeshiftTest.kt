@@ -92,6 +92,22 @@ class TimeshiftMathTest {
     private val thirtyMinutes = 30 * 60_000L
 
     @Test
+    fun `observing a short native seek leaves local buffering off`() {
+        assertThat(TimeshiftMath.canObserveNativeSeek(false, true, true, true, 30_000)).isTrue()
+        assertThat(TimeshiftMath.mode(false, true, true, true, 30_000, thirtyMinutes)).isEqualTo(TimeshiftMath.Mode.OFF)
+        assertThat(TimeshiftMath.canObserveNativeSeek(true, true, true, true, 30_000)).isFalse()
+    }
+
+    @Test
+    fun `a native seek requires live video and a known moving seekable window`() {
+        assertThat(TimeshiftMath.canObserveNativeSeek(false, false, true, true, 30_000)).isFalse()
+        assertThat(TimeshiftMath.canObserveNativeSeek(false, true, false, true, 30_000)).isFalse()
+        assertThat(TimeshiftMath.canObserveNativeSeek(false, true, true, false, 30_000)).isFalse()
+        assertThat(TimeshiftMath.canObserveNativeSeek(false, true, true, true, 0)).isFalse()
+        assertThat(TimeshiftMath.canObserveNativeSeek(false, true, true, true, -1)).isFalse()
+    }
+
+    @Test
     fun `a long rewind window of the stream's own is used, anything else is buffered here`() {
         fun mode(dynamic: Boolean, seekable: Boolean, window: Long, enabled: Boolean = true, live: Boolean = true) =
             TimeshiftMath.mode(enabled, live, dynamic, seekable, window, thirtyMinutes)

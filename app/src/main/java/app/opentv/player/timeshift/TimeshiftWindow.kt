@@ -119,6 +119,15 @@ object TimeshiftMath {
         LOCAL,
     }
 
+    /** With timeshift off, even a short native window can report a seek without a disk buffer. */
+    internal fun canObserveNativeSeek(
+        enabled: Boolean,
+        isLive: Boolean,
+        isDynamic: Boolean,
+        isSeekable: Boolean,
+        windowMillis: Long,
+    ): Boolean = !enabled && isLive && isDynamic && isSeekable && windowMillis > 0
+
     /** A stream's own rewind window counts once it is this long, or the whole buffer asked for. */
     const val MIN_NATIVE_WINDOW_MILLIS = 5L * 60_000L
 
