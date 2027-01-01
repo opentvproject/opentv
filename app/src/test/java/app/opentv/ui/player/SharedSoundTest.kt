@@ -6,6 +6,8 @@
 package app.opentv.ui.player
 
 import android.app.Application
+import app.opentv.core.ChannelDecoder
+import app.opentv.player.PlayerController
 import android.content.Context
 import android.media.AudioManager
 import android.media.AudioManager.AUDIOFOCUS_GAIN
@@ -255,5 +257,52 @@ class SharedSoundTest {
         app.close()
         driver = null
         assertThat(android.lastAbandonedAudioFocusRequest).isNotNull()
+    }
+
+    @Test
+    fun `channel attenuation is live and stays with its channel`() {
+        openGuide(previewSound = true)
+        openFullScreen()
+        val normal = player.volume
+        assertThat(normal).isGreaterThan(0f)
+        try {
+            settings.channelSounds.station(1) { it.copy(volumeDb = -6, delayMillis = 100) }
+            app.waitFor("quieter") { player.volume < normal * .6f }
+            assertThat(player.volume).isWithin(.01f).of(normal * .501f)
+            app.press(KEYCODE_CHANNEL_DOWN)
+            app.waitFor("different channel") { player.isPlaying && "/2" in server.paths }
+            assertThat(player.volume).isEqualTo(normal)
+        } finally {
+            settings.channelSounds.station(1) { it.copy(volumeDb = 0, delayMillis = 0) }
+        }
+    }
+
+    @Test
+    fun deferredTuneDoesNotApplyAnotherStationsSound() {
+        openGuide(previewSound = true)
+        val controller = graph.livePlaybackSession.controller
+        val normal = player.volume
+        val first = PlayerController.Request(
+            url = server.url + "/1", title = "Harbour", userAgent = "test", channelId = 1, sourceId = 1,
+        )
+        val second = first.copy(channelId = 2, title = "Quay")
+        try {
+            controller.play(first, debounce = false)
+            app.waitFor("first station") { player.isPlaying && controller.canReuse(first) }
+            assertThat(controller.canReuse(second)).isFalse()
+            settings.channelSounds.station(1) { it.copy(audio = ChannelDecoder.SOFTWARE) }
+            assertThat(controller.canReuse(first)).isFalse()
+            settings.channelSounds.station(2) { it.copy(volumeDb = -9) }
+            controller.play(second, debounceMillis = 10_000)
+            app.settle()
+            assertThat(controller.canReuse(second)).isFalse()
+            assertThat(player.volume).isEqualTo(normal)
+            controller.play(first, debounce = false)
+            app.waitFor("first station restored") { player.isPlaying && controller.canReuse(first) }
+            assertThat(player.volume).isEqualTo(normal)
+        } finally {
+            settings.channelSounds.station(1) { it.copy(audio = null) }
+            settings.channelSounds.station(2) { it.copy(volumeDb = 0) }
+        }
     }
 }

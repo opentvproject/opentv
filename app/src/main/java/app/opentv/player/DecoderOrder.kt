@@ -47,8 +47,12 @@ internal class DecoderOrder(
     @Volatile
     var forChannel: ChannelDecoder? = null
 
+    @Volatile
+    var forAudio: ChannelDecoder? = null
+
     /** Somebody has said which decoder they want, so the next one is tried if that refuses to start. */
     val fallsBack: Boolean get() = forChannel != null || everywhere == DecoderPreference.SOFTWARE_FIRST
+    val audioFallsBack: Boolean get() = forAudio != null || everywhere == DecoderPreference.SOFTWARE_FIRST
 
     override fun getDecoderInfos(
         mimeType: String,
@@ -59,7 +63,12 @@ internal class DecoderOrder(
         // what the stream needs — is not re-implemented here.
         val all = device.getDecoderInfos(mimeType, requiresSecureDecoder, requiresTunneling)
         if (requiresSecureDecoder || requiresTunneling) return all
-        val softwareFirst = when (forChannel?.takeIf { MimeTypes.isVideo(mimeType) }) {
+        val override = when {
+            MimeTypes.isVideo(mimeType) -> forChannel
+            MimeTypes.isAudio(mimeType) -> forAudio
+            else -> null
+        }
+        val softwareFirst = when (override) {
             ChannelDecoder.SOFTWARE -> true
             ChannelDecoder.HARDWARE -> false
             null -> if (everywhere == DecoderPreference.SOFTWARE_FIRST) true else return all

@@ -9,7 +9,11 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import androidx.annotation.OptIn
+import androidx.media3.common.Format
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.audio.AudioRendererEventListener
+import androidx.media3.exoplayer.audio.MediaCodecAudioRenderer
+import androidx.media3.exoplayer.mediacodec.MediaCodecInfo
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ForwardingRenderer
 import androidx.media3.exoplayer.Renderer
@@ -125,6 +129,38 @@ internal class TunableRenderersFactory(
             out[i] = OrderedVideoRenderer(
                 context, codecAdapterFactory, mediaCodecSelector, eventHandler, eventListener, allowedVideoJoiningTimeMs, decoders, pace,
             )
+        }
+    }
+
+    override fun buildAudioRenderers(
+        context: Context,
+        extensionRendererMode: Int,
+        mediaCodecSelector: MediaCodecSelector,
+        enableDecoderFallback: Boolean,
+        audioSink: AudioSink,
+        eventHandler: Handler,
+        eventListener: AudioRendererEventListener,
+        out: ArrayList<Renderer>,
+    ) {
+        val first = out.size
+        super.buildAudioRenderers(
+            context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
+            audioSink, eventHandler, eventListener, out,
+        )
+        // The player outlives each station. Decide fallback at codec creation, preserving
+        // extension renderers and leaving automatic video selection independent.
+        for (i in first until out.size) {
+            if (out[i] !is MediaCodecAudioRenderer) continue
+            out[i] = object : MediaCodecAudioRenderer(
+                context, codecAdapterFactory, mediaCodecSelector, true, eventHandler, eventListener, audioSink,
+            ) {
+                override fun getDecoderInfos(
+                    selector: MediaCodecSelector, format: Format, requiresSecureDecoder: Boolean,
+                ): List<MediaCodecInfo> {
+                    val choices = super.getDecoderInfos(selector, format, requiresSecureDecoder)
+                    return if (decoders.audioFallsBack) choices else choices.take(1)
+                }
+            }
         }
     }
 

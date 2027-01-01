@@ -6,6 +6,8 @@
 package app.opentv.player
 
 import android.content.Context
+import kotlin.math.pow
+import kotlinx.coroutines.flow.combine
 import android.net.Uri
 import android.os.SystemClock
 import androidx.annotation.OptIn
@@ -177,6 +179,8 @@ class PlayerController(
         val bufferOf: String? = null,
         /** What the viewer wants the picture decoded with. Null if that is as in the settings. */
         val decoder: ChannelDecoder? = null,
+        // The local buffer is omitted from diagnostics, but still uses the original channel's sound.
+        val soundChannelId: Long? = null,
     ) {
         /** What the viewer has chosen. A channel's buffer is still that channel. */
         internal val chosen: String get() = bufferOf ?: url
@@ -265,8 +269,42 @@ class PlayerController(
         }
     }
 
+    private var boost: android.media.audiofx.LoudnessEnhancer? = null
+    private var boostSession = 0
+    private var attenuation = 1f
+    internal val boostUnavailable = MutableStateFlow(false)
+
     private fun applyVolume() {
-        player.volume = if (audible) loudness else 0f
+        player.volume = if (audible) loudness * attenuation else 0f
+    }
+
+    private fun clearBoost() {
+        runCatching { boost?.release() }
+        boost = null
+        boostSession = 0
+    }
+
+    // This belongs to the stream's audio session. Leave the system volume unchanged.
+    private fun applySound(session: Int = player.audioSessionId) {
+        // During a deferred tune the previous item is still audible.
+        val request = loaded?.request
+        val id = request?.soundChannelId ?: request?.channelId
+        val options = if (request?.isLive == true && id != null && id != 0L) channelSounds.station(id) else null
+        val room = AppSettings.get(appContext).audioDelayMillis.value
+        val limit = PlayerTuning.AUDIO_LIMIT_MILLIS
+        tuning.audioDelayMillis = (room + (options?.delayMillis ?: 0)).coerceIn(-limit, limit)
+        val db = options?.volumeDb?.coerceIn(-12, 6) ?: 0
+        attenuation = 10.0.pow(db.coerceAtMost(0) / 20.0).toFloat()
+        applyVolume()
+        if (session != boostSession || db <= 0) clearBoost()
+        boostUnavailable.value = db > 0 && (session <= 0 || runCatching {
+            val effect = boost ?: android.media.audiofx.LoudnessEnhancer(session).also {
+                boost = it
+                boostSession = session
+            }
+            effect.setTargetGain(db * 100)
+            check(effect.setEnabled(true) == android.media.audiofx.AudioEffect.SUCCESS)
+        }.onFailure { clearBoost() }.isFailure)
     }
 
     /** Has other apps fall silent for what is on, if it can be heard at all. Once it has the sound, this does nothing. */
@@ -285,7 +323,9 @@ class PlayerController(
     }
 
     /** What the player was last given: which [Request.url] it was for, and the address to play it from. */
-    private class Loaded(val url: String, val address: String)
+    private class Loaded(val request: Request, val address: String) {
+        val url get() = request.url
+    }
 
     private var loaded: Loaded? = null
         set(value) {
@@ -451,6 +491,7 @@ class PlayerController(
      * Which decoder the player reaches for. The setting is read once per playback session, so changing
      * it never tears down a player that is running. A channel can have a choice of its own: see [Request.decoder].
      */
+    private val channelSounds = AppSettings.get(context).channelSounds
     private val decoders = DecoderOrder(AppSettings.get(context).decoderPreference.value)
 
     /**
@@ -539,6 +580,8 @@ class PlayerController(
                 }
             })
             addListener(object : Player.Listener {
+                override fun onAudioSessionIdChanged(audioSessionId: Int) = applySound(audioSessionId)
+
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
                     if (isPlaying) pace.startAfresh()
                 }
@@ -659,8 +702,9 @@ class PlayerController(
 
     // The sound delay belongs to the room (a soundbar, a Bluetooth speaker), not to the stream, so
     // every player follows the one setting, including while it is being changed.
-    private val audioDelayJob = scope.launch {
-        AppSettings.get(appContext).audioDelayMillis.collect { tuning.audioDelayMillis = it }
+    private val audioDelayJob = scope.launch(kotlinx.coroutines.Dispatchers.Main.immediate) {
+        combine(AppSettings.get(appContext).audioDelayMillis, channelSounds.changes) { _, _ -> Unit }
+            .collect { applySound() }
     }
 
     /** Something is wrong with [request], which was on until now, so it can be expected to come back. */
@@ -760,7 +804,6 @@ class PlayerController(
             if (!restart || progressiveFallbackUrl != request.url) progressiveFallbackUrl = null
             val opened = open(request, afresh) ?: return@launch
             diagnostics?.onOpened(opened.url)
-            loaded = Loaded(request.url, opened.url)
             // A playlist can give a channel its own headers and licence, after a `|` on the URL.
             val spec = StreamSpec.parse(opened.url)
             httpFactory.setDefaultRequestProperties(spec.requestHeaders(request.userAgent))
@@ -821,12 +864,16 @@ class PlayerController(
                 .build()
 
             // Asked for as the decoder starts, which is after this.
+            val station = channelSounds.station(request.soundChannelId ?: request.channelId)
             decoders.forChannel = request.decoder
+            decoders.forAudio = if (request.isLive) station.audio else null
             with(player) {
                 // stop() rather than release(): keeps the player and the surface alive.
                 stop()
                 clearMediaItems()
                 streamCalls.hangUp()
+                loaded = Loaded(request, opened.url)
+                applySound()
                 setMediaItem(mediaItem)
                 if (!request.isLive && request.startPositionMillis > 0) {
                     seekTo(request.startPositionMillis)
@@ -865,6 +912,7 @@ class PlayerController(
         player.clearMediaItems()
         streamCalls.hangUp()
         loaded = null
+        applySound()
         asking = true
         var refusal: String? = null
         val opened = try {
@@ -924,11 +972,20 @@ class PlayerController(
     }
 
     /** Whether [request] is what this player is playing, or about to. */
-    fun canReuse(request: Request): Boolean =
-        current?.url == request.url && current?.decoder == request.decoder &&
-            // Asking for the address a second time would only start that over.
-            (asking || loaded?.url == request.url) &&
-            (_state.value is State.Buffering || _state.value is State.Playing)
+    fun canReuse(request: Request): Boolean {
+        fun matches(item: Request?): Boolean =
+            item != null && item.url == request.url && item.decoder == request.decoder &&
+                item.isLive == request.isLive && (!request.isLive ||
+                (item.channelId == request.channelId && item.sourceId == request.sourceId &&
+                    (item.soundChannelId ?: item.channelId) == (request.soundChannelId ?: request.channelId)))
+
+        if (!matches(current) || (_state.value !is State.Buffering && _state.value !is State.Playing)) return false
+        // A pending server lookup reads the latest decoder choice when the address arrives.
+        if (asking) return true
+        if (!matches(loaded?.request)) return false
+        return !request.isLive ||
+            decoders.forAudio == channelSounds.station(request.soundChannelId ?: request.channelId).audio
+    }
 
     /** Adds an external subtitle and resumes the current VOD item from its current position. */
     fun setExternalSubtitle(file: ExternalSubtitle) {
@@ -1063,6 +1120,7 @@ class PlayerController(
         current = null
         going = false
         loaded = null
+        applySound()
         app.opentv.diagnostics.PlaybackBusy.set(this, false)
         diagnostics?.onStopped()
         player.stop()
@@ -1085,6 +1143,7 @@ class PlayerController(
         switchJob?.cancel()
         loaded = null
         audioDelayJob.cancel()
+        clearBoost()
         app.opentv.diagnostics.PlaybackBusy.set(this, false)
         diagnostics?.onStopped()
         player.release()
