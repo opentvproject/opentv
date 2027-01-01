@@ -995,8 +995,9 @@ private fun GuideRow(
                 var focusedSlot by remember { mutableStateOf<ProgrammeSlot?>(null) }
                 val slots = remember(programmes, windowStartMillis, density) {
                     GuideStrip.layout(
-                        starts = programmes.map { it.startUtcMillis },
-                        ends = programmes.map { it.endUtcMillis },
+                        count = programmes.size,
+                        startAt = { programmes[it].startUtcMillis },
+                        endAt = { programmes[it].endUtcMillis },
                         windowStartMillis = windowStartMillis,
                         minuteDp = MINUTE_DP,
                         minBlockDp = MIN_BLOCK_WIDTH.value,

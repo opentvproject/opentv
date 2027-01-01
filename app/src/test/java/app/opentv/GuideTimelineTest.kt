@@ -57,6 +57,31 @@ class GuideTimelineTest {
     )
 
     @Test
+    fun layoutReadsTimesOncePerProgrammeEvenWithGapsAndClipping() {
+        val times = listOf(-15 to 2, 2 to 40, 60 to 90)
+        val starts = mutableListOf<Int>()
+        val ends = mutableListOf<Int>()
+        val blocks = GuideStrip.layout(
+            count = times.size,
+            windowStartMillis = window,
+            minuteDp = 4f,
+            minBlockDp = 72f,
+            density = 1.5f,
+            startAt = { index ->
+                starts.add(index)
+                at(times[index].first)
+            },
+            endAt = { index ->
+                ends.add(index)
+                at(times[index].second)
+            },
+        )
+        assertThat(starts).containsExactly(0, 1, 2).inOrder()
+        assertThat(ends).containsExactly(0, 1, 2).inOrder()
+        assertThat(blocks).isEqualTo(layout(listOf(-15, 2, 60), listOf(2, 40, 90), 1.5f))
+    }
+
+    @Test
     fun layoutPlacesBlocksByMinuteWithGapSpacers() {
         assertThat(layout(listOf(0, 60), listOf(30, 120))).containsExactly(
             StripSlot.Block(0, 0, 120),

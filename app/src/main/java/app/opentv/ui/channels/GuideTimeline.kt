@@ -117,19 +117,32 @@ object GuideStrip {
         minuteDp: Float,
         minBlockDp: Float,
         density: Float,
+    ): List<StripSlot> = layout(
+        starts.size, windowStartMillis, minuteDp, minBlockDp, density, { starts[it] }, { ends[it] },
+    )
+
+    /** Read the times directly from each programme instead of boxing two lists of timestamps. */
+    internal inline fun layout(
+        count: Int,
+        windowStartMillis: Long,
+        minuteDp: Float,
+        minBlockDp: Float,
+        density: Float,
+        startAt: (Int) -> Long,
+        endAt: (Int) -> Long,
     ): List<StripSlot> {
-        val slots = ArrayList<StripSlot>(starts.size * 2)
+        val slots = ArrayList<StripSlot>(count * 2)
         var cursor = windowStartMillis
         var x = 0f
         var lastEndPx = 0
         var debt = 0f
-        for (i in starts.indices) {
-            val start = starts[i].coerceAtLeast(windowStartMillis)
+        for (i in 0 until count) {
+            val start = startAt(i).coerceAtLeast(windowStartMillis)
             val gap = widthDp(cursor, start, minuteDp)
             val repaid = minOf(debt, gap)
             debt -= repaid
             x += gap - repaid
-            val end = ends[i]
+            val end = endAt(i)
             val trueWidth = widthDp(start, end, minuteDp)
             val drawn = maxOf(trueWidth, minBlockDp)
             debt += drawn - trueWidth
