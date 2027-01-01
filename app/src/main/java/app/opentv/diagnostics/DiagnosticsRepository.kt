@@ -353,14 +353,22 @@ class DiagnosticsRepository(
     suspend fun copiesOf(channel: Channel, limit: Int = MAX_COPIES): List<Pair<Channel, Source?>> = withContext(Dispatchers.IO) {
         val enabled = sources.enabled().associateBy { it.id }
         val all = if (channel.groupKey.isEmpty()) listOf(channel) else channelDao.variantsInGroup(channel.groupKey)
+        playableCopies(channel, all, enabled.keys).take(limit).map { it to enabled[it.sourceId] }
+    }
+
+    /** Use the same station and URL rules as the actual test, without two database reads per row. */
+    internal suspend fun copyCounts(channels: List<Channel>): Map<Long, Int> = withContext(Dispatchers.IO) {
+        val keys = channels.map { it.groupKey }.filter { it.isNotEmpty() }.distinct()
+        val siblings = if (keys.isEmpty()) emptyMap() else keys.chunked(500).flatMap { channelDao.visibleVariants(it) }.groupBy { it.groupKey }
+        val enabled = sources.enabled().mapTo(mutableSetOf()) { it.id }
+        channels.associate { it.id to playableCopies(it, siblings[it.groupKey].orEmpty(), enabled).size }
+    }
+
+    private fun playableCopies(channel: Channel, all: List<Channel>, enabled: Set<Long>): List<Channel> =
         (listOf(channel) + all)
-            .filter { it.sourceId in enabled }
-            .filter { sameStation(channel, it) }
+            .filter { it.sourceId in enabled && sameStation(channel, it) }
             .distinctBy { it.id }
             .distinctBy { it.sourceId to it.streamUrl }
-            .take(limit)
-            .map { it to enabled[it.sourceId] }
-    }
 
     /**
      * Tests each copy in turn, never two at once: most accounts allow a single connection, and a
@@ -503,7 +511,7 @@ class DiagnosticsRepository(
         private const val KEEP_MILLIS = 30 * 24 * 3_600_000L
         private const val RECENT_SESSIONS = 400
         private const val RECENT_PROBES = 120
-        private const val MAX_COPIES = 6
+        internal const val MAX_COPIES = 6
         /** "Fix my streams" stays under about three minutes: this many channels, this many copies each. */
         private const val FIX_CHANNELS = 4
         private const val FIX_COPIES = 5
