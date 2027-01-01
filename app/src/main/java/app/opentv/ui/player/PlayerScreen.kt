@@ -197,7 +197,8 @@ fun PlayerScreen(
     val liveSession = remember { graph.livePlaybackSession }
     val controller = liveSession.controller
     val recorder = liveSession.recorder
-    val liveStats by recorder.live.collectAsState()
+    val samples = recorder.live.collectAsState()
+    val liveStats = remember(samples) { PlayerStats(samples) }
     val statsOverlay by settings.statsOverlayEnabled.collectAsState()
     val autoSwitch by settings.autoSwitchOnBuffering.collectAsState()
     val state by controller.state.collectAsState()
@@ -701,7 +702,7 @@ fun PlayerScreen(
     // The buffering rescue. When the stream on screen keeps stalling, look for another copy of the
     // same channel with a better record on this device and offer it — or take it, if the viewer
     // has asked for that in settings. One that never started is left to SkipsDeadChannels, if that is on.
-    val struggling = liveStats?.let { it.struggling && it.channelId == currentId } == true
+    val struggling = currentId != null && liveStats.strugglingChannel == currentId
     LaunchedEffect(struggling, currentId, dead.minds) {
         val id = currentId ?: return@LaunchedEffect
         // Keyed on the place in the channel list, not the copy: after a switch the new copy must
@@ -1153,8 +1154,8 @@ fun PlayerScreen(
             !channelListVisible && !showBackgroundPrompt && !numberPadVisible
 
         // Stream health, top-left, for as long as the viewer has it switched on.
-        val stats = liveStats
-        if (statsOverlay && stats != null && !inPip && !channelListVisible) {
+        val stats = liveStats.overlay(statsOverlay && !inPip && !channelListVisible)
+        if (stats != null) {
             val statsModifier = if (backButtonVisible) {
                 Modifier
                     .windowInsetsPadding(
@@ -1404,7 +1405,7 @@ fun PlayerScreen(
                             icon = Icons.Filled.Speed,
                             label = stringResource(R.string.player_stats),
                             selected = statsOverlay,
-                            tint = liveStats?.let { gradeColor(it.grade) },
+                            tint = liveStats.grade?.let { gradeColor(it) },
                         ) { settings.setStatsOverlayEnabled(!statsOverlay); interaction++ },
                     )
                     val recordingThis = activeRecordings.any { it.channelId == currentId }
