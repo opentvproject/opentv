@@ -95,6 +95,7 @@ import app.opentv.data.work.Downloads
 import app.opentv.ui.TakesHighlight
 import app.opentv.ui.isCompactWidth
 import app.opentv.ui.VodViewModel
+import app.opentv.ui.theme.OwnHighlight
 import coil3.compose.AsyncImage
 import androidx.compose.ui.window.Dialog
 import kotlinx.coroutines.delay
@@ -818,7 +819,7 @@ internal fun EpisodeRow(
     modifier: Modifier = Modifier,
     look: EpisodeLook = EpisodeLook(),
     buttons: @Composable RowScope.() -> Unit = {},
-) {
+) = OwnHighlight {
     var focused by remember { mutableStateOf(false) }
     val watched = position?.isFinished == true
     val faded = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f).takeIf { watched && !focused }
