@@ -49,6 +49,8 @@
   same goes for a channel's menu and the menus in Multiview.
 - **The guide no longer closes the app when a programme is said to go on for weeks,** and no longer jumps back when you come
   to a channel whose guide is shorter than the others'.
+- **Settings → Manage on phone or laptop shows its address on a phone held upright, too.** Only the code could be seen
+  there.
 - **An enlarged picture in Multiview always fills the screen.** On some devices it stayed small, in a corner. And while one
   is enlarged, OpenTV no longer says that your device can't keep up.
 - **Multiview with a remote:** the list of channels starts with a highlight, Down leads from the name to Save, and saved
