@@ -486,6 +486,11 @@
     <string name="settings_channel_layout_title">Channel layout</string>
     <string name="settings_channel_layout_grid">Guide grid (with timeline)</string>
     <string name="settings_channel_layout_list">Simple list</string>
+    <string name="settings_guide_logos">Show channel logos</string>
+    <string name="settings_guide_two_lines">Allow two lines for programme titles</string>
+    <string name="settings_guide_highlight">Highlight current programmes</string>
+    <string name="settings_guide_span">Time across the grid</string>
+    <string name="settings_guide_span_auto">Automatic</string>
     <string name="settings_compact_guide_title">Compact guide</string>
     <string name="settings_compact_guide_subtitle">For TVs and other wide screens. Lower rows, so that more channels fit, and more room for the description. The side menu stays hidden until you press left on the remote or tap ≡.</string>
     <string name="settings_channel_numbers_title">Channel numbers</string>

@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.opentv.R
+import app.opentv.core.GuideAppearance
 import app.opentv.core.GuideFit
 import app.opentv.core.SizePercent
 import app.opentv.core.findActivity
@@ -92,6 +93,7 @@ fun SizePreview(
     guidePercent: Int,
     isTelevision: Boolean,
     compactGuide: Boolean,
+    appearance: GuideAppearance,
     modifier: Modifier = Modifier,
 ) {
     val noteStyle = MaterialTheme.typography.bodyMedium
@@ -141,8 +143,8 @@ fun SizePreview(
     val uiScale by animateFloatAsState(SizePercent.factor(uiPercent), tween(250), label = "previewUi")
     val guideScale by animateFloatAsState(SizePercent.factor(guidePercent), tween(250), label = "previewGuide")
     // The note uses the settled values, not the ones in mid-animation.
-    val settled = GuideFit.layout(areaW, areaH, baseDensity, uiPercent, guidePercent, categoryRailOpen = !isTelevision, compactGuide)
-    val fit = GuideFit.layout(areaW, areaH, baseDensity, uiScale, guideScale, categoryRailOpen = !isTelevision, compactGuide)
+    val settled = GuideFit.layout(areaW, areaH, baseDensity, uiPercent, guidePercent, categoryRailOpen = !isTelevision, compactGuide, appearance)
+    val fit = GuideFit.layout(areaW, areaH, baseDensity, uiScale, guideScale, categoryRailOpen = !isTelevision, compactGuide, appearance)
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         BoxWithConstraints(
@@ -369,6 +371,7 @@ private val PROGRAMME_MINUTES = listOf(30, 60, 45, 90, 30, 120, 60)
 @Composable
 private fun MiniGuide(fit: GuideFit.Layout, r: Float, heights: GuideFit.Heights) {
     val titles = placeholderProgrammes()
+    val minuteDp = fit.halfHourPx / fit.guideDensity / 30
     val rows = fit.rowsFit + 2
     // This evening: the news in the pane above began at 20:00, and its bar is 40 % along.
     val from = remember {
@@ -385,13 +388,14 @@ private fun MiniGuide(fit: GuideFit.Layout, r: Float, heights: GuideFit.Heights)
     ) {
         Row(Modifier.fillMaxWidth().height(heights.timeHeaderDp.dp).clipToBounds()) {
             TodayAndTime(from + 24 * 60_000L, Modifier.width(GuideFit.CHANNEL_COLUMN_DP.dp).fillMaxHeight())
+            Spacer(Modifier.width(GuideFit.COLUMN_GAP_DP.dp))
             Row(Modifier.wrapContentWidth(Alignment.Start, unbounded = true)) {
-                HalfHours(from, GuideDays.dayOf(from), count = 12, height = heights.timeHeaderDp.dp)
+                HalfHours(from, GuideDays.dayOf(from), count = 12, height = heights.timeHeaderDp.dp, minuteDp = minuteDp)
             }
         }
         // Every row where it is in the real guide. One below the other, each would be rounded to a
         // whole pixel, and by the bottom of so small a picture that is half a row.
-        Layout(content = { repeat(rows) { index -> MiniGuideRow(index, titles, heights.logoDp.dp) } }) { measurables, constraints ->
+        Layout(content = { repeat(rows) { index -> MiniGuideRow(index, titles, heights.logoDp.dp, minuteDp, fit.appearance) } }) { measurables, constraints ->
             fun top(index: Int) = (index * (fit.rowPx + fit.rowGapPx) * r).roundToInt()
             fun bottom(index: Int) = ((index * (fit.rowPx + fit.rowGapPx) + fit.rowPx) * r).roundToInt()
             val placeables = measurables.mapIndexed { index, row ->
@@ -405,7 +409,13 @@ private fun MiniGuide(fit: GuideFit.Layout, r: Float, heights: GuideFit.Heights)
 }
 
 @Composable
-private fun MiniGuideRow(index: Int, titles: List<String>, logoSize: Dp) {
+private fun MiniGuideRow(
+    index: Int,
+    titles: List<String>,
+    logoSize: Dp,
+    minuteDp: Float,
+    appearance: GuideAppearance,
+) {
     Row(Modifier.clipToBounds()) {
         Row(
             Modifier
@@ -426,13 +436,15 @@ private fun MiniGuideRow(index: Int, titles: List<String>, logoSize: Dp) {
                 maxLines = 1,
                 modifier = Modifier.width(28.dp),
             )
-            Box(
-                Modifier
-                    .size(logoSize)
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
-            )
-            Spacer(Modifier.width(8.dp))
+            if (appearance.logos) {
+                Box(
+                    Modifier
+                        .size(logoSize)
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                )
+                Spacer(Modifier.width(8.dp))
+            }
             Text(
                 stringResource(R.string.settings_size_preview_channel, index + 1),
                 style = MaterialTheme.typography.titleMedium,
@@ -440,17 +452,17 @@ private fun MiniGuideRow(index: Int, titles: List<String>, logoSize: Dp) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        Spacer(Modifier.width(3.dp))
+        Spacer(Modifier.width(GuideFit.COLUMN_GAP_DP.dp))
         Row(Modifier.wrapContentWidth(Alignment.Start, unbounded = true)) {
             // The programme on now started a little before the window: show its remaining part.
             val leftOfNow = (index * 7) % 25 + 5
             repeat(8) { i ->
                 val minutes = PROGRAMME_MINUTES[(index + i) % PROGRAMME_MINUTES.size] -
                     (if (i == 0) leftOfNow else 0)
-                val isNow = i == 0
+                val isNow = i == 0 && appearance.highlight
                 Box(
                     Modifier
-                        .width(max(minutes * GuideFit.MINUTE_DP, MIN_BLOCK_DP).dp)
+                        .width(max(minutes * minuteDp, MIN_BLOCK_DP).dp)
                         .fillMaxHeight()
                         .padding(end = 3.dp)
                         .background(
@@ -467,7 +479,7 @@ private fun MiniGuideRow(index: Int, titles: List<String>, logoSize: Dp) {
                         titles[(index + i) % titles.size],
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (isNow) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-                        maxLines = 2,
+                        maxLines = if (appearance.twoLines) 2 else 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 8.dp),
                     )

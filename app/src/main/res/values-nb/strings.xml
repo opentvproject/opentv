@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Kanaloppsett</string>
     <string name="settings_channel_layout_grid">Guiderutenett (med tidslinje)</string>
     <string name="settings_channel_layout_list">Enkel liste</string>
+    <string name="settings_guide_logos">Vis kanallogoer</string>
+    <string name="settings_guide_two_lines">Tillat to linjer for programtitler</string>
+    <string name="settings_guide_highlight">Fremhev pågående programmer</string>
+    <string name="settings_guide_span">Tidsrom i programoversikten</string>
+    <string name="settings_guide_span_auto">Automatisk</string>
     <string name="settings_compact_guide_title">Kompakt guide</string>
     <string name="settings_compact_guide_subtitle">For TV-er og andre brede skjermer. Lavere rader, så det blir plass til flere kanaler, og mer plass til beskrivelsen. Sidemenyen er skjult til du trykker til venstre på fjernkontrollen eller trykker på ≡.</string>
     <string name="settings_channel_numbers_title">Kanalnumre</string>

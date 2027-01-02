@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Aranjare canale</string>
     <string name="settings_channel_layout_grid">Grilă ghid (cu cronologie)</string>
     <string name="settings_channel_layout_list">Listă simplă</string>
+    <string name="settings_guide_logos">Arată siglele canalelor</string>
+    <string name="settings_guide_two_lines">Permite două rânduri pentru titluri</string>
+    <string name="settings_guide_highlight">Evidențiază programele curente</string>
+    <string name="settings_guide_span">Intervalul de timp din grilă</string>
+    <string name="settings_guide_span_auto">Automat</string>
     <string name="settings_compact_guide_title">Ghid compact</string>
     <string name="settings_compact_guide_subtitle">Pentru televizoare și alte ecrane late. Rânduri mai joase, ca să încapă mai multe canale, și mai mult loc pentru descriere. Meniul lateral rămâne ascuns până când apeși stânga pe telecomandă sau atingi ≡.</string>
     <string name="settings_channel_numbers_title">Numerele canalelor</string>

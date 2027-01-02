@@ -8,6 +8,30 @@ package app.opentv.core
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
+/** What the viewer chose about how the guide looks (issues #194 and #203). As it stands here, it looks as it always has. */
+data class GuideAppearance(
+    /** How many hours fit across the grid, from 2 to 4. Zero keeps the original fixed scale. */
+    val hours: Int = 0,
+    val logos: Boolean = true,
+    /** Two lines for the title of a programme, where there is the height for them. */
+    val twoLines: Boolean = true,
+    /** A colour of their own for the programmes that are on now. */
+    val highlight: Boolean = true,
+    /** A line from top to bottom where the time is now. */
+    val timeLine: Boolean = false,
+    /** Two lines for the name of a channel. */
+    val wrapNames: Boolean = false,
+    /** A stronger frame around what has the highlight. */
+    val outline: Boolean = false,
+) {
+    /** How wide a minute is in a grid of this width. A narrow one still needs room for the labels of its half hours. */
+    fun minuteDp(gridWidthDp: Float): Float {
+        if (hours !in 2..4) return GuideFit.MINUTE_DP
+        val timeline = gridWidthDp - GuideFit.CHANNEL_COLUMN_DP - GuideFit.COLUMN_GAP_DP
+        return (timeline / (hours * 60)).coerceAtLeast(72f / 30)
+    }
+}
+
 /**
  * The fixed sizes of the wide Live TV screen (nav rail, preview pane, time-grid guide), in dp, and
  * the maths for how they land on a real window at a given interface and guide size.
@@ -27,6 +51,7 @@ object GuideFit {
 
     /** The fixed channel cell at the start of each row. */
     const val CHANNEL_COLUMN_DP = 220f
+    const val COLUMN_GAP_DP = 3f
 
     /** Timeline width of one minute: half an hour is 120dp. */
     const val MINUTE_DP = 4f
@@ -76,10 +101,11 @@ object GuideFit {
         guidePercent: Int,
         categoryRailOpen: Boolean,
         compactGuide: Boolean = false,
+        appearance: GuideAppearance = GuideAppearance(),
     ): Layout = layout(
         widthPx, heightPx, baseDensity,
         SizePercent.factor(uiPercent), SizePercent.factor(guidePercent),
-        categoryRailOpen, compactGuide,
+        categoryRailOpen, compactGuide, appearance,
     )
 
     /** As above with the scales as factors (1.0 = 100 %), so an animation can pass values in between. */
@@ -91,6 +117,7 @@ object GuideFit {
         guideScale: Float,
         categoryRailOpen: Boolean,
         compactGuide: Boolean = false,
+        appearance: GuideAppearance = GuideAppearance(),
     ): Layout {
         val ui = baseDensity * uiScale
         val guide = ui * guideScale
@@ -117,7 +144,9 @@ object GuideFit {
             rowPx = row,
             rowGapPx = gap,
             channelColumnPx = CHANNEL_COLUMN_DP * guide,
-            halfHourPx = 30 * MINUTE_DP * guide,
+            // The grid has 12dp of padding on either side inside the guide density.
+            halfHourPx = 30 * appearance.minuteDp(guideWidth / guide - 24f) * guide,
+            appearance = appearance,
             rowsFit = rowsFit(rowsArea, row, gap),
         )
     }
@@ -145,6 +174,7 @@ object GuideFit {
         val rowGapPx: Float,
         val channelColumnPx: Float,
         val halfHourPx: Float,
+        val appearance: GuideAppearance,
         /** Channel rows wholly on screen below the pane and the time labels. */
         val rowsFit: Int,
     )

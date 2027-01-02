@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Csatornaelrendezés</string>
     <string name="settings_channel_layout_grid">Rácsnézet (idővonallal)</string>
     <string name="settings_channel_layout_list">Egyszerű lista</string>
+    <string name="settings_guide_logos">Csatornalogók megjelenítése</string>
+    <string name="settings_guide_two_lines">Kétsoros műsorcímek engedélyezése</string>
+    <string name="settings_guide_highlight">Aktuális műsorok kiemelése</string>
+    <string name="settings_guide_span">A rács időtartománya</string>
+    <string name="settings_guide_span_auto">Automatikus</string>
     <string name="settings_compact_guide_title">Kompakt műsorújság</string>
     <string name="settings_compact_guide_subtitle">Tévékhez és más széles képernyőkhöz. Alacsonyabb sorok, hogy több csatorna férjen ki, és több hely a leírásnak. Az oldalsó menü rejtve marad, amíg meg nem nyomja a balra gombot a távirányítón, vagy rá nem koppint a ≡ jelre.</string>
     <string name="settings_channel_numbers_title">Csatornaszámok</string>

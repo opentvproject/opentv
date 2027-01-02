@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">चैनल लेआउट</string>
     <string name="settings_channel_layout_grid">गाइड ग्रिड (टाइमलाइन के साथ)</string>
     <string name="settings_channel_layout_list">सामान्य सूची</string>
+    <string name="settings_guide_logos">चैनल के लोगो दिखाएँ</string>
+    <string name="settings_guide_two_lines">कार्यक्रम के शीर्षक के लिए दो पंक्तियाँ रखें</string>
+    <string name="settings_guide_highlight">मौजूदा कार्यक्रम हाइलाइट करें</string>
+    <string name="settings_guide_span">ग्रिड में दिखने वाली अवधि</string>
+    <string name="settings_guide_span_auto">अपने आप</string>
     <string name="settings_compact_guide_title">कॉम्पैक्ट गाइड</string>
     <string name="settings_compact_guide_subtitle">टीवी और दूसरी चौड़ी स्क्रीन के लिए। कम ऊँची पंक्तियाँ, ताकि ज़्यादा चैनल दिखें, और विवरण के लिए ज़्यादा जगह। साइड मेन्यू तब तक छिपा रहता है, जब तक आप रिमोट पर बाएं नहीं दबाते या ≡ पर टैप नहीं करते।</string>
     <string name="settings_channel_numbers_title">चैनल नंबर</string>

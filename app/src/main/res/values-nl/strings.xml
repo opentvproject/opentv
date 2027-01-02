@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Zenderindeling</string>
     <string name="settings_channel_layout_grid">Gidsraster (met tijdlijn)</string>
     <string name="settings_channel_layout_list">Eenvoudige lijst</string>
+    <string name="settings_guide_logos">Kanaallogo’s tonen</string>
+    <string name="settings_guide_two_lines">Twee regels voor programmatitels toestaan</string>
+    <string name="settings_guide_highlight">Huidige programma’s markeren</string>
+    <string name="settings_guide_span">Tijdsbereik in het raster</string>
+    <string name="settings_guide_span_auto">Automatisch</string>
     <string name="settings_compact_guide_title">Compacte gids</string>
     <string name="settings_compact_guide_subtitle">Voor tv\'s en andere brede schermen. Lagere rijen, zodat er meer zenders passen, en meer ruimte voor de beschrijving. Het zijmenu blijft verborgen tot je op de afstandsbediening naar links drukt of op ≡ tikt.</string>
     <string name="settings_channel_numbers_title">Zendernummers</string>

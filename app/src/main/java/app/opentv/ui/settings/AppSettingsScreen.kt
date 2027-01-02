@@ -76,6 +76,7 @@ import app.opentv.core.BufferPreset
 import app.opentv.core.ContentSection
 import app.opentv.core.ContentSections
 import app.opentv.core.DecoderPreference
+import app.opentv.core.GuideAppearance
 import app.opentv.core.ServiceLocator
 import app.opentv.core.SizePercent
 import app.opentv.core.SleepTimer
@@ -109,6 +110,7 @@ fun AppSettingsScreen(
     val liteMode by settings.liteMode.collectAsState()
     val guideIndicators by settings.guideIndicators.collectAsState()
     val descriptionFirst by settings.guideDescriptionFirst.collectAsState()
+    val appearance by settings.guideAppearance.collectAsState()
     val compactGuide by settings.compactGuide.collectAsState()
     val channelNumbers by settings.channelNumbers.collectAsState()
     val guideGoesRound by settings.guideGoesRound.collectAsState()
@@ -298,6 +300,7 @@ fun AppSettingsScreen(
                 guidePercent = guideScalePercent,
                 isTelevision = appMode == AppSettings.AppMode.TV,
                 compactGuide = compactGuide,
+                appearance = appearance,
                 modifier = Modifier.onGloballyPositioned { sizeSpots.previewBottom = it.positionInRoot().y + it.size.height },
             )
         }
@@ -450,6 +453,36 @@ fun AppSettingsScreen(
                 channelLayout == AppSettings.ChannelLayout.LIST,
             ) { settings.setChannelLayout(AppSettings.ChannelLayout.LIST) }
             ToggleRow(
+                title = stringResource(R.string.settings_guide_logos),
+                subtitle = "",
+                checked = appearance.logos,
+            ) { settings.setGuideAppearance(appearance.copy(logos = it)) }
+            if (channelLayout == AppSettings.ChannelLayout.GRID) {
+                ToggleRow(
+                    title = stringResource(R.string.settings_guide_two_lines),
+                    subtitle = "",
+                    checked = appearance.twoLines,
+                ) { settings.setGuideAppearance(appearance.copy(twoLines = it)) }
+                ToggleRow(
+                    title = stringResource(R.string.settings_guide_highlight),
+                    subtitle = "",
+                    checked = appearance.highlight,
+                ) { settings.setGuideAppearance(appearance.copy(highlight = it)) }
+                Text(stringResource(R.string.settings_guide_span), style = MaterialTheme.typography.titleMedium)
+                for (hours in listOf(0, 2, 3, 4)) {
+                    ThemeOption(
+                        if (hours == 0) stringResource(R.string.settings_guide_span_auto)
+                        else stringResource(R.string.epg_refresh_hours, hours),
+                        appearance.hours == hours,
+                    ) { settings.setGuideAppearance(appearance.copy(hours = hours)) }
+                }
+            }
+            // Keep a full-width target in the same focus column as the radio rows, even after reset.
+            OutlinedButton(
+                onClick = { settings.setGuideAppearance(GuideAppearance()) },
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.settings_size_reset)) }
+            ToggleRow(
                 title = stringResource(R.string.settings_compact_guide_title),
                 subtitle = stringResource(R.string.settings_compact_guide_subtitle),
                 checked = compactGuide,
@@ -461,18 +494,6 @@ fun AppSettingsScreen(
                 checked = channelNumbers,
                 onToggle = settings::setChannelNumbers,
             )
-            if (channelLayout == AppSettings.ChannelLayout.GRID) {
-                val cues by settings.gridCues.collectAsState()
-                ToggleRow(stringResource(R.string.grid_time_line), "", cues.timeLine) {
-                    settings.setGridCues(cues.copy(timeLine = it))
-                }
-                ToggleRow(stringResource(R.string.grid_wrap_names), "", cues.wrapNames) {
-                    settings.setGridCues(cues.copy(wrapNames = it))
-                }
-                ToggleRow(stringResource(R.string.grid_outline), "", cues.outline) {
-                    settings.setGridCues(cues.copy(outline = it))
-                }
-            }
             if (appMode == AppSettings.AppMode.TV) ToggleRow(
                 title = stringResource(R.string.settings_guide_goes_round_title),
                 subtitle = stringResource(R.string.settings_guide_goes_round_subtitle),

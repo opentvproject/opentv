@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">تخطيط القنوات</string>
     <string name="settings_channel_layout_grid">شبكة الدليل (مع الجدول الزمني)</string>
     <string name="settings_channel_layout_list">قائمة بسيطة</string>
+    <string name="settings_guide_logos">عرض شعارات القنوات</string>
+    <string name="settings_guide_two_lines">السماح بسطرين لعناوين البرامج</string>
+    <string name="settings_guide_highlight">تمييز البرامج الحالية</string>
+    <string name="settings_guide_span">المدة المعروضة في الجدول</string>
+    <string name="settings_guide_span_auto">تلقائي</string>
     <string name="settings_compact_guide_title">دليل مضغوط</string>
     <string name="settings_compact_guide_subtitle">للتلفاز والشاشات العريضة الأخرى. صفوف أقل ارتفاعًا لتظهر قنوات أكثر، ومساحة أكبر للوصف. تبقى القائمة الجانبية مخفية حتى تضغط على زر اليمين في جهاز التحكم عن بُعد أو تنقر على ≡.</string>
     <string name="settings_channel_numbers_title">أرقام القنوات</string>

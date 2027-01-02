@@ -16,6 +16,7 @@ import android.view.KeyEvent.KEYCODE_DPAD_UP
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings.AppMode
 import app.opentv.core.AppSettings.ChannelLayout
+import app.opentv.core.GuideAppearance
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -41,6 +42,7 @@ class CompactGuideTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val graph get() = ServiceLocator.get(context)
     private val settings get() = graph.settings
+    private val appearanceAsBefore = settings.guideAppearance.value
     private val modeAsBefore = settings.appMode.value
     private val layoutAsBefore = settings.channelLayout.value
     private var driver: AppDriver? = null
@@ -74,6 +76,7 @@ class CompactGuideTest {
     @After
     fun tearDown() {
         driver?.close()
+        settings.setGuideAppearance(appearanceAsBefore)
         settings.setAppMode(modeAsBefore)
         settings.setChannelLayout(layoutAsBefore)
         settings.setCompactGuide(false)
@@ -110,6 +113,20 @@ class CompactGuideTest {
     private fun waitForTheMenuToGo() = app.waitFor("the side menu to go") { !menuInSight }
 
     // ---- A television ----
+
+    @Test
+    @Config(qualifiers = TELEVISION)
+    fun `showing more hours narrows programmes without shrinking the rows or losing focus`() {
+        settings.setGuideAppearance(GuideAppearance(hours = 2))
+        launch(AppMode.TV, compact = true)
+        val width = app.size("Nets 1").width
+        val row = app.size("1 | Harbour")
+        settings.setGuideAppearance(GuideAppearance(hours = 4, logos = false, twoLines = false, highlight = false))
+        app.waitFor("the narrower programme") { app.size("Nets 1").width < width }
+        assertThat(app.size("1 | Harbour")).isEqualTo(row)
+        app.press(KEYCODE_DPAD_RIGHT, KEYCODE_DPAD_RIGHT)
+        assertThat(app.focused).contains("Nets 0")
+    }
 
     @Test
     @Config(qualifiers = TELEVISION)

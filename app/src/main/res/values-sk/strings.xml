@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Rozloženie kanálov</string>
     <string name="settings_channel_layout_grid">Mriežka programu (s časovou osou)</string>
     <string name="settings_channel_layout_list">Jednoduchý zoznam</string>
+    <string name="settings_guide_logos">Zobraziť logá kanálov</string>
+    <string name="settings_guide_two_lines">Povoliť dva riadky pre názvy relácií</string>
+    <string name="settings_guide_highlight">Zvýrazniť aktuálne relácie</string>
+    <string name="settings_guide_span">Časový rozsah mriežky</string>
+    <string name="settings_guide_span_auto">Automaticky</string>
     <string name="settings_compact_guide_title">Kompaktný program</string>
     <string name="settings_compact_guide_subtitle">Pre televízory a iné široké obrazovky. Nižšie riadky, aby sa zmestilo viac kanálov, a viac miesta na popis. Bočná ponuka zostane skrytá, kým na diaľkovom ovládači nestlačíte doľava alebo neťuknete na ≡.</string>
     <string name="settings_channel_numbers_title">Čísla kanálov</string>

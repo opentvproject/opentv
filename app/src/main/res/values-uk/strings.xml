@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Вигляд каналів</string>
     <string name="settings_channel_layout_grid">Сітка програми передач (з таймлінією)</string>
     <string name="settings_channel_layout_list">Простий список</string>
+    <string name="settings_guide_logos">Показувати логотипи каналів</string>
+    <string name="settings_guide_two_lines">Дозволити два рядки для назв передач</string>
+    <string name="settings_guide_highlight">Виділяти поточні передачі</string>
+    <string name="settings_guide_span">Інтервал часу в сітці</string>
+    <string name="settings_guide_span_auto">Автоматично</string>
     <string name="settings_compact_guide_title">Компактна програма передач</string>
     <string name="settings_compact_guide_subtitle">Для телевізорів та інших широких екранів. Нижчі рядки, щоб вміщалося більше каналів, і більше місця для опису. Бічне меню приховане, доки ви не натиснете вліво на пульті або не торкнетеся ≡.</string>
     <string name="settings_channel_numbers_title">Номери каналів</string>

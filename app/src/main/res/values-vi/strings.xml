@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Bố cục kênh</string>
     <string name="settings_channel_layout_grid">Lưới lịch phát (có dòng thời gian)</string>
     <string name="settings_channel_layout_list">Danh sách đơn giản</string>
+    <string name="settings_guide_logos">Hiện biểu trưng kênh</string>
+    <string name="settings_guide_two_lines">Cho phép tiêu đề chương trình dài hai dòng</string>
+    <string name="settings_guide_highlight">Làm nổi bật chương trình đang phát</string>
+    <string name="settings_guide_span">Khoảng thời gian trên lưới</string>
+    <string name="settings_guide_span_auto">Tự động</string>
     <string name="settings_compact_guide_title">Lịch phát thu gọn</string>
     <string name="settings_compact_guide_subtitle">Dành cho TV và các màn hình rộng khác. Hàng thấp hơn để hiện được nhiều kênh hơn, và có thêm chỗ cho phần mô tả. Menu bên được ẩn cho đến khi bạn nhấn trái trên điều khiển từ xa hoặc chạm vào ≡.</string>
     <string name="settings_channel_numbers_title">Số kênh</string>

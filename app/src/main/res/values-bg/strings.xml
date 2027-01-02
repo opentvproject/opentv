@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Изглед на каналите</string>
     <string name="settings_channel_layout_grid">Мрежа на програмата (с времева линия)</string>
     <string name="settings_channel_layout_list">Опростен списък</string>
+    <string name="settings_guide_logos">Показване на логата на каналите</string>
+    <string name="settings_guide_two_lines">Заглавия на предаванията на два реда</string>
+    <string name="settings_guide_highlight">Открояване на текущите предавания</string>
+    <string name="settings_guide_span">Времеви обхват на мрежата</string>
+    <string name="settings_guide_span_auto">Автоматично</string>
     <string name="settings_compact_guide_title">Компактна програма</string>
     <string name="settings_compact_guide_subtitle">За телевизори и други широки екрани. По-ниски редове, за да се побират повече канали, и повече място за описанието. Страничното меню е скрито, докато не натиснете наляво на дистанционното или не докоснете ≡.</string>
     <string name="settings_channel_numbers_title">Номера на каналите</string>

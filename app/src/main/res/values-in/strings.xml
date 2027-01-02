@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Tata letak saluran</string>
     <string name="settings_channel_layout_grid">Kisi panduan (dengan garis waktu)</string>
     <string name="settings_channel_layout_list">Daftar sederhana</string>
+    <string name="settings_guide_logos">Tampilkan logo saluran</string>
+    <string name="settings_guide_two_lines">Izinkan dua baris untuk judul acara</string>
+    <string name="settings_guide_highlight">Sorot acara saat ini</string>
+    <string name="settings_guide_span">Rentang waktu di kisi</string>
+    <string name="settings_guide_span_auto">Otomatis</string>
     <string name="settings_compact_guide_title">Panduan ringkas</string>
     <string name="settings_compact_guide_subtitle">Untuk TV dan layar lebar lainnya. Baris lebih rendah agar lebih banyak saluran muat, dan ruang lebih luas untuk deskripsi. Menu samping tetap tersembunyi sampai Anda menekan kiri di remote atau mengetuk ≡.</string>
     <string name="settings_channel_numbers_title">Nomor saluran</string>

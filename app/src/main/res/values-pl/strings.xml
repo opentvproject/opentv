@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Układ kanałów</string>
     <string name="settings_channel_layout_grid">Siatka przewodnika (z osią czasu)</string>
     <string name="settings_channel_layout_list">Prosta lista</string>
+    <string name="settings_guide_logos">Pokaż logo kanałów</string>
+    <string name="settings_guide_two_lines">Zezwól na dwa wiersze tytułu programu</string>
+    <string name="settings_guide_highlight">Wyróżnij bieżące programy</string>
+    <string name="settings_guide_span">Zakres czasu w siatce</string>
+    <string name="settings_guide_span_auto">Automatycznie</string>
     <string name="settings_compact_guide_title">Kompaktowy przewodnik</string>
     <string name="settings_compact_guide_subtitle">Dla telewizorów i innych szerokich ekranów. Niższe wiersze, aby zmieściło się więcej kanałów, i więcej miejsca na opis. Menu boczne pozostaje ukryte, dopóki nie naciśniesz w lewo na pilocie lub nie dotkniesz ≡.</string>
     <string name="settings_channel_numbers_title">Numery kanałów</string>

@@ -191,6 +191,11 @@
     <string name="settings_channel_layout_title">Kanal düzeni</string>
     <string name="settings_channel_layout_grid">Rehber ızgarası (zaman çizelgesiyle)</string>
     <string name="settings_channel_layout_list">Basit liste</string>
+    <string name="settings_guide_logos">Kanal logolarını göster</string>
+    <string name="settings_guide_two_lines">Program başlıkları için iki satıra izin ver</string>
+    <string name="settings_guide_highlight">Yayındaki programları vurgula</string>
+    <string name="settings_guide_span">Tablodaki zaman aralığı</string>
+    <string name="settings_guide_span_auto">Otomatik</string>
     <string name="settings_compact_guide_title">Kompakt rehber</string>
     <string name="settings_compact_guide_subtitle">TV\'ler ve diğer geniş ekranlar için. Daha çok kanal sığması için daha alçak satırlar ve açıklama için daha fazla yer. Yan menü, uzaktan kumandada sola basana veya ≡ simgesine dokunana kadar gizli kalır.</string>
     <string name="settings_channel_numbers_title">Kanal numaraları</string>

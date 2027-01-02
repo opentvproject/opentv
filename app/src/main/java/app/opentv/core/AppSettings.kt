@@ -339,6 +339,19 @@ class AppSettings private constructor(context: Context) {
     private val _guideIndicators = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_INDICATORS, true))
     val guideIndicators: StateFlow<Boolean> = _guideIndicators.asStateFlow()
 
+    private val _guideAppearance = MutableStateFlow(
+        GuideAppearance(
+            hours = prefs.getInt(KEY_GUIDE_HOURS, 0).takeIf { it in 2..4 } ?: 0,
+            logos = prefs.getBoolean(KEY_GUIDE_LOGOS, true),
+            twoLines = prefs.getBoolean(KEY_GUIDE_TWO_LINES, true),
+            highlight = prefs.getBoolean(KEY_GUIDE_HIGHLIGHT, true),
+            timeLine = prefs.getBoolean(KEY_GUIDE_TIME_LINE, false),
+            wrapNames = prefs.getBoolean(KEY_GUIDE_WRAP_NAMES, false),
+            outline = prefs.getBoolean(KEY_GUIDE_OUTLINE, false),
+        ),
+    )
+    val guideAppearance = _guideAppearance.asStateFlow()
+
     /** Whether choosing a channel in the guide first shows what is on there, and only the second time plays it (issue #152). */
     private val _guideDescriptionFirst = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_DESCRIPTION_FIRST, false))
     val guideDescriptionFirst: StateFlow<Boolean> = _guideDescriptionFirst.asStateFlow()
@@ -735,6 +748,20 @@ class AppSettings private constructor(context: Context) {
         _guideDescriptionFirst.value = enabled
     }
 
+    fun setGuideAppearance(value: GuideAppearance) {
+        val choice = if (value.hours in 2..4) value else value.copy(hours = 0)
+        prefs.edit()
+            .putInt(KEY_GUIDE_HOURS, choice.hours)
+            .putBoolean(KEY_GUIDE_LOGOS, choice.logos)
+            .putBoolean(KEY_GUIDE_TWO_LINES, choice.twoLines)
+            .putBoolean(KEY_GUIDE_HIGHLIGHT, choice.highlight)
+            .putBoolean(KEY_GUIDE_TIME_LINE, choice.timeLine)
+            .putBoolean(KEY_GUIDE_WRAP_NAMES, choice.wrapNames)
+            .putBoolean(KEY_GUIDE_OUTLINE, choice.outline)
+            .apply()
+        _guideAppearance.value = choice
+    }
+
     fun setCompactGuide(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_COMPACT_GUIDE, enabled).apply()
         _compactGuide.value = enabled
@@ -743,27 +770,6 @@ class AppSettings private constructor(context: Context) {
     fun setChannelNumbers(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_CHANNEL_NUMBERS, enabled).apply()
         _channelNumbers.value = enabled
-    }
-
-    /** Optional grid aids. They do not change the guide font size or progress bar preference. */
-    data class GridCues(val timeLine: Boolean = false, val wrapNames: Boolean = false, val outline: Boolean = false)
-
-    private val _gridCues = MutableStateFlow(
-        GridCues(
-            prefs.getBoolean(KEY_GUIDE_TIME_LINE, false),
-            prefs.getBoolean(KEY_GUIDE_WRAP_NAMES, false),
-            prefs.getBoolean(KEY_GUIDE_OUTLINE, false),
-        ),
-    )
-    val gridCues = _gridCues.asStateFlow()
-
-    fun setGridCues(value: GridCues) {
-        prefs.edit()
-            .putBoolean(KEY_GUIDE_TIME_LINE, value.timeLine)
-            .putBoolean(KEY_GUIDE_WRAP_NAMES, value.wrapNames)
-            .putBoolean(KEY_GUIDE_OUTLINE, value.outline)
-            .apply()
-        _gridCues.value = value
     }
 
     fun setGuideGoesRound(enabled: Boolean) {
@@ -1652,6 +1658,10 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
         private const val KEY_GUIDE_INDICATORS = "guide_indicators"
         private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
+        private const val KEY_GUIDE_HOURS = "guide_hours"
+        private const val KEY_GUIDE_LOGOS = "guide_logos"
+        private const val KEY_GUIDE_TWO_LINES = "guide_two_lines"
+        private const val KEY_GUIDE_HIGHLIGHT = "guide_highlight"
         private const val KEY_COMPACT_GUIDE = "compact_guide"
         private const val KEY_CHANNEL_NUMBERS = "channel_numbers"
         private const val KEY_GUIDE_TIME_LINE = "guide_time_line"
