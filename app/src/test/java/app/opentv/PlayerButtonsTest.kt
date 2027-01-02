@@ -11,6 +11,7 @@ import app.opentv.backup.BackupCodec
 import app.opentv.core.AppSettings
 import app.opentv.core.PlayerAction
 import app.opentv.core.PlayerButton
+import app.opentv.core.PlayerPress
 import com.google.common.truth.Truth.assertThat
 import org.junit.Before
 import org.junit.Test
@@ -38,6 +39,8 @@ class PlayerButtonsTest {
             PlayerButton.DOWN, PlayerAction.NEXT_CHANNEL,
             PlayerButton.LEFT, PlayerAction.CHANNEL_LIST,
             PlayerButton.RIGHT, PlayerAction.QUALITY,
+            PlayerButton.OK, PlayerAction.SHOW_CONTROLS,
+            PlayerButton.MENU, PlayerAction.INFO,
         )
     }
 
@@ -112,8 +115,45 @@ class PlayerButtonsTest {
     }
 
     @Test
-    fun `only up and down keep their job while the control bar is showing`() {
+    fun `up down and menu keep their job while the control bar is showing`() {
         assertThat(PlayerButton.entries.filter { it.worksWithControls })
-            .containsExactly(PlayerButton.UP, PlayerButton.DOWN)
+            .containsExactly(PlayerButton.UP, PlayerButton.DOWN, PlayerButton.MENU)
+    }
+
+    @Test
+    fun `an early repeat does not trigger a tap and a hold runs once even across a panel change`() {
+        val press = PlayerPress(PlayerButton.OK, PlayerAction.SHOW_CONTROLS, PlayerAction.CHANNEL_LIST, 500)
+        assertThat(press.resolve(100, false, false, false)).isNull()
+        assertThat(press.resolve(500, false, false, false)).isEqualTo(PlayerAction.CHANNEL_LIST)
+        assertThat(press.resolve(600, false, true, false)).isNull()
+        assertThat(press.resolve(650, true, false, false)).isNull()
+    }
+
+    @Test
+    fun `support remotes with no repeats or a long press flag and ignore cancelled keys`() {
+        fun press() = PlayerPress(PlayerButton.MENU, PlayerAction.INFO, PlayerAction.NOTHING, 500)
+        assertThat(press().resolve(499, true, false, false)).isEqualTo(PlayerAction.INFO)
+        assertThat(press().resolve(500, true, false, false)).isEqualTo(PlayerAction.NOTHING)
+        assertThat(press().resolve(400, false, true, false)).isEqualTo(PlayerAction.NOTHING)
+        assertThat(press().resolve(510, true, false, true)).isNull()
+    }
+
+    @Test
+    fun `hold overrides survive backup and can be removed separately or reset together`() {
+        val settings = AppSettings.get(context)
+        assertThat(settings.playerHolds.value).isEmpty()
+        settings.setPlayerButton(PlayerButton.OK, PlayerAction.NOTHING)
+        settings.setPlayerButton(PlayerButton.MENU, PlayerAction.LAST_CHANNEL)
+        settings.setPlayerHold(PlayerButton.MENU, PlayerAction.NOTHING)
+        settings.setPlayerHold(PlayerButton.OK, PlayerAction.CHANNEL_LIST)
+        assertThat(settings.playerButtons.value[PlayerButton.OK]).isEqualTo(PlayerAction.SHOW_CONTROLS)
+        val saved = BackupCodec.exportPreferences(settings.rawPreferences(), includeSecrets = false)
+        assertThat(BackupCodec.restorePreferences(saved, emptyMap())["player_button_ok_hold"]).isEqualTo("CHANNEL_LIST")
+        settings.setPlayerHold(PlayerButton.MENU, null)
+        assertThat(settings.playerButtons.value[PlayerButton.MENU]).isEqualTo(PlayerAction.LAST_CHANNEL)
+        assertThat(settings.playerHolds.value).containsExactly(PlayerButton.OK, PlayerAction.CHANNEL_LIST)
+        settings.resetPlayerButtons()
+        assertThat(settings.playerHolds.value).isEmpty()
+        assertThat(settings.rawPreferences()).doesNotContainKey(PlayerButton.OK.holdKey)
     }
 }

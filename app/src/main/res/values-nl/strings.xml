@@ -1053,13 +1053,17 @@
     <string name="livetv_zap_keys_note">In volledig scherm: Omhoog/Omlaag (tenzij ze een andere functie hebben) of CH+/CH− wisselen van zender, cijfertoetsen typen een zendernummer en de Last-toets van de afstandsbediening (of de knop Vorige zender in de balk) gaat terug naar de vorige zender. De knop Nummer opent een cijferblok.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Knoppen van de afstandsbediening</string>
-    <string name="buttons_entry_note">Omhoog, Omlaag, Links en Rechts kunnen een andere functie krijgen terwijl een zender in volledig scherm staat.</string>
+    <string name="buttons_entry_note">Kies acties voor kort en lang indrukken bij live-tv op volledig scherm.</string>
     <string name="buttons_note">Alleen voor livezenders in volledig scherm. Overal elders werken de knoppen zoals voorheen.</string>
     <string name="buttons_controls_note">OK toont altijd de bediening en Terug gaat altijd terug. Zolang de bediening zichtbaar is, bewegen Links en Rechts erdoorheen.</string>
     <string name="buttons_up">Omhoog</string>
     <string name="buttons_down">Omlaag</string>
     <string name="buttons_left">Links</string>
     <string name="buttons_right">Rechts</string>
+    <string name="buttons_ok">OK</string>
+    <string name="buttons_menu">Menu</string>
+    <string name="buttons_hold">%1$s ingedrukt houden</string>
+    <string name="buttons_normal">Normaal gedrag</string>
     <string name="buttons_action_previous">Vorige in de lijst</string>
     <string name="buttons_action_next">Volgende in de lijst</string>
     <string name="buttons_action_controls">Bediening tonen</string>

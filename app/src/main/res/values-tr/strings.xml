@@ -1053,13 +1053,17 @@
     <string name="livetv_zap_keys_note">Tam ekranda: Yukarı/Aşağı (başka bir işlev atanmadıysa) veya CH+/CH− kanal değiştirir, sayı tuşları kanal numarası yazar, kumandanın Last tuşu (veya çubuktaki Önceki kanal düğmesi) bir önceki kanala döner. Numara düğmesi bir sayı tuş takımı açar.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Kumanda tuşları</string>
-    <string name="buttons_entry_note">Bir kanal tam ekrandayken Yukarı, Aşağı, Sol ve Sağ tuşlarına başka işlevler atanabilir.</string>
+    <string name="buttons_entry_note">Tam ekran canlı TV için kısa ve uzun basma eylemlerini seçin.</string>
     <string name="buttons_note">Yalnızca tam ekrandaki canlı kanallar için. Diğer her yerde tuşlar eskisi gibi çalışır.</string>
     <string name="buttons_controls_note">OK her zaman denetimleri gösterir, Geri her zaman geri gider. Denetimler görünürken Sol ve Sağ bunlar arasında gezinir.</string>
     <string name="buttons_up">Yukarı</string>
     <string name="buttons_down">Aşağı</string>
     <string name="buttons_left">Sol</string>
     <string name="buttons_right">Sağ</string>
+    <string name="buttons_ok">Tamam</string>
+    <string name="buttons_menu">Menü</string>
+    <string name="buttons_hold">%1$s tuşunu basılı tut</string>
+    <string name="buttons_normal">Normal davranış</string>
     <string name="buttons_action_previous">Listede önceki</string>
     <string name="buttons_action_next">Listede sonraki</string>
     <string name="buttons_action_controls">Denetimleri göster</string>

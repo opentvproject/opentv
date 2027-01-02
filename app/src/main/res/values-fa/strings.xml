@@ -1054,13 +1054,17 @@
     <string name="livetv_zap_keys_note">در حالت تمام‌صفحه: بالا/پایین (مگر اینکه کار دیگری برایشان تعیین شده باشد) یا CH+/CH− کانال را عوض می‌کنند، دکمه‌های عددی شماره کانال را وارد می‌کنند، و دکمه Last کنترل (یا دکمه «کانال قبلی» در نوار) به کانال قبلی برمی‌گردد. دکمه «شماره» صفحه‌کلید عددی را باز می‌کند.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">دکمه‌های کنترل</string>
-    <string name="buttons_entry_note">وقتی کانال تمام‌صفحه است، می‌توان برای بالا، پایین، چپ و راست کارهای دیگری تعیین کرد.</string>
+    <string name="buttons_entry_note">عملکرد فشار کوتاه و طولانی را در پخش زنده تمام‌صفحه انتخاب کنید.</string>
     <string name="buttons_note">فقط برای کانال‌های زنده در حالت تمام‌صفحه. در جاهای دیگر دکمه‌ها مثل قبل کار می‌کنند.</string>
     <string name="buttons_controls_note">دکمه OK همیشه کنترل‌ها را نشان می‌دهد و بازگشت همیشه به عقب برمی‌گردد. وقتی کنترل‌ها دیده می‌شوند، چپ و راست بین آن‌ها حرکت می‌کنند.</string>
     <string name="buttons_up">بالا</string>
     <string name="buttons_down">پایین</string>
     <string name="buttons_left">چپ</string>
     <string name="buttons_right">راست</string>
+    <string name="buttons_ok">تأیید</string>
+    <string name="buttons_menu">منو</string>
+    <string name="buttons_hold">نگه داشتن %1$s</string>
+    <string name="buttons_normal">رفتار معمول</string>
     <string name="buttons_action_previous">قبلی در فهرست</string>
     <string name="buttons_action_next">بعدی در فهرست</string>
     <string name="buttons_action_controls">نمایش کنترل‌ها</string>

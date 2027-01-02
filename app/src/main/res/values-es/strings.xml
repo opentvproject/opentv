@@ -1053,13 +1053,17 @@
     <string name="livetv_zap_keys_note">En pantalla completa: Arriba/Abajo (salvo que tengan otra función asignada) o CH+/CH− cambian de canal, las teclas numéricas escriben un número de canal y la tecla «canal anterior» del control remoto (o el botón Canal anterior de la barra) vuelve al canal de antes. El botón Número abre un teclado numérico.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Botones del control remoto</string>
-    <string name="buttons_entry_note">Se pueden asignar otras funciones a Arriba, Abajo, Izquierda y Derecha mientras un canal está a pantalla completa.</string>
+    <string name="buttons_entry_note">Elige acciones para pulsaciones cortas y largas en la TV en directo a pantalla completa.</string>
     <string name="buttons_note">Solo para canales en directo a pantalla completa. En el resto de la aplicación los botones funcionan como siempre.</string>
     <string name="buttons_controls_note">OK siempre muestra los controles y Atrás siempre vuelve atrás. Mientras se ven los controles, Izquierda y Derecha se mueven por ellos.</string>
     <string name="buttons_up">Arriba</string>
     <string name="buttons_down">Abajo</string>
     <string name="buttons_left">Izquierda</string>
     <string name="buttons_right">Derecha</string>
+    <string name="buttons_ok">Aceptar</string>
+    <string name="buttons_menu">Menú</string>
+    <string name="buttons_hold">Mantener pulsado %1$s</string>
+    <string name="buttons_normal">Comportamiento habitual</string>
     <string name="buttons_action_previous">Anterior de la lista</string>
     <string name="buttons_action_next">Siguiente de la lista</string>
     <string name="buttons_action_controls">Mostrar controles</string>

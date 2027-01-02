@@ -1070,13 +1070,17 @@
     <string name="livetv_zap_keys_note">Pe ecran complet: Sus/Jos (dacă nu li s-a atribuit altă funcție) sau CH+/CH− schimbă canalul, tastele numerice introduc un număr de canal, iar tasta Last a telecomenzii (sau butonul Ultimul canal din bară) revine la canalul anterior. Butonul Număr deschide o tastatură numerică.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Butoanele telecomenzii</string>
-    <string name="buttons_entry_note">Butoanelor Sus, Jos, Stânga și Dreapta li se pot atribui alte funcții cât timp un canal este pe ecran complet.</string>
+    <string name="buttons_entry_note">Alege acțiunile pentru apăsări scurte și lungi la TV în direct pe tot ecranul.</string>
     <string name="buttons_note">Doar pentru canalele live pe ecran complet. În rest, butoanele funcționează ca înainte.</string>
     <string name="buttons_controls_note">OK afișează întotdeauna comenzile, iar Înapoi revine întotdeauna. Cât timp comenzile sunt afișate, Stânga și Dreapta se deplasează printre ele.</string>
     <string name="buttons_up">Sus</string>
     <string name="buttons_down">Jos</string>
     <string name="buttons_left">Stânga</string>
     <string name="buttons_right">Dreapta</string>
+    <string name="buttons_ok">OK</string>
+    <string name="buttons_menu">Meniu</string>
+    <string name="buttons_hold">Apăsare lungă pe %1$s</string>
+    <string name="buttons_normal">Comportament normal</string>
     <string name="buttons_action_previous">Anteriorul din listă</string>
     <string name="buttons_action_next">Următorul din listă</string>
     <string name="buttons_action_controls">Afișează comenzile</string>

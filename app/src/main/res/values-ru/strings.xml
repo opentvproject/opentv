@@ -1085,13 +1085,17 @@
     <string name="livetv_zap_keys_note">В полноэкранном режиме: Вверх/Вниз (если им не назначено другое действие) или CH+/CH− переключают канал, цифровые кнопки вводят номер канала, а кнопка Last на пульте (или кнопка «Предыдущий канал» на панели) возвращает к предыдущему каналу. Кнопка «Номер» открывает цифровую панель.</string>
     <!-- Settings → Live TV → Remote buttons -->
     <string name="buttons_title">Кнопки пульта</string>
-    <string name="buttons_entry_note">Кнопкам Вверх, Вниз, Влево и Вправо можно назначить другие действия, пока канал открыт на весь экран.</string>
+    <string name="buttons_entry_note">Выберите действия для коротких и долгих нажатий при просмотре прямого эфира на весь экран.</string>
     <string name="buttons_note">Только для прямого эфира на весь экран. В остальных местах кнопки работают как раньше.</string>
     <string name="buttons_controls_note">OK всегда показывает панель управления, а Назад всегда возвращает назад. Пока панель видна, Влево и Вправо перемещают по ней.</string>
     <string name="buttons_up">Вверх</string>
     <string name="buttons_down">Вниз</string>
     <string name="buttons_left">Влево</string>
     <string name="buttons_right">Вправо</string>
+    <string name="buttons_ok">ОК</string>
+    <string name="buttons_menu">Меню</string>
+    <string name="buttons_hold">Удержание %1$s</string>
+    <string name="buttons_normal">Обычное поведение</string>
     <string name="buttons_action_previous">Предыдущий в списке</string>
     <string name="buttons_action_next">Следующий в списке</string>
     <string name="buttons_action_controls">Показать панель управления</string>

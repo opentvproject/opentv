@@ -132,6 +132,7 @@ import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.PlayerAction
 import app.opentv.core.PlayerButton
+import app.opentv.core.PlayerPress
 import app.opentv.core.ServiceLocator
 import app.opentv.core.isTelevisionDevice
 import app.opentv.core.SleepTimer
@@ -338,6 +339,8 @@ fun PlayerScreen(
 
     val invertChannelKeys by settings.invertChannelKeys.collectAsState()
     val playerButtons by settings.playerButtons.collectAsState()
+    val playerHolds by settings.playerHolds.collectAsState()
+    var pendingPress by remember { mutableStateOf<PlayerPress?>(null) }
 
     // The channel list you were browsing, for channel up/down and the in-player list.
     // Reactive so it updates if loaded asynchronously or restored on boot.
@@ -996,6 +999,25 @@ fun PlayerScreen(
             .fillMaxSize()
             .background(Color.Black)
             .onPreviewKeyEvent { event ->
+                val button = playerButtonFor(event.key)
+                val native = event.nativeKeyEvent
+                val repeat = native.repeatCount > 0
+                val released = event.type == KeyEventType.KeyUp
+                if (!released && !repeat) pendingPress = null
+                val pending = pendingPress
+                if (pending != null && button == pending.button) {
+                    if (released) pendingPress = null
+                    val action = pending.resolve(
+                        elapsedMillis = native.eventTime - native.downTime,
+                        released = released,
+                        longPress = native.isLongPress,
+                        cancelled = native.isCanceled,
+                    )
+                    if (action != null && action.allowed(isRepeat = false, locked = lockedChannel != null)) {
+                        perform(action)
+                    }
+                    return@onPreviewKeyEvent true
+                }
                 // Consume both halves of the TV remote's Back key here. Navigating on key-up keeps
                 // that same event from reaching MainScreen's exit handler during the transition.
                 if (event.key == Key.Back || event.key == Key.Escape) {
@@ -1004,7 +1026,6 @@ fun PlayerScreen(
                 }
                 if (event.type != KeyEventType.KeyDown || isVolumeKey(event.key)) return@onPreviewKeyEvent false
                 val digit = keyToDigit(event.key)
-                val button = playerButtonFor(event.key)
                 when {
                     // A locked channel: OK or a number key brings the PIN pad back.
                     lockedChannel != null && (digit != null || isSelectKey(event.key)) -> {
@@ -1026,9 +1047,7 @@ fun PlayerScreen(
                     event.key == Key.MediaRewind -> { skip(-TIMESHIFT_STEP_MILLIS); true }
                     event.key == Key.MediaFastForward -> { skip(TIMESHIFT_STEP_MILLIS); true }
                     // Info shows the banner, and a second press expands it to the full synopsis.
-                    // Menu is accepted as an alias because plenty of remotes — Fire TV's included —
-                    // have no Info key at all; those users also get the Info button on the bar.
-                    event.key == Key.Info || event.key == Key.Menu -> { toggleInfo(); true }
+                    event.key == Key.Info -> { toggleInfo(); true }
                     // Dedicated remote channel keys (CH+, CH-, PageUp, PageDown) always change channels.
                     event.key == Key.ChannelUp || event.key == Key.PageUp -> { zapChannel(up = true); true }
                     event.key == Key.ChannelDown || event.key == Key.PageDown -> { zapChannel(up = false); true }
@@ -1037,12 +1056,24 @@ fun PlayerScreen(
                         interaction++
                         false
                     }
-                    // The d-pad does what the viewer chose for it: up/down whether or not the bar
-                    // is showing, left/right only without it.
+                    // A short OK must still answer an offer before it can open the controls.
+                    !controlsVisible && isSelectKey(event.key) && suggestion != null -> {
+                        suggestion?.let(::switchCopy); true
+                    }
+                    !controlsVisible && isSelectKey(event.key) && switchedFrom != null && switchedTo != null -> {
+                        undoSwitch(); true
+                    }
                     button != null && (!controlsVisible || button.worksWithControls) -> {
-                        val action = playerButtons[button] ?: button.defaultAction
-                        val isRepeat = event.nativeKeyEvent.repeatCount > 0
-                        if (action.allowed(isRepeat, locked = lockedChannel != null)) perform(action)
+                        val tap = if (button == PlayerButton.OK) button.defaultAction
+                            else playerButtons[button] ?: button.defaultAction
+                        val hold = playerHolds[button]
+                        if (hold == null) {
+                            if (tap.allowed(repeat, locked = lockedChannel != null)) perform(tap)
+                        } else if (!repeat) {
+                            pendingPress = PlayerPress(
+                                button, tap, hold, android.view.ViewConfiguration.getLongPressTimeout().toLong(),
+                            )
+                        }
                         true
                     }
                     // With the bar up, left/right drive its buttons; let them through.
@@ -1050,10 +1081,6 @@ fun PlayerScreen(
                         interaction++
                         false
                     }
-                    // A better copy is on offer and nothing else is on screen: OK takes it.
-                    suggestion != null && isSelectKey(event.key) -> { suggestion?.let(::switchCopy); true }
-                    // The app has just changed copy by itself: OK goes back to the old one.
-                    switchedFrom != null && switchedTo != null && isSelectKey(event.key) -> { undoSwitch(); true }
                     else -> { reveal(); true }
                 }
             }
@@ -2053,6 +2080,8 @@ private fun playerButtonFor(key: Key): PlayerButton? = when (key) {
     Key.DirectionDown -> PlayerButton.DOWN
     Key.DirectionLeft -> PlayerButton.LEFT
     Key.DirectionRight -> PlayerButton.RIGHT
+    Key.Menu -> PlayerButton.MENU
+    Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> PlayerButton.OK
     else -> null
 }
 
