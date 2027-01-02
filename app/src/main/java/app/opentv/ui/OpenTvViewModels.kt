@@ -792,15 +792,37 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                         // Rows outside the loaded pages stay as they are (no programmes): only the
                         // loaded ones are rebuilt, and the list itself is one array of references.
                         val out = ArrayList<Row>(bare)
-                        for (i in indices) out[i] = withProgrammes(bare[i], byEpgChannel, now)
+                        val loaded = mutableMapOf<Any, Row>()
+                        for (i in indices) {
+                            val row = withProgrammes(bare[i], byEpgChannel, now)
+                            out[i] = row
+                            if (row.programmes.isNotEmpty()) loaded[row.key] = row
+                        }
+                        rowsWithGuide = loaded
                         out
                     }
             }
-        // Emit once per channel list, not on every viewport or guide-window change. The list also changes
-        // with every star and every refresh: rows that had their programmes keep them until they are read again.
-        return enriched
-            .onEach { rows -> rowsWithGuide = rows.filter { it.programmes.isNotEmpty() }.associateBy { it.key } }
-            .onStart { emit(bare.map { row -> rowsWithGuide[row.key]?.let(row::withProgrammesOf) ?: row }) }
+        return enriched.onStart { emit(reuseGuide(bare, rowsWithGuide)) }
+    }
+
+    // A star or refresh can change the row while leaving its listing intact. The same
+    // merged name in two groups can also refer to different stations. Only carry a
+    // listing across if the guide would try the same candidates in the same order.
+    private fun reuseGuide(bare: List<Row>, loaded: Map<Any, Row>): List<Row> {
+        if (loaded.isEmpty()) return bare
+        var result: ArrayList<Row>? = null
+        for ((index, row) in bare.withIndex()) {
+            val previous = loaded[row.key] ?: continue
+            if (row.variants.size != previous.variants.size) continue
+            if (!row.variants.indices.all { i ->
+                val a = row.variants[i]
+                val b = previous.variants[i]
+                a === b || a.epgCandidates == b.epgCandidates
+            }) continue
+            if (result == null) result = ArrayList(bare)
+            result[index] = row.withProgrammesOf(previous)
+        }
+        return result ?: bare
     }
 
     /**
