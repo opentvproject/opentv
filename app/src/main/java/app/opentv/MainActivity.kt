@@ -510,8 +510,9 @@ private fun OpenTvApp(isTelevision: Boolean) {
             graph.catalogRepository.isBehindPin(channel) -> behindPin = channel
             else -> askThenOpen(channel)
         }
-        // Last, as it ends this effect.
-        PlayRequests.done(id)
+        // A confirmation still owns the request. Playback must not recover the old channel
+        // between returning to the activity and accepting or cancelling its replacement.
+        if (behindPin == null && cutsShort == null) PlayRequests.done(id)
     }
     behindPin?.let { channel ->
         app.opentv.ui.player.EnterPinDialog(
@@ -522,11 +523,17 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 bootSettings.verifyPin(pin).also { right ->
                     if (right) {
                         behindPin = null
-                        appScope.launch { askThenOpen(channel) }
+                        appScope.launch {
+                            askThenOpen(channel)
+                            if (cutsShort == null) PlayRequests.done(channel.id)
+                        }
                     }
                 }
             },
-            onCancel = { behindPin = null },
+            onCancel = {
+                behindPin = null
+                PlayRequests.done(channel.id)
+            },
         )
     }
     cutsShort?.let { (channel, recordings) ->
@@ -537,8 +544,12 @@ private fun OpenTvApp(isTelevision: Boolean) {
                 cutsShort = null
                 recordings.forEach { graph.recordingEngine.stop(it.id) }
                 openAsked(channel)
+                PlayRequests.done(channel.id)
             },
-            onKeep = { cutsShort = null },
+            onKeep = {
+                cutsShort = null
+                PlayRequests.done(channel.id)
+            },
             keepFirst = true,
         )
     }

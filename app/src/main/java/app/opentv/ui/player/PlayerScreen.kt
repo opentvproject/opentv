@@ -123,6 +123,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.media3.common.C
 import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
@@ -221,6 +225,17 @@ fun PlayerScreen(
     }
     val timeshiftStatus by timeshift.status.collectAsState()
     val timeshiftFailures by timeshift.failures.collectAsState()
+    // Use the Activity, not the navigation entry: guide/player handoffs must keep their stream.
+    val activity = context.findActivity()
+    val lifecycleOwner = activity as? LifecycleOwner ?: LocalLifecycleOwner.current
+    var screenActive by remember {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+    }
+    var liveRequest by remember { mutableStateOf<PlayerController.Request?>(null) }
+    var requestJob by remember { mutableStateOf<Job?>(null) }
+    var restartOnReturn by remember { mutableStateOf(false) }
+    val pendingPlayRequest by app.opentv.core.PlayRequests.channelId.collectAsState()
+    val destinationState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
 
     // Hold the screen awake while the player is on screen: shared with the guide's preview, films
     // and Multiview, so one screen leaving never lets go of it for the one arriving (#136).
@@ -263,6 +278,7 @@ fun PlayerScreen(
     // The on-screen number pad, for touch screens and remotes with no digit keys.
     var numberPadVisible by remember { mutableStateOf(false) }
     var paused by remember { mutableStateOf(false) }
+    var pausedForSound by remember { mutableStateOf(false) }
     LaunchedEffect(timeshiftFailures) {
         if (timeshiftFailures > 0) {
             // It is playing again, live.
@@ -321,7 +337,7 @@ fun PlayerScreen(
             app.opentv.core.PipState.isPlaying = false
         }
     }
-    LaunchedEffect(paused) { app.opentv.core.PipState.isPlaying = !paused }
+    LaunchedEffect(paused, screenActive) { app.opentv.core.PipState.isPlaying = !paused && screenActive }
     val multiviewAvailable = remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }
     // Casting is for phones and tablets: a television is already the big screen.
     val castAvailable = remember { !context.isTelevisionDevice() }
@@ -388,8 +404,12 @@ fun PlayerScreen(
     var castTarget by remember { mutableStateOf<app.opentv.cast.CastDevice?>(null) }
 
     fun tuneTo(channel: Channel, debounce: Boolean = false) {
+        requestJob?.cancel()
+        liveRequest = null
+        restartOnReturn = false
         currentId = channel.id
         paused = false
+        pausedForSound = false
         settings.lastChannelId = channel.id
         // A PIN-locked channel (issue #126) shows nothing until the PIN is given. Tuning anything
         // else locks the last unlocked channel again.
@@ -404,7 +424,7 @@ fun PlayerScreen(
         }
         lockedChannel = null
         pinPromptVisible = false
-        scope.launch {
+        requestJob = scope.launch {
             val source = graph.sourceRepository.byId(channel.sourceId)
             val request = graph.catalogRepository.liveRequest(
                 channel, source,
@@ -430,6 +450,14 @@ fun PlayerScreen(
                 )
                 return@launch
             }
+            liveRequest = request
+            // A catalogue lookup can finish after Home or standby. Keep the request for return,
+            // but never open a new connection while the activity is out of sight.
+            if (!screenActive) {
+                restartOnReturn = true
+                return@launch
+            }
+            restartOnReturn = false
             // Before the tune, so a buffer of the previous channel is gone before the new one plays.
             timeshift.onTuned(request)
             liveSession.play(
@@ -439,6 +467,37 @@ fun PlayerScreen(
                 debounceMillis = if (debounce) settings.zapDelayMillis.value.toLong() else null,
             )
         }
+    }
+
+    DisposableEffect(lifecycleOwner) {
+        fun stopWithScreen() {
+            screenActive = false
+            restartOnReturn = true
+            // Stopping releases audio focus, so its pending "sound returned" callback is gone.
+            // Only a viewer's own pause should survive reopening the activity.
+            if (pausedForSound) {
+                paused = false
+                pausedForSound = false
+            }
+            // A pause alone still downloads, and a local timeshift buffer owns its own stream.
+            timeshift.leave()
+            liveSession.stop()
+        }
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_PAUSE -> {
+                    val visiblePip = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N &&
+                        activity?.isInPictureInPictureMode == true
+                    if (!visiblePip) stopWithScreen()
+                }
+                // Even PiP must stop when its window disappears or the television goes dark.
+                Lifecycle.Event.ON_STOP -> stopWithScreen()
+                Lifecycle.Event.ON_RESUME -> screenActive = true
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     /** Whether [channel] is to be heard on the radio's screen: any station, unless it is being cast. */
@@ -453,6 +512,9 @@ fun PlayerScreen(
         (queueId ?: currentId)?.let { if (it != id) previousId = it }
         queueId = id
         tuneJob?.cancel()
+        requestJob?.cancel()
+        liveRequest = null
+        restartOnReturn = false
         tuneJob = scope.launch {
             val channel = graph.catalogRepository.channel(id) ?: return@launch
             if (belongsToRadio(channel)) {
@@ -579,7 +641,7 @@ fun PlayerScreen(
     SkipsDeadChannels(
         dead, graph, controller, currentId,
         // Not from under a list or a picker that is open.
-        active = !paused && lockedChannel == null && castState is app.opentv.cast.CastState.Idle &&
+        active = screenActive && !paused && lockedChannel == null && castState is app.opentv.cast.CastState.Idle &&
             panel == Panel.NONE && tuning == null && !channelListVisible && !numberPadVisible,
     ) { move ->
         when (move) {
@@ -617,6 +679,7 @@ fun PlayerScreen(
         // Behind the PIN pad this would start the previous channel up again.
         if (lockedChannel != null) return
         paused = !paused
+        pausedForSound = forOthers && paused
         if (paused) timeshift.pause(forOthers) else timeshift.resume()
     }
 
@@ -668,6 +731,9 @@ fun PlayerScreen(
         val id = if (returning != null) saved[3] else route
         // For when a reminder leads here while another channel is on: nothing of that stays in the way.
         tuneJob?.cancel()
+        requestJob?.cancel()
+        liveRequest = null
+        restartOnReturn = false
         (queueId ?: currentId)?.let { if (it != id) previousId = it }
         channelListVisible = false
         numberPadVisible = false
@@ -696,6 +762,17 @@ fun PlayerScreen(
                 PlaybackQueue.items = newItems
             }
         }
+    }
+
+    LaunchedEffect(screenActive, destinationState, pendingPlayRequest, restartOnReturn, liveRequest) {
+        // Let a notification navigate first. If it is cancelled or names a missing channel,
+        // the existing destination remains resumed and can recover its retained stream.
+        if (!screenActive || destinationState != Lifecycle.State.RESUMED ||
+            pendingPlayRequest != null || !restartOnReturn) return@LaunchedEffect
+        val request = liveRequest ?: return@LaunchedEffect
+        restartOnReturn = false
+        timeshift.onTuned(request)
+        controller.play(request, debounce = false, paused = paused)
     }
 
     // The buffering rescue. When the stream on screen keeps stalling, look for another copy of the

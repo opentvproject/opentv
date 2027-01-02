@@ -157,13 +157,15 @@ internal class AppDriver(private val remote: Boolean, start: Intent = Intent()) 
     fun settle(millis: Long = 400) = repeat((millis / STEP_MILLIS).toInt()) { run() }
 
     /** Another app comes to the front, or the screen goes dark. */
-    fun leave() {
-        activity.pause().stop()
+    fun leave(stop: Boolean = true) {
+        activity.pause()
+        if (stop) activity.stop()
         settle()
     }
 
-    fun comeBack() {
-        activity.start().resume()
+    fun comeBack(start: Boolean = true) {
+        if (start) activity.start()
+        activity.resume()
         settle()
     }
 

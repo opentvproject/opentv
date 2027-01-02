@@ -22,6 +22,7 @@ import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
 import android.view.KeyEvent.KEYCODE_DPAD_UP
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings
+import app.opentv.core.PlayRequests
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -97,6 +98,7 @@ class ReminderChannelTest {
     @After
     fun tearDown() = runBlocking<Unit> {
         ReminderAlerts.due.value.forEach { ReminderAlerts.dismiss(it.id) }
+        PlayRequests.channelId.value?.let(PlayRequests::done)
         driver?.close()
         graph.livePlaybackSession.controller.release()
         server.close()
@@ -394,6 +396,21 @@ class ReminderChannelTest {
         app.waitFor("the other app") { android.nextStartedActivity?.let { opened = it } != null }
         assertThat(opened!!.dataString).isEqualTo("${server.url}/2")
         assertThat(server.paths).doesNotContain("/2")
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-port-xhdpi")
+    fun `cancelling a notification PIN resumes the existing channel`() {
+        settings.setAppMode(AppSettings.AppMode.PHONE)
+        hideLateNight()
+        start(with = notification(1), remote = false)
+        waitForFullScreen(1)
+        app.send(notification(4))
+        app.waitFor("the question") { shows("Enter PIN") }
+        app.waitFor("the previous stream to close") { server.open.get() == 0 }
+        app.press(KEYCODE_BACK)
+        waitForFullScreen(1)
+        assertThat(server.paths).containsExactly("/1", "/1").inOrder()
     }
 
     @Test

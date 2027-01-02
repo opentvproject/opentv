@@ -7,6 +7,7 @@ package app.opentv.ui.player
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.media.AudioManager
 import android.media.AudioManager.AUDIOFOCUS_GAIN
 import android.media.AudioManager.AUDIOFOCUS_LOSS
@@ -15,11 +16,13 @@ import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent.KEYCODE_CHANNEL_DOWN
 import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_DOWN
+import android.view.KeyEvent.KEYCODE_MEDIA_PAUSE
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.cast.CastDevice
 import app.opentv.cast.CastRequest
 import app.opentv.cast.CastState
 import app.opentv.core.AppSettings
+import app.opentv.MainActivity
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -27,6 +30,7 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
 import app.opentv.radio.FakeStation
+import app.opentv.player.PlayerController
 import app.opentv.testing.AppDriver
 import app.opentv.testing.stopAndWait
 import com.google.common.truth.Truth.assertThat
@@ -142,6 +146,64 @@ class SharedSoundTest {
     }
 
     @Test
+    fun `full screen releases its stream and sound in the background and plays again on return`() {
+        openGuide()
+        openFullScreen()
+        val controller = graph.livePlaybackSession.controller
+        repeat(2) {
+            app.leave()
+            app.waitFor("the provider connection to close") { server.open.get() == 0 }
+            assertThat(controller.state.value).isEqualTo(PlayerController.State.Idle)
+            assertThat(player.mediaItemCount).isEqualTo(0)
+            assertThat(android.lastAbandonedAudioFocusRequest).isNotNull()
+
+            app.comeBack()
+            app.waitFor("the channel to resume") { player.isPlaying && server.open.get() == 1 }
+        }
+        assertThat(server.paths).containsExactly("/1", "/1", "/1").inOrder()
+        assertThat(server.mostOpen.get()).isEqualTo(1)
+    }
+
+    @Test
+    fun `a manually paused channel does not start playing when the app returns`() {
+        settings.setLivePauseEnabled(false)
+        openGuide()
+        openFullScreen()
+        app.press(KEYCODE_MEDIA_PAUSE)
+        assertThat(player.playWhenReady).isFalse()
+
+        app.leave()
+        app.waitFor("the paused connection to close") { server.open.get() == 0 }
+        app.comeBack()
+        app.waitFor("the paused channel to be prepared") { player.mediaItemCount == 1 }
+        assertThat(player.playWhenReady).isFalse()
+        assertThat(graph.livePlaybackSession.controller.isPaused).isTrue()
+    }
+
+    @Test
+    fun `another activity covering full screen stops playback before onStop`() {
+        openGuide()
+        openFullScreen()
+        app.leave(stop = false)
+        app.waitFor("the covered stream to close") { server.open.get() == 0 }
+        assertThat(player.mediaItemCount).isEqualTo(0)
+        assertThat(android.lastAbandonedAudioFocusRequest).isNotNull()
+
+        app.comeBack(start = false)
+        app.waitFor("the uncovered channel to resume") { player.isPlaying && server.open.get() == 1 }
+    }
+
+    @Test
+    fun `a notification for a missing channel resumes the existing channel`() {
+        openGuide()
+        openFullScreen()
+        app.send(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_PLAY_CHANNEL, 999L))
+        app.waitFor("the existing channel to resume") { player.isPlaying && server.open.get() == 1 }
+        assertThat(settings.lastChannelId).isEqualTo(1L)
+        assertThat(server.paths).containsExactly("/1", "/1").inOrder()
+    }
+
+    @Test
     fun `browsing another row leaves the current preview alone until OK and shares its replacement`() {
         // Before the first tune even the current-channel preview follows the highlighted row.
         settings.lastChannelId = 1L
@@ -223,6 +285,21 @@ class SharedSoundTest {
         assertThat(player.playWhenReady).isFalse()
         androidSays(AUDIOFOCUS_GAIN)
         assertThat(player.playWhenReady).isTrue()
+        assertThat(player.volume).isEqualTo(1f)
+    }
+
+    @Test
+    fun `a call covering the activity does not leave the channel paused on return`() {
+        openGuide()
+        openFullScreen()
+        androidSays(AUDIOFOCUS_LOSS_TRANSIENT)
+        assertThat(player.playWhenReady).isFalse()
+        app.leave()
+        app.waitFor("the interrupted connection to close") { server.open.get() == 0 }
+
+        androidSays(AUDIOFOCUS_GAIN)
+        app.comeBack()
+        app.waitFor("the interrupted channel to resume") { player.isPlaying && server.open.get() == 1 }
         assertThat(player.volume).isEqualTo(1f)
     }
 
