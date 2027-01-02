@@ -235,6 +235,7 @@ fun PlayerScreen(
     var requestJob by remember { mutableStateOf<Job?>(null) }
     var restartOnReturn by remember { mutableStateOf(false) }
     val pendingPlayRequest by app.opentv.core.PlayRequests.channelId.collectAsState()
+    val pendingWatchRequest by app.opentv.core.RecordingSignals.watch.collectAsState()
     val destinationState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
 
     // Hold the screen awake while the player is on screen: shared with the guide's preview, films
@@ -764,11 +765,11 @@ fun PlayerScreen(
         }
     }
 
-    LaunchedEffect(screenActive, destinationState, pendingPlayRequest, restartOnReturn, liveRequest) {
-        // Let a notification navigate first. If it is cancelled or names a missing channel,
-        // the existing destination remains resumed and can recover its retained stream.
+    LaunchedEffect(screenActive, destinationState, pendingPlayRequest, pendingWatchRequest, restartOnReturn, liveRequest) {
+        // Let channel and recording notifications navigate first. If a request is cancelled or
+        // names missing content, the existing destination can recover its retained stream.
         if (!screenActive || destinationState != Lifecycle.State.RESUMED ||
-            pendingPlayRequest != null || !restartOnReturn) return@LaunchedEffect
+            pendingPlayRequest != null || pendingWatchRequest != null || !restartOnReturn) return@LaunchedEffect
         val request = liveRequest ?: return@LaunchedEffect
         restartOnReturn = false
         timeshift.onTuned(request)
