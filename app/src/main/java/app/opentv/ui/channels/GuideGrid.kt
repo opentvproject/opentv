@@ -1043,8 +1043,9 @@ private fun GuideRow(
                 val ended = remember(programmes, nowMillis) { programmes.count { it.endUtcMillis <= nowMillis } }
                 val slots = remember(programmes, windowStartMillis, density, minuteDp, ended) {
                     GuideStrip.layout(
-                        starts = programmes.map { it.startUtcMillis },
-                        ends = programmes.map { it.endUtcMillis },
+                        count = programmes.size,
+                        startAt = { programmes[it].startUtcMillis },
+                        endAt = { programmes[it].endUtcMillis },
                         windowStartMillis = windowStartMillis,
                         minuteDp = minuteDp,
                         // The more hours there are across the grid, the shorter is every half hour.
@@ -1092,7 +1093,7 @@ private fun GuideRow(
                                             focusedSlot = null
                                         }
                                     },
-                                    modifier = Modifier.offset { IntOffset(block.startPx, 0) },
+                                    modifier = remember(block.startPx) { Modifier.offset { IntOffset(block.startPx, 0) } },
                                 )
                             }
                         }
