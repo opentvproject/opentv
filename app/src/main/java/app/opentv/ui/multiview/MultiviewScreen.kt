@@ -5,15 +5,18 @@
  */
 package app.opentv.ui.multiview
 
+import android.view.SurfaceView
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +25,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.absoluteOffset
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -38,6 +42,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -56,6 +61,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
@@ -64,6 +70,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -82,6 +90,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.media3.common.util.UnstableApi
@@ -123,7 +132,7 @@ import okhttp3.OkHttpClient
  * tiles: swapping two tiles moves their pictures without re-tuning either, so a swap is instant
  * and costs the provider nothing.
  *
- * Only the focused tile has sound; the D-pad moves the focus and the sound with it. OK opens that
+ * Sound follows focus unless pinned to a channel for this session. OK opens the focused
  * tile's actions. The screen remembers what it was showing, so it comes back as it was left, and
  * any arrangement can be saved under a name.
  */
@@ -147,10 +156,16 @@ fun MultiviewScreen(
     val pool = remember { TilePlayers(context, scope, graph.streamingHttpClient, graph.sound, maxTiles) }
     val playlistMode by settings.playlistMode.collectAsState()
     val savedLayouts by store.saved.collectAsState()
+    val invertChannelKeys by settings.invertChannelKeys.collectAsState()
     val rawNames = playlistMode == AppSettings.PlaylistMode.ORIGINAL
 
     var state by remember { mutableStateOf(store.last().fittedTo(maxTiles)) }
+    var beforeEdit by remember { mutableStateOf<MultiviewState?>(null) }
+    val press = remember { RemotePress() }
     var zoomed by remember { mutableStateOf(false) }
+    // Keep a channel ID, not a tile number. A pin belongs to this viewing session.
+    var pinnedSound by remember { mutableStateOf<Long?>(null) }
+    val soundId = state.soundChannel(pinnedSound)
     var swapFrom by remember { mutableStateOf<Int?>(null) }
     var dialog by remember { mutableStateOf<MvDialog>(MvDialog.None) }
     // The first time a phone goes past two tiles, however they got there (the picker here, or
@@ -186,7 +201,7 @@ fun MultiviewScreen(
     // The largest picture a tile's player should ask for, or null for no limit: small tiles ask
     // for small pictures; a full-screen or zoomed tile may have the full picture.
     fun capFor(index: Int): VideoCap? {
-        val rect = state.layout?.tiles()?.getOrNull(index) ?: FULL
+        val rect = state.layout?.tiles(state.corner)?.getOrNull(index) ?: FULL
         if ((zoomed && index == state.focused) || rect == FULL) return null
         if (screenPx.width <= 0 || screenPx.height <= 0) return null
         return MultiviewLayout.videoCapFor(rect, screenPx.width, screenPx.height)
@@ -199,6 +214,7 @@ fun MultiviewScreen(
 
     fun update(next: MultiviewState) {
         state = next
+        if (next.count < 2 || pinnedSound !in next.channelIds) pinnedSound = null
         store.saveLast(next)
         if (next.count < 2) zoomed = false
     }
@@ -216,7 +232,7 @@ fun MultiviewScreen(
     }
 
     fun applyAudio() {
-        val heard = state.channelIds.getOrNull(state.focused)?.let(pool::get)
+        val heard = state.soundChannel(pinnedSound)?.let(pool::get)
         // First, so that the sound isn't let go of between two tiles.
         heard?.audible = true
         state.channelIds.mapNotNull(pool::get).forEach { if (it !== heard) it.audible = false }
@@ -275,11 +291,11 @@ fun MultiviewScreen(
             }
         }
         if (gone.isNotEmpty()) {
-            update(MultiviewState(state.channelIds - gone.toSet(), state.layout, state.focused).fittedTo(maxTiles))
+            update(state.copy(channelIds = state.channelIds - gone.toSet()).fittedTo(maxTiles))
         }
         applyAudio()
     }
-    LaunchedEffect(state.focused) { applyAudio() }
+    LaunchedEffect(soundId) { applyAudio() }
 
     // A device that can't keep up lets pictures stand still without a word. Said once for the channels on screen.
     var tooMuch by remember { mutableStateOf(false) }
@@ -297,26 +313,145 @@ fun MultiviewScreen(
         if (dialog == MvDialog.None) runCatching { rootFocus.requestFocus() }
     }
 
+    // Only load a fallback queue when a channel key is used outside a guide session.
+    var stepping by remember { mutableStateOf(false) }
+    fun stepChannel(forward: Boolean) {
+        if (stepping || swapFrom != null || state.count == 0) return
+        val before = state
+        stepping = true
+        scope.launch {
+            try {
+                val queue = PlaybackQueue.items.map { it.id }.ifEmpty {
+                    graph.catalogRepository.listedChannels().map { it.id }
+                }
+                val next = before.stepChannel(queue, forward)
+                if (beforeEdit == null && next != before && started && state == before && dialog == MvDialog.None && swapFrom == null) {
+                    update(next)
+                }
+            } finally {
+                stepping = false
+            }
+        }
+    }
+
     fun handleBack() {
         when {
+            beforeEdit != null -> {
+                state = beforeEdit ?: state
+                beforeEdit = null
+            }
             swapFrom != null -> swapFrom = null
             zoomed -> zoomed = false
             else -> onBack()
         }
     }
-    BackHandler(enabled = dialog == MvDialog.None) { handleBack() }
+    // A remote Back can also reach the system dispatcher between its key down and key up.
+    // Claim the press in the dispatcher when it fires, otherwise finish it on key-up.
+    var remoteBackDown by remember { mutableStateOf(false) }
+    BackHandler(enabled = dialog == MvDialog.None) {
+        remoteBackDown = false
+        handleBack()
+    }
+    LaunchedEffect(started, dialog) { remoteBackDown = false; press.reset() }
 
     fun activate(index: Int) {
+        if (state.count == 0) {
+            dialog = MvDialog.Picker(null)
+            return
+        }
         val from = swapFrom
         if (from != null) {
             update(state.copy(focused = index).swap(from, index))
             swapFrom = null
         } else if (index == state.focused) {
             // Another app may have taken the sound in the meantime, and this tile has no pause button to get it back.
-            pool.get(state.channelIds[index])?.askForSound()
+            state.soundChannel(pinnedSound)?.let(pool::get)?.askForSound()
             dialog = MvDialog.TileMenu
         } else {
             state = state.copy(focused = index)
+        }
+    }
+
+    fun promote() {
+        update(state.toggleMain(store.preferSeventy))
+        dialog = MvDialog.None
+    }
+
+    fun movePip() {
+        beforeEdit = state
+        dialog = MvDialog.None
+    }
+
+    fun menuShortcut() {
+        when {
+            beforeEdit != null -> state = state.resizePip()
+            swapFrom != null -> Unit
+            state.count < 2 || zoomed -> activate(state.focused)
+            state.layout?.insetSize != null && state.focused == 1 -> movePip()
+            else -> dialog = MvDialog.Arrange
+        }
+    }
+
+    fun finishPress(key: Key, held: Boolean) {
+        when {
+            key == Key.DirectionCenter || key == Key.Enter || key == Key.NumPadEnter -> when {
+                beforeEdit != null -> {
+                    update(state)
+                    beforeEdit = null
+                }
+                held && state.count >= 2 && !zoomed && swapFrom == null -> promote()
+                else -> activate(state.focused)
+            }
+            held && swapFrom == null && key == Key.DirectionUp && state.count >= 2 -> zoomed = !zoomed
+            held && swapFrom == null && key == Key.DirectionLeft && state.count > 0 ->
+                dialog = MvDialog.Picker(state.focused)
+            held && swapFrom == null && key == Key.DirectionRight -> {
+                if (state.canAdd(maxTiles)) dialog = MvDialog.Picker(null)
+                else Toast.makeText(context, context.getString(R.string.mv_limit, maxTiles), Toast.LENGTH_SHORT).show()
+            }
+            !zoomed -> key.direction()?.let { state = state.move(it) }
+        }
+    }
+
+    LaunchedEffect(started, state.count) {
+        if (!started || state.count != 2) {
+            press.reset()
+            if (beforeEdit?.channelIds?.toSet() == state.channelIds.toSet()) state = beforeEdit ?: state
+            beforeEdit = null
+        }
+    }
+
+    val movingInset = beforeEdit != null
+    var heldArrow by remember { mutableStateOf<MoveDirection?>(null) }
+    LaunchedEffect(heldArrow, movingInset, started) {
+        val arrow = heldArrow ?: return@LaunchedEffect
+        if (!movingInset || !started) {
+            heldArrow = null
+            return@LaunchedEffect
+        }
+        delay(300)
+        var tick = 0
+        while (heldArrow == arrow && beforeEdit != null) {
+            val pixels = when (tick++) {
+                in 0..5 -> 4
+                in 6..14 -> 12
+                else -> (screenPx.width / 50).coerceAtLeast(20)
+            }
+            val next = state.nudge(arrow, screenPx.width, screenPx.height, pixels)
+            if (next == state) break
+            state = next
+            delay(32)
+        }
+    }
+    val hasInset = state.layout?.insetSize != null
+    val pip = hasInset && !zoomed
+    // Leave the full picture unobstructed once the viewer has picked a channel.
+    var showPipLabels by remember { mutableStateOf(true) }
+    LaunchedEffect(pip, state, dialog, swapFrom, beforeEdit) {
+        showPipLabels = true
+        if (dialog == MvDialog.None && swapFrom == null && beforeEdit == null) {
+            delay(3_000)
+            showPipLabels = false
         }
     }
 
@@ -327,29 +462,48 @@ fun MultiviewScreen(
             .onPreviewKeyEvent { event ->
                 if (dialog != MvDialog.None) return@onPreviewKeyEvent false
                 if (event.key == Key.Back || event.key == Key.Escape) {
-                    if (event.type == KeyEventType.KeyUp) handleBack()
+                    press.reset()
+                    if (event.type == KeyEventType.KeyDown) {
+                        remoteBackDown = true
+                    } else if (event.type == KeyEventType.KeyUp) {
+                        val pressed = remoteBackDown
+                        remoteBackDown = false
+                        if (pressed && !event.nativeKeyEvent.isCanceled) handleBack()
+                    }
+                    return@onPreviewKeyEvent true
+                }
+                val native = event.nativeKeyEvent
+                val direction = event.key.direction()
+                if (direction != null && movingInset) {
+                    if (event.type == KeyEventType.KeyDown && native.repeatCount == 0) {
+                        state = state.nudge(direction, screenPx.width, screenPx.height, 1)
+                        heldArrow = direction
+                    } else if (event.type == KeyEventType.KeyUp && heldArrow == direction) {
+                        heldArrow = null
+                    }
+                    return@onPreviewKeyEvent true
+                }
+                if (direction != null || event.key == Key.DirectionCenter ||
+                    event.key == Key.Enter || event.key == Key.NumPadEnter
+                ) {
+                    press.accept(event.key, native)?.let { held -> finishPress(event.key, held) }
                     return@onPreviewKeyEvent true
                 }
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                val direction = when (event.key) {
-                    Key.DirectionUp -> MoveDirection.UP
-                    Key.DirectionDown -> MoveDirection.DOWN
-                    Key.DirectionLeft -> MoveDirection.LEFT
-                    Key.DirectionRight -> MoveDirection.RIGHT
-                    else -> null
-                }
                 when {
-                    direction != null -> {
-                        if (!zoomed) state = state.move(direction)
+                    event.key == Key.Menu -> {
+                        if (native.repeatCount == 0) menuShortcut()
                         true
                     }
-                    event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter -> {
-                        if (state.count == 0) dialog = MvDialog.Picker(replaceIndex = null)
-                        else activate(state.focused)
+                    movingInset -> false
+                    event.key == Key.ChannelUp || event.key == Key.PageUp ||
+                        event.key == Key.ChannelDown || event.key == Key.PageDown -> {
+                        val up = event.key == Key.ChannelUp || event.key == Key.PageUp
+                        if (event.nativeKeyEvent.repeatCount == 0) stepChannel(up != invertChannelKeys)
                         true
                     }
-                    event.key == Key.Menu || event.key == Key.Info -> {
-                        dialog = if (state.count == 0) MvDialog.Picker(null) else MvDialog.TileMenu
+                    event.key == Key.Info -> {
+                        if (native.repeatCount == 0) activate(state.focused)
                         true
                     }
                     else -> false
@@ -362,7 +516,7 @@ fun MultiviewScreen(
         val screenWidthPx = with(density) { maxWidth.roundToPx() }
         val screenHeightPx = with(density) { maxHeight.roundToPx() }
         val rects: List<TileRect> = when {
-            state.layout != null -> state.layout!!.tiles()
+            state.layout != null -> state.rectangles()
             else -> listOf(FULL)
         }
         SideEffect { screenPx = IntSize(screenWidthPx, screenHeightPx) }
@@ -381,7 +535,10 @@ fun MultiviewScreen(
             if (zoomed && index != state.focused) return@forEachIndexed
             val rect = if (zoomed) FULL else rects.getOrNull(index) ?: return@forEachIndexed
             val controller = pool.get(id)
-            key(id) {
+            // Surface order must be chosen before attachment. Keep the same surface when
+            // zooming the inset so playback can continue while the other tile is hidden.
+            val inset = hasInset && index == 1
+            key(id, inset) {
                 val tileState = controller?.state?.collectAsState()?.value ?: PlayerController.State.Idle
                 val httpCode = controller?.lastErrorHttpCode?.collectAsState()?.value
                 SideEffect { tileStates[id] = tileState }
@@ -393,14 +550,25 @@ fun MultiviewScreen(
                 Tile(
                     controller = controller,
                     name = channel?.shownName(rawNames).orEmpty(),
+                    hasSound = id == soundId,
+                    pinned = id == pinnedSound,
                     tileState = tileState,
                     connectionLimit = tileState is PlayerController.State.Error &&
                         MultiviewErrors.likelyConnectionLimit(httpCode, othersPlaying),
                     focused = index == state.focused,
                     swapSource = swapFrom == index,
-                    showLabels = !zoomed,
-                    onTap = { activate(index) },
-                    onLongPress = { state = state.copy(focused = index); dialog = MvDialog.TileMenu },
+                    showLabels = !zoomed && (!pip || showPipLabels),
+                    pip = pip,
+                    inset = inset,
+                    // Keep even long channel names clear of either lower corner.
+                    labelAtTop = pip && !inset && !state.corner.top,
+                    onTap = { if (beforeEdit != null) finishPress(Key.DirectionCenter, false) else activate(index) },
+                    onLongPress = {
+                        if (beforeEdit != null) menuShortcut() else {
+                            state = state.copy(focused = index)
+                            dialog = MvDialog.TileMenu
+                        }
+                    },
                     // From the left in every language: the arrow keys go by these places.
                     modifier = Modifier
                         .align(AbsoluteAlignment.TopLeft)
@@ -420,6 +588,18 @@ fun MultiviewScreen(
             )
         }
 
+        if (state.count >= 2 && !zoomed && swapFrom == null && showPipLabels && dialog == MvDialog.None) {
+            val help = when {
+                movingInset -> stringResource(R.string.mv_edit_move)
+                else -> stringResource(
+                    R.string.mv_edit_layout, promotionLabel(state),
+                    stringResource(if (pip && state.focused == 1) R.string.mv_move_pip else R.string.mv_arrange),
+                )
+            }
+            val anchor = if (pip && state.corner.top) Alignment.BottomCenter else Alignment.TopCenter
+            Hint(help, Modifier.align(anchor).padding(vertical = 14.dp))
+        }
+
         if (swapFrom != null) {
             Hint(stringResource(R.string.mv_swap_hint), Modifier.align(Alignment.TopCenter).padding(top = 16.dp))
         } else if (tooMuch) {
@@ -429,6 +609,14 @@ fun MultiviewScreen(
 
     when (val open = dialog) {
         MvDialog.None -> Unit
+        MvDialog.Arrange -> LayoutPicker(
+            state = state,
+            onChoose = {
+                update(state.withLayout(it))
+                dialog = MvDialog.None
+            },
+            onDismiss = { dialog = MvDialog.None },
+        )
         MvDialog.TileMenu -> {
             val focusedId = state.channelIds.getOrNull(state.focused)
             TileMenu(
@@ -443,11 +631,20 @@ fun MultiviewScreen(
                 hasSaved = savedLayouts.isNotEmpty(),
                 onZoom = { zoomed = !zoomed; dialog = MvDialog.None },
                 onOpenPlayer = { focusedId?.let(onOpenChannel); dialog = MvDialog.None },
+                pinned = pinnedSound != null,
+                onTogglePin = {
+                    pinnedSound = if (pinnedSound == null) focusedId else null
+                    dialog = MvDialog.None
+                },
                 onSwap = { swapFrom = state.focused; dialog = MvDialog.None },
                 onChange = { dialog = MvDialog.Picker(replaceIndex = state.focused) },
                 onRemove = { update(state.remove(state.focused)); dialog = MvDialog.None },
                 onAdd = { dialog = MvDialog.Picker(null) },
-                onLayout = { update(state.withLayout(it)); dialog = MvDialog.None },
+                onPromote = ::promote,
+                onArrange = { dialog = MvDialog.Arrange },
+                onPosition = ::movePip,
+                onResize = { update(state.resizePip()); dialog = MvDialog.None },
+                onMoveInset = { update(state.copy(corner = state.corner.next(), position = null)); dialog = MvDialog.None },
                 onSave = { dialog = MvDialog.Save },
                 onOpenSaved = { dialog = MvDialog.Saved },
                 onDismiss = { dialog = MvDialog.None },
@@ -479,6 +676,7 @@ fun MultiviewScreen(
         MvDialog.Saved -> SavedDialog(
             store = store,
             onLoad = { saved ->
+                pinnedSound = null
                 update(saved.snapshot.toState().fittedTo(maxTiles))
                 dialog = MvDialog.None
             },
@@ -492,6 +690,7 @@ private val FULL = TileRect(0f, 0f, 1f, 1f)
 private sealed interface MvDialog {
     data object None : MvDialog
     data object TileMenu : MvDialog
+    data object Arrange : MvDialog
     data class Picker(val replaceIndex: Int?) : MvDialog
     data object Save : MvDialog
     data object Saved : MvDialog
@@ -551,34 +750,44 @@ private class TilePlayers(
 private fun Tile(
     controller: PlayerController?,
     name: String,
+    hasSound: Boolean,
+    pinned: Boolean,
     tileState: PlayerController.State,
     connectionLimit: Boolean,
     focused: Boolean,
     swapSource: Boolean,
     showLabels: Boolean,
+    pip: Boolean,
+    inset: Boolean,
+    labelAtTop: Boolean,
     onTap: () -> Unit,
     onLongPress: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val accent = MaterialTheme.colorScheme.primary
+    val tap by rememberUpdatedState(onTap)
+    val longPress by rememberUpdatedState(onLongPress)
     Box(
         modifier
-            .padding(2.dp)
+            .padding(if (pip) 0.dp else 2.dp)
             .background(Color.Black)
             .then(
                 when {
                     swapSource -> Modifier.border(3.dp, Color(0xFFFFC107))
                     focused && showLabels -> Modifier.border(3.dp, accent)
+                    pip && inset -> Modifier.border(1.dp, Color.White.copy(alpha = 0.7f))
                     else -> Modifier
                 },
             )
-            .pointerInput(Unit) { detectTapGestures(onTap = { onTap() }, onLongPress = { onLongPress() }) },
+            .pointerInput(Unit) { detectTapGestures(onTap = { tap() }, onLongPress = { longPress() }) },
     ) {
         AndroidView(
-            modifier = Modifier.fillMaxSize().padding(3.dp),
+            modifier = Modifier.fillMaxSize().padding(if (pip) 0.dp else 3.dp),
             factory = { ctx ->
                 PlayerView(ctx).apply {
                     useController = false
+                    // Keep the inset above the main video but below the app's menus.
+                    if (inset) (videoSurfaceView as? SurfaceView)?.setZOrderMediaOverlay(true)
                     layoutParams = ViewGroup.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -624,14 +833,22 @@ private fun Tile(
         if (showLabels && name.isNotEmpty()) {
             Row(
                 Modifier
-                    .align(Alignment.BottomStart)
+                    .align(if (labelAtTop) Alignment.TopStart else Alignment.BottomStart)
                     .padding(8.dp)
                     .clip(RoundedCornerShape(6.dp))
                     .background(Color.Black.copy(alpha = 0.6f))
                     .padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (focused) {
+                if (pinned) {
+                    Icon(
+                        Icons.Filled.PushPin,
+                        contentDescription = stringResource(R.string.mv_audio_pinned),
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+                if (hasSound) {
                     Icon(
                         Icons.AutoMirrored.Filled.VolumeUp,
                         contentDescription = null,
@@ -701,42 +918,167 @@ private fun TileMenu(
     hasSaved: Boolean,
     onZoom: () -> Unit,
     onOpenPlayer: () -> Unit,
+    pinned: Boolean,
+    onTogglePin: () -> Unit,
     onSwap: () -> Unit,
     onChange: () -> Unit,
     onRemove: () -> Unit,
     onAdd: () -> Unit,
-    onLayout: (MultiviewLayout) -> Unit,
+    onPromote: () -> Unit,
+    onArrange: () -> Unit,
+    onPosition: () -> Unit,
+    onResize: () -> Unit,
+    onMoveInset: () -> Unit,
     onSave: () -> Unit,
     onOpenSaved: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    MenuDialog(title, onDismiss) { first ->
+    val pip = !zoomed && state.layout?.insetSize != null
+    val onPip = pip && state.focused == 1
+    MenuDialog(title, onDismiss, side = true) { first ->
+        if (state.count >= 2 && !zoomed) {
+            MenuRow(promotionLabel(state), first, trailing = stringResource(R.string.mv_hold, "OK"), onClick = onPromote)
+            MenuRow(stringResource(R.string.mv_arrange), trailing = if (onPip) null else stringResource(R.string.mv_menu), onClick = onArrange)
+            MenuRow(stringResource(if (pinned) R.string.mv_follow_focus else R.string.mv_pin_audio), onClick = onTogglePin)
+            if (pip) {
+                MenuRow(stringResource(R.string.mv_move_pip), trailing = if (onPip) stringResource(R.string.mv_menu) else null, onClick = onPosition)
+                MenuRow(stringResource(if (state.layout == MultiviewLayout.PIP_SMALL) R.string.mv_pip_large else R.string.mv_pip_small), onClick = onResize)
+            }
+        }
         if (state.count >= 2) {
-            MenuRow(stringResource(if (zoomed) R.string.mv_exit_full_screen else R.string.mv_full_screen), first, onClick = onZoom)
+            MenuRow(
+                stringResource(if (zoomed) R.string.mv_exit_full_screen else R.string.mv_full_screen),
+                if (zoomed) first else null, trailing = if (zoomed) stringResource(R.string.common_back) else stringResource(R.string.mv_hold, "↑"), onClick = onZoom,
+            )
+            if (zoomed) MenuRow(stringResource(if (pinned) R.string.mv_follow_focus else R.string.mv_pin_audio), onClick = onTogglePin)
         }
-        MenuRow(stringResource(R.string.mv_open_player), if (state.count < 2) first else null, onClick = onOpenPlayer)
+        MenuRow(stringResource(R.string.mv_change_channel), if (state.count < 2) first else null, trailing = stringResource(R.string.mv_hold, "←"), onClick = onChange)
+        if (canAdd) MenuRow(stringResource(R.string.mv_add_channel), trailing = stringResource(R.string.mv_hold, "→"), onClick = onAdd)
         if (state.count >= 2 && !zoomed) MenuRow(stringResource(R.string.mv_swap), onClick = onSwap)
-        MenuRow(stringResource(R.string.mv_change_channel), onClick = onChange)
-        MenuRow(stringResource(R.string.mv_remove), onClick = onRemove)
-        if (canAdd) MenuRow(stringResource(R.string.mv_add_channel), onClick = onAdd)
-        MultiviewLayout.optionsFor(state.count).takeIf { it.size > 1 }?.forEach { layout ->
-            MenuRow(layoutLabel(layout), selected = layout == state.layout) { onLayout(layout) }
-        }
+        if (pip) MenuRow(stringResource(R.string.mv_move_inset), onClick = onMoveInset)
+        MenuRow(stringResource(R.string.mv_open_player), onClick = onOpenPlayer)
         MenuRow(stringResource(R.string.mv_save), onClick = onSave)
         if (hasSaved) MenuRow(stringResource(R.string.mv_saved), onClick = onOpenSaved)
-        MenuRow(stringResource(R.string.common_cancel), onClick = onDismiss)
+        MenuRow(stringResource(R.string.mv_remove), onClick = onRemove)
+        MenuRow(stringResource(R.string.common_cancel), trailing = stringResource(R.string.common_back), onClick = onDismiss)
     }
 }
 
 @Composable
-private fun layoutLabel(layout: MultiviewLayout): String = stringResource(
-    when (layout) {
-        MultiviewLayout.SIDE_BY_SIDE -> R.string.mv_layout_side_by_side
-        MultiviewLayout.ONE_PLUS_TWO -> R.string.mv_layout_one_plus_two
-        MultiviewLayout.ONE_PLUS_THREE -> R.string.mv_layout_one_plus_three
-        MultiviewLayout.GRID_2X2 -> R.string.mv_layout_grid
+private fun promotionLabel(state: MultiviewState): String = stringResource(
+    when {
+        state.mainSlot == state.focused -> R.string.mv_equal
+        state.mainSlot != null -> R.string.mv_make_main
+        else -> R.string.mv_enlarge
     },
 )
+
+private fun Key.direction(): MoveDirection? = when (this) {
+    Key.DirectionUp -> MoveDirection.UP
+    Key.DirectionDown -> MoveDirection.DOWN
+    Key.DirectionLeft -> MoveDirection.LEFT
+    Key.DirectionRight -> MoveDirection.RIGHT
+    else -> null
+}
+
+/** Resolve a press once, on release, so repeats cannot select a row in a newly opened menu. */
+private class RemotePress {
+    private var pending: Key? = null
+    private var start = 0L
+    private var long = false
+
+    fun reset() { pending = null }
+
+    fun accept(key: Key, event: android.view.KeyEvent): Boolean? {
+        if (event.action == android.view.KeyEvent.ACTION_DOWN) {
+            if (event.repeatCount == 0) {
+                pending = key
+                start = event.downTime
+                long = false
+            }
+            if (pending == key && event.isLongPress) long = true
+        } else if (pending == key && event.action == android.view.KeyEvent.ACTION_UP) {
+            reset()
+            if (!event.isCanceled) return long || event.eventTime - start >= android.view.ViewConfiguration.getLongPressTimeout()
+        }
+        return null
+    }
+}
+
+@Composable
+private fun LayoutPicker(state: MultiviewState, onChoose: (MultiviewLayout) -> Unit, onDismiss: () -> Unit) {
+    val options = state.arrangements()
+    val selected = options.indexOf(state.layout).coerceAtLeast(0)
+    val first = remember { FocusRequester() }
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        BoxWithConstraints(Modifier.fillMaxSize().padding(22.dp), contentAlignment = Alignment.BottomCenter) {
+            val width = ((maxWidth - 82.dp) / options.size).coerceIn(84.dp, 123.dp)
+            Column(
+                Modifier.clip(RoundedCornerShape(16.dp)).background(Color(0xF510161F)).padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.mv_arrange), color = Color.White, style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.width(24.dp))
+                    Text(stringResource(R.string.mv_layout_help), color = Color(0xFFBEC9D9), style = MaterialTheme.typography.labelMedium)
+                }
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    options.forEachIndexed { index, option ->
+                        var focused by remember { mutableStateOf(false) }
+                        val shape = RoundedCornerShape(9.dp)
+                        val active = option == state.layout
+                        val accent = MaterialTheme.colorScheme.primary
+                        val colour = if (focused) MaterialTheme.colorScheme.onPrimary else Color.White
+                        Column(
+                            Modifier.width(width)
+                                .then(if (index == selected) Modifier.focusRequester(first) else Modifier)
+                                .onFocusChanged { focused = it.isFocused }
+                                .clip(shape)
+                                .background(if (focused) accent else Color(0xFF263344))
+                                .clickable { onChoose(option) }.padding(8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            val tiles = state.withLayout(option).rectangles()
+                            Canvas(Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Color(0xFF0B111A))) {
+                                tiles.forEachIndexed { i, tile ->
+                                    val origin = Offset(tile.left * size.width, tile.top * size.height)
+                                    val bounds = Size(tile.width * size.width, tile.height * size.height)
+                                    drawRect(Color(0xFF0B111A), origin, bounds)
+                                    val gap = 1.dp.toPx()
+                                    drawRect(
+                                        if (i == state.focused) Color(0xFF75D9FF) else Color(0xFF8795A8),
+                                        origin + Offset(gap, gap), Size(bounds.width - gap * 2, bounds.height - gap * 2),
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (active) Icon(Icons.Default.Check, null, Modifier.size(14.dp), tint = colour)
+                                Text(layoutLabel(option), color = colour, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        LaunchedEffect(Unit) { first.requestFocus() }
+    }
+}
+
+@Composable
+private fun layoutLabel(layout: MultiviewLayout): String = when (layout) {
+    MultiviewLayout.PIP_SMALL -> stringResource(R.string.mv_small_label)
+    MultiviewLayout.PIP_LARGE -> stringResource(R.string.mv_large_label)
+    MultiviewLayout.SIDE_BY_SIDE -> "50 / 50"
+    MultiviewLayout.LEFT_60 -> stringResource(R.string.mv_split_60)
+    MultiviewLayout.RIGHT_60 -> stringResource(R.string.mv_split_40)
+    MultiviewLayout.LEFT_70 -> stringResource(R.string.mv_split_70)
+    MultiviewLayout.RIGHT_70 -> stringResource(R.string.mv_split_30)
+    MultiviewLayout.STACKED -> stringResource(R.string.mv_layout_stacked)
+    MultiviewLayout.THREE_EQUAL, MultiviewLayout.GRID_2X2 -> stringResource(R.string.mv_equal)
+    MultiviewLayout.ONE_PLUS_TWO -> "1 + 2"
+    MultiviewLayout.ONE_PLUS_THREE -> "1 + 3"
+}
 
 @Composable
 private fun ChannelPickerDialog(
@@ -825,13 +1167,15 @@ private fun MenuDialog(
     title: String,
     onDismiss: () -> Unit,
     scrollable: Boolean = true,
+    side: Boolean = false,
     content: @Composable (first: FocusRequester) -> Unit,
 ) {
     val first = remember { FocusRequester() }
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = !side)) {
+        Box(if (side) Modifier.fillMaxSize().padding(18.dp) else Modifier, contentAlignment = Alignment.CenterEnd) {
         Column(
             Modifier
-                .widthIn(max = 520.dp)
+                .widthIn(max = if (side) 358.dp else 520.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(Color(0xF0101418))
                 .padding(16.dp)
@@ -841,6 +1185,7 @@ private fun MenuDialog(
             Text(title, style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.75f))
             Spacer(Modifier.height(6.dp))
             content(first)
+        }
         }
     }
     LaunchedEffect(Unit) {

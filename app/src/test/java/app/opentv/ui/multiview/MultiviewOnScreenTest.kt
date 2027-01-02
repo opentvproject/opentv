@@ -9,6 +9,7 @@ import android.app.Application
 import android.content.Context
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
 import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+import android.view.KeyEvent.KEYCODE_MENU
 import androidx.compose.ui.geometry.Rect
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.ServiceLocator
@@ -88,6 +89,14 @@ class MultiviewOnScreenTest {
         screen.key(KEYCODE_DPAD_LEFT)
         assertThat(screen.bounds("Quay")).isEqualTo(upper)
         assertThat(screen.bounds("Harbour")).isEqualTo(big)
+    }
+
+    @Test
+    fun `Menu on an empty screen opens the channel picker`() {
+        store.saveLast(MultiviewState.EMPTY)
+        screen.show { MultiviewScreen(onOpenChannel = {}, onBack = {}) }
+        screen.key(KEYCODE_MENU)
+        assertThat(screen.texts()).contains("Choose a channel")
     }
 
     @Test
