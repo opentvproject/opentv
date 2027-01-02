@@ -67,9 +67,7 @@ object XmltvParser {
         var programmeCount = 0
         var skipped = 0
 
-        // A guide can contain hundreds of thousands of timestamps. Keep the
-        // scratch calendar local to this parse, even if the callback suspends.
-        val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+        val times = GuideTimes()
         val categories = CategoryChoice()
         val parser = Xml.newPullParser()
         parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
@@ -90,7 +88,7 @@ object XmltvParser {
                     }
 
                     "programme" -> {
-                        val programme = readProgramme(parser, feedId, categories, calendar)
+                        val programme = readProgramme(parser, feedId, categories, times)
                         if (programme != null) {
                             programmeCount++
                             onProgramme(programme)
@@ -135,10 +133,10 @@ object XmltvParser {
         return proper.ifEmpty { names.take(1) }.take(MAX_NAMES) to numbers
     }
 
-    private fun readProgramme(parser: XmlPullParser, feedId: Long, choice: CategoryChoice, calendar: Calendar): Programme? {
+    private fun readProgramme(parser: XmlPullParser, feedId: Long, choice: CategoryChoice, times: GuideTimes): Programme? {
         val channelId = parser.getAttributeValue(null, "channel")
-        val start = parseXmltvTime(parser.getAttributeValue(null, "start"), calendar)
-        val stop = parseXmltvTime(parser.getAttributeValue(null, "stop"), calendar)
+        val start = times.parse(parser.getAttributeValue(null, "start"))
+        val stop = times.parse(parser.getAttributeValue(null, "stop"))
 
         var title: String? = null
         var description: String? = null
@@ -204,6 +202,27 @@ object XmltvParser {
             episode = episode,
             iconUrl = iconUrl?.takeIf { it.isNotEmpty() },
         )
+    }
+
+    // A stop is often the next start and many channels share the same slots. Keep
+    // this small table and calendar local to one import, even across a suspension.
+    private class GuideTimes {
+        private val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+        private val keys = arrayOfNulls<String>(512)
+        private val millis = LongArray(keys.size)
+
+        fun parse(raw: String?): Long? {
+            if (raw == null) return null
+            // Only retain short attributes. Unusual inputs still use the same parser.
+            if (raw.length > 32) return parseXmltvTime(raw, calendar)
+            val slot = raw.hashCode() and (keys.size - 1)
+            // Compare the complete value, including the offset. A collision costs one parse.
+            if (keys[slot] == raw) return millis[slot]
+            val value = parseXmltvTime(raw, calendar) ?: return null
+            keys[slot] = raw
+            millis[slot] = value
+            return value
+        }
     }
 
     /**
