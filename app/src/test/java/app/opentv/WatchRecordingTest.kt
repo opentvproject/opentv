@@ -18,6 +18,7 @@ import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_DOWN
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
 import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+import android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings
 import app.opentv.core.RecordingSignals
@@ -31,9 +32,11 @@ import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
 import app.opentv.data.model.StreamKind
 import app.opentv.data.parser.ChannelNameNormalizer
+import app.opentv.diagnostics.PlaybackBusy
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
 import app.opentv.radio.FakeStation
+import app.opentv.recording.RecordingLiveState
 import app.opentv.testing.AppDriver
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
@@ -104,6 +107,7 @@ class WatchRecordingTest {
     @After
     fun tearDown() = runBlocking<Unit> {
         RecordingSignals.consumeWatch()
+        RecordingLiveState.markInactive(2)
         driver?.close()
         graph.livePlaybackSession.controller.release()
         server.close()
@@ -296,8 +300,75 @@ class WatchRecordingTest {
     }
 
     @Test
-    fun `a film makes room for the question as well`() {
-        lockQuayNews()
+    fun `one that began after the viewer had left waits for them, with the account's one stream to itself`() {
+        startOnAChannel()
+        app.leave()
+        app.waitFor("the channel to stop") { server.open.get() == 0 }
+        begins(2)
+        app.settle(3_000)
+        val heard = PlaybackBusy.active.value
+        app.comeBack()
+        waitForRecording(2)
+        assertThat(server.paths).containsExactly("/1")
+        assertThat(heard).isFalse()
+        goBackToTheGuide()
+        assertThat(server.paths).containsExactly("/1")
+    }
+
+    @Test
+    fun `and so it does when the channel was paused`() {
+        startOnAChannel()
+        app.press(KEYCODE_MEDIA_PLAY_PAUSE)
+        app.settle()
+        app.leave()
+        begins(2)
+        app.settle(3_000)
+        app.comeBack()
+        waitForRecording(2)
+        assertThat(server.paths).containsExactly("/1")
+    }
+
+    @Test
+    fun `and after the guide`() {
+        driver = AppDriver(remote = true)
+        waitForGuide()
+        app.settle(3_000)
+        val before = server.paths.toList()
+        app.leave()
+        begins(2)
+        app.settle(3_000)
+        assertThat(PlaybackBusy.active.value).isFalse()
+        app.comeBack()
+        waitForRecording(2)
+        assertThat(server.paths).containsExactlyElementsIn(before)
+    }
+
+    @Test
+    fun `in the place of a film it starts at its own beginning`() {
+        // Ten seconds of it are there, and no more come: its clock can't get past them, however long the test takes.
+        val recording = File(folder, "2.mp3").apply { writeBytes(SILENCE.copyOf(10 * 16_000)) }
+        RecordingLiveState.markActive(2, recording.path)
+        watchTheFilm()
+        app.settle(60_000)
+        assertThat(clock()).matches("[1-9].*")
+        val before = server.paths.toList()
+        app.leave()
+        begins(2)
+        app.settle(3_000)
+        app.comeBack()
+        waitForRecording(2)
+        assertThat(server.paths).containsExactlyElementsIn(before)
+        assertThat(clock()).startsWith("0:")
+    }
+
+    /** How far the player has got, from its bar. */
+    private fun clock(): String {
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the clock") { app.words.any(CLOCK::matches) }
+        return app.words.first(CLOCK::matches)
+    }
+
+    private fun watchTheFilm() {
         driver = AppDriver(remote = true)
         waitForGuide()
         app.reach("Bulletins", KEYCODE_DPAD_LEFT)
@@ -311,6 +382,12 @@ class WatchRecordingTest {
         app.waitFor("its page") { "Watch now" in app.focused }
         app.press(KEYCODE_DPAD_CENTER)
         app.waitFor("it to play") { server.paths.lastOrNull() == "/film" && server.open.get() == 1 }
+    }
+
+    @Test
+    fun `a film makes room for the question as well`() {
+        lockQuayNews()
+        watchTheFilm()
         begins(2)
         waitForTheQuestion()
         giveThePin()
@@ -329,6 +406,8 @@ class WatchRecordingTest {
     }
 
     private companion object {
+        val CLOCK = Regex("""\d+:\d\d(:\d\d)?""")
+
         /** Two minutes of it, in whole frames of MP3. */
         val SILENCE = ByteArray(120 * 16_000).also { all ->
             for (at in all.indices step 384) if (at + 4 <= all.size) byteArrayOf(-1, 0xFB.toByte(), 0x94.toByte(), 0).copyInto(all, at)

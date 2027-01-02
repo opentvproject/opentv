@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "ทีวี Full HD แสดงได้แปดช่องแทนสี่ช่อง และคำอธิบายได้สูงสุดหกบรรทัด"
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "หน้าตาแบบที่ชอบ"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "เห็นสอง สาม หรือสี่ชั่วโมงในหน้าเดียว ชื่อรายการยาวขึ้น มีเส้นบอกเวลา จะมีโลโก้หรือไม่ก็ได้"
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "ช่องที่คุณดูอยู่เล่นที่มุมของผังรายการ จะให้เล่นตามช่องที่ไฮไลต์แทนก็ได้ จะเปิดเสียงหรือไม่ก็ได้ หรือปิดไว้เลยก็ได้"
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "สูงสุดสี่ช่องพร้อมกัน"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "วางช่องเคียงกัน เลือกว่าจะฟังช่องไหน และขยายช่องใดช่องหนึ่งให้ใหญ่แล้วย่อกลับได้"
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "วางช่องไว้ข้างกัน เรียงบนล่าง หรือซ้อนภาพเล็กในภาพใหญ่ และเลือกได้ว่าจะฟังเสียงช่องไหน"
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "เลือกความคมชัดได้ถ้ามีหลายแบบ และเลือกให้ภาพพอดีจอ เต็มจอ หรือยืดได้"
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "ปุ่มลูกศรบนรีโมต"
+msgid "Your remote’s buttons"
+msgstr "ปุ่มบนรีโมตของคุณ"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "กำหนดให้ปุ่มขึ้น ลง ซ้าย ขวา ทำหน้าที่อื่นในโหมดเต็มจอ เช่น ถอยกลับและกรอไปข้างหน้า"
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "ให้ปุ่มลูกศรและปุ่ม Menu ทำหน้าที่อื่นตอนดูเต็มจอ อย่างหนึ่งเมื่อกด อีกอย่างเมื่อกดค้าง และเลือกได้ว่าจะให้ปุ่มไหนแสดงบนภาพ"
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "ภาพยนตร์และซีรีส์ของคุณเ
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "ช่องจากเสาอากาศหรือเคเบิลของคุณ แอปหาจูนเนอร์เจอเอง"
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "จูนเนอร์ในทีวีของคุณ"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "ใหม่: ถ้าทีวีหรือกล่องของคุณมีจูนเนอร์สำหรับเสาอากาศ เคเบิล หรือจานดาวเทียม หรือเสียบจูนเนอร์ USB ที่เครื่องรองรับ ช่องจากจูนเนอร์จะรวมเข้าในผังรายการ"
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "ดูหลายช่องบนจอเดียวได้ไห
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "ได้ สูงสุดสี่ช่อง ใน <a>{Multiview}</a> จำนวนขึ้นอยู่กับอุปกรณ์ และจำนวนการเชื่อมต่อที่ผู้ให้บริการอนุญาต"
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "ดูทีวีจากเสาอากาศ เคเบิล หรือจานดาวเทียมได้ไหม"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "ได้ แต่ต้องมีจูนเนอร์ ถ้ามี <a1>HDHomeRun</a1> ในเครือข่ายของคุณ จะใช้ได้กับทุกอุปกรณ์ ถ้าทีวีหรือกล่องมีจูนเนอร์ในตัว หรือเสียบจูนเนอร์ USB ที่เครื่องรองรับ ให้ดูที่ <a2>{TV tuner}</a2> แล้วช่องเหล่านั้นจะอยู่ในผังรายการร่วมกับช่องอื่น ๆ ทั้งหมด"
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "ผู้ให้บริการให้ใช้ได้แค่การเชื่อมต่อเดียว ควรตั้งค่าอะไร"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes ล็อกอิน host port username password url เ�
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "ข้อมูลเข้าสู่ระบบที่ผู้ให้บริการส่วนใหญ่ส่งให้: ที่อยู่เซิร์ฟเวอร์ ชื่อผู้ใช้ และรหัสผ่าน ถ้าสะดวกกว่า วางทั้งบรรทัดจากผู้ให้บริการได้เลย แล้ว OpenTV จะดึงส่วนที่ต้องใช้เอง"
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "ถ้าผู้ให้บริการแจ้งเซิร์ฟเวอร์ไว้หลายตัวสำหรับข้อมูลเข้าสู่ระบบเดียวกัน ให้ใส่ทั้งหมดโดยเว้นวรรคคั่น ถ้าตัวใดหยุดตอบสนอง OpenTV จะใช้ตัวอื่นต่อ โดยยังคงเป็นผู้ให้บริการเดียว มีรายการเดียวและผังรายการเดียว"
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "รายการย้อนหลังเริ่มผิดเว
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "ผู้ให้บริการแบบ Xtream มักบอกค่านี้มาเอง ในเพลย์ลิสต์คุณอาจต้องพิมพ์เอง"
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "ช่องจากเสาอากาศ เคเบิล หรือจานดาวเทียม อยู่ในผังรายการเดียวกับช่องอื่น ๆ ทั้งหมด สำหรับทีวีและกล่องที่มีจูนเนอร์ในตัว หรือเสียบจูนเนอร์ USB ที่เครื่องรองรับ"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s usb เสาอากาศ จานดาวเทียม ทีวีดิจิตอล จูนเนอร์ สแกนช่อง จูนช่อง"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>ทีวี</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "ดึงช่องที่ทีวีของคุณหาเจอแล้วเข้ามา ถ้ายังไม่มีช่องเลย “{Scan for channels}” จะเปิดหน้าค้นหาช่องของทีวีเอง"
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android ต้องรู้จักจูนเนอร์ด้วย เพราะ OpenTV ไม่มีไดรเวอร์ของตัวเอง ช่องเหล่านี้บันทึก แคสต์ หรือใส่ในมัลติวิวไม่ได้ ทั้งหมดนี้เป็นของใหม่ และยังไม่มีใครได้ลองกับจูนเนอร์ USB ถ้ามีอะไรใช้ไม่ได้ ช่วย <a>บอกเรา</a> ด้วย"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg ผังรายการ ตารางรายการ รายการถัดไป ผังไม่ขึ้น ไม่มีข้อมูลรายการ"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>ทีวี</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "หาแต่ละช่องเหล่านี้ในผังรายการทีวีของคุณ โดยดูจากชื่อและภูมิภาค คุณจึงเห็นมากกว่ารายการที่กำลังออกอากาศและรายการถัดไป และได้ตรวจดูคำแนะนำก่อนใช้จริง"
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "ทีวีบางรุ่นบอกว่ามีรายการอะไร แต่ไม่บอกชื่อช่อง ถ้าเป็นแบบนั้น “{Find channel names}” จะแนะนำชื่อให้ด้วย ทั้งสองอย่างต้องมี <a>ผังรายการ</a> ที่มีช่องเหล่านี้"
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "ช่อง +1 <em>ทีวี</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "ปิด"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "ช่องที่ฉายซ้ำตามอีกช่องหนึ่งช้ากว่าหนึ่งชั่วโมง มักไม่มีผังรายการ ตรงนี้ให้ใช้ผังของช่องต้นทางแทนได้ โดยเลื่อนช้าลงหนึ่งชั่วโมงเหมือนกัน"
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>ทีวี</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "ถ้าคุณอยู่ในเมนูแล้วไม่กดอะไรหนึ่งนาที OpenTV จะไล่ไปทีละช่องแบบไม่มีเสียงเพื่อเก็บรายการของแต่ละช่อง กดปุ่มใดก็ได้เพื่อหยุด"
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "ผังรายการข้อมูลไม่ครบ: ทีวีหลายรุ่นจะรู้ว่าช่องไหนมีรายการอะไรก็ต่อเมื่อเปิดช่องนั้นอยู่"
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "ถ้าช่องอยู่ในหมวดอื่นด้ว
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "favorite favourite รายการโปรด ดาว ติดดาว เพิ่ม เพิ่มช่องโปรด เพิ่มรายการโปรด ลบรายการโปรด ลบช่องโปรด ช่องที่ชอบ เฟเวอริท กดดาว กดหัวใจ"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "ปิด"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "“{TV}” จัดหน้าจอสำหรับรีโมต�
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "กล่องหรือสติ๊กที่บอกแอปว่าตัวเองเป็นโทรศัพท์"
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "ค่าเริ่มต้น"
 
@@ -3761,7 +3847,7 @@ msgstr "“{Merged & cleaned}” รวมสำเนา SD, HD และ FHD �
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "“{Original playlist}” เหมาะถ้าคุณหาช่องไม่เจอ อยากเห็นแต่ละสำเนาแยกกัน หรือชอบลำดับของผู้ให้บริการมากกว่า"
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback} หัวข้อ “{Guide}”"
 
@@ -3802,6 +3888,43 @@ msgstr "ทีวีและจอกว้างอื่น ๆ"
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "ไม่มีผลอะไรกับโทรศัพท์ที่ถือแนวตั้ง"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "หน้าตาผังรายการ ปรับผังรายการ กี่ชั่วโมง เส้นเวลา ชื่อยาว ชื่อโดนตัด โลโก้ช่อง เปลี่ยนรูปแบบ"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "หน้าแยกสำหรับปรับหน้าตาของผังรายการแบบตาราง ผังเล็ก ๆ ในหน้านั้นแสดงให้เห็นว่าคุณเปลี่ยนอะไร"
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "“{Time across the grid}”: กี่ชั่วโมงก็ได้เท่าที่พอดีจอ หรือเลือก 2, 3 หรือ 4"
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "“{Highlight current programmes}”: รายการที่กำลังออกอากาศมีสีของตัวเอง"
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "“{Full-height time marker}”: เส้นที่พาดผ่านทุกช่อง บอกว่าตอนนี้ถึงไหนแล้วในรายการช่วงค่ำ"
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "“{Allow two lines for programme titles}” และ “{Two-line channel names}”: ชื่อยาว ๆ จะไม่โดนตัดเร็วนัก"
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "“{Show channel logos}”: จะมีโลโก้หรือไม่ก็ได้"
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "“{High-contrast focus outline}”: กรอบที่เห็นชัดรอบสิ่งที่ไฮไลต์อยู่ บนทีวี"
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "การเน้นรายการที่กำลังออกอากาศ ชื่อรายการสองบรรทัด และโลโก้เปิดอยู่ ที่เหลือปิดอยู่ “{Reset}” ใช้คืนค่าเหล่านี้"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "การแจ้งเตือนที่ยังมาไม่ถ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "ปุ่มรีโมต ปุ่มลูกศร ตั้งปุ่มเอง กำหนดปุ่ม ทางลัด d-pad ตั้งค่ารีโมท ตั้งค่าปุ่มรีโมท เปลี่ยนปุ่มรีโมท ปุ่มขึ้นลง ช่องเปลี่ยนเอง เผลอกดเปลี่ยนช่อง กดโดน remote เปลี่ยนช่องเอง"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "ปุ่มรีโมต ปุ่มลูกศร ตั้งปุ่มเอง กำหนดปุ่ม ทางลัด d-pad ตั้งค่ารีโมท ตั้งค่าปุ่มรีโมท เปลี่ยนปุ่มรีโมท ปุ่มขึ้นลง ช่องเปลี่ยนเอง เผลอกดเปลี่ยนช่อง กดโดน remote เปลี่ยนช่องเอง ปุ่มเมนู menu กดค้าง กดปุ่มค้าง กด ok ค้าง"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} และ {Right} <em>รีโมต</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} และ {OK} <em>รีโมต</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "ดูด้านล่าง"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "กำหนดว่าปุ่มลูกศรทั้งสี่ทำอะไรขณะช่องสดเต็มจอ"
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "กำหนดว่าปุ่มเหล่านี้ทำอะไรขณะช่องสดเต็มจอ กดค้างกับกดธรรมดาให้ทำคนละอย่างได้"
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, เล่น / หยุดชั่วคราว, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "กดขึ้นเพื่อไปช่องก่อนหน้า กดลงเพื่อไปช่องถัดไป กดซ้ายเพื่อเปิดรายชื่อช่อง และกดขวาเพื่อเปิด “{Quality}” ส่วน “{Reset}” ใช้คืนค่าเหล่านี้"
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "กดขึ้นเพื่อไปช่องก่อนหน้า กดลงเพื่อไปช่องถัดไป กดซ้ายเพื่อเปิดรายชื่อช่อง กดขวาเพื่อเปิด “{Quality}” และกด Menu เพื่อแสดง “{Info}” กดค้างก็ได้ผลเหมือนกดธรรมดา ส่วน “{Reset}” ใช้คืนค่าเหล่านี้"
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "ปุ่ม OK แสดงแถบควบคุมเสมอ และปุ่มย้อนกลับก็พาย้อนกลับเสมอ ในหน้าอื่น ปุ่มลูกศรทำงานเหมือนเดิม"
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "กด OK สั้น ๆ จะแสดงแถบควบคุมเสมอ และปุ่มย้อนกลับก็พาย้อนกลับเสมอ ในหน้าอื่น ปุ่มต่าง ๆ ทำงานเหมือนเดิม"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "แถบปุ่ม แถบควบคุม แถบเครื่องมือ ปุ่มบนจอ ซ่อนปุ่ม เอาปุ่มออก เรียงปุ่ม ย้ายปุ่ม toolbar"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "เลือกว่าจะให้ปุ่มไหนแสดงบนช่องสด และเรียงตามลำดับไหน “{Edit}” ใช้ซ่อนหรือย้ายปุ่ม ถ้าใช้รีโมต จะกด OK ที่ปุ่มนั้น ย้ายด้วยลูกศร แล้วกด OK อีกครั้งก็ได้"
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "ปุ่มหยุดชั่วคราวและปุ่มกลับไปดูสดซ่อนไม่ได้ และขณะที่ OpenTV กำลังบันทึก จะมีปุ่มหยุดบันทึกอยู่เสมอ “{Reset}” ใช้เอาทุกอย่างกลับมา"
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "สอง สาม หรือสี่ช่องบนจอเด�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "เสียง เลือกเสียง สลับเสียง ฟังช่องไหน ช่องจอ เลือกเสียงช่องไหน"
+msgid "audio sound tile focus pin keep fix"
+msgstr "เสียง เลือกเสียง สลับเสียง ฟังช่องไหน ช่องจอ เลือกเสียงช่องไหน ตรึงเสียง ล็อกเสียง ปักหมุดเสียง ฟังเสียงช่องเดียว"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "ช่องที่เลือกอยู่"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "เสียงมาจากช่องที่มีกรอบ เลื่อนกรอบด้วยปุ่มลูกศร หรือแตะภาพอื่น"
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "เสียงมาจากช่องที่มีกรอบ เลื่อนกรอบด้วยปุ่มลูกศร หรือแตะภาพอื่น ถ้าเลือก “{Pin sound to this channel}” ในเมนูของภาพ เสียงจะอยู่ที่ช่องนั้นระหว่างที่คุณเลื่อนไปดูภาพอื่น ส่วน “{Let sound follow focus}” ใช้ยกเลิก"
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "มัลติวิวในเครื่องเล่น หรือ “{Add to multiview}” เมื่อกดช่องค้างไว้"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "ตาราง ช่องจอ จัดเรียง ใหญ่ เล็ก สลับ"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "ตาราง ช่องจอ จัดเรียง ใหญ่ เล็ก สลับ 60 70 แบ่งจอ ข้างกัน ซ้ายขวา บนล่าง"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "การจัดวาง"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "ตารางสี่ช่อง"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "สองช่องจะอยู่ข้างกัน สามช่องเป็นภาพใหญ่หนึ่งภาพกับภาพเล็กสองภาพ สี่ช่องเป็นตาราง “{Arrange}” มีแบบอื่นให้เลือกอีก แต่ละแบบมีรูปวาดเล็ก ๆ ให้ดู"
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "ถ้าดูสองช่องจะวางเคียงกัน ถ้าสามช่อง ช่องแรกจะใหญ่และอีกสองช่องเล็ก ถ้าสี่ช่อง คุณเลือกได้ระหว่างตารางกับหนึ่งใหญ่สามเล็ก"
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "ตารางสี่ช่อง หรือหนึ่งใหญ่สามเล็ก"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "สองช่อง: ขนาดเท่ากัน, 60/40, 70/30, เรียงบนล่าง หรือภาพเล็กในภาพใหญ่ สามช่อง: ขนาดเท่ากัน หรือใหญ่หนึ่งเล็กสอง สี่ช่อง: ตาราง หรือใหญ่หนึ่งเล็กสาม"
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "กด OK เพื่อเปิดเมนู หรือกดภาพค้างไว้บนโทรศัพท์ เมนูเดียวกันมี “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” และ “{Remove from multiview}”"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture ภาพซ้อนภาพ จอซ้อนจอ จอเล็ก ภาพเล็กในจอใหญ่ หน้าต่างเล็ก ย้ายจอเล็ก"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "ภาพเล็กในภาพใหญ่"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "ช่องหนึ่งแสดงเต็มจอ อีกช่องเป็นภาพเล็กอยู่มุมจอ ลากภาพเล็กไปไว้ตรงที่ไม่บัง ถ้าใช้รีโมต ให้กด Menu ที่ภาพเล็ก ลูกศรใช้ย้าย Menu ใช้เปลี่ยนขนาด และ OK ใช้วางไว้ตรงนั้น ถ้าบันทึกมัลติวิวไว้ จะจำตำแหน่งนี้ให้ด้วย"
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "ปุ่มลัดบนรีโมต"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "กด OK เพื่อเปิดเมนูของภาพ อย่างอื่นทำแบบนี้เร็วกว่า:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "กด OK ค้างไว้: ภาพนี้กลายเป็นภาพใหญ่ หรือทุกภาพกลับมาขนาดเท่ากัน"
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "กดขึ้นค้างไว้: ช่องนี้แสดงเต็มจอ กดขึ้นค้างไว้อีกครั้งเพื่อกลับ"
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "กดซ้ายค้างไว้: เปลี่ยนเป็นช่องอื่นตรงนี้ ส่วน CH+ และ CH− ไปช่องถัดไปหรือก่อนหน้าได้ทันที"
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "กดขวาค้างไว้: เพิ่มช่อง"
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menu: จัดวางภาพ หรือย้ายภาพเล็ก"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "แสดงแถบปุ่ม เมื่อ OpenTV เสนอส
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "รีโมตหรือคีย์บอร์ด ขณะดู"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "ปุ่ม Menu และการกด OK ค้างจะทำอะไร คุณเลือกเองได้ อ่านต่อที่ <a>{Remote buttons}</a>"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "ที่อยู่และรหัสผ่านของ NAS ถ�
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "ช่อง ภาพยนตร์ ซีรีส์ และผังรายการ"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "ช่องและรายการจากจูนเนอร์ในทีวี ถ้าคุณอนุญาตให้ OpenTV อ่าน"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

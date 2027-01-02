@@ -10,6 +10,8 @@ import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings
 import app.opentv.core.AppSettings.PlaylistMode.MERGED
 import app.opentv.core.AppSettings.PlaylistMode.ORIGINAL
+import app.opentv.data.antenna.ANTENNA_ID
+import app.opentv.data.antenna.Antenna
 import app.opentv.data.model.Category
 import app.opentv.data.model.StreamKind
 import app.opentv.data.repo.CategoryLocks
@@ -65,6 +67,17 @@ class CategoryLocksTest {
         assertThat(held(stored, ORIGINAL)).containsExactly(sports, otherSports)
         assertThat(held(stored, ORIGINAL, listOf(category(1, "999", "US| Sports ")))).hasSize(1)
         assertThat(CategoryLocks.of(stored, ORIGINAL).without(listOf(otherSports), all)).isEmpty()
+    }
+
+    @Test
+    fun `a lock on the TV tuner's channels outlasts another language in the app`() {
+        for (mode in listOf(MERGED, ORIGINAL)) {
+            val tuner = category(ANTENNA_ID, Antenna.CATEGORY, "TV tuner")
+            val stored = CategoryLocks.of(emptySet(), mode).with(listOf(tuner), all + tuner)
+            val inGerman = tuner.copy(name = "TV-Tuner")
+            assertThat(held(stored, mode, all + inGerman)).containsExactly(inGerman)
+            assertThat(CategoryLocks.of(stored, mode).without(listOf(inGerman), all + inGerman)).isEmpty()
+        }
     }
 
     @Test

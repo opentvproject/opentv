@@ -44,6 +44,7 @@ class TestCatalog(
     channels: ChannelDao = db.channels(),
     movies: MovieDao = db.movies(),
     series: SeriesDao = db.series(),
+    api: XtreamApi = XtreamApi(http),
 ) : Closeable {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val folder = Files.createTempDirectory("servers").toFile()
@@ -98,7 +99,7 @@ class TestCatalog(
         episodeDao = db.episodes(),
         positionDao = db.positions(),
         recordingDao = db.recordings(),
-        api = XtreamApi(http),
+        api = api,
         stalkerApi = StalkerApi(http),
         mediaServers = servers,
         serverLibrary = library,

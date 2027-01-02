@@ -48,6 +48,7 @@ import app.opentv.R
 import app.opentv.core.PipState
 import app.opentv.core.ServiceLocator
 import app.opentv.player.VideoStarting
+import app.opentv.ui.onlyFreshPresses
 
 /** Length of the parental PIN: the same four digits Settings → Parental controls asks for. */
 internal const val PIN_LENGTH = 4
@@ -87,6 +88,7 @@ internal fun PinPad(
             .clip(RoundedCornerShape(16.dp))
             .background(Color.Black.copy(alpha = 0.88f))
             .padding(20.dp)
+            .onlyFreshPresses()
             .onPreviewKeyEvent { e ->
                 val digit = pinDigit(e.key)
                 if (digit != null) {

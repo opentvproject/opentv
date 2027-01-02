@@ -38,14 +38,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.opentv.R
+import app.opentv.core.ServiceLocator
 import app.opentv.data.model.LiveStreamFormat
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.model.servers
 import app.opentv.data.remote.AddressLogin
 import app.opentv.data.repo.SourceRepository
 import app.opentv.ui.ScreenHeader
@@ -314,9 +317,18 @@ private fun FormatSegment(label: String, selected: Boolean, onClick: () -> Unit)
     ) { Text(label) }
 }
 
-/** A Plex address is a string of numbers and letters that means nothing to anyone, so there it's whose login it is. */
-private fun whereIs(source: Source): String =
-    source.username?.ifBlank { null }?.takeIf { source.kind == SourceKind.PLEX } ?: hostOf(source.url)
+/**
+ * Of several servers, the one in use, and how many more there are. A Plex address is a string of numbers and letters
+ * that means nothing to anyone, so there it's whose login it is.
+ */
+@Composable
+private fun whereIs(source: Source): String {
+    if (source.otherUrls != null) {
+        val catalog = ServiceLocator.get(LocalContext.current).catalogRepository
+        return "${hostOf(catalog.serverInUse(source))} +${source.servers.size - 1}"
+    }
+    return source.username?.ifBlank { null }?.takeIf { source.kind == SourceKind.PLEX } ?: hostOf(source.url)
+}
 
 /** Host only — the full URL carries the login and has no place on a settings list. Of a playlist on the device, its name. */
 internal fun hostOf(url: String): String = when {

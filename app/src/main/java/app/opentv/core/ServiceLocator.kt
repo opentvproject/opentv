@@ -17,6 +17,7 @@ import app.opentv.backup.Restores
 import app.opentv.data.db.ImportProgrammeDao
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.SourceKind
+import app.opentv.data.model.servers
 import app.opentv.data.parser.GuideAddresses
 import app.opentv.data.remote.AddressLogin
 import app.opentv.data.remote.HdHomeRunApi
@@ -127,7 +128,7 @@ object ServiceLocator {
         /** Signs in with the logins in the addresses the user typed in, for whatever is on those servers. */
         val addressLogin: AddressLogin by lazy {
             AddressLogin {
-                database.sources().observeAll().first().flatMap { listOf(it.url) + GuideAddresses.split(it.epgUrl) } +
+                database.sources().observeAll().first().flatMap { it.servers + GuideAddresses.split(it.epgUrl) } +
                     database.epgFeeds().all().mapNotNull { it.url }
             }
         }
@@ -215,7 +216,7 @@ object ServiceLocator {
         /** Sending what's playing to a Chromecast or Google TV on the same Wi-Fi. */
         val castManager: app.opentv.cast.CastManager by lazy { app.opentv.cast.CastManager(appContext, streamingHttpClient, look = settings.subtitleLook) }
 
-        val xtreamApi: XtreamApi by lazy { XtreamApi(httpClient) }
+        val xtreamApi: XtreamApi by lazy { XtreamApi(httpClient, serversInUse = settings.serversInUse) }
 
         /** Stalker / Ministra portal client (MAC handshake + create_link). */
         val stalkerApi: StalkerApi by lazy { StalkerApi(httpClient) }

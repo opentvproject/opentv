@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "ثماني قنوات على تلفزيون Full HD بدلًا من أربع، وما يصل إلى ستة أسطر من الوصف."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "مظهر على ذوقك"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "ساعتان أو ثلاث أو أربع ساعات معًا، وعناوين أطول، وخط يبيّن الوقت، بالشعارات أو من دونها."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "تعمل القناة التي تشاهدها في زاوية الدليل. ويمكن للمعاينة بدلًا من ذلك أن تتبع القناة المحدّدة، بصوت أو بدونه، أو أن تبقى متوقفة."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "حتى أربع معًا"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "ضع القنوات جنبًا إلى جنب، واختر أيها تسمع، وكبّر إحداها ثم أعد تصغيرها."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "ضع القنوات جنبًا إلى جنب، أو واحدة فوق الأخرى، أو قناة صغيرة داخل قناة كبيرة. وأنت تختار أيها تسمع."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "اختر الجودة إن توفّرت أكثر من واحدة، واضبط شكل الصورة: احتواء أو ملء أو تمديد."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "أسهم جهاز التحكم"
+msgid "Your remote’s buttons"
+msgstr "أزرار جهاز التحكم"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "أعطِ أزرار أعلى وأسفل ويسار ويمين وظائف أخرى في وضع ملء الشاشة، مثل الإرجاع والتقديم."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "أعطِ الأسهم وزر القائمة وظائف أخرى في وضع ملء الشاشة، واحدة للضغطة العادية وأخرى للضغط المطوّل. واختر أيضًا الأزرار التي تراها فوق الصورة."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "أفلامك ومسلسلاتك، مع علامات المشاهدة ا�
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "قنوات الهوائي أو الكابل لديك. ويُعثر على جهاز الاستقبال تلقائيًا."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "الموالف في تلفزيونك"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "جديد: إذا كان في تلفزيونك أو جهاز TV Box لديك موالف للهوائي أو الكابل أو طبق الاستقبال، أو كان موصولًا به موالف USB مدعوم، تنضم قنواته إلى الدليل."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "هل يمكنني مشاهدة عدة قنوات على شاشة واح�
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "نعم، حتى أربع، في <a>{Multiview}</a>. والعدد يعتمد على جهازك، وعلى عدد الاتصالات التي يسمح بها مزوّدك."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "هل يمكنني مشاهدة قنوات الهوائي أو الكابل أو طبق الاستقبال؟"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "نعم، باستخدام موالف (تيونر). جهاز <a1>HDHomeRun</a1> في شبكتك يعمل مع كل الأجهزة. وإذا كان في تلفزيونك أو جهاز TV Box لديك موالف خاص به، أو كان موصولًا به موالف USB مدعوم، فانظر في <a2>{TV tuner}</a2>. وعندها تجد هذه القنوات في الدليل بجانب كل القنوات الأخرى."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "مزوّدي يسمح باتصال واحد فقط. ماذا أضبط؟"
@@ -3010,6 +3034,10 @@ msgstr "اكستريم كود xtream codes إضافة اشتراك السيرف�
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "بيانات الدخول التي يرسلها معظم المزوّدين: عنوان الخادم واسم المستخدم وكلمة المرور. الصق السطر الكامل من مزوّدك إن كان ذلك أسهل، وسيأخذ OpenTV منه ما يحتاج إليه."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "إذا أعطاك مزوّدك عدة خوادم لبيانات الدخول نفسها، فأدخلها كلها وافصل بينها بمسافة. وإذا توقف أحدها عن الاستجابة، يتابع OpenTV مع خادم آخر. ويبقى ذلك مزوّدًا واحدًا بقائمة واحدة ودليل واحد."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "يبدأ الاسترجاع في وقت خاطئ أو لا يجد شيئ
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "عادةً ما يذكر مزوّد Xtream ذلك بنفسه. أما في قائمة التشغيل فقد تضطر إلى كتابته."
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "قنوات من الهوائي أو الكابل أو طبق الاستقبال، في الدليل نفسه مع كل القنوات الأخرى. لأجهزة التلفزيون وأجهزة TV Box التي فيها موالف خاص بها، أو الموصول بها موالف USB مدعوم."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "هوائي ايريال انتل دش ستلايت رسيفر تيونر كابل أرضي dvb-t2 dvb-s2 usb"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>التلفزيون</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "يأخذ القنوات التي سبق أن عثر عليها تلفزيونك. وإذا لم تكن لديه قنوات بعد، يفتح «{Scan for channels}» شاشة البحث الخاصة بالتلفزيون نفسه."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "يجب أن يتعرّف Android على الموالف: فليس في OpenTV برامج تعريف خاصة به. ولا يمكن تسجيل هذه القنوات أو إرسالها إلى شاشة أخرى أو إضافتها إلى العرض المتعدد. كل هذا جديد، ولم يجرّبه أحد بعد مع موالف USB. وإذا لم يعمل شيء لديك، <a>فأخبرنا</a> من فضلك."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg دليل البرامج جدول مواعيد الهوائي الدش"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>التلفزيون</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "يعثر على كل قناة من هذه القنوات في دليل البرامج لديك، حسب الاسم والمنطقة، لترى أكثر من البرنامج الحالي وما يليه. وأنت تراجع الاقتراحات قبل اعتمادها."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "بعض أجهزة التلفزيون ترسل ما يُعرض من برامج، لكن من دون أسماء القنوات. عندها يقترح «{Find channel names}» الأسماء أيضًا. وفي الحالتين تحتاج إلى <a>دليل</a> فيه هذه القنوات."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "قنوات ‎+1 <em>التلفزيون</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "متوقف"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "القناة التي تعيد بث قناة أخرى بعد ساعة تكون غالبًا بلا دليل. هنا يمكنها أن تأخذ دليل القناة الأخرى، متأخرًا ساعة هو أيضًا."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>التلفزيون</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "إذا لم تضغط أي زر لمدة دقيقة وأنت في إحدى القوائم، يمرّ OpenTV على القنوات بلا صوت ويجمع برامجها. وأي زر تضغطه يوقف ذلك."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "في الدليل فراغات: كثير من أجهزة التلفزيون لا تعرف ما يُعرض على قناة إلا أثناء تشغيلها."
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "إذا كانت القناة في فئات أخرى أيضًا، فأو�
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "المفضلة إضافة للمفضلة نجمة قنواتي favorite كيف اضيف المفظلة احفظ اختفت مسح"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "متوقف"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "صُمّم وضع «{TV}» لجهاز التحكم والأريكة، و
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "جهاز TV Box أو Stick يخبر تطبيقاته أنه هاتف."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "عند البداية"
 
@@ -3761,7 +3847,7 @@ msgstr "يجمع خيار «{Merged & cleaned}» نسخ SD وHD وFHD من ال�
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "خيار «{Original playlist}» يناسبك إذا كانت تنقصك قناة، أو تريد رؤية كل نسخة وحدها، أو تفضّل ترتيب مزوّدك."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} ← {Display & playback}، ضمن {Guide}"
 
@@ -3802,6 +3888,43 @@ msgstr "أجهزة التلفزيون وغيرها من الشاشات العر�
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "لا يغيّر شيئًا على الهاتف في الوضع العمودي."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "مظهر شكل تصميم ساعات أكثر أعرض أسماء طويلة مقطوعة تباين شعارات لون"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "صفحة خاصة بمظهر شبكة الدليل. وفيها دليل صغير يعرض لك ما تغيّره."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "«{Time across the grid}»: كل ما تتسع له الشاشة من ساعات، أو 2 أو 3 أو 4."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "«{Highlight current programmes}»: لما يُعرض الآن لون خاص به."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "«{Full-height time marker}»: خط يمر عبر كل القنوات ويبيّن أين وصلت برامج المساء."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "«{Allow two lines for programme titles}» و«{Two-line channel names}»: حتى لا تُقطع العناوين والأسماء الطويلة مبكرًا."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "«{Show channel logos}»: بالشعارات أو من دونها."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "«{High-contrast focus outline}»: إطار واضح حول العنصر المحدّد، على التلفزيون."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "الشعارات وتمييز البرامج الحالية والسطران للعناوين مفعّلة، والباقي متوقف. ويعيد «{Reset}» هذا الضبط."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "التذكيرات التي لم يحن وقتها بعد، مع زر ل
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "تغيير أزرار الريموت تخصيص الأسهم جهاز التحكم اختصارات القناة تتغير dpad بالغلط فوق لوحدها التيليكوموند remote زراير"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "تغيير أزرار الريموت تخصيص الأسهم جهاز التحكم اختصارات القناة تتغير dpad بالغلط فوق لوحدها التيليكوموند remote زراير ضغطة مطولة زر القائمة menu"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up} و{Down} و{Left} و{Right} <em>جهاز التحكم</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up} و{Down} و{Left} و{Right} و{Menu} و{OK} <em>جهاز التحكم</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "انظر أدناه"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "ما تفعله أزرار الأسهم الأربعة عندما تملأ قناة مباشرة الشاشة."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "ما تفعله هذه الأزرار عندما تملأ قناة مباشرة الشاشة. ويمكن أن يكون للضغط المطوّل على الزر عمل غير عمل الضغطة العادية."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}، {Next in the list}، {Channels}، {Quality}، {Show controls}، {Rewind}، {Forward}، {Last channel}، تشغيل / إيقاف مؤقت، {Info}، {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "زر أعلى ينتقل إلى القناة السابقة، وأسفل إلى التالية، ويسار يفتح القنوات، ويمين يفتح {Quality}. ويعيد «{Reset}» هذا الضبط."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "زر أعلى ينتقل إلى القناة السابقة، وأسفل إلى التالية، ويسار يفتح القنوات، ويمين يفتح {Quality}، وزر القائمة يعرض {Info}. والضغط المطوّل يفعل ما تفعله الضغطة العادية. ويعيد «{Reset}» هذا الضبط."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "يعرض زر OK عناصر التحكم دائمًا، وزر الرجوع يرجع دائمًا. وفي كل مكان آخر تعمل الأسهم كالمعتاد."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "الضغطة القصيرة على OK تعرض عناصر التحكم دائمًا، وزر الرجوع يرجع دائمًا. وفي كل مكان آخر تعمل الأزرار كالمعتاد."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "شريط المشغل أزرار أدوات ترتيب إخفاء حذف إزالة نقل"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "الأزرار التي تراها فوق القناة المباشرة، وترتيبها. يخفي «{Edit}» زرًا أو ينقله. ويمكنك بجهاز التحكم أيضًا أن تضغط OK على الزر، ثم تنقله بالأسهم، ثم تضغط OK مرة أخرى."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "لا يمكن إخفاء زر الإيقاف المؤقت ولا زر العودة إلى البث المباشر، وأثناء التسجيل في OpenTV يبقى دائمًا زر يوقفه. ويعيد «{Reset}» كل شيء."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "قناتان أو ثلاث أو أربع على شاشة واحدة. و�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "الصوت من أي قناة تبديل الصوت كتم multiview الثانية صوت"
+msgid "audio sound tile focus pin keep fix"
+msgstr "الصوت من أي قناة تبديل الصوت كتم multiview الثانية صوت تثبيت اثبت يبقى"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "المحدّدة"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "يأتي الصوت من القناة المحاطة بالإطار. انقل الإطار بأزرار الأسهم، أو المس صورة أخرى."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "يأتي الصوت من القناة المحاطة بالإطار. انقل الإطار بأزرار الأسهم، أو المس صورة أخرى. وفي قائمة كل صورة خيار «{Pin sound to this channel}»، وهو يُبقي الصوت عندها وأنت تتصفح غيرها، ويلغي ذلك «{Let sound follow focus}»."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "العرض المتعدد في المشغّل، أو «{Add to multiview}» عند الضغط المطوّل على قناة"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "شبكة ترتيب كبيرة صغيرة تبديل"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "شبكة ترتيب كبيرة صغيرة تبديل 60 70 جنب بعض فوق تقسيم الشاشة"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "التخطيط"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "شبكة من أربع"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "القناتان تظهران جنبًا إلى جنب، والثلاث واحدة كبيرة واثنتان صغيرتان، والأربع في شبكة. وفي «{Arrange}» أشكال أخرى، لكل منها رسم صغير."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "القناتان تظهران جنبًا إلى جنب، ومع ثلاث تكون الأولى كبيرة والأخريان صغيرتين. ومع أربع تختار أنت: شبكة، أو واحدة كبيرة وثلاث صغيرة."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "شبكة من أربع؛ واحدة كبيرة وثلاث صغيرة"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "قناتان: بالحجم نفسه، أو 60/40، أو 70/30، أو واحدة فوق الأخرى، أو صغيرة داخل الكبيرة. ثلاث قنوات: بالحجم نفسه، أو واحدة كبيرة واثنتان صغيرتان. أربع قنوات: شبكة، أو واحدة كبيرة وثلاث صغيرة."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "يفتح زر OK قائمته، أو اضغط مطولًا على صورة في الهاتف. وفي القائمة نفسها «{Full screen}» و«{Open in the player}» و«{Swap with another tile}» و«{Change channel}» و«{Remove from multiview}»."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip صورة داخل صورة نافذة صغيرة زاوية"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "صورة صغيرة داخل الكبيرة"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "قناة تملأ الشاشة، والأخرى صغيرة في إحدى زواياها. اسحبها إلى حيث لا تزعجك. ومع جهاز التحكم، اضغط زر القائمة وأنت عليها: الأسهم تنقلها، وزر القائمة يغيّر حجمها، وزر OK يتركها في مكانها. وإذا حفظت العرض المتعدد، حُفظ مكانها معه."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "اختصارات جهاز التحكم"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "زر OK يفتح قائمة الصورة. وكل ما عدا ذلك أسرع بهذه الطريقة:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "اضغط OK مطولًا: تصبح هذه الصورة هي الكبيرة، أو تعود كل الصور إلى حجم واحد."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "اضغط زر أعلى مطولًا: تملأ هذه القناة الشاشة. واضغط زر أعلى مطولًا مرة أخرى للعودة."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "اضغط زر يسار مطولًا: تضع هنا قناة أخرى. أما CH+ وCH− فينقلانك مباشرة إلى القناة التالية أو السابقة."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "اضغط زر يمين مطولًا: تضيف قناة."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "زر القائمة: ترتّب الصور، أو تنقل الصغيرة."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "يعرض الشريط بأزراره. وعندما يقترح OpenTV ن�
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "جهاز التحكم أو لوحة المفاتيح، أثناء المشاهدة"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "أنت تحدد ما يفعله زر القائمة وما يفعله الضغط المطوّل على OK، انظر <a>{Remote buttons}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "عنوان وحدة NAS وكلمة مرورها، إذا أعددت وا
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "القنوات والأفلام والمسلسلات ودليل البرامج"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "قنوات الموالف في تلفزيونك وبرامجها، إذا سمحت لتطبيق OpenTV بقراءتها"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

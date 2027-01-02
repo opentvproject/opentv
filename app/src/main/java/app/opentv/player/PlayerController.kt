@@ -34,6 +34,8 @@ import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.LocalMediaDrmCallback
 import androidx.media3.exoplayer.hls.playlist.HlsPlaylistTracker
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.source.LoadEventInfo
+import androidx.media3.exoplayer.source.MediaLoadData
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
@@ -42,13 +44,16 @@ import app.opentv.core.AppSettings
 import app.opentv.core.BufferPreset
 import app.opentv.core.ChannelDecoder
 import app.opentv.diagnostics.PicturePace
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 
@@ -219,6 +224,12 @@ class PlayerController(
     }
 
     private var switchJob: Job? = null
+
+    /** Finds out whether the server is gone, see [lookElsewhere]. */
+    private var elsewhereJob: Job? = null
+
+    /** The same one, from when it has asked until it has the answer. */
+    private var elsewhereAsked: Job? = null
     private var current: Request? = null
 
     /** The viewer hasn't paused [current]: it plays, or will as soon as it has been opened. */
@@ -335,6 +346,12 @@ class PlayerController(
 
     // Reconnect a mislabelled live channel as raw media until the viewer retries or retunes.
     private var progressiveFallbackUrl: String? = null
+
+    /**
+     * Where the stream came from when it failed as what its address says, until it has played as the other kind. That may
+     * have been somebody's page in place of the stream, and says nothing about what another server has.
+     */
+    private var fallbackFrom: String? = null
 
     private val liveTargetPreferences = context.getSharedPreferences(
         LIVE_TARGET_PREFERENCES,
@@ -537,6 +554,13 @@ class PlayerController(
                 override fun onVideoDecoderReleased(eventTime: AnalyticsListener.EventTime, decoderName: String) {
                     _videoDecoder.value = null
                 }
+
+                override fun onLoadError(
+                    eventTime: AnalyticsListener.EventTime, loadEventInfo: LoadEventInfo, mediaLoadData: MediaLoadData,
+                    error: IOException, wasCanceled: Boolean,
+                ) {
+                    current?.takeIf { loaded?.url == it.url }?.let { lookElsewhere(it, failed = true) }
+                }
             })
             addListener(object : Player.Listener {
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -576,8 +600,11 @@ class PlayerController(
                         Player.STATE_READY -> {
                             if (!currentReachedReady) playingSince = SystemClock.elapsedRealtime()
                             currentReachedReady = true
-                            if (loaded?.url == current?.url) hasPlayed = true
-                            linkWorked = current?.served != null
+                            if (loaded?.url == current?.url) {
+                                hasPlayed = true
+                                fallbackFrom = null
+                            }
+                            linkWorked = current?.served?.elsewhere == false
                             State.Playing(title)
                         }
                         Player.STATE_IDLE -> _state.value
@@ -595,6 +622,7 @@ class PlayerController(
                         }
                         else -> _state.value
                     }
+                    if (playbackState == Player.STATE_BUFFERING && currentReachedReady) current?.let(::lookElsewhere)
                 }
 
                 override fun onPlayerError(error: PlaybackException) {
@@ -622,7 +650,7 @@ class PlayerController(
                         isHlsFallback = asHlsFallback,
                         wasOn = wasOn,
                         allowProgressive = request != null && loaded?.url == request.url && request.isLive &&
-                            request.bufferOf == null && request.served == null && !audioOnly &&
+                            request.bufferOf == null && request.served?.elsewhere != false && !audioOnly &&
                             !currentReachedReady && item?.drmConfiguration == null,
                     )
                     val retryAsHls = recovery == StreamFormat.Recovery.RETRY_AS_HLS
@@ -630,6 +658,7 @@ class PlayerController(
                         // Keep the spinner up and reuse the original address and headers.
                         if (retryAsHls) hlsFallbackUrl = request.url
                         else progressiveFallbackUrl = request.url
+                        fallbackFrom = loaded?.address
                         this@PlayerController.play(request, debounce = false, null, restart = true, afresh = false)
                         return
                     }
@@ -642,13 +671,14 @@ class PlayerController(
                         else -> PlaybackErrors.describe(appContext, error)
                     }
                     if (request != null && recovery == StreamFormat.Recovery.RESTART && restart(request, message)) return
-                    _state.value = State.Error(
+                    val failure = State.Error(
                         request?.title.orEmpty(), message, canRetry = false,
                         formatError = !wasOn && StreamFormat.isParsingError(error.errorCode, error.cause),
                         // While the next channel is on its way, this is still about the last one.
                         channelId = request?.channelId?.takeIf { loaded?.url == request.url } ?: 0,
                         reach = PlaybackErrors.reachOf(error),
                     )
+                    if (request == null || !triesElsewhere(request, failure)) _state.value = failure
                 }
             })
         }
@@ -689,10 +719,59 @@ class PlayerController(
         switchJob?.cancel()
         switchJob = scope.launch {
             delay(wait)
-            play(request.fromHere(), debounce = false, debounceMillis = null, restart = true)
+            // Many servers end every connection after half a minute, which says nothing against them.
+            val cutOff = currentReachedReady && request.served?.elsewhere == true
+            play(request.fromHere(), debounce = false, debounceMillis = null, restart = true, afresh = !cutOff)
         }
         return true
     }
+
+    /**
+     * Goes on with [request] from another server if the one it is from is gone. Left to itself, the player can take a
+     * minute to give up on that one. Asks once nothing has come for a while, or at once if something has [failed]: often
+     * there are still some seconds to play by then, and the picture doesn't have to stop for it.
+     */
+    private fun lookElsewhere(request: Request, failed: Boolean = false) {
+        val served = request.served?.takeIf { it.elsewhere } ?: return
+        // What fails is tried again and again, which mustn't keep the question from being answered.
+        if (elsewhereAsked?.isActive == true) return
+        elsewhereJob?.cancel()
+        elsewhereJob = scope.launch {
+            var atOnce = failed
+            fun wanted() = current === request && (atOnce || _state.value is State.Buffering)
+            while (true) {
+                if (!atOnce) delay(LOOK_ELSEWHERE_MILLIS)
+                if (!wanted()) return@launch
+                if (hasMoved(served)) break
+                atOnce = false
+            }
+            if (wanted()) playElsewhere(request)
+        }
+    }
+
+    private suspend fun hasMoved(served: ServedStream): Boolean {
+        elsewhereAsked = currentCoroutineContext().job
+        return served.moved().also { elsewhereAsked = null }
+    }
+
+    /**
+     * Before the viewer reads of [failure], makes sure that it isn't the server of [request] that is gone, with another
+     * to be had. False if there is nothing to find out.
+     */
+    private fun triesElsewhere(request: Request, failure: State.Error): Boolean {
+        val served = request.served?.takeIf { it.elsewhere && loaded?.url == request.url } ?: return false
+        _state.value = State.Buffering(request.title)
+        elsewhereJob?.cancel()
+        elsewhereJob = scope.launch {
+            val moved = hasMoved(served)
+            if (current !== request) return@launch
+            if (moved) playElsewhere(request) else _state.value = failure
+        }
+        return true
+    }
+
+    private fun playElsewhere(request: Request) =
+        play(request.fromHere(), debounce = false, debounceMillis = null, restart = true, afresh = false)
 
     /**
      * Switches playback.
@@ -727,6 +806,7 @@ class PlayerController(
         // Cancelling here is what makes fast channel-changing safe: the previous switch never
         // reaches the player, so we never stack prepares.
         switchJob?.cancel()
+        elsewhereJob?.cancel()
         asking = false
         if (current?.chosen != request.chosen) {
             // Audio "Off" is a per-stream choice: a channel that came up silent with no hint why
@@ -759,6 +839,10 @@ class PlayerController(
             if (hlsFallbackUrl != request.url) hlsFallbackUrl = null
             if (!restart || progressiveFallbackUrl != request.url) progressiveFallbackUrl = null
             val opened = open(request, afresh) ?: return@launch
+            if (request.served?.elsewhere == true && fallbackFrom != null && fallbackFrom != opened.url) {
+                hlsFallbackUrl = null
+                progressiveFallbackUrl = null
+            }
             diagnostics?.onOpened(opened.url)
             loaded = Loaded(request.url, opened.url)
             // A playlist can give a channel its own headers and licence, after a `|` on the URL.
@@ -834,6 +918,7 @@ class PlayerController(
                 playWhenReady = going
                 prepare()
             }
+            lookElsewhere(request)
 
             // A stream that never starts — a licence that never answers, a server that holds the
             // connection open — would otherwise leave the spinner up for good. Give up cleanly so
@@ -895,13 +980,13 @@ class PlayerController(
     }
 
     /**
-     * How to ask for [request] once more, for a copy of it to be made while it is not playing here.
-     * Null if it always has the same address.
+     * How to ask for [request] once more, for a copy of it to be made while it is not playing here: see
+     * [ServedStream.again]. Null if it always has the same address.
      */
-    fun asking(request: Request): (suspend () -> String?)? {
+    fun asking(request: Request): (suspend (failed: Boolean) -> String?)? {
         val served = request.served ?: return null
         val converted = converted
-        return { served.open(converted, afresh = true)?.url }
+        return { failed -> served.again(converted, failed)?.url }
     }
 
     private fun mayConvert(request: Request): Boolean =
@@ -1059,6 +1144,7 @@ class PlayerController(
 
     fun stop() {
         switchJob?.cancel()
+        elsewhereJob?.cancel()
         asking = false
         current = null
         going = false
@@ -1083,6 +1169,7 @@ class PlayerController(
 
     fun release() {
         switchJob?.cancel()
+        elsewhereJob?.cancel()
         loaded = null
         audioDelayJob.cancel()
         app.opentv.diagnostics.PlaybackBusy.set(this, false)
@@ -1102,6 +1189,9 @@ class PlayerController(
 
         const val SWITCH_DEBOUNCE_MILLIS = 350L
         const val STARTUP_TIMEOUT_MILLIS = 30_000L
+
+        /** Most channels are there by then. */
+        const val LOOK_ELSEWHERE_MILLIS = 4_000L
         const val LIVE_TARGET_PREFERENCES = "adaptive_live_targets_v1"
 
         /**

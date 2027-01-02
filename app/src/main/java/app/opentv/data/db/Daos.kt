@@ -5,6 +5,8 @@
  */
 package app.opentv.data.db
 
+import app.opentv.data.antenna.ANTENNA_AWAY_ID
+import app.opentv.data.antenna.ANTENNA_ID
 import androidx.room.Dao
 import androidx.room.Embedded
 import androidx.room.Insert
@@ -49,7 +51,7 @@ data class TitleSearchCandidate(val id: Long, val sourceId: Long, val categoryId
  * search by these conditions. Room re-runs the queries when `sources` changes, so flipping a switch
  * shows or hides the content at once.
  */
-private const val LIVE_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncLive = 1)"
+private const val LIVE_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncLive = 1 UNION ALL SELECT $ANTENNA_ID)"
 private const val MOVIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncMovies = 1)"
 private const val SERIES_ON = "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND syncSeries = 1)"
 
@@ -98,7 +100,7 @@ private const val SERIES_OPEN = "$SERIES_ON AND (:closed = '' OR sourceId || ':'
 
 private const val CATEGORY_ON =
     "sourceId IN (SELECT id FROM sources WHERE enabled = 1 AND " +
-        "CASE categories.kind WHEN 'LIVE' THEN syncLive WHEN 'MOVIE' THEN syncMovies ELSE syncSeries END = 1)"
+        "CASE categories.kind WHEN 'LIVE' THEN syncLive WHEN 'MOVIE' THEN syncMovies ELSE syncSeries END = 1 UNION ALL SELECT $ANTENNA_ID)"
 
 @Dao
 interface SourceDao {
@@ -133,6 +135,10 @@ interface SourceDao {
 
     @Query("SELECT * FROM sources WHERE id = :id")
     suspend fun byId(id: Long): Source?
+
+    /** Those with more than one server for the same login. */
+    @Query("SELECT * FROM sources WHERE otherUrls IS NOT NULL")
+    suspend fun withOtherServers(): List<Source>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(source: Source): Long
@@ -394,10 +400,11 @@ interface ChannelDao {
     suspend fun moveAddresses(sourceId: Long, from: String, to: String)
 
     // --- Sync: identify favourites/hidden by stream URL (stable across devices) ---
-    @Query("SELECT streamUrl FROM channels WHERE favourite = 1")
+    // Not those of the TV tuner, whose sources have numbers below zero: every TV counts its stations in its own way.
+    @Query("SELECT streamUrl FROM channels WHERE favourite = 1 AND sourceId > 0")
     suspend fun favouriteUrls(): List<String>
 
-    @Query("SELECT streamUrl FROM channels WHERE hidden = 1")
+    @Query("SELECT streamUrl FROM channels WHERE hidden = 1 AND sourceId > 0")
     suspend fun hiddenUrls(): List<String>
 
     /**
@@ -505,12 +512,15 @@ interface ChannelDao {
     @Query("SELECT * FROM channels")
     suspend fun allForMatching(): List<Channel>
 
-    /** Where every channel is, the oldest row first. */
-    @Query("SELECT id, streamUrl FROM channels ORDER BY id")
+    /** Where every channel of a provider is, the oldest row first. */
+    @Query("SELECT id, streamUrl FROM channels WHERE sourceId > 0 ORDER BY id")
     suspend fun addresses(): List<StreamAddress>
 
-    /** The matcher's working set, of the same channels. */
-    @Query("SELECT id, sourceId, name, groupKey, qualityRank, epgChannelId, matchedEpgId, epgOverrideId FROM channels")
+    /** The matcher's working set, of the same channels, but for the stations a TV tuner doesn't have at the moment. */
+    @Query(
+        "SELECT id, sourceId, name, groupKey, qualityRank, epgChannelId, matchedEpgId, epgOverrideId FROM channels " +
+            "WHERE sourceId != $ANTENNA_AWAY_ID",
+    )
     suspend fun toMatch(): List<ChannelToMatch>
 
     @Upsert
@@ -540,6 +550,10 @@ interface ChannelDao {
 
     @Query("DELETE FROM channels WHERE sourceId = :sourceId")
     suspend fun deleteForSource(sourceId: Long)
+
+    /** Callers chunk [ids]. See [app.opentv.data.antenna.ANTENNA_AWAY_ID]. */
+    @Query("UPDATE channels SET sourceId = :sourceId WHERE id IN (:ids)")
+    suspend fun moveTo(sourceId: Long, ids: List<Long>)
 
     /**
      * Preserves user state (favourites, hidden, manual order, custom names, EPG overrides) across a
@@ -791,6 +805,9 @@ interface EpgFeedDao {
 
 @Dao
 interface EpgChannelAliasDao {
+    @Query("SELECT * FROM epg_channels WHERE feedId = :feedId")
+    suspend fun forFeed(feedId: Long): List<EpgChannelAlias>
+
     @Query("SELECT * FROM epg_channels")
     suspend fun all(): List<EpgChannelAlias>
 
@@ -863,9 +880,26 @@ data class AiringRow(
 
 @Dao
 interface ProgrammeDao {
+    @Query("SELECT DISTINCT epgChannelId FROM programmes WHERE feedId = :feed AND endUtcMillis > :now")
+    suspend fun upcomingGuideIds(feed: Long, now: Long): List<String>
+
+    @Query("""
+        SELECT * FROM programmes
+        WHERE feedId = :feedId AND epgChannelId IN (:channelIds)
+          AND endUtcMillis > :fromMillis AND startUtcMillis <= :toMillis
+          AND EXISTS (SELECT 1 FROM epg_feeds WHERE id = :feedId AND enabled = 1)
+    """)
+    suspend fun forGuideChannels(feedId: Long, channelIds: List<String>, fromMillis: Long, toMillis: Long): List<Programme>
+
     /** Whether the guide has anything on after [utcMillis]. */
     @Query("SELECT EXISTS (SELECT 1 FROM programmes WHERE endUtcMillis > :utcMillis)")
     suspend fun reachesBeyond(utcMillis: Long): Boolean
+
+    @Query(
+        """SELECT EXISTS (SELECT 1 FROM programmes WHERE endUtcMillis > :utcMillis
+           AND feedId IN (SELECT id FROM epg_feeds WHERE enabled = 1))""",
+    )
+    suspend fun enabledGuideLastsUntil(utcMillis: Long): Boolean
 
     /**
      * The guide grid: everything overlapping the visible window.
@@ -1141,6 +1175,18 @@ interface ProgrammeDao {
 
     @Query("DELETE FROM programmes WHERE feedId = :feedId")
     suspend fun deleteForFeed(feedId: Long)
+
+    // ---- A TV tuner's guide, which is read anew every quarter of an hour ----
+
+    @Query("SELECT * FROM programmes WHERE feedId = :feedId AND epgChannelId = :channelId")
+    suspend fun stored(feedId: Long, channelId: String): List<Programme>
+
+    /** Callers chunk [ids], and the channels below. */
+    @Query("DELETE FROM programmes WHERE id IN (:ids)")
+    suspend fun deleteByIds(ids: List<Long>)
+
+    @Query("DELETE FROM programmes WHERE feedId = :feedId AND epgChannelId IN (:channelIds)")
+    suspend fun deleteForChannels(feedId: Long, channelIds: List<String>)
 }
 
 @Dao

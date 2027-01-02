@@ -18,12 +18,26 @@ data class MultiviewSnapshot(
     val layout: String? = null,
     val channelIds: List<Long> = emptyList(),
     val focused: Int = 0,
+    val corner: String? = null,
+    val position: InsetPosition? = null,
+    val pair: String? = null,
 ) {
-    fun toState(): MultiviewState =
-        MultiviewState(channelIds, MultiviewLayout.parse(layout), focused)
+    fun toState(): MultiviewState {
+        val state = MultiviewState(
+            channelIds, MultiviewLayout.parse(layout), focused,
+            position?.bounded()?.nearestCorner() ?: InsetCorner.entries.firstOrNull { it.name == corner } ?: InsetCorner.TOP_RIGHT,
+            position?.bounded(),
+        )
+        return MultiviewLayout.parse(pair)?.takeIf { it.capacity == 2 }?.let { state.copy(pair = it) } ?: state
+    }
 
     companion object {
-        fun of(state: MultiviewState) = MultiviewSnapshot(state.layout?.name, state.channelIds, state.focused)
+        fun of(state: MultiviewState) = MultiviewSnapshot(
+            state.layout?.name, state.channelIds, state.focused,
+            state.corner.takeUnless { it == InsetCorner.TOP_RIGHT }?.name,
+            state.position,
+            state.pair.takeUnless { it == MultiviewLayout.SIDE_BY_SIDE || it == state.layout }?.name,
+        )
     }
 }
 
@@ -52,8 +66,16 @@ class MultiviewStore private constructor(context: Context) {
             ?.toState()
             ?: MultiviewState.EMPTY
 
+    val preferSeventy: Boolean get() = prefs.getBoolean(KEY_SEVENTY, false)
+
     fun saveLast(state: MultiviewState) {
-        prefs.edit()
+        val edit = prefs.edit()
+        when (state.layout) {
+            MultiviewLayout.LEFT_70, MultiviewLayout.RIGHT_70 -> edit.putBoolean(KEY_SEVENTY, true)
+            MultiviewLayout.LEFT_60, MultiviewLayout.RIGHT_60 -> edit.putBoolean(KEY_SEVENTY, false)
+            else -> Unit
+        }
+        edit
             .putString(KEY_LAST, json.encodeToString(MultiviewSnapshot.serializer(), MultiviewSnapshot.of(state)))
             .apply()
     }
@@ -109,6 +131,7 @@ class MultiviewStore private constructor(context: Context) {
 
     companion object {
         private const val PREFS = "opentv_multiview"
+        private const val KEY_SEVENTY = "prefer_seventy"
         private const val KEY_LAST = "last"
         private const val KEY_SAVED = "saved"
         private const val MAX_SAVED = 20

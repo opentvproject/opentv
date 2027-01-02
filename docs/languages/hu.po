@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Full HD tévén négy helyett nyolc csatorna, és akár hatsoros leírás."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "Megjelenés ízlés szerint"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Két, három vagy négy óra egyszerre, hosszabb címek, vonal az aktuális időnél, logókkal vagy nélkülük."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "A nézett csatorna a műsorújság sarkában megy. Az előnézet követheti a kijelölést is, hanggal vagy anélkül, vagy ki is kapcsolható."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "Akár négy egyszerre"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Tegyen csatornákat egymás mellé, válassza ki, melyiket hallja, az egyiket pedig nagyítsa fel, majd kicsinyítse vissza."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Tegye a csatornákat egymás mellé, egymás alá, vagy egy kis képet a nagyba. Ön választja ki, melyiket hallja."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Válasszon minőséget, ha több is van, és igazítsa a képet a képernyőhöz, töltse ki vele a képernyőt, vagy nyújtsa meg."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "A távirányító nyilai"
+msgid "Your remote’s buttons"
+msgstr "A távirányító gombjai"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "Adjon teljes képernyőn más feladatot a fel, le, balra és jobbra gomboknak, például visszatekerést és előretekerést."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Adjon a nyilaknak és a Menü gombnak más feladatot teljes képernyőn, egyet a megnyomáshoz, egyet a nyomva tartáshoz. És válassza ki, mely gombokat látja a képen."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "A saját filmjei és sorozatai, a meglévő pipákkal. A Jellyfin és az
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "Az antennás vagy kábeles csatornák. A tunert az OpenTV magától megtalálja."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "Tuner a tévéjében"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Új: ha a tévéjében vagy a boxában antennás, kábeles vagy műholdas tuner van, vagy támogatott USB-tunert használ, annak csatornái is bekerülnek a műsorújságba."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Nézhetek több csatornát egy képernyőn?"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Igen, akár négyet, a <a>{Multiview}</a> nézetben. Hogy hányat, az az eszközétől és attól függ, hány kapcsolatot enged a szolgáltatója."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Nézhetek tévét antennáról, kábelről vagy parabolaantennáról?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Igen, tunerrel. A hálózatán lévő <a1>HDHomeRun</a1> minden eszközzel működik. Ha a tévéjének vagy a boxának saját tunere vagy támogatott USB-tunere van, nézze meg a <a2>{TV tuner}</a2> részt. A csatornák ezután ott vannak a műsorújságban az összes többi mellett."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "A szolgáltatóm csak egy kapcsolatot enged. Mit állítsak be?"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes bejelentkezés hozzáadás host port felhasználónév jels
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "A legtöbb szolgáltató ezt küldi: szervercím, felhasználónév és jelszó. Ha egyszerűbb, illessze be a szolgáltatótól kapott egész sort, az OpenTV kiveszi belőle, ami kell."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Ha a szolgáltatója több szervert ad meg ugyanahhoz a belépéshez, írja be mindet, szóközzel elválasztva. Ha az egyik már nem válaszol, az OpenTV egy másikkal folytatja. Ez továbbra is egyetlen szolgáltató, egy listával és egy műsorújsággal."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "Ha a visszanézés (catch-up) rossz időben indul, vagy nem talál semmi
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Az Xtream-szolgáltató ezt általában magától megadja. Lejátszási listánál lehet, hogy be kell írnia."
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Csatornák antennáról, kábelről vagy parabolaantennáról, ugyanabban a műsorújságban, mint az összes többi. Olyan tévékhez és boxokhoz, amelyeknek saját tunerük vagy támogatott USB-tunerük van."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s antenna műholdas földfelszíni földi kábeltévé hangolás usb"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>TV</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "Átveszi azokat a csatornákat, amelyeket a tévéje már megtalált. Ha még nincs ilyen, a „{Scan for channels}” megnyitja a tévé saját keresőjét."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "A tunert az Androidnak kell támogatnia: az OpenTV-nek nincsenek saját illesztőprogramjai. Ezeket a csatornákat nem lehet felvenni, másik eszközre átküldeni vagy a Multiview-hoz hozzáadni. Mindez új, és USB-tunerrel még senki sem próbálta. Ha valami nem működik Önnél, <a>szóljon nekünk</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg műsorújság üres hiányzik nincs műsor tévéműsor tévéújság frissítés antenna"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>TV</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Név és régió alapján mindegyik ilyen csatornát megkeresi a műsorújságjában, hogy többet lásson annál, ami most megy, és ami utána jön. A javaslatokat előbb átnézi, és csak azután lépnek életbe."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Egyes tévék átadják, hogy mi megy, de azt nem, hogy mi a csatornák neve. Ilyenkor a „{Find channel names}” neveket is javasol. Mindkettőhöz olyan <a>műsorújság</a> kell, amelyben ezek a csatornák szerepelnek."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "+1-es csatornák <em>TV</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Ki"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "Annak a csatornának, amely egy másikat ismétel egy órával később, gyakran nincs műsorújsága. Itt átveheti a másikét, szintén egy órával eltolva."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>TV</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Ha egy menüben egy percig semmit sem nyom meg, az OpenTV hang nélkül végigmegy a csatornákon, és összegyűjti a műsoraikat. Bármelyik gomb leállítja."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Ha a műsorújság hiányos: sok tévé csak akkor tudja meg egy csatorna műsorait, amikor éppen az megy."
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "Ha a csatorna más kategóriákban is szerepel, ott is kapcsolja ki. A {
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "kedvenc kedvencek csillag hozzáadás favorit"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Ki"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "A {TV} elrendezése távirányítóhoz és kanapéhoz, a {Phone / tablet
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Olyan boxnál vagy sticknél, amely telefonnak mondja magát az alkalmazásoknak."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "Kezdetben"
 
@@ -3761,7 +3847,7 @@ msgstr "Az „{Merged & cleaned}” egy sorba teszi a csatorna SD, HD és FHD p�
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "Az „{Original playlist}” Önnek való, ha hiányol egy csatornát, minden példányt külön szeretne látni, vagy jobban tetszik a szolgáltató sorrendje."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, a {Guide} alatt"
 
@@ -3802,6 +3888,43 @@ msgstr "Tévékhez és más széles képernyőkhöz."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "Álló helyzetben tartott telefonon nem változtat semmit."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "kinézet rács epg hány óra szélesebb hosszú címek levágott nevek kontraszt logók"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "Külön oldal a műsorújság rácsának megjelenéséhez. A rajta lévő kis műsorújság mutatja, mit változtat."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "„{Time across the grid}”: annyi óra, amennyi kifér, vagy 2, 3 vagy 4."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "„{Highlight current programmes}”: ami most megy, az saját színt kap."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "„{Full-height time marker}”: egy minden csatornán végigfutó vonal mutatja, hol tart az este."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "„{Allow two lines for programme titles}” és „{Two-line channel names}”: a hosszúakat nem vágja le olyan hamar."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "„{Show channel logos}”: velük vagy nélkülük."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "„{High-contrast focus outline}”: feltűnő keret a kijelölt elem körül, tévén."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Az aktuális műsorok kiemelése, a kétsoros műsorcímek és a logók be vannak kapcsolva, a többi ki. A „{Reset}” ezt állítja vissza."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "A még hátralévő emlékeztetők, mindegyiknél egy gombbal a törlés
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "gombok átállítása dpad d-pad nyílgombok testreszabás kiosztás parancs távkapcsoló gombkiosztás"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "gombok átállítása dpad d-pad nyílgombok testreszabás kiosztás parancs távkapcsoló gombkiosztás nyomva tartás hosszú nyomás menü"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} és {Right} <em>távirányító</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} és {OK} <em>távirányító</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "Lásd alább"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Mit csináljon a négy nyílgomb, miközben egy élő csatorna teljes képernyőn megy."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Mit csináljanak ezek a gombok, miközben egy élő csatorna teljes képernyőn megy. A nyomva tartás mást is tehet, mint a megnyomás."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Lejátszás / Szünet, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "A Fel az előző csatornára, a Le a következőre lép, a Balra a csatornákat, a Jobbra a {Quality} pontot nyitja meg. A „{Reset}” ezt állítja vissza."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "A Fel az előző csatornára, a Le a következőre lép, a Balra a csatornákat, a Jobbra a {Quality}, a Menü pedig az {Info} pontot nyitja meg. A nyomva tartás ugyanazt teszi, mint a megnyomás. A „{Reset}” ezt állítja vissza."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "Az OK mindig a vezérlőket mutatja, a Vissza pedig mindig visszalép. Minden más helyen a nyilak a megszokott módon működnek."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "A röviden megnyomott OK mindig a vezérlőket mutatja, a Vissza pedig mindig visszalép. Minden más helyen a gombok a megszokott módon működnek."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "lejátszó sáv gombok sorrendje elrejtése eltávolítása áthelyezése vezérlők ikonok testreszabás"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Mely gombokat látja egy élő csatorna felett, és milyen sorrendben. A „{Edit}” elrejt vagy áthelyez egy gombot. Távirányítóval úgy is megy, hogy OK-t nyom rajta, a nyilakkal áthelyezi, majd megint OK-t nyom."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "A szünet és az élő adáshoz való visszatérés nem rejthető el, és amíg az OpenTV felvesz, mindig van egy gomb, amely leállítja. A „{Reset}” mindent visszahoz."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "Két, három vagy négy csatorna egy képernyőn. Hogy hány, az az eszk
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "hang melyik csatorna ablak fókusz"
+msgid "audio sound tile focus pin keep fix"
+msgstr "hang melyik csatorna ablak fókusz rögzítés rögzítése maradjon keret szól audio"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "A kijelöltet"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "A hang a keretes csatornáról jön. A keretet a nyílgombokkal mozgathatja, vagy koppintson egy másik képre."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "A hang a keretes csatornáról jön. A keretet a nyílgombokkal mozgathatja, vagy koppintson egy másik képre. A kép menüjében a „{Pin sound to this channel}” ennél a csatornánál tartja a hangot, amíg a többit nézegeti, az „{Let sound follow focus}” pedig feloldja ezt."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Multiview a lejátszóban, vagy csatorna nyomva tartásakor a „{Add to multiview}”"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "rács ablakok elrendezés nagy kicsi csere 4 négy"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "rács ablakok elrendezés nagy kicsi csere 4 négy 60 70 egymás mellett alatt felosztás"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "Az elrendezés"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "Négyes rács"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "Két csatorna egymás mellett áll, háromnál egy nagy és két kicsi van, négy pedig rácsot alkot. Az „{Arrange}” további elrendezéseket kínál, mindegyiket egy kis rajzzal."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "Két csatorna egymás mellett áll, háromnál az első nagy, a többi kicsi. Négynél Ön választ: rács, vagy egy nagy és három kicsi."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "Négyes rács; egy nagy, három kicsi"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "Két csatorna: azonos méret, 60/40, 70/30, egymás alatt, vagy egy kicsi a nagyban. Három: azonos méret, vagy egy nagy és két kicsi. Négy: rács, vagy egy nagy és három kicsi."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "Az OK megnyitja hozzá a menüt, telefonon pedig tartsa nyomva a képet. Ugyanebben a menüben van a „{Full screen}”, a „{Open in the player}”, a „{Swap with another tile}”, a „{Change channel}” és az „{Remove from multiview}”."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture kép a képben kis ablak sarok áthelyezése mérete"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "Kis kép a nagyban"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Az egyik csatorna kitölti a képernyőt, a másik kicsiben a sarkában látszik. Húzza oda, ahol nincs útban. Távirányítóval nyomja meg rajta a Menü gombot: a nyilak mozgatják, a Menü a méretét változtatja, az OK pedig ott hagyja. Ha elmenti a Multiview-t, a kis kép helye is megmarad."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Gyorsgombok a távirányítón"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "Az OK megnyitja a kép menüjét. Minden más gyorsabban megy így:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "OK nyomva tartása: ez a kép lesz a nagy, vagy újra mind egyforma méretű."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Fel nyomva tartása: ez a csatorna kitölti a képernyőt. Ha újra nyomva tartja, visszatér."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Balra nyomva tartása: másik csatornát tesz ide. A CH+ és a CH− rögtön a szomszédosra vált."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Jobbra nyomva tartása: hozzáad egy csatornát."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menü: elrendezi a képeket, vagy áthelyezi a kis képet."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "Megjeleníti a gombok sávját. Amikor az OpenTV egy csatorna jobb péld
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Távirányító vagy billentyűzet, nézés közben"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Hogy mit csinál a Menü és a nyomva tartott OK, azt Ön dönti el, lásd: <a>{Remote buttons}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "a NAS címe és jelszava, ha beállított egyet"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "csatornák, filmek, sorozatok és a műsorújság"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "a tévéjében lévő tuner csatornái és műsorai, ha engedi, hogy az OpenTV beolvassa őket"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

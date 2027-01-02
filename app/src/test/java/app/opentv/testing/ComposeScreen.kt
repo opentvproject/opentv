@@ -15,6 +15,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.semantics.SemanticsActions
@@ -81,9 +82,9 @@ class ComposeScreen : ExternalResource() {
         }
     }
 
-    /** Waits for something that comes from the database or a server: at most five seconds, [what] in words. */
-    fun until(what: String, met: () -> Boolean) {
-        val end = System.currentTimeMillis() + 5_000
+    /** Waits for something that comes from the database, a server or real time: at most [seconds], [what] in words. */
+    fun until(what: String, seconds: Int = 15, met: () -> Boolean) {
+        val end = System.currentTimeMillis() + seconds * 1_000
         while (!met()) {
             if (System.currentTimeMillis() > end) throw AssertionError("Waited in vain: $what. On screen: ${texts()}")
             settle()
@@ -114,6 +115,10 @@ class ComposeScreen : ExternalResource() {
 
     /** Where the first thing on screen that says [text] is. */
     fun bounds(text: String): Rect = saying(text).boundsInWindow
+
+    /** Where the words [text] themselves are. In a row that can be pressed, [bounds] is where the whole row is. */
+    fun wordsAt(text: String): Rect = nodes(together = false)
+        .first { node -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == text } }.boundsInWindow
 
     /** Where the first thing is that a screen reader calls [name]. */
     fun boundsOf(name: String): Rect =
@@ -151,6 +156,9 @@ class ComposeScreen : ExternalResource() {
     fun highlighted(): List<String> = nodes().map { it.config }.filter { it.getOrNull(SemanticsProperties.Focused) == true }.flatMap { config ->
         config.getOrNull(SemanticsProperties.Text)?.map { it.text } ?: config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
     }
+
+    /** Whether a remote is on anything at all. A text box has no words of its own for [highlighted]. */
+    fun hasHighlight(): Boolean = nodes().any { it.config.getOrNull(SemanticsProperties.Focused) == true }
 
     /** Whether the button that says [text] can be pressed. */
     fun enabled(text: String): Boolean = SemanticsProperties.Disabled !in saying(text).config
@@ -191,10 +199,27 @@ class ComposeScreen : ExternalResource() {
         settle()
     }
 
-    /** Presses a key of the remote's or the phone's. Whether anything on the screen took it. */
+    /** Touches the screen, or the dialog in front of it, at [from] and lets go there, or drags to [to] first. */
+    fun touch(from: Offset, to: Offset = from) {
+        val window = dialog() ?: activity.window.decorView
+        val start = SystemClock.uptimeMillis()
+        val way = if (from == to) emptyList() else (1..DRAG_STEPS).map { from + (to - from) * (it / DRAG_STEPS.toFloat()) }
+        fun send(action: Int, at: Offset, step: Int) {
+            val touch = MotionEvent.obtain(start, start + 16L * step, action, at.x, at.y, 0)
+            window.dispatchTouchEvent(touch)
+            touch.recycle()
+        }
+        send(MotionEvent.ACTION_DOWN, from, 0)
+        way.forEachIndexed { at, point -> send(MotionEvent.ACTION_MOVE, point, at + 1) }
+        send(MotionEvent.ACTION_UP, to, way.size + 1)
+        settle()
+    }
+
+    /** Presses a key of the remote's or the phone's. Whether anything on the screen took it. As on a device, a window in front gets it. */
     fun key(code: Int): Boolean {
+        val window = (dialog() ?: activity.window.decorView) as ViewGroup
         val taken = listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP).map { action ->
-            (activity.window.decorView as ViewGroup).children.any { it.hasFocus() && it.dispatchKeyEvent(KeyEvent(action, code)) }
+            window.children.any { it.hasFocus() && it.dispatchKeyEvent(KeyEvent(action, code)) }
         }
         settle()
         return taken.any { it }
@@ -203,10 +228,10 @@ class ComposeScreen : ExternalResource() {
     /** What is in front of the screen, if there is something. */
     private fun dialog(): View? = ShadowDialog.getLatestDialog()?.takeIf { it.isShowing }?.window?.decorView
 
-    private fun nodes(): List<SemanticsNode> {
+    private fun nodes(together: Boolean = true): List<SemanticsNode> {
         val root = root(dialog() ?: activity.window.decorView) ?: return emptyList()
         val window = root.semanticsOwner.rootSemanticsNode.boundsInWindow
-        return root.semanticsOwner.getAllSemanticsNodes(mergingEnabled = true)
+        return root.semanticsOwner.getAllSemanticsNodes(mergingEnabled = together)
             .filter { it.boundsInWindow.run { width > 0 && height > 0 && overlaps(window) } }
             .sortedWith(compareBy({ it.boundsInWindow.top }, { it.boundsInWindow.left }))
     }
@@ -214,3 +239,5 @@ class ComposeScreen : ExternalResource() {
     private fun root(view: View): RootForTest? =
         view as? RootForTest ?: (view as? ViewGroup)?.children?.firstNotNullOfOrNull { root(it) }
 }
+
+private const val DRAG_STEPS = 10

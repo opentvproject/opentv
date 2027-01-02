@@ -65,4 +65,16 @@ class RecordingGuardTest {
         assertThat(guard.cutShortBy(second.id)).isEmpty()
         assertThat(guard.cutShortBy(file.id)).isEmpty()
     }
+
+    @Test
+    fun `it is one account at whichever of its servers`() {
+        val several = Source(
+            id = 9, name = "Several", kind = SourceKind.XTREAM, url = "http://backup.example", otherUrls = "http://tv.example:8080", username = "ann",
+        )
+        val neighbour = several.copy(id = 10, username = "bob")
+        val guard = guard(line, extra = listOf(several, neighbour))
+        assertThat(guard.cutShortBy(several.id)).containsExactly(line.id)
+        assertThat(guard.cutShortBy(neighbour.id)).isEmpty()
+        assertThat(guard(several, extra = listOf(several)).cutShortBy(line.id)).containsExactly(several.id)
+    }
 }

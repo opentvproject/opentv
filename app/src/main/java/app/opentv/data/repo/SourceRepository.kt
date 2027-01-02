@@ -8,6 +8,9 @@ package app.opentv.data.repo
 import app.opentv.data.db.SourceDao
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.model.servers
+import app.opentv.data.model.withServers
+import app.opentv.data.parser.ServerAddresses
 import app.opentv.data.remote.AddressLogin
 import app.opentv.data.remote.StalkerApi
 import app.opentv.data.remote.XtreamApi
@@ -18,6 +21,9 @@ import java.io.InputStream
 import java.net.URI
 import java.net.URLDecoder
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -48,14 +54,22 @@ class SourceRepository(
     suspend fun byId(id: Long): Source? = dao.byId(id)
 
     suspend fun save(source: Source): Long = withContext(Dispatchers.IO) {
-        val normalised = source.copy(url = normaliseUrl(source.url, source.kind))
+        val normalised = tidied(source)
         if (source.id == 0L) dao.insert(normalised)
         else {
             val before = dao.byId(source.id)
             dao.update(normalised)
+            // Of the new ones, the first is tried first.
+            if (before?.servers != normalised.servers) api.servers.forget(source.id)
             if (before != null) onEdited(before, normalised)
             source.id
         }
+    }
+
+    /** [source] with its address the way it is stored. Of an Xtream provider, there may be several servers in the field for it. */
+    private fun tidied(source: Source): Source = when (source.kind) {
+        SourceKind.XTREAM -> source.withServers(ServerAddresses.split(source.servers.joinToString(" ")))
+        else -> source.copy(url = normaliseUrl(source.url, source.kind), otherUrls = null)
     }
 
     /**
@@ -79,15 +93,22 @@ class SourceRepository(
         runCatching {
             when (source.kind) {
                 SourceKind.XTREAM -> {
-                    val info = api.authenticate(
-                        source.copy(url = normaliseUrl(source.url, source.kind)),
-                    )
+                    val servers = tidied(source).servers
+                    val answers = coroutineScope {
+                        servers.map { async { runCatching { api.authenticate(source.withServers(listOf(it))) } } }.awaitAll()
+                    }
+                    // One that answers is enough.
+                    val info = answers.firstNotNullOfOrNull { it.getOrNull() } ?: answers.first().getOrThrow()
                     buildString {
                         append("Connected")
                         info.username?.let { append(" as $it") }
                         info.maxConnections?.let { append(" · $it connection(s)") }
                         info.expiryMillis?.let {
                             append(" · expires ${java.text.DateFormat.getDateInstance().format(java.util.Date(it))}")
+                        }
+                        if (servers.size > 1) append("\n${answers.count { it.isSuccess }} of ${servers.size} servers answer.")
+                        servers.zip(answers).forEach { (server, answer) ->
+                            answer.onFailure { append("\n${AddressLogin.withoutLogin(server)}: ${it.message}") }
                         }
                     }
                 }

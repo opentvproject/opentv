@@ -5,6 +5,8 @@
  */
 package app.opentv.ui
 
+import app.opentv.data.antenna.ANTENNA_ID
+import app.opentv.data.antenna.Antenna
 import androidx.annotation.VisibleForTesting
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -94,6 +96,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -120,6 +123,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
         val loaded: Boolean = false,
         /** False when everything comes from media servers that have no channels. */
         val hasLiveTv: Boolean = true,
+        val hasAntenna: Boolean = false,
         val testing: Boolean = false,
         val testResult: String? = null,
         val testError: String? = null,
@@ -142,10 +146,12 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
             combine(
                 graph.sourceRepository.observeAll(),
                 graph.sourceRepository.observeHasLiveTv(),
-                ::Pair,
-            ).collect { (sources, live) ->
-                _ui.value = _ui.value.copy(sources = sources, loaded = true, hasLiveTv = live)
-            }
+                graph.catalogRepository.observeCategories(StreamKind.LIVE)
+                    .map { groups -> groups.any { it.sourceId == ANTENNA_ID } }.distinctUntilChanged(),
+            ) { sources, live, antenna -> Triple(sources, live, antenna) }
+                .collect { (sources, live, antenna) ->
+                    _ui.value = _ui.value.copy(sources = sources, loaded = true, hasLiveTv = live, hasAntenna = antenna)
+                }
         }
     }
 
@@ -293,7 +299,7 @@ class SourcesViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             _ui.value = _ui.value.copy(syncing = true, syncMessage = "Refreshing…")
             val now = System.currentTimeMillis()
-            var channels = 0
+            var channels = Antenna.refresh(getApplication(), graph.database).orEmpty().size
             var problems = 0
             var loadError: String? = null
             for (source in graph.sourceRepository.enabled()) {
@@ -409,7 +415,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      */
     suspend fun liveCategoryOptions(): List<LiveCategoryOption> {
         val catalog = graph.catalogRepository
-        val sourceIds = catalog.enabledSources().map { it.id }.toSet()
+        val sourceIds = catalog.enabledSources().map { it.id }.toSet() + ANTENNA_ID
         val source = managerSelectedSource.value
         val counts = catalog.categoryChannelCounts().associate { (it.sourceId to it.categoryId) to it.count }
         val off = settings.offCategories.value
@@ -474,8 +480,14 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             groups.filter { group -> group.categoryKeys.any { it in filled && it !in visible.closedCategories } }
         }
 
+    // The rail and the opening selection need the same category and channel queries.
+    // Share the first real result, keeping "not read yet" distinct from an empty list.
+    private val railGroups = visibleCategoryGroupsFlow.shareIn(
+        viewModelScope, SharingStarted.WhileSubscribed(replayExpirationMillis = 0), replay = 1,
+    )
+
     val visibleCategoryGroups: StateFlow<List<CategoryGroup>> =
-        visibleCategoryGroupsFlow.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        railGroups.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /**
      * True while the guide is still deciding what to open on. Nothing is loaded meanwhile — the
@@ -490,7 +502,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      * install's first sync writes the categories a while before them); a catalogue with channels but
      * no categories at all (some M3U files) falls back to All.
      */
-    private fun pickFirstCategory(appStart: Boolean = false, preferredChannel: Long = 0L) {
+    private fun pickFirstCategory(appStart: Boolean = false, vararg preferredChannels: Long) {
         startupPending.value = true
         pickJob?.cancel()
         pickJob = viewModelScope.launch {
@@ -506,14 +518,16 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             val hasChannels = graph.catalogRepository.observeHasChannels(selectedSource.value)
-            val groups = combine(visibleCategoryGroupsFlow, hasChannels) { groups, any -> groups to any }
+            // After a provider change the rail may still show the previous provider's groups.
+            val candidates = if (appStart) railGroups else visibleCategoryGroupsFlow
+            val groups = combine(candidates, hasChannels) { groups, any -> groups to any }
                 .first { (groups, any) -> groups.isNotEmpty() || any }.first
                 // These are separate queries, answered one after the other. Before the channels are taken
                 // for having no categories at all, the one about the categories is asked again.
                 .ifEmpty { visibleCategoryGroupsFlow.first() }
             // A category ID alone can name different groups on different providers.
             // Never reveal an unavailable group or override an explicit Favourites launch.
-            val preferred = preferredChannel.takeIf { it > 0L }?.let { id ->
+            val preferred = preferredChannels.filter { it > 0L }.distinct().firstNotNullOfOrNull { id ->
                 graph.catalogRepository.channel(id)?.let { channel ->
                     val key = AppSettings.categoryKey(channel.sourceId, channel.categoryId)
                     groups.firstOrNull { key in it.categoryKeys }
@@ -528,7 +542,8 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    init { pickFirstCategory(appStart = true, preferredChannel = settings.lastChannelId) }
+    // The entry it was chosen by comes first: what is on may be a copy out of another category.
+    init { pickFirstCategory(appStart = true, settings.lastChosenId, settings.lastChannelId) }
 
     /**
      * One row on screen = one *logical* channel.
@@ -787,15 +802,37 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                         // Rows outside the loaded pages stay as they are (no programmes): only the
                         // loaded ones are rebuilt, and the list itself is one array of references.
                         val out = ArrayList<Row>(bare)
-                        for (i in indices) out[i] = withProgrammes(bare[i], byEpgChannel, now)
+                        val loaded = mutableMapOf<Any, Row>()
+                        for (i in indices) {
+                            val row = withProgrammes(bare[i], byEpgChannel, now)
+                            out[i] = row
+                            if (row.programmes.isNotEmpty()) loaded[row.key] = row
+                        }
+                        rowsWithGuide = loaded
                         out
                     }
             }
-        // Emit once per channel list, not on every viewport or guide-window change. The list also changes
-        // with every star and every refresh: rows that had their programmes keep them until they are read again.
-        return enriched
-            .onEach { rows -> rowsWithGuide = rows.filter { it.programmes.isNotEmpty() }.associateBy { it.key } }
-            .onStart { emit(bare.map { row -> rowsWithGuide[row.key]?.let(row::withProgrammesOf) ?: row }) }
+        return enriched.onStart { emit(reuseGuide(bare, rowsWithGuide)) }
+    }
+
+    // A star or refresh can change the row while leaving its listing intact. The same
+    // merged name in two groups can also refer to different stations. Only carry a
+    // listing across if the guide would try the same candidates in the same order.
+    private fun reuseGuide(bare: List<Row>, loaded: Map<Any, Row>): List<Row> {
+        if (loaded.isEmpty()) return bare
+        var result: ArrayList<Row>? = null
+        for ((index, row) in bare.withIndex()) {
+            val previous = loaded[row.key] ?: continue
+            if (row.variants.size != previous.variants.size) continue
+            if (!row.variants.indices.all { i ->
+                val a = row.variants[i]
+                val b = previous.variants[i]
+                a === b || a.epgCandidates == b.epgCandidates
+            }) continue
+            if (result == null) result = ArrayList(bare)
+            result[index] = row.withProgrammesOf(previous)
+        }
+        return result ?: bare
     }
 
     /**
@@ -943,7 +980,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         selectedSource.value = sourceId
         selectedCategory.value = null
         favouritesOnly.value = false
-        pickFirstCategory(preferredChannel = preferredChannel)
+        pickFirstCategory(appStart = false, preferredChannel)
     }
 
     fun search(text: String) { query.value = text }
@@ -1026,9 +1063,15 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         graph.sourceRepository.observeAll()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    /** A provider, or the device's own tuner. */
+    data class LiveSource(val id: Long, val name: String)
+
     /** The ones to choose from on Live TV and in the manager, each of which offers that when there's more than one. */
-    val liveSources: StateFlow<List<Source>> =
-        graph.sourceRepository.observeWithLiveTv()
+    val liveSources: StateFlow<List<LiveSource>> =
+        combine(graph.sourceRepository.observeWithLiveTv(), graph.catalogRepository.observeCategories(StreamKind.LIVE)) { sources, groups ->
+            val antenna = groups.firstOrNull { it.sourceId == ANTENNA_ID }
+            sources.map { LiveSource(it.id, it.name) } + listOfNotNull(antenna?.let { LiveSource(it.sourceId, it.name) })
+        }.distinctUntilChanged()
             .onEach { live ->
                 // A choice that was removed or switched off since would leave the page empty.
                 fun isGone(chosen: Long?) = chosen != null && live.none { it.id == chosen }

@@ -8,8 +8,9 @@ package app.opentv.player
 import app.opentv.data.remote.server.ServerSubtitle
 
 /**
- * A stream that has to be asked for before it can be played: a channel of a Stalker portal, or a
- * channel or title on a media server. [PlayerController.Request.url] then only says which one it is.
+ * A stream that has to be asked for before it can be played: a channel of a Stalker portal, a channel or title on a
+ * media server, or anything of a provider with several servers. [PlayerController.Request.url] then only says which
+ * one it is.
  */
 interface ServedStream {
 
@@ -20,6 +21,12 @@ interface ServedStream {
     val singleUse: Boolean get() = false
 
     /**
+     * Whether it is an address like any other, except that there is more than one server to have it from. What it gave
+     * then stays good for as long as something comes from there.
+     */
+    val elsewhere: Boolean get() = false
+
+    /**
      * Asks for the address to play from now. Null if there is no such version.
      *
      * @param converted for a device that can't play the stream as it is.
@@ -27,6 +34,15 @@ interface ServedStream {
      * @throws Exception with a message fit to show.
      */
     suspend fun open(converted: Boolean, afresh: Boolean): Opened?
+
+    /** Asks for it once more, now that the connection to where it was has ended. [failed] if nothing came of that one. */
+    suspend fun again(converted: Boolean, failed: Boolean): Opened? = open(converted, afresh = failed || !elsewhere)
+
+    /**
+     * To be asked when nothing comes from the address it gave. True if the server there turns out to be gone, and there
+     * is another, which [open] goes by from now on.
+     */
+    suspend fun moved(): Boolean = false
 
     /**
      * The same for another viewing: after the first has ended, or on a television. A media server

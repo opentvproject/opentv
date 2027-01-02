@@ -650,6 +650,8 @@ class EpgRepository(
         checkNotNull(feed.providerSourceId) { "Feed has no URL and no provider." }
         val source = checkNotNull(sourceDao.byId(feed.providerSourceId)) { "Provider for this guide no longer exists." }
         if (source.kind == SourceKind.HDHOMERUN) return urlDownload(tunerGuide(source))
+        // A guide that doesn't come is only asked for again hours later.
+        if (address == null) api.servers.check(source)
         // The panel is asked for exactly as much guide as the app is going to keep:
         // asking for more would only be thrown away by the next prune.
         return api.guideDownload(source, prevDays = window.prevDays, nextDays = window.nextDays, address = address)
@@ -709,17 +711,23 @@ class EpgRepository(
         // What a tuner's guide has is filed under the tuner's own names, so those need no guessing.
         val filed = fromHome.flatMap { it.second }.associate { (homeOf[it.feedId] to it.name) to it.epgId }
 
-        val listed = channels.mapTo(HashSet()) { it.groupKey }
+        // Listings can arrive without any channel names, including after a partial download.
+        // Still clear obsolete guesses and count working ids, but no name can match an empty guide.
+        val byName = aliases.isNotEmpty()
+        val listed = if (byName) channels.mapTo(HashSet()) { it.groupKey } else emptySet()
         // Copies that are one row in the list go by one guide, the one for the best of them.
         val best = HashMap<String, Int>()
-        if (merged) for (channel in channels) best.merge(channel.groupKey, channel.qualityRank, ::maxOf)
+        if (byName && merged) for (channel in channels) best.merge(channel.groupKey, channel.qualityRank, ::maxOf)
         var matched = 0
         val changed = ArrayList<Pair<Long, String?>>()
 
         for (channel in channels) {
             // By name, not the stored groupKey: see EpgMatcher.matchName.
-            val newMatch = filed[channel.sourceId to channel.name]?.takeIf { channel.epgChannelId == null && it in populated }
-                ?: EpgMatcher.matchName(channel.name, guides, listed, best[channel.groupKey])
+            // A name-only antenna match must not silently opt the viewer into online listings.
+            val newMatch = if (byName && channel.sourceId != app.opentv.data.antenna.ANTENNA_ID) {
+                filed[channel.sourceId to channel.name]?.takeIf { channel.epgChannelId == null && it in populated }
+                    ?: EpgMatcher.matchName(channel.name, guides, listed, best[channel.groupKey])
+            } else null
             if (newMatch != channel.matchedEpgId) {
                 changed += channel.id to newMatch
             }

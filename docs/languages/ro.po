@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Opt canale pe un televizor Full HD în loc de patru și până la șase rânduri de descriere."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "Un ghid după gustul tău"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Două, trei sau patru ore deodată, titluri mai lungi, o linie care arată ora, cu sau fără sigle."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "Canalul la care ești se vede într-un colț al ghidului. Dacă vrei, imaginea urmează selecția, cu sau fără sunet, ori rămâne oprită."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "Până la patru deodată"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Pune canale unul lângă altul, alege pe care îl auzi și mărește-l sau micșorează-l la loc pe oricare."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Pune canalele unul lângă altul, unul deasupra celuilalt sau unul mic într-unul mare. Tu alegi pe care îl auzi."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Alege calitatea, dacă sunt mai multe, și încadrează, umple sau întinde imaginea."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "Săgețile telecomenzii"
+msgid "Your remote’s buttons"
+msgstr "Butoanele telecomenzii tale"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "Dă altă treabă butoanelor sus, jos, stânga și dreapta pe ecran complet, de exemplu derulare înapoi și înainte."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Dă alte funcții săgeților și butonului Meniu pe ecran complet: una la apăsarea scurtă și alta la cea lungă. Și alege ce butoane vezi peste imagine."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "Filmele și serialele tale, cu bifele pe care le ai deja. TV-ul în dire
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "Canalele din antenă sau cablu. Tunerul e găsit automat."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "Tunerul din televizorul tău"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Nou: dacă televizorul sau dispozitivul tău TV are un tuner pentru antenă, cablu sau satelit ori un tuner USB compatibil, canalele lui intră în ghid."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Pot vedea mai multe canale pe un ecran?"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Da, până la patru, în <a>{Multiview}</a>. Câte depinde de dispozitiv și de câte conexiuni permite furnizorul."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Pot vedea canalele de la antenă, cablu sau satelit?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Da, cu un tuner. Un <a1>HDHomeRun</a1> din rețeaua ta merge cu orice dispozitiv. Dacă televizorul sau dispozitivul tău TV are propriul tuner ori un tuner USB compatibil, vezi <a2>{TV tuner}</a2>. Canalele apar apoi în ghid, lângă toate celelalte."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "Furnizorul meu permite o singură conexiune. Ce setez?"
@@ -3010,6 +3034,10 @@ msgstr "xtream login logare cont adăugare host port utilizator parolă adresă 
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "Datele de conectare pe care le trimit cei mai mulți furnizori: adresa serverului, numele de utilizator și parola. Dacă îți e mai ușor, lipește tot rândul primit de la furnizor, iar OpenTV ia din el ce îi trebuie."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Dacă furnizorul tău indică mai multe servere pentru aceleași date de conectare, introdu-le pe toate, separate prin spațiu. Dacă unul nu mai răspunde, OpenTV continuă cu altul. Rămâne un singur furnizor, cu o singură listă și un singur ghid."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "Catch-up pornește la ora greșită sau nu găsește nimic."
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Un furnizor Xtream spune de obicei singur asta. La o listă de redare poate trebuie s-o scrii tu."
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Canale de la antenă, cablu sau satelit, în același ghid cu toate celelalte. Pentru televizoare și dispozitive TV cu tuner propriu sau cu un tuner USB compatibil."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s antenă satelit parabolică digital terestru stick usb"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>TV</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "Preia canalele pe care televizorul le-a găsit deja. Dacă nu are încă niciunul, „{Scan for channels}” deschide căutarea televizorului."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android trebuie să recunoască tunerul: OpenTV nu are drivere proprii. Aceste canale nu pot fi înregistrate, trimise pe alt televizor sau puse în multiview. Toate acestea sunt noi și nimeni nu le-a încercat încă cu un tuner USB. Dacă la tine ceva nu merge, te rugăm <a>să ne spui</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg program tv antenă gol incomplet lipsă fără informații emisiuni"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>TV</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Găsește fiecare dintre aceste canale în ghidul tău TV, după nume și regiune, ca să vezi mai mult decât ce e acum și ce urmează. Sugestiile le verifici tu înainte să fie aplicate."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Unele televizoare transmit emisiunile, dar nu și numele canalelor. Atunci „{Find channel names}” propune și numele. Ambele funcții au nevoie de un <a>ghid</a> care conține aceste canale."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "Canale cu +1 <em>TV</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Dezactivat"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "Un canal care reia emisiunile altuia cu o oră mai târziu nu are de multe ori ghid. Aici îl poate prelua pe al celuilalt, decalat și el cu o oră."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>TV</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Dacă nu apeși nimic timp de un minut într-un meniu, OpenTV trece prin canale fără sunet și le adună emisiunile. Orice buton oprește căutarea."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Ghidul are goluri: multe televizoare primesc emisiunile unui canal doar cât timp acesta e deschis."
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "Dacă acel canal e și în alte categorii, dezactivează-l și acolo. <a
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "favorit favorite favourites stea steluță adăugare preferate dispărut unde sunt mea canalele favoritele mi-au cum din scot ștergere nu am mele inimă"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Dezactivat"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "{TV} e gândit pentru telecomandă și canapea, {Phone / tablet} pentru 
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Un dispozitiv sau un stick care spune aplicațiilor că e telefon."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "La început"
 
@@ -3761,7 +3847,7 @@ msgstr "„{Merged & cleaned}” pune copiile SD, HD și FHD ale unui canal pe u
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "„{Original playlist}” e pentru tine dacă îți lipsește un canal, vrei să vezi fiecare copie separat sau îți place mai mult ordinea furnizorului."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, la {Guide}"
 
@@ -3802,6 +3888,43 @@ msgstr "Televizoare și alte ecrane late."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "Pe un telefon ținut vertical nu schimbă nimic."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "design personalizare schimb lățime măresc nume lungi tăiate contrast culori logo"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "O pagină separată pentru aspectul grilei din ghid. Ghidul mic de pe ea arată ce schimbi."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "„{Time across the grid}”: câte ore încap sau 2, 3 ori 4."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "„{Highlight current programmes}”: ce e acum are o culoare aparte."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "„{Full-height time marker}”: o linie care trece prin toate canalele arată în ce punct al serii ești."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "„{Allow two lines for programme titles}” și „{Two-line channel names}”: cele lungi nu mai sunt tăiate atât de repede."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "„{Show channel logos}”: cu sau fără ele."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "„{High-contrast focus outline}”: un chenar bine vizibil în jurul selecției, pe televizor."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Programele curente, cele două rânduri pentru titluri și siglele sunt activate, restul e dezactivat. „{Reset}” revine la aceste setări."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "Mementourile care urmează, fiecare cu un buton de anulare."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "remapare butoane dpad d-pad taste săgeți personalizare scurtătură telecomandă configurare butonul apăs accidentală blochez schimbarea ating asociere programez când roșu"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "remapare butoane dpad d-pad taste săgeți personalizare scurtătură telecomandă configurare butonul apăs accidentală blochez schimbarea ating asociere programez când roșu țin apăsat lungă meniu"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} și {Right} <em>telecomandă</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} și {OK} <em>telecomandă</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "Vezi mai jos"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Ce fac cele patru butoane săgeată cât timp un canal în direct umple ecranul."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Ce fac aceste butoane cât timp un canal în direct umple ecranul. O apăsare lungă poate face altceva decât una scurtă."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Redare / Pauză, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "Sus trece la canalul anterior, Jos la următorul, Stânga deschide canalele, Dreapta deschide {Quality}. „{Reset}” revine la aceste setări."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "Sus trece la canalul anterior, Jos la următorul, Stânga deschide canalele, Dreapta deschide {Quality}, Meniu arată {Info}. Apăsarea lungă face același lucru ca cea scurtă. „{Reset}” revine la aceste setări."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK arată mereu comenzile, iar Înapoi te duce mereu înapoi. În restul aplicației, săgețile funcționează ca înainte."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "O apăsare scurtă pe OK arată mereu comenzile, iar Înapoi te duce mereu înapoi. În restul aplicației, butoanele funcționează ca înainte."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "bară player comenzi butoane ordine scot elimin ascund mut aranjare personalizare"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Ce butoane vezi peste un canal în direct și în ce ordine. Cu „{Edit}” ascunzi un buton sau îl muți. Cu telecomanda poți și să apeși OK pe el, să-l muți cu săgețile și să apeși din nou OK."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "Pauza și revenirea la live nu pot fi ascunse, iar cât timp OpenTV înregistrează există mereu un buton care oprește înregistrarea. „{Reset}” aduce totul înapoi."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "Două, trei sau patru canale pe un ecran. Câte depinde de dispozitiv: d
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "audio sunet volum fereastră selectată celuilalt aude aleg schimb unde"
+msgid "audio sound tile focus pin keep fix"
+msgstr "audio sunet volum fereastră selectată celuilalt aude aleg schimb unde fixez păstrez rămâne"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "Cel marcat"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "Sunetul vine de la canalul cu chenar. Mută chenarul cu butoanele săgeată sau atinge altă imagine."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "Sunetul vine de la canalul cu chenar. Mută chenarul cu butoanele săgeată sau atinge altă imagine. În meniul unei imagini, „{Pin sound to this channel}” lasă sunetul acolo cât te uiți la celelalte, iar „{Let sound follow focus}” anulează asta."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Multiview în player sau „{Add to multiview}” când ții apăsat pe un canal"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "grilă ferestre aranjare mare mic schimbare"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "grilă ferestre aranjare mare mic schimbare 60 70 alături deasupra împărțire dimensiune"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "Aranjarea"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "Grilă de patru"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "Două canale stau unul lângă altul, trei înseamnă unul mare și două mici, patru formează o grilă. La „{Arrange}” găsești mai multe variante, fiecare cu un mic desen."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "Două canale stau unul lângă altul, iar din trei primul e mare și celelalte mici. La patru alegi: o grilă sau unul mare și trei mici."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "Grilă de patru; unul mare, trei mici"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "Două canale: aceeași mărime, 60/40, 70/30, unul deasupra celuilalt sau unul mic în cel mare. Trei: aceeași mărime sau unul mare și două mici. Patru: o grilă sau unul mare și trei mici."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK deschide meniul ei, iar pe telefon ții apăsat pe o imagine. În același meniu sunt „{Full screen}”, „{Open in the player}”, „{Swap with another tile}”, „{Change channel}” și „{Remove from multiview}”."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture imagine în imagine fereastră mică flotantă colț suprapusă"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "O imagine mică în cea mare"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Un canal umple ecranul, iar celălalt stă mic într-un colț. Trage-l unde nu te încurcă. Cu telecomanda, apasă Meniu pe el: săgețile îl mută, Meniu îi schimbă mărimea, iar OK îl lasă acolo. Dacă salvezi multiview-ul, se păstrează și locul."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Comenzi rapide pe telecomandă"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK deschide meniul unei imagini. Restul merge mai repede așa:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "Ține apăsat OK: imaginea aceasta devine cea mare sau toate revin la aceeași mărime."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Ține apăsat Sus: acest canal umple ecranul. Ține apăsat Sus din nou ca să revii."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Ține apăsat Stânga: pune alt canal aici. CH+ și CH− trec direct la următorul sau la cel anterior."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Ține apăsat Dreapta: adaugă un canal."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Meniu: aranjează imaginile sau mută-o pe cea mică."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "Afișează bara cu butoane. Când OpenTV îți propune o copie mai bună
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Telecomandă sau tastatură, în timp ce te uiți"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Ce fac Meniu și apăsarea lungă pe OK alegi tu, vezi <a>{Remote buttons}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "adresa și parola NAS-ului, dacă ai configurat unul"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "canalele, filmele, serialele și ghidul"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "canalele și emisiunile de la tunerul televizorului, dacă lași OpenTV să le citească"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Osem kanálov na Full HD televízore namiesto štyroch a až šesť riadkov popisu."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "Vzhľad podľa vás"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Dve, tri alebo štyri hodiny naraz, dlhšie názvy, čiara s aktuálnym časom, s logami alebo bez nich."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "Zapnutý kanál hrá v rohu programu. Náhľad môže namiesto toho prepínať na zvýraznený kanál, so zvukom či bez neho, alebo ostať vypnutý."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "Až štyri naraz"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Dajte si kanály vedľa seba, vyberte, ktorý chcete počuť, a ktorýkoľvek zväčšite a zase zmenšite."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Dajte si kanály vedľa seba, nad seba alebo malý do veľkého. Sami vyberiete, ktorý budete počuť."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Vyberte kvalitu, ak ich je viac, a obraz prispôsobte, vyplňte ním obrazovku alebo ho roztiahnite."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "Šípky na ovládači"
+msgid "Your remote’s buttons"
+msgstr "Tlačidlá na ovládači"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "Priraďte šípkam hore, dole, doľava a doprava na celej obrazovke iné úlohy, napríklad pretáčanie dozadu a dopredu."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Dajte šípkam a tlačidlu Menu pri sledovaní na celej obrazovke inú úlohu, jednu na stlačenie a druhú na podržanie. A vyberte si, ktoré tlačidlá uvidíte cez obraz."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "Vaše vlastné filmy a seriály s označením videného, ktoré už mát
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "Kanály z antény alebo káblovky. Tuner sa nájde sám."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "Tuner vo vašom televízore"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Novinka: ak má váš televízor alebo box tuner pre anténu, kábel či satelit alebo podporovaný USB tuner, jeho kanály pribudnú do programu."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Dá sa pozerať viac kanálov na jednej obrazovke?"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Áno, až štyri, v <a>{Multiview}</a>. Koľko, závisí od vášho zariadenia a od toho, koľko pripojení povoľuje poskytovateľ."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Môžem pozerať televíziu z antény, káblovky alebo satelitu?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Áno, s tunerom. <a1>HDHomeRun</a1> vo vašej sieti funguje s každým zariadením. Ak má televízor alebo box vlastný tuner alebo podporovaný USB tuner, pozrite sa do časti <a2>{TV tuner}</a2>. Kanály sú potom v programe vedľa všetkých ostatných."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "Môj poskytovateľ povoľuje len jedno pripojenie. Čo mám nastaviť?"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes prihlásenie pridať server meno heslo port adresa url prih
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "Prihlásenie, ktoré posiela väčšina poskytovateľov: adresa servera, meno a heslo. Ak je to pre vás ľahšie, vložte celý riadok od poskytovateľa, OpenTV si z neho vyberie, čo potrebuje."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Ak poskytovateľ uvádza pre rovnaké prihlásenie viac serverov, zadajte ich všetky a oddeľte ich medzerou. Keď niektorý prestane odpovedať, OpenTV pokračuje s iným. Zostáva to jeden poskytovateľ s jedným zoznamom a jedným TV programom."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "Catch-up začína v zlom čase alebo nič nenájde."
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Poskytovateľ Xtream to zvyčajne povie sám. Pri playliste to možno budete musieť napísať."
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Kanály z antény, káblovky alebo satelitu, v tom istom programe ako všetky ostatné. Pre televízory a boxy s vlastným tunerom alebo s podporovaným USB tunerom."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s anténa satelit pozemné káblovka ladenie naladiť usb"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>TV</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "Prevezme kanály, ktoré už váš televízor našiel. Ak zatiaľ žiadne nemá, „{Scan for channels}“ otvorí vyhľadávanie priamo v televízore."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android musí tuner podporovať: OpenTV nemá vlastné ovládače zariadení. Tieto kanály sa nedajú nahrávať, odoslať do iného zariadenia ani dať do Multiview. Všetko je to nové a s USB tunerom to ešte nikto neskúšal. Ak vám niečo nefunguje, <a>dajte nám vedieť</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg tv program televízny sprievodca prázdny chýba nie je obnoviť aktualizovať anténa"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>TV</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Nájde každý z týchto kanálov vo vašom TV programe podľa názvu a regiónu, aby ste videli viac než to, čo beží teraz a čo príde potom. Návrhy si najprv prezriete, až potom začnú platiť."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Niektoré televízory odovzdajú, čo beží, ale nie to, ako sa kanály volajú. Vtedy „{Find channel names}“ navrhne aj názvy. Na oboje treba <a>TV program</a>, v ktorom tieto kanály sú."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "Kanály s +1 <em>TV</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Vypnuté"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "Kanál, ktorý o hodinu neskôr vysiela to isté čo iný, často nemá program. Tu môže prevziať program toho druhého, tiež posunutý o hodinu."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>TV</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Ak v niektorej ponuke minútu nič nestlačíte, OpenTV bez zvuku prechádza kanály a zbiera ich program. Zastaví to ktorékoľvek tlačidlo."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Program má medzery: mnohé televízory zistia, čo na kanáli beží, len keď je kanál zapnutý."
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "Ak je kanál aj v iných kategóriách, vypnite ho aj tam. <a>{Include h
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "obľúbené obľúbený kanál hviezdička pridať favorite obľúbených odobrať vymazať favority zoznam ako moje odstrániť medzi kde zmizli"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Vypnuté"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "Režim „{TV}“ je určený pre ovládač a gauč, „{Phone / tablet}
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Box alebo stick, ktorý sa aplikáciám hlási ako telefón."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "Na začiatku"
 
@@ -3761,7 +3847,7 @@ msgstr "„{Merged & cleaned}“ dá SD, HD a FHD kópie kanála do jedného ria
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "„{Original playlist}“ je pre vás, ak vám chýba kanál, chcete vidieť každú kópiu zvlášť alebo sa vám viac páči poradie od poskytovateľa."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, časť „{Guide}“"
 
@@ -3802,6 +3888,43 @@ msgstr "Televízory a iné široké obrazovky."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "Na telefóne držanom na výšku nič nemení."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "vzhľad epg mriežka koľko hodín širší dlhé názvy odrezané kontrast logá zmeniť"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "Samostatná stránka pre vzhľad mriežky programu. Malý TV program na nej ukazuje, čo meníte."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "„{Time across the grid}“: toľko hodín, koľko sa zmestí, alebo 2, 3 či 4."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "„{Highlight current programmes}“: čo práve beží, má vlastnú farbu."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "„{Full-height time marker}“: čiara cez všetky kanály ukazuje, kde vo večernom programe práve ste."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "„{Allow two lines for programme titles}“ a „{Two-line channel names}“: dlhé názvy sa neodrežú tak skoro."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "„{Show channel logos}“: s nimi alebo bez nich."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "„{High-contrast focus outline}“: výrazný rámik okolo toho, čo je zvýraznené, na televízore."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Aktuálne relácie, dva riadky pre názvy a logá sú zapnuté, ostatné je vypnuté. „{Reset}“ toto vráti."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "Pripomienky, ktoré ešte len prídu, každá s tlačidlom na zrušenie.
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "premapovať tlačidlá šípky dpad d-pad nastaviť skratka ovládač diaľkový diaľkové ovládanie diaľkáč zmeniť klávesové skratky ako nefunguje"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "premapovať tlačidlá šípky dpad d-pad nastaviť skratka ovládač diaľkový diaľkové ovládanie diaľkáč zmeniť klávesové skratky ako nefunguje podržať dlhé stlačenie menu"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} a {Right} <em>ovládač</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} a {OK} <em>ovládač</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "Pozrite nižšie"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Čo robia štyri tlačidlá so šípkami, keď je živý kanál na celej obrazovke."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Čo robia tieto tlačidlá, keď je živý kanál na celej obrazovke. Podržanie môže robiť niečo iné ako stlačenie."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Play / Pause (prehrať / pozastaviť), {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "Hore ide na predchádzajúci kanál, Dole na ďalší, Doľava otvorí kanály, Doprava otvorí položku „{Quality}“. „{Reset}“ toto vráti."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "Hore ide na predchádzajúci kanál, Dole na ďalší, Doľava otvorí kanály, Doprava otvorí položku „{Quality}“ a Menu ukáže „{Info}“. Podržanie robí to isté ako stlačenie. „{Reset}“ toto vráti."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK vždy ukáže ovládacie prvky a Späť vždy ide späť. Všade inde fungujú šípky ako doteraz."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "Krátke stlačenie OK vždy ukáže ovládacie prvky a Späť vždy ide späť. Všade inde fungujú tlačidlá ako doteraz."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "lišta prehrávača tlačidlá poradie skryť odobrať presunúť panel zmeniť ikony ovládanie"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Ktoré tlačidlá vidíte pri živom kanáli a v akom poradí. „{Edit}“ tlačidlo skryje alebo presunie. Ovládačom môžete na ňom tiež stlačiť OK, presunúť ho šípkami a znova stlačiť OK."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "Pozastavenie a návrat na živé vysielanie sa skryť nedajú, a kým OpenTV nahráva, vždy je tu tlačidlo, ktoré to zastaví. „{Reset}“ vráti všetko späť."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "Dva, tri alebo štyri kanály na jednej obrazovke. Koľko, závisí od z
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "zvuk hlasitosť okno ktorý kanál počuť"
+msgid "audio sound tile focus pin keep fix"
+msgstr "zvuk hlasitosť okno ktorý kanál počuť pripnúť nechať jeden rámik"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "Označený"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "Zvuk ide z kanála s rámikom. Rámik presuniete šípkami alebo ťuknutím na iný obraz."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "Zvuk ide z kanála s rámikom. Rámik presuniete šípkami alebo ťuknutím na iný obraz. „{Pin sound to this channel}“ v ponuke obrazu nechá zvuk na tomto kanáli, kým si prezeráte ostatné, a „{Let sound follow focus}“ to zruší."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Multiview v prehrávači alebo „{Add to multiview}“ po podržaní kanála"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "mriežka okná rozloženie veľký malý vymeniť rozdeliť štyri viac mozaika"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "mriežka okná rozloženie veľký malý vymeniť rozdeliť štyri viac mozaika 60 70 vedľa seba nad sebou"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "Rozloženie"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "Mriežka 2 × 2"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "Dva kanály sú vedľa seba, pri troch je jeden veľký a dva malé, štyri tvoria mriežku. „{Arrange}“ ponúka ďalšie rozloženia, každé s malým obrázkom."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "Dva kanály stoja vedľa seba a pri troch je prvý veľký a ostatné malé. Pri štyroch si vyberiete: mriežku, alebo jeden veľký a tri malé."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "Mriežka 2 × 2; jedno veľké, tri malé"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "Dva kanály: rovnako veľké, 60/40, 70/30, nad sebou alebo malý vo veľkom. Tri: rovnako veľké alebo jeden veľký a dva malé. Štyri: mriežka alebo jeden veľký a tri malé."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK otvorí ponuku daného okna, v telefóne obraz podržte. V tej istej ponuke sú „{Full screen}“, „{Open in the player}“, „{Swap with another tile}“, „{Change channel}“ a „{Remove from multiview}“."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture obraz v obraze malé okno okienko roh presunúť zmenšiť"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "Malý obraz vo veľkom"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Jeden kanál vyplní obrazovku, druhý je malý v jej rohu. Potiahnite ho tam, kde neprekáža. S ovládačom na ňom stlačte Menu: šípky ho posúvajú, Menu mení jeho veľkosť a OK ho tam nechá. Keď si toto Multiview uložíte, zapamätá sa aj miesto."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Skratky na ovládači"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK otvorí ponuku obrazu. Všetko ostatné ide rýchlejšie takto:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "Podržte OK: tento obraz bude ten veľký alebo budú zase všetky rovnako veľké."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Podržte Hore: tento kanál vyplní obrazovku. Ďalším podržaním Hore sa vrátite."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Podržte Doľava: dáte sem iný kanál. CH+ a CH− prepnú rovno na susedný."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Podržte Doprava: pridáte kanál."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menu: usporiadate obrazy alebo presuniete ten malý."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "Ukáže lištu s tlačidlami. Keď OpenTV ponúka lepšiu kópiu kanála
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Ovládač alebo klávesnica, počas sledovania"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Čo robí Menu a podržanie OK, je na vás, pozrite <a>{Remote buttons}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "adresa a heslo vášho NAS, ak ste si nejaký nastavili"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "kanály, filmy, seriály a TV program"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "kanály a relácie z tunera vo vašom televízore, ak ich OpenTV dovolíte čítať"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Восемь каналов на телевизоре Full HD вместо четырёх и до шести строк описания."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "Выглядит так, как вам нравится"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Два, три или четыре часа сразу, названия длиннее, линия времени, с логотипами или без."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "Текущий канал идёт в углу телегида. Вместо этого картинка может следовать за выделенным каналом, со звуком или без, а можно её и выключить."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "До четырёх сразу"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Ставьте каналы рядом, выбирайте, какой слушать, увеличивайте один из них и возвращайте обратно."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Ставьте каналы рядом, друг над другом или маленький внутри большого. Какой из них слышно, выбираете вы."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Выберите качество, если их несколько, и впишите картинку в экран, заполните ею экран или растяните её."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "Стрелки на пульте"
+msgid "Your remote’s buttons"
+msgstr "Кнопки на пульте"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "В полноэкранном режиме кнопкам Вверх, Вниз, Влево и Вправо можно назначить другие действия, например перемотку назад и вперёд."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Назначьте стрелкам и кнопке «Меню» другие действия в полноэкранном режиме: одно на нажатие, другое на удержание. И выберите, какие кнопки видны поверх картинки."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "Ваши фильмы и сериалы с уже поставленны
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "Каналы с антенны или по кабелю. Тюнер найдётся сам."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "Тюнер в вашем телевизоре"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Новое: если у телевизора или приставки есть тюнер для антенны, кабеля или тарелки либо поддерживаемый USB-тюнер, его каналы появятся в телегиде."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Можно смотреть несколько каналов на од�
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Да, до четырёх, в режиме <a>«{Multiview}»</a>. Сколько именно, зависит от устройства и от того, сколько подключений разрешает провайдер."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Можно ли смотреть ТВ с антенны, по кабелю или со спутниковой тарелки?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Да, если есть тюнер. <a1>HDHomeRun</a1> в вашей сети работает с любым устройством. Если у телевизора или приставки есть свой тюнер либо поддерживаемый USB-тюнер, загляните в раздел <a2>«{TV tuner}»</a2>. Эти каналы будут в телегиде рядом со всеми остальными."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "Провайдер разрешает только одно подключение. Что настроить?"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes вход добавить хост порт логин па
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "Данные для входа, которые присылает большинство провайдеров: адрес сервера, имя пользователя и пароль. Если удобнее, вставьте всю строку от провайдера — OpenTV сам возьмёт из неё нужное."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Если провайдер даёт несколько серверов для одного логина, введите их все через пробел. Если один перестанет отвечать, OpenTV перейдёт на другой. Это по-прежнему один провайдер, с одним списком и одним телегидом."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "Архив начинается не с того времени или �
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Провайдер Xtream обычно сообщает это сам. Для плейлиста, возможно, придётся ввести вручную."
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Каналы с антенны, по кабелю или со спутниковой тарелки — в том же телегиде, что и все остальные. Для телевизоров и приставок со своим тюнером или с USB-тюнером, который они поддерживают."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "антенна тюнер спутниковое тарелка кабельное эфирное цифровое dvb-t2 dvb-c dvb-s2 usb"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>ТВ</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "Берёт каналы, которые телевизор уже нашёл. Если их пока нет, «{Scan for channels}» открывает собственный поиск телевизора."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Тюнер должен быть знаком самому Android: своих драйверов у OpenTV нет. Эти каналы нельзя записывать, транслировать или добавлять в мультиэкран. Всё это новое, и с USB-тюнером пока никто не пробовал. Если у вас что-то не работает, пожалуйста, <a>напишите нам</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg программа передач телепрограмма расписание антенна эфирные каналы"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>ТВ</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Находит каждый из этих каналов в вашем телегиде по названию и региону, чтобы вы видели больше, чем текущую и следующую передачу. Сначала вы просматриваете предложенное, и только потом оно применяется."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Некоторые телевизоры сообщают, что идёт, но не сообщают названий каналов. Тогда «{Find channel names}» предложит и названия. Для того и другого нужен <a>телегид</a>, в котором есть эти каналы."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "Каналы с «+1» <em>ТВ</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Выкл."
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "У канала, который повторяет другой на час позже, часто нет телегида. Здесь он может взять телегид того канала, тоже со сдвигом на час."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>ТВ</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Если минуту ничего не нажимать в меню, OpenTV без звука проходит по каналам и собирает их программу передач. Любая кнопка это останавливает."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Телегид с пропусками: многие телевизоры узнают, что идёт на канале, только пока он включён."
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "Если канал есть и в других категориях, в
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "избранное звёздочка добавить любимые favorite как избранные избранного убрать удалить закладки"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Выкл."
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "«{TV}» рассчитан на пульт и диван, «{Phone / ta
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Приставка или стик, которые представляются приложениям телефоном."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "По умолчанию"
 
@@ -3761,7 +3847,7 @@ msgstr "«{Merged & cleaned}» объединяет копии канала SD, 
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "«{Original playlist}» подойдёт, если вам не хватает какого-то канала, хочется видеть каждую копию отдельно или порядок провайдера нравится больше."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, раздел «{Guide}»"
 
@@ -3802,6 +3888,43 @@ msgstr "Телевизоры и другие широкие экраны."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "На телефоне в вертикальном положении ничего не меняется."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "вид внешний оформление часы масштаб шире длинные названия обрезаются контраст логотипы линия"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "Отдельная страница для внешнего вида сетки телегида. Маленький телегид на ней показывает, что вы меняете."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "«{Time across the grid}»: столько часов, сколько помещается, либо 2, 3 или 4."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "«{Highlight current programmes}»: у того, что идёт сейчас, свой цвет."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "«{Full-height time marker}»: линия через все каналы показывает, докуда дошла вечерняя программа."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "«{Allow two lines for programme titles}» и «{Two-line channel names}»: длинные названия обрезаются реже."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "«{Show channel logos}»: с ними или без них."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "«{High-contrast focus outline}»: на телевизоре хорошо заметная рамка вокруг выделенного."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Выделение текущих передач, две строки для их названий и логотипы включены, остальное выключено. «{Reset}» возвращает всё как было."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "Напоминания, которые ещё впереди, с кно�
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "назначить кнопки dpad стрелки настроить пульт быстрый доступ не работает настройка поменять изменить управление пультом пульте переключаются сами переназначить"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "назначить кнопки dpad стрелки настроить пульт быстрый доступ не работает настройка поменять изменить управление пультом пульте переключаются сами переназначить удерживать удержание долгое нажатие кнопка меню"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} и {Right} <em>пульт</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} и {OK} <em>пульт</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "См. ниже"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Что делают четыре кнопки со стрелками, пока канал прямого эфира идёт на весь экран."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Что делают эти кнопки, пока канал прямого эфира идёт на весь экран. Нажатие и удержание могут делать разное."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Воспроизвести / Пауза, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "Вверх — предыдущий канал, Вниз — следующий, Влево открывает каналы, Вправо — «{Quality}». «{Reset}» возвращает всё как было."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "Вверх — предыдущий канал, Вниз — следующий, Влево открывает каналы, Вправо — «{Quality}», Меню показывает «{Info}». Удержание делает то же, что и нажатие. «{Reset}» возвращает всё как было."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK всегда показывает панель управления, а кнопка «Назад» всегда возвращает назад. В остальных местах стрелки работают как раньше."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "Короткое нажатие OK всегда показывает панель управления, а кнопка «Назад» всегда возвращает назад. В остальных местах кнопки работают как раньше."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "панель плеера кнопки управления порядок скрыть убрать лишние переставить"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Какие кнопки видны поверх канала прямого эфира и в каком порядке. «{Edit}» скрывает кнопку или переставляет её. Пультом можно также нажать на ней OK, передвинуть её стрелками и снова нажать OK."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "Паузу и возврат к прямому эфиру скрыть нельзя, а пока OpenTV записывает, всегда есть кнопка, которая останавливает запись. «{Reset}» возвращает всё на место."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "Два, три или четыре канала на одном экра
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "звук окна аудио выбрать канал другого переключить"
+msgid "audio sound tile focus pin keep fix"
+msgstr "звук окна аудио выбрать канал другого переключить закрепить зафиксировать оставить"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "Отмеченный"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "Звук идёт с канала в рамке. Двигайте рамку кнопками со стрелками или нажмите на другую картинку."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "Звук идёт с канала в рамке. Двигайте рамку кнопками со стрелками или нажмите на другую картинку. «{Pin sound to this channel}» в меню картинки оставляет звук на этом канале, пока вы переходите к другим, а «{Let sound follow focus}» это отменяет."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Мультиэкран в плеере или «{Add to multiview}» при удержании канала"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "сетка окна расположить большой маленький поменять размер расположение окон"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "сетка окна расположить большой маленький поменять размер расположение окон 60 70 рядом друг над другом разделить экран"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "Раскладка"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "Сетка из четырёх"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "Два канала стоят рядом, три — это один большой и два маленьких, четыре — сетка. «{Arrange}» предлагает и другие раскладки, каждую с маленьким рисунком."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "Два канала стоят рядом, из трёх первый крупный, а остальные маленькие. С четырьмя выбираете вы: сетка или один крупный и три маленьких."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "Сетка из четырёх; одно большое, три малых"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "Два канала: одинакового размера, 60/40, 70/30, друг над другом или маленький внутри большого. Три: одинакового размера либо один большой и два маленьких. Четыре: сетка либо один большой и три маленьких."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK открывает меню окна, а на телефоне удерживайте картинку. В этом меню есть «{Full screen}», «{Open in the player}», «{Swap with another tile}», «{Change channel}» и «{Remove from multiview}»."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip картинка в картинке маленькое окно окошко в углу поверх"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "Маленькая картинка внутри большой"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Один канал занимает весь экран, другой — маленький, в углу. Перетащите его туда, где он не мешает. С пультом: нажмите на нём Меню, и стрелки будут его двигать, Меню — менять размер, а OK оставит на месте. Если сохранить мультиэкран, он запомнит это место."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Быстрые действия с пульта"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK открывает меню картинки. Всё остальное быстрее вот так:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "Удерживайте OK: эта картинка станет большой или все снова станут одного размера."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Удерживайте Вверх: этот канал займёт весь экран. Удерживайте Вверх ещё раз, чтобы вернуться."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Удерживайте Влево: поставить сюда другой канал. CH+ и CH− сразу включают следующий или предыдущий."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Удерживайте Вправо: добавить канал."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Меню: расположить картинки или передвинуть маленькую."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "Показывает панель с кнопками. Когда OpenTV
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Пульт или клавиатура, во время просмотра"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Что делают Меню и удержание OK, решаете вы, см. <a>«{Remote buttons}»</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "адрес и пароль вашего NAS, если вы его нас
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "каналы, фильмы, сериалы и телегид"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "каналы и передачи тюнера в вашем телевизоре, если вы разрешили OpenTV их читать"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

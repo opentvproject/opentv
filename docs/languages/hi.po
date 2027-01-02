@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Full HD टीवी पर चार की जगह आठ चैनल, और विवरण की छह लाइन तक।"
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "जैसी आप चाहें, वैसी दिखे"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "एक साथ दो, तीन या चार घंटे, लंबे शीर्षक, समय दिखाने वाली रेखा, लोगो के साथ या बिना।"
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "आप जो चैनल देख रहे हैं, वह गाइड के कोने में चलता रहता है। चाहें तो वहाँ हाइलाइट वाला चैनल चले, आवाज़ के साथ या बिना, या कुछ भी न चले।"
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "एक साथ चार तक"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "चैनलों को अगल-बगल रखें, चुनें कि आवाज़ किसकी सुननी है, और किसी एक को बड़ा करें और फिर छोटा।"
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "चैनल अगल-बगल रखें, ऊपर-नीचे, या एक बड़े के अंदर एक छोटा। किसकी आवाज़ सुनाई दे, यह आप चुनते हैं।"
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "कई क्वालिटी हों तो चुनें, और तस्वीर को फ़िट, फ़िल या स्ट्रेच करें।"
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "आपके रिमोट के ऐरो"
+msgid "Your remote’s buttons"
+msgstr "आपके रिमोट के बटन"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "फ़ुल स्क्रीन में ऊपर, नीचे, बाएँ और दाएँ बटन को दूसरे काम दें, जैसे पीछे या आगे करना।"
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "फ़ुल स्क्रीन में ऐरो और Menu को दूसरे काम दें, एक दबाने के लिए और एक दबाए रखने के लिए। और चुनें कि तस्वीर के ऊपर कौन-से बटन दिखें।"
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "आपकी अपनी फ़िल्में और सीरी�
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "आपके एंटीना या केबल के चैनल। ट्यूनर खुद मिल जाता है।"
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "आपके टीवी का ट्यूनर"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "नया: अगर आपके टीवी या बॉक्स में एंटीना, केबल या डिश का ट्यूनर है, या ऐसा USB ट्यूनर लगा है जिसे वह पहचानता है, तो उसके चैनल गाइड में जुड़ जाते हैं।"
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "क्या एक स्क्रीन पर कई चैनल द
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "हाँ, चार तक, <a>{Multiview}</a> में। कितने, यह आपके डिवाइस पर और इस पर निर्भर है कि आपका प्रदाता कितने कनेक्शन की अनुमति देता है।"
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "क्या एंटीना, केबल या डिश से टीवी देख सकते हैं?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "हाँ, ट्यूनर हो तो। आपके नेटवर्क पर लगा <a1>HDHomeRun</a1> हर डिवाइस के साथ काम करता है। अगर आपके टीवी या बॉक्स में अपना ट्यूनर है, या ऐसा USB ट्यूनर लगा है जिसे वह पहचानता है, तो <a2>{TV tuner}</a2> में देखें। फिर वे चैनल गाइड में बाकी सब चैनलों के साथ दिखते हैं।"
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "मेरा प्रदाता सिर्फ़ एक कनेक्शन देता है। क्या सेट करूँ?"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes लॉगिन कैसे डालें यूज़�
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "वह लॉगिन जो ज़्यादातर प्रदाता भेजते हैं: सर्वर का पता, यूज़रनेम और पासवर्ड। आसान लगे तो प्रदाता की पूरी लाइन पेस्ट कर दें, OpenTV उसमें से जो चाहिए ले लेता है।"
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "अगर आपका प्रदाता एक ही लॉगिन के लिए कई सर्वर बताता है, तो सभी दर्ज करें, बीच में स्पेस देकर। अगर कोई जवाब देना बंद कर दे, तो OpenTV दूसरे पर चला जाता है। यह एक ही प्रदाता रहता है, एक सूची और एक गाइड के साथ।"
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "कैच-अप गलत समय से शुरू होता �
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Xtream प्रदाता आम तौर पर यह खुद बता देता है। प्लेलिस्ट में शायद आपको टाइप करना पड़े।"
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "एंटीना, केबल या डिश के चैनल, उसी गाइड में जिसमें बाकी सब हैं। उन टीवी और बॉक्स के लिए जिनमें अपना ट्यूनर है, या ऐसा USB ट्यूनर लगा है जिसे वे पहचानते हैं।"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s usb एंटीना antenna ट्यूनर डिश सैटेलाइट satellite"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>टीवी</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "आपके टीवी ने जो चैनल पहले ही खोज लिए हैं, उन्हें OpenTV में ले आता है। अगर अभी कोई नहीं है, तो “{Scan for channels}” से टीवी की अपनी खोज खुलती है।"
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "ट्यूनर ऐसा होना चाहिए जिसे Android पहचानता हो: OpenTV के अपने कोई ड्राइवर नहीं हैं। इन चैनलों को न रिकॉर्ड किया जा सकता है, न कास्ट, और न ही मल्टीव्यू में रखा जा सकता है। यह सब नया है, और USB ट्यूनर के साथ इसे अभी तक किसी ने नहीं आज़माया। अगर आपके यहाँ कुछ काम न करे, तो कृपया <a>हमें बताएँ</a>।"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg गाइड प्रोग्राम सूची guide program list schedule"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>टीवी</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "इनमें से हर चैनल को नाम और क्षेत्र के हिसाब से आपकी टीवी गाइड में ढूँढता है, ताकि आपको अभी के और अगले प्रोग्राम के अलावा आगे का भी दिखे। सुझाव तभी लागू होते हैं जब आप उन्हें देख लें।"
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "कुछ टीवी यह तो बताते हैं कि क्या आ रहा है, पर चैनलों के नाम नहीं बताते। तब “{Find channel names}” नाम भी सुझाता है। दोनों के लिए ऐसी <a>गाइड</a> चाहिए जिसमें ये चैनल हों।"
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "+1 वाले चैनल <em>टीवी</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "बंद"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "जो चैनल किसी दूसरे चैनल को एक घंटे बाद दोहराता है, उसकी अक्सर अपनी गाइड नहीं होती। यहाँ वह उस दूसरे चैनल की गाइड ले सकता है, वह भी एक घंटे बाद के समय पर।"
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>टीवी</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "अगर आप किसी मेन्यू में एक मिनट तक कुछ न दबाएँ, तो OpenTV बिना आवाज़ के एक-एक चैनल पर जाता है और उनके प्रोग्राम की जानकारी जुटाता है। कोई भी बटन दबाते ही यह रुक जाता है।"
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "गाइड में खाली जगहें हैं: कई टीवी को किसी चैनल के प्रोग्राम तभी पता चलते हैं जब वह चैनल चल रहा हो।"
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "अगर चैनल दूसरी श्रेणियों म�
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "पसंदीदा favourite favorite स्टार जोड़ना star channels pasand mere add kaise kare banaye फेवरेट मेरे जोड़ें हटाएं favourites बनाएं लगाएं fevorite favrite के"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "बंद"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "“{TV}” रिमोट और सोफ़े के हिसाब
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "ऐसा बॉक्स या ऐसी स्टिक, जो अपने ऐप को बताती है कि वह फ़ोन है।"
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "शुरू में"
 
@@ -3761,7 +3847,7 @@ msgstr "“{Merged & cleaned}” किसी चैनल की SD, HD और 
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "“{Original playlist}” आपके काम का है अगर कोई चैनल नहीं मिल रहा, हर कॉपी अलग देखनी है, या प्रदाता का क्रम ज़्यादा पसंद है।"
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, {Guide} के नीचे"
 
@@ -3802,6 +3888,43 @@ msgstr "टीवी और दूसरी चौड़ी स्क्री�
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "सीधे पकड़े फ़ोन पर इससे कुछ नहीं बदलता।"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "गाइड डिज़ाइन लुक घंटे समय रेखा नाम कटना लोगो guide design look"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "गाइड का ग्रिड कैसा दिखे, इसके लिए एक अलग पेज। उस पर बनी छोटी-सी गाइड में दिखता है कि आप क्या बदल रहे हैं।"
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "“{Time across the grid}”: जितने घंटे आ सकें, या 2, 3 या 4।"
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "“{Highlight current programmes}”: जो अभी चल रहा है, उसका रंग अलग होता है।"
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "“{Full-height time marker}”: सभी चैनलों से होकर जाती एक रेखा दिखाती है कि शाम के प्रोग्रामों में आप अभी कहाँ हैं।"
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "“{Allow two lines for programme titles}” और “{Two-line channel names}”: लंबे शीर्षक और नाम इतनी जल्दी नहीं कटते।"
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "“{Show channel logos}”: लोगो के साथ या बिना।"
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "“{High-contrast focus outline}”: टीवी पर, जो हाइलाइट है उसके चारों ओर एक साफ़ उभरा हुआ फ़्रेम।"
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "मौजूदा प्रोग्राम का हाइलाइट, शीर्षकों की दो पंक्तियाँ और लोगो चालू हैं, बाकी सब बंद है। “{Reset}” दबाने से यही सब वापस आ जाता है।"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "वे रिमाइंडर जो अभी आने बाकी 
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "बटन का काम बदलना ऐरो रिमोट शॉर्टकट mapping remap dpad remote button setting channel badal arrow तीर अपने रहा shortcut up साइड working"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "बटन का काम बदलना ऐरो रिमोट शॉर्टकट mapping remap dpad remote button setting channel badal arrow तीर अपने रहा shortcut up साइड working दबाकर रखना देर तक menu मेन्यू ok long press hold"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} और {Right} <em>रिमोट</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} और {OK} <em>रिमोट</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "नीचे देखें"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "जब लाइव चैनल पूरी स्क्रीन पर हो, तब चारों ऐरो बटन क्या करें।"
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "जब लाइव चैनल पूरी स्क्रीन पर हो, तब ये बटन क्या करें। किसी बटन को दबाए रखने का काम उसे एक बार दबाने से अलग हो सकता है।"
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, चलाएं / पॉज़, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "ऊपर वाला बटन पिछले चैनल पर ले जाता है और नीचे वाला अगले पर, बायाँ बटन चैनलों की सूची खोलता है और दायाँ बटन “{Quality}”। “{Reset}” दबाने से यही सब वापस आ जाता है।"
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "ऊपर वाला बटन पिछले चैनल पर ले जाता है और नीचे वाला अगले पर, बायाँ बटन चैनलों की सूची खोलता है, दायाँ बटन “{Quality}” खोलता है और Menu बटन “{Info}” दिखाता है। दबाए रखने पर भी वही होता है जो एक बार दबाने पर। “{Reset}” दबाने से यही सब वापस आ जाता है।"
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK हमेशा कंट्रोल दिखाता है और Back हमेशा पीछे ले जाता है। बाकी हर जगह ऐरो पहले की तरह काम करते हैं।"
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "OK को बस एक बार दबाने पर हमेशा कंट्रोल दिखते हैं, और Back हमेशा पीछे ले जाता है। बाकी हर जगह बटन पहले की तरह काम करते हैं।"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "प्लेयर पट्टी टूलबार बटन कंट्रोल क्रम हटाना छिपाना player toolbar button hide"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "लाइव चैनल के ऊपर कौन-से बटन दिखें, और किस क्रम में। “{Edit}” से आप किसी बटन को छिपा या खिसका सकते हैं। रिमोट से ऐसे भी कर सकते हैं: बटन पर OK दबाएँ, उसे ऐरो से खिसकाएँ और फिर से OK दबाएँ।"
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "पॉज़ करने और लाइव पर लौटने के बटन छिपाए नहीं जा सकते, और जब OpenTV रिकॉर्ड कर रहा हो, तब उसे रोकने वाला बटन हमेशा रहता है। “{Reset}” से सब कुछ वापस आ जाता है।"
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "एक स्क्रीन पर दो, तीन या चार �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "आवाज़ किसकी सुनाई दे ऑडियो टाइल audio focus multiview awaaz kiski split sound"
+msgid "audio sound tile focus pin keep fix"
+msgstr "आवाज़ किसकी सुनाई दे ऑडियो टाइल audio focus multiview awaaz kiski split sound पिन pin lock एक ही चैनल"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "जिस पर फ़्रेम है"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "आवाज़ फ़्रेम वाले चैनल की आती है। ऐरो बटनों से फ़्रेम खिसकाएँ, या दूसरी तस्वीर पर टैप करें।"
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "आवाज़ फ़्रेम वाले चैनल की आती है। ऐरो बटनों से फ़्रेम खिसकाएँ, या दूसरी तस्वीर पर टैप करें। किसी तस्वीर के मेन्यू में “{Pin sound to this channel}” चुनें, तो आप दूसरी तस्वीरों पर घूमें तब भी आवाज़ उसी की रहती है। “{Let sound follow focus}” से यह फिर पहले जैसा हो जाता है।"
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "प्लेयर में मल्टीव्यू, या किसी चैनल को दबाकर रखने पर “{Add to multiview}”"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "ग्रिड लेआउट बड़ा छोटा अदला बदली layout swap multiview size screen"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "ग्रिड लेआउट बड़ा छोटा अदला बदली layout swap multiview size screen 60 70 अगल-बगल ऊपर-नीचे split side by side"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "लेआउट"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "चार का ग्रिड"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "दो चैनल अगल-बगल रहते हैं, तीन हों तो एक बड़ा और दो छोटे, और चार हों तो ग्रिड बनता है। “{Arrange}” में और भी लेआउट हैं, हर एक के साथ एक छोटा चित्र।"
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "दो चैनल अगल-बगल रहते हैं, और तीन में पहला बड़ा और बाकी छोटे होते हैं। चार में आप चुनते हैं: ग्रिड, या एक बड़ा और तीन छोटे।"
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "चार का ग्रिड; एक बड़ा, तीन छोटे"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "दो चैनल: एक जैसा आकार, 60/40, 70/30, ऊपर-नीचे, या बड़े के अंदर एक छोटा। तीन: एक जैसा आकार, या एक बड़ा और दो छोटे। चार: ग्रिड, या एक बड़ा और तीन छोटे।"
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK से उसका मेन्यू खुलता है, या फ़ोन पर तस्वीर को दबाकर रखें। उसी मेन्यू में “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” और “{Remove from multiview}” हैं।"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip पिक्चर-इन-पिक्चर picture-in-picture छोटी विंडो कोना small window choti screen"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "बड़ी तस्वीर के अंदर एक छोटी तस्वीर"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "एक चैनल पूरी स्क्रीन पर होता है, दूसरा उसके एक कोने में छोटा-सा। उसे खींचकर वहाँ रखें जहाँ वह आड़े न आए। रिमोट हो, तो उस पर Menu दबाएँ: ऐरो उसे खिसकाते हैं, Menu उसका आकार बदलता है, और OK उसे वहीं छोड़ देता है। मल्टीव्यू सेव करें, तो यह जगह भी याद रहती है।"
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "रिमोट के शॉर्टकट"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK तस्वीर का मेन्यू खोलता है। बाकी सब इस तरह जल्दी होता है:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "OK दबाए रखें: यह तस्वीर बड़ी हो जाती है, या सब फिर से एक ही आकार की हो जाती हैं।"
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "ऊपर वाला बटन दबाए रखें: यह चैनल पूरी स्क्रीन पर आ जाता है। लौटने के लिए उसे फिर से दबाए रखें।"
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "बायाँ बटन दबाए रखें: यहाँ कोई दूसरा चैनल लगाएँ। CH+ और CH− से तुरंत अगला या पिछला चैनल आ जाता है।"
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "दायाँ बटन दबाए रखें: एक चैनल जोड़ें।"
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menu: तस्वीरें व्यवस्थित करें, या छोटी वाली को खिसकाएँ।"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "बटनों वाली पट्टी दिखाता है�
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "रिमोट या कीबोर्ड, देखते समय"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Menu दबाने और OK दबाए रखने पर क्या हो, यह आप तय करते हैं, <a>{Remote buttons}</a> देखें।"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "आपके NAS का पता और पासवर्ड, अग�
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "चैनल, फ़िल्में, सीरीज़ और गाइड"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "आपके टीवी के ट्यूनर के चैनल और प्रोग्राम, अगर आप OpenTV को उन्हें पढ़ने दें"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

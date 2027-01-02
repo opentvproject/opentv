@@ -7,6 +7,7 @@ package app.opentv.ui.channels
 
 import android.os.Build
 import androidx.compose.animation.core.animateDpAsState
+import app.opentv.data.antenna.isAntenna
 import androidx.compose.foundation.background
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
@@ -130,6 +131,7 @@ import app.opentv.ui.ownedDpadItem
 import app.opentv.ui.ownedDpadSteps
 import app.opentv.ui.sports.SportsPage
 import app.opentv.ui.sports.playerQueue
+import app.opentv.ui.theme.OwnHighlight
 import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -452,6 +454,8 @@ fun HomeScreen(
         if (pendingGuideReturnSelection) {
             val currentIndex = GuidePreviewPolicy.returningRowIndex(
                 currentChannelId = currentChannelId,
+                // Another copy may have stepped in, out of another category: then the one it was chosen by.
+                chosenChannelId = settings.lastChosenId,
                 rowChannelIds = rows.map { row ->
                     buildSet {
                         add(row.primary.id)
@@ -528,7 +532,7 @@ fun HomeScreen(
     // inApp = true forces OpenTV's own player even when the "external player" setting is on (the
     // menu's "Watch in OpenTV"). Otherwise the setting decides.
     fun startLive(channel: Channel, inApp: Boolean = false) {
-        if (externalDefault && !inApp) {
+        if (externalDefault && !inApp && !channel.isAntenna) {
             liveSession.stop()
             recordScope.launch { ExternalPlayer.play(context, channel, chooser = false) }
             return
@@ -536,8 +540,10 @@ fun HomeScreen(
         PlaybackQueue.items = if (sportsOpen) {
             playerQueue(sportsOnNow, channel, System.currentTimeMillis())
         } else {
-            rows.map { PlaybackQueue.Item(it.primary.id, it.shownName, it.primary.logoUrl, it.primary.channelNumber) }
+            rows.map { PlaybackQueue.Item(it.primary.id, it.shownName, it.primary.logoUrl, it.primary.channelNumber, it.primary.isAntenna) }
         }
+        // Chosen in this list, even if it has been on already after another choice.
+        if (PlaybackQueue.indexOf(PlaybackQueue.items, channel.id) >= 0) settings.lastChosenId = channel.id
         // A station opens on the radio's screen, with a stream of its own.
         if (!channel.radio) liveSession.prepareHandoff(LivePlaybackSession.Surface.PLAYER)
         onPlayChannel(channel)
@@ -640,6 +646,7 @@ fun HomeScreen(
         highlightedChannelId = highlightedChannel?.id,
     )
     // A radio station has no picture to preview: the pane shows its logo.
+    var antennaPreview by remember { mutableStateOf<Channel?>(null) }
     var stationInPreview by remember { mutableStateOf(false) }
     val previewVisible = previewEnabled && !previewGivesWay && !radioOn && !casting && !stationInPreview
     LaunchedEffect(
@@ -653,6 +660,7 @@ fun HomeScreen(
         casting,
         sportsOpen,
     ) {
+        antennaPreview = null
         if (!screenResumed) return@LaunchedEffect
         // The Sports page has no preview pane.
         val noPreview = !previewEnabled || radioOn || casting || sportsOpen
@@ -689,6 +697,14 @@ fun HomeScreen(
         settings.noteTuned(channel.id)
         if (settings.needsPin(channel)) {
             liveSession.stop()
+            return@LaunchedEffect
+        }
+        if (channel.isAntenna) {
+            liveSession.stop()
+            if (previewFollows == AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL) {
+                delay(settings.previewDelayMillis.value.toLong())
+            }
+            antennaPreview = channel
             return@LaunchedEffect
         }
         val source = graph.sourceRepository.byId(channel.sourceId)
@@ -1069,11 +1085,12 @@ fun HomeScreen(
                     },
                     onRefresh = onRefresh,
                     onAddSource = onAddSource,
+                    antennaPreview = antennaPreview.takeIf { previewVisible && screenResumed },
                     previewPlayer = if (previewVisible && screenResumed) previewController.player else null,
                     isRecording = highlightedRow?.primary?.id?.let { id ->
                         activeRecordings.any { it.channelId == id }
                     } == true,
-                    recordingEnabled = recordingEnabled,
+                    recordingEnabled = recordingEnabled && highlightedChannel?.isAntenna != true,
                     onRecord = { recordSelected() },
                     dayLabel = dayLabel,
                     canGoPrevDay = guideDayOffset > 0,
@@ -1134,6 +1151,7 @@ fun HomeScreen(
                         fontScale = outerDensity.fontScale,
                     ),
                 ) {
+                    val appearance by settings.guideAppearance.collectAsState()
                     val channelNumbers by settings.channelNumbers.collectAsState()
                     val guideGoesRound by settings.guideGoesRound.collectAsState()
                     // With the remote's Menu key, OK isn't being held: there is nothing for the menu to wait
@@ -1164,6 +1182,7 @@ fun HomeScreen(
                             },
                             nowMillis = nowMillis,
                             showIndicators = guideIndicators,
+                            appearance = appearance,
                             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                             onViewport = viewModel::setGuideViewport,
                         )
@@ -1186,6 +1205,7 @@ fun HomeScreen(
                             nowMillis = nowMillis,
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
+                            appearance = appearance,
                             compactGuide = compactGuide,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp),
                             entryFocus = guideEntry,
@@ -1222,6 +1242,7 @@ fun HomeScreen(
                             },
                             onExitLeftFromChannel = onExitLeftChannel,
                             showIndicators = guideIndicators,
+                            appearance = appearance,
                             compactGuide = compactGuide,
                             entryFocus = guideEntry,
                             upExit = previewTopBar,
@@ -1237,6 +1258,7 @@ fun HomeScreen(
     // The record menu for a programme picked in the grid.
     onTop.recordTarget?.let { (targetRow, programme, watchFirst) ->
         val channel = targetRow.primary
+        val canRecord = recordingEnabled && !channel.isAntenna
         // Which quality actually gets recorded. Defaults to the best variant, but the user can pick
         // (Sky Q's "record HD or SD"). Each variant channel carries its own stream URL, so the pick
         // flows straight through to the capture. Only surfaced when the channel has more than one.
@@ -1296,7 +1318,7 @@ fun HomeScreen(
                 }
 
                 // The provider and quality pickers only steer a recording, so they go with it.
-                if (recordingEnabled && multiSource) {
+                if (canRecord && multiSource) {
                     // Record from which provider — keeps the other account free to watch on.
                     Text(
                         stringResource(R.string.rec_record_from),
@@ -1315,7 +1337,7 @@ fun HomeScreen(
                         }
                     }
                     Spacer(Modifier.height(16.dp))
-                } else if (recordingEnabled && targetRow.variants.size > 1) {
+                } else if (canRecord && targetRow.variants.size > 1) {
                     Text(
                         stringResource(R.string.rec_quality_label),
                         style = MaterialTheme.typography.labelMedium,
@@ -1336,7 +1358,7 @@ fun HomeScreen(
 
                 val isPast = programme.endUtcMillis <= decisionNow
                 val action = RecordActionPolicy.programmeAction(
-                    recordingEnabled = recordingEnabled,
+                    recordingEnabled = canRecord,
                     liveNow = liveNow,
                     recordingThis = recordingThis != null,
                     isPast = isPast,
@@ -1424,7 +1446,7 @@ fun HomeScreen(
                         }
                     }
                 }
-                if (RecordActionPolicy.offersSeriesLink(recordingEnabled)) {
+                if (RecordActionPolicy.offersSeriesLink(canRecord)) {
                     RecordActionRow(stringResource(R.string.rec_record_series)) {
                         recordScope.launch {
                             graph.recordingEngine.recordSeries(channel, programme, targetRow.programmes)
@@ -1495,6 +1517,7 @@ fun HomeScreen(
     // remote — no fiddly timeline navigation needed.
     onTop.channelMenu?.let { menuRow ->
         val channel = menuRow.primary
+        val canRecord = recordingEnabled && !channel.isAntenna
         val nowProg = menuRow.now
         val recordingThis = activeRecordings.firstOrNull { it.channelId == channel.id }
         // The real time, as in the record dialog: what has already started is not "upcoming".
@@ -1614,7 +1637,7 @@ fun HomeScreen(
                             blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                         ) { viewModel.moveFavourite(menuRow, 0, toTop = true) }
                     }
-                    RecordActionRow(
+                    if (!channel.isAntenna) RecordActionRow(
                         stringResource(R.string.guide_open_external),
                         blockActivation = onTop.guardChannelMenuSelectUntilRelease,
                     ) {
@@ -1636,7 +1659,7 @@ fun HomeScreen(
                         onTop.mappingDialogChannel = channel
                     }
                     // Several channels at once. Not offered on a device that can only play one.
-                    if (remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }) {
+                    if (!channel.isAntenna && remember { app.opentv.multiview.MultiviewCapability.maxTiles(context) >= 2 }) {
                         RecordActionRow(
                             stringResource(R.string.mv_add_to_multiview),
                             blockActivation = onTop.guardChannelMenuSelectUntilRelease,
@@ -1645,7 +1668,7 @@ fun HomeScreen(
                             app.opentv.multiview.MultiviewRequests.add(context, channel.id)
                         }
                     }
-                    when (RecordActionPolicy.channelAction(recordingEnabled, recordingThis != null)) {
+                    when (RecordActionPolicy.channelAction(canRecord, recordingThis != null)) {
                         RecordActionPolicy.ChannelAction.STOP_RECORDING -> RecordActionRow(
                             stringResource(R.string.rec_stop_recording),
                             blockActivation = onTop.guardChannelMenuSelectUntilRelease,
@@ -1665,7 +1688,7 @@ fun HomeScreen(
                         }
                         null -> Unit
                     }
-                    if (nowProg != null && RecordActionPolicy.offersSeriesLink(recordingEnabled)) {
+                    if (nowProg != null && RecordActionPolicy.offersSeriesLink(canRecord)) {
                         RecordActionRow(
                             stringResource(R.string.rec_record_series_named, nowProg.title),
                             blockActivation = onTop.guardChannelMenuSelectUntilRelease,
@@ -1821,7 +1844,7 @@ private fun Modifier.containRailVerticalFocus(
  */
 @Composable
 private fun CompactCategoryBar(
-    sources: List<app.opentv.data.model.Source>,
+    sources: List<ChannelsViewModel.LiveSource>,
     selectedSource: Long?,
     onSelectSource: (Long?) -> Unit,
     categories: List<ChannelsViewModel.CategoryGroup>,
@@ -1893,7 +1916,7 @@ internal fun RecordActionRow(
     primary: Boolean = false,
     blockActivation: Boolean = false,
     onClick: () -> Unit,
-) {
+) = OwnHighlight {
     var focused by remember { mutableStateOf(false) }
     val bg = when {
         focused -> MaterialTheme.colorScheme.primary

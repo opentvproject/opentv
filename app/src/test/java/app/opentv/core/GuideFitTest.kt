@@ -114,4 +114,36 @@ class GuideFitTest {
     fun aWindowShorterThanThePaneFitsNothing() {
         assertEquals(0, GuideFit.layout(1920, 300, 2f, 100, 100, categoryRailOpen = false).rowsFit)
     }
+
+    @Test
+    fun automaticAndUnknownSpansRetainTheOriginalScale() {
+        for (hours in listOf(-1, 0, 1, 5)) {
+            assertEquals(4f, GuideAppearance(hours).minuteDp(860f), 0f)
+        }
+    }
+
+    @Test
+    fun chosenHoursFitBetweenTheChannelColumnAndTheRightEdge() {
+        for (hours in 2..4) {
+            val appearance = GuideAppearance(hours)
+            val fit = GuideFit.layout(1920, 1080, 2f, 100, 100, categoryRailOpen = false, appearance = appearance)
+            val available = fit.guideWidthPx - fit.channelColumnPx - (24 + GuideFit.COLUMN_GAP_DP) * fit.guideDensity
+            assertEquals(available, fit.halfHourPx * 2 * hours, 0.001f)
+            assertEquals(appearance.minuteDp(860f) * 60, fit.halfHourPx, 0.001f)
+        }
+    }
+
+    /** A phone on its side with the categories open has 575dp for the guide. There, 3 and 4 hours were the same once. */
+    @Test
+    fun aNarrowGridShowsAsManyHoursAsWereChosen() {
+        for (hours in 2..4) {
+            val minute = GuideAppearance(hours).minuteDp(575f)
+            assertEquals(hours * 60f, (575f - GuideFit.CHANNEL_COLUMN_DP - GuideFit.COLUMN_GAP_DP) / minute, 0.01f)
+        }
+    }
+
+    @Test
+    fun theNarrowestGridStillHasRoomForTheLabelsOfItsHours() {
+        assertEquals(GuideFit.LABEL_DP, GuideAppearance(4).minuteDp(210f) * 60, 0.001f)
+    }
 }

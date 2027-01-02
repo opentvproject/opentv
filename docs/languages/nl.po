@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Acht zenders op een Full HD-tv in plaats van vier, en tot zes regels beschrijving."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "Ziet eruit zoals jij wilt"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Twee, drie of vier uur tegelijk, langere titels, een lijn voor de tijd, met of zonder logo’s."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "De zender die je kijkt, speelt in de hoek van de gids. Het voorbeeld kan ook de gemarkeerde zender volgen, met of zonder geluid, of uit blijven."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "Tot vier tegelijk"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Zet zenders naast elkaar, kies welke je hoort, en maak er een groot en weer klein."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Zet zenders naast elkaar, boven elkaar, of een kleine in een grote. Jij kiest welke je hoort."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Kies de kwaliteit als er meerdere zijn, en laat het beeld passen, het scherm vullen of uitrekken."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "De pijltjes op je afstandsbediening"
+msgid "Your remote’s buttons"
+msgstr "De knoppen van je afstandsbediening"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "Geef omhoog, omlaag, links en rechts in volledig scherm een andere taak, zoals terug- en vooruitspoelen."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Geef de pijltjes en Menu andere taken op volledig scherm, één voor kort drukken en één voor ingedrukt houden. En kies welke knoppen je over het beeld ziet."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "Je eigen films en series, met de vinkjes die je al hebt. Live tv van Jel
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "De zenders van je antenne of kabel. De tuner wordt vanzelf gevonden."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "De tuner in je tv"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Nieuw: heeft je tv of box een tuner voor antenne, kabel of schotel, ingebouwd of als USB-stick die hij kent, dan komen de zenders daarvan ook in de gids."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Kan ik meerdere zenders op één scherm kijken?"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Ja, tot vier, in <a>{Multiview}</a>. Hoeveel, hangt af van je apparaat en van hoeveel verbindingen je provider toestaat."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Kan ik tv kijken via antenne, kabel of schotel?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Ja, met een tuner. Een <a1>HDHomeRun</a1> op je netwerk werkt met elk apparaat. Heeft je tv of box een eigen tuner, ingebouwd of als USB-stick die hij kent, kijk dan bij <a2>{TV tuner}</a2>. De zenders staan dan in de gids naast alle andere."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "Mijn provider staat maar één verbinding toe. Wat moet ik instellen?"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes inloggen toevoegen server url poort gebruikersnaam wachtwoo
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "De login die de meeste providers sturen: serveradres, gebruikersnaam en wachtwoord. Plak de hele regel van je provider als dat makkelijker is, OpenTV haalt eruit wat het nodig heeft."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Noemt je provider meerdere servers voor dezelfde login, vul ze dan allemaal in, met een spatie ertussen. Als er een niet meer antwoordt, gaat OpenTV verder met een andere. Het blijft één provider, met één lijst en één gids."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "Terugkijken start op de verkeerde tijd of vindt niets."
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Een Xtream-provider geeft dit meestal zelf door. Bij een playlist moet je het misschien zelf typen."
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Zenders via antenne, kabel of schotel, in dezelfde gids als alle andere. Voor tv’s en boxen met een eigen tuner, ingebouwd of als USB-stick die ze kennen."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s schotelantenne satelliet kabeltelevisie ether usb stick ontvangst"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>tv</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "Neemt de zenders over die je tv al heeft gevonden. Heeft hij er nog geen, dan opent “{Scan for channels}” de zoekfunctie van de tv zelf."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android moet de tuner kennen: OpenTV heeft geen eigen stuurprogramma’s. Deze zenders kun je niet opnemen, casten of in multiview zetten. Dit is allemaal nieuw, en met een USB-stick heeft nog niemand het geprobeerd. Werkt er bij jou iets niet, <a>laat het ons dan weten</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg tvgids programmagids programma-informatie antenne kabel schotel leeg ontbreekt geen gegevens"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>tv</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Vindt elk van deze zenders in je tv-gids, op naam en regio, zodat je meer ziet dan wat er nu en straks op is. Je bekijkt de voorstellen voordat ze gelden."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Sommige tv’s geven wel door wat er op is, maar niet hoe de zenders heten. Dan stelt “{Find channel names}” ook namen voor. Voor allebei heb je een <a>gids</a> nodig waar deze zenders in staan."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "Zenders met +1 <em>tv</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Uit"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "Een zender die een andere een uur later herhaalt, heeft vaak geen gids. Hier kan hij die van de andere overnemen, ook een uur later."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>tv</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Druk je in een menu een minuut lang nergens op, dan gaat OpenTV zonder geluid de zenders langs en verzamelt het hun programma’s. Elke knop stopt het."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Er zitten gaten in de gids: veel tv’s komen er pas achter wat er op een zender is als die aanstaat."
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "Staat de zender ook in andere categorieën, zet hem daar dan ook uit. <a
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "favoriet favorieten ster toevoegen voorkeur favorietenlijst kanalen maken verwijderen weghalen sterretje voorkeurzenders mijn"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Uit"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "{TV} is gemaakt voor een afstandsbediening en de bank, {Phone / tablet} 
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Een box of stick die tegen zijn apps zegt dat hij een telefoon is."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "In het begin"
 
@@ -3761,7 +3847,7 @@ msgstr "“{Merged & cleaned}” zet de SD-, HD- en FHD-kopieën van een zender 
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "“{Original playlist}” is voor jou als je een zender mist, elke kopie apart wilt zien of de volgorde van je provider fijner vindt."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, onder {Guide}"
 
@@ -3802,6 +3888,43 @@ msgstr "Tv’s en andere brede schermen."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "Op een telefoon die je rechtop houdt, verandert er niets."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "design vormgeving weergave schaal uren breder langer namen afgekapt contrast lijn klok"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "Een eigen pagina voor hoe het raster van de gids eruitziet. De kleine gids daarop laat zien wat je verandert."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "“{Time across the grid}”: zoveel uur als er past, of 2, 3 of 4."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "“{Highlight current programmes}”: wat er nu op is, heeft een eigen kleur."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "“{Full-height time marker}”: een lijn door alle zenders laat zien waar je in de avond zit."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "“{Allow two lines for programme titles}” en “{Two-line channel names}”: lange titels en namen worden minder snel afgekapt."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "“{Show channel logos}”: met of zonder."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "“{High-contrast focus outline}”: op een tv een opvallend kader om wat gemarkeerd is."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Huidige programma’s, twee regels voor titels en de logo’s staan aan, de rest staat uit. “{Reset}” brengt dit terug."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "De herinneringen die nog komen, elk met een knop om te annuleren."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "knoppen aanpassen instellen pijltjestoetsen dpad snelkoppeling afstandsbediening toewijzen afstandbediening zapper remote sneltoetsen veranderen wijzigen kanaal zappen"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "knoppen aanpassen instellen pijltjestoetsen dpad snelkoppeling afstandsbediening toewijzen afstandbediening zapper remote sneltoetsen veranderen wijzigen kanaal zappen ingedrukt houden lang indrukken menuknop"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left} en {Right} <em>afstandsbediening</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu} en {OK} <em>afstandsbediening</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "Zie hieronder"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Wat de vier pijltjesknoppen doen terwijl een live zender het scherm vult."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Wat deze knoppen doen terwijl een live zender het scherm vult. Ingedrukt houden kan iets anders doen dan kort drukken."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Afspelen / Pauze, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "Omhoog gaat naar de vorige zender, Omlaag naar de volgende, Links opent de zenders, Rechts opent {Quality}. “{Reset}” brengt dit terug."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "Omhoog gaat naar de vorige zender, Omlaag naar de volgende, Links opent de zenders, Rechts opent {Quality}, Menu toont {Info}. Ingedrukt houden doet hetzelfde als drukken. “{Reset}” brengt dit terug."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK toont altijd de bediening en Terug gaat altijd terug. Overal elders werken de pijltjes zoals voorheen."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "Een korte druk op OK toont altijd de bediening en Terug gaat altijd terug. Overal elders werken de knoppen zoals voorheen."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "speler player balk knoppenbalk bediening volgorde verwijderen verbergen verplaatsen weghalen aanpassen"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Welke knoppen je over een live zender ziet, en in welke volgorde. “{Edit}” verbergt of verplaatst een knop. Met een afstandsbediening kun je ook bij een knop op OK drukken, hem met de pijltjes verplaatsen en nog eens op OK drukken."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "Pauzeren en teruggaan naar live kun je niet verbergen, en zolang OpenTV opneemt, is er altijd een knop om dat te stoppen. “{Reset}” brengt alles terug."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "Twee, drie of vier zenders op één scherm. Hoeveel, hangt af van het ap
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "geluid audio welke zender horen wisselen tegel focus andere"
+msgid "audio sound tile focus pin keep fix"
+msgstr "geluid audio welke zender horen wisselen tegel focus andere vastzetten vasthouden blijven"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "De gemarkeerde"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "Het geluid komt van de zender met het kader. Verplaats het kader met de pijltjesknoppen, of tik op een ander beeld."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "Het geluid komt van de zender met het kader. Verplaats het kader met de pijltjesknoppen, of tik op een ander beeld. “{Pin sound to this channel}” in het menu van een beeld houdt het geluid daar terwijl je rondkijkt, “{Let sound follow focus}” maakt dat ongedaan."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Multiview in de speler, of “{Add to multiview}” als je een zender ingedrukt houdt"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "raster tegels indelen groot klein wisselen vakken mozaiek"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "raster tegels indelen groot klein wisselen vakken mozaiek verdelen 60 70 naast boven elkaar"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "De indeling"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "Raster van vier"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "Twee zenders staan naast elkaar, van drie is er één groot en zijn er twee klein, vier vormen een raster. Bij “{Arrange}” vind je meer indelingen, elk met een tekeningetje."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "Twee zenders staan naast elkaar, en van drie is de eerste groot en zijn de andere klein. Bij vier kies je: een raster, of een grote en drie kleine."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "Raster van vier; één groot, drie klein"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "Twee zenders: even groot, 60/40, 70/30, boven elkaar, of een kleine in de grote. Drie: even groot, of één grote en twee kleine. Vier: een raster, of één grote en drie kleine."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK opent het menu ervoor, of houd op een telefoon een beeld ingedrukt. In hetzelfde menu staan “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” en “{Remove from multiview}”."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip beeld-in-beeld klein venster hoek verplaatsen verslepen grootte"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "Een klein beeld in het grote"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Eén zender vult het scherm, de andere staat klein in een hoek. Sleep hem naar een plek waar hij niet in de weg zit. Met een afstandsbediening druk je bij het kleine beeld op Menu: de pijltjes verplaatsen het, Menu verandert de grootte en OK laat het daar staan. Sla je de multiview op, dan onthoudt die de plek."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Sneltoetsen op de afstandsbediening"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK opent het menu van een beeld. Al het andere gaat zo sneller:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "OK ingedrukt houden: dit beeld wordt het grote, of alle beelden worden weer even groot."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Omhoog ingedrukt houden: deze zender vult het scherm. Houd Omhoog nog een keer ingedrukt om terug te gaan."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Links ingedrukt houden: hier een andere zender neerzetten. CH+ en CH− gaan meteen naar de volgende of de vorige."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Rechts ingedrukt houden: een zender toevoegen."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menu: de beelden indelen, of het kleine verplaatsen."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "Toont de balk met de knoppen. Biedt OpenTV een betere kopie van een zend
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Afstandsbediening of toetsenbord, tijdens het kijken"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Wat Menu en het ingedrukt houden van OK doen, bepaal je zelf, zie <a>{Remote buttons}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "het adres en wachtwoord van je NAS, als je er een instelt"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "zenders, films, series en de gids"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "de zenders en programma’s van de tuner in je tv, als je OpenTV die laat lezen"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dns
@@ -33,6 +34,7 @@ import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Storage
+import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.DoneAll
@@ -57,6 +59,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.opentv.R
 import app.opentv.ui.ScreenHeader
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import app.opentv.core.AppSettings
+import app.opentv.data.antenna.Antenna
+import app.opentv.ui.OnOffSwitch
 
 /**
  * The one settings entry point. Every other settings surface is reached from here, so there is
@@ -83,8 +92,19 @@ fun SettingsHubScreen(
     onOpenAbout: () -> Unit,
     onBack: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val appMode by AppSettings.get(context).appMode.collectAsState()
+    val takesTuner = remember { Antenna.possible(context) }
+    var antenna by rememberSaveable { mutableStateOf(false) }
+    if (antenna) {
+        AntennaScreen { antenna = false }
+        return
+    }
     val entries = listOfNotNull(
         HubEntry(Icons.Filled.Dns, stringResource(R.string.settings_providers_title), stringResource(R.string.settings_providers_subtitle), onOpenProviders),
+        if (takesTuner && appMode == AppSettings.AppMode.TV) {
+            HubEntry(Icons.Filled.SettingsInputAntenna, stringResource(R.string.antenna_title), stringResource(R.string.antenna_subtitle), { antenna = true })
+        } else null,
         HubEntry(Icons.Filled.Extension, stringResource(R.string.settings_addons_title), stringResource(R.string.settings_addons_subtitle), onOpenAddons),
         HubEntry(Icons.Filled.LiveTv, stringResource(R.string.settings_guide_title), stringResource(R.string.settings_guide_subtitle), onOpenGuide),
         HubEntry(Icons.Filled.GridView, stringResource(R.string.common_channels), stringResource(R.string.settings_channels_subtitle), onOpenChannels),
@@ -121,18 +141,20 @@ fun SettingsHubScreen(
     }
 }
 
-private data class HubEntry(
+internal data class HubEntry(
     val icon: ImageVector,
     val title: String,
     val subtitle: String,
     val onClick: () -> Unit,
+    /** Whether it is on, for a row that is a switch and leads nowhere. */
+    val checked: Boolean? = null,
 )
 
 @Composable
-private fun HubRow(entry: HubEntry) {
+internal fun HubRow(entry: HubEntry, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(14.dp))
@@ -144,7 +166,10 @@ private fun HubRow(entry: HubEntry) {
                 if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(14.dp))
                 else Modifier,
             )
-            .clickable(onClick = entry.onClick)
+            .then(
+                if (entry.checked == null) Modifier.clickable(onClick = entry.onClick)
+                else Modifier.toggleable(entry.checked, role = Role.Switch) { entry.onClick() },
+            )
             .padding(horizontal = 18.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -163,12 +188,16 @@ private fun HubRow(entry: HubEntry) {
                 color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer
                 else MaterialTheme.colorScheme.onSurface,
             )
-            Text(
+            if (entry.subtitle.isNotEmpty()) Text(
                 entry.subtitle,
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                 else MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        if (entry.checked != null) {
+            Spacer(Modifier.width(16.dp))
+            OnOffSwitch(checked = entry.checked, onCheckedChange = null)
         }
     }
 }

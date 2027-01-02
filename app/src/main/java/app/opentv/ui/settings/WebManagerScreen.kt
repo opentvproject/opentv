@@ -17,7 +17,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +43,7 @@ import app.opentv.R
 import app.opentv.pairing.ManagerServer
 import app.opentv.pairing.QrCodes
 import app.opentv.ui.WebManagerViewModel
+import app.opentv.ui.isCompactWidth
 
 /**
  * "Manage your channels from your phone or laptop."
@@ -96,20 +99,18 @@ fun WebManagerScreen(
 }
 
 @Composable
-private fun Listening(session: ManagerServer.Session, onBack: () -> Unit) {
+internal fun Listening(session: ManagerServer.Session, onBack: () -> Unit) {
     // Generated once per session — encoding is not free and the content does not change.
     val qr = remember(session.url) { QrCodes.render(session.url, QR_SIZE_PX) }
+    val upright = isCompactWidth()
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(48.dp),
-    ) {
+    val codeAndWords = @Composable {
         if (qr != null) {
             Image(
                 bitmap = qr.asImageBitmap(),
                 contentDescription = stringResource(R.string.webmanager_qr_desc),
                 modifier = Modifier
-                    .size(300.dp)
+                    .size(if (upright) 220.dp else 300.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Color.White)
                     .padding(12.dp),
@@ -147,6 +148,17 @@ private fun Listening(session: ManagerServer.Session, onBack: () -> Unit) {
             OutlinedButton(onClick = onBack) { Text(stringResource(R.string.common_done)) }
         }
     }
+
+    // Beside the code, the words would be beyond the edge of an upright phone.
+    if (upright) Column(
+        Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) { codeAndWords() }
+    else Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(48.dp),
+    ) { codeAndWords() }
 }
 
 private const val QR_SIZE_PX = 600

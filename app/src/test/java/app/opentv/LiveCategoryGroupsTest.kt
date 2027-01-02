@@ -9,10 +9,13 @@ import android.app.Application
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings
+import app.opentv.data.antenna.ANTENNA_ID
+import app.opentv.data.antenna.Antenna
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.Category
 import app.opentv.data.model.StreamKind
 import app.opentv.data.repo.liveGroupKey
+import app.opentv.data.repo.liveGroupLabel
 import app.opentv.data.repo.migrateLiveHiddenCategories
 import app.opentv.data.repo.offLiveGroupKeys
 import app.opentv.testing.TestCatalog
@@ -81,6 +84,15 @@ class LiveCategoryGroupsTest {
 
         val bothOff = setOf(AppSettings.categoryKey(1L, "10"), AppSettings.categoryKey(2L, "77"))
         assertThat(offLiveGroupKeys(bothOff, listOf(sports1, sports2, news1))).containsExactly(sportsKey)
+    }
+
+    @Test
+    fun `a TV tuner's category is the same whatever it is called, and no other TV's business`() {
+        val tuner = Category(id = Antenna.CATEGORY, sourceId = ANTENNA_ID, name = "TV tuner HD", kind = StreamKind.LIVE)
+        assertThat(liveGroupKey(tuner.copy(name = "TV-Tuner"))).isEqualTo(liveGroupKey(tuner))
+        assertThat(liveGroupKey(tuner)).isNotEqualTo(liveGroupKey(tuner.copy(sourceId = 1L)))
+        assertThat(liveGroupLabel(tuner)).isEqualTo("TV tuner HD")
+        assertThat(offLiveGroupKeys(setOf(AppSettings.categoryKey(ANTENNA_ID, Antenna.CATEGORY)), listOf(tuner, news1))).isEmpty()
     }
 
     @Test

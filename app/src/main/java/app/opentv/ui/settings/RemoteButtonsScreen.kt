@@ -46,12 +46,14 @@ import app.opentv.core.ServiceLocator
 import app.opentv.ui.ScreenHeader
 import app.opentv.ui.channels.RecordActionRow
 
-/** Settings → Live TV → Remote buttons: what up, down, left and right do in full-screen live TV. */
+/** Settings → Live TV → Remote buttons: short and long presses in full-screen live TV. */
 @Composable
 fun RemoteButtonsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val settings = remember { ServiceLocator.get(context).settings }
     val actions by settings.playerButtons.collectAsState()
+    val holds by settings.playerHolds.collectAsState()
+    var holding by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf<PlayerButton?>(null) }
 
     Column(
@@ -68,13 +70,18 @@ fun RemoteButtonsScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             ButtonsNote(stringResource(R.string.buttons_note))
-            for (button in PlayerButton.entries) {
+            for (button in PlayerButton.entries.filterNot { it == PlayerButton.OK }) {
                 val action = actions[button] ?: button.defaultAction
                 RecordActionRow(
                     "${stringResource(button.label())}: ${action.label()}",
-                ) { choosing = button }
+                ) { holding = false; choosing = button }
             }
             ButtonsNote(stringResource(R.string.buttons_controls_note))
+            for (button in PlayerButton.entries) {
+                val label = stringResource(R.string.buttons_hold, stringResource(button.label()))
+                val action = holds[button]?.label() ?: stringResource(R.string.buttons_normal)
+                RecordActionRow("$label: $action") { holding = true; choosing = button }
+            }
             OutlinedButton(onClick = settings::resetPlayerButtons) { Text(stringResource(R.string.settings_size_reset)) }
             Spacer(Modifier.height(24.dp))
         }
@@ -82,9 +89,14 @@ fun RemoteButtonsScreen(onBack: () -> Unit) {
 
     choosing?.let { button ->
         ActionDialog(
-            button = button,
-            selected = actions[button] ?: button.defaultAction,
-            onSelect = { settings.setPlayerButton(button, it); choosing = null },
+            title = if (holding) stringResource(R.string.buttons_hold, stringResource(button.label()))
+                else stringResource(button.label()),
+            holding = holding,
+            selected = if (holding) holds[button] else actions[button] ?: button.defaultAction,
+            onSelect = {
+                if (holding) settings.setPlayerHold(button, it) else if (it != null) settings.setPlayerButton(button, it)
+                choosing = null
+            },
             onDismiss = { choosing = null },
         )
     }
@@ -92,9 +104,10 @@ fun RemoteButtonsScreen(onBack: () -> Unit) {
 
 @Composable
 private fun ActionDialog(
-    button: PlayerButton,
-    selected: PlayerAction,
-    onSelect: (PlayerAction) -> Unit,
+    title: String,
+    holding: Boolean,
+    selected: PlayerAction?,
+    onSelect: (PlayerAction?) -> Unit,
     onDismiss: () -> Unit,
 ) {
     // Open on the current choice: the list is longer than the dialog on most TVs.
@@ -110,17 +123,18 @@ private fun ActionDialog(
                 .padding(20.dp),
         ) {
             Text(
-                stringResource(button.label()),
+                title,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(Modifier.height(12.dp))
             // Takes what height is left, so Cancel stays on screen at the larger interface sizes.
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                for (action in PlayerAction.entries) {
+                val options = if (holding) listOf(null) + PlayerAction.entries else PlayerAction.entries
+                for (action in options) {
                     val isSelected = action == selected
                     RecordActionRow(
-                        action.label(),
+                        action?.label() ?: stringResource(R.string.buttons_normal),
                         primary = isSelected,
                         modifier = Modifier
                             .then(if (isSelected) Modifier.focusRequester(selectedFocus) else Modifier)
@@ -145,6 +159,8 @@ private fun PlayerButton.label(): Int = when (this) {
     PlayerButton.DOWN -> R.string.buttons_down
     PlayerButton.LEFT -> R.string.buttons_left
     PlayerButton.RIGHT -> R.string.buttons_right
+    PlayerButton.OK -> R.string.buttons_ok
+    PlayerButton.MENU -> R.string.buttons_menu
 }
 
 @Composable

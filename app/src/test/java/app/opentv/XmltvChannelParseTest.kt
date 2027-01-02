@@ -48,6 +48,33 @@ class XmltvChannelParseTest {
     }
 
     @Test
+    fun `shared times preserve offsets and survive replacement during a large import`() = runBlocking<Unit> {
+        val starts = buildList {
+            add("20270101100000 +1100")
+            add("20270101100000 -0400")
+            add("20270101100000 +1100")
+            add("20270101100000" + " ".repeat(40) + "+1100")
+            repeat(720) { minute ->
+                val hhmm = (minute / 60 * 100 + minute % 60).toString().padStart(4, '0')
+                add("20270101${hhmm}00 Z")
+            }
+            add("20270101100000 +1100")
+        }
+        val result = parse(buildString {
+            append("<tv>")
+            for (start in starts) {
+                append("""<programme channel="a" start="$start"><title>News</title></programme>""")
+            }
+            append("""<programme channel="a" start="invalid"/><programme channel="a" start="invalid"/>""")
+            append("</tv>")
+        })
+
+        assertThat(result.stats.skippedProgrammes).isEqualTo(2)
+        assertThat(result.programmes.map { it.startUtcMillis })
+            .containsExactlyElementsIn(starts.map { XmltvParser.parseXmltvTime(it) }).inOrder()
+    }
+
+    @Test
     fun `reads display names from a plain guide`() = runBlocking<Unit> {
         val result = parse(
             """

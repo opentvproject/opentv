@@ -90,4 +90,13 @@ class GuidePreviewPolicyTest {
             ),
         )
     }
+
+    @Test
+    fun guideReturnFindsTheRowItWasChosenByWhenAnotherCopyIsOn() {
+        val rows = listOf(setOf(10L), setOf(42L), setOf(99L))
+        assertEquals(1, GuidePreviewPolicy.returningRowIndex(currentChannelId = 7L, chosenChannelId = 42L, rowChannelIds = rows))
+        // What is on comes first.
+        assertEquals(2, GuidePreviewPolicy.returningRowIndex(currentChannelId = 99L, chosenChannelId = 42L, rowChannelIds = rows))
+        assertNull(GuidePreviewPolicy.returningRowIndex(currentChannelId = 0L, chosenChannelId = 0L, rowChannelIds = rows))
+    }
 }

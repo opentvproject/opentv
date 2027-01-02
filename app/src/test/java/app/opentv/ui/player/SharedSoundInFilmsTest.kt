@@ -11,8 +11,13 @@ import android.media.AudioManager
 import android.media.AudioManager.AUDIOFOCUS_GAIN
 import android.media.AudioManager.AUDIOFOCUS_LOSS
 import android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
+import android.os.SystemClock
+import android.view.KeyEvent
+import android.view.KeyEvent.KEYCODE_BACK
+import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_DPAD_LEFT
 import android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+import android.view.KeyEvent.KEYCODE_MENU
 import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
@@ -104,6 +109,15 @@ class SharedSoundInFilmsTest {
 
     @Test
     fun `in Multiview the sound moves from tile to tile without being let go of`() {
+        checkMultiviewSound(MultiviewLayout.SIDE_BY_SIDE)
+    }
+
+    @Test
+    fun `switching sound between main picture and inset keeps both streams open`() {
+        checkMultiviewSound(MultiviewLayout.PIP_LARGE)
+    }
+
+    private fun checkMultiviewSound(layout: MultiviewLayout) {
         runBlocking {
             graph.database.sources().insert(Source(id = 1, name = "Test", kind = SourceKind.M3U, url = server.url))
             graph.database.categories().upsertAll(listOf(Category("b", 1, "Bulletins", StreamKind.LIVE)))
@@ -116,10 +130,40 @@ class SharedSoundInFilmsTest {
                 },
             )
         }
-        MultiviewStore.get(context).saveLast(MultiviewState(listOf(1, 2), MultiviewLayout.SIDE_BY_SIDE, focused = 0))
+        MultiviewStore.get(context).saveLast(MultiviewState(listOf(1, 2), layout, focused = 0))
         screen.show { MultiviewScreen(onOpenChannel = {}, onBack = {}) }
         screen.until("both channels") { server.open.get() == 2 && android.lastAudioFocusRequest != null }
         val asked = android.lastAudioFocusRequest
+
+        if (layout == MultiviewLayout.PIP_LARGE) {
+            val store = MultiviewStore.get(context)
+            screen.key(KEYCODE_DPAD_RIGHT)
+            screen.key(KEYCODE_MENU)
+            screen.key(KEYCODE_MENU)
+            val original = store.last()
+            fun holdOK() {
+                val start = SystemClock.uptimeMillis()
+                val window = screen.activity.window.decorView
+                window.dispatchKeyEvent(KeyEvent(start, start, KeyEvent.ACTION_DOWN, KEYCODE_DPAD_CENTER, 0))
+                window.dispatchKeyEvent(KeyEvent(start, start + 600, KeyEvent.ACTION_DOWN, KEYCODE_DPAD_CENTER, 1))
+                window.dispatchKeyEvent(KeyEvent(start, start + 650, KeyEvent.ACTION_UP, KEYCODE_DPAD_CENTER, 0))
+                screen.settle()
+            }
+            screen.key(KEYCODE_DPAD_LEFT)
+            screen.key(KEYCODE_BACK)
+            assertThat(store.last()).isEqualTo(original)
+            screen.key(KEYCODE_MENU)
+            screen.key(KEYCODE_DPAD_LEFT)
+            screen.key(KEYCODE_DPAD_CENTER)
+            assertThat(store.last().position).isNotNull()
+            assertThat(store.last().focused).isEqualTo(1)
+            assertThat(server.open.get()).isEqualTo(2)
+            holdOK()
+            assertThat(store.last().channelIds).containsExactly(2L, 1L).inOrder()
+            assertThat(store.last().focused).isEqualTo(0)
+            assertThat(store.last().layout).isEqualTo(MultiviewLayout.PIP_LARGE)
+            assertThat(server.open.get()).isEqualTo(2)
+        }
 
         screen.key(KEYCODE_DPAD_RIGHT)
         assertThat(android.lastAudioFocusRequest).isSameInstanceAs(asked)
@@ -130,6 +174,21 @@ class SharedSoundInFilmsTest {
         assertThat(server.open.get()).isEqualTo(2)
         screen.key(KEYCODE_DPAD_LEFT)
         assertThat(android.lastAudioFocusRequest).isNotSameInstanceAs(asked)
+
+        // Pinning keeps sound with the original channel while the cursor visits the other one.
+        val regained = android.lastAudioFocusRequest
+        screen.key(KEYCODE_DPAD_CENTER)
+        screen.press("Pin sound to this channel")
+        val first = screen.boundsOf("Sound pinned").center.x
+        screen.key(KEYCODE_DPAD_RIGHT)
+        assertThat(screen.boundsOf("Sound pinned").center.x).isEqualTo(first)
+        assertThat(android.lastAudioFocusRequest).isSameInstanceAs(regained)
+        screen.key(KEYCODE_DPAD_CENTER)
+        screen.press("Let sound follow focus")
+        screen.key(KEYCODE_DPAD_CENTER)
+        screen.press("Pin sound to this channel")
+        assertThat(screen.boundsOf("Sound pinned").center.x).isGreaterThan(first)
+        assertThat(server.open.get()).isEqualTo(2)
 
         screen.show {}
         assertThat(android.lastAbandonedAudioFocusRequest).isNotNull()

@@ -663,7 +663,8 @@ class CastManager(
         // Lets go of what was on before asking for this: they may have to share one tuner.
         address = null
         val opened = if (request.served == null) ServedStream.Opened(request.rawUrl) else try {
-            request.served.open(converted, afresh)
+            // A television gives up long before it is clear that a server is gone.
+            request.served.open(converted, afresh || request.served.elsewhere)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -677,7 +678,7 @@ class CastManager(
             upstreamHeaders = spec.requestHeaders(request.defaultUserAgent),
             advertisedHost = self,
             port = port,
-            renew = request.served?.let { served -> { asking -> runBlocking { renewed(asking, served, converted, request.defaultUserAgent) } } },
+            renew = request.served?.let { served -> { asking, failed -> runBlocking { renewed(asking, served, converted, failed, request.defaultUserAgent) } } },
             tv = device.dlna,
             startSeconds = if (request.live) 0.0 else request.startMillis / 1000.0,
             texts = texts,
@@ -687,11 +688,13 @@ class CastManager(
     }
 
     /** Where the channel is to be had now, for the relay whose connection to it has ended. */
-    private suspend fun renewed(asking: CastRelay, served: ServedStream, converted: Boolean, userAgent: String): CastRelay.Upstream? {
+    private suspend fun renewed(
+        asking: CastRelay, served: ServedStream, converted: Boolean, failed: Boolean, userAgent: String,
+    ): CastRelay.Upstream? {
         val here = checkNotNull(scope.coroutineContext[ContinuationInterceptor])
         // What has stopped working is let go of first: the server may have only one tuner.
         withContext(here) { if (relay === asking) address = null }
-        val from = served.open(converted, afresh = true)?.url ?: return null
+        val from = served.again(converted, failed)?.url ?: return null
         withContext(here) { if (relay === asking) address = from }
         val spec = StreamSpec.parse(from)
         return CastRelay.Upstream(spec.url, spec.requestHeaders(userAgent))

@@ -6,6 +6,7 @@
 package app.opentv.data.repo
 
 import app.opentv.core.AppSettings
+import app.opentv.data.antenna.ANTENNA_ID
 import app.opentv.data.model.Category
 import app.opentv.data.parser.ChannelNameNormalizer
 
@@ -14,22 +15,32 @@ import app.opentv.data.parser.ChannelNameNormalizer
  * bundle. Codec variants of one channel group ("UK| GENERAL HD" and "UK| GENERAL RAW") share it.
  */
 fun liveGroupKey(category: Category): String =
-    ChannelNameNormalizer.normalize(category.name).groupKey.ifEmpty { category.id }
+    if (category.sourceId == ANTENNA_ID) TUNER_KEY else ChannelNameNormalizer.normalize(category.name).groupKey.ifEmpty { category.id }
+
+/**
+ * The TV tuner's category goes by this, whatever it is called. Its name is in the app's language: by that, a lock would be off
+ * as soon as the language is changed. No folded name has a colon in it.
+ */
+private const val TUNER_KEY = "tv:tuner"
 
 /**
  * What [liveGroupKey] was up to 0.15.8, when it knew the letters a to z and no others: `ru` for
  * "RU| НОВОСТИ", the provider's number for "НОВОСТИ". The viewer's stored choices can still go by it.
  */
 fun formerLiveGroupKey(category: Category): String =
-    ChannelNameNormalizer.normalize(category.name).formerKey.ifEmpty { category.id }
+    if (category.sourceId == ANTENNA_ID) TUNER_KEY else ChannelNameNormalizer.normalize(category.name).formerKey.ifEmpty { category.id }
+
+/** What the entry of a list of categories is called for which [category] stands: without the country, and without HD or RAW. */
+fun liveGroupLabel(category: Category): String =
+    if (category.sourceId == ANTENNA_ID) category.name else ChannelNameNormalizer.normalize(category.name).baseName
 
 /**
  * The Live TV groups the user has switched off, as group keys. A group counts only when every provider
  * category folded into it is off. This is the form a sync bundle carries, because a source id means
- * nothing on another device but a group name does.
+ * nothing on another device but a group name does. A TV's own tuner is that TV's business.
  */
 fun offLiveGroupKeys(off: Set<String>, live: List<Category>): List<String> =
-    live.groupBy { liveGroupKey(it) }
+    live.filter { it.sourceId != ANTENNA_ID }.groupBy { liveGroupKey(it) }
         .filter { (_, members) -> members.all { AppSettings.categoryKey(it.sourceId, it.id) in off } }
         .keys
         .toList()

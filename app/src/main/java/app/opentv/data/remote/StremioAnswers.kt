@@ -123,6 +123,7 @@ internal object StremioAnswers {
             number = entry.text("episode", "number")?.toIntOrNull(),
             releasedAtMillis = entry.text("released", "firstAired")?.let(::moment),
             plot = entry.text("overview", "description"),
+            picture = entry.address("thumbnail"),
             streams = if (entry["streams"] is JsonArray) streams(entry, null).playable.ifEmpty { null } else null,
         )
     }

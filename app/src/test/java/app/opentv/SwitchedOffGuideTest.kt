@@ -149,6 +149,28 @@ class SwitchedOffGuideTest {
     }
 
     @Test
+    fun `with no names the provider and chosen ids still work and old guesses are forgotten`() = runBlocking<Unit> {
+        val rows = db.channels().allForMatching().associateBy { it.name }
+        val harbour = rows.getValue("Harbour One")
+        val bay = rows.getValue("Bay Two")
+        assertThat(matches().values.filterNotNull()).hasSize(2)
+        db.channels().upsertAll(listOf(harbour.copy(epgChannelId = "harbour.kept")))
+        db.channels().setEpgOverride(bay.id, "bay.switched")
+        db.epgAliases().deleteForFeed(kept)
+        db.epgAliases().deleteForFeed(switched)
+
+        assertThat(epg.runMatcher()).isEqualTo(2 to 2)
+        assertThat(matches().values.filterNotNull()).isEmpty()
+        assertThat(db.channels().byId(harbour.id)?.epgChannelId).isEqualTo("harbour.kept")
+        assertThat(db.channels().byId(bay.id)?.epgOverrideId).isEqualTo("bay.switched")
+        assertThat(switch(switched, false)).isEqualTo(1 to 2)
+
+        guide(kept, "bay.kept", "Bay Two")
+        assertThat(epg.runMatcher()).isEqualTo(2 to 2)
+        assertThat(matches()["Bay Two"]).isEqualTo("bay.kept")
+    }
+
+    @Test
     fun `removing a guide matches its channels again`() = runBlocking<Unit> {
         guide(kept, "bay.kept", "Bay Two")
         epg.runMatcher()

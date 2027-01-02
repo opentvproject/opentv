@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "フルHDのテレビなら4チャンネルではなく8チャンネルを表示し、説明文は最大6行です。"
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "見た目を好みに"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "一度に見える時間は2・3・4時間から選べます。番組名を長く出したり、現在時刻に線を引いたり、ロゴのあり・なしも自由です。"
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "視聴中のチャンネルは番組表の隅で再生されます。代わりに選択中の項目を映すことも（音声あり・なし）、オフにすることもできます。"
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "最大4画面"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "チャンネルを並べ、音を聞くものを選び、1つを大きくしたり戻したりできます。"
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "チャンネルを左右や上下に並べたり、大きな映像の中に小さく出したりできます。どれの音を聞くかも選べます。"
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "複数の画質があれば選べます。映像は全体表示、画面いっぱい、引き伸ばしから選べます。"
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "リモコンの矢印ボタン"
+msgid "Your remote’s buttons"
+msgstr "リモコンのボタン"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "全画面で、上下左右のボタンに早戻しや早送りなど別の働きを割り当てられます。"
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "全画面での矢印ボタンとメニューボタンの働きを、短押しと長押しで別々に変えられます。映像の上に出すボタンも選べます。"
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "ご自身の映画とTV番組を、今ある視聴済みの印もその�
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "アンテナやケーブルのチャンネル。チューナーは自動で見つかります。"
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "テレビ内蔵のチューナー"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "新機能：お使いのテレビやボックスに、アンテナ、ケーブル、衛星放送のチューナーがあるか、対応するUSBチューナーをつないであれば、そのチャンネルが番組表に加わります。"
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "1画面で複数チャンネルを見られますか？"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "はい、<a>{Multiview}</a>で最大4つ。数は端末と、プロバイダーが許可する接続数によります。"
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "アンテナ、ケーブル、衛星放送のテレビも見られますか？"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "はい、チューナーがあれば見られます。ネットワーク上の<a1>HDHomeRun</a1>なら、どの端末でも使えます。テレビやボックスにチューナーがあるか、対応するUSBチューナーをつないであれば、「<a2>{TV tuner}</a2>」をご覧ください。チャンネルは、ほかのチャンネルと一緒に番組表に並びます。"
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "プロバイダーの同時接続が1つまでです。どう設定すればいいですか？"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes ログイン サーバー URL ユーザー名 パスワー�
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "多くのプロバイダーが送ってくるログイン情報で、サーバーアドレス、ユーザー名、パスワードです。プロバイダーから届いた1行を丸ごと貼り付けてもかまいません。必要な部分をOpenTVが取り出します。"
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "同じログインで使えるサーバーがプロバイダーから複数案内されている場合は、スペースで区切ってすべて入力してください。1台が応答しなくなると、OpenTVは別のサーバーに切り替えます。プロバイダーは1つのままで、一覧も番組表も1つです。"
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "見逃し配信の開始時刻がずれる、または何も見つから
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Xtreamのプロバイダーはたいてい自動で伝えます。プレイリストでは入力が必要な場合があります。"
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "アンテナ、ケーブル、衛星放送のチャンネルが、ほかと同じ番組表に並びます。チューナーのあるテレビとボックス、または対応するUSBチューナーをつないだ場合に使えます。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s usb アンテナ 地デジ 地上波 衛星放送 ケーブルテレビ 内蔵チューナー"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>テレビ</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "テレビがすでに見つけたチャンネルを取り込みます。まだ1つもなければ、「{Scan for channels}」でテレビ本体のチャンネル検索が開きます。"
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "チューナーがAndroidに対応している必要があります。OpenTVに独自のドライバーはありません。これらのチャンネルは、録画、キャスト、マルチビューには使えません。すべて新しい機能で、USBチューナーではまだ誰も試していません。うまく動かないときは、<a>お知らせください</a>。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg 番組表が出ない 番組情報がない 空白 番組名 更新 アンテナ"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>テレビ</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "これらのチャンネルを、名前と地域をもとに番組表から探します。放送中と次の番組だけでなく、その先までわかるようになります。候補は、確認してから反映されます。"
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "番組の情報は届いても、チャンネル名が届かないテレビもあります。その場合は「{Find channel names}」で、名前の候補も出せます。どちらにも、これらのチャンネルが載った<a>番組表</a>が必要です。"
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "「+1」のチャンネル <em>テレビ</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "オフ"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "別のチャンネルを1時間遅れで流すチャンネルには、番組表がないことがよくあります。ここで元のチャンネルの番組表を、同じように1時間遅らせて使えます。"
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>テレビ</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "メニューで1分間何も押さないと、OpenTVが音を出さずにチャンネルを順に回り、番組情報を集めます。どのボタンを押しても止まります。"
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "番組表に抜けがあるとき。多くのテレビは、そのチャンネルを映している間しか番組情報を受け取れません。"
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "ほかのカテゴリにもあれば、そちらもオフにします。
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "お気に入り 星 スター 追加 favorite お気に入り登録方法 お気に入り追加 お気に入り解除 お気に入り削除 消す よく見る ブックマーク おきにいり"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "オフ"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "「{TV}」はソファからリモコンで、「{Phone / tablet}」は�
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "アプリに自分をスマホだと伝えるボックスやStickを使っているとき。"
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "初期状態"
 
@@ -3761,7 +3847,7 @@ msgstr "「{Merged & cleaned}」は、チャンネルのSD、HD、FHDのコピ�
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "「{Original playlist}」は、チャンネルが見つからないとき、各コピーを別々に見たいとき、プロバイダーの順のほうがよいときに向いています。"
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}の「{Guide}」"
 
@@ -3802,6 +3888,43 @@ msgstr "テレビなどの横長の画面で。"
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "縦向きのスマホでは何も変わりません。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "番組表 見た目 デザイン 表示時間 番組名 途中で切れる 省略 ロゴ 現在時刻 線 見にくい"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "番組表グリッドの見た目を決める専用ページです。ページ内の小さな番組表で、何が変わるかを確かめられます。"
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "「{Time across the grid}」：画面に収まるだけ、または2・3・4時間。"
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "「{Highlight current programmes}」：放送中の番組だけ色が変わります。"
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "「{Full-height time marker}」：全チャンネルを通る線で、夜の番組が今どのあたりかがわかります。"
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "「{Allow two lines for programme titles}」と「{Two-line channel names}」：長い名前が途中で切れにくくなります。"
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "「{Show channel logos}」：ロゴのあり・なし。"
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "「{High-contrast focus outline}」：テレビで、選択中の項目をはっきりした枠で囲みます。"
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "放送中の番組の強調、番組名の2行表示、ロゴはオン、ほかはオフです。「{Reset}」でこの状態に戻ります。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "これから通知されるリマインダーの一覧で、それぞれ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "ボタン割り当て 十字キー 矢印キー 方向キー カスタマイズ ショートカット チャンネルが勝手に変わる リモコン設定 ボタン設定 ボタン変更 キー設定 カーソルキー 誤操作 押し間違い"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "ボタン割り当て 十字キー 矢印キー 方向キー カスタマイズ ショートカット チャンネルが勝手に変わる リモコン設定 ボタン設定 ボタン変更 キー設定 カーソルキー 誤操作 押し間違い 長押し メニューボタン 決定ボタン"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}、{Down}、{Left}、{Right} <em>リモコン</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}、{Down}、{Left}、{Right}、{Menu}、{OK} <em>リモコン</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "下をご覧ください"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "ライブチャンネルを全画面で表示中の、4つの矢印ボタンの働きです。"
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "ライブチャンネルを全画面で表示中の、これらのボタンの働きです。長押しには、短押しとは別の働きを割り当てられます。"
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}、{Next in the list}、{Channels}、{Quality}、{Show controls}、{Rewind}、{Forward}、{Last channel}、再生／一時停止、{Info}、{Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "上は前のチャンネル、下は次のチャンネル、左はチャンネル一覧、右は「{Quality}」を開きます。「{Reset}」でこの状態に戻ります。"
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "上は前のチャンネル、下は次のチャンネル、左はチャンネル一覧、右は「{Quality}」、メニューは「{Info}」を開きます。長押ししても働きは同じです。「{Reset}」でこの状態に戻ります。"
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OKは常に操作バーを表示し、「戻る」は常に戻ります。ほかの画面では、矢印はこれまでどおり動きます。"
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "OKの短押しは常に操作バーを表示し、「戻る」は常に戻ります。ほかの画面では、ボタンはこれまでどおり動きます。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "プレーヤー プレイヤー ツールバー 操作バー ボタン 順番 並べ替え 非表示 消す"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "ライブチャンネルの上に出すボタンと、その順番です。「{Edit}」でボタンを隠したり、移動したりできます。リモコンなら、ボタンの上でOKを押し、矢印で動かして、もう一度OKを押す方法もあります。"
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "一時停止とライブに戻るボタンは隠せません。また、OpenTVの録画中は、録画を止めるボタンが必ず表示されます。「{Reset}」ですべて元に戻ります。"
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "1画面に2～4チャンネル。数は端末のメモリと映像チッ
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "音声 音 どれ 選択 フォーカス 音を切り替え"
+msgid "audio sound tile focus pin keep fix"
+msgstr "音声 音 どれ 選択 フォーカス 音を切り替え 音声固定 音を固定 固定解除"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "枠の付いた画面"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "枠の付いたチャンネルの音が出ます。矢印ボタンで枠を移動するか、別の映像をタップします。"
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "枠の付いたチャンネルの音が出ます。矢印ボタンで枠を移動するか、別の映像をタップします。映像のメニューで「{Pin sound to this channel}」を選ぶと、枠を動かしても音はそのチャンネルのままです。「{Let sound follow focus}」で元に戻ります。"
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "プレーヤーの「マルチビュー」、またはチャンネル長押しの「{Add to multiview}」"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "グリッド 分割 配置 大きく 小さく 入れ替え 4画面 画面の配置"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "グリッド 分割 配置 大きく 小さく 入れ替え 4画面 画面の配置 60 70 2画面 左右に並べる 上下に並べる"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "レイアウト"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "4分割"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "2チャンネルは左右に並び、3チャンネルは大1つと小2つ、4チャンネルはグリッドになります。「{Arrange}」にはほかの並べ方もあり、それぞれに小さな図が付いています。"
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "2チャンネルは左右に、3つは最初が大きく残りが小さく表示されます。4つは、4分割か大1・小3を選びます。"
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "4分割、大1・小3"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "2チャンネル：同じ大きさ、60/40、70/30、上下、または大きな映像の中に小さな映像。3チャンネル：同じ大きさ、または大1つと小2つ。4チャンネル：グリッド、または大1つと小3つ。"
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OKでメニューが開き、スマホでは映像を長押しします。メニューには「{Full screen}」「{Open in the player}」「{Swap with another tile}」「{Change channel}」「{Remove from multiview}」もあります。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture ピクチャーインピクチャー 小窓 子画面 ワイプ"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "大きな映像の中の小さな映像"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "1つのチャンネルが画面いっぱいに映り、もう1つは隅に小さく出ます。じゃまにならない場所までドラッグできます。リモコンなら、小さな映像の上でメニューを押します。矢印で移動、メニューで大きさの変更、OKでその場所に決まります。マルチビューを保存すると、位置も記憶されます。"
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "リモコンのショートカット"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OKで映像のメニューが開きます。ほかの操作は、次の方法のほうが早くできます："
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "OKの長押し：この映像を大きくするか、すべてを同じ大きさに戻します。"
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "上の長押し：このチャンネルを全画面にします。もう一度上を長押しすると戻ります。"
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "左の長押し：ここに別のチャンネルを入れます。CH+とCH−なら、すぐに次や前のチャンネルに変わります。"
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "右の長押し：チャンネルを追加します。"
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "メニュー：映像の配置を変えるか、小さな映像を移動します。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "ボタンのあるバーを表示します。OpenTVがチャンネルの
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "リモコンやキーボード、視聴中"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "メニューとOKの長押しの働きは自由に変えられます。「<a>{Remote buttons}</a>」をご覧ください。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "設定した場合は、NASのアドレスとパスワード"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "チャンネル、映画、TV番組、番組表"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "テレビ内蔵チューナーのチャンネルと番組（OpenTVに読み取りを許可した場合）"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

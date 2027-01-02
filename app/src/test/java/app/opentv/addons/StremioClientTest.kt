@@ -128,14 +128,17 @@ class StremioClientTest {
         addon.answers["/meta/series/tt9.json"] = """{"meta":{"id":"tt9","type":"series","name":"Nine","videos":[
             {"id":"tt9:0:1","season":0,"episode":1,"name":"Special"},
             {"id":"tt9:2:1","season":2,"number":1,"title":"Later","released":"2013-01-20T05:00:00.000Z"},
-            {"id":"tt9:1:10","season":1,"episode":"10","name":"Ten"},
-            {"id":"tt9:1:2","season":1,"episode":2,"name":"Two","firstAired":"2012-02-03"},
+            {"id":"tt9:1:10","season":1,"episode":"10","name":"Ten","thumbnail":"10.jpg","description":"About ten."},
+            {"id":"tt9:1:2","season":1,"episode":2,"name":"Two","firstAired":"2012-02-03","thumbnail":"https://p.example/2.jpg","overview":"About two."},
             {"id":"tt9:1:2","season":1,"episode":2,"name":"Two again"}, {"season":1}
         ]}}"""
         val details = client.details(addon.address, "series", "tt9")!!
         assertThat(details.isSeries).isTrue()
         assertThat(details.videos.map { it.numberedName }).containsExactly("S1E2 · Two", "S1E10 · Ten", "S2E1 · Later", "S0E1 · Special").inOrder()
         assertThat(details.videos[0].releasedAtMillis).isEqualTo(1328227200000)
+        // Only an address the picture can be had from is one.
+        assertThat(details.videos.map { it.picture }).containsExactly("https://p.example/2.jpg", null, null, null).inOrder()
+        assertThat(details.videos.map { it.plot }).containsExactly("About two.", "About ten.", null, null).inOrder()
         assertThat(details.videos[2].releasedAtMillis).isEqualTo(1358658000000)
         // An id with signs in it, and one nobody has heard of.
         assertThat(client.details(addon.address, "series", "a:b/c")).isNull()

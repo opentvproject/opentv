@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "全高清电视上一屏显示八个频道而不是四个，节目介绍最多六行。"
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "外观随你调"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "一次显示两个、三个或四个小时，标题可以更长，用一条线标出当前时间，台标可显示也可不显示。"
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "当前频道在节目单角落里播放。也可以改为跟随选中项播放（有声或无声），或干脆不播放。"
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "最多同时看四个"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "把频道并排放在一起，选择听哪一路声音，还能把其中一个放大、再缩回去。"
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "把频道左右并排、上下排列，或在大画面里放一个小画面。听哪个频道的声音由你选。"
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "有多种画质时可以选择；画面可选适应、填充或拉伸。"
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "遥控器方向键"
+msgid "Your remote’s buttons"
+msgstr "遥控器按键"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "全屏观看时，可以给上、下、左、右键安排别的功能，比如快退和快进。"
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "全屏时，可以给方向键和菜单键换个用途，短按和长按各做一件事。画面上显示哪些按钮，也由你选。"
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "你自己的电影和剧集，带原有的已看标记。Jellyfin 和 Em
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "天线或有线电视的频道。调谐器会自动发现。"
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "电视里的调谐器"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "新功能：如果你的电视或盒子带有天线、有线电视或卫星电视的调谐器，或插着它支持的 USB 调谐器，这些频道会并入节目单。"
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2779,7 +2795,7 @@ msgstr "怎么隐藏从不看的频道？"
 
 #: settings/#q-hide
 msgid "One channel: <a1>switch it off</a1>. A whole category: hold it in the guide, or untick it in <a2>the list of all categories</a2>. Everything with the same tag in front, such as a country: <a3>{Hide by prefix}</a3>. Everything in one language: <a4>{Hide by language}</a4>. All films or shows: <a5>switch off the section</a5>. Nothing is deleted, and you can bring everything back."
-msgstr "单个频道：<a1>把它关掉</a1>。整个分类：在节目单里长按它，或在<a2>全部分类列表</a2>中取消勾选。名称前带相同标签的全部内容（例如某个国家）：<a3>{Hide by prefix}</a3>。全部电影或剧集：某一种语言的全部内容：<a4>{Hide by language}</a4>。<a5>关闭该版块</a5>。不会删除任何内容，都可以找回来。"
+msgstr "单个频道：<a1>把它关掉</a1>。整个分类：在节目单里长按它，或在<a2>全部分类列表</a2>中取消勾选。名称前带相同标签的全部内容（例如某个国家）：<a3>{Hide by prefix}</a3>。某一种语言的全部内容：<a4>{Hide by language}</a4>。全部电影或剧集：<a5>关闭该版块</a5>。不会删除任何内容，都可以找回来。"
 
 #: settings/#q-missing
 msgid "A channel is missing. Where is it?"
@@ -2836,6 +2852,14 @@ msgstr "能在一个屏幕上同时看几个频道吗？"
 #: settings/#q-multiscreen
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "可以，用<a>{Multiview}</a>最多看四个。具体几个取决于你的设备，以及提供商允许的连接数。"
+
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "能看天线、有线电视或卫星电视的频道吗？"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "可以，要有调谐器。你网络里的 <a1>HDHomeRun</a1> 在每台设备上都能用。如果电视或盒子自带调谐器，或插着它支持的 USB 调谐器，请看<a2>{TV tuner}</a2>。之后，这些频道就和其他频道一起排在节目单里。"
 
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes 登录 账号 服务器地址 端口 用户名 密码 url �
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "大多数提供商发的登录方式：服务器地址、用户名和密码。如果更省事，把提供商发来的整行粘贴进去，OpenTV 会自己提取需要的部分。"
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "如果提供商为同一个登录给了多个服务器，把它们全部填上，用空格隔开。其中一个停止响应时，OpenTV 会改用另一个。它仍然是一个提供商，只有一个列表和一份节目单。"
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "回看从错误的时间开始，或什么都找不到。"
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Xtream 提供商通常会自己给出时区。用播放列表的话，可能要你手动填写。"
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "来自天线、有线电视或卫星天线的频道，和其他频道在同一个节目单里。适用于自带调谐器，或插着所支持的 USB 调谐器的电视和盒子。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s usb 天线 卫星电视 有线电视 电视棒 地面波 搜台"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>电视</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "直接采用电视已经搜到的频道。如果一个都没有，“{Scan for channels}”会打开电视自己的搜台功能。"
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android 必须支持这个调谐器：OpenTV 没有自己的驱动。这些频道不能录制、不能投屏，也不能放进多画面。这些都是新功能，还没有人用 USB 调谐器试过。如果在你那里用不了，请<a>告诉我们</a>。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg 没有节目单 节目单空白 节目单不全 节目信息缺失 无节目信息"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>电视</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "按名称和地区，在你的节目单里逐个查找这些频道，这样你看到的就不只是当前和下一个节目。找到的结果由你看过之后才生效。"
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "有些电视会提供正在播出的节目，却不提供频道名称。这时“{Find channel names}”也会给出名称建议。两者都需要一个包含这些频道的<a>节目单</a>。"
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "带 +1 的频道 <em>电视</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "关闭"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "有的频道会把另一个频道的内容晚一小时重播，这种频道往往没有节目单。在这里，可以让它沿用那个频道的节目单，同样推后一小时。"
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>电视</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "在菜单里一分钟没有按键时，OpenTV 会静音逐个打开频道，收集它们的节目信息。按任意键即可停止。"
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "节目单有缺口时：很多电视只有在播放某个频道的时候，才知道它在播什么。"
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "如果该频道在其他分类里也有，在那里也要关掉。在{Se
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "收藏 星标 favorite favourite 添加 收藏频道 怎么收藏 收藏夹 取消收藏 我的最爱 最爱 喜欢的频道 常看的频道 收藏没了 收藏不了 删除收藏 星星 打星 收藏丢失 频道"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "关闭"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "{TV}模式适合坐在沙发上用遥控器操作，{Phone / tablet}模�
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "盒子或电视棒向应用谎称自己是手机时。"
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "默认"
 
@@ -3761,7 +3847,7 @@ msgstr "“{Merged & cleaned}”把同一频道的 SD、HD 和 FHD 版本合并�
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "如果你找不到某个频道、想分别看到每个版本，或更喜欢提供商的顺序，就选“{Original playlist}”。"
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}，在“{Guide}”下"
 
@@ -3802,6 +3888,43 @@ msgstr "电视和其他宽屏幕。"
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "竖拿手机时没有任何变化。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "节目单外观 样式 显示几小时 时间线 标题太长 名称太长 显示不全 台标 颜色 对比度"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "专门用来调整节目单网格外观的页面。页面上的小节目单会显示你改了什么。"
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "“{Time across the grid}”：能放下几小时就显示几小时，或者 2、3、4 小时。"
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "“{Highlight current programmes}”：正在播出的节目有自己的颜色。"
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "“{Full-height time marker}”：一条线贯穿所有频道，让你看出今晚的节目播到哪里了。"
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "“{Allow two lines for programme titles}”和“{Two-line channel names}”：长名称不会那么快被截断。"
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "“{Show channel logos}”：显示或不显示台标。"
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "“{High-contrast focus outline}”：在电视上，给选中的项目加一圈醒目的边框。"
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "突出当前节目、标题两行和台标是开启的，其余关闭。“{Reset}”可恢复这套设置。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "尚未到时间的提醒，每个都有取消按钮。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "自定义按键 按键映射 按键设置 方向键 改键 快捷键 dpad 遥控器没反应 误触 乱跳台 换不了台 按错键 左右键 左键 上键 键位 空鼠 换台"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "自定义按键 按键映射 按键设置 方向键 改键 快捷键 dpad 遥控器没反应 误触 乱跳台 换不了台 按错键 左右键 左键 上键 键位 空鼠 换台 长按 菜单键 确定键"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}、{Down}、{Left}和{Right} <em>遥控器</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}、{Down}、{Left}、{Right}、{Menu}和{OK} <em>遥控器</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "见下文"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "直播频道全屏时四个方向键做什么。"
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "直播频道全屏时这些按键做什么。长按和短按可以做不同的事。"
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}、{Next in the list}、{Channels}、{Quality}、{Show controls}、{Rewind}、{Forward}、{Last channel}、播放／暂停、{Info}、{Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "“上”切到上一个频道，“下”切到下一个，“左”打开频道列表，“右”打开“{Quality}”。“{Reset}”可恢复这套设置。"
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "“上”切到上一个频道，“下”切到下一个，“左”打开频道列表，“右”打开“{Quality}”，“菜单”显示“{Info}”。长按和短按作用相同。“{Reset}”可恢复这套设置。"
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK 键总是显示操作栏，返回键总是返回。其他界面方向键的作用保持不变。"
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "短按 OK 键总是显示操作栏，返回键总是返回。其他界面按键的作用保持不变。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "操作栏 工具栏 控制栏 播放器按钮 按钮顺序 按钮排序 隐藏按钮 去掉按钮"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "直播频道上显示哪些按钮，以及它们的顺序。“{Edit}”可以隐藏或移动按钮。用遥控器时，也可以在按钮上按 OK，用方向键移动，再按一次 OK。"
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "暂停和回到直播的按钮不能隐藏；OpenTV 录制时，始终有一个停止录制的按钮。“{Reset}”可让一切恢复原样。"
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "两个、三个或四个频道同屏。能放几个取决于设备：由
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "声音 静音 切换声音 听哪个频道 画面焦点 多画面"
+msgid "audio sound tile focus pin keep fix"
+msgstr "声音 静音 切换声音 听哪个频道 画面焦点 多画面 固定声音 锁定声音 取消固定"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "带标记的那个"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "声音来自带边框的频道。用方向键移动边框，或点另一个画面。"
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "声音来自带边框的频道。用方向键移动边框，或点另一个画面。画面菜单里的“{Pin sound to this channel}”会让声音留在那个频道，你可以随意看看别的画面；“{Let sound follow focus}”则取消固定。"
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "播放器里的多画面，或长按频道时的“{Add to multiview}”"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "网格 布局 排列 大小画面 交换 画面布局 主画面 多画面"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "网格 布局 排列 大小画面 交换 画面布局 主画面 多画面 60 70 左右并排 上下排列 两个画面"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "布局"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "四宫格"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "两个频道左右并排，三个是一大两小，四个排成网格。“{Arrange}”里还有更多排法，每种都配有小图。"
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "两个频道并排；三个频道时第一个大，其余小。四个时可选：四宫格，或一大三小。"
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "四宫格；一大三小"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "两个频道：一样大、60/40、70/30、上下排列，或大画面里放一个小画面。三个：一样大，或一大两小。四个：网格，或一大三小。"
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "按 OK 打开它的菜单，手机上长按画面。同一菜单里还有“{Full screen}”、“{Open in the player}”、“{Swap with another tile}”、“{Change channel}”和“{Remove from multiview}”。"
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture 画中画 小窗 小窗口 子母画面"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "大画面里的小画面"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "一个频道占满屏幕，另一个缩小放在角落里。把小画面拖到不碍事的地方。用遥控器时，在小画面上按菜单键：方向键移动它，菜单键改变大小，OK 键让它留在那里。保存多画面时，位置也会一起记住。"
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "遥控器快捷键"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "按 OK 打开画面的菜单。其他操作这样更快："
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "长按 OK：这个画面变成大画面，或者全部恢复成一样大。"
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "长按“上”：这个频道占满屏幕。再次长按“上”即可返回。"
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "长按“左”：在这里换上另一个频道。CH+ 和 CH− 直接切到下一个或上一个频道。"
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "长按“右”：添加一个频道。"
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "菜单键：排列画面，或移动小画面。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "显示带按钮的操作栏。OpenTV 提示频道有更好的版本时�
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "遥控器或键盘，观看时"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "菜单键和长按 OK 做什么由你决定，见<a>{Remote buttons}</a>。"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "NAS 的地址和密码（如果你设置了）"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "频道、电影、剧集和节目单"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "电视调谐器的频道和节目（如果你允许 OpenTV 读取）"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

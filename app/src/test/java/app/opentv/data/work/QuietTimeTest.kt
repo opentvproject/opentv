@@ -15,6 +15,7 @@ import app.opentv.player.StreamsInUse
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.TestScope
@@ -51,12 +52,83 @@ class QuietTimeTest {
     }
 
     /** A guide that is switched on, with something in it until [hours] from now. */
-    private fun guideFor(hours: Int) = runBlocking {
-        val feed = graph.database.epgFeeds().insert(EpgFeed(name = "Mine", url = "http://127.0.0.1:9/guide.xml"))
+    private fun guideFor(hours: Int, synced: Boolean = true) = runBlocking {
+        val feed = graph.database.epgFeeds().insert(EpgFeed(name = "Mine", url = "http://127.0.0.1:9/guide.xml", lastSyncMillis = if (synced) 1L else 0L))
         val now = System.currentTimeMillis()
         graph.database.programmes().upsertAll(
             listOf(Programme(feedId = feed, epgChannelId = "harbour", startUtcMillis = now, endUtcMillis = now + hours * 3_600_000L, title = "News")),
         )
+    }
+
+    @Test
+    fun `during playback an automatic update lets the viewer finish navigating without a retry`() = runTest {
+        graph.settings.setLiteMode(false)
+        guideFor(hours = 30)
+        val recent = RecentInput { currentTime }
+        play()
+        QuietTime.await(graph, recent)
+        recent.record()
+        assertThat(SyncWorker.hadBetterWait(graph, 0, workDataOf(SyncWorker.KEY_BY_HAND to true), recent)).isFalse()
+        assertThat(currentTime).isEqualTo(0)
+
+        launch { delay(12_000); recent.record() }
+        assertThat(SyncWorker.hadBetterWait(graph, 0, workDataOf(), recent)).isFalse()
+        assertThat(currentTime).isEqualTo(12_000 + QuietTime.QUIET_MILLIS)
+        QuietTime.await(graph, recent)
+        assertThat(currentTime).isEqualTo(12_000 + QuietTime.QUIET_MILLIS)
+    }
+
+    @Test
+    fun `a returning preview gets time to start before the first input arrives`() = runTest {
+        graph.settings.setLiteMode(false)
+        val recent = RecentInput { currentTime }
+        recent.await(graph, openingPreview = true)
+        assertThat(currentTime).isEqualTo(0)
+
+        guideFor(hours = 30)
+        assertThat(SyncWorker.hadBetterWait(graph, 0, workDataOf(), recent)).isFalse()
+        assertThat(currentTime).isEqualTo(0)
+        recent.await(graph, openingPreview = true)
+        assertThat(currentTime).isEqualTo(QuietTime.QUIET_MILLIS)
+
+        recent.await(graph, openingPreview = false)
+        assertThat(currentTime).isEqualTo(QuietTime.QUIET_MILLIS)
+    }
+
+    @Test
+    fun `even continuous input cannot hold up an update indefinitely`() = runTest {
+        val recent = RecentInput { currentTime }
+        play()
+        recent.record()
+        backgroundScope.launch {
+            while (true) {
+                delay(5_000)
+                recent.record()
+            }
+        }
+        recent.awaitPause()
+        assertThat(currentTime).isEqualTo(RecentInput.MAX_WAIT_MILLIS)
+    }
+
+    @Test
+    fun `no playback, no guide, a hidden guide, a short guide and a first download all start immediately`() = runTest {
+        graph.settings.setLiteMode(false)
+        val recent = RecentInput { currentTime }
+        recent.record()
+        play()
+        QuietTime.await(graph, recent)
+        guideFor(hours = 30)
+        play(null)
+        QuietTime.await(graph, recent)
+        val id = graph.database.epgFeeds().enabled().single().id
+        graph.database.epgFeeds().setEnabled(id, false)
+        play()
+        guideFor(hours = 1)
+        QuietTime.await(graph, recent)
+        graph.database.epgFeeds().setEnabled(id, true)
+        guideFor(hours = 30, synced = false)
+        QuietTime.await(graph, recent)
+        assertThat(currentTime).isEqualTo(0)
     }
 
     private fun play(what: String? = "http://127.0.0.1:9/1") = StreamsInUse.set(player, what)
@@ -157,15 +229,16 @@ class QuietTimeTest {
     }
 
     @Test
-    fun `it doesn't wait at all outside of Lite mode, or with an empty guide`() = runTest {
+    fun `an idle viewer outside Lite mode and an expiring guide need no wait`() = runTest {
+        val recent = RecentInput { currentTime }
         play()
         guideFor(hours = 1)
-        QuietTime.await(graph)
+        QuietTime.await(graph, recent)
         assertThat(currentTime).isEqualTo(0)
 
         graph.settings.setLiteMode(false)
         guideFor(hours = 30)
-        QuietTime.await(graph)
+        QuietTime.await(graph, recent)
         assertThat(currentTime).isEqualTo(0)
     }
 }

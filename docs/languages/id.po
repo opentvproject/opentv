@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Delapan saluran di TV Full HD, bukan empat, dan deskripsi sampai enam baris."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "Tampilan sesuai selera"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "Dua, tiga, atau empat jam sekaligus, judul lebih panjang, garis penanda waktu, dengan atau tanpa logo."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "Saluran yang sedang Anda tonton diputar di pojok panduan. Bisa juga mengikuti baris yang disorot, dengan atau tanpa suara, atau dimatikan."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "Sampai empat sekaligus"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "Jejerkan beberapa saluran, pilih suara mana yang terdengar, dan perbesar salah satunya lalu kecilkan lagi."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "Taruh saluran berdampingan, atas dan bawah, atau yang kecil di dalam yang besar. Anda memilih sendiri suara mana yang terdengar."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "Pilih kualitas kalau ada beberapa, dan paskan, isi penuh, atau regangkan gambarnya."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "Tombol panah remote"
+msgid "Your remote’s buttons"
+msgstr "Tombol di remote Anda"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "Beri tombol atas, bawah, kiri, dan kanan fungsi lain di layar penuh, misalnya mundur dan maju."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "Beri tombol panah dan Menu fungsi lain saat layar penuh, satu untuk ditekan dan satu untuk ditahan. Pilih juga tombol mana saja yang tampil di atas gambar."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "Film dan series Anda sendiri, beserta tanda centang yang sudah ada. TV l
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "Saluran dari antena atau TV kabel Anda. Tuner-nya ditemukan otomatis."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "Tuner di TV Anda"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "Baru: kalau TV atau box Anda punya tuner untuk antena, TV kabel, atau parabola, atau dipasangi tuner USB yang didukungnya, salurannya ikut masuk ke panduan."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "Bisakah menonton beberapa saluran di satu layar?"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "Bisa, sampai empat, di <a>{Multiview}</a>. Berapa jumlahnya tergantung perangkat Anda, dan berapa koneksi yang diizinkan penyedia."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "Bisakah menonton TV dari antena, TV kabel, atau parabola?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "Bisa, dengan tuner. <a1>HDHomeRun</a1> di jaringan Anda bisa dipakai dari semua perangkat. Kalau TV atau box Anda punya tuner sendiri, atau dipasangi tuner USB yang didukungnya, buka <a2>{TV tuner}</a2>. Salurannya lalu muncul di panduan bersama semua saluran lain."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "Penyedia saya hanya mengizinkan satu koneksi. Apa yang harus diatur?"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes login tambah host port username password server url cara ip
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "Login yang paling sering dikirim penyedia: alamat server, nama pengguna, dan kata sandi. Kalau lebih mudah, tempel saja seluruh baris dari penyedia Anda, OpenTV mengambil yang dibutuhkan."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "Jika penyedia Anda memberi beberapa server untuk login yang sama, masukkan semuanya, dipisahkan dengan spasi. Jika salah satu berhenti merespons, OpenTV lanjut dengan yang lain. Tetap satu penyedia, dengan satu daftar dan satu panduan."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "Catch-up mulai di jam yang salah atau tidak menemukan apa-apa."
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Penyedia Xtream biasanya menyebutkannya sendiri. Di playlist, mungkin Anda harus mengetiknya."
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "Saluran dari antena, TV kabel, atau parabola, di panduan yang sama dengan saluran lain. Untuk TV dan box yang punya tuner sendiri, atau yang dipasangi tuner USB yang didukungnya."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s antena parabola satelit terestrial digital usb stb"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>TV</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "Mengambil saluran yang sudah ditemukan TV Anda. Kalau belum ada, “{Scan for channels}” membuka pencarian saluran bawaan TV."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android harus mengenali tuner-nya: OpenTV tidak punya driver sendiri. Saluran ini tidak bisa direkam, ditransmisikan, atau dimasukkan ke Multiview. Semuanya masih baru, dan belum ada yang mencobanya dengan tuner USB. Kalau ada yang tidak berfungsi di tempat Anda, <a>beri tahu kami</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg jadwal acara siaran kosong bolong tidak lengkap muncul antena"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>TV</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "Mencari setiap saluran ini di panduan TV Anda, menurut nama dan wilayah, supaya Anda bisa melihat lebih jauh dari acara sekarang dan berikutnya. Sarannya Anda periksa dulu, baru dipakai."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "Sebagian TV hanya memberi tahu acaranya, bukan nama salurannya. Kalau begitu, “{Find channel names}” juga menyarankan namanya. Keduanya butuh <a>panduan</a> yang memuat saluran-saluran ini."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "Saluran dengan +1 <em>TV</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "Nonaktif"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "Saluran yang mengulang siaran saluran lain satu jam kemudian sering tidak punya panduan. Di sini saluran itu bisa memakai panduan saluran aslinya, juga satu jam lebih lambat."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>TV</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "Kalau Anda tidak menekan apa pun selama satu menit di sebuah menu, OpenTV membuka saluran satu per satu tanpa suara dan mengumpulkan jadwal acaranya. Tekan tombol apa saja untuk menghentikannya."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "Panduannya bolong-bolong: banyak TV baru tahu acara sebuah saluran saat saluran itu sedang diputar."
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "Kalau saluran itu juga ada di kategori lain, matikan di sana juga. <a>{I
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "favorit favorite bintang tambah saluran kesukaan channel memasukkan tambahkan menghapus simpan tanda list pilihan"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "Nonaktif"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "{TV} disusun untuk remote dan sofa, {Phone / tablet} untuk jari Anda. Di
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "Box atau stick yang mengaku sebagai HP kepada aplikasinya."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "Awalnya"
 
@@ -3761,7 +3847,7 @@ msgstr "“{Merged & cleaned}” menggabungkan salinan SD, HD, dan FHD dari satu
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "“{Original playlist}” cocok kalau ada saluran yang tidak ketemu, kalau Anda ingin melihat setiap salinan sendiri-sendiri, atau kalau Anda lebih suka urutan dari penyedia."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, di bagian {Guide}"
 
@@ -3802,6 +3888,43 @@ msgstr "TV dan layar lebar lainnya."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "Tidak mengubah apa pun di HP yang dipegang tegak."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "tampilan panduan ubah jam lebar judul nama terpotong logo garis waktu kontras"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "Halaman tersendiri untuk tampilan kisi panduan. Panduan kecil di halaman itu memperlihatkan apa yang Anda ubah."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "“{Time across the grid}”: sebanyak jam yang muat, atau 2, 3, atau 4 jam."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "“{Highlight current programmes}”: acara yang sedang tayang punya warna sendiri."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "“{Full-height time marker}”: garis yang melintasi semua saluran menunjukkan sudah sampai mana jadwal malam itu."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "“{Allow two lines for programme titles}” dan “{Two-line channel names}”: yang panjang tidak cepat terpotong."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "“{Show channel logos}”: dengan atau tanpa logo."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "“{High-contrast focus outline}”: bingkai tegas di sekeliling pilihan yang sedang disorot, di TV."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "Sorotan untuk acara saat ini, dua baris untuk judul, dan logo menyala, sisanya mati. “{Reset}” mengembalikannya seperti ini."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "Pengingat yang masih akan datang, masing-masing dengan tombol untuk memb
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "ubah fungsi tombol dpad d-pad tombol panah atur pintasan remote control channel mengatur mengubah setting shortcut pindah kepencet cara"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "ubah fungsi tombol dpad d-pad tombol panah atur pintasan remote control channel mengatur mengubah setting shortcut pindah kepencet cara tekan lama tahan menu ok"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left}, dan {Right} <em>remote</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu}, dan {OK} <em>remote</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "Lihat di bawah"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "Fungsi keempat tombol panah saat saluran langsung memenuhi layar."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "Fungsi tombol-tombol ini saat saluran langsung memenuhi layar. Fungsi saat ditahan bisa berbeda dari saat ditekan."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, Putar / Jeda, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "Atas ke saluran sebelumnya, Bawah ke saluran berikutnya, Kiri membuka daftar saluran, Kanan membuka {Quality}. “{Reset}” mengembalikannya seperti ini."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "Atas ke saluran sebelumnya, Bawah ke saluran berikutnya, Kiri membuka daftar saluran, Kanan membuka {Quality}, Menu menampilkan {Info}. Ditahan atau ditekan, fungsinya sama. “{Reset}” mengembalikannya seperti ini."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK selalu menampilkan kontrol dan tombol kembali selalu kembali. Di tempat lain tombol panah berfungsi seperti biasa."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "OK yang ditekan sebentar selalu menampilkan kontrol, dan tombol kembali selalu kembali. Di tempat lain semua tombol berfungsi seperti biasa."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "bilah kontrol pemutar tombol urutan susunan atur sembunyikan hapus toolbar"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "Tombol mana saja yang tampil di atas saluran langsung, dan urutannya. “{Edit}” menyembunyikan atau memindahkan tombol. Dengan remote, Anda juga bisa menekan OK pada sebuah tombol, memindahkannya dengan tombol panah, lalu menekan OK lagi."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "Tombol jeda dan tombol kembali ke siaran langsung tidak bisa disembunyikan, dan selama OpenTV merekam selalu ada tombol untuk menghentikannya. “{Reset}” mengembalikan semuanya."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "Dua, tiga, atau empat saluran di satu layar. Berapa jumlahnya tergantung
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "audio suara kotak pindah fokus bisu multiview channel ganti pilih dua"
+msgid "audio sound tile focus pin keep fix"
+msgstr "audio suara kotak pindah fokus bisu multiview channel ganti pilih dua sematkan kunci tetap satu"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "Yang ditandai"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "Suaranya dari saluran yang berbingkai. Pindahkan bingkai dengan tombol panah, atau ketuk gambar lain."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "Suaranya dari saluran yang berbingkai. Pindahkan bingkai dengan tombol panah, atau ketuk gambar lain. “{Pin sound to this channel}” di menu sebuah gambar menahan suaranya di sana selagi Anda melihat-lihat yang lain, dan “{Let sound follow focus}” membatalkannya."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "Multiview di pemutar, atau “{Add to multiview}” saat Anda menekan lama sebuah saluran"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "kisi kotak susun besar kecil tukar layout posisi ukuran channel belah multiscreen atur"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "kisi kotak susun besar kecil tukar layout posisi ukuran channel belah multiscreen atur 60 70 berdampingan atas bawah"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "Tata letak"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "Kisi empat"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "Dua saluran tampil berdampingan, tiga menjadi satu besar dan dua kecil, empat menjadi kisi. “{Arrange}” punya lebih banyak susunan, masing-masing dengan sketsa kecil."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "Dua saluran ditampilkan berdampingan, dan kalau tiga, yang pertama besar dan yang lain kecil. Kalau empat, Anda bisa memilih: kisi, atau satu besar dan tiga kecil."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "Kisi empat; satu besar, tiga kecil"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "Dua saluran: sama besar, 60/40, 70/30, atas dan bawah, atau yang kecil di dalam yang besar. Tiga: sama besar, atau satu besar dan dua kecil. Empat: kisi, atau satu besar dan tiga kecil."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK membuka menunya, atau di HP tekan lama sebuah gambar. Di menu yang sama ada “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}”, dan “{Remove from multiview}”."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture gambar dalam gambar jendela kecil pojok layar"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "Gambar kecil di dalam gambar besar"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "Satu saluran memenuhi layar, yang satu lagi kecil di pojoknya. Seret gambar kecil itu ke tempat yang tidak mengganggu. Dengan remote, tekan Menu pada gambar itu: tombol panah memindahkannya, Menu mengubah ukurannya, dan OK membiarkannya di sana. Kalau multiview-nya Anda simpan, posisinya ikut diingat."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "Pintasan di remote"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK membuka menu sebuah gambar. Yang lainnya lebih cepat dengan cara ini:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "Tahan OK: gambar ini menjadi yang besar, atau semuanya kembali sama besar."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "Tahan Atas: saluran ini memenuhi layar. Tahan Atas lagi untuk kembali."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "Tahan Kiri: taruh saluran lain di sini. CH+ dan CH− langsung pindah ke saluran berikutnya atau sebelumnya."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "Tahan Kanan: tambah saluran."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "Menu: atur susunan gambar, atau pindahkan yang kecil."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "Menampilkan bilah berisi tombol. Saat OpenTV menawarkan salinan saluran 
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "Remote atau keyboard, saat menonton"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "Fungsi Menu dan OK yang ditahan terserah Anda, lihat <a>{Remote buttons}</a>."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "alamat dan kata sandi NAS Anda, kalau Anda mengaturnya"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "saluran, film, series, dan panduan"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "saluran dan acara dari tuner di TV Anda, kalau Anda mengizinkan OpenTV membacanya"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

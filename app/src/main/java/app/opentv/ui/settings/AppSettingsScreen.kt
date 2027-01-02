@@ -28,6 +28,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Refresh
@@ -54,6 +55,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
@@ -85,6 +87,7 @@ import app.opentv.ui.ScreenHeader
 import app.opentv.ui.hasSystemBars
 import app.opentv.ui.player.SoundDelayRow
 import app.opentv.ui.player.SubtitleLookRows
+import app.opentv.ui.rememberWayBack
 
 /**
  * Display & playback preferences: the app-behaviour settings, kept apart from the guide/data
@@ -95,6 +98,7 @@ import app.opentv.ui.player.SubtitleLookRows
 fun AppSettingsScreen(
     onBack: () -> Unit,
     onOpenCategories: () -> Unit = {},
+    onOpenGuideAppearance: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val settings = remember { AppSettings.get(context) }
@@ -109,6 +113,7 @@ fun AppSettingsScreen(
     val liteMode by settings.liteMode.collectAsState()
     val guideIndicators by settings.guideIndicators.collectAsState()
     val descriptionFirst by settings.guideDescriptionFirst.collectAsState()
+    val appearance by settings.guideAppearance.collectAsState()
     val compactGuide by settings.compactGuide.collectAsState()
     val channelNumbers by settings.channelNumbers.collectAsState()
     val guideGoesRound by settings.guideGoesRound.collectAsState()
@@ -298,6 +303,7 @@ fun AppSettingsScreen(
                 guidePercent = guideScalePercent,
                 isTelevision = appMode == AppSettings.AppMode.TV,
                 compactGuide = compactGuide,
+                appearance = appearance,
                 modifier = Modifier.onGloballyPositioned { sizeSpots.previewBottom = it.positionInRoot().y + it.size.height },
             )
         }
@@ -449,6 +455,24 @@ fun AppSettingsScreen(
                 stringResource(R.string.settings_channel_layout_list),
                 channelLayout == AppSettings.ChannelLayout.LIST,
             ) { settings.setChannelLayout(AppSettings.ChannelLayout.LIST) }
+            if (channelLayout == AppSettings.ChannelLayout.GRID) {
+                val back = rememberWayBack()
+                PageRow(
+                    title = stringResource(R.string.guide_look_title),
+                    subtitle = stringResource(R.string.guide_look_subtitle),
+                    modifier = Modifier.focusRequester(back.focus),
+                ) {
+                    back.leave()
+                    onOpenGuideAppearance()
+                }
+            } else {
+                // The rest of that page is about the grid.
+                ToggleRow(
+                    title = stringResource(R.string.settings_guide_logos),
+                    subtitle = "",
+                    checked = appearance.logos,
+                ) { settings.setGuideAppearance(appearance.copy(logos = it)) }
+            }
             ToggleRow(
                 title = stringResource(R.string.settings_compact_guide_title),
                 subtitle = stringResource(R.string.settings_compact_guide_subtitle),
@@ -989,6 +1013,31 @@ internal fun ToggleRow(
     }
 }
 
+/** Looks like a [ToggleRow], but leads to a page of its own. */
+@Composable
+internal fun PageRow(title: String, subtitle: String, modifier: Modifier = Modifier, onOpen: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Row(
+        modifier
+            .fillMaxWidth()
+            .onFocusChanged { focused = it.isFocused }
+            .settingsRowFocus(focused)
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onOpen)
+            .padding(ROW_FOCUS_PADDING),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).widthIn(max = 640.dp)) {
+            RowLabel(title, subtitle, focused)
+        }
+        Spacer(Modifier.width(16.dp))
+        Icon(
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = if (focused) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
 /**
  * A [ToggleRow] with a refresh button in front of the switch: toggle the section on/off, or tap
  * refresh to re-sync it now. Only the label column toggles on tap, so the refresh button and
@@ -1043,7 +1092,7 @@ private fun RowLabel(title: String, subtitle: String, focused: Boolean) {
         style = MaterialTheme.typography.titleMedium,
         color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer else Color.Unspecified,
     )
-    Text(
+    if (subtitle.isNotEmpty()) Text(
         subtitle,
         style = MaterialTheme.typography.bodyMedium,
         color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer

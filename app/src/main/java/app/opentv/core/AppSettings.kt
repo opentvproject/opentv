@@ -11,6 +11,7 @@ import app.opentv.data.model.Channel
 import app.opentv.data.model.StreamKind
 import app.opentv.data.model.StremioAddon
 import app.opentv.data.parser.LanguageDetector
+import app.opentv.data.remote.ProviderServers
 import app.opentv.recording.NfsConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -315,6 +316,31 @@ class AppSettings private constructor(context: Context) {
         MutableStateFlow(prefs.getBoolean(KEY_PREVIEW_VIDEO, _appMode.value == AppMode.TV))
     val guidePreviewVideo: StateFlow<Boolean> = _guidePreviewVideo.asStateFlow()
 
+    // A tuner may use the right time zone for its clock but a different city's listings.
+    // An explicit empty region means all regions. A missing preference follows the device.
+    fun antennaRegion(feedId: Long): String? = prefs.getString("$KEY_ANTENNA_REGION$feedId", null)
+
+    fun setAntennaRegion(feedId: Long, region: String) {
+        prefs.edit().putString("$KEY_ANTENNA_REGION$feedId", region).apply()
+    }
+
+    private val _delayedGuides = MutableStateFlow(prefs.getStringSet(KEY_DELAYED_GUIDES, null).orEmpty().toSet())
+    val delayedGuides: StateFlow<Set<String>> = _delayedGuides.asStateFlow()
+
+    fun setDelayedGuide(key: String, enabled: Boolean) {
+        val keys = if (enabled) _delayedGuides.value + key else _delayedGuides.value - key
+        prefs.edit().putStringSet(KEY_DELAYED_GUIDES, keys).apply()
+        _delayedGuides.value = keys
+    }
+
+    private val _idleAntennaGuide = MutableStateFlow(prefs.getBoolean(KEY_IDLE_ANTENNA_GUIDE, false))
+    val idleAntennaGuide: StateFlow<Boolean> = _idleAntennaGuide.asStateFlow()
+
+    fun setIdleAntennaGuide(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_IDLE_ANTENNA_GUIDE, enabled).apply()
+        _idleAntennaGuide.value = enabled
+    }
+
     /**
      * Lite mode, for a device with little memory: the guide shows no moving picture, whatever updates by
      * itself waits while something plays (see [app.opentv.data.work.QuietTime]), and Multiview stops at two.
@@ -338,6 +364,19 @@ class AppSettings private constructor(context: Context) {
      */
     private val _guideIndicators = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_INDICATORS, true))
     val guideIndicators: StateFlow<Boolean> = _guideIndicators.asStateFlow()
+
+    private val _guideAppearance = MutableStateFlow(
+        GuideAppearance(
+            hours = prefs.getInt(KEY_GUIDE_HOURS, 0).takeIf { it in 2..4 } ?: 0,
+            logos = prefs.getBoolean(KEY_GUIDE_LOGOS, true),
+            twoLines = prefs.getBoolean(KEY_GUIDE_TWO_LINES, true),
+            highlight = prefs.getBoolean(KEY_GUIDE_HIGHLIGHT, true),
+            timeLine = prefs.getBoolean(KEY_GUIDE_TIME_LINE, false),
+            wrapNames = prefs.getBoolean(KEY_GUIDE_WRAP_NAMES, false),
+            outline = prefs.getBoolean(KEY_GUIDE_OUTLINE, false),
+        ),
+    )
+    val guideAppearance = _guideAppearance.asStateFlow()
 
     /** Whether choosing a channel in the guide first shows what is on there, and only the second time plays it (issue #152). */
     private val _guideDescriptionFirst = MutableStateFlow(prefs.getBoolean(KEY_GUIDE_DESCRIPTION_FIRST, false))
@@ -735,6 +774,20 @@ class AppSettings private constructor(context: Context) {
         _guideDescriptionFirst.value = enabled
     }
 
+    fun setGuideAppearance(value: GuideAppearance) {
+        val choice = if (value.hours in 2..4) value else value.copy(hours = 0)
+        prefs.edit()
+            .putInt(KEY_GUIDE_HOURS, choice.hours)
+            .putBoolean(KEY_GUIDE_LOGOS, choice.logos)
+            .putBoolean(KEY_GUIDE_TWO_LINES, choice.twoLines)
+            .putBoolean(KEY_GUIDE_HIGHLIGHT, choice.highlight)
+            .putBoolean(KEY_GUIDE_TIME_LINE, choice.timeLine)
+            .putBoolean(KEY_GUIDE_WRAP_NAMES, choice.wrapNames)
+            .putBoolean(KEY_GUIDE_OUTLINE, choice.outline)
+            .apply()
+        _guideAppearance.value = choice
+    }
+
     fun setCompactGuide(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_COMPACT_GUIDE, enabled).apply()
         _compactGuide.value = enabled
@@ -812,22 +865,37 @@ class AppSettings private constructor(context: Context) {
         _invertChannelKeys.value = inverted
     }
 
-    /** What up, down, left and right do in the full-screen live player. */
+    /** What the remote buttons do in the full-screen live player. */
     private val _playerButtons = MutableStateFlow(
         PlayerButton.entries.associateWith { it.actionFromStoredValue(prefs.getString(it.storageKey, null)) },
     )
     val playerButtons: StateFlow<Map<PlayerButton, PlayerAction>> = _playerButtons.asStateFlow()
 
+    private val _playerHolds = MutableStateFlow(
+        PlayerButton.entries.mapNotNull { button ->
+            val saved = prefs.getString(button.holdKey, null)
+            PlayerAction.entries.find { it.name == saved }?.let { button to it }
+        }.toMap(),
+    )
+    val playerHolds: StateFlow<Map<PlayerButton, PlayerAction>> = _playerHolds.asStateFlow()
+
+    fun setPlayerHold(button: PlayerButton, action: PlayerAction?) {
+        prefs.edit().putString(button.holdKey, action?.name).apply()
+        _playerHolds.value = if (action == null) _playerHolds.value - button else _playerHolds.value + (button to action)
+    }
+
     fun setPlayerButton(button: PlayerButton, action: PlayerAction) {
+        if (button == PlayerButton.OK) return
         prefs.edit().putString(button.storageKey, action.name).apply()
         _playerButtons.value = _playerButtons.value + (button to action)
     }
 
     fun resetPlayerButtons() {
         val edit = prefs.edit()
-        PlayerButton.entries.forEach { edit.remove(it.storageKey) }
+        PlayerButton.entries.forEach { edit.remove(it.storageKey).remove(it.holdKey) }
         edit.apply()
         _playerButtons.value = PlayerButton.entries.associateWith { it.defaultAction }
+        _playerHolds.value = emptyMap()
     }
 
     /**
@@ -859,6 +927,14 @@ class AppSettings private constructor(context: Context) {
     var sportsUntilMillis: Long
         get() = prefs.getLong(KEY_SPORTS_UNTIL, 0)
         set(value) { prefs.edit().putLong(KEY_SPORTS_UNTIL, value).apply() }
+
+    private val _liveToolbar = MutableStateFlow(LiveToolbarOrder.decode(prefs.getString(KEY_LIVE_TOOLBAR, null)))
+    val liveToolbar = _liveToolbar.asStateFlow()
+
+    fun setLiveToolbar(layout: LiveToolbarOrder) {
+        prefs.edit().putString(KEY_LIVE_TOOLBAR, layout.encode()).apply()
+        _liveToolbar.value = layout
+    }
 
     // ---- Zapping, preview timing, start-up --------------------------------------------------
 
@@ -1267,7 +1343,23 @@ class AppSettings private constructor(context: Context) {
     /** The last channel played, for boot-to-last-channel. Not a flow — only read once at launch. */
     var lastChannelId: Long
         get() = prefs.getLong(KEY_LAST_CHANNEL, 0L)
-        set(value) { prefs.edit().putLong(KEY_LAST_CHANNEL, value).apply() }
+        set(value) = noteLastChannel(value, chosen = value)
+
+    /**
+     * The entry of the channel list that [lastChannelId] was chosen by. They differ once another copy of the channel
+     * has stepped in, maybe out of another category. The guide goes by this one, to stay on the category the viewer
+     * was in (issue #306).
+     */
+    var lastChosenId: Long
+        get() = prefs.getLong(KEY_LAST_CHOSEN, 0L).takeIf { it > 0L } ?: lastChannelId
+        set(value) { prefs.edit().putLong(KEY_LAST_CHOSEN, value).apply() }
+
+    /** [id] is on, after the viewer has chosen [chosen]. */
+    fun noteLastChannel(id: Long, chosen: Long) {
+        // The same one again is no new choice: Back in the guide puts it on once more, and so may the next start.
+        val entry = if (chosen > 0L && chosen == lastChannelId) lastChosenId else chosen
+        prefs.edit().putLong(KEY_LAST_CHANNEL, id).putLong(KEY_LAST_CHOSEN, entry).apply()
+    }
 
     /**
      * Video scaling in the player, as an [androidx.media3.ui.AspectRatioFrameLayout] RESIZE_MODE_*
@@ -1494,6 +1586,13 @@ class AppSettings private constructor(context: Context) {
         prefs.edit().putLong("$KEY_VOD_SYNCED_AT:$sourceId", value).apply()
     }
 
+    /** Of a provider with several servers, which is in use. One that is gone isn't asked first again each time the app starts. */
+    val serversInUse: ProviderServers.Memory = object : ProviderServers.Memory {
+        override fun get(sourceId: Long): String? = prefs.getString("$KEY_SERVER_IN_USE:$sourceId", null)
+
+        override fun set(sourceId: Long, server: String?) = prefs.edit().putString("$KEY_SERVER_IN_USE:$sourceId", server).apply()
+    }
+
     /** Forgets every source's VOD freshness stamp (and the old single stamp), so the next open re-syncs. */
     private fun SharedPreferences.Editor.clearVodSyncStamps(): SharedPreferences.Editor {
         prefs.all.keys.filter { it == KEY_VOD_SYNCED_AT || it.startsWith("$KEY_VOD_SYNCED_AT:") }
@@ -1608,8 +1707,15 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_PREVIEW_SOUND = "guide_preview_sound"
         private const val KEY_GUIDE_INDICATORS = "guide_indicators"
         private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
+        private const val KEY_GUIDE_HOURS = "guide_hours"
+        private const val KEY_GUIDE_LOGOS = "guide_logos"
+        private const val KEY_GUIDE_TWO_LINES = "guide_two_lines"
+        private const val KEY_GUIDE_HIGHLIGHT = "guide_highlight"
         private const val KEY_COMPACT_GUIDE = "compact_guide"
         private const val KEY_CHANNEL_NUMBERS = "channel_numbers"
+        private const val KEY_GUIDE_TIME_LINE = "guide_time_line"
+        private const val KEY_GUIDE_WRAP_NAMES = "guide_wrap_names"
+        private const val KEY_GUIDE_OUTLINE = "guide_outline"
         private const val KEY_GUIDE_GOES_ROUND = "guide_goes_round"
         private const val KEY_PREVIEW_MODE = "guide_preview_mode"
         private const val KEY_PIN_HASH = "parental_pin_hash"
@@ -1643,6 +1749,10 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_CONTENT_MOVIES = "content_movies"
         private const val KEY_CONTENT_SERIES = "content_series"
         private const val KEY_LAST_CHANNEL = "last_channel_id"
+        private const val KEY_LAST_CHOSEN = "last_chosen_id"
+        private const val KEY_ANTENNA_REGION = "antenna_region_"
+        private const val KEY_DELAYED_GUIDES = "delayed_tuner_guides"
+        private const val KEY_IDLE_ANTENNA_GUIDE = "idle_antenna_guide"
         private const val KEY_RESIZE_MODE = "player_resize_mode"
         private const val KEY_LANGUAGE = "language_tag"
 
@@ -1668,6 +1778,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_SYNC_DEVICE_ID = "sync_device_id"
         private const val KEY_NAS_AUTO_SYNC = "nas_auto_sync"
         private const val KEY_VOD_SYNCED_AT = "vod_synced_at"
+        private const val KEY_SERVER_IN_USE = "server_in_use"
         private const val KEY_TMDB_KEY = "tmdb_api_key"
         private const val KEY_STREMIO_ADDONS = "stremio_addons"
         private const val KEY_EPG_SUGGESTION = "epg_suggestion"
@@ -1676,6 +1787,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_REC_AUTOSWITCH = "rec_auto_switch"
         private const val KEY_REC_ENABLED = "recording_enabled"
         private const val KEY_LIVE_PAUSE = "live_pause_enabled"
+        private const val KEY_LIVE_TOOLBAR = "live_toolbar"
         private const val KEY_ZAP_DELAY = "zap_delay_millis"
         private const val KEY_SKIP_DEAD_CHANNELS = "skip_dead_channels"
         private const val KEY_TELL_OF_UPDATES = "tell_of_updates"
@@ -1699,7 +1811,7 @@ class AppSettings private constructor(context: Context) {
          * (an id on this install, a storage grant, a sync identity) or are re-derived on launch.
          */
         val DEVICE_ONLY_KEYS: Set<String> = setOf(
-            KEY_SYNC_DEVICE_ID, KEY_USB_TREE, KEY_USB_LABEL, KEY_LAST_CHANNEL, KEY_RESUME_NEXT,
+            KEY_SYNC_DEVICE_ID, KEY_USB_TREE, KEY_USB_LABEL, KEY_LAST_CHANNEL, KEY_LAST_CHOSEN, KEY_RESUME_NEXT,
             KEY_FAVOURITE_ORDER, KEY_FAVOURITES_DOUBLED, KEY_WITHOUT_LOGIN, KEY_EPG_SUGGESTION, KEY_UI_SCALE, KEY_OPTIMISE_CATS,
             // TV or phone is a fact about the device: a phone's backup must not turn a TV box into a phone.
             KEY_APP_MODE,
@@ -1712,10 +1824,12 @@ class AppSettings private constructor(context: Context) {
             KEY_RADIO_NOTIFICATION_ASKED,
             // About the guide on this device's own disk.
             KEY_SPORTS_MARK, KEY_SPORTS_UNTIL,
+            // And about its own tuner.
+            KEY_DELAYED_GUIDES, KEY_IDLE_ANTENNA_GUIDE,
         )
 
         /** Prefix-matched device-only keys (one entry per provider). */
-        val DEVICE_ONLY_PREFIXES: Set<String> = setOf("$KEY_VOD_SYNCED_AT:")
+        val DEVICE_ONLY_PREFIXES: Set<String> = setOf("$KEY_VOD_SYNCED_AT:", "$KEY_SERVER_IN_USE:", KEY_ANTENNA_REGION)
 
         /** Keys that are secrets: carried only when the viewer asks for credentials in the file. */
         val SECRET_KEYS: Set<String> = setOf(KEY_SMB_PASS, KEY_TMDB_KEY, KEY_PIN_HASH)

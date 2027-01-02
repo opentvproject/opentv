@@ -8,7 +8,14 @@ package app.opentv.ui
 import android.app.Application
 import android.os.SystemClock
 import android.view.KeyEvent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import app.opentv.core.GuideAppearance
 import app.opentv.data.model.Channel
 import app.opentv.data.model.Programme
 import app.opentv.testing.ComposeScreen
@@ -58,6 +65,78 @@ class GuideProgrammeFocusTest {
             }
         }
         screen.until("channel focused") { focused == "One" }
+    }
+
+    /** All rows share how far the guide is scrolled. The one with the shortest guide must not decide that for the others. */
+    @Test fun aChannelWithAShorterGuideDoesNotPullTheOthersBack() {
+        fun row(id: Long, name: String, count: Int): ChannelsViewModel.Row {
+            val channel = Channel(
+                id = id, sourceId = 1, streamId = name, name = name, categoryId = null, logoUrl = null,
+                epgChannelId = name, number = id.toInt(), streamUrl = "http://127.0.0.1:9/$name",
+            )
+            val programmes = List(count) { i ->
+                Programme(
+                    id = id * 100 + i, feedId = 1, epgChannelId = name,
+                    startUtcMillis = i * slot, endUtcMillis = (i + 1) * slot, title = "$name $i",
+                )
+            }
+            return ChannelsViewModel.Row(channel, listOf(channel), null, null, programmes)
+        }
+        val long = row(1, "Long", 40)
+        val rows = mutableStateOf(listOf(long))
+        screen.show {
+            OpenTvTheme {
+                GuideGrid(
+                    rows.value, windowStartMillis = 0, nowMillis = 0, selectedKey = null,
+                    focusRequestKey = long.key, focusRequestId = 1, showIndicators = false,
+                    onSelectRow = {}, onOpenRowOptions = {}, onRowOptionsRelease = {},
+                    onFocusRow = { focused = it.primary.name },
+                    onFocusProgramme = { _, p -> focused = p.title },
+                    onProgramme = { _, p -> opened = p.title },
+                )
+            }
+        }
+        screen.until("channel focused") { focused == "Long" }
+        repeat(20) { press(KeyEvent.KEYCODE_DPAD_RIGHT) }
+        assertThat(focused).isEqualTo("Long 19")
+        val before = screen.bounds("Long 19")
+
+        // It comes into view with the rows below.
+        rows.value = listOf(long, row(2, "Short", 3))
+        screen.settle()
+        assertThat(screen.bounds("Long 19")).isEqualTo(before)
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        assertThat(focused).isEqualTo("Long 20")
+    }
+
+    /** The list of categories slides in next to the guide, and out again. */
+    @Test fun programmesKeepTheirSizeWhileTheCategoriesSlideIn() {
+        val channel = Channel(
+            id = 1, sourceId = 1, streamId = "one", name = "One", categoryId = null, logoUrl = null,
+            epgChannelId = "one", number = 1, streamUrl = "http://127.0.0.1:9/one",
+        )
+        val row = ChannelsViewModel.Row(channel, listOf(channel), null, null, schedule.value)
+        val categories = mutableStateOf(0.dp)
+        screen.show {
+            OpenTvTheme {
+                Box(Modifier.padding(start = categories.value)) {
+                    GuideGrid(
+                        listOf(row), windowStartMillis = start.value, nowMillis = start.value, selectedKey = null,
+                        focusRequestKey = null, focusRequestId = 0, showIndicators = false,
+                        onSelectRow = {}, onOpenRowOptions = {}, onRowOptionsRelease = {}, onFocusRow = {}, onProgramme = { _, _ -> },
+                        appearance = GuideAppearance(hours = 2),
+                    )
+                }
+            }
+        }
+        val atFirst = screen.bounds("Show 1")
+        for (width in listOf(40.dp, 120.dp, 200.dp, 40.dp, 0.dp)) {
+            categories.value = width
+            screen.settle()
+            val now = screen.bounds("Show 1")
+            assertThat(now.width).isEqualTo(atFirst.width)
+            assertThat(now.left - atFirst.left).isEqualTo(with(Density(ApplicationProvider.getApplicationContext())) { width.toPx() })
+        }
     }
 
     /** Half an hour goes by. The clock can tick before the updated query arrives. */

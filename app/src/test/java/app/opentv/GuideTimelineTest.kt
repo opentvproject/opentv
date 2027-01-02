@@ -5,6 +5,7 @@
  */
 package app.opentv
 
+import app.opentv.core.GuideFit
 import app.opentv.ui.channels.GuideClock
 import app.opentv.ui.channels.GuideStrip
 import app.opentv.ui.channels.StripSlot
@@ -14,6 +15,17 @@ import kotlin.math.roundToInt
 import org.junit.Test
 
 class GuideTimelineTest {
+
+    @Test
+    fun timeMarkerUsesTheSameScaleAsTheHeaderAndDisappearsBeyondEitherEdge() {
+        val now = 30 * GuideClock.MINUTE_MILLIS
+        assertThat(GuideStrip.nowOffset(now, 0, 4f, 1.5f, 30, 500)).isEqualTo(150)
+        assertThat(GuideStrip.nowOffset(now, 0, 3f, 2f, 180, 500)).isEqualTo(0)
+        assertThat(GuideStrip.nowOffset(now, 0, 4f, 2f, 241, 500)).isNull()
+        assertThat(GuideStrip.nowOffset(now, 0, 4f, 2f, 0, 240)).isNull()
+        assertThat(GuideStrip.nowOffset(0, now, 4f, 2f, 0, 500)).isNull()
+        assertThat(GuideStrip.nowOffset(48 * now, 0, 4f, 2f, 0, 20000)).isNull()
+    }
 
     // ---- Minute clock -------------------------------------------------------------------------
 
@@ -47,14 +59,41 @@ class GuideTimelineTest {
     private val window = 1_000L * 60_000L
     private fun at(minutes: Int) = window + minutes * 60_000L
 
-    private fun layout(starts: List<Int>, ends: List<Int>, density: Float = 1f) = GuideStrip.layout(
-        starts = starts.map(::at),
-        ends = ends.map(::at),
-        windowStartMillis = window,
-        minuteDp = 4f,
-        minBlockDp = 72f,
-        density = density,
-    )
+    private fun layout(starts: List<Int>, ends: List<Int>, density: Float = 1f, now: Int? = null, minuteDp: Float = 4f) =
+        GuideStrip.layout(
+            starts = starts.map(::at),
+            ends = ends.map(::at),
+            windowStartMillis = window,
+            minuteDp = minuteDp,
+            minBlockDp = GuideFit.minBlockDp(minuteDp),
+            density = density,
+            nowMillis = now?.let(::at) ?: Long.MIN_VALUE,
+        )
+
+    @Test
+    fun layoutReadsTimesOncePerProgrammeEvenWithGapsAndClipping() {
+        val times = listOf(-15 to 2, 2 to 40, 60 to 90)
+        val starts = mutableListOf<Int>()
+        val ends = mutableListOf<Int>()
+        val blocks = GuideStrip.layout(
+            count = times.size,
+            windowStartMillis = window,
+            minuteDp = 4f,
+            minBlockDp = 72f,
+            density = 1.5f,
+            startAt = { index ->
+                starts.add(index)
+                at(times[index].first)
+            },
+            endAt = { index ->
+                ends.add(index)
+                at(times[index].second)
+            },
+        )
+        assertThat(starts).containsExactly(0, 1, 2).inOrder()
+        assertThat(ends).containsExactly(0, 1, 2).inOrder()
+        assertThat(blocks).isEqualTo(layout(listOf(-15, 2, 60), listOf(2, 40, 90), 1.5f))
+    }
 
     @Test
     fun layoutPlacesBlocksByMinuteWithGapSpacers() {
@@ -79,6 +118,66 @@ class GuideTimelineTest {
             StripSlot.Gap(68),
             StripSlot.Block(1, 140, 260),
         ).inOrder()
+    }
+
+    @Test
+    fun aProgrammeGivesBackWhatTheShortOneBeforeItBorrowed() {
+        // Five minutes, and then no gap: the film is a little shorter, and what follows it is where its time is.
+        assertThat(layout(listOf(0, 5, 95), listOf(5, 95, 125))).containsExactly(
+            StripSlot.Block(0, 0, 72),
+            StripSlot.Block(1, 72, 380),
+            StripSlot.Block(2, 380, 500),
+        ).inOrder()
+    }
+
+    @Test
+    fun severalShortOnesInARowArePaidBackTogether() {
+        val slots = layout(listOf(0, 5, 10, 15, 75), listOf(5, 10, 15, 75, 105)).filterIsInstance<StripSlot.Block>()
+        assertThat(slots.map { it.widthPx }.take(3)).containsExactly(72, 72, 72)
+        assertThat(slots[3].endPx).isEqualTo(75 * 4)
+        assertThat(slots[4]).isEqualTo(StripSlot.Block(4, 300, 420))
+    }
+
+    @Test
+    fun programmesThatOverlapDoNotPushTheRestOfTheDayAway() {
+        assertThat(layout(listOf(0, 30, 90), listOf(35, 90, 120))).containsExactly(
+            StripSlot.Block(0, 0, 140),
+            StripSlot.Block(1, 140, 360),
+            StripSlot.Block(2, 360, 480),
+        ).inOrder()
+    }
+
+    @Test
+    fun theTimeIsAlwaysWithinTheProgrammeThatIsOn() {
+        // Every length there is, short ones above all, a minute at a time through the first two hours.
+        val lengths = listOf(1, 3, 2, 30, 5, 5, 10, 60, 1, 15, 45, 120, 7, 240)
+        val starts = lengths.runningFold(-20) { at, length -> at + length }.dropLast(1)
+        val ends = starts.zip(lengths) { start, length -> start + length }
+        for (minuteDp in listOf(2.4f, 2.75f, 4f, 5.5f)) for (now in 0 until 120) {
+            val on = starts.indices.first { now in starts[it] until ends[it] }
+            // The programmes that ended before the window are not in the row any more.
+            val first = ends.indexOfFirst { it > 0 }
+            val slots = layout(starts.drop(first), ends.drop(first), density = 2f, now = now, minuteDp = minuteDp)
+            val block = slots.filterIsInstance<StripSlot.Block>()[on - first]
+            val line = GuideStrip.nowOffset(at(now), window, minuteDp, 2f, 0, 100_000)!!
+            // Just after one of a minute or two there is a hair between them: that one is widened to be seen at all.
+            assertThat(line).isAtLeast(block.startPx - 6 * 2)
+            assertThat(line).isLessThan(block.endPx)
+        }
+    }
+
+    @Test
+    fun theHighlightCanBeSeenOnAProgrammeOfAMinuteThatIsOver() {
+        val slots = layout(listOf(0, 1), listOf(1, 60), now = 2).filterIsInstance<StripSlot.Block>()
+        assertThat(slots.first().widthPx).isEqualTo(8)
+        assertThat(slots.last().endPx).isEqualTo(240)
+    }
+
+    @Test
+    fun moreHoursAcrossTheGridMakeTheShortestProgrammeNarrower() {
+        assertThat(GuideFit.minBlockDp(4f)).isEqualTo(72f)
+        assertThat(GuideFit.minBlockDp(6f)).isEqualTo(72f)
+        assertThat(GuideFit.minBlockDp(3f)).isEqualTo(54f)
     }
 
     @Test
@@ -147,6 +246,19 @@ class GuideTimelineTest {
     private fun List<StripSlot.Block>.indices() = map { it.index }
 
     @Test
+    fun gapsDoNotChangeTheNeighboursKeptForFocusOrScrolling() {
+        // Four programmes at 04, 06, 08 and 10, each half an hour long.
+        val slots = layout(listOf(240, 360, 480, 600), listOf(270, 390, 510, 630))
+        val between = StripSpan(1_600, 1_860)
+        val after = StripSpan(2_600, 3_000)
+        assertThat(GuideStrip.toCompose(slots, between).indices()).containsExactly(1, 2).inOrder()
+        assertThat(GuideStrip.toCompose(slots, after).indices()).containsExactly(3)
+        assertThat(GuideStrip.toCompose(slots, after, focusedIndex = 0).indices())
+            .containsExactly(0, 1, 2, 3).inOrder()
+        assertThat(GuideStrip.toCompose(emptyList(), between)).isEmpty()
+    }
+
+    @Test
     fun unknownSpanComposesEverything() {
         assertThat(GuideStrip.toCompose(day, null).indices()).isEqualTo((0 until 24).toList())
     }
@@ -192,8 +304,8 @@ class GuideTimelineTest {
         for (density in listOf(1f, 1.33f, 1.8f)) {
             val slots = layout((0 until 60).map { it * 23 }, (0 until 60).map { it * 23 + 9 }, density)
             val all = slots.filterIsInstance<StripSlot.Block>().associateBy { it.index }
-            val total = GuideStrip.totalWidthPx(slots)
-            assertThat(total).isEqualTo(slots.sumOf { it.widthPx })
+            // 60 of them go on for 23 hours, in a strip of 24.
+            assertThat(slots.sumOf { it.widthPx }).isAtMost(GuideStrip.widthPx(4f, density))
             for (from in -500..9_000 step 113) {
                 for (focus in listOf(-1, 0, 30, 59)) {
                     val shown = GuideStrip.toCompose(slots, StripSpan(from, from + 1_400), focus)
@@ -219,6 +331,20 @@ class GuideTimelineTest {
     fun rowWhoseScheduleStartsAfterTheSpanKeepsItsFirstBlock() {
         val late = layout(listOf(600, 660), listOf(660, 720))
         assertThat(GuideStrip.toCompose(late, StripSpan(-200, 1200)).indices()).containsExactly(0)
-        assertThat(GuideStrip.totalWidthPx(late)).isEqualTo(720 * 4)
+    }
+
+    /** Some guides have one entry for a whole year. Drawn at its full length, no screen could show it: the app would close. */
+    @Test
+    fun aProgrammeWithoutAnEndGoesNoFurtherThanTheWindow() {
+        val aDay = 24 * 60
+        val aYear = 365 * aDay
+        assertThat(layout(listOf(0), listOf(aYear), density = 4f)).containsExactly(StripSlot.Block(0, 0, aDay * 16))
+        assertThat(layout(listOf(0, 30, 60), listOf(30, aYear, 90))).containsExactly(
+            StripSlot.Block(0, 0, 120), StripSlot.Block(1, 120, aDay * 4),
+        ).inOrder()
+        // One that begins in the last minutes has no more room than there is, and one after them has none.
+        assertThat(layout(listOf(aDay - 5, aDay + 10), listOf(aDay + 30, aDay + 60))).containsExactly(
+            StripSlot.Gap((aDay - 5) * 4), StripSlot.Block(0, (aDay - 5) * 4, aDay * 4),
+        ).inOrder()
     }
 }

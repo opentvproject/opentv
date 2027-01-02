@@ -1330,6 +1330,14 @@ msgid "Eight channels on a Full HD TV instead of four, and up to six lines of de
 msgstr "Full HD TV에서 채널이 4개 대신 8개 보이고, 설명은 최대 6줄까지 나옵니다."
 
 #: features/#live
+msgid "Looks the way you like"
+msgstr "모양도 원하는 대로"
+
+#: features/#live
+msgid "Two, three or four hours at once, longer titles, a line for the time, with logos or without."
+msgstr "한 번에 2시간, 3시간, 4시간을 보고, 제목을 더 길게 표시하고, 현재 시각에 선을 긋고, 로고를 켜거나 끌 수 있습니다."
+
+#: features/#live
 msgid "The channel you’re on plays in the corner of the guide. It can follow the highlight instead, with or without sound, or stay off."
 msgstr "보고 있는 채널이 편성표 구석에서 재생됩니다. 대신 선택한 채널을 따라가게 하거나, 소리를 켜거나 끄거나, 아예 끌 수도 있습니다."
 
@@ -1693,8 +1701,8 @@ msgid "Up to four at once"
 msgstr "최대 4개 동시에"
 
 #: features/#more
-msgid "Put channels side by side, choose which one you hear, and make one of them large and small again."
-msgstr "채널을 나란히 놓고 어느 소리를 들을지 고르며, 하나를 크게 했다가 다시 작게 할 수 있습니다."
+msgid "Put channels side by side, one above the other, or a small one inside a large one. You choose which one you hear."
+msgstr "채널을 양옆이나 위아래로 놓거나, 큰 화면 안에 작은 화면으로 넣으세요. 어느 채널의 소리를 들을지도 고를 수 있습니다."
 
 #: features/#more
 msgid "Saved sets"
@@ -1776,12 +1784,12 @@ msgid "Choose the quality if there are several, and fit, fill or stretch the pic
 msgstr "화질이 여러 개면 골라 보고, 화면은 맞춤, 채우기, 늘리기 중에서 정하세요."
 
 #: features/#player
-msgid "Your remote’s arrows"
-msgstr "리모컨 화살표"
+msgid "Your remote’s buttons"
+msgstr "리모컨 버튼"
 
 #: features/#player
-msgid "Give up, down, left and right other jobs in full screen, such as rewind and forward."
-msgstr "전체 화면에서 위, 아래, 왼쪽, 오른쪽에 되감기, 빨리 감기 같은 다른 기능을 맡기세요."
+msgid "Give the arrows and Menu other jobs in full screen, one for pressing and one for holding them. And choose which buttons you see over the picture."
+msgstr "전체 화면에서 화살표 버튼과 메뉴 버튼이 할 일을 바꿔 보세요. 짧게 누를 때와 길게 누를 때를 따로 정할 수 있습니다. 화면 위에 표시할 버튼도 고르세요."
 
 #: features/#player
 msgid "Stops by itself after the time you set."
@@ -2029,6 +2037,14 @@ msgstr "내 영화와 시리즈를 기존 시청 표시 그대로 봅니다. Jel
 #: features/#services
 msgid "The channels from your aerial or cable. The tuner is found by itself."
 msgstr "안테나나 케이블의 채널입니다. 튜너는 자동으로 찾아냅니다."
+
+#: features/#services
+msgid "The tuner in your TV"
+msgstr "TV에 내장된 튜너"
+
+#: features/#services
+msgid "New: if your TV or box has a tuner for aerial, cable or a dish, or a USB stick it knows, its channels join the guide."
+msgstr "새 기능: TV나 박스에 안테나, 케이블, 위성용 튜너가 있거나 지원되는 USB 튜너를 연결했다면, 그 채널도 편성표에 합쳐집니다."
 
 #: features/#services
 msgid "Its playlist and its guide, with the login in the address."
@@ -2837,6 +2853,14 @@ msgstr "한 화면에서 여러 채널을 볼 수 있나요?"
 msgid "Yes, up to four, in <a>{Multiview}</a>. How many depends on your device, and on how many connections your provider allows."
 msgstr "네, <a>{Multiview}</a>에서 최대 4개까지 됩니다. 몇 개까지 되는지는 기기와 공급자가 허용하는 동시 접속 수에 달려 있습니다."
 
+#: settings/#q-aerial
+msgid "Can I watch TV from an aerial, cable or a dish?"
+msgstr "안테나, 케이블, 위성 방송도 볼 수 있나요?"
+
+#: settings/#q-aerial
+msgid "Yes, with a tuner. An <a1>HDHomeRun</a1> on your network works with every device. If your TV or box has a tuner of its own, or a USB stick it knows, look under <a2>{TV tuner}</a2>. The channels then stand in the guide next to all the others."
+msgstr "네, 튜너가 있으면 됩니다. 내 네트워크의 <a1>HDHomeRun</a1>은 모든 기기에서 쓸 수 있습니다. TV나 박스에 자체 튜너가 있거나 지원되는 USB 튜너를 연결했다면 <a2>{TV tuner}</a2>를 참고하세요. 그 채널들은 다른 채널과 함께 편성표에 나옵니다."
+
 #: settings/#q-one-connection
 msgid "My provider allows only one connection. What should I set?"
 msgstr "공급자가 동시 접속을 1개만 허용합니다. 무엇을 설정해야 하나요?"
@@ -3010,6 +3034,10 @@ msgstr "xtream codes 로그인 추가 서버 주소 포트 아이디 비밀번�
 msgid "The login most providers send: server address, username and password. Paste the whole line from your provider if that’s easier, OpenTV takes what it needs from it."
 msgstr "대부분의 공급자가 보내주는 로그인 정보입니다: 서버 주소, 사용자 이름, 비밀번호. 더 편하다면 공급자에게서 받은 줄 전체를 그대로 붙여넣으세요. OpenTV가 필요한 것만 골라 씁니다."
 
+#: settings/#xtream-login
+msgid "If your provider names several servers for the same login, enter them all, with a space between them. If one stops answering, OpenTV goes on with another. It stays one provider, with one list and one guide."
+msgstr "공급자가 같은 로그인에 서버를 여러 개 알려주었다면 공백으로 구분해 모두 입력하세요. 하나가 응답을 멈추면 OpenTV가 다른 서버로 넘어갑니다. 공급자는 여전히 하나이고, 목록도 편성표도 하나입니다."
+
 #. Not shown: words somebody may type to find this setting
 #: settings/#m3u-playlist
 msgid "m3u8 playlist file url link add local second another provider choose folder button"
@@ -3133,6 +3161,68 @@ msgstr "다시보기가 엉뚱한 시간에 시작하거나 아무것도 찾지 
 #: settings/#provider-timezone
 msgid "An Xtream provider usually says this by itself. In a playlist you may have to type it."
 msgstr "Xtream 공급자는 보통 이 값을 알아서 알려줍니다. 재생 목록이라면 직접 입력해야 할 수도 있습니다."
+
+#: settings/#tv-tuner
+msgid "Channels from an aerial, cable or a dish, in the same guide as all the others. For TVs and boxes with a tuner of their own, or with a USB stick they know."
+msgstr "안테나, 케이블, 위성 방송의 채널을 다른 채널과 같은 편성표에서 봅니다. 자체 튜너가 있거나 지원되는 USB 튜너를 연결한 TV와 박스에서 됩니다."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-channels
+msgid "dvb dvb-t dvb-t2 dvb-c dvb-s antenna satellite terrestrial usb stick"
+msgstr "dvb dvb-t dvb-t2 dvb-c dvb-s usb 안테나 지상파 공중파 위성방송 케이블방송 usb튜너"
+
+#: settings/#tuner-channels
+msgid "{Check for scanned channels} <em>TV</em>"
+msgstr "{Check for scanned channels} <em>TV</em>"
+
+#: settings/#tuner-channels
+msgid "Takes over the channels your TV has already found. If it has none yet, “{Scan for channels}” opens the TV’s own search."
+msgstr "TV가 이미 찾아 둔 채널을 가져옵니다. 아직 하나도 없다면 ‘{Scan for channels}’을 누르세요. TV 자체의 채널 검색이 열립니다."
+
+#: settings/#tuner-channels
+msgid "Android has to know the tuner: OpenTV has no drivers of its own. These channels can’t be recorded, cast or put into Multiview. All of this is new, and nobody has tried it with a USB stick yet. If something doesn’t work for you, please <a>tell us</a>."
+msgstr "Android가 튜너를 지원해야 합니다. OpenTV에는 자체 드라이버가 없습니다. 이 채널들은 녹화하거나 전송하거나 멀티뷰에 넣을 수 없습니다. 모두 새로운 기능이고, USB 튜너로는 아직 아무도 써보지 않았습니다. 잘 안 되는 것이 있으면 <a>알려주세요</a>."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#tuner-guide settings/#tuner-idle
+msgid "epg"
+msgstr "epg 편성표안나옴 편성표비어있음 편성표없음 방송정보안나옴 지상파편성표"
+
+#: settings/#tuner-guide
+msgid "{Choose a guide} <em>TV</em>"
+msgstr "{Choose a guide} <em>TV</em>"
+
+#: settings/#tuner-guide
+msgid "Finds each of these channels in your TV guide, by name and region, so that you see more than what’s on now and next. You look at the suggestions before they count."
+msgstr "이 채널들을 이름과 지역으로 편성표에서 하나하나 찾아, 지금과 다음 프로그램뿐 아니라 그 뒤까지 볼 수 있게 합니다. 찾은 결과는 직접 확인한 뒤에 적용됩니다."
+
+#: settings/#tuner-guide
+msgid "Some TVs pass on what’s on, but not what the channels are called. Then “{Find channel names}” suggests names as well. Either way, you need a <a>guide</a> that has these channels."
+msgstr "어떤 TV는 무엇이 방송 중인지는 알려주지만 채널 이름은 알려주지 않습니다. 그럴 때는 ‘{Find channel names}’가 이름도 제안합니다. 둘 다 이 채널들이 들어 있는 <a>편성표</a>가 필요합니다."
+
+#: settings/#tuner-later
+msgid "Channels with +1 <em>TV</em>"
+msgstr "+1 채널 <em>TV</em>"
+
+#: settings/#tuner-later settings/#tuner-idle settings/#favourite-star settings/#lock-channel
+msgid "Off"
+msgstr "꺼짐"
+
+#: settings/#tuner-later
+msgid "A channel that repeats another one an hour later often has no guide. Here it can take over that of the other, an hour later as well."
+msgstr "다른 채널의 방송을 한 시간 늦게 다시 내보내는 채널에는 편성표가 없는 경우가 많습니다. 여기에서 원래 채널의 편성표를 똑같이 한 시간 늦춰서 쓸 수 있습니다."
+
+#: settings/#tuner-idle
+msgid "{Refresh broadcast guide when idle} <em>TV</em>"
+msgstr "{Refresh broadcast guide when idle} <em>TV</em>"
+
+#: settings/#tuner-idle
+msgid "If you press nothing for a minute in a menu, OpenTV goes through the channels without sound and collects their programmes. Any button stops it."
+msgstr "메뉴에서 1분 동안 아무것도 누르지 않으면 OpenTV가 소리 없이 채널을 차례로 돌며 프로그램 정보를 모읍니다. 아무 버튼이나 누르면 멈춥니다."
+
+#: settings/#tuner-idle
+msgid "The guide has gaps: many TVs only learn what’s on while a channel is running."
+msgstr "편성표에 빈 곳이 있을 때. 많은 TV는 채널을 틀어 놓은 동안에만 그 채널의 프로그램을 알 수 있습니다."
 
 #: settings/#addons
 msgid "Films and shows from Stremio add-ons that you have set up yourself. OpenTV comes with none and recommends none."
@@ -3311,10 +3401,6 @@ msgstr "채널이 다른 카테고리에도 있으면 거기서도 끄세요. {S
 #: settings/#favourite-star
 msgid "favorite favourites favorites star add"
 msgstr "즐겨찾기 별표 favorite 추가 채널 즐겨찾기추가방법 즐겨찾기등록 즐겨찾기취소 즐겨찾기해제 즐찾 선호채널 자주보는채널 즐겨보는채널 북마크 찜하기"
-
-#: settings/#favourite-star settings/#lock-channel settings/#clock-in-live-tv settings/#clock-in-movies-and-shows
-msgid "Off"
-msgstr "꺼짐"
 
 #: settings/#favourite-star
 msgid "The star makes the channel a favourite."
@@ -3557,7 +3643,7 @@ msgstr "{TV}는 리모컨과 소파에, {Phone / tablet}은 손가락에 맞춘 
 msgid "A box or stick that tells its apps it is a phone."
 msgstr "앱에 자신을 휴대폰이라고 알려주는 박스나 스틱."
 
-#: settings/#interface-mode settings/#language settings/#remote-buttons settings/#save-to-smb
+#: settings/#interface-mode settings/#language settings/#guide-appearance settings/#remote-buttons
 msgid "At the start"
 msgstr "처음 설정"
 
@@ -3761,7 +3847,7 @@ msgstr "‘{Merged & cleaned}’는 채널의 SD, HD, FHD 사본을 한 줄로 �
 msgid "“{Original playlist}” is for you if you miss a channel, want to see each copy by itself, or like your provider’s order better."
 msgstr "채널이 안 보이거나, 사본을 하나씩 보고 싶거나, 공급자의 순서가 더 좋다면 ‘{Original playlist}’이 맞습니다."
 
-#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#channel-numbers
+#: settings/#channel-display-mode settings/#channel-layout settings/#compact-guide settings/#guide-appearance
 msgid "{Settings} → {Display & playback}, under {Guide}"
 msgstr "{Settings} → {Display & playback}, {Guide} 아래"
 
@@ -3802,6 +3888,43 @@ msgstr "TV와 그 밖의 넓은 화면."
 #: settings/#compact-guide
 msgid "It changes nothing on a phone held upright."
 msgstr "세로로 든 휴대폰에서는 달라지는 것이 없습니다."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#guide-appearance
+msgid "look design hours scale wider longer names cut off contrast"
+msgstr "편성표모양 디자인 시간 간격 넓게 긴제목 글자잘림 제목잘림 채널이름잘림 로고 현재시간 고대비"
+
+#: settings/#guide-appearance
+msgid "A page of its own for the look of the guide grid. The small guide on it shows what you change."
+msgstr "편성표 그리드의 모양을 정하는 전용 페이지입니다. 페이지 안의 작은 편성표에서 무엇이 바뀌는지 볼 수 있습니다."
+
+#: settings/#guide-appearance
+msgid "“{Time across the grid}”: as many hours as fit, or 2, 3 or 4."
+msgstr "‘{Time across the grid}’: 화면에 들어가는 만큼, 또는 2, 3, 4시간."
+
+#: settings/#guide-appearance
+msgid "“{Highlight current programmes}”: what’s on now has a colour of its own."
+msgstr "‘{Highlight current programmes}’: 지금 방송 중인 프로그램은 색이 다릅니다."
+
+#: settings/#guide-appearance
+msgid "“{Full-height time marker}”: a line through all channels shows where you are in the evening."
+msgstr "‘{Full-height time marker}’: 모든 채널을 지나는 선이 저녁 프로그램이 지금 어디쯤 왔는지 보여줍니다."
+
+#: settings/#guide-appearance
+msgid "“{Allow two lines for programme titles}” and “{Two-line channel names}”: long titles and names aren’t cut off so soon."
+msgstr "‘{Allow two lines for programme titles}’와 ‘{Two-line channel names}’: 긴 이름이 덜 잘립니다."
+
+#: settings/#guide-appearance
+msgid "“{Show channel logos}”: with or without."
+msgstr "‘{Show channel logos}’: 로고를 켜거나 끕니다."
+
+#: settings/#guide-appearance
+msgid "“{High-contrast focus outline}”: a strong frame around what’s highlighted, on a TV."
+msgstr "‘{High-contrast focus outline}’: TV에서 선택한 항목에 뚜렷한 테두리를 두릅니다."
+
+#: settings/#guide-appearance
+msgid "Current programmes, two lines for titles and the logos are on, the rest is off. “{Reset}” brings this back."
+msgstr "방송 중인 프로그램 강조, 제목 두 줄, 로고는 켜져 있고 나머지는 꺼져 있습니다. ‘{Reset}’를 누르면 이 설정으로 돌아옵니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#channel-numbers
@@ -4412,20 +4535,20 @@ msgstr "앞으로 울릴 알림 목록이며, 하나씩 취소하는 버튼이 �
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#remote-buttons
-msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do"
-msgstr "버튼 재설정 방향키 화살표 리모컨 매핑 단축키 리모컨버튼바꾸기 리모컨버튼안됨 리모컨설정 버튼변경 채널이저절로바뀜 채널이마음대로바뀜 채널이자꾸혼자바뀌어요 채널고정 잘못누름"
+msgid "remap buttons dpad d-pad arrow keys customise mapping shortcut change what do hold long press menu"
+msgstr "버튼 재설정 방향키 화살표 리모컨 매핑 단축키 리모컨버튼바꾸기 리모컨버튼안됨 리모컨설정 버튼변경 채널이저절로바뀜 채널이마음대로바뀜 채널이자꾸혼자바뀌어요 채널고정 잘못누름 길게누르기 꾹누르기 메뉴버튼 확인버튼"
 
 #: settings/#remote-buttons
-msgid "{Up}, {Down}, {Left} and {Right} <em>remote</em>"
-msgstr "{Up}, {Down}, {Left}, {Right} <em>리모컨</em>"
+msgid "{Up}, {Down}, {Left}, {Right}, {Menu} and {OK} <em>remote</em>"
+msgstr "{Up}, {Down}, {Left}, {Right}, {Menu}, {OK} <em>리모컨</em>"
 
 #: settings/#remote-buttons privacy/#addresses
 msgid "See below"
 msgstr "아래 참고"
 
 #: settings/#remote-buttons
-msgid "What the four arrow buttons do while a live channel fills the screen."
-msgstr "실시간 채널이 화면을 가득 채웠을 때 네 방향 버튼이 하는 일입니다."
+msgid "What these buttons do while a live channel fills the screen. Holding one can do something else than pressing it."
+msgstr "실시간 채널이 화면을 가득 채웠을 때 이 버튼들이 하는 일입니다. 길게 누를 때는 짧게 누를 때와 다른 일을 하게 할 수 있습니다."
 
 #: settings/#remote-buttons
 msgid "You keep changing channel by accident, or miss a job your old remote had."
@@ -4436,12 +4559,25 @@ msgid "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show 
 msgstr "{Previous in the list}, {Next in the list}, {Channels}, {Quality}, {Show controls}, {Rewind}, {Forward}, {Last channel}, 재생 / 일시정지, {Info}, {Do nothing}"
 
 #: settings/#remote-buttons
-msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}. “{Reset}” brings this back."
-msgstr "위는 이전 채널, 아래는 다음 채널, 왼쪽은 채널 목록, 오른쪽은 {Quality}을 엽니다. ‘{Reset}’를 누르면 이 설정으로 돌아옵니다."
+msgid "Up goes to the previous channel, Down to the next, Left opens the channels, Right opens {Quality}, Menu shows {Info}. Holding does the same as pressing. “{Reset}” brings this back."
+msgstr "위는 이전 채널, 아래는 다음 채널, 왼쪽은 채널 목록, 오른쪽은 {Quality}을 열고, 메뉴는 {Info}를 보여줍니다. 길게 눌러도 똑같습니다. ‘{Reset}’를 누르면 이 설정으로 돌아옵니다."
 
 #: settings/#remote-buttons
-msgid "OK always shows the controls and Back always goes back. Everywhere else the arrows work as before."
-msgstr "OK 버튼은 항상 컨트롤을 표시하고, 뒤로 버튼은 항상 뒤로 갑니다. 다른 화면에서는 화살표가 이전처럼 작동합니다."
+msgid "A short OK always shows the controls, and Back always goes back. Everywhere else the buttons work as before."
+msgstr "OK 버튼을 짧게 누르면 항상 컨트롤이 표시되고, 뒤로 버튼은 항상 뒤로 갑니다. 다른 화면에서는 버튼이 이전처럼 작동합니다."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#live-toolbar
+msgid "player bar controls order remove"
+msgstr "플레이어 버튼 순서 숨기기 재생바 컨트롤바 툴바 도구모음 버튼순서바꾸기 버튼없애기 버튼삭제"
+
+#: settings/#live-toolbar
+msgid "Which buttons you see over a live channel, and in what order. “{Edit}” hides a button or moves it. With a remote you can also press OK on it, move it with the arrows and press OK again."
+msgstr "실시간 채널 위에 어떤 버튼을 어떤 순서로 표시할지 정합니다. ‘{Edit}’을 누르면 버튼을 숨기거나 옮길 수 있습니다. 리모컨으로는 버튼에서 OK를 누르고, 화살표로 옮긴 다음, 다시 OK를 눌러도 됩니다."
+
+#: settings/#live-toolbar
+msgid "Pausing and going back to live can’t be hidden, and while OpenTV records there is always a button that stops it. “{Reset}” brings everything back."
+msgstr "일시정지 버튼과 실시간으로 돌아가는 버튼은 숨길 수 없고, OpenTV가 녹화하는 동안에는 녹화를 멈추는 버튼이 항상 있습니다. ‘{Reset}’를 누르면 모두 원래대로 돌아옵니다."
 
 #: settings/#backup
 msgid "One file with everything you have set up: providers, guides, favourites, hidden and renamed channels, their order, settings, reminders, recurring recordings, saved multiviews and what you have watched. Recorded programmes aren’t in it."
@@ -5651,8 +5787,8 @@ msgstr "한 화면에 채널 2개, 3개, 4개를 띄웁니다. 몇 개까지 되
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-sound
-msgid "audio sound tile focus"
-msgstr "오디오 소리 화면 선택 바꾸기 소리바꾸기 소리선택"
+msgid "audio sound tile focus pin keep fix"
+msgstr "오디오 소리 화면 선택 바꾸기 소리바꾸기 소리선택 소리고정 고정 고정해제 한채널소리만"
 
 #: settings/#multiview-sound
 msgid "Which one you hear"
@@ -5663,37 +5799,74 @@ msgid "The marked one"
 msgstr "표시된 화면"
 
 #: settings/#multiview-sound
-msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture."
-msgstr "테두리가 있는 채널의 소리가 나옵니다. 화살표 버튼으로 테두리를 옮기거나 다른 화면을 탭하세요."
+msgid "The sound comes from the channel with the frame. Move the frame with the arrow buttons, or tap another picture. “{Pin sound to this channel}” in the menu of a picture keeps the sound there while you look around, “{Let sound follow focus}” undoes it."
+msgstr "테두리가 있는 채널의 소리가 나옵니다. 화살표 버튼으로 테두리를 옮기거나 다른 화면을 탭하세요. 화면의 메뉴에서 ‘{Pin sound to this channel}’을 고르면 다른 화면을 둘러보는 동안에도 그 채널의 소리가 계속 나오고, ‘{Let sound follow focus}’를 고르면 고정이 풀립니다."
 
-#: settings/#multiview-sound settings/#multiview-layout settings/#save-this-multiview settings/#multiview-limit
+#: settings/#multiview-sound settings/#multiview-layout settings/#multiview-remote settings/#save-this-multiview
 msgid "Multiview in the player, or “{Add to multiview}” when you hold a channel"
 msgstr "플레이어의 멀티뷰, 또는 채널을 길게 눌러 ‘{Add to multiview}’"
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#multiview-layout
-msgid "grid tiles arrange large small swap"
-msgstr "레이아웃 그리드 화면배치 크게 작게 바꾸기 4분할 4채널 화면분할 분할화면 멀티뷰끄기"
+msgid "grid tiles arrange large small swap split 60 70 side by side stacked"
+msgstr "레이아웃 그리드 화면배치 크게 작게 바꾸기 4분할 4채널 화면분할 분할화면 멀티뷰끄기 60 70 2분할 나란히 위아래 화면크기"
 
 #: settings/#multiview-layout
 msgid "The layout"
 msgstr "레이아웃"
 
 #: settings/#multiview-layout
-msgid "Grid of four"
-msgstr "4분할 그리드"
+msgid "Two channels stand side by side, three are one large and two small, four are a grid. “{Arrange}” has more shapes, each with a small drawing."
+msgstr "채널 2개는 나란히 놓이고, 3개는 큰 화면 1개와 작은 화면 2개, 4개는 그리드가 됩니다. ‘{Arrange}’에는 더 많은 모양이 있고, 모양마다 작은 그림이 붙어 있습니다."
 
 #: settings/#multiview-layout
-msgid "Two channels stand side by side, and of three the first is large and the others are small. With four you choose: a grid, or one large and three small."
-msgstr "채널 2개는 나란히, 3개는 첫 번째가 크고 나머지는 작게 놓입니다. 4개일 때는 4분할 그리드나 큰 화면 1개와 작은 화면 3개 중에서 고릅니다."
-
-#: settings/#multiview-layout
-msgid "Grid of four; one large, three small"
-msgstr "4분할 그리드, 큰 화면 1개와 작은 화면 3개"
+msgid "Two channels: the same size, 60/40, 70/30, one above the other, or a small one inside the large one. Three: the same size, or one large and two small. Four: a grid, or one large and three small."
+msgstr "채널 2개: 같은 크기, 60/40, 70/30, 위아래, 또는 큰 화면 안의 작은 화면. 3개: 같은 크기, 또는 큰 화면 1개와 작은 화면 2개. 4개: 그리드, 또는 큰 화면 1개와 작은 화면 3개."
 
 #: settings/#multiview-layout
 msgid "OK opens the menu for it, or hold a picture on a phone. In the same menu are “{Full screen}”, “{Open in the player}”, “{Swap with another tile}”, “{Change channel}” and “{Remove from multiview}”."
 msgstr "OK를 누르면 메뉴가 열리고, 휴대폰에서는 화면을 길게 누르세요. 메뉴에는 ‘{Full screen}’, ‘{Open in the player}’, ‘{Swap with another tile}’, ‘{Change channel}’, ‘{Remove from multiview}’가 있습니다."
+
+#. Not shown: words somebody may type to find this setting
+#: settings/#multiview-small-picture
+msgid "pip picture-in-picture"
+msgstr "pip picture-in-picture 화면속화면 작은화면 작은창 미니화면"
+
+#: settings/#multiview-small-picture
+msgid "A small picture inside the large one"
+msgstr "큰 화면 안의 작은 화면"
+
+#: settings/#multiview-small-picture
+msgid "One channel fills the screen, the other is small in a corner of it. Drag it to where it’s not in the way. With a remote, press Menu on it: the arrows move it, Menu changes its size, and OK leaves it there. If you save the multiview, it remembers the place."
+msgstr "채널 하나는 화면을 가득 채우고, 다른 하나는 구석에 작게 나옵니다. 작은 화면은 방해되지 않는 곳으로 끌어다 놓으세요. 리모컨으로는 작은 화면에서 메뉴를 누르세요. 화살표로 옮기고, 메뉴로 크기를 바꾸고, OK를 누르면 그 자리에 놓입니다. 멀티뷰를 저장하면 그 위치도 기억합니다."
+
+#: settings/#multiview-remote
+msgid "Shortcuts on the remote"
+msgstr "리모컨 단축키"
+
+#: settings/#multiview-remote
+msgid "OK opens the menu of a picture. Everything else is quicker this way:"
+msgstr "OK를 누르면 화면의 메뉴가 열립니다. 나머지는 이렇게 하면 더 빠릅니다:"
+
+#: settings/#multiview-remote
+msgid "Hold OK: this picture becomes the large one, or all get the same size again."
+msgstr "OK 길게 누르기: 이 화면이 큰 화면이 되거나, 모두 다시 같은 크기가 됩니다."
+
+#: settings/#multiview-remote
+msgid "Hold Up: this channel fills the screen. Hold Up again to go back."
+msgstr "위 길게 누르기: 이 채널이 화면을 가득 채웁니다. 위를 다시 길게 누르면 돌아옵니다."
+
+#: settings/#multiview-remote
+msgid "Hold Left: put another channel here. CH+ and CH− go to the next or the previous one straight away."
+msgstr "왼쪽 길게 누르기: 이 자리에 다른 채널을 넣습니다. CH+와 CH−를 누르면 바로 다음 채널이나 이전 채널로 바뀝니다."
+
+#: settings/#multiview-remote
+msgid "Hold Right: add a channel."
+msgstr "오른쪽 길게 누르기: 채널을 추가합니다."
+
+#: settings/#multiview-remote
+msgid "Menu: arrange the pictures, or move the small one."
+msgstr "메뉴: 화면 배치를 바꾸거나, 작은 화면을 옮깁니다."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#save-this-multiview
@@ -6142,6 +6315,10 @@ msgstr "버튼 바를 보여줍니다. OpenTV가 더 나은 사본을 제안할 
 #: settings/#key-ok settings/#key-channel settings/#key-numbers settings/#key-info
 msgid "Remote or keyboard, while you watch"
 msgstr "리모컨 또는 키보드, 시청 중"
+
+#: settings/#key-ok settings/#key-info
+msgid "What Menu and holding OK do is up to you, see <a>{Remote buttons}</a>."
+msgstr "메뉴 버튼과 OK 길게 누르기가 할 일은 직접 정할 수 있습니다. <a>{Remote buttons}</a>을 참고하세요."
 
 #. Not shown: words somebody may type to find this setting
 #: settings/#key-channel
@@ -6962,6 +7139,10 @@ msgstr "설정한 경우 NAS의 주소와 비밀번호"
 #: privacy/#device
 msgid "channels, films, series and the guide"
 msgstr "채널, 영화, 시리즈, 편성표"
+
+#: privacy/#device
+msgid "the channels and programmes of the tuner in your TV, if you let OpenTV read them"
+msgstr "TV에 내장된 튜너의 채널과 프로그램(OpenTV가 읽도록 허용한 경우)"
 
 #: privacy/#device
 msgid "favourites, hidden channels, where you stopped and what you’ve watched"

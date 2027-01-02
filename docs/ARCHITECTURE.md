@@ -183,6 +183,31 @@ it demonstrably works on the second attempt.
 plus up to three silent restarts. `401`, `404` and `410` are **not** retried — those will not
 fix themselves.
 
+## Channels from a TV tuner
+
+Android does the receiving. A television's own tuner, or a USB tuner whose maker has an app for it, puts its channels and
+programmes into Android's TV provider. `data/antenna/` reads them there, with the `READ_TV_LISTINGS` permission, into
+OpenTV's own tables as source `-2`. From then on the guide, the categories, Search and favourites treat them like any
+other channel. There are no drivers in OpenTV, it never scans by itself, and none of this touches the network.
+
+- **What is locked on the television stays out,** because in OpenTV the lock would be gone. Permission, lock and identity
+  are checked again each time before tuning (`Antenna.resolve`), as a new scan may have changed all three.
+- **What the viewer has chosen outlasts the tuner.** A scan takes every station away before it finds them again, a stick
+  gets pulled out, a television locks a channel for an evening. So a station that Android doesn't have at the moment isn't
+  deleted: `Antenna.replace` moves its row to source `-3`, which is in no list, and it comes back from there with its
+  favourite, its name and its guide. If Android has none at all, everything stays as it is. Rows are recognised by the
+  station's own numbers, as Android's change with every scan.
+- **The tuner is no provider.** Its category has the same key in every language of the app (`TUNER_KEY`), so that locks and
+  hidden categories hold. The channel keys stay among its channels, and backups and the sync between devices leave it out:
+  another television has other stations.
+- **The picture is Android's `TvView`, not ExoPlayer's** (`ui/player/AntennaVideo.kt`). There is no address that could be
+  recorded, cast, tested or given to another player, so everything that hands on a stream has to ask `isAntenna` first.
+- **There is often just one tuner.** Only the picture on the screen holds it. The refresh of the guide while nobody
+  presses anything (`IdleGuide`) lets go of it at the next key.
+- **Every try gets a view of its own.** When a tuner goes away, a `TvView` keeps its last picture for good, even if the
+  tuner comes back. The view is also clipped to its frame: it cuts a hole into the window for the picture, and without
+  the clip everything that was drawn before it would disappear.
+
 ## Memory ownership
 
 The app is intended to run on low-memory TV devices, so large working sets have explicit owners
@@ -237,6 +262,33 @@ of real panel responses to test against.
 Similarly, `syncXtream` treats VOD as optional: plenty of accounts are live-TV only, and a 404
 on `get_vod_streams` must never cost the user their channel list.
 
+## Several servers for one login
+
+Some providers name more than one server for the same login, in case one is down. Added once per server, that
+login brings everything twice: every channel, every film, and a guide that is downloaded from each. So it is
+one provider. `Source.url` is its first server, `Source.otherUrls` has the rest.
+
+**What is stored always has the address of the first server in it, whichever is in use.** A channel, a film and
+a booked recording are known by their address, and favourites and watch history hang on them. If that
+address followed the server in use, every change of server would be a new catalogue. So only what
+goes out is sent to the one in use: requests by `ProviderServers.inUse`, streams by `ProviderServers.at`.
+
+**The server in use stays until it fails,** even if another is faster, and even after the first one is back. When
+something goes wrong, `ProviderServers.goOn` asks it for the account again, and the others 1.5 seconds later.
+The first that takes the login is used from there on. A channel that is off the air looks like a server that
+is gone, which is why a server that still answers isn't left, and why they are asked at most every ten seconds.
+
+Who asks depends on who would notice:
+
+- Requests in `XtreamApi` are repeated at the next server as long as nothing of the answer has been used yet.
+- The player asks as soon as something fails to load, often with some seconds still to play, or when nothing has
+  come for four seconds (`lookElsewhere`). It also asks before it shows an error, in case only this server is to
+  blame for it (`triesElsewhere`). A channel whose connection is merely ended, as some are every half minute,
+  reconnects without asking anybody.
+- Nobody watches a recording, a download or what another app plays. There the server is made sure of first.
+
+Which server is in use is remembered on the device and isn't part of a backup.
+
 ## One APK, two surfaces
 
 Android TV, Fire TV, a phone and a tablet all run the same build. The device usually says
@@ -248,13 +300,22 @@ So the app asks, once, and remembers the answer: `AppSettings.AppMode`. Until it
 the device's own opinion stands. The mode is asked on the first-run screen and changeable in
 Settings → Display & playback, and the layout follows the mode, not the hardware.
 
-In TV mode: a category opens as a plain list rather than the EPG timeline (a folder answers
-"what is in here?" — a grid answers it with sideways scrolling), and the app does not hold the
-picture awake, so the set's own screensaver takes over. The channel stops with the picture and
-starts again when the viewer comes back: a television that keeps talking to an empty room is
-not a television. Stopping it for good is the player's **Turn off** button, which stops the
-stream, closes the app and leaves a one-shot bookmark, so opening the app again finds the
-channel you were on.
+On a television nothing plays on unseen. In standby, with another app in front, and after Home unless that
+leaves a small window, a channel, a film and Multiview stop and let go of the provider's connection. They start
+again when the viewer comes back: a television that keeps talking to an empty room is not a television.
+A channel that is paused or behind live keeps its place, for as long as live pause reaches back.
+Nothing begins unseen either. The app goes on putting up pages while it is away, for a recording that begins or a
+reminder's channel, and those wait for the viewer. Only the fade from one page to the next stands still meanwhile. So
+on the way back both are there for a moment, and the old one mustn't open its channel again beside the recording.
+The film player's **Turn off** button stops a film for good and closes the app.
+
+A phone goes on, as it may be in a pocket to be listened to. Only Multiview stops there too, and a
+channel whose small window has been closed, because nothing is left to turn it off with.
+
+For live channels this is `WhenOutOfSight`, and it goes by the activity: the page's own lifecycle also
+stops when Back leads to the guide, which goes on with the same stream. It was written for televisions
+early on and then lost in a merge, and up to 0.20.0 nobody noticed that channels talked on in standby
+(#305). `OutOfSightTest` is there so that it can't happen again.
 
 ### A clickable row is not a focus target
 

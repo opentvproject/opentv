@@ -156,6 +156,8 @@ import app.opentv.ui.cast.forCast
 import app.opentv.ui.player.SheetRow
 import app.opentv.ui.player.TuningPage
 import app.opentv.ui.player.TuningSheet
+import app.opentv.ui.player.keepSurfaceInStep
+import app.opentv.ui.player.rememberPageSeen
 import java.util.Locale
 import app.opentv.ui.TakesHighlight
 import app.opentv.ui.formatDuration
@@ -667,9 +669,15 @@ fun VodPlayerScreen(
         if (castAvailable && television != null) castTo(television, fromMillis) else begin(fromMillis, standing)
     }
 
+    val stopsUnseen = isTelevision || remember { context.isTelevisionDevice() }
+    var stoppedWithTheScreen by remember { mutableStateOf(false) }
+    val pageSeen = rememberPageSeen()
+
     // Decide how to start: a live recording never resumes; otherwise, if there's a meaningful saved
     // position, show the resume prompt and wait for the choice. No saved position → just play.
     LaunchedEffect(mediaKey) {
+        // Said of the title before, if this is a recording that began while nobody was there.
+        stoppedWithTheScreen = false
         // Whoever presses pause from here on means this one, even if it has yet to begin: on a box that is
         // busy with its guide, all of this can take a moment.
         paused = false
@@ -686,7 +694,11 @@ fun VodPlayerScreen(
                 resumeMs = saved
                 showResume = true
             }
-            else -> start(0L, standing = paused)
+            else -> {
+                // Put up by such a recording, it would only be heard: see below.
+                if (stopsUnseen) pageSeen()
+                start(0L, standing = paused)
+            }
         }
     }
 
@@ -737,10 +749,9 @@ fun VodPlayerScreen(
             start(resumeMs)
         }
     }
-    var stoppedWithTheScreen by remember { mutableStateOf(false) }
-    DisposableEffect(lifecycleOwner, isTelevision) {
+    DisposableEffect(lifecycleOwner, stopsUnseen) {
         val observer = LifecycleEventObserver { _, event ->
-            val outOfSight = event == Lifecycle.Event.ON_STOP && isTelevision ||
+            val outOfSight = event == Lifecycle.Event.ON_STOP && stopsUnseen ||
                 event == Lifecycle.Event.ON_PAUSE && isCovered()
             val inSight = event == Lifecycle.Event.ON_START || event == Lifecycle.Event.ON_RESUME
             when {
@@ -921,7 +932,7 @@ fun VodPlayerScreen(
         AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
-                PlayerView(ctx).apply {
+                PlayerView(ctx).keepSurfaceInStep().apply {
                     player = controller.player
                     useController = false
                     layoutParams = ViewGroup.LayoutParams(

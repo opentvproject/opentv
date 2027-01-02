@@ -85,6 +85,8 @@ internal class AppDriver(private val remote: Boolean, start: Intent = Intent()) 
     /** Whether the app has closed itself. */
     val closed: Boolean get() = activity.get().isFinishing
 
+    val titleDetailsOpened: Boolean get() = activity.get().titleDetails.isInitialized()
+
     fun press(vararg keys: Int, settleMillis: Long = 400) {
         for (key in keys) {
             val at = SystemClock.uptimeMillis()
@@ -162,8 +164,11 @@ internal class AppDriver(private val remote: Boolean, start: Intent = Intent()) 
         settle()
     }
 
-    fun comeBack() {
-        activity.start().resume()
+    /** The app is in front again, [with] a reminder or whatever else has brought it there. */
+    fun comeBack(with: Intent? = null) {
+        activity.start()
+        with?.let(activity::newIntent)
+        activity.resume()
         settle()
     }
 

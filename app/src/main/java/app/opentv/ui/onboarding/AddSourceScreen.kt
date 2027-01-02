@@ -33,6 +33,8 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import app.opentv.data.antenna.Antenna
+import app.opentv.ui.focusWhenReady
 import app.opentv.ui.ChoiceChip
 import app.opentv.ui.RemoteTextField
 import androidx.compose.material3.Text
@@ -54,6 +56,8 @@ import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.data.model.Source
 import app.opentv.data.model.SourceKind
+import app.opentv.data.model.servers
+import app.opentv.data.parser.ServerAddresses
 import app.opentv.data.repo.SourceRepository
 import app.opentv.ui.SourcesViewModel
 import app.opentv.ui.channels.readClipboardText
@@ -77,6 +81,7 @@ fun AddSourceScreen(
     editingSourceId: Long? = null,
     /** Get everything from another device instead, or from a backup. Null where something is set up already. */
     onCopy: (() -> Unit)? = null,
+    onTunerSetup: (Boolean) -> Unit = {},
 ) {
     val context = LocalContext.current
     // The QR "set it up from your phone" flow only makes sense on a TV — it serves a setup page
@@ -110,6 +115,23 @@ fun AddSourceScreen(
         }
     }
 
+    var antenna by rememberSaveable { mutableStateOf(false) }
+    var returning by rememberSaveable { mutableStateOf(false) }
+    fun startTuner() {
+        onTunerSetup(true)
+        antenna = true
+    }
+    if (antenna) {
+        app.opentv.ui.settings.AntennaScreen(onLiveTv = {
+            onTunerSetup(false)
+            onFinished()
+        }) {
+            onTunerSetup(false)
+            returning = true
+            antenna = false
+        }
+        return
+    }
     if (usePhone) {
         PhonePairingScreen(
             // Even on a failed sync, leave the pairing screen: the source is already saved, so the
@@ -160,7 +182,7 @@ fun AddSourceScreen(
         viewModel.saveAndSync(again, adding = editingSourceId == null, onSaved = { savedId = it }) { ok -> if (ok) onFinished() }
     }
     var name by rememberSaveable(existing?.id) { mutableStateOf(existing?.name ?: "") }
-    var url by rememberSaveable(existing?.id) { mutableStateOf(existing?.url ?: "") }
+    var url by rememberSaveable(existing?.id) { mutableStateOf(existing?.servers?.joinToString(" ") ?: "") }
     var username by remember(existing?.id) { mutableStateOf(existing?.username ?: "") }
     var password by remember(existing?.id) { mutableStateOf(existing?.password ?: "") }
     var mac by remember(existing?.id) { mutableStateOf(existing?.macAddress ?: "") }
@@ -175,6 +197,8 @@ fun AddSourceScreen(
         name = name,
         kind = kind,
         url = url,
+        // They are all in the one field.
+        otherUrls = null,
         username = username.takeIf { it.isNotBlank() },
         password = password.takeIf { it.isNotBlank() },
         macAddress = mac.takeIf { it.isNotBlank() },
@@ -245,7 +269,7 @@ fun AddSourceScreen(
                         SourceKind.STALKER to stringResource(R.string.onboarding_stalker_portal),
                     ),
                     selected = kind,
-                    takeFocus = isTelevision && existing == null,
+                    takeFocus = isTelevision && existing == null && !returning,
                     onSelect = { kind = it },
                 )
                 if (editingSourceId == null) {
@@ -255,9 +279,28 @@ fun AddSourceScreen(
                         kinds = listOf(SourceKind.PLEX, SourceKind.JELLYFIN, SourceKind.EMBY, SourceKind.HDHOMERUN)
                             .map { it to it.productName },
                         selected = kind,
-                        takeFocus = isTelevision,
+                        takeFocus = isTelevision && !returning,
                         onSelect = { kind = it },
-                    )
+                    ) {
+                        if (isTelevision && remember { Antenna.possible(context) }) {
+                            val antennaFocus = remember { FocusRequester() }
+                            LaunchedEffect(Unit) {
+                                if (returning) {
+                                    antennaFocus.focusWhenReady()
+                                    returning = false
+                                }
+                            }
+                            ChoiceChip(
+                                selected = false,
+                                onClick = {
+                                    startKind = kind
+                                    startTuner()
+                                },
+                                label = stringResource(R.string.antenna_title) + " · DVB / USB",
+                                modifier = Modifier.focusRequester(antennaFocus),
+                            )
+                        }
+                    }
                 }
                 Spacer(Modifier.height(20.dp))
             }
@@ -298,7 +341,7 @@ fun AddSourceScreen(
 
             RemoteTextField(
                 value = url,
-                onValueChange = { url = it },
+                onValueChange = { url = if (kind == SourceKind.XTREAM) ServerAddresses.oneLine(it) else it },
                 label = {
                     Text(
                         when (kind) {
@@ -312,7 +355,8 @@ fun AddSourceScreen(
                 supportingText = {
                     Text(
                         when (kind) {
-                            SourceKind.XTREAM -> stringResource(R.string.onboarding_server_help)
+                            SourceKind.XTREAM ->
+                                stringResource(R.string.onboarding_server_help) + "\n" + stringResource(R.string.onboarding_servers_help)
                             SourceKind.M3U ->
                                 if (SourceRepository.isChosen(url)) SourceRepository.fileName(url)
                                 else stringResource(R.string.onboarding_playlist_help)
@@ -324,7 +368,7 @@ fun AddSourceScreen(
                 trailingIcon = {
                     Row {
                         if (kind == SourceKind.M3U) PlaylistFileButton { url = it }
-                        PasteButton { url += it }
+                        PasteButton { url = if (kind == SourceKind.XTREAM) ServerAddresses.joined(url, it) else url + it }
                     }
                 },
                 singleLine = true,
@@ -480,6 +524,7 @@ private fun KindChips(
     selected: SourceKind,
     takeFocus: Boolean,
     onSelect: (SourceKind) -> Unit,
+    trailing: @Composable () -> Unit = {},
 ) {
     val focus = remember { FocusRequester() }
     // With a remote there has to be somewhere to start from.
@@ -496,6 +541,7 @@ private fun KindChips(
                 modifier = if (kind == selected) Modifier.focusRequester(focus) else Modifier,
             )
         }
+        trailing()
     }
 }
 

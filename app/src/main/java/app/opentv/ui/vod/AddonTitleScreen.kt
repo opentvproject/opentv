@@ -151,6 +151,7 @@ fun AddonTitleScreen(
                     SeasonHeader(season, watchedOf(ofSeason, positions, ::keyOf) { it.number ?: 0 })
                 }
             }
+            val pictures = ofSeason.any { it.picture != null }
             items(ofSeason, key = { "video:${it.id}" }) { video ->
                 val position = positions[keyOf(video)]
                 EpisodeRow(
@@ -165,6 +166,7 @@ fun AddonTitleScreen(
                             graph.toggleWatched(keyOf(video), profile, position)
                         }
                     },
+                    look = EpisodeLook(video.picture, video.plot, pictures),
                 )
             }
         }

@@ -45,6 +45,8 @@ object ExternalPlayer {
         withContext(Dispatchers.Main) { VideoStarting.announce() }
         val source = graph.sourceRepository.byId(channel.sourceId)
         val address = try {
+            // The other app can't go on with another server by itself.
+            source?.let { graph.xtreamApi.servers.check(it) }
             graph.catalogRepository.resolvePlaybackUrl(channel, source)
         } catch (e: CancellationException) {
             throw e

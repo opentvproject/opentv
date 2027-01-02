@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
@@ -127,6 +128,27 @@ class GuideDaysTest {
         val thursday = guide(from = at(12, 31, 0), now = at(12, 29, 22, 41))
         assertThat(thursday.take(4)).containsExactly("Tue, 29 Dec", "22:41", "00:00 Thu, 31 Dec", "00:30 Thu, 31 Dec").inOrder()
         assertThat(thursday.drop(2).filter { "Thu, 31 Dec" !in it }).isEmpty()
+    }
+
+    @Test
+    fun `narrowing the guide remeasures dates and moves the time labels together`() {
+        Locale.setDefault(Locale.UK)
+        val scale = mutableFloatStateOf(GuideFit.MINUTE_DP)
+        screen.show {
+            OpenTvTheme {
+                Row {
+                    HalfHours(at(12, 30, 0), GuideDays.dayOf(at(12, 29, 23)), 2, 28.dp, scale.floatValue)
+                }
+            }
+        }
+        assertThat(screen.texts()).containsExactly("00:00 Wed, 30 Dec", "00:30 Wed, 30 Dec").inOrder()
+
+        scale.floatValue = 72f / 30
+        screen.settle()
+        val labels = screen.texts()
+        assertThat(labels.map { it.take(5) }).containsExactly("00:00", "00:30").inOrder()
+        assertThat(screen.cutOff()).isEmpty()
+        assertThat(screen.bounds(labels[1]).left - screen.bounds(labels[0]).left).isEqualTo(72f * 2)
     }
 
     @Test
