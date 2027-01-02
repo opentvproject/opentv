@@ -1343,7 +1343,23 @@ class AppSettings private constructor(context: Context) {
     /** The last channel played, for boot-to-last-channel. Not a flow — only read once at launch. */
     var lastChannelId: Long
         get() = prefs.getLong(KEY_LAST_CHANNEL, 0L)
-        set(value) { prefs.edit().putLong(KEY_LAST_CHANNEL, value).apply() }
+        set(value) = noteLastChannel(value, chosen = value)
+
+    /**
+     * The entry of the channel list that [lastChannelId] was chosen by. They differ once another copy of the channel
+     * has stepped in, maybe out of another category. The guide goes by this one, to stay on the category the viewer
+     * was in (issue #306).
+     */
+    var lastChosenId: Long
+        get() = prefs.getLong(KEY_LAST_CHOSEN, 0L).takeIf { it > 0L } ?: lastChannelId
+        set(value) { prefs.edit().putLong(KEY_LAST_CHOSEN, value).apply() }
+
+    /** [id] is on, after the viewer has chosen [chosen]. */
+    fun noteLastChannel(id: Long, chosen: Long) {
+        // The same one again is no new choice: Back in the guide puts it on once more, and so may the next start.
+        val entry = if (chosen > 0L && chosen == lastChannelId) lastChosenId else chosen
+        prefs.edit().putLong(KEY_LAST_CHANNEL, id).putLong(KEY_LAST_CHOSEN, entry).apply()
+    }
 
     /**
      * Video scaling in the player, as an [androidx.media3.ui.AspectRatioFrameLayout] RESIZE_MODE_*
@@ -1733,6 +1749,7 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_CONTENT_MOVIES = "content_movies"
         private const val KEY_CONTENT_SERIES = "content_series"
         private const val KEY_LAST_CHANNEL = "last_channel_id"
+        private const val KEY_LAST_CHOSEN = "last_chosen_id"
         private const val KEY_ANTENNA_REGION = "antenna_region_"
         private const val KEY_DELAYED_GUIDES = "delayed_tuner_guides"
         private const val KEY_IDLE_ANTENNA_GUIDE = "idle_antenna_guide"
@@ -1794,7 +1811,7 @@ class AppSettings private constructor(context: Context) {
          * (an id on this install, a storage grant, a sync identity) or are re-derived on launch.
          */
         val DEVICE_ONLY_KEYS: Set<String> = setOf(
-            KEY_SYNC_DEVICE_ID, KEY_USB_TREE, KEY_USB_LABEL, KEY_LAST_CHANNEL, KEY_RESUME_NEXT,
+            KEY_SYNC_DEVICE_ID, KEY_USB_TREE, KEY_USB_LABEL, KEY_LAST_CHANNEL, KEY_LAST_CHOSEN, KEY_RESUME_NEXT,
             KEY_FAVOURITE_ORDER, KEY_FAVOURITES_DOUBLED, KEY_WITHOUT_LOGIN, KEY_EPG_SUGGESTION, KEY_UI_SCALE, KEY_OPTIMISE_CATS,
             // TV or phone is a fact about the device: a phone's backup must not turn a TV box into a phone.
             KEY_APP_MODE,

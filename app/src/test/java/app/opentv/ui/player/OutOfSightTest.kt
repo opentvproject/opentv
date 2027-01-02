@@ -7,14 +7,17 @@ package app.opentv.ui.player
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.media.AudioManager
 import android.media.AudioManager.AUDIOFOCUS_GAIN
 import android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
 import android.os.PowerManager
+import android.view.KeyEvent.KEYCODE_BACK
 import android.view.KeyEvent.KEYCODE_CHANNEL_DOWN
 import android.view.KeyEvent.KEYCODE_DPAD_CENTER
 import android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
 import androidx.test.core.app.ApplicationProvider
+import app.opentv.MainActivity
 import app.opentv.core.AppSettings
 import app.opentv.core.PipState
 import app.opentv.core.ServiceLocator
@@ -237,6 +240,58 @@ class OutOfSightTest {
             assertThat(server.paths).isEmpty()
         } finally {
             settings.setChannelsLocked(locked, locked = false)
+            settings.clearPin()
+        }
+    }
+
+    private fun reminder(channel: Long) = Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_PLAY_CHANNEL, channel)
+
+    @Test
+    fun `a reminder that brings the viewer back leads to its channel`() {
+        watchOnTelevision()
+        app.leave()
+        assertLetGo()
+        app.comeBack(with = reminder(2))
+        app.waitFor("the channel of the reminder") { settings.lastChannelId == 2L && "/2" in server.paths && player.isPlaying }
+        app.settle(1_000)
+        assertThat(server.open.get()).isEqualTo(1)
+        assertThat(server.mostOpen.get()).isEqualTo(1)
+    }
+
+    @Test
+    fun `one for a channel that is gone leads to the one from before`() {
+        watchOnTelevision()
+        app.leave()
+        assertLetGo()
+        app.comeBack(with = reminder(999))
+        app.waitFor("the channel from before") { player.isPlaying && server.open.get() == 1 }
+        app.settle(1_000)
+        assertThat(player.isPlaying).isTrue()
+        assertThat(settings.lastChannelId).isEqualTo(1)
+        assertThat(server.paths).containsExactly("/1", "/1").inOrder()
+    }
+
+    @Test
+    fun `so does one for a channel behind the PIN, unless the viewer gives it`() {
+        runBlocking {
+            graph.database.categories().upsertAll(listOf(Category("n", 1, "Late Night", StreamKind.LIVE)))
+            graph.database.channels().upsertAll(listOf(channel(3, "Midnight").copy(categoryId = "n")))
+        }
+        settings.setPin("1234")
+        settings.setHiddenCategories(setOf("name:late night"))
+        settings.setHiddenUnlocked(false)
+        try {
+            watchOnTelevision()
+            app.leave()
+            assertLetGo()
+            app.comeBack(with = reminder(3))
+            app.waitFor("the question") { shows("Enter PIN") }
+            app.press(KEYCODE_BACK)
+            app.waitFor("the channel from before") { !shows("Enter PIN") && player.isPlaying && server.open.get() == 1 }
+            assertThat(settings.lastChannelId).isEqualTo(1)
+            assertThat("/3" in server.paths).isFalse()
+        } finally {
+            settings.setHiddenCategories(emptySet())
             settings.clearPin()
         }
     }

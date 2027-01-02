@@ -408,7 +408,7 @@ fun PlayerScreen(
         antennaChannel = null
         currentId = channel.id
         paused = false
-        settings.lastChannelId = channel.id
+        settings.noteLastChannel(channel.id, chosen = queueId ?: channel.id)
         // A PIN-locked channel (issue #126) shows nothing until the PIN is given. Tuning anything
         // else locks the last unlocked channel again.
         settings.noteTuned(channel.id)

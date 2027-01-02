@@ -19,11 +19,16 @@ internal object GuidePreviewPolicy {
         AppSettings.GuidePreviewMode.HIGHLIGHTED_CHANNEL -> highlightedChannelId
     }
 
-    /** Finds the guide row containing the last full-screen channel, including quality variants. */
+    /**
+     * Finds the guide row containing the last full-screen channel, including quality variants, or else the one of
+     * [chosenChannelId], which that channel is another copy of.
+     */
     fun returningRowIndex(
         currentChannelId: Long,
         rowChannelIds: List<Set<Long>>,
-    ): Int? = rowChannelIds
-        .indexOfFirst { currentChannelId > 0L && currentChannelId in it }
-        .takeIf { it >= 0 }
+        chosenChannelId: Long = 0L,
+    ): Int? = sequenceOf(currentChannelId, chosenChannelId)
+        .filter { it > 0L }
+        .map { id -> rowChannelIds.indexOfFirst { id in it } }
+        .firstOrNull { it >= 0 }
 }

@@ -502,7 +502,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
      * install's first sync writes the categories a while before them); a catalogue with channels but
      * no categories at all (some M3U files) falls back to All.
      */
-    private fun pickFirstCategory(appStart: Boolean = false, preferredChannel: Long = 0L) {
+    private fun pickFirstCategory(appStart: Boolean = false, vararg preferredChannels: Long) {
         startupPending.value = true
         pickJob?.cancel()
         pickJob = viewModelScope.launch {
@@ -527,7 +527,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                 .ifEmpty { visibleCategoryGroupsFlow.first() }
             // A category ID alone can name different groups on different providers.
             // Never reveal an unavailable group or override an explicit Favourites launch.
-            val preferred = preferredChannel.takeIf { it > 0L }?.let { id ->
+            val preferred = preferredChannels.filter { it > 0L }.distinct().firstNotNullOfOrNull { id ->
                 graph.catalogRepository.channel(id)?.let { channel ->
                     val key = AppSettings.categoryKey(channel.sourceId, channel.categoryId)
                     groups.firstOrNull { key in it.categoryKeys }
@@ -542,7 +542,8 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    init { pickFirstCategory(appStart = true, preferredChannel = settings.lastChannelId) }
+    // The entry it was chosen by comes first: what is on may be a copy out of another category.
+    init { pickFirstCategory(appStart = true, settings.lastChosenId, settings.lastChannelId) }
 
     /**
      * One row on screen = one *logical* channel.
@@ -979,7 +980,7 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
         selectedSource.value = sourceId
         selectedCategory.value = null
         favouritesOnly.value = false
-        pickFirstCategory(preferredChannel = preferredChannel)
+        pickFirstCategory(appStart = false, preferredChannel)
     }
 
     fun search(text: String) { query.value = text }

@@ -454,6 +454,8 @@ fun HomeScreen(
         if (pendingGuideReturnSelection) {
             val currentIndex = GuidePreviewPolicy.returningRowIndex(
                 currentChannelId = currentChannelId,
+                // Another copy may have stepped in, out of another category: then the one it was chosen by.
+                chosenChannelId = settings.lastChosenId,
                 rowChannelIds = rows.map { row ->
                     buildSet {
                         add(row.primary.id)
@@ -540,6 +542,8 @@ fun HomeScreen(
         } else {
             rows.map { PlaybackQueue.Item(it.primary.id, it.shownName, it.primary.logoUrl, it.primary.channelNumber, it.primary.isAntenna) }
         }
+        // Chosen in this list, even if it has been on already after another choice.
+        if (PlaybackQueue.indexOf(PlaybackQueue.items, channel.id) >= 0) settings.lastChosenId = channel.id
         // A station opens on the radio's screen, with a stream of its own.
         if (!channel.radio) liveSession.prepareHandoff(LivePlaybackSession.Surface.PLAYER)
         onPlayChannel(channel)

@@ -35,7 +35,10 @@
 - **On a TV, a channel no longer plays on unseen after Home or in standby.** Its sound went on, and nothing was left on
   screen to stop it. Now the channel stops at once and is on again when you come back. A paused one keeps its place.
   Closing the small window stops the channel on every device. Reported by @nasifmuhammed2000-bot, and tried on a Fire TV
-  Stick by @usr20210909. (#305)
+  Stick by @usr20210909. @eugeneogongo worked out a repair, too. (#305, #307)
+- **The guide stays on the category you chose a channel from,** and opens there the next time. When a channel kept
+  stalling and OpenTV went on with another copy of it, the guide moved to that copy's category, often the very first one.
+  Reported by @jfitie. (#306)
 - **Updating from inside the app works on Android 6, too,** from this version on. There it always failed once the new
   version was downloaded, so this one still has to be installed by hand. Reported by @d3nhatv0lam. (#301)
 - **The guide no longer shows another channel's programmes for a moment** when you change to a group that has a channel of
