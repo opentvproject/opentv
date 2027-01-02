@@ -1078,6 +1078,8 @@
     <string name="livetv_title">TV na żywo i przypomnienia</string>
     <string name="livetv_subtitle">Przełączanie kanałów, podgląd w przewodniku, uruchamianie i przypomnienia</string>
     <string name="livetv_section_zapping">Przełączanie kanałów</string>
+    <string name="live_toolbar_title">Pasek narzędzi telewizji na żywo</string>
+    <string name="live_toolbar_hint">OK wybierz · ↑ ↓ przesuń · OK zapisz · Wstecz anuluj</string>
     <string name="livetv_zap_delay_title">Odczekaj przed włączeniem</string>
     <string name="livetv_zap_delay_note">Nazwa kanału zmienia się od razu, a obraz czeka tyle na kolejne naciśnięcie — dzięki temu przytrzymanie CH+ przez dziesięć kanałów otwiera tylko ten, na którym się zatrzymasz. Krócej to szybsza reakcja; dłużej to mniejsze obciążenie wolnego urządzenia.</string>
     <string name="livetv_skip_dead_title">Pomijaj kanały, które się nie uruchamiają</string>

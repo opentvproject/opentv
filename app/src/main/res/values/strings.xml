@@ -1216,6 +1216,8 @@
     <string name="livetv_title">Live TV &amp; reminders</string>
     <string name="livetv_subtitle">Channel changing, guide preview, start-up and reminders</string>
     <string name="livetv_section_zapping">Changing channel</string>
+    <string name="live_toolbar_title">Live TV toolbar</string>
+    <string name="live_toolbar_hint">OK to pick up · ↑ ↓ to move · OK to save · Back to cancel</string>
     <string name="livetv_zap_delay_title">Wait before tuning</string>
     <string name="livetv_zap_delay_note">The channel name changes at once; the picture waits this long for another press, so holding CH+ through ten channels only opens the one you stop on. Shorter feels snappier; longer is kinder to a slow box.</string>
     <string name="livetv_skip_dead_title">Skip channels that don\'t start</string>

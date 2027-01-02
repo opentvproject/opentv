@@ -1078,6 +1078,8 @@
     <string name="livetv_title">Živé TV a připomenutí</string>
     <string name="livetv_subtitle">Přepínání kanálů, náhled v průvodci, spuštění a připomenutí</string>
     <string name="livetv_section_zapping">Přepínání kanálů</string>
+    <string name="live_toolbar_title">Lišta živého vysílání</string>
+    <string name="live_toolbar_hint">OK vybere · ↑ ↓ přesune · OK uloží · Zpět zruší</string>
     <string name="livetv_zap_delay_title">Prodleva před naladěním</string>
     <string name="livetv_zap_delay_note">Název kanálu se změní hned; obraz počká tak dlouho na další stisk, takže když podržíte CH+ přes deset kanálů, otevře se jen ten, na kterém skončíte. Kratší je svižnější; delší šetří pomalý přijímač.</string>
     <string name="livetv_skip_dead_title">Přeskakovat kanály, které se nespustí</string>

@@ -1104,6 +1104,8 @@
     <string name="livetv_title">TV ao vivo e lembretes</string>
     <string name="livetv_subtitle">Troca de canal, prévia no guia, inicialização e lembretes</string>
     <string name="livetv_section_zapping">Troca de canal</string>
+    <string name="live_toolbar_title">Barra de ferramentas da TV ao vivo</string>
+    <string name="live_toolbar_hint">OK selecionar · ↑ ↓ mover · OK salvar · Voltar cancelar</string>
     <string name="livetv_zap_delay_title">Espera antes de sintonizar</string>
     <string name="livetv_zap_delay_note">O nome do canal muda na hora; a imagem espera esse tempo por outro toque, então segurar CH+ por dez canais abre só aquele em que você parar. Mais curto parece mais ágil; mais longo poupa um aparelho lento.</string>
     <string name="livetv_skip_dead_title">Pular canais que não iniciam</string>

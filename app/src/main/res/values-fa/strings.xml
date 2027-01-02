@@ -1047,6 +1047,8 @@
     <string name="livetv_title">تلویزیون زنده و یادآورها</string>
     <string name="livetv_subtitle">تعویض کانال، پیش‌نمایش راهنما، راه‌اندازی و یادآورها</string>
     <string name="livetv_section_zapping">تعویض کانال</string>
+    <string name="live_toolbar_title">نوار ابزار پخش زنده</string>
+    <string name="live_toolbar_hint">تأیید برای انتخاب · ↑ ↓ جابه‌جایی · تأیید ذخیره · بازگشت لغو</string>
     <string name="livetv_zap_delay_title">مکث پیش از تنظیم کانال</string>
     <string name="livetv_zap_delay_note">نام کانال فوراً عوض می‌شود؛ تصویر به همین اندازه منتظر فشار بعدی می‌ماند، پس اگر CH+ را نگه دارید و از ده کانال بگذرید، فقط کانالی که روی آن می‌ایستید باز می‌شود. کوتاه‌تر سریع‌تر به نظر می‌رسد؛ بلندتر با دستگاه کند مهربان‌تر است.</string>
     <string name="livetv_skip_dead_title">گذشتن از کانال‌هایی که شروع نمی‌شوند</string>

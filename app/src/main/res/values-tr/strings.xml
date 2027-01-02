@@ -1046,6 +1046,8 @@
     <string name="livetv_title">Canlı TV ve hatırlatmalar</string>
     <string name="livetv_subtitle">Kanal değiştirme, rehber önizlemesi, başlangıç ve hatırlatmalar</string>
     <string name="livetv_section_zapping">Kanal değiştirme</string>
+    <string name="live_toolbar_title">Canlı TV araç çubuğu</string>
+    <string name="live_toolbar_hint">OK seç · ↑ ↓ taşı · OK kaydet · Geri iptal</string>
     <string name="livetv_zap_delay_title">Kanalı açmadan önce bekle</string>
     <string name="livetv_zap_delay_note">Kanal adı hemen değişir; görüntü başka bir basış için bu kadar bekler, böylece CH+ tuşunu on kanal boyunca basılı tutarsanız yalnızca durduğunuz kanal açılır. Kısa süre daha çevik hissettirir; uzun süre yavaş bir cihazı daha az zorlar.</string>
     <string name="livetv_skip_dead_title">Başlamayan kanalları atla</string>

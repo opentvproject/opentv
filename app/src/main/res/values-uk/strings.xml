@@ -1078,6 +1078,8 @@
     <string name="livetv_title">Ефір і нагадування</string>
     <string name="livetv_subtitle">Перемикання каналів, попередній перегляд у програмі, запуск і нагадування</string>
     <string name="livetv_section_zapping">Перемикання каналів</string>
+    <string name="live_toolbar_title">Панель прямого ефіру</string>
+    <string name="live_toolbar_hint">ОК вибрати · ↑ ↓ перемістити · ОК зберегти · Назад скасувати</string>
     <string name="livetv_zap_delay_title">Затримка перед увімкненням</string>
     <string name="livetv_zap_delay_note">Назва каналу змінюється одразу, а зображення чекає стільки часу на наступне натискання — тож якщо утримувати CH+ на десяти каналах, відкриється лише той, на якому ви зупинитеся. Коротше — швидший відгук; довше — легше для повільної приставки.</string>
     <string name="livetv_skip_dead_title">Пропускати канали, які не запускаються</string>

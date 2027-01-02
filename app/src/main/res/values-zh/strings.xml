@@ -1031,6 +1031,8 @@
     <string name="livetv_title">直播与提醒</string>
     <string name="livetv_subtitle">换台、节目单预览、开机启动与提醒</string>
     <string name="livetv_section_zapping">换台</string>
+    <string name="live_toolbar_title">直播工具栏</string>
+    <string name="live_toolbar_hint">确定选择 · ↑ ↓ 移动 · 确定保存 · 返回取消</string>
     <string name="livetv_zap_delay_title">换台前等待</string>
     <string name="livetv_zap_delay_note">频道名称会立即变化；画面则等待这么久，看你是否继续按键。所以按住 CH+ 连跳十个频道，也只会打开你最后停下的那个。时间越短越灵敏，越长对性能较弱的盒子越友好。</string>
     <string name="livetv_skip_dead_title">跳过无法开始播放的频道</string>

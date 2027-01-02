@@ -1047,6 +1047,8 @@
     <string name="livetv_title">Live-TV ja muistutukset</string>
     <string name="livetv_subtitle">Kanavanvaihto, oppaan esikatselu, käynnistys ja muistutukset</string>
     <string name="livetv_section_zapping">Kanavanvaihto</string>
+    <string name="live_toolbar_title">Suoran TV-lähetyksen työkalurivi</string>
+    <string name="live_toolbar_hint">OK valitsee · ↑ ↓ siirtää · OK tallentaa · Takaisin peruu</string>
     <string name="livetv_zap_delay_title">Odotus ennen viritystä</string>
     <string name="livetv_zap_delay_note">Kanavan nimi vaihtuu heti; kuva odottaa näin kauan seuraavaa painallusta, joten jos pidät CH+:aa pohjassa kymmenen kanavan yli, vain se kanava avautuu, johon pysähdyt. Lyhyempi tuntuu nopeammalta, pidempi säästää hidasta laitetta.</string>
     <string name="livetv_skip_dead_title">Ohita kanavat, jotka eivät käynnisty</string>

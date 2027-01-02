@@ -1030,6 +1030,8 @@
     <string name="livetv_title">TV Langsung &amp; pengingat</string>
     <string name="livetv_subtitle">Ganti saluran, pratinjau panduan, saat memulai, dan pengingat</string>
     <string name="livetv_section_zapping">Ganti saluran</string>
+    <string name="live_toolbar_title">Bilah alat TV langsung</string>
+    <string name="live_toolbar_hint">OK pilih · ↑ ↓ pindahkan · OK simpan · Kembali batalkan</string>
     <string name="livetv_zap_delay_title">Jeda sebelum memutar</string>
     <string name="livetv_zap_delay_note">Nama saluran langsung berubah; gambar menunggu selama ini untuk tekanan berikutnya, jadi menahan CH+ melewati sepuluh saluran hanya membuka saluran tempat Anda berhenti. Lebih singkat terasa lebih gesit; lebih lama lebih ramah untuk perangkat yang lambat.</string>
     <string name="livetv_skip_dead_title">Lewati saluran yang tidak mau mulai</string>

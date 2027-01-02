@@ -1031,6 +1031,8 @@
     <string name="livetv_title">실시간 TV 및 알림</string>
     <string name="livetv_subtitle">채널 전환, 편성표 미리보기, 시작 및 알림</string>
     <string name="livetv_section_zapping">채널 전환</string>
+    <string name="live_toolbar_title">실시간 TV 도구 모음</string>
+    <string name="live_toolbar_hint">확인 선택 · ↑ ↓ 이동 · 확인 저장 · 뒤로 취소</string>
     <string name="livetv_zap_delay_title">채널 전환 대기 시간</string>
     <string name="livetv_zap_delay_note">채널 이름은 바로 바뀌지만, 화면은 다음 입력을 이 시간만큼 기다린 뒤 전환됩니다. 그래서 CH+를 누른 채 채널 10개를 넘겨도 멈춘 채널만 열립니다. 짧을수록 빠릿하고, 길수록 느린 기기에 부담이 적습니다.</string>
     <string name="livetv_skip_dead_title">시작되지 않는 채널 건너뛰기</string>

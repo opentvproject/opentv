@@ -1046,6 +1046,8 @@
     <string name="livetv_title">Live-TV og påminnelser</string>
     <string name="livetv_subtitle">Kanalbytte, forhåndsvisning i guiden, oppstart og påminnelser</string>
     <string name="livetv_section_zapping">Kanalbytte</string>
+    <string name="live_toolbar_title">Verktøylinje for direkte-TV</string>
+    <string name="live_toolbar_hint">OK velger · ↑ ↓ flytter · OK lagrer · Tilbake avbryter</string>
     <string name="livetv_zap_delay_title">Vent før kanalen åpnes</string>
     <string name="livetv_zap_delay_note">Kanalnavnet endres med en gang; bildet venter så lenge på et nytt trykk, så holder du inne CH+ gjennom ti kanaler, åpnes bare den du stopper på. Kortere føles kvikkere; lengre er snillere mot en treg boks.</string>
     <string name="livetv_skip_dead_title">Hopp over kanaler som ikke starter</string>

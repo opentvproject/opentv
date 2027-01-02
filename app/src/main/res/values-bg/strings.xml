@@ -1047,6 +1047,8 @@
     <string name="livetv_title">На живо &amp; напомняния</string>
     <string name="livetv_subtitle">Смяна на канали, преглед в програмата, стартиране и напомняния</string>
     <string name="livetv_section_zapping">Смяна на канал</string>
+    <string name="live_toolbar_title">Лента с инструменти за телевизия на живо</string>
+    <string name="live_toolbar_hint">OK за избор · ↑ ↓ за местене · OK за запис · Назад за отказ</string>
     <string name="livetv_zap_delay_title">Изчакване преди превключване</string>
     <string name="livetv_zap_delay_note">Името на канала се сменя веднага; картината изчаква толкова за следващо натискане, така че ако задържите CH+ през десет канала, се отваря само този, на който спрете. По-кратко е по-бързо; по-дълго щади бавна приставка.</string>
     <string name="livetv_skip_dead_title">Пропускане на канали, които не тръгват</string>

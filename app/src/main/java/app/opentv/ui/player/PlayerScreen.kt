@@ -130,6 +130,7 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import app.opentv.R
 import app.opentv.core.AppSettings
+import app.opentv.core.LiveTool
 import app.opentv.core.PlayerAction
 import app.opentv.core.PlayerButton
 import app.opentv.core.PlayerPress
@@ -1349,14 +1350,17 @@ fun PlayerScreen(
                 // label each chip can show so toggling a state (e.g. Favourite -> Remove favourite)
                 // never resizes the bar.
                 val labelStyle = MaterialTheme.typography.labelLarge
-                val chips = buildList {
+                val toolbar by settings.liveToolbar.collectAsState()
+                val recordingThis = activeRecordings.any { it.channelId == currentId }
+                val available = buildMap {
                     val canShift = timeshiftEnabled || controller.isSeekable
                     if (canShift) {
-                        add(ChipSpec(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false, plain = true) {
+                        put(LiveTool.REWIND, ChipSpec(Icons.Filled.FastRewind, stringResource(R.string.player_rewind), false, plain = true) {
                             timeshift.seekBy(-TIMESHIFT_STEP_MILLIS); interaction++
                         })
                     }
-                    add(
+                    put(
+                        LiveTool.PLAY_PAUSE,
                         ChipSpec(
                             icon = if (paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
                             label = if (paused) stringResource(R.string.common_play) else stringResource(R.string.player_pause),
@@ -1369,37 +1373,38 @@ fun PlayerScreen(
                         },
                     )
                     if (canShift) {
-                        add(ChipSpec(Icons.Filled.FastForward, stringResource(R.string.player_forward), false, plain = true) {
+                        put(LiveTool.FORWARD, ChipSpec(Icons.Filled.FastForward, stringResource(R.string.player_forward), false, plain = true) {
                             timeshift.seekBy(TIMESHIFT_STEP_MILLIS); interaction++
                         })
                     }
                     if (timeshiftStatus.timeshifted && !timeshiftStatus.preparing) {
-                        add(ChipSpec(Icons.Filled.SkipNext, stringResource(R.string.ts_live), false, tint = Color(0xFFE53935)) {
+                        put(LiveTool.LIVE, ChipSpec(Icons.Filled.SkipNext, stringResource(R.string.ts_live), false, tint = Color(0xFFE53935)) {
                             timeshift.goLive(); paused = false; interaction++
                         })
                     }
 
-                    add(ChipSpec(Icons.Filled.Info, stringResource(R.string.player_info), false) {
+                    put(LiveTool.INFO, ChipSpec(Icons.Filled.Info, stringResource(R.string.player_info), false) {
                         showBanner(currentId, expand = true)
                     })
                     if (queue.isNotEmpty()) {
-                        add(ChipSpec(Icons.AutoMirrored.Filled.List, stringResource(R.string.common_channels), false) {
+                        put(LiveTool.CHANNELS, ChipSpec(Icons.AutoMirrored.Filled.List, stringResource(R.string.common_channels), false) {
                             openChannelList()
                         })
                     }
                     if (ZapPolicy.lastChannelTarget(previousId, queueId ?: currentId) != null) {
-                        add(ChipSpec(Icons.Filled.SwapHoriz, stringResource(R.string.zap_last_channel), false) {
+                        put(LiveTool.LAST, ChipSpec(Icons.Filled.SwapHoriz, stringResource(R.string.zap_last_channel), false) {
                             jumpToLastChannel(); interaction++
                         })
                     }
                     if (queue.isNotEmpty()) {
-                        add(ChipSpec(Icons.Filled.Dialpad, stringResource(R.string.zap_number), numberPadVisible) {
+                        put(LiveTool.NUMBER, ChipSpec(Icons.Filled.Dialpad, stringResource(R.string.zap_number), numberPadVisible) {
                             controlsVisible = false
                             numberPadVisible = true
                         })
                     }
                     val favourite = variants.firstOrNull { it.id == currentId }?.favourite ?: false
-                    add(
+                    put(
+                        LiveTool.FAVOURITE,
                         ChipSpec(
                             icon = if (favourite) Icons.Filled.Star else Icons.Outlined.StarOutline,
                             label = stringResource(
@@ -1412,21 +1417,22 @@ fun PlayerScreen(
                         ) { toggleFavourite() },
                     )
 
-                    add(ChipSpec(Icons.Filled.Subtitles, stringResource(R.string.player_subtitles), panel == Panel.SUBTITLES) {
+                    put(LiveTool.SUBTITLES, ChipSpec(Icons.Filled.Subtitles, stringResource(R.string.player_subtitles), panel == Panel.SUBTITLES) {
                         panel = if (panel == Panel.SUBTITLES) Panel.NONE else Panel.SUBTITLES; interaction++
                     })
-                    add(ChipSpec(Icons.Filled.Audiotrack, stringResource(R.string.player_audio), panel == Panel.AUDIO) {
+                    put(LiveTool.AUDIO, ChipSpec(Icons.Filled.Audiotrack, stringResource(R.string.player_audio), panel == Panel.AUDIO) {
                         panel = if (panel == Panel.AUDIO) Panel.NONE else Panel.AUDIO; interaction++
                     })
                     if (variants.size > 1) {
-                        add(ChipSpec(Icons.Filled.HighQuality, stringResource(R.string.player_quality), panel == Panel.QUALITY) {
+                        put(LiveTool.QUALITY, ChipSpec(Icons.Filled.HighQuality, stringResource(R.string.player_quality), panel == Panel.QUALITY) {
                             panel = if (panel == Panel.QUALITY) Panel.NONE else Panel.QUALITY; interaction++
                         })
                     }
-                    add(ChipSpec(Icons.Filled.AspectRatio, stringResource(R.string.player_aspect), panel == Panel.ASPECT) {
+                    put(LiveTool.ASPECT, ChipSpec(Icons.Filled.AspectRatio, stringResource(R.string.player_aspect), panel == Panel.ASPECT) {
                         panel = if (panel == Panel.ASPECT) Panel.NONE else Panel.ASPECT; interaction++
                     })
-                    add(
+                    put(
+                        LiveTool.STATS,
                         ChipSpec(
                             icon = Icons.Filled.Speed,
                             label = stringResource(R.string.player_stats),
@@ -1434,9 +1440,9 @@ fun PlayerScreen(
                             tint = liveStats?.let { gradeColor(it.grade) },
                         ) { settings.setStatsOverlayEnabled(!statsOverlay); interaction++ },
                     )
-                    val recordingThis = activeRecordings.any { it.channelId == currentId }
                     if (app.opentv.ui.channels.RecordActionPolicy.showsRecordButton(recordingEnabled, recordingThis)) {
-                        add(
+                        put(
+                            LiveTool.RECORD,
                             ChipSpec(
                                 icon = Icons.Filled.FiberManualRecord,
                                 label = if (recordingThis) stringResource(R.string.common_stop) else stringResource(R.string.player_record),
@@ -1447,7 +1453,7 @@ fun PlayerScreen(
                         )
                     }
                     if (multiviewAvailable) {
-                        add(ChipSpec(Icons.Filled.GridView, stringResource(R.string.mv_title), false) {
+                        put(LiveTool.MULTIVIEW, ChipSpec(Icons.Filled.GridView, stringResource(R.string.mv_title), false) {
                             // The channel on screen becomes a tile; the others are the last multiview's.
                             // This player lets go of its stream (and any pause buffer) first, so the
                             // tiles never compete with it for the provider's connections.
@@ -1459,18 +1465,19 @@ fun PlayerScreen(
                         })
                     }
                     if (castAvailable) {
-                        add(ChipSpec(Icons.Filled.Cast, stringResource(R.string.cast_title), false) {
+                        put(LiveTool.CAST, ChipSpec(Icons.Filled.Cast, stringResource(R.string.cast_title), false) {
                             castPickerVisible = true
                             interaction++
                         })
                     }
                     if (pipSupported) {
-                        add(ChipSpec(Icons.Filled.PictureInPictureAlt, stringResource(R.string.player_pop_out), false) {
+                        put(LiveTool.POP_OUT, ChipSpec(Icons.Filled.PictureInPictureAlt, stringResource(R.string.player_pop_out), false) {
                             (context.findActivity() as? app.opentv.MainActivity)?.enterPipNow()
                             interaction++
                         })
                     }
                 }
+                val chips = toolbar.arrange(available, recordingThis)
 
                 BoxWithConstraints {
                     val scale = if (isTelevision) 1f else barScale(chips.map { it.measureLabel }, maxWidth, labelStyle)

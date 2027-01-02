@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -67,6 +68,11 @@ fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
     val graph = remember { ServiceLocator.get(context) }
     val settings = graph.settings
     val scope = rememberCoroutineScope()
+    var editingToolbar by remember { mutableStateOf(false) }
+    if (editingToolbar) {
+        LiveToolbarEditor(settings) { editingToolbar = false }
+        return
+    }
     val zapDelay by settings.zapDelayMillis.collectAsState()
     val skipsDeadChannels by settings.skipsDeadChannels.collectAsState()
     val previewDelay by settings.previewDelayMillis.collectAsState()
@@ -124,6 +130,8 @@ fun LiveTvSettingsScreen(onOpenRemoteButtons: () -> Unit, onBack: () -> Unit) {
                 Note(stringResource(R.string.buttons_entry_note))
                 OutlinedButton(onClick = onOpenRemoteButtons) { Text(stringResource(R.string.buttons_title)) }
             }
+
+            OutlinedButton(onClick = { editingToolbar = true }) { Text(stringResource(R.string.live_toolbar_title)) }
 
             Section(stringResource(R.string.livetv_section_preview)) {
                 if (liteMode) {

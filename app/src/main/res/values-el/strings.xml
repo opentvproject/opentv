@@ -1047,6 +1047,8 @@
     <string name="livetv_title">Ζωντανή TV &amp; υπενθυμίσεις</string>
     <string name="livetv_subtitle">Αλλαγή καναλιού, προεπισκόπηση οδηγού, εκκίνηση και υπενθυμίσεις</string>
     <string name="livetv_section_zapping">Αλλαγή καναλιού</string>
+    <string name="live_toolbar_title">Γραμμή εργαλείων ζωντανής τηλεόρασης</string>
+    <string name="live_toolbar_hint">OK επιλογή · ↑ ↓ μετακίνηση · OK αποθήκευση · Πίσω ακύρωση</string>
     <string name="livetv_zap_delay_title">Αναμονή πριν τον συντονισμό</string>
     <string name="livetv_zap_delay_note">Το όνομα του καναλιού αλλάζει αμέσως· η εικόνα περιμένει τόσο για επόμενο πάτημα, οπότε αν κρατήσετε πατημένο το CH+ για δέκα κανάλια ανοίγει μόνο αυτό στο οποίο σταματάτε. Μικρότερη τιμή δίνει πιο γρήγορη αίσθηση· μεγαλύτερη βοηθά μια αργή συσκευή.</string>
     <string name="livetv_skip_dead_title">Παράλειψη καναλιών που δεν ξεκινούν</string>

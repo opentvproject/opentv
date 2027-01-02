@@ -1063,6 +1063,8 @@
     <string name="livetv_title">TV Live &amp; mementouri</string>
     <string name="livetv_subtitle">Schimbarea canalelor, previzualizarea în ghid, pornirea și mementourile</string>
     <string name="livetv_section_zapping">Schimbarea canalului</string>
+    <string name="live_toolbar_title">Bara de instrumente TV în direct</string>
+    <string name="live_toolbar_hint">OK selectează · ↑ ↓ mută · OK salvează · Înapoi anulează</string>
     <string name="livetv_zap_delay_title">Așteptare înainte de comutare</string>
     <string name="livetv_zap_delay_note">Numele canalului se schimbă imediat; imaginea așteaptă atât pentru o nouă apăsare, așa că dacă ții apăsat CH+ peste zece canale se deschide doar cel la care te oprești. Mai scurt pare mai rapid; mai lung menajează un dispozitiv lent.</string>
     <string name="livetv_skip_dead_title">Sari peste canalele care nu pornesc</string>

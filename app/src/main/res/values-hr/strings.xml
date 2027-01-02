@@ -1063,6 +1063,8 @@
     <string name="livetv_title">TV uživo i podsjetnici</string>
     <string name="livetv_subtitle">Promjena kanala, pregled u vodiču, pokretanje i podsjetnici</string>
     <string name="livetv_section_zapping">Promjena kanala</string>
+    <string name="live_toolbar_title">Alatna traka za TV uživo</string>
+    <string name="live_toolbar_hint">OK odaberi · ↑ ↓ pomakni · OK spremi · Natrag odustani</string>
     <string name="livetv_zap_delay_title">Čekanje prije ugađanja</string>
     <string name="livetv_zap_delay_note">Naziv kanala mijenja se odmah; slika ovoliko čeka na sljedeći pritisak, pa ako držite CH+ kroz deset kanala, otvara se samo onaj na kojem stanete. Kraće djeluje brže, a duže je blaže prema sporom uređaju.</string>
     <string name="livetv_skip_dead_title">Preskoči kanale koji se ne pokreću</string>

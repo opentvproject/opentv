@@ -1046,6 +1046,8 @@
     <string name="livetv_title">Live tv en herinneringen</string>
     <string name="livetv_subtitle">Zappen, gidsvoorbeeld, opstarten en herinneringen</string>
     <string name="livetv_section_zapping">Van zender wisselen</string>
+    <string name="live_toolbar_title">Werkbalk voor live-tv</string>
+    <string name="live_toolbar_hint">OK kiezen · ↑ ↓ verplaatsen · OK opslaan · Terug annuleren</string>
     <string name="livetv_zap_delay_title">Wachten voor afstemmen</string>
     <string name="livetv_zap_delay_note">De zendernaam verandert meteen; het beeld wacht zo lang op een volgende druk, dus als je CH+ ingedrukt houdt over tien zenders, opent alleen de zender waar je stopt. Korter voelt vlotter; langer is vriendelijker voor een trage box.</string>
     <string name="livetv_skip_dead_title">Zenders overslaan die niet starten</string>

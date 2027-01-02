@@ -1047,6 +1047,8 @@
     <string name="livetv_title">Élő TV &amp; emlékeztetők</string>
     <string name="livetv_subtitle">Csatornaváltás, előnézet a műsorújságban, indítás és emlékeztetők</string>
     <string name="livetv_section_zapping">Csatornaváltás</string>
+    <string name="live_toolbar_title">Élő TV eszköztár</string>
+    <string name="live_toolbar_hint">OK kijelölés · ↑ ↓ mozgatás · OK mentés · Vissza mégse</string>
     <string name="livetv_zap_delay_title">Várakozás hangolás előtt</string>
     <string name="livetv_zap_delay_note">A csatorna neve azonnal változik; a kép ennyit vár a következő gombnyomásra, így ha a CH+ gombot tíz csatornán át nyomva tartja, csak az nyílik meg, amelyiknél megáll. A rövidebb fürgébbnek érződik, a hosszabb kíméletesebb a lassú készülékkel.</string>
     <string name="livetv_skip_dead_title">Az el nem induló csatornák kihagyása</string>
