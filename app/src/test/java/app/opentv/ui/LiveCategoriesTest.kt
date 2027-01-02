@@ -199,6 +199,16 @@ class LiveCategoriesTest {
     }
 
     @Test
+    fun `switching provider picks its first populated category even while the rail shows the previous list`() {
+        open(AppSettings.PlaylistMode.MERGED)
+        shows("Harbour News", "Valley News")
+        live.selectSource(2L)
+        shows("Puddle Kids")
+        live.selectSource(1L)
+        shows("Harbour News")
+    }
+
+    @Test
     fun `a merged category has the channels of both, and no others`() {
         open(AppSettings.PlaylistMode.MERGED)
         // The app opens on the first one that has something to show.

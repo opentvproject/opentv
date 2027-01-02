@@ -96,6 +96,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -479,8 +480,14 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             groups.filter { group -> group.categoryKeys.any { it in filled && it !in visible.closedCategories } }
         }
 
+    // The rail and the opening selection need the same category and channel queries.
+    // Share the first real result, keeping "not read yet" distinct from an empty list.
+    private val railGroups = visibleCategoryGroupsFlow.shareIn(
+        viewModelScope, SharingStarted.WhileSubscribed(replayExpirationMillis = 0), replay = 1,
+    )
+
     val visibleCategoryGroups: StateFlow<List<CategoryGroup>> =
-        visibleCategoryGroupsFlow.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        railGroups.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /**
      * True while the guide is still deciding what to open on. Nothing is loaded meanwhile — the
@@ -511,7 +518,9 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             val hasChannels = graph.catalogRepository.observeHasChannels(selectedSource.value)
-            val groups = combine(visibleCategoryGroupsFlow, hasChannels) { groups, any -> groups to any }
+            // After a provider change the rail may still show the previous provider's groups.
+            val candidates = if (appStart) railGroups else visibleCategoryGroupsFlow
+            val groups = combine(candidates, hasChannels) { groups, any -> groups to any }
                 .first { (groups, any) -> groups.isNotEmpty() || any }.first
                 // These are separate queries, answered one after the other. Before the channels are taken
                 // for having no categories at all, the one about the categories is asked again.
