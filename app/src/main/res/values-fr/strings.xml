@@ -197,6 +197,9 @@
     <string name="settings_channel_numbers_subtitle">Un numéro devant chaque chaîne. Si votre fournisseur n\'en donne pas, OpenTV compte les chaînes de la liste. Pendant que vous regardez, saisissez un numéro sur la télécommande pour aller à cette chaîne.</string>
     <string name="settings_guide_goes_round_title">Passer de la dernière chaîne à la première</string>
     <string name="settings_guide_goes_round_subtitle">Dans le guide et dans la liste des chaînes du lecteur, Bas sur la dernière chaîne mène à la première, et Haut sur la première mène à la dernière. Pour atteindre les boutons au-dessus du guide, appuyez sur Droite, puis sur Haut.</string>
+    <string name="grid_time_line">Ligne horaire sur toute la hauteur</string>
+    <string name="grid_wrap_names">Noms des chaînes sur deux lignes</string>
+    <string name="grid_outline">Contour de sélection très contrasté</string>
     <string name="settings_live_preview_title">Aperçu en direct dans le guide</string>
     <string name="settings_live_preview_subtitle">Lit la TV en direct dans le panneau d\'aperçu. Désactivez cette option si le guide rame sur un boîtier ancien.</string>
     <string name="settings_preview_sound_title">Son de l\'aperçu</string>

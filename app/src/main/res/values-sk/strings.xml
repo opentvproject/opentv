@@ -197,6 +197,9 @@
     <string name="settings_channel_numbers_subtitle">Číslo pred každým kanálom. Ak poskytovateľ žiadne neuvádza, OpenTV očísluje kanály v zozname podľa poradia. Pri sledovaní zadajte číslo na ovládači a prejdete na daný kanál.</string>
     <string name="settings_guide_goes_round_title">Preskočiť z posledného kanála na prvý</string>
     <string name="settings_guide_goes_round_subtitle">V programe a v zozname kanálov v prehrávači vedie Dole na poslednom kanáli na prvý a Hore na prvom na posledný. K tlačidlám nad programom sa dostanete stlačením Doprava a potom Hore.</string>
+    <string name="grid_time_line">Časová čiara na celú výšku</string>
+    <string name="grid_wrap_names">Názvy kanálov v dvoch riadkoch</string>
+    <string name="grid_outline">Vysokokontrastný rám výberu</string>
     <string name="settings_live_preview_title">Živý náhľad v programe</string>
     <string name="settings_live_preview_subtitle">Prehráva živé vysielanie v paneli s náhľadom. Ak program na staršom zariadení sekáva, túto funkciu vypnite.</string>
     <string name="settings_preview_sound_title">Zvuk náhľadu</string>

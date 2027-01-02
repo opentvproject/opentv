@@ -197,6 +197,9 @@
     <string name="settings_channel_numbers_subtitle">Номер пред всеки канал. Ако доставчикът не дава номера, OpenTV брои каналите в списъка. Докато гледате, въведете номер с дистанционното, за да отидете на този канал.</string>
     <string name="settings_guide_goes_round_title">Преминаване от последния канал към първия</string>
     <string name="settings_guide_goes_round_subtitle">В програмата и в списъка с канали в плейъра Надолу на последния канал води към първия, а Нагоре на първия – към последния. За бутоните над програмата натиснете Надясно и после Нагоре.</string>
+    <string name="grid_time_line">Линия за часа по цялата височина</string>
+    <string name="grid_wrap_names">Имена на каналите на два реда</string>
+    <string name="grid_outline">Контур на фокуса с висок контраст</string>
     <string name="settings_live_preview_title">Преглед на живо в програмата</string>
     <string name="settings_live_preview_subtitle">Възпроизвежда телевизия на живо в панела за преглед. Изключете това, ако програмата забива на по-стара приставка.</string>
     <string name="settings_preview_sound_title">Звук при преглед</string>

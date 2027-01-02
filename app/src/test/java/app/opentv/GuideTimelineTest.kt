@@ -15,6 +15,17 @@ import org.junit.Test
 
 class GuideTimelineTest {
 
+    @Test
+    fun timeMarkerUsesTheSameScaleAsTheHeaderAndDisappearsBeyondEitherEdge() {
+        val now = 30 * GuideClock.MINUTE_MILLIS
+        assertThat(GuideStrip.nowOffset(now, 0, 4f, 1.5f, 30, 500)).isEqualTo(150)
+        assertThat(GuideStrip.nowOffset(now, 0, 3f, 2f, 180, 500)).isEqualTo(0)
+        assertThat(GuideStrip.nowOffset(now, 0, 4f, 2f, 241, 500)).isNull()
+        assertThat(GuideStrip.nowOffset(now, 0, 4f, 2f, 0, 240)).isNull()
+        assertThat(GuideStrip.nowOffset(0, now, 4f, 2f, 0, 500)).isNull()
+        assertThat(GuideStrip.nowOffset(48 * now, 0, 4f, 2f, 0, 20000)).isNull()
+    }
+
     // ---- Minute clock -------------------------------------------------------------------------
 
     @Test

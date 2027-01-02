@@ -197,6 +197,9 @@
     <string name="settings_channel_numbers_subtitle">Un număr în fața fiecărui canal. Dacă furnizorul tău nu dă niciunul, OpenTV numără canalele din listă. În timp ce te uiți, introdu un număr de la telecomandă ca să ajungi la acel canal.</string>
     <string name="settings_guide_goes_round_title">Sari de la ultimul canal la primul</string>
     <string name="settings_guide_goes_round_subtitle">În ghid și în lista de canale din player, Jos pe ultimul canal duce la primul, iar Sus pe primul duce la ultimul. Pentru butoanele de deasupra ghidului, apasă Dreapta și apoi Sus.</string>
+    <string name="grid_time_line">Linie de timp pe toată înălțimea</string>
+    <string name="grid_wrap_names">Numele canalelor pe două rânduri</string>
+    <string name="grid_outline">Contur de selecție cu contrast ridicat</string>
     <string name="settings_live_preview_title">Previzualizare live în ghid</string>
     <string name="settings_live_preview_subtitle">Redă TV în direct în panoul de previzualizare. Dezactivează dacă ghidul are sacadări pe un dispozitiv mai vechi.</string>
     <string name="settings_preview_sound_title">Sunet previzualizare</string>

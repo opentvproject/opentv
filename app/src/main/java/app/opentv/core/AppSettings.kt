@@ -745,6 +745,27 @@ class AppSettings private constructor(context: Context) {
         _channelNumbers.value = enabled
     }
 
+    /** Optional grid aids. They do not change the guide font size or progress bar preference. */
+    data class GridCues(val timeLine: Boolean = false, val wrapNames: Boolean = false, val outline: Boolean = false)
+
+    private val _gridCues = MutableStateFlow(
+        GridCues(
+            prefs.getBoolean(KEY_GUIDE_TIME_LINE, false),
+            prefs.getBoolean(KEY_GUIDE_WRAP_NAMES, false),
+            prefs.getBoolean(KEY_GUIDE_OUTLINE, false),
+        ),
+    )
+    val gridCues = _gridCues.asStateFlow()
+
+    fun setGridCues(value: GridCues) {
+        prefs.edit()
+            .putBoolean(KEY_GUIDE_TIME_LINE, value.timeLine)
+            .putBoolean(KEY_GUIDE_WRAP_NAMES, value.wrapNames)
+            .putBoolean(KEY_GUIDE_OUTLINE, value.outline)
+            .apply()
+        _gridCues.value = value
+    }
+
     fun setGuideGoesRound(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_GUIDE_GOES_ROUND, enabled).apply()
         _guideGoesRound.value = enabled
@@ -1633,6 +1654,9 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_GUIDE_DESCRIPTION_FIRST = "guide_description_first"
         private const val KEY_COMPACT_GUIDE = "compact_guide"
         private const val KEY_CHANNEL_NUMBERS = "channel_numbers"
+        private const val KEY_GUIDE_TIME_LINE = "guide_time_line"
+        private const val KEY_GUIDE_WRAP_NAMES = "guide_wrap_names"
+        private const val KEY_GUIDE_OUTLINE = "guide_outline"
         private const val KEY_GUIDE_GOES_ROUND = "guide_goes_round"
         private const val KEY_PREVIEW_MODE = "guide_preview_mode"
         private const val KEY_PIN_HASH = "parental_pin_hash"

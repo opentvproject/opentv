@@ -324,6 +324,9 @@
     <string name="settings_channel_numbers_subtitle">Un número delante de cada canal. Si tu proveedor no da ninguno, OpenTV cuenta los canales de la lista. Mientras ves la tele, escribe un número con el control remoto para ir a ese canal.</string>
     <string name="settings_guide_goes_round_title">Saltar del último canal al primero</string>
     <string name="settings_guide_goes_round_subtitle">En la guía y en la lista de canales del reproductor, Abajo en el último canal lleva al primero, y Arriba en el primero lleva al último. Para llegar a los botones de encima de la guía, pulsa Derecha y luego Arriba.</string>
+    <string name="grid_time_line">Línea de hora a toda altura</string>
+    <string name="grid_wrap_names">Nombres de canales en dos líneas</string>
+    <string name="grid_outline">Borde de enfoque de alto contraste</string>
     <string name="settings_live_preview_title">Vista previa en vivo en la guía</string>
     <string name="settings_live_preview_subtitle">Reproduce la TV en vivo en el panel de vista previa. Desactiva esto si la guía se traba en un dispositivo más antiguo.</string>
     <string name="settings_preview_sound_title">Sonido de la vista previa</string>

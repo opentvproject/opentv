@@ -461,6 +461,18 @@ fun AppSettingsScreen(
                 checked = channelNumbers,
                 onToggle = settings::setChannelNumbers,
             )
+            if (channelLayout == AppSettings.ChannelLayout.GRID) {
+                val cues by settings.gridCues.collectAsState()
+                ToggleRow(stringResource(R.string.grid_time_line), "", cues.timeLine) {
+                    settings.setGridCues(cues.copy(timeLine = it))
+                }
+                ToggleRow(stringResource(R.string.grid_wrap_names), "", cues.wrapNames) {
+                    settings.setGridCues(cues.copy(wrapNames = it))
+                }
+                ToggleRow(stringResource(R.string.grid_outline), "", cues.outline) {
+                    settings.setGridCues(cues.copy(outline = it))
+                }
+            }
             if (appMode == AppSettings.AppMode.TV) ToggleRow(
                 title = stringResource(R.string.settings_guide_goes_round_title),
                 subtitle = stringResource(R.string.settings_guide_goes_round_subtitle),
@@ -1043,7 +1055,7 @@ private fun RowLabel(title: String, subtitle: String, focused: Boolean) {
         style = MaterialTheme.typography.titleMedium,
         color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer else Color.Unspecified,
     )
-    Text(
+    if (subtitle.isNotEmpty()) Text(
         subtitle,
         style = MaterialTheme.typography.bodyMedium,
         color = if (focused) MaterialTheme.colorScheme.onPrimaryContainer

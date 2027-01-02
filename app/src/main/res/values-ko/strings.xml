@@ -197,6 +197,9 @@
     <string name="settings_channel_numbers_subtitle">각 채널 앞에 번호를 표시합니다. 공급자가 번호를 제공하지 않으면 OpenTV가 목록의 채널을 순서대로 셉니다. 시청 중에 리모컨으로 번호를 입력하면 그 채널로 이동합니다.</string>
     <string name="settings_guide_goes_round_title">마지막 채널에서 첫 채널로 이동</string>
     <string name="settings_guide_goes_round_subtitle">편성표와 플레이어 채널 목록의 마지막 채널에서 아래를 누르면 첫 채널로, 첫 채널에서 위를 누르면 마지막 채널로 이동합니다. 편성표 위의 버튼으로 가려면 오른쪽을 누른 다음 위를 누르세요.</string>
+    <string name="grid_time_line">전체 높이 시간 표시선</string>
+    <string name="grid_wrap_names">채널 이름 두 줄 표시</string>
+    <string name="grid_outline">고대비 포커스 테두리</string>
     <string name="settings_live_preview_title">편성표 내 실시간 미리보기</string>
     <string name="settings_live_preview_subtitle">미리보기 창에서 실시간 TV를 재생합니다. 구형 기기에서 편성표가 끊기면 이 기능을 꺼주세요.</string>
     <string name="settings_preview_sound_title">미리보기 소리</string>

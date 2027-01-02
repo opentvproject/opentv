@@ -197,6 +197,9 @@
     <string name="settings_channel_numbers_subtitle">Номер перед кожним каналом. Якщо провайдер не дає номерів, OpenTV рахує канали у списку. Під час перегляду введіть номер на пульті, щоб перейти на цей канал.</string>
     <string name="settings_guide_goes_round_title">Перехід з останнього каналу на перший</string>
     <string name="settings_guide_goes_round_subtitle">У програмі передач і в списку каналів плеєра Вниз на останньому каналі веде до першого, а Вгору на першому — до останнього. Щоб дістатися до кнопок над програмою передач, натисніть Вправо, а потім Вгору.</string>
+    <string name="grid_time_line">Лінія часу на всю висоту</string>
+    <string name="grid_wrap_names">Назви каналів у два рядки</string>
+    <string name="grid_outline">Контрастна рамка виділення</string>
     <string name="settings_live_preview_title">Попередній перегляд у програмі передач</string>
     <string name="settings_live_preview_subtitle">Відтворювати прямий ефір у панелі попереднього перегляду. Вимкніть, якщо програма передач гальмує на старішому пристрої.</string>
     <string name="settings_preview_sound_title">Звук попереднього перегляду</string>
