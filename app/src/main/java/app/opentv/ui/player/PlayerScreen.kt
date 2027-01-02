@@ -212,6 +212,14 @@ fun PlayerScreen(
     var playbackJob by remember { mutableStateOf<Job?>(null) }
     // Whether anybody can see the channel. Nothing starts to play while nobody can: see [WhenOutOfSight].
     val inSight = remember { MutableStateFlow(true) }
+    val pageSeen = rememberPageSeen()
+
+    /** Waits until somebody is there, and for ever if this page has made way for a recording by then. */
+    suspend fun untilSeen() {
+        if (inSight.value) return
+        inSight.first { it }
+        pageSeen()
+    }
     val state = antennaChannel?.let { PlayerController.State.Playing(it.shownName) } ?: networkState
     val tracks by controller.tracks.collectAsState()
     // What's recording right now, so the Record button can show as armed for this channel.
@@ -423,7 +431,7 @@ fun PlayerScreen(
         lockedChannel = null
         pinPromptVisible = false
         playbackJob = scope.launch {
-            inSight.first { it }
+            untilSeen()
             if (channel.isAntenna) {
                 timeshift.leave()
                 liveSession.stop()
@@ -673,7 +681,7 @@ fun PlayerScreen(
         val on = variants.firstOrNull { it.id == currentId } ?: return
         playbackJob?.cancel()
         playbackJob = scope.launch {
-            inSight.first { it }
+            untilSeen()
             // That may be the next morning, and its address another one by then.
             val now = graph.catalogRepository.channel(on.id) ?: on
             variants = variants.map { if (it.id == now.id) now else it }
@@ -695,7 +703,7 @@ fun PlayerScreen(
                     // If the buffer fails meanwhile, the channel itself mustn't play either.
                     timeshift.pause(forOthers = true)
                     scope.launch {
-                        val isBack = withTimeoutOrNull(settings.timeshiftMinutes.value * 60_000L) { inSight.first { it } }
+                        val isBack = withTimeoutOrNull(settings.timeshiftMinutes.value * 60_000L) { untilSeen() }
                         if (isBack == null) letGo() else if (goesOn && paused) togglePause()
                     }
                 }

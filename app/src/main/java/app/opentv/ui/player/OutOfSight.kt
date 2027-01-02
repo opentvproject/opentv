@@ -10,7 +10,9 @@ import android.os.PowerManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -18,6 +20,9 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.opentv.core.PipState
 import app.opentv.core.findActivity
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 
 /**
  * Says when nobody can see the channel any more, and when somebody can again (issue #305).
@@ -39,7 +44,9 @@ internal fun WhenOutOfSight(onTelevision: Boolean, gone: () -> Unit, back: () ->
     val whenGone by rememberUpdatedState(gone)
     val whenBack by rememberUpdatedState(back)
     DisposableEffect(app) {
-        var isGone = false
+        // The page can be put up while nobody is there, too: by a reminder's countdown, or one that starts with the app.
+        var isGone = isTelevision && !app.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+        if (isGone) whenGone()
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_STOP -> if (isTelevision || hasClosedSmallWindow(context)) {
@@ -55,6 +62,25 @@ internal fun WhenOutOfSight(onTelevision: Boolean, gone: () -> Unit, back: () ->
         }
         app.lifecycle.addObserver(observer)
         onDispose { app.lifecycle.removeObserver(observer) }
+    }
+}
+
+/**
+ * Waits until somebody can see the page that calls for this. One that has made way for another page waits for ever.
+ *
+ * The app goes on changing pages while it is away, for a recording that begins or a reminder's channel. Only the fade
+ * from one to the other stands still until somebody is there, and for its length both of them are.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+@Composable
+internal fun rememberPageSeen(): suspend () -> Unit {
+    // The same page gets another owner when it is put up once more with something else to play.
+    val owner by rememberUpdatedState(LocalLifecycleOwner.current)
+    return remember {
+        {
+            snapshotFlow { owner }.flatMapLatest { it.lifecycle.currentStateFlow }.first { it.isAtLeast(Lifecycle.State.STARTED) }
+            Unit
+        }
     }
 }
 

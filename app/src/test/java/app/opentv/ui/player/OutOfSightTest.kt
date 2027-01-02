@@ -20,6 +20,7 @@ import androidx.test.core.app.ApplicationProvider
 import app.opentv.MainActivity
 import app.opentv.core.AppSettings
 import app.opentv.core.PipState
+import app.opentv.core.PlayRequests
 import app.opentv.core.ServiceLocator
 import app.opentv.data.model.Category
 import app.opentv.data.model.Channel
@@ -160,6 +161,22 @@ class OutOfSightTest {
     }
 
     /** A playlist with a new address for it every day is fetched at night, too. */
+    /** A reminder's countdown leads to its channel all the same, and nobody would know where the sound comes from. */
+    @Test
+    fun `so does one that is put on while nobody is there`() {
+        settings.setAppMode(AppSettings.AppMode.TV)
+        driver = AppDriver(remote = true)
+        app.waitFor("the preview") { "Harbour" in app.focused && player.isPlaying }
+        app.leave()
+        PlayRequests.request(2)
+        app.settle(3_000)
+        assertLetGo()
+        assertThat(server.paths).doesNotContain("/2")
+        app.comeBack()
+        app.waitFor("its channel") { player.isPlaying && server.paths.lastOrNull() == "/2" }
+        assertThat(server.mostOpen.get()).isEqualTo(1)
+    }
+
     @Test
     fun `the next morning it is on again from where it is by then`() {
         watchOnTelevision()

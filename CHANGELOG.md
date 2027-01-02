@@ -33,9 +33,10 @@
 ### Fixed
 
 - **On a TV, a channel no longer plays on unseen after Home or in standby.** Its sound went on, and nothing was left on
-  screen to stop it. Now the channel stops at once and is on again when you come back. A paused one keeps its place.
-  Closing the small window stops the channel on every device. Reported by @nasifmuhammed2000-bot, and tried on a Fire TV
-  Stick by @usr20210909. @eugeneogongo worked out a repair, too. (#305, #307)
+  screen to stop it. Now the channel stops at once and is on again when you come back. A paused one keeps its place, and
+  a recording or a reminder's channel that comes up meanwhile waits for you. Closing the small window stops the channel
+  on every device. Reported by @nasifmuhammed2000-bot, and tried on a Fire TV Stick by @usr20210909. @eugeneogongo worked
+  out a repair, too. (#305, #307)
 - **The guide stays on the category you chose a channel from,** and opens there the next time. When a channel kept
   stalling and OpenTV went on with another copy of it, the guide moved to that copy's category, often the very first one.
   Reported by @jfitie. (#306)

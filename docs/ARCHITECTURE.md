@@ -304,6 +304,9 @@ On a television nothing plays on unseen. In standby, with another app in front, 
 leaves a small window, a channel, a film and Multiview stop and let go of the provider's connection. They start
 again when the viewer comes back: a television that keeps talking to an empty room is not a television.
 A channel that is paused or behind live keeps its place, for as long as live pause reaches back.
+Nothing begins unseen either. The app goes on putting up pages while it is away, for a recording that begins or a
+reminder's channel, and those wait for the viewer. Only the fade from one page to the next stands still meanwhile. So
+on the way back both are there for a moment, and the old one mustn't open its channel again beside the recording.
 The film player's **Turn off** button stops a film for good and closes the app.
 
 A phone goes on, as it may be in a pocket to be listened to. Only Multiview stops there too, and a
