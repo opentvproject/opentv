@@ -36,6 +36,7 @@ import app.opentv.diagnostics.PlaybackBusy
 import app.opentv.player.PlaybackQueue
 import app.opentv.player.PlayerController
 import app.opentv.radio.FakeStation
+import app.opentv.recording.RecordingLiveState
 import app.opentv.testing.AppDriver
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
@@ -106,6 +107,7 @@ class WatchRecordingTest {
     @After
     fun tearDown() = runBlocking<Unit> {
         RecordingSignals.consumeWatch()
+        RecordingLiveState.markInactive(2)
         driver?.close()
         graph.livePlaybackSession.controller.release()
         server.close()
@@ -343,8 +345,12 @@ class WatchRecordingTest {
 
     @Test
     fun `in the place of a film it starts at its own beginning`() {
+        // Ten seconds of it are there, and no more come: its clock can't get past them, however long the test takes.
+        val recording = File(folder, "2.mp3").apply { writeBytes(SILENCE.copyOf(10 * 16_000)) }
+        RecordingLiveState.markActive(2, recording.path)
         watchTheFilm()
         app.settle(60_000)
+        assertThat(clock()).matches("[1-9].*")
         val before = server.paths.toList()
         app.leave()
         begins(2)
@@ -352,9 +358,14 @@ class WatchRecordingTest {
         app.comeBack()
         waitForRecording(2)
         assertThat(server.paths).containsExactlyElementsIn(before)
+        assertThat(clock()).startsWith("0:")
+    }
+
+    /** How far the player has got, from its bar. */
+    private fun clock(): String {
         app.press(KEYCODE_DPAD_CENTER)
-        app.waitFor("its clock") { app.words.any { CLOCK.matches(it) } }
-        assertThat(app.words.first { CLOCK.matches(it) }).startsWith("0:0")
+        app.waitFor("the clock") { app.words.any(CLOCK::matches) }
+        return app.words.first(CLOCK::matches)
     }
 
     private fun watchTheFilm() {
