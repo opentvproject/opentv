@@ -217,6 +217,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onUserInteraction() {
         super.onUserInteraction()
+        QuietTime.input.record()
         idleGuide.restart()
     }
 
