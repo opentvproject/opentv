@@ -709,19 +709,23 @@ class EpgRepository(
         // What a tuner's guide has is filed under the tuner's own names, so those need no guessing.
         val filed = fromHome.flatMap { it.second }.associate { (homeOf[it.feedId] to it.name) to it.epgId }
 
-        val listed = channels.mapTo(HashSet()) { it.groupKey }
+        // Listings can arrive without any channel names, including after a partial download.
+        // Still clear obsolete guesses and count working ids, but no name can match an empty guide.
+        val byName = aliases.isNotEmpty()
+        val listed = if (byName) channels.mapTo(HashSet()) { it.groupKey } else emptySet()
         // Copies that are one row in the list go by one guide, the one for the best of them.
         val best = HashMap<String, Int>()
-        if (merged) for (channel in channels) best.merge(channel.groupKey, channel.qualityRank, ::maxOf)
+        if (byName && merged) for (channel in channels) best.merge(channel.groupKey, channel.qualityRank, ::maxOf)
         var matched = 0
         val changed = ArrayList<Pair<Long, String?>>()
 
         for (channel in channels) {
             // By name, not the stored groupKey: see EpgMatcher.matchName.
             // A name-only antenna match must not silently opt the viewer into online listings.
-            val newMatch = if (channel.sourceId == app.opentv.data.antenna.ANTENNA_ID) null else
+            val newMatch = if (byName && channel.sourceId != app.opentv.data.antenna.ANTENNA_ID) {
                 filed[channel.sourceId to channel.name]?.takeIf { channel.epgChannelId == null && it in populated }
                     ?: EpgMatcher.matchName(channel.name, guides, listed, best[channel.groupKey])
+            } else null
             if (newMatch != channel.matchedEpgId) {
                 changed += channel.id to newMatch
             }
