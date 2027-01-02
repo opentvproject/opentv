@@ -11,7 +11,6 @@ import app.opentv.core.ServiceLocator
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import android.view.ViewGroup
 import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -60,8 +59,8 @@ import app.opentv.core.GuideFit
 import app.opentv.data.model.shownName
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
-import androidx.media3.ui.PlayerView
 import app.opentv.ui.ChannelsViewModel
+import app.opentv.ui.player.liveVideoView
 import coil3.compose.AsyncImage
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -161,16 +160,11 @@ fun GuidePreview(
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
                     factory = { ctx ->
-                        PlayerView(ctx).apply {
-                            useController = false
+                        liveVideoView(ctx).apply {
                             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
                             setShutterBackgroundColor(android.graphics.Color.TRANSPARENT)
                             setBackgroundColor(android.graphics.Color.TRANSPARENT)
                             player = previewPlayer
-                            layoutParams = ViewGroup.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                            )
                         }
                     },
                     // Only when the player actually changes. This block runs on every
@@ -179,6 +173,7 @@ fun GuidePreview(
                     // re-attach: the surface is torn down and the decoder restarts, which is
                     // a visible stall on a cheap box and the reason the guide felt slow.
                     update = { view -> if (view.player !== previewPlayer) view.player = previewPlayer },
+                    onRelease = { it.player = null },
                 )
             }
 

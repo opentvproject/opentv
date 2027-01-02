@@ -8,7 +8,6 @@
 package app.opentv.ui.player
 
 import app.opentv.data.antenna.isAntenna
-import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.TextClock
 import androidx.activity.compose.BackHandler
@@ -129,7 +128,6 @@ import androidx.media3.common.C
 import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
-import androidx.media3.ui.PlayerView
 import app.opentv.R
 import app.opentv.core.AppSettings
 import app.opentv.core.LiveTool
@@ -1125,19 +1123,15 @@ fun PlayerScreen(
         } else AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
-                PlayerView(ctx).apply {
+                liveVideoView(ctx).apply {
                     player = controller.player
-                    useController = false
-                    layoutParams = ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                    )
                 }
             },
             update = {
                 it.resizeMode = resizeMode
                 it.subtitleView?.applyLook(subtitleLook)
             },
+            onRelease = { it.player = null },
         )
 
         lockedChannel?.let { locked ->
