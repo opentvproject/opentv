@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -70,6 +69,8 @@ fun PhonePairingScreen(
     onCancel: () -> Unit,
     onOwnServer: () -> Unit,
     onCopy: (() -> Unit)?,
+    onAntenna: () -> Unit,
+    returnToAntenna: Boolean,
 ) {
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
     val server = remember { PairingServer(scope) }
@@ -91,7 +92,10 @@ fun PhonePairingScreen(
 
     Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
         when (val current = state) {
-            is PairingServer.State.Listening -> Listening(current.session, onCancel, onOwnServer, onCopy)
+            is PairingServer.State.Listening -> Listening(
+                current.session, onCancel, onOwnServer, onCopy,
+                onAntenna, returnToAntenna,
+            )
 
             is PairingServer.State.Failed -> Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -105,6 +109,7 @@ fun PhonePairingScreen(
                 )
                 Spacer(Modifier.height(24.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    OutlinedButton(onClick = onAntenna) { Text(stringResource(R.string.antenna_title)) }
                     Button(onClick = { server.start() }) { Text(stringResource(R.string.common_try_again)) }
                     OutlinedButton(onClick = onCancel) { Text(stringResource(R.string.pairing_type_here)) }
                 }
@@ -125,7 +130,14 @@ fun PhonePairingScreen(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Listening(session: PairingServer.Session, onCancel: () -> Unit, onOwnServer: () -> Unit, onCopy: (() -> Unit)?) {
+private fun Listening(
+    session: PairingServer.Session,
+    onCancel: () -> Unit,
+    onOwnServer: () -> Unit,
+    onCopy: (() -> Unit)?,
+    onAntenna: () -> Unit,
+    returnToAntenna: Boolean,
+) {
     // Generated once per session rather than on every recomposition — encoding is not free
     // and the content does not change.
     val qr = remember(session.url) { QrCodes.render(session.url, QR_SIZE_PX) }
@@ -197,10 +209,22 @@ private fun Listening(session: PairingServer.Session, onCancel: () -> Unit, onOw
 
         Spacer(Modifier.height(24.dp))
         val first = remember { FocusRequester() }
-        LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)) {
-            OutlinedButton(onClick = onCancel, modifier = Modifier.focusRequester(first)) { Text(stringResource(R.string.pairing_type_on_tv)) }
-            OutlinedButton(onClick = onOwnServer) { Text(stringResource(R.string.pairing_own_server)) }
+        val aerial = remember { FocusRequester() }
+        LaunchedEffect(Unit) {
+            val target = if (returnToAntenna) aerial else first
+            runCatching { target.requestFocus() }
+        }
+        val gap = 8.dp
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally)) {
+            OutlinedButton(onClick = onCancel, modifier = Modifier.focusRequester(first)) {
+                Text(stringResource(R.string.onboarding_kind_iptv))
+            }
+            OutlinedButton(onClick = onAntenna, modifier = Modifier.focusRequester(aerial)) {
+                Text(stringResource(R.string.antenna_title))
+            }
+            OutlinedButton(onClick = onOwnServer) {
+                Text("Plex · Jellyfin · HDHomeRun")
+            }
             if (onCopy != null) {
                 OutlinedButton(onClick = onCopy) { Text(stringResource(R.string.copy_from_device)) }
                 RestoreBackupButton()

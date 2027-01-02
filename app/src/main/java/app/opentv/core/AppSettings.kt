@@ -315,6 +315,31 @@ class AppSettings private constructor(context: Context) {
         MutableStateFlow(prefs.getBoolean(KEY_PREVIEW_VIDEO, _appMode.value == AppMode.TV))
     val guidePreviewVideo: StateFlow<Boolean> = _guidePreviewVideo.asStateFlow()
 
+    // A tuner may use the right time zone for its clock but a different city's listings.
+    // An explicit empty region means all regions. A missing preference follows the device.
+    fun antennaRegion(feedId: Long): String? = prefs.getString("antenna_region_$feedId", null)
+
+    fun setAntennaRegion(feedId: Long, region: String) {
+        prefs.edit().putString("antenna_region_$feedId", region).apply()
+    }
+
+    private val _delayedGuides = MutableStateFlow(prefs.getStringSet("delayed_tuner_guides", null).orEmpty().toSet())
+    val delayedGuides: StateFlow<Set<String>> = _delayedGuides.asStateFlow()
+
+    fun setDelayedGuide(key: String, enabled: Boolean) {
+        val keys = if (enabled) _delayedGuides.value + key else _delayedGuides.value - key
+        prefs.edit().putStringSet("delayed_tuner_guides", keys).apply()
+        _delayedGuides.value = keys
+    }
+
+    private val _idleAntennaGuide = MutableStateFlow(prefs.getBoolean("idle_antenna_guide", false))
+    val idleAntennaGuide: StateFlow<Boolean> = _idleAntennaGuide.asStateFlow()
+
+    fun setIdleAntennaGuide(enabled: Boolean) {
+        prefs.edit().putBoolean("idle_antenna_guide", enabled).apply()
+        _idleAntennaGuide.value = enabled
+    }
+
     /**
      * Lite mode, for a device with little memory: the guide shows no moving picture, whatever updates by
      * itself waits while something plays (see [app.opentv.data.work.QuietTime]), and Multiview stops at two.

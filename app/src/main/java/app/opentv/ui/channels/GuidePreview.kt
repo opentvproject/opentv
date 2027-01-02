@@ -5,6 +5,12 @@
  */
 package app.opentv.ui.channels
 
+import app.opentv.data.model.Channel
+import app.opentv.ui.player.AntennaVideo
+import app.opentv.core.ServiceLocator
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import android.view.ViewGroup
 import androidx.annotation.OptIn
 import androidx.compose.foundation.background
@@ -89,6 +95,7 @@ fun GuidePreview(
     onRefresh: () -> Unit,
     onAddSource: () -> Unit,
     previewPlayer: ExoPlayer?,
+    antennaPreview: Channel? = null,
     isRecording: Boolean = false,
     // Off in Settings → Recordings: the record dot goes, unless there is a recording to stop.
     recordingEnabled: Boolean = true,
@@ -147,7 +154,10 @@ fun GuidePreview(
 
             // Live video on top of the logo when preview playback is on. The transparent
             // shutter means the logo behind shows through until the first frame arrives.
-            if (previewPlayer != null && row != null) {
+            if (antennaPreview != null) {
+                val audible by ServiceLocator.get(LocalContext.current).settings.guidePreviewSound.collectAsState()
+                AntennaVideo(antennaPreview, audible)
+            } else if (previewPlayer != null && row != null) {
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
                     factory = { ctx ->

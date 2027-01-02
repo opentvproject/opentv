@@ -718,8 +718,10 @@ class EpgRepository(
 
         for (channel in channels) {
             // By name, not the stored groupKey: see EpgMatcher.matchName.
-            val newMatch = filed[channel.sourceId to channel.name]?.takeIf { channel.epgChannelId == null && it in populated }
-                ?: EpgMatcher.matchName(channel.name, guides, listed, best[channel.groupKey])
+            // A name-only antenna match must not silently opt the viewer into online listings.
+            val newMatch = if (channel.sourceId == app.opentv.data.antenna.ANTENNA_ID) null else
+                filed[channel.sourceId to channel.name]?.takeIf { channel.epgChannelId == null && it in populated }
+                    ?: EpgMatcher.matchName(channel.name, guides, listed, best[channel.groupKey])
             if (newMatch != channel.matchedEpgId) {
                 changed += channel.id to newMatch
             }

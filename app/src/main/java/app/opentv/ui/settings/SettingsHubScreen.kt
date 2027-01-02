@@ -57,6 +57,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.opentv.R
 import app.opentv.ui.ScreenHeader
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalContext
+import app.opentv.core.AppSettings
 
 /**
  * The one settings entry point. Every other settings surface is reached from here, so there is
@@ -83,7 +87,17 @@ fun SettingsHubScreen(
     onOpenAbout: () -> Unit,
     onBack: () -> Unit,
 ) {
+    val appMode by AppSettings.get(LocalContext.current).appMode.collectAsState()
+    var antenna by rememberSaveable { mutableStateOf(false) }
+    if (antenna) {
+        AntennaScreen { antenna = false }
+        return
+    }
     val entries = listOfNotNull(
+        if (appMode == AppSettings.AppMode.TV) HubEntry(Icons.Filled.LiveTv,
+            stringResource(R.string.antenna_title) + " · DVB / USB", stringResource(R.string.antenna_first)) {
+            antenna = true
+        } else null,
         HubEntry(Icons.Filled.Dns, stringResource(R.string.settings_providers_title), stringResource(R.string.settings_providers_subtitle), onOpenProviders),
         HubEntry(Icons.Filled.Extension, stringResource(R.string.settings_addons_title), stringResource(R.string.settings_addons_subtitle), onOpenAddons),
         HubEntry(Icons.Filled.LiveTv, stringResource(R.string.settings_guide_title), stringResource(R.string.settings_guide_subtitle), onOpenGuide),
@@ -121,7 +135,7 @@ fun SettingsHubScreen(
     }
 }
 
-private data class HubEntry(
+internal data class HubEntry(
     val icon: ImageVector,
     val title: String,
     val subtitle: String,
@@ -129,10 +143,10 @@ private data class HubEntry(
 )
 
 @Composable
-private fun HubRow(entry: HubEntry) {
+internal fun HubRow(entry: HubEntry, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(14.dp))

@@ -5,6 +5,7 @@
  */
 package app.opentv.ui.sports
 
+import app.opentv.data.antenna.isAntenna
 import androidx.compose.runtime.Immutable
 import app.opentv.data.model.Channel
 import app.opentv.player.PlaybackQueue
@@ -68,7 +69,7 @@ internal fun playerQueue(onNow: List<SportEvent>, channel: Channel, nowMillis: L
     val items = onNow.mapNotNull { event ->
         val showings = event.showingsFrom(nowMillis)
         val showing = showings.firstOrNull { it.channel.id == channel.id } ?: showings.firstOrNull()
-        showing?.let { PlaybackQueue.Item(it.channel.id, it.name, it.logoUrl, it.channel.channelNumber) }
+        showing?.let { PlaybackQueue.Item(it.channel.id, it.name, it.logoUrl, it.channel.channelNumber, it.channel.isAntenna) }
     }.distinctBy { it.id }
     return if (items.size > 1 && items.any { it.id == channel.id }) items else emptyList()
 }
