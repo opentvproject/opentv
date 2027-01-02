@@ -9,7 +9,9 @@ import android.app.Application
 import android.content.Context
 import android.os.Looper
 import android.os.SystemClock
+import androidx.media3.common.MimeTypes
 import androidx.test.core.app.ApplicationProvider
+import app.opentv.radio.FakeStation
 import app.opentv.testing.FakeHttpServer
 import app.opentv.testing.FakeHttpServer.Response
 import com.google.common.truth.Truth.assertThat
@@ -42,7 +44,11 @@ class PlayerElsewhereTest {
     private val closed = CountDownLatch(1)
     private var answer: () -> Response = { Response(404, "") }
     private val first = FakeHttpServer { answer() }
-    private val second = FakeHttpServer { Response(404, "") }
+    private var secondAnswer: () -> Response = { Response(404, "") }
+    private val second = FakeHttpServer { secondAnswer() }
+
+    /** One that plays. */
+    private val station = FakeStation()
 
     init {
         scope.launch { player.state.collect { states += it } }
@@ -56,10 +62,14 @@ class PlayerElsewhereTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
         first.close()
         second.close()
+        station.close()
     }
 
-    /** The channel at each of the [servers]. The next one is used once [gone] says so, which takes [asking] milliseconds. */
-    private class Channel(private val servers: List<FakeHttpServer>, private val gone: Boolean = true, private val asking: Long = 0) : ServedStream {
+    /** The channel at each of its [addresses]. The next one is used once [gone] says so, which takes [asking] milliseconds. */
+    private class Channel(
+        servers: List<FakeHttpServer>, private val gone: Boolean = true, private val asking: Long = 0,
+        private val addresses: List<String> = servers.map { "${it.url}/live/1.ts" },
+    ) : ServedStream {
         private var at = 0
         var questions = 0
             private set
@@ -68,20 +78,20 @@ class PlayerElsewhereTest {
 
         override suspend fun open(converted: Boolean, afresh: Boolean): ServedStream.Opened {
             if (afresh) moved()
-            return ServedStream.Opened("${servers[at].url}/live/1.ts")
+            return ServedStream.Opened(addresses[at])
         }
 
         override suspend fun moved(): Boolean {
             questions++
             delay(asking)
-            if (!gone || at == servers.lastIndex) return false
+            if (!gone || at == addresses.lastIndex) return false
             at++
             return true
         }
     }
 
-    private fun play(channel: ServedStream) = player.play(
-        PlayerController.Request("${first.url}/live/1.ts", title = "Harbour News", userAgent = "Test", served = channel), debounce = false,
+    private fun play(channel: ServedStream, address: String = "${first.url}/live/1.ts", isLive: Boolean = true) = player.play(
+        PlayerController.Request(address, title = "Harbour News", userAgent = "Test", isLive = isLive, served = channel), debounce = false,
     )
 
     /** How many milliseconds it takes on the device's clock. */
@@ -120,6 +130,8 @@ class PlayerElsewhereTest {
     @Test
     fun `what fails meanwhile doesn't put the answer off`() {
         answer = { Response(503, "") }
+        // What fails there is a question of its own.
+        secondAnswer = { closed.await(); Response(503, "") }
         val channel = Channel(listOf(first, second), asking = 6_000)
         play(channel)
         assertThat(until("the second server") { second.requests.isNotEmpty() }).isLessThan(8_000)
@@ -145,6 +157,47 @@ class PlayerElsewhereTest {
         play(Channel(listOf(first, second)))
         until("the second server") { second.requests.isNotEmpty() }
         assertThat(errors()).isEmpty()
+    }
+
+    /** What comes from the first is tried as another kind of stream as well, before the others have answered. */
+    @Test
+    fun `the second server's stream is taken for what it is`() {
+        FakeStation.addDecoder()
+        answer = { Response(200, "<html>This domain is for sale</html>", "text/html") }
+        play(Channel(emptyList(), asking = 500, addresses = listOf("${first.url}/live/1.ts", "${station.url}/live/1.ts")))
+        until("the channel from the second server") { player.hasPlayed }
+        assertThat(station.paths).containsExactly("/live/1.ts")
+        assertThat(errors()).isEmpty()
+    }
+
+    @Test
+    fun `and so is its playlist`() {
+        answer = { Response(200, "<html>This domain is for sale</html>", "text/html") }
+        val addresses = listOf(first, second).map { "${it.url}/live/1.m3u8" }
+        play(Channel(emptyList(), asking = 500, addresses = addresses), addresses.first())
+        until("the second server") { second.requests.isNotEmpty() }
+        assertThat(player.player.currentMediaItem?.localConfiguration?.mimeType).isEqualTo(MimeTypes.APPLICATION_M3U8)
+    }
+
+    /** Its server is gone in the middle of it, and somebody's page is there by the time it is opened once more. */
+    @Test
+    fun `a film that has been on goes on from the second server`() {
+        FakeStation.addDecoder()
+        answer = {
+            // Much longer than that by its own account.
+            if (first.requests.size == 1) Response(200, silence(seconds = 12), mapOf("Content-Length" to "1600000"), stream = {})
+            else if ("range" in first.requests.last().headers) Response(404, "")
+            else Response(200, "<html>This domain is for sale</html>", "text/html")
+        }
+        play(Channel(emptyList(), asking = 5_000, addresses = listOf("${first.url}/movie/1.mp4", "${station.url}/movie/1.mp4")), isLive = false)
+        until("the film") { player.hasPlayed }
+        until("the film from the second server") { station.paths.isNotEmpty() && player.state.value is PlayerController.State.Playing }
+        assertThat(errors()).isEmpty()
+    }
+
+    /** MP3 with 48 kHz and 128 kbit/s: 384 bytes for 24 milliseconds. */
+    private fun silence(seconds: Int) = ByteArray(seconds * 16_000).also { sound ->
+        for (at in 0 until sound.size - 3 step 384) byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x94.toByte(), 0x00).copyInto(sound, at)
     }
 
     @Test

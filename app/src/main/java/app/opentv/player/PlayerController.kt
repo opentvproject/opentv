@@ -347,6 +347,12 @@ class PlayerController(
     // Reconnect a mislabelled live channel as raw media until the viewer retries or retunes.
     private var progressiveFallbackUrl: String? = null
 
+    /**
+     * Where the stream came from when it failed as what its address says, until it has played as the other kind. That may
+     * have been somebody's page in place of the stream, and says nothing about what another server has.
+     */
+    private var fallbackFrom: String? = null
+
     private val liveTargetPreferences = context.getSharedPreferences(
         LIVE_TARGET_PREFERENCES,
         Context.MODE_PRIVATE,
@@ -594,7 +600,10 @@ class PlayerController(
                         Player.STATE_READY -> {
                             if (!currentReachedReady) playingSince = SystemClock.elapsedRealtime()
                             currentReachedReady = true
-                            if (loaded?.url == current?.url) hasPlayed = true
+                            if (loaded?.url == current?.url) {
+                                hasPlayed = true
+                                fallbackFrom = null
+                            }
                             linkWorked = current?.served?.elsewhere == false
                             State.Playing(title)
                         }
@@ -649,6 +658,7 @@ class PlayerController(
                         // Keep the spinner up and reuse the original address and headers.
                         if (retryAsHls) hlsFallbackUrl = request.url
                         else progressiveFallbackUrl = request.url
+                        fallbackFrom = loaded?.address
                         this@PlayerController.play(request, debounce = false, null, restart = true, afresh = false)
                         return
                     }
@@ -829,6 +839,10 @@ class PlayerController(
             if (hlsFallbackUrl != request.url) hlsFallbackUrl = null
             if (!restart || progressiveFallbackUrl != request.url) progressiveFallbackUrl = null
             val opened = open(request, afresh) ?: return@launch
+            if (request.served?.elsewhere == true && fallbackFrom != null && fallbackFrom != opened.url) {
+                hlsFallbackUrl = null
+                progressiveFallbackUrl = null
+            }
             diagnostics?.onOpened(opened.url)
             loaded = Loaded(request.url, opened.url)
             // A playlist can give a channel its own headers and licence, after a `|` on the URL.
