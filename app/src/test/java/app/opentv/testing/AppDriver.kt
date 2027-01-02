@@ -85,6 +85,8 @@ internal class AppDriver(private val remote: Boolean, start: Intent = Intent()) 
     /** Whether the app has closed itself. */
     val closed: Boolean get() = activity.get().isFinishing
 
+    val titleDetailsOpened: Boolean get() = activity.get().titleDetails.isInitialized()
+
     fun press(vararg keys: Int, settleMillis: Long = 400) {
         for (key in keys) {
             val at = SystemClock.uptimeMillis()

@@ -186,6 +186,17 @@ class GoingOnTest {
     }
 
     @Test
+    fun `the guide and the shows tab leave the shared details model until a title opens`() {
+        openShows()
+        assertThat(app.titleDetailsOpened).isFalse()
+        app.press(KEYCODE_DPAD_RIGHT)
+        app.reach("Tidewater", KEYCODE_DPAD_RIGHT)
+        app.press(KEYCODE_DPAD_CENTER)
+        app.waitFor("the episodes") { "S1E" in app.focused }
+        assertThat(app.titleDetailsOpened).isTrue()
+    }
+
+    @Test
     fun `one episode follows the other, into the next season, and the last is the end`() {
         openShow()
         app.press(KEYCODE_DPAD_CENTER)
